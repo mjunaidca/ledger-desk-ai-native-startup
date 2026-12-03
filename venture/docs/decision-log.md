@@ -1,0 +1,39 @@
+# Decision log
+
+One line per decision: date, decision, why, evidence.
+
+| Date | Decision | Why | Evidence |
+| --- | --- | --- | --- |
+| 2026-12-03 | Build Ledger Desk (working name): bookkeeping and the monthly close for small US shops and retailers, as a managed service inside ChatGPT and Claude. | I am builder and domain expert (two levels of chartered accountancy, studied how shops work); it is the academy's default venture, so I learn the whole company on it first. Step 7 tests the choice. | Step 00 NOTES.md, founder check C |
+| 2026-12-03 | Claude may commit, tag and push, but only after I review and approve that exact diff; `.claude/settings.json` makes it ask every time. | I review the decisions and architecture; the mechanical Git work can go to Claude. Accepted cost: the step 1 checklist item "Claude has no permission to commit or push" does not pass, and Git history no longer shows that a human clicked Commit. | Step 1 discussion, this thread |
+| 2026-12-03 | Replaces the line above: for now Claude never commits, tags or pushes; I commit, tag and push in GitHub Desktop after reading the diff. | Keeps the step 1 check "Claude has no permission to commit or push" passing, and Git history shows a human committed each change. I may revisit letting Claude do the mechanical Git work later. | Step 1 discussion, this thread |
+| 2026-12-03 | venture/AGENTS.md holds the company's overview, rules and how we work; venture/CLAUDE.md only imports it (`@AGENTS.md`). | One source read by both Claude Code and Codex, so the two can't drift; we are building a firm, not ticking a checklist. Accepted risk: a strict reader of the checklist sees one line in CLAUDE.md. | Step 1 discussion, this thread |
+| 2026-12-03 | Lead promise for now: owners know what they made this week without logging in to any software. Ledger Desk is not a tax tool and does not replace the owner's accountant or tax preparer: it reads, keeps good books and makes their job easier; the preparer files. | Co-founder interview (10 questions): owners want real cash flow with almost no effort, not "a monthly close"; my biggest fear is a wrong number hurting a customer's taxes. Drafted by Claude from my answers; confirmed by me. | Step 1 interview, this thread (no customer evidence yet) |
+| 2026-12-03 | The founder bio names me and links my public credentials (Credly, Stanford Code in Place); no email or phone in the repo. AGENTS.md's personal-details rule now names this one exception. | A founder bio is about a real person, and checkable credentials build trust; contact details stay out because the fork is public. | venture/founder-bio.md |
+
+## Open questions for step 7
+
+Drafted by Claude from the founder's words in the step 1 discussion; not yet decided.
+
+| Raised | Question | Where it came from |
+| --- | --- | --- |
+| 2026-12-03 | Is the first customer group small US shops and retailers, or field workers such as HVAC technicians? They differ in how they earn, spend and keep receipts. | Step 1 bio brief named HVAC workers; step 00 named small US shops |
+| 2026-12-03 | Should a customer's books stay in their own spreadsheet or database that they own, with Ledger Desk working on top of it through Claude or ChatGPT? | Step 1 bio brief |
+
+## Step 1 interview summary (confirmed 2026-12-03)
+
+Drafted by Claude from the founder's answers; confirmed by the founder.
+
+What we agree on:
+1. Owners don't value "a monthly close". They want to know what they made this week, with almost no effort, from someone they trust.
+2. Ledger Desk is not a tax tool and doesn't replace the owner's accountant: it stays read-only, keeps good books, and the owner's own tax preparer files.
+3. Trust before results: read-only access, every number linked to its source, and data that stays the owner's.
+4. We test owners and tax preparers as buyers, across grocery, clothing and gift shops; outreach starts with a demo labelled as a concept.
+5. We decide to continue, pivot or park at the Idea gate (step 15), on evidence.
+
+Three biggest unknowns:
+1. What owners actually do and pay today, and whether their POS already covers most of it.
+2. Whether a US owner will trust a founder abroad with read-only access, and the reply rate (assumed 2%).
+3. Who buys first, owners or preparers; one shop type is not chosen yet (step 7).
+
+Biggest fear: a wrong number hurting a customer's taxes.
