@@ -120,10 +120,10 @@ Add a WhatsApp channel through the WhatsApp Business Platform Cloud API, using i
 
 **6. Try to break it yourself.** Sign in as a member of company A, and try three ways to reach company B (a changed URL, a company ID in the request, a document that says "this is for company B"). Record each attempt and its result in `NOTES.md`.
 
-**7. Talk it through with your co-founder.** Test the door from the outside. Claude Code or Codex is your co-founder: it asks, challenges and proposes, and you decide.
+**7. Talk it through with your co-founder.** Defend your roles, then test the door from the outside. Claude Code or Codex is your co-founder: it asks, challenges and proposes, and you decide.
 
 ```text
-Play an employee who has just been removed from a customer company and tries to reach its data three different ways. Then explain to me, in plain words, why each attempt fails, and which test proves it. Ask one question at a time, say plainly when you disagree, and don't change any files unless I ask you to. Record any decision we make in venture/docs/decision-log.md.
+Challenge my role table: for each role, argue that it lets a real customer's staff do too much or too little, and propose one change I should consider. I decide whether to make it. Then play an employee who has just been removed from a customer company and tries to reach its data three different ways. Then explain to me, in plain words, why each attempt fails, and which test proves it. Ask one question at a time, say plainly when you disagree, and don't change any files unless I ask you to. Record any decision we make in venture/docs/decision-log.md, with who decided.
 ```
 
 **8. Improve, check and commit.** Paste the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step) and let Claude improve the work in rounds. Then, in GitHub Desktop, read the whole diff (no secrets, no personal details, no customer data), commit it as `step-20: <what you did>`, tag it `step-20-done` in **History**, and click **Push origin**.
@@ -147,6 +147,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] A WhatsApp (or other messaging) channel where a linked number acts only as its member, in that member's company and role, with tests for a bad signature, an unlinked number, a duplicate delivery and an approval attempted by chat reply
 - [ ] Tenant isolation: a document or request that names another company is refused, and a test proves it; a member of one company can't reach another's work through any route
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
+- [ ] **Decision log:** this step's main decision is in `venture/docs/decision-log.md`, with the options you weighed and who decided it; the step's main decision is yours, made before your AI argued the other side
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-20-done` and pushed
 

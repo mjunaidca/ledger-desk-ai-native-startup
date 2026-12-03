@@ -97,10 +97,10 @@ In `venture/product/`:
 You are my co-founder for this step. Read AGENTS.md, step-37-generative-ui/README.md, venture/CLAUDE.md, venture/product/CLAUDE.md and my NOTES.md from the previous step. Tell me in a few lines what this step asks of me and of you, what you need from me first, and which commands you will need my permission to run. Don't change any files yet.
 ```
 
-**2. Choose the parts from real requests.** List in `venture/product/docs/parts.md` the questions your pilot customers asked that no screen answered (from your step 26 feedback and connector logs), and the four to six parts that would answer most of them. Then:
+**2. Choose the parts from real requests.** List in `venture/product/docs/parts.md` the questions your pilot customers asked that no screen answered (from your step 26 feedback and connector logs), the four to six parts that would answer most of them, and the fixed list of data queries each part may show. Then:
 
 ```text
-Read book lesson 20.10 and my docs/parts.md. Which of my customers' questions do these parts answer, which do they miss, and is any part really an open screen in disguise? Propose the fixed list of data queries each part may show. Answer as a table; don't edit the file.
+Read book lesson 20.10 and my docs/parts.md. Which of my customers' questions do these parts answer, which do they miss, and is any part really an open screen in disguise? Check my fixed list of data queries for each part: which are missing, and which are too broad. Answer as a table; don't edit the file.
 ```
 
 **3. Tests first.**
@@ -152,6 +152,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] The intent eval of twenty requests, with its score in `NOTES.md`, and its intents added to the step 33 eval set
 - [ ] Tenant isolation: a comparison or status board never shows another company's figures, with a test
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
+- [ ] **Decision log:** this step's main decision is in `venture/docs/decision-log.md`, with the options you weighed and who decided it; the step's main decision is yours, made before your AI argued the other side
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-37-done` and pushed
 

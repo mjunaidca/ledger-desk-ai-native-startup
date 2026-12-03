@@ -93,7 +93,7 @@ Read Chapter 36, sections 36.1 to 36.4, Lab 36 and my learning-rules.md. Write f
 **4. Build experience, memory and dreaming.**
 
 ```text
-Build, running the tests after each: the experience table written by the worker and Workflows; the memory table with pgvector in Neon under forced row-level security, with scope, provenance, version and status, and search that filters by company before similarity; and a Dream Workflow scheduled weekly per company that reads that company's recent experience and writes candidates with evidence. Choose the dream's model with a small qualifying eval and record why. Read the installed docs before using any API.
+Build, running the tests after each: the experience table written by the worker and Workflows; the memory table with pgvector in Neon under forced row-level security, with scope, provenance, version and status, and search that filters by company before similarity; and a Dream Workflow scheduled weekly per company that reads that company's recent experience and writes candidates with evidence. Run a small qualifying eval of the dream's candidate models and show me the results; I choose, and you record my choice and why in venture/docs/decision-log.md. Read the installed docs before using any API.
 ```
 
 **5. Build the gate and run it.**
@@ -128,6 +128,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] `learning-rules.md` was committed before the first dream; the gate uses held-out cases, code checks first and a judge that isn't the author
 - [ ] Tenant isolation: a lesson learned from one customer never reaches another's memory or search results, with a test
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
+- [ ] **Decision log:** this step's main decision is in `venture/docs/decision-log.md`, with the options you weighed and who decided it; the step's main decision is yours, made before your AI argued the other side
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-42-done` and pushed
 

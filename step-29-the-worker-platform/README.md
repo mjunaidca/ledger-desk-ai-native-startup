@@ -126,10 +126,10 @@ Read the OpenAPI Specification and my tool layer in venture/product/src/tools/. 
 From the Workers AI model list (or another provider my platform-policy.md allows for this data class), propose two open-weight models for my routine activity [for Ledger Desk: categorizing bank lines], with their prices. I'll pick one. Then add it as a second provider in my Promptfoo golden set and run both models side by side: task success, correct tool calls, approvals and data classes respected, cost per successful job and time per job, on the held-out cases too. Draft venture/docs/model-trial.md with the results and a recommendation, but let me decide. If I adopt it, add it to the model registry for that activity only, with a fallback.
 ```
 
-**8. Talk it through with your co-founder.** Say what the platform lets you promise. Claude Code or Codex is your co-founder: it asks, challenges and proposes, and you decide.
+**8. Talk it through with your co-founder.** Defend your policy, then say what the platform lets you promise. Claude Code or Codex is your co-founder: it asks, challenges and proposes, and you decide.
 
 ```text
-Explain what the control plane lets us promise a customer: which model sees which data, what a worker may do alone, and who is told when it can't. Ask me to say it back in a customer's words, and correct me. Ask one question at a time, say plainly when you disagree, and don't change any files unless I ask you to. Record any decision we make in venture/docs/decision-log.md.
+Argue against one choice in my platform-policy.md (which model may see which data class, or what a worker may do alone) as well as you can, with our costs and the objection a careful customer would raise. I decide whether to keep or change it. Then explain what the control plane lets us promise a customer: which model sees which data, what a worker may do alone, and who is told when it can't. Ask me to say it back in a customer's words, and correct me. Ask one question at a time, say plainly when you disagree, and don't change any files unless I ask you to. Record any decision we make in venture/docs/decision-log.md, with who decided.
 ```
 
 **9. Improve, check and commit.** Paste the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step) and let Claude improve the work in rounds. Then, in GitHub Desktop, read the whole diff (no secrets, no personal details, no customer data), commit it as `step-29: <what you did>`, tag it `step-29-done` in **History**, and click **Push origin**.
@@ -156,6 +156,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] `model-trial.md` compares one open-weight model with the current one on the same golden set, by cost per successful job and rule-following, with your decision
 - [ ] Tenant isolation: no assignment, context, fallback, API key or webhook crosses companies, and the data-class test proves data never reaches a model its class forbids
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
+- [ ] **Decision log:** this step's main decision is in `venture/docs/decision-log.md`, with the options you weighed and who decided it; the step's main decision is yours, made before your AI argued the other side
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-29-done` and pushed
 

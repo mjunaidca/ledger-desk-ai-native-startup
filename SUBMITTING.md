@@ -125,7 +125,7 @@ Each step is graded out of 10, and passes at 7.
 | Real evidence | 2 | Real people, a real run or real numbers, as the step requires, that the grader can trace |
 | Builds what the step asks | 2 | Everything in the step's **What you will build** and **Submission checklist** is there, in the one venture |
 | Tested and measured | 2 | The step's tests pass, and its numbers are measured, not guessed. A failed test outweighs everything else in this row |
-| Honest reasoning | 1 | The evidence against was looked for and weighed, and the decision follows from the evidence |
+| Honest reasoning | 1 | The evidence against was looked for and weighed, the decision follows from the evidence, and the decision log says honestly who decided each choice: the step's main decision is yours, with the options you rejected |
 | Safety, isolation, privacy and spend | 2 | No secrets, personal details or customer data in Git; spending limits set; side effects replay-safe and approved; and, where the step has one, the `Tenant isolation:` item met |
 | NOTES.md | 1 | What you did, the choices you made and what you would do differently, in your own words, plus the three [reflection](docs/take-charge-of-your-own-learning.md#after-each-step-reflect) lines: what you learned, what was hard and how you got past it, and what you will learn next on your own |
 
@@ -150,7 +150,7 @@ Claude writes much of your code and drafts many of your documents, so the academ
 1. **It works.** Show it running, in under a minute.
 2. **One job through the code.** Follow one job from its trigger through the code (and, from step 24, its trace) to its result.
 3. **One isolation or approval decision.** Where the company and person come from (never from the model), what stops another company's data from reaching this job, or what stops a side effect from happening without approval or twice, and which test proves it. (Step 6 instead: one call from the trace, with its cost worked out.)
-4. **One change you made.** Something Claude proposed that you changed, refused or fixed, and why.
+4. **One decision you made yourself.** A design choice from this milestone that is yours in the decision log: the options you weighed, the one you rejected and why, and what would make you change it. Then one thing your AI proposed that you changed, refused or fixed.
 
 **Stage gates (steps 15, 27, 41 and 50)** cover:
 
