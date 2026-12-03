@@ -1,5 +1,5 @@
 // Failure tests for match-bank-line, written before match.ts exists.
-// Every expected answer was decided by Muhammad (3 Dec 2026); Claude typed them in word for word.
+// Every expected answer was decided by the founder (3 Dec 2026); Claude wrote the test code from those answers.
 // Claude must not change, skip or delete any test in this file.
 import { describe, expect, it } from "vitest";
 import { matchBankLine, type BankLine, type RecordedTransaction } from "./match.ts";
@@ -70,6 +70,35 @@ describe("matchBankLine", () => {
 
   it("12. nothing recorded: no match", () => {
     const r = matchBankLine(line(-1000, "2026-11-01"), [], USD);
+    expect(r).toEqual({ status: "no_match" });
+  });
+
+  it("13. impossible bank date (30 Feb) never matches: no match, note invalid_date", () => {
+    const r = matchBankLine(line(-12000, "2026-02-30"), [tx("T16", -12000, "2026-03-02")], USD);
+    expect(r).toEqual({ status: "no_match", note: "invalid_date" });
+  });
+
+  it("14. a single with a different reference doesn't block a valid split (rule 7)", () => {
+    const r = matchBankLine(line(-30000, "2026-11-03", { reference: "INV-7" }), [
+      tx("X", -30000, "2026-11-03", { reference: "INV-8" }),
+      tx("P", -10000, "2026-11-03"),
+      tx("Q", -20000, "2026-11-03"),
+    ], USD);
+    expect(r).toEqual({ status: "matched", transactionIds: ["P", "Q"], note: "split" });
+  });
+
+  it("15. exactly 3 days apart still matches", () => {
+    const r = matchBankLine(line(-5000, "2026-11-10"), [tx("T17", -5000, "2026-11-07")], USD);
+    expect(r).toEqual({ status: "matched", transactionIds: ["T17"] });
+  });
+
+  it("16. a recorded transaction in EUR never matches a USD bank line", () => {
+    const r = matchBankLine(line(-10000, "2026-11-06"), [tx("T18", -10000, "2026-11-06", { currency: "EUR" })], USD);
+    expect(r).toEqual({ status: "no_match" });
+  });
+
+  it("17. a recorded transaction with an impossible date is skipped", () => {
+    const r = matchBankLine(line(-12000, "2026-03-02"), [tx("T19", -12000, "2026-02-30")], USD);
     expect(r).toEqual({ status: "no_match" });
   });
 });

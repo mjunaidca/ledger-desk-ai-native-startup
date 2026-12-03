@@ -46,3 +46,15 @@ Drafted by Claude from the founder's choices; to be confirmed by the founder.
 - Caps in code, not left to the model: five turns and five cents per run. The Console adds $5 a month on both the academy workspace and the organization.
 - The cost cap is checked after each call, not before. Chosen to skip a worst-case check before each call: at Haiku prices one call can overshoot by about $0.001, and the turn cap stops the loop first. Revisit when a costlier model or a large max_tokens is used.
 - When no category fits, the worker says "No category fits" and suggests 6090 Uncategorized - Ask the Owner; it never invents a category.
+
+## 3 December 2026: step 3, the bank-line matcher's rules
+
+Drafted by Claude from the founder's short answers and decision cards; confirmed by the founder on the cards.
+
+- Amounts are whole cents, signed; no floating-point money anywhere.
+- Match only on the exact amount, within 3 days either side, in the business's own currency, direction included; already-matched transactions are skipped.
+- Never guess: a different reference is no match (`reference_differs`), two equally close candidates are no match (`ambiguous`). Chosen after Claude's pushback that a different reference is the strongest sign of a different payment.
+- A split payment matches only when every part is within 3 days.
+- The one extra test from the co-founder talk: an impossible bank date (30 February) is no match with note `invalid_date`, because before the fix it matched a 2 March transaction silently. Chosen over the reference-case gap (which fails safe) and the slow split search (a hang, not a wrong number).
+- Left open for later steps, recorded in REVIEW.md: the split search slows sharply past about 25 candidates, references and currency compare case-sensitively, a duplicate id can be counted twice, bad amounts give a plain no match, several splits are answered `ambiguous` (not in the spec), and a split can't mix a purchase with a credit note.
+- After the second review (same day), I chose to fix the one place the code broke my rule 7 (test 14: a single transaction with a different reference no longer blocks a valid split) and to test three edges (15 to 17). This changes my Done when's "only one extra test"; NOTES explains.
