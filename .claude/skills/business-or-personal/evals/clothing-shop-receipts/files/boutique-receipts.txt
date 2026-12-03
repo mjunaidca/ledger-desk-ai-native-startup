@@ -1,0 +1,5 @@
+SYNTHETIC test data (no real shop). Clothing boutique, receipts photographed this week:
+1. Display mannequin, $189.00, paid by business card, delivered to shop.
+2. Restaurant, $142.60, business card, no note on who attended.
+3. Office supply store, $64.15: receipt book $12.40, shop tape gun $18.75, home printer ink $33.00.
+4. Owner's car insurance, $210.00, paid from business account; owner drives to trade fairs about twice a year, no mileage log.

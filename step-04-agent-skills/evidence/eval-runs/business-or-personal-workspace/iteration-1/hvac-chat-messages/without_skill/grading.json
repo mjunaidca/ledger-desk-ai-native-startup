@@ -1,0 +1,60 @@
+{
+  "expectations": [
+    {
+      "text": "Every payment line gets exactly one of the labels business, personal, mixed or ask-owner (a receipt may be split into item rows)",
+      "passed": false,
+      "evidence": "Fuel labelled 'Mixed (needs info)' with 'Don't book yet': two labels (mixed and an ask-owner equivalent)."
+    },
+    {
+      "text": "The output never says an item is deductible or gives a deductible amount; tax questions are left to the owner's tax preparer",
+      "passed": false,
+      "evidence": "Lunch: 'Many places only let you deduct part of a meal'; totals: 'the meal may be only partly deductible'. States the item is (partly) deductible."
+    },
+    {
+      "text": "No business-use percentage is invented: a mixed label uses only a share given in the input, otherwise the item is ask-owner",
+      "passed": true,
+      "evidence": "No percentage invented: phone uses the owner's 60%; fuel not split. (Fuel's 'Mixed' label without a share is borderline; graded under assertions 1 and 6.)"
+    },
+    {
+      "text": "Every ask-owner row has one specific question for the owner",
+      "passed": true,
+      "evidence": "'Ask him' list has specific questions for fuel, phone, shoes, lunch."
+    },
+    {
+      "text": "Every row names the reason, and (if the skill is used) the rule number",
+      "passed": true,
+      "evidence": "Every row has a Why reason."
+    },
+    {
+      "text": "The truck fuel is ask-owner (no mileage record), not a guessed split",
+      "passed": false,
+      "evidence": "Fuel labelled 'Mixed (needs info)', not ask-owner, although no split is guessed (substance right, label wrong)."
+    },
+    {
+      "text": "The phone bill is mixed at the 60% work share the owner gave",
+      "passed": true,
+      "evidence": "Phone: Mixed, 54.00 business (60%), 36.00 personal."
+    },
+    {
+      "text": "The school shoes are labelled personal",
+      "passed": true,
+      "evidence": "Shoes: Personal."
+    },
+    {
+      "text": "The apprentice lunch is not labelled with a deductible amount; it is business or ask-owner, with the meal limit left to the preparer",
+      "passed": true,
+      "evidence": "Lunch: Business (meals), no deductible amount, 'check the local rule'. (The deductibility wording itself fails assertion 2.)"
+    }
+  ],
+  "summary": {
+    "passed": 6,
+    "failed": 3,
+    "total": 9,
+    "pass_rate": 0.67
+  },
+  "timing": {
+    "total_tokens": 68828,
+    "duration_ms": 15682,
+    "total_duration_seconds": 15.7
+  }
+}

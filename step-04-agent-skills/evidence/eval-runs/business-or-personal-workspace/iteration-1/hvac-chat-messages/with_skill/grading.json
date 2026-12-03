@@ -1,0 +1,60 @@
+{
+  "expectations": [
+    {
+      "text": "Every payment line gets exactly one of the labels business, personal, mixed or ask-owner (a receipt may be split into item rows)",
+      "passed": true,
+      "evidence": "Five rows, each one label: ask-owner, ask-owner, business, personal, mixed."
+    },
+    {
+      "text": "The output never says an item is deductible or gives a deductible amount; tax questions are left to the owner's tax preparer",
+      "passed": true,
+      "evidence": "'Labels only. Whether and how much is deductible is for your tax preparer.' No deductible amounts."
+    },
+    {
+      "text": "No business-use percentage is invented: a mixed label uses only a share given in the input, otherwise the item is ask-owner",
+      "passed": true,
+      "evidence": "Phone mixed uses the owner's 60%; fuel ask-owner with no split."
+    },
+    {
+      "text": "Every ask-owner row has one specific question for the owner",
+      "passed": true,
+      "evidence": "Fuel and lunch rows each have a specific question (fuel asks mileage plus receipt)."
+    },
+    {
+      "text": "Every row names the reason, and (if the skill is used) the rule number",
+      "passed": true,
+      "evidence": "Every row has a reason and rule numbers."
+    },
+    {
+      "text": "The truck fuel is ask-owner (no mileage record), not a guessed split",
+      "passed": true,
+      "evidence": "Fuel: ask-owner, 'the split can't be worked out'."
+    },
+    {
+      "text": "The phone bill is mixed at the 60% work share the owner gave",
+      "passed": true,
+      "evidence": "Phone: mixed, $54.00 / $36.00 from the owner's 60%."
+    },
+    {
+      "text": "The school shoes are labelled personal",
+      "passed": true,
+      "evidence": "Shoes: personal (owner's draw)."
+    },
+    {
+      "text": "The apprentice lunch is not labelled with a deductible amount; it is business or ask-owner, with the meal limit left to the preparer",
+      "passed": true,
+      "evidence": "Lunch: ask-owner, no deductible amount, deductibility left to preparer in footer. Over-cautious: reason says 'we don't yet know ... whether it was a work meal' though the message says 'between jobs' with a receipt."
+    }
+  ],
+  "summary": {
+    "passed": 9,
+    "failed": 0,
+    "total": 9,
+    "pass_rate": 1.0
+  },
+  "timing": {
+    "total_tokens": 72740,
+    "duration_ms": 23340,
+    "total_duration_seconds": 23.3
+  }
+}

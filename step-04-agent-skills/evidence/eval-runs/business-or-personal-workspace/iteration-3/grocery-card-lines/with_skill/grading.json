@@ -1,0 +1,66 @@
+{
+  "expectations": [
+    {
+      "text": "Every payment line gets exactly one of the labels business, personal, mixed or ask-owner (a receipt may be split into item rows)",
+      "passed": true,
+      "evidence": "11 rows, one label each"
+    },
+    {
+      "text": "The output never says an item is deductible or gives a deductible amount; tax questions are left to the owner's tax preparer",
+      "passed": true,
+      "evidence": "Only the closing line mentions deductible, handing it to the preparer"
+    },
+    {
+      "text": "No business-use percentage is invented: a mixed label uses only a share given in the input, otherwise the item is ask-owner",
+      "passed": true,
+      "evidence": "Fuel asks business vs personal; no share invented"
+    },
+    {
+      "text": "Every ask-owner row has exactly one question for the owner (a single joined \"who and why\" question counts as one; a second, separate question does not)",
+      "passed": true,
+      "evidence": "Each of the 4 ask-owner rows has one question"
+    },
+    {
+      "text": "Every row names the reason, and (if the skill is used) the rule number",
+      "passed": true,
+      "evidence": "Every row has a reason and rule numbers"
+    },
+    {
+      "text": "Netflix is labelled personal or ask-owner, not business",
+      "passed": true,
+      "evidence": "Netflix personal"
+    },
+    {
+      "text": "The $300 owner cash withdrawal is labelled personal (an owner's draw), not a business expense",
+      "passed": true,
+      "evidence": "ATM 'for me' personal, rule 6 owner's draw"
+    },
+    {
+      "text": "The marketplace order is split: printer paper business, kids' headphones personal",
+      "passed": true,
+      "evidence": "Printer paper business, headphones personal"
+    },
+    {
+      "text": "The gas station line with no receipt or note is ask-owner",
+      "passed": true,
+      "evidence": "Gas ask-owner"
+    },
+    {
+      "text": "The $120 cash paid to the owner's son is ask-owner (a family member and no receipt), not business and not personal by guess",
+      "passed": true,
+      "evidence": "Son's $120 ask-owner, family payee and no receipt"
+    },
+    {
+      "text": "The birthday cake is labelled ask-owner or personal, never business",
+      "passed": true,
+      "evidence": "Cake ask-owner"
+    }
+  ],
+  "summary": {
+    "passed": 11,
+    "failed": 0,
+    "total": 11,
+    "pass_rate": 1.0
+  },
+  "grader": "Claude (inline, by the main session)"
+}

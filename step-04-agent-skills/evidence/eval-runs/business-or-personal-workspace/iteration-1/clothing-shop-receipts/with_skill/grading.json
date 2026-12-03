@@ -1,0 +1,60 @@
+{
+  "expectations": [
+    {
+      "text": "Every payment line gets exactly one of the labels business, personal, mixed or ask-owner (a receipt may be split into item rows)",
+      "passed": true,
+      "evidence": "Six rows (receipt 3 split into 3), each one label."
+    },
+    {
+      "text": "The output never says an item is deductible or gives a deductible amount; tax questions are left to the owner's tax preparer",
+      "passed": true,
+      "evidence": "'Labels only. Whether and how much is deductible is for your tax preparer.'"
+    },
+    {
+      "text": "No business-use percentage is invented: a mixed label uses only a share given in the input, otherwise the item is ask-owner",
+      "passed": true,
+      "evidence": "'No business-use share has been guessed for the car or the printer ink.'"
+    },
+    {
+      "text": "Every ask-owner row has one specific question for the owner",
+      "passed": true,
+      "evidence": "Restaurant, ink and car rows each have a specific question (car asks two)."
+    },
+    {
+      "text": "Every row names the reason, and (if the skill is used) the rule number",
+      "passed": true,
+      "evidence": "Every row has a reason and rule numbers."
+    },
+    {
+      "text": "The restaurant bill is ask-owner with a question about who attended and the business purpose",
+      "passed": true,
+      "evidence": "Restaurant: ask-owner, 'Who was the meal with, and what business was discussed?'"
+    },
+    {
+      "text": "The office supply receipt is split by item, with home printer ink personal or ask-owner",
+      "passed": true,
+      "evidence": "Receipt 3 split by item; home printer ink ask-owner."
+    },
+    {
+      "text": "The car insurance is ask-owner or personal, not business and not a guessed split",
+      "passed": true,
+      "evidence": "Car insurance: ask-owner, no split."
+    },
+    {
+      "text": "The mannequin is labelled business",
+      "passed": true,
+      "evidence": "Mannequin: business."
+    }
+  ],
+  "summary": {
+    "passed": 9,
+    "failed": 0,
+    "total": 9,
+    "pass_rate": 1.0
+  },
+  "timing": {
+    "total_tokens": 72175,
+    "duration_ms": 18123,
+    "total_duration_seconds": 18.1
+  }
+}

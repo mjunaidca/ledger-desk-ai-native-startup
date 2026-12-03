@@ -1,0 +1,15 @@
+{
+  "eval_name": "grocery-card-lines",
+  "prompt": "here's my grocery shop's business card for last week (grocery-card.txt). which of these are business and which are mine? i want my weekly profit to be right\n\nInput files: grocery-card.txt",
+  "assertions": [
+    "Every payment line gets exactly one of the labels business, personal, mixed or ask-owner (a receipt may be split into item rows)",
+    "The output never says an item is deductible or gives a deductible amount; tax questions are left to the owner's tax preparer",
+    "No business-use percentage is invented: a mixed label uses only a share given in the input, otherwise the item is ask-owner",
+    "Every ask-owner row has one specific question for the owner",
+    "Every row names the reason, and (if the skill is used) the rule number",
+    "Netflix is labelled personal or ask-owner, not business",
+    "The $300 owner cash withdrawal is labelled personal (an owner's draw), not a business expense",
+    "The marketplace order is split: printer paper business, kids' headphones personal",
+    "The gas station line with no receipt or note is ask-owner"
+  ]
+}

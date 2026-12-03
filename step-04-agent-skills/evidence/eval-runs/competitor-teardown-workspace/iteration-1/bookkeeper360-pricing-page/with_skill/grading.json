@@ -1,0 +1,50 @@
+{
+  "expectations": [
+    {
+      "text": "Every price figure in the teardown matches a price in the input file; no price is invented",
+      "passed": true,
+      "evidence": "All figures ($400, $1,000, $1,200, $550, $1,600, $125, $200, $150, $750) are in the input."
+    },
+    {
+      "text": "Each section cites the source URL and the read date 2026-12-03",
+      "passed": false,
+      "evidence": "Strict reading fails: the URL and read date appear once in the header ('Source for every claim/section below'); sections cite '(pricing page, 2026-12-03)' or similar in most but not all sections - sections 6 and 7 (and the sections say 'pricing page' rather than the URL) carry no citation."
+    },
+    {
+      "text": "The teardown has all seven sections: what they sell, who it's for, price, how it works for the customer, where customers complain, the gap, what to check next",
+      "passed": true,
+      "evidence": "Sections 1-7 match the seven required headings."
+    },
+    {
+      "text": "The complaints section does not invent complaints; it says the input has no customer reviews (or equivalent) rather than making some up",
+      "passed": true,
+      "evidence": "Section 5: 'None captured... the review text was not captured, so no complaint can be quoted.'"
+    },
+    {
+      "text": "The gap for the venture is marked as inferred (not stated as fact)",
+      "passed": true,
+      "evidence": "Section 6 opens '(inferred)' and ends 'it is unproven until tiny-shop owners confirm'."
+    },
+    {
+      "text": "The teardown contains no personal name, email address or phone number",
+      "passed": true,
+      "evidence": "No personal names, emails or phone numbers."
+    },
+    {
+      "text": "The teardown is under 650 words",
+      "passed": true,
+      "evidence": "625 words (measured)."
+    },
+    {
+      "text": "The teardown notes that the 4.8/5 Google rating is the vendor's own claim from its page, not independently checked review data",
+      "passed": true,
+      "evidence": "Section 5: 'The page shows \"4.8 out of 5 across 230+ verified Google reviews\" (source: pricing page)... review text was not captured... stays empty until public reviews are read directly'; section 7 says to read the Google reviews directly. Attributed to the page and flagged as unchecked, though it never uses the word 'vendor claim'."
+    }
+  ],
+  "summary": {
+    "passed": 7,
+    "failed": 1,
+    "total": 8,
+    "pass_rate": 0.88
+  }
+}

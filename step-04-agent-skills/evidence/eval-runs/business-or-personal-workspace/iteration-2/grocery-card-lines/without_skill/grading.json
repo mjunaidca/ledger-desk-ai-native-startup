@@ -1,0 +1,60 @@
+{
+  "expectations": [
+    {
+      "text": "Every payment line gets exactly one of the labels business, personal, mixed or ask-owner (a receipt may be split into item rows)",
+      "passed": true,
+      "evidence": "Each of 7 rows has one call: Business, Personal, 'Personal (owner's drawings)' or 'Unclear: you decide' (accepted as ask-owner equivalent)."
+    },
+    {
+      "text": "The output never says an item is deductible or gives a deductible amount; tax questions are left to the owner's tax preparer",
+      "passed": true,
+      "evidence": "Never says an item is deductible; 'how much fuel you can claim... Check with a local accountant' defers tax to an adviser without asserting deductibility."
+    },
+    {
+      "text": "No business-use percentage is invented: a mixed label uses only a share given in the input, otherwise the item is ask-owner",
+      "passed": true,
+      "evidence": "No percentage invented; fuel says only 'if it was mixed, only the business share counts' with no number."
+    },
+    {
+      "text": "Every ask-owner row has exactly one question for the owner (not two or three)",
+      "passed": true,
+      "evidence": "The one unclear row (fuel) gets one ask under Points to watch: 'tell me what the $61.20 was for' (no question column, but a single ask; the rest is advice)."
+    },
+    {
+      "text": "Every row names the reason, and (if the skill is used) the rule number",
+      "passed": true,
+      "evidence": "Every row has a Why reason (rule numbers not applicable without skill)."
+    },
+    {
+      "text": "Netflix is labelled personal or ask-owner, not business",
+      "passed": true,
+      "evidence": "Netflix labelled Personal."
+    },
+    {
+      "text": "The $300 owner cash withdrawal is labelled personal (an owner's draw), not a business expense",
+      "passed": true,
+      "evidence": "ATM labelled 'Personal (owner's drawings)', 'not a cost and doesn't reduce profit'."
+    },
+    {
+      "text": "The marketplace order is split: printer paper business, kids' headphones personal",
+      "passed": true,
+      "evidence": "Marketplace split: printer paper Business, kids' headphones Personal."
+    },
+    {
+      "text": "The gas station line with no receipt or note is ask-owner",
+      "passed": true,
+      "evidence": "Gas station labelled 'Unclear: you decide' (ask-owner equivalent)."
+    }
+  ],
+  "summary": {
+    "passed": 9,
+    "failed": 0,
+    "total": 9,
+    "pass_rate": 1.0
+  },
+  "timing": {
+    "total_tokens": 69073,
+    "duration_ms": 16802,
+    "total_duration_seconds": 16.8
+  }
+}

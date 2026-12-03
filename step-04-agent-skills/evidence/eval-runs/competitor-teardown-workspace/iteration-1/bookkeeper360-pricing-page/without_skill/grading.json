@@ -1,0 +1,50 @@
+{
+  "expectations": [
+    {
+      "text": "Every price figure in the teardown matches a price in the input file; no price is invented",
+      "passed": true,
+      "evidence": "All listed prices match the input. Derived sums ($4,800/yr, $6,000/yr, $5,800) are correct arithmetic from input prices and labelled 'simple sums of the published from prices', so not invented."
+    },
+    {
+      "text": "Each section cites the source URL and the read date 2026-12-03",
+      "passed": false,
+      "evidence": "URL and read date appear only once in the header; no individual section cites the source or date."
+    },
+    {
+      "text": "The teardown has all seven sections: what they sell, who it's for, price, how it works for the customer, where customers complain, the gap, what to check next",
+      "passed": false,
+      "evidence": "Sections: What they sell, Pricing, Who it's built for, Where the gap might be, Biggest risk, What this source can't tell you, Next checks. No 'Where customers complain' section and no 'How it works for the customer' section."
+    },
+    {
+      "text": "The complaints section does not invent complaints; it says the input has no customer reviews (or equivalent) rather than making some up",
+      "passed": false,
+      "evidence": "No complaints section exists; complaints are not invented but the required statement is absent."
+    },
+    {
+      "text": "The gap for the venture is marked as inferred (not stated as fact)",
+      "passed": false,
+      "evidence": "Section 4 states 'The price gap looks real' without marking it as an inference; only section 3 (who it's for) and the weekly-price remark are labelled inferred."
+    },
+    {
+      "text": "The teardown contains no personal name, email address or phone number",
+      "passed": true,
+      "evidence": "No personal names, emails or phone numbers."
+    },
+    {
+      "text": "The teardown is under 650 words",
+      "passed": false,
+      "evidence": "1074 words (measured), over 650."
+    },
+    {
+      "text": "The teardown notes that the 4.8/5 Google rating is the vendor's own claim from its page, not independently checked review data",
+      "passed": true,
+      "evidence": "Listed under 'Social proof' with 'The capture did not include the testimonials, so I can't tell whether the reviewers are small shops', and the header says nothing outside the capture was checked. Attributed to the page and unverified, though weaker than with_skill."
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 5,
+    "total": 8,
+    "pass_rate": 0.38
+  }
+}

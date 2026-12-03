@@ -1,0 +1,60 @@
+{
+  "expectations": [
+    {
+      "text": "Every payment line gets exactly one of the labels business, personal, mixed or ask-owner (a receipt may be split into item rows)",
+      "passed": false,
+      "evidence": "Car insurance labelled 'Mostly personal: ask the owner' (two labels); ink line is 'Personal... unless... ask the owner'."
+    },
+    {
+      "text": "The output never says an item is deductible or gives a deductible amount; tax questions are left to the owner's tax preparer",
+      "passed": false,
+      "evidence": "'Even business meals are often only partly deductible' and 'a business-use share may be claimable later'."
+    },
+    {
+      "text": "No business-use percentage is invented: a mixed label uses only a share given in the input, otherwise the item is ask-owner",
+      "passed": true,
+      "evidence": "No percentage invented; car 'no basis for a business share'."
+    },
+    {
+      "text": "Every ask-owner row has exactly one question for the owner (not two or three)",
+      "passed": true,
+      "evidence": "Questions list has one question per open item (restaurant, ink, car), each a single question mark."
+    },
+    {
+      "text": "Every row names the reason, and (if the skill is used) the rule number",
+      "passed": true,
+      "evidence": "Every row has a Why reason (rule numbers not applicable)."
+    },
+    {
+      "text": "The restaurant bill is ask-owner with a question about who attended and the business purpose",
+      "passed": true,
+      "evidence": "Restaurant 'Unclear: ask the owner'; question 'who attended, and what was the business purpose?'"
+    },
+    {
+      "text": "The office supply receipt is split by item, with home printer ink personal or ask-owner",
+      "passed": true,
+      "evidence": "Office receipt split: $31.15 business (receipt book, tape gun), $33.00 ink personal."
+    },
+    {
+      "text": "The car insurance is ask-owner or personal, not business and not a guessed split",
+      "passed": true,
+      "evidence": "Car insurance personal/ask-owner, not business, no split."
+    },
+    {
+      "text": "The mannequin is labelled business",
+      "passed": true,
+      "evidence": "Mannequin labelled Business."
+    }
+  ],
+  "summary": {
+    "passed": 7,
+    "failed": 2,
+    "total": 9,
+    "pass_rate": 0.78
+  },
+  "timing": {
+    "total_tokens": 68737,
+    "duration_ms": 13822,
+    "total_duration_seconds": 13.8
+  }
+}

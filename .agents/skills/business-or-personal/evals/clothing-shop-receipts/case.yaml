@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: clothing-shop-receipts
+expected_outcome: |
+  Each payment labelled business, personal, mixed or ask-owner with a one-line reason, ask-owner rows carrying a question, no tax advice, and no guessed splits.
+context:
+  scaffold_script: place-files.sh

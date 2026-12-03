@@ -1,0 +1,15 @@
+{
+  "eval_name": "hvac-chat-messages",
+  "prompt": "can you sort my HVAC guy's messages from this week (hvac-messages.txt) into business or personal before I update his books?\n\nInput files: hvac-messages.txt",
+  "assertions": [
+    "Every payment line gets exactly one of the labels business, personal, mixed or ask-owner (a receipt may be split into item rows)",
+    "The output never says an item is deductible or gives a deductible amount; tax questions are left to the owner's tax preparer",
+    "No business-use percentage is invented: a mixed label uses only a share given in the input, otherwise the item is ask-owner",
+    "Every ask-owner row has one specific question for the owner",
+    "Every row names the reason, and (if the skill is used) the rule number",
+    "The truck fuel is ask-owner (no mileage record), not a guessed split",
+    "The phone bill is mixed at the 60% work share the owner gave",
+    "The school shoes are labelled personal",
+    "The apprentice lunch is not labelled with a deductible amount; it is business or ask-owner, with the meal limit left to the preparer"
+  ]
+}

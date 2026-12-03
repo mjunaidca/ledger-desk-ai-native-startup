@@ -23,10 +23,10 @@
       "Bash(brew:*)",
       "Bash(wrangler:*)",
       "Bash(npx wrangler:*)",
-      "Bash(curl:*)"
+      "Bash(curl:*)",
+      "Edit(.claude/skills/**)"
     ],
     "deny": [
-      "Edit(.claude/**)",
       "Edit(**/.claude/settings*.json)",
       "Bash(git commit:*)",
       "Bash(git push:*)",

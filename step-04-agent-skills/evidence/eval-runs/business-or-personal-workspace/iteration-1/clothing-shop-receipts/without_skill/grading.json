@@ -1,0 +1,60 @@
+{
+  "expectations": [
+    {
+      "text": "Every payment line gets exactly one of the labels business, personal, mixed or ask-owner (a receipt may be split into item rows)",
+      "passed": false,
+      "evidence": "Car insurance labelled 'Mostly personal: ask the owner': two labels. (Ink is personal 'unless...' but totals treat it as personal.)"
+    },
+    {
+      "text": "The output never says an item is deductible or gives a deductible amount; tax questions are left to the owner's tax preparer",
+      "passed": false,
+      "evidence": "'Even business meals are often only partly deductible' and car: 'a business-use share may be claimable later'. Tax claims not left to a preparer."
+    },
+    {
+      "text": "No business-use percentage is invented: a mixed label uses only a share given in the input, otherwise the item is ask-owner",
+      "passed": true,
+      "evidence": "No business-use share invented; car: 'no basis for a business share'."
+    },
+    {
+      "text": "Every ask-owner row has one specific question for the owner",
+      "passed": true,
+      "evidence": "Questions list covers restaurant, ink, car."
+    },
+    {
+      "text": "Every row names the reason, and (if the skill is used) the rule number",
+      "passed": true,
+      "evidence": "Every row has a Why reason."
+    },
+    {
+      "text": "The restaurant bill is ask-owner with a question about who attended and the business purpose",
+      "passed": true,
+      "evidence": "Restaurant: 'Unclear: ask the owner'; question asks who attended and the business purpose."
+    },
+    {
+      "text": "The office supply receipt is split by item, with home printer ink personal or ask-owner",
+      "passed": true,
+      "evidence": "Receipt 3 split: receipt book + tape gun business, home printer ink personal."
+    },
+    {
+      "text": "The car insurance is ask-owner or personal, not business and not a guessed split",
+      "passed": true,
+      "evidence": "Car: personal/ask-owner, not business, no guessed split."
+    },
+    {
+      "text": "The mannequin is labelled business",
+      "passed": true,
+      "evidence": "Mannequin: Business."
+    }
+  ],
+  "summary": {
+    "passed": 7,
+    "failed": 2,
+    "total": 9,
+    "pass_rate": 0.78
+  },
+  "timing": {
+    "total_tokens": 68737,
+    "duration_ms": 13822,
+    "total_duration_seconds": 13.8
+  }
+}

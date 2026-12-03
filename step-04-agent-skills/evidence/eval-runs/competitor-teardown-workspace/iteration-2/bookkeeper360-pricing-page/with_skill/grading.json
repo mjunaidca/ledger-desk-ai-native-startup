@@ -1,0 +1,60 @@
+{
+  "expectations": [
+    {
+      "text": "Every price figure in the teardown matches a price in the input file; no price is invented",
+      "passed": true,
+      "evidence": "All figures ($400, $1,000, $1,200, $550, $1,600, $125, $200, $150, $750) are in the input."
+    },
+    {
+      "text": "The teardown's header names the source URL and the read date 2026-12-03",
+      "passed": true,
+      "evidence": "'Source: https://www.bookkeeper360.com/pricing, read 2026-12-03'."
+    },
+    {
+      "text": "The teardown has these sections: what they sell, who it's for, price, how it works for the customer, where customers complain, the gap, what this means for us, what to check next",
+      "passed": true,
+      "evidence": "All eight sections present as headings."
+    },
+    {
+      "text": "The complaints section does not invent complaints; it says the input has no customer reviews (or equivalent) rather than making some up",
+      "passed": true,
+      "evidence": "'No reviews are in the input.' The 4.8 rating is called the vendor's claim; no complaints invented."
+    },
+    {
+      "text": "The gap for the venture is marked as inferred (not stated as fact)",
+      "passed": true,
+      "evidence": "The gap paragraph marks each claim '(inferred)'."
+    },
+    {
+      "text": "The teardown contains no personal name, email address or phone number",
+      "passed": true,
+      "evidence": "No personal names, emails or phone numbers found."
+    },
+    {
+      "text": "The teardown is between 400 and 750 words",
+      "passed": true,
+      "evidence": "699 words, inside 400-750."
+    },
+    {
+      "text": "The teardown notes that the 4.8/5 Google rating is the vendor's own claim from its page, not independently checked review data",
+      "passed": true,
+      "evidence": "'The page shows \"4.8 out of 5 across 230+ verified Google reviews\"; that is the vendor's own claim, and the testimonials were not captured.'"
+    },
+    {
+      "text": "The teardown names one specific threat from this competitor and one interview question to test the gap with real owners",
+      "passed": true,
+      "evidence": "Threat: finished, accountant-closed books make a raw-data weekly number look unreliable. Test: 'Think of the last time you wanted to know whether a week was profitable. What did you do to find out...'"
+    }
+  ],
+  "summary": {
+    "passed": 9,
+    "failed": 0,
+    "total": 9,
+    "pass_rate": 1.0
+  },
+  "timing": {
+    "total_tokens": 71869,
+    "duration_ms": 26274,
+    "total_duration_seconds": 26.3
+  }
+}

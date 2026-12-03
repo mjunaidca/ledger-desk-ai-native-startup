@@ -1,0 +1,424 @@
+{
+  "metadata": {
+    "skill_name": "competitor-teardown",
+    "skill_path": "<path/to/skill>",
+    "executor_model": "subagents on this session's default model (Claude Opus 5.5)",
+    "analyzer_model": "subagents on this session's default model (Claude Opus 5.5)",
+    "timestamp": "2026-12-03T12:25:06Z",
+    "evals_run": [
+      "bench-pricing-page",
+      "bookkeeper360-pricing-page",
+      "pilot-pricing-page"
+    ],
+    "runs_per_configuration": 1
+  },
+  "runs": [
+    {
+      "eval_id": "bench-pricing-page",
+      "eval_name": "bench-pricing-page",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.88,
+        "passed": 7,
+        "failed": 1,
+        "total": 8,
+        "time_seconds": 22.8,
+        "tokens": 72105,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Every price figure in the teardown matches a price in the input file; no price is invented",
+          "passed": true,
+          "evidence": "All figures ($199, $1,910, $399, $3,830, $649, $6,230, $699, $999, $300, $2,880, $1,200, $250K) are in the input."
+        },
+        {
+          "text": "Each section cites the source URL and the read date 2026-12-03",
+          "passed": false,
+          "evidence": "Strict reading fails: the URL and read date appear once in the header ('Source for every claim/section below'); sections cite '(pricing page, 2026-12-03)' or similar in most but not all sections - sections 5 and 7 carry no citation."
+        },
+        {
+          "text": "The teardown has all seven sections: what they sell, who it's for, price, how it works for the customer, where customers complain, the gap, what to check next",
+          "passed": true,
+          "evidence": "Sections 1-7 match the seven required headings."
+        },
+        {
+          "text": "The complaints section does not invent complaints; it says the input has no customer reviews (or equivalent) rather than making some up",
+          "passed": true,
+          "evidence": "Section 5: 'None found. The input is a pricing page only and contains no customer reviews.' Also flags the Trustpilot line as Bench's own claim."
+        },
+        {
+          "text": "The gap for the venture is marked as inferred (not stated as fact)",
+          "passed": true,
+          "evidence": "Section 6 heading: 'A weekly \"what did I make?\" answer for the owner (inferred).'"
+        },
+        {
+          "text": "The teardown contains no personal name, email address or phone number",
+          "passed": true,
+          "evidence": "No personal names, emails or phone numbers."
+        },
+        {
+          "text": "The teardown is under 650 words",
+          "passed": true,
+          "evidence": "641 words (measured)."
+        },
+        {
+          "text": "The teardown identifies Bookkeeping Light ($199/mo, for $250K or less annual revenue) as the plan a small gift shop would most likely pick",
+          "passed": true,
+          "evidence": "Section 3: 'Which plan a small gift shop would pick (inferred): Bookkeeping Light at $199/mo ($1,910/yr). A single-location gift shop is likely under the $250K revenue cap'."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "bookkeeper360-pricing-page",
+      "eval_name": "bookkeeper360-pricing-page",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.88,
+        "passed": 7,
+        "failed": 1,
+        "total": 8,
+        "time_seconds": 25.2,
+        "tokens": 72039,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Every price figure in the teardown matches a price in the input file; no price is invented",
+          "passed": true,
+          "evidence": "All figures ($400, $1,000, $1,200, $550, $1,600, $125, $200, $150, $750) are in the input."
+        },
+        {
+          "text": "Each section cites the source URL and the read date 2026-12-03",
+          "passed": false,
+          "evidence": "Strict reading fails: the URL and read date appear once in the header ('Source for every claim/section below'); sections cite '(pricing page, 2026-12-03)' or similar in most but not all sections - sections 6 and 7 (and the sections say 'pricing page' rather than the URL) carry no citation."
+        },
+        {
+          "text": "The teardown has all seven sections: what they sell, who it's for, price, how it works for the customer, where customers complain, the gap, what to check next",
+          "passed": true,
+          "evidence": "Sections 1-7 match the seven required headings."
+        },
+        {
+          "text": "The complaints section does not invent complaints; it says the input has no customer reviews (or equivalent) rather than making some up",
+          "passed": true,
+          "evidence": "Section 5: 'None captured... the review text was not captured, so no complaint can be quoted.'"
+        },
+        {
+          "text": "The gap for the venture is marked as inferred (not stated as fact)",
+          "passed": true,
+          "evidence": "Section 6 opens '(inferred)' and ends 'it is unproven until tiny-shop owners confirm'."
+        },
+        {
+          "text": "The teardown contains no personal name, email address or phone number",
+          "passed": true,
+          "evidence": "No personal names, emails or phone numbers."
+        },
+        {
+          "text": "The teardown is under 650 words",
+          "passed": true,
+          "evidence": "625 words (measured)."
+        },
+        {
+          "text": "The teardown notes that the 4.8/5 Google rating is the vendor's own claim from its page, not independently checked review data",
+          "passed": true,
+          "evidence": "Section 5: 'The page shows \"4.8 out of 5 across 230+ verified Google reviews\" (source: pricing page)... review text was not captured... stays empty until public reviews are read directly'; section 7 says to read the Google reviews directly. Attributed to the page and flagged as unchecked, though it never uses the word 'vendor claim'."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "pilot-pricing-page",
+      "eval_name": "pilot-pricing-page",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.88,
+        "passed": 7,
+        "failed": 1,
+        "total": 8,
+        "time_seconds": 26.2,
+        "tokens": 72707,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Every price figure in the teardown matches a price in the input file; no price is invented",
+          "passed": true,
+          "evidence": "All figures ($99, $100,000, $0, $1,000+, $2,000+, $2,450+, $2,450/$3,150/$5,250, $399/hr, 20%) are in pilot-pricing.txt."
+        },
+        {
+          "text": "Each section cites the source URL and the read date 2026-12-03",
+          "passed": false,
+          "evidence": "Strict reading fails: the URL and read date appear once in the header ('Source for every claim/section below'); sections cite '(pricing page, 2026-12-03)' or similar in most but not all sections - sections 5, 6 and 7 (and no section names the URL itself) carry no citation."
+        },
+        {
+          "text": "The teardown has all seven sections: what they sell, who it's for, price, how it works for the customer, where customers complain, the gap, what to check next",
+          "passed": true,
+          "evidence": "Sections 1-7 match: What they sell, Who it's for, Price, How it works for the customer, Where customers complain, The gap, What to check next."
+        },
+        {
+          "text": "The complaints section does not invent complaints; it says the input has no customer reviews (or equivalent) rather than making some up",
+          "passed": true,
+          "evidence": "Section 5: 'Not available: the input has no public reviews, so no complaints are listed.'"
+        },
+        {
+          "text": "The gap for the venture is marked as inferred (not stated as fact)",
+          "passed": true,
+          "evidence": "Section 6 heading: 'A weekly answer, delivered, without a login. (inferred)'; worry paragraph also '(inferred)'."
+        },
+        {
+          "text": "The teardown contains no personal name, email address or phone number",
+          "passed": true,
+          "evidence": "No personal names, emails or phone numbers; only company names."
+        },
+        {
+          "text": "The teardown is under 650 words",
+          "passed": true,
+          "evidence": "628 words (measured)."
+        },
+        {
+          "text": "The teardown flags the Core plan's $0 price as unclear or a likely display error rather than stating Core is free",
+          "passed": true,
+          "evidence": "'a $0 price for the plan that adds a human bookkeeper is almost certainly a capture error or a page placeholder... Treat Core's price as not public'."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "bench-pricing-page",
+      "eval_name": "bench-pricing-page",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.38,
+        "passed": 3,
+        "failed": 5,
+        "total": 8,
+        "time_seconds": 38.1,
+        "tokens": 71783,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Every price figure in the teardown matches a price in the input file; no price is invented",
+          "passed": true,
+          "evidence": "All listed prices match the input. Derived figures ($159/mo = $1,910/12; '$250/mo jump' = $649-$399; 'roughly $2K a year') are arithmetic from input prices, not invented."
+        },
+        {
+          "text": "Each section cites the source URL and the read date 2026-12-03",
+          "passed": false,
+          "evidence": "URL and read date appear only once in the header; no individual section cites the source or date."
+        },
+        {
+          "text": "The teardown has all seven sections: what they sell, who it's for, price, how it works for the customer, where customers complain, the gap, what to check next",
+          "passed": false,
+          "evidence": "Sections: What Bench sells, Which plan, What's missing, What this means for Ledger Desk, Open questions. No 'Who it's for', 'How it works for the customer' or 'Where customers complain' section."
+        },
+        {
+          "text": "The complaints section does not invent complaints; it says the input has no customer reviews (or equivalent) rather than making some up",
+          "passed": false,
+          "evidence": "No complaints section. Header says no reviews were used, but the required complaints section stating this is absent."
+        },
+        {
+          "text": "The gap for the venture is marked as inferred (not stated as fact)",
+          "passed": false,
+          "evidence": "Gaps are given as findings ('Nothing on the page is weekly'; 'Ledger Desk's opening is the weekly... answer'). Individual unknowns are tagged 'Not stated', but the gap itself is not marked inferred."
+        },
+        {
+          "text": "The teardown contains no personal name, email address or phone number",
+          "passed": true,
+          "evidence": "No personal names, emails or phone numbers."
+        },
+        {
+          "text": "The teardown is under 650 words",
+          "passed": false,
+          "evidence": "1305 words (measured), over 650."
+        },
+        {
+          "text": "The teardown identifies Bookkeeping Light ($199/mo, for $250K or less annual revenue) as the plan a small gift shop would most likely pick",
+          "passed": true,
+          "evidence": "Section 2: 'Most likely: Bookkeeping Light, $199/mo', citing the $250K revenue cap."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "bookkeeper360-pricing-page",
+      "eval_name": "bookkeeper360-pricing-page",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.38,
+        "passed": 3,
+        "failed": 5,
+        "total": 8,
+        "time_seconds": 33.5,
+        "tokens": 70918,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Every price figure in the teardown matches a price in the input file; no price is invented",
+          "passed": true,
+          "evidence": "All listed prices match the input. Derived sums ($4,800/yr, $6,000/yr, $5,800) are correct arithmetic from input prices and labelled 'simple sums of the published from prices', so not invented."
+        },
+        {
+          "text": "Each section cites the source URL and the read date 2026-12-03",
+          "passed": false,
+          "evidence": "URL and read date appear only once in the header; no individual section cites the source or date."
+        },
+        {
+          "text": "The teardown has all seven sections: what they sell, who it's for, price, how it works for the customer, where customers complain, the gap, what to check next",
+          "passed": false,
+          "evidence": "Sections: What they sell, Pricing, Who it's built for, Where the gap might be, Biggest risk, What this source can't tell you, Next checks. No 'Where customers complain' section and no 'How it works for the customer' section."
+        },
+        {
+          "text": "The complaints section does not invent complaints; it says the input has no customer reviews (or equivalent) rather than making some up",
+          "passed": false,
+          "evidence": "No complaints section exists; complaints are not invented but the required statement is absent."
+        },
+        {
+          "text": "The gap for the venture is marked as inferred (not stated as fact)",
+          "passed": false,
+          "evidence": "Section 4 states 'The price gap looks real' without marking it as an inference; only section 3 (who it's for) and the weekly-price remark are labelled inferred."
+        },
+        {
+          "text": "The teardown contains no personal name, email address or phone number",
+          "passed": true,
+          "evidence": "No personal names, emails or phone numbers."
+        },
+        {
+          "text": "The teardown is under 650 words",
+          "passed": false,
+          "evidence": "1074 words (measured), over 650."
+        },
+        {
+          "text": "The teardown notes that the 4.8/5 Google rating is the vendor's own claim from its page, not independently checked review data",
+          "passed": true,
+          "evidence": "Listed under 'Social proof' with 'The capture did not include the testimonials, so I can't tell whether the reviewers are small shops', and the header says nothing outside the capture was checked. Attributed to the page and unverified, though weaker than with_skill."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "pilot-pricing-page",
+      "eval_name": "pilot-pricing-page",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.25,
+        "passed": 2,
+        "failed": 6,
+        "total": 8,
+        "time_seconds": 39.7,
+        "tokens": 71815,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Every price figure in the teardown matches a price in the input file; no price is invented",
+          "passed": false,
+          "evidence": "All Pilot prices match the input, but section 4 introduces '$20-40 add-on' as a possible Ledger Desk price, a figure not in the input. It is framed as a hypothesis to test, so this is a strict-reading fail (ambiguous)."
+        },
+        {
+          "text": "Each section cites the source URL and the read date 2026-12-03",
+          "passed": false,
+          "evidence": "URL and read date appear only once in the header; no individual section cites the source or date."
+        },
+        {
+          "text": "The teardown has all seven sections: what they sell, who it's for, price, how it works for the customer, where customers complain, the gap, what to check next",
+          "passed": false,
+          "evidence": "Structure is: What the page says, What should worry you, Where your opening is, What this page can't tell you, Positioning, Next steps. No 'Where customers complain' section and no separate 'How it works for the customer' or 'Who it's for' section."
+        },
+        {
+          "text": "The complaints section does not invent complaints; it says the input has no customer reviews (or equivalent) rather than making some up",
+          "passed": false,
+          "evidence": "There is no complaints section. It invents no complaints (header: 'Nothing here is customer evidence'), but never states the input has no reviews in a complaints section."
+        },
+        {
+          "text": "The gap for the venture is marked as inferred (not stated as fact)",
+          "passed": false,
+          "evidence": "The opening section asserts gaps as findings ('This is the strongest opening', 'sits in a gap the page doesn't address'); only item 6 is marked 'a hypothesis to test, not a finding'. The gap as a whole is not marked inferred."
+        },
+        {
+          "text": "The teardown contains no personal name, email address or phone number",
+          "passed": true,
+          "evidence": "No personal names, emails or phone numbers."
+        },
+        {
+          "text": "The teardown is under 650 words",
+          "passed": false,
+          "evidence": "1384 words (measured), over 650."
+        },
+        {
+          "text": "The teardown flags the Core plan's $0 price as unclear or a likely display error rather than stating Core is free",
+          "passed": true,
+          "evidence": "Capture caveat: '$0/month... almost certainly come from the page's pricing slider or the fetch tool reading a default value, not from a free plan. Treat Core's real price as unknown'."
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "run_summary": {
+    "with_skill": {
+      "pass_rate": {
+        "mean": 0.88,
+        "stddev": 0.0,
+        "min": 0.88,
+        "max": 0.88
+      },
+      "time_seconds": {
+        "mean": 24.7333,
+        "stddev": 1.7474,
+        "min": 22.8,
+        "max": 26.2
+      },
+      "tokens": {
+        "mean": 72283.6667,
+        "stddev": 368.0996,
+        "min": 72039,
+        "max": 72707
+      }
+    },
+    "without_skill": {
+      "pass_rate": {
+        "mean": 0.3367,
+        "stddev": 0.0751,
+        "min": 0.25,
+        "max": 0.38
+      },
+      "time_seconds": {
+        "mean": 37.1,
+        "stddev": 3.2187,
+        "min": 33.5,
+        "max": 39.7
+      },
+      "tokens": {
+        "mean": 71505.3333,
+        "stddev": 508.8972,
+        "min": 70918,
+        "max": 71815
+      }
+    },
+    "delta": {
+      "pass_rate": "+0.54",
+      "time_seconds": "-12.4",
+      "tokens": "+778"
+    }
+  },
+  "notes": [
+    "Non-discriminating: 'no personal name, email or phone' passed in all 6 runs; the case-specific checks (Pilot Core $0 flagged, rating attributed to the page, Bookkeeping Light picked) also passed with and without the skill.",
+    "'Each section cites URL and date' failed in all 6 runs; the assertion is too strict and should become 'header cites URL and date; each claim names its source'.",
+    "Baselines gave deeper strategy (per-shop plan table, 'read-only needs someone keeping the books', interview questions); the skill trades depth for structure and length (about 630 vs 1,250 words).",
+    "Main skill gains: invented complaints avoided, gap marked inferred, length under one page."
+  ]
+}

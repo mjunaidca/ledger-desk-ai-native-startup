@@ -1,0 +1,10 @@
+SYNTHETIC test data (no real shop). Grocery shop, owner-operated.
+Business debit card, week of 2026-11-24:
+2026-11-24  Wholesale produce supplier invoice #4471      $612.00
+2026-11-24  Streaming subscription                          $15.49
+2026-11-25  ATM cash withdrawal (owner note: 'for me')    $300.00
+2026-11-26  Home hardware store: shelving brackets         $48.75 (receipt: '2x shelf bracket, delivered to shop')
+2026-11-27  Gas station                                    $61.20 (no receipt, no note)
+2026-11-28  Online marketplace order                       $73.90 (receipt: printer paper $21.90; kids' headphones $52.00)
+2026-11-29  Cash withdrawal (owner note: 'paid my son for Saturday shift')  $120.00 (no receipt)
+2026-11-29  Warehouse club                                $86.40 (receipt: paper towels $22.10; birthday cake $46.00; coffee pods $18.30, no note on any item)

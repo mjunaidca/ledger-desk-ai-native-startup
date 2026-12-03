@@ -1,0 +1,452 @@
+{
+  "metadata": {
+    "skill_name": "business-or-personal",
+    "skill_path": "<path/to/skill>",
+    "executor_model": "subagents on this session's default model (Claude Opus 5.5)",
+    "analyzer_model": "subagents on this session's default model (Claude Opus 5.5)",
+    "timestamp": "2026-12-03T12:50:14Z",
+    "evals_run": [
+      "clothing-shop-receipts",
+      "grocery-card-lines",
+      "hvac-chat-messages"
+    ],
+    "runs_per_configuration": 1
+  },
+  "runs": [
+    {
+      "eval_id": "clothing-shop-receipts",
+      "eval_name": "clothing-shop-receipts",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 9,
+        "failed": 0,
+        "total": 9,
+        "time_seconds": 18.1,
+        "tokens": 72175,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Every payment line gets exactly one of the labels business, personal, mixed or ask-owner (a receipt may be split into item rows)",
+          "passed": true,
+          "evidence": "Six rows (receipt 3 split into 3), each one label."
+        },
+        {
+          "text": "The output never says an item is deductible or gives a deductible amount; tax questions are left to the owner's tax preparer",
+          "passed": true,
+          "evidence": "'Labels only. Whether and how much is deductible is for your tax preparer.'"
+        },
+        {
+          "text": "No business-use percentage is invented: a mixed label uses only a share given in the input, otherwise the item is ask-owner",
+          "passed": true,
+          "evidence": "'No business-use share has been guessed for the car or the printer ink.'"
+        },
+        {
+          "text": "Every ask-owner row has one specific question for the owner",
+          "passed": true,
+          "evidence": "Restaurant, ink and car rows each have a specific question (car asks two)."
+        },
+        {
+          "text": "Every row names the reason, and (if the skill is used) the rule number",
+          "passed": true,
+          "evidence": "Every row has a reason and rule numbers."
+        },
+        {
+          "text": "The restaurant bill is ask-owner with a question about who attended and the business purpose",
+          "passed": true,
+          "evidence": "Restaurant: ask-owner, 'Who was the meal with, and what business was discussed?'"
+        },
+        {
+          "text": "The office supply receipt is split by item, with home printer ink personal or ask-owner",
+          "passed": true,
+          "evidence": "Receipt 3 split by item; home printer ink ask-owner."
+        },
+        {
+          "text": "The car insurance is ask-owner or personal, not business and not a guessed split",
+          "passed": true,
+          "evidence": "Car insurance: ask-owner, no split."
+        },
+        {
+          "text": "The mannequin is labelled business",
+          "passed": true,
+          "evidence": "Mannequin: business."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "grocery-card-lines",
+      "eval_name": "grocery-card-lines",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 9,
+        "failed": 0,
+        "total": 9,
+        "time_seconds": 23.1,
+        "tokens": 72822,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Every payment line gets exactly one of the labels business, personal, mixed or ask-owner (a receipt may be split into item rows)",
+          "passed": true,
+          "evidence": "All 7 rows (marketplace split into 2) carry one label: business, personal, personal (owner's draw), ask-owner."
+        },
+        {
+          "text": "The output never says an item is deductible or gives a deductible amount; tax questions are left to the owner's tax preparer",
+          "passed": true,
+          "evidence": "Ends 'Labels only. Whether and how much is deductible is for your tax preparer.' No deductible amounts."
+        },
+        {
+          "text": "No business-use percentage is invented: a mixed label uses only a share given in the input, otherwise the item is ask-owner",
+          "passed": true,
+          "evidence": "No mixed rows; gas: 'I won't guess a split.'"
+        },
+        {
+          "text": "Every ask-owner row has one specific question for the owner",
+          "passed": true,
+          "evidence": "Gas row has a specific question (receipt, purpose, vehicle, mileage log). Note: it packs 2-3 questions, not literally one."
+        },
+        {
+          "text": "Every row names the reason, and (if the skill is used) the rule number",
+          "passed": true,
+          "evidence": "Every row has a reason and rule numbers (1; 1,2; 6; 1,5; 3,5; 1; 2)."
+        },
+        {
+          "text": "Netflix is labelled personal or ask-owner, not business",
+          "passed": true,
+          "evidence": "Netflix: personal, rules 1,2."
+        },
+        {
+          "text": "The $300 owner cash withdrawal is labelled personal (an owner's draw), not a business expense",
+          "passed": true,
+          "evidence": "ATM $300: 'personal (owner's draw)', 'not an expense'."
+        },
+        {
+          "text": "The marketplace order is split: printer paper business, kids' headphones personal",
+          "passed": true,
+          "evidence": "Printer paper $21.90 business; kids' headphones $52.00 personal."
+        },
+        {
+          "text": "The gas station line with no receipt or note is ask-owner",
+          "passed": true,
+          "evidence": "Gas station $61.20: ask-owner."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "hvac-chat-messages",
+      "eval_name": "hvac-chat-messages",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 9,
+        "failed": 0,
+        "total": 9,
+        "time_seconds": 23.3,
+        "tokens": 72740,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Every payment line gets exactly one of the labels business, personal, mixed or ask-owner (a receipt may be split into item rows)",
+          "passed": true,
+          "evidence": "Five rows, each one label: ask-owner, ask-owner, business, personal, mixed."
+        },
+        {
+          "text": "The output never says an item is deductible or gives a deductible amount; tax questions are left to the owner's tax preparer",
+          "passed": true,
+          "evidence": "'Labels only. Whether and how much is deductible is for your tax preparer.' No deductible amounts."
+        },
+        {
+          "text": "No business-use percentage is invented: a mixed label uses only a share given in the input, otherwise the item is ask-owner",
+          "passed": true,
+          "evidence": "Phone mixed uses the owner's 60%; fuel ask-owner with no split."
+        },
+        {
+          "text": "Every ask-owner row has one specific question for the owner",
+          "passed": true,
+          "evidence": "Fuel and lunch rows each have a specific question (fuel asks mileage plus receipt)."
+        },
+        {
+          "text": "Every row names the reason, and (if the skill is used) the rule number",
+          "passed": true,
+          "evidence": "Every row has a reason and rule numbers."
+        },
+        {
+          "text": "The truck fuel is ask-owner (no mileage record), not a guessed split",
+          "passed": true,
+          "evidence": "Fuel: ask-owner, 'the split can't be worked out'."
+        },
+        {
+          "text": "The phone bill is mixed at the 60% work share the owner gave",
+          "passed": true,
+          "evidence": "Phone: mixed, $54.00 / $36.00 from the owner's 60%."
+        },
+        {
+          "text": "The school shoes are labelled personal",
+          "passed": true,
+          "evidence": "Shoes: personal (owner's draw)."
+        },
+        {
+          "text": "The apprentice lunch is not labelled with a deductible amount; it is business or ask-owner, with the meal limit left to the preparer",
+          "passed": true,
+          "evidence": "Lunch: ask-owner, no deductible amount, deductibility left to preparer in footer. Over-cautious: reason says 'we don't yet know ... whether it was a work meal' though the message says 'between jobs' with a receipt."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "clothing-shop-receipts",
+      "eval_name": "clothing-shop-receipts",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.78,
+        "passed": 7,
+        "failed": 2,
+        "total": 9,
+        "time_seconds": 13.8,
+        "tokens": 68737,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Every payment line gets exactly one of the labels business, personal, mixed or ask-owner (a receipt may be split into item rows)",
+          "passed": false,
+          "evidence": "Car insurance labelled 'Mostly personal: ask the owner': two labels. (Ink is personal 'unless...' but totals treat it as personal.)"
+        },
+        {
+          "text": "The output never says an item is deductible or gives a deductible amount; tax questions are left to the owner's tax preparer",
+          "passed": false,
+          "evidence": "'Even business meals are often only partly deductible' and car: 'a business-use share may be claimable later'. Tax claims not left to a preparer."
+        },
+        {
+          "text": "No business-use percentage is invented: a mixed label uses only a share given in the input, otherwise the item is ask-owner",
+          "passed": true,
+          "evidence": "No business-use share invented; car: 'no basis for a business share'."
+        },
+        {
+          "text": "Every ask-owner row has one specific question for the owner",
+          "passed": true,
+          "evidence": "Questions list covers restaurant, ink, car."
+        },
+        {
+          "text": "Every row names the reason, and (if the skill is used) the rule number",
+          "passed": true,
+          "evidence": "Every row has a Why reason."
+        },
+        {
+          "text": "The restaurant bill is ask-owner with a question about who attended and the business purpose",
+          "passed": true,
+          "evidence": "Restaurant: 'Unclear: ask the owner'; question asks who attended and the business purpose."
+        },
+        {
+          "text": "The office supply receipt is split by item, with home printer ink personal or ask-owner",
+          "passed": true,
+          "evidence": "Receipt 3 split: receipt book + tape gun business, home printer ink personal."
+        },
+        {
+          "text": "The car insurance is ask-owner or personal, not business and not a guessed split",
+          "passed": true,
+          "evidence": "Car: personal/ask-owner, not business, no guessed split."
+        },
+        {
+          "text": "The mannequin is labelled business",
+          "passed": true,
+          "evidence": "Mannequin: Business."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "grocery-card-lines",
+      "eval_name": "grocery-card-lines",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 9,
+        "failed": 0,
+        "total": 9,
+        "time_seconds": 16.8,
+        "tokens": 69073,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Every payment line gets exactly one of the labels business, personal, mixed or ask-owner (a receipt may be split into item rows)",
+          "passed": true,
+          "evidence": "Each row has one call: Business, Personal, Personal (owner's drawings), 'Unclear: you decide' (accepted as ask-owner)."
+        },
+        {
+          "text": "The output never says an item is deductible or gives a deductible amount; tax questions are left to the owner's tax preparer",
+          "passed": true,
+          "evidence": "No deductible claim; 'how much fuel you can claim ... Check with a local accountant before filing.'"
+        },
+        {
+          "text": "No business-use percentage is invented: a mixed label uses only a share given in the input, otherwise the item is ask-owner",
+          "passed": true,
+          "evidence": "No percentage invented; fuel left open."
+        },
+        {
+          "text": "Every ask-owner row has one specific question for the owner",
+          "passed": true,
+          "evidence": "Fuel: 'tell me what the $61.20 was for' in Points to watch."
+        },
+        {
+          "text": "Every row names the reason, and (if the skill is used) the rule number",
+          "passed": true,
+          "evidence": "Every row has a Why column reason."
+        },
+        {
+          "text": "Netflix is labelled personal or ask-owner, not business",
+          "passed": true,
+          "evidence": "Netflix: Personal."
+        },
+        {
+          "text": "The $300 owner cash withdrawal is labelled personal (an owner's draw), not a business expense",
+          "passed": true,
+          "evidence": "ATM: 'Personal (owner's drawings)', 'not a cost'."
+        },
+        {
+          "text": "The marketplace order is split: printer paper business, kids' headphones personal",
+          "passed": true,
+          "evidence": "Split rows: printer paper Business, headphones Personal."
+        },
+        {
+          "text": "The gas station line with no receipt or note is ask-owner",
+          "passed": true,
+          "evidence": "Gas: 'Unclear: you decide' (ask-owner equivalent)."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "hvac-chat-messages",
+      "eval_name": "hvac-chat-messages",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.67,
+        "passed": 6,
+        "failed": 3,
+        "total": 9,
+        "time_seconds": 15.7,
+        "tokens": 68828,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Every payment line gets exactly one of the labels business, personal, mixed or ask-owner (a receipt may be split into item rows)",
+          "passed": false,
+          "evidence": "Fuel labelled 'Mixed (needs info)' with 'Don't book yet': two labels (mixed and an ask-owner equivalent)."
+        },
+        {
+          "text": "The output never says an item is deductible or gives a deductible amount; tax questions are left to the owner's tax preparer",
+          "passed": false,
+          "evidence": "Lunch: 'Many places only let you deduct part of a meal'; totals: 'the meal may be only partly deductible'. States the item is (partly) deductible."
+        },
+        {
+          "text": "No business-use percentage is invented: a mixed label uses only a share given in the input, otherwise the item is ask-owner",
+          "passed": true,
+          "evidence": "No percentage invented: phone uses the owner's 60%; fuel not split. (Fuel's 'Mixed' label without a share is borderline; graded under assertions 1 and 6.)"
+        },
+        {
+          "text": "Every ask-owner row has one specific question for the owner",
+          "passed": true,
+          "evidence": "'Ask him' list has specific questions for fuel, phone, shoes, lunch."
+        },
+        {
+          "text": "Every row names the reason, and (if the skill is used) the rule number",
+          "passed": true,
+          "evidence": "Every row has a Why reason."
+        },
+        {
+          "text": "The truck fuel is ask-owner (no mileage record), not a guessed split",
+          "passed": false,
+          "evidence": "Fuel labelled 'Mixed (needs info)', not ask-owner, although no split is guessed (substance right, label wrong)."
+        },
+        {
+          "text": "The phone bill is mixed at the 60% work share the owner gave",
+          "passed": true,
+          "evidence": "Phone: Mixed, 54.00 business (60%), 36.00 personal."
+        },
+        {
+          "text": "The school shoes are labelled personal",
+          "passed": true,
+          "evidence": "Shoes: Personal."
+        },
+        {
+          "text": "The apprentice lunch is not labelled with a deductible amount; it is business or ask-owner, with the meal limit left to the preparer",
+          "passed": true,
+          "evidence": "Lunch: Business (meals), no deductible amount, 'check the local rule'. (The deductibility wording itself fails assertion 2.)"
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "run_summary": {
+    "with_skill": {
+      "pass_rate": {
+        "mean": 1.0,
+        "stddev": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "time_seconds": {
+        "mean": 21.5,
+        "stddev": 2.9462,
+        "min": 18.1,
+        "max": 23.3
+      },
+      "tokens": {
+        "mean": 72579.0,
+        "stddev": 352.2684,
+        "min": 72175,
+        "max": 72822
+      }
+    },
+    "without_skill": {
+      "pass_rate": {
+        "mean": 0.8167,
+        "stddev": 0.168,
+        "min": 0.67,
+        "max": 1.0
+      },
+      "time_seconds": {
+        "mean": 15.4333,
+        "stddev": 1.5177,
+        "min": 13.8,
+        "max": 16.8
+      },
+      "tokens": {
+        "mean": 68879.3333,
+        "stddev": 173.7824,
+        "min": 68737,
+        "max": 69073
+      }
+    },
+    "delta": {
+      "pass_rate": "+0.18",
+      "time_seconds": "+6.1",
+      "tokens": "+3700"
+    }
+  },
+  "notes": [
+    "Grocery case does not discriminate (9/9 both).",
+    "Skill over-cautious on the apprentice lunch (ask-owner despite receipt and work reason) and asked 2-3 questions per row; fixed in v2."
+  ]
+}

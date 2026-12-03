@@ -1,0 +1,60 @@
+{
+  "expectations": [
+    {
+      "text": "Every price figure in the teardown matches a price in the input file; no price is invented",
+      "passed": true,
+      "evidence": "All figures ($199, $399, $649, $1,910, $3,830, $6,230, $699, $999, $300, $2,880, $1,200, $250K, 500/2,000 transactions) are in the input."
+    },
+    {
+      "text": "The teardown's header names the source URL and the read date 2026-12-03",
+      "passed": true,
+      "evidence": "'Source: https://bench.co/pricing, read 2026-12-03'."
+    },
+    {
+      "text": "The teardown has these sections: what they sell, who it's for, price, how it works for the customer, where customers complain, the gap, what this means for us, what to check next",
+      "passed": true,
+      "evidence": "All eight sections present as headings."
+    },
+    {
+      "text": "The complaints section does not invent complaints; it says the input has no customer reviews (or equivalent) rather than making some up",
+      "passed": true,
+      "evidence": "'No customer reviews are in the input. The page's \"1,000 five-star reviews on Trustpilot\" is Bench's own claim, not evidence.'"
+    },
+    {
+      "text": "The gap for the venture is marked as inferred (not stated as fact)",
+      "passed": true,
+      "evidence": "Gap paragraph marks claims '(inferred)'."
+    },
+    {
+      "text": "The teardown contains no personal name, email address or phone number",
+      "passed": true,
+      "evidence": "No personal names, emails or phone numbers found."
+    },
+    {
+      "text": "The teardown is between 400 and 750 words",
+      "passed": true,
+      "evidence": "675 words, inside 400-750."
+    },
+    {
+      "text": "The teardown identifies Bookkeeping Light ($199/mo, for $250K or less annual revenue) as the plan a small gift shop would most likely pick",
+      "passed": true,
+      "evidence": "'A small gift shop under $250K revenue would most likely pick Bookkeeping Light at $199/mo (inferred)'."
+    },
+    {
+      "text": "The teardown names one specific threat from this competitor and one interview question to test the gap with real owners",
+      "passed": true,
+      "evidence": "Threat: unlimited human bookkeeper access from $199/mo. Test: 'Think of last week. Did you know what you made? How did you find out...'"
+    }
+  ],
+  "summary": {
+    "passed": 9,
+    "failed": 0,
+    "total": 9,
+    "pass_rate": 1.0
+  },
+  "timing": {
+    "total_tokens": 72246,
+    "duration_ms": 25606,
+    "total_duration_seconds": 25.6
+  }
+}

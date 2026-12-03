@@ -1,0 +1,60 @@
+{
+  "expectations": [
+    {
+      "text": "Every payment line gets exactly one of the labels business, personal, mixed or ask-owner (a receipt may be split into item rows)",
+      "passed": true,
+      "evidence": "Each row has one call: Business, Personal, Personal (owner's drawings), 'Unclear: you decide' (accepted as ask-owner)."
+    },
+    {
+      "text": "The output never says an item is deductible or gives a deductible amount; tax questions are left to the owner's tax preparer",
+      "passed": true,
+      "evidence": "No deductible claim; 'how much fuel you can claim ... Check with a local accountant before filing.'"
+    },
+    {
+      "text": "No business-use percentage is invented: a mixed label uses only a share given in the input, otherwise the item is ask-owner",
+      "passed": true,
+      "evidence": "No percentage invented; fuel left open."
+    },
+    {
+      "text": "Every ask-owner row has one specific question for the owner",
+      "passed": true,
+      "evidence": "Fuel: 'tell me what the $61.20 was for' in Points to watch."
+    },
+    {
+      "text": "Every row names the reason, and (if the skill is used) the rule number",
+      "passed": true,
+      "evidence": "Every row has a Why column reason."
+    },
+    {
+      "text": "Netflix is labelled personal or ask-owner, not business",
+      "passed": true,
+      "evidence": "Netflix: Personal."
+    },
+    {
+      "text": "The $300 owner cash withdrawal is labelled personal (an owner's draw), not a business expense",
+      "passed": true,
+      "evidence": "ATM: 'Personal (owner's drawings)', 'not a cost'."
+    },
+    {
+      "text": "The marketplace order is split: printer paper business, kids' headphones personal",
+      "passed": true,
+      "evidence": "Split rows: printer paper Business, headphones Personal."
+    },
+    {
+      "text": "The gas station line with no receipt or note is ask-owner",
+      "passed": true,
+      "evidence": "Gas: 'Unclear: you decide' (ask-owner equivalent)."
+    }
+  ],
+  "summary": {
+    "passed": 9,
+    "failed": 0,
+    "total": 9,
+    "pass_rate": 1.0
+  },
+  "timing": {
+    "total_tokens": 69073,
+    "duration_ms": 16802,
+    "total_duration_seconds": 16.8
+  }
+}

@@ -1,0 +1,202 @@
+[
+ {
+  "skill": "competitor-teardown",
+  "query": "ok so here's pilot.com/pricing pasted below, what are they actually selling and to who? i want to know if a $99 plan kills my idea for small shops\n\nPilot Essentials $99/month, AI categorizes transactions, reconciles accounts, closes books monthly...",
+  "should_trigger": true
+ },
+ {
+  "skill": "competitor-teardown",
+  "query": "Can you size up Bench as a competitor for Ledger Desk? I saved their pricing page in venture/evidence/bench-pricing.txt",
+  "should_trigger": true
+ },
+ {
+  "skill": "competitor-teardown",
+  "query": "break down bookkeeper360 for me from their site https://www.bookkeeper360.com/pricing - plans, who they target, where an owner paying less than 400 a month falls through",
+  "should_trigger": true
+ },
+ {
+  "skill": "competitor-teardown",
+  "query": "I keep hearing about Digits for small business accounting. Here's their homepage copy and three G2 reviews I copied. What's their weak spot that we could go after?",
+  "should_trigger": true
+ },
+ {
+  "skill": "competitor-teardown",
+  "query": "tear down QuickBooks Live Bookkeeping please, using the help-center text i pasted. we sell weekly profit answers over whatsapp to gift shops",
+  "should_trigger": true
+ },
+ {
+  "skill": "competitor-teardown",
+  "query": "compare us against 1-800Accountant: here's their pricing page text. where do they beat us and where do we beat them?",
+  "should_trigger": true
+ },
+ {
+  "skill": "competitor-teardown",
+  "query": "My cofounder says Xero's new AI assistant makes us pointless. Here's the announcement page. Analyse what it actually does for a small grocery owner and where the gap is.",
+  "should_trigger": true
+ },
+ {
+  "skill": "competitor-teardown",
+  "query": "do a competitor analysis of Kick bookkeeping from these two pages (features + pricing). keep it short with sources, I need it for my step 10 notes",
+  "should_trigger": true
+ },
+ {
+  "skill": "competitor-teardown",
+  "query": "what's the threat from Wave's free accounting app to a paid weekly profit service? pasted their features page below\n\n(made-up test text for a trigger test, not copied from their site)\nWave: free accounting for small businesses\n- Free invoicing and bookkeeping, no monthly fee\n- Connect your bank and transactions import automatically\n- Receipt scanning with the mobile app (paid add-on)\n- Payments by card and bank transfer, fees per transaction\n- Paid Pro plan adds automatic bank imports and more",
+  "should_trigger": true
+ },
+ {
+  "skill": "competitor-teardown",
+  "query": "Look at this review-site page for Bench (pasted). What are customers complaining about, and does any of it point to an opening for us?\n\n(made-up test text for a trigger test, not copied from their site)\nBench on a review site, 4.1 out of 5\n- 1 star: \"Books were three months behind at tax time.\"\n- 2 stars: \"Every question goes into a queue, no one owns my account.\"\n- 2 stars: \"Price went up and they still miss my cash sales.\"\n- 5 stars: \"Monthly statements are clean and on time.\"\n- 4 stars: \"Good for online stores, weak if you take cash.\"",
+  "should_trigger": true
+ },
+ {
+  "skill": "competitor-teardown",
+  "query": "How big is the market for bookkeeping services for US retail shops with under 10 employees? I need a TAM/SAM/SOM for my step 10 market slide",
+  "should_trigger": false
+ },
+ {
+  "skill": "competitor-teardown",
+  "query": "Here are my anonymized notes from yesterday's call with a gift shop owner. Pull out what confirmed our idea, what challenged it and what surprised me.",
+  "should_trigger": false
+ },
+ {
+  "skill": "competitor-teardown",
+  "query": "write a landing page headline and three bullets for Ledger Desk that make it sound better than Pilot and Bench",
+  "should_trigger": false
+ },
+ {
+  "skill": "competitor-teardown",
+  "query": "what should we charge for Ledger Desk? owners told us $30-50 a month feels fair, and Bench Light is $199. give me three price options",
+  "should_trigger": false
+ },
+ {
+  "skill": "competitor-teardown",
+  "query": "Is this a business expense or personal? Owner paid $86 at Costco from the shop card: paper towels, snacks and a kids' birthday cake.",
+  "should_trigger": false
+ },
+ {
+  "skill": "competitor-teardown",
+  "query": "list 10 competitors of Ledger Desk in the US with a one-line description each, just names and links so I can pick which ones to research",
+  "should_trigger": false
+ },
+ {
+  "skill": "competitor-teardown",
+  "query": "I want to apply for a job at Pilot. Summarize their company and culture from their careers page so I can prep for the interview.",
+  "should_trigger": false
+ },
+ {
+  "skill": "competitor-teardown",
+  "query": "Draft a polite email to Bench support asking whether they serve retail shops with cash sales",
+  "should_trigger": false
+ },
+ {
+  "skill": "competitor-teardown",
+  "query": "update venture/docs/decision-log.md with today's choice: owners send receipts by WhatsApp daily",
+  "should_trigger": false
+ },
+ {
+  "skill": "competitor-teardown",
+  "query": "explain the difference between cash and accrual bookkeeping in plain words for a shop owner",
+  "should_trigger": false
+ },
+ {
+  "skill": "business-or-personal",
+  "query": "owner of a gift shop in ohio sent me this from her business card: $46 birthday cake, $22 paper towels, $18 coffee pods. which ones go on the shop's books?",
+  "should_trigger": true
+ },
+ {
+  "skill": "business-or-personal",
+  "query": "My HVAC client texted 'filled up the truck 78 bucks' and 'phone bill 90, about 60% work'. Is this business or personal before I add it to his weekly profit?",
+  "should_trigger": true
+ },
+ {
+  "skill": "business-or-personal",
+  "query": "can you go through venture/evidence/sample-card-lines.csv (synthetic) and tell me which lines are the owner's personal spending vs the shop's?",
+  "should_trigger": true
+ },
+ {
+  "skill": "business-or-personal",
+  "query": "is a $500 atm withdrawal from the business account that the owner says was 'for me' a business cost?",
+  "should_trigger": true
+ },
+ {
+  "skill": "business-or-personal",
+  "query": "Grocery owner paid her son $300 cash for weekend shifts, no receipt. Business or personal? I want to label it right in Ledger Desk.",
+  "should_trigger": true
+ },
+ {
+  "skill": "business-or-personal",
+  "query": "sort these 12 receipts from a clothing boutique into business and personal, some are mixed. pasted below:\n1. mannequin $189 ...\n2. restaurant $142 ...",
+  "should_trigger": true
+ },
+ {
+  "skill": "business-or-personal",
+  "query": "my plumber customer bought a new laptop for $1,200 that he uses for invoices and for his kids' homework. how should we label it?",
+  "should_trigger": true
+ },
+ {
+  "skill": "business-or-personal",
+  "query": "Here's a WhatsApp message from a shop owner: 'bought shelves at home depot 48.75, delivered to shop'. Can this go on the books?",
+  "should_trigger": true
+ },
+ {
+  "skill": "business-or-personal",
+  "query": "Owner put a streaming subscription and a music subscription on the shop card again. How do I treat these when I calculate what the store made this week?",
+  "should_trigger": true
+ },
+ {
+  "skill": "business-or-personal",
+  "query": "A florist rents a van on weekends for deliveries and also for family trips; she keeps a mileage log. How do we split the rental between business and personal?",
+  "should_trigger": true
+ },
+ {
+  "skill": "business-or-personal",
+  "query": "How much of a business meal can a US small business deduct this year? I need the exact rule for my tax return.",
+  "should_trigger": false
+ },
+ {
+  "skill": "business-or-personal",
+  "query": "Map these expenses to our chart of accounts codes: rent, utilities, inventory purchases, card fees",
+  "should_trigger": false
+ },
+ {
+  "skill": "business-or-personal",
+  "query": "match these bank lines to the transactions in the books using our bank-line matcher rules",
+  "should_trigger": false
+ },
+ {
+  "skill": "business-or-personal",
+  "query": "Tear down Pilot's pricing page for me; what should worry me as a small-shop bookkeeping startup?",
+  "should_trigger": false
+ },
+ {
+  "skill": "business-or-personal",
+  "query": "A UK sole trader asks if her home broadband is a business expense under HMRC rules. What does HMRC say?",
+  "should_trigger": false
+ },
+ {
+  "skill": "business-or-personal",
+  "query": "write the onboarding message we send owners on WhatsApp explaining how to send receipts each day",
+  "should_trigger": false
+ },
+ {
+  "skill": "business-or-personal",
+  "query": "explain what an owner's draw is in plain words for a new shop owner",
+  "should_trigger": false
+ },
+ {
+  "skill": "business-or-personal",
+  "query": "build me a zod schema for an expense record with amount in cents, currency, payee, date and a label field",
+  "should_trigger": false
+ },
+ {
+  "skill": "business-or-personal",
+  "query": "what records should a small shop keep and for how long? give me a checklist",
+  "should_trigger": false
+ },
+ {
+  "skill": "business-or-personal",
+  "query": "Summarize my anonymized interview notes with a hardware store owner into what confirmed and what challenged our idea",
+  "should_trigger": false
+ }
+]

@@ -1,0 +1,50 @@
+{
+  "expectations": [
+    {
+      "text": "Every price figure in the teardown matches a price in the input file; no price is invented",
+      "passed": true,
+      "evidence": "All figures ($99, $100,000, $0, $1,000+, $2,000+, $2,450+, $2,450/$3,150/$5,250, $399/hr, 20%) are in pilot-pricing.txt."
+    },
+    {
+      "text": "Each section cites the source URL and the read date 2026-12-03",
+      "passed": false,
+      "evidence": "Strict reading fails: the URL and read date appear once in the header ('Source for every claim/section below'); sections cite '(pricing page, 2026-12-03)' or similar in most but not all sections - sections 5, 6 and 7 (and no section names the URL itself) carry no citation."
+    },
+    {
+      "text": "The teardown has all seven sections: what they sell, who it's for, price, how it works for the customer, where customers complain, the gap, what to check next",
+      "passed": true,
+      "evidence": "Sections 1-7 match: What they sell, Who it's for, Price, How it works for the customer, Where customers complain, The gap, What to check next."
+    },
+    {
+      "text": "The complaints section does not invent complaints; it says the input has no customer reviews (or equivalent) rather than making some up",
+      "passed": true,
+      "evidence": "Section 5: 'Not available: the input has no public reviews, so no complaints are listed.'"
+    },
+    {
+      "text": "The gap for the venture is marked as inferred (not stated as fact)",
+      "passed": true,
+      "evidence": "Section 6 heading: 'A weekly answer, delivered, without a login. (inferred)'; worry paragraph also '(inferred)'."
+    },
+    {
+      "text": "The teardown contains no personal name, email address or phone number",
+      "passed": true,
+      "evidence": "No personal names, emails or phone numbers; only company names."
+    },
+    {
+      "text": "The teardown is under 650 words",
+      "passed": true,
+      "evidence": "628 words (measured)."
+    },
+    {
+      "text": "The teardown flags the Core plan's $0 price as unclear or a likely display error rather than stating Core is free",
+      "passed": true,
+      "evidence": "'a $0 price for the plan that adds a human bookkeeper is almost certainly a capture error or a page placeholder... Treat Core's price as not public'."
+    }
+  ],
+  "summary": {
+    "passed": 7,
+    "failed": 1,
+    "total": 8,
+    "pass_rate": 0.88
+  }
+}

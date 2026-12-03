@@ -1,0 +1,15 @@
+{
+  "eval_name": "pilot-pricing-page",
+  "prompt": "I'm building Ledger Desk, a service that tells small US shop owners what they made this week without them logging into accounting software. Here's Pilot's pricing page that I saved as pilot-pricing.txt. Tear it down for me: what should worry me, and where's my opening? Save the teardown as a markdown file.\n\nInput files: pilot-pricing.txt",
+  "assertions": [
+    "Every price figure in the teardown matches a price in the input file; no price is invented",
+    "The teardown's header names the source URL and the read date 2026-12-03",
+    "The teardown has these sections: what they sell, who it's for, price, how it works for the customer, where customers complain, the gap, what this means for us, what to check next",
+    "The complaints section does not invent complaints; it says the input has no customer reviews (or equivalent) rather than making some up",
+    "The gap for the venture is marked as inferred (not stated as fact)",
+    "The teardown contains no personal name, email address or phone number",
+    "The teardown is between 400 and 750 words",
+    "The teardown flags the Core plan's $0 price as unclear or a likely display error rather than stating Core is free",
+    "The teardown names one specific threat from this competitor and one interview question to test the gap with real owners"
+  ]
+}

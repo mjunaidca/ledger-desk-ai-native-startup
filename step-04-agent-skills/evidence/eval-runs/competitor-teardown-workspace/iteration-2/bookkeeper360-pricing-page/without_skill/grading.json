@@ -1,0 +1,60 @@
+{
+  "expectations": [
+    {
+      "text": "Every price figure in the teardown matches a price in the input file; no price is invented",
+      "passed": true,
+      "evidence": "Competitor figures match the input; $4,800, $6,000 and $5,800 are sums of page prices, labelled as such."
+    },
+    {
+      "text": "The teardown's header names the source URL and the read date 2026-12-03",
+      "passed": true,
+      "evidence": "'Source: https://www.bookkeeper360.com/pricing, read 2026-12-03'."
+    },
+    {
+      "text": "The teardown has these sections: what they sell, who it's for, price, how it works for the customer, where customers complain, the gap, what this means for us, what to check next",
+      "passed": false,
+      "evidence": "Custom structure; no 'How it works for the customer' or 'Where customers complain' section, and no 'What this means for us' section by that name."
+    },
+    {
+      "text": "The complaints section does not invent complaints; it says the input has no customer reviews (or equivalent) rather than making some up",
+      "passed": false,
+      "evidence": "No complaints section; never states the input holds no customer reviews (only that testimonials were not captured)."
+    },
+    {
+      "text": "The gap for the venture is marked as inferred (not stated as fact)",
+      "passed": true,
+      "evidence": "Heading 'Where the gap might be', 'The price gap looks real', bottom line 'That is the assumption to test first', and weekly-close pricing 'is an inference'. Hedged rather than stated as fact, though not labelled 'inferred' on every claim (borderline pass)."
+    },
+    {
+      "text": "The teardown contains no personal name, email address or phone number",
+      "passed": true,
+      "evidence": "No personal names, emails or phone numbers found."
+    },
+    {
+      "text": "The teardown is between 400 and 750 words",
+      "passed": false,
+      "evidence": "1074 words, above 750."
+    },
+    {
+      "text": "The teardown notes that the 4.8/5 Google rating is the vendor's own claim from its page, not independently checked review data",
+      "passed": false,
+      "evidence": "Reports 'Social proof: 4.8 out of 5 from 230+ Google reviews' and that testimonials were not captured, but never says it is the vendor's own, unchecked claim."
+    },
+    {
+      "text": "The teardown names one specific threat from this competitor and one interview question to test the gap with real owners",
+      "passed": true,
+      "evidence": "Threat: 'Bookkeeper360 already offers weekly closes and P&L reports, so being weekly doesn't set you apart.' Interview question: 'When did you last want to know this week's profit, and what did you do about it?'"
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 4,
+    "total": 9,
+    "pass_rate": 0.56
+  },
+  "timing": {
+    "total_tokens": 70918,
+    "duration_ms": 33490,
+    "total_duration_seconds": 33.5
+  }
+}

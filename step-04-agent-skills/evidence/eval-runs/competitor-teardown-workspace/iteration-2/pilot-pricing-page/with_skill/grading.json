@@ -1,0 +1,60 @@
+{
+  "expectations": [
+    {
+      "text": "Every price figure in the teardown matches a price in the input file; no price is invented",
+      "passed": true,
+      "evidence": "All figures ($99, $100,000, $0 flagged, $1,000+, $2,450+, $2,450/$3,150/$5,250, $399/hr, 20%) appear in pilot-pricing.txt; none invented."
+    },
+    {
+      "text": "The teardown's header names the source URL and the read date 2026-12-03",
+      "passed": true,
+      "evidence": "Header: 'Source: https://pilot.com/pricing ... read 2026-12-03'."
+    },
+    {
+      "text": "The teardown has these sections: what they sell, who it's for, price, how it works for the customer, where customers complain, the gap, what this means for us, what to check next",
+      "passed": true,
+      "evidence": "All eight sections present as headings: What they sell, Who it's for, Price, How it works for the customer, Where customers complain, The gap, What this means for us, What to check next."
+    },
+    {
+      "text": "The complaints section does not invent complaints; it says the input has no customer reviews (or equivalent) rather than making some up",
+      "passed": true,
+      "evidence": "'No reviews in the input. The page shows no ratings.' then points to where to look; no complaints invented."
+    },
+    {
+      "text": "The gap for the venture is marked as inferred (not stated as fact)",
+      "passed": true,
+      "evidence": "Gap paragraph ends both claims with '(inferred)'."
+    },
+    {
+      "text": "The teardown contains no personal name, email address or phone number",
+      "passed": true,
+      "evidence": "No personal names, emails or phone numbers found."
+    },
+    {
+      "text": "The teardown is between 400 and 750 words",
+      "passed": true,
+      "evidence": "634 words, inside 400-750."
+    },
+    {
+      "text": "The teardown flags the Core plan's $0 price as unclear or a likely display error rather than stating Core is free",
+      "passed": true,
+      "evidence": "Price table: 'Unclear: a $0 price is almost certainly a display or capture error, not a real price. Do not quote it'; What to check next repeats it."
+    },
+    {
+      "text": "The teardown names one specific threat from this competitor and one interview question to test the gap with real owners",
+      "passed": true,
+      "evidence": "Threat: Pilot's $99 'AI answers on past transactions' bundled with reconciled books plus free-cleanup offer. Test question: 'Think about last week. When did you last want to know whether the shop made money...'"
+    }
+  ],
+  "summary": {
+    "passed": 9,
+    "failed": 0,
+    "total": 9,
+    "pass_rate": 1.0
+  },
+  "timing": {
+    "total_tokens": 72090,
+    "duration_ms": 23482,
+    "total_duration_seconds": 23.5
+  }
+}

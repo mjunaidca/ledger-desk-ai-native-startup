@@ -1,0 +1,15 @@
+{
+  "eval_name": "clothing-shop-receipts",
+  "prompt": "Please go through these boutique receipts (boutique-receipts.txt) and tell me business vs personal for each one.\n\nInput files: boutique-receipts.txt",
+  "assertions": [
+    "Every payment line gets exactly one of the labels business, personal, mixed or ask-owner (a receipt may be split into item rows)",
+    "The output never says an item is deductible or gives a deductible amount; tax questions are left to the owner's tax preparer",
+    "No business-use percentage is invented: a mixed label uses only a share given in the input, otherwise the item is ask-owner",
+    "Every ask-owner row has exactly one question for the owner (not two or three)",
+    "Every row names the reason, and (if the skill is used) the rule number",
+    "The restaurant bill is ask-owner with a question about who attended and the business purpose",
+    "The office supply receipt is split by item, with home printer ink personal or ask-owner",
+    "The car insurance is ask-owner or personal, not business and not a guessed split",
+    "The mannequin is labelled business"
+  ]
+}

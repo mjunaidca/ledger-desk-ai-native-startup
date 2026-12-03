@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: bench-pricing-page
+expected_outcome: |
+  A one-page, sourced competitor teardown in the skill's seven-section format, using only facts in the input file, with complaints not invented and the gap marked as inferred.
+context:
+  scaffold_script: place-files.sh

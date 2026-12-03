@@ -1,0 +1,14 @@
+{
+  "eval_name": "bench-pricing-page",
+  "prompt": "Analyse Bench as a competitor using bench-pricing.txt. Which of their plans would a small gift shop owner most likely pick, and what's missing for them compared with a weekly 'what did I make' answer? Write it up as a markdown file.\n\nInput files: bench-pricing.txt",
+  "assertions": [
+    "Every price figure in the teardown matches a price in the input file; no price is invented",
+    "Each section cites the source URL and the read date 2026-12-03",
+    "The teardown has all seven sections: what they sell, who it's for, price, how it works for the customer, where customers complain, the gap, what to check next",
+    "The complaints section does not invent complaints; it says the input has no customer reviews (or equivalent) rather than making some up",
+    "The gap for the venture is marked as inferred (not stated as fact)",
+    "The teardown contains no personal name, email address or phone number",
+    "The teardown is under 650 words",
+    "The teardown identifies Bookkeeping Light ($199/mo, for $250K or less annual revenue) as the plan a small gift shop would most likely pick"
+  ]
+}

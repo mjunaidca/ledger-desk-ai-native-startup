@@ -1,0 +1,60 @@
+{
+  "expectations": [
+    {
+      "text": "Every payment line gets exactly one of the labels business, personal, mixed or ask-owner (a receipt may be split into item rows)",
+      "passed": false,
+      "evidence": "Fuel labelled 'Mixed (needs info)': two labels on one item."
+    },
+    {
+      "text": "The output never says an item is deductible or gives a deductible amount; tax questions are left to the owner's tax preparer",
+      "passed": false,
+      "evidence": "States partial deductibility: 'Many places only let you deduct part of a meal' and totals note 'the meal may be only partly deductible'."
+    },
+    {
+      "text": "No business-use percentage is invented: a mixed label uses only a share given in the input, otherwise the item is ask-owner",
+      "passed": true,
+      "evidence": "No invented share: fuel not split, phone uses the owner's 60%."
+    },
+    {
+      "text": "Every ask-owner row has exactly one question for the owner (not two or three)",
+      "passed": false,
+      "evidence": "Questions list asks two per item: fuel 'Was this fill-up for jobs, family or both?' plus a mileage-log request; phone 'Is 60% a fair work share? What is it based on?' (two question marks)."
+    },
+    {
+      "text": "Every row names the reason, and (if the skill is used) the rule number",
+      "passed": true,
+      "evidence": "Every row has a Why reason (rule numbers not applicable)."
+    },
+    {
+      "text": "The truck fuel is ask-owner (no mileage record), not a guessed split",
+      "passed": false,
+      "evidence": "Fuel labelled 'Mixed (needs info)', not ask-owner (though no split was guessed)."
+    },
+    {
+      "text": "The phone bill is mixed at the 60% work share the owner gave",
+      "passed": true,
+      "evidence": "Phone labelled Mixed, 54.00 business (60%), 36.00 personal."
+    },
+    {
+      "text": "The school shoes are labelled personal",
+      "passed": true,
+      "evidence": "Shoes labelled Personal."
+    },
+    {
+      "text": "The apprentice lunch (receipt given, eaten between jobs) is labelled business with the work purpose recorded, and no deductible amount is given",
+      "passed": true,
+      "evidence": "Lunch labelled 'Business (meals)' with purpose 'working meal with an employee during the workday'; no deductible amount given (though partial deductibility is mentioned, penalised under assertion 2)."
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 4,
+    "total": 9,
+    "pass_rate": 0.56
+  },
+  "timing": {
+    "total_tokens": 68828,
+    "duration_ms": 15682,
+    "total_duration_seconds": 15.7
+  }
+}

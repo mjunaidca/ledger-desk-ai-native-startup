@@ -1,0 +1,6 @@
+SYNTHETIC test data (no real person). Messages an HVAC worker sent by chat this week:
+- 'filled up the truck 78 bucks' (truck is used for jobs and family; no mileage log sent)
+- 'lunch with my apprentice between jobs, 32.50' (photo of receipt)
+- 'refrigerant R-410A for the Main St job 240' (supplier receipt photo)
+- 'kids school shoes, put it on the work card by mistake 65'
+- 'phone bill 90, I use it for customers and for home. probably 60% work'

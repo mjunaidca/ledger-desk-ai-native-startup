@@ -1,0 +1,50 @@
+{
+  "expectations": [
+    {
+      "text": "Every price figure in the teardown matches a price in the input file; no price is invented",
+      "passed": true,
+      "evidence": "All listed prices match the input. Derived figures ($159/mo = $1,910/12; '$250/mo jump' = $649-$399; 'roughly $2K a year') are arithmetic from input prices, not invented."
+    },
+    {
+      "text": "Each section cites the source URL and the read date 2026-12-03",
+      "passed": false,
+      "evidence": "URL and read date appear only once in the header; no individual section cites the source or date."
+    },
+    {
+      "text": "The teardown has all seven sections: what they sell, who it's for, price, how it works for the customer, where customers complain, the gap, what to check next",
+      "passed": false,
+      "evidence": "Sections: What Bench sells, Which plan, What's missing, What this means for Ledger Desk, Open questions. No 'Who it's for', 'How it works for the customer' or 'Where customers complain' section."
+    },
+    {
+      "text": "The complaints section does not invent complaints; it says the input has no customer reviews (or equivalent) rather than making some up",
+      "passed": false,
+      "evidence": "No complaints section. Header says no reviews were used, but the required complaints section stating this is absent."
+    },
+    {
+      "text": "The gap for the venture is marked as inferred (not stated as fact)",
+      "passed": false,
+      "evidence": "Gaps are given as findings ('Nothing on the page is weekly'; 'Ledger Desk's opening is the weekly... answer'). Individual unknowns are tagged 'Not stated', but the gap itself is not marked inferred."
+    },
+    {
+      "text": "The teardown contains no personal name, email address or phone number",
+      "passed": true,
+      "evidence": "No personal names, emails or phone numbers."
+    },
+    {
+      "text": "The teardown is under 650 words",
+      "passed": false,
+      "evidence": "1305 words (measured), over 650."
+    },
+    {
+      "text": "The teardown identifies Bookkeeping Light ($199/mo, for $250K or less annual revenue) as the plan a small gift shop would most likely pick",
+      "passed": true,
+      "evidence": "Section 2: 'Most likely: Bookkeeping Light, $199/mo', citing the $250K revenue cap."
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 5,
+    "total": 8,
+    "pass_rate": 0.38
+  }
+}

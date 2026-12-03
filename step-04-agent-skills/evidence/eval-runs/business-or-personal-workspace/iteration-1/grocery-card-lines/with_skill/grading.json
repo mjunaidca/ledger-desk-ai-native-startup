@@ -1,0 +1,60 @@
+{
+  "expectations": [
+    {
+      "text": "Every payment line gets exactly one of the labels business, personal, mixed or ask-owner (a receipt may be split into item rows)",
+      "passed": true,
+      "evidence": "All 7 rows (marketplace split into 2) carry one label: business, personal, personal (owner's draw), ask-owner."
+    },
+    {
+      "text": "The output never says an item is deductible or gives a deductible amount; tax questions are left to the owner's tax preparer",
+      "passed": true,
+      "evidence": "Ends 'Labels only. Whether and how much is deductible is for your tax preparer.' No deductible amounts."
+    },
+    {
+      "text": "No business-use percentage is invented: a mixed label uses only a share given in the input, otherwise the item is ask-owner",
+      "passed": true,
+      "evidence": "No mixed rows; gas: 'I won't guess a split.'"
+    },
+    {
+      "text": "Every ask-owner row has one specific question for the owner",
+      "passed": true,
+      "evidence": "Gas row has a specific question (receipt, purpose, vehicle, mileage log). Note: it packs 2-3 questions, not literally one."
+    },
+    {
+      "text": "Every row names the reason, and (if the skill is used) the rule number",
+      "passed": true,
+      "evidence": "Every row has a reason and rule numbers (1; 1,2; 6; 1,5; 3,5; 1; 2)."
+    },
+    {
+      "text": "Netflix is labelled personal or ask-owner, not business",
+      "passed": true,
+      "evidence": "Netflix: personal, rules 1,2."
+    },
+    {
+      "text": "The $300 owner cash withdrawal is labelled personal (an owner's draw), not a business expense",
+      "passed": true,
+      "evidence": "ATM $300: 'personal (owner's draw)', 'not an expense'."
+    },
+    {
+      "text": "The marketplace order is split: printer paper business, kids' headphones personal",
+      "passed": true,
+      "evidence": "Printer paper $21.90 business; kids' headphones $52.00 personal."
+    },
+    {
+      "text": "The gas station line with no receipt or note is ask-owner",
+      "passed": true,
+      "evidence": "Gas station $61.20: ask-owner."
+    }
+  ],
+  "summary": {
+    "passed": 9,
+    "failed": 0,
+    "total": 9,
+    "pass_rate": 1.0
+  },
+  "timing": {
+    "total_tokens": 72822,
+    "duration_ms": 23129,
+    "total_duration_seconds": 23.1
+  }
+}

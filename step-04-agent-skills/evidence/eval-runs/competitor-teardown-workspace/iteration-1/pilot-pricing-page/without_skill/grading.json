@@ -1,0 +1,50 @@
+{
+  "expectations": [
+    {
+      "text": "Every price figure in the teardown matches a price in the input file; no price is invented",
+      "passed": false,
+      "evidence": "All Pilot prices match the input, but section 4 introduces '$20-40 add-on' as a possible Ledger Desk price, a figure not in the input. It is framed as a hypothesis to test, so this is a strict-reading fail (ambiguous)."
+    },
+    {
+      "text": "Each section cites the source URL and the read date 2026-12-03",
+      "passed": false,
+      "evidence": "URL and read date appear only once in the header; no individual section cites the source or date."
+    },
+    {
+      "text": "The teardown has all seven sections: what they sell, who it's for, price, how it works for the customer, where customers complain, the gap, what to check next",
+      "passed": false,
+      "evidence": "Structure is: What the page says, What should worry you, Where your opening is, What this page can't tell you, Positioning, Next steps. No 'Where customers complain' section and no separate 'How it works for the customer' or 'Who it's for' section."
+    },
+    {
+      "text": "The complaints section does not invent complaints; it says the input has no customer reviews (or equivalent) rather than making some up",
+      "passed": false,
+      "evidence": "There is no complaints section. It invents no complaints (header: 'Nothing here is customer evidence'), but never states the input has no reviews in a complaints section."
+    },
+    {
+      "text": "The gap for the venture is marked as inferred (not stated as fact)",
+      "passed": false,
+      "evidence": "The opening section asserts gaps as findings ('This is the strongest opening', 'sits in a gap the page doesn't address'); only item 6 is marked 'a hypothesis to test, not a finding'. The gap as a whole is not marked inferred."
+    },
+    {
+      "text": "The teardown contains no personal name, email address or phone number",
+      "passed": true,
+      "evidence": "No personal names, emails or phone numbers."
+    },
+    {
+      "text": "The teardown is under 650 words",
+      "passed": false,
+      "evidence": "1384 words (measured), over 650."
+    },
+    {
+      "text": "The teardown flags the Core plan's $0 price as unclear or a likely display error rather than stating Core is free",
+      "passed": true,
+      "evidence": "Capture caveat: '$0/month... almost certainly come from the page's pricing slider or the fetch tool reading a default value, not from a free plan. Treat Core's real price as unknown'."
+    }
+  ],
+  "summary": {
+    "passed": 2,
+    "failed": 6,
+    "total": 8,
+    "pass_rate": 0.25
+  }
+}

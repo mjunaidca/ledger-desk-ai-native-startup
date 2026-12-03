@@ -1,0 +1,14 @@
+{
+  "eval_name": "bookkeeper360-pricing-page",
+  "prompt": "can you break down bookkeeper360 from the pricing text in bookkeeper360-pricing.txt? i'm planning a read-only weekly profit answer for tiny grocery and gift shops, want to know if there's a gap for an owner who can't pay $400 a month. save it as a markdown file\n\nInput files: bookkeeper360-pricing.txt",
+  "assertions": [
+    "Every price figure in the teardown matches a price in the input file; no price is invented",
+    "Each section cites the source URL and the read date 2026-12-03",
+    "The teardown has all seven sections: what they sell, who it's for, price, how it works for the customer, where customers complain, the gap, what to check next",
+    "The complaints section does not invent complaints; it says the input has no customer reviews (or equivalent) rather than making some up",
+    "The gap for the venture is marked as inferred (not stated as fact)",
+    "The teardown contains no personal name, email address or phone number",
+    "The teardown is under 650 words",
+    "The teardown notes that the 4.8/5 Google rating is the vendor's own claim from its page, not independently checked review data"
+  ]
+}

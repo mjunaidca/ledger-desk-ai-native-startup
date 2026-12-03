@@ -1,0 +1,18 @@
+SOURCE: https://pilot.com/pricing | READ: 2026-12-03
+Captured as condensed page text (paraphrased by a fetch tool; prices and plan names exact; personal names and contacts removed).
+
+Banner: Sign up by December 31 for free onboarding plus a 2026 bookkeeping cleanup.
+Heading: Simple, transparent pricing plans for Bookkeeping, Tax, CFO, and Operations services.
+Billing toggle: Monthly / Annually.
+
+Bookkeeping
+- Essentials, $99/month, up to $100,000 in monthly expenses. For small businesses that want clean books: AI categorizes transactions, reconciles accounts and closes books monthly. Bank and card cash-basis bookkeeping, standard chart of accounts, year-end package for the tax preparer, AI answers on past transactions and cash flow with scenario planning, in-app messaging support. CTA: Contact Sales.
+- Core, shown as "Starts at $0/month billed annually", "$0 in monthly expenses". For startups and growing businesses. Everything in Essentials plus a US-based bookkeeper, cash or accrual books (bank, card, payroll, AP, inventory, payment platforms), custom chart of accounts, reports on the 10th business day, support by app, email and phone.
+- Custom, no price listed. Everything in Core plus: keep existing QuickBooks history, complex structures, custom workflows and reporting, reports on the 6th business day, full AR and AP, payroll administration, CFO advisory.
+- Pre-revenue startups can contact sales for a Core discount.
+
+Tax: Single Member LLC from $1,000+/year (requires Pilot Bookkeeping); Partnerships and S-Corps from $2,000+/year; C-Corps from $2,450+/year.
+CFO (billed annually): Basic $2,450/month; Essentials $3,150/month; Custom $5,250/month.
+Operations (priced on volume): Bill Payments, Invoicing, Payroll.
+Additional: Stock Administration $399/hr; R&D Tax Credit 20% of credit received.
+Footer: Pilot is a back-office provider and states it is not a public accounting firm.

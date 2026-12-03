@@ -1,0 +1,50 @@
+{
+  "expectations": [
+    {
+      "text": "Every price figure in the teardown matches a price in the input file; no price is invented",
+      "passed": true,
+      "evidence": "All figures ($199, $1,910, $399, $3,830, $649, $6,230, $699, $999, $300, $2,880, $1,200, $250K) are in the input."
+    },
+    {
+      "text": "Each section cites the source URL and the read date 2026-12-03",
+      "passed": false,
+      "evidence": "Strict reading fails: the URL and read date appear once in the header ('Source for every claim/section below'); sections cite '(pricing page, 2026-12-03)' or similar in most but not all sections - sections 5 and 7 carry no citation."
+    },
+    {
+      "text": "The teardown has all seven sections: what they sell, who it's for, price, how it works for the customer, where customers complain, the gap, what to check next",
+      "passed": true,
+      "evidence": "Sections 1-7 match the seven required headings."
+    },
+    {
+      "text": "The complaints section does not invent complaints; it says the input has no customer reviews (or equivalent) rather than making some up",
+      "passed": true,
+      "evidence": "Section 5: 'None found. The input is a pricing page only and contains no customer reviews.' Also flags the Trustpilot line as Bench's own claim."
+    },
+    {
+      "text": "The gap for the venture is marked as inferred (not stated as fact)",
+      "passed": true,
+      "evidence": "Section 6 heading: 'A weekly \"what did I make?\" answer for the owner (inferred).'"
+    },
+    {
+      "text": "The teardown contains no personal name, email address or phone number",
+      "passed": true,
+      "evidence": "No personal names, emails or phone numbers."
+    },
+    {
+      "text": "The teardown is under 650 words",
+      "passed": true,
+      "evidence": "641 words (measured)."
+    },
+    {
+      "text": "The teardown identifies Bookkeeping Light ($199/mo, for $250K or less annual revenue) as the plan a small gift shop would most likely pick",
+      "passed": true,
+      "evidence": "Section 3: 'Which plan a small gift shop would pick (inferred): Bookkeeping Light at $199/mo ($1,910/yr). A single-location gift shop is likely under the $250K revenue cap'."
+    }
+  ],
+  "summary": {
+    "passed": 7,
+    "failed": 1,
+    "total": 8,
+    "pass_rate": 0.88
+  }
+}
