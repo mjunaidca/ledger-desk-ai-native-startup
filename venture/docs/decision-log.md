@@ -37,3 +37,12 @@ Three biggest unknowns:
 3. Who buys first, owners or preparers; one shop type is not chosen yet (step 7).
 
 Biggest fear: a wrong number hurting a customer's taxes.
+
+## 3 December 2026: step 2, the tiny worker's caps and model
+
+Drafted by Claude from the founder's choices; to be confirmed by the founder.
+
+- Model: Claude Haiku 5.5, the cheapest current model ($0.10 in, $0.50 out per million tokens), for a one-tool categorizing task.
+- Caps in code, not left to the model: five turns and five cents per run. The Console adds $5 a month on both the academy workspace and the organization.
+- The cost cap is checked after each call, not before. Chosen to skip a worst-case check before each call: at Haiku prices one call can overshoot by about $0.001, and the turn cap stops the loop first. Revisit when a costlier model or a large max_tokens is used.
+- When no category fits, the worker says "No category fits" and suggests 6090 Uncategorized - Ask the Owner; it never invents a category.
