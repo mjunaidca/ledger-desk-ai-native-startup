@@ -32,7 +32,7 @@ My own words, rewritten after this step's run (3 December 2026). Claude joined m
 3. **A tool:** This is an action an agent can ask our code to run, from the list of available tools we give the agent
 4. **An agent loop:** Our code calls the model, runs any tool it asks for, sends the result back, and repeats until the goal is met, the turn cap hits, or the cost cap hits.
 5. **An MCP server:** An MCP server ships a set of tools and can include prompts/resources as well. It is an open standard adopted by most major AI labs and shipped in agent SDKs. Now the agent loop calls the MCP server with the tool name and its input, similar to a local tool call. What it changes: the same tool can be used by Claude, ChatGPT and our own worker.
-6. **An AI Worker:** An agent loop plus governance, controls, the ability to run 24/7, well-defined scopes, memory, surviving a crash, a human reviewer, and a defined job with a cost per result; my tiny worker has none of these yet.
+6. **An AI Worker:** An agent loop plus governance, controls, the ability to run 24/7, well-defined scopes, memory, surviving a crash, a human reviewer, and a defined job with a cost per result. My tiny worker has controls (the 5-turn cap and the $0.05 cap) but lacks memory, surviving a crash, a reviewer, and a defined job with a cost per result.
 
 ## Gilsdorf grades
 
