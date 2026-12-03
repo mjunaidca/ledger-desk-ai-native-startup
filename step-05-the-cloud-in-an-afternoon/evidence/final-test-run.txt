@@ -1,0 +1,49 @@
+Thu Dec  3 20:23:21 UTC 2026
+
+> test
+> vitest run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/Users/mjs/Documents/code/mjunaidca/learn-ai-native-startup/venture/toolkit/cloud-afternoon[39m
+
+(node:4838) Warning: SECURITY WARNING: The SSL modes 'prefer', 'require', and 'verify-ca' are treated as aliases for 'verify-full'.
+In the next major version (pg-connection-string v3.0.0 and pg v9.0.0), these modes will adopt standard libpq semantics, which have weaker security guarantees.
+
+To prepare for this change:
+- If you want the current behavior, explicitly use 'sslmode=verify-full'
+- If you want libpq compatibility now, use 'uselibpqcompat=true&sslmode=require'
+
+See https://www.postgresql.org/docs/current/libpq-ssl.html for libpq SSL mode definitions.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ [32m✓[39m test/rows.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 49[2mms[22m[39m
+ [32m✓[39m test/wall.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 8454[2mms[22m[39m
+   [32m✓[39m the wall, as toolkit_owner [2m(3)[22m
+     [33m[2m✓[22m[39m as shop-a, returns only shop-a's rows[33m 954[2mms[22m[39m
+     [33m[2m✓[22m[39m as shop-a asking for shop-b's rows, returns nothing[33m 999[2mms[22m[39m
+   [32m✓[39m the wall, as toolkit_worker [2m(3)[22m
+     [33m[2m✓[22m[39m as shop-a, returns only shop-a's rows[33m 952[2mms[22m[39m
+     [33m[2m✓[22m[39m as shop-a asking for shop-b's rows, returns nothing[33m 940[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[32m8 passed[39m[22m[90m (8)[39m
+[2m   Start at [22m 01:23:22
+[2m   Duration [22m 8.70s[2m (tests 99%, import 1%)[22m
+
+
+5be4578dcd5c0737b62ba49903785e3a23f2f6440a7d03f5eab6b477b3d8c5ac  package.json
+373106253c78f05937caaac66eb3fd1cd186b62f01ecc1f77e512b6487614561  package-lock.json
+48f2e4c4f5706d579c584d53c9b8664db9b401f17191fe89af4cad9f834f9fb9  wrangler.jsonc
+cf9859acb5e0ddcf2fffbeb71c9ddd9e7963591eb757c591faf068c4e457160e  tsconfig.json
+bdab60705449cf6e79cb80631f730c30ab4d1ee23d769e4c5fb7079c996d307d  .dev.vars.example
+6eb3c7efd640cbe8e55e40ed1ae240522b0978928505a7eba1adc60522e3452a  src/company.ts
+58b7adeabac2289b577bf7198f02e32708bbeb7c268631be13f82ffefa3b70c4  src/counter.ts
+861a0e6083fb55c40cebaca52a28442795a66c6119c07741f7cc321ff7e21c81  src/devvars.ts
+380707a458c6e7ae3917f0278343d963c8d5af2eafd84c69f7eb2ec44e0e36b4  src/index.ts
+4f09a53e94cc47e4a9cfe4cb170a1839c53f3a63c2c710209fb0b9dd0889024b  src/notes.ts
+34b22fc09444c70d4a09d6de2281f8f30b82a970c7e8a4bb4bc194bad9c35f44  src/rows.ts
+faa3d86652ddcb90ed3eda098cb662bdfcfa062b0cfc33cd84170bef085e7f66  test/rows.test.ts
+f416d27f7b416049efc809433da5bff9c69c27b2718dc5556849811e07176100  test/wall.test.ts
+2d4f5e30bf9028aa02361e322a4cd7c85c1fe088799a1f9b061828a750cdd1cb  scripts/force.ts
+8d5e15d6ff90106aeddc418d7142207938f776c989a76bfa9f316c91fc0d02df  scripts/setup-db.ts
+9abc0124ffe40dd4caf1b68dc081e5f6f23ace922e6833e0239ba40d78cb1bcc  migrations/001_notes.sql
+2450e1095ebfde4395d6f634f046e108fe5129ee8478804fd0c836353060c524  migrations/002_seed.sql

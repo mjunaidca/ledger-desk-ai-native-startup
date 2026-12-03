@@ -1,0 +1,9 @@
+# Copy to .dev.vars (git-ignored) and fill in ADMIN_DATABASE_URL only.
+# scripts/setup-db.ts writes the other two lines itself, with new passwords.
+
+# Neon console > project ledger-desk-academy > Connect > role neondb_owner
+ADMIN_DATABASE_URL="postgresql://neondb_owner:<password>@<host>/neondb?sslmode=require"
+
+# Written by setup-db. The Worker uses DATABASE_URL (role toolkit_worker).
+DATABASE_URL=""
+OWNER_DATABASE_URL=""

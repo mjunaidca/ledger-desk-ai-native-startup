@@ -1,0 +1,63 @@
+# Step 5 notes
+
+**Done when:** we have a TypeScript Worker here `venture/toolkit/cloud-afternoon/` with three routes: `/hello`, `/count/<company>` and `/rows`; three tests pass (company A sees only A's rows, A asking for B's rows gets nothing, no company set gets nothing), and the owner-role tests failed first when FORCE ROW LEVEL SECURITY was removed; `cloud.png` shows the deployed `/rows`; and every resource is deleted, as `CLEANUP.md` records.
+
+## Alert first
+
+Rule for this step: we turn on a billing notification in the Cloudflare dashboard and note the Neon plan's limits, both here, and nothing deploys until both are set.
+
+Drafted by Claude from what I reported and what Claude checked; to be confirmed by me.
+
+- **Cloudflare:** a budget alert, "Billing Budget Alert", at **$5 USD**, emailed to me (Account settings > Alerts), set on 3 December 2026 before the first deploy. Evidence: `alert-cloudflare.png`, the saved alert's edit page (Claude covered my email address before saving it). The edit page shows no product filter.
+- **Neon:** a separate free organization, `ledger-desk-academy`, with one project of the same name (Postgres 18, AWS us-east-2), made only for this academy (see the decision log). Free plan limits from [Neon's plans page](https://neon.com/docs/introduction/plans) (updated 1 December 2026): 100 CU-hours of compute per project per month, compute up to 2 CU and scaling to zero after 5 minutes idle, 1 GB of storage per project (20 GB across the org), 5 GB of data transfer out per project per month, 10 branches per project. Hitting a limit suspends compute or blocks writes until the next month; it never deletes data and never bills. Neon's API for this project showed the same 1 GB and 2 CU limits and a quota reset on 1 January 2027.
+- **Order:** the alert was set before the first deploy; its screenshot and the Neon limits were recorded after the deploy (3 December 2026). "Set before the deploy" rests on my word and the thread: my first screenshot of the alert form went to Claude at 19:27 UTC, the deploy ran at about 20:15 UTC.
+
+## What I did
+We made a CF Worker for a multi-tenant setup.
+
+Facts behind it (drafted by Claude, confirmed by me):
+- `venture/toolkit/cloud-afternoon/`: a TypeScript Worker, `ledger-desk-toolkit`, with `/hello`, `/count/<company>` (a Durable Object named `company:<company>`) and `/rows` (Neon table `notes`, row-level security enabled and forced, policy `USING` and `WITH CHECK` on `app.company_id`, set per transaction with `set_config(..., true)`).
+- Two database roles, neither with BYPASSRLS: `toolkit_owner` owns the table, `toolkit_worker` is the Worker's login with only `SELECT` and `INSERT`. `scripts/setup-db.ts` makes them with random passwords and writes them into the git-ignored `.dev.vars` without printing them.
+- No company set: the Worker refuses with 400 before any query, and the database returns zero rows if a query runs anyway (both are tested).
+- Tests on my Mac against Neon: with FORCE off, the 3 owner-role wall tests failed (shop A saw shop B's rows; no company saw all 4 rows) and the 3 worker-role tests passed; with FORCE on, 8 of 8 passed (`evidence/wall-tests-mac.md`). Final run before deleting Neon: 8 of 8 at 20:23 UTC, with SHA-256 checksums of all 17 code files (`evidence/final-test-run.txt`).
+- Deployed with `wrangler deploy`; the three routes answered live, and shop A asking for shop B got `[]` (`evidence/deployed-routes.md`, `cloud.png`, `rows-no-company.png`).
+- Deleted everything, one resource at a time, as `CLEANUP.md` records (8 rows), including my first stray Neon project.
+
+## Deviations (one paragraph each; facts drafted by Claude, confirmed by me)
+Facts for each, drafted by Claude; I confirmed them as written on a card.
+1. **Two roles, and fail-first only for the owner.** Prompt 5 asks for each test to fail when FORCE is removed. Postgres applies policies to any role that doesn't own the table whether or not FORCE is set, so the worker-role tests can't fail that way. I chose an owner role and a worker role, with the tests run as both: the 3 owner tests failed without FORCE; the 3 worker tests passed both times, which proves the Worker's real login is walled even without FORCE. Neon's own `neondb_owner` can bypass row-level security, so no test uses it.
+2. **An error before the query, not only zero rows.** The README's rail is zero rows when no company is set. I added a 400 in the Worker before any query, because an empty list can look like "$0 sales". Zero rows stays as the database's guard and is tested.
+3. **Tests can't run after cleanup.** The wall tests need the live database, which the step deletes. The final run (8 of 8) was saved with checksums of every code file just before the delete; the tagged commit's files match them.
+4. **Alert evidence after the deploy.** The $5 Cloudflare alert was set before the first deploy, but its screenshot and the Neon plan limits were recorded after it.
+5. **Built in Claude's container, run on my Mac.** Claude wrote and first tested the code in its cloud container against a local Postgres set up like Neon; every test result in the evidence ran on my Mac against Neon.
+6. **`cloud.png` is a terminal.** A browser can't send the `x-test-company` header, so `cloud.png` shows the curl calls against the deployed address.
+7. **A separate Neon org.** The toolkit used a new free Neon org, `ledger-desk-academy`; my first try made a project in my personal org, deleted in `CLEANUP.md` row 6.
+
+## Known gaps (drafted by Claude, confirmed by me)
+- The worker-role wall tests were never seen failing: removing FORCE can't make them fail (deviation 1), and the database is now deleted. Showing it would need `DISABLE ROW LEVEL SECURITY` on a rebuilt database.
+- `WITH CHECK` and the worker's `INSERT` grant are not tested: nothing writes through the Worker yet.
+- The "no company set" test runs on a connection that set a company in an earlier transaction, so the setting reads as an empty string, not NULL. Both give zero rows; a fresh connection would test the NULL case.
+
+## Spend (facts drafted by Claude, confirmed by me)
+- Cloudflare: Workers Free plan, $0; budget alert at $5 never fired.
+- Neon: Free plan, $0; about 5 minutes of compute used before the project was deleted.
+- Claude: my Max plan; no API key was used in this step.
+
+## Gilsdorf grades
+Claude's review and a second, independent review are in `review.md` (both 7.0/10 before my own parts).
+
+My grades (picked on a card from Claude's options):
+- Correctness 8/10: 8 of 8 tests pass and the owner tests failed without FORCE (`evidence/wall-tests-mac.md`); the worker-role tests were never seen failing and nothing tests writes (Known gaps).
+- Safety, isolation and privacy 9/10: the wall is proven as both roles, no secrets in any file, email covered in the screenshot, $0 spend, everything deleted (`CLEANUP.md`).
+- Clarity 8/10: evidence files and `CLEANUP.md` are clear; most of these notes were drafted by Claude.
+
+## What I would do differently
+Before writing the wall tests, I would decide which role owns each table. Postgres skips row-level security for the table's owner unless FORCE is on, and I found that out mid-step, which is why the worker tests could never fail first. From now on, every table that holds a company's data gets row-level security, enabled and forced, and the app logs in as a role that doesn't own the table.
+
+<!-- Rewritten by Claude at my request on 2026-12-04, from my words: "I will decide which Postgres features to use when designing the next thing. And will always use RLS". -->
+ And will always us RLS
+
+## Reflection
+- **What I learned:** with FORCE off, Postgres skips policies and the owner sees every shop's rows.
+- **What was hard, and how I got past it:** understanding the Postgres RLS part; the FORCE-off test run and its failures got me past it. Once done, it feels easy and makes Postgres more reliable to use.
+- **What I will learn next:** 3 more Postgres features and their limitations, by 7 December 2026.

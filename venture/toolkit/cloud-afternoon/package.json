@@ -1,0 +1,29 @@
+{
+  "name": "cloud-afternoon",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "setup-db": "tsx scripts/setup-db.ts",
+    "force": "tsx scripts/force.ts"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.2.2"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261202.1",
+    "@types/node": "^24.19.4",
+    "@types/pg": "^8.15.6",
+    "pg": "^8.23.1",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.171.0",
+    "tsx": "^4.23.15"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  // Step 5 toolkit Worker: delete it at the end of the step (see CLEANUP.md).
+  "name": "ledger-desk-toolkit",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-03",
+  "compatibility_flags": ["nodejs_compat"],
+  "durable_objects": {
+    "bindings": [{ "name": "COUNTER", "class_name": "CompanyCounter" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["CompanyCounter"] }]
+}
