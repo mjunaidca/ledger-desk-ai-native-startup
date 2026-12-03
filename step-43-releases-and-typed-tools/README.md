@@ -83,7 +83,7 @@ Read book lessons 36.5 to 36.9. Write failing tests: a release is immutable once
 **3. Releases and the canary.**
 
 ```text
-Build candidate states, immutable releases with a manifest (what is in it, from which candidates, gated how, approved by whom), the canary on about one assignment in ten per company, comparison against the current release, and automatic and manual rollback. Run the tests after each part. Then release one approved lesson from step 42 to a made-up company and show me the canary's comparison.
+Build candidate states, immutable releases with a manifest (what is in it, from which candidates, gated how, approved by whom), the canary on a share of assignments per company that I choose (about one in ten is a sensible start; record my choice in venture/docs/decision-log.md), comparison against the current release, and automatic and manual rollback. Run the tests after each part. Then release one approved lesson from step 42 to a made-up company and show me the canary's comparison.
 ```
 
 **4. From reasoning to code.**
@@ -98,10 +98,10 @@ From my experience records, list the activities the worker repeats most that a p
 Add a learning budget per company with stop rules from book lesson 36.7. Then write docs/learning-report.md: verified autonomy rate and cost per assignment before and after the release and the typed tool, and whether learning paid for itself as book lesson 37.5 works it out. Use measured numbers only, and say how many assignments they rest on.
 ```
 
-**6. Talk it through with your co-founder.** Plan for a bad release. Claude Code or Codex is your co-founder: it asks, challenges and proposes, and you decide.
+**6. Talk it through with your co-founder.** Defend your release rules, then plan for a bad release. Claude Code or Codex is your co-founder: it asks, challenges and proposes, and you decide.
 
 ```text
-Walk me through what happens if tomorrow's release makes the worker worse for one company only. Ask me when we would notice, who would notice first and how fast we could roll back, and point out every step that depends on me being awake. Ask one question at a time, say plainly when you disagree, and don't change any files unless I ask you to. Record any decision we make in venture/docs/decision-log.md.
+Argue against my canary share and my rollback rule as well as you can: what a smaller or larger canary would catch or cost us, and what my rule would miss. I decide whether to keep or change them. Then walk me through what happens if tomorrow's release makes the worker worse for one company only. Ask me when we would notice, who would notice first and how fast we could roll back, and point out every step that depends on me being awake. Ask one question at a time, say plainly when you disagree, and don't change any files unless I ask you to. Record any decision we make in venture/docs/decision-log.md, with who decided.
 ```
 
 **7. Improve, check and commit.** Paste the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step) and let Claude improve the work in rounds. Then, in GitHub Desktop, read the whole diff (no secrets, no personal details, no customer data), commit it as `step-43: <what you did>`, tag it `step-43-done` in **History**, and click **Push origin**.
@@ -124,6 +124,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] `learning-report.md` gives the verified autonomy rate and cost per assignment before and after, from measured numbers
 - [ ] Tenant isolation: a company's release and canary only ever run on that company's assignments, with a test
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
+- [ ] **Decision log:** this step's main decision is in `venture/docs/decision-log.md`, with the options you weighed and who decided it; the step's main decision is yours, made before your AI argued the other side
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-43-done` and pushed
 

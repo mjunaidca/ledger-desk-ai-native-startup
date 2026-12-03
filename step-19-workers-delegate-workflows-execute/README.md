@@ -87,10 +87,10 @@ In `venture/product/`:
 You are my co-founder for this step. Read AGENTS.md, step-19-workers-delegate-workflows-execute/README.md, venture/CLAUDE.md, venture/product/CLAUDE.md and my NOTES.md from the previous step. Tell me in a few lines what this step asks of me and of you, what you need from me first, and which commands you will need my permission to run. Don't change any files yet.
 ```
 
-**2. Choose the mechanism for each job.**
+**2. Choose the mechanism for each job.** Decide first, yourself: for each piece of work in your slice, write in `venture/docs/decision-log.md` whether it belongs in the worker's Durable Object, a Workflow, a Queue or a schedule, and why. Then let your co-founder challenge it.
 
 ```text
-Read book lessons 34.1 and 34.2 and my spec. For each piece of work in my slice, say whether it belongs in the worker's Durable Object, a Workflow, a Queue or a schedule, and why. Add the result to venture/product/CLAUDE.md as an architecture decision. Don't write code yet.
+Read book lessons 34.1 and 34.2, my spec and my choices in venture/docs/decision-log.md. Don't make the choices for me: for each piece of work, say whether you would put it somewhere else and why, and ask me about the one you disagree with most, one question at a time. I decide. Then add my final choices to venture/product/CLAUDE.md as an architecture decision. Don't write code yet.
 ```
 
 **3. Tests for the handoff, first.**
@@ -107,10 +107,10 @@ Read book lesson 34.4 and Lab 34, and the Workflows docs. Build my main business
 
 **5. Run one process for real.** On the dev branch, run one full process for a made-up company, approve as the reviewer, and save the Workflow's step history as `workflow.png` in your step folder.
 
-**6. Talk it through with your co-founder.** Find where a customer could lose money. Claude Code or Codex is your co-founder: it asks, challenges and proposes, and you decide.
+**6. Talk it through with your co-founder.** Defend your mechanisms, then find where a customer could lose money. Claude Code or Codex is your co-founder: it asks, challenges and proposes, and you decide.
 
 ```text
-Walk me through one business process from webhook to finished record, and ask me where a customer could lose money if it went wrong. For each place I name, show me the test that covers it, or say that none does. Ask one question at a time, say plainly when you disagree, and don't change any files unless I ask you to. Record any decision we make in venture/docs/decision-log.md.
+Pick the mechanism choice in my architecture decision you think is weakest, and argue for the alternative as well as you can, with our own numbers (cost, delay, and what happens on a crash). I decide whether to keep or change it. Then walk me through one business process from webhook to finished record, and ask me where a customer could lose money if it went wrong. For each place I name, show me the test that covers it, or say that none does. Ask one question at a time, say plainly when you disagree, and don't change any files unless I ask you to. Record any decision we make in venture/docs/decision-log.md, with who decided.
 ```
 
 **7. Improve, check and commit.** Paste the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step) and let Claude improve the work in rounds. Then, in GitHub Desktop, read the whole diff (no secrets, no personal details, no customer data), commit it as `step-19: <what you did>`, tag it `step-19-done` in **History**, and click **Push origin**.
@@ -135,6 +135,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] The coordinator holds a budget, locks and a stop switch, with a test for the stop switch
 - [ ] Tenant isolation: the process ID, the lock and every event carry the company, and a test proves an event for one company can't start or change another company's process
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
+- [ ] **Decision log:** this step's main decision is in `venture/docs/decision-log.md`, with the options you weighed and who decided it; the step's main decision is yours, made before your AI argued the other side
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-19-done` and pushed
 

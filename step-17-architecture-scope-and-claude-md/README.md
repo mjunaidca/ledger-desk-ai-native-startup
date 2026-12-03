@@ -95,7 +95,7 @@ The two faces sit on four layers you own. Your `architecture.md` fills in this d
 
 > 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** This step writes the briefs every later build step uses.
 
-> 🦄 **One human and AI: the three roles Claude Code or Codex plays in this step.** As your **co-founder**, it asks what you are leaving out, and why. As your **developer**, it writes the architecture, the scope and the session settings. As your **domain expert**, it checks that the slice is one real piece of work a professional would recognize. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
+> 🦄 **One human and AI: the three roles Claude Code or Codex plays in this step.** As your **co-founder**, it asks what you are leaving out, and why. As your **developer**, it completes and checks the architecture you sketched, and writes the scope and the session settings. As your **domain expert**, it checks that the slice is one real piece of work a professional would recognize. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
 
 > 🔁 **Building with Codex?** This step's book lessons are written for Claude Code. [This table](../docs/panaversity-ai-method.md#if-you-build-with-codex) maps each Claude Code setting they use to its Codex equivalent.
 
@@ -105,13 +105,13 @@ The two faces sit on four layers you own. Your `architecture.md` fills in this d
 You are my co-founder for this step. Read AGENTS.md, step-17-architecture-scope-and-claude-md/README.md, venture/CLAUDE.md, venture/product/CLAUDE.md and my NOTES.md from the previous step. Tell me in a few lines what this step asks of me and of you, what you need from me first, and which commands you will need my permission to run. Don't change any files yet.
 ```
 
-**2. Choose the slice.**
+**2. Choose the slice.** Write three candidate slices yourself first in `NOTES.md`: for each, the outcome a customer pays for and what it leaves out.
 
 ```text
-Read venture/docs/idea-gate.md, solution-concept.md, review-contract.md and the expert's approved rules in venture/ksor/. Help me choose the first complete slice: one outcome a customer pays for, covered end to end. Give me three candidates, and for each what it includes, what it leaves out, and whether a pilot customer would pay for it alone. I'll choose. Don't write files yet.
+Read venture/docs/idea-gate.md, solution-concept.md, review-contract.md and the expert's approved rules in venture/ksor/. Read the three candidate slices in my NOTES.md: each should be one outcome a customer pays for, covered end to end. Don't replace them. For each, tell me what it really includes, what it leaves out, and whether a pilot customer would pay for it alone, and name a fourth candidate only if mine all fail that test. I'll choose, and you log it in venture/docs/decision-log.md with who decided. Don't write files yet.
 ```
 
-**3. Write the architecture.**
+**3. Write the architecture.** Be the architect: before your AI writes anything, sketch `venture/product/docs/architecture.md` yourself from the diagram above, in boxes and arrows: your channels, what each face does, the core, where trust is checked and which accounts hold the data. The patterns in the first prompt are the academy's rails and defaults; the sketch is yours.
 
 ```text
 Grow venture/product/CLAUDE.md with the architecture for the slice I chose: the patterns (one Durable Object per conversation, one Workflow per business process, Neon with forced row-level security for records, the company always from the signed-in user, side effects saved with api.memo before any outside call, and the book's three records: the KSoR in venture/ksor/ as the only source of the expert's rules, an SSoR case file per matter, and a DSoR governed door: one port in src/dsor/ for the customer's own records, with adapters behind it, through which every action passes identity, authority, rules, approval and evidence, so no tool reads or writes that data except through the door), the dependencies to avoid and why, the trade-offs I accept, the commands, and a "never" list. For each decision, give the reason in one line. Keep it under 120 lines; link to longer docs rather than growing it.
@@ -120,7 +120,7 @@ Grow venture/product/CLAUDE.md with the architecture for the slice I chose: the 
 Then map it onto the four layers and the book's six:
 
 ```text
-Read docs/universal-ai-application.md. Draft venture/product/docs/architecture.md for my product, following its four layers, with a table mapping my product onto the book's six layers (channels, runtime, memory, KSoR, SSoR, DSoR): the channels my customers use (which AI apps, which of my own channels), what each face does, the tools, skills and rules in the core, how trust is checked on every call, and which accounts hold the data. Mark each part "slice" or "later" and name the step that builds it. Flag anything that would put a rule only in one face, a rule anywhere but the KSoR, memory deciding anything, or a customer record only inside a chat. Show me the draft before you write it.
+Read docs/universal-ai-application.md. Read my sketch in venture/product/docs/architecture.md. Don't redraw it: complete it, following the guide's four layers, with a table mapping my product onto the book's six layers (channels, runtime, memory, KSoR, SSoR, DSoR): the channels my customers use (which AI apps, which of my own channels), what each face does, the tools, skills and rules in the core, how trust is checked on every call, and which accounts hold the data. Mark each part "slice" or "later" and name the step that builds it. Flag anything that would put a rule only in one face, a rule anywhere but the KSoR, memory deciding anything, or a customer record only inside a chat. Where you would draw something differently, say why and ask me; I decide. Show me the changes before you write them.
 ```
 
 **4. Write the scope.**
@@ -169,6 +169,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] `spec.md` has at least eight failure cases, written before any product code
 - [ ] `data-permission.md` lists the data the slice touches, with pilot customers' written permission (redacted) or the pending requests
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
+- [ ] **Decision log:** this step's main decision is in `venture/docs/decision-log.md`, with the options you weighed and who decided it; the step's main decision is yours, made before your AI argued the other side
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-17-done` and pushed
 

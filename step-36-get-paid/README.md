@@ -92,10 +92,10 @@ If a pilot customer pays for real, a redacted invoice in `venture/evidence/payme
 You are my co-founder for this step. Read AGENTS.md, step-36-get-paid/README.md, venture/CLAUDE.md, venture/product/CLAUDE.md and my NOTES.md from the previous step. Tell me in a few lines what this step asks of me and of you, what you need from me first, and which commands you will need my permission to run. Don't change any files yet.
 ```
 
-**2. Choose the plan.**
+**2. Choose the plan.** Decide first, yourself: write in `venture/docs/decision-log.md` which pricing model you would choose (by seat, by organization, by subscription or by use) and why, and commit it before you ask your AI.
 
 ```text
-Read venture/docs/unit-economics.md, my pilots' contracts of success and book lesson 37.4. Lay out plans by seat, by organization, by subscription and by use for my product, with what each would have charged my pilot customers last month and the margin at each. Recommend one, but let me choose. Write my choice and its limits in venture/docs/pricing.md.
+Read venture/docs/unit-economics.md, my pilots' contracts of success and book lesson 37.4. Lay out plans by seat, by organization, by subscription and by use for my product, with what each would have charged my pilot customers last month and the margin at each. Don't recommend one: compare the numbers with the choice I logged in venture/docs/decision-log.md, tell me where they argue against it, and ask me one question at a time. I decide. Write my choice and its limits in venture/docs/pricing.md.
 ```
 
 **3. Tests first, then billing.**
@@ -142,6 +142,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] If a customer paid for real, a redacted invoice is in `venture/evidence/payments/`
 - [ ] Tenant isolation: one company's usage never appears on another's invoice, with a test
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
+- [ ] **Decision log:** this step's main decision is in `venture/docs/decision-log.md`, with the options you weighed and who decided it; the step's main decision is yours, made before your AI argued the other side
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-36-done` and pushed
 
