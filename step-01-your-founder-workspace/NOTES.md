@@ -46,6 +46,15 @@ New Claude Code session in Claude Desktop, 3 December 2026. Screenshots in `scre
 
 I will build a demo, as we now have the StockRoom MCP baseline, as I start reaching out for interviews, to get serious customers, not those who agree politely.
 
+## Practice questions (answered 4 Dec 2026, after the tag)
+
+Answered on my own, no AI, before opening the answers. Claude placed my letters and scored them against the answer key (letters and domain lines only).
+
+My answers: 1 B, 2 D, 3 A, 4 C, 5 A, 6 B, 7 C, 8 B, 9 C, 10 D (no guesses)
+My notes while answering: Q1, "why not A, if the model is frontier? Here we don't know which model." Q2, "A was a good distractor."
+Score: 9/10 (right but guessed: 0)
+Missed: Q4 (choose two; I gave one letter). Domain 1 (1.1)
+
 ## Reflection
 
 - What I learned: I thought just build and reach out, now I think about the idea first from all aspects and plan outreach from the start, because I know building is easier; knowing what to build and executing it as a solo founder is challenging.
