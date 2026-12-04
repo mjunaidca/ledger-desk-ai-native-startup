@@ -82,6 +82,7 @@ The expert-in-the-middle grows more valuable as it learns, and that learning is 
 | A vendor's API terms forbid or restrict what you do | Read the terms and the marketplace rules before you build (step 44), and keep a direct channel from the start |
 | A vendor changes or breaks its API | Contract tests against each sandbox, run nightly; a stale-data rule; the adapter declares what it can't do |
 | Rate limits cap your growth | Respect them in the adapter, cache only what the mirror rule allows, and talk to the vendor about higher tiers |
+| The platform shuts you out, changes its terms or raises its prices | Run the platform cut-off test in step 44 from your own data, rehearse it in staging, and keep your own billing relationship and a direct channel from the start |
 | The incumbent builds the same AI feature | Your moat is the expert's knowledge, the edge cases and the evidence of results (step 44), not the integration |
 | Privacy rules differ across countries | [Founding across borders](founding-across-borders.md) and the security and compliance work in steps 24 and 32 |
 

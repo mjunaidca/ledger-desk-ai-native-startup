@@ -116,6 +116,115 @@ Act as the procurement officer of one of my target buyers. Ask me the questions 
 - Tests for the audit log, access review and retention job pass
 - Every questionnaire answer points to evidence, or is marked as a gap
 
+## Practice questions
+
+> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all ten against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 51](../step-51-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
+
+**1.** A buyer's security team sends a questionnaire before signing. What is the academy's approach? *Choose one.*
+
+- **A.** Answer the questionnaire once, carefully, and reuse those answers for every buyer from then on
+- **B.** Treat security as product work: controls in the product, answers in the repository, updated each release
+- **C.** Ask the buyer to accept the cloud host's certifications, since the product runs on that host
+- **D.** Claim the buyer's framework to win the deal, then close any gaps quickly after the contract is signed
+
+**2.** Which TWO controls does the academy build into the product? *Choose two.*
+
+- **A.** Audit logging of who did what, for which company, and when
+- **B.** A written policy that staff must handle data with care
+- **C.** Access reviews and data retention rules
+- **D.** A security framework's badge shown on the pricing page
+
+**3.** A founder's subprocessor list names the cloud host and the database. What is missing? *Choose one.*
+
+- **A.** The coding agent the founder uses to write code
+- **B.** The founder's own laptop manufacturer
+- **C.** The customers themselves, since they send the data
+- **D.** The model providers, which process customers' data too
+
+**4.** The coding agent maps the product to a framework's controls and says the product is "compliant". What should the founder do? *Choose one.*
+
+- **A.** Publish "compliant" on the website, since the agent's mapping covered every control
+- **B.** Use the mapping to prepare, but have a qualified person review it before claiming anything
+- **C.** Ask a second AI to check the mapping, and claim compliance if both of them agree
+- **D.** Discard the mapping and start again by hand, since AI output can't be used for compliance
+
+**5.** What is an audit log? *Choose one.*
+
+- **A.** A list of every tool the product offers
+- **B.** A file of errors the product writes when something breaks
+- **C.** An append-only record of who did what, for which company, and when
+- **D.** The founder's notes from each security review
+
+**6.** Exhibit: a retention policy draft.
+
+| Data | Kept for |
+| --- | --- |
+| Customer books | As long as the contract lasts, then 90 days |
+| AI gateway logs with prompts | Forever |
+| Audit log | 7 years |
+
+What should the founder question first? *Choose one.*
+
+- **A.** Keeping logs with prompts forever, which holds customer data with no limit
+- **B.** Keeping the audit log for seven years, which is far too long
+- **C.** Deleting customer books 90 days after the contract ends
+- **D.** Writing a retention policy at all, since startups don't need one
+
+**7.** A founder's target buyers are clinics. Which framework should the review use? *Choose one.*
+
+- **A.** The one the coding agent picks after reading the product's code and docs
+- **B.** The best-known general framework, since every buyer recognises its name
+- **C.** The one with the fewest controls, so that the first review can finish quickly
+- **D.** The one those buyers expect for health data, checked with a qualified adviser
+
+**8.** Why does the academy keep the security page and questionnaire answers in the repository? *Choose one.*
+
+- **A.** So competitors can't read them, since repositories are private
+- **B.** So the coding agent can answer questionnaires alone
+- **C.** They change with each release, so they are reviewed and updated like code
+- **D.** So customers can edit them to suit their needs
+
+**9.** A buyer asks whether the product is certified. It isn't. What should the founder say? *Choose one.*
+
+- **A.** Nothing, and change the subject to the product's features
+- **B.** That it is "certification-ready", which most buyers take to mean certified
+- **C.** That certification isn't needed for a product like this
+- **D.** That it isn't certified, which controls are in place, and what the plan is
+
+**10.** Put these in order for compliance as product work: (1) build controls into the product; (2) review the code against the buyers' framework; (3) turn the gaps into a sequence of fixes; (4) write the security page and questionnaire answers. *Choose one.*
+
+- **A.** 4, 2, 3, 1
+- **B.** 2, 3, 1, 4
+- **C.** 1, 2, 3, 4
+- **D.** 2, 4, 1, 3
+
+### Answers
+
+<details>
+<summary>Open the answers only after you have answered all ten</summary>
+
+**1. B.** Treat it like code, not paperwork done once. (A) answers drift as the product changes; they must be kept current; (C) the host's controls don't cover the startup's own product; (D) claiming what isn't true is misrepresentation. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [Key concepts](#key-concepts)
+
+**2. A, C.** An append-only audit log answers what happened. Regular access reviews and retention are controls buyers expect. (B) a policy alone isn't a control built into the product; (D) a badge isn't a control. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [Key concepts](#key-concepts)
+
+**3. D.** Every company processing customers' data is a subprocessor. (A) it shouldn't receive customers' data; (B) a laptop maker doesn't process customers' data; (C) customers are the controllers, not subprocessors. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [Key concepts](#key-concepts)
+
+**4. B.** An AI can't certify; a qualified person reviews before any claim. (A) a claim needs qualified review and often an audit; (C) two AIs agreeing isn't a qualified review; (D) the mapping is useful preparation; it just isn't a claim. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [Key concepts](#key-concepts)
+
+**5. C.** It can't be edited, so it answers what happened. (A) a tool list records nothing that happened; (B) an error log isn't an audit log; (D) notes aren't a record of actions. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [Key concepts](#key-concepts)
+
+**6. A.** Data kept forever is a risk with no clear need. (B) long audit retention is often expected; (C) a short tail after the contract is reasonable; (D) buyers expect one. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [Key concepts](#key-concepts)
+
+**7. D.** The framework follows the buyers and their data. (A) the buyer's needs decide, checked with a qualified adviser; (B) clinics expect the framework for health data; (C) the buyer's expectation decides, not the size of the list. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [Key concepts](#key-concepts)
+
+**8. C.** Kept with the code, they stay current. (A) privacy isn't the reason; (B) a person approves what is sent; (D) customers don't edit them. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [Key concepts](#key-concepts)
+
+**9. D.** Honesty about status, backed by evidence of controls. (A) avoiding the question loses trust; (B) a phrase designed to mislead is dishonest; (C) the buyer decides what they need. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [Key concepts](#key-concepts)
+
+**10. B.** Review, plan the gaps, build controls, then describe them. (A) writing answers before review describes controls that may not exist; (C) building before review may build the wrong controls; (D) answers before the fixes describe gaps as controls. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [Key concepts](#key-concepts)
+
+</details>
+
 ## Submission checklist
 
 Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ Do not open a pull request to the academy repo.
@@ -129,6 +238,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] The deploy checklist keeps them current with each release
 - [ ] Tenant isolation: a company's owner sees only their own company's audit log and access review, with a test
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
+- [ ] **Practice questions:** your score out of ten and the domains of any misses are in `NOTES.md`, from answering the ten questions on your own before opening the answers
 - [ ] **Decision log:** this step's main decision is in `venture/docs/decision-log.md`, with the options you weighed and who decided it; the step's main decision is yours, made before your AI argued the other side
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-32-done` and pushed

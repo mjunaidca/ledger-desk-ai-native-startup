@@ -126,6 +126,117 @@ Be a sceptical co-founder. For each vertical on my shortlist, make the strongest
 - Every score in the eight tests has evidence or a named open question
 - Test 8 (a committed expert) is scored with the expert's agreement
 
+## Practice questions
+
+> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all ten against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 51](../step-51-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
+
+**1.** A founder says their startup will be "AI for healthcare". Which rewrite turns it into a vertical in the academy's sense? *Choose one.*
+
+- **A.** "The leading AI platform for healthcare providers worldwide, starting with the largest hospital groups in the world"
+- **B.** "Healthcare automation powered by the best models, priced lower than any competitor already in the market"
+- **C.** "AI tools for every part of the healthcare system, from hospitals and clinics to insurers and their patients"
+- **D.** "Preparing insurance pre-authorization requests for independent physiotherapy clinics, filed within one working day"
+
+**2.** A founder can sell either software that helps bookkeepers work faster, or finished monthly books for small shops. Which TWO statements describe selling the finished work? *Choose two.*
+
+- **A.** The company charges a monthly fee per seat, however many results each seat produces in the month
+- **B.** The customer pays for a result, such as books closed by a date, rather than for access to a tool
+- **C.** The company takes on responsibility for the quality of the result, with a person who signs what customers rely on
+- **D.** The customer's staff still do the work, using the startup's product to do it more quickly than before
+
+**3.** A founder has evidence that two groups need their product: large retail chains and independent shops with one to three outlets. They can reach many independent shop owners through a trade association they belong to. Which beachhead fits the academy's definition best? *Choose one.*
+
+- **A.** Independent shops with one to three outlets, reached through the trade association the founder can use
+- **B.** Whichever group replies first to a mass email campaign sent to both groups in the same week
+- **C.** Large retail chains, because each pays far more per contract than any small shop and needs fewer sales
+- **D.** Both groups at once, so the company learns from each kind of customer in parallel and keeps options open
+
+**4.** A founder scored their favourite vertical highly on all eight tests, with notes like "seems likely" and "I think so" as evidence. What should change before the score counts? *Choose one.*
+
+- **A.** The vertical should be scored again a week later, to check that the founder still feels the same way about it
+- **B.** The scores should be averaged with the agent's scores, so that the founder's bias is cancelled out by the model
+- **C.** More tests should be added, so that a single optimistic score has less weight in the total than it has now
+- **D.** Each score needs evidence, such as a source, a number or a conversation, and the agent should argue against the vertical first
+
+**5.** A founder answers the four PPP questions for a market. The vendors have complete APIs, busy marketplaces and no standard between them, but the work is one-off advice that differs every time and can't be checked against a rule.
+What does this point to? *Choose one.*
+
+- **A.** Native first, since one-off advice is best kept in the startup's own records
+- **B.** Pivot first, since a market without a standard needs its own platform
+- **C.** The work doesn't suit an AI Worker, so the vertical itself needs rethinking, not just the route
+- **D.** Piggyback first, since three of the four questions are answered yes
+
+**6.** A startup will sell to dental practices, which all run one of four practice-management systems. Each system has a stable API and its own app marketplace where practices look for add-ons. Under the PPP strategy, which route fits better? *Choose one.*
+
+- **A.** Piggyback first: work inside those systems through adapters and list in their marketplaces
+- **B.** Native first: ask each practice to move its records into the startup's own system from the very first day
+- **C.** Neither: build one system for all four vendors' customers, and replace all four systems within two years
+- **D.** Piggyback on one vendor only, and tell practices on the other three systems to switch to that one
+
+**7.** A founder records each choice in a decision log. Which entry is most useful? *Choose one.*
+
+- **A.** "The agent recommended clinics after a long discussion of the options, so we followed its advice and moved on"
+- **B.** "4 Jan: clinics over hospitals or both; decided by me; why: two referrals; revisit if no pilot by March"
+- **C.** "Clinics. Hospitals are too slow. We might revisit this later on in the year if it doesn't work out"
+- **D.** "Decided to go with clinics, because it felt like the right call after thinking it over with the team for a week"
+
+**8.** Exhibit: a founder's vertical screen (score 1 to 5).
+
+| Test | Score | Evidence |
+| --- | --- | --- |
+| Pain is costly | 5 | 3 owners pay $400/month for it |
+| Buyer reachable | 2 | No contacts yet |
+| Work is checkable | 5 | Expert can verify each result |
+| Founder edge | 1 | None |
+
+What does the screen suggest? *Choose one.*
+
+- **A.** The work is promising, but reach and the founder's edge are weak; find a way in or a partner before committing
+- **B.** The vertical is clearly strong, because its average score is above 3 and the highest scores are perfect
+- **C.** The evidence column should be removed, because the scores alone already summarize the screen
+- **D.** The vertical should be rejected, because any score below 3 on any test should rule a vertical out
+
+**9.** A founder records the entry route in the vertical decision. Why does the academy ask them to revisit it at each gate? *Choose one.*
+
+- **A.** Because the gates are scored on how many times the route has been reconsidered
+- **B.** Because the academy requires every startup to switch route at least once before Demo Day
+- **C.** Because vendors change their marketplaces every month, so any route expires after a gate
+- **D.** The route is a choice based on evidence, and new evidence about the vendors or customers can change it
+
+**10.** A founder chose native first for a market where the work lives in spreadsheets and email. A year later most customers say they would like the worker to post directly into an accounting system some of them have started using. What does the PPP strategy suggest? *Choose one.*
+
+- **A.** Rebuild the product as a plugin for that accounting system, and retire the native records completely
+- **B.** Revisit the route: add an adapter for that system behind the same port, held to the same contract tests
+- **C.** Keep native first, because the route chosen at the start is fixed for the life of the company
+- **D.** Tell customers that direct posting isn't possible, so that they keep their records in the startup's system
+
+### Answers
+
+<details>
+<summary>Open the answers only after you have answered all ten</summary>
+
+**1. D.** A vertical is one body of work for one kind of buyer, specific enough to test, price and deliver. (A) a position and an ambition, not a body of work you can test with buyers; (B) it names a method and a price, not the work or the buyer; (C) that is still an industry, and every buyer in it has a different problem. *Domain 2, Idea Validation and Customer Discovery (2.1 Vertical, Beachhead and Business Model).* Re-read: [Key concepts](#key-concepts)
+
+**2. B, C.** Selling the work means charging for the finished result, not seats or software. Selling finished work means owning its quality, with a qualified person accountable for it. (A) per-seat pricing is the software model, not payment for results; (D) that describes selling software, where the customer does the work. *Domain 2, Idea Validation and Customer Discovery (2.1 Vertical, Beachhead and Business Model).* Re-read: [Key concepts](#key-concepts)
+
+**3. A.** A beachhead is the narrowest group you can reach, serve and win first. (B) replies to one email are a weak basis for choosing where to win first; (C) bigger contracts mean longer sales and more requirements, and the founder can't reach them yet; (D) two beachheads split the founder's time and evidence. *Domain 2, Idea Validation and Customer Discovery (2.1 Vertical, Beachhead and Business Model).* Re-read: [Key concepts](#key-concepts)
+
+**4. D.** A screen is only as good as its evidence; hearing the strongest objection early is cheap. (A) the same feelings a week later are still feelings; (B) averaging with an unsourced model guess doesn't add evidence; (C) more unsourced scores don't fix the lack of evidence. *Domain 2, Idea Validation and Customer Discovery (2.1 Vertical, Beachhead and Business Model).* Re-read: [Key concepts](#key-concepts)
+
+**5. C.** AI applicability is one of the four questions; without it, no route helps. (A) the route doesn't fix work a worker can't check; (B) the issue is the work, not the platforms; (D) the missing yes is the one about the work itself. *Domain 3, Market Entry and Defensibility (3.1 Market Entry with the PPP Strategy).* Re-read: [Key concepts](#key-concepts)
+
+**6. A.** Stable APIs, busy marketplaces and fragmentation across four systems are the conditions where piggyback first is attractive. (B) it runs into every obstacle PPP is meant to avoid: trust, cost to switch and integration; (C) replacing incumbents is the pivot, a later option on evidence, not an entry route; (D) asking customers to change systems loses three quarters of the market. *Domain 3, Market Entry and Defensibility (3.1 Market Entry with the PPP Strategy).* Re-read: [Key concepts](#key-concepts)
+
+**7. B.** A useful log entry has the date, options, who decided, the reason, the evidence and what would change it. (A) it hides who decided; founders make the call and log the co-founder's view as input; (C) "might revisit" isn't a trigger, and nobody can see who decided or why; (D) it has no options, no evidence and nothing that would change the decision. *Domain 2, Idea Validation and Customer Discovery (2.1 Vertical, Beachhead and Business Model).* Re-read: [Key concepts](#key-concepts)
+
+**8. A.** Two low scores with honest evidence point to the risks to fix: access to buyers and an edge. (B) an average hides the two weak tests that could sink the company; (C) without evidence, nobody can tell a guess from a fact; (D) low scores name risks to address; the screen doesn't fix a hard cut-off. *Domain 2, Idea Validation and Customer Discovery (2.1 Vertical, Beachhead and Business Model).* Re-read: [Key concepts](#key-concepts)
+
+**9. D.** A route is a decision with conditions, not a rule fixed in step 7. (A) gates score evidence, not reconsiderations; (B) no switch is required; (C) the reason is evidence, not a fixed expiry. *Domain 3, Market Entry and Defensibility (3.1 Market Entry with the PPP Strategy).* Re-read: [Key concepts](#key-concepts)
+
+**10. B.** The route is revisited at each gate; new adapters go behind the one port and pass the same contract suite. (A) one system for some customers doesn't justify abandoning the core the others rely on; (C) the route is a choice revisited with evidence, not a fixed rule; (D) refusing a clear customer need for lock-in works against the strategy. *Domain 3, Market Entry and Defensibility (3.1 Market Entry with the PPP Strategy).* Re-read: [Key concepts](#key-concepts)
+
+</details>
+
 ## Submission checklist
 
 Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ Do not open a pull request to the academy repo.
@@ -138,6 +249,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] The work-or-software decision gives its reasons and what would change it
 - [ ] `venture/CLAUDE.md` describes the company, and the decision log has today's decisions
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
+- [ ] **Practice questions:** your score out of ten and the domains of any misses are in `NOTES.md`, from answering the ten questions on your own before opening the answers
 - [ ] **Decision log:** this step's main decision is in `venture/docs/decision-log.md`, with the options you weighed and who decided it; the step's main decision is yours, made before your AI argued the other side
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-07-done` and pushed

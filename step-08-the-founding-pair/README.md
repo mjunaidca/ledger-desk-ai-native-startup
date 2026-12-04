@@ -122,6 +122,114 @@ Act as a neutral third co-founder for my partner and me. Ask each of us what we 
 - `ksor build` admits all twenty, admits nothing still in draft, and refuses an approval from anyone but the expert's role
 - A review contract the expert has signed (a signature line with a date and role, no personal details)
 
+## Practice questions
+
+> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all ten against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 51](../step-51-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
+
+**1.** A founding pair is an accountant and an AI builder. They disagree about whether the worker may post an unusual journal entry without review. Who should decide, and how? *Choose one.*
+
+- **A.** The builder decides, because the builder controls the code that would let the entry post
+- **B.** The coding agent decides, because it can weigh both partners' arguments without either one's bias
+- **C.** They vote, and if the vote is tied, the entry is allowed to post so that the work isn't held up
+- **D.** The accountant decides, because rules of the work are the expert's; the agreement they wrote says so
+
+**2.** A solo builder with no accountant asks their coding agent to write twenty bookkeeping rules for their worker. What is the right way to use them? *Choose one.*
+
+- **A.** Throw them away, since rules from an AI must never be used for any purpose, even for learning the field
+- **B.** Use them in the product as they are, since the agent was trained on many accounting texts and is likely right
+- **C.** Use them as a draft to learn from; a qualified accountant corrects and approves each rule before the product relies on it
+- **D.** Use them only for customers who agree in writing that their books will be kept by an AI without review
+
+**3.** A startup keeps its expert's rules in an approved knowledge record. A new rule the expert is still considering sits in it as a draft. What should the worker see? *Choose one.*
+
+- **A.** Only approved rules; the draft reaches the worker after the expert approves it
+- **B.** Whichever rule the worker's memory says worked best in past jobs, approved or not
+- **C.** The draft only, because the newest rule is the one the expert most wants the worker to follow next
+- **D.** Both, with the draft marked as provisional, so that the worker can use it carefully until it is approved
+
+**4.** Which TWO belong in an expert rule captured for the worker? *Choose two.*
+
+- **A.** A note on which competitor uses a similar rule, so the startup can show its rules are standard
+- **B.** An example of the rule applied to a real case, showing what the worker should do
+- **C.** The source the rule rests on, such as a regulation, a policy or the expert's documented practice
+- **D.** The model's confidence that the rule is correct, written as a percentage next to the rule
+
+**5.** A review contract for a worker that drafts tax filings should say what? *Choose one.*
+
+- **A.** What a person checks in each filing, who checks it, and what they sign before it reaches the customer
+- **B.** Which model the worker uses, so that the reviewer knows how much to trust each filing it produces
+- **C.** A promise that the worker's filings will never contain errors, signed by the startup's founders
+- **D.** How fast the worker must finish each filing, so customers know when to expect their results
+
+**6.** A builder and an accountant found a company that will piggyback on accounting systems. Under the PPP strategy, what does the accountant's judgment become? *Choose one.*
+
+- **A.** Nothing the product needs, since the vendors' systems already contain the rules
+- **B.** The knowledge the expert-in-the-middle works by, captured as approved rules, and part of the moat
+- **C.** The vendor's property, once it is used inside the vendor's system
+- **D.** A sales tool only, since accountants are mainly useful for introductions
+
+**7.** Exhibit: two entries in a startup's knowledge record.
+
+| Document | Version | Status |
+| --- | --- | --- |
+| expense-rules | 3 | approved by expert, admitted |
+| expense-rules | 4 | draft |
+
+A worker's answer cites "expense-rules, version 4". What does this show? *Choose one.*
+
+- **A.** The worker is up to date, because it cites the newest version of the rules in the knowledge record
+- **B.** The expert must approve version 4 immediately, so that the worker's answer becomes correct after the fact
+- **C.** Nothing is wrong, because a worker may use a draft as long as it cites the version number
+- **D.** A draft reached the worker, which the record's design should prevent; the citation should be to version 3
+
+**8.** A builder joins an expert who has run a bookkeeping practice for fifteen years. How should the builder capture the expert's judgment most efficiently? *Choose one.*
+
+- **A.** Walk through real past cases with the expert, asking what they decided and why, and write rules with those cases as examples
+- **B.** Record the expert's working day on video, and have the agent extract the rules from the recording
+- **C.** Ask the coding agent to generate rules, then have the expert tick the ones that look acceptable at a glance
+- **D.** Ask the expert to write down every rule they know in one long document before any building starts
+
+**9.** A solo founder with no partner wants to start the Idea stage. What does the academy accept instead of a partner? *Choose one.*
+
+- **A.** The coding agent playing the expert role for the whole life of the product, with no person involved
+- **B.** A committed expert: a professional who agrees to write or approve the rules and sign the review contract
+- **C.** Customer reviews of competitors, which show what experts in the field consider correct work
+- **D.** A paid online course in the field, completed by the founder before building the product
+
+**10.** Why does a startup keep its expert's rules in a governed record with versions, rather than in the worker's prompt? *Choose one.*
+
+- **A.** Because a model follows rules from a database more reliably than the same rules written in its own prompt
+- **B.** Because prompts have a strict length limit that a list of twenty or more expert rules would soon exceed
+- **C.** Because records are cheaper than prompts, since a model is never billed for reading from a database
+- **D.** So each rule's approval, version and source are known and cited, and a change is reviewed before release
+
+### Answers
+
+<details>
+<summary>Open the answers only after you have answered all ten</summary>
+
+**1. D.** The founding pair splits ownership: the expert owns the rules of the work and the builder owns the stack. (A) controlling the code isn't owning the rule; the expert's rules govern the work; (B) the AI never makes the founders' decisions; it challenges them; (C) ties and defaults that act should follow the written agreement, which gives the expert the rules. *Domain 2, Idea Validation and Customer Discovery (2.2 The Founding Pair and the Expert's Judgment).* Re-read: [Key concepts](#key-concepts)
+
+**2. C.** The AI's domain knowledge is a draft; a qualified professional signs what customers rely on. (A) drafts are useful for learning and as a starting point for the expert; (B) plausible isn't approved, and the product's quality rests on the difference; (D) a waiver doesn't make the rules right, and customers still rely on them. *Domain 2, Idea Validation and Customer Discovery (2.2 The Founding Pair and the Expert's Judgment).* Re-read: [Key concepts](#key-concepts)
+
+**3. A.** Only admitted, approved documents reach the worker; a draft is never admitted. (B) memory never outranks the approved knowledge record; (C) newest isn't approved; approval decides; (D) provisional rules still change the worker's behaviour before anyone approved them. *Domain 4, Building Universal AI Applications (4.6 The Three Governed Records).* Re-read: [Key concepts](#key-concepts)
+
+**4. B, C.** Examples show how the expert applies the rule, which a bare statement can't. A source lets anyone check where the rule comes from and when it changes. (A) competitors' rules aren't this expert's judgment or its source; (D) model confidence isn't evidence that the expert's rule is right. *Domain 2, Idea Validation and Customer Discovery (2.2 The Founding Pair and the Expert's Judgment).* Re-read: [Key concepts](#key-concepts)
+
+**5. A.** A review contract is the agreed checks, the reviewer and the sign-off before output goes to a customer. (B) the reviewer checks the output against agreed checks whatever the model; (C) no one can promise no errors; the contract defines how errors are caught; (D) turnaround is a service level, not the review contract. *Domain 2, Idea Validation and Customer Discovery (2.2 The Founding Pair and the Expert's Judgment).* Re-read: [Key concepts](#key-concepts)
+
+**6. B.** The expert's judgment is what the worker brings into the customer's systems. (A) the systems hold records, not the expert's judgment; (C) the startup keeps its knowledge; customers keep their records; (D) the expert's judgment is the product's core. *Domain 3, Market Entry and Defensibility (3.1 Market Entry with the PPP Strategy).* Re-read: [Key concepts](#key-concepts)
+
+**7. D.** Only admitted versions reach the worker; citing a draft means the wall between draft and approved failed. (A) newest isn't approved; version 4 hasn't been admitted; (B) approving after the fact rewards the leak; the fix is in the pipeline; (C) citing a draft doesn't make it approved. *Domain 4, Building Universal AI Applications (4.6 The Three Governed Records).* Re-read: [Key concepts](#key-concepts)
+
+**8. A.** Real cases bring out the rules the expert actually applies, with examples attached. (B) without the expert explaining decisions, the agent guesses at the reasons; (C) ticking plausible rules at a glance isn't the expert's own judgment; (D) experts struggle to list tacit rules from memory; cases draw them out. *Domain 2, Idea Validation and Customer Discovery (2.2 The Founding Pair and the Expert's Judgment).* Re-read: [Key concepts](#key-concepts)
+
+**9. B.** A solo founder can work with a committed expert who owns the rules and sign-off. (A) the agent can teach and draft, but a qualified person must sign; (C) reviews show complaints, not a professional's approved rules; (D) a course teaches the founder but doesn't give a qualified person who signs. *Domain 2, Idea Validation and Customer Discovery (2.2 The Founding Pair and the Expert's Judgment).* Re-read: [Key concepts](#key-concepts)
+
+**10. D.** A governed record tracks approval and versions so answers can cite the exact rule relied on. (A) models follow prompt rules too; the issue is control, versions and evidence; (B) length isn't the reason; governance, versions and citations are; (C) the worker still reads the rules into context; cost isn't the reason. *Domain 4, Building Universal AI Applications (4.6 The Three Governed Records).* Re-read: [Key concepts](#key-concepts)
+
+</details>
+
 ## Submission checklist
 
 Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ Do not open a pull request to the academy repo.
@@ -134,6 +242,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] The expert, not Claude, wrote or approved every rule (Claude never records an approval), and `NOTES.md` says how
 - [ ] `review-contract.md` is signed by the expert (a solo learner's committed expert signs it)
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
+- [ ] **Practice questions:** your score out of ten and the domains of any misses are in `NOTES.md`, from answering the ten questions on your own before opening the answers
 - [ ] **Decision log:** this step's main decision is in `venture/docs/decision-log.md`, with the options you weighed and who decided it; the step's main decision is yours, made before your AI argued the other side
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-08-done` and pushed

@@ -114,6 +114,115 @@ Argue for the opposite of the verdict I'm leaning towards, with our own evidence
 - Every number is compared with a target committed before the pilot
 - The decision states what would reverse it
 
+## Practice questions
+
+> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all ten against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 51](../step-51-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
+
+**1.** A founder's step 25 target was 60 percent Day 30 retention. The pilot reached 45 percent. The founder now says 40 percent was "always the real bar". What is this? *Choose one.*
+
+- **A.** A pivot, which is an honest exit if argued from evidence
+- **B.** Moving the goalposts, which the verdict doesn't allow
+- **C.** A sensitivity analysis, which is part of a normal verdict
+- **D.** A reasonable update, since the founder has learned more since launch
+
+**2.** Which TWO count as product-market fit signals? *Choose two.*
+
+- **A.** A popular post about the product shared widely on social media
+- **B.** Strong praise from the founder's former colleagues in the industry
+- **C.** A named group of customers who return each week without reminders
+- **D.** Customers who pay the full price after the pilot ends
+
+**3.** What does the effort test ask? *Choose one.*
+
+- **A.** Whether the founder still pushes every customer, or the product pulls
+- **B.** Whether the product needs much effort from customers to set it up
+- **C.** How many hours the founder had to work each week during the pilot
+- **D.** How much the coding agent cost to run over the course of the pilot
+
+**4.** Retention, revenue and referral all miss their targets. What should the founder do before deciding? *Choose one.*
+
+- **A.** Decide to launch anyway, because missing targets in a first pilot is quite normal
+- **B.** Run the same pilot again with the same customers, unchanged, to confirm the result
+- **C.** Ask the agent to rewrite the targets so that they match what the pilot achieved
+- **D.** Use the diagnostic questions to find whether the problem, product or buyer is wrong
+
+**5.** Why does the academy have the coding agent make the strongest case against the founder's traction? *Choose one.*
+
+- **A.** To give investors a balanced view in the founder's memo
+- **B.** To test the evidence before the decision, while changing course is still cheap
+- **C.** To lower the founder's confidence, so they don't launch too early
+- **D.** To check that the agent understands the product well enough to sell it
+
+**6.** Exhibit: pilot results against targets.
+
+| Measure | Target | Result |
+| --- | --- | --- |
+| Day 30 retention | 60% | 72% (13 of 18) |
+| Paying after pilot | 2 companies | 1 company |
+| Referral | 1 | 2 |
+
+What is the most defensible verdict? *Choose one.*
+
+- **A.** Adjust and run more cycles: retention and referral are strong, payment fell short
+- **B.** Launch, because two of the three targets were beaten clearly and by a wide margin
+- **C.** Return to the Idea stage, because the pilot was too small to show anything at all
+- **D.** Pivot, because one of the three targets was missed, which shows the fit is weak
+
+**7.** Which verdicts can pass the MVP gate? *Choose one.*
+
+- **A.** Any verdict at all, as long as the founder records it in the decision log
+- **B.** Only launch or adjust, because a pivot means the MVP has already failed the gate
+- **C.** Launch, adjust, pivot or return to the Idea stage, each argued from evidence
+- **D.** Only launch, because the gate exists to approve the product for a public launch
+
+**8.** A Sean Ellis survey of six users shows four "very disappointed". The founder writes "67 percent very disappointed: product-market fit confirmed." What is wrong? *Choose one.*
+
+- **A.** 67 percent is below the 70 percent mark the survey requires
+- **B.** The survey should only be sent to users who pay
+- **C.** Nothing, because the survey is the standard test of fit
+- **D.** It hides a sample of six and treats one signal as proof
+
+**9.** A founder's pilot customers pay but say they would switch to a cheaper rival tomorrow. What should the verdict note? *Choose one.*
+
+- **A.** Nothing, because payment is the only thing that matters
+- **B.** That the product has failed, because loyal customers never consider rivals
+- **C.** Payment is a signal, but weak loyalty is a risk to test before launch
+- **D.** That the price must be cut below the rival's at once
+
+**10.** Put these in order for the verdict: (1) decide launch, adjust, pivot or go back; (2) compare the numbers with the step 25 targets; (3) hear the strongest case against the traction; (4) run the diagnostic questions if targets were missed. *Choose one.*
+
+- **A.** 2, 1, 4, 3
+- **B.** 2, 4, 3, 1
+- **C.** 1, 2, 3, 4
+- **D.** 3, 1, 2, 4
+
+### Answers
+
+<details>
+<summary>Open the answers only after you have answered all ten</summary>
+
+**1. B.** Targets set before launch stand; changing them after the result defeats them. (A) a pivot changes the product or market, not the target; (C) sensitivity is for models, not pass marks; (D) learning changes next steps, not the bar for this verdict. *Domain 6, Product-Market Fit (6.2 Pilots and the Product-Market Fit Verdict).* Re-read: [Key concepts](#key-concepts)
+
+**2. C, D.** Returning without being pushed is a signal. Paying at full price is a strong signal. (A) attention isn't use or payment; (B) compliments from people close to you aren't evidence. *Domain 6, Product-Market Fit (6.2 Pilots and the Product-Market Fit Verdict).* Re-read: [Key concepts](#key-concepts)
+
+**3. A.** Pull without pushing is a sign of fit. (B) setup effort matters, but it isn't the test; (C) hours worked aren't the measure; (D) costs are measured elsewhere. *Domain 6, Product-Market Fit (6.2 Pilots and the Product-Market Fit Verdict).* Re-read: [Key concepts](#key-concepts)
+
+**4. D.** The diagnostics show which part to change. (A) launching on missed targets ignores the evidence; (B) repeating it unchanged won't explain the miss; (C) that is moving the goalposts. *Domain 6, Product-Market Fit (6.2 Pilots and the Product-Market Fit Verdict).* Re-read: [Key concepts](#key-concepts)
+
+**5. B.** The strongest objection, heard early, keeps the verdict honest. (A) the case is for the founder's decision; (C) the aim is honest evidence, not low confidence; (D) the agent isn't selling. *Domain 6, Product-Market Fit (6.2 Pilots and the Product-Market Fit Verdict).* Re-read: [Key concepts](#key-concepts)
+
+**6. A.** A mixed result supports more cycles aimed at the weak measure. (B) payment is the measure that makes it a business; (C) the sample is small, but the evidence points to adjusting; (D) one miss with strong retention doesn't justify a pivot. *Domain 6, Product-Market Fit (6.2 Pilots and the Product-Market Fit Verdict).* Re-read: [Key concepts](#key-concepts)
+
+**7. C.** Every honest verdict passes; the evidence and its honesty are graded. (A) a verdict must be argued from evidence, not merely recorded; (B) a pivot argued from evidence is a valid verdict; (D) the gate can send the founder back, not only forward. *Domain 6, Product-Market Fit (6.2 Pilots and the Product-Market Fit Verdict).* Re-read: [Key concepts](#key-concepts)
+
+**8. D.** Report the sample size and weigh it with retention and payment. (A) the common signal is 40 percent; (B) paying users are one group; the problem is the claim; (C) it is one signal, not proof. *Domain 6, Product-Market Fit (6.2 Pilots and the Product-Market Fit Verdict).* Re-read: [Key concepts](#key-concepts)
+
+**9. C.** Signals and risks are weighed together. (A) payment without loyalty may not last; (B) considering rivals isn't failure; (D) a price cut is one option, not the verdict. *Domain 6, Product-Market Fit (6.2 Pilots and the Product-Market Fit Verdict).* Re-read: [Key concepts](#key-concepts)
+
+**10. B.** Compare with targets, diagnose misses, hear the case against, then decide. (A) deciding before the diagnosis skips what it would show; (C) deciding first makes the rest a formality; (D) deciding before comparing with targets ignores them. *Domain 6, Product-Market Fit (6.2 Pilots and the Product-Market Fit Verdict).* Re-read: [Key concepts](#key-concepts)
+
+</details>
+
 ## Submission checklist
 
 Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ Do not open a pull request to the academy repo.
@@ -127,6 +236,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] The decision follows from the evidence and says what would reverse it; if you adjust, pivot or go back, `NOTES.md` says how you continue
 - [ ] Defence 4 recorded and linked at the top of `NOTES.md`
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
+- [ ] **Practice questions:** your score out of ten and the domains of any misses are in `NOTES.md`, from answering the ten questions on your own before opening the answers
 - [ ] **Decision log:** this step's main decision is in `venture/docs/decision-log.md`, with the options you weighed and who decided it; the step's main decision is yours, made before your AI argued the other side
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-27-done` and pushed

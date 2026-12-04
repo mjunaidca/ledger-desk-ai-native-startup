@@ -103,6 +103,115 @@ Negotiate with me: you are a buyer from my target profile who thinks my price is
 - The cost model's tests pass, including a negative contribution below cost
 - Every assumption is labelled measured, quoted or guessed
 
+## Practice questions
+
+> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all ten against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 51](../step-51-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
+
+**1.** A founder plans to set the price after building the product. What does the academy say goes wrong? *Choose one.*
+
+- **A.** Many founders then find each job costs more than they can charge, when it is expensive to change course
+- **B.** Customers will refuse to pay any price for a product they haven't seen at the time of the pitch
+- **C.** The price must be set by investors, so the founder should wait until after fundraising
+- **D.** Competitors will copy the price as soon as it is published, so it should be kept secret
+
+**2.** Which TWO lines belong in a cost model for one job of an AI Worker that reviews contracts? *Choose two.*
+
+- **A.** The cost of the office the startup plans to rent once it raises money
+- **B.** Model tokens per job, by kind of work, at the model's prices
+- **C.** The founder's salary for the year, divided equally across all expected jobs
+- **D.** The minutes a person spends reviewing each contract, at their hourly cost
+
+**3.** A worker prepares payroll for small firms. The interviews show firms pay a bookkeeper about $120 a month for payroll. A founder sets the first price at $25 a payroll run, monthly. How did the founder anchor the price? *Choose one.*
+
+- **A.** On the cost of the model calls plus a fixed 20 percent margin on top
+- **B.** On what the largest competitor charges for a full payroll software suite
+- **C.** On what buyers spend today for the same result, and below it to make switching easy
+- **D.** On the founder's own judgment of what feels fair to charge a small business
+
+**4.** A worker costs $0.40 in model calls and $0.10 in runtime per job, plus 6 minutes of review at $30 an hour. The price per accepted job is $8. What is Contribution I per job? *Choose one.*
+
+- **A.** $2.00
+- **B.** $4.50
+- **C.** $5.00
+- **D.** $7.50
+
+**5.** A founder's cost model shows the review line is 70 percent of the cost of a job. What does a sensitivity check of this line tell the founder? *Choose one.*
+
+- **A.** How much the contribution moves when review minutes change, which shows where improving the worker pays most
+- **B.** How many customers the startup needs to break even on its fixed costs
+- **C.** Whether the model's price will change in the next year, so the founder can switch providers in time
+- **D.** Whether customers will accept the price, which only a sensitivity check of the price can show
+
+**6.** Why does the academy build the cost model as code with tests rather than in a spreadsheet? *Choose one.*
+
+- **A.** Investors expect financial models in code, so a model written in a spreadsheet would weaken the pitch
+- **B.** Code recalculates faster than a spreadsheet, which matters because the model is rerun after every interview
+- **C.** Code can be tested, changed in one place and rerun for many scenarios, and later steps swap guesses for measurements
+- **D.** Spreadsheets round prices that contain cents, so a model of costs per task can only be accurate in code
+
+**7.** Exhibit: a founder's first contribution on paper for one customer, per month.
+
+| Line | Amount |
+| --- | --- |
+| Revenue: 40 results × $15 | $600 |
+| Model and runtime | $40 |
+| Review: 40 × 10 min at $36/h | $240 |
+
+What is the biggest risk this table shows? *Choose one.*
+
+- **A.** Revenue is too low, so the founder should double the number of results per customer
+- **B.** Model costs are too high, so the founder should switch to a cheaper model at once
+- **C.** The price is too high, because customers will not pay more than $10 for a result
+- **D.** Review time is the biggest cost, so the margin depends on cutting review minutes without losing quality
+
+**8.** A founder sets a price "per seat per month" for a worker that files customs declarations. Interviews show customers think in declarations filed. What does the academy suggest? *Choose one.*
+
+- **A.** Charge by the hour of the worker's running time, which is the fairest measure of effort
+- **B.** Price per accepted result, a declaration filed, because customers buy the work, not seats
+- **C.** Keep per seat, because seats are simpler to bill and customers always accept them
+- **D.** Make it free and charge for support instead, so that customers try it without risk
+
+**9.** A founder's cost model has no tests. Which test is most valuable to write first? *Choose one.*
+
+- **A.** The model runs in under a second on the founder's laptop with any inputs
+- **B.** The model gives a positive contribution for every price above zero
+- **C.** One job with known inputs gives a known cost and contribution, worked out by hand
+- **D.** The model's output is formatted with two decimal places in every field
+
+**10.** A founder's paper contribution is negative at the price customers pay today. What is the honest conclusion at this stage? *Choose one.*
+
+- **A.** Find what must change (review time, model, price or buyer) and test it before building, or rethink the idea
+- **B.** Build anyway, because costs always fall as a product grows and the margin will appear later
+- **C.** Remove the review line from the model, since the worker will eventually need no review
+- **D.** Raise the price to whatever makes the contribution positive, whatever buyers pay today
+
+### Answers
+
+<details>
+<summary>Open the answers only after you have answered all ten</summary>
+
+**1. A.** Pricing before building shows whether a margin is possible while the idea is still cheap to change. (B) customers can't buy yet, but price evidence comes from what they spend today; (C) the founder sets the price from evidence; (D) competition doesn't explain why pricing comes first. *Domain 7, Unit Economics, Pricing and Growth (7.1 Pricing per Result and Getting Paid).* Re-read: [Key concepts](#key-concepts)
+
+**2. B, D.** Model calls are one direct cost of a job. Review time is often the biggest line in an AI Worker's cost. (A) future fixed costs don't belong in a job's direct cost; (C) fixed costs belong in the company's model, not the cost of one job. *Domain 7, Unit Economics, Pricing and Growth (7.1 Pricing per Result and Getting Paid).* Re-read: [Key concepts](#key-concepts)
+
+**3. C.** Anchoring on today's spend gives a price buyers recognize. (A) cost-plus ignores what the work is worth to the buyer; (B) a software suite isn't the same result, and the buyer may not use it; (D) feel isn't evidence; today's spend is. *Domain 7, Unit Economics, Pricing and Growth (7.1 Pricing per Result and Getting Paid).* Re-read: [Key concepts](#key-concepts)
+
+**4. B.** Review is 0.1 hour × $30 = $3.00; cost is $0.40 + $0.10 + $3.00 = $3.50; $8.00 − $3.50 = $4.50. (A) this prices the review at a full hour's work rather than 6 minutes; (C) this leaves out the model and runtime costs; (D) this leaves out the review time entirely. *Domain 7, Unit Economics, Pricing and Growth (7.2 Unit Economics).* Re-read: [Key concepts](#key-concepts)
+
+**5. A.** Sensitivity shows which assumption moves the result most, so effort goes there. (B) break-even needs fixed costs and volume, not one line's sensitivity; (C) provider price changes are a different assumption; (D) acceptance comes from evidence about buyers, not sensitivity. *Domain 7, Unit Economics, Pricing and Growth (7.2 Unit Economics).* Re-read: [Key concepts](#key-concepts)
+
+**6. C.** A tested cost model stays correct as it changes, and measurements slot in later. (A) investors read spreadsheets; testing is the reason; (B) speed isn't the reason; correctness and reuse are; (D) spreadsheets handle cents; the point is testing and reuse. *Domain 7, Unit Economics, Pricing and Growth (7.1 Pricing per Result and Getting Paid).* Re-read: [Key concepts](#key-concepts)
+
+**7. D.** Review at $240 dwarfs model cost at $40; it is the line that matters most. (A) volume is the customer's need, not a lever the founder controls; (B) model cost is the smallest line here; (C) the table has no evidence about willingness to pay. *Domain 7, Unit Economics, Pricing and Growth (7.1 Pricing per Result and Getting Paid).* Re-read: [Key concepts](#key-concepts)
+
+**8. B.** Price per result matches what the customer values and what the company delivers. (A) customers don't buy hours of running; they buy results; (C) per seat charges for access, not for the work customers want; (D) giving the work away removes the evidence that customers will pay. *Domain 7, Unit Economics, Pricing and Growth (7.1 Pricing per Result and Getting Paid).* Re-read: [Key concepts](#key-concepts)
+
+**9. C.** A hand-worked example catches formula mistakes in the core calculation. (A) speed isn't what goes wrong in a cost model; (B) that is false for any job whose cost exceeds its price; (D) formatting doesn't catch wrong numbers. *Domain 7, Unit Economics, Pricing and Growth (7.1 Pricing per Result and Getting Paid).* Re-read: [Key concepts](#key-concepts)
+
+**10. A.** A negative margin found early is cheap to act on. (B) hope isn't a plan; the assumption must be tested; (C) removing a real cost hides the problem; (D) a price above what buyers spend needs evidence that they would pay it. *Domain 7, Unit Economics, Pricing and Growth (7.1 Pricing per Result and Getting Paid).* Re-read: [Key concepts](#key-concepts)
+
+</details>
+
 ## Submission checklist
 
 Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ Do not open a pull request to the academy repo.
@@ -115,6 +224,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] Every assumption is labelled as measured, quoted by an interviewee, or guessed
 - [ ] The line that matters most is named, with how you will test it
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
+- [ ] **Practice questions:** your score out of ten and the domains of any misses are in `NOTES.md`, from answering the ten questions on your own before opening the answers
 - [ ] **Decision log:** this step's main decision is in `venture/docs/decision-log.md`, with the options you weighed and who decided it; the step's main decision is yours, made before your AI argued the other side
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-13-done` and pushed

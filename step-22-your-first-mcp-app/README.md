@@ -125,6 +125,115 @@ Use our review screen as a busy customer would, and tell me where you would hesi
 - The screen tests pass, including the hidden-tool, injection and payload tests
 - The same review done on the screen in Claude and ChatGPT, and by text alone
 
+## Practice questions
+
+> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all ten against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 51](../step-51-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
+
+**1.** A startup's tool returns an interactive review screen built with `@modelcontextprotocol/ext-apps`. Some AI apps can't show screens. What must the tool also return? *Choose one.*
+
+- **A.** Nothing, because apps that can't show screens aren't worth supporting
+- **B.** A complete text answer, so apps and people that use text get the same result
+- **C.** A link to a video showing what the screen would have looked like
+- **D.** An error telling the user to switch to an AI app that can show screens
+
+**2.** A screen's "Approve" button calls a hidden tool that only the screen uses. What should the hidden tool do on every call? *Choose one.*
+
+- **A.** Ask the model whether the approval looks reasonable before acting on it
+- **B.** Trust the call, because only the screen can call a tool the model can't see
+- **C.** Log the approval and act, because the screen already showed the details
+- **D.** Check the signed-in person's role and the company on the server, like any other tool
+
+**3.** A review screen shows a supplier's name taken from an invoice. One supplier's name contains HTML and script. What must the screen do? *Choose one.*
+
+- **A.** Run it, because the supplier chose that name and it is their choice
+- **B.** Ask the model to rewrite the name in plain words before showing it
+- **C.** Show customer data as text, never run it as page code
+- **D.** Remove every supplier whose name contains unusual characters
+
+**4.** A screen is built with `@modelcontextprotocol/ext-apps`. Which TWO describe how an MCP App screen runs? *Choose two.*
+
+- **A.** In a sandbox the AI app provides, inside the conversation
+- **B.** It runs on the customer's computer as an installed program
+- **C.** It reaches the server only through the host, as the signed-in person
+- **D.** It can read the rest of the conversation and the user's other chats
+
+**5.** A founder's MCP App review screen receives the whole month's 3,000 transactions as data. What should change? *Choose one.*
+
+- **A.** Move the data into the text answer, so the screen gets nothing at all
+- **B.** Send a small payload, such as the items needing review, and fetch more on request
+- **C.** Compress the 3,000 transactions, so the same data takes less space
+- **D.** Show all 3,000 in one long list, so the customer can scroll through them
+
+**6.** A screen looks fine in one AI app's light theme but unreadable in another's dark theme. What should the screen do? *Choose one.*
+
+- **A.** Follow the host's theme, so colours work in light and dark
+- **B.** Ask the customer to switch the AI app to light mode before using it
+- **C.** Force a white background everywhere, so it always looks the same
+- **D.** Use only black and white, which work in every theme by default
+
+**7.** Why might a founder build the review screen as an MCP App rather than a link to their own web app? *Choose one.*
+
+- **A.** MCP Apps don't need any security checks, so they are faster to build
+- **B.** Web apps can't show interactive buttons, while MCP Apps can
+- **C.** MCP Apps are always free to run, while web apps cost money to host
+- **D.** The review happens where customers already are, without leaving the chat
+
+**8.** Exhibit: a screen test log.
+
+| Check | Claude | ChatGPT | Text-only app |
+| --- | --- | --- | --- |
+| Screen renders | Yes | Yes | n/a |
+| Approve checked on server | Yes | Yes | Yes |
+| Text answer complete | Yes | Yes | No |
+
+What must be fixed? *Choose one.*
+
+- **A.** The text answer, which is incomplete where no screen is shown
+- **B.** The screen in the text-only app, which should render like the others
+- **C.** The server checks, which should be skipped where screens render
+- **D.** Nothing, because two of three apps work fully
+
+**9.** A founder wants the same screen to work in Claude and ChatGPT. What should the screen use? *Choose one.*
+
+- **A.** No API at all, so the screen is a static picture of the data
+- **B.** Each app's own private API, with a separate build for each AI app
+- **C.** Whichever app's API has the most features, and accept the other may break
+- **D.** The standard MCP Apps API only, with no client-specific calls
+
+**10.** Put these in order for an approve click on an MCP App screen: (1) the server checks the person's role and company; (2) the person clicks Approve; (3) the host passes the call to the server; (4) the action runs and the screen updates. *Choose one.*
+
+- **A.** 3, 2, 1, 4
+- **B.** 2, 1, 3, 4
+- **C.** 2, 3, 1, 4
+- **D.** 2, 3, 4, 1
+
+### Answers
+
+<details>
+<summary>Open the answers only after you have answered all ten</summary>
+
+**1. B.** Every screen has a text answer behind it. (A) they are part of where customers work; (C) a video doesn't do the work; (D) it turns away customers for no reason. *Domain 4, Building Universal AI Applications (4.9 MCP Apps and Generative UI).* Re-read: [Key concepts](#key-concepts)
+
+**2. D.** Hidden from the model doesn't mean trusted; every call is checked. (A) the model isn't the authority on approvals; (B) anything that can call the server can call the tool; (C) showing details isn't checking rights. *Domain 4, Building Universal AI Applications (4.9 MCP Apps and Generative UI).* Re-read: [Key concepts](#key-concepts)
+
+**3. C.** Customer data is never run as code in the screen. (A) running it lets one company's data attack another's view; (B) a model rewrite is not a reliable defence; (D) removing records hides real data instead of displaying it safely. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.1 Security Review and Threats).* Re-read: [Key concepts](#key-concepts)
+
+**4. A, C.** The host renders the screen in an isolated frame. The sandbox can't call the server directly; calls go through the host. (B) it is a page in a sandbox, not an installed program; (D) the sandbox can't see the rest of the conversation. *Domain 4, Building Universal AI Applications (4.9 MCP Apps and Generative UI).* Re-read: [Key concepts](#key-concepts)
+
+**5. B.** A payload budget keeps screens fast and within limits. (A) the screen needs the data it shows; (C) compression helps a little, but the screen still loads everything; (D) one long list is slow and hard to review. *Domain 4, Building Universal AI Applications (4.9 MCP Apps and Generative UI).* Re-read: [Key concepts](#key-concepts)
+
+**6. A.** Screens respect host theming. (B) customers shouldn't change settings for one screen; (C) it clashes with dark themes and can still be unreadable; (D) black text on a dark background is unreadable. *Domain 4, Building Universal AI Applications (4.9 MCP Apps and Generative UI).* Re-read: [Key concepts](#key-concepts)
+
+**7. D.** MCP Apps put the key moments inside Claude and ChatGPT. (A) every click still needs a server check; (B) web apps can; the reason is where the customer works; (C) both cost something to run. *Domain 4, Building Universal AI Applications (4.9 MCP Apps and Generative UI).* Re-read: [Key concepts](#key-concepts)
+
+**8. A.** Text-only apps depend on the text answer. (B) text-only apps don't render screens; (C) every call is checked everywhere; (D) customers in the third app get an incomplete answer. *Domain 4, Building Universal AI Applications (4.9 MCP Apps and Generative UI).* Re-read: [Key concepts](#key-concepts)
+
+**9. D.** Standard APIs keep the screen portable. (A) a picture can't approve anything; (B) separate builds break the one core; (C) it gives up customers in the other app. *Domain 4, Building Universal AI Applications (4.9 MCP Apps and Generative UI).* Re-read: [Key concepts](#key-concepts)
+
+**10. C.** Click, the host relays it, the server checks, then it acts. (A) the host has nothing to pass before the click; (B) the server can't check before the host passes the call; (D) acting before the check is the failure the check prevents. *Domain 4, Building Universal AI Applications (4.9 MCP Apps and Generative UI).* Re-read: [Key concepts](#key-concepts)
+
+</details>
+
 ## Submission checklist
 
 Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ Do not open a pull request to the academy repo.
@@ -138,6 +247,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] Customer data is never run as page code, and the payload stays within budget, with tests
 - [ ] Tenant isolation: a user of one company can't load another company's screen data, with a test
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
+- [ ] **Practice questions:** your score out of ten and the domains of any misses are in `NOTES.md`, from answering the ten questions on your own before opening the answers
 - [ ] **Decision log:** this step's main decision is in `venture/docs/decision-log.md`, with the options you weighed and who decided it; the step's main decision is yours, made before your AI argued the other side
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-22-done` and pushed

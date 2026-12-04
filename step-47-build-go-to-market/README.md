@@ -103,6 +103,114 @@ Play our first salesperson on their first day, with only our go-to-market docume
 - Every claim in the messages has proof, or is flagged
 - The pipeline report runs on schedule
 
+## Practice questions
+
+> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all ten against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 51](../step-51-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
+
+**1.** A channel works for independent shops. A founder wants to add hotels, restaurants and clinics next month. What does the academy advise? *Choose one.*
+
+- **A.** Add all three, but spend less on each, so the total cost stays the same as now
+- **B.** Add whichever segment has the biggest market size, and work out the message later
+- **C.** Add all three, because one channel has already proven the product works for everyone
+- **D.** Add a segment only with its own proof, message and numbers, and let it beat the step 40 baseline
+
+**2.** Which TWO belong in a go-to-market function? *Choose two.*
+
+- **A.** Segments, each with its problem, buyer and proof
+- **B.** A rule that the founder personally closes every deal
+- **C.** A repeatable sales playbook and a pipeline that runs on schedule
+- **D.** A different product for each segment, built by separate teams
+
+**3.** The coding agent drafts outreach for a new segment on a schedule. What must happen before messages reach real people? *Choose one.*
+
+- **A.** The agent sends them directly, since the schedule saves time
+- **B.** A person approves every message to a real person
+- **C.** The agent checks them against the brand voice guide and sends them if they pass
+- **D.** The messages are sent to a small test group of real people without review first
+
+**4.** A founder expands into a new segment. Which go-to-market choice also deepens the moat? *Choose one.*
+
+- **A.** Copying the previous segment's message word for word to save time
+- **B.** Adding a feature the new segment asked for that every rival already has
+- **C.** Offering the new segment a lower price than any rival can match
+- **D.** Building the segment's own edge cases into the suite as deals come in
+
+**5.** Exhibit: two segments after a quarter.
+
+| Segment | Deals in pipeline | Won | CAC | Baseline CAC (step 40) |
+| --- | --- | --- | --- | --- |
+| Independent shops | 30 | 8 | $350 | $400 |
+| Hotels | 12 | 1 | $1,900 | $400 |
+
+What does the evidence support? *Choose one.*
+
+- **A.** Keep growing shops; rethink the hotel message or offer before spending more there
+- **B.** Move all spending to hotels, since hotel deals are probably larger
+- **C.** Treat both the same, since a quarter is too short to compare segments
+- **D.** Stop selling to shops, since their pipeline is already full
+
+**6.** A startup's marketplace channel works well for firms on one vendor. The founder wants to reach firms on a second vendor. What does the PPP strategy suggest? *Choose one.*
+
+- **A.** Wait until the first vendor buys the second, so both share one API
+- **B.** Add an adapter behind the same port that passes the same contract tests
+- **C.** Ask those firms to switch to the first vendor, so one adapter covers them all
+- **D.** Build a separate product for the second vendor's firms, with its own rules
+
+**7.** A founder writes different messages for owners, accountants and staff in the same segment. Why? *Choose one.*
+
+- **A.** So each audience thinks they are getting a different product
+- **B.** So that at least one of the messages works by chance
+- **C.** Each audience has a different problem and reason to care
+- **D.** So the coding agent has more text to train on
+
+**8.** A new channel's CAC is worse than the step 40 channel after two months. What should happen? *Choose one.*
+
+- **A.** The baseline is lowered so the new channel passes
+- **B.** It doesn't get more money or time until it beats the baseline
+- **C.** It gets more money, since new channels always start slowly
+- **D.** The old channel is stopped to focus on the new one
+
+**9.** Which work in go-to-market can run on a schedule without the founder? *Choose one.*
+
+- **A.** Setting prices for new segments from competitors' price pages
+- **B.** Choosing which new segment to enter next, from the pipeline data
+- **C.** Signing contracts with new customers once they accept a quote
+- **D.** Drafting follow-ups and updating the pipeline, with a person approving sends
+
+**10.** Put these in order: (1) build the pipeline on a schedule; (2) define segments with proof; (3) write messages per audience and the sales playbook; (4) measure against the step 40 baseline. *Choose one.*
+
+- **A.** 3, 2, 1, 4
+- **B.** 2, 1, 4, 3
+- **C.** 2, 3, 1, 4
+- **D.** 1, 2, 3, 4
+
+### Answers
+
+<details>
+<summary>Open the answers only after you have answered all ten</summary>
+
+**1. D.** Expand one proven segment at a time. (A) spreading thin hides which works; (B) size without proof or message is a guess; (C) proof for shops isn't proof for clinics. *Domain 7, Unit Economics, Pricing and Growth (7.3 Channels and Go-to-Market).* Re-read: [Key concepts](#key-concepts)
+
+**2. A, C.** Segments define who to sell to and why. The way of selling is written down and keeps running. (B) it makes the founder the bottleneck; (D) go-to-market sells one product to segments. *Domain 7, Unit Economics, Pricing and Growth (7.3 Channels and Go-to-Market).* Re-read: [Key concepts](#key-concepts)
+
+**3. B.** Automation makes mistakes faster; a person approves. (A) unapproved messages to real people risk harm and trust; (C) a style check isn't a person's approval; (D) a test group is still real people. *Domain 7, Unit Economics, Pricing and Growth (7.3 Channels and Go-to-Market).* Re-read: [Key concepts](#key-concepts)
+
+**4. D.** Each segment's hard cases add judgment a rival lacks. (A) it weakens the go-to-market and adds nothing to the moat; (B) a feature rivals already have isn't a moat; (C) price can be matched; judgment can't. *Domain 3, Market Entry and Defensibility (3.2 The Moat).* Re-read: [Key concepts](#key-concepts)
+
+**5. A.** Hotels haven't beaten the baseline. (B) CAC is nearly five times the baseline, with one win; (C) the difference is large enough to act on; (D) a working segment should keep growing. *Domain 7, Unit Economics, Pricing and Growth (7.3 Channels and Go-to-Market).* Re-read: [Key concepts](#key-concepts)
+
+**6. B.** One protocol over many vendors is the second move. (A) waiting on vendors' deals isn't a plan; (C) asking customers to switch systems is what PPP avoids; (D) that multiplies the product instead of standardizing it. *Domain 3, Market Entry and Defensibility (3.1 Market Entry with the PPP Strategy).* Re-read: [Key concepts](#key-concepts)
+
+**7. C.** Message per audience in a segment. (A) it is one product with different reasons; (B) messages are designed, not random; (D) messages aren't training data. *Domain 7, Unit Economics, Pricing and Growth (7.3 Channels and Go-to-Market).* Re-read: [Key concepts](#key-concepts)
+
+**8. B.** The baseline is the bar. (A) moving the bar defeats it; (C) "always" isn't evidence; (D) stopping what works is backwards. *Domain 7, Unit Economics, Pricing and Growth (7.3 Channels and Go-to-Market).* Re-read: [Key concepts](#key-concepts)
+
+**9. D.** Recurring work runs; people approve messages. (A) pricing is a founder decision; (B) that is a founder decision; (C) signing needs a person. *Domain 7, Unit Economics, Pricing and Growth (7.3 Channels and Go-to-Market).* Re-read: [Key concepts](#key-concepts)
+
+**10. C.** Segments, messages, pipeline, measure. (A) messages need their segment first; (B) messages come before the pipeline runs; (D) a pipeline without segments has nothing to track. *Domain 7, Unit Economics, Pricing and Growth (7.3 Channels and Go-to-Market).* Re-read: [Key concepts](#key-concepts)
+
+</details>
+
 ## Submission checklist
 
 Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ Do not open a pull request to the academy repo.
@@ -115,6 +223,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] A weekly pipeline report by segment and stage, with CAC by channel against step 40
 - [ ] No prospect's or customer's personal details in Git, no company named without written permission, and outreach follows the unsolicited-message rules where you and your prospects live ([privacy and evidence](../docs/privacy-and-evidence.md))
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
+- [ ] **Practice questions:** your score out of ten and the domains of any misses are in `NOTES.md`, from answering the ten questions on your own before opening the answers
 - [ ] **Decision log:** this step's main decision is in `venture/docs/decision-log.md`, with the options you weighed and who decided it; the step's main decision is yours, made before your AI argued the other side
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-47-done` and pushed

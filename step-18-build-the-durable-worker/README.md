@@ -145,6 +145,114 @@ I'll name the design choice in this worker I'm least sure of (for example how co
 - Every failure case in the spec has a passing test, including the crash after a side effect
 - Fifty jobs priced and compared with step 13
 
+## Practice questions
+
+> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all ten against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 51](../step-51-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
+
+**1.** A Pi Durable worker posts a payment to a supplier, then crashes before saving that it did. On restart it replays its turns. What prevents a second payment? *Choose one.*
+
+- **A.** A longer timeout on the payment call, so the call is less likely to be cut off
+- **B.** A check of the bank balance after restart, to see whether money has left
+- **C.** A message to the customer asking whether to pay again, sent on every restart
+- **D.** An idempotency key saved with `api.memo()` and sent with the outside call
+
+**2.** A customer's approval for a worker's action may take five days. How should the worker wait? *Choose one.*
+
+- **A.** Ask the model to remember to check back later, and trust it to do so
+- **B.** Keep a request open for five days, checking every minute whether the approval has arrived
+- **C.** Sleep in its durable object until a signed link brings the approval, costing nothing while it waits
+- **D.** Cancel the job and ask the customer to start it again once they approve
+
+**3.** Two messages from the same customer arrive at the same moment in one conversation. What does one durable object per conversation guarantee? *Choose one.*
+
+- **A.** The second is dropped, so the customer must send it again after a minute
+- **B.** They are handled one at a time, so the conversation's state isn't corrupted
+- **C.** They are sent to two different objects, so each gets its own copy of the state
+- **D.** They are merged into one message, so the worker answers both at once
+
+**4.** Which TWO hard tests prove a Pi Durable worker in a Durable Object is ready? *Choose two.*
+
+- **A.** A crash right after a side effect, with no repeat on restart
+- **B.** A run with a very short message and a very short answer
+- **C.** A run where every tool succeeds on the first try
+- **D.** A rejection and a missed deadline, each handled as the spec says
+
+**5.** An approval link for a worker's action is sent by email. Which property matters most? *Choose one.*
+
+- **A.** It is short, so it fits on a phone screen in one line
+- **B.** It is signed, proves who may approve, and expires
+- **C.** It contains the action's full details, so no sign-in is needed
+- **D.** It never expires, so the reviewer can approve whenever they are free
+
+**6.** A worker records an expense from a receipt photo kept in R2. Which path should the action take? *Choose one.*
+
+- **A.** Into the model's memory first, and into the books at the end of the month
+- **B.** Into a spreadsheet the customer shares, which the worker edits directly
+- **C.** Through the governed door, which checks the person's authority and keeps the evidence before writing
+- **D.** Straight into the books table from the tool, since recording an expense is a simple insert
+
+**7.** A founder runs fifty jobs on the durable worker and compares the cost with the earlier cost model. The real cost per job is 60 percent higher. What should happen? *Choose one.*
+
+- **A.** Find which line differs, update the cost model with the measurement, and revisit price or design
+- **B.** Raise the price by 60 percent at once, so the margin is the same as planned
+- **C.** Ignore it, because fifty jobs is too small a sample to trust the measured cost
+- **D.** Switch to the cheapest model available, which will close the gap automatically
+
+**8.** Exhibit: a worker's tool call log after a crash.
+
+| Turn | Tool | Idempotency key | Result |
+| --- | --- | --- | --- |
+| 4 | send_invoice | inv-883-v1 | sent |
+| 4 (replay) | send_invoice | inv-883-v1 | already sent, nothing done |
+
+What does the log show? *Choose one.*
+
+- **A.** The key should change on every replay, so that each call is treated as new
+- **B.** The worker failed, because a replay should never call any tool again
+- **C.** The invoice was sent twice, because the tool ran two times with the same key
+- **D.** The replay reused the saved key, so the outside system recognized the call and changed nothing
+
+**9.** Why does each customer conversation get its own durable object? *Choose one.*
+
+- **A.** So customers can see each other's conversations when they work as a team
+- **B.** So that the founder pays only for conversations that are active right now
+- **C.** So no two conversations share state, and each survives a crash on its own
+- **D.** So each conversation can use a different model chosen by the customer
+
+**10.** Put these in order for a side effect in a Pi Durable worker: (1) make the outside call; (2) record the result; (3) save the idempotency key with `api.memo()`; (4) decide the action. *Choose one.*
+
+- **A.** 4, 1, 3, 2
+- **B.** 4, 3, 1, 2
+- **C.** 3, 4, 1, 2
+- **D.** 4, 1, 2, 3
+
+### Answers
+
+<details>
+<summary>Open the answers only after you have answered all ten</summary>
+
+**1. D.** Saving the key before the call makes the repeat recognizable, so it changes nothing. (A) timeouts don't stop a replay from paying again; (B) balances can't reliably show which payment happened; (C) asking every time pushes the problem onto the customer. *Domain 4, Building Universal AI Applications (4.4 Durable Workers on Pi Durable and Durable Objects).* Re-read: [Key concepts](#key-concepts)
+
+**2. C.** Hibernation waits for free, and the signed link proves who approved. (A) the model doesn't run between calls; the waiting must be durable; (B) a request can't stay open that long, and polling costs money; (D) lost work and a worse experience for the customer. *Domain 4, Building Universal AI Applications (4.4 Durable Workers on Pi Durable and Durable Objects).* Re-read: [Key concepts](#key-concepts)
+
+**3. B.** A durable object handles one request at a time, so state stays consistent. (A) messages aren't dropped; they wait their turn; (C) one conversation has one object; two copies would split the state; (D) they aren't merged; they are handled in order. *Domain 4, Building Universal AI Applications (4.4 Durable Workers on Pi Durable and Durable Objects).* Re-read: [Key concepts](#key-concepts)
+
+**4. A, D.** It proves side effects are replay-safe. It proves the unhappy paths of approvals work. (B) short inputs test nothing hard; (C) the happy path isn't a hard test. *Domain 4, Building Universal AI Applications (4.4 Durable Workers on Pi Durable and Durable Objects).* Re-read: [Key concepts](#key-concepts)
+
+**5. B.** A signed, expiring link ties the approval to the named reviewer. (A) length is convenience, not security; (C) details in a link leak and don't prove who approved; (D) a link that never expires can be used by whoever finds it later. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.1 Security Review and Threats).* Re-read: [Key concepts](#key-concepts)
+
+**6. C.** The door is the only way to the customer's records, checking before acting. (A) memory isn't the record, and the action has no evidence; (B) a shared spreadsheet has no authority checks or evidence; (D) bypassing the door skips the checks and the evidence. *Domain 4, Building Universal AI Applications (4.6 The Three Governed Records).* Re-read: [Key concepts](#key-concepts)
+
+**7. A.** Measurements replace guesses in the model; the gap shows what to fix. (B) the gap may be fixable in design; the price needs evidence too; (C) fifty real jobs beat a paper estimate; (D) the gap may not be in the model line at all. *Domain 7, Unit Economics, Pricing and Growth (7.2 Unit Economics).* Re-read: [Key concepts](#key-concepts)
+
+**8. D.** A saved key makes a repeated call harmless. (A) a new key would make the repeat look new and send again; (B) replays may call tools; the key makes them safe; (C) the second run did nothing, as the result shows. *Domain 4, Building Universal AI Applications (4.4 Durable Workers on Pi Durable and Durable Objects).* Re-read: [Key concepts](#key-concepts)
+
+**9. C.** One object per conversation keeps state separate and durable. (A) separate objects keep conversations apart, not shared; (B) cost is a side effect; separation and durability are the reasons; (D) model choice isn't what the object separates. *Domain 4, Building Universal AI Applications (4.4 Durable Workers on Pi Durable and Durable Objects).* Re-read: [Key concepts](#key-concepts)
+
+**10. B.** Decide, save the key, call, record; the key must exist before the call. (A) saving the key after the call leaves a crash window with no key; (C) a key saved before deciding the action has nothing to identify; (D) the key comes last, so a crash after the call repeats it. *Domain 4, Building Universal AI Applications (4.4 Durable Workers on Pi Durable and Durable Objects).* Re-read: [Key concepts](#key-concepts)
+
+</details>
+
 ## Submission checklist
 
 Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ Do not open a pull request to the academy repo.
@@ -162,6 +270,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] An expense told in a message with a receipt is recorded through the door with the receipt as evidence, with tests for an unreadable receipt (it asks), a duplicate (it flags) and an amount over the threshold (it waits for approval)
 - [ ] The worker uses only rules `ksor build` admitted, and each decision names the rule document and version it used
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
+- [ ] **Practice questions:** your score out of ten and the domains of any misses are in `NOTES.md`, from answering the ten questions on your own before opening the answers
 - [ ] **Decision log:** this step's main decision is in `venture/docs/decision-log.md`, with the options you weighed and who decided it; the step's main decision is yours, made before your AI argued the other side
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-18-done` and pushed

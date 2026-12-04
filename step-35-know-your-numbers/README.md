@@ -110,6 +110,115 @@ Be the investor reading our contribution statement. Ask me what drives CAC, LTV 
 - The contribution report's tests pass, and it reconciles with the bills within five percent or explains why
 - CAC, LTV and payback each show their calculation
 
+## Practice questions
+
+> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all ten against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 51](../step-51-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
+
+**1.** A customer pays $1,200 a month. Their jobs cost $300 in model calls and runtime and $420 in review time. Platform costs for running the workers come to $80 for this customer. What are Contribution I and Contribution II? *Choose one.*
+
+- **A.** $400 and $480
+- **B.** $480 and $400
+- **C.** $780 and $700
+- **D.** $900 and $820
+
+**2.** A founder wants a price floor at a 60 percent margin. The direct cost per job is $4. What is the floor? *Choose one.*
+
+- **A.** $2.40
+- **B.** $6.40
+- **C.** $6.67
+- **D.** $10
+
+**3.** A startup spent $6,000 on outreach and won 4 customers. Each contributes $500 a month. What is the payback? *Choose one.*
+
+- **A.** 0.75 months
+- **B.** 1.5 months
+- **C.** 3 months
+- **D.** 12 months
+
+**4.** Which TWO should a contribution statement be checked against? *Choose two.*
+
+- **A.** The providers' actual bills
+- **B.** The founder's estimate from the cost model before launch
+- **C.** Industry averages for similar startups
+- **D.** The usage rows recorded per job
+
+**5.** A sensitivity runner shows review minutes move contribution most. What should the founder do? *Choose one.*
+
+- **A.** Switch models, since model cost moves contribution most
+- **B.** Remove the review, since it costs the most
+- **C.** Focus improvement on reducing review time without losing quality
+- **D.** Cut the price, since review time can't be changed
+
+**6.** What is LTV? *Choose one.*
+
+- **A.** The total revenue a customer pays in their first year
+- **B.** The contribution expected from a customer over the time they stay
+- **C.** The cost of keeping a customer happy
+- **D.** The number of years a customer is expected to stay
+
+**7.** Exhibit: monthly contribution per customer.
+
+| Customer | Revenue | Direct costs | Contribution I |
+| --- | --- | --- | --- |
+| A | $900 | $300 | $600 |
+| B | $400 | $520 | −$120 |
+| C | $700 | $350 | $350 |
+
+What should the founder look at first? *Choose one.*
+
+- **A.** Why customer B costs more than they pay, and what should change
+- **B.** The average contribution, which is positive across all customers
+- **C.** A price rise of the same amount for every customer at once
+- **D.** Customer A, because they bring in the most revenue each month
+
+**8.** CAC for a startup is calculated from what? *Choose one.*
+
+- **A.** What it spends on servers and models, divided by its customers
+- **B.** What new customers pay in their first month, on average
+- **C.** What it spent to win customers, divided by customers won
+- **D.** What it spent to win customers, divided by all its customers to date
+
+**9.** Why does the academy build the numbers from real usage rather than the earlier cost model? *Choose one.*
+
+- **A.** Real data always shows higher margins than estimates
+- **B.** The earlier model was built for the pitch, so it must be retired once there are customers
+- **C.** Usage numbers come from the cloud provider's bill, which investors trust more
+- **D.** Measurements replace guesses, and they show where the model was wrong
+
+**10.** Put these in order: (1) set a price floor; (2) build the contribution statement from usage rows; (3) check it against the bills; (4) run the sensitivity runner. *Choose one.*
+
+- **A.** 2, 3, 4, 1
+- **B.** 1, 2, 3, 4
+- **C.** 2, 4, 1, 3
+- **D.** 4, 2, 3, 1
+
+### Answers
+
+<details>
+<summary>Open the answers only after you have answered all ten</summary>
+
+**1. B.** Contribution I = $1,200 − $300 − $420 = $480; Contribution II = $480 − $80 = $400. (A) it swaps the two measures; (C) it leaves model and runtime costs out of Contribution I; (D) it leaves review time out of Contribution I. *Domain 7, Unit Economics, Pricing and Growth (7.2 Unit Economics).* Re-read: [Key concepts](#key-concepts)
+
+**2. D.** Price × (1 − 0.6) = $4, so price = $4 / 0.4 = $10. (A) it takes 60 percent of the cost; (B) it adds 60 percent of the cost, which is a markup, not a margin; (C) it divides by 0.6 instead of 0.4. *Domain 7, Unit Economics, Pricing and Growth (7.2 Unit Economics).* Re-read: [Key concepts](#key-concepts)
+
+**3. C.** CAC is $1,500; $1,500 / $500 = 3 months. (A) it divides $1,500 by $2,000, all four customers' contribution; (B) it halves CAC without reason; (D) it divides the whole $6,000 by one customer's contribution. *Domain 7, Unit Economics, Pricing and Growth (7.2 Unit Economics).* Re-read: [Key concepts](#key-concepts)
+
+**4. A, D.** Measured costs must reconcile with the bills. The statement is built from usage rows. (B) the estimate is what the measurement replaces; (C) averages aren't this company's costs. *Domain 7, Unit Economics, Pricing and Growth (7.2 Unit Economics).* Re-read: [Key concepts](#key-concepts)
+
+**5. C.** The biggest line is where improvement pays most. (A) the runner said review, not model cost; (B) the review protects quality and trust; (D) review time can often be reduced. *Domain 7, Unit Economics, Pricing and Growth (7.2 Unit Economics).* Re-read: [Key concepts](#key-concepts)
+
+**6. B.** Lifetime value uses contribution, not revenue. (A) revenue overstates value; (C) that is a cost; (D) that is lifetime, not lifetime value. *Domain 7, Unit Economics, Pricing and Growth (7.2 Unit Economics).* Re-read: [Key concepts](#key-concepts)
+
+**7. A.** A negative contribution needs a decision. (B) an average hides a loss-making customer; (C) a flat rise ignores why B in particular loses money; (D) revenue isn't the problem; B loses money. *Domain 7, Unit Economics, Pricing and Growth (7.2 Unit Economics).* Re-read: [Key concepts](#key-concepts)
+
+**8. C.** Outreach, ads and sales time over new customers. (A) that is an operating cost per customer, not acquisition; (B) that is revenue, not acquisition cost; (D) dividing by every customer, not those won with that spend, makes CAC look too low. *Domain 7, Unit Economics, Pricing and Growth (7.2 Unit Economics).* Re-read: [Key concepts](#key-concepts)
+
+**9. D.** Real data makes the numbers defensible. (A) it may show lower; (B) it isn't retired for that reason; measurements show where it was wrong; (C) the point is replacing guesses with measurements, whatever the source. *Domain 7, Unit Economics, Pricing and Growth (7.2 Unit Economics).* Re-read: [Key concepts](#key-concepts)
+
+**10. A.** Build, reconcile, find the sensitive lines, then set the floor. (B) a floor set before the numbers is a guess; (C) reconciling last risks building on wrong numbers; (D) sensitivity needs the statement first. *Domain 7, Unit Economics, Pricing and Growth (7.2 Unit Economics).* Re-read: [Key concepts](#key-concepts)
+
+</details>
+
 ## Submission checklist
 
 Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ Do not open a pull request to the academy repo.
@@ -122,6 +231,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] `unit-economics.md` names the biggest line, a price floor at 50 and 70 percent margins, and CAC, LTV and payback with their calculations
 - [ ] Tenant isolation: per-customer figures are computed under each company's row-level security or by a service identity that is audited, and committed reports are aggregated with no customer names
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
+- [ ] **Practice questions:** your score out of ten and the domains of any misses are in `NOTES.md`, from answering the ten questions on your own before opening the answers
 - [ ] **Decision log:** this step's main decision is in `venture/docs/decision-log.md`, with the options you weighed and who decided it; the step's main decision is yours, made before your AI argued the other side
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-35-done` and pushed

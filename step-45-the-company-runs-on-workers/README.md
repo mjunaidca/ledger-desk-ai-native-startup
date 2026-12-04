@@ -96,6 +96,114 @@ Review the week-away log with me. For every stall, ask whether a worker, a rule 
 - Each internal worker's role contract and escalation are tested
 - A real week away, logged
 
+## Practice questions
+
+> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all ten against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 51](../step-51-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
+
+**1.** A founder maps everything that waits for them. What does the bottleneck map show? *Choose one.*
+
+- **A.** The slowest parts of the product's code
+- **B.** The founder's calendar for the next month
+- **C.** Which customers wait longest for support
+- **D.** Each waiting item and what it blocks
+
+**2.** A founder hands two internal operations to AI Workers on their own platform. Which TWO must each worker have? *Choose two.*
+
+- **A.** A role contract saying what it may do alone
+- **B.** Unlimited authority, so it never waits for anyone
+- **C.** An escalation path: who it hands a case to, and how fast
+- **D.** The founder's personal password, to act as the founder
+
+**3.** What is an internal tenant? *Choose one.*
+
+- **A.** A test company filled with made-up data for demos
+- **B.** The startup's own company, as a tenant on its platform
+- **C.** An employee given an admin account across tenants
+- **D.** A customer who pays more than the others for priority
+
+**4.** A founder plans a week away but keeps answering messages "just in case". What does the academy say? *Choose one.*
+
+- **A.** The founder should be reachable for anything above a set amount
+- **B.** The week can be replaced by a written plan of what would happen
+- **C.** Answering a few messages is fine, as long as they are short
+- **D.** A week away planned but not taken proves nothing; take it and log what broke
+
+**5.** Exhibit: a week-away log.
+
+| Day | What stalled | Why | Fix |
+| --- | --- | --- | --- |
+| Tue | Two refunds above limit | Escalation went to the founder | Name a second approver |
+| Thu | Weekly brief | Ran fine | — |
+
+What does the log show? *Choose one.*
+
+- **A.** Refund escalations still went to the founder; add a second approver
+- **B.** The weekly brief should be dropped, since it ran fine alone
+- **C.** The week failed and should be repeated without any change
+- **D.** Refunds should be paused whenever the founder is away
+
+**6.** Why does the academy want the startup to run its own operations on its own platform? *Choose one.*
+
+- **A.** Because the platform's usage numbers look larger with the startup's own jobs in them
+- **B.** The company proves its product by depending on it
+- **C.** Because customers can then see how the startup runs its own internal work
+- **D.** Because it is cheaper than buying the operations tools other companies use
+
+**7.** A worker running the startup's invoicing reaches a case its role contract doesn't cover. What should it do? *Choose one.*
+
+- **A.** Stop all invoicing until the founder returns
+- **B.** Make its best guess, since invoicing must not stop
+- **C.** Escalate to the named person and record the case
+- **D.** Ask the customer what to do
+
+**8.** Which operation is the best first candidate to hand to a worker? *Choose one.*
+
+- **A.** The task the founder spends the most time on, whatever it is
+- **B.** A frequent, documented operation with clear rules, such as routine invoices
+- **C.** A task nobody has written down, so the worker can define it
+- **D.** A rare, high-stakes decision such as signing a new partner
+
+**9.** A founder's week away was five working days with the founder unreachable. Two things stalled. Has the step passed? *Choose one.*
+
+- **A.** No; nothing may stall during the week
+- **B.** No; the founder must repeat it until nothing stalls
+- **C.** It can, with the log of what stalled and the fixes made
+- **D.** Yes, but only if the stalls are left out of the log
+
+**10.** Put these in order: (1) take the week away and log what stalls; (2) map what waits for the founder; (3) hand at least two operations to workers with contracts and escalation; (4) fix what stalled. *Choose one.*
+
+- **A.** 1, 2, 3, 4
+- **B.** 3, 2, 1, 4
+- **C.** 2, 1, 3, 4
+- **D.** 2, 3, 1, 4
+
+### Answers
+
+<details>
+<summary>Open the answers only after you have answered all ten</summary>
+
+**1. D.** It shows where the company moves at the founder's speed. (A) code speed isn't the bottleneck here; (B) a calendar isn't a map of blocked work; (C) that is one symptom, not the map. *Domain 8, Scaling a Company That Runs Without Its Founder (8.1 The Founder Bottleneck and Operations on Workers).* Re-read: [Key concepts](#key-concepts)
+
+**2. A, C.** Limits are explicit and enforced. Workers stop safely at their limits. (B) unlimited authority is the risk; (D) workers act under their own identity. *Domain 8, Scaling a Company That Runs Without Its Founder (8.1 The Founder Bottleneck and Operations on Workers).* Re-read: [Key concepts](#key-concepts)
+
+**3. B.** The company proves its product by using it. (A) it runs the startup's real operations; (C) it is a tenant, not a user; (D) an internal tenant is the startup itself. *Domain 8, Scaling a Company That Runs Without Its Founder (8.1 The Founder Bottleneck and Operations on Workers).* Re-read: [Key concepts](#key-concepts)
+
+**4. D.** The test only counts if the founder is unreachable. (A) that is fine if it is the escalation path, logged; (B) a plan isn't evidence; (C) it hides what would have stalled. *Domain 8, Scaling a Company That Runs Without Its Founder (8.1 The Founder Bottleneck and Operations on Workers).* Re-read: [Key concepts](#key-concepts)
+
+**5. A.** The log finds the remaining founder dependencies. (B) the brief isn't the problem; (C) the log shows what to fix; (D) that keeps the founder as the bottleneck. *Domain 8, Scaling a Company That Runs Without Its Founder (8.1 The Founder Bottleneck and Operations on Workers).* Re-read: [Key concepts](#key-concepts)
+
+**6. B.** If it works for the company, it is credible to customers. (A) padding numbers isn't the reason; (C) internal data stays private; (D) cost isn't the main reason. *Domain 8, Scaling a Company That Runs Without Its Founder (8.1 The Founder Bottleneck and Operations on Workers).* Re-read: [Key concepts](#key-concepts)
+
+**7. C.** Escalation at the limit, with a record. (A) one case shouldn't stop everything; (B) guessing outside its contract is the risk; (D) the customer isn't the escalation path. *Domain 8, Scaling a Company That Runs Without Its Founder (8.1 The Founder Bottleneck and Operations on Workers).* Re-read: [Key concepts](#key-concepts)
+
+**8. B.** Clear, repeated work hands off best. (A) time alone doesn't make a task suitable; (C) undocumented work has no rules to follow; (D) high-stakes decisions stay with people. *Domain 8, Scaling a Company That Runs Without Its Founder (8.1 The Founder Bottleneck and Operations on Workers).* Re-read: [Key concepts](#key-concepts)
+
+**9. C.** Honest evidence of gaps and fixes passes. (A) stalls found and fixed are the point; (B) repeating isn't required; (D) hiding them fails the honesty rule. *Domain 8, Scaling a Company That Runs Without Its Founder (8.1 The Founder Bottleneck and Operations on Workers).* Re-read: [Key concepts](#key-concepts)
+
+**10. D.** Map, hand off, test, fix. (A) the week away tests nothing before handing off; (B) handing off before mapping hands off the wrong work; (C) testing before handing off has little to test. *Domain 8, Scaling a Company That Runs Without Its Founder (8.1 The Founder Bottleneck and Operations on Workers).* Re-read: [Key concepts](#key-concepts)
+
+</details>
+
 ## Submission checklist
 
 Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ Do not open a pull request to the academy repo.
@@ -108,6 +216,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] `week-away.md` records a real week (or five working days) with you unreachable, what stalled, and the fixes
 - [ ] Tenant isolation: your internal workers run as your own company's tenant and can't read customers' data beyond what their contract allows, with a test
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
+- [ ] **Practice questions:** your score out of ten and the domains of any misses are in `NOTES.md`, from answering the ten questions on your own before opening the answers
 - [ ] **Decision log:** this step's main decision is in `venture/docs/decision-log.md`, with the options you weighed and who decided it; the step's main decision is yours, made before your AI argued the other side
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-45-done` and pushed

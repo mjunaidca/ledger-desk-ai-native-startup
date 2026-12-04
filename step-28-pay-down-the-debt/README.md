@@ -113,6 +113,115 @@ Go through the debt plan with me as the co-founder who must explain it to a new 
 - Every fix-now item has a test that failed before the fix
 - CI runs on every push and blocks a merge when a check fails
 
+## Practice questions
+
+> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all ten against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 51](../step-51-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
+
+**1.** A coding agent audits the product and finds forty problems. How should the founder sort them? *Choose one.*
+
+- **A.** By how easy each is to fix, clearing the quick ones first to show fast progress
+- **B.** All forty at once, in one large rewrite of the product by the coding agent
+- **C.** By the severity the agent assigned, fixing every one of the forty before launch
+- **D.** Into fix now, fix alongside other work, or accept in writing with a reason and date
+
+**2.** Which TWO stop new debt while old debt is paid down? *Choose two.*
+
+- **A.** A rule that the coding agent may only work on Fridays
+- **B.** Checks that block a change from merging when it breaks a rule
+- **C.** Decisions written into the standing instructions every session reads
+- **D.** A monthly reminder to the founder to think about code quality
+
+**3.** What is "drift" in a product built by many AI sessions? *Choose one.*
+
+- **A.** Code that no longer follows the decisions in the standing instructions
+- **B.** The cloud bill rising slowly as usage and data grow over time
+- **C.** Tests that pass locally but fail in CI on a different machine
+- **D.** The model's answers becoming less accurate as the months go by
+
+**4.** A founder keeps one known shortcut: reports are rebuilt nightly instead of updated live. When is that acceptable debt? *Choose one.*
+
+- **A.** When the coding agent says it is fine
+- **B.** Never; all debt must be paid before launch
+- **C.** When no customer has complained about it yet
+- **D.** When it is recorded with a reason and a date to revisit
+
+**5.** Exhibit: three audit findings.
+
+| Finding | Risk |
+| --- | --- |
+| Two tools query the database directly, skipping the tenant module | Cross-tenant leak |
+| Report page is slow on large months | Annoyance |
+| Inconsistent naming in helper files | Readability |
+
+Which should be fixed now? *Choose one.*
+
+- **A.** The tools that skip the tenant module
+- **B.** The slow report page, because customers notice it most
+- **C.** The naming, because it is the quickest to fix
+- **D.** All three in one sprint, regardless of their risk
+
+**6.** Why does the academy treat technical debt differently when coding agents write the code? *Choose one.*
+
+- **A.** Debt in agent-written code is the model provider's responsibility
+- **B.** Agent-written code can't be changed once committed
+- **C.** Shortcuts pile up at the speed of prompts, each looking reasonable on its own
+- **D.** Agents never create debt, so only human-written code needs an audit
+
+**7.** Which kind of test should the founder add while paying down debt? *Choose one.*
+
+- **A.** Tests written by the agent after it fixes the code, to match the fix
+- **B.** Tests for the behaviour the fixes change, written before the fix
+- **C.** Tests that check the number of lines in each file
+- **D.** Tests that always pass, to keep the build green
+
+**8.** A founder plans debt work across three sprints. What should come first? *Choose one.*
+
+- **A.** The riskiest items, with checks that block new debt
+- **B.** A complete rewrite of the oldest part of the code
+- **C.** The items customers can see, to show quick progress
+- **D.** New features, with debt work fitted in later
+
+**9.** Debt work found that several decisions lived only in the founder's head. What should happen to them? *Choose one.*
+
+- **A.** Ask the agent to guess them from the code, then trust its guesses
+- **B.** Write them in a personal notebook, so the founder can find them
+- **C.** Keep them in the founder's head, to protect them from competitors
+- **D.** Write them into the standing instructions with the reason
+
+**10.** Put these in order: (1) do the first sprint with tests; (2) triage findings; (3) audit the whole product; (4) sequence the fixes across sprints. *Choose one.*
+
+- **A.** 3, 4, 2, 1
+- **B.** 3, 2, 4, 1
+- **C.** 1, 3, 2, 4
+- **D.** 2, 3, 4, 1
+
+### Answers
+
+<details>
+<summary>Open the answers only after you have answered all ten</summary>
+
+**1. D.** Triage sorts by risk so the riskiest are paid first. (A) ease ignores risk; a hard, dangerous problem waits behind trivial ones; (B) a big rewrite adds risk and hides which change broke what; (C) the agent's rating is input, not a decision, and fixing everything first stalls the launch. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [Key concepts](#key-concepts)
+
+**2. B, C.** Blocking checks keep new problems out. Written decisions stop drift between sessions. (A) less work isn't less debt; (D) reminders don't stop a bad change. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [Key concepts](#key-concepts)
+
+**3. A.** Drift is code moving away from recorded decisions. (B) cost growth isn't drift from the architecture; (C) that is an environment problem, not drift from decisions; (D) that is model or data drift, not code drifting from decisions. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [Key concepts](#key-concepts)
+
+**4. D.** Acceptable debt is written, reasoned and dated. (A) the founder owns the decision; (B) some debt is a reasonable choice if recorded; (C) silence isn't a decision. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [Key concepts](#key-concepts)
+
+**5. A.** A possible cross-tenant leak is the highest risk. (B) annoyance matters, but a leak is worse; (C) quick isn't urgent; (D) triage puts the leak first. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [Key concepts](#key-concepts)
+
+**6. C.** Agents add code fast, so debt grows fast. (A) the founder owns the code; (B) it can be changed like any code; (D) agents create debt too. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [Key concepts](#key-concepts)
+
+**7. B.** Tests before a fix prove it works and keep it working. (A) tests written to match the fix confirm whatever was done; (C) line counts don't test behaviour; (D) tests that always pass check nothing. *Domain 1, The AI-Native Founder's Toolkit (1.2 Directing Code You Did Not Write).* Re-read: [Key concepts](#key-concepts)
+
+**8. A.** Pay the riskiest first and stop new debt meanwhile. (B) rewrites add risk; (C) visible isn't risky; (D) later rarely comes. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [Key concepts](#key-concepts)
+
+**9. D.** Every session can then follow them. (A) guesses can encode the debt itself; (B) the agent can't read a notebook; (C) a bottleneck and a source of drift. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [Key concepts](#key-concepts)
+
+**10. B.** Audit, triage, sequence, then fix with tests. (A) sequencing before triage ignores risk; (C) fixing before auditing fixes the wrong things; (D) triage needs the audit's findings first. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [Key concepts](#key-concepts)
+
+</details>
+
 ## Submission checklist
 
 Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ Do not open a pull request to the academy repo.
@@ -126,6 +235,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] CI runs the tests, the cross-tenant suite and the tool-selection eval, and blocks merges to `main`
 - [ ] Tenant isolation: the cross-tenant suite runs in CI on every push and passes
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
+- [ ] **Practice questions:** your score out of ten and the domains of any misses are in `NOTES.md`, from answering the ten questions on your own before opening the answers
 - [ ] **Decision log:** this step's main decision is in `venture/docs/decision-log.md`, with the options you weighed and who decided it; the step's main decision is yours, made before your AI argued the other side
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-28-done` and pushed

@@ -26,6 +26,19 @@ A founding pair is still welcome: two founders and AI are stronger than one. You
 - **Lower overhead.** Cloud infrastructure that costs nothing when idle, usage-based models and digital payments let one person launch and serve customers worldwide with small fixed costs. You deploy in step 5, know your numbers in step 35, get paid in step 36 and sell across borders with [Founding across borders](founding-across-borders.md).
 - **Founder focus.** You spend your time on product direction, decisions, trust and key relationships, not on managing headcount. Step 41 builds your founder operating system, and every step's **Talk it through with your co-founder** prompt is where you make decisions.
 
+## From a profitable company to a unicorn
+
+A profitable AI-native company and a unicorn need many of the same things, but not all. A unicorn also needs a market big enough to carry about a billion dollars of value, growth that compounds, and a business that survives the platforms it grew on. Three steps make you face that with your own numbers, and accept an honest answer:
+
+| Question | Where you answer it |
+| --- | --- |
+| Is the market big enough? Work back from the valuation you want to the revenue and customers it needs, and plan the adjacent markets if one isn't enough | Step 10, the road to scale |
+| Does growth compound? Name your growth loops and network effects with a measure for each, or say there are none yet | Step 44, growth loops |
+| Would you survive losing your biggest platform? | Step 44, the platform cut-off test |
+| What does outside money cost? A cap table, dilution over several rounds, and when not to raise | Step 48, raising |
+
+"A strong, profitable company in a smaller market" is a good outcome, and the academy grades it the same as a venture-scale plan when the evidence is honest.
+
 ## The risks, and how the academy answers each one
 
 | Risk | Why it matters | Where the academy answers it |

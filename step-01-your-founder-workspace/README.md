@@ -124,6 +124,107 @@ A founding pair shares one fork, owned by one partner, who adds the other as a c
 - A change Claude made, read in GitHub Desktop and committed by you
 - Claude Code or Codex can't commit or push in this session
 
+## Practice questions
+
+> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all ten against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 51](../step-51-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
+
+**1.** A founder lets their coding agent edit files in the company's repository. On Friday the agent "tidied up" a pricing document while fixing a typo, and nobody noticed until a customer quoted the old price back. Which practice would most likely have caught the change? *Choose one.*
+
+- **A.** The founder asks the agent at the end of each session to summarize everything it changed that day
+- **B.** The founder reads the diff of every change before committing it, so nothing reaches the repository unread
+- **C.** The repository is backed up every night, so the old pricing document can always be restored if needed
+- **D.** The agent is told in its instructions file never to change pricing documents again under any circumstances
+
+**2.** A solo founder writes "never commit or push" in the standing instructions file their coding agent reads, and treats that as enough protection. Why is it not enough? *Choose one.*
+
+- **A.** The instructions file is read only at the start of each session, so the rule is forgotten partway through a long one
+- **B.** The rule is too broad; it should list the exact commands to avoid, such as each form of the commit and push commands
+- **C.** Agents ignore negative instructions, so the rule should be written in positive form, as "always ask before committing"
+- **D.** An instruction is a request the agent usually follows, not a permission it lacks; least access means the tool cannot commit at all
+
+**3.** A founder works in Claude Code; their co-founder prefers Codex. They want both agents to follow the same company rules without keeping two copies in sync. What setup does that best? *Choose one.*
+
+- **A.** Keep the rules in AGENTS.md, which Codex reads, and have CLAUDE.md import it so Claude Code reads the same file
+- **B.** Paste the rules into the first message of every session, so both agents always start from the very same text
+- **C.** Keep the rules in the README, since both agents read the README of any repository before starting any task
+- **D.** Keep separate CLAUDE.md and AGENTS.md files, and ask each agent to compare them with the other at the start of every session
+
+**4.** A founder asks their coding agent to grade a one-page investor update out of ten, improve it and grade it again. After three rounds the grade reached 9.5, but the founder's advisor finds a made-up revenue figure in the final version. Which two habits would have prevented this? *Choose two.*
+
+- **A.** Ask the agent to be stricter when it grades, so that it gives lower scores and improves the draft more each round
+- **B.** Run more rounds until the grade reaches ten, since 9.5 shows the draft was still not quite finished
+- **C.** Ask for the evidence behind each grade, and check every figure against its source before accepting the round
+- **D.** Have a second AI from another company review the final draft independently, without seeing the earlier grades
+
+**5.** A founding pair shares one fork. Both partners have their coding agents edit the main branch directly, and twice this week one partner's change overwrote the other's. What is the better way to work? *Choose one.*
+
+- **A.** Each partner works on a branch and opens a pull request inside the fork, and the fork's owner reviews and merges
+- **B.** Both agents are told in the instructions file to check the latest version of each file before saving any change
+- **C.** Each partner keeps a separate fork and emails the other the files that changed at the end of every working day
+- **D.** Only one partner is allowed to use a coding agent, and the other partner writes all of their changes by hand
+
+**6.** A founder's brief to the coding agent says only: "Write our onboarding email." The result is generic. Which revision follows the four-part brief? *Choose one.*
+
+- **A.** Ask the agent to produce ten versions of the onboarding email, then pick whichever one of them reads the best
+- **B.** State the outcome, the context about the customer, the format and length, and the constraints such as tone and what to avoid
+- **C.** Ask the agent to be more creative and less generic, and to write as if it were the company's founder
+- **D.** Give the agent a famous company's onboarding email and ask it to rewrite that example for this company
+
+**7.** A founder's coding agent may currently run any command without asking. Which split of permissions best follows least access for building the company's product? *Choose one.*
+
+- **A.** Everything runs alone, but the founder reviews the whole session's transcript carefully at the end of each day
+- **B.** Deploys run alone because they are routine, but every file read needs approval, because files can hold secrets
+- **C.** Tests and builds run alone; installs, deletes and deploys need approval; commits and pushes are not allowed
+- **D.** Everything needs approval, so the founder approves every file read and every single test run, one by one
+
+**8.** A founder keeps an API key in a file inside the repository "just for testing" and asks the agent to make sure it is never committed. What is the safest arrangement? *Choose one.*
+
+- **A.** Encode the key in base64 before it is committed, so that nobody who browses the repository can read it at a glance
+- **B.** Keep the key in a git-ignored local file, commit a placeholder example, and use the host's secret store when deployed
+- **C.** Ask the agent to remove the key before each commit and to put it back again after each commit is made
+- **D.** Commit the key, but in a private repository, since only the founding pair can see a private repository anyway
+
+**9.** A founder used to commit after each session. Put these end-of-session actions in the best order: (1) commit with a descriptive message; (2) run the tests and the step's checks; (3) read the diff of every changed file; (4) improve the work in a graded round. *Choose one.*
+
+- **A.** 2, 1, 3, 4
+- **B.** 1, 3, 2, 4
+- **C.** 4, 2, 3, 1
+- **D.** 3, 1, 4, 2
+
+**10.** A founder working alone wants an independent review of the plan their Claude Code session wrote. Which reviewer adds the most independent view? *Choose one.*
+
+- **A.** An online forum where strangers vote on each part of the plan, since many readers are better than one reviewer
+- **B.** A new Claude Code session given the whole original conversation, so it has every bit of the context the plan had
+- **C.** The same Claude Code session, asked to review its own plan again, critically and from the very beginning
+- **D.** Codex, or another company's AI, reviewing the plan in a fresh session without the original conversation
+
+### Answers
+
+<details>
+<summary>Open the answers only after you have answered all ten</summary>
+
+**1. B.** A diff shows exactly what changed, line by line, and the person who commits has read it, so a silent edit can't slip through. (A) the summary is the agent's own account, and it can leave out exactly the change that matters; (C) a backup helps after the damage is found; it doesn't help anyone notice the change in the first place; (D) an instruction asks the agent; it doesn't show the founder what changed, and the next unwanted edit may be elsewhere. *Domain 1, The AI-Native Founder's Toolkit (1.1 Working with an AI Teammate Under Human Control).* Re-read: [Key concepts](#key-concepts)
+
+**2. D.** Least access is enforced by permission settings, not by wording; the agent should have no permission to commit or push, so a mistake can't happen. (A) standing instructions stay in the session; the real gap is that an instruction is not a permission; (B) a longer list is still only a request, and the safe fix is to remove the permission itself; (C) rewording still leaves a request, not a permission the tool lacks. *Domain 1, The AI-Native Founder's Toolkit (1.1 Working with an AI Teammate Under Human Control).* Re-read: [Key concepts](#key-concepts)
+
+**3. A.** One file holds the rules and both tools read it: Codex reads AGENTS.md directly and Claude Code through the import in CLAUDE.md. (B) pasting is manual and forgotten on a busy day; a standing file is read every session without anyone remembering; (C) a README is not standing instructions for either tool, and neither reliably reads it before every task; (D) two copies drift, and asking an agent to reconcile them each session is unreliable and wastes context. *Domain 1, The AI-Native Founder's Toolkit (1.1 Working with an AI Teammate Under Human Control).* Re-read: [Key concepts](#key-concepts)
+
+**4. C, D.** A grade is only as good as its evidence; checking figures against sources is the founder's job in every round. An independent reviewer that didn't produce the draft or its grades is more likely to catch an invented figure. (A) strictness changes the number, not whether anyone checked the figures against the records; (B) a higher grade from the same reviewer doesn't check the facts, and can polish the error further. *Domain 1, The AI-Native Founder's Toolkit (1.1 Working with an AI Teammate Under Human Control).* Re-read: [Key concepts](#key-concepts)
+
+**5. A.** Branches keep each partner's work apart, and a reviewed pull request inside their own fork is where changes meet. (B) an instruction can't stop two people editing the same branch at once; branches and reviews do; (C) separate forks with emailed files lose history and review, and conflicts come back worse; (D) the problem is two people on one branch, not the agent; the rule just slows one partner down. *Domain 1, The AI-Native Founder's Toolkit (1.1 Working with an AI Teammate Under Human Control).* Re-read: [Key concepts](#key-concepts)
+
+**6. B.** The four-part brief gives outcome, context, format and constraints in one message, so the agent can do the job without guessing. (A) more guesses from the same thin brief don't add the context the email was missing; (C) adjectives don't tell the agent who the customer is or what the email must achieve; (D) copying another company's email imports their context and voice, not this customer's. *Domain 1, The AI-Native Founder's Toolkit (1.1 Working with an AI Teammate Under Human Control).* Re-read: [Key concepts](#key-concepts)
+
+**7. C.** Least access lets safe, frequent work run freely, asks before anything risky or hard to undo, and leaves commits and pushes to the person. (A) a deploy or a deletion has already happened by the time anyone reads the transcript; (B) this gets it backwards: a deploy publishes to customers and should wait for a person; (D) approving everything trains the founder to click yes without reading, which is worse than a sensible split. *Domain 1, The AI-Native Founder's Toolkit (1.1 Working with an AI Teammate Under Human Control).* Re-read: [Key concepts](#key-concepts)
+
+**8. B.** Secrets stay out of Git by design: a git-ignored local file, a committed example with placeholders, and the host's secret store in production. (A) base64 is an encoding, not encryption; anyone can decode it in a second; (C) a manual step every commit will eventually be missed, and the key then sits in the history; (D) private repositories get forked, shared and leaked; a committed secret stays in the history for good. *Domain 1, The AI-Native Founder's Toolkit (1.1 Working with an AI Teammate Under Human Control).* Re-read: [Key concepts](#key-concepts)
+
+**9. C.** Improve the work first, then prove it with the tests, then read exactly what will be committed, and commit last, so the commit holds checked work. (A) reading the diff after committing is too late to keep an unwanted change out; (B) a commit made first holds untested, unreviewed work, and every later step happens after the fact; (D) committing before improving and testing records work that may still fail its checks. *Domain 1, The AI-Native Founder's Toolkit (1.1 Working with an AI Teammate Under Human Control).* Re-read: [Key concepts](#key-concepts)
+
+**10. D.** A different company's model, in a fresh session, shares the fewest blind spots with the author and isn't anchored on its reasoning. (A) strangers lack the company's context, and posting the plan publicly may expose private material; (B) giving it the whole conversation hands it the same framing, which defeats the independence; (C) the same session is anchored on the reasoning that produced the plan, so it tends to confirm it. *Domain 1, The AI-Native Founder's Toolkit (1.1 Working with an AI Teammate Under Human Control).* Re-read: [Key concepts](#key-concepts)
+
+</details>
+
 ## Submission checklist
 
 Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ Do not open a pull request to the academy repo.
@@ -136,6 +237,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] `venture/founder-bio.md` went through at least one Dr. Gilsdorf round, and `NOTES.md` records the grades and what changed
 - [ ] Claude has no permission to commit or push, and `NOTES.md` lists what it may run without asking
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
+- [ ] **Practice questions:** your score out of ten and the domains of any misses are in `NOTES.md`, from answering the ten questions on your own before opening the answers
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-01-done` and pushed
 

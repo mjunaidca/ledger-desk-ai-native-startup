@@ -117,6 +117,116 @@ Run a tabletop incident with me: invent a realistic outage at 2 a.m. in a custom
 - The load test at ten times pilot volume, with its report
 - A restore drill and an incident drill, both recorded
 
+## Practice questions
+
+> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all ten against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 51](../step-51-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
+
+**1.** A founder load-tests at ten times the pilot's volume. What are they looking for? *Choose one.*
+
+- **A.** What breaks first, so it is fixed before customers find it
+- **B.** Proof that the product can never go down
+- **C.** The cheapest cloud plan that can run the product
+- **D.** The exact number of customers the product will have next year
+
+**2.** A startup's close jobs run as Cloudflare Workflows. Which alert is best? *Choose one.*
+
+- **A.** "Any error was logged anywhere"
+- **B.** "Close jobs are finishing late for customers"
+- **C.** "A new version of a library was released"
+- **D.** "CPU on one server is above 70 percent"
+
+**3.** A startup has nightly backups but has never restored one. What does the academy require? *Choose one.*
+
+- **A.** A written promise from the database vendor that backups work
+- **B.** A second backup every night, in case the first is bad
+- **C.** Nothing; backups are made automatically, so they work
+- **D.** A restore drill: restore a backup to a database branch and check it
+
+**4.** Which TWO make a runbook useful? *Choose two.*
+
+- **A.** Only the founder's phone number, to call in any incident
+- **B.** A long history of the product's architecture
+- **C.** Steps someone other than the founder can follow in an incident
+- **D.** A drill in which it was actually used, and fixed afterwards
+
+**5.** What is a service level? *Choose one.*
+
+- **A.** The number of servers the product runs on
+- **B.** A measured promise about a job customers care about
+- **C.** The price plan a customer is on
+- **D.** The founder's working hours
+
+**6.** A job crosses a Worker, a Durable Object, a Workflow and AI Gateway. How do traces and logs help in an incident? *Choose one.*
+
+- **A.** They replace the runbook, since every step taken can be read back from the logs
+- **B.** They show every error as it happens, which prevents most incidents from starting
+- **C.** The correlation ID ties each job's logs and traces together, so one job can be followed
+- **D.** They alert the customer directly, so the customer can report the cause first
+
+**7.** Exhibit: load test at 10× pilot volume.
+
+| Component | Result |
+| --- | --- |
+| Connector | Fine |
+| Workflow starts | Fine |
+| Database connections | Exhausted at 6× |
+| Model gateway | Fine |
+
+What should the founder do first? *Choose one.*
+
+- **A.** Fix the database connection limit, the first thing that broke
+- **B.** Nothing, because the pilot volume is far below 6×
+- **C.** Lower the load test to 5×, so everything passes
+- **D.** Upgrade every component to the largest plan
+
+**8.** A status page is part of production readiness. Why? *Choose one.*
+
+- **A.** It replaces alerts, so the founder learns of problems from customers
+- **B.** It tells customers what is happening during an incident, without them having to ask
+- **C.** It shows customers the product's source code
+- **D.** It is required for the product to appear in AI app directories
+
+**9.** An incident drill takes the founder two hours, mostly searching for passwords and steps. What should change? *Choose one.*
+
+- **A.** Save all the passwords in the runbook itself, so they are found at once
+- **B.** Run drills less often, since each one takes a large part of the founder's day
+- **C.** Nothing, because two hours is an acceptable time for a first incident drill
+- **D.** Update the runbook with the missing steps and where access is kept, then drill again
+
+**10.** Put these in order for production readiness: (1) alert on symptoms; (2) set service levels for the jobs customers care about; (3) run an incident drill with the runbook; (4) load-test at ten times volume. *Choose one.*
+
+- **A.** 4, 2, 1, 3
+- **B.** 3, 4, 2, 1
+- **C.** 1, 2, 3, 4
+- **D.** 2, 3, 1, 4
+
+### Answers
+
+<details>
+<summary>Open the answers only after you have answered all ten</summary>
+
+**1. A.** A load test finds the first bottleneck. (B) nothing proves that; (C) cost is a side question; (D) a load test doesn't forecast sales. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [Key concepts](#key-concepts)
+
+**2. B.** Symptom alerts fire on what a customer would feel. (A) alerting on every error trains people to ignore alerts; (C) it isn't an incident; (D) internal signals fire often without customer harm. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [Key concepts](#key-concepts)
+
+**3. D.** A backup you haven't restored may not work. (A) the founder proves it; (B) an untested second backup is still untested; (C) automatic doesn't mean restorable. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [Key concepts](#key-concepts)
+
+**4. C, D.** A runbook works without the founder. A drill proves it works. (A) it makes the founder the bottleneck; (B) history doesn't tell anyone what to do. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [Key concepts](#key-concepts)
+
+**5. B.** For example, closes finished by the fifth working day. (A) a resource count isn't a promise; (C) plans aren't service levels; (D) hours aren't a measured promise. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [Key concepts](#key-concepts)
+
+**6. C.** One ID joins everything a job touched. (A) the runbook says what to do; traces say what happened; (B) logs record incidents; they don't prevent them; (D) customers don't read the startup's traces. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [Key concepts](#key-concepts)
+
+**7. A.** Fix the first bottleneck, then test again. (B) growth reaches the limit; fix it now; (C) moving the target hides the problem; (D) most components were fine. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [Key concepts](#key-concepts)
+
+**8. B.** Clear communication is part of handling an incident. (A) it informs customers; alerts inform the founder; (C) it shows status; (D) it is for customers, not a directory rule. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [Key concepts](#key-concepts)
+
+**9. D.** Drills exist to find these gaps. (A) secrets belong in a store; the runbook says where access is kept; (B) less practice makes the real incident slower; (C) the time was lost to gaps the runbook can fix. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [Key concepts](#key-concepts)
+
+**10. A.** Find the limits, set the promises, alert on them, then drill. (B) a drill before anything is set up has little to drill; (C) alerts before service levels don't know what to alert on; (D) the load test should shape the service levels. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [Key concepts](#key-concepts)
+
+</details>
+
 ## Submission checklist
 
 Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ Do not open a pull request to the academy repo.
@@ -131,6 +241,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] Tenant isolation: the cross-tenant suite passes, and the load test's made-up companies never saw each other's data
 - [ ] Defence 5 recorded and linked at the top of `NOTES.md`; a second AI reviewed the code without Claude's grades
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
+- [ ] **Practice questions:** your score out of ten and the domains of any misses are in `NOTES.md`, from answering the ten questions on your own before opening the answers
 - [ ] **Decision log:** this step's main decision is in `venture/docs/decision-log.md`, with the options you weighed and who decided it; the step's main decision is yours, made before your AI argued the other side
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-34-done` and pushed

@@ -109,6 +109,115 @@ Run a mock procurement call with me: be the buyer's security lead, then their la
 - The SSO tests pass, including that an identity provider can only admit users to its own company
 - The sandbox resets nightly and holds only made-up data
 
+## Practice questions
+
+> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all ten against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 51](../step-51-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
+
+**1.** A startup hopes to sign a multi-year contract with a large distributor. What should the founder do first? *Choose one.*
+
+- **A.** Find out what the buyer's procurement, security and legal teams will ask for, and compare it with what the startup has
+- **B.** Build every enterprise feature the startup's competitors list on their websites, before talking to the buyer
+- **C.** Ask the buyer's sales contact to skip procurement, since the startup is small and moves quickly
+- **D.** Offer a large discount so that procurement is less likely to ask detailed questions about security
+
+**2.** An enterprise buyer asks for single sign-on through their identity provider. Where does it fit in the academy's stack? *Choose one.*
+
+- **A.** A shared password the customer's staff all use to sign in to the startup's product
+- **B.** The customer's AI app, which signs everyone in on the startup's behalf
+- **C.** The sign-in library's single sign-on plugin, linked to the customer's company
+- **D.** A separate sign-in system built just for this customer, beside the existing one
+
+**3.** Which TWO make a service level agreement credible to a large buyer? *Choose two.*
+
+- **A.** Targets copied from the largest competitor's contract, whatever the startup has measured
+- **B.** Targets backed by the startup's measured service levels from production
+- **C.** A promise of 100 percent uptime, to show confidence in the product
+- **D.** A stated remedy, such as a credit, if a target is missed
+
+**4.** A founder is too busy to run demos for every prospect. What does the academy suggest? *Choose one.*
+
+- **A.** A sandbox tenant with made-up data that prospects can try by themselves
+- **B.** A copy of a real customer's account, with the names changed by the coding agent
+- **C.** A recorded demo video, sent to every prospect in place of any hands-on trial
+- **D.** A shared demo account on the production system, with real customers' data hidden
+
+**5.** Exhibit: a gap analysis for three target accounts.
+
+| Requirement | Account 1 | Account 2 | Account 3 | Have it? |
+| --- | --- | --- | --- | --- |
+| Single sign-on | Yes | Yes | Yes | No |
+| Data kept in one region | No | Yes | No | No |
+| On-premises install | No | No | Yes | No |
+
+What should the founder build first? *Choose one.*
+
+- **A.** Data kept in one region, because it is a legal requirement for every business
+- **B.** Single sign-on, which all three accounts require
+- **C.** On-premises install, because it is the hardest and will impress all three accounts
+- **D.** All three at once, so that no account is kept waiting for anything it needs
+
+**6.** Why does the academy ask for product documentation a customer's team can use? *Choose one.*
+
+- **A.** So the coding agent has something to read before writing new code
+- **B.** So the founder can avoid answering any questions from customers ever again
+- **C.** So competitors can see how good the product is and give up competing
+- **D.** So their staff can set up and use the product without the founder
+
+**7.** A support playbook sets response times. Which is most important to get right? *Choose one.*
+
+- **A.** The fastest possible times for every request, so the startup looks responsive
+- **B.** The same time for every request, so the playbook is simple to read
+- **C.** Times the startup can actually meet with the people and workers it has, by severity
+- **D.** Times set by the customer, whatever the startup can deliver
+
+**8.** An enterprise buyer asks for a list of every company that will process their data. What should the founder send? *Choose one.*
+
+- **A.** A statement that the startup processes all data itself, with no others
+- **B.** The list of the startup's investors, since they own part of the company
+- **C.** Only the cloud host, since the other companies are less important
+- **D.** The subprocessor list, including the model providers, kept current
+
+**9.** A large buyer's contract would need features that only that buyer wants, taking three months. Which consideration is about the moat? *Choose one.*
+
+- **A.** Whether the work deepens what many customers rely on, or is a one-off
+- **B.** Whether the buyer's logo will impress smaller prospects in the segment
+- **C.** Whether the contract pays enough to cover three months of work
+- **D.** Whether the buyer will give a public reference at the end of it
+
+**10.** Put these in order: (1) build the gaps that matter most; (2) find what three target accounts would ask for; (3) write the gap analysis; (4) set up the sandbox tenant and demo environment. *Choose one.*
+
+- **A.** 3, 2, 1, 4
+- **B.** 2, 3, 1, 4
+- **C.** 1, 2, 3, 4
+- **D.** 4, 1, 2, 3
+
+### Answers
+
+<details>
+<summary>Open the answers only after you have answered all ten</summary>
+
+**1. A.** A gap analysis comes before building for enterprise. (B) competitors' lists aren't this buyer's requirements; (C) procurement can't be skipped for a contract like this; (D) discounts don't remove procurement's checks. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [Key concepts](#key-concepts)
+
+**2. C.** SSO plugs into the same sign-in and company model. (A) shared passwords defeat the purpose of SSO; (B) the startup's own sign-in must link the customer's provider; (D) a second sign-in system splits identity and doubles the risk. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [Key concepts](#key-concepts)
+
+**3. B, D.** A promise backed by measurement is one you can keep. A contract SLA says what happens when it is missed. (A) copied targets may be impossible to meet; (C) no service can promise that, and buyers know it. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [Key concepts](#key-concepts)
+
+**4. A.** It sells while the founder is busy, with no real data at risk. (B) renaming doesn't anonymize a real customer's data; (C) a video can't show how the product handles their questions; (D) real data in a demo is a leak waiting to happen. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [Key concepts](#key-concepts)
+
+**5. B.** The gap every target shares comes first. (A) only one account asked; legal needs vary; (C) only one account needs it, and it is costly; (D) building everything at once delays the shared need. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [Key concepts](#key-concepts)
+
+**6. D.** Documentation scales support and passes procurement. (A) it is for the customer's team; (B) documentation reduces questions; it doesn't end support; (C) documentation is for customers. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [Key concepts](#key-concepts)
+
+**7. C.** A promise the company can't keep loses trust. (A) impossible promises are broken promises; (B) a password reset and an outage need different times; (D) targets must be agreed and achievable. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [Key concepts](#key-concepts)
+
+**8. D.** Buyers need to know everyone who touches their data. (A) false if model providers or hosts process it; (B) investors don't process customer data; (C) every processor counts. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.3 Real People, Privacy and Honest Evidence).* Re-read: [Key concepts](#key-concepts)
+
+**9. A.** Work that grows shared edge cases and integrations adds to the moat; one-offs don't. (B) that is marketing, not the moat; (C) that is economics, not the moat; (D) a reference is sales evidence, not a moat. *Domain 3, Market Entry and Defensibility (3.2 The Moat).* Re-read: [Key concepts](#key-concepts)
+
+**10. B.** Ask, analyse, build, then let the sandbox sell. (A) the analysis needs the buyers' requirements first; (C) building before finding out builds the wrong things; (D) the sandbox and builds come before knowing what buyers need. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [Key concepts](#key-concepts)
+
+</details>
+
 ## Submission checklist
 
 Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ Do not open a pull request to the academy repo.
@@ -122,6 +231,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] A sandbox tenant and a demo environment
 - [ ] Tenant isolation: a user from one company's identity provider can only ever join that company, and the sandbox can't reach any real customer's data, with tests
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
+- [ ] **Practice questions:** your score out of ten and the domains of any misses are in `NOTES.md`, from answering the ten questions on your own before opening the answers
 - [ ] **Decision log:** this step's main decision is in `venture/docs/decision-log.md`, with the options you weighed and who decided it; the step's main decision is yours, made before your AI argued the other side
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-46-done` and pushed

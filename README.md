@@ -3,7 +3,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.png">
-  <img src="assets/hero-light.png" alt="The AI-Native Founders Academy: Build a Universal AI Application, Become a One-Person Unicorn, a structured venture-building academy for the AI Worker economy, PCSF-F prep in 50 steps: after the Founder's Toolkit, one startup passes four stages with a gate each, Idea at step 15 (problem-solution fit), MVP at step 27 (users who return, pay or refer), Launch at step 41 (repeatable growth with known numbers) and Scale at step 50 (a company that runs without its founder). Build a Universal AI Application in Claude, ChatGPT and on its own, on records you own: KSoR knows, SSoR tracks and DSoR acts" width="100%">
+  <img src="assets/hero-light.png" alt="The AI-Native Founders Academy: Build a Universal AI Application, Become a One-Person Unicorn, a structured venture-building academy for the AI Worker economy, PCSF-F prep in 50 steps and three exam-preparation steps: after the Founder's Toolkit, one startup passes four stages with a gate each, Idea at step 15 (problem-solution fit), MVP at step 27 (users who return, pay or refer), Launch at step 41 (repeatable growth with known numbers) and Scale at step 50 (a company that runs without its founder). Build a Universal AI Application in Claude, ChatGPT and on its own, on records you own: KSoR knows, SSoR tracks and DSoR acts" width="100%">
 </picture>
 
 > [!IMPORTANT]
@@ -145,6 +145,10 @@ What is for founders only: choosing a vertical and a beachhead, pricing and bill
 
 This academy prepares you for **Panaversity Certified Startup Founders Fundamentals (PCSF-F)**, a new Panaversity certification. It does not prepare you for any Claude certification. Each milestone practises one area of PCSF-F, and the [PCSF-F skills map](docs/pcsf-f-skills-map.md) shows which step practises which skill. The credential rests on the skills you show, with real evidence; your company's traction is reported beside it, as it is ([SUBMITTING](SUBMITTING.md#9-how-each-step-is-graded)). What you leave with matters as much as the credential: a company, validated and built, with the evidence of how far it got.
 
+**The exam.** PCSF-F is Panaversity's own exam, because no Claude certification covers founding a company on AI Workers. It stands alone, with no prerequisite: 105 questions in 180 minutes, across eight domains from the Founder's Toolkit to scaling a company that runs without its founder, with a pass mark of 72 percent (76 of 105). Most questions are short scenarios about another startup at a moment of decision, in the style of Anthropic's certification exams, with some exhibit, calculation and ordering questions where the subject calls for them. The [PCSF-F exam guide](docs/pcsf-f-exam-guide.md) is its blueprint: the domains and their weights (half the exam is Domain 4, Building Universal AI Applications, on the academy's reference stack), the 34 objectives, the question types, six sample questions, scoring and exam day.
+
+**How the academy prepares you.** Every step from 1 to 50 ends with ten practice questions in the exam's style, with the answers, each naming its domain, its objective and the section to re-read, collected at the end. After the capstone, three exam-preparation steps take you the rest of the way: [step 51](step-51-know-the-exam/) maps the objectives to your own evidence and measures your starting point, [step 52](step-52-revise-weak-domains/) revises your weak domains with case drills and fault drills, and [step 53](step-53-timed-practice/) has two full mock exams and a readiness gate before you book. Claude wrote the questions and a second AI checked every key without seeing it; a human expert has not yet reviewed them.
+
 Each stage gate you pass is also a portfolio achievement you can show, before you finish (these are milestones in your portfolio, not separate certifications):
 
 | Achievement | When you pass |
@@ -264,15 +268,16 @@ One rule keeps them apart: **every fact has exactly one authority.** The KSoR sa
 
 ## How long it takes
 
-About **445 hours of work**, plus the time real people take: interviews wait for their calendars, a pilot runs for weeks, and a channel needs a month of experiments. At ten hours a week, plan on about **a year**; at twenty, about **six to eight months**. Each step states its own time.
+About **495 hours of work**, including about 17 hours of practice questions and 30 of exam preparation, plus the time real people take: interviews wait for their calendars, a pilot runs for weeks, and a channel needs a month of experiments. At ten hours a week, plan on about **a year**; at twenty, about **six to eight months**. Each step states its own time.
 
 | Part | Steps | Work | Waiting on people |
 | --- | --- | --- | --- |
 | The Founder's Toolkit | 1 to 6 | About 30 hours (less if you test out in Step 00) | An hour with your expert |
-| Idea | 7 to 15 | About 56 hours | Two to six weeks of interviews, five prototype sessions |
+| Idea | 7 to 15 | About 57 hours | Two to six weeks of interviews, five prototype sessions |
 | MVP | 16 to 27 | About 126 hours | A pilot of three to eight weeks |
 | Launch | 28 to 41 | About 140 hours | Four to six weeks of channel experiments, directory review |
-| Scale | 42 to 50 | About 94 hours | A week away, Demo Day |
+| Scale | 42 to 50 | About 96 hours | A week away, Demo Day |
+| Exam preparation | 51 to 53 | About 30 hours | Two mock exams on different days |
 
 You can build while you wait: start the next step's reading and design while interviews or a pilot run, but don't pass a gate until its evidence is in.
 
@@ -289,7 +294,7 @@ Before the stages comes **the Founder's Toolkit** (steps 1 to 6): your workspace
 
 ## Roadmap
 
-50 steps after a readiness check, in seven milestones. The Book column names the chapters of *The AI Agent Factory* each step links: Part IV (Chapters 32 to 37) and Part III: its first part, [Chapters 12 to 20](https://agentfactory.panaversity.org/building-ai-workers/overview/), for MCP, skills and the coding you need to check, and Chapters 21 to 31 for the rest of the worker stack. Every step also teaches what it uses, so no other bootcamp is needed first. The four stage gates are steps 15, 27, 41 and 50.
+50 steps after a readiness check, in seven milestones, then three exam-preparation steps for PCSF-F. The Book column names the chapters of *The AI Agent Factory* each step links: Part IV (Chapters 32 to 37) and Part III: its first part, [Chapters 12 to 20](https://agentfactory.panaversity.org/building-ai-workers/overview/), for MCP, skills and the coding you need to check, and Chapters 21 to 31 for the rest of the worker stack. Every step also teaches what it uses, so no other bootcamp is needed first. The four stage gates are steps 15, 27, 41 and 50.
 
 | Step | Directory | Topic | Book | Instructions |
 | --- | --- | --- | --- | --- |
@@ -349,6 +354,9 @@ Before the stages comes **the Founder's Toolkit** (steps 1 to 6): your workspace
 | 48 | [`step-48-the-financial-model/`](step-48-the-financial-model/) | A fleet and its price, build or rent, break-even, runway, and the First Reference Worker | Ch 37 | Ready to build |
 | 49 | [`step-49-the-company-story/`](step-49-the-company-story/) | A case study, an investor or partner memo, a data room built from your own evidence |  | Ready to build |
 | 50 | [`step-50-capstone-demo-day/`](step-50-capstone-demo-day/) | The whole company, shown working and defended. **Defence 7** | All | Ready to build |
+| 51 | [`step-51-know-the-exam/`](step-51-know-the-exam/) | Exam preparation: the PCSF-F guide, the 34 objectives mapped to your evidence, a scorer you build and test, and a timed diagnostic. Pass or fail |  | Ready to build |
+| 52 | [`step-52-revise-weak-domains/`](step-52-revise-weak-domains/) | Exam preparation: a revision plan by objective, case drills on other startups, fault drills on a throwaway branch of your own product, a skeptical examiner, one gap built. Pass or fail |  | Ready to build |
+| 53 | [`step-53-timed-practice/`](step-53-timed-practice/) | Exam preparation: two full mock exams, a readiness gate and your booking decision. Pass or fail |  | Ready to build |
 
 ### Milestones
 
@@ -361,6 +369,7 @@ Before the stages comes **the Founder's Toolkit** (steps 1 to 6): your workspace
 | 5. Hardened for many customers | 28 to 34 | Pay down the debt, run many workers for many companies inside their rules, search by meaning, prove the connector works in every client, and hold production load |
 | 6. A business that grows | 35 to 41 | Know your numbers, get paid, put generative UI, skills and a plugin inside Claude and ChatGPT, acquire customers through one channel, and run the company's routine without you |
 | 7. Scale | 42 to 50 | Make the worker better and cheaper every month, defend your moat, hand off operations, and tell the company's story |
+| Exam preparation | 51 to 53 | Sit PCSF-F with evidence that you are ready: your weak domains revised, two unseen mock exams passed against a gate you set in advance. Graded pass or fail, outside the capstone |
 | Then: your own company | After 50 | Make a [Domain Switch Fork](docs/domain-switch-fork.md) of your finished work and rewrite it, with Claude Code or Codex, into [the domain you choose](docs/domain-switch-fork.md#domains-you-can-choose) or a client's problem: keep the domain-neutral core and its tests, rewrite the domain layer, and redo the evidence with real people. Not graded |
 
 At the end of each milestone (steps 6, 15, 24, 27, 34, 41 and 50) you record a short **project defence**. The stage gates (15, 27, 41 and 50) defend your evidence and your decision; the build milestones (6, 24 and 34) walk through your code.
@@ -446,6 +455,7 @@ This academy follows the **Panaversity AI Method** ([How the Panaversity team wo
 - [The One-Person Unicorn](docs/one-person-unicorn.md): how one human and AI (Claude Code or Codex), in three roles, can build a startup; the idea's honest limits; and where each of its risks is answered in the steps
 - [Founding across borders](docs/founding-across-borders.md): registering, getting paid, contracts, tax, data protection and trust when your customers are in other countries, for founders in any country
 - [The playbook, step by step](docs/playbook-map.md) and the [PCSF-F skills map](docs/pcsf-f-skills-map.md)
+- [The PCSF-F exam guide](docs/pcsf-f-exam-guide.md): the exam's domains, objectives, question types, sample questions and rules, and how steps 51 to 53 prepare you
 
 ## A note on the playbook
 

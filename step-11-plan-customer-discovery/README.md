@@ -103,6 +103,113 @@ Rehearse an interview with me. You play a busy person from my target profile who
 - Every riskiest assumption is tested by at least one question about the past
 - The tracker has no column that could hold a name, email, phone or company name
 
+## Practice questions
+
+> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all ten against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 51](../step-51-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
+
+**1.** A founder's interview guide includes: "Would you pay $50 a month for an AI that does your payroll?" What is wrong with the question? *Choose one.*
+
+- **A.** It asks about the future and pitches the product, so it invites a polite yes that predicts nothing
+- **B.** It names a price, and prices should never be discussed at any point during an interview
+- **C.** It mentions AI, which makes people nervous, so the word should be replaced with "software"
+- **D.** It is too short, so the person can't give a detailed enough answer to be useful later
+
+**2.** Which question is the best opener for a discovery interview with a small-hotel manager about guest invoicing? *Choose one.*
+
+- **A.** "How do you feel about the way invoicing works at most hotels these days?"
+- **B.** "If an assistant handled all invoicing, how much time would you save each week?"
+- **C.** "Tell me about the last time an invoice to a guest went wrong. What happened?"
+- **D.** "Don't you find that invoicing takes much more time than it really should?"
+
+**3.** A manager answers, "Oh, invoicing is fine, mostly." What is the best probe? *Choose one.*
+
+- **A.** "OK. Let's move on to the next question, about staff schedules."
+- **B.** "When was the last time it wasn't fine? Walk me through it."
+- **C.** "Are you sure? Most managers I've spoken to say it is a real problem."
+- **D.** "Great, so would you recommend our product to other managers you know?"
+
+**4.** Which TWO belong in a founder's consent script before an interview? *Choose two.*
+
+- **A.** Asking permission to take notes or record, before the conversation starts
+- **B.** A short pitch of the product, so the person knows why the founder is asking questions
+- **C.** A promise that the person will get the product free for life in return for their time
+- **D.** Saying how the notes will be anonymized and stored, and that the person can stop at any time
+
+**5.** A founder sets up an interview tracker in the company repository. Which row is acceptable? *Choose one.*
+
+- **A.** "Owner of the bakery on 5th Street next to the station | 12 Mar | debrief done"
+- **B.** "Maria Lopez, Sunrise Bakery | maria@sunrise.example | 12 Mar | debrief done"
+- **C.** "I-07 | bakery owner, 2 outlets | 12 Mar | consented to notes | debrief done"
+- **D.** "Interviewee's phone number, so we can follow up later | 12 Mar | debrief done"
+
+**6.** A founder's target profile reads: "small business owners". What makes it more useful? *Choose one.*
+
+- **A.** Keeping it broad until after the interviews, then narrowing it to whoever liked the idea most
+- **B.** Naming the type of business, its size, the role of the person and where they can be found
+- **C.** Widening it to "anyone who runs a business", so that interviews are easier to arrange quickly
+- **D.** Adding "who are interested in AI", so that every interviewee will be open to the founder's idea
+
+**7.** A founder asks their coding agent to audit their interview guide. Which kinds of question should the audit flag? *Choose one.*
+
+- **A.** Questions that mention competitors, since people shouldn't be reminded of other products
+- **B.** Open questions without a 1-to-10 scale, since numbered answers are easier to analyse
+- **C.** Questions longer than one sentence, which should be split so each asks only one thing
+- **D.** Leading, future-focused, too broad, or inviting a socially desirable answer
+
+**8.** A founder's outreach message to busy clinic managers gets no replies. Which revision is most likely to work? *Choose one.*
+
+- **A.** A short note: who the founder is, why this manager, and a request for 20 minutes about one task
+- **B.** The same message with a large discount on the future product offered to anyone who agrees to talk
+- **C.** The same message sent to five times as many clinics, since replies are a numbers game
+- **D.** A longer message explaining the product's features in detail, so the manager sees its value first
+
+**9.** Exhibit: three questions from a founder's interview guide.
+
+1. "What did you do the last time a supplier invoice was wrong?"
+2. "How much would you pay for software that fixes wrong invoices?"
+3. "How many wrong invoices did you get last month, roughly?"
+
+Which questions should stay? *Choose one.*
+
+- **A.** Question 2 only, because pricing is the most important thing a founder must learn early
+- **B.** All three, because each one asks about a different part of the same problem
+- **C.** None, because questions about invoices are too narrow for a first interview
+- **D.** Questions 1 and 3, which ask about the past; question 2 asks for a prediction and should go
+
+**10.** Put these in the right order for planning customer discovery: (1) audit the guide for bias with the agent; (2) write the target profile; (3) write the interview guide by hand; (4) draft outreach and set up the anonymized tracker. *Choose one.*
+
+- **A.** 2, 1, 3, 4
+- **B.** 4, 2, 3, 1
+- **C.** 2, 3, 1, 4
+- **D.** 3, 2, 1, 4
+
+### Answers
+
+<details>
+<summary>Open the answers only after you have answered all ten</summary>
+
+**1. A.** People are poor at predicting what they will do and kind to whoever asks; ask about the past instead. (B) what people spend today is a key topic; the problem is asking about a hypothetical; (C) changing the word still leaves a hypothetical pitch; (D) length isn't the issue; a future-facing pitch is. *Domain 2, Idea Validation and Customer Discovery (2.4 Customer Discovery and Prototypes).* Re-read: [Key concepts](#key-concepts)
+
+**2. C.** A question about a specific past event gets a story, and the story is the evidence. (A) it asks for opinions about hotels in general, not this manager's past; (B) it asks for a prediction about a hypothetical product; (D) it leads the manager toward the answer the founder wants. *Domain 2, Idea Validation and Customer Discovery (2.4 Customer Discovery and Prototypes).* Re-read: [Key concepts](#key-concepts)
+
+**3. B.** A probe turns a vague answer into a specific story. (A) it abandons the chance to get a real story; (C) it leads, and pressures the person to agree; (D) it pitches and asks for a future favour. *Domain 2, Idea Validation and Customer Discovery (2.4 Customer Discovery and Prototypes).* Re-read: [Key concepts](#key-concepts)
+
+**4. A, D.** Consent is asked before the conversation, for notes or recording. People should know what happens to what they say and that they can withdraw. (B) pitching before discovery biases the interview; (C) a reward isn't consent, and it biases the answers. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.3 Real People, Privacy and Honest Evidence).* Re-read: [Key concepts](#key-concepts)
+
+**5. C.** An anonymized ID with a role and no identifying details keeps personal data out of the repository. (A) a precise location identifies the person as surely as a name; (B) a real name, company and email don't belong in the repository; (D) contact details are personal data and stay out of the repository. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.3 Real People, Privacy and Honest Evidence).* Re-read: [Key concepts](#key-concepts)
+
+**6. B.** A target profile is precise enough to find people and test the problem with them. (A) narrowing to whoever liked the idea rewrites the evidence; (C) a wider profile gives mixed answers about different problems; (D) choosing for interest in AI biases the sample toward yes. *Domain 2, Idea Validation and Customer Discovery (2.4 Customer Discovery and Prototypes).* Re-read: [Key concepts](#key-concepts)
+
+**7. D.** These four kinds all produce answers that sound like evidence and aren't. (A) asking what people use today is essential; (B) scales invite opinions; stories about the past are the evidence; (C) length can matter, but the audit's main targets are bias and future-facing questions. *Domain 2, Idea Validation and Customer Discovery (2.4 Customer Discovery and Prototypes).* Re-read: [Key concepts](#key-concepts)
+
+**8. A.** Specific, brief requests that respect the person's time get replies. (B) a discount pitch attracts bargain-seekers and biases what they say; (C) volume doesn't fix a message that doesn't work; (D) pitching features in outreach turns discovery into sales. *Domain 2, Idea Validation and Customer Discovery (2.4 Customer Discovery and Prototypes).* Re-read: [Key concepts](#key-concepts)
+
+**9. D.** Past behaviour and recent counts are evidence; a hypothetical price is not. (A) price is learned from what people spend today, not a hypothetical; (B) question 2 still asks for a prediction; (C) narrow, specific questions are what discovery needs. *Domain 2, Idea Validation and Customer Discovery (2.4 Customer Discovery and Prototypes).* Re-read: [Key concepts](#key-concepts)
+
+**10. C.** Know who first, write the guide yourself, have it audited, then reach out with a tracker ready. (A) there is nothing to audit before the guide is written; (B) outreach before the guide is ready books interviews with nothing to ask; (D) a guide written before the profile doesn't know whom it is for. *Domain 2, Idea Validation and Customer Discovery (2.4 Customer Discovery and Prototypes).* Re-read: [Key concepts](#key-concepts)
+
+</details>
+
 ## Submission checklist
 
 Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ Do not open a pull request to the academy repo.
@@ -114,6 +221,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] The guide was written by hand first, and the audit's findings and your changes are recorded
 - [ ] `discovery-tracker.csv` is anonymized, and your outreach list with real names is kept outside the repo
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
+- [ ] **Practice questions:** your score out of ten and the domains of any misses are in `NOTES.md`, from answering the ten questions on your own before opening the answers
 - [ ] **Decision log:** this step's main decision is in `venture/docs/decision-log.md`, with the options you weighed and who decided it; the step's main decision is yours, made before your AI argued the other side
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-11-done` and pushed

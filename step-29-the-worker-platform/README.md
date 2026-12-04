@@ -141,6 +141,114 @@ Argue against one choice in my platform-policy.md (which model may see which dat
 - The API tests pass, including the cross-company key test, and `openapi.json` matches the tool layer
 - The open-weight trial ran on the same golden set as the current model, held-out cases included
 
+## Practice questions
+
+> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all ten against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 51](../step-51-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
+
+**1.** A startup runs twelve Pi Durable workers for thirty companies, all calling models through AI Gateway. What does a control plane give it? *Choose one.*
+
+- **A.** One model chosen automatically for every worker, so the twelve behave consistently
+- **B.** A registry of workers with versioned definitions, assignments and usage charged to each
+- **C.** A chat interface customers use to talk to all twelve workers from one place
+- **D.** An hourly backup of every company's data, kept separately for each of the thirty
+
+**2.** A model router, sending every call through Cloudflare AI Gateway, must never send medical records to a model that may not see them. What does the router check? *Choose one.*
+
+- **A.** Which model is cheapest at the moment the request arrives, within the quality bar
+- **B.** Whether the primary model is up, falling back to any available model if it is not
+- **C.** Each request's data class against the models allowed to see it, fallbacks included
+- **D.** The customer's chat history, to judge from the words how sensitive the request is
+
+**3.** A worker definition changes its tools. What does the platform keep? *Choose one.*
+
+- **A.** Nothing; the code in the repository is the only record
+- **B.** A copy in the model's memory, so it remembers its old tools
+- **C.** Only the newest version, so the registry stays small
+- **D.** The previous version, so assignments know which version ran
+
+**4.** Where must a worker's role contract be enforced? *Choose one.*
+
+- **A.** In code, on every tool call and workflow start
+- **B.** In the customer's AI app settings
+- **C.** In the worker's instructions, which the model reads first
+- **D.** In the monthly governance report
+
+**5.** A founder trials an open-weight model on Workers AI against the frontier model on the same golden set. What decides which to use? *Choose one.*
+
+- **A.** How many people use each model worldwide
+- **B.** Cost per successful job on this work
+- **C.** Price per million tokens alone
+- **D.** Which model the founder enjoys working with most
+
+**6.** A startup opens a public API beside its connector. Which TWO keep it consistent and safe? *Choose two.*
+
+- **A.** It calls the same tool layer as the connector
+- **B.** It has its own copy of the business logic, tuned for developers
+- **C.** It accepts the company ID as a parameter on each request
+- **D.** Each company has its own revocable key, stored only as a hash
+
+**7.** Exhibit: open-weight model trial on 100 held-out cases.
+
+| Model | Right | Cost per job | Review per wrong job |
+| --- | --- | --- | --- |
+| Frontier | 94 | $0.05 | $1.50 |
+| Open-weight | 90 | $0.01 | $1.50 |
+
+Which costs less per job, including review of wrong jobs? *Choose one.*
+
+- **A.** The open-weight model: about $0.01 per job against about $0.05 for the frontier model
+- **B.** Neither: they cost the same, about $0.15 per job each, once review is counted
+- **C.** The frontier model: about $0.14 per job against about $0.16 for the open-weight model
+- **D.** The open-weight model: about $0.10 per job against about $0.14 for the frontier model
+
+**8.** A public API on the startup's Worker sends events to customers' systems. How should it prove an event came from the startup? *Choose one.*
+
+- **A.** Send events only during office hours
+- **B.** Send each event twice, so the receiver can compare them
+- **C.** Include the founder's email in each event
+- **D.** Sign each webhook, so the receiver can verify it
+
+**9.** Why does the platform route models by activity? *Choose one.*
+
+- **A.** Each activity needs different capability, so it gets the cheapest model that qualifies
+- **B.** So customers can pick a different model for each message they send to a worker
+- **C.** So the founder can drop quality checks, since each model suits its activity by design
+- **D.** So every activity uses the single strongest model, keeping quality the same everywhere
+
+**10.** Put these in order for adding a worker to the platform: (1) route assignments to it; (2) register its versioned definition; (3) charge its usage to each company; (4) check its role contract on every call. *Choose one.*
+
+- **A.** 1, 2, 4, 3
+- **B.** 2, 4, 1, 3
+- **C.** 2, 1, 3, 4
+- **D.** 3, 2, 4, 1
+
+### Answers
+
+<details>
+<summary>Open the answers only after you have answered all ten</summary>
+
+**1. B.** The control plane registers, routes and charges workers. (A) routing is one part; the plane's job is registry, versions, assignment and usage; (C) that is a face, not the control plane behind it; (D) backups matter but aren't what a control plane gives. *Domain 4, Building Universal AI Applications (4.12 Running Workers as a Platform with AI Gateway).* Re-read: [Key concepts](#key-concepts)
+
+**2. C.** Routing by data class keeps data where it may go. (A) cost comes after the data rule, never before it; (B) a fallback must obey the same data rule; (D) guessing from words is not a rule; the data class decides. *Domain 4, Building Universal AI Applications (4.12 Running Workers as a Platform with AI Gateway).* Re-read: [Key concepts](#key-concepts)
+
+**3. D.** Versioned definitions make changes traceable and reversible. (A) the platform records which version each assignment used; (B) memory isn't the registry; (C) without versions nobody knows what ran. *Domain 4, Building Universal AI Applications (4.12 Running Workers as a Platform with AI Gateway).* Re-read: [Key concepts](#key-concepts)
+
+**4. A.** Role contracts are checked in code, never left to the model. (B) the founder's platform owns the contract; (C) instructions ask; code enforces; (D) a report is after the fact. *Domain 4, Building Universal AI Applications (4.12 Running Workers as a Platform with AI Gateway).* Re-read: [Key concepts](#key-concepts)
+
+**5. B.** The cheaper model must win on cost per job done right. (A) popularity isn't this company's measure; (C) it ignores failures and their cost; (D) preference isn't evidence. *Domain 4, Building Universal AI Applications (4.12 Running Workers as a Platform with AI Gateway).* Re-read: [Key concepts](#key-concepts)
+
+**6. A, D.** One tool layer means one set of rules. Keys identify the company and can be withdrawn. (B) a second copy drifts from the first; (C) the key, not a parameter, decides the company. *Domain 4, Building Universal AI Applications (4.8 The Product as an MCP Connector).* Re-read: [Key concepts](#key-concepts)
+
+**7. C.** Frontier: $0.05 + 6/100 × $1.50 = $0.14. Open-weight: $0.01 + 10/100 × $1.50 = $0.16, so the frontier model costs less per job here. (A) it ignores the review cost of the wrong jobs; (B) the totals differ by about two cents a job; (D) it gives the open-weight model the frontier model's error rate. *Domain 4, Building Universal AI Applications (4.12 Running Workers as a Platform with AI Gateway).* Re-read: [Key concepts](#key-concepts)
+
+**8. D.** Signed webhooks prove their origin. (A) timing isn't proof of origin; (B) duplicates prove nothing; (C) anyone can copy an email address. *Domain 4, Building Universal AI Applications (4.8 The Product as an MCP Connector).* Re-read: [Key concepts](#key-concepts)
+
+**9. A.** Routing by activity matches model to job. (B) customers don't route; the platform does, by rule; (C) each route still needs its quality measured; (D) that overpays for simple activities. *Domain 4, Building Universal AI Applications (4.12 Running Workers as a Platform with AI Gateway).* Re-read: [Key concepts](#key-concepts)
+
+**10. B.** Register it, guard it, route work to it, and charge what it uses. (A) routing work to an unregistered worker has no definition to run; (C) adding the role check last lets it run unguarded; (D) there is no usage to charge before it runs. *Domain 4, Building Universal AI Applications (4.12 Running Workers as a Platform with AI Gateway).* Re-read: [Key concepts](#key-concepts)
+
+</details>
+
 ## Submission checklist
 
 Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ Do not open a pull request to the academy repo.
@@ -156,6 +264,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] `model-trial.md` compares one open-weight model with the current one on the same golden set, by cost per successful job and rule-following, with your decision
 - [ ] Tenant isolation: no assignment, context, fallback, API key or webhook crosses companies, and the data-class test proves data never reaches a model its class forbids
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
+- [ ] **Practice questions:** your score out of ten and the domains of any misses are in `NOTES.md`, from answering the ten questions on your own before opening the answers
 - [ ] **Decision log:** this step's main decision is in `venture/docs/decision-log.md`, with the options you weighed and who decided it; the step's main decision is yours, made before your AI argued the other side
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-29-done` and pushed

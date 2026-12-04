@@ -117,6 +117,115 @@ Rehearse Demo Day with me. Play a panel of a customer, an investor and a Panaver
 - The full test suite, the cross-tenant suite and the edge-case suite pass on the tagged commit
 - The live demo runs on a real customer's job (with permission) or a sandbox copy
 
+## Practice questions
+
+> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all ten against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 51](../step-51-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
+
+**1.** At Demo Day a founder shows the same customer job done by the standalone worker and inside two AI apps, on one core. Which test of a Universal AI Application does this show most directly? *Choose one.*
+
+- **A.** You own it: logic, knowledge, data and customers live on the founder's accounts
+- **B.** One core: both faces call the same tools, rules and database
+- **C.** Works on its own: the worker does the job with no AI app open
+- **D.** Safe in every channel: one sign-in and one tenant wall for every door
+
+**2.** A founder's Demo Day demo is smooth, but it hides a retention number that fell. What does the academy say? *Choose one.*
+
+- **A.** Replace it with a projected number for next quarter
+- **B.** Mention it only if a judge asks about retention directly
+- **C.** Lead with the evidence, including what went wrong and what changed
+- **D.** Hide it, because Demo Day is about showing the best of the company
+
+**3.** Which TWO belong in the evidence trail at Demo Day? *Choose two.*
+
+- **A.** The first problem statement and what was learned since
+- **B.** Only the successes, so the time is used well
+- **C.** A valuation estimate for the company
+- **D.** What was changed because of evidence, and why
+
+**4.** A founder must answer the academy's three questions for their company. Which three? *Choose one.*
+
+- **A.** What to charge, who to hire, and when to raise
+- **B.** How big the market is, who the competitors are, and what the price is
+- **C.** What to build, how to build it, and how to enter a market incumbents own
+- **D.** Which model, which cloud, and which database
+
+**5.** What does the Scale gate test? *Choose one.*
+
+- **A.** The company has raised a funding round from outside investors
+- **B.** It runs without its founder, the moat holds, and it earns more than it costs
+- **C.** The company has more than 100 paying customers on its platform
+- **D.** The company has reached a valuation of $1 billion
+
+**6.** Exhibit: Demo Day numbers.
+
+| Measure | Month 1 | Month 6 |
+| --- | --- | --- |
+| Verified autonomy rate | 55% | 78% |
+| Contribution I per customer | $210 | $430 |
+| Customers | 3 | 11 |
+
+Which claim does the evidence support? *Choose one.*
+
+- **A.** The company will reach 100 customers within a year at this growth rate
+- **B.** The worker no longer needs human review, since autonomy rose to 78 percent
+- **C.** The company is profitable, because contribution per customer has doubled
+- **D.** The worker needs fewer corrections, and each customer contributes about twice as much
+
+**7.** How is the one-person unicorn presented at Demo Day? *Choose one.*
+
+- **A.** As a direction, shown honestly; judges grade skills and evidence
+- **B.** As the goal every founder must reach to pass the gate
+- **C.** As something to leave out, because it isn't realistic
+- **D.** As proof that the company will one day be worth $1 billion
+
+**8.** A founder's next-ninety-days plan lists twenty projects. What would make it stronger? *Choose one.*
+
+- **A.** More projects, to show ambition
+- **B.** A few priorities tied to the evidence, each with a measure
+- **C.** The coding agent's list of what it could build
+- **D.** No measures, so the plan stays flexible
+
+**9.** Why is a Universal AI Application described as one product, not two? *Choose one.*
+
+- **A.** Because AI apps and standalone workers are really the same thing
+- **B.** Because the founder can sell only one product at a time
+- **C.** Both faces share one core and one deployment, so the second costs far less
+- **D.** Because each customer only ever uses one of the two faces
+
+**10.** Put these in order for Demo Day: (1) the live demo of a real customer's job; (2) the three questions answered with evidence; (3) the next ninety days; (4) the evidence trail and the numbers. *Choose one.*
+
+- **A.** 4, 3, 2, 1
+- **B.** 1, 3, 2, 4
+- **C.** 3, 4, 1, 2
+- **D.** 2, 1, 4, 3
+
+### Answers
+
+<details>
+<summary>Open the answers only after you have answered all ten</summary>
+
+**1. B.** The same job through both faces shows the shared core. (A) ownership is shown with accounts and data, not two faces; (C) that is one face only; (D) safety is shown with tenant tests across channels. *Domain 4, Building Universal AI Applications (4.1 The Universal AI Application).* Re-read: [Key concepts](#key-concepts)
+
+**2. C.** Honesty about the trail is more credible than a polished demo. (A) projections aren't evidence; (B) leading with evidence is the expectation; (D) a hidden weak number won't survive the first question. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.3 Real People, Privacy and Honest Evidence).* Re-read: [Key concepts](#key-concepts)
+
+**3. A, D.** The trail runs from the first belief to today. Changes show learning. (B) the trail includes what changed and why; (C) judges grade evidence, not valuation. *Domain 7, Unit Economics, Pricing and Growth (7.4 The Financial Model and the Company Story).* Re-read: [Key concepts](#key-concepts)
+
+**4. C.** The three questions frame the whole academy. (A) these are later decisions; (B) these are idea-stage questions; (D) these are stack choices. *Domain 4, Building Universal AI Applications (4.1 The Universal AI Application).* Re-read: [Key concepts](#key-concepts)
+
+**5. B.** All three parts of the Scale exit test. (A) raising isn't the test; (C) a count isn't the test; (D) valuation is never graded. *Domain 8, Scaling a Company That Runs Without Its Founder (8.1 The Founder Bottleneck and Operations on Workers).* Re-read: [Key concepts](#key-concepts)
+
+**6. D.** The numbers show both trends. (A) the evidence doesn't project customers; (B) 22 percent still needs review; (C) contribution isn't profit after fixed costs. *Domain 7, Unit Economics, Pricing and Growth (7.2 Unit Economics).* Re-read: [Key concepts](#key-concepts)
+
+**7. A.** It is a direction, not a promise or a grade. (B) it is a direction, not a pass mark; (C) it is shown honestly, as a direction; (D) nothing proves a future valuation. *Domain 7, Unit Economics, Pricing and Growth (7.4 The Financial Model and the Company Story).* Re-read: [Key concepts](#key-concepts)
+
+**8. B.** Focused plans backed by evidence are credible. (A) more projects spread effort thinner; (C) the founder decides priorities; (D) without measures nobody knows what worked. *Domain 8, Scaling a Company That Runs Without Its Founder (8.1 The Founder Bottleneck and Operations on Workers).* Re-read: [Key concepts](#key-concepts)
+
+**9. C.** One core is what makes it one product. (A) they are two faces, not one thing; (B) that isn't the reason; (D) customers may use both. *Domain 4, Building Universal AI Applications (4.1 The Universal AI Application).* Re-read: [Key concepts](#key-concepts)
+
+**10. D.** The three questions open Demo Day, then the demo, the evidence and the plan. (A) the questions frame everything after them; (B) the plan before the evidence asks for trust first; (C) ending with the framing loses it. *Domain 7, Unit Economics, Pricing and Growth (7.4 The Financial Model and the Company Story).* Re-read: [Key concepts](#key-concepts)
+
+</details>
+
 ## Submission checklist
 
 Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ Do not open a pull request to the academy repo.
@@ -134,6 +243,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] Tenant isolation: the cross-tenant suite passes on the tagged commit, and the demo shows only the consenting customer's data or the sandbox
 - [ ] Defence 7 (the Demo Day recording, up to ten minutes) linked at the top of `NOTES.md`
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
+- [ ] **Practice questions:** your score out of ten and the domains of any misses are in `NOTES.md`, from answering the ten questions on your own before opening the answers
 - [ ] **Decision log:** this step's main decision is in `venture/docs/decision-log.md`, with the options you weighed and who decided it; the step's main decision is yours, made before your AI argued the other side
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-50-done` and pushed
@@ -146,4 +256,4 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 
 ---
 
-← [Step 49: The Company Story](../step-49-the-company-story/) · [Roadmap](../README.md#roadmap)
+← [Step 49: The Company Story](../step-49-the-company-story/) · [Roadmap](../README.md#roadmap) · [Step 51: Know the Exam](../step-51-know-the-exam/) →

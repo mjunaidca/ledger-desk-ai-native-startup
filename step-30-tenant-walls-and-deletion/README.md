@@ -116,6 +116,115 @@ Play a careful customer's security reviewer. Ask me how I know company A can nev
 - The cross-tenant suite covers every store in `stores.md`, passes, and runs in CI
 - Deletion of a made-up company verified in every store
 
+## Practice questions
+
+> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all ten against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 51](../step-51-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
+
+**1.** A startup proves tenant isolation in Postgres. Which other stores must the cross-tenant suite cover? *Choose one.*
+
+- **A.** Only the stores that the coding agent's audit marks as risky after reading the code
+- **B.** Every store holding customer data: durable objects, workflows, files, logs and memory
+- **C.** Only file storage, since uploaded files are where most real tenant leaks are found
+- **D.** None; if the database is isolated, every store built on top of it inherits that isolation
+
+**2.** Which TWO make a deletion of one customer's data trustworthy? *Choose two.*
+
+- **A.** A promise to the customer that every copy has been deleted from everywhere
+- **B.** Deleting the customer's account, which deletes their data automatically
+- **C.** A lineage record of where the data went, so deletion can follow it
+- **D.** An honest statement of what can't yet be deleted, and why
+
+**3.** A customer's data is in append-only case files that can't be edited. They ask to be deleted. What does the academy do? *Choose one.*
+
+- **A.** Erase the personal content through an appended erasure record
+- **B.** Delete the whole case file table for every customer
+- **C.** Leave it, and tell the customer their data is deleted
+- **D.** Refuse, because append-only records can never change
+
+**4.** Each customer's connectors to outside systems, such as QuickBooks, need OAuth credentials. How should they be held? *Choose one.*
+
+- **A.** One shared set for all customers, to keep it simple
+- **B.** In each customer's chat, pasted when the worker needs them
+- **C.** One set per customer, used only for that customer's work
+- **D.** In the model's prompt, so it can use them directly
+
+**5.** A founder adds a new R2 bucket for receipt images. What must happen before it holds customer data? *Choose one.*
+
+- **A.** A note in the README that the store is shared
+- **B.** Its keys carry the company, and the cross-tenant suite covers it
+- **C.** A promise from the store's vendor that it is secure
+- **D.** Nothing; the suite is only for stores that existed in step 30
+
+**6.** Exhibit: cross-tenant suite results in CI.
+
+| Store | Read other tenant | Write other tenant |
+| --- | --- | --- |
+| Postgres | Refused | Refused |
+| Durable objects | Refused | Refused |
+| File storage | Allowed | Refused |
+
+What should happen? *Choose one.*
+
+- **A.** The build fails, and the file storage read is fixed before any release
+- **B.** Release, because writes are refused everywhere
+- **C.** Remove the file storage test so the suite passes
+- **D.** Release, but tell customers not to upload sensitive files
+
+**7.** What is a tenant key? *Choose one.*
+
+- **A.** The API key a customer's developers use
+- **B.** A key that encrypts each tenant's data
+- **C.** The password each customer uses to sign in
+- **D.** The company identifier every store carries
+
+**8.** A founder writes a retention policy and deletion script. Which store is easiest to forget? *Choose one.*
+
+- **A.** The repository, whose history keeps every committed file forever
+- **B.** The main customers table, which holds each company's account details
+- **C.** Logs and AI gateway logs, which may hold prompts with customer data
+- **D.** The billing records, which must be kept for tax and accounting
+
+**9.** Why must the cross-tenant suite keep passing in every later step? *Choose one.*
+
+- **A.** Every change can open a new path between companies, so the proof must be repeated
+- **B.** Because isolation is proved once at the database, so the suite only guards the schema
+- **C.** Because customers can run it themselves to check that their data is safe
+- **D.** Because the suite is cheaper to keep than to rewrite when a later step needs it
+
+**10.** Put these in order for deleting one customer's conversation: (1) write the deletion proof; (2) follow the lineage record to every store (Neon, R2, Durable Objects, logs); (3) delete or erase in each store; (4) state what can't yet be deleted. *Choose one.*
+
+- **A.** 1, 2, 3, 4
+- **B.** 3, 2, 1, 4
+- **C.** 2, 1, 3, 4
+- **D.** 2, 3, 4, 1
+
+### Answers
+
+<details>
+<summary>Open the answers only after you have answered all ten</summary>
+
+**1. B.** Isolation must hold in every store, not just the database. (A) an agent's view of risk isn't proof; test every store; (C) every store that holds customer data needs the proof; (D) other stores have their own keys and can leak on their own. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [Key concepts](#key-concepts)
+
+**2. C, D.** Lineage makes deletion complete. Where the guarantee stops is stated, not hidden. (A) a blanket promise without lineage may be false; (B) closing an account doesn't follow data into other stores. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [Key concepts](#key-concepts)
+
+**3. A.** Append-only records honour deletion with an erasure record, keeping the history honest. (B) it destroys other customers' records; (C) claiming deletion that didn't happen is dishonest; (D) deletion must still be honoured. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [Key concepts](#key-concepts)
+
+**4. C.** Per-company credentials keep one customer's access from serving another. (A) a shared set makes every customer's data reachable from any job; (B) pasting credentials into chats exposes them; (D) credentials never go to the model. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [Key concepts](#key-concepts)
+
+**5. B.** Every store carries the tenant key and is tested. (A) a note doesn't isolate anything; (C) the vendor's security isn't tenant isolation; (D) every later step keeps the suite passing. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [Key concepts](#key-concepts)
+
+**6. A.** A cross-tenant read is a leak; the suite blocks the release. (B) reads leak data too; (C) removing a failing test hides the leak; (D) customers can't fix a leak. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [Key concepts](#key-concepts)
+
+**7. D.** Every store carries it so isolation can be enforced and tested. (A) API keys are separate; (B) it isn't an encryption key; (C) it identifies the company, not a secret. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [Key concepts](#key-concepts)
+
+**8. C.** Logs often hold copies people forget. (A) the repository should hold no customer data at all; (B) it is the first store anyone thinks of, so it is rarely forgotten; (D) billing is easy to remember, and has its own retention rule. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [Key concepts](#key-concepts)
+
+**9. A.** Isolation is re-proven on every change. (B) a new store, tool or cache can leak without touching the schema; (C) customers don't run the suite; it protects them; (D) cost isn't the reason; each change can open a new path. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [Key concepts](#key-concepts)
+
+**10. D.** Find every copy, delete each, state the limits, then prove it. (A) a proof before deletion proves nothing; (B) deleting before following lineage misses copies; (C) the proof comes after the deletion. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [Key concepts](#key-concepts)
+
+</details>
+
 ## Submission checklist
 
 Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ Do not open a pull request to the academy repo.
@@ -130,6 +239,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] Deleting a customer erases the personal content in the case files and the door's records without rewriting their history: an erasure record is appended, with a test
 - [ ] Tenant isolation: each customer's connectors use its own credentials, with a test
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
+- [ ] **Practice questions:** your score out of ten and the domains of any misses are in `NOTES.md`, from answering the ten questions on your own before opening the answers
 - [ ] **Decision log:** this step's main decision is in `venture/docs/decision-log.md`, with the options you weighed and who decided it; the step's main decision is yours, made before your AI argued the other side
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-30-done` and pushed

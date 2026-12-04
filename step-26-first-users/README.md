@@ -111,6 +111,114 @@ Run our weekly pilot review as my co-founder, from the anonymized feedback and t
 - The cross-tenant suite passes against production with two real companies' accounts (using test users, never reading their data)
 - At least three iteration cycles logged
 
+## Practice questions
+
+> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all ten against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 51](../step-51-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
+
+**1.** A founder starts a pilot with a logistics company. Who should be the named sponsor? *Choose one.*
+
+- **A.** The founder's contact at the company, whoever that happens to be
+- **B.** The company's IT contractor, who must approve any new software
+- **C.** The operations manager who wants the result and can approve paying after the pilot
+- **D.** The junior clerk who will use the product most, since they know the work best
+
+**2.** Which TWO belong in a pilot's contract of success? *Choose two.*
+
+- **A.** A promise that the product will never make a mistake
+- **B.** The result, the date and how it will be measured
+- **C.** The founder's plan for the next three products
+- **D.** Who signs off, and the price after the pilot if it succeeds
+
+**3.** A pilot customer sends ten feedback messages in a week. How should the founder use them? *Choose one.*
+
+- **A.** Read them before the agent does, log them through intake, and choose changes in a cycle
+- **B.** Reply to each with a thank-you, and file them to review at the monthly planning
+- **C.** Have the agent read and act on each one at once, so the customer sees fast changes
+- **D.** Wait until the pilot ends, then read them all together and plan the next version
+
+**4.** What is one iteration cycle in a pilot? *Choose one.*
+
+- **A.** One meeting with the sponsor to review how the pilot is going so far
+- **B.** One release of the product to production, with any changes it contains
+- **C.** One week of the pilot, with whatever the founder shipped during that week
+- **D.** Hear feedback, change the product, measure the effect, and log all three
+
+**5.** Why does the academy want the first pilot to have at least two customer companies? *Choose one.*
+
+- **A.** So the walls between tenants are tested with real use
+- **B.** So one company can be dropped if it is difficult
+- **C.** So each company can compare its results with the other's
+- **D.** So the founder earns twice as much revenue in the pilot
+
+**6.** Where should every change go before it reaches a pilot customer? *Choose one.*
+
+- **A.** Straight to production, so the customer gets fixes faster
+- **B.** A staging copy of production, where it is checked first
+- **C.** A separate production for each customer, updated in turn
+- **D.** The founder's laptop only, until the end of the pilot
+
+**7.** Exhibit: a pilot's iteration log.
+
+| Cycle | Heard | Changed | Measured |
+| --- | --- | --- | --- |
+| 1 | Matching misses split payments | Added split-payment matching | Misses down from 9 to 2 a week |
+| 2 | Review screen is slow | — | — |
+
+What is missing from cycle 2? *Choose one.*
+
+- **A.** The customer's satisfaction score for cycle 2
+- **B.** Nothing, because a heard problem is enough for one cycle
+- **C.** The change made and its measured effect
+- **D.** The name of the person who complained
+
+**8.** A pilot customer asks for a large feature outside the slice. The scope document's evidence rule isn't met. What should the founder do? *Choose one.*
+
+- **A.** Build it at once, because keeping a pilot customer happy matters more than scope
+- **B.** Build a smaller version of it now, so the customer sees progress without a full build
+- **C.** Promise it for next month, whether or not other customers have asked for it too
+- **D.** Log the request as evidence, explain the scope, and add it only when the rule is met
+
+**9.** A pilot customer agrees to a case study. The founder wants to put their real numbers in the repository. What is the rule? *Choose one.*
+
+- **A.** No customer data in the repository; the case study waits for written approval
+- **B.** Real numbers are fine because the customer already agreed to the pilot
+- **C.** Real numbers are fine if they are kept in a private branch of the repository
+- **D.** Real numbers are fine in the repository if the customer's name is removed
+
+**10.** Put these in order to start a pilot: (1) onboard the customer; (2) agree the contract of success with the sponsor; (3) deploy to production on your own accounts; (4) set up the feedback loop. *Choose one.*
+
+- **A.** 2, 1, 3, 4
+- **B.** 3, 1, 4, 2
+- **C.** 2, 3, 1, 4
+- **D.** 1, 2, 3, 4
+
+### Answers
+
+<details>
+<summary>Open the answers only after you have answered all ten</summary>
+
+**1. C.** A sponsor wants the result and can say yes to paying. (A) a contact without authority can't make the pilot a sale; (B) IT can block, but doesn't own the result or the budget; (D) users matter, but they can't approve paying. *Domain 6, Product-Market Fit (6.2 Pilots and the Product-Market Fit Verdict).* Re-read: [Key concepts](#key-concepts)
+
+**2. B, D.** A contract of success names what success is and how it is measured. Sign-off and the post-pilot price turn success into a sale. (A) no one can promise that; the measure defines success; (C) other products aren't part of this pilot's agreement. *Domain 6, Product-Market Fit (6.2 Pilots and the Product-Market Fit Verdict).* Re-read: [Key concepts](#key-concepts)
+
+**3. A.** The founder reads first, then hear, change, measure in a logged cycle. (B) thanking isn't iterating; (C) acting on every message at once loses the measure and the founder's judgment; (D) feedback is for iterating during the pilot. *Domain 6, Product-Market Fit (6.2 Pilots and the Product-Market Fit Verdict).* Re-read: [Key concepts](#key-concepts)
+
+**4. D.** An iteration cycle is hear, change, measure, in one logged loop. (A) a meeting can be part of hearing, not the whole cycle; (B) a release without hearing and measuring isn't a cycle; (C) a week isn't a cycle unless it heard, changed and measured. *Domain 6, Product-Market Fit (6.2 Pilots and the Product-Market Fit Verdict).* Re-read: [Key concepts](#key-concepts)
+
+**5. A.** Two real companies test isolation for real. (B) dropping difficult customers isn't the reason; (C) companies must never see each other's results; (D) revenue isn't the reason. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [Key concepts](#key-concepts)
+
+**6. B.** Staging catches problems before customers see them. (A) untested changes reach customers first; (C) separate productions break the one core; (D) a laptop isn't like production. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [Key concepts](#key-concepts)
+
+**7. C.** A cycle is only complete when it changes something and measures it. (A) satisfaction isn't the cycle's measure; (B) hearing alone isn't a cycle; (D) personal details don't belong in the log. *Domain 6, Product-Market Fit (6.2 Pilots and the Product-Market Fit Verdict).* Re-read: [Key concepts](#key-concepts)
+
+**8. D.** The evidence rule protects the slice during the pilot. (A) it lets scope creep take over the pilot; (B) it still builds outside the slice before the evidence rule is met; (C) promises outside scope commit the company without evidence. *Domain 6, Product-Market Fit (6.2 Pilots and the Product-Market Fit Verdict).* Re-read: [Key concepts](#key-concepts)
+
+**9. A.** The repository holds no customer data, and case studies need permission. (B) a pilot isn't permission to publish data; (C) private branches still hold the data in history; (D) numbers can identify a customer and are still their data. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.3 Real People, Privacy and Honest Evidence).* Re-read: [Key concepts](#key-concepts)
+
+**10. C.** Agree success first, deploy, onboard, then start listening in a loop. (A) onboarding before production is deployed can't work; (B) agreeing success after onboarding risks moving the goalposts; (D) onboarding before deploying has nothing to onboard to. *Domain 6, Product-Market Fit (6.2 Pilots and the Product-Market Fit Verdict).* Re-read: [Key concepts](#key-concepts)
+
+</details>
+
 ## Submission checklist
 
 Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ Do not open a pull request to the academy repo.
@@ -125,6 +233,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] At least three iteration cycles in `iteration-log.md`, each with what you heard, changed and saw
 - [ ] Tenant isolation: two real companies run on one production platform, and the cross-tenant suite passes against production with test users
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
+- [ ] **Practice questions:** your score out of ten and the domains of any misses are in `NOTES.md`, from answering the ten questions on your own before opening the answers
 - [ ] **Decision log:** this step's main decision is in `venture/docs/decision-log.md`, with the options you weighed and who decided it; the step's main decision is yours, made before your AI argued the other side
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-26-done` and pushed

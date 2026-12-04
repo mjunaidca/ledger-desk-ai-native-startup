@@ -126,6 +126,114 @@ Play a customer trying to get a confident answer the documents don't support. As
 - The retrieval question set meets your recall and abstention targets in CI
 - A draft added to `venture/ksor/` is never found by search, with a test
 
+## Practice questions
+
+> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all ten against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 51](../step-51-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
+
+**1.** A customer asks "can we claim the van's fuel as a business cost?" Their policy document says "vehicle running costs for business use are reimbursable". A word search in Postgres finds nothing. Why does search by meaning with pgvector help? *Choose one.*
+
+- **A.** It always returns exactly one passage, which removes any doubt about the answer
+- **B.** It searches the whole internet as well as the customer's own documents
+- **C.** It makes the model answer from its own knowledge when documents are silent
+- **D.** It finds passages close in meaning to the question, even when they share none of its words
+
+**2.** A search tool finds no passage close enough to a question. What should it do? *Choose one.*
+
+- **A.** Return the nearest passage anyway, since some answer beats no answer
+- **B.** Retry the search with random words added until something matches
+- **C.** Abstain: say plainly that the documents don't answer
+- **D.** Let the model answer from general knowledge, without saying so
+
+**3.** A startup's business records are in Neon, and it embeds customers' documents with `bge-m3` on Workers AI. Where should it keep the embeddings? *Choose one.*
+
+- **A.** In the same database and tables, under the same row-level security
+- **B.** In each customer's browser, so the server never holds them
+- **C.** In a separate vector service with one shared index for every customer
+- **D.** In the model provider's file storage, which handles search itself
+
+**4.** Which TWO should every answer from the search tool include? *Choose two.*
+
+- **A.** A note that the answer may be wrong, on every answer
+- **B.** The document and line it relied on
+- **C.** The model's confidence as a percentage
+- **D.** The version of an approved rule, where the answer rests on one
+
+**5.** pgvector searches for a supplier code like "SUP-4471" miss, while questions in plain words work well. What helps? *Choose one.*
+
+- **A.** Hybrid search: meaning combined with search by words, for names and codes
+- **B.** Asking customers to describe the supplier instead of using its code
+- **C.** Longer passages, so each passage holds more codes at once
+- **D.** A bigger embedding model, which will learn every code by heart
+
+**6.** A founder changes how documents are split into passages. How do they know search didn't get worse? *Choose one.*
+
+- **A.** Try a dozen typical questions by hand and check that the answers still look right
+- **B.** Ask the model to compare old and new passages and say which split is better
+- **C.** Run the fixed retrieval question set in CI, which checks the right passages are found
+- **D.** Wait for customers to report worse answers after the change ships
+
+**7.** The search covers the expert's approved rules. A draft rule exists in the knowledge record. What should search return? *Choose one.*
+
+- **A.** The draft first, because it is the newest version of the rule
+- **B.** Only admitted, approved rules, never the draft
+- **C.** Whichever ranks higher by similarity to the question
+- **D.** Both, with the draft marked so the customer can choose
+
+**8.** Exhibit: retrieval question set results.
+
+| Version | Right passage found | Abstained correctly | Wrong answer given |
+| --- | --- | --- | --- |
+| Before change | 82 of 100 | 12 | 6 |
+| After change | 88 of 100 | 4 | 8 |
+
+What does the comparison show? *Choose one.*
+
+- **A.** A clear improvement, because finding more right passages is the measure that matters most
+- **B.** Nothing useful, because a difference of six questions in the set is too small to act on
+- **C.** More right passages, but more wrong answers and fewer correct abstentions; check the threshold
+- **D.** A clear failure, because wrong answers rose, so the change should be reverted at once
+
+**9.** Why is a passage, not a whole document, the unit that is embedded and cited? *Choose one.*
+
+- **A.** A short piece can be matched precisely and cited exactly
+- **B.** Models can't read more than one sentence at a time
+- **C.** Customers prefer short answers to long ones
+- **D.** Whole documents are too expensive to store in a database
+
+**10.** A founder adds search by meaning with pgvector on Neon. Which test must join the cross-tenant suite? *Choose one.*
+
+- **A.** As Company A, ask about Company A's documents, and get the right passage
+- **B.** As Company A, ask about Company B's documents, and get no passage from B
+- **C.** Ask a question with no answer, and check that the tool abstains
+- **D.** Ask the same question twice, and check the answers match
+
+### Answers
+
+<details>
+<summary>Open the answers only after you have answered all ten</summary>
+
+**1. D.** Embeddings place passages with similar meaning near each other, whatever the words. (A) it returns the nearest passages, which still need a threshold; (B) it searches the startup's own passages, not the internet; (C) it retrieves passages; answering from memory is what it avoids. *Domain 4, Building Universal AI Applications (4.11 Search with pgvector, Skills over MCP and Distribution).* Re-read: [Key concepts](#key-concepts)
+
+**2. C.** Abstaining instead of guessing is what makes the answers trustworthy. (A) a weak match passed off as an answer misleads the customer; (B) padding the query manufactures a false match; (D) an uncited guess looks like a sourced answer. *Domain 4, Building Universal AI Applications (4.11 Search with pgvector, Skills over MCP and Distribution).* Re-read: [Key concepts](#key-concepts)
+
+**3. A.** One store and one set of tenant rules for everything. (B) the server must search them, under its own rules; (C) a shared index without the tenant rules can leak; (D) the data leaves the founder's control and tenant rules. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [Key concepts](#key-concepts)
+
+**4. B, D.** A citation lets anyone check the answer. Citing the version shows which approved knowledge was used. (A) a blanket disclaimer replaces checking with hedging; (C) confidence isn't a source. *Domain 4, Building Universal AI Applications (4.11 Search with pgvector, Skills over MCP and Distribution).* Re-read: [Key concepts](#key-concepts)
+
+**5. A.** Embeddings miss exact codes; word search catches them. (B) customers use codes; the search must handle them; (C) longer passages blur meaning and still miss codes; (D) codes have no meaning for embeddings to place. *Domain 4, Building Universal AI Applications (4.11 Search with pgvector, Skills over MCP and Distribution).* Re-read: [Key concepts](#key-concepts)
+
+**6. C.** A fixed question set measures every change. (A) a few hand checks miss regressions a fixed set would catch; (B) the model's opinion isn't a measurement of retrieval; (D) customers find it after the harm. *Domain 4, Building Universal AI Applications (4.11 Search with pgvector, Skills over MCP and Distribution).* Re-read: [Key concepts](#key-concepts)
+
+**7. B.** Only what the knowledge record admitted reaches search. (A) newest isn't approved; (C) similarity can't decide approval; (D) customers shouldn't see unapproved rules as answers. *Domain 4, Building Universal AI Applications (4.6 The Three Governed Records).* Re-read: [Key concepts](#key-concepts)
+
+**8. C.** A gain in hits came with more confident wrong answers. (A) more retrieval came with more wrong answers, so it isn't clear; (B) a fixed set makes a shift of six meaningful enough to investigate; (D) it is mixed: retrieval improved, and the threshold may fix the rest. *Domain 4, Building Universal AI Applications (4.11 Search with pgvector, Skills over MCP and Distribution).* Re-read: [Key concepts](#key-concepts)
+
+**9. A.** Passages make matching sharper and citations checkable. (B) models read long text; precision is the reason; (C) answer length isn't why passages are used; (D) storage isn't the main reason. *Domain 4, Building Universal AI Applications (4.11 Search with pgvector, Skills over MCP and Distribution).* Re-read: [Key concepts](#key-concepts)
+
+**10. B.** Search must respect the tenant wall like every store. (A) it tests search quality, not isolation; (C) it tests abstention, not isolation; (D) it tests consistency, not isolation. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [Key concepts](#key-concepts)
+
+</details>
+
 ## Submission checklist
 
 Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ Do not open a pull request to the academy repo.
@@ -139,6 +247,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] Tenant isolation: a search never returns another company's passage, even the closest one, with a test
 - [ ] Your expert's approved rules are searched from what ksor admitted, cited with document and version, and a draft is never found
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
+- [ ] **Practice questions:** your score out of ten and the domains of any misses are in `NOTES.md`, from answering the ten questions on your own before opening the answers
 - [ ] **Decision log:** this step's main decision is in `venture/docs/decision-log.md`, with the options you weighed and who decided it; the step's main decision is yours, made before your AI argued the other side
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-31-done` and pushed

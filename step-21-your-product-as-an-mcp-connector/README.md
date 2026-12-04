@@ -135,6 +135,115 @@ Give me five realistic requests a customer of mine might type in Claude or ChatG
 - The tool-selection eval scores at least 18 of 20, with every miss explained
 - The connector works in Claude and ChatGPT
 
+## Practice questions
+
+> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all ten against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 51](../step-51-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
+
+**1.** A startup's MCP tool is named "process" with the description "Processes data." The model rarely picks it, and sometimes picks it for the wrong job. What is the best fix? *Choose one.*
+
+- **A.** A note in each customer's chat asking them to mention the tool by name
+- **B.** A longer input schema with more optional fields, so the tool can handle more jobs
+- **C.** A specific name and a description that says what it does and when to use it
+- **D.** A bigger model on the customer's side, which guesses tool purposes better
+
+**2.** A tool that deletes a draft invoice is marked read-only so that clients don't ask for confirmation. What is wrong? *Choose one.*
+
+- **A.** Nothing, because annotations are only hints and clients ignore them anyway
+- **B.** Annotations must be honest; a destructive tool marked read-only tells clients to take less care
+- **C.** Deleting drafts should never be possible through a connector at all
+- **D.** The tool should be marked destructive and also read-only, to cover both cases
+
+**3.** A tool's input schema accepts any string for a "period" field, and the model sometimes sends "last month-ish". Which change helps most? *Choose one.*
+
+- **A.** A tight schema, such as year and month in a fixed format, with a clear error if wrong
+- **B.** Remove the field and always use the current month for every request that arrives
+- **C.** Accept the string and let the tool work out the period from the words it is given
+- **D.** Ask the model, in the tool's description, to be precise whenever it writes dates
+
+**4.** A remote MCP server, served by `createMcpHandler` at `/mcp`, signs customers in with OAuth through Better Auth. What does each call then carry? *Choose one.*
+
+- **A.** Nothing, because the server remembers who connected earlier in the day
+- **B.** The customer's password, which the server checks against its database
+- **C.** The company's name, typed by the customer in the first message of the chat
+- **D.** A token for the person, from which the server knows the person and the company
+
+**5.** The startup serves its MCP server from a Cloudflare Worker with `createMcpHandler`. Why is it built stateless? *Choose one.*
+
+- **A.** Because AI apps refuse to connect to servers that keep any state
+- **B.** Because state makes tools slower, and customers notice the delay at once
+- **C.** Each call carries its sign-in and everything needed, so any copy of the server can answer it
+- **D.** Because stateless servers can't be attacked, since they hold no data at all
+
+**6.** Which TWO make a tool's error useful to the model? *Choose two.*
+
+- **A.** It says what was wrong with the call, in plain words the model can act on
+- **B.** It says what to do next, such as a valid value or the allowed range
+- **C.** It includes the server's full stack trace, so that nothing is hidden from it
+- **D.** It returns only a numeric error code, to keep the response small and cheap
+
+**7.** A founder wants to know whether the model picks the right tool for typical customer requests. What should they build? *Choose one.*
+
+- **A.** A load test that calls every tool thousands of times a second
+- **B.** A unit test for each tool's code, with fixed inputs
+- **C.** A survey of pilot customers asking whether the tools seem sensible
+- **D.** A tool-selection eval: realistic requests, each with the tool it should choose
+
+**8.** A startup's connector works in Claude but uses a feature only one AI app supports. What risk does this create for a Universal AI Application? *Choose one.*
+
+- **A.** None, because every AI app supports every MCP feature within a month
+- **B.** It stops working where customers use other AI apps; standard MCP APIs keep it portable
+- **C.** It becomes slower, because non-standard features need an extra round trip
+- **D.** The vendor may charge more, because non-standard features cost extra
+
+**9.** Exhibit: a tool definition on a startup's `createMcpHandler` server.
+
+```
+name: get_invoices
+input: { company_id: string, month: "YYYY-MM" }
+annotations: { readOnlyHint: true }
+```
+
+What is the main problem? *Choose one.*
+
+- **A.** It takes company_id as input; the company must come from the caller's sign-in
+- **B.** Its name is too specific, so the model won't use it for other jobs
+- **C.** It is marked read-only, but reading invoices is a destructive action
+- **D.** The month format is too strict, so the model will often send it wrongly
+
+**10.** Put these in order for building a connector tool: (1) test it in Claude and ChatGPT; (2) write its name, description, schema and annotations; (3) run the tool-selection eval; (4) apply the Better Auth role check in the tool's code. *Choose one.*
+
+- **A.** 1, 2, 4, 3
+- **B.** 4, 3, 2, 1
+- **C.** 2, 1, 3, 4
+- **D.** 2, 4, 3, 1
+
+### Answers
+
+<details>
+<summary>Open the answers only after you have answered all ten</summary>
+
+**1. C.** The model reads the name and description to choose a tool; they are prompts. (A) customers shouldn't have to know tool names; (B) more optional fields make the tool vaguer, not easier to choose; (D) the founder controls the description, not the customer's model. *Domain 4, Building Universal AI Applications (4.8 The Product as an MCP Connector).* Re-read: [Key concepts](#key-concepts)
+
+**2. B.** Hints like read-only and destructive tell the client how careful to be. (A) clients use them to decide when to confirm; (C) it can be, with honest annotations and confirmation; (D) contradictory hints help no one. *Domain 4, Building Universal AI Applications (4.8 The Product as an MCP Connector).* Re-read: [Key concepts](#key-concepts)
+
+**3. A.** Tight schemas and errors that say what to do next steer the model to valid calls. (B) it breaks every request about another month; (C) guessing turns vague calls into wrong results; (D) a request in a description is weaker than a schema that rejects bad input. *Domain 4, Building Universal AI Applications (4.8 The Product as an MCP Connector).* Re-read: [Key concepts](#key-concepts)
+
+**4. D.** OAuth gives the AI app a token for the person, without their password. (A) a stateless server keeps nothing between calls; (B) OAuth exists so the AI app never sees the password; (C) typed names aren't identity. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [Key concepts](#key-concepts)
+
+**5. C.** Stateless servers scale and recover easily, because nothing is kept between calls. (A) the reason is design, not refusal; (B) speed isn't the main reason; (D) they still handle data and need checks. *Domain 4, Building Universal AI Applications (4.8 The Product as an MCP Connector).* Re-read: [Key concepts](#key-concepts)
+
+**6. A, B.** A clear cause lets the model correct the call. A next step helps the model recover without a person. (C) a stack trace leaks internals and doesn't guide the model; (D) a bare code gives the model nothing to act on. *Domain 4, Building Universal AI Applications (4.8 The Product as an MCP Connector).* Re-read: [Key concepts](#key-concepts)
+
+**7. D.** The eval checks the choice the model makes, request by request. (A) load tests measure capacity, not choice; (B) unit tests check the code, not the model's choice; (C) opinions don't measure the model's choices. *Domain 4, Building Universal AI Applications (4.8 The Product as an MCP Connector).* Re-read: [Key concepts](#key-concepts)
+
+**8. B.** Standard APIs let one server reach every major AI app. (A) support differs between apps and changes over time; (C) speed isn't the issue; (D) cost isn't the risk; portability is. *Domain 4, Building Universal AI Applications (4.1 The Universal AI Application).* Re-read: [Key concepts](#key-concepts)
+
+**9. A.** Tools never take a company ID; the token decides the company. (B) a specific name helps the model choose it correctly; (C) reading invoices is read-only; (D) a strict format with a clear error is good design. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [Key concepts](#key-concepts)
+
+**10. D.** Design it for the model, guard it in code, check the model picks it, then test it in the AI apps. (A) testing in AI apps before the tool exists isn't possible; (B) an eval can't run before the tool is designed; (C) adding the role check last means it was tested in AI apps without its guard. *Domain 4, Building Universal AI Applications (4.8 The Product as an MCP Connector).* Re-read: [Key concepts](#key-concepts)
+
+</details>
+
 ## Submission checklist
 
 Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ Do not open a pull request to the academy repo.
@@ -150,6 +259,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] The tool-selection eval of twenty requests shows the model picks the right tool, with its score in `NOTES.md`
 - [ ] Tenant isolation: a person from one company, connected through Claude, can't reach another company's work through any tool or resource, with a test
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
+- [ ] **Practice questions:** your score out of ten and the domains of any misses are in `NOTES.md`, from answering the ten questions on your own before opening the answers
 - [ ] **Decision log:** this step's main decision is in `venture/docs/decision-log.md`, with the options you weighed and who decided it; the step's main decision is yours, made before your AI argued the other side
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-21-done` and pushed

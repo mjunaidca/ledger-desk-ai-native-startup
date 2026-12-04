@@ -129,6 +129,115 @@ Play a customer disputing an invoice: 'Your worker's result was wrong, so we won
 - The billing tests pass in test mode, including never charging twice and never charging a rejected result
 - The whole flow, from sign-up to credit, run in test mode
 
+## Practice questions
+
+> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all ten against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 51](../step-51-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
+
+**1.** A startup charges per accepted result. A customer rejects a report the worker drafted, and a person rewrites it. What should be billed? *Choose one.*
+
+- **A.** The cost of the model calls, passed on to the customer at cost
+- **B.** Nothing for the rejected draft; only results a person accepted are charged
+- **C.** The full price, because the worker did the work even if it was rejected
+- **D.** Half the price, because the worker did half of the useful work
+
+**2.** Where must the check that a company has paid happen? *Choose one.*
+
+- **A.** In the AI app's chat, by asking the customer to confirm they have paid
+- **B.** Once a month, when the invoice is sent, for all usage at once
+- **C.** On the server, on every call to the product, whatever the channel
+- **D.** In the plugin, which refuses to install for unpaid companies
+
+**3.** A founder wants customers to pay inside a chat screen in an AI app. What does the academy say? *Choose one.*
+
+- **A.** Payment always happens outside the AI, never through a checkout inside a chat screen
+- **B.** It is fine for small amounts below a set limit per month
+- **C.** It is the best option, because customers never have to leave the chat
+- **D.** It is fine if the screen is built with the standard MCP Apps API
+
+**4.** Which TWO make metered billing reliable? *Choose two.*
+
+- **A.** Usage reported from the usage rows each job writes
+- **B.** A rule that customers can't dispute any charge
+- **C.** An estimate of each customer's usage, billed in advance
+- **D.** A way to issue credits against disputed results
+
+**5.** A pilot ends with its contract of success met. What should the founder turn it into? *Choose one.*
+
+- **A.** A free extension until the customer decides to pay
+- **B.** A renewal on an order form, at the price the contract named
+- **C.** A case study, without any change to the commercial terms
+- **D.** A new pilot with a fresh contract, to learn a little more
+
+**6.** A founder sells to customers abroad. What should they work out before the first invoice? *Choose one.*
+
+- **A.** The tax rules of the customer's country, from a detailed forum post by other founders
+- **B.** Nothing yet, because the payment processor handles every country's rules for them
+- **C.** A clause promising to absorb any foreign fees, so customers abroad aren't put off
+- **D.** How they will receive payments from abroad, checked with official sources and a local adviser
+
+**7.** Exhibit: a plan design.
+
+| Plan | Price | Limit |
+| --- | --- | --- |
+| Starter | $49/month | 20 accepted results |
+| Growth | $199/month | 100 accepted results |
+| Over the limit | $3 per result | — |
+
+A Starter customer has 26 accepted results this month. What do they pay? *Choose one.*
+
+- **A.** $49
+- **B.** $67
+- **C.** $78
+- **D.** $199
+
+**8.** A customer disputes a result that turned out wrong. How should the system respond? *Choose one.*
+
+- **A.** Give the customer a free month, whatever the size of the error
+- **B.** Delete the usage row, so the result was never counted
+- **C.** Issue a credit against that result, recorded so the meter and the books agree
+- **D.** Ignore it, because the customer accepted the result at the time
+
+**9.** A startup offers four plan shapes: per seat, per organization, subscription and per use. What should decide which a customer gets? *Choose one.*
+
+- **A.** How the customer values the work, with limits per customer, recorded as a decision
+- **B.** Whichever shape the main competitor uses, so buyers can compare like with like
+- **C.** Whichever the coding agent recommends after reading the code and the costs
+- **D.** Whichever earns the startup the most revenue in the first month of sales
+
+**10.** Put these in order for getting paid: (1) check payment on the server on every call; (2) put the price live in test mode; (3) meter from usage rows; (4) write the order form and terms. *Choose one.*
+
+- **A.** 3, 2, 4, 1
+- **B.** 4, 1, 2, 3
+- **C.** 1, 3, 2, 4
+- **D.** 2, 3, 1, 4
+
+### Answers
+
+<details>
+<summary>Open the answers only after you have answered all ten</summary>
+
+**1. B.** The accepted result is the unit of charge. (A) the customer buys results, not model calls; (C) charging for rejected work breaks the pricing promise; (D) partial charges for rejected work confuse the unit. *Domain 7, Unit Economics, Pricing and Growth (7.1 Pricing per Result and Getting Paid).* Re-read: [Key concepts](#key-concepts)
+
+**2. C.** A paid check on the server can't be skipped by a client. (A) a chat answer isn't a payment record; (B) a monthly check lets unpaid use run all month; (D) installing is free; the work is checked on the server. *Domain 7, Unit Economics, Pricing and Growth (7.1 Pricing per Result and Getting Paid).* Re-read: [Key concepts](#key-concepts)
+
+**3. A.** The paid check is on the server; payment is a separate, trusted flow. (B) the rule doesn't depend on the amount; (C) payment inside the chat isn't how the academy handles money; (D) a standard screen doesn't make an in-chat checkout appropriate. *Domain 7, Unit Economics, Pricing and Growth (7.1 Pricing per Result and Getting Paid).* Re-read: [Key concepts](#key-concepts)
+
+**4. A, D.** Billing from the product's own usage rows ties charges to delivered work. Credits handle disputes without breaking the meter. (B) disputes happen; credits handle them; (C) an estimate isn't metering. *Domain 7, Unit Economics, Pricing and Growth (7.1 Pricing per Result and Getting Paid).* Re-read: [Key concepts](#key-concepts)
+
+**5. B.** The contract of success becomes the renewal. (A) it trains the customer not to pay; (C) the case study can follow; the renewal comes first; (D) a met contract should convert, not restart. *Domain 7, Unit Economics, Pricing and Growth (7.1 Pricing per Result and Getting Paid).* Re-read: [Key concepts](#key-concepts)
+
+**6. D.** Payments from abroad depend on the country; the academy sends founders to proper sources. (A) forums aren't official sources or qualified advice; (B) processors don't settle tax and receiving rules for the founder; (C) that is a pricing choice, not working out how to get paid. *Domain 7, Unit Economics, Pricing and Growth (7.1 Pricing per Result and Getting Paid).* Re-read: [Key concepts](#key-concepts)
+
+**7. B.** $49 plus 6 results over the limit at $3 each, $18. (A) it ignores the 6 results over the limit; (C) it charges all 26 results at $3 each; (D) it moves the customer to Growth without their choice. *Domain 7, Unit Economics, Pricing and Growth (7.1 Pricing per Result and Getting Paid).* Re-read: [Key concepts](#key-concepts)
+
+**8. C.** Credits handle disputes cleanly. (A) a credit should match the disputed result; (B) deleting records breaks the audit trail; (D) a wrong result accepted in good faith still deserves review. *Domain 7, Unit Economics, Pricing and Growth (7.1 Pricing per Result and Getting Paid).* Re-read: [Key concepts](#key-concepts)
+
+**9. A.** Plans follow how customers buy, with the founder's reasoning logged. (B) copying a rival ignores how this startup's customers value the work; (C) the founder decides; the agent can challenge; (D) short-term revenue ignores how customers value the work. *Domain 7, Unit Economics, Pricing and Growth (7.1 Pricing per Result and Getting Paid).* Re-read: [Key concepts](#key-concepts)
+
+**10. D.** Price live in test mode, meter it, enforce it on every call, then the contract. (A) terms before enforcement is fine, but metering needs the price first; (B) checking payment before any price exists checks nothing; (C) the meter needs a price to charge. *Domain 7, Unit Economics, Pricing and Growth (7.1 Pricing per Result and Getting Paid).* Re-read: [Key concepts](#key-concepts)
+
+</details>
+
 ## Submission checklist
 
 Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ Do not open a pull request to the academy repo.
@@ -142,6 +251,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] If a customer paid for real, a redacted invoice is in `venture/evidence/payments/`
 - [ ] Tenant isolation: one company's usage never appears on another's invoice, with a test
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
+- [ ] **Practice questions:** your score out of ten and the domains of any misses are in `NOTES.md`, from answering the ten questions on your own before opening the answers
 - [ ] **Decision log:** this step's main decision is in `venture/docs/decision-log.md`, with the options you weighed and who decided it; the step's main decision is yours, made before your AI argued the other side
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-36-done` and pushed

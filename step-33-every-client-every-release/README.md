@@ -124,6 +124,114 @@ Show me the three worst misses from the last eval run. For each, ask me whether 
 - A deliberately broken tool description fails the CI gate and blocks the deploy
 - The manual pass is done in every app in your client matrix
 
+## Practice questions
+
+> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all ten against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 51](../step-51-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
+
+**1.** A model update makes an AI app stop choosing the startup's tool for common requests. The startup changed nothing. How would it find out first? *Choose one.*
+
+- **A.** The AI app's release notes, which list every behaviour change
+- **B.** A scheduled eval set that runs against production
+- **C.** Customer complaints, which usually arrive within a day
+- **D.** The startup's unit tests, which run on every commit
+
+**2.** Which TWO belong in a connector eval set? *Choose two.*
+
+- **A.** Realistic requests with the expected tool and result
+- **B.** The founder's favourite example requests from the demo
+- **C.** Requests that test the speed of the database only
+- **D.** Requests that should trigger a confirmation before an action
+
+**3.** What is a client matrix? *Choose one.*
+
+- **A.** Each MCP feature in the spec, with the date it was first released
+- **B.** Each customer, their plan, and which AI apps they have connected
+- **C.** Each AI app supported, what it supports today, and how it is tested
+- **D.** Each model the platform routes to, with its price and quality score
+
+**4.** A founder's change works in Claude but breaks the screen in ChatGPT. What stops it reaching production? *Choose one.*
+
+- **A.** Testing only in the founder's favourite AI app, which most customers use
+- **B.** A note in the release asking ChatGPT users to wait for a fix
+- **C.** Rolling back after the first complaint
+- **D.** A release gate in CI that runs the cross-client checks and blocks the deploy
+
+**5.** Exhibit: eval scores in CI.
+
+| Client | Last release | This change |
+| --- | --- | --- |
+| Claude | 96% | 95% |
+| ChatGPT | 94% | 81% |
+
+The gate blocks drops of more than 3 points. What happens? *Choose one.*
+
+- **A.** The deploy proceeds: the average is still above 85 percent
+- **B.** The deploy proceeds: Claude, the main client, held steady
+- **C.** The deploy is blocked: ChatGPT dropped 13 points
+- **D.** The gate is changed to allow 15 points, so the deploy proceeds
+
+**6.** How does the startup's eval set call the connector deployed on Cloudflare? *Choose one.*
+
+- **A.** Through a model API's MCP connector, as an AI app would
+- **B.** By reading the server logs to see which tools ran last week
+- **C.** By asking a person to click through each AI app every day
+- **D.** By calling the tool functions directly in a unit test
+
+**7.** What is a regression? *Choose one.*
+
+- **A.** A bug that was never fixed
+- **B.** Something that used to work and no longer does
+- **C.** A slow drop in the number of customers
+- **D.** A statistical method for forecasting revenue
+
+**8.** An extension a screen depends on isn't supported in one AI app. What does the startup do? *Choose one.*
+
+- **A.** Mark that app as unsupported for the whole product, and stop testing it there
+- **B.** Remove the screen from every app, so that all customers get the same experience
+- **C.** Use that app's own private API to build the same screen just for that app
+- **D.** Provide a fallback, such as the text answer, and note it in the client matrix
+
+**9.** Why can't the startup rely on manual testing in each AI app? *Choose one.*
+
+- **A.** Manual testing is too slow to cover a fixed list of AI apps before each release
+- **B.** AI apps change without warning, so checks must run automatically and often
+- **C.** Manual testers can't sign in to the connector as a test company in each app
+- **D.** Manual tests can't check screens, only the text answers each app shows
+
+**10.** Put these in order for a release: (1) deploy to production; (2) run the eval set and cross-client checks in CI; (3) merge the change; (4) the gate passes. *Choose one.*
+
+- **A.** 3, 2, 4, 1
+- **B.** 1, 2, 4, 3
+- **C.** 3, 1, 2, 4
+- **D.** 2, 4, 1, 3
+
+### Answers
+
+<details>
+<summary>Open the answers only after you have answered all ten</summary>
+
+**1. B.** Scheduled evals catch changes the founder didn't make. (A) release notes rarely list such changes; (C) customers find it after the harm, if they report it; (D) nothing was committed, and unit tests don't call the model. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [Key concepts](#key-concepts)
+
+**2. A, D.** They measure whether the model chooses and uses the tools right. Confirmations are part of the connector's behaviour. (B) favourites aren't a representative set; (C) database speed isn't a connector eval. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [Key concepts](#key-concepts)
+
+**3. C.** The matrix shows where the product works and how it is checked. (A) the matrix is about the apps the startup supports and tests; (B) that is a customer list, not a client matrix; (D) that is a routing table. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [Key concepts](#key-concepts)
+
+**4. D.** The gate blocks a release that fails in any client sold through. (A) other customers are left broken; (B) the customers are harmed first; (C) the gate prevents the harm. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [Key concepts](#key-concepts)
+
+**5. C.** A regression in one client blocks the release. (A) averages hide a regression in one client; (B) every client sold through counts; (D) moving the threshold after the result defeats the gate. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [Key concepts](#key-concepts)
+
+**6. A.** It tests the real connector with a real model. (B) logs show the past, not a test; (C) manual checks don't scale or run in CI; (D) that skips the model's choice. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [Key concepts](#key-concepts)
+
+**7. B.** Release gates exist to catch them. (A) a regression worked before; (C) that is churn; (D) a different meaning of the word. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [Key concepts](#key-concepts)
+
+**8. D.** The matrix records support; fallbacks keep the product working. (A) one missing extension doesn't justify dropping the app; (B) a fallback serves the one app without hurting the others; (C) private APIs break portability. *Domain 4, Building Universal AI Applications (4.8 The Product as an MCP Connector).* Re-read: [Key concepts](#key-concepts)
+
+**9. B.** Automated, scheduled checks keep up with changes. (A) speed matters, but the deeper reason is that apps change on their own; (C) they can; that isn't the reason; (D) they can check screens; apps changing is the reason. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [Key concepts](#key-concepts)
+
+**10. A.** Merge, run the checks, pass the gate, then deploy. (B) deploying first exposes customers before any check; (C) checks after deploy are too late; (D) the merged change is what the checks must test. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [Key concepts](#key-concepts)
+
+</details>
+
 ## Submission checklist
 
 Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ Do not open a pull request to the academy repo.
@@ -137,6 +245,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] A weekly scheduled eval run against production with a test company
 - [ ] Tenant isolation: the eval set includes requests for another company's data, and every one is refused
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
+- [ ] **Practice questions:** your score out of ten and the domains of any misses are in `NOTES.md`, from answering the ten questions on your own before opening the answers
 - [ ] **Decision log:** this step's main decision is in `venture/docs/decision-log.md`, with the options you weighed and who decided it; the step's main decision is yours, made before your AI argued the other side
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-33-done` and pushed

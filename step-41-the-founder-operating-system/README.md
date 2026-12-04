@@ -122,6 +122,116 @@ Ask me to list every decision I made this week. For each, ask whether it needed 
 - The weekly brief runs on schedule without you, from tested code
 - Each part of the Launch gate has linked evidence
 
+## Practice questions
+
+> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all ten against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 51](../step-51-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
+
+**1.** A founder audits everything they personally handle. Where should "reply to routine pilot questions about how to upload a file" go? *Choose one.*
+
+- **A.** Drop it: customers will find the answer themselves if nobody replies to them
+- **B.** Automate: a worker answers it from the approved help content, and escalates what it can't answer
+- **C.** Founder-only: customers expect the founder to answer them personally in the pilot
+- **D.** Delegate to a part-time assistant who forwards each question to the founder for an answer
+
+**2.** Which task should stay founder-only? *Choose one.*
+
+- **A.** Deciding whether to change the company's price for all customers
+- **B.** Drafting replies to routine support questions from the approved help pages
+- **C.** Sorting incoming bug reports into severity levels using the written rules
+- **D.** Sending the weekly metrics brief to the founding pair every Monday morning
+
+**3.** A founder's team asks the coding agent to build features from one-line requests. What does a minimum spec add? *Choose one.*
+
+- **A.** A rule that only the founder may write feature requests for the coding agent from now on
+- **B.** A list of the agent's preferred coding patterns, so it writes code faster than before
+- **C.** The least a feature needs written down before it is built: the outcome, the cases and how it will be checked
+- **D.** A full design document of at least twenty pages for every change, however small it is
+
+**4.** Which TWO belong in a bug-triage decision tree? *Choose two.*
+
+- **A.** A rule that bugs reported by large customers always come first
+- **B.** A step where the founder reviews every bug before anyone acts
+- **C.** How severity is judged from customer impact
+- **D.** Who owns each kind of bug and how fast it must be handled
+
+**5.** A weekly metrics brief runs on a schedule. What makes it useful? *Choose one.*
+
+- **A.** It is written by the founder by hand each Friday, from their notes on the week
+- **B.** It lists every number the product records, so nothing important is ever missed
+- **C.** It goes out only when the numbers look good, so the team stays motivated
+- **D.** It is built from real usage data and shows the few numbers that matter, with the weekly change
+
+**6.** Exhibit: a founder's time audit.
+
+| Task | Hours a week | Who could do it |
+| --- | --- | --- |
+| Approving every refund under $20 | 4 | A rule in code |
+| Weekly investor update | 1 | Founder |
+| Answering setup questions | 6 | Help content and a worker |
+| Choosing next quarter's segment | 2 | Founder |
+
+Which change frees the most founder time without losing control? *Choose one.*
+
+- **A.** Stop sending the investor update, since it takes an hour and investors rarely reply
+- **B.** Move setup questions to help content and a worker with escalation, and small refunds to a rule in code
+- **C.** Hand the segment choice to the coding agent, since it can analyse markets quickly
+- **D.** Keep everything, but work faster on each task by using more templates
+
+**7.** A founder sets a sprint cadence for the team. What is the main purpose? *Choose one.*
+
+- **A.** A regular rhythm for planning, building and review, so work moves without the founder pushing
+- **B.** To match the two-week sprints that investors expect from a startup's team
+- **C.** To set firm deadlines that make the team work faster near the end of each sprint
+- **D.** To let the coding agent choose what to build in each sprint by itself
+
+**8.** Why does the academy treat the Launch gate's "operations run without the founder" as hard? *Choose one.*
+
+- **A.** Because the first customers expect the founder to answer them personally for the first year
+- **B.** Founders say yes to everything because it is quicker, until the company moves at the speed of their inbox
+- **C.** Because no company can run without its founder, so the test can never really be passed
+- **D.** Because AI tools can't run any operations unless the founder watches them all the time
+
+**9.** A worker handles routine refunds. A refund request is unusual and above its limit. What should happen? *Choose one.*
+
+- **A.** It asks the customer to decide whether the refund should be paid
+- **B.** It approves it, since refunds keep customers happy and the amount is close to the limit
+- **C.** It refuses it and closes the request, since it is outside the worker's rules
+- **D.** It escalates to the named person by the agreed path, and records why
+
+**10.** Put these in order: (1) defend the Launch gate with evidence; (2) audit everything you handle; (3) set the cadence, spec template, triage rules and metrics brief; (4) sort each task into automate, delegate or founder-only. *Choose one.*
+
+- **A.** 1, 2, 4, 3
+- **B.** 4, 2, 3, 1
+- **C.** 2, 4, 3, 1
+- **D.** 2, 3, 4, 1
+
+### Answers
+
+<details>
+<summary>Open the answers only after you have answered all ten</summary>
+
+**1. B.** Routine, well-documented work is the first to automate, with a path to a person. (A) silence harms customers and the pilot; (C) personal replies to routine questions are the bottleneck to remove; (D) it adds a step without removing the founder. *Domain 8, Scaling a Company That Runs Without Its Founder (8.1 The Founder Bottleneck and Operations on Workers).* Re-read: [Key concepts](#key-concepts)
+
+**2. A.** A company-wide pricing decision is a founder's call. (B) routine replies can be automated with escalation; (C) triage by rule can be automated or delegated; (D) a scheduled report can run without the founder. *Domain 8, Scaling a Company That Runs Without Its Founder (8.1 The Founder Bottleneck and Operations on Workers).* Re-read: [Key concepts](#key-concepts)
+
+**3. C.** It stops half-specified work reaching the agent. (A) it makes the founder the bottleneck again; (B) patterns help consistency, but the spec defines the work; (D) it is the opposite of minimum and slows every change. *Domain 8, Scaling a Company That Runs Without Its Founder (8.1 The Founder Bottleneck and Operations on Workers).* Re-read: [Key concepts](#key-concepts)
+
+**4. C, D.** Severity by impact decides the order. Owners and response times make triage run without the founder. (A) size isn't severity; (B) it makes the founder the bottleneck. *Domain 8, Scaling a Company That Runs Without Its Founder (8.1 The Founder Bottleneck and Operations on Workers).* Re-read: [Key concepts](#key-concepts)
+
+**5. D.** A short, scheduled brief from real data keeps the founder informed without effort. (A) it should run without the founder, from real data; (B) too many numbers bury the few that matter; (C) hiding bad weeks defeats the point. *Domain 8, Scaling a Company That Runs Without Its Founder (8.1 The Founder Bottleneck and Operations on Workers).* Re-read: [Key concepts](#key-concepts)
+
+**6. B.** Ten hours move to systems; the founder keeps the decisions that matter. (A) it frees one hour and harms trust; (C) a strategic choice stays with the founder; (D) templates help a little, but the founder stays the bottleneck. *Domain 8, Scaling a Company That Runs Without Its Founder (8.1 The Founder Bottleneck and Operations on Workers).* Re-read: [Key concepts](#key-concepts)
+
+**7. A.** Cadence makes the work run on rhythm, not on the founder. (B) it serves the company, not investors; (C) the point is rhythm, not pressure; (D) people plan the sprint; agents do the work. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [Key concepts](#key-concepts)
+
+**8. B.** The habit of doing it yourself is what makes the founder the bottleneck. (A) customers expect answers, not necessarily from the founder; (C) the test is passed with evidence; it is hard, not impossible; (D) workers with rules and escalation run operations. *Domain 8, Scaling a Company That Runs Without Its Founder (8.1 The Founder Bottleneck and Operations on Workers).* Re-read: [Key concepts](#key-concepts)
+
+**9. D.** Escalation paths let workers stop at their limits safely. (A) the customer isn't the authority; (B) "close to the limit" isn't within it; (C) the request still needs a decision by a person. *Domain 8, Scaling a Company That Runs Without Its Founder (8.1 The Founder Bottleneck and Operations on Workers).* Re-read: [Key concepts](#key-concepts)
+
+**10. C.** Audit, sort, build the operating system, then defend the gate. (A) defending the gate before the system exists has no evidence; (B) tasks can't be sorted before the audit lists them; (D) building the system before sorting the tasks builds it for the wrong tasks. *Domain 8, Scaling a Company That Runs Without Its Founder (8.1 The Founder Bottleneck and Operations on Workers).* Re-read: [Key concepts](#key-concepts)
+
+</details>
+
 ## Submission checklist
 
 Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ Do not open a pull request to the academy repo.
@@ -136,6 +246,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] Tenant isolation: the brief reads each company's figures under its own walls or an audited service identity, and shows no customer names
 - [ ] Defence 6 recorded and linked at the top of `NOTES.md`
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
+- [ ] **Practice questions:** your score out of ten and the domains of any misses are in `NOTES.md`, from answering the ten questions on your own before opening the answers
 - [ ] **Decision log:** this step's main decision is in `venture/docs/decision-log.md`, with the options you weighed and who decided it; the step's main decision is yours, made before your AI argued the other side
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-41-done` and pushed

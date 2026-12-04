@@ -29,6 +29,7 @@ Before the first deploy or the first model call:
 | Stripe | 36 | A percentage of each payment once live | Nothing in test mode |
 | Load test | 34 | Model calls at ten times pilot volume | Estimate it first; step 34 asks Claude to, and to cap it |
 | Your time and your expert's | Throughout | Review minutes per job | Usually the biggest line in your contribution statement ([37.3](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-economics-of-digital-ftes/the-biggest-line-is-people/)) |
+| PCSF-F exam | Step 53 | The exam fee Panaversity publishes with each sitting | Steps 51 to 53 themselves cost nothing: they deploy nothing and use no paid service |
 
 ## Keeping it small
 

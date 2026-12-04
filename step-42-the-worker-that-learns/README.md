@@ -115,6 +115,115 @@ Show me three lessons the worker proposed this week, and for each ask whether I 
 - The learning tests pass, including memory unchanged after a dream
 - One dream and gate run per made-up company, with results in `NOTES.md`
 
+## Practice questions
+
+> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all ten against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 51](../step-51-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
+
+**1.** A worker keeps an experience record of each finished assignment. What should the record include that makes learning possible? *Choose one.*
+
+- **A.** What happened, including what a person corrected and why
+- **B.** The model's internal reasoning only, without the person's changes
+- **C.** A score out of ten from the worker for how well it thinks it did
+- **D.** Only the final output the customer accepted, without the corrections
+
+**2.** A startup's workers run on Pi Durable, with records in Neon. Where should the worker's memory of approved lessons be kept? *Choose one.*
+
+- **A.** In each customer's AI app, so lessons travel with the customer
+- **B.** On the startup's own platform, with provenance, so it survives a change of model
+- **C.** Inside the model provider's memory feature, which saves it automatically for free
+- **D.** In the worker's prompt, rewritten by hand each month by the founder
+
+**3.** What may dreaming write? *Choose one.*
+
+- **A.** Approved lessons directly into memory, so the worker improves overnight
+- **B.** Changes to the worker's code, deployed at once if tests pass
+- **C.** Candidate lessons only, never trusted memory or approved knowledge
+- **D.** New approved rules in the knowledge record, when it is sure of them
+
+**4.** Which TWO make the evaluation gate trustworthy? *Choose two.*
+
+- **A.** The gate is skipped when a lesson seems obviously right
+- **B.** It tests candidates on held-out cases they never saw
+- **C.** The gate uses the cases the lesson was learned from
+- **D.** The judge is not the lesson's author
+
+**5.** A lesson learned from Company A's corrections would help Company B too. Both companies' experience records sit in the same Neon tables. What is the rule? *Choose one.*
+
+- **A.** Lessons stay inside the company they came from; nothing crosses tenants
+- **B.** Share it, because better work for every customer is the point of learning
+- **C.** Share it if the lesson text doesn't name Company A
+- **D.** Share it if the coding agent judges it harmless
+
+**6.** Which model should run dreaming? *Choose one.*
+
+- **A.** Whichever model the customer chooses in their AI app
+- **B.** The most expensive model available, so lessons are as good as possible
+- **C.** The cheapest model that qualifies on the founder's measures
+- **D.** The same model as the worker, so it understands the worker's mistakes
+
+**7.** Exhibit: candidate lessons after a dreaming run.
+
+| Candidate | Source | Gate result |
+| --- | --- | --- |
+| L-12 | 40 corrections, Company A | Passed |
+| L-13 | 2 corrections, Company A | Failed |
+| L-14 | Corrections from A and B combined | Passed |
+
+What should the founder do? *Choose one.*
+
+- **A.** Release L-14 first, because it learned from the most data of the three
+- **B.** Release all three, since two passed and L-13 can be retried after release
+- **C.** Drop all three, because one failure shows that dreaming isn't working
+- **D.** Keep L-12 as a candidate, drop L-13, and reject L-14 for mixing two companies' data
+
+**8.** A new procedure the worker keeps using looks like it should become an approved rule. What path should it take? *Choose one.*
+
+- **A.** Kept in memory forever, since memory is where the worker's knowledge lives
+- **B.** Shared with every customer as a new skill at once
+- **C.** Proposed to the knowledge record as a draft, for the expert to approve
+- **D.** Written into the knowledge record as approved, since the worker proved it works
+
+**9.** What is provenance for a lesson? *Choose one.*
+
+- **A.** Where the lesson came from, so it can be checked and removed
+- **B.** Which customer liked the lesson most
+- **C.** How many times the lesson has been used
+- **D.** How confident the model is that the lesson is right
+
+**10.** Put these in order: (1) dreaming proposes candidates; (2) experience records are written; (3) the evaluation gate tests candidates on held-out cases; (4) a passing candidate goes on to release. *Choose one.*
+
+- **A.** 2, 3, 1, 4
+- **B.** 2, 1, 3, 4
+- **C.** 2, 1, 4, 3
+- **D.** 1, 2, 3, 4
+
+### Answers
+
+<details>
+<summary>Open the answers only after you have answered all ten</summary>
+
+**1. A.** Corrections are the raw material for lessons. (B) the corrections show what was right; (C) self-scores aren't evidence of what went wrong; (D) it hides exactly what the worker got wrong. *Domain 4, Building Universal AI Applications (4.13 Improving the Worker Safely).* Re-read: [Key concepts](#key-concepts)
+
+**2. B.** Memory the founder owns isn't lost when the model changes. (A) lessons would scatter and could cross tenants; (C) it ties lessons to one provider and leaves the founder's control; (D) it doesn't scale and loses provenance. *Domain 4, Building Universal AI Applications (4.13 Improving the Worker Safely).* Re-read: [Key concepts](#key-concepts)
+
+**3. C.** Dreaming proposes; gates and people decide. (A) that skips the evaluation gate; (B) dreaming proposes lessons, not deployed code; (D) only the expert approves KSoR rules. *Domain 4, Building Universal AI Applications (4.13 Improving the Worker Safely).* Re-read: [Key concepts](#key-concepts)
+
+**4. B, D.** Unseen cases keep the gate honest. An author grading its own lesson is biased. (A) obvious lessons can still be wrong; (C) it would only confirm what the lesson already fits. *Domain 4, Building Universal AI Applications (4.13 Improving the Worker Safely).* Re-read: [Key concepts](#key-concepts)
+
+**5. A.** A lesson leaking across tenants is a leak. (B) customer data and lessons never cross; (C) it is still built from A's data; (D) the rule doesn't depend on a judgement. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [Key concepts](#key-concepts)
+
+**6. C.** Dreaming runs often, so cost matters once quality is shown. (A) dreaming runs on the founder's platform; (B) quality must be shown, but the cheapest that qualifies is the rule; (D) nothing requires the same model. *Domain 4, Building Universal AI Applications (4.13 Improving the Worker Safely).* Re-read: [Key concepts](#key-concepts)
+
+**7. D.** Lessons stay inside one company, whatever their score. (A) it mixed two companies' data, which is a leak; (B) a failed lesson and a leaking lesson can't be released; (C) L-12 passed and can go on as a candidate. *Domain 4, Building Universal AI Applications (4.13 Improving the Worker Safely).* Re-read: [Key concepts](#key-concepts)
+
+**8. C.** Observed procedures reach the KSoR only as drafts. (A) approved rules belong in the KSoR; (B) it needs approval first; (D) only the expert approves. *Domain 4, Building Universal AI Applications (4.13 Improving the Worker Safely).* Re-read: [Key concepts](#key-concepts)
+
+**9. A.** Provenance makes lessons traceable. (B) preference isn't origin; (C) usage isn't origin; (D) confidence isn't origin. *Domain 4, Building Universal AI Applications (4.13 Improving the Worker Safely).* Re-read: [Key concepts](#key-concepts)
+
+**10. B.** Record, dream, gate, then release. (A) there is nothing to gate before dreaming; (C) releasing before the gate skips it; (D) dreaming needs experience to read. *Domain 4, Building Universal AI Applications (4.13 Improving the Worker Safely).* Re-read: [Key concepts](#key-concepts)
+
+</details>
+
 ## Submission checklist
 
 Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ Do not open a pull request to the academy repo.
@@ -128,6 +237,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] `learning-rules.md` was committed before the first dream; the gate uses held-out cases, code checks first and a judge that isn't the author
 - [ ] Tenant isolation: a lesson learned from one customer never reaches another's memory or search results, with a test
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
+- [ ] **Practice questions:** your score out of ten and the domains of any misses are in `NOTES.md`, from answering the ten questions on your own before opening the answers
 - [ ] **Decision log:** this step's main decision is in `venture/docs/decision-log.md`, with the options you weighed and who decided it; the step's main decision is yours, made before your AI argued the other side
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-42-done` and pushed
