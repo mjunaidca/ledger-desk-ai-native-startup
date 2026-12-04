@@ -51,6 +51,14 @@ My grades (picked on cards from Claude's options):
 ## What I would do differently
 Start skill building directly by drafting the procedure and searching skills.sh.
 
+## Practice questions (answered 4 Dec 2026, after the tag)
+
+Answered on my own, no AI, before opening the answers. Claude placed my letters and scored them against the answer key (letters and domain lines only).
+
+My answers: 1 D, 2 B, 3 C, 4 A+B, 5 C, 6 D, 7 A, 8 C, 9 D, 10 B (no guesses)
+Score: 10/10 (right but guessed: 0)
+Missed: none
+
 ## Reflection
 - What I learned: how to decide which skills to build, design them using skill-creator, then test them thoroughly with test cases, both correct and adversarial ones.
 - What was hard and how I got past it: deciding which skill is best to build and whether it exists already. We made a habit of looking at skills.sh to understand existing domain experts' work, documenting our procedure, and then using skill-creator to build it.
