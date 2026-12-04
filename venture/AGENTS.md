@@ -1,6 +1,15 @@
 # Ledger Desk (working name)
 
-Ledger Desk keeps the books for small US shops and retailers, so owners know what they made this week by asking Claude or ChatGPT, without logging in to any software. It reads and organizes; it is not a tax tool and does not replace the owner's accountant or tax preparer, who still files (a qualified reviewer is an open question until step 8).
+Ledger Desk keeps the books for heating, plumbing and electrical contractors with 5 to 20 staff: it keeps them current, closes them every month, links every figure to its source and fixes its own errors at no charge, and every week it tells the owner whether they're making money and whether cash will last through the slow season. The owner's own accountant reviews each closed month, quarter or year. It is not a tax tool and does not claim to own the result: the accountant checks the close and files.
+
+## The company today (step 7, 4 December 2026; a draft until the Idea gate, step 15)
+
+- **Vertical:** trades contractors (HVAC, plumbing, electrical) with 5 to 20 staff in the US. Vertical #2 on the shortlist: independent retailers with 5 to 20 staff.
+- **Beachhead:** HVAC contractors with 5 to 20 staff, Florida first, then Arizona.
+- **Business model:** sell the work (a monthly fee for finished books), not software. The AI does the work; a qualified person on our team signs the rules it follows and checks each close before the owner gets it (open until step 8); the owner's accountant reviews for tax.
+- **Entry route:** the middle path. Plan for QuickBooks Online from the start, pilot on an import of what the owner's systems export, start Intuit's app review early.
+- **Buyer:** still open, the owner or their accountant; interviews decide.
+- **Nothing is proven yet.** Every test in `docs/vertical-decision.md` scores 1 or 2 with no customer evidence. Speak of it as a hypothesis.
 
 ## Our AI-native firm
 
@@ -15,8 +24,19 @@ Ledger Desk keeps the books for small US shops and retailers, so owners know wha
 - Never write a real person's name, contact details or other personal details, or a customer's data, in any file. One exception, by the founder's choice: the founder's own name and public, verifiable credentials in `venture/founder-bio.md`; never the founder's contact details. Interview notes are anonymized; tests use synthetic data.
 - Keys and secrets never go in files. Never ask the founder to paste one in chat.
 - Notes for each step go in that step's `NOTES.md`; observations about the academy go in that step's `bootcamp-feedback.md`.
-- Help me learn when I write my "Done when", reflection lines and gate decisions: I write each draft; you grade it (can a stranger check it in my fork? is each claim specific and honest?), point to the weak words, and ask questions or give hints until I improve it. Never write them for me.
+- My "Done when", "In my words", reflection lines, gate decisions and defence answers are mine: I write them first; you grade them (can a stranger check it in my fork? is each claim specific and honest?) and fix spelling only, words unchanged. Never write them for me.
 - Never invent evidence: no made-up interview, user, letter of intent, pilot or payment.
+
+## How we check our work (adopted 4 December 2026; the last two suggested by Claude)
+
+- Before you plan or build, ask me for three things that could go wrong; after the review, compare them with what it found.
+- For every design, check: who else can write this at the same moment, what happens if the next step fails after the save, what if the same call arrives twice, whether each error message is true, and whether a test uses the client's own example.
+- Break each guard on purpose and show me its test failing before we call it done.
+- Never destroy evidence. Never delete or downgrade a live environment to save money: tell me what it costs to keep, or rebuild it and prove it matches.
+- End every step the same day: tag, screenshots showing the exact checklist scene, and a brutal self-grade against the rubric, with gaps fixed before moving on.
+- I prove I understand, out loud, every week. At each milestone, give me defence cues as questions, not a script, and remind me to record the defence that day.
+- Every figure carries a source link opened that day; a figure that can't be opened is removed, and a belief that drives a decision goes in an "unverified" list with the step that checks it.
+- A second AI from the other company reviews every step, without your grades.
 
 ## How you work with me
 
@@ -30,6 +50,9 @@ Every decision is mine.
 
 ## Where things live
 
-- `venture/docs/decision-log.md`: one line per decision (date, decision, why, evidence).
-- `venture/evidence/`: anonymized evidence, from step 11 on.
+- `venture/docs/vertical-decision.md`: what we do, for whom, the eight tests, the beachhead, work or software, the case against and the entry route.
+- `venture/docs/decision-log.md`: one row per decision (date, decision, options, who decided, why, evidence, what would change it).
+- `venture/evidence/`: anonymized evidence (interview notes from step 11 on; competitor pages). Names, contact details and outreach lists stay outside Git.
 - `venture/founder-bio.md`: one page on the founder.
+- `venture/docs/founder-journey.md`: before and after each step (Claude's view, plus one line of mine); add an entry at the end of every step, before the commit.
+- Each step's `NOTES.md` and `bootcamp-feedback.md`: the founder's notes, and observations about the academy.
