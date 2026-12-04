@@ -1,0 +1,44 @@
+# Learn-next tracker
+
+Every "What I will learn next" line and every to-do I committed in a step's NOTES.md, in one place, so none is forgotten. The task column copies my words exactly from NOTES; never rewrite them here. Status is "not done yet" until a file in the fork shows it done; then it says "done" with a link to that evidence. A task that can't be done as written says so, and I decide what to do with it.
+
+Built by Claude on 4 December 2026 from the NOTES.md of steps 00 to 07. Status and notes are Claude's reading of the files, for me to check.
+
+## What I said I would learn or do next
+
+| Step | Task (my exact words, from NOTES) | Number | Due | Status | Note (Claude) |
+| --- | --- | --- | --- | --- | --- |
+| 00 | "Before step 8, I'll learn how to do AI-native outreach, and I'll know I have learned to do it effectively when I have 3 out of 20 US shop owners sharing they are ready." | 3 of 20 | Before step 8 (no date) | Not done yet | Written for shop owners; since step 7 the first customer is HVAC contractors. It overlaps the step 7 to-do on the first 20 cold messages. |
+| 01 | "Next I will practise writing briefs 3 to 5 times by the end of today (3 December 2026), in steps 2 and 3." | 3 to 5 briefs | 3 Dec 2026 | Done: four briefs on 3 Dec 2026, brief #1 in step 2 ([step 2 feedback](../../step-02-how-ai-workers-work/bootcamp-feedback.md), 6/10) and B1 to B3 in step 3 ([briefs.md](../../step-03-code-you-can-direct/briefs.md)) | |
+| 02 | "I will write 3 more briefs, each graded 8/10 or higher, by 5 December 2026, in step 3." | 3 briefs, 8/10 or higher | 5 Dec 2026 | Done: B1, B2 and B3 each graded 8/10 by Claude on 3 Dec 2026 ([briefs.md](../../step-03-code-you-can-direct/briefs.md)) | Graded by Claude only; first drafts were 6, 7 and 3. |
+| 03 | "I will answer 5 line-reading questions on my step 4 code without cards, and get at least 4 right, by 10 December 2026." | 5 questions, at least 4 right | 10 Dec 2026 | Not done yet: 2 of 5 answered on 3 Dec 2026, 0.5 of 2 right; questions 3 to 5 still open | **Can't be reached as written:** with 1.5 lost already, the best possible is 3.5 of 5. Decide: a fresh set of 5, or record it as missed. The questions and scores live outside Git (project files, `step-04/qa.md`), so a grader can't check them yet. |
+| 04 | "how to add 1 skill to 1 MCP server, by 7 Dec 2026." | 1 skill, 1 server | 7 Dec 2026 | Not done yet | |
+| 05 | "3 more Postgres features and their limitations, by 7 December 2026." | 3 features | 7 Dec 2026 | Not done yet | |
+| 06 | "I will add 20 more evals after Milestone 2 (Idea), made-up but modelled on what owners tell me in my interviews (no real bank lines in Git), by Tuesday 8 Dec 2026." | 20 evals | 8 Dec 2026 | Not done yet | **The date and the condition clash:** Milestone 2 ends at step 15, interviews start at step 12 and the outreach kill rule runs to 19 Dec 2026, so "after Milestone 2" and "modelled on interviews" can't both happen by 8 Dec. Decide which part moves. |
+| 07 | "Next I will learn what to do after the vertical is finalized, in step 8, by 5 Dec 2026." | None given | 5 Dec 2026 | Not done yet (step 8 not started) | Has no number, which the rule for learn-next lines asks for. |
+| 07 | "How a contractor's month closes, by working through 3 job-costing examples by 11 Dec 2026." | 3 examples | 11 Dec 2026 | Not done yet | To-do suggested by Claude, accepted by me (step 7 NOTES). |
+| 07 | "How to write a cold message to an owner, by sending the first 20 and recording replies by 11 Dec 2026." | 20 messages | 11 Dec 2026 | Not done yet | Suggested by Claude, accepted by me. Needs the private contractor list (outside Git) first; only counts and the reply rate go in Git. |
+| 07 | "US sales tax for HVAC jobs in Florida and Arizona, by reading 2 state guides by 10 Dec 2026." | 2 guides | 10 Dec 2026 | Not done yet | Suggested by Claude, accepted by me. |
+
+## Other open items written in NOTES or the decision log
+
+| Step | Item (as written) | Where | Due | Status |
+| --- | --- | --- | --- | --- |
+| 06 | "Open checklist item: Defence 1." | [Step 6 NOTES](../../step-06-measure-an-ai-worker/NOTES.md) | Not set (a milestone step can't pass without its spoken defence) | Not done yet: only a silent demo video recorded by Claude is linked |
+| 06 | "We skipped effort level update testing, so this is still open till step 16." | Step 6 NOTES, Deviations | Step 16 | Not done yet |
+| 06 | Quality bar "not met yet: the bar needs lines the worker has never seen, and these 30 are no longer unseen, so 10 new lines are needed" | [Decision log](decision-log.md), step 6 rows | Not set | Not done yet |
+| 00 | Toolkit tests 1, 4, 6 and 7 "Not taken" | [Step 00 NOTES](../../step-00-readiness-check/NOTES.md) | None (I chose to do the whole toolkit instead) | Not taken; steps 1 to 6 now cover them |
+
+## What I said I would do differently
+
+These are habits, not tasks, so most can only be checked in a later step. Status says where a later step's files show it, or "not checked yet".
+
+| Step | What I would do differently (my exact words) | Status |
+| --- | --- | --- |
+| 01 | "I will build a demo, as we now have the StockRoom MCP baseline, as I start reaching out for interviews, to get serious customers, not those who agree politely." | Replaced: in step 7 I paused the demo; research and discovery come first ([decision log](decision-log.md), 4 Dec 2026) |
+| 02 | "I will set up the workspace and make all choices before the build brief." | Not checked yet |
+| 03 | "From now on I will read code and steer agent choices more: in step 4, I will read every changed line of Claude's code before I run the tests." | Not shown in step 4's files; the line-reading questions on step 4 code stand at 0.5 of 2 |
+| 04 | "Start skill building directly by drafting the procedure and searching skills.sh." | Not checked yet (no new skill since step 4) |
+| 05 | "Before writing the wall tests, I would decide which role owns each table." (rewritten by Claude at my request; my words: "I will decide which Postgres features to use when designing the next thing. And will always use RLS") | Not checked yet (next tables in step 19) |
+| 06 | "I will set up and run evals from the start, even when I am building an AI worker or components of a worker." | Not checked yet |
+| 07 | "Next time I would make difficult choices like the one here: I accepted we cannot proceed without real talks, when I prefer shipping." | Not checked yet |
