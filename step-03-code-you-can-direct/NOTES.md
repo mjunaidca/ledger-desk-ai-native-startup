@@ -44,6 +44,14 @@ Out of 10: correctness / safety, isolation and privacy / clarity.
 
 From now on I will read code and steer agent choices more: in step 4, I will read every changed line of Claude's code before I run the tests.
 
+## Practice questions (answered 4 Dec 2026, after the tag)
+
+Answered on my own, no AI, before opening the answers. Claude placed my letters and scored them against the answer key (letters and domain lines only).
+
+My answers: 1 A, 2 B, 3 C+D, 4 D (guess), 5 A, 6 A, 7 C, 8 A, 9 D, 10 C
+Score: 9/10 (right but guessed: 1, Q4)
+Missed: Q6 (I was sure). Domain 1 (1.2)
+
 ## Reflection
 
 - What I learned: I learned that the order of lines, like a tool running before the stop check, decides what code does, not its name; today I misread 2 of 3 lines in my first check.
