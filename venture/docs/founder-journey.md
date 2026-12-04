@@ -2,6 +2,130 @@
 
 One entry per step, added at the end of the step before the commit. The table is Claude's view, based only on that step's files and messages, and names what has not changed. The last line of each entry is mine, written by me (spelling fixes only), or left empty.
 
+*Steps 00 to 06 were backfilled by Claude on 4 December 2026, after the step 7 entry, only from what the repo shows: each step's NOTES.md, bootcamp-feedback.md and review files, the decision log and the git tags.*
+
+## Step 00: Readiness check (3 December 2026)
+
+| | Before | After |
+| --- | --- | --- |
+| The venture | The academy's default, unnamed for me | Ledger Desk for small US shops and retailers: an AI Worker keeps and closes the books, a qualified accountant reviews, sold inside ChatGPT and Claude; biggest risk named as trust |
+| Next move | Build first, then reach out (my reflection) | Reach out during the academy: email, LinkedIn or a form first, interviews on live calls, a call window of 6 to 7pm and 2 to 4am PKT each week |
+| Time and money | Not set | About 110 hours a week in month one, then about 35; up to 100 USD a month plus the Claude plan; spending limits planned for steps 2 and 5 |
+| Who's responsible | Not asked | Solo, both builder and expert; open question for step 8: does a qualified (US) accountant need to sign? |
+| Skills tested | Assumed | Test 5 (model call, token, tool, agent loop, MCP, AI Worker) passed, with three corrections; test 2 (read a TypeScript file) failed: I said `"Nov"` where the code gives `"2026-11"`; tests 1, 4, 6 and 7 not taken |
+| Deciding | Skip ahead if ready | Do the whole Founder's Toolkit from step 1, my choice after failing test 2 |
+
+**Not changed yet:** no customer contact; my "Done when" says "I understand", which a stranger can't check in the fork; my learn-next target (3 of 20 US shop owners ready, before step 8) has no date and no messages sent.
+
+**In one line (Claude):** a builder who planned to build first agreed to talk to people first, and a failed test showed that reading code means reading the line, not the name.
+
+**In my words:**
+
+## Step 1: Your founder workspace (3 December 2026)
+
+| | Before | After |
+| --- | --- | --- |
+| The AI's access | No written limits | `.claude/settings.json`: Claude reads, edits and runs tests alone, asks before deleting, installing or deploying, and never commits, tags, pushes or edits its own settings; tested in a new session (commit denied, settings edit denied, rules loaded; three screenshots) |
+| Who commits | Not decided | I let Claude commit after my approval, then reverted it the same day; both rows stay in the decision log |
+| Rules | None for the company | `venture/AGENTS.md` holds the rules and `venture/CLAUDE.md` imports it: my own deviation from the step, explained in NOTES |
+| The promise | "Keeps the books and closes them every month" | After the ten-question co-founder interview: "know what you made this week, without logging in to any software"; not a tax tool |
+| Founder bio | None | `venture/founder-bio.md` in four graded rounds (8 / 6.5 / 7 to 9 / 9 / 9): round 1 claimed the product existed; final has my name, checkable credentials, "self-funded, solo, no revenue yet", and no contact details |
+| Biggest fear | Not written | A wrong number hurting a customer's taxes |
+
+**Not changed yet:** no customer evidence; "what they rarely have" in the bio is my observation from shops in Pakistan, not US evidence; no second review recorded for this step; practice questions 9 of 10 (a "choose two" answered with one letter).
+
+**In one line (Claude):** the AI got a fence, the company got one rulebook, and the promise moved from a monthly close to this week's profit.
+
+**In my words:**
+
+## Step 2: How AI Workers work (3 December 2026)
+
+| | Before | After |
+| --- | --- | --- |
+| Spend | No Console limits | $5 a month on a new `learn-ai-native-startup` workspace and $5 on the organization; a $200 limit was saved by mistake first and caught by checking the screenshots; the key is scoped to the workspace and expires 2 January 2027 |
+| The worker | Words from step 0 | `venture/toolkit/tiny-worker`: one real run on Claude Haiku 5.5, 2 calls, $0.000249, answer 5010; `trace.json` with no key; 5 of 5 tests pass with no key |
+| Guards | Not tested | Five-turn and five-cent caps in code; the turn-cap test seen failing ("expected 6 to be 5") when I broke the cap, then passing |
+| Deciding | — | My main decision: check the cost cap after each call, not before, with the overshoot (about $0.001) written down as a known limit |
+| The six words | Two errors from step 0 | Rewritten from this run's trace; Claude joined my short answers with typo fixes only |
+| Grading | Claude's own rounds | A second review found what Claude's round 2 (9.5 / 9.5 / 9) missed: four of six words still generic, "What I learned" a plan |
+
+**Not changed yet:** the tiny worker has no memory, no crash survival, no reviewer and no cost per result; the five-question check was on cards (recognition, not recall); my first brief was graded 6 of 10.
+
+**In one line (Claude):** spending got two hard limits before anything could spend, and the agent loop went from words to a trace I can read.
+
+**In my words:**
+
+## Step 3: Code you can direct (3 December 2026)
+
+| | Before | After |
+| --- | --- | --- |
+| Build method | Claude writes code, I check it | My 8 rules and 12 expected answers committed as failing tests (8081fff) before `match.ts` existed; tests 1 to 12 never changed by Claude |
+| Money | Not defined | Whole signed cents, no floating point; exact amount, within 3 days, same currency and direction; a different reference is no match (after Claude's pushback) |
+| Review | Trust the green tests | My checklist caught Claude adding behaviour the spec never asked for (two splits answered `ambiguous`); the 30 February test failed first, then passed; test 14 caught the code breaking my rule 7 |
+| Reading code | Failed step 00 test 2 | Open line-reading check 1 of 3 (`>` against `>=`; the tool runs before the stop check): the same pattern as step 00 |
+| Briefs | 6 of 10 in step 2 | Three briefs raised from 6, 7 and 3 to 8, 8 and 8 |
+| Grading | Claude's grades trusted | Claude first graded round 3 at 9.5 / 9.5 / 9.5; an independent review said about 5.5 mid-step and about 7.25 at the end; I agreed Claude's grade was inflated |
+
+**Not changed yet:** the tests were dictated, not typed by hand (deviation paragraph); open findings stay open (slow split search, case-sensitive references, duplicate ids); most of NOTES was drafted by Claude; practice question 6 was wrong when I was sure; the stray tag `step-3-done` is still there.
+
+**In one line (Claude):** I started owning the answers before the code, and found that reading code line by line is still my weak spot.
+
+**In my words:**
+
+## Step 4: Agent skills (3 December 2026)
+
+| | Before | After |
+| --- | --- | --- |
+| Know-how | In chats | Two skills in `venture/skills/`: competitor-teardown (founder) and business-or-personal (expert); skills.sh searched first, two published skills read, none installed (`trust-check.md`) |
+| Testing | "Did it load?" | With against without the skill: 100% against 52% and 96% against 78%; on my Mac both loaded on 30 of 30 should-use requests and 0 of 30 look-alikes (the container test had shown 3 and 5 of 30) |
+| Expert rules | "I approve all" | I removed rules 4 and 6 because no IRS source supports them, kept 1, 2, 3, 5 and 7; the re-run passed 29 of 29; I am not a CPA, so a reviewer checks them in step 8 |
+| The venture | Read-only | Owners send receipts and sales by chat daily, so Ledger Desk is no longer read-only (after my first answer, "anyone", was pushed back) |
+| Evidence honesty | — | Claude's "AI bookkeeper" review saved as labelled role-play, not as a meeting; a second scan found a phone number the first redaction missed |
+| Spend | — | $66.14 API-equivalent over 212 runs on the Max plan (not charged); Claude's review called it heavy for the step |
+| Deciding | Four-column log | After the academy added "who decided", the decision log for steps 1 to 3 was backfilled in seven columns (a3f5772) and the tags kept |
+
+**Not changed yet:** no real expert has checked a rule; the inputs are synthetic; my grades were picked on cards from Claude's options (Claude's review 9 of 10, an independent review 6.5 before fixes); the 5 line-reading questions on this code are at 0.5 of 2.
+
+**In one line (Claude):** know-how became tested files, and a rule with no source was dropped rather than kept.
+
+**In my words:**
+
+## Step 5: The cloud in an afternoon (3 December 2026)
+
+| | Before | After |
+| --- | --- | --- |
+| Spend | Anthropic Console only | A $5 Cloudflare budget alert before the first deploy; a separate free Neon organization, `ledger-desk-academy`, after my first try landed in my personal org |
+| Company walls | Not built | A deployed Worker with row-level security enabled and forced, two roles with no BYPASSRLS, the company set per transaction; with FORCE off the three owner tests failed (shop A saw shop B), with FORCE on 8 of 8 passed |
+| No company set | — | A 400 before any query plus zero rows from the database: my first pick was "an error", Claude pushed back, I chose both layers |
+| Proof after cleanup | — | A final 8 of 8 run saved with SHA-256 checksums of all 17 code files, then every resource deleted one by one (`CLEANUP.md`, 8 rows) |
+| Lesson | — | Postgres skips the policy for the table's owner unless FORCE is on; found mid-step |
+| Commands | Pasted from chat | Two broke from words pasted with them (", then" left FORCE off; a full stop broke `wrangler delete`); now each command goes alone in its own block |
+| Grading | — | Claude's review and a strict fresh Claude both gave 7.0 before my parts; honest reasoning 0.5 because most step 5 rows were the co-founder's suggestion |
+
+**Not changed yet:** the worker-role tests were never seen failing; `WITH CHECK` and the insert grant are untested; "What I would do differently" was rewritten by Claude at my request (the comment in NOTES says so); the Neon projects are deleted, recoverable until 10 December 2026.
+
+**In one line (Claude):** the wall between companies was proven by breaking it first, and the cloud was cleaned up without losing the proof.
+
+**In my words:**
+
+## Step 6: Measure an AI Worker (3 and 4 December 2026)
+
+| | Before | After |
+| --- | --- | --- |
+| Choosing a model | By price (Haiku 5.5 in step 2) | By measurement: 20 golden lines plus 10 hard ones in Promptfoo; Sonnet 5.5 29 of 30 on two runs, Haiku 25 then 26 of 30; about $1.59 against $0.10 per 300 lines |
+| The model | Haiku 5.5 | Sonnet 5.5: Claude recommended it on a card first; the reason and the switch condition are mine |
+| Answer key | — | I set all 20 answers; c03 and c08 changed after Claude questioned them; h05 and h09 changed after seeing Sonnet's reasoning, which Codex said reversed the hard-set ranking |
+| Quality bar | None | Before we charge: 29 of 30 on lines the worker has never seen and zero mistakes on the owner's money; not met yet |
+| Second review | Another Claude | Codex: 6.0 of 10 before fixes, six fixes and a full rerun, then 6.75, a fail because no spoken defence; Claude's round 3 was 8 / 9 / 8.5 |
+| Defence 1 | — | Not recorded; NOTES links a silent demo video recorded by Claude and lists Defence 1 as open |
+| Pace | Practice questions not yet in the academy | Practice questions for steps 1 to 6 answered alone before step 7: 57 of 60 in about 2 hours 15 minutes, to "grow the roots" first |
+
+**Not changed yet:** no qualified expert has checked the answer key; my spoken Defence 1 is not recorded; Haiku at a higher effort level is untested until step 16; the 20 extra evals are due 8 December 2026.
+
+**In one line (Claude):** the model choice moved from price to measurement, but the spoken defence that would prove it out loud is still missing.
+
+**In my words:**
+
 ## Step 7: Choose your vertical (4 December 2026)
 
 | | Before | After |
