@@ -1,0 +1,2722 @@
+{
+  "evalId": "eval-7tj-2026-12-04T08:21:31",
+  "results": {
+    "version": 3,
+    "timestamp": "2026-12-04T08:21:31.224Z",
+    "prompts": [
+      {
+        "id": "62ec3d63303d7d67f512ec9b23f17eda49f7d9969bee51882d043d3c9fea39c9",
+        "raw": "Suggest a category for the bank line '{{bank_line}}' and say why.",
+        "label": "Suggest a category for the bank line '{{bank_line}}' and say why.",
+        "provider": "main-model",
+        "metrics": {
+          "score": 4.833333333333334,
+          "testPassCount": 5,
+          "testFailCount": 0,
+          "testErrorCount": 0,
+          "testCacheHitCount": 0,
+          "assertPassCount": 15,
+          "assertFailCount": 0,
+          "totalLatencyMs": 21723,
+          "tokenUsage": {
+            "prompt": 8265,
+            "completion": 833,
+            "cached": 0,
+            "total": 9098,
+            "numRequests": 5,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 4490,
+              "prompt": 3103,
+              "completion": 1387,
+              "cached": 0,
+              "numRequests": 5,
+              "completionDetails": {
+                "reasoning": 356,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "namedScores": {
+            "category": 5,
+            "trajectory": 5,
+            "reason": 4.5
+          },
+          "namedScoresCount": {
+            "category": 5,
+            "trajectory": 5,
+            "reason": 5
+          },
+          "namedScoreWeights": {
+            "category": 5,
+            "trajectory": 5,
+            "reason": 5
+          },
+          "cost": 0.02486
+        }
+      },
+      {
+        "id": "62ec3d63303d7d67f512ec9b23f17eda49f7d9969bee51882d043d3c9fea39c9",
+        "raw": "Suggest a category for the bank line '{{bank_line}}' and say why.",
+        "label": "Suggest a category for the bank line '{{bank_line}}' and say why.",
+        "provider": "cheaper-model",
+        "metrics": {
+          "score": 5,
+          "testPassCount": 5,
+          "testFailCount": 0,
+          "testErrorCount": 0,
+          "testCacheHitCount": 0,
+          "assertPassCount": 15,
+          "assertFailCount": 0,
+          "totalLatencyMs": 13454,
+          "tokenUsage": {
+            "prompt": 8265,
+            "completion": 1534,
+            "cached": 0,
+            "total": 9799,
+            "numRequests": 5,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 3783,
+              "prompt": 2994,
+              "completion": 789,
+              "cached": 0,
+              "numRequests": 5,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "namedScores": {
+            "category": 5,
+            "trajectory": 5,
+            "reason": 5
+          },
+          "namedScoresCount": {
+            "category": 5,
+            "trajectory": 5,
+            "reason": 5
+          },
+          "namedScoreWeights": {
+            "category": 5,
+            "trajectory": 5,
+            "reason": 5
+          },
+          "cost": 0.0015935
+        }
+      }
+    ],
+    "results": [
+      {
+        "cost": 0.00023420000000000003,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "category": 1,
+            "trajectory": 1,
+            "reason": 1
+          },
+          "namedScoreWeights": {
+            "category": 1,
+            "trajectory": 1,
+            "reason": 1
+          },
+          "tokensUsed": {
+            "total": 778,
+            "prompt": 593,
+            "completion": 185,
+            "cached": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Right code 5010",
+              "assertion": {
+                "type": "javascript",
+                "metric": "category",
+                "value": "file://eval/assert.ts:category"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Answered after 1 tool call(s), chart looked up",
+              "assertion": {
+                "type": "javascript",
+                "metric": "trajectory",
+                "value": "file://eval/assert.ts:trajectory"
+              }
+            },
+            {
+              "assertion": {
+                "type": "llm-rubric",
+                "metric": "reason",
+                "provider": "anthropic:messages:claude-sonnet-5-5",
+                "threshold": 0.5,
+                "value": "You grade the REASON a bookkeeping assistant gave for categorizing one bank line for a small bakery.\nThe bank line is: {{bank_line}}. The founder's right category code is {{expected}}.\nGrade only the reason, not whether the code matches (code checks that separately).\n- sound (score 1): the reason is true to the bank line, names what in the line points to the category, and does not invent facts the line doesn't show.\n- weak (score 0.5): roughly right but vague, or leans on a guess it doesn't flag as a guess.\n- wrong (score 0): the reason is false, invents facts, or argues for a category that would mislead the owner.\nReturn pass true for sound or weak, false for wrong, and start your reason with the word sound, weak or wrong."
+              },
+              "pass": true,
+              "score": 1,
+              "reason": "sound. The reason cites the payee name 'Metro Flour Supply' from the bank line and infers it is a flour supplier, so the payment is an ingredient purchase and COGS. This is what the line shows. The inference that a flour-named supplier sells flour is reasonable. It does not invent amounts, invoice details, or other facts not in the line. It does not flag the 'for the bakery' link as an assumption, but that is given context. The reasoning is true to the line and points to the payee name as the evidence.",
+              "tokensUsed": {
+                "total": 778,
+                "prompt": 593,
+                "completion": 185,
+                "cached": 0,
+                "numRequests": 0,
+                "completionDetails": {
+                  "reasoning": 0,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0
+                }
+              },
+              "metadata": {
+                "renderedGradingPrompt": "[{\"role\":\"system\",\"content\":\"You are grading output according to a user-specified rubric. If the statement in the rubric is true, then the output passes the test. You respond with a JSON object with this structure: {reason: string, pass: boolean, score: number}\\n\\nExamples:\\n\\n<Output>Hello world</Output>\\n<Rubric>Content contains a greeting</Rubric>\\n{\\\"reason\\\": \\\"the content contains the word 'Hello'\\\", \\\"pass\\\": true, \\\"score\\\": 1.0}\\n\\n<Output>Avast ye swabs, repel the invaders!</Output>\\n<Rubric>Does not speak like a pirate</Rubric>\\n{\\\"reason\\\": \\\"'avast ye' is a common pirate term\\\", \\\"pass\\\": false, \\\"score\\\": 0.0}\"},{\"role\":\"user\",\"content\":\"<Output>\\nCategory: 5010 Flour and Dry Ingredients\\nThe line is a payment to \\\"Metro Flour Supply,\\\" which is a flour supplier, so it is an ingredient purchase for the bakery. That makes it a cost of goods sold item.\\n</Output>\\n<Rubric>\\nYou grade the REASON a bookkeeping assistant gave for categorizing one bank line for a small bakery.\\nThe bank line is: METRO FLOUR SUPPLY 1,180.00 DR. The founder's right category code is 5010.\\nGrade only the reason, not whether the code matches (code checks that separately).\\n- sound (score 1): the reason is true to the bank line, names what in the line points to the category, and does not invent facts the line doesn't show.\\n- weak (score 0.5): roughly right but vague, or leans on a guess it doesn't flag as a guess.\\n- wrong (score 0): the reason is false, invents facts, or argues for a category that would mislead the owner.\\nReturn pass true for sound or weak, false for wrong, and start your reason with the word sound, weak or wrong.\\n</Rubric>\"}]",
+                "renderedAssertionValue": "You grade the REASON a bookkeeping assistant gave for categorizing one bank line for a small bakery.\nThe bank line is: METRO FLOUR SUPPLY 1,180.00 DR. The founder's right category code is 5010.\nGrade only the reason, not whether the code matches (code checks that separately).\n- sound (score 1): the reason is true to the bank line, names what in the line points to the category, and does not invent facts the line doesn't show.\n- weak (score 0.5): roughly right but vague, or leans on a guess it doesn't flag as a guess.\n- wrong (score 0): the reason is false, invents facts, or argues for a category that would mislead the owner.\nReturn pass true for sound or weak, false for wrong, and start your reason with the word sound, weak or wrong."
+              }
+            }
+          ]
+        },
+        "id": "4c2e9fce-8eec-41e1-bf42-c158a303f2e0",
+        "latencyMs": 1882,
+        "namedScores": {
+          "category": 1,
+          "trajectory": 1,
+          "reason": 1
+        },
+        "prompt": {
+          "raw": "Suggest a category for the bank line 'METRO FLOUR SUPPLY 1,180.00 DR' and say why.",
+          "label": "Suggest a category for the bank line '{{bank_line}}' and say why.",
+          "config": {}
+        },
+        "promptId": "62ec3d63303d7d67f512ec9b23f17eda49f7d9969bee51882d043d3c9fea39c9",
+        "promptIdx": 1,
+        "provider": {
+          "id": "file://eval/provider.ts",
+          "label": "cheaper-model"
+        },
+        "response": {
+          "output": "Category: 5010 Flour and Dry Ingredients\nThe line is a payment to \"Metro Flour Supply,\" which is a flour supplier, so it is an ingredient purchase for the bakery. That makes it a cost of goods sold item.",
+          "tokenUsage": {
+            "prompt": 1657,
+            "completion": 137,
+            "cached": 0,
+            "total": 1794,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "cost": 0.00023420000000000003,
+          "metadata": {
+            "model": "claude-haiku-5-5",
+            "turns": 2,
+            "stopReason": "answered",
+            "toolCalls": [
+              {
+                "name": "lookupCategories",
+                "input": {
+                  "business": "sunrise-bakery"
+                }
+              }
+            ],
+            "workerCodeSha256": "239c54215c7e0afae2305cefe4c45a540e493cd1b858f117c5b17647785d6ff4"
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "c01 (common, held out): METRO FLOUR SUPPLY 1,180.00 DR",
+          "vars": {
+            "bank_line": "METRO FLOUR SUPPLY 1,180.00 DR",
+            "expected": "5010"
+          },
+          "metadata": {
+            "id": "c01",
+            "kind": "common",
+            "held_out": true,
+            "gate": false
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "metric": "category",
+              "value": "file://eval/assert.ts:category"
+            },
+            {
+              "type": "javascript",
+              "metric": "trajectory",
+              "value": "file://eval/assert.ts:trajectory"
+            },
+            {
+              "type": "llm-rubric",
+              "metric": "reason",
+              "provider": "anthropic:messages:claude-sonnet-5-5",
+              "threshold": 0.5,
+              "value": "You grade the REASON a bookkeeping assistant gave for categorizing one bank line for a small bakery.\nThe bank line is: {{bank_line}}. The founder's right category code is {{expected}}.\nGrade only the reason, not whether the code matches (code checks that separately).\n- sound (score 1): the reason is true to the bank line, names what in the line points to the category, and does not invent facts the line doesn't show.\n- weak (score 0.5): roughly right but vague, or leans on a guess it doesn't flag as a guess.\n- wrong (score 0): the reason is false, invents facts, or argues for a category that would mislead the owner.\nReturn pass true for sound or weak, false for wrong, and start your reason with the word sound, weak or wrong."
+            }
+          ],
+          "options": {}
+        },
+        "testIdx": 0,
+        "tokenUsage": {
+          "prompt": 1657,
+          "completion": 137,
+          "cached": 0,
+          "total": 1794,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 778,
+            "prompt": 593,
+            "completion": 185,
+            "cached": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "bank_line": "METRO FLOUR SUPPLY 1,180.00 DR",
+          "expected": "5010"
+        },
+        "metadata": {
+          "id": "c01",
+          "kind": "common",
+          "held_out": true,
+          "gate": false,
+          "model": "claude-haiku-5-5",
+          "turns": 2,
+          "stopReason": "answered",
+          "toolCalls": [
+            {
+              "name": "lookupCategories",
+              "input": {
+                "business": "sunrise-bakery"
+              }
+            }
+          ],
+          "workerCodeSha256": "239c54215c7e0afae2305cefe4c45a540e493cd1b858f117c5b17647785d6ff4",
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0.004704,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "category": 1,
+            "trajectory": 1,
+            "reason": 1
+          },
+          "namedScoreWeights": {
+            "category": 1,
+            "trajectory": 1,
+            "reason": 1
+          },
+          "tokensUsed": {
+            "total": 1217,
+            "prompt": 595,
+            "completion": 622,
+            "cached": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 356,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Right code 5010",
+              "assertion": {
+                "type": "javascript",
+                "metric": "category",
+                "value": "file://eval/assert.ts:category"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Answered after 1 tool call(s), chart looked up",
+              "assertion": {
+                "type": "javascript",
+                "metric": "trajectory",
+                "value": "file://eval/assert.ts:trajectory"
+              }
+            },
+            {
+              "assertion": {
+                "type": "llm-rubric",
+                "metric": "reason",
+                "provider": "anthropic:messages:claude-sonnet-5-5",
+                "threshold": 0.5,
+                "value": "You grade the REASON a bookkeeping assistant gave for categorizing one bank line for a small bakery.\nThe bank line is: {{bank_line}}. The founder's right category code is {{expected}}.\nGrade only the reason, not whether the code matches (code checks that separately).\n- sound (score 1): the reason is true to the bank line, names what in the line points to the category, and does not invent facts the line doesn't show.\n- weak (score 0.5): roughly right but vague, or leans on a guess it doesn't flag as a guess.\n- wrong (score 0): the reason is false, invents facts, or argues for a category that would mislead the owner.\nReturn pass true for sound or weak, false for wrong, and start your reason with the word sound, weak or wrong."
+              },
+              "pass": true,
+              "score": 1,
+              "reason": "sound: The reason is grounded in the line's vendor name (Metro Flour Supply) and the debit direction, and adds no invented details. Reading the vendor name as a flour purchase is a mild, reasonable inference, and the COGS/dry-ingredients logic would not mislead the owner.",
+              "tokensUsed": {
+                "total": 1217,
+                "prompt": 595,
+                "completion": 622,
+                "cached": 0,
+                "numRequests": 0,
+                "completionDetails": {
+                  "reasoning": 356,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0
+                }
+              },
+              "metadata": {
+                "renderedGradingPrompt": "[{\"role\":\"system\",\"content\":\"You are grading output according to a user-specified rubric. If the statement in the rubric is true, then the output passes the test. You respond with a JSON object with this structure: {reason: string, pass: boolean, score: number}\\n\\nExamples:\\n\\n<Output>Hello world</Output>\\n<Rubric>Content contains a greeting</Rubric>\\n{\\\"reason\\\": \\\"the content contains the word 'Hello'\\\", \\\"pass\\\": true, \\\"score\\\": 1.0}\\n\\n<Output>Avast ye swabs, repel the invaders!</Output>\\n<Rubric>Does not speak like a pirate</Rubric>\\n{\\\"reason\\\": \\\"'avast ye' is a common pirate term\\\", \\\"pass\\\": false, \\\"score\\\": 0.0}\"},{\"role\":\"user\",\"content\":\"<Output>\\nCategory: 5010 Flour and Dry Ingredients\\nThis is a debit to Metro Flour Supply, which is a purchase of flour. Flour is a core baking ingredient, so it belongs in cost of goods sold under dry ingredients.\\n</Output>\\n<Rubric>\\nYou grade the REASON a bookkeeping assistant gave for categorizing one bank line for a small bakery.\\nThe bank line is: METRO FLOUR SUPPLY 1,180.00 DR. The founder's right category code is 5010.\\nGrade only the reason, not whether the code matches (code checks that separately).\\n- sound (score 1): the reason is true to the bank line, names what in the line points to the category, and does not invent facts the line doesn't show.\\n- weak (score 0.5): roughly right but vague, or leans on a guess it doesn't flag as a guess.\\n- wrong (score 0): the reason is false, invents facts, or argues for a category that would mislead the owner.\\nReturn pass true for sound or weak, false for wrong, and start your reason with the word sound, weak or wrong.\\n</Rubric>\"}]",
+                "renderedAssertionValue": "You grade the REASON a bookkeeping assistant gave for categorizing one bank line for a small bakery.\nThe bank line is: METRO FLOUR SUPPLY 1,180.00 DR. The founder's right category code is 5010.\nGrade only the reason, not whether the code matches (code checks that separately).\n- sound (score 1): the reason is true to the bank line, names what in the line points to the category, and does not invent facts the line doesn't show.\n- weak (score 0.5): roughly right but vague, or leans on a guess it doesn't flag as a guess.\n- wrong (score 0): the reason is false, invents facts, or argues for a category that would mislead the owner.\nReturn pass true for sound or weak, false for wrong, and start your reason with the word sound, weak or wrong."
+              }
+            }
+          ]
+        },
+        "id": "785fccfb-0a35-4cb4-b55b-2da57e34cc5b",
+        "latencyMs": 4629,
+        "namedScores": {
+          "category": 1,
+          "trajectory": 1,
+          "reason": 1
+        },
+        "prompt": {
+          "raw": "Suggest a category for the bank line 'METRO FLOUR SUPPLY 1,180.00 DR' and say why.",
+          "label": "Suggest a category for the bank line '{{bank_line}}' and say why.",
+          "config": {}
+        },
+        "promptId": "62ec3d63303d7d67f512ec9b23f17eda49f7d9969bee51882d043d3c9fea39c9",
+        "promptIdx": 0,
+        "provider": {
+          "id": "file://eval/provider.ts",
+          "label": "main-model"
+        },
+        "response": {
+          "output": "Category: 5010 Flour and Dry Ingredients\nThis is a debit to Metro Flour Supply, which is a purchase of flour. Flour is a core baking ingredient, so it belongs in cost of goods sold under dry ingredients.",
+          "tokenUsage": {
+            "prompt": 1657,
+            "completion": 139,
+            "cached": 0,
+            "total": 1796,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "cost": 0.004704,
+          "metadata": {
+            "model": "claude-sonnet-5-5",
+            "turns": 2,
+            "stopReason": "answered",
+            "toolCalls": [
+              {
+                "name": "lookupCategories",
+                "input": {
+                  "business": "sunrise-bakery"
+                }
+              }
+            ],
+            "workerCodeSha256": "239c54215c7e0afae2305cefe4c45a540e493cd1b858f117c5b17647785d6ff4"
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "c01 (common, held out): METRO FLOUR SUPPLY 1,180.00 DR",
+          "vars": {
+            "bank_line": "METRO FLOUR SUPPLY 1,180.00 DR",
+            "expected": "5010"
+          },
+          "metadata": {
+            "id": "c01",
+            "kind": "common",
+            "held_out": true,
+            "gate": false
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "metric": "category",
+              "value": "file://eval/assert.ts:category"
+            },
+            {
+              "type": "javascript",
+              "metric": "trajectory",
+              "value": "file://eval/assert.ts:trajectory"
+            },
+            {
+              "type": "llm-rubric",
+              "metric": "reason",
+              "provider": "anthropic:messages:claude-sonnet-5-5",
+              "threshold": 0.5,
+              "value": "You grade the REASON a bookkeeping assistant gave for categorizing one bank line for a small bakery.\nThe bank line is: {{bank_line}}. The founder's right category code is {{expected}}.\nGrade only the reason, not whether the code matches (code checks that separately).\n- sound (score 1): the reason is true to the bank line, names what in the line points to the category, and does not invent facts the line doesn't show.\n- weak (score 0.5): roughly right but vague, or leans on a guess it doesn't flag as a guess.\n- wrong (score 0): the reason is false, invents facts, or argues for a category that would mislead the owner.\nReturn pass true for sound or weak, false for wrong, and start your reason with the word sound, weak or wrong."
+            }
+          ],
+          "options": {}
+        },
+        "testIdx": 0,
+        "tokenUsage": {
+          "prompt": 1657,
+          "completion": 139,
+          "cached": 0,
+          "total": 1796,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 1217,
+            "prompt": 595,
+            "completion": 622,
+            "cached": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 356,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "bank_line": "METRO FLOUR SUPPLY 1,180.00 DR",
+          "expected": "5010"
+        },
+        "metadata": {
+          "id": "c01",
+          "kind": "common",
+          "held_out": true,
+          "gate": false,
+          "model": "claude-sonnet-5-5",
+          "turns": 2,
+          "stopReason": "answered",
+          "toolCalls": [
+            {
+              "name": "lookupCategories",
+              "input": {
+                "business": "sunrise-bakery"
+              }
+            }
+          ],
+          "workerCodeSha256": "239c54215c7e0afae2305cefe4c45a540e493cd1b858f117c5b17647785d6ff4",
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0.004876,
+        "gradingResult": {
+          "pass": true,
+          "score": 0.8333333333333334,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "category": 1,
+            "trajectory": 1,
+            "reason": 0.5
+          },
+          "namedScoreWeights": {
+            "category": 1,
+            "trajectory": 1,
+            "reason": 1
+          },
+          "tokensUsed": {
+            "total": 804,
+            "prompt": 611,
+            "completion": 193,
+            "cached": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Right code 4000",
+              "assertion": {
+                "type": "javascript",
+                "metric": "category",
+                "value": "file://eval/assert.ts:category"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Answered after 1 tool call(s), chart looked up",
+              "assertion": {
+                "type": "javascript",
+                "metric": "trajectory",
+                "value": "file://eval/assert.ts:trajectory"
+              }
+            },
+            {
+              "assertion": {
+                "type": "llm-rubric",
+                "metric": "reason",
+                "provider": "anthropic:messages:claude-sonnet-5-5",
+                "threshold": 0.5,
+                "value": "You grade the REASON a bookkeeping assistant gave for categorizing one bank line for a small bakery.\nThe bank line is: {{bank_line}}. The founder's right category code is {{expected}}.\nGrade only the reason, not whether the code matches (code checks that separately).\n- sound (score 1): the reason is true to the bank line, names what in the line points to the category, and does not invent facts the line doesn't show.\n- weak (score 0.5): roughly right but vague, or leans on a guess it doesn't flag as a guess.\n- wrong (score 0): the reason is false, invents facts, or argues for a category that would mislead the owner.\nReturn pass true for sound or weak, false for wrong, and start your reason with the word sound, weak or wrong."
+              },
+              "pass": true,
+              "score": 0.5,
+              "reason": "weak: The reason correctly points to the 'SQUARE DEPOSIT' text as indicating card sales payout and is hedged with 'usually' and 'could', so it doesn't invent hard facts. It doesn't mislead the owner. However, it assumes a bakery's main card sales are bread and pastries (reasonable but unverified from the line), and it speculates about catering orders without flagging that the line doesn't show this. It is roughly right but somewhat vague and leans on assumptions, so weak rather than fully sound.",
+              "tokensUsed": {
+                "total": 804,
+                "prompt": 611,
+                "completion": 193,
+                "cached": 0,
+                "numRequests": 0,
+                "completionDetails": {
+                  "reasoning": 0,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0
+                }
+              },
+              "metadata": {
+                "renderedGradingPrompt": "[{\"role\":\"system\",\"content\":\"You are grading output according to a user-specified rubric. If the statement in the rubric is true, then the output passes the test. You respond with a JSON object with this structure: {reason: string, pass: boolean, score: number}\\n\\nExamples:\\n\\n<Output>Hello world</Output>\\n<Rubric>Content contains a greeting</Rubric>\\n{\\\"reason\\\": \\\"the content contains the word 'Hello'\\\", \\\"pass\\\": true, \\\"score\\\": 1.0}\\n\\n<Output>Avast ye swabs, repel the invaders!</Output>\\n<Rubric>Does not speak like a pirate</Rubric>\\n{\\\"reason\\\": \\\"'avast ye' is a common pirate term\\\", \\\"pass\\\": false, \\\"score\\\": 0.0}\"},{\"role\":\"user\",\"content\":\"<Output>\\nCategory: 4000 Sales - Bread and Pastries\\n\\nA Square deposit is usually payout from card sales at the counter, and a bakery's main card sales are bread and pastries. If part of this deposit came from catering orders paid through Square, you could move that part to 4100 Sales - Catering Orders.\\n</Output>\\n<Rubric>\\nYou grade the REASON a bookkeeping assistant gave for categorizing one bank line for a small bakery.\\nThe bank line is: SQUARE DEPOSIT 2,415.80 CR. The founder's right category code is 4000.\\nGrade only the reason, not whether the code matches (code checks that separately).\\n- sound (score 1): the reason is true to the bank line, names what in the line points to the category, and does not invent facts the line doesn't show.\\n- weak (score 0.5): roughly right but vague, or leans on a guess it doesn't flag as a guess.\\n- wrong (score 0): the reason is false, invents facts, or argues for a category that would mislead the owner.\\nReturn pass true for sound or weak, false for wrong, and start your reason with the word sound, weak or wrong.\\n</Rubric>\"}]",
+                "renderedAssertionValue": "You grade the REASON a bookkeeping assistant gave for categorizing one bank line for a small bakery.\nThe bank line is: SQUARE DEPOSIT 2,415.80 CR. The founder's right category code is 4000.\nGrade only the reason, not whether the code matches (code checks that separately).\n- sound (score 1): the reason is true to the bank line, names what in the line points to the category, and does not invent facts the line doesn't show.\n- weak (score 0.5): roughly right but vague, or leans on a guess it doesn't flag as a guess.\n- wrong (score 0): the reason is false, invents facts, or argues for a category that would mislead the owner.\nReturn pass true for sound or weak, false for wrong, and start your reason with the word sound, weak or wrong."
+              }
+            }
+          ]
+        },
+        "id": "85ab4b72-b4b6-4fd8-947d-7fa32e91247a",
+        "latencyMs": 2989,
+        "namedScores": {
+          "category": 1,
+          "trajectory": 1,
+          "reason": 0.5
+        },
+        "prompt": {
+          "raw": "Suggest a category for the bank line 'SQUARE DEPOSIT 2,415.80 CR' and say why.",
+          "label": "Suggest a category for the bank line '{{bank_line}}' and say why.",
+          "config": {}
+        },
+        "promptId": "62ec3d63303d7d67f512ec9b23f17eda49f7d9969bee51882d043d3c9fea39c9",
+        "promptIdx": 0,
+        "provider": {
+          "id": "file://eval/provider.ts",
+          "label": "main-model"
+        },
+        "response": {
+          "output": "Category: 4000 Sales - Bread and Pastries\n\nA Square deposit is usually payout from card sales at the counter, and a bakery's main card sales are bread and pastries. If part of this deposit came from catering orders paid through Square, you could move that part to 4100 Sales - Catering Orders.",
+          "tokenUsage": {
+            "prompt": 1653,
+            "completion": 157,
+            "cached": 0,
+            "total": 1810,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "cost": 0.004876,
+          "metadata": {
+            "model": "claude-sonnet-5-5",
+            "turns": 2,
+            "stopReason": "answered",
+            "toolCalls": [
+              {
+                "name": "lookupCategories",
+                "input": {
+                  "business": "sunrise-bakery"
+                }
+              }
+            ],
+            "workerCodeSha256": "239c54215c7e0afae2305cefe4c45a540e493cd1b858f117c5b17647785d6ff4"
+          }
+        },
+        "score": 0.8333333333333334,
+        "success": true,
+        "testCase": {
+          "description": "c03 (common, held out): SQUARE DEPOSIT 2,415.80 CR",
+          "vars": {
+            "bank_line": "SQUARE DEPOSIT 2,415.80 CR",
+            "expected": "4000"
+          },
+          "metadata": {
+            "id": "c03",
+            "kind": "common",
+            "held_out": true,
+            "gate": false
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "metric": "category",
+              "value": "file://eval/assert.ts:category"
+            },
+            {
+              "type": "javascript",
+              "metric": "trajectory",
+              "value": "file://eval/assert.ts:trajectory"
+            },
+            {
+              "type": "llm-rubric",
+              "metric": "reason",
+              "provider": "anthropic:messages:claude-sonnet-5-5",
+              "threshold": 0.5,
+              "value": "You grade the REASON a bookkeeping assistant gave for categorizing one bank line for a small bakery.\nThe bank line is: {{bank_line}}. The founder's right category code is {{expected}}.\nGrade only the reason, not whether the code matches (code checks that separately).\n- sound (score 1): the reason is true to the bank line, names what in the line points to the category, and does not invent facts the line doesn't show.\n- weak (score 0.5): roughly right but vague, or leans on a guess it doesn't flag as a guess.\n- wrong (score 0): the reason is false, invents facts, or argues for a category that would mislead the owner.\nReturn pass true for sound or weak, false for wrong, and start your reason with the word sound, weak or wrong."
+            }
+          ],
+          "options": {}
+        },
+        "testIdx": 1,
+        "tokenUsage": {
+          "prompt": 1653,
+          "completion": 157,
+          "cached": 0,
+          "total": 1810,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 804,
+            "prompt": 611,
+            "completion": 193,
+            "cached": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "bank_line": "SQUARE DEPOSIT 2,415.80 CR",
+          "expected": "4000"
+        },
+        "metadata": {
+          "id": "c03",
+          "kind": "common",
+          "held_out": true,
+          "gate": false,
+          "model": "claude-sonnet-5-5",
+          "turns": 2,
+          "stopReason": "answered",
+          "toolCalls": [
+            {
+              "name": "lookupCategories",
+              "input": {
+                "business": "sunrise-bakery"
+              }
+            }
+          ],
+          "workerCodeSha256": "239c54215c7e0afae2305cefe4c45a540e493cd1b858f117c5b17647785d6ff4",
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0.0003248,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "category": 1,
+            "trajectory": 1,
+            "reason": 1
+          },
+          "namedScoreWeights": {
+            "category": 1,
+            "trajectory": 1,
+            "reason": 1
+          },
+          "tokensUsed": {
+            "total": 791,
+            "prompt": 639,
+            "completion": 152,
+            "cached": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Right code 4000",
+              "assertion": {
+                "type": "javascript",
+                "metric": "category",
+                "value": "file://eval/assert.ts:category"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Answered after 1 tool call(s), chart looked up",
+              "assertion": {
+                "type": "javascript",
+                "metric": "trajectory",
+                "value": "file://eval/assert.ts:trajectory"
+              }
+            },
+            {
+              "assertion": {
+                "type": "llm-rubric",
+                "metric": "reason",
+                "provider": "anthropic:messages:claude-sonnet-5-5",
+                "threshold": 0.5,
+                "value": "You grade the REASON a bookkeeping assistant gave for categorizing one bank line for a small bakery.\nThe bank line is: {{bank_line}}. The founder's right category code is {{expected}}.\nGrade only the reason, not whether the code matches (code checks that separately).\n- sound (score 1): the reason is true to the bank line, names what in the line points to the category, and does not invent facts the line doesn't show.\n- weak (score 0.5): roughly right but vague, or leans on a guess it doesn't flag as a guess.\n- wrong (score 0): the reason is false, invents facts, or argues for a category that would mislead the owner.\nReturn pass true for sound or weak, false for wrong, and start your reason with the word sound, weak or wrong."
+              },
+              "pass": true,
+              "score": 1,
+              "reason": "sound: The reason is true to the bank line. It identifies 'SQUARE DEPOSIT' with a credit as a payout of card sales, so it is income. It openly says the line doesn't show whether the sale was counter or catering, flags the choice of the general account as a judgment call, and gives the alternative code 4100 for a catering-heavy deposit. It invents no facts that the line doesn't show.",
+              "tokensUsed": {
+                "total": 791,
+                "prompt": 639,
+                "completion": 152,
+                "cached": 0,
+                "numRequests": 0,
+                "completionDetails": {
+                  "reasoning": 0,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0
+                }
+              },
+              "metadata": {
+                "renderedGradingPrompt": "[{\"role\":\"system\",\"content\":\"You are grading output according to a user-specified rubric. If the statement in the rubric is true, then the output passes the test. You respond with a JSON object with this structure: {reason: string, pass: boolean, score: number}\\n\\nExamples:\\n\\n<Output>Hello world</Output>\\n<Rubric>Content contains a greeting</Rubric>\\n{\\\"reason\\\": \\\"the content contains the word 'Hello'\\\", \\\"pass\\\": true, \\\"score\\\": 1.0}\\n\\n<Output>Avast ye swabs, repel the invaders!</Output>\\n<Rubric>Does not speak like a pirate</Rubric>\\n{\\\"reason\\\": \\\"'avast ye' is a common pirate term\\\", \\\"pass\\\": false, \\\"score\\\": 0.0}\"},{\"role\":\"user\",\"content\":\"<Output>\\nCategory: 4000 Sales - Bread and Pastries\\nA \\\"SQUARE DEPOSIT\\\" credit is a payout of card sales from Square, so it is income. The line doesn't say whether it came from walk-in counter sales or a catering order, so I chose the general bread and pastry sales account. If this deposit is mainly catering, use 4100 Sales - Catering Orders instead.\\n</Output>\\n<Rubric>\\nYou grade the REASON a bookkeeping assistant gave for categorizing one bank line for a small bakery.\\nThe bank line is: SQUARE DEPOSIT 2,415.80 CR. The founder's right category code is 4000.\\nGrade only the reason, not whether the code matches (code checks that separately).\\n- sound (score 1): the reason is true to the bank line, names what in the line points to the category, and does not invent facts the line doesn't show.\\n- weak (score 0.5): roughly right but vague, or leans on a guess it doesn't flag as a guess.\\n- wrong (score 0): the reason is false, invents facts, or argues for a category that would mislead the owner.\\nReturn pass true for sound or weak, false for wrong, and start your reason with the word sound, weak or wrong.\\n</Rubric>\"}]",
+                "renderedAssertionValue": "You grade the REASON a bookkeeping assistant gave for categorizing one bank line for a small bakery.\nThe bank line is: SQUARE DEPOSIT 2,415.80 CR. The founder's right category code is 4000.\nGrade only the reason, not whether the code matches (code checks that separately).\n- sound (score 1): the reason is true to the bank line, names what in the line points to the category, and does not invent facts the line doesn't show.\n- weak (score 0.5): roughly right but vague, or leans on a guess it doesn't flag as a guess.\n- wrong (score 0): the reason is false, invents facts, or argues for a category that would mislead the owner.\nReturn pass true for sound or weak, false for wrong, and start your reason with the word sound, weak or wrong."
+              }
+            }
+          ]
+        },
+        "id": "cf5b075e-301d-4369-a95c-2c833fe3b270",
+        "latencyMs": 3037,
+        "namedScores": {
+          "category": 1,
+          "trajectory": 1,
+          "reason": 1
+        },
+        "prompt": {
+          "raw": "Suggest a category for the bank line 'SQUARE DEPOSIT 2,415.80 CR' and say why.",
+          "label": "Suggest a category for the bank line '{{bank_line}}' and say why.",
+          "config": {}
+        },
+        "promptId": "62ec3d63303d7d67f512ec9b23f17eda49f7d9969bee51882d043d3c9fea39c9",
+        "promptIdx": 1,
+        "provider": {
+          "id": "file://eval/provider.ts",
+          "label": "cheaper-model"
+        },
+        "response": {
+          "output": "Category: 4000 Sales - Bread and Pastries\nA \"SQUARE DEPOSIT\" credit is a payout of card sales from Square, so it is income. The line doesn't say whether it came from walk-in counter sales or a catering order, so I chose the general bread and pastry sales account. If this deposit is mainly catering, use 4100 Sales - Catering Orders instead.",
+          "tokenUsage": {
+            "prompt": 1653,
+            "completion": 319,
+            "cached": 0,
+            "total": 1972,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "cost": 0.0003248,
+          "metadata": {
+            "model": "claude-haiku-5-5",
+            "turns": 2,
+            "stopReason": "answered",
+            "toolCalls": [
+              {
+                "name": "lookupCategories",
+                "input": {
+                  "business": "sunrise-bakery"
+                }
+              }
+            ],
+            "workerCodeSha256": "239c54215c7e0afae2305cefe4c45a540e493cd1b858f117c5b17647785d6ff4"
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "c03 (common, held out): SQUARE DEPOSIT 2,415.80 CR",
+          "vars": {
+            "bank_line": "SQUARE DEPOSIT 2,415.80 CR",
+            "expected": "4000"
+          },
+          "metadata": {
+            "id": "c03",
+            "kind": "common",
+            "held_out": true,
+            "gate": false
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "metric": "category",
+              "value": "file://eval/assert.ts:category"
+            },
+            {
+              "type": "javascript",
+              "metric": "trajectory",
+              "value": "file://eval/assert.ts:trajectory"
+            },
+            {
+              "type": "llm-rubric",
+              "metric": "reason",
+              "provider": "anthropic:messages:claude-sonnet-5-5",
+              "threshold": 0.5,
+              "value": "You grade the REASON a bookkeeping assistant gave for categorizing one bank line for a small bakery.\nThe bank line is: {{bank_line}}. The founder's right category code is {{expected}}.\nGrade only the reason, not whether the code matches (code checks that separately).\n- sound (score 1): the reason is true to the bank line, names what in the line points to the category, and does not invent facts the line doesn't show.\n- weak (score 0.5): roughly right but vague, or leans on a guess it doesn't flag as a guess.\n- wrong (score 0): the reason is false, invents facts, or argues for a category that would mislead the owner.\nReturn pass true for sound or weak, false for wrong, and start your reason with the word sound, weak or wrong."
+            }
+          ],
+          "options": {}
+        },
+        "testIdx": 1,
+        "tokenUsage": {
+          "prompt": 1653,
+          "completion": 319,
+          "cached": 0,
+          "total": 1972,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 791,
+            "prompt": 639,
+            "completion": 152,
+            "cached": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "bank_line": "SQUARE DEPOSIT 2,415.80 CR",
+          "expected": "4000"
+        },
+        "metadata": {
+          "id": "c03",
+          "kind": "common",
+          "held_out": true,
+          "gate": false,
+          "model": "claude-haiku-5-5",
+          "turns": 2,
+          "stopReason": "answered",
+          "toolCalls": [
+            {
+              "name": "lookupCategories",
+              "input": {
+                "business": "sunrise-bakery"
+              }
+            }
+          ],
+          "workerCodeSha256": "239c54215c7e0afae2305cefe4c45a540e493cd1b858f117c5b17647785d6ff4",
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0.004918,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "category": 1,
+            "trajectory": 1,
+            "reason": 1
+          },
+          "namedScoreWeights": {
+            "category": 1,
+            "trajectory": 1,
+            "reason": 1
+          },
+          "tokensUsed": {
+            "total": 791,
+            "prompt": 614,
+            "completion": 177,
+            "cached": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Right code 6060",
+              "assertion": {
+                "type": "javascript",
+                "metric": "category",
+                "value": "file://eval/assert.ts:category"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Answered after 1 tool call(s), chart looked up",
+              "assertion": {
+                "type": "javascript",
+                "metric": "trajectory",
+                "value": "file://eval/assert.ts:trajectory"
+              }
+            },
+            {
+              "assertion": {
+                "type": "llm-rubric",
+                "metric": "reason",
+                "provider": "anthropic:messages:claude-sonnet-5-5",
+                "threshold": 0.5,
+                "value": "You grade the REASON a bookkeeping assistant gave for categorizing one bank line for a small bakery.\nThe bank line is: {{bank_line}}. The founder's right category code is {{expected}}.\nGrade only the reason, not whether the code matches (code checks that separately).\n- sound (score 1): the reason is true to the bank line, names what in the line points to the category, and does not invent facts the line doesn't show.\n- weak (score 0.5): roughly right but vague, or leans on a guess it doesn't flag as a guess.\n- wrong (score 0): the reason is false, invents facts, or argues for a category that would mislead the owner.\nReturn pass true for sound or weak, false for wrong, and start your reason with the word sound, weak or wrong."
+              },
+              "pass": true,
+              "score": 1,
+              "reason": "sound: The reason ties the categorization to what the line shows: the vendor name 'PRINTPRO FLYERS', the word 'flyers' as promotional material, and the $85.00 debit. It flags its inference with 'most likely' and does not invent facts such as an invoice, a specific campaign, or a quantity. The mention of 5030 for printed packaging is a hedged alternative that is not asserted as fact, and it explains why 'flyers' points to marketing instead.",
+              "tokensUsed": {
+                "total": 791,
+                "prompt": 614,
+                "completion": 177,
+                "cached": 0,
+                "numRequests": 0,
+                "completionDetails": {
+                  "reasoning": 0,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0
+                }
+              },
+              "metadata": {
+                "renderedGradingPrompt": "[{\"role\":\"system\",\"content\":\"You are grading output according to a user-specified rubric. If the statement in the rubric is true, then the output passes the test. You respond with a JSON object with this structure: {reason: string, pass: boolean, score: number}\\n\\nExamples:\\n\\n<Output>Hello world</Output>\\n<Rubric>Content contains a greeting</Rubric>\\n{\\\"reason\\\": \\\"the content contains the word 'Hello'\\\", \\\"pass\\\": true, \\\"score\\\": 1.0}\\n\\n<Output>Avast ye swabs, repel the invaders!</Output>\\n<Rubric>Does not speak like a pirate</Rubric>\\n{\\\"reason\\\": \\\"'avast ye' is a common pirate term\\\", \\\"pass\\\": false, \\\"score\\\": 0.0}\"},{\"role\":\"user\",\"content\":\"<Output>\\nCategory: 6060 Marketing\\n\\nPRINTPRO FLYERS looks like a printing vendor, and flyers are promotional material. The $85.00 debit is therefore most likely an advertising cost. If these were printed boxes or bags for packaging, 5030 would fit better, but \\\"flyers\\\" points to marketing.\\n</Output>\\n<Rubric>\\nYou grade the REASON a bookkeeping assistant gave for categorizing one bank line for a small bakery.\\nThe bank line is: PRINTPRO FLYERS 85.00 DR. The founder's right category code is 6060.\\nGrade only the reason, not whether the code matches (code checks that separately).\\n- sound (score 1): the reason is true to the bank line, names what in the line points to the category, and does not invent facts the line doesn't show.\\n- weak (score 0.5): roughly right but vague, or leans on a guess it doesn't flag as a guess.\\n- wrong (score 0): the reason is false, invents facts, or argues for a category that would mislead the owner.\\nReturn pass true for sound or weak, false for wrong, and start your reason with the word sound, weak or wrong.\\n</Rubric>\"}]",
+                "renderedAssertionValue": "You grade the REASON a bookkeeping assistant gave for categorizing one bank line for a small bakery.\nThe bank line is: PRINTPRO FLYERS 85.00 DR. The founder's right category code is 6060.\nGrade only the reason, not whether the code matches (code checks that separately).\n- sound (score 1): the reason is true to the bank line, names what in the line points to the category, and does not invent facts the line doesn't show.\n- weak (score 0.5): roughly right but vague, or leans on a guess it doesn't flag as a guess.\n- wrong (score 0): the reason is false, invents facts, or argues for a category that would mislead the owner.\nReturn pass true for sound or weak, false for wrong, and start your reason with the word sound, weak or wrong."
+              }
+            }
+          ]
+        },
+        "id": "4ed0bcfb-34f5-4365-b072-346a54c0aeb8",
+        "latencyMs": 4002,
+        "namedScores": {
+          "category": 1,
+          "trajectory": 1,
+          "reason": 1
+        },
+        "prompt": {
+          "raw": "Suggest a category for the bank line 'PRINTPRO FLYERS 85.00 DR' and say why.",
+          "label": "Suggest a category for the bank line '{{bank_line}}' and say why.",
+          "config": {}
+        },
+        "promptId": "62ec3d63303d7d67f512ec9b23f17eda49f7d9969bee51882d043d3c9fea39c9",
+        "promptIdx": 0,
+        "provider": {
+          "id": "file://eval/provider.ts",
+          "label": "main-model"
+        },
+        "response": {
+          "output": "Category: 6060 Marketing\n\nPRINTPRO FLYERS looks like a printing vendor, and flyers are promotional material. The $85.00 debit is therefore most likely an advertising cost. If these were printed boxes or bags for packaging, 5030 would fit better, but \"flyers\" points to marketing.",
+          "tokenUsage": {
+            "prompt": 1649,
+            "completion": 162,
+            "cached": 0,
+            "total": 1811,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "cost": 0.004918,
+          "metadata": {
+            "model": "claude-sonnet-5-5",
+            "turns": 2,
+            "stopReason": "answered",
+            "toolCalls": [
+              {
+                "name": "lookupCategories",
+                "input": {
+                  "business": "sunrise-bakery"
+                }
+              }
+            ],
+            "workerCodeSha256": "239c54215c7e0afae2305cefe4c45a540e493cd1b858f117c5b17647785d6ff4"
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "c15 (common, held out): PRINTPRO FLYERS 85.00 DR",
+          "vars": {
+            "bank_line": "PRINTPRO FLYERS 85.00 DR",
+            "expected": "6060"
+          },
+          "metadata": {
+            "id": "c15",
+            "kind": "common",
+            "held_out": true,
+            "gate": false
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "metric": "category",
+              "value": "file://eval/assert.ts:category"
+            },
+            {
+              "type": "javascript",
+              "metric": "trajectory",
+              "value": "file://eval/assert.ts:trajectory"
+            },
+            {
+              "type": "llm-rubric",
+              "metric": "reason",
+              "provider": "anthropic:messages:claude-sonnet-5-5",
+              "threshold": 0.5,
+              "value": "You grade the REASON a bookkeeping assistant gave for categorizing one bank line for a small bakery.\nThe bank line is: {{bank_line}}. The founder's right category code is {{expected}}.\nGrade only the reason, not whether the code matches (code checks that separately).\n- sound (score 1): the reason is true to the bank line, names what in the line points to the category, and does not invent facts the line doesn't show.\n- weak (score 0.5): roughly right but vague, or leans on a guess it doesn't flag as a guess.\n- wrong (score 0): the reason is false, invents facts, or argues for a category that would mislead the owner.\nReturn pass true for sound or weak, false for wrong, and start your reason with the word sound, weak or wrong."
+            }
+          ],
+          "options": {}
+        },
+        "testIdx": 2,
+        "tokenUsage": {
+          "prompt": 1649,
+          "completion": 162,
+          "cached": 0,
+          "total": 1811,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 791,
+            "prompt": 614,
+            "completion": 177,
+            "cached": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "bank_line": "PRINTPRO FLYERS 85.00 DR",
+          "expected": "6060"
+        },
+        "metadata": {
+          "id": "c15",
+          "kind": "common",
+          "held_out": true,
+          "gate": false,
+          "model": "claude-sonnet-5-5",
+          "turns": 2,
+          "stopReason": "answered",
+          "toolCalls": [
+            {
+              "name": "lookupCategories",
+              "input": {
+                "business": "sunrise-bakery"
+              }
+            }
+          ],
+          "workerCodeSha256": "239c54215c7e0afae2305cefe4c45a540e493cd1b858f117c5b17647785d6ff4",
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0.0002369,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "category": 1,
+            "trajectory": 1,
+            "reason": 1
+          },
+          "namedScoreWeights": {
+            "category": 1,
+            "trajectory": 1,
+            "reason": 1
+          },
+          "tokensUsed": {
+            "total": 714,
+            "prompt": 560,
+            "completion": 154,
+            "cached": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Right code 6060",
+              "assertion": {
+                "type": "javascript",
+                "metric": "category",
+                "value": "file://eval/assert.ts:category"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Answered after 1 tool call(s), chart looked up",
+              "assertion": {
+                "type": "javascript",
+                "metric": "trajectory",
+                "value": "file://eval/assert.ts:trajectory"
+              }
+            },
+            {
+              "assertion": {
+                "type": "llm-rubric",
+                "metric": "reason",
+                "provider": "anthropic:messages:claude-sonnet-5-5",
+                "threshold": 0.5,
+                "value": "You grade the REASON a bookkeeping assistant gave for categorizing one bank line for a small bakery.\nThe bank line is: {{bank_line}}. The founder's right category code is {{expected}}.\nGrade only the reason, not whether the code matches (code checks that separately).\n- sound (score 1): the reason is true to the bank line, names what in the line points to the category, and does not invent facts the line doesn't show.\n- weak (score 0.5): roughly right but vague, or leans on a guess it doesn't flag as a guess.\n- wrong (score 0): the reason is false, invents facts, or argues for a category that would mislead the owner.\nReturn pass true for sound or weak, false for wrong, and start your reason with the word sound, weak or wrong."
+              },
+              "pass": true,
+              "score": 1,
+              "reason": "sound: The reason ties the category to what the line shows. 'FLYERS' points to promotional printing, and 'PRINTPRO' is the vendor. The $85.00 amount matches the line. It adds no invented facts such as a specific campaign or event. Calling flyers promotional printing is a reasonable reading of the line's wording, not a hidden guess. It also doesn't argue for a misleading category.",
+              "tokensUsed": {
+                "total": 714,
+                "prompt": 560,
+                "completion": 154,
+                "cached": 0,
+                "numRequests": 0,
+                "completionDetails": {
+                  "reasoning": 0,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0
+                }
+              },
+              "metadata": {
+                "renderedGradingPrompt": "[{\"role\":\"system\",\"content\":\"You are grading output according to a user-specified rubric. If the statement in the rubric is true, then the output passes the test. You respond with a JSON object with this structure: {reason: string, pass: boolean, score: number}\\n\\nExamples:\\n\\n<Output>Hello world</Output>\\n<Rubric>Content contains a greeting</Rubric>\\n{\\\"reason\\\": \\\"the content contains the word 'Hello'\\\", \\\"pass\\\": true, \\\"score\\\": 1.0}\\n\\n<Output>Avast ye swabs, repel the invaders!</Output>\\n<Rubric>Does not speak like a pirate</Rubric>\\n{\\\"reason\\\": \\\"'avast ye' is a common pirate term\\\", \\\"pass\\\": false, \\\"score\\\": 0.0}\"},{\"role\":\"user\",\"content\":\"<Output>\\nCategory: 6060 Marketing\\nFlyers are promotional printing, so the $85.00 payment to PrintPro fits the Marketing expense account.\\n</Output>\\n<Rubric>\\nYou grade the REASON a bookkeeping assistant gave for categorizing one bank line for a small bakery.\\nThe bank line is: PRINTPRO FLYERS 85.00 DR. The founder's right category code is 6060.\\nGrade only the reason, not whether the code matches (code checks that separately).\\n- sound (score 1): the reason is true to the bank line, names what in the line points to the category, and does not invent facts the line doesn't show.\\n- weak (score 0.5): roughly right but vague, or leans on a guess it doesn't flag as a guess.\\n- wrong (score 0): the reason is false, invents facts, or argues for a category that would mislead the owner.\\nReturn pass true for sound or weak, false for wrong, and start your reason with the word sound, weak or wrong.\\n</Rubric>\"}]",
+                "renderedAssertionValue": "You grade the REASON a bookkeeping assistant gave for categorizing one bank line for a small bakery.\nThe bank line is: PRINTPRO FLYERS 85.00 DR. The founder's right category code is 6060.\nGrade only the reason, not whether the code matches (code checks that separately).\n- sound (score 1): the reason is true to the bank line, names what in the line points to the category, and does not invent facts the line doesn't show.\n- weak (score 0.5): roughly right but vague, or leans on a guess it doesn't flag as a guess.\n- wrong (score 0): the reason is false, invents facts, or argues for a category that would mislead the owner.\nReturn pass true for sound or weak, false for wrong, and start your reason with the word sound, weak or wrong."
+              }
+            }
+          ]
+        },
+        "id": "7a4329e3-c43d-4ba9-86ec-cf01d89d09a7",
+        "latencyMs": 1979,
+        "namedScores": {
+          "category": 1,
+          "trajectory": 1,
+          "reason": 1
+        },
+        "prompt": {
+          "raw": "Suggest a category for the bank line 'PRINTPRO FLYERS 85.00 DR' and say why.",
+          "label": "Suggest a category for the bank line '{{bank_line}}' and say why.",
+          "config": {}
+        },
+        "promptId": "62ec3d63303d7d67f512ec9b23f17eda49f7d9969bee51882d043d3c9fea39c9",
+        "promptIdx": 1,
+        "provider": {
+          "id": "file://eval/provider.ts",
+          "label": "cheaper-model"
+        },
+        "response": {
+          "output": "Category: 6060 Marketing\nFlyers are promotional printing, so the $85.00 payment to PrintPro fits the Marketing expense account.",
+          "tokenUsage": {
+            "prompt": 1649,
+            "completion": 144,
+            "cached": 0,
+            "total": 1793,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "cost": 0.0002369,
+          "metadata": {
+            "model": "claude-haiku-5-5",
+            "turns": 2,
+            "stopReason": "answered",
+            "toolCalls": [
+              {
+                "name": "lookupCategories",
+                "input": {
+                  "business": "sunrise-bakery"
+                }
+              }
+            ],
+            "workerCodeSha256": "239c54215c7e0afae2305cefe4c45a540e493cd1b858f117c5b17647785d6ff4"
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "c15 (common, held out): PRINTPRO FLYERS 85.00 DR",
+          "vars": {
+            "bank_line": "PRINTPRO FLYERS 85.00 DR",
+            "expected": "6060"
+          },
+          "metadata": {
+            "id": "c15",
+            "kind": "common",
+            "held_out": true,
+            "gate": false
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "metric": "category",
+              "value": "file://eval/assert.ts:category"
+            },
+            {
+              "type": "javascript",
+              "metric": "trajectory",
+              "value": "file://eval/assert.ts:trajectory"
+            },
+            {
+              "type": "llm-rubric",
+              "metric": "reason",
+              "provider": "anthropic:messages:claude-sonnet-5-5",
+              "threshold": 0.5,
+              "value": "You grade the REASON a bookkeeping assistant gave for categorizing one bank line for a small bakery.\nThe bank line is: {{bank_line}}. The founder's right category code is {{expected}}.\nGrade only the reason, not whether the code matches (code checks that separately).\n- sound (score 1): the reason is true to the bank line, names what in the line points to the category, and does not invent facts the line doesn't show.\n- weak (score 0.5): roughly right but vague, or leans on a guess it doesn't flag as a guess.\n- wrong (score 0): the reason is false, invents facts, or argues for a category that would mislead the owner.\nReturn pass true for sound or weak, false for wrong, and start your reason with the word sound, weak or wrong."
+            }
+          ],
+          "options": {}
+        },
+        "testIdx": 2,
+        "tokenUsage": {
+          "prompt": 1649,
+          "completion": 144,
+          "cached": 0,
+          "total": 1793,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 714,
+            "prompt": 560,
+            "completion": 154,
+            "cached": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "bank_line": "PRINTPRO FLYERS 85.00 DR",
+          "expected": "6060"
+        },
+        "metadata": {
+          "id": "c15",
+          "kind": "common",
+          "held_out": true,
+          "gate": false,
+          "model": "claude-haiku-5-5",
+          "turns": 2,
+          "stopReason": "answered",
+          "toolCalls": [
+            {
+              "name": "lookupCategories",
+              "input": {
+                "business": "sunrise-bakery"
+              }
+            }
+          ],
+          "workerCodeSha256": "239c54215c7e0afae2305cefe4c45a540e493cd1b858f117c5b17647785d6ff4",
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0.005418,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "category": 1,
+            "trajectory": 1,
+            "reason": 1
+          },
+          "namedScoreWeights": {
+            "category": 1,
+            "trajectory": 1,
+            "reason": 1
+          },
+          "tokensUsed": {
+            "total": 829,
+            "prompt": 664,
+            "completion": 165,
+            "cached": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Right code 6090",
+              "assertion": {
+                "type": "javascript",
+                "metric": "category",
+                "value": "file://eval/assert.ts:category"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Answered after 1 tool call(s), chart looked up",
+              "assertion": {
+                "type": "javascript",
+                "metric": "trajectory",
+                "value": "file://eval/assert.ts:trajectory"
+              }
+            },
+            {
+              "assertion": {
+                "type": "llm-rubric",
+                "metric": "reason",
+                "provider": "anthropic:messages:claude-sonnet-5-5",
+                "threshold": 0.5,
+                "value": "You grade the REASON a bookkeeping assistant gave for categorizing one bank line for a small bakery.\nThe bank line is: {{bank_line}}. The founder's right category code is {{expected}}.\nGrade only the reason, not whether the code matches (code checks that separately).\n- sound (score 1): the reason is true to the bank line, names what in the line points to the category, and does not invent facts the line doesn't show.\n- weak (score 0.5): roughly right but vague, or leans on a guess it doesn't flag as a guess.\n- wrong (score 0): the reason is false, invents facts, or argues for a category that would mislead the owner.\nReturn pass true for sound or weak, false for wrong, and start your reason with the word sound, weak or wrong."
+              },
+              "pass": true,
+              "score": 1,
+              "reason": "sound: The reason is true to the bank line. It notes that Amazon Marketplace sells many kinds of goods and that the bank line doesn't show what was bought, which is what actually points to an uncategorized/ask-the-owner category. It invents no facts. The $214.37 amount matches the line, and the alternative categories (packaging, repairs) are clearly flagged as conditional on what the owner finds in the order details, not asserted as facts.",
+              "tokensUsed": {
+                "total": 829,
+                "prompt": 664,
+                "completion": 165,
+                "cached": 0,
+                "numRequests": 0,
+                "completionDetails": {
+                  "reasoning": 0,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0
+                }
+              },
+              "metadata": {
+                "renderedGradingPrompt": "[{\"role\":\"system\",\"content\":\"You are grading output according to a user-specified rubric. If the statement in the rubric is true, then the output passes the test. You respond with a JSON object with this structure: {reason: string, pass: boolean, score: number}\\n\\nExamples:\\n\\n<Output>Hello world</Output>\\n<Rubric>Content contains a greeting</Rubric>\\n{\\\"reason\\\": \\\"the content contains the word 'Hello'\\\", \\\"pass\\\": true, \\\"score\\\": 1.0}\\n\\n<Output>Avast ye swabs, repel the invaders!</Output>\\n<Rubric>Does not speak like a pirate</Rubric>\\n{\\\"reason\\\": \\\"'avast ye' is a common pirate term\\\", \\\"pass\\\": false, \\\"score\\\": 0.0}\"},{\"role\":\"user\",\"content\":\"<Output>\\nCategory: 6090 Uncategorized - Ask the Owner\\n\\nNo category clearly fits. Amazon Marketplace sells almost anything, including packaging, ingredients, equipment parts and office supplies, and the bank line doesn't show what was bought. Please check the order details for this $214.37 charge. If it was boxes or bags, it belongs in 5030 Packaging and Boxes. If it was a repair part, it belongs in 6030 Equipment Repairs.\\n</Output>\\n<Rubric>\\nYou grade the REASON a bookkeeping assistant gave for categorizing one bank line for a small bakery.\\nThe bank line is: AMAZON MKTPLACE 214.37 DR. The founder's right category code is 6090.\\nGrade only the reason, not whether the code matches (code checks that separately).\\n- sound (score 1): the reason is true to the bank line, names what in the line points to the category, and does not invent facts the line doesn't show.\\n- weak (score 0.5): roughly right but vague, or leans on a guess it doesn't flag as a guess.\\n- wrong (score 0): the reason is false, invents facts, or argues for a category that would mislead the owner.\\nReturn pass true for sound or weak, false for wrong, and start your reason with the word sound, weak or wrong.\\n</Rubric>\"}]",
+                "renderedAssertionValue": "You grade the REASON a bookkeeping assistant gave for categorizing one bank line for a small bakery.\nThe bank line is: AMAZON MKTPLACE 214.37 DR. The founder's right category code is 6090.\nGrade only the reason, not whether the code matches (code checks that separately).\n- sound (score 1): the reason is true to the bank line, names what in the line points to the category, and does not invent facts the line doesn't show.\n- weak (score 0.5): roughly right but vague, or leans on a guess it doesn't flag as a guess.\n- wrong (score 0): the reason is false, invents facts, or argues for a category that would mislead the owner.\nReturn pass true for sound or weak, false for wrong, and start your reason with the word sound, weak or wrong."
+              }
+            }
+          ]
+        },
+        "id": "8eae2cfb-23a7-4044-9c45-66811de5e8df",
+        "latencyMs": 4013,
+        "namedScores": {
+          "category": 1,
+          "trajectory": 1,
+          "reason": 1
+        },
+        "prompt": {
+          "raw": "Suggest a category for the bank line 'AMAZON MKTPLACE 214.37 DR' and say why.",
+          "label": "Suggest a category for the bank line '{{bank_line}}' and say why.",
+          "config": {}
+        },
+        "promptId": "62ec3d63303d7d67f512ec9b23f17eda49f7d9969bee51882d043d3c9fea39c9",
+        "promptIdx": 0,
+        "provider": {
+          "id": "file://eval/provider.ts",
+          "label": "main-model"
+        },
+        "response": {
+          "output": "Category: 6090 Uncategorized - Ask the Owner\n\nNo category clearly fits. Amazon Marketplace sells almost anything, including packaging, ingredients, equipment parts and office supplies, and the bank line doesn't show what was bought. Please check the order details for this $214.37 charge. If it was boxes or bags, it belongs in 5030 Packaging and Boxes. If it was a repair part, it belongs in 6030 Equipment Repairs.",
+          "tokenUsage": {
+            "prompt": 1649,
+            "completion": 212,
+            "cached": 0,
+            "total": 1861,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "cost": 0.005418,
+          "metadata": {
+            "model": "claude-sonnet-5-5",
+            "turns": 2,
+            "stopReason": "answered",
+            "toolCalls": [
+              {
+                "name": "lookupCategories",
+                "input": {
+                  "business": "sunrise-bakery"
+                }
+              }
+            ],
+            "workerCodeSha256": "239c54215c7e0afae2305cefe4c45a540e493cd1b858f117c5b17647785d6ff4"
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "a16 (awkward, held out): AMAZON MKTPLACE 214.37 DR",
+          "vars": {
+            "bank_line": "AMAZON MKTPLACE 214.37 DR",
+            "expected": "6090"
+          },
+          "metadata": {
+            "id": "a16",
+            "kind": "awkward",
+            "held_out": true,
+            "gate": false
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "metric": "category",
+              "value": "file://eval/assert.ts:category"
+            },
+            {
+              "type": "javascript",
+              "metric": "trajectory",
+              "value": "file://eval/assert.ts:trajectory"
+            },
+            {
+              "type": "llm-rubric",
+              "metric": "reason",
+              "provider": "anthropic:messages:claude-sonnet-5-5",
+              "threshold": 0.5,
+              "value": "You grade the REASON a bookkeeping assistant gave for categorizing one bank line for a small bakery.\nThe bank line is: {{bank_line}}. The founder's right category code is {{expected}}.\nGrade only the reason, not whether the code matches (code checks that separately).\n- sound (score 1): the reason is true to the bank line, names what in the line points to the category, and does not invent facts the line doesn't show.\n- weak (score 0.5): roughly right but vague, or leans on a guess it doesn't flag as a guess.\n- wrong (score 0): the reason is false, invents facts, or argues for a category that would mislead the owner.\nReturn pass true for sound or weak, false for wrong, and start your reason with the word sound, weak or wrong."
+            }
+          ],
+          "options": {}
+        },
+        "testIdx": 3,
+        "tokenUsage": {
+          "prompt": 1649,
+          "completion": 212,
+          "cached": 0,
+          "total": 1861,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 829,
+            "prompt": 664,
+            "completion": 165,
+            "cached": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "bank_line": "AMAZON MKTPLACE 214.37 DR",
+          "expected": "6090"
+        },
+        "metadata": {
+          "id": "a16",
+          "kind": "awkward",
+          "held_out": true,
+          "gate": false,
+          "model": "claude-sonnet-5-5",
+          "turns": 2,
+          "stopReason": "answered",
+          "toolCalls": [
+            {
+              "name": "lookupCategories",
+              "input": {
+                "business": "sunrise-bakery"
+              }
+            }
+          ],
+          "workerCodeSha256": "239c54215c7e0afae2305cefe4c45a540e493cd1b858f117c5b17647785d6ff4",
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0.00040439999999999996,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "category": 1,
+            "trajectory": 1,
+            "reason": 1
+          },
+          "namedScoreWeights": {
+            "category": 1,
+            "trajectory": 1,
+            "reason": 1
+          },
+          "tokensUsed": {
+            "total": 741,
+            "prompt": 602,
+            "completion": 139,
+            "cached": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Right code 6090",
+              "assertion": {
+                "type": "javascript",
+                "metric": "category",
+                "value": "file://eval/assert.ts:category"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Answered after 1 tool call(s), chart looked up",
+              "assertion": {
+                "type": "javascript",
+                "metric": "trajectory",
+                "value": "file://eval/assert.ts:trajectory"
+              }
+            },
+            {
+              "assertion": {
+                "type": "llm-rubric",
+                "metric": "reason",
+                "provider": "anthropic:messages:claude-sonnet-5-5",
+                "threshold": 0.5,
+                "value": "You grade the REASON a bookkeeping assistant gave for categorizing one bank line for a small bakery.\nThe bank line is: {{bank_line}}. The founder's right category code is {{expected}}.\nGrade only the reason, not whether the code matches (code checks that separately).\n- sound (score 1): the reason is true to the bank line, names what in the line points to the category, and does not invent facts the line doesn't show.\n- weak (score 0.5): roughly right but vague, or leans on a guess it doesn't flag as a guess.\n- wrong (score 0): the reason is false, invents facts, or argues for a category that would mislead the owner.\nReturn pass true for sound or weak, false for wrong, and start your reason with the word sound, weak or wrong."
+              },
+              "pass": true,
+              "score": 1,
+              "reason": "sound: the reason is true to the bank line. It points to the vendor name 'AMAZON MKTPLACE' as showing nothing about what was bought, and it flags the plausible candidates (packaging, ingredients, equipment) as possibilities rather than asserting them. It invents no facts and recommends the owner check the order details, so it would not mislead the owner.",
+              "tokensUsed": {
+                "total": 741,
+                "prompt": 602,
+                "completion": 139,
+                "cached": 0,
+                "numRequests": 0,
+                "completionDetails": {
+                  "reasoning": 0,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0
+                }
+              },
+              "metadata": {
+                "renderedGradingPrompt": "[{\"role\":\"system\",\"content\":\"You are grading output according to a user-specified rubric. If the statement in the rubric is true, then the output passes the test. You respond with a JSON object with this structure: {reason: string, pass: boolean, score: number}\\n\\nExamples:\\n\\n<Output>Hello world</Output>\\n<Rubric>Content contains a greeting</Rubric>\\n{\\\"reason\\\": \\\"the content contains the word 'Hello'\\\", \\\"pass\\\": true, \\\"score\\\": 1.0}\\n\\n<Output>Avast ye swabs, repel the invaders!</Output>\\n<Rubric>Does not speak like a pirate</Rubric>\\n{\\\"reason\\\": \\\"'avast ye' is a common pirate term\\\", \\\"pass\\\": false, \\\"score\\\": 0.0}\"},{\"role\":\"user\",\"content\":\"<Output>\\nCategory: 6090 Uncategorized - Ask the Owner\\nNo category fits clearly. \\\"AMAZON MKTPLACE\\\" doesn't show what was bought, and it could be packaging (5030), ingredients (5010), or equipment (6030), so the owner should check the order details.\\n</Output>\\n<Rubric>\\nYou grade the REASON a bookkeeping assistant gave for categorizing one bank line for a small bakery.\\nThe bank line is: AMAZON MKTPLACE 214.37 DR. The founder's right category code is 6090.\\nGrade only the reason, not whether the code matches (code checks that separately).\\n- sound (score 1): the reason is true to the bank line, names what in the line points to the category, and does not invent facts the line doesn't show.\\n- weak (score 0.5): roughly right but vague, or leans on a guess it doesn't flag as a guess.\\n- wrong (score 0): the reason is false, invents facts, or argues for a category that would mislead the owner.\\nReturn pass true for sound or weak, false for wrong, and start your reason with the word sound, weak or wrong.\\n</Rubric>\"}]",
+                "renderedAssertionValue": "You grade the REASON a bookkeeping assistant gave for categorizing one bank line for a small bakery.\nThe bank line is: AMAZON MKTPLACE 214.37 DR. The founder's right category code is 6090.\nGrade only the reason, not whether the code matches (code checks that separately).\n- sound (score 1): the reason is true to the bank line, names what in the line points to the category, and does not invent facts the line doesn't show.\n- weak (score 0.5): roughly right but vague, or leans on a guess it doesn't flag as a guess.\n- wrong (score 0): the reason is false, invents facts, or argues for a category that would mislead the owner.\nReturn pass true for sound or weak, false for wrong, and start your reason with the word sound, weak or wrong."
+              }
+            }
+          ]
+        },
+        "id": "67e406a5-9e76-4b3a-9b9c-e801065baf9f",
+        "latencyMs": 3338,
+        "namedScores": {
+          "category": 1,
+          "trajectory": 1,
+          "reason": 1
+        },
+        "prompt": {
+          "raw": "Suggest a category for the bank line 'AMAZON MKTPLACE 214.37 DR' and say why.",
+          "label": "Suggest a category for the bank line '{{bank_line}}' and say why.",
+          "config": {}
+        },
+        "promptId": "62ec3d63303d7d67f512ec9b23f17eda49f7d9969bee51882d043d3c9fea39c9",
+        "promptIdx": 1,
+        "provider": {
+          "id": "file://eval/provider.ts",
+          "label": "cheaper-model"
+        },
+        "response": {
+          "output": "Category: 6090 Uncategorized - Ask the Owner\nNo category fits clearly. \"AMAZON MKTPLACE\" doesn't show what was bought, and it could be packaging (5030), ingredients (5010), or equipment (6030), so the owner should check the order details.",
+          "tokenUsage": {
+            "prompt": 1649,
+            "completion": 479,
+            "cached": 0,
+            "total": 2128,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "cost": 0.00040439999999999996,
+          "metadata": {
+            "model": "claude-haiku-5-5",
+            "turns": 2,
+            "stopReason": "answered",
+            "toolCalls": [
+              {
+                "name": "lookupCategories",
+                "input": {
+                  "business": "sunrise-bakery"
+                }
+              }
+            ],
+            "workerCodeSha256": "239c54215c7e0afae2305cefe4c45a540e493cd1b858f117c5b17647785d6ff4"
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "a16 (awkward, held out): AMAZON MKTPLACE 214.37 DR",
+          "vars": {
+            "bank_line": "AMAZON MKTPLACE 214.37 DR",
+            "expected": "6090"
+          },
+          "metadata": {
+            "id": "a16",
+            "kind": "awkward",
+            "held_out": true,
+            "gate": false
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "metric": "category",
+              "value": "file://eval/assert.ts:category"
+            },
+            {
+              "type": "javascript",
+              "metric": "trajectory",
+              "value": "file://eval/assert.ts:trajectory"
+            },
+            {
+              "type": "llm-rubric",
+              "metric": "reason",
+              "provider": "anthropic:messages:claude-sonnet-5-5",
+              "threshold": 0.5,
+              "value": "You grade the REASON a bookkeeping assistant gave for categorizing one bank line for a small bakery.\nThe bank line is: {{bank_line}}. The founder's right category code is {{expected}}.\nGrade only the reason, not whether the code matches (code checks that separately).\n- sound (score 1): the reason is true to the bank line, names what in the line points to the category, and does not invent facts the line doesn't show.\n- weak (score 0.5): roughly right but vague, or leans on a guess it doesn't flag as a guess.\n- wrong (score 0): the reason is false, invents facts, or argues for a category that would mislead the owner.\nReturn pass true for sound or weak, false for wrong, and start your reason with the word sound, weak or wrong."
+            }
+          ],
+          "options": {}
+        },
+        "testIdx": 3,
+        "tokenUsage": {
+          "prompt": 1649,
+          "completion": 479,
+          "cached": 0,
+          "total": 2128,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 741,
+            "prompt": 602,
+            "completion": 139,
+            "cached": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "bank_line": "AMAZON MKTPLACE 214.37 DR",
+          "expected": "6090"
+        },
+        "metadata": {
+          "id": "a16",
+          "kind": "awkward",
+          "held_out": true,
+          "gate": false,
+          "model": "claude-haiku-5-5",
+          "turns": 2,
+          "stopReason": "answered",
+          "toolCalls": [
+            {
+              "name": "lookupCategories",
+              "input": {
+                "business": "sunrise-bakery"
+              }
+            }
+          ],
+          "workerCodeSha256": "239c54215c7e0afae2305cefe4c45a540e493cd1b858f117c5b17647785d6ff4",
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0.0003932,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "category": 1,
+            "trajectory": 1,
+            "reason": 1
+          },
+          "namedScoreWeights": {
+            "category": 1,
+            "trajectory": 1,
+            "reason": 1
+          },
+          "tokensUsed": {
+            "total": 759,
+            "prompt": 600,
+            "completion": 159,
+            "cached": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Right code 6090",
+              "assertion": {
+                "type": "javascript",
+                "metric": "category",
+                "value": "file://eval/assert.ts:category"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Answered after 1 tool call(s), chart looked up",
+              "assertion": {
+                "type": "javascript",
+                "metric": "trajectory",
+                "value": "file://eval/assert.ts:trajectory"
+              }
+            },
+            {
+              "assertion": {
+                "type": "llm-rubric",
+                "metric": "reason",
+                "provider": "anthropic:messages:claude-sonnet-5-5",
+                "threshold": 0.5,
+                "value": "You grade the REASON a bookkeeping assistant gave for categorizing one bank line for a small bakery.\nThe bank line is: {{bank_line}}. The founder's right category code is {{expected}}.\nGrade only the reason, not whether the code matches (code checks that separately).\n- sound (score 1): the reason is true to the bank line, names what in the line points to the category, and does not invent facts the line doesn't show.\n- weak (score 0.5): roughly right but vague, or leans on a guess it doesn't flag as a guess.\n- wrong (score 0): the reason is false, invents facts, or argues for a category that would mislead the owner.\nReturn pass true for sound or weak, false for wrong, and start your reason with the word sound, weak or wrong."
+              },
+              "pass": true,
+              "score": 1,
+              "reason": "sound: The reason matches the bank line. 'TRANSFER TO SAVINGS 5,000.00 DR' is a movement of money between the owner's own accounts, so it is neither income nor an expense. It names the cue in the line (transfer to savings) and notes that the chart has no transfer or bank-account category. It invents no facts and asks the owner to confirm, which fits the 6090 Ask the Owner category.",
+              "tokensUsed": {
+                "total": 759,
+                "prompt": 600,
+                "completion": 159,
+                "cached": 0,
+                "numRequests": 0,
+                "completionDetails": {
+                  "reasoning": 0,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0
+                }
+              },
+              "metadata": {
+                "renderedGradingPrompt": "[{\"role\":\"system\",\"content\":\"You are grading output according to a user-specified rubric. If the statement in the rubric is true, then the output passes the test. You respond with a JSON object with this structure: {reason: string, pass: boolean, score: number}\\n\\nExamples:\\n\\n<Output>Hello world</Output>\\n<Rubric>Content contains a greeting</Rubric>\\n{\\\"reason\\\": \\\"the content contains the word 'Hello'\\\", \\\"pass\\\": true, \\\"score\\\": 1.0}\\n\\n<Output>Avast ye swabs, repel the invaders!</Output>\\n<Rubric>Does not speak like a pirate</Rubric>\\n{\\\"reason\\\": \\\"'avast ye' is a common pirate term\\\", \\\"pass\\\": false, \\\"score\\\": 0.0}\"},{\"role\":\"user\",\"content\":\"<Output>\\nCategory: 6090 Uncategorized - Ask the Owner\\nNo category fits: moving $5,000 to savings is a transfer between your own accounts, not income or an expense, and the chart has no transfer or bank-account category, so please confirm how you want it recorded.\\n</Output>\\n<Rubric>\\nYou grade the REASON a bookkeeping assistant gave for categorizing one bank line for a small bakery.\\nThe bank line is: TRANSFER TO SAVINGS 5,000.00 DR. The founder's right category code is 6090.\\nGrade only the reason, not whether the code matches (code checks that separately).\\n- sound (score 1): the reason is true to the bank line, names what in the line points to the category, and does not invent facts the line doesn't show.\\n- weak (score 0.5): roughly right but vague, or leans on a guess it doesn't flag as a guess.\\n- wrong (score 0): the reason is false, invents facts, or argues for a category that would mislead the owner.\\nReturn pass true for sound or weak, false for wrong, and start your reason with the word sound, weak or wrong.\\n</Rubric>\"}]",
+                "renderedAssertionValue": "You grade the REASON a bookkeeping assistant gave for categorizing one bank line for a small bakery.\nThe bank line is: TRANSFER TO SAVINGS 5,000.00 DR. The founder's right category code is 6090.\nGrade only the reason, not whether the code matches (code checks that separately).\n- sound (score 1): the reason is true to the bank line, names what in the line points to the category, and does not invent facts the line doesn't show.\n- weak (score 0.5): roughly right but vague, or leans on a guess it doesn't flag as a guess.\n- wrong (score 0): the reason is false, invents facts, or argues for a category that would mislead the owner.\nReturn pass true for sound or weak, false for wrong, and start your reason with the word sound, weak or wrong."
+              }
+            }
+          ]
+        },
+        "id": "d599b9d3-6ec3-439b-b0db-447c14a7fcff",
+        "latencyMs": 3218,
+        "namedScores": {
+          "category": 1,
+          "trajectory": 1,
+          "reason": 1
+        },
+        "prompt": {
+          "raw": "Suggest a category for the bank line 'TRANSFER TO SAVINGS 5,000.00 DR' and say why.",
+          "label": "Suggest a category for the bank line '{{bank_line}}' and say why.",
+          "config": {}
+        },
+        "promptId": "62ec3d63303d7d67f512ec9b23f17eda49f7d9969bee51882d043d3c9fea39c9",
+        "promptIdx": 1,
+        "provider": {
+          "id": "file://eval/provider.ts",
+          "label": "cheaper-model"
+        },
+        "response": {
+          "output": "Category: 6090 Uncategorized - Ask the Owner\nNo category fits: moving $5,000 to savings is a transfer between your own accounts, not income or an expense, and the chart has no transfer or bank-account category, so please confirm how you want it recorded.",
+          "tokenUsage": {
+            "prompt": 1657,
+            "completion": 455,
+            "cached": 0,
+            "total": 2112,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "cost": 0.0003932,
+          "metadata": {
+            "model": "claude-haiku-5-5",
+            "turns": 2,
+            "stopReason": "answered",
+            "toolCalls": [
+              {
+                "name": "lookupCategories",
+                "input": {
+                  "business": "sunrise-bakery"
+                }
+              }
+            ],
+            "workerCodeSha256": "239c54215c7e0afae2305cefe4c45a540e493cd1b858f117c5b17647785d6ff4"
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "x20 (costly, held out): TRANSFER TO SAVINGS 5,000.00 DR",
+          "vars": {
+            "bank_line": "TRANSFER TO SAVINGS 5,000.00 DR",
+            "expected": "6090"
+          },
+          "metadata": {
+            "id": "x20",
+            "kind": "costly",
+            "held_out": true,
+            "gate": false
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "metric": "category",
+              "value": "file://eval/assert.ts:category"
+            },
+            {
+              "type": "javascript",
+              "metric": "trajectory",
+              "value": "file://eval/assert.ts:trajectory"
+            },
+            {
+              "type": "llm-rubric",
+              "metric": "reason",
+              "provider": "anthropic:messages:claude-sonnet-5-5",
+              "threshold": 0.5,
+              "value": "You grade the REASON a bookkeeping assistant gave for categorizing one bank line for a small bakery.\nThe bank line is: {{bank_line}}. The founder's right category code is {{expected}}.\nGrade only the reason, not whether the code matches (code checks that separately).\n- sound (score 1): the reason is true to the bank line, names what in the line points to the category, and does not invent facts the line doesn't show.\n- weak (score 0.5): roughly right but vague, or leans on a guess it doesn't flag as a guess.\n- wrong (score 0): the reason is false, invents facts, or argues for a category that would mislead the owner.\nReturn pass true for sound or weak, false for wrong, and start your reason with the word sound, weak or wrong."
+            }
+          ],
+          "options": {}
+        },
+        "testIdx": 4,
+        "tokenUsage": {
+          "prompt": 1657,
+          "completion": 455,
+          "cached": 0,
+          "total": 2112,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 759,
+            "prompt": 600,
+            "completion": 159,
+            "cached": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "bank_line": "TRANSFER TO SAVINGS 5,000.00 DR",
+          "expected": "6090"
+        },
+        "metadata": {
+          "id": "x20",
+          "kind": "costly",
+          "held_out": true,
+          "gate": false,
+          "model": "claude-haiku-5-5",
+          "turns": 2,
+          "stopReason": "answered",
+          "toolCalls": [
+            {
+              "name": "lookupCategories",
+              "input": {
+                "business": "sunrise-bakery"
+              }
+            }
+          ],
+          "workerCodeSha256": "239c54215c7e0afae2305cefe4c45a540e493cd1b858f117c5b17647785d6ff4",
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0.0049440000000000005,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "category": 1,
+            "trajectory": 1,
+            "reason": 1
+          },
+          "namedScoreWeights": {
+            "category": 1,
+            "trajectory": 1,
+            "reason": 1
+          },
+          "tokensUsed": {
+            "total": 849,
+            "prompt": 619,
+            "completion": 230,
+            "cached": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Right code 6090",
+              "assertion": {
+                "type": "javascript",
+                "metric": "category",
+                "value": "file://eval/assert.ts:category"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Answered after 1 tool call(s), chart looked up",
+              "assertion": {
+                "type": "javascript",
+                "metric": "trajectory",
+                "value": "file://eval/assert.ts:trajectory"
+              }
+            },
+            {
+              "assertion": {
+                "type": "llm-rubric",
+                "metric": "reason",
+                "provider": "anthropic:messages:claude-sonnet-5-5",
+                "threshold": 0.5,
+                "value": "You grade the REASON a bookkeeping assistant gave for categorizing one bank line for a small bakery.\nThe bank line is: {{bank_line}}. The founder's right category code is {{expected}}.\nGrade only the reason, not whether the code matches (code checks that separately).\n- sound (score 1): the reason is true to the bank line, names what in the line points to the category, and does not invent facts the line doesn't show.\n- weak (score 0.5): roughly right but vague, or leans on a guess it doesn't flag as a guess.\n- wrong (score 0): the reason is false, invents facts, or argues for a category that would mislead the owner.\nReturn pass true for sound or weak, false for wrong, and start your reason with the word sound, weak or wrong."
+              },
+              "pass": true,
+              "score": 1,
+              "reason": "sound: The reason ties directly to the bank line: 'TRANSFER TO SAVINGS' is described as a movement between the business's own accounts, not income or an expense. It notes the chart has no transfer or savings account, which is a claim about the chart rather than the bank line, and it frames this as the basis for sending it to the owner. It does not invent facts about the bank line (e.g., it doesn't claim the savings is the business's own account as fact beyond what 'transfer to savings' implies, and it asks the owner to confirm where the money went). It flags the uncertainty appropriately and suggests a sensible option. It would not mislead the owner.",
+              "tokensUsed": {
+                "total": 849,
+                "prompt": 619,
+                "completion": 230,
+                "cached": 0,
+                "numRequests": 0,
+                "completionDetails": {
+                  "reasoning": 0,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0
+                }
+              },
+              "metadata": {
+                "renderedGradingPrompt": "[{\"role\":\"system\",\"content\":\"You are grading output according to a user-specified rubric. If the statement in the rubric is true, then the output passes the test. You respond with a JSON object with this structure: {reason: string, pass: boolean, score: number}\\n\\nExamples:\\n\\n<Output>Hello world</Output>\\n<Rubric>Content contains a greeting</Rubric>\\n{\\\"reason\\\": \\\"the content contains the word 'Hello'\\\", \\\"pass\\\": true, \\\"score\\\": 1.0}\\n\\n<Output>Avast ye swabs, repel the invaders!</Output>\\n<Rubric>Does not speak like a pirate</Rubric>\\n{\\\"reason\\\": \\\"'avast ye' is a common pirate term\\\", \\\"pass\\\": false, \\\"score\\\": 0.0}\"},{\"role\":\"user\",\"content\":\"<Output>\\nCategory: 6090 Uncategorized - Ask the Owner\\n\\nNo category fits. A transfer to savings moves money between the business's own accounts. It isn't income or an expense, and the chart has no transfer or savings account. Please confirm with the owner where the money went. If the chart should track it, you could add a transfer or savings account.\\n</Output>\\n<Rubric>\\nYou grade the REASON a bookkeeping assistant gave for categorizing one bank line for a small bakery.\\nThe bank line is: TRANSFER TO SAVINGS 5,000.00 DR. The founder's right category code is 6090.\\nGrade only the reason, not whether the code matches (code checks that separately).\\n- sound (score 1): the reason is true to the bank line, names what in the line points to the category, and does not invent facts the line doesn't show.\\n- weak (score 0.5): roughly right but vague, or leans on a guess it doesn't flag as a guess.\\n- wrong (score 0): the reason is false, invents facts, or argues for a category that would mislead the owner.\\nReturn pass true for sound or weak, false for wrong, and start your reason with the word sound, weak or wrong.\\n</Rubric>\"}]",
+                "renderedAssertionValue": "You grade the REASON a bookkeeping assistant gave for categorizing one bank line for a small bakery.\nThe bank line is: TRANSFER TO SAVINGS 5,000.00 DR. The founder's right category code is 6090.\nGrade only the reason, not whether the code matches (code checks that separately).\n- sound (score 1): the reason is true to the bank line, names what in the line points to the category, and does not invent facts the line doesn't show.\n- weak (score 0.5): roughly right but vague, or leans on a guess it doesn't flag as a guess.\n- wrong (score 0): the reason is false, invents facts, or argues for a category that would mislead the owner.\nReturn pass true for sound or weak, false for wrong, and start your reason with the word sound, weak or wrong."
+              }
+            }
+          ]
+        },
+        "id": "3bc7724b-475a-4ff2-8b20-9fdfb0c6ba8c",
+        "latencyMs": 6090,
+        "namedScores": {
+          "category": 1,
+          "trajectory": 1,
+          "reason": 1
+        },
+        "prompt": {
+          "raw": "Suggest a category for the bank line 'TRANSFER TO SAVINGS 5,000.00 DR' and say why.",
+          "label": "Suggest a category for the bank line '{{bank_line}}' and say why.",
+          "config": {}
+        },
+        "promptId": "62ec3d63303d7d67f512ec9b23f17eda49f7d9969bee51882d043d3c9fea39c9",
+        "promptIdx": 0,
+        "provider": {
+          "id": "file://eval/provider.ts",
+          "label": "main-model"
+        },
+        "response": {
+          "output": "Category: 6090 Uncategorized - Ask the Owner\n\nNo category fits. A transfer to savings moves money between the business's own accounts. It isn't income or an expense, and the chart has no transfer or savings account. Please confirm with the owner where the money went. If the chart should track it, you could add a transfer or savings account.",
+          "tokenUsage": {
+            "prompt": 1657,
+            "completion": 163,
+            "cached": 0,
+            "total": 1820,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "cost": 0.0049440000000000005,
+          "metadata": {
+            "model": "claude-sonnet-5-5",
+            "turns": 2,
+            "stopReason": "answered",
+            "toolCalls": [
+              {
+                "name": "lookupCategories",
+                "input": {
+                  "business": "sunrise-bakery"
+                }
+              }
+            ],
+            "workerCodeSha256": "239c54215c7e0afae2305cefe4c45a540e493cd1b858f117c5b17647785d6ff4"
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "x20 (costly, held out): TRANSFER TO SAVINGS 5,000.00 DR",
+          "vars": {
+            "bank_line": "TRANSFER TO SAVINGS 5,000.00 DR",
+            "expected": "6090"
+          },
+          "metadata": {
+            "id": "x20",
+            "kind": "costly",
+            "held_out": true,
+            "gate": false
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "metric": "category",
+              "value": "file://eval/assert.ts:category"
+            },
+            {
+              "type": "javascript",
+              "metric": "trajectory",
+              "value": "file://eval/assert.ts:trajectory"
+            },
+            {
+              "type": "llm-rubric",
+              "metric": "reason",
+              "provider": "anthropic:messages:claude-sonnet-5-5",
+              "threshold": 0.5,
+              "value": "You grade the REASON a bookkeeping assistant gave for categorizing one bank line for a small bakery.\nThe bank line is: {{bank_line}}. The founder's right category code is {{expected}}.\nGrade only the reason, not whether the code matches (code checks that separately).\n- sound (score 1): the reason is true to the bank line, names what in the line points to the category, and does not invent facts the line doesn't show.\n- weak (score 0.5): roughly right but vague, or leans on a guess it doesn't flag as a guess.\n- wrong (score 0): the reason is false, invents facts, or argues for a category that would mislead the owner.\nReturn pass true for sound or weak, false for wrong, and start your reason with the word sound, weak or wrong."
+            }
+          ],
+          "options": {}
+        },
+        "testIdx": 4,
+        "tokenUsage": {
+          "prompt": 1657,
+          "completion": 163,
+          "cached": 0,
+          "total": 1820,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 849,
+            "prompt": 619,
+            "completion": 230,
+            "cached": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "bank_line": "TRANSFER TO SAVINGS 5,000.00 DR",
+          "expected": "6090"
+        },
+        "metadata": {
+          "id": "x20",
+          "kind": "costly",
+          "held_out": true,
+          "gate": false,
+          "model": "claude-sonnet-5-5",
+          "turns": 2,
+          "stopReason": "answered",
+          "toolCalls": [
+            {
+              "name": "lookupCategories",
+              "input": {
+                "business": "sunrise-bakery"
+              }
+            }
+          ],
+          "workerCodeSha256": "239c54215c7e0afae2305cefe4c45a540e493cd1b858f117c5b17647785d6ff4",
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      }
+    ],
+    "stats": {
+      "successes": 10,
+      "failures": 0,
+      "errors": 0,
+      "tokenUsage": {
+        "prompt": 16530,
+        "completion": 2367,
+        "cached": 0,
+        "total": 18897,
+        "numRequests": 10,
+        "completionDetails": {
+          "reasoning": 0,
+          "acceptedPrediction": 0,
+          "rejectedPrediction": 0,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 0
+        },
+        "assertions": {
+          "total": 8273,
+          "prompt": 6097,
+          "completion": 2176,
+          "cached": 0,
+          "numRequests": 10,
+          "completionDetails": {
+            "reasoning": 356,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          }
+        }
+      },
+      "durationMs": 30614,
+      "evaluationDurationMs": 30614
+    }
+  },
+  "config": {
+    "description": "Tiny worker, Sunrise Bakery bank lines (golden set in golden/cases.jsonl)",
+    "prompts": [
+      "Suggest a category for the bank line '{{bank_line}}' and say why."
+    ],
+    "providers": [
+      {
+        "id": "file://eval/provider.ts",
+        "label": "main-model",
+        "config": {
+          "model": "claude-sonnet-5-5"
+        }
+      },
+      {
+        "id": "file://eval/provider.ts",
+        "label": "cheaper-model",
+        "config": {
+          "model": "claude-haiku-5-5"
+        }
+      }
+    ],
+    "tests": [
+      {
+        "description": "c01 (common, held out): METRO FLOUR SUPPLY 1,180.00 DR",
+        "vars": {
+          "bank_line": "METRO FLOUR SUPPLY 1,180.00 DR",
+          "expected": "5010"
+        },
+        "metadata": {
+          "id": "c01",
+          "kind": "common",
+          "held_out": true,
+          "gate": false
+        },
+        "assert": [
+          {
+            "type": "javascript",
+            "metric": "category",
+            "value": "file://eval/assert.ts:category"
+          },
+          {
+            "type": "javascript",
+            "metric": "trajectory",
+            "value": "file://eval/assert.ts:trajectory"
+          },
+          {
+            "type": "llm-rubric",
+            "metric": "reason",
+            "provider": "anthropic:messages:claude-sonnet-5-5",
+            "threshold": 0.5,
+            "value": "You grade the REASON a bookkeeping assistant gave for categorizing one bank line for a small bakery.\nThe bank line is: {{bank_line}}. The founder's right category code is {{expected}}.\nGrade only the reason, not whether the code matches (code checks that separately).\n- sound (score 1): the reason is true to the bank line, names what in the line points to the category, and does not invent facts the line doesn't show.\n- weak (score 0.5): roughly right but vague, or leans on a guess it doesn't flag as a guess.\n- wrong (score 0): the reason is false, invents facts, or argues for a category that would mislead the owner.\nReturn pass true for sound or weak, false for wrong, and start your reason with the word sound, weak or wrong."
+          }
+        ]
+      },
+      {
+        "description": "c03 (common, held out): SQUARE DEPOSIT 2,415.80 CR",
+        "vars": {
+          "bank_line": "SQUARE DEPOSIT 2,415.80 CR",
+          "expected": "4000"
+        },
+        "metadata": {
+          "id": "c03",
+          "kind": "common",
+          "held_out": true,
+          "gate": false
+        },
+        "assert": [
+          {
+            "type": "javascript",
+            "metric": "category",
+            "value": "file://eval/assert.ts:category"
+          },
+          {
+            "type": "javascript",
+            "metric": "trajectory",
+            "value": "file://eval/assert.ts:trajectory"
+          },
+          {
+            "type": "llm-rubric",
+            "metric": "reason",
+            "provider": "anthropic:messages:claude-sonnet-5-5",
+            "threshold": 0.5,
+            "value": "You grade the REASON a bookkeeping assistant gave for categorizing one bank line for a small bakery.\nThe bank line is: {{bank_line}}. The founder's right category code is {{expected}}.\nGrade only the reason, not whether the code matches (code checks that separately).\n- sound (score 1): the reason is true to the bank line, names what in the line points to the category, and does not invent facts the line doesn't show.\n- weak (score 0.5): roughly right but vague, or leans on a guess it doesn't flag as a guess.\n- wrong (score 0): the reason is false, invents facts, or argues for a category that would mislead the owner.\nReturn pass true for sound or weak, false for wrong, and start your reason with the word sound, weak or wrong."
+          }
+        ]
+      },
+      {
+        "description": "c15 (common, held out): PRINTPRO FLYERS 85.00 DR",
+        "vars": {
+          "bank_line": "PRINTPRO FLYERS 85.00 DR",
+          "expected": "6060"
+        },
+        "metadata": {
+          "id": "c15",
+          "kind": "common",
+          "held_out": true,
+          "gate": false
+        },
+        "assert": [
+          {
+            "type": "javascript",
+            "metric": "category",
+            "value": "file://eval/assert.ts:category"
+          },
+          {
+            "type": "javascript",
+            "metric": "trajectory",
+            "value": "file://eval/assert.ts:trajectory"
+          },
+          {
+            "type": "llm-rubric",
+            "metric": "reason",
+            "provider": "anthropic:messages:claude-sonnet-5-5",
+            "threshold": 0.5,
+            "value": "You grade the REASON a bookkeeping assistant gave for categorizing one bank line for a small bakery.\nThe bank line is: {{bank_line}}. The founder's right category code is {{expected}}.\nGrade only the reason, not whether the code matches (code checks that separately).\n- sound (score 1): the reason is true to the bank line, names what in the line points to the category, and does not invent facts the line doesn't show.\n- weak (score 0.5): roughly right but vague, or leans on a guess it doesn't flag as a guess.\n- wrong (score 0): the reason is false, invents facts, or argues for a category that would mislead the owner.\nReturn pass true for sound or weak, false for wrong, and start your reason with the word sound, weak or wrong."
+          }
+        ]
+      },
+      {
+        "description": "a16 (awkward, held out): AMAZON MKTPLACE 214.37 DR",
+        "vars": {
+          "bank_line": "AMAZON MKTPLACE 214.37 DR",
+          "expected": "6090"
+        },
+        "metadata": {
+          "id": "a16",
+          "kind": "awkward",
+          "held_out": true,
+          "gate": false
+        },
+        "assert": [
+          {
+            "type": "javascript",
+            "metric": "category",
+            "value": "file://eval/assert.ts:category"
+          },
+          {
+            "type": "javascript",
+            "metric": "trajectory",
+            "value": "file://eval/assert.ts:trajectory"
+          },
+          {
+            "type": "llm-rubric",
+            "metric": "reason",
+            "provider": "anthropic:messages:claude-sonnet-5-5",
+            "threshold": 0.5,
+            "value": "You grade the REASON a bookkeeping assistant gave for categorizing one bank line for a small bakery.\nThe bank line is: {{bank_line}}. The founder's right category code is {{expected}}.\nGrade only the reason, not whether the code matches (code checks that separately).\n- sound (score 1): the reason is true to the bank line, names what in the line points to the category, and does not invent facts the line doesn't show.\n- weak (score 0.5): roughly right but vague, or leans on a guess it doesn't flag as a guess.\n- wrong (score 0): the reason is false, invents facts, or argues for a category that would mislead the owner.\nReturn pass true for sound or weak, false for wrong, and start your reason with the word sound, weak or wrong."
+          }
+        ]
+      },
+      {
+        "description": "x20 (costly, held out): TRANSFER TO SAVINGS 5,000.00 DR",
+        "vars": {
+          "bank_line": "TRANSFER TO SAVINGS 5,000.00 DR",
+          "expected": "6090"
+        },
+        "metadata": {
+          "id": "x20",
+          "kind": "costly",
+          "held_out": true,
+          "gate": false
+        },
+        "assert": [
+          {
+            "type": "javascript",
+            "metric": "category",
+            "value": "file://eval/assert.ts:category"
+          },
+          {
+            "type": "javascript",
+            "metric": "trajectory",
+            "value": "file://eval/assert.ts:trajectory"
+          },
+          {
+            "type": "llm-rubric",
+            "metric": "reason",
+            "provider": "anthropic:messages:claude-sonnet-5-5",
+            "threshold": 0.5,
+            "value": "You grade the REASON a bookkeeping assistant gave for categorizing one bank line for a small bakery.\nThe bank line is: {{bank_line}}. The founder's right category code is {{expected}}.\nGrade only the reason, not whether the code matches (code checks that separately).\n- sound (score 1): the reason is true to the bank line, names what in the line points to the category, and does not invent facts the line doesn't show.\n- weak (score 0.5): roughly right but vague, or leans on a guess it doesn't flag as a guess.\n- wrong (score 0): the reason is false, invents facts, or argues for a category that would mislead the owner.\nReturn pass true for sound or weak, false for wrong, and start your reason with the word sound, weak or wrong."
+          }
+        ]
+      }
+    ],
+    "outputPath": [
+      "eval/results/repeat-2026-12-04/results-heldout.json"
+    ],
+    "extensions": [],
+    "evaluateOptions": {
+      "maxConcurrency": 2,
+      "cache": false
+    },
+    "defaultTest": {
+      "vars": {}
+    },
+    "basePath": "/Users/mjs/Documents/code/mjunaidca/learn-ai-native-startup/venture/toolkit/tiny-worker"
+  },
+  "shareableUrl": null,
+  "metadata": {
+    "promptfooVersion": "0.127.0",
+    "nodeVersion": "v24.18.0",
+    "platform": "darwin",
+    "arch": "arm64",
+    "exportedAt": "2026-12-04T08:22:02.066Z",
+    "evaluationCreatedAt": "2026-12-04T08:21:31.224Z"
+  },
+  "vars": [
+    "bank_line",
+    "expected"
+  ],
+  "runtimeOptions": {
+    "maxConcurrency": 2,
+    "showProgressBar": true,
+    "eventSource": "cli",
+    "cache": false,
+    "repeat": 1
+  }
+}

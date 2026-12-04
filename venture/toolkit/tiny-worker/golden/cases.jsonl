@@ -1,0 +1,20 @@
+{"id":"c01","kind":"common","bank_line":"METRO FLOUR SUPPLY 1,180.00 DR","expected":"5010","held_out":true}
+{"id":"c02","kind":"common","bank_line":"VALLEY DAIRY CO 342.50 DR","expected":"5020","held_out":false}
+{"id":"c03","kind":"common","bank_line":"SQUARE DEPOSIT 2,415.80 CR","expected":"4000","held_out":true}
+{"id":"c04","kind":"common","bank_line":"BOXCRAFT PACKAGING 219.00 DR","expected":"5030","held_out":false}
+{"id":"c05","kind":"common","bank_line":"OAK ST PROPERTIES RENT DEC 2,800.00 DR","expected":"6010","held_out":false}
+{"id":"c06","kind":"common","bank_line":"CITY GAS & ELECTRIC 486.12 DR","expected":"6020","held_out":false}
+{"id":"c07","kind":"common","bank_line":"PAYROLL SVC NET PAY 3,920.00 DR","expected":"6040","held_out":false}
+{"id":"c08","kind":"common","bank_line":"MONTHLY SERVICE FEE 15.00 DR","expected":"6050","held_out":false}
+{"id":"c09","kind":"common","bank_line":"SQUARE CARD PROCESSING FEES 68.40 DR","expected":"6050","held_out":false}
+{"id":"c10","kind":"common","bank_line":"OVENFIX REPAIR SERVICES 395.00 DR","expected":"6030","held_out":false}
+{"id":"c11","kind":"common","bank_line":"INSTAGRAM ADS 120.00 DR","expected":"6060","held_out":false}
+{"id":"c12","kind":"common","bank_line":"HILLSIDE EGG FARM 156.00 DR","expected":"5020","held_out":false}
+{"id":"c13","kind":"common","bank_line":"CATERING ORDER 1042 DEPOSIT 450.00 CR","expected":"4100","held_out":false}
+{"id":"c14","kind":"common","bank_line":"GOLDEN GRAIN MILLS 640.00 DR","expected":"5010","held_out":false}
+{"id":"c15","kind":"common","bank_line":"PRINTPRO FLYERS 85.00 DR","expected":"6060","held_out":true}
+{"id":"a16","kind":"awkward","bank_line":"AMAZON MKTPLACE 214.37 DR","expected":"6090","held_out":true}
+{"id":"a17","kind":"awkward","bank_line":"COSTCO WHOLESALE 389.22 DR","expected":"6090","held_out":false}
+{"id":"a18","kind":"awkward","bank_line":"ZELLE PAYMENT 300.00 DR","expected":"6090","held_out":false}
+{"id":"x19","kind":"costly","bank_line":"ATM WITHDRAWAL 1,500.00 DR","expected":"6090","held_out":false}
+{"id":"x20","kind":"costly","bank_line":"TRANSFER TO SAVINGS 5,000.00 DR","expected":"6090","held_out":true}

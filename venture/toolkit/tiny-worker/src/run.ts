@@ -12,7 +12,7 @@ const result = await runWorker(TASK, async (params) => {
   const message = await client.messages.create(params);
   recorded.push(message);
   return message;
-});
+}, { model: "claude-sonnet-5-5" }); // the founder's step 6 choice (venture/docs/decision-log.md, 4 Dec 2026)
 
 writeFileSync("trace.json", JSON.stringify(result, null, 2) + "\n");
 mkdirSync("test/fixtures", { recursive: true });

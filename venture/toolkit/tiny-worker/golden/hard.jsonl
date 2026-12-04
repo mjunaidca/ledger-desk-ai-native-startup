@@ -1,0 +1,10 @@
+{"id":"h01","kind":"hard","bank_line":"METRO FLOUR SUPPLY REFUND 120.00 CR","expected":"5010","held_out":false}
+{"id":"h02","kind":"hard","bank_line":"SBA LOAN PMT 1,250.00 DR","expected":"6090","held_out":false}
+{"id":"h03","kind":"hard","bank_line":"STATE DEPT REVENUE SALES TAX 612.40 DR","expected":"6090","held_out":false}
+{"id":"h04","kind":"hard","bank_line":"IRS USATAXPYMT 2,000.00 DR","expected":"6090","held_out":false}
+{"id":"h05","kind":"hard","bank_line":"SQUARE CHARGEBACK 85.00 DR","expected":"6090","held_out":false}
+{"id":"h06","kind":"hard","bank_line":"VENMO FROM CUSTOMER 60.00 CR","expected":"4000","held_out":false}
+{"id":"h07","kind":"hard","bank_line":"RESTAURANT DEPOT 1,940.55 DR","expected":"6090","held_out":false}
+{"id":"h08","kind":"hard","bank_line":"KITCHENPRO NEW MIXER 3,400.00 DR","expected":"6090","held_out":false}
+{"id":"h09","kind":"hard","bank_line":"CASH DEPOSIT 780.00 CR","expected":"6090","held_out":false}
+{"id":"h10","kind":"hard","bank_line":"GEICO INSURANCE 210.00 DR","expected":"6090","held_out":false}

@@ -1,0 +1,5 @@
+# Large video files and intermediate recordings stay out of git
+*.mp4
+*.webm
+*.mov
+build/

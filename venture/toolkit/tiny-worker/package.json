@@ -2,17 +2,24 @@
   "name": "tiny-worker",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=24" },
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
     "start": "node --env-file=.env --import tsx src/run.ts",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "eval:tune": "EVAL_SPLIT=tune EVAL_MAX_USD=1 promptfoo eval --env-file .env -o eval/results/results-tune.json",
+    "eval:heldout": "EVAL_SPLIT=heldout EVAL_MAX_USD=1 promptfoo eval --env-file .env -o eval/results/results-heldout.json",
+    "eval:hard": "EVAL_SPLIT=hard EVAL_MAX_USD=1 promptfoo eval --env-file .env -o eval/results/results-hard.json",
+    "report": "tsx scripts/report.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.16.0"
   },
   "devDependencies": {
     "@types/node": "^24.19.4",
+    "promptfoo": "^0.127.0",
     "tsx": "^4.23.15",
     "typescript": "^5.9.3",
     "vitest": "^5.1.2"

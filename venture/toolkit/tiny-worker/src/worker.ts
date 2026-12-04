@@ -2,10 +2,12 @@
 import type Anthropic from "@anthropic-ai/sdk";
 import { lookupCategories, lookupCategoriesTool } from "./tool.ts";
 
+import { PRICES, type Price } from "./prices.ts";
+
+// The default model. Step 6 runs the same worker on other models by passing options to runWorker.
+// It stays Haiku so step 2's recorded fixture (test/fixtures/metro-flour.json, a Haiku run) still matches; src/run.ts passes Sonnet 5.5, the founder's step 6 choice.
 export const MODEL = "claude-haiku-5-5";
-// Haiku 5.5 price in US dollars per million tokens, for prompts under 100K tokens
-// (Anthropic's pricing table as of November 2026; check the pricing page before relying on it).
-export const PRICE = { inputPerMillion: 0.1, outputPerMillion: 0.5 };
+export const PRICE: Price = PRICES[MODEL]!;
 
 // Our caps, not the model's: a confused model can't stop itself, so code must.
 export const MAX_TURNS = 5;
@@ -14,6 +16,7 @@ export const MAX_COST_USD = 0.05;
 // The instructions. The "no fit" rule is here because a wrong number is the owner's biggest fear.
 export const SYSTEM = `You help a small business owner categorize bank lines.
 Always call lookupCategories for "sunrise-bakery" first. Suggest exactly one category from that list, with its code, and say why in one or two sentences.
+Start your answer with the line "Category: <code> <name>", then give the reason on the next line.
 If no category clearly fits, say "No category fits" and suggest 6090 Uncategorized - Ask the Owner. Never invent a category.`;
 
 export type StopReason = "answered" | "turn_cap" | "cost_cap" | "model_stopped";
@@ -44,11 +47,16 @@ export type RunResult = {
 // The model call is passed in, so the real run uses the API and tests use saved answers (no key).
 export type CallModel = (params: Anthropic.MessageCreateParamsNonStreaming) => Promise<Anthropic.Message>;
 
-export function costOf(usage: Anthropic.Usage): number {
-  return (usage.input_tokens * PRICE.inputPerMillion + usage.output_tokens * PRICE.outputPerMillion) / 1_000_000;
+export function costOf(usage: Anthropic.Usage, price: Price = PRICE): number {
+  return (usage.input_tokens * price.inputPerMillion + usage.output_tokens * price.outputPerMillion) / 1_000_000;
 }
 
-export async function runWorker(task: string, callModel: CallModel): Promise<RunResult> {
+export type WorkerOptions = { model?: string };
+
+export async function runWorker(task: string, callModel: CallModel, options: WorkerOptions = {}): Promise<RunResult> {
+  const model = options.model ?? MODEL;
+  const price = PRICES[model];
+  if (!price) throw new Error(`No price for ${model} in src/prices.ts: add it before running, so every call has a cost.`);
   const messages: Anthropic.MessageParam[] = [{ role: "user", content: task }];
   const calls: TraceCall[] = [];
   let totalCostUsd = 0;
@@ -59,13 +67,13 @@ export async function runWorker(task: string, callModel: CallModel): Promise<Run
     const sent = structuredClone(messages); // a copy, so the trace shows what this call saw
     const started = Date.now();
     const response = await callModel({
-      model: MODEL,
+      model,
       max_tokens: 2000,
       system: SYSTEM,
       tools: [lookupCategoriesTool],
       messages,
     });
-    const costUsd = costOf(response.usage);
+    const costUsd = costOf(response.usage, price);
     totalCostUsd += costUsd;
 
     // Run every tool the model asked for. Our code runs it; the model only asks.
@@ -113,7 +121,7 @@ export async function runWorker(task: string, callModel: CallModel): Promise<Run
     // Stop 4 is the for-loop itself: after MAX_TURNS calls it ends with stopReason "turn_cap".
   }
 
-  return { model: MODEL, task, answer, stopReason, turns: calls.length, totalCostUsd, calls };
+  return { model, task, answer, stopReason, turns: calls.length, totalCostUsd, calls };
 }
 
 function runTool(name: string, input: unknown): string {
