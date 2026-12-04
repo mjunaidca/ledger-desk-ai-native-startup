@@ -55,4 +55,5 @@ Every decision is mine.
 - `venture/evidence/`: anonymized evidence (interview notes from step 11 on; competitor pages). Names, contact details and outreach lists stay outside Git.
 - `venture/founder-bio.md`: one page on the founder.
 - `venture/docs/founder-journey.md`: before and after each step (Claude's view, plus one line of mine); add an entry at the end of every step, before the commit.
+- `venture/docs/learn-next-tracker.md`: every learn-next line and to-do from my NOTES, in my exact words, with number, due date and status; at the end of every step, before the commit, add that step's new lines and update each status, marking "done" only with a link to the file that shows it (chosen by me, 4 December 2026).
 - Each step's `NOTES.md` and `bootcamp-feedback.md`: the founder's notes, and observations about the academy.
