@@ -57,6 +57,14 @@ Before writing the wall tests, I would decide which role owns each table. Postgr
 <!-- Rewritten by Claude at my request on 2026-12-04, from my words: "I will decide which Postgres features to use when designing the next thing. And will always use RLS". -->
  And will always us RLS
 
+## Practice questions (answered 4 Dec 2026, after the tag)
+
+Answered on my own, no AI, before opening the answers. Claude placed my letters and scored them against the answer key (letters and domain lines only).
+
+My answers: 1 A, 2 C, 3 B, 4 C+D, 5 A, 6 B, 7 D (guess), 8 B, 9 C, 10 A
+Score: 10/10 (right but guessed: 1, Q7)
+Missed: none
+
 ## Reflection
 - **What I learned:** with FORCE off, Postgres skips policies and the owner sees every shop's rows.
 - **What was hard, and how I got past it:** understanding the Postgres RLS part; the FORCE-off test run and its failures got me past it. Once done, it feels easy and makes Postgres more reliable to use.
