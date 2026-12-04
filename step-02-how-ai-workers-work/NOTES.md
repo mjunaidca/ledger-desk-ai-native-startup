@@ -48,6 +48,14 @@ My own words, rewritten after this step's run (3 December 2026). Claude joined m
 
 I will set up the workspace and make all choices before the build brief.
 
+## Practice questions (answered 4 Dec 2026, after the tag)
+
+Answered on my own, no AI, before opening the answers. Claude placed my letters and scored them against the answer key (letters and domain lines only).
+
+My answers: 1 D, 2 C, 3 A, 4 B, 5 C+D, 6 A (guess), 7 A, 8 C, 9 D, 10 A
+Score: 9/10 (right but guessed: 0)
+Missed: Q6 (my guess). Domain 1 (1.3)
+
 ## Reflection
 
 - What I learned: I didn't know about workspaces this morning, and now I know them well. I knew the agent loop well before this step, so it was revision for me.
