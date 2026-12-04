@@ -46,6 +46,14 @@ Independent check: Codex graded the step against the rubric after round 2 (evide
 
 I will set up and run evals from the start, even when I am building an AI worker or components of a worker. For this I will get a domain expert and prepare a golden data set, then pick the best-fit model and make quantitative decisions.
 
+## Practice questions (answered 4 Dec 2026, after the tag)
+
+Answered on my own, no AI, before opening the answers. Claude placed my letters and scored them against the answer key (letters and domain lines only). These are the academy's questions, not the Claude-written quiz in my-quiz.md.
+
+My answers: 1 B, 2 D, 3 A+C, 4 B, 5 D (guess), 6 A, 7 C (guess), 8 D, 9 C, 10 A
+Score: 10/10 (right but guessed: 2, Q5 and Q7)
+Missed: none
+
 ## Reflection
 
 - **What I learned:** I have learned how to build a golden data set and then run evals to do measured development for AI workers. It's what makes model selection and the overall AI worker more dependable. Haiku and Sonnet both scored 15/15 on easy lines; only the hard ones separated them (fact suggested by Claude, picked by me).
