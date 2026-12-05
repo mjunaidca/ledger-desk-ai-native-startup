@@ -162,4 +162,4 @@ Claude's view, from this step's files and messages.
 
 **In one line (Claude):** the founder now has a record that can prove who approved what, and learned the hard way that an AI's review, however good, is not a person's yes.
 
-**In my words:**
+**In my words:** "How shall founders define their roles and responsibilities and later how to interact with domain expert and discuss your idea to get their response. I drafted a msg that was sent to them in text. And used AI in different roles with an in-depth discussion on each aspect." (my reflection line from the step 8 NOTES, placed here by Claude at my request on 5 December 2026, 12:46 UTC)
