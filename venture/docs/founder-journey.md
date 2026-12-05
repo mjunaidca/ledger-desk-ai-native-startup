@@ -182,4 +182,4 @@ Claude's view, from this step's files and messages.
 
 **In one line (Claude):** the founder's guesses became numbers that can be wrong, and the first sum already said the owner's pain may be too small to pay for.
 
-**In my words:**
+**In my words:** "how to write problem hypothesis and why it's essential to work on after deciding on an idea and finding a domain expert" (my reflection line from the step 9 NOTES, placed here by Claude at my request on 5 December 2026, 17:46 UTC)
