@@ -1,0 +1,303 @@
+{
+  "format": 1,
+  "build_id": "sha256:46cac9edd7de46d6204387ceab9c5695ec666fa04f33bb79464695060bc32404",
+  "ksor_version": "0.0.61",
+  "okf": {
+    "version": "0.2",
+    "commit": "ad30107c31c06aec8a7d5636e0d1058118604e6f",
+    "spec_sha256": "26aa5da029278939f914e578107242d9607d4f2dc5fe153272b82f9ed1030101"
+  },
+  "source_commit": null,
+  "dirty": true,
+  "as_of": "2026-12-05T12:21:21.558Z",
+  "drafts": "hidden",
+  "instance_sha256": "80e4b9cd0e3084d822734aec8985181b854690aac63b8316f80f11de8e5c6755",
+  "policy_sha256": "a0dbf635f1cf5c560f579b66e60bc16a1770e0cde0d626cb1828f3ba16982e59",
+  "people_sha256": "1dcdb7956af774320751fe29049f615b4fac37948d09f0b6daac335c16caad4a",
+  "ledger_sha256": "17e0c4df4bebb12ff8671f903b2626215468fdd0961ec953856ae7459aa35e92",
+  "ledger_entries": [
+    {
+      "id": "2026-12-05T11:10:33.903Z-c6f5ef",
+      "digest": "14064aae650ec796a36fe72faf2567378e0a73387286cde1f6392c7e50998d3c"
+    },
+    {
+      "id": "2026-12-05T11:13:37.178Z-521ce8",
+      "digest": "23d6b7797bc71c42d23688f76e8b4549ba70472a006f72861a6f1e6b4c78df67"
+    }
+  ],
+  "audiences": {
+    "registry": [],
+    "viewers": {
+      "public": [
+        "public"
+      ]
+    }
+  },
+  "documents": [
+    {
+      "path": "about.md",
+      "sha256": "692f7aba834593b759db7bbf87448c9bd684c897f8e9da945047f27e1ae44a29",
+      "status": "draft",
+      "audience": [
+        "public"
+      ],
+      "admitted": []
+    },
+    {
+      "path": "not-covered-yet.md",
+      "sha256": "9f3ffa366cd51e10793e409522e5095233554db0a1c2af789a144629b6ae985e",
+      "status": "draft",
+      "audience": [
+        "public"
+      ],
+      "admitted": []
+    },
+    {
+      "path": "rules/00a-flags-and-corrections.md",
+      "sha256": "c44828c41179951d0f161f21e14eb99b868237cbbc3673dba44739778c05517e",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/00b-setup-sheet.md",
+      "sha256": "c8dbc3f5d47912733b72016713154817d5ea17ff6f89b6b8a56b19f06875e94e",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/01-customer-deposits.md",
+      "sha256": "90ff44f422b156e73ac4c810ea49d25b0aeae718d8150e73c90e01c10abfbef1",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/02-retainage.md",
+      "sha256": "6a7ab9b67b782026840e3ff5c50c3c232ec6216d062efcdf8bb20b80f62016db",
+      "status": "draft",
+      "audience": [
+        "public"
+      ],
+      "admitted": []
+    },
+    {
+      "path": "rules/03-equipment-bought-for-a-job.md",
+      "sha256": "6215ae1f7986291f8dbf33217b2e7dffb7a6ca788e938928f15e136854ef3267",
+      "status": "draft",
+      "audience": [
+        "public"
+      ],
+      "admitted": []
+    },
+    {
+      "path": "rules/04-subcontractor-payments.md",
+      "sha256": "86ccae77e547e45fd356f0d91a56483687b3d59cf723c4675ccfd2c39716215d",
+      "status": "draft",
+      "audience": [
+        "public"
+      ],
+      "admitted": []
+    },
+    {
+      "path": "rules/05-personal-bill-on-business-card.md",
+      "sha256": "3ab49a547ec937ada165fe5da486eb2ddfa91f855db7e6cc9349b111aceb3b49",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/06-owner-takes-cash.md",
+      "sha256": "c0b921de1dec0edc8b4f8f4f5f26358801ce9d61fe2bbfb0a5835fbf346edcf0",
+      "status": "draft",
+      "audience": [
+        "public"
+      ],
+      "admitted": []
+    },
+    {
+      "path": "rules/07-sales-tax-on-materials.md",
+      "sha256": "1f58ee98bd5edec058a6fb6c53369528ca3401d466fbc59f212500a5938ff4e5",
+      "status": "draft",
+      "audience": [
+        "public"
+      ],
+      "admitted": []
+    },
+    {
+      "path": "rules/08-mixed-use-costs.md",
+      "sha256": "12bdba70b62569e6cfe9bcdc85fc34112d1079e943cb8e20efac2e2b5d55079c",
+      "status": "draft",
+      "audience": [
+        "public"
+      ],
+      "admitted": []
+    },
+    {
+      "path": "rules/09-warranty-callback.md",
+      "sha256": "c47164644025bcc50e082f41cce2445eeca1191448eb175e811ae25a7ebbc974",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/10-month-close.md",
+      "sha256": "b0607e9d0edb328e58e934c9de92cf9a086bac3370f630c5fb3b6cced2b63c29",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/11-questions-for-the-owners-accountant.md",
+      "sha256": "623dca74dd6303daba5e263796117e2263ad0fad4f03140508666062c06bfd9e",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/12-evidence-for-every-entry.md",
+      "sha256": "ff3256e2821aeb163baae28c95b74c020d3d72e5d4a72dfb60491684758b1f8a",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/13-refunds-to-customers.md",
+      "sha256": "f3246a62a01dbb39f109501514fa9536c539c7c9467988fd3890f3b354001dd1",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/14-supplier-refunds-and-credits.md",
+      "sha256": "93d55f96a00808e7f939fcd1092170c8b806df39d6d5037b6ee86dcdccd4d42d",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/15-loan-payments.md",
+      "sha256": "066318f3fd9c149ec498d0fae08003e12a2bddf91892e94cca28b432ba7f56f8",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/16-card-processing-fees.md",
+      "sha256": "d1c077b045ec695d14858d70eda46ed6d15f982b67be083beb6cfa18d6962b47",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/17-one-event-recorded-once.md",
+      "sha256": "bdb57b4c781e2e402d6a63fae4420915484b99cff33dc90bdd2a06a7153b3111",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/18-business-bill-paid-personally.md",
+      "sha256": "238400de3f291bb60ae26fa4e9f45265ecdd8b29f51c8c26a7bf6db21ca3a5ba",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/19-payroll-from-a-payroll-provider.md",
+      "sha256": "dc04f35d6e76842016f42ee3b3349205f1e94efaa269110fd6c1e795a1fb6ea4",
+      "status": "draft",
+      "audience": [
+        "public"
+      ],
+      "admitted": []
+    },
+    {
+      "path": "rules/20-labour-on-jobs.md",
+      "sha256": "bb678a3dc7cc621959107577abccb12dffc6c2ca9c7bc1907e8c4c8556b3ee29",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    }
+  ],
+  "companions": [],
+  "assets": [],
+  "indexes": [
+    {
+      "path": "index.md",
+      "sha256": "54905d609813f77cdade970d34fcb8c7cfdf38ad7c550f272e3150d98dca4fe3"
+    },
+    {
+      "path": "rules/index.md",
+      "sha256": "f50b8a3aa530cfb6317027f67bcd4f560ab42c5a0dca43bada233e7d26d6287d"
+    }
+  ],
+  "bundles": [
+    {
+      "viewer": "public",
+      "sha256": "fd65672e866e487d028cc68ddc86d75df3d7799293dff656117c57de9d237622",
+      "files": 17
+    }
+  ]
+}

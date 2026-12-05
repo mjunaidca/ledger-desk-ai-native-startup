@@ -143,3 +143,23 @@ One entry per step, added at the end of the step before the commit. The table is
 **In one line (Claude):** a builder with an idea became a founder with a testable bet and a date that can kill it.
 
 **In my words:**
+
+## Step 8: The founding pair (4 and 5 December 2026)
+
+Claude's view, from this step's files and messages.
+
+| | Before | After |
+| --- | --- | --- |
+| The venture | A vertical and a sentence; the rules of the work lived only in Claude's answers | 22 written bookkeeping rules in an approved knowledge record; 15 approved, 7 held as drafts because they touch US tax or have open points |
+| Next move | "Find a qualified reviewer by the end of step 8" | Version 2: five more approved rules, a US CPA or enrolled agent for the tax rules, and a qualified monthly reviewer before any client's month |
+| Who's responsible | "A qualified reviewer on my team", not found | A CA finalist as committed expert for bookkeeping rules; I decide everything else; a disputed rule comes down the same day; the monthly reviewer is still nobody |
+| Evidence | Three opinions from professionals, none committed | Gate tests, a guard broken on purpose, a takedown and lift on the real record; the expert's yes and signature are my reports of messages kept outside Git |
+| Use of AI | Claude drafts, Codex checks | Three AIs in the loop: Claude drafted, the finalist's assistant reviewed six times and caught Claude's errors, and its note was briefly recorded as the expert's approval |
+| Deciding | Mostly accepted Claude's picks | Three decisions made against or beyond Claude's advice (interim approval, treating a reply as approval, keeping the approvals on the finalist's typed yes) |
+| Rules | "Claude never records an approval" as a sentence | The same rule enforced by the build, plus a new one: only words the expert types themselves count |
+
+**Not changed yet:** the step's target of twenty approved rules is not met (15); no US reviewer and no monthly reviewer; eight decision reasons are unwritten; I still move fast past reading (19 approvals in 43 seconds in the morning, an example command run on the real record); no customer has been spoken to.
+
+**In one line (Claude):** the founder now has a record that can prove who approved what, and learned the hard way that an AI's review, however good, is not a person's yes.
+
+**In my words:**

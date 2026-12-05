@@ -1,0 +1,9 @@
+Approval gate test and build after the sixth review's four fixes (22 rule files: 0a, 0b, 1 to 20)
+Run by Claude in its cloud shell at 2026-12-05T10:52:20Z, on the same files that are now in venture/ksor/
+(ksor 0.0.61 with Node 24; rule 0a on the Mac was compared by checksum).
+Not run on the founder's Mac yet: venture/ksor/build.lock.json there is still the 08:22 UTC build.
+
+ksor build: 24 document(s), 0 admitted to a machine surface at 2026-12-05T10:52:20.717Z   (every rule is a draft)
+
+bash system/tests/approval-gate.sh
+8 passed, 0 failed   (the same eight checks as in approval-gate-run-2026-12-05-fourth-wording.txt)

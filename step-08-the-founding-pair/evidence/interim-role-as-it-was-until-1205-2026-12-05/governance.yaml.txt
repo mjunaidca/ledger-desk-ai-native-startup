@@ -1,0 +1,27 @@
+# Ledger Desk's governance policy: who has authority over this record.
+# Roles only, never names: the person behind each role is recorded outside Git.
+#
+# - human:expert is Ledger Desk's committed expert (step 8). Only this role may
+#   approve a rule in knowledge/rules/, so `ksor build` refuses an approval from
+#   anyone else, including the founder (human:founder) and Claude or Codex.
+# - A rule must also be countersigned by a qualified accountant before any pilot
+#   client relies on it (decision log, 4 December 2026). That countersign is a
+#   `verified:` entry by human:qualified-reviewer; ksor does not gate it, so the
+#   founder checks it before step 26.
+# - Until 19 December 2026 the founder may also approve a rule, as
+#   human:founder-interim (founder's decision, 5 December 2026). Every interim
+#   approval carries `stale_after` no later than the end of 19 December 2026
+#   (Pakistan time), so it drops out of every machine surface unless the expert
+#   re-approves it; system/tests/approval-gate.sh checks this. Claude and Codex
+#   are never approvers, interim or otherwise.
+# - Either the expert or the founder may take a rule down (withdraw it from every
+#   machine surface at once), because stopping a wrong rule should never wait.
+version: "0.1"
+ownership:
+  - scope: { paths: ["rules/"] }
+    owner: human:expert
+approval_authorities:
+  - scope: { paths: ["rules/"] }
+    actors: [human:expert, human:founder-interim]
+takedown_authorities:
+  actors: [human:expert, human:founder]

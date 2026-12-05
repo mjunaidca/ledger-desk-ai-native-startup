@@ -1,0 +1,24 @@
+# Rules
+
+* [Words every rule uses: pending, question open, no document, corrections](00a-flags-and-corrections.md) - Defines the three flags every rule uses, the three levels of an open question, what happens when the owner has no accountant, and how a locked month is corrected.
+* [The setup sheet](00b-setup-sheet.md) - One sheet of answers the rules depend on, collected once for each business from its accountant and its owner, and reviewed each year.
+* [A customer's deposit before the job starts](01-customer-deposits.md) - Always record a deposit taken before the work as money owed to the customer, apply it at the invoice, and give the accountant a list of open deposits for tax.
+* [Stage billing with retainage held back](02-retainage.md) - Record retainage apart from ordinary receivables, keep a list by job with its release terms, and test that it is not income on a cash-basis report.
+* [Equipment or materials bought for one job](03-equipment-bought-for-a-job.md) - Charge installed materials to the job, follow the setup sheet for stock, and record kept equipment as small tools or a fixed asset by the accountant's limit.
+* [Payments to subcontractors and the year-end 1099](04-subcontractor-payments.md) - Record subcontractor payments on the job under the subcontractor's own name, keep the W-9, the insurance certificate and yearly totals by payment group, and leave the 1099 filing to the owner's accountant.
+* [A personal bill paid on the business card](05-personal-bill-on-business-card.md) - Record a personal bill paid from the business as money the owner took out, never as a business expense, and show the monthly total.
+* [The owner takes money out](06-owner-takes-cash.md) - Record money the owner takes out, including personal tax paid from the business, according to the business type on the setup sheet.
+* [Sales tax on materials and jobs](07-sales-tax-on-materials.md) - Record sales tax by the owner's accountant's standing written instruction for each type of contract, and never decide the tax treatment ourselves.
+* [Fuel or a phone used for both business and personal](08-mixed-use-costs.md) - Take the business share once in writing for each vehicle or phone, apply it the way the setup sheet says, and never guess it.
+* [A free warranty callback](09-warranty-callback.md) - Charge a free warranty callback to the original job in the current open month, and match any credit from the part's maker to the same job.
+* [When a month is closed](10-month-close.md) - Close a month only when every balance is checked against something outside the books, clearing accounts are explained, a named person has reviewed it, and the closing reports are saved.
+* [Questions for the owner's accountant](11-questions-for-the-owners-accountant.md) - Record the payment in its normal account, open a question for the owner's own accountant, save each answer as a standing instruction, and never answer a tax question ourselves.
+* [Evidence for every entry](12-evidence-for-every-entry.md) - Link every entry to a document that shows what was bought or sold, and list the ones that have none.
+* [Refunds to customers](13-refunds-to-customers.md) - Record a refund to a customer against the invoice, overpayment or deposit it belongs to, link it to the credit, and never treat it as an expense.
+* [Refunds and credits from suppliers](14-supplier-refunds-and-credits.md) - Record a supplier's refund or credit as a reduction of the same job's material cost, never as income, and list unused credits.
+* [Loan payments](15-loan-payments.md) - Split every loan payment from the lender's statement into repayment, interest and other charges, and agree the loan balance to the lender at each close.
+* [Card processing fees](16-card-processing-fees.md) - Record card payments in full through a processor clearing account, take the fee from the processor's report, and never call an unexplained deduction a fee.
+* [One event, recorded once](17-one-event-recorded-once.md) - Match each bank line to the entry that already records it, by amount, party and date, and never count a transfer, refund or deposit as income.
+* [A business bill the owner paid personally](18-business-bill-paid-personally.md) - Record a business bill the owner or an employee paid personally as an expense and as money owed back to them, cleared when they are repaid.
+* [Payroll run by a payroll provider](19-payroll-from-a-payroll-provider.md) - Record payroll from the provider's report: wages, employer taxes, workers' compensation and the fee as expenses, and amounts withheld as liabilities until paid over.
+* [Labour on jobs](20-labour-on-jobs.md) - Charge wages and the employer's costs on them to jobs from the timesheets, keep hours with no job as unassigned labour, tie the total to the payroll report, and never guess a job.

@@ -1,0 +1,27 @@
+---
+type: Policy
+title: "A customer's deposit before the job starts"
+description: "Record a deposit taken before the work as money owed to the customer, and apply it to the invoice when the job is billed."
+status: draft
+sources:
+  - { id: p538, resource: "https://www.irs.gov/publications/p538", title: "IRS Publication 538 (01/2022), Accounting Periods and Methods: Cash Method, Income; Accrual Method, Advance Payments (opened 5 Dec 2026)" }
+  - { id: case, resource: "https://quickbooks.intuit.com/learn-support/en-us/reports-and-accounting/deposits-down-payments/00/485386", title: "QuickBooks Community, public post, February 2020 (opened 5 Dec 2026)" }
+ksor:
+  audience: [public]
+  owner: human:expert
+---
+
+**Rule.** A deposit received before work starts is recorded as Customer Deposits, a liability, against the customer and the job. When the job is invoiced, the deposit is applied to that invoice; only then is it income. If the setup sheet says deposits are income when received, record them that way instead. A deposit returned to the customer reduces Customer Deposits and changes no income. A deposit the contractor keeps after a cancelled job moves to income on the cancellation date.
+
+**Real case.** In February 2020 a small construction business on the cash method took a $4,000 deposit and recorded it as a liability; the customer's statement still showed $1,837.55 owed.[^case] The post does not show what went wrong; a deposit that was never applied to its invoice would look like this.
+
+**Worked example (made-up numbers unless it says "from that case").** 3 March: Bank $6,000, Customer Deposits $6,000. 20 March: invoice for $12,000, so income $12,000; the $6,000 deposit is applied and Customer Deposits returns to zero; Accounts Receivable $6,000.
+
+**Why.** On the day the cash arrives the contractor still owes the work, so nothing is earned yet. For tax, a cash-method business counts income when it is actually or constructively received.[^p538] So the books and the return can differ; which way the books go is a setup question for the accountant, and when the income counts for tax stays the accountant's work.
+
+**When to stop and ask.** The setup sheet has no answer on basis. A deposit is more than 60 days old with no job started. A job is cancelled and the contract does not say who keeps the deposit.
+
+*Written by Claude on 5 December 2026 and reworked the same day from a second AI review (Claude) of the first drafts, which the founder shared. Sources are official pages and public posts opened that day. Not from the committed expert, and not checked by a qualified professional. Real cases are as reported, not verified, with names left out. The CA finalist's round 2 comment on the first draft was "CHANGE: Separate book accounting and tax recognition."; the finalist has not seen this wording.*
+
+[^p538]: IRS Publication 538 (01/2022), Accounting Periods and Methods: Cash Method, Income; Accrual Method, Advance Payments (opened 5 Dec 2026) https://www.irs.gov/publications/p538
+[^case]: QuickBooks Community, public post, February 2020 (opened 5 Dec 2026) https://quickbooks.intuit.com/learn-support/en-us/reports-and-accounting/deposits-down-payments/00/485386

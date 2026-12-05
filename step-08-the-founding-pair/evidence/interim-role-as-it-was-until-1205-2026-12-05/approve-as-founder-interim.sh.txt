@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# The founder's interim approval of one rule (step 8, founder's decision of 5 December 2026).
+#
+# Run it YOURSELF, after reading the rule. Claude and Codex never run this: an
+# approval is a person's act. It turns one draft rule into a stable one approved by
+# human:founder-interim, records that Claude generated the text, and makes the
+# approval expire at the end of 19 December 2026 (Pakistan time) unless the
+# committed expert re-approves it.
+#
+# Usage (from venture/ksor):
+#   bash system/tools/approve-as-founder-interim.sh knowledge/rules/01-customer-deposits.md
+set -euo pipefail
+f="${1:?give the rule file, for example knowledge/rules/01-customer-deposits.md}"
+[ -f "$f" ] || { echo "No such file: $f"; exit 1; }
+case "$f" in knowledge/rules/*.md) ;; *) echo "Only rules in knowledge/rules/ can be approved here."; exit 1;; esac
+grep -q '^status: draft$' "$f" || { echo "Not a draft (already approved or deprecated): $f"; exit 1; }
+title="$(grep -m1 '^title:' "$f" | sed 's/^title: //')"
+echo "Rule: $title"
+echo "Approve it as human:founder-interim, live until the end of 19 December 2026 unless the expert re-approves?"
+read -r -p "Type APPROVE to approve: " answer
+[ "$answer" = "APPROVE" ] || { echo "Not approved."; exit 1; }
+now="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+NOW="$now" perl -0pi -e '
+  s/^status: draft\n/status: stable\nstale_after: 2026-12-20T00:00:00+05:00\n/m;
+  s/^(type: Policy\n)/$1generated: { by: "claude-code\/fable-5.2", at: 2026-12-05T10:52:18Z }\n/m;
+  s/^(  owner: human:expert\n)/$1  approval: { by: "human:founder-interim", at: $ENV{NOW} }\n/m;
+' "$f"
+echo "Approved at $now: $f"
+echo "Now run: npx -y -p node@24 -p @panaversity/ksor@0.0.61 -- ksor build"

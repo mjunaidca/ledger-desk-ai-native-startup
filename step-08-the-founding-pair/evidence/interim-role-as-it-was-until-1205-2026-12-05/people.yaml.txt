@@ -1,0 +1,9 @@
+# What a page prints for each actor the record cites. Roles only, never names:
+# who holds each role is recorded outside Git. Appearing here gives no authority;
+# .ksor/governance.yaml decides who may approve or take down.
+version: "0.1"
+people:
+  "human:expert": Committed expert (CA finalist)
+  "human:founder": Founder
+  "human:founder-interim": Founder, as interim approver until the expert re-approves
+  "human:qualified-reviewer": Qualified accountant (countersigns)

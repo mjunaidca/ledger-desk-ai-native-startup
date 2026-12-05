@@ -1,0 +1,158 @@
+{
+  "format": 1,
+  "build_id": "sha256:5f9666c79d3eb1208dc4ec6ddd0f3f260adf99ef1c10aa0583b7fd19490bdbb6",
+  "ksor_version": "0.0.61",
+  "okf": {
+    "version": "0.2",
+    "commit": "ad30107c31c06aec8a7d5636e0d1058118604e6f",
+    "spec_sha256": "26aa5da029278939f914e578107242d9607d4f2dc5fe153272b82f9ed1030101"
+  },
+  "source_commit": null,
+  "dirty": true,
+  "as_of": "2026-12-05T08:22:52.972Z",
+  "drafts": "hidden",
+  "instance_sha256": "80e4b9cd0e3084d822734aec8985181b854690aac63b8316f80f11de8e5c6755",
+  "policy_sha256": "26684780d041c3664ddf32d3dd87535ca6b0dd5878475eaffb6b5034d6777902",
+  "people_sha256": "6fddcae474beb98c5c7fe78e23438556569b4b6b1b7a6f98b39c37ae319e5a1a",
+  "ledger_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "ledger_entries": [],
+  "audiences": {
+    "registry": [],
+    "viewers": {
+      "public": [
+        "public"
+      ]
+    }
+  },
+  "documents": [
+    {
+      "path": "about.md",
+      "sha256": "eea84cf709babe9d1f106752e8bf0db9b303977eb2493109ef8fa237cbf1c3c1",
+      "status": "draft",
+      "audience": [
+        "public"
+      ],
+      "admitted": []
+    },
+    {
+      "path": "rules/01-customer-deposits.md",
+      "sha256": "bd50b15ec1eb598b07f2042f5f8bce4c25dbd4ac39179e93c7e7cc0155ee55b4",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/02-retainage.md",
+      "sha256": "b674b3f52d38b108cff454110b8a7f3841c1c57bbad49dd83eca95c33c87e1ee",
+      "status": "draft",
+      "audience": [
+        "public"
+      ],
+      "admitted": []
+    },
+    {
+      "path": "rules/03-equipment-bought-for-a-job.md",
+      "sha256": "260123f0149f5eaa7e058d670cfb9ece33117de4a24d3dc8c9522daf7d17d6bf",
+      "status": "draft",
+      "audience": [
+        "public"
+      ],
+      "admitted": []
+    },
+    {
+      "path": "rules/04-subcontractor-payments.md",
+      "sha256": "d03b43e1b5b6e6a110f8787789149ee726fde7a438e1a6e39e0d218513a5ef18",
+      "status": "draft",
+      "audience": [
+        "public"
+      ],
+      "admitted": []
+    },
+    {
+      "path": "rules/05-personal-bill-on-business-card.md",
+      "sha256": "ce4ff47383fc876e5a8698ae71d1b29fe4d2caad9c8b88ef73c96d6ecf659113",
+      "status": "draft",
+      "audience": [
+        "public"
+      ],
+      "admitted": []
+    },
+    {
+      "path": "rules/06-owner-takes-cash.md",
+      "sha256": "5f6bc399c2b7cd9eaebd95af6b2160a3146e9d9dc33780dfefa736fee7c87877",
+      "status": "draft",
+      "audience": [
+        "public"
+      ],
+      "admitted": []
+    },
+    {
+      "path": "rules/07-sales-tax-on-materials.md",
+      "sha256": "cd39f3a4eedcd6b6a3aac1b52f963d8d024465d545baf277e66ecaca7cd6fe12",
+      "status": "draft",
+      "audience": [
+        "public"
+      ],
+      "admitted": []
+    },
+    {
+      "path": "rules/08-mixed-use-costs.md",
+      "sha256": "c9e62270a0ca363b4de6019cc99dd4a6cfbf5d56c132efd34b90d6f4f888295e",
+      "status": "draft",
+      "audience": [
+        "public"
+      ],
+      "admitted": []
+    },
+    {
+      "path": "rules/09-warranty-callback.md",
+      "sha256": "134cc3bdc14552c65300489c18f35e50df931ebe217bf1a96432d6c32d4f7fbd",
+      "status": "draft",
+      "audience": [
+        "public"
+      ],
+      "admitted": []
+    },
+    {
+      "path": "rules/10-month-close.md",
+      "sha256": "8f6053747c2ef8844346d31853d2c6ba5b60ffe50b2f61f711db0e1a2506f244",
+      "status": "draft",
+      "audience": [
+        "public"
+      ],
+      "admitted": []
+    },
+    {
+      "path": "rules/11-questions-for-the-owners-accountant.md",
+      "sha256": "782721169c42e4ad8172f34ef83056fe1f70795ff5dad42ed8110def06ef72d2",
+      "status": "draft",
+      "audience": [
+        "public"
+      ],
+      "admitted": []
+    }
+  ],
+  "companions": [],
+  "assets": [],
+  "indexes": [
+    {
+      "path": "index.md",
+      "sha256": "b02e15d2b0892758ce5025d29dac81664ad189b69adcd14aa502ef5f89c9992a"
+    },
+    {
+      "path": "rules/index.md",
+      "sha256": "7c5fc9b1029f73470fc6cf126c8df5965e62b863f6fe975762a60ec9326a5e04"
+    }
+  ],
+  "bundles": [
+    {
+      "viewer": "public",
+      "sha256": "db09046c36f9ec1daf2009f6d229ea0607f0f9675995b1dfced5685c2c851f7a",
+      "files": 3
+    }
+  ]
+}

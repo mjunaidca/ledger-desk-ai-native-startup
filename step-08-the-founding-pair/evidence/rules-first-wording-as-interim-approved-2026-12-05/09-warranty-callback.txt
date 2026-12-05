@@ -1,0 +1,30 @@
+---
+type: Policy
+generated: { by: "claude-code/fable-5.2", at: 2026-12-05T08:33:05Z }
+title: "A free warranty callback"
+description: "Charge the cost of a free warranty callback to the original job, tagged as warranty, with no income."
+status: stable
+stale_after: 2026-12-20T00:00:00+05:00
+sources:
+  - { id: own, resource: "none", title: "Founder's reasoning from the research doc of 5 Dec 2026; no official source opened" }
+  - { id: case, resource: "https://quickbooks.intuit.com/learn-support/global/other-questions/how-to-set-up-warranty-work/00/1314714", title: "QuickBooks Community, public post, date not shown (opened 5 Dec 2026)" }
+ksor:
+  audience: [public]
+  owner: human:expert
+  approval: { by: "human:founder-interim", at: 2026-12-05T08:40:57Z }
+---
+
+**Rule.** Post the labour and parts of a free warranty callback to the original job, tagged Warranty, with no invoice or a zero invoice.
+
+**Real case.** A subcontracting business that gets warranty requests after finishing jobs was unsure how to record the cost of that work.[^case]
+
+**Worked example (made-up numbers unless it says "from that case").** A crew spends two hours and $45 of parts fixing a leak on an install finished last month: those costs go to that install's job, tagged Warranty.
+
+**Why.** The callback is part of delivering the original work, so charging it there shows the job's true margin and which jobs cause callbacks. This is the founder's own reasoning, based on the research doc, not an official source.[^own]
+
+**When to stop and ask.** Callbacks become frequent enough that the owner's accountant may want a warranty reserve.
+
+*Drafted by Claude on 5 December 2026 from official sources and public posts opened that day. Not from the committed expert, and not checked by a qualified professional. Real cases are as reported in public posts or rulings, not verified, with names left out.*
+
+[^own]: Founder's reasoning from the research doc of 5 Dec 2026; no official source opened
+[^case]: QuickBooks Community, public post, date not shown (opened 5 Dec 2026) https://quickbooks.intuit.com/learn-support/global/other-questions/how-to-set-up-warranty-work/00/1314714

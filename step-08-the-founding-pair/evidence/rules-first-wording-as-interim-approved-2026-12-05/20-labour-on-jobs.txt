@@ -1,0 +1,28 @@
+---
+type: Policy
+generated: { by: "claude-code/fable-5.2", at: 2026-12-05T08:33:05Z }
+title: "Labour on jobs"
+description: "Charge wages to jobs from the timesheets, keep hours with no job as unassigned labour, and never guess a job."
+status: stable
+stale_after: 2026-12-20T00:00:00+05:00
+sources:
+  - { id: case, resource: "https://quickbooks.intuit.com/learn-support/en-us/reports-and-accounting/allocating-labor-cost-of-business-owner-when-calculating-and/00/782843", title: "QuickBooks Community, public post, February 2021 (opened 5 Dec 2026)" }
+ksor:
+  audience: [public]
+  owner: human:expert
+  approval: { by: "human:founder-interim", at: 2026-12-05T08:41:10Z }
+---
+
+**Rule.** Charge each employee's wages to jobs by the hours on their timesheet. Hours with no job (travel, shop time, training) go to unassigned labour, an overhead cost. Never guess which job an hour belongs to; ask the owner. A sole proprietor's own unpaid hours are not a wage cost: if the owner wants them on jobs, track the hours beside the job, not in the books as an expense.
+
+**Real case.** In February 2021 the owner of a contracting business run as a single-member LLC wanted the value of their own unpaid hours to show on each job, to see its true profit.[^case]
+
+**Worked example (made-up numbers unless it says "from that case").** An installer paid $1,200 for a 40-hour week logs 30 hours on one install and 10 hours in the shop: $900 to that job, $300 to unassigned labour.
+
+**Why.** Labour is usually a job's biggest cost, so a job's profit is only as true as the hours charged to it. This is practice; no official source was opened for it.
+
+**When to stop and ask.** Timesheets are missing or do not name jobs: the wages go to unassigned labour and the owner is asked.
+
+*Drafted by Claude on 5 December 2026 from official sources and public posts opened that day. Not from the committed expert, and not checked by a qualified professional. Real cases are as reported in public posts or rulings, not verified, with names left out.*
+
+[^case]: QuickBooks Community, public post, February 2021 (opened 5 Dec 2026) https://quickbooks.intuit.com/learn-support/en-us/reports-and-accounting/allocating-labor-cost-of-business-owner-when-calculating-and/00/782843

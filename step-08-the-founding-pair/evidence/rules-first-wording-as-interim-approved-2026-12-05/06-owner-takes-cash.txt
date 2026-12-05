@@ -1,0 +1,34 @@
+---
+type: Policy
+generated: { by: "claude-code/fable-5.2", at: 2026-12-05T08:33:05Z }
+title: "The owner takes money out"
+description: "Record money the owner takes out according to the business type, and send wage questions for corporations to the owner's accountant."
+status: stable
+stale_after: 2026-12-20T00:00:00+05:00
+sources:
+  - { id: p334, resource: "https://www.irs.gov/publications/p334", title: "IRS Publication 334 (2025), Tax Guide for Small Business (opened 5 Dec 2026)" }
+  - { id: pay, resource: "https://www.irs.gov/businesses/small-businesses-self-employed/paying-yourself", title: "IRS, Paying yourself (updated 8 May 2026, opened 5 Dec 2026)" }
+  - { id: scorp, resource: "https://www.irs.gov/businesses/small-businesses-self-employed/S-Corporation-Compensation-and-Medical-Insurance-Issues", title: "IRS, S Corporation Compensation and Medical Insurance Issues (updated 3 Mar 2026, opened 5 Dec 2026)" }
+  - { id: case, resource: "https://quickbooks.intuit.com/learn-support/en-us/banking/owner-s-draw-corporation-for-personal-income-tax/00/1527073", title: "QuickBooks Community, public post, February 2025 (opened 5 Dec 2026)" }
+ksor:
+  audience: [public]
+  owner: human:expert
+  approval: { by: "human:founder-interim", at: 2026-12-05T08:40:54Z }
+---
+
+**Rule.** Record the owner's business type at setup. For a sole proprietor (including a single-member LLC that has not chosen to be taxed as a corporation), money the owner takes out is Owner's Draw. For a partner, it is a partner's draw. For an S corporation whose owner works in the business, wages through payroll come first; any other money taken out is recorded as the owner's accountant directs. If the business type is unknown, record it as pending.
+
+**Real case.** In February 2025 the owner of a corporation was moving money every week from the business checking account to a personal savings account for personal income tax, and asked how to record it.[^case]
+
+**Worked example (made-up numbers unless it says "from that case").** The owner of a single-member LLC transfers $3,000 to a personal account: Owner's Draw $3,000.
+
+**Why.** A single-member LLC is generally disregarded as separate from its owner for income tax.[^p334] Partners are not employees and get no Form W-2, while a corporate officer is generally an employee.[^pay] An S corporation must pay a shareholder-employee reasonable wages before non-wage distributions, and the IRS can reclassify distributions as wages.[^scorp]
+
+**When to stop and ask.** Any corporation, and any question of how much the owner should be paid: a US tax question for the owner's accountant (rule 11).
+
+*Drafted by Claude on 5 December 2026 from official sources and public posts opened that day. Not from the committed expert, and not checked by a qualified professional. Real cases are as reported in public posts or rulings, not verified, with names left out.*
+
+[^p334]: IRS Publication 334 (2025), Tax Guide for Small Business (opened 5 Dec 2026) https://www.irs.gov/publications/p334
+[^pay]: IRS, Paying yourself (updated 8 May 2026, opened 5 Dec 2026) https://www.irs.gov/businesses/small-businesses-self-employed/paying-yourself
+[^scorp]: IRS, S Corporation Compensation and Medical Insurance Issues (updated 3 Mar 2026, opened 5 Dec 2026) https://www.irs.gov/businesses/small-businesses-self-employed/S-Corporation-Compensation-and-Medical-Insurance-Issues
+[^case]: QuickBooks Community, public post, February 2025 (opened 5 Dec 2026) https://quickbooks.intuit.com/learn-support/en-us/banking/owner-s-draw-corporation-for-personal-income-tax/00/1527073

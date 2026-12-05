@@ -1,0 +1,30 @@
+---
+type: Policy
+generated: { by: "claude-code/fable-5.2", at: 2026-12-05T08:33:05Z }
+title: "Payroll run by a payroll provider"
+description: "Record payroll from the provider's report as wages, employer taxes and the provider's fee, and never work out payroll taxes ourselves."
+status: stable
+stale_after: 2026-12-20T00:00:00+05:00
+sources:
+  - { id: etr, resource: "https://www.irs.gov/businesses/small-businesses-self-employed/employment-tax-recordkeeping", title: "IRS, Employment tax recordkeeping (updated 12 Jun 2026, opened 5 Dec 2026)" }
+  - { id: case, resource: "https://quickbooks.intuit.com/learn-support/en-us/employees-and-payroll/3rd-party-payroll/00/630858", title: "QuickBooks Community, public post, July 2020 (opened 5 Dec 2026)" }
+ksor:
+  audience: [public]
+  owner: human:expert
+  approval: { by: "human:founder-interim", at: 2026-12-05T08:41:09Z }
+---
+
+**Rule.** Record each payroll from the payroll provider's report, not from the bank lines alone: gross wages, the employer's taxes and the provider's fee each as their own expense, and the amounts the provider takes for taxes as payments of those taxes. The bank lines for the pay run must add up to the report. Ledger Desk never calculates payroll taxes or changes what the provider reported.
+
+**Real case.** In July 2020 a company using an outside payroll service described one pay run: gross wages of $520.00, of which $466.18 was paid to the employee, a separate $107.12 debit for taxes and an $87.91 fee, and asked how to record them.[^case]
+
+**Worked example (made-up numbers unless it says "from that case").** From that case: wages expense $520.00; the provider's fee $87.91 as its own expense; the tax debit recorded from the provider's report, split between tax withheld from the employee and the employer's own tax.
+
+**Why.** Employment tax records, including the amounts and dates of all wage payments, must be kept for at least four years.[^etr] The provider's report is that record; bank lines alone do not show what was wages, tax or fee.
+
+**When to stop and ask.** The bank lines do not add up to the provider's report, or there is no report: pending, and a US tax question for the owner's accountant (rule 11).
+
+*Drafted by Claude on 5 December 2026 from official sources and public posts opened that day. Not from the committed expert, and not checked by a qualified professional. Real cases are as reported in public posts or rulings, not verified, with names left out.*
+
+[^etr]: IRS, Employment tax recordkeeping (updated 12 Jun 2026, opened 5 Dec 2026) https://www.irs.gov/businesses/small-businesses-self-employed/employment-tax-recordkeeping
+[^case]: QuickBooks Community, public post, July 2020 (opened 5 Dec 2026) https://quickbooks.intuit.com/learn-support/en-us/employees-and-payroll/3rd-party-payroll/00/630858

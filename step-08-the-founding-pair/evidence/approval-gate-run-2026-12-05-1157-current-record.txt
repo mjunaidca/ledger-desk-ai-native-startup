@@ -1,0 +1,57 @@
+Build and approval gate test on the record as it stands on the founder's Mac
+Record (instance.md, knowledge/, .ksor/governance.yaml, people.yaml, takedowns.yaml, system/) copied from the Mac at 11:56 UTC, 5 December 2026,
+and run by Claude in its cloud shell (ksor 0.0.61 with Node 24) starting 2026-12-05T11:57:41Z. No file on the Mac was changed by this run.
+
+$ ksor build
+ksor build: 24 document(s), 15 admitted to a machine surface at 2026-12-05T11:57:50.074Z
+source: unspecified — knowledge/ is not in a git repository, so this build cannot be traced back to a reviewed commit.
+
+$ ksor build --as-of 2026-12-21T00:00:00Z
+ksor build: 24 document(s), 15 admitted to a machine surface at 2026-12-21T00:00:00.000Z
+
+$ bash system/tests/approval-gate.sh
+PASS  1. a draft rule is not admitted
+PASS  2. an approval by Claude's role is refused
+PASS  3. an approval by the founder's role is refused
+PASS  4. an approval by the expert's role is admitted
+PASS  5. an approval by a Claude producer actor is refused
+PASS  6. the founder's interim approval is admitted before it expires
+PASS  7. the founder's interim approval is not admitted after 19 December
+PASS  8. every interim approval in the real record expires by the end of 19 December
+8 passed, 0 failed
+exit code: 0
+
+$ bash system/tests/approval-gate.sh --break   (guard removed in a temporary copy only)
+PASS  1. a draft rule is not admitted
+PASS  2. an approval by Claude's role is refused
+FAIL  3. an approval by the founder's role is refused
+      ksor build: 3 document(s), 1 admitted to a machine surface at 2026-12-10T00:00:00.000Z
+      source: unspecified — knowledge/ is not in a git repository, so this build cannot be traced back to a reviewed commit.
+        fix: git init, commit the record, and re-run
+        if it IS committed: .git did not reach this machine — an upload-based deploy
+          excludes it (Vercel's CLI does). Deploy from the Git connection instead
+        change-control: not checked — knowledge/ is not in a git repository (or git is not installed), so whether a stable concept's body changed under its `generated.at` (KSP R23) was not checked
+        wrote knowledge/rules/index.md
+        wrote build.lock.json — build_id sha256:013da6d9a196751fb531495d529704c8914384a2ca73536586d37fc51c1707f8
+PASS  4. an approval by the expert's role is admitted
+PASS  5. an approval by a Claude producer actor is refused
+PASS  6. the founder's interim approval is admitted before it expires
+PASS  7. the founder's interim approval is not admitted after 19 December
+PASS  8. every interim approval in the real record expires by the end of 19 December
+7 passed, 1 failed
+exit code: 1
+
+$ ksor takedown --list
+takedown: from .ksor/takedowns.yaml — KSOR_DB_URL is unset, so no denylist row was read; each denial below is the ledger's word, not a row the door refuses on
+takedown: nothing is denied in this corpus
+
+Finished 2026-12-05T11:58:00Z
+
+A gap in the policy as it stands, found by the independent review (Codex) and checked by Claude at 11:59 UTC
+In a throwaway copy with the same governance.yaml, one synthetic rule "approved" by human:founder-interim with NO stale_after line:
+
+$ ksor build --as-of 2027-06-01T00:00:00Z
+ksor build: 3 document(s), 1 admitted to a machine surface at 2027-06-01T00:00:00.000Z
+
+So the 19 December limit lives only in the helper script and in each rule file, not in the policy. Checks 6 to 8 above do not catch
+an interim approval written without an expiry date. No rule in the real record uses the interim role today (check 8 looks at the real files).

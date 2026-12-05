@@ -1,0 +1,32 @@
+---
+type: Policy
+generated: { by: "claude-code/fable-5.2", at: 2026-12-05T08:33:05Z }
+title: "A personal bill paid on the business card"
+description: "Record a personal bill paid from the business as money the owner took out, never as a business expense."
+status: stable
+stale_after: 2026-12-20T00:00:00+05:00
+sources:
+  - { id: p583, resource: "https://irs.gov/publications/p583", title: "IRS Publication 583 (12/2024), Starting a Business and Keeping Records: Business checkbook (opened 5 Dec 2026)" }
+  - { id: pay, resource: "https://www.irs.gov/businesses/small-businesses-self-employed/paying-yourself", title: "IRS, Paying yourself (updated 8 May 2026, opened 5 Dec 2026)" }
+  - { id: case, resource: "https://quickbooks.intuit.com/learn-support/en-us/reports-and-accounting/accounting-for-owner-expenses/01/674427", title: "QuickBooks Community, public post, September 2020 (opened 5 Dec 2026)" }
+ksor:
+  audience: [public]
+  owner: human:expert
+  approval: { by: "human:founder-interim", at: 2026-12-05T08:40:51Z }
+---
+
+**Rule.** A personal bill paid from a business account or card is not a business expense. For a sole proprietor, record it as Owner's Draw. For a partnership or corporation, record it in the owner's account the owner's accountant has set up (draw, distribution or a loan to the owner). If it is not clear that the bill is personal, ask the owner; never guess.
+
+**Real case.** In September 2020 the bookkeeper of a small auto shop reported that the owner had used business funds for personal purchases, including items for personal cars, and asked how to account for them.[^case]
+
+**Worked example (made-up numbers unless it says "from that case").** A family streaming subscription of $22.99 appears on the business card: Owner's Draw $22.99, not an expense.
+
+**Why.** Business and personal money should be kept apart,[^p583] and a loan from a corporation to its officer should look like a real loan, with interest and repayment.[^pay]
+
+**When to stop and ask.** The owner's business type is unknown, or the owner says the cost is partly for the business (rule 8).
+
+*Drafted by Claude on 5 December 2026 from official sources and public posts opened that day. Not from the committed expert, and not checked by a qualified professional. Real cases are as reported in public posts or rulings, not verified, with names left out.*
+
+[^p583]: IRS Publication 583 (12/2024), Starting a Business and Keeping Records: Business checkbook (opened 5 Dec 2026) https://irs.gov/publications/p583
+[^pay]: IRS, Paying yourself (updated 8 May 2026, opened 5 Dec 2026) https://www.irs.gov/businesses/small-businesses-self-employed/paying-yourself
+[^case]: QuickBooks Community, public post, September 2020 (opened 5 Dec 2026) https://quickbooks.intuit.com/learn-support/en-us/reports-and-accounting/accounting-for-owner-expenses/01/674427

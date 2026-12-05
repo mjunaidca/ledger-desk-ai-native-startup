@@ -15,10 +15,11 @@ Built by Claude on 4 December 2026 from the NOTES.md of steps 00 to 07. Status a
 | 04 | "how to add 1 skill to 1 MCP server, by 7 Dec 2026." | 1 skill, 1 server | 7 Dec 2026 | Not done yet | |
 | 05 | "3 more Postgres features and their limitations, by 7 December 2026." | 3 features | 7 Dec 2026 | Not done yet | |
 | 06 | "I will add 20 more evals after Milestone 2 (Idea), made-up but modelled on what owners tell me in my interviews (no real bank lines in Git), by Tuesday 8 Dec 2026." | 20 evals | 8 Dec 2026 | Not done yet | **The date and the condition clash:** Milestone 2 ends at step 15, interviews start at step 12 and the outreach kill rule runs to 19 Dec 2026, so "after Milestone 2" and "modelled on interviews" can't both happen by 8 Dec. Decide which part moves. |
-| 07 | "Next I will learn what to do after the vertical is finalized, in step 8, by 5 Dec 2026." | None given | 5 Dec 2026 | Not done yet (step 8 not started) | Has no number, which the rule for learn-next lines asks for. |
+| 07 | "Next I will learn what to do after the vertical is finalized, in step 8, by 5 Dec 2026." | None given | 5 Dec 2026 | Done: step 8 worked through on 4 and 5 Dec 2026 ([step 8 NOTES](../../step-08-the-founding-pair/NOTES.md)) | Has no number, which the rule for learn-next lines asks for. |
+| 08 | "Next is to start and complete step 09 by 6th Dec 2026." | 1 step | 6 Dec 2026 | Not done yet | Names a step to finish, not a skill to learn; done when `step-09-done` is on the fork. |
 | 07 | "How a contractor's month closes, by working through 3 job-costing examples by 11 Dec 2026." | 3 examples | 11 Dec 2026 | Not done yet | To-do suggested by Claude, accepted by me (step 7 NOTES). |
 | 07 | "How to write a cold message to an owner, by sending the first 20 and recording replies by 11 Dec 2026." | 20 messages | 11 Dec 2026 | Not done yet | Suggested by Claude, accepted by me. Needs the private contractor list (outside Git) first; only counts and the reply rate go in Git. |
-| 07 | "US sales tax for HVAC jobs in Florida and Arizona, by reading 2 state guides by 10 Dec 2026." | 2 guides | 10 Dec 2026 | Not done yet | Suggested by Claude, accepted by me. |
+| 07 | "US sales tax for HVAC jobs in Florida and Arizona, by reading 2 state guides by 10 Dec 2026." | 2 guides | 10 Dec 2026 | Not done yet | Suggested by Claude, accepted by me. On 5 Dec Claude opened the Florida guide (GT-800007) and two Arizona pages for rule 7; my own reading of them is not shown in any file. |
 
 ## Other open items written in NOTES or the decision log
 
@@ -28,6 +29,9 @@ Built by Claude on 4 December 2026 from the NOTES.md of steps 00 to 07. Status a
 | 06 | "We skipped effort level update testing, so this is still open till step 16." | Step 6 NOTES, Deviations | Step 16 | Not done yet |
 | 06 | Quality bar "not met yet: the bar needs lines the worker has never seen, and these 30 are no longer unseen, so 10 new lines are needed" | [Decision log](decision-log.md), step 6 rows | Not set | Not done yet |
 | 00 | Toolkit tests 1, 4, 6 and 7 "Not taken" | [Step 00 NOTES](../../step-00-readiness-check/NOTES.md) | None (I chose to do the whole toolkit instead) | Not taken; steps 1 to 6 now cover them |
+| 08 | "Five more approved rules are needed for twenty: rule 2 has open points, and rules 3, 4, 6, 7, 8 and 19 wait for a US CPA or enrolled agent, who has not been found." | [Step 8 NOTES](../../step-08-the-founding-pair/NOTES.md), End-of-step check (written by Claude) | Version 2 of step 8, no date set | Not done yet |
+| 08 | "No qualified monthly reviewer has been found, so the review contract can only be tried on made-up books." | Step 8 NOTES, End-of-step check (written by Claude) | Before step 26 | Not done yet |
+| 08 | "The finalist has not answered whether the approvals may be recorded under the role, or whether they can give about 2 hours a week." | Step 8 NOTES, End-of-step check (written by Claude) | Not set | Not done yet |
 
 ## What I said I would do differently
 
@@ -41,4 +45,5 @@ These are habits, not tasks, so most can only be checked in a later step. Status
 | 04 | "Start skill building directly by drafting the procedure and searching skills.sh." | Not checked yet (no new skill since step 4) |
 | 05 | "Before writing the wall tests, I would decide which role owns each table." (rewritten by Claude at my request; my words: "I will decide which Postgres features to use when designing the next thing. And will always use RLS") | Not checked yet (next tables in step 19) |
 | 06 | "I will set up and run evals from the start, even when I am building an AI worker or components of a worker." | Not checked yet |
-| 07 | "Next time I would make difficult choices like the one here: I accepted we cannot proceed without real talks, when I prefer shipping." | Not checked yet |
+| 07 | "Next time I would make difficult choices like the one here: I accepted we cannot proceed without real talks, when I prefer shipping." | Partly shown in step 8: I talked to three professionals and recorded what they said ([step 8 NOTES](../../step-08-the-founding-pair/NOTES.md)); no customer talks yet |
+| 08 | "Next time I record an approval only after the expert's own typed yes. I recorded 15 half an hour before it, from an AI's note." (picked by me on a card from Claude's options) | Not checked yet (next approvals come in version 2 of step 8) |

@@ -1,0 +1,34 @@
+---
+type: Policy
+generated: { by: "claude-code/fable-5.2", at: 2026-12-05T08:33:05Z }
+title: "Sales tax on materials in Florida and Arizona"
+description: "Record the tax the contractor pays on materials as part of the material cost, and send every question about who owes it to the owner's accountant."
+status: stable
+stale_after: 2026-12-20T00:00:00+05:00
+sources:
+  - { id: fl, resource: "https://www.floridarevenue.com/Forms_library/current/gt800007.pdf", title: "Florida Department of Revenue, GT-800007 (R. 08/22), Sales and Use Tax on Building Contractors (opened 5 Dec 2026)" }
+  - { id: azm, resource: "https://azdor.gov/transaction-privilege-tax/contracting-guidelines/mrra-contracting", title: "Arizona Department of Revenue, MRRA Contracting (opened 5 Dec 2026)" }
+  - { id: azf, resource: "https://azdor.gov/transaction-privilege-tax/contracting-guidelines/contracting-faqs", title: "Arizona Department of Revenue, Contracting FAQs (opened 5 Dec 2026)" }
+  - { id: case, resource: "https://floridarevenue.com/TaxLaw/Documents/15A-019.pdf", title: "Florida Department of Revenue, Technical Assistance Advisement 15A-019, 23 November 2015, taxpayer not named (opened 5 Dec 2026)" }
+ksor:
+  audience: [public]
+  owner: human:expert
+  approval: { by: "human:founder-interim", at: 2026-12-05T08:40:55Z }
+---
+
+**Rule.** Record sales tax (in Arizona, transaction privilege tax) that the contractor pays on materials as part of the material cost of the job. Record tax the contractor collects from a customer as Sales Tax Payable, never as income. Which of these applies depends on the state and the type of contract, so the owner's accountant decides it for each kind of job, and Ledger Desk records it the way the accountant set.
+
+**Real case.** In November 2015 Florida's Department of Revenue answered a business that supplies and installs doors and frames under lump-sum contracts: the business itself owes the tax on the materials it uses in those contracts (Technical Assistance Advisement 15A-019).[^case]
+
+**Worked example (made-up numbers unless it says "from that case").** A Florida contractor pays $3,000 plus tax for ductwork on a lump-sum job: the whole amount paid is a job material cost, and no tax line appears on the customer's invoice.
+
+**Why.** In Florida, on lump sum, cost plus, guaranteed price and time and materials contracts the contractor pays the tax to the supplier and no sales tax is collected from the property owner; on retail sale plus installation contracts the contractor collects tax on the materials.[^fl] In Arizona, contractors doing maintenance, repair, replacement or alteration work pay retail tax on materials, at purchase or when used,[^azm] while prime contracting tax is on 65% of gross receipts and licensed contractors may buy materials tax-free with Form 5000.[^azf]
+
+**When to stop and ask.** Always for which treatment applies: a US tax question for the owner's accountant (rule 11).
+
+*Drafted by Claude on 5 December 2026 from official sources and public posts opened that day. Not from the committed expert, and not checked by a qualified professional. Real cases are as reported in public posts or rulings, not verified, with names left out.*
+
+[^fl]: Florida Department of Revenue, GT-800007 (R. 08/22), Sales and Use Tax on Building Contractors (opened 5 Dec 2026) https://www.floridarevenue.com/Forms_library/current/gt800007.pdf
+[^azm]: Arizona Department of Revenue, MRRA Contracting (opened 5 Dec 2026) https://azdor.gov/transaction-privilege-tax/contracting-guidelines/mrra-contracting
+[^azf]: Arizona Department of Revenue, Contracting FAQs (opened 5 Dec 2026) https://azdor.gov/transaction-privilege-tax/contracting-guidelines/contracting-faqs
+[^case]: Florida Department of Revenue, Technical Assistance Advisement 15A-019, 23 November 2015, taxpayer not named (opened 5 Dec 2026) https://floridarevenue.com/TaxLaw/Documents/15A-019.pdf

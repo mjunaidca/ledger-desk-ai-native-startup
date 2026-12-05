@@ -1,0 +1,30 @@
+---
+type: Policy
+generated: { by: "claude-code/fable-5.2", at: 2026-12-05T08:33:05Z }
+title: "When a month is closed"
+description: "Close a month only when every balance is checked against something outside the books, every open question is listed, and the period is locked."
+status: stable
+stale_after: 2026-12-20T00:00:00+05:00
+sources:
+  - { id: p583, resource: "https://irs.gov/publications/p583", title: "IRS Publication 583 (12/2024), Starting a Business and Keeping Records: Reconciling the checking account (opened 5 Dec 2026)" }
+  - { id: case, resource: "https://quickbooks.intuit.com/community/reports-and-accounting-5/how-to-find-transactions-changing-prior-month-balances-in-qbo-47970", title: "QuickBooks Community, public post, December 2022 (opened 5 Dec 2026)" }
+ksor:
+  audience: [public]
+  owner: human:expert
+  approval: { by: "human:founder-interim", at: 2026-12-05T08:40:58Z }
+---
+
+**Rule.** A month is closed when: (1) every bank, card and loan account agrees with its statement; (2) nothing is left uncategorised; (3) money owed to and by the business agrees with the customer and supplier lists, with deposits and retainage checked job by job; (4) sales tax and payroll accounts agree with what was filed; (5) job costs are posted; (6) month-end entries are posted; (7) a person has read the profit and loss and the balance sheet against last month; (8) every pending item for the owner or the accountant is listed; then the period is locked, so a later change needs a traceable entry.
+
+**Real case.** In December 2022 a business that reports its monthly figures to a lender found that cash, receivables, payables and net income for earlier months had changed even though those periods were locked, and could not find which transactions had changed them.[^case]
+
+**Worked example (made-up numbers unless it says "from that case").** October is closed on 9 November once the bank and two cards agree, three pending items are listed for the owner, and the reviewer has compared October with September.
+
+**Why.** A business should reconcile its checking account each month.[^p583] Points 2 to 8 are professional practice, not an official requirement.
+
+**When to stop and ask.** Any account that does not agree after checking: the month stays open.
+
+*Drafted by Claude on 5 December 2026 from official sources and public posts opened that day. Not from the committed expert, and not checked by a qualified professional. Real cases are as reported in public posts or rulings, not verified, with names left out.*
+
+[^p583]: IRS Publication 583 (12/2024), Starting a Business and Keeping Records: Reconciling the checking account (opened 5 Dec 2026) https://irs.gov/publications/p583
+[^case]: QuickBooks Community, public post, December 2022 (opened 5 Dec 2026) https://quickbooks.intuit.com/community/reports-and-accounting-5/how-to-find-transactions-changing-prior-month-balances-in-qbo-47970

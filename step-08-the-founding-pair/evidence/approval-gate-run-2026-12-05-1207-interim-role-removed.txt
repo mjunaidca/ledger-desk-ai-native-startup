@@ -1,0 +1,41 @@
+Build and approval gate test after the founder removed the interim approver role (his card choice at 12:05 UTC, 5 December 2026)
+Record copied from the founder's Mac at 12:06 UTC and run by Claude in its cloud shell (ksor 0.0.61 with Node 24), starting 2026-12-05T12:06:58Z.
+No file on the Mac was changed by this run. The founder's own build on the Mac comes after this.
+
+$ ksor build
+ksor build: 24 document(s), 15 admitted to a machine surface at 2026-12-05T12:07:00.828Z
+source: unspecified — knowledge/ is not in a git repository, so this build cannot be traced back to a reviewed commit.
+
+$ ksor build --as-of 2026-12-21T00:00:00Z
+ksor build: 24 document(s), 15 admitted to a machine surface at 2026-12-21T00:00:00.000Z
+
+$ bash system/tests/approval-gate.sh
+PASS  1. a draft rule is not admitted
+PASS  2. an approval by Claude's role is refused
+PASS  3. an approval by the founder's role is refused
+PASS  4. an approval by the expert's role is admitted
+PASS  5. an approval by a Claude producer actor is refused
+PASS  6a. an approval by the removed interim role is refused (with an expiry date)
+PASS  6b. an approval by the removed interim role is refused (with no expiry date)
+PASS  7. an approval by any other role is refused
+PASS  8. every approval in the real record is by the expert's role
+9 passed, 0 failed
+exit code: 0
+
+$ bash system/tests/approval-gate.sh --break   (the founder's ordinary role added as an approver in a temporary copy only)
+PASS  1. a draft rule is not admitted
+PASS  2. an approval by Claude's role is refused
+FAIL  3. an approval by the founder's role is refused
+PASS  4. an approval by the expert's role is admitted
+PASS  5. an approval by a Claude producer actor is refused
+PASS  6a. an approval by the removed interim role is refused (with an expiry date)
+PASS  6b. an approval by the removed interim role is refused (with no expiry date)
+PASS  7. an approval by any other role is refused
+PASS  8. every approval in the real record is by the expert's role
+8 passed, 1 failed
+exit code: 1
+
+$ ksor takedown --list
+takedown: nothing is denied in this corpus
+
+Finished 2026-12-05T12:07:13Z

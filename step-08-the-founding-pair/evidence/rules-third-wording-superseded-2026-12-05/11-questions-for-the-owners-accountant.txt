@@ -1,0 +1,25 @@
+---
+type: Policy
+title: "Questions for the owner's accountant"
+description: "Record federal and state tax questions as pending for the owner's own accountant, save each answer as a standing instruction, and never answer them ourselves."
+status: draft
+sources:
+  - { id: dl, resource: "none", title: "Ledger Desk decision log, 5 December 2026 (founder's decision)" }
+ksor:
+  audience: [public]
+  owner: human:expert
+---
+
+**Rule.** Ledger Desk does not decide federal or state tax questions. These include: who gets a Form 1099; whether a worker is an employee or a subcontractor; which sales tax treatment applies; how the owner of a corporation is paid; which vehicle method to use; which accounting method the return uses; depreciation; and payments made by the business for the owner. When a payment raises one, record the payment under the pending rule (rule 0), and send the question to the owner's accountant with the payment and its source attached. The accountant's answer is saved and applied to later payments of the same kind. A question open for 30 days is raised with the owner. At year end, every open question goes to the accountant as one list. If the owner has no accountant, the question stays pending, the owner is told in writing, and Ledger Desk does not answer it. The month can close with pending items listed (rule 10).
+
+**Real case.** None yet. A public post that was not a case of this rule was removed on 5 December 2026; a real case from the expert's practice is wanted.
+
+**Worked example (made-up numbers unless it says "from that case").** A $2,100 year-to-date total to a subcontractor whose W-9 shows an LLC with no tax class ticked: pending, sent to the accountant with the W-9 and the payments. The accountant's reply is saved against that subcontractor.
+
+**Why.** Ledger Desk keeps the books and is not a tax tool; the owner's accountant does tax. Saving each answer stops the same question coming back every month. This is the founder's decision of 5 December 2026, recorded in the decision log, not an official source.[^dl]
+
+**When to stop and ask.** This rule is the stop-and-ask.
+
+*Written by Claude on 5 December 2026 and reworked the same day from a second AI review (Claude) of the first drafts, which the founder shared. Sources are official pages and public posts opened that day. Not from the committed expert, and not checked by a qualified professional. Real cases are as reported, not verified, with names left out. The CA finalist's round 2 comment on the first draft was "CHANGE: Add pending-item severity levels."; the finalist has not seen this wording.*
+
+[^dl]: Ledger Desk decision log, 5 December 2026 (founder's decision)

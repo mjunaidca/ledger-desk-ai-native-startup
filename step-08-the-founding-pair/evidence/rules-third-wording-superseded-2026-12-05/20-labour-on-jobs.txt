@@ -1,0 +1,25 @@
+---
+type: Policy
+title: "Labour on jobs"
+description: "Charge gross wages to jobs from the timesheets, keep hours with no job as unassigned labour, tie the total to the payroll report, and never guess a job."
+status: draft
+sources:
+  - { id: case, resource: "https://quickbooks.intuit.com/learn-support/en-us/reports-and-accounting/allocating-labor-cost-of-business-owner-when-calculating-and/00/782843", title: "QuickBooks Community, public post, February 2021 (opened 5 Dec 2026)" }
+ksor:
+  audience: [public]
+  owner: human:expert
+---
+
+**Rule.** Charge each employee's gross wages to jobs by the hours on their timesheet, at what the hours were paid. Hours with no job, including travel, shop time, training, paid leave and holidays, go to unassigned labour, an overhead cost. If the setup sheet says so, employer taxes and workers' compensation are spread in the same proportion. The total charged to jobs and to unassigned labour must equal the payroll report (rule 19). Never guess which job an hour belongs to; ask the owner. An owner paid through payroll is charged by timesheet like any employee. The unpaid hours of an owner who draws no wage are not a cost in the books: if the owner wants them on jobs, track the hours beside the job. The month-end report shows unassigned labour as a share of total wages.
+
+**Real case.** In February 2021 the owner of a contracting business run as a single-member LLC wanted the value of their own unpaid hours to show on each job, to see its true profit.[^case]
+
+**Worked example (made-up numbers unless it says "from that case").** An installer paid $1,200 for a 40-hour week logs 30 hours on one install and 10 hours in the shop: $900 to that job, $300 to unassigned labour. Employer costs of $96 for the week follow the same split: $72 and $24.
+
+**Why.** Labour is usually a job's biggest cost, and the wage alone understates it, because employer taxes and workers' compensation follow every hour. This is practice; no official source was opened for it.
+
+**When to stop and ask.** Timesheets are missing or do not name jobs: the wages go to unassigned labour and the owner is asked. A job is for a government body and has wage-reporting terms.
+
+*Written by Claude on 5 December 2026 and reworked the same day from a second AI review (Claude) of the first drafts, which the founder shared. Sources are official pages and public posts opened that day. Not from the committed expert, and not checked by a qualified professional. Real cases are as reported, not verified, with names left out. The CA finalist's round 2 comment on the first draft was "CHANGE: Include fully burdened labour in job costing."; the finalist has not seen this wording.*
+
+[^case]: QuickBooks Community, public post, February 2021 (opened 5 Dec 2026) https://quickbooks.intuit.com/learn-support/en-us/reports-and-accounting/allocating-labor-cost-of-business-owner-when-calculating-and/00/782843

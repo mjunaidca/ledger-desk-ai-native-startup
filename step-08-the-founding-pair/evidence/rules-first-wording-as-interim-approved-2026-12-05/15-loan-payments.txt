@@ -1,0 +1,30 @@
+---
+type: Policy
+generated: { by: "claude-code/fable-5.2", at: 2026-12-05T08:33:05Z }
+title: "Loan payments"
+description: "Split every loan payment into the part that repays the loan and the interest, using the lender's statement."
+status: stable
+stale_after: 2026-12-20T00:00:00+05:00
+sources:
+  - { id: tc505, resource: "https://www.irs.gov/taxtopics/tc505", title: "IRS Topic no. 505, Interest expense (updated 9 Nov 2026, opened 5 Dec 2026)" }
+  - { id: case, resource: "https://quickbooks.intuit.com/community/reports-accounting-69/vehicle-purchase-loan-payments-159648", title: "QuickBooks Community, public post, March 2020 (opened 5 Dec 2026)" }
+ksor:
+  audience: [public]
+  owner: human:expert
+  approval: { by: "human:founder-interim", at: 2026-12-05T08:41:05Z }
+---
+
+**Rule.** A loan payment has two parts. The part that repays the loan reduces the loan balance (a liability). The interest is an expense. Take the split from the lender's statement or schedule; never record the whole payment as an expense. The vehicle or equipment bought with the loan is recorded as an asset at its price, without the interest.
+
+**Real case.** In March 2020 a business bought a financed truck with $20,000 down, a loan of $108,723, total interest of $7,020.81 and payments of $1,929.08 a month, and asked how to record the purchase and the payments.[^case]
+
+**Worked example (made-up numbers unless it says "from that case").** A $1,500.00 equipment loan payment whose statement shows $120.00 of interest: loan balance falls by $1,380.00, interest expense $120.00.
+
+**Why.** Interest is an amount paid for the use of borrowed money;[^tc505] repaying what was borrowed is not a cost, so only the interest is an expense.
+
+**When to stop and ask.** No lender statement or schedule shows the split: the payment is recorded against the loan and marked pending.
+
+*Drafted by Claude on 5 December 2026 from official sources and public posts opened that day. Not from the committed expert, and not checked by a qualified professional. Real cases are as reported in public posts or rulings, not verified, with names left out.*
+
+[^tc505]: IRS Topic no. 505, Interest expense (updated 9 Nov 2026, opened 5 Dec 2026) https://www.irs.gov/taxtopics/tc505
+[^case]: QuickBooks Community, public post, March 2020 (opened 5 Dec 2026) https://quickbooks.intuit.com/community/reports-accounting-69/vehicle-purchase-loan-payments-159648

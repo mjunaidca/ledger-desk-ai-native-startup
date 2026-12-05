@@ -1,0 +1,30 @@
+---
+type: Policy
+generated: { by: "claude-code/fable-5.2", at: 2026-12-05T08:33:05Z }
+title: "Equipment or materials bought for one job"
+description: "Charge materials installed on a job to that job; record equipment the contractor keeps as a fixed asset under the accountant's limit."
+status: stable
+stale_after: 2026-12-20T00:00:00+05:00
+sources:
+  - { id: tpr, resource: "https://www.irs.gov/businesses/small-businesses-self-employed/tangible-property-final-regulations", title: "IRS, Tangible Property Final Regulations: de minimis safe harbor election (page updated 4 Aug 2026, opened 5 Dec 2026)" }
+  - { id: case, resource: "https://quickbooks.intuit.com/learn-support/en-us/reports-and-accounting/i-have-tools-set-up-as-an-expense-i-believe-they-should-also-be/00/453103", title: "QuickBooks Community, public post, date not shown (opened 5 Dec 2026)" }
+ksor:
+  audience: [public]
+  owner: human:expert
+  approval: { by: "human:founder-interim", at: 2026-12-05T08:40:39Z }
+---
+
+**Rule.** Materials installed for the customer (a furnace, a panel) and items used up on the job are a cost of that job. Equipment the contractor keeps using after the job is a fixed asset, unless it falls under the owner's accountant's written limit for expensing small items. Materials bought but not yet used stay as materials on hand until they are used on a job.
+
+**Real case.** A business owner had recorded every tool as an expense, from drill presses and jackhammers to hand tools, and was unsure whether some of them should be assets instead.[^case]
+
+**Worked example (made-up numbers unless it says "from that case").** A crew buys a $4,200 condenser installed at a customer's home (job cost of that job) and a $180 crimping tool kept for later jobs (expensed, under a $2,500 limit the accountant set).
+
+**Why.** A job's true cost must include what went into it. The IRS lets a business without audited financial statements expense items up to $2,500 per invoice or item if it elects the de minimis safe harbor each year and follows a written policy.[^tpr]
+
+**When to stop and ask.** The accountant has not set the expensing limit, or an item could be either a tool or part of the installation.
+
+*Drafted by Claude on 5 December 2026 from official sources and public posts opened that day. Not from the committed expert, and not checked by a qualified professional. Real cases are as reported in public posts or rulings, not verified, with names left out.*
+
+[^tpr]: IRS, Tangible Property Final Regulations: de minimis safe harbor election (page updated 4 Aug 2026, opened 5 Dec 2026) https://www.irs.gov/businesses/small-businesses-self-employed/tangible-property-final-regulations
+[^case]: QuickBooks Community, public post, date not shown (opened 5 Dec 2026) https://quickbooks.intuit.com/learn-support/en-us/reports-and-accounting/i-have-tools-set-up-as-an-expense-i-believe-they-should-also-be/00/453103

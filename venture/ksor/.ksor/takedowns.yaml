@@ -1,0 +1,15 @@
+# The takedown ledger (record spec §5): append-only, written only by
+# `ksor takedown`, and validated by the record checker, `ksor build` and
+# ingest. Lift a denial with a revocation entry; never delete a line.
+- id: "2026-12-05T11:10:33.903Z-c6f5ef"
+  stable_id: "knowledge/rules/10-month-close"
+  scope: node
+  expected: present
+  by: "human:founder"
+  at: "2026-12-05T11:10:33.903Z"
+  reason: "expert says not approved"
+- id: "2026-12-05T11:13:37.178Z-521ce8"
+  revokes: "2026-12-05T11:10:33.903Z-c6f5ef"
+  by: "human:founder"
+  at: "2026-12-05T11:13:37.178Z"
+  reason: "Run by mistake while reading an example; the expert did not say this"

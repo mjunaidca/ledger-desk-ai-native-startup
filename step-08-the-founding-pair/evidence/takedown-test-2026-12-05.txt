@@ -1,0 +1,25 @@
+Takedown test on a throwaway copy of the record (15 rules approved), run by Claude in its cloud shell at 11:08 UTC, 5 December 2026
+ksor 0.0.61 with Node 24. The copy was deleted afterwards; nothing in the real record was taken down and it has no .ksor/takedowns.yaml.
+
+1. A takedown by an actor the policy does not name is refused:
+   ksor takedown --instance instance.md --actor human:claude knowledge/rules/10-month-close --reason "..." --file-only
+   error: ksor-takedown-unauthorised
+   `human:claude` is not named by `takedown_authorities` in .ksor/governance.yaml (human:expert, human:founder)
+
+2. A takedown by the founder is recorded:
+   ksor takedown --instance instance.md --actor human:founder knowledge/rules/10-month-close --reason "..." --file-only
+   takedown: knowledge/rules/10-month-close denied (scope: node, expected: present)
+   recorded in .ksor/takedowns.yaml, with who, when and the reason
+
+3. The next build admits one rule fewer:
+   before: ksor build: 24 document(s), 15 admitted
+   after:  ksor build: 24 document(s), 14 admitted
+
+Not tested: a takedown by human:expert (same policy line), and lifting a takedown with --revoke.
+
+On the real record, by the founder on his Mac (venture/ksor/.ksor/takedowns.yaml, two entries, both kept):
+  11:10:33 UTC  takedown of knowledge/rules/10-month-close by human:founder, reason "expert says not approved".
+                Run by mistake: it was the example command in Claude's message. The expert did not say this.
+  about 11:13 UTC  that entry lifted by human:founder with --revoke, reason "Run by mistake while reading an example; the expert did not say this".
+  11:14 UTC  the founder's build: 15 documents admitted again (venture/ksor/build.lock.json).
+So a takedown and a lift have now both been done on the real record, and the ledger shows who, when and why for each.

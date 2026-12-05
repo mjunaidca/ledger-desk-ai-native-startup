@@ -1,0 +1,10 @@
+# Reply to the review contract copy, 5 December 2026
+
+Pasted by the founder at 11:24 UTC. The opening is word for word; the numbered points are summarized by Claude. The original is kept outside Git. No names.
+
+> Check the premise first
+> The contract says it is built "from the 15 rules you cleared in version 6" and lists exactly the rules from my screening note. If "you" means me, that is wrong: I cleared nothing, and I can't sign this as "committed expert (CA finalist)" either. Those 15 rules are cleared only when your human reviewer answers APPROVE on the v6 sheet. If they already have, ignore this point.
+
+What this means (Claude's reading): the author of this reply is an AI reviewer. It calls the 10:57 UTC reply (`reply-to-version-6-2026-12-05.md`) its own "screening note" and says that note cleared nothing. The 15 approvals the founder recorded under the expert's role at 10:59 to 11:00 UTC rest on that note. Unless the human finalist has separately answered APPROVE, those approvals are not the expert's and must be withdrawn.
+
+Points it raised on the contract, under "Fix before signing": (1) the expert who signs the contract and the monthly reviewer are two roles, and "qualified" is not defined; (2) checks 4, 5 and 6 are about every entry but the reviewer reads flagged entries plus a sample, so the signature claims more than was seen; (3) the sampling rule lets a known error pass, does not say errors are fixed and logged, and does not define "wrong"; (4) the sample ignores risk (large entries, manual journal entries, owner and pending accounts) and does not say what makes the random pick; (5) customer and supplier balances and the labour total tying to the payroll report are missing from the pass-or-fail list. Smaller points: no starting figure for "a movement nobody can explain"; no deadline for the review; changed tax rules should go to a US CPA or enrolled agent, not the expert; say who names and pays the reviewer, and that a reviewer cannot be removed for rejecting a month.

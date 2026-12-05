@@ -1,0 +1,57 @@
+# Review contract, version 1
+
+**Status: draft, not signed.** Drafted by Claude on 5 December 2026 from the 15 rules approved under the expert's role that day (0a, 0b, 1, 5, 9 to 18 and 20 in `venture/ksor/knowledge/rules/`); confirmed by me on 5 December 2026 (I read it and said yes to the eight pass-or-fail and three judgment checks at 11:20 UTC). The committed expert has not edited or signed it yet.
+
+## What is reviewed, and by whom
+
+Each closed month for each client, before anything goes to the owner: the profit and loss, the balance sheet, and the list of pending items, open questions and "no document" items (rule 10). The reviewer is the person named on the client's setup sheet: a person, not an AI, and not whoever prepared the books (rule 10). The weekly cash note is not covered by version 1. In version 1 the founder prepares the books with the worker, so the founder cannot be the reviewer. Before any client's month is delivered, the reviewer must be a qualified accountant (my decision of 4 December 2026); until then the contract is tried on made-up books.
+
+Who looks at each entry (my choice on a card, 5 December 2026): the worker checks every entry against its evidence and the rules; the reviewer reads every flagged or escalated entry and a sample of the rest. The sample is 10% of the unflagged entries and at least 20, or all of them when there are fewer than 20 (my choice on a second card; a starting figure with no evidence behind it yet, for the expert to correct). The sample is picked at random, never by the worker or by whoever prepared the books. If the sample turns up a wrong entry, the reviewer reads a second sample of the same size; a wrong entry in the second sample means the month is rejected. (The last two sentences were added by Claude when I asked it to improve the draft; the expert confirms or changes them.)
+
+## My three checks (my words, written before I read the draft, 5 December 2026)
+
+1. The reported transactions match with bank statement or petty cash.
+2. Every entry is reviewed and verified or escalated.
+3. We have accurate cashflow measurements.
+
+Claude's comparison (not mine yet): my check 1 is pass-or-fail check 1 below, and it adds petty cash, which no approved rule covers yet, so it is marked for the expert. My check 2 is covered by checks 2 and 6, but it does not yet say who reviews every entry, the worker or the reviewer. My check 3 is not in version 1: the weekly cash note is left out, and "accurate" needs something to be measured against before a reviewer can pass or fail it.
+
+## Checks that pass or fail
+
+One failure means the month is not delivered.
+
+1. Every bank, card and loan account is reconciled to its statement, with outstanding items listed (rule 10). The only exception is an item carried under rule 0a, shown with its amount. Petty cash, where the business keeps it, is counted and agrees with the books (my addition; no approved rule covers petty cash yet, so the expert must confirm it).
+2. Nothing is uncategorised. The pending account shows money in and money out as two totals, and every pending item and open question has its question, who was asked, the date and a level (rule 0a).
+3. Each clearing account is at zero, or every item in it is explained with its age (rules 10 and 16).
+4. No deposit is counted as income without a sale or invoice behind it: customer deposits (rule 1), supplier refunds (rule 14), transfers, owner money and loan money (rules 15, 17 and 18).
+5. No personal bill sits in a business expense (rule 5), and no loan payment is recorded as one expense (rule 15).
+6. Every entry has its evidence, or is flagged "no document" and listed (rule 12).
+7. Opening balances match last month's saved reports, and nothing was changed inside a locked month (rules 0a and 10).
+8. Nothing was recorded by a rule that is still a draft.
+
+## Checks that need judgment
+
+The reviewer writes one line for each.
+
+1. The profit and loss and the balance sheet read against last month: is there a movement nobody can explain (rule 10)?
+2. Job costs: do labour, materials and callbacks sit on the right jobs (rules 9 and 20)?
+3. Is each open question at the right level, and is each carried item acceptable to carry (rules 0a and 11)?
+
+## What the reviewer signs
+
+"I checked [month] for client [code] against review contract version 1. Pass-or-fail checks: all passed, or failed: [numbers]. Judgment notes: [lines]." With the date and the reviewer's role. No name or personal details go in Git. The signature covers these checks only. It is not a tax opinion: tax questions go to the owner's accountant (rule 11).
+
+## When the reviewer rejects a month
+
+The month is not delivered. It goes back to whoever prepared it with the failed check and the entries concerned. The fix is made in the open month (rule 0a), and the reviewer checks the failed item again, with anything the fix touched. Neither the founder nor an AI can override a rejection. If the same check fails two months running for the same reason, the rule or the worker is changed, and a changed rule goes back to the expert for approval. If no reviewer is available, the month waits; it is never delivered unreviewed.
+
+## What version 1 cannot do yet
+
+Rules 2, 3, 4, 6, 7, 8 and 19 are drafts (retainage, equipment, subcontractors, owner's pay, sales tax, mixed-use costs, payroll). A real contractor's month contains those payments, so check 8 would fail it. Version 1 can be tried on made-up books only, until those rules are approved by the people who can approve them.
+
+## Signatures
+
+A change to any check makes a new version, which needs a new signature.
+
+- Committed expert (CA finalist): not signed yet.
+- Founder: confirmed, 5 December 2026.

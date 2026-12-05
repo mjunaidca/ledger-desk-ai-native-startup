@@ -1,0 +1,30 @@
+---
+type: Policy
+generated: { by: "claude-code/fable-5.2", at: 2026-12-05T08:33:05Z }
+title: "Questions for the owner's accountant"
+description: "Record US tax questions as pending and ask the owner's own accountant, instead of deciding them."
+status: stable
+stale_after: 2026-12-20T00:00:00+05:00
+sources:
+  - { id: dl, resource: "none", title: "Ledger Desk decision log, 5 December 2026 (founder's decision)" }
+  - { id: case, resource: "https://quickbooks.intuit.com/learn-support/en-us/employees-and-payroll/how-can-i-take-a-distribution/00/1185005", title: "QuickBooks Community, public post, December 2022 (opened 5 Dec 2026)" }
+ksor:
+  audience: [public]
+  owner: human:expert
+  approval: { by: "human:founder-interim", at: 2026-12-05T08:40:59Z }
+---
+
+**Rule.** Ledger Desk does not decide US tax questions. When a payment raises one (who gets a Form 1099, which sales tax applies, how an owner of a corporation is paid, which vehicle method to use, which accounting method the return uses), record the payment, mark the question pending, and send it to the owner's own accountant with the payment and its source attached. The month can close with pending items listed (rule 10).
+
+**Real case.** In December 2022 the owner of an S corporation asked how to take a distribution. Under this rule Ledger Desk would record the payment, mark the question pending and send it to the owner's accountant.[^case]
+
+**Worked example (made-up numbers unless it says "from that case").** A $2,100 year-to-date total to a subcontractor whose W-9 shows an LLC with no tax class ticked: pending, sent to the accountant with the W-9 and the payments.
+
+**Why.** Ledger Desk keeps the books and is not a tax tool; the owner's accountant does tax. This is the founder's decision of 5 December 2026, recorded in the decision log, not an official source.[^dl]
+
+**When to stop and ask.** This rule is the stop-and-ask.
+
+*Drafted by Claude on 5 December 2026 from official sources and public posts opened that day. Not from the committed expert, and not checked by a qualified professional. Real cases are as reported in public posts or rulings, not verified, with names left out.*
+
+[^dl]: Ledger Desk decision log, 5 December 2026 (founder's decision)
+[^case]: QuickBooks Community, public post, December 2022 (opened 5 Dec 2026) https://quickbooks.intuit.com/learn-support/en-us/employees-and-payroll/how-can-i-take-a-distribution/00/1185005

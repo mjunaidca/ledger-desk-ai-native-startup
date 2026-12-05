@@ -1,0 +1,26 @@
+---
+type: Policy
+generated: { by: "claude-code/opus-5.5", at: 2026-12-05T08:19:00Z }
+title: "A customer's deposit before the job starts"
+description: "Record a deposit taken before the work as money owed to the customer until the work is done, unless the books are kept on the cash basis."
+status: stable
+stale_after: 2026-12-20T00:00:00+05:00
+sources:
+  - { id: p538, resource: "https://www.irs.gov/publications/p538", title: "IRS Publication 538 (01/2022), Accounting Periods and Methods: Cash Method, Income; Accrual Method, Advance Payments (opened 5 Dec 2026)" }
+ksor:
+  audience: [public]
+  owner: human:expert
+  approval: { by: "human:founder-interim", at: 2026-12-05T08:22:34Z }
+---
+
+**Rule.** When a customer pays a deposit before the work starts, record it as Customer Deposits, a liability, and move it to income as the job is done. If the owner's accountant keeps the books on the cash basis, record it as income when received instead. Ask the accountant which basis the books use at setup; until the answer is known, record a liability and mark it pending.
+
+**Example.** A homeowner pays a $6,000 deposit (half of a $12,000 install) on 3 March; the install is finished on 20 March. On the accrual basis: 3 March, Bank $6,000 and Customer Deposits $6,000; 20 March, the deposit moves to income with the final invoice.
+
+**Why.** On the day the cash arrives the contractor still owes the work, so nothing is earned yet. For tax, a cash-method business counts income when it is actually or constructively received.[^p538] The books and the return can therefore differ; the owner's accountant bridges them.
+
+**When to stop and ask.** The books' basis is unknown, or the deposit is not refundable and the job may never start.
+
+*Drafted by Claude on 5 December 2026 from official sources opened that day and the founder's research doc. Not from the committed expert, and not checked by a qualified professional.*
+
+[^p538]: IRS Publication 538 (01/2022), Accounting Periods and Methods: Cash Method, Income; Accrual Method, Advance Payments (opened 5 Dec 2026) https://www.irs.gov/publications/p538

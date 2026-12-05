@@ -1,0 +1,27 @@
+---
+type: Policy
+title: "Words every rule uses: pending, no document, the setup sheet, corrections"
+description: "Defines pending and no document, lists the setup sheet the owner's accountant fills in once, and says what happens when the owner has no accountant."
+status: draft
+sources:
+  - { id: review, resource: "none", title: "Second AI review of the first drafts, 5 December 2026 (Claude, shared by the founder); not an official source" }
+  - { id: dl, resource: "none", title: "Ledger Desk decision log, 5 December 2026 (founder's decision)" }
+ksor:
+  audience: [public]
+  owner: human:expert
+---
+
+**Rule.** Two flags are used by every rule, and they mean different things. Pending: Ledger Desk does not know what a payment is, or how to treat it. The amount sits in one balance-sheet account, "Pending: ask owner", never in an income or expense account, and each item carries the question, who was asked and the date asked. No document: Ledger Desk knows what the payment is but has no receipt. The amount is recorded in its normal account and flagged (rule 12). The month-end report shows the count and the dollar total of both, and an item pending for more than 30 days is raised with the owner again at the close. One setup sheet is filled in once by the owner's accountant and reviewed each year. It holds: whether the books are on the cash or accrual basis, and whether deposits are income when received (rules 1 and 2); the business type and how it is taxed (rules 5, 6, 8 and 18); the names of the owner accounts for draw, distribution, loan and due to owner (rules 5, 6 and 18); the dollar limit for expensing small items (rule 3); whether materials are expensed when bought or tracked as stock (rule 3); the sales tax treatment for each state and kind of job (rule 7); the vehicle method and how the business share is applied (rule 8); how owners and employees are reimbursed (rule 18); the dollar level above which a missing receipt goes to the accountant (rule 12); the normal card-fee rate, above which a deduction is questioned (rule 16); and the name of the person who reviews and locks each month (rule 10). If the owner has no accountant, a question for the accountant stays pending, the owner is told in writing, and Ledger Desk does not answer it. A correction to a month already locked is made in the current open month, never by reopening it.
+
+**Real case.** None. This rule defines terms.
+
+**Worked example (made-up numbers unless it says "from that case").** A $4,000 deposit arrives and nobody can say what it is for: Pending: ask owner $4,000, with the question, the owner as the person asked and the date. A $312.40 supply-house charge with no receipt: recorded as job materials and flagged "no document".
+
+**Why.** "Pending" appears in most of the rules; with one account and one list behind the word, every rule handles it the same way, and the owner sees one total. Collecting the setup questions in one sheet means the accountant is asked once. This comes from the second AI review of 5 December 2026, not from an official source.[^review] Whether a named accountant is a condition of service is the founder's decision and is still open.[^dl]
+
+**When to stop and ask.** A setup-sheet line a rule needs is empty: the payments that depend on it are pending.
+
+*Written by Claude on 5 December 2026 and reworked the same day from a second AI review (Claude) of the first drafts, which the founder shared. Sources are official pages and public posts opened that day. Not from the committed expert, and not checked by a qualified professional. Real cases are as reported, not verified, with names left out. This rule was added from that review; the CA finalist has not seen it.*
+
+[^review]: Second AI review of the first drafts, 5 December 2026 (Claude, shared by the founder); not an official source
+[^dl]: Ledger Desk decision log, 5 December 2026 (founder's decision)

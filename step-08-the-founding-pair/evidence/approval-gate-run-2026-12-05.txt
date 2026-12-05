@@ -1,0 +1,33 @@
+# approval-gate.sh runs, 2026-12-05T08:20:24Z, ksor 0.0.61 on Node 24 (Claude's cloud shell, same files as venture/ksor)
+
+$ bash system/tests/approval-gate.sh
+PASS  1. a draft rule is not admitted
+PASS  2. an approval by Claude's role is refused
+PASS  3. an approval by the founder's role is refused
+PASS  4. an approval by the expert's role is admitted
+PASS  5. an approval by a Claude producer actor is refused
+PASS  6. the founder's interim approval is admitted before it expires
+PASS  7. the founder's interim approval is not admitted after 19 December
+PASS  8. every interim approval in the real record expires by the end of 19 December
+8 passed, 0 failed
+exit 0
+
+$ bash system/tests/approval-gate.sh --break   # founder added as an approver in a temporary copy only
+PASS  1. a draft rule is not admitted
+PASS  2. an approval by Claude's role is refused
+FAIL  3. an approval by the founder's role is refused
+      ksor build: 2 document(s), 1 admitted to a machine surface at 2026-12-10T00:00:00.000Z
+      source: unspecified — knowledge/ is not in a git repository, so this build cannot be traced back to a reviewed commit.
+        fix: git init, commit the record, and re-run
+        if it IS committed: .git did not reach this machine — an upload-based deploy
+          excludes it (Vercel's CLI does). Deploy from the Git connection instead
+        change-control: not checked — knowledge/ is not in a git repository (or git is not installed), so whether a stable concept's body changed under its `generated.at` (KSP R23) was not checked
+        wrote knowledge/rules/index.md
+        wrote build.lock.json — build_id sha256:05adf2fa404cdb0dab3a7fb58a7b25a29172e389689bc056c6e7f1bd766828f9
+PASS  4. an approval by the expert's role is admitted
+PASS  5. an approval by a Claude producer actor is refused
+PASS  6. the founder's interim approval is admitted before it expires
+PASS  7. the founder's interim approval is not admitted after 19 December
+PASS  8. every interim approval in the real record expires by the end of 19 December
+7 passed, 1 failed
+exit 1

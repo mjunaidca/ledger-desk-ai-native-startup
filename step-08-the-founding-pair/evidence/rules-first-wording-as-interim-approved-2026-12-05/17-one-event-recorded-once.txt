@@ -1,0 +1,30 @@
+---
+type: Policy
+generated: { by: "claude-code/fable-5.2", at: 2026-12-05T08:33:05Z }
+title: "One event, recorded once"
+description: "Match each bank line to the entry that already records it, and never count a transfer or a matched payment as new income."
+status: stable
+stale_after: 2026-12-20T00:00:00+05:00
+sources:
+  - { id: p583, resource: "https://irs.gov/publications/p583", title: "IRS Publication 583 (12/2024), Starting a Business and Keeping Records: Business checkbook; Identify source of receipts (opened 5 Dec 2026)" }
+  - { id: case, resource: "https://quickbooks.intuit.com/learn-support/en-us/banking/duplicate-deposits-one-as-payment-and-one-as-deposit/00/1438027", title: "QuickBooks Community, public post, May 2024 (opened 5 Dec 2026)" }
+ksor:
+  audience: [public]
+  owner: human:expert
+  approval: { by: "human:founder-interim", at: 2026-12-05T08:41:08Z }
+---
+
+**Rule.** Before recording a bank line, look for an entry that already records it (an invoice payment, a bill payment, a transfer). If one exists, match the bank line to it; do not add a second entry. Money moved between the business's own accounts is a transfer, not income or expense. Money the owner or a lender puts in is not income.
+
+**Real case.** In May 2024 a construction and remodelling business found that each $1,000 client deposit appeared twice in its books, once as a deposit and once as a payment.[^case]
+
+**Worked example (made-up numbers unless it says "from that case").** A $1,000 customer check already recorded against its invoice appears on the bank feed: it is matched to that payment, and income stays $1,000.
+
+**Why.** Deposits should be identified by source (business income, personal funds or loans), to separate business from non-business receipts and taxable from non-taxable income.[^p583]
+
+**When to stop and ask.** A deposit's source is not known: it is recorded as pending, not as income.
+
+*Drafted by Claude on 5 December 2026 from official sources and public posts opened that day. Not from the committed expert, and not checked by a qualified professional. Real cases are as reported in public posts or rulings, not verified, with names left out.*
+
+[^p583]: IRS Publication 583 (12/2024), Starting a Business and Keeping Records: Business checkbook; Identify source of receipts (opened 5 Dec 2026) https://irs.gov/publications/p583
+[^case]: QuickBooks Community, public post, May 2024 (opened 5 Dec 2026) https://quickbooks.intuit.com/learn-support/en-us/banking/duplicate-deposits-one-as-payment-and-one-as-deposit/00/1438027

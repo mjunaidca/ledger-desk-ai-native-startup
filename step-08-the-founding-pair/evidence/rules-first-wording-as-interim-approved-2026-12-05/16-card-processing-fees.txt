@@ -1,0 +1,28 @@
+---
+type: Policy
+generated: { by: "claude-code/fable-5.2", at: 2026-12-05T08:33:05Z }
+title: "Card processing fees"
+description: "Record the full amount the customer paid as received and the processor's fee as its own expense."
+status: stable
+stale_after: 2026-12-20T00:00:00+05:00
+sources:
+  - { id: case, resource: "https://quickbooks.intuit.com/learn-support/en-us/banking/credit-card-processing-fee-deducted-from-credit-card-chrges/00/1169715", title: "QuickBooks Community, public post, November 2022 (opened 5 Dec 2026)" }
+ksor:
+  audience: [public]
+  owner: human:expert
+  approval: { by: "human:founder-interim", at: 2026-12-05T08:41:07Z }
+---
+
+**Rule.** When a card processor pays out less than customers paid, record each customer's payment in full against its invoice and the difference as a processing-fee expense. The total of the payments less the fee must equal the bank deposit. Never record only the net deposit as income.
+
+**Real case.** In November 2022 a business's card processor took $1,225.01 of fees out of a $6,093.44 day of card payments from four customers and deposited $4,868.43, and the business asked how to record it.[^case]
+
+**Worked example (made-up numbers unless it says "from that case").** From that case: customer payments $6,093.44, fee expense $1,225.01, bank deposit $4,868.43.
+
+**Why.** The customer's invoice is paid in full even though the bank receives less; recording the net would leave invoices looking unpaid and hide what card payments cost. This is practice; no official source was opened for it.
+
+**When to stop and ask.** The fee cannot be told apart from a refund or a chargeback in the processor's report.
+
+*Drafted by Claude on 5 December 2026 from official sources and public posts opened that day. Not from the committed expert, and not checked by a qualified professional. Real cases are as reported in public posts or rulings, not verified, with names left out.*
+
+[^case]: QuickBooks Community, public post, November 2022 (opened 5 Dec 2026) https://quickbooks.intuit.com/learn-support/en-us/banking/credit-card-processing-fee-deducted-from-credit-card-chrges/00/1169715

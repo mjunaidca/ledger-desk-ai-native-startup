@@ -54,6 +54,9 @@ Every decision is mine.
 - `venture/docs/decision-log.md`: one row per decision (date, decision, options, who decided, why, evidence, what would change it).
 - `venture/evidence/`: anonymized evidence (interview notes from step 11 on; competitor pages). Names, contact details and outreach lists stay outside Git.
 - `venture/founder-bio.md`: one page on the founder.
+- `venture/docs/founders.md`: who owns what, how we decide, how we settle a disputed rule, and the time each gives.
+- `venture/ksor/`: the approved knowledge record. Rules are in `knowledge/rules/`; `.ksor/governance.yaml` says who may approve or take down; only the expert's role approves, and Claude and Codex never record an approval. Tools I run myself are in `system/tools/`; the approval gate test is `system/tests/approval-gate.sh`.
+- `venture/docs/review-contract.md`: what a reviewer checks before a closed month goes to an owner, and who signs.
 - `venture/docs/founder-journey.md`: before and after each step (Claude's view, plus one line of mine); add an entry at the end of every step, before the commit.
 - `venture/docs/learn-next-tracker.md`: every learn-next line and to-do from my NOTES, in my exact words, with number, due date and status; at the end of every step, before the commit, add that step's new lines and update each status, marking "done" only with a link to the file that shows it (chosen by me, 4 December 2026).
 - Each step's `NOTES.md` and `bootcamp-feedback.md`: the founder's notes, and observations about the academy.

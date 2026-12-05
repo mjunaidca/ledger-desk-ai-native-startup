@@ -1,0 +1,29 @@
+---
+type: Policy
+title: "A personal bill paid on the business card"
+description: "Record a personal bill paid from the business as money the owner took out, never as a business expense, and show the monthly total."
+status: draft
+sources:
+  - { id: p583, resource: "https://irs.gov/publications/p583", title: "IRS Publication 583 (12/2024), Starting a Business and Keeping Records (opened 5 Dec 2026)" }
+  - { id: pay, resource: "https://www.irs.gov/businesses/small-businesses-self-employed/paying-yourself", title: "IRS, Paying yourself (updated 8 May 2026, opened 5 Dec 2026)" }
+  - { id: case, resource: "https://quickbooks.intuit.com/learn-support/en-us/reports-and-accounting/accounting-for-owner-expenses/01/674427", title: "QuickBooks Community, public post, September 2020 (opened 5 Dec 2026)" }
+ksor:
+  audience: [public]
+  owner: human:expert
+---
+
+**Rule.** A personal bill paid from a business account or card is not a business expense. For a sole proprietor, record it as Owner's Draw. For a partnership or corporation, record it in the owner account named on the setup sheet. If the owner repays the business, record the repayment against the same account. Suppliers the owner has listed as personal are recorded this way without asking; for anything else that might be personal, ask the owner. The month-end report shows the total of personal bills paid by the business.
+
+**Real case.** In September 2020 the bookkeeper of a small auto shop reported that the owner had used business funds for personal purchases, including items for personal cars, and asked how to account for them.[^case]
+
+**Worked example (made-up numbers unless it says "from that case").** A family streaming subscription of $22.99 on the business card, from a supplier on the owner's personal list: Owner's Draw $22.99.
+
+**Why.** Business and personal money should be kept apart,[^p583] and a loan from a corporation to its officer should look like a real loan, with interest and repayment.[^pay] A growing monthly total matters more than any single bill, most of all in a corporation.
+
+**When to stop and ask.** The business type is unknown. The owner says the cost is partly for the business (rule 8). In a corporation, the monthly total keeps rising: list it for the accountant.
+
+*Written by Claude on 5 December 2026 and reworked the same day from a second AI review (Claude) of the first drafts, which the founder shared. Sources are official pages and public posts opened that day. Not from the committed expert, and not checked by a qualified professional. Real cases are as reported, not verified, with names left out. The CA finalist answered APPROVE to the first draft in round 2; the finalist has not seen this wording.*
+
+[^p583]: IRS Publication 583 (12/2024), Starting a Business and Keeping Records (opened 5 Dec 2026) https://irs.gov/publications/p583
+[^pay]: IRS, Paying yourself (updated 8 May 2026, opened 5 Dec 2026) https://www.irs.gov/businesses/small-businesses-self-employed/paying-yourself
+[^case]: QuickBooks Community, public post, September 2020 (opened 5 Dec 2026) https://quickbooks.intuit.com/learn-support/en-us/reports-and-accounting/accounting-for-owner-expenses/01/674427

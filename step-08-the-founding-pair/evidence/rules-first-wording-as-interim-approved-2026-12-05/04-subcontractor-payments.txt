@@ -1,0 +1,30 @@
+---
+type: Policy
+generated: { by: "claude-code/fable-5.2", at: 2026-12-05T08:33:05Z }
+title: "Payments to subcontractors and the year-end 1099"
+description: "Record subcontractor payments on the job under the subcontractor's own name, keep each one's W-9 and yearly total, and leave the 1099 filing to the owner's accountant."
+status: stable
+stale_after: 2026-12-20T00:00:00+05:00
+sources:
+  - { id: i1099, resource: "https://www.irs.gov/instructions/i1099mec", title: "IRS Instructions for Forms 1099-MISC and 1099-NEC (Rev. 12/2026), opened 5 Dec 2026" }
+  - { id: case, resource: "https://quickbooks.intuit.com/learn-support/en-us/employees-and-payroll/how-can-i-fix-this-contractor-1099-issue/00/471902", title: "QuickBooks Community, public post, January 2020 (opened 5 Dec 2026)" }
+ksor:
+  audience: [public]
+  owner: human:expert
+  approval: { by: "human:founder-interim", at: 2026-12-05T08:40:45Z }
+---
+
+**Rule.** Record each subcontractor payment as subcontractor cost on its job, under that subcontractor's own name, never under a general label. Before the first payment, ask the owner for the subcontractor's Form W-9; if it is missing, mark the payment pending. Keep a running total per subcontractor for the calendar year, split by how they were paid. Card and payment-app payments are kept apart, because the processor reports those. The owner's accountant decides who gets a Form 1099-NEC and files it.
+
+**Real case.** In January 2020 a business found that $7,650 paid by check to one contractor during 2019 had been recorded under a general label instead of the contractor's own name, so the contractor's 1099 was missing payments.[^case]
+
+**Worked example (made-up numbers unless it says "from that case").** An electrician subcontractor is paid $1,500 by bank transfer in April and $900 in September: $2,400 in the year by transfer, flagged for the accountant in December.
+
+**Why.** For tax years beginning after 2025, a Form 1099-NEC is generally required for nonemployee compensation of $2,000 or more, due by January 31; payments to corporations are generally exempt (attorneys' fees are not), and card and third-party network payments are reported on Form 1099-K instead.[^i1099] The test is on the year's total per payee, so only a running total kept all year can answer it.
+
+**When to stop and ask.** Always for the filing itself, and for any subcontractor whose tax classification is unclear: a US tax question for the owner's accountant (rule 11).
+
+*Drafted by Claude on 5 December 2026 from official sources and public posts opened that day. Not from the committed expert, and not checked by a qualified professional. Real cases are as reported in public posts or rulings, not verified, with names left out.*
+
+[^i1099]: IRS Instructions for Forms 1099-MISC and 1099-NEC (Rev. 12/2026), opened 5 Dec 2026 https://www.irs.gov/instructions/i1099mec
+[^case]: QuickBooks Community, public post, January 2020 (opened 5 Dec 2026) https://quickbooks.intuit.com/learn-support/en-us/employees-and-payroll/how-can-i-fix-this-contractor-1099-issue/00/471902
