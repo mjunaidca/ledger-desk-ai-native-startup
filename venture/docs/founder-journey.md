@@ -183,3 +183,23 @@ Claude's view, from this step's files and messages.
 **In one line (Claude):** the founder's guesses became numbers that can be wrong, and the first sum already said the owner's pain may be too small to pay for.
 
 **In my words:** "how to write problem hypothesis and why it's essential to work on after deciding on an idea and finding a domain expert" (my reflection line from the step 9 NOTES, placed here by Claude at my request on 5 December 2026, 17:46 UTC)
+
+## Step 10: Market and competitors (5 December 2026)
+
+Claude's view, from this step's files and messages.
+
+| | Before | After |
+| --- | --- | --- |
+| The venture | "Finished books" for HVAC owners and practices, rivals named loosely (Claude, the step 7 YC startups) | A map of 24 rivals in four tiers with links; done-for-you trades books already sell at about $300 a month (Housecall Pro, QuickBooks Live, Wishup) |
+| Who we plan against | Not named | Owners: Claude plus QuickBooks; practices: AI tools for firms. My first picks were Housecall Pro and offshore firms; I switched after Claude's argument |
+| What the owner pays for | An AI accountant; platform independence; the records we own | "Honestly no one" pays $300 for the AI alone; what they'd pay for (a person checking, a tested error rate, or neither) is left for owners to answer in step 12 |
+| Market size | A $1 million guess, first written as "the max number" | A headline of $118,800 a year (33 owners), the smallest number in the file but an assumed 1% share, not yet proven; at step 7's reply rate it needs 1,320 to 6,600 messages to 3,278 sites |
+| Ambition | $30k a month in 4 to 6 months, $100k by year end, $3M to $10M | The same target worked back: 321 to 1,069 owners at 2.6x, 10% to 33% of Florida and Arizona; verdict "profitable, smaller", start at $10k |
+| Use of AI | Claude researches, I accept | I asked "why beat any?" and "what do we own?", and pushed back on option 2 ("too cheap and unreliable") |
+| Deciding | Mostly Claude's picks, tapped fast | Main decision: Claude's picks accepted within about 30 seconds each; two decisions against Claude (leave the $300 question open; verdict wording kept) |
+
+**Not changed yet:** no owner or practice has been asked anything; every price is what a rival asks, not what a buyer pays; my link check says the links load, not that each says what the file says; objective 2.3 is still my weakest (six practice misses over steps 9 and 10).
+
+**In one line (Claude):** the founder found that the AI alone is not what anyone would pay for, and sized a market whose smallest number still has to be proven by outreach.
+
+**In my words:**
