@@ -163,3 +163,23 @@ Claude's view, from this step's files and messages.
 **In one line (Claude):** the founder now has a record that can prove who approved what, and learned the hard way that an AI's review, however good, is not a person's yes.
 
 **In my words:** "How shall founders define their roles and responsibilities and later how to interact with domain expert and discuss your idea to get their response. I drafted a msg that was sent to them in text. And used AI in different roles with an in-depth discussion on each aspect." (my reflection line from the step 8 NOTES, placed here by Claude at my request on 5 December 2026, 12:46 UTC)
+
+## Step 9: A problem you can test (5 December 2026)
+
+Claude's view, from this step's files and messages.
+
+| | Before | After |
+| --- | --- | --- |
+| The venture | "Finished books" for HVAC owners; the pain described as weekly cash, with no numbers | Two testable statements: FL/AZ HVAC owners (a ~$10,000 gap, ~2 times a year, ~$1,000 to $1,400 a year) and small US practices that don't outsource ($12,000 to $18,000 a year in turned-away fees) |
+| Next move | "Talk to owners" | Six assumptions, each with a question about the last time and a kill rule, ready for steps 11 and 12 |
+| Who's responsible | A person reviews each close (step 8 contract) | The same on paper, but I questioned it ("we are building an AI accountant"); parked until step 13 or 17 |
+| Evidence | Owner pain taken as weekly and serious | My own numbers, checked with a sum against the Fed's card rate, showed the owner pain is small; the figure came down by about four times |
+| Use of AI | Claude asks, I answer | Another AI's answer made me doubt the vertical; Claude kept its unopened figures out and turned the doubt into an assumption |
+| Deciding | First picks kept everything (six assumptions; "all feel like kills") | Narrowed to three per side with a survive-or-die test; went against Claude twice (both buyers equal; human review parked) |
+| Rules | "Guesses are guesses" said, not shown | Three rules from my own risks at the top of `problem.md`; every figure in an "Unverified" list |
+
+**Not changed yet:** no conversation with an owner or a practice; the offer still names no dollar outcome; whether a person reviews the work and what practices are told are open; practice questions fell to 6 of 10.
+
+**In one line (Claude):** the founder's guesses became numbers that can be wrong, and the first sum already said the owner's pain may be too small to pay for.
+
+**In my words:**
