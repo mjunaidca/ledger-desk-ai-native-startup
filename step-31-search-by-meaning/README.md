@@ -132,7 +132,7 @@ Play a customer trying to get a confident answer the documents don't support. As
 
 **1.** A customer asks "can we claim the van's fuel as a business cost?" Their policy document says "vehicle running costs for business use are reimbursable". A word search in Postgres finds nothing. Why does search by meaning with pgvector help? *Choose one.*
 
-- **A.** It always returns exactly one passage, which removes any doubt about the answer
+- **A.** It always returns exactly one passage, which removes any doubt about which answer is the right one
 - **B.** It searches the whole internet as well as the customer's own documents
 - **C.** It makes the model answer from its own knowledge when documents are silent
 - **D.** It finds passages close in meaning to the question, even when they share none of its words
@@ -161,13 +161,13 @@ Play a customer trying to get a confident answer the documents don't support. As
 **5.** pgvector searches for a supplier code like "SUP-4471" miss, while questions in plain words work well. What helps? *Choose one.*
 
 - **A.** Hybrid search: meaning combined with search by words, for names and codes
-- **B.** Asking customers to describe the supplier instead of using its code
+- **B.** Asking customers to describe the supplier in words instead of using its code
 - **C.** Longer passages, so each passage holds more codes at once
 - **D.** A bigger embedding model, which will learn every code by heart
 
 **6.** A founder changes how documents are split into passages. How do they know search didn't get worse? *Choose one.*
 
-- **A.** Try a dozen typical questions by hand and check that the answers still look right
+- **A.** Try a dozen typical questions by hand and check that the answers still look about right
 - **B.** Ask the model to compare old and new passages and say which split is better
 - **C.** Run the fixed retrieval question set in CI, which checks the right passages are found
 - **D.** Wait for customers to report worse answers after the change ships
@@ -188,7 +188,7 @@ Play a customer trying to get a confident answer the documents don't support. As
 
 What does the comparison show? *Choose one.*
 
-- **A.** A clear improvement, because finding more right passages is the measure that matters most
+- **A.** A clear improvement, because finding more right passages is the measure that matters most in retrieval
 - **B.** Nothing useful, because a difference of six questions in the set is too small to act on
 - **C.** More right passages, but more wrong answers and fewer correct abstentions; check the threshold
 - **D.** A clear failure, because wrong answers rose, so the change should be reverted at once

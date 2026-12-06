@@ -134,12 +134,12 @@ Use our review screen as a busy customer would, and tell me where you would hesi
 - **A.** Nothing, because apps that can't show screens aren't worth supporting
 - **B.** A complete text answer, so apps and people that use text get the same result
 - **C.** A link to a video showing what the screen would have looked like
-- **D.** An error telling the user to switch to an AI app that can show screens
+- **D.** An error telling the user to switch to an AI app that can show interactive screens
 
 **2.** A screen's "Approve" button calls a hidden tool that only the screen uses. What should the hidden tool do on every call? *Choose one.*
 
 - **A.** Ask the model whether the approval looks reasonable before acting on it
-- **B.** Trust the call, because only the screen can call a tool the model can't see
+- **B.** Trust the call, because only the screen can call a tool that the model itself can't see
 - **C.** Log the approval and act, because the screen already showed the details
 - **D.** Check the signed-in person's role and the company on the server, like any other tool
 
@@ -162,7 +162,7 @@ Use our review screen as a busy customer would, and tell me where you would hesi
 - **A.** Move the data into the text answer, so the screen gets nothing at all
 - **B.** Send a small payload, such as the items needing review, and fetch more on request
 - **C.** Compress the 3,000 transactions, so the same data takes less space
-- **D.** Show all 3,000 in one long list, so the customer can scroll through them
+- **D.** Show all 3,000 in one long list, so the customer can scroll through every one of them
 
 **6.** A screen looks fine in one AI app's light theme but unreadable in another's dark theme. What should the screen do? *Choose one.*
 
@@ -173,7 +173,7 @@ Use our review screen as a busy customer would, and tell me where you would hesi
 
 **7.** Why might a founder build the review screen as an MCP App rather than a link to their own web app? *Choose one.*
 
-- **A.** MCP Apps don't need any security checks, so they are faster to build
+- **A.** MCP Apps don't need any security checks, so they are faster to build and ship
 - **B.** Web apps can't show interactive buttons, while MCP Apps can
 - **C.** MCP Apps are always free to run, while web apps cost money to host
 - **D.** The review happens where customers already are, without leaving the chat

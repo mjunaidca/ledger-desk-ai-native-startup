@@ -129,7 +129,7 @@ Ask me which part of our expert's method is our real advantage, and whether ship
 - **A.** Replace the customer's AI app with the startup's own branded app
 - **B.** Serve skills through its connector, so the AI app works the firm's way
 - **C.** Share one customer's custom skills with every other customer
-- **D.** Fine-tune the customer's model on the startup's rules and examples
+- **D.** Fine-tune the customer's own model on the startup's rules and its examples
 
 **2.** A per-company skill, served over MCP, holds one customer's own rules. Which TWO protections apply? *Choose two.*
 
@@ -168,7 +168,7 @@ What must be fixed? *Choose one.*
 
 **6.** Why ship the expert's method as a skill rather than only as server-side worker logic? *Choose one.*
 
-- **A.** Skills are hidden from customers, which protects them
+- **A.** Skills are hidden from customers' view, which protects the expert's method
 - **B.** Skills are cheaper to run than server-side logic
 - **C.** Server-side logic can't be versioned
 - **D.** The customer's own AI app can then do the work the firm's way
@@ -177,12 +177,12 @@ What must be fixed? *Choose one.*
 
 - **A.** Wait until every AI app supports it before building any skills at all
 - **B.** Note the status in the client matrix and keep a fallback where it is missing
-- **C.** Use each app's private API for skills until the extension arrives there
+- **C.** Use each app's own private API for skills until the open extension arrives there
 - **D.** Put each skill's text in the tool descriptions for every app instead
 
 **8.** A skill names the knowledge record document and version it encodes. Why? *Choose one.*
 
-- **A.** So the skill loads the whole record on each call, keeping it current
+- **A.** So the skill can load the whole knowledge record on each call, keeping it current with the latest approved version
 - **B.** So the customer can see which rules apply and edit the skill to suit
 - **C.** So it can be traced to the approved rules it came from, and updated when they change
 - **D.** So the AI app ranks it higher when choosing which skill to load

@@ -120,7 +120,7 @@ Run our weekly pilot review as my co-founder, from the anonymized feedback and t
 - **A.** The founder's contact at the company, whoever that happens to be
 - **B.** The company's IT contractor, who must approve any new software
 - **C.** The operations manager who wants the result and can approve paying after the pilot
-- **D.** The junior clerk who will use the product most, since they know the work best
+- **D.** The junior clerk who will use the product most, since they know the day-to-day work best
 
 **2.** Which TWO belong in a pilot's contract of success? *Choose two.*
 
@@ -133,7 +133,7 @@ Run our weekly pilot review as my co-founder, from the anonymized feedback and t
 
 - **A.** Read them before the agent does, log them through intake, and choose changes in a cycle
 - **B.** Reply to each with a thank-you, and file them to review at the monthly planning
-- **C.** Have the agent read and act on each one at once, so the customer sees fast changes
+- **C.** Have the agent read and act on each one at once, so the customer sees fast changes every day
 - **D.** Wait until the pilot ends, then read them all together and plan the next version
 
 **4.** What is one iteration cycle in a pilot? *Choose one.*

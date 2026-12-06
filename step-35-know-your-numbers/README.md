@@ -144,14 +144,14 @@ Be the investor reading our contribution statement. Ask me what drives CAC, LTV 
 
 **5.** A sensitivity runner shows review minutes move contribution most. What should the founder do? *Choose one.*
 
-- **A.** Switch models, since model cost moves contribution most
+- **A.** Switch models, since model cost is what moves contribution the most here
 - **B.** Remove the review, since it costs the most
 - **C.** Focus improvement on reducing review time without losing quality
 - **D.** Cut the price, since review time can't be changed
 
 **6.** What is LTV? *Choose one.*
 
-- **A.** The total revenue a customer pays in their first year
+- **A.** The total revenue a customer pays in their first year, before any costs are taken off
 - **B.** The contribution expected from a customer over the time they stay
 - **C.** The cost of keeping a customer happy
 - **D.** The number of years a customer is expected to stay

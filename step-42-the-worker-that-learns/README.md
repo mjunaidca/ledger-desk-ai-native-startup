@@ -172,7 +172,7 @@ Show me three lessons the worker proposed this week, and for each ask whether I 
 What should the founder do? *Choose one.*
 
 - **A.** Release L-14 first, because it learned from the most data of the three
-- **B.** Release all three, since two passed and L-13 can be retried after release
+- **B.** Release all three, since two passed the gate and L-13 can be retried after the release
 - **C.** Drop all three, because one failure shows that dreaming isn't working
 - **D.** Keep L-12 as a candidate, drop L-13, and reject L-14 for mixing two companies' data
 
@@ -188,7 +188,7 @@ What should the founder do? *Choose one.*
 - **A.** Where the lesson came from, so it can be checked and removed
 - **B.** Which customer liked the lesson most
 - **C.** How many times the lesson has been used
-- **D.** How confident the model is that the lesson is right
+- **D.** How confident the model is that the lesson is actually right, as a score
 
 **10.** Put these in order: (1) dreaming proposes candidates; (2) experience records are written; (3) the evaluation gate tests candidates on held-out cases; (4) a passing candidate goes on to release. *Choose one.*
 

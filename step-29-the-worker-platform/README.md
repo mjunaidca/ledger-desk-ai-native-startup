@@ -147,7 +147,7 @@ Argue against one choice in my platform-policy.md (which model may see which dat
 
 **1.** A startup runs twelve Pi Durable workers for thirty companies, all calling models through AI Gateway. What does a control plane give it? *Choose one.*
 
-- **A.** One model chosen automatically for every worker, so the twelve behave consistently
+- **A.** One model chosen automatically for every worker, so that all twelve of them behave consistently
 - **B.** A registry of workers with versioned definitions, assignments and usage charged to each
 - **C.** A chat interface customers use to talk to all twelve workers from one place
 - **D.** An hourly backup of every company's data, kept separately for each of the thirty

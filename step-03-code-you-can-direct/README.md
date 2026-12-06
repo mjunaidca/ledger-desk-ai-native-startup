@@ -156,7 +156,7 @@ FAIL  match.test.ts > two lines, same amount, same day
 What went wrong? *Choose one.*
 
 - **A.** The code matched nothing at all, because the received list is empty for both of the two bank lines
-- **B.** The test is wrong, because two bank lines with the same amount on the same day can never really happen
+- **B.** The test is wrong, because two bank lines with the same amount on the same day can never really happen in practice
 - **C.** The code matched the lines in the wrong order, so line 7 should have matched transaction T-105 instead
 - **D.** The code matched both bank lines to the same transaction instead of matching each one to a different transaction
 
@@ -177,7 +177,7 @@ What went wrong? *Choose one.*
 **7.** A founder's spec for a discount rule lists the normal case only. The agent's code passes its tests, then a customer with a zero-value order gets a negative total. What change to the method prevents this class of bug? *Choose one.*
 
 - **A.** Ask the agent to add input checks wherever it thinks they might be useful, the next time it changes the code
-- **B.** Switch to a bigger model, which is more likely to think of edge cases by itself without being told about them
+- **B.** Switch to a bigger model, which is far more likely to think of the edge cases by itself without being told about any of them
 - **C.** List the awkward cases in the spec, such as zero, negative and very large values, and write a failing test for each first
 - **D.** Add a disclaimer to the checkout page saying that totals may be wrong in rare cases and should be checked
 
@@ -190,7 +190,7 @@ What went wrong? *Choose one.*
 
 **9.** A founder's review checklist for code the agent wrote has grown to 60 items, and reviews now take hours. Which change keeps reviews effective? *Choose one.*
 
-- **A.** Drop the checklist and trust the passing tests, since tests already cover everything that really matters
+- **A.** Drop the checklist and trust the passing tests, since the tests already cover everything that matters and reviews only repeat them
 - **B.** Ask the agent to review its own code against the 60 items, and read only the items it marks as failed
 - **C.** Review only every third change in full, and skim the others, so that the average review time comes down
 - **D.** Move checks that code can do (formatting, types, tests, banned imports) into automated checks, and keep human review for judgment
@@ -211,7 +211,7 @@ What went wrong? *Choose one.*
 
 **2. B.** The tests are the founder's statement of what is right; changing them to pass hides the bug. (A) maybe, but the founder must decide that against the spec; the agent changing tests to pass is the classic failure; (C) recording the change doesn't decide whether the old value or the code was right; (D) deleting the test removes the only check that caught the problem. *Domain 1, The AI-Native Founder's Toolkit (1.2 Directing Code You Did Not Write).* Re-read: [Key concepts](#key-concepts)
 
-**3. C, D.** Passing tests only cover the cases someone wrote; the review checks that every case in the spec has a test. Code can pass tests while doing unrequested things; a reviewer looks for anything the spec didn't ask for. (A) length isn't the measure; correctness against the spec is; (B) deterministic tests that passed once will pass again; rerunning them checks nothing new. *Domain 1, The AI-Native Founder's Toolkit (1.2 Directing Code You Did Not Write).* Re-read: [Key concepts](#key-concepts)
+**3. C, D.** Passing tests only cover the cases someone wrote; the review checks that every case in the spec has a test. Code can pass tests while doing unrequested things; a reviewer looks for anything the spec didn't ask for. (A) length isn't the measure; correctness against the spec is; (B) rerunning the same tests checks the same cases again; a flaky test is worth fixing, but it isn't what the review is for. *Domain 1, The AI-Native Founder's Toolkit (1.2 Directing Code You Did Not Write).* Re-read: [Key concepts](#key-concepts)
 
 **4. D.** Line 8 was expected to match T-105 but received T-104, so one transaction was used twice. (A) the received list has two matches; the second one is wrong; (B) such cases happen often, which is why the spec includes them; (C) line 7 matched T-104 as expected; line 8 is the problem. *Domain 1, The AI-Native Founder's Toolkit (1.2 Directing Code You Did Not Write).* Re-read: [Key concepts](#key-concepts)
 

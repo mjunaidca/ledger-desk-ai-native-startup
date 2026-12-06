@@ -165,12 +165,12 @@ Play the best-funded competitor in my map. Tell me how you would beat my venture
 - **A.** Only their weaknesses, since the startup will win by attacking them directly
 - **B.** Whether each has a stable API with writes and an app marketplace the firms actually use
 - **C.** Nothing more, since incumbents are always competitors and never partners
-- **D.** Only their prices, since a startup must always undercut the incumbents to win
+- **D.** Only their prices, since a startup must always undercut the incumbents' prices to win any firms at all
 
 **7.** A founder makes the strongest case for each competitor winning instead of them. Why is this useful? *Choose one.*
 
 - **A.** It is required by investors, who reject any memo that doesn't praise the competitors
-- **B.** It prepares the founder to criticize competitors in sales calls, which wins buyers over
+- **B.** It prepares the founder to answer and criticize each competitor in sales calls, which is what wins buyers over in the end
 - **C.** It shows which buyers each competitor will keep, so the founder can aim at the buyers they can actually win
 - **D.** It lets the founder copy each competitor's best features into the first version
 
@@ -186,13 +186,13 @@ For a startup that closes small businesses' books, how should the two unknown tr
 
 - **A.** Neither should be marked until the startup has paying customers who can say what they think
 - **B.** The e-invoicing rule is likely a tailwind (new work); the bank's free tool is a headwind (a free alternative)
-- **C.** Both are tailwinds, because any change in a market creates an opening that a new startup can use first
+- **C.** Both are tailwinds, because any change in a market creates an opening that a new startup can use before anyone else
 - **D.** Both are headwinds, because new rules and a new free competitor each make the market harder to enter
 
 **9.** A founder's market size rests on the assumption that each customer pays $200 a month. Interviews later show most pay $60 a month for help today. What should the founder do? *Choose one.*
 
 - **A.** Resize the market with the evidence from interviews, state the new assumption, and reconsider the price
-- **B.** Average the two figures and use $130, so that both the assumption and the evidence are respected
+- **B.** Average the two figures and use $130 a month, so that both the original assumption and the evidence are respected
 - **C.** Remove the price from the market size, since price isn't part of a market's size at all
 - **D.** Keep $200, because the product will be much better than what owners pay $60 for today
 

@@ -110,7 +110,7 @@ Negotiate with me: you are a buyer from my target profile who thinks my price is
 **1.** A founder plans to set the price after building the product. What does the academy say goes wrong? *Choose one.*
 
 - **A.** Many founders then find each job costs more than they can charge, when it is expensive to change course
-- **B.** Customers will refuse to pay any price for a product they haven't seen at the time of the pitch
+- **B.** Customers will refuse to pay any price at all for a product they haven't seen yet at the time of the pitch
 - **C.** The price must be set by investors, so the founder should wait until after fundraising
 - **D.** Competitors will copy the price as soon as it is published, so it should be kept secret
 
@@ -126,7 +126,7 @@ Negotiate with me: you are a buyer from my target profile who thinks my price is
 - **A.** On the cost of the model calls plus a fixed 20 percent margin on top
 - **B.** On what the largest competitor charges for a full payroll software suite
 - **C.** On what buyers spend today for the same result, and below it to make switching easy
-- **D.** On the founder's own judgment of what feels fair to charge a small business
+- **D.** On the founder's own judgment of what feels fair to charge a small business for the work
 
 **4.** A worker costs $0.40 in model calls and $0.10 in runtime per job, plus 6 minutes of review at $30 an hour. The price per accepted job is $8. What is Contribution I per job? *Choose one.*
 
@@ -139,13 +139,13 @@ Negotiate with me: you are a buyer from my target profile who thinks my price is
 
 - **A.** How much the contribution moves when review minutes change, which shows where improving the worker pays most
 - **B.** How many customers the startup needs to break even on its fixed costs
-- **C.** Whether the model's price will change in the next year, so the founder can switch providers in time
+- **C.** Whether the model's price will change in the next year, so the founder can switch to a cheaper provider in time
 - **D.** Whether customers will accept the price, which only a sensitivity check of the price can show
 
 **6.** Why does the academy build the cost model as code with tests rather than in a spreadsheet? *Choose one.*
 
 - **A.** Investors expect financial models in code, so a model written in a spreadsheet would weaken the pitch
-- **B.** Code recalculates faster than a spreadsheet, which matters because the model is rerun after every interview
+- **B.** Code recalculates far faster than a spreadsheet, which matters because the model is rerun after every single interview
 - **C.** Code can be tested, changed in one place and rerun for many scenarios, and later steps swap guesses for measurements
 - **D.** Spreadsheets round prices that contain cents, so a model of costs per task can only be accurate in code
 
@@ -159,7 +159,7 @@ Negotiate with me: you are a buyer from my target profile who thinks my price is
 
 What is the biggest risk this table shows? *Choose one.*
 
-- **A.** Revenue is too low, so the founder should double the number of results per customer
+- **A.** Revenue is too low for this customer, so the founder should double the number of results each customer buys every month
 - **B.** Model costs are too high, so the founder should switch to a cheaper model at once
 - **C.** The price is too high, because customers will not pay more than $10 for a result
 - **D.** Review time is the biggest cost, so the margin depends on cutting review minutes without losing quality
@@ -173,7 +173,7 @@ What is the biggest risk this table shows? *Choose one.*
 
 **9.** A founder's cost model has no tests. Which test is most valuable to write first? *Choose one.*
 
-- **A.** The model runs in under a second on the founder's laptop with any inputs
+- **A.** That the model runs in under a second on the founder's laptop, whatever inputs it is given
 - **B.** The model gives a positive contribution for every price above zero
 - **C.** One job with known inputs gives a known cost and contribution, worked out by hand
 - **D.** The model's output is formatted with two decimal places in every field
@@ -181,7 +181,7 @@ What is the biggest risk this table shows? *Choose one.*
 **10.** A founder's paper contribution is negative at the price customers pay today. What is the honest conclusion at this stage? *Choose one.*
 
 - **A.** Find what must change (review time, model, price or buyer) and test it before building, or rethink the idea
-- **B.** Build anyway, because costs always fall as a product grows and the margin will appear later
+- **B.** Build anyway, because costs always fall as a product grows and the margin will appear once volume brings the review time down
 - **C.** Remove the review line from the model, since the worker will eventually need no review
 - **D.** Raise the price to whatever makes the contribution positive, whatever buyers pay today
 

@@ -175,7 +175,7 @@ Act as the co-founder who wants more features. Propose three tempting additions 
 **3.** A customer in a pilot asks for a new export format. The scope document has an evidence rule. What should decide whether it is built? *Choose one.*
 
 - **A.** Whether the evidence the rule requires is there, such as several customers asking for it with a reason
-- **B.** Whether the coding agent can build it in less than an hour, since cheap features are free to add
+- **B.** Whether the coding agent can build it in less than an hour, since cheap features cost the startup nothing to add
 - **C.** Whether the founder personally likes the idea of adding the export format to the product
 - **D.** Whether the customer who asked is the biggest in the pilot, since they matter most
 
@@ -216,7 +216,7 @@ Act as the co-founder who wants more features. Propose three tempting additions 
 
 **9.** Before the slice touches pilot customers' data, what does the academy require? *Choose one.*
 
-- **A.** A note in the privacy notice that data may be used to improve the product
+- **A.** A note in the privacy notice saying the data may be used to improve the product
 - **B.** A verbal yes from the customer's staff on a call, recorded in notes
 - **C.** Nothing, because pilot customers have already agreed to try the product
 - **D.** Written permission from the pilot customers for the data the slice will touch

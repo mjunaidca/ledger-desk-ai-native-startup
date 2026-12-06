@@ -117,7 +117,7 @@ Debrief this batch of interviews with me as a co-founder who wasn't there, from 
 - **A.** It is acceptable if the four are based on real conversations the founder overheard elsewhere
 - **B.** Never invent an interview: fabricated evidence fails the step outright; submit six and explain why in the notes
 - **C.** It is acceptable if the invented interviews are marked as estimates in the tracker
-- **D.** It is acceptable if an AI writes them, because an AI's summary of the industry is fairly reliable
+- **D.** It is acceptable if an AI writes the four missing ones, because an AI's summary of the industry is fairly reliable by now
 
 **3.** Which TWO belong in a same-day debrief? *Choose two.*
 
@@ -128,7 +128,7 @@ Debrief this batch of interviews with me as a co-founder who wasn't there, from 
 
 **4.** A synthesis after ten interviews shows seven confirmed the problem, but the three who didn't all run shops with more than five outlets. What is the most useful reading? *Choose one.*
 
-- **A.** The three were outliers and should be removed, because seven of ten is a clear majority
+- **A.** The three were outliers and should be removed, because seven of ten is a clear majority for the problem
 - **B.** The hypothesis is false, because three people disagreed with it in the interviews
 - **C.** The problem may belong to a segment, small shops, and the target profile should narrow to them
 - **D.** The founder should interview ten more large shops to prove those three were wrong
@@ -138,7 +138,7 @@ Debrief this batch of interviews with me as a co-founder who wasn't there, from 
 - **A.** The anonymized debriefs and the synthesis, with an instruction to check each claim against the debriefs
 - **B.** Only the synthesis, so the agent judges the writing without being swayed by details
 - **C.** The founder's pitch deck, so the agent understands what the founder hopes to prove
-- **D.** The interview recordings with names, so the agent can hear the people's tone of voice
+- **D.** The original interview recordings, with names, so the agent can hear the people's tone of voice and judge the imbalance itself
 
 **6.** Exhibit: one row from a synthesis.
 
@@ -163,7 +163,7 @@ What is the best next step for this claim? *Choose one.*
 **8.** A founder plans to hold ten interviews. People's calendars mean they will take five weeks. What should the founder do meanwhile? *Choose one.*
 
 - **A.** Debrief each one as it happens, synthesize after five, and start the next step's reading while waiting
-- **B.** Start building the full product, since the interviews are very likely to confirm the idea
+- **B.** Start building the full product while waiting, since the interviews are very likely to confirm the idea anyway
 - **C.** Pass the Idea gate now, using the first three interviews, to keep the project on schedule
 - **D.** Replace the remaining interviews with an online survey, which can be finished in a day
 

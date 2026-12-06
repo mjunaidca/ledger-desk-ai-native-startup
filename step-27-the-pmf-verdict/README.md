@@ -137,7 +137,7 @@ Argue for the opposite of the verdict I'm leaning towards, with our own evidence
 - **A.** Whether the founder still pushes every customer, or the product pulls
 - **B.** Whether the product needs much effort from customers to set it up
 - **C.** How many hours the founder had to work each week during the pilot
-- **D.** How much the coding agent cost to run over the course of the pilot
+- **D.** How much the coding agent cost to run over the whole course of the pilot
 
 **4.** Retention, revenue and referral all miss their targets. What should the founder do before deciding? *Choose one.*
 
@@ -151,7 +151,7 @@ Argue for the opposite of the verdict I'm leaning towards, with our own evidence
 - **A.** To give investors a balanced view in the founder's memo
 - **B.** To test the evidence before the decision, while changing course is still cheap
 - **C.** To lower the founder's confidence, so they don't launch too early
-- **D.** To check that the agent understands the product well enough to sell it
+- **D.** To check that the agent understands the product well enough to sell it to customers later
 
 **6.** Exhibit: pilot results against targets.
 

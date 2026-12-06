@@ -131,7 +131,7 @@ Ask me to list every decision I made this week. For each, ask whether it needed 
 - **A.** Drop it: customers will find the answer themselves if nobody replies to them
 - **B.** Automate: a worker answers it from the approved help content, and escalates what it can't answer
 - **C.** Founder-only: customers expect the founder to answer them personally in the pilot
-- **D.** Delegate to a part-time assistant who forwards each question to the founder for an answer
+- **D.** Delegate to a part-time assistant who forwards each question to the founder for the right answer to send
 
 **2.** Which task should stay founder-only? *Choose one.*
 
@@ -142,7 +142,7 @@ Ask me to list every decision I made this week. For each, ask whether it needed 
 
 **3.** A founder's team asks the coding agent to build features from one-line requests. What does a minimum spec add? *Choose one.*
 
-- **A.** A rule that only the founder may write feature requests for the coding agent from now on
+- **A.** A rule that only the founder may write feature requests for the coding agent from now on, so every request is thought through
 - **B.** A list of the agent's preferred coding patterns, so it writes code faster than before
 - **C.** The least a feature needs written down before it is built: the outcome, the cases and how it will be checked
 - **D.** A full design document of at least twenty pages for every change, however small it is
@@ -156,7 +156,7 @@ Ask me to list every decision I made this week. For each, ask whether it needed 
 
 **5.** A weekly metrics brief runs on a schedule. What makes it useful? *Choose one.*
 
-- **A.** It is written by the founder by hand each Friday, from their notes on the week
+- **A.** It is written by the founder by hand each Friday, from their own notes on the week, so it reflects what they actually saw happen
 - **B.** It lists every number the product records, so nothing important is ever missed
 - **C.** It goes out only when the numbers look good, so the team stays motivated
 - **D.** It is built from real usage data and shows the few numbers that matter, with the weekly change
@@ -172,7 +172,7 @@ Ask me to list every decision I made this week. For each, ask whether it needed 
 
 Which change frees the most founder time without losing control? *Choose one.*
 
-- **A.** Stop sending the investor update, since it takes an hour and investors rarely reply
+- **A.** Stop sending the investor update, since it takes an hour every week and the investors rarely reply to it anyway
 - **B.** Move setup questions to help content and a worker with escalation, and small refunds to a rule in code
 - **C.** Hand the segment choice to the coding agent, since it can analyse markets quickly
 - **D.** Keep everything, but work faster on each task by using more templates
@@ -181,12 +181,12 @@ Which change frees the most founder time without losing control? *Choose one.*
 
 - **A.** A regular rhythm for planning, building and review, so work moves without the founder pushing
 - **B.** To match the two-week sprints that investors expect from a startup's team
-- **C.** To set firm deadlines that make the team work faster near the end of each sprint
+- **C.** To set firm deadlines that make the team work faster near the end of each sprint, as deadlines do
 - **D.** To let the coding agent choose what to build in each sprint by itself
 
 **8.** Why does the academy treat the Launch gate's "operations run without the founder" as hard? *Choose one.*
 
-- **A.** Because the first customers expect the founder to answer them personally for the first year
+- **A.** Because the first customers expect the founder to answer them personally, at least for the company's first year or so
 - **B.** Founders say yes to everything because it is quicker, until the company moves at the speed of their inbox
 - **C.** Because no company can run without its founder, so the test can never really be passed
 - **D.** Because AI tools can't run any operations unless the founder watches them all the time

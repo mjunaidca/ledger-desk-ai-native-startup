@@ -116,7 +116,7 @@ Run a mock procurement call with me: be the buyer's security lead, then their la
 **1.** A startup hopes to sign a multi-year contract with a large distributor. What should the founder do first? *Choose one.*
 
 - **A.** Find out what the buyer's procurement, security and legal teams will ask for, and compare it with what the startup has
-- **B.** Build every enterprise feature the startup's competitors list on their websites, before talking to the buyer
+- **B.** Build every enterprise feature the startup's competitors list on their websites, well before talking to the buyer at all
 - **C.** Ask the buyer's sales contact to skip procurement, since the startup is small and moves quickly
 - **D.** Offer a large discount so that procurement is less likely to ask detailed questions about security
 
@@ -165,7 +165,7 @@ What should the founder build first? *Choose one.*
 
 **7.** A support playbook sets response times. Which is most important to get right? *Choose one.*
 
-- **A.** The fastest possible times for every request, so the startup looks responsive
+- **A.** The fastest possible times for every kind of request, so that the startup looks responsive
 - **B.** The same time for every request, so the playbook is simple to read
 - **C.** Times the startup can actually meet with the people and workers it has, by severity
 - **D.** Times set by the customer, whatever the startup can deliver

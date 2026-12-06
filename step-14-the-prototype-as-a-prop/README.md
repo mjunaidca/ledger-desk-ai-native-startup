@@ -148,13 +148,13 @@ Which reading is best? *Choose one.*
 
 - **A.** P2's request to try it on real work, and P3's question about price, are stronger signals than P1's praise
 - **B.** None of the three is a signal, because nobody paid for the product
-- **C.** P3 is a negative signal, because asking about price shows they think it is expensive
+- **C.** P3 is a negative signal, because asking about the price so early shows they already think it will be too expensive
 - **D.** P1 is the strongest signal, because they said they loved the product
 
 **7.** Why is code written for the prototype risky to carry into the MVP? *Choose one.*
 
 - **A.** Prototype code belongs to the people who tested it, so it can't be reused legally
-- **B.** Prototype code can't run on the same cloud as the MVP, so it would have to be translated
+- **B.** Prototype code can't run on the same cloud as the MVP, so all of it would have to be translated before it could be used again
 - **C.** Prototype code is always written in a different language from the MVP's code
 - **D.** It was written before the evidence was in, fast and with made-up data, so it becomes debt the MVP carries
 
@@ -176,7 +176,7 @@ Which reading is best? *Choose one.*
 
 - **A.** Ask each person to score the demo out of ten, so that the feedback becomes measurable
 - **B.** Let each person use the prop on a task with little help, and record what they do, not what they say
-- **C.** Make the demo shorter, so that people have more time left at the end to give their opinions
+- **C.** Make the demo shorter, so that people have more time left at the end of the session to give their opinions
 - **D.** Show the demo to a larger group at once, so that many people can give feedback together
 
 ### Answers

@@ -132,7 +132,7 @@ Be the investor at my Idea gate. Ask me the hardest question for each of the fou
 **2.** A founder's evidence shows the problem is real, but buyers won't trust software with it yet; they would pay a person who uses AI behind the scenes. Which gate decision fits? *Choose one.*
 
 - **A.** Start as a service: deliver the work with AI behind the scenes, and build trust before the product
-- **B.** Proceed to build the full product now, because the evidence shows that the problem is real
+- **B.** Proceed to build the full product now, because the evidence clearly shows that the problem is a real one
 - **C.** Park the idea, because buyers have said they don't want software for this problem at all
 - **D.** Pivot to a different industry where buyers already trust software with this kind of work
 
@@ -155,11 +155,11 @@ Be the investor at my Idea gate. Ask me the hardest question for each of the fou
 - **A.** Proceed only with the margin risk named, the review-time target stated, and what happens if it isn't met
 - **B.** Pivot to a cheaper problem, because the current problem is too expensive to solve
 - **C.** Proceed, and leave the margin out of the memo, because pilots matter more than numbers
-- **D.** Park, because any negative contribution at the Idea stage means the business can never work
+- **D.** Park the idea, because any negative contribution at the Idea stage means the business model can never work at scale
 
 **6.** An advisor tells a founder: "Your interviews were with friends of friends; three of the ten said they would 'definitely' buy." The founder wants to proceed. What should the founder weigh? *Choose one.*
 
-- **A.** Three "definite" buyers out of ten is a strong signal, and friends of friends have no reason to flatter
+- **A.** Three "definite" buyers out of ten is a strong signal, and friends of friends have no real reason to flatter them
 - **B.** Friends of friends are the best interviewees, because they speak more openly than strangers would
 - **C.** The advisor's view is one opinion; the founder should run ten more interviews with the same group
 - **D.** Friends and future promises are weak evidence; seek actions, such as a pilot, from strangers in the profile

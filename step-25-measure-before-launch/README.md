@@ -122,7 +122,7 @@ Ask me to predict our activation, retention, revenue and referral numbers for th
 
 - **A.** So the founder can't fool themselves by choosing targets after seeing the numbers
 - **B.** So the coding agent can build a dashboard before launch day
-- **C.** So customers know what the product promises them in its first month
+- **C.** So customers know from the start what the product promises them in its first month of use
 - **D.** So investors can see the targets before they decide to invest
 
 **2.** Which TWO are false positives for product-market fit? *Choose two.*
@@ -155,7 +155,7 @@ What is the verified autonomy rate? *Choose one.*
 **5.** Why does every job get one correlation ID? *Choose one.*
 
 - **A.** It lets the customer find the job again later in the AI app's conversation history
-- **B.** It encrypts the job's data with its own key, so that other companies can't read the job
+- **B.** It encrypts the job's data with its own key, so that no other company can ever read the job's data
 - **C.** It lets billing count how many jobs each customer runs per month against their plan
 - **D.** It follows the job through every part of the system, so usage, cost and trace can be joined
 
@@ -163,7 +163,7 @@ What is the verified autonomy rate? *Choose one.*
 
 - **A.** 63 percent very disappointed, which clearly passes the 40 percent signal
 - **B.** 5 of 8 very disappointed, with the sample size stated, as one signal among others
-- **C.** Not at all, because a survey of fewer than twenty people is never meaningful
+- **C.** Not at all, because a survey of fewer than twenty people is never meaningful enough to report
 - **D.** As a failure, because the survey needs at least a thousand answers
 
 **7.** Which retention measure tells a founder most about product-market fit? *Choose one.*

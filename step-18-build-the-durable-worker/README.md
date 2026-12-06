@@ -159,7 +159,7 @@ I'll name the design choice in this worker I'm least sure of (for example how co
 **2.** A customer's approval for a worker's action may take five days. How should the worker wait? *Choose one.*
 
 - **A.** Ask the model to remember to check back later, and trust it to do so
-- **B.** Keep a request open for five days, checking every minute whether the approval has arrived
+- **B.** Keep a request open for the five days, checking every minute or so whether the approval has arrived yet
 - **C.** Sleep in its durable object until a signed link brings the approval, costing nothing while it waits
 - **D.** Cancel the job and ask the customer to start it again once they approve
 
@@ -189,13 +189,13 @@ I'll name the design choice in this worker I'm least sure of (for example how co
 - **A.** Into the model's memory first, and into the books at the end of the month
 - **B.** Into a spreadsheet the customer shares, which the worker edits directly
 - **C.** Through the governed door, which checks the person's authority and keeps the evidence before writing
-- **D.** Straight into the books table from the tool, since recording an expense is a simple insert
+- **D.** Straight into the books table from the tool, since recording an expense is a simple insert with no side effects
 
 **7.** A founder runs fifty jobs on the durable worker and compares the cost with the earlier cost model. The real cost per job is 60 percent higher. What should happen? *Choose one.*
 
 - **A.** Find which line differs, update the cost model with the measurement, and revisit price or design
 - **B.** Raise the price by 60 percent at once, so the margin is the same as planned
-- **C.** Ignore it, because fifty jobs is too small a sample to trust the measured cost
+- **C.** Ignore it for now, because fifty jobs is too small a sample to trust a measured cost over the model built from prices
 - **D.** Switch to the cheapest model available, which will close the gap automatically
 
 **8.** Exhibit: a worker's tool call log after a crash.
@@ -209,7 +209,7 @@ What does the log show? *Choose one.*
 
 - **A.** The key should change on every replay, so that each call is treated as new
 - **B.** The worker failed, because a replay should never call any tool again
-- **C.** The invoice was sent twice, because the tool ran two times with the same key
+- **C.** The invoice was sent twice, because the log shows the tool ran two separate times with the same idempotency key
 - **D.** The replay reused the saved key, so the outside system recognized the call and changed nothing
 
 **9.** Why does each customer conversation get its own durable object? *Choose one.*

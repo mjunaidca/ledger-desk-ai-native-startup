@@ -151,20 +151,20 @@ Give me five realistic requests a customer of mine might type in Claude or ChatG
 - **A.** Nothing, because annotations are only hints and clients ignore them anyway
 - **B.** Annotations must be honest; a destructive tool marked read-only tells clients to take less care
 - **C.** Deleting drafts should never be possible through a connector at all
-- **D.** The tool should be marked destructive and also read-only, to cover both cases
+- **D.** The tool should be marked destructive and also read-only, so that every client treats it correctly whichever hint it reads
 
 **3.** A tool's input schema accepts any string for a "period" field, and the model sometimes sends "last month-ish". Which change helps most? *Choose one.*
 
 - **A.** A tight schema, such as year and month in a fixed format, with a clear error if wrong
 - **B.** Remove the field and always use the current month for every request that arrives
-- **C.** Accept the string and let the tool work out the period from the words it is given
+- **C.** Accept the string and let the tool work out the period from whatever words it is given
 - **D.** Ask the model, in the tool's description, to be precise whenever it writes dates
 
 **4.** A remote MCP server, served by `createMcpHandler` at `/mcp`, signs customers in with OAuth through Better Auth. What does each call then carry? *Choose one.*
 
 - **A.** Nothing, because the server remembers who connected earlier in the day
 - **B.** The customer's password, which the server checks against its database
-- **C.** The company's name, typed by the customer in the first message of the chat
+- **C.** The company's name, typed by the customer in the very first message of the chat
 - **D.** A token for the person, from which the server knows the person and the company
 
 **5.** The startup serves its MCP server from a Cloudflare Worker with `createMcpHandler`. Why is it built stateless? *Choose one.*
@@ -172,7 +172,7 @@ Give me five realistic requests a customer of mine might type in Claude or ChatG
 - **A.** Because AI apps refuse to connect to servers that keep any state
 - **B.** Because state makes tools slower, and customers notice the delay at once
 - **C.** Each call carries its sign-in and everything needed, so any copy of the server can answer it
-- **D.** Because stateless servers can't be attacked, since they hold no data at all
+- **D.** Because stateless servers can't be attacked in the first place, since they hold no data of their own that is worth stealing
 
 **6.** Which TWO make a tool's error useful to the model? *Choose two.*
 
@@ -185,14 +185,14 @@ Give me five realistic requests a customer of mine might type in Claude or ChatG
 
 - **A.** A load test that calls every tool thousands of times a second
 - **B.** A unit test for each tool's code, with fixed inputs
-- **C.** A survey of pilot customers asking whether the tools seem sensible
+- **C.** A survey of pilot customers asking whether the tools and their names seem sensible to them
 - **D.** A tool-selection eval: realistic requests, each with the tool it should choose
 
 **8.** A startup's connector works in Claude but uses a feature only one AI app supports. What risk does this create for a Universal AI Application? *Choose one.*
 
 - **A.** None, because every AI app supports every MCP feature within a month
 - **B.** It stops working where customers use other AI apps; standard MCP APIs keep it portable
-- **C.** It becomes slower, because non-standard features need an extra round trip
+- **C.** It becomes slower, because non-standard features need an extra round trip between the app and the server
 - **D.** The vendor may charge more, because non-standard features cost extra
 
 **9.** Exhibit: a tool definition on a startup's `createMcpHandler` server.
@@ -208,7 +208,7 @@ What is the main problem? *Choose one.*
 - **A.** It takes company_id as input; the company must come from the caller's sign-in
 - **B.** Its name is too specific, so the model won't use it for other jobs
 - **C.** It is marked read-only, but reading invoices is a destructive action
-- **D.** The month format is too strict, so the model will often send it wrongly
+- **D.** The month format is too strict, so the model will often send it in the wrong form
 
 **10.** Put these in order for building a connector tool: (1) test it in Claude and ChatGPT; (2) write its name, description, schema and annotations; (3) run the tool-selection eval; (4) apply the Better Auth role check in the tool's code. *Choose one.*
 

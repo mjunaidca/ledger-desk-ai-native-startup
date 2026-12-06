@@ -92,6 +92,8 @@ The three answers are not three separate courses. They are one roadmap for found
 
 At Demo Day (step 50) you answer all three questions for your own company, with evidence: your own roadmap, proven.
 
+> 🏫 **Taking this academy in a class?** The [Student Guide](docs/student-guide.md) turns the 54 steps into 31 classes (or 17 on the fast track): what you will be able to do in each, what you build, what happens in class and at home, and what to read before the next class.
+
 ## Why a venture-building academy
 
 Building is no longer the hard part. With Claude Code or Codex as co-founder, developer and domain expert, one founder can often ship in weeks what used to take a team months, though production engineering, regulation and professional judgment still set real limits. So the founders who win are the ones who choose well what to build, prove it with real people before they build it, keep every worker earning more than it costs, and build a company that keeps running when they step out of the loop.

@@ -119,7 +119,7 @@ Go through the debt plan with me as the co-founder who must explain it to a new 
 
 **1.** A coding agent audits the product and finds forty problems. How should the founder sort them? *Choose one.*
 
-- **A.** By how easy each is to fix, clearing the quick ones first to show fast progress
+- **A.** By how easy each is to fix, clearing the quick ones first to show the fastest progress
 - **B.** All forty at once, in one large rewrite of the product by the coding agent
 - **C.** By the severity the agent assigned, fixing every one of the forty before launch
 - **D.** Into fix now, fix alongside other work, or accept in writing with a reason and date
@@ -136,13 +136,13 @@ Go through the debt plan with me as the co-founder who must explain it to a new 
 - **A.** Code that no longer follows the decisions in the standing instructions
 - **B.** The cloud bill rising slowly as usage and data grow over time
 - **C.** Tests that pass locally but fail in CI on a different machine
-- **D.** The model's answers becoming less accurate as the months go by
+- **D.** The model's answers becoming less and less accurate as the months go by
 
 **4.** A founder keeps one known shortcut: reports are rebuilt nightly instead of updated live. When is that acceptable debt? *Choose one.*
 
 - **A.** When the coding agent says it is fine
 - **B.** Never; all debt must be paid before launch
-- **C.** When no customer has complained about it yet
+- **C.** When no customer has complained about it in the months since it shipped
 - **D.** When it is recorded with a reason and a date to revisit
 
 **5.** Exhibit: three audit findings.
@@ -165,7 +165,7 @@ Which should be fixed now? *Choose one.*
 - **A.** Debt in agent-written code is the model provider's responsibility
 - **B.** Agent-written code can't be changed once committed
 - **C.** Shortcuts pile up at the speed of prompts, each looking reasonable on its own
-- **D.** Agents never create debt, so only human-written code needs an audit
+- **D.** Agents never create debt the way people do, so only human-written code needs an audit
 
 **7.** Which kind of test should the founder add while paying down debt? *Choose one.*
 

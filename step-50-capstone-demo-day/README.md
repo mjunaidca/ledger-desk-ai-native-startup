@@ -145,7 +145,7 @@ Rehearse Demo Day with me. Play a panel of a customer, an investor and a Panaver
 **4.** A founder must answer the academy's three questions for their company. Which three? *Choose one.*
 
 - **A.** What to charge, who to hire, and when to raise
-- **B.** How big the market is, who the competitors are, and what the price is
+- **B.** How big the market is, who the competitors are, and what the right price is
 - **C.** What to build, how to build it, and how to enter a market incumbents own
 - **D.** Which model, which cloud, and which database
 
@@ -153,7 +153,7 @@ Rehearse Demo Day with me. Play a panel of a customer, an investor and a Panaver
 
 - **A.** The company has raised a funding round from outside investors
 - **B.** It runs without its founder, the moat holds, and it earns more than it costs
-- **C.** The company has more than 100 paying customers on its platform
+- **C.** That the company has more than 100 paying customers on its own platform, not a vendor's
 - **D.** The company has reached a valuation of $1 billion
 
 **6.** Exhibit: Demo Day numbers.
@@ -167,7 +167,7 @@ Rehearse Demo Day with me. Play a panel of a customer, an investor and a Panaver
 Which claim does the evidence support? *Choose one.*
 
 - **A.** The company will reach 100 customers within a year at this growth rate
-- **B.** The worker no longer needs human review, since autonomy rose to 78 percent
+- **B.** The worker no longer needs any human review, since its autonomy rose all the way to 78 percent
 - **C.** The company is profitable, because contribution per customer has doubled
 - **D.** The worker needs fewer corrections, and each customer contributes about twice as much
 
@@ -176,18 +176,18 @@ Which claim does the evidence support? *Choose one.*
 - **A.** As a direction, shown honestly; judges grade skills and evidence
 - **B.** As the goal every founder must reach to pass the gate
 - **C.** As something to leave out, because it isn't realistic
-- **D.** As proof that the company will one day be worth $1 billion
+- **D.** As proof that the company will one day be worth $1 billion or more
 
 **8.** A founder's next-ninety-days plan lists twenty projects. What would make it stronger? *Choose one.*
 
 - **A.** More projects, to show ambition
 - **B.** A few priorities tied to the evidence, each with a measure
-- **C.** The coding agent's list of what it could build
+- **C.** The coding agent's list of what it could build next, ranked by effort
 - **D.** No measures, so the plan stays flexible
 
 **9.** Why is a Universal AI Application described as one product, not two? *Choose one.*
 
-- **A.** Because AI apps and standalone workers are really the same thing
+- **A.** Because AI apps and standalone workers are really the same thing under a different name
 - **B.** Because the founder can sell only one product at a time
 - **C.** Both faces share one core and one deployment, so the second costs far less
 - **D.** Because each customer only ever uses one of the two faces

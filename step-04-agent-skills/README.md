@@ -135,12 +135,12 @@ Interview me (or my expert, if they are with me) about how the work is really do
 - **A.** In a long message the founder pastes at the start of every session that might involve a quarterly report
 - **B.** In a skill, so the agent reads its one-line description every session and loads the full procedure only when needed
 - **C.** In a fine-tuned model trained on the procedure, so that the agent knows it without reading anything at all
-- **D.** In the standing instructions file, so that the agent always has the whole procedure in every single session
+- **D.** In the standing instructions file, so that the agent always has the whole procedure at hand in every single working session
 
 **3.** A teammate finds a popular third-party skill that "makes the agent faster at database work" and wants to install it in the company's repository. What should the founder do first? *Choose one.*
 
 - **A.** Ask the agent whether the skill is safe, since the agent can read the skill faster than any person could
-- **B.** Install it in a separate folder, since skills in a separate folder can't affect the agent's work on the main code
+- **B.** Install it in a separate folder, since skills in a separate folder can't affect the agent's work on the main code at all
 - **C.** Read the skill's files, including any scripts it runs, before installing, because a skill shapes what the agent does
 - **D.** Install it, since a popular skill has been tested by many other users and is therefore safe to use as it is
 
@@ -153,7 +153,7 @@ Interview me (or my expert, if they are with me) about how the work is really do
 
 **5.** A founder interviews an accountant to write a skill that decides whether a purchase is a business or personal expense. Which content makes the skill most useful? *Choose one.*
 
-- **A.** A list of the 500 most common purchases with a category for each, so that the agent never needs to think
+- **A.** A list of the 500 most common purchases with a category for each, so the agent can look up the answer and never has to guess at all
 - **B.** A general summary of accounting principles from a textbook, so that the skill covers every possible case
 - **C.** The accountant's rules, each with a real example and its source, plus the cases where the accountant would ask before deciding
 - **D.** The accountant's opinion of AI tools, so that the agent knows how careful to be when it uses the skill
@@ -195,7 +195,7 @@ The agent loads this skill for invoices, emails and meeting notes, and makes a m
 
 **10.** Why do the academy and its sources describe skills as a way an AI-native company protects its know-how? *Choose one.*
 
-- **A.** They encrypt the company's procedures, so that no competitor can read them even if they get a copy of them
+- **A.** They encrypt the company's procedures, so that no competitor can read them even if they get hold of a copy of the files
 - **B.** They turn an expert's judgment, which otherwise lives in one person's head, into versioned files every agent follows
 - **C.** They make the company's agent faster than a competitor's agent, which is what keeps customers loyal to it
 - **D.** They patent the expert's method automatically when the skill is committed to a public repository on GitHub

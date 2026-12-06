@@ -126,7 +126,7 @@ Look at our golden-set scores and our price per job with me. Which number would 
 - **A.** Twenty cases are too many for a reliable score, so the founder should have used only five or six cases
 - **B.** The prompt was tuned to the twenty cases; a held-out set the founder never looked at would have shown the real score
 - **C.** The new customer's jobs are harder than average, so the score will settle back near 95 percent over time
-- **D.** The model provider changed the model during the two weeks, which made the founder's prompt work less well
+- **D.** The model provider quietly changed the model during the two weeks, which made the founder's tuned prompt work less well
 
 **2.** A worker extracts the invoice number, date and total from supplier invoices. Which checking approach is best? *Choose one.*
 
@@ -172,7 +172,7 @@ Each wrong job costs $2.00 of a person's time to catch and fix. Which model cost
 
 **7.** A founder's golden set scores 90 percent. The founder then changes the cases' expected answers wherever the worker's answer "seemed reasonable too". What is wrong? *Choose one.*
 
-- **A.** The founder should have asked the model to decide which of its answers were reasonable instead of judging
+- **A.** The founder should have asked the model itself to decide which of its answers were reasonable, instead of judging them alone
 - **B.** Nothing is wrong, because a reasonable answer should count as correct, so the founder improved the set
 - **C.** The right answers must be fixed before improving; changing them after seeing the output makes the score meaningless
 - **D.** The set should be thrown away and rewritten by a different founder who hasn't seen the worker's answers
@@ -187,7 +187,7 @@ Each wrong job costs $2.00 of a person's time to catch and fix. Which model cost
 **9.** An investor asks a founder how good their worker is. Which answer shows the most evidence? *Choose one.*
 
 - **A.** "It scored 97 percent on a public benchmark, which puts it in the top tier of AI systems available today"
-- **B.** "It is right almost all of the time, and our early users have told us it saves them many hours every week"
+- **B.** "It is right almost all of the time, and our early users have told us that it saves them a great many hours every week"
 - **C.** "On 40 held-out cases fixed with our expert, it is right 36 times, at $0.02 a job; here are the cases it misses"
 - **D.** "It uses the most capable model on the market today, so its answers are as good as any worker can give"
 

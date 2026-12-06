@@ -140,7 +140,7 @@ Challenge my role table: for each role, argue that it lets a real customer's sta
 **1.** A startup's API reads the company from a "company" field in each request body, then sets it with `set_config` for Neon's row-level security. Which change fixes the design? *Choose one.*
 
 - **A.** Encrypt the company field, so a caller can't read or change it
-- **B.** Log the company field on every request, so misuse can be found later
+- **B.** Log the company field on every request, so that any misuse of it can be found and dealt with later
 - **C.** Take the company from the signed-in user's session or token, never from the body
 - **D.** Validate that the company field is a real company before using it
 
@@ -206,7 +206,7 @@ What does this code do right? *Choose one.*
 
 - **A.** The approval is queued until the owner decides whether to allow it
 - **B.** The approval is refused, because authority is re-checked when the action happens
-- **C.** The approval works if the amount is small, and is refused if it is large
+- **C.** The approval works if the amount is small, and is refused only if the amount is large
 - **D.** The approval works, because the link was valid when it was sent
 
 **10.** Put these in order for a request to the customer door: (1) set the company for the Neon transaction with `set_config`; (2) verify the Better Auth session; (3) check the role for this action; (4) run the action. *Choose one.*

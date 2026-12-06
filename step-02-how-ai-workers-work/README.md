@@ -192,7 +192,7 @@ What does the trace show? *Choose one.*
 
 **8.** A founder's trace shows a run stopped at the turn cap with no answer. The question was simple. What should they look at first? *Choose one.*
 
-- **A.** The model's temperature setting, which should be set to zero so that the model always gives the same answer
+- **A.** The model's temperature setting, which should be set to zero so that the model always gives the same answer every time
 - **B.** The turn cap, which should be raised until simple questions like this one can finish without hitting it
 - **C.** The tool results in the trace, to see whether a tool returned something the model couldn't use and kept retrying
 - **D.** The system prompt, which should tell the model that the question is simple and it should answer at once
@@ -209,7 +209,7 @@ What does the trace show? *Choose one.*
 - **A.** The cheaper model may get more jobs wrong, and each wrong job costs review time and rework; cost per successful job is what counts
 - **B.** Cheaper models can't call tools at all, so the worker would need extra code that costs more to maintain
 - **C.** Per-token prices change every week, so a choice based on today's prices will be wrong within a month
-- **D.** Cheaper models always use more tokens per answer, which cancels out their lower price per token in every case
+- **D.** Cheaper models always use more tokens per answer, which cancels out their lower price per token, so the saving never actually appears
 
 ### Answers
 

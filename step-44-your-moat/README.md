@@ -154,16 +154,16 @@ Be the well-funded rival who has just copied our product. Tell me your plan to w
 - **A.** The expert's judgment on hard cases, corrections from real work, and work customers built on it
 - **B.** A larger marketing budget than the rival's, spent on brand awareness campaigns
 - **C.** A lower price than the rival's, cut again every time the rival cuts theirs
-- **D.** A longer feature list than the rival's, built faster with the same AI coding tools
+- **D.** A longer feature list than the rival's, built faster with the same AI coding tools the startup already uses
 
 **2.** What is an edge case in the moat sense? *Choose one.*
 
-- **A.** A hypothetical case the founder invented to trip up competitors
+- **A.** A hypothetical case the founder invented just to trip up the competitors
 - **B.** The most common case that customers ask the worker about
 - **C.** Any bug the startup's own product has had in production so far
 - **D.** A real situation generic software gets wrong and the expert gets right
 
-**3.** Which TWO are forms of switching cost? *Choose two.*
+**3.** Which TWO are switching costs a product earns by serving customers well? *Choose two.*
 
 - **A.** A private file format that customers can't export elsewhere
 - **B.** Customers' own workflows built around the startup's product
@@ -175,7 +175,7 @@ Be the well-funded rival who has just copied our product. Tell me your plan to w
 - **A.** As soon as a rival pivots away from the same incumbent
 - **B.** Never; piggybacking on the incumbent is meant to be permanent
 - **C.** When its pivot triggers, measures with the founder's own thresholds, are met
-- **D.** As soon as it has its first ten paying customers on the platform
+- **D.** As soon as it has its first ten paying customers on the platform, whatever the numbers say
 
 **5.** A startup builds its first external adapter for an accounting system. What must it pass? *Choose one.*
 
@@ -187,7 +187,7 @@ Be the well-funded rival who has just copied our product. Tell me your plan to w
 **6.** A startup piggybacks on a marketplace. What does the academy say about customers' records? *Choose one.*
 
 - **A.** They never become shared knowledge; only approved, de-identified drafts reach the record
-- **B.** They can be pooled across customers to train a better worker for everyone
+- **B.** They can be pooled across customers to train a better worker, as long as each customer's name is removed first
 - **C.** They belong to the marketplace, which decides how they may be used
 - **D.** They can be used freely once the startup pivots off the marketplace
 
@@ -199,12 +199,12 @@ What is wrong with it? *Choose one.*
 
 - **A.** It should name the rival it beats
 - **B.** It names features, not evidence a rival can't copy quickly
-- **C.** It is too short; it should list at least ten features
+- **C.** It is too short; it should list at least ten of the product's features
 - **D.** It doesn't mention the price
 
 **8.** How does the edge-case suite grow? *Choose one.*
 
-- **A.** Once a year, when the founder reviews the market and competitors
+- **A.** Once a year, when the founder sits down to review the market and the competitors
 - **B.** When the coding agent invents new cases to test the worker
 - **C.** Each time a new real case appears that a generic competitor gets wrong
 - **D.** When customers complain about the competitors they left
@@ -214,7 +214,7 @@ What is wrong with it? *Choose one.*
 - **A.** It replaces the need to write a moat narrative
 - **B.** Customers' own work built on it raises the cost of switching
 - **C.** It lets the founder charge for every API call
-- **D.** It makes the product run faster for those customers
+- **D.** It makes the product run noticeably faster for the customers who use it
 
 **10.** Put these in order: (1) write the moat narrative; (2) build the edge-case suite from the expert's real cases; (3) put the expert's knowledge in the product as skills and approved procedures; (4) set pivot triggers. *Choose one.*
 

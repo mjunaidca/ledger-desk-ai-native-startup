@@ -142,7 +142,7 @@ Challenge our financial model as an investor who has seen many. Ask which assump
 **3.** When does building your own worker platform pay, rather than renting a hosted one? *Choose one.*
 
 - **A.** When the numbers show the volume makes your own cheaper, running costs included
-- **B.** Always, because owning everything is cheaper than renting in every case
+- **B.** Always, because owning everything is cheaper than renting in every case, at any volume
 - **C.** As soon as the hosted platform's fees pass the cost of the servers
 - **D.** Never, because a hosted platform is cheaper at every volume
 
@@ -170,7 +170,7 @@ What does the model show? *Choose one.*
 
 **6.** A founder's financial model shows marketplace fees rising to 30 percent of revenue next year. How should the model inform the PPP strategy? *Choose one.*
 
-- **A.** Raise prices for marketplace customers only, so the fees don't show in the model
+- **A.** Raise prices for marketplace customers only, so the higher fees are passed on and don't show up as a cost in the model
 - **B.** Ignore the fees, since marketplace customers always have the highest LTV
 - **C.** Model the cost of a direct channel against the fees, and set the threshold at which the pivot pays
 - **D.** Pivot immediately, since any marketplace fee above 20 percent is too high
@@ -192,7 +192,7 @@ What does the model show? *Choose one.*
 **9.** A founder's model assumes revenue doubles every month for a year. What should they do? *Choose one.*
 
 - **A.** Base growth on the measured channel, and show a slower case
-- **B.** Keep it, because ambitious models attract more investors
+- **B.** Keep it, because ambitious models attract more investors' interest
 - **C.** Remove revenue from the model, since it is unpredictable
 - **D.** Keep it, but add a footnote that it is a stretch goal
 

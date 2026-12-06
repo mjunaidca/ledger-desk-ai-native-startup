@@ -154,7 +154,7 @@ Play a customer who starts a long job and then goes to lunch. Walk me through wh
 **3.** A worker is about to send money to a supplier. How should the connector confirm with the person first? *Choose one.*
 
 - **A.** Ask the signed-in person through elicitation, with sealed request state bound to them and the arguments
-- **B.** Ask the model to confirm that the customer really meant it, and send only if the model agrees
+- **B.** Ask the model to confirm that the customer really meant it, and send the money only if the model agrees they did
 - **C.** Send the money, then email the person so that they can dispute the payment within a day
 - **D.** Ask the person to type "yes" in the chat, and accept any following message that contains yes
 
@@ -183,7 +183,7 @@ Play a customer who starts a long job and then goes to lunch. Walk me through wh
 
 - **A.** An event to the subscribed client, sent through a queue so no tool call waits on it
 - **B.** An email only, since AI apps can't receive notices from servers
-- **C.** A tool call to the customer's AI app, which the server is allowed to make
+- **C.** A tool call to the customer's AI app, which the server is allowed to make whenever it has news
 - **D.** Nothing; the customer will ask the next time they open the chat
 
 **8.** Exhibit: a task's status responses.
@@ -203,7 +203,7 @@ What does a customer do at 09:12? *Choose one.*
 
 **9.** Why does the academy say a polling tool is built anyway, even when the AI app supports tasks and events? *Choose one.*
 
-- **A.** Polling is faster than tasks, so customers prefer it once they try it
+- **A.** Polling is faster than tasks, so customers prefer it once they have tried both side by side
 - **B.** Tasks are deprecated, so polling will replace them soon
 - **C.** It works in every AI app, as the fallback when tasks or events aren't supported
 - **D.** Events are sometimes lost, so the server must also poll the customer

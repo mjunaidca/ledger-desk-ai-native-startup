@@ -129,14 +129,14 @@ Act as a neutral third co-founder for my partner and me. Ask each of us what we 
 **1.** A founding pair is an accountant and an AI builder. They disagree about whether the worker may post an unusual journal entry without review. Who should decide, and how? *Choose one.*
 
 - **A.** The builder decides, because the builder controls the code that would let the entry post
-- **B.** The coding agent decides, because it can weigh both partners' arguments without either one's bias
+- **B.** The coding agent decides, because it can weigh both partners' arguments without either one's personal bias
 - **C.** They vote, and if the vote is tied, the entry is allowed to post so that the work isn't held up
 - **D.** The accountant decides, because rules of the work are the expert's; the agreement they wrote says so
 
 **2.** A solo builder with no accountant asks their coding agent to write twenty bookkeeping rules for their worker. What is the right way to use them? *Choose one.*
 
 - **A.** Throw them away, since rules from an AI must never be used for any purpose, even for learning the field
-- **B.** Use them in the product as they are, since the agent was trained on many accounting texts and is likely right
+- **B.** Use them in the product as they are, since the agent was trained on many accounting texts and its rules are very likely to be right
 - **C.** Use them as a draft to learn from; a qualified accountant corrects and approves each rule before the product relies on it
 - **D.** Use them only for customers who agree in writing that their books will be kept by an AI without review
 
@@ -157,13 +157,13 @@ Act as a neutral third co-founder for my partner and me. Ask each of us what we 
 **5.** A review contract for a worker that drafts tax filings should say what? *Choose one.*
 
 - **A.** What a person checks in each filing, who checks it, and what they sign before it reaches the customer
-- **B.** Which model the worker uses, so that the reviewer knows how much to trust each filing it produces
+- **B.** Which model the worker uses, so that the reviewer knows how much to trust each filing that it produces
 - **C.** A promise that the worker's filings will never contain errors, signed by the startup's founders
 - **D.** How fast the worker must finish each filing, so customers know when to expect their results
 
 **6.** A builder and an accountant found a company that will piggyback on accounting systems. Under the PPP strategy, what does the accountant's judgment become? *Choose one.*
 
-- **A.** Nothing the product needs, since the vendors' systems already contain the rules
+- **A.** Nothing the product needs to hold itself, since the vendors' systems already contain the rules the accountant works by
 - **B.** The knowledge the expert-in-the-middle works by, captured as approved rules, and part of the moat
 - **C.** The vendor's property, once it is used inside the vendor's system
 - **D.** A sales tool only, since accountants are mainly useful for introductions
@@ -186,12 +186,12 @@ A worker's answer cites "expense-rules, version 4". What does this show? *Choose
 
 - **A.** Walk through real past cases with the expert, asking what they decided and why, and write rules with those cases as examples
 - **B.** Record the expert's working day on video, and have the agent extract the rules from the recording
-- **C.** Ask the coding agent to generate rules, then have the expert tick the ones that look acceptable at a glance
+- **C.** Ask the coding agent to generate a full set of rules from the field's textbooks, then have the expert tick the ones that look acceptable
 - **D.** Ask the expert to write down every rule they know in one long document before any building starts
 
 **9.** A solo founder with no partner wants to start the Idea stage. What does the academy accept instead of a partner? *Choose one.*
 
-- **A.** The coding agent playing the expert role for the whole life of the product, with no person involved
+- **A.** The coding agent playing the expert role for the whole life of the product, with no qualified person involved at all
 - **B.** A committed expert: a professional who agrees to write or approve the rules and sign the review contract
 - **C.** Customer reviews of competitors, which show what experts in the field consider correct work
 - **D.** A paid online course in the field, completed by the founder before building the product

@@ -125,7 +125,7 @@ Act as the procurement officer of one of my target buyers. Ask me the questions 
 - **A.** Answer the questionnaire once, carefully, and reuse those answers for every buyer from then on
 - **B.** Treat security as product work: controls in the product, answers in the repository, updated each release
 - **C.** Ask the buyer to accept the cloud host's certifications, since the product runs on that host
-- **D.** Claim the buyer's framework to win the deal, then close any gaps quickly after the contract is signed
+- **D.** Claim the buyer's framework to win the deal, then close any gaps quickly after the contract is signed and live
 
 **2.** Which TWO controls does the academy build into the product? *Choose two.*
 
@@ -138,7 +138,7 @@ Act as the procurement officer of one of my target buyers. Ask me the questions 
 
 - **A.** The coding agent the founder uses to write code
 - **B.** The founder's own laptop manufacturer
-- **C.** The customers themselves, since they send the data
+- **C.** The customers themselves, since they are the ones who send the data in
 - **D.** The model providers, which process customers' data too
 
 **4.** The coding agent maps the product to a framework's controls and says the product is "compliant". What should the founder do? *Choose one.*
@@ -151,7 +151,7 @@ Act as the procurement officer of one of my target buyers. Ask me the questions 
 **5.** What is an audit log? *Choose one.*
 
 - **A.** A list of every tool the product offers
-- **B.** A file of errors the product writes when something breaks
+- **B.** A file of the errors the product writes whenever something breaks in production
 - **C.** An append-only record of who did what, for which company, and when
 - **D.** The founder's notes from each security review
 
@@ -168,7 +168,7 @@ What should the founder question first? *Choose one.*
 - **A.** Keeping logs with prompts forever, which holds customer data with no limit
 - **B.** Keeping the audit log for seven years, which is far too long
 - **C.** Deleting customer books 90 days after the contract ends
-- **D.** Writing a retention policy at all, since startups don't need one
+- **D.** Writing a retention policy at all, since startups at this stage don't need one yet
 
 **7.** A founder's target buyers are clinics. Which framework should the review use? *Choose one.*
 
@@ -179,7 +179,7 @@ What should the founder question first? *Choose one.*
 
 **8.** Why does the academy keep the security page and questionnaire answers in the repository? *Choose one.*
 
-- **A.** So competitors can't read them, since repositories are private
+- **A.** So competitors can't read them, since the academy's repositories are kept private
 - **B.** So the coding agent can answer questionnaires alone
 - **C.** They change with each release, so they are reviewed and updated like code
 - **D.** So customers can edit them to suit their needs

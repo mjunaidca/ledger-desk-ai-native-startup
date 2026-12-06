@@ -128,11 +128,11 @@ Walk me through what we just deployed: where each piece runs, what it would cost
 - **A.** Turn on row-level security, forced even for the table owner, with the shop set once per transaction from the sign-in
 - **B.** Add a code review rule that every new query must include the WHERE clause before it is ever merged
 - **C.** Give each shop a separate table in the same database, created automatically whenever a new shop signs up
-- **D.** Name each shop's rows with a random prefix, so that nobody can guess another shop's row IDs to request them
+- **D.** Name each shop's rows with a random prefix, so that nobody can guess another shop's row IDs and request them directly
 
 **2.** A founder names each customer conversation's Durable Object from a "workspace" value the browser sends with the request. Why is this a problem? *Choose one.*
 
-- **A.** Each Durable Object can only be used by one request in its lifetime, so the object will fail on reuse
+- **A.** Each Durable Object can only be used by one request in its whole lifetime, so the object will fail when it is reused
 - **B.** Durable Object names must be numeric, so a text value from the browser will fail to create an object
 - **C.** The name decides whose state the object holds, so anyone can send another company's value and reach its state
 - **D.** The browser can't send custom values in a request, so the workspace value will always arrive empty
@@ -183,7 +183,7 @@ What is wrong with this code? *Choose one.*
 
 - **A.** The setting is local to the transaction, so it should be made global for the whole session to work
 - **B.** The shop comes from a header the caller controls, so a caller can set any shop; it must come from the verified sign-in
-- **C.** Postgres can't store text settings, so the shop must be converted to a number before calling set_config
+- **C.** Postgres can't store text settings with set_config, so the shop must first be converted to a number before calling set_config
 - **D.** The shop should be set after the query rather than before it, so that the query runs with less overhead
 
 **9.** A founder finishes learning the cloud tools and wants to tidy up the practice resources. What is the main reason to delete everything they made? *Choose one.*

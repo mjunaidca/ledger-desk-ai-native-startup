@@ -162,7 +162,7 @@ Where is the biggest drop? *Choose one.*
 **7.** A founder chooses their channel. What should it come from? *Choose one.*
 
 - **A.** The channel with the most followers on social media
-- **B.** The cheapest channel to try, whatever the buyers use
+- **B.** The cheapest channel to try first, whatever the buyers use
 - **C.** The channel the coding agent suggests first
 - **D.** Where interviews and pilots showed the buyers already are
 
@@ -170,7 +170,7 @@ Where is the biggest drop? *Choose one.*
 
 - **A.** Change the channel, message or buyer; at this CAC each customer loses money
 - **B.** Double the price, since that alone brings LTV above CAC
-- **C.** Spend more on the channel, since costs per customer fall as it grows
+- **C.** Spend more on the channel, since the cost per customer falls as a channel grows
 - **D.** Keep going, because early customers are always expensive to win
 
 **9.** Under the PPP strategy, which is the expert-in-the-middle? *Choose one.*

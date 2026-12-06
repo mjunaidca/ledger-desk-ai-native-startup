@@ -15,38 +15,46 @@ What does the academy add, and why? *Choose one.*
 **2.** A Pi Durable worker, in a Cloudflare Durable Object, reaches a step where a person must approve a payment, and the person may take three days to reply.
 What should the durable worker do while it waits? *Choose one.*
 
-- **A.** Keep its process running for three days so it can respond the moment approval arrives
+- **A.** Keep its process running for the three days, so it can respond the moment the approval arrives and the payment isn't delayed
 - **B.** Approve the payment itself after a day, so the job doesn't stall
 - **C.** Fail the job and ask the customer to start it again after approving
-- **D.** Save its state and wait at no cost, then resume from that step when the approval arrives
+- **D.** Save its state and wait without a running process, then resume from that step when the approval arrives
 
-**3.** Which scope rule in a founder's scope document is well formed? *Choose one.*
+**3.** A founder has two pilots running and six weeks of build time before launch. Which scope rule should go in the scope document? *Choose one.*
 
-- **A.** "Add a feature as soon as a direct competitor launches one like it to customers"
-- **B.** "Add a feature when it feels important enough to both founders after discussion"
-- **C.** "Add a feature when three paying customers ask in writing, or it blocks a pilot's success"
-- **D.** "Add a feature whenever the coding agent can build and test it in under a day"
+- **A.** Add a feature when a pilot user asks for it twice, since a repeated request shows a real need
+- **B.** Add a feature when it scores high on a reach, impact and effort sheet the founders fill in together
+- **C.** Add a feature when three paying customers ask in writing, or it blocks a pilot's contract of success
+- **D.** Add a feature when a rival ships it and at least two prospects mention it on sales calls
 
-**4.** A founder maps competitors for a worker that schedules home-care visits. Which map is complete? *Choose one.*
+**4.** Exhibit: a founder's draft competitor map for a worker that schedules home-care visits.
 
-- **A.** Software rivals, tools that could add the feature, and today's way: a coordinator with a phone
-- **B.** Only AI startups, since older software can't compete with an AI-native product on price
-- **C.** The three best-known scheduling apps, ranked by how many features and integrations each has
-- **D.** No map, since a truly new product has no competitors to compare against
+| Rival | Type |
+| --- | --- |
+| CareRoster | Scheduling app |
+| VisitPlan | Scheduling app |
+| ShiftWise | Scheduling app |
 
-**5.** In the PPP strategy, what does "standardize behind one protocol" let a startup do? *Choose one.*
+Interviews show 7 of 10 agencies schedule with a coordinator, a phone and a spreadsheet, and the leading agency-management vendor has announced its own scheduling module. What makes the map complete? *Choose one.*
 
-- **A.** Sign one exclusive deal with the largest platform, so the startup has a single partner
-- **B.** Ask each platform to adopt the startup's private format
-- **C.** Reach customers through many platforms and AI apps from one core, so no single platform owns the product
-- **D.** Copy each platform's own API style, so every integration feels native
+- **A.** Add today's way, the coordinator with a phone and spreadsheet, and the vendor's coming module
+- **B.** Add the vendor's announced module, since an incumbent's new feature is the most dangerous rival
+- **C.** Rank the three apps by price and features, so the startup's place among them is clear
+- **D.** Replace the apps with AI startups only, since those are the rivals it will meet in deals
+
+**5.** A startup sits on vendor X's marketplace, which brings 60 percent of its customers. Vendor Y wants an integration, and customers want to use the product from Claude and ChatGPT. The CTO wants to build each integration in that vendor's own style. What does "standardize behind one protocol" say? *Choose one.*
+
+- **A.** Build deep native ties to vendor X first, since it brings most customers, and add the others later
+- **B.** Offer vendor Y the startup's own private format, so the integration follows the startup's design
+- **C.** Keep one core behind one port, with an adapter per vendor and an MCP connector for the AI apps
+- **D.** Sign an exclusive deal with vendor X for featured placement, and turn vendor Y down for now
 
 **6.** A founder reviews a large change the coding agent made to the billing module. Which review approach fits directing code you didn't write? *Choose one.*
 
 - **A.** Accept it if the agent's summary of the change sounds complete and confident
-- **B.** Check the change against the spec with a written checklist, and run the tests the spec defined
+- **B.** Read the diff against the spec with a written checklist, and run the tests the spec defined
 - **C.** Ask the agent to review its own change and approve it if it finds nothing
-- **D.** Read every line carefully from top to bottom until each one is understood
+- **D.** Read every line from top to bottom until each is understood, without the spec or its tests beside it
 
 **7.** A startup's alert fires when CPU on its servers passes 80 percent. Customers often report slow jobs when no alert has fired.
 What should the alerts be based on? *Choose one.*
@@ -70,22 +78,22 @@ Which statement about this case file is right? *Choose one.*
 - **A.** It keeps the wrong match and its correction, so what was believed and when is visible
 - **B.** The file shows the worker is unreliable and should be switched off
 - **C.** Entry 3 should have edited entry 2 in place, to keep the file shorter
-- **D.** Entry 2 should have been deleted once the reviewer found the mistake in it
+- **D.** Entry 2 should have been deleted once the reviewer found the mistake in it, to keep the file clean
 
 **9.** A founder still checks every one of the worker's 200 daily categorizations personally, two hours a day, though a trained reviewer joined last month.
 Where does this task belong? *Choose one.*
 
 - **A.** Stop reviewing, since the worker has been right most of the time so far
-- **B.** Founder-only, since the founder is the person most likely to spot a wrong category
+- **B.** Keep it founder-only, since the founder is the person most likely to spot a wrong category before any customer sees it
 - **C.** Delegate the review to the reviewer under the written rules, and keep a weekly sample for the founder
 - **D.** Automate it by letting the worker approve its own categorizations from now on
 
-**10.** Why does the academy keep its MCP server stateless? *Choose one.*
+**10.** A developer proposes keeping each person's session in the connector Worker's memory and routing their calls to the same instance, to save one lookup per call. What does the academy's stateless design say? *Choose one.*
 
-- **A.** AI apps refuse to connect to servers that keep state between calls, under the protocol's rules
-- **B.** Each call carries the person and company, so any instance serves any call, and restarts lose nothing
-- **C.** Stateless servers don't need authentication, since every call is handled independently
-- **D.** A stateless server never needs a database, which keeps the stack small and cheap to run
+- **A.** Accept it for read-only tools, since a lost session costs only one extra lookup when it happens
+- **B.** Reject it: each call carries the person and company, so any instance serves it and nothing is lost
+- **C.** Accept it, since Workers keep an instance warm for minutes, which covers most conversations
+- **D.** Reject it, and keep the session in a database row that each call locks for as long as it runs
 
 **11.** A founder's riskiest assumption is that clinic managers, not doctors, decide what admin software to buy.
 What is the best way to test it? *Choose one.*
@@ -108,7 +116,7 @@ What is the weakness? *Choose one.*
 
 - **A.** The app connects as the table's owner, so without forced row-level security the policy doesn't apply to it
 - **B.** The policy compares a text setting with the column, which will never match
-- **C.** Row-level security slows every query, so it should be replaced by a filter in the code
+- **C.** Row-level security slows down every query on the table, so it should be replaced by a filter on the company in the code
 - **D.** The policy should take the company from the query's input instead of a setting
 
 **13.** A customer's chat with a worker has grown to 80 turns, and each new turn costs more than the first one did.
@@ -132,7 +140,7 @@ What does the academy's founder operating system do instead? *Choose one.*
 
 - **A.** Make the brief monthly instead, so there are fewer runs that could be missed
 - **B.** Ask a team member to run the script on Mondays instead of the founder
-- **C.** Set a phone reminder for the founder every Monday morning, so it is never forgotten
+- **C.** Set a phone reminder for the founder every Monday morning, so the brief is never forgotten again
 - **D.** Run it on a Cron Trigger, under its own service identity, delivered with nobody starting it
 
 **16.** A connector offers "Prepare this month's close" as an item the user picks from a menu in their AI app; it fills in a templated request that the model then carries out with the tools.
@@ -143,17 +151,17 @@ Which MCP primitive is this? *Choose one.*
 - **C.** A tool
 - **D.** A resource
 
-**17.** A founder wants to test their worker with realistic data before any customer joins. What should they use? *Choose one.*
+**17.** A founder wants realistic data to test the worker three weeks before the first customer joins. A friend who runs a small business offers last year's books with customer names replaced by codes. What should the founder use? *Choose one.*
 
-- **A.** Real records from a public data leak, since they are already public
-- **B.** Synthetic data made to look like real records, with no real person's details
-- **C.** Real records from a friend's business, with names left in for realism
-- **D.** Customer data from a previous job, since the founder still has it
+- **A.** The friend's books with names replaced by codes, since realistic patterns matter most
+- **B.** Synthetic records built to match the patterns the friend describes, with no real details
+- **C.** A public sample dataset that includes real names, since it is already published for research
+- **D.** Records from the founder's last employer, since the founder knows them and can check results
 
 **18.** A tax worker learns that an expert-approved rule seems outdated, because three recent cases were corrected by reviewers.
 What should happen next? *Choose one.*
 
-- **A.** The builder edits the rule to match the corrections, and tells the expert later
+- **A.** The builder edits the rule to match the three corrections at once, and tells the expert about the change at the next review
 - **B.** Nothing; three cases are too few to say anything about the rule
 - **C.** The worker updates the rule itself, since three corrections are clear evidence
 - **D.** The corrections are logged as evidence, and the expert reviews and approves any change to the rule
@@ -166,24 +174,23 @@ What should the founder change? *Choose one.*
 
 - **A.** Base it on what can't be copied fast: expert judgment, corrections, customers' own work
 - **B.** Add more features, so that the lead over the rival grows from 15 to 30
-- **C.** Put response time first, since speed is the hardest thing for a rival to copy
+- **C.** Put response time first, since speed is the hardest thing for a better-funded rival to copy quickly
 - **D.** Drop the interface claim, but keep features and speed as the core of the moat
 
 **20.** A spec for a new "export to CSV" tool says: export only the signed-in company's rows; at most 10,000 rows; a clear error above that.
-Which failure test should be written before the code? *Choose one.*
+Which failure test guards the spec's most serious rule, and should be written before the code? *Choose one.*
 
-- **A.** A test that the export finishes within one second for any number of rows
+- **A.** A test that the export finishes within one second for any number of rows, up to the limit
 - **B.** A test that the CSV file opens in a spreadsheet program without warnings
 - **C.** A test that a user of one company gets none of another company's rows in the export
 - **D.** A test that the column headers are in alphabetical order
 
-**21.** A viewer at a customer company asks the worker to invite a new member as an owner.
-What should happen? *Choose one.*
+**21.** An admin at a customer company asks the worker to invite a new member as an owner. In the startup's setup, admins can invite members, and only an owner can grant the owner role. What should happen? *Choose one.*
 
-- **A.** The role check in code refuses: a viewer can't invite, and only an owner grants ownership
-- **B.** The invitation is sent as a viewer instead, as a safer compromise
-- **C.** The invitation is sent, since inviting people helps the customer grow their team
-- **D.** The model decides, since it can see whether the request seems reasonable
+- **A.** The role check in code refuses the owner role before anything is sent
+- **B.** The invitation is sent as an owner, since admins are trusted to manage their company's members
+- **C.** The model asks the admin to confirm, and sends it as an owner once they have confirmed
+- **D.** The invitation is sent as an owner, and the company's owners get an email saying it happened
 
 **22.** A founder's competitor map lists three software products. Most target customers today use spreadsheets and a part-time bookkeeper.
 What is missing from the map? *Choose one.*
@@ -191,7 +198,7 @@ What is missing from the map? *Choose one.*
 - **A.** More software products, until at least ten are listed for a complete picture
 - **B.** The non-software alternatives customers use today, such as spreadsheets and the bookkeeper
 - **C.** The three products' total funding, which shows how dangerous each is
-- **D.** Nothing; spreadsheets and bookkeepers aren't competitors to a software product
+- **D.** Nothing is missing; spreadsheets and bookkeepers aren't really competitors to a software product
 
 **23.** Exhibit: a tool's error response to the model.
 
@@ -204,12 +211,12 @@ The model retries the same call five times. What change would help most? *Choose
 - **A.** Block the model after two failed calls, so it stops retrying
 - **B.** Return a numeric error code instead, which the model can look up
 - **C.** Say what was wrong and what to do next, such as "period must be YYYY-MM; got 'last month'"
-- **D.** Return the server's full stack trace, so the model sees exactly where it failed
+- **D.** Return the server's full stack trace, so the model can see exactly where and why the call failed
 
 **24.** A founder must choose between selling finished work and selling software. Their buyers are small landlords who say they have no time for admin and no staff to run any tool.
 Which fits the evidence? *Choose one.*
 
-- **A.** Selling software with a long onboarding programme, so landlords learn to run it well
+- **A.** Selling software with a long onboarding programme, so landlords learn to run the software well themselves
 - **B.** Selling software at a very low price, so landlords will make time to learn it
 - **C.** Selling neither until landlords say which they prefer in a survey
 - **D.** Selling the finished work, such as completed rent reconciliations, with the AI worker behind it
@@ -219,28 +226,28 @@ Which fits the evidence? *Choose one.*
 - **A.** In the customer's settings, which they can change in the chat
 - **B.** In a monthly review of the worker's logs, where any approvals are reversed
 - **C.** In platform code that refuses an approval call from that worker, whatever its prompt says
-- **D.** In the worker's prompt, which tells it clearly never to approve any payment
+- **D.** In the worker's prompt, which tells it clearly and firmly never to approve any payment of any size
 
 **26.** A connector's tool `delete_draft`, served by `createMcpHandler` at `/mcp`, removes a draft invoice and can't be undone. What should its annotations say? *Choose one.*
 
-- **A.** That it is safe to retry, since deleting the same draft twice changes nothing
+- **A.** That it is safe to retry, since deleting the same draft twice changes nothing after the first
 - **B.** That it is read-only, since it only touches drafts and not posted invoices
 - **C.** Nothing, since annotations are hints that AI apps may ignore anyway
 - **D.** That it is destructive and not read-only, so AI apps can ask the person before it runs
 
-**27.** A founder shows a clickable prototype to a clinic manager. Which way of using it gives the best evidence? *Choose one.*
+**27.** A founder has 30 minutes with a clinic manager and a clickable prototype. Which plan for the session gives the best evidence? *Choose one.*
 
-- **A.** Demonstrate every feature first, so they understand what the product can do
-- **B.** Ask them to do a real task of theirs with it, and note where they hesitate or stop
-- **C.** Ask them to rate the design out of ten at the end of the session
-- **D.** Ask whether they would recommend it to other clinic managers they know
+- **A.** Walk them through every screen first, then ask which parts they would use in a normal week
+- **B.** Give them a task like one from last week, watch without helping, and note where they hesitate
+- **C.** Let them explore freely for ten minutes, then ask them to rate ease of use from one to ten
+- **D.** Ask them to compare it with their current software out loud, feature by feature
 
 **28.** A worker asks the DSoR port to issue a $900 credit note. The person behind the request is allowed to issue credits, but an approved expert rule says credits over $500 need a second approver.
 What does the port do? *Choose one.*
 
 - **A.** Hold the action for a second approver and record why, since it fails the rule check
 - **B.** Issue the credit and flag it for the expert to review next week
-- **C.** Issue the credit, since the person's authority is enough for any amount
+- **C.** Issue the credit note, since the person's authority to issue credits is enough for any amount
 - **D.** Ask the model whether this credit is an exception to the rule
 
 **29.** A reviewer clicks an approval link ten days after it was sent. The link expired after seven days.
@@ -251,12 +258,21 @@ What should the durable worker do? *Choose one.*
 - **C.** Accept it, since the reviewer is still a member with the right to approve
 - **D.** Refuse the approval, record that the link expired, and ask again or escalate
 
-**30.** An expert's judgment is captured as rules for the worker. Which rule is in the form the academy asks for? *Choose one.*
+**30.** Exhibit: four draft rules for a bookkeeping worker.
 
-- **A.** "Follow the model's best guess on fuel receipts," with the model's past answers as the source
-- **B.** "Fuel receipts are tricky, so the worker should be very careful whenever it sees one"
-- **C.** "A fuel receipt over $300 means a fleet card: ask the owner," with an example and its source
-- **D.** "Use common sense with fuel receipts, as an experienced accountant would do for a client"
+| Rule | Where it came from |
+| --- | --- |
+| 1. "Fuel over $300 is usually fleet." | The model's past answers, approved by the expert |
+| 2. "Treat fuel receipts carefully and flag anything odd." | The expert, after a weekly review |
+| 3. "Fuel over $300 means a fleet card: ask the owner." | The expert, with an example and its source |
+| 4. "Fuel over $300 means a fleet card: ask the owner." | Learned by the worker from 40 corrections |
+
+Which rule is in the form the academy asks for? *Choose one.*
+
+- **A.** Rule 1, since the expert approved it and the model's past answers give it many examples
+- **B.** Rule 2, since it comes from the expert and leaves room for the worker's judgment
+- **C.** Rule 3, since it states the judgment and carries an example, its source and the expert
+- **D.** Rule 4, since 40 corrections are more evidence than one expert's example could be
 
 **31.** A worker learns from its work. Put these in the order the academy expects.
 1. Dreaming reviews experience records and proposes a candidate lesson
@@ -274,7 +290,7 @@ Which order is right? *Choose one.*
 **32.** A founder wants Claude Code to edit files and run tests freely, but never to deploy or touch production data.
 Which setup gives least access? *Choose one.*
 
-- **A.** Allow every command, but only on Fridays, when the founder can watch it closely
+- **A.** Allow every command, but only on Fridays, when the founder is free to watch what it does closely
 - **B.** Allow the routine commands, require approval for anything else, and deny deploys outright
 - **C.** Allow every command, and add "never deploy" in capital letters to `CLAUDE.md`
 - **D.** Deny every command, and paste the output of each one into the chat by hand
@@ -299,7 +315,7 @@ Which is a well-formed pivot trigger? *Choose one.*
 
 - **A.** "We pivot to our own channel as soon as the vendor starts to feel like a threat to us"
 - **B.** "If revenue through that one vendor stays above 70 percent for two quarters, we build our own channel"
-- **C.** "We pivot once we reach ten paying customers, whatever the share through the vendor is"
+- **C.** "We pivot to our own channel once we reach ten paying customers, whatever the share of revenue through the vendor is by then"
 - **D.** "We never pivot, since piggybacking on the vendor is how the startup got its customers"
 
 **36.** A worker ran 250 jobs in each of two months. Its verified autonomy rate rose from 60 percent to 72 percent.
@@ -322,7 +338,7 @@ What most likely went wrong? *Choose one.*
 What does the academy require instead? *Choose one.*
 
 - **A.** No generated screens at all, since any screen chosen by a model is unsafe
-- **B.** The same freedom, but with a warning in the model's instructions not to add scripts
+- **B.** The same freedom, but with a clear warning in the model's instructions never to add scripts
 - **C.** Any HTML, as long as the screen is shown only to owners
 - **D.** The model picks a layout from approved parts; the server decides the data and permissions
 
@@ -354,12 +370,12 @@ The founder chooses the hosted option. Which decision log entry is acceptable? *
 - **A.** "Hosted: it is the only option of the three that didn't lose any jobs in the crash test"
 - **B.** "Hosted: the coding agent recommended it after comparing the three options carefully"
 - **C.** "Hosted: $9 more per 1,000 jobs buys 5 fewer hours a month, worth more to me now; revisit above 20,000 jobs a month"
-- **D.** "Hosted: it is the more professional choice for a serious startup, and investors will like it"
+- **D.** "Hosted: it is the more professional choice for a serious startup, and investors will see we didn't cut corners on it"
 
 **42.** An enterprise buyer's procurement checklist asks for single sign-on, service levels, a support process and a sandbox. The startup has none of them.
 What should the founder do first? *Choose one.*
 
-- **A.** Decline enterprise buyers for now, since startups can't meet their checklists
+- **A.** Decline enterprise buyers for now, since a startup this size can't meet their checklists yet
 - **B.** Tell the buyer all four are ready, and build them before the contract starts
 - **C.** Offer a lower price to make up for the missing items
 - **D.** A gap analysis against the checklist, then a plan to close each gap, claiming nothing early
@@ -380,12 +396,12 @@ How is it served? *Choose one.*
 - **C.** As a per-company skill, approved, listed and served only to that company
 - **D.** By editing the shared skill, adding a line for that customer's thresholds
 
-**45.** A founder plans 15 discovery interviews. Before any of them, what should the interview guide include? *Choose one.*
+**45.** A founder plans 15 discovery interviews over three weeks. Their co-founder wants to show the prototype in each one to save time. What should the interview guide include before the first interview? *Choose one.*
 
-- **A.** A list of the features the founder plans to build, for people to rank
-- **B.** Questions asking each person to rate the idea from 1 to 10
-- **C.** A short demo of the planned product, so each person can react to something concrete
-- **D.** Questions about specific past events, and what evidence would count for and against
+- **A.** The prototype, shown in every interview, since reactions to something real beat abstract talk
+- **B.** Five planned features for each person to rank, so the build order comes from customers
+- **C.** The same 1 to 10 questions in every interview, so the answers can be added up and compared
+- **D.** Questions about specific recent events, and what answers would count against the idea
 
 **46.** A startup spends $2,400 to win a customer. Each customer brings $300 a month in Contribution II.
 What is the payback period? *Choose one.*
@@ -395,12 +411,12 @@ What is the payback period? *Choose one.*
 - **C.** 8 months
 - **D.** 12 months
 
-**47.** A founder's first version will process supplier invoices. Which scope is a complete slice? *Choose one.*
+**47.** A founder has four weeks to build the first version for a pilot customer who processes about 300 supplier invoices a month, a third of them paid by card. Which first slice fits? *Choose one.*
 
-- **A.** One kind of invoice, from upload through matching and approval to the posted entry
-- **B.** The matching engine on its own, tested with sample data, with no way to approve or post
-- **C.** A plan for every feature the founder expects to need in the first year
-- **D.** Every kind of invoice, but only the upload screen, with the rest built next quarter
+- **A.** Card-paid supplier invoices only, from upload through matching and approval to the posted entry
+- **B.** All kinds of invoice through upload and matching, with approval and posting in the next release
+- **C.** Approval and posting for all kinds, with invoice details typed in by hand until upload is built
+- **D.** Matching for every kind of invoice, tested on two years of the customer's past invoices
 
 **48.** A founder argues their product needs no standalone face, because "everyone will use AI apps soon". Which of the five tests does this put at risk? *Choose one.*
 
@@ -420,37 +436,45 @@ What is the payback period? *Choose one.*
 Which verdict is most defensible? *Choose one.*
 
 - **A.** Launch to this segment and work on referral, since use and payment beat their targets
-- **B.** Go back to the Idea stage, since eight firms are too few to judge anything
+- **B.** Go back to the Idea stage, since eight firms are too few to judge anything about a segment
 - **C.** Lower the referral target to zero, so all three are met
 - **D.** Pivot to a new segment, since the referral target was missed entirely
 
-**50.** A Cron Trigger starts a nightly job for each customer. Where should each job get the company it works for? *Choose one.*
+**50.** A Cron Trigger starts a nightly job for each customer company. A developer wants each job to work out its company from the first document it reads, to avoid passing it around. Where should each job get the company it works for? *Choose one.*
 
-- **A.** From the first document the job reads, which names the customer
-- **B.** From a setting the customer can change in the chat
-- **C.** From the model, which can tell the company from the data it sees
-- **D.** From the job's assignment, set by the platform when the job was scheduled
+- **A.** From the first document it reads, since every document is stored with its company's name
+- **B.** From one list loaded at the start, by reading every company's rows without the tenant check
+- **C.** From the model, given the job's documents, so it can confirm the company before any work
+- **D.** From the job's assignment, set when the platform scheduled it, and re-checked before writes
 
-**51.** A founder's integration audit asks what each customer has built on the product. Why does this matter for the moat? *Choose one.*
+**51.** A startup's integration audit finds that 8 of its 10 customers have built approval flows and monthly reports on the product; the other 2 use only the chat. A rival launches a near copy at half the price. Which line belongs in the moat narrative? *Choose one.*
 
-- **A.** It shows which features to remove, since unused features weaken a moat
-- **B.** Work customers built on the product is a switching cost a rival must pay to win them
-- **C.** It proves the product has more features than any rival in the market
-- **D.** It lets the founder raise prices, since customers who built on it can't leave
+- **A.** Our features are deeper than the rival's, so customers will compare the two and stay on quality
+- **B.** Eight customers built work on us that a rival must rebuild to win them; the other two are at risk
+- **C.** All ten customers are locked in, so the price cut won't move anyone in the coming year
+- **D.** We will match the rival's price at once, since price is what customers compare first
 
-**52.** A worker is replaced mid-matter by a new one with no chat history. How does the new worker know where the matter stands? *Choose one.*
+**52.** A worker is replaced partway through a matter by a new worker. The new one can see the old chat transcript of 40 turns, the matter's case file, and a memory store of daily summaries the old worker wrote. Where should it learn where the matter stands? *Choose one.*
 
-- **A.** From asking the customer to explain the matter again from the start
-- **B.** From the old worker's chat history, copied into the new worker's instructions
-- **C.** From the model's memory of earlier work for this customer
-- **D.** From the case file: what happened, the claims and the decisions, each with its evidence
+- **A.** From the chat transcript, since it holds every step in the order in which it happened
+- **B.** From the expert's rules in the knowledge record, which say what happens at each stage
+- **C.** From the old worker's daily summaries, since they are shorter and already written up
+- **D.** From the case file: the events, claims and decisions, each with its evidence
 
-**53.** A pilot customer sends a stream of requests. How should the founder iterate? *Choose one.*
+**53.** Exhibit: week 3 of a pilot.
 
-- **A.** In logged cycles: hear feedback, change the product, measure, and record all three
-- **B.** Change the product the same day for every request, so the customer sees speed
-- **C.** Let the coding agent read the requests and change the product on its own
-- **D.** Collect every request and make all the changes at the end of the pilot
+| Item | Week 3 |
+| --- | --- |
+| Requests from the customer | 14 |
+| Changes shipped the same day | 9 |
+| Accepted without correction | 61% before, 58% after |
+
+The founder can't tell which change made results worse. How should weeks 4 to 8 run? *Choose one.*
+
+- **A.** Weekly cycles: write each change's expected effect first, ship it, measure it and log all three
+- **B.** Undo all nine changes, and take no further requests until the last week of the pilot
+- **C.** Keep shipping daily, but ask the customer to rate each change, so the cause of the drop can be traced
+- **D.** Let the coding agent group requests by theme and ship the largest theme every day
 
 **54.** A startup's MCP App works in one AI app, but a large customer wants the same work done every night while nobody is chatting.
 What does the Universal AI Application design say the startup should add? *Choose one.*
@@ -463,7 +487,7 @@ What does the Universal AI Application design say the startup should add? *Choos
 **55.** A startup's domain expert has approved 40 rules for its insurance claims worker. A new regulation changes one of them.
 What should happen to the old rule? *Choose one.*
 
-- **A.** The coding agent rewrites the rule from the regulation's text, since it reads faster than the expert
+- **A.** The coding agent rewrites the rule from the regulation's text, since it reads the regulation faster than the expert
 - **B.** The rule is deleted until the expert has time to review the whole rule set again
 - **C.** The expert approves a new version that supersedes it, and the old version stays in the record with its dates
 - **D.** The builder edits the old rule in place, so the worker always reads the current text
@@ -489,7 +513,7 @@ What should the build-or-rent decision rest on? *Choose one.*
 
 - **A.** Building, because $1,400 a month is clearly less than $2,000 a month
 - **B.** Renting, because a founder should never run their own infrastructure
-- **C.** Whichever the coding agent recommends after reading the financial model
+- **C.** Whichever option the coding agent recommends after it has read the whole financial model
 - **D.** Whether the saving beats the real cost of those 20 hours, recorded as a decision
 
 **59.** At the idea gate, a founder has strong evidence of the problem and two paid pilots, but buyers insist on a person checking every result for the first six months.
@@ -505,7 +529,7 @@ What does the reference stack provide? *Choose one.*
 
 - **A.** Asking each customer to revoke the worker's access in their own settings
 - **B.** The stop switch in the worker's coordinator Durable Object, which every new job checks
-- **C.** Waiting for the morning deploy, since a fix is the only way to stop a worker
+- **C.** Wait for the morning deploy, since shipping a fix is the only way to stop a running worker for good
 - **D.** Deleting the Neon database, so the worker has nowhere left to post entries
 
 **61.** A founder works with a coding agent on their laptop. The agent proposes changes and runs tests. At the end of the day there are twenty changed files.
@@ -523,12 +547,22 @@ Who should commit and push them, and how? *Choose one.*
 - **C.** Direct-channel CAC has fallen below marketplace CAC, and the vendor's fee keeps rising
 - **D.** The startup has reached 200 firms, a round number that feels like the right moment
 
-**63.** A buyer's procurement form asks for the startup's subprocessors. Which list is honest? *Choose one.*
+**63.** Exhibit: where a startup's customer data goes.
 
-- **A.** Cloudflare, Neon, the model providers reached through AI Gateway, and the email service
-- **B.** Whatever list the largest competitor publishes, to be consistent with the market
-- **C.** Cloudflare and Neon only, since model providers merely receive prompts, not stored data
-- **D.** None, since the startup processes all customer data on its own servers
+| Service | What it receives |
+| --- | --- |
+| Cloudflare | The Workers and their logs |
+| Neon | The customer records |
+| AI Gateway, then two model providers | Prompts with customer documents |
+| An email service | Monthly reports with customer figures |
+| A web analytics tool | Page views, counted without any customer data |
+
+A buyer's procurement form asks for the startup's subprocessors. Which list is honest? *Choose one.*
+
+- **A.** Cloudflare, Neon, both model providers and the email service
+- **B.** Cloudflare, Neon, both model providers, the email service and the analytics tool
+- **C.** Cloudflare, Neon and the email service, since AI Gateway keeps prompts from the providers
+- **D.** Cloudflare and Neon, since the others only pass data through and store none of it
 
 **64.** A startup's retrieval question set has 50 questions. After a change, the right passage is found for 41 of them, up from 35.
 By how many percentage points did retrieval improve? *Choose one.*
@@ -551,7 +585,7 @@ Which entry move fits best? *Choose one.*
 
 - **A.** Pivot first, then piggyback on the systems once the product is well known
 - **B.** Wait until one system dominates the market and opens an API to partners
-- **C.** Piggyback first, connecting to every system through screen scraping for now
+- **C.** Piggyback first, connecting to every one of the systems through screen scraping for now
 - **D.** Native first: build the standalone product, since there is little to piggyback on
 
 **67.** Model M costs $0.05 per job and passes 80 percent of the golden set. Model N costs $0.02 per job and passes 50 percent. Each failed job costs $1.00 of human time to fix.
@@ -562,33 +596,42 @@ What is model N's total cost per job, including the fixes? *Choose one.*
 - **C.** $0.52
 - **D.** $0.70
 
-**68.** A founder prepares to distribute their connector. Which plan treats the routes correctly? *Choose one.*
+**68.** A founder has three weeks before a trade show and wants customers to be able to install the connector there. Directory reviews take an unknown time. Which plan treats the distribution routes correctly? *Choose one.*
 
-- **A.** A plugin, a directory listing and installation by URL, each its own deliverable
-- **B.** Direct installation only, since directories take too long to approve
-- **C.** One package submitted once, since every AI app accepts the same bundle as is
-- **D.** A directory listing only, since customers won't add connectors by URL
+- **A.** Prepare the plugin, the directory listing and the direct URL as separate deliverables, none waiting
+- **B.** Offer the direct URL only, and submit to directories after the show, once early users give reviews
+- **C.** Build one package and submit it everywhere, since the same MCP server works in every app
+- **D.** Submit to the directory, and hold the plugin and URL until approval, so all routes launch together
 
 **69.** A worker's dreaming job finds a pattern and writes it straight into the live memory every worker reads.
 What does the academy require? *Choose one.*
 
-- **A.** Nothing, since dreaming only writes what it found in real experience records
+- **A.** Nothing, since dreaming only writes what it found in real experience records from live jobs
 - **B.** Dreaming proposes candidates only; a candidate passes the gate before it reaches work
 - **C.** Delete the dreaming job, since self-improvement is too risky for customers
 - **D.** Let it write live, but only at night when fewer jobs run
 
-**70.** A founder starts a pilot with a 40-person firm. Who should be named before it starts? *Choose one.*
+**70.** Exhibit: a pilot plan with a 40-person firm.
 
-- **A.** The founder's investor, who can judge whether the pilot was a success
-- **B.** Nobody, since naming people makes a pilot feel too formal for a small firm
-- **C.** Every employee who might use the worker, each with their own success target
-- **D.** A sponsor at the firm who owns the outcome, and the contract of success they agree to
+| Item | Plan |
+| --- | --- |
+| Sponsor | To be decided: the owner is too busy |
+| Users | Six bookkeepers |
+| Success | 70 percent of jobs accepted without correction |
+| Contact | The office manager, day to day |
+
+Who should be named before the pilot starts? *Choose one.*
+
+- **A.** The office manager as sponsor, since they will be in daily contact with all six of the pilot users
+- **B.** Nobody more, since the success measure is written down and the users are named
+- **C.** Each of the six bookkeepers, with their own target, so every user is accountable
+- **D.** A sponsor who owns the outcome and can decide to buy, with the office manager as the contact
 
 **71.** A developer sets a three-day reminder in a worker with `setTimeout`, inside the conversation's Durable Object.
 What goes wrong? *Choose one.*
 
 - **A.** The object can be evicted or hibernate before then, and the timer is lost with its memory
-- **B.** The object is billed for three days of CPU time while it waits for the timer to fire
+- **B.** The object is billed for three whole days of CPU time while it waits for the timer to fire
 - **C.** Nothing, since a Durable Object keeps running for as long as it has timers set
 - **D.** The reminder fires three times, once for each day of the wait
 
@@ -608,12 +651,21 @@ What is its margin on each result? *Choose one.*
 - **C.** 65 percent
 - **D.** 186 percent
 
-**74.** A worker processed 900 jobs in the first month of launch. Which number shows whether customers can rely on it? *Choose one.*
+**74.** Exhibit: a worker's first month after launch.
 
-- **A.** The average time per job, since faster jobs mean happier customers
-- **B.** The 900 jobs, since volume shows how much customers use the worker
-- **C.** The number of tokens used, since more tokens mean more thorough work
-- **D.** The verified autonomy rate: jobs accepted without correction, out of all jobs
+| Measure | Count |
+| --- | --- |
+| Jobs run | 900 |
+| Accepted without correction | 610 |
+| Accepted after a reviewer's correction | 200 |
+| Abandoned | 90 |
+
+Counting every job customers gave it, which number shows whether they can rely on the worker? *Choose one.*
+
+- **A.** 90 percent: the 810 jobs accepted, with or without correction, out of all 900
+- **B.** 75 percent: the 610 accepted without correction, out of the 810 that were accepted
+- **C.** 4 minutes: the average time per job, since customers rely on work that comes back fast
+- **D.** 68 percent: the 610 accepted without correction, out of all 900 jobs
 
 **75.** To save a database read, a developer keeps the settings in a single global variable in the Worker, filled by whichever request comes first.
 What is the problem? *Choose one.*
@@ -643,24 +695,23 @@ Which TWO responses fit the academy's approach? *Choose two.*
 What happens next? *Choose one.*
 
 - **A.** A sender retries from the outbox until the Queue has it; the consumer ignores any duplicate
-- **B.** The change is rolled back, since its event could not be delivered to the Queue
+- **B.** The change is rolled back automatically, since its event could not be delivered to the Queue in the same step
 - **C.** The event is lost, and the founder must replay it from the logs by hand
 - **D.** The consumer reads the outbox table directly, skipping the Queue from then on
 
-**79.** A confirmation's sealed `requestState` comes back with the amount changed from $400 to $4,000.
-What should the server do? *Choose one.*
+**79.** A confirmation's sealed `requestState` comes back from the same person, in the same company and within its expiry, but the amount now reads $4,000 instead of the $400 that was sealed. What should the server do? *Choose one.*
 
-- **A.** Accept it, since the person confirming may have meant the larger amount
-- **B.** Ask the model which amount is more likely to be right
-- **C.** Accept $400, the amount that was originally sealed, and ignore the change
-- **D.** Refuse: the seal no longer matches, so the state was changed
+- **A.** Accept the new amount, since the same person in the same company sent it within its expiry
+- **B.** Accept it once the person confirms the $4,000 again in a second form
+- **C.** Use the $400 from the server's log of the original call, since that is what was confirmed
+- **D.** Refuse it, since the seal no longer matches, and record the attempt
 
-**80.** Before launch, a founder sets a retention target. Which is a false positive the founder should name in advance? *Choose one.*
+**80.** Before launch, a founder writes the retention measure. Reminder emails go out every Monday, and the founder expects many customers to click through without doing any work. Which definition of a retained customer avoids that false positive? *Choose one.*
 
-- **A.** Customers who refer another business to the product after a good month
-- **B.** Customers who log in weekly only because a reminder asks, without finishing any work
-- **C.** Customers who complete their work every week without any reminder at all
-- **D.** Customers who stop using the product a month after their first job
+- **A.** A customer who signs in at least once a week, counted from the product's sign-in records
+- **B.** A customer with at least one accepted job each week, whatever brought them to the product
+- **C.** A customer who hasn't cancelled, counted from the billing system at the end of each month
+- **D.** A customer who opens the weekly reminder and clicks through to the product from it
 
 **81.** A customer brings $400 a month of contribution and stays 18 months on average. Winning them cost $2,000.
 What is the customer's LTV, and what is the LTV-to-CAC ratio? *Choose one.*
@@ -699,7 +750,7 @@ What does this give the business? *Choose one.*
 
 - **A.** A new vendor needs only a new adapter that passes the same contract tests, with no tool changed
 - **B.** Customers must move to whichever vendor the startup supports best
-- **C.** The startup no longer needs to test its adapters, since the port hides vendor differences
+- **C.** The startup no longer needs to test its adapters, since the port now hides all the vendor differences
 - **D.** Each vendor's customers get their own version of the product, tuned to that vendor
 
 **86.** A security review finds that an admin route has no rate limit. Fixing it will take a week, and the first pilot starts in three days.
@@ -715,7 +766,7 @@ What goes wrong, and what does the reference stack use instead? *Choose one.*
 
 - **A.** The reads are slow; keep the state in the Worker's memory between requests instead
 - **B.** Nothing, because KV locks a key while a Worker writes it, so the second write waits
-- **C.** The second message is dropped; send every message through a Queue so none is ever lost
+- **C.** The second message is dropped; send every message through a Queue so that none is ever lost again
 - **D.** One update can silently overwrite the other; keep it in the conversation's own Durable Object
 
 **88.** An MCP App screen loads slowly because the tool sends every invoice of the year so the screen can filter them.
@@ -749,12 +800,12 @@ What is the risk? *Choose one.*
 - **C.** The cache stops AI Gateway from logging calls, so cost per company can't be measured
 - **D.** Cached answers are always stale, so the workers' outputs will be wrong after a day
 
-**92.** A startup builds one MCP server for its product. Why does it reach customers in several AI apps at once? *Choose one.*
+**92.** A startup's MCP connector works well in Claude, but in ChatGPT the model rarely calls the right tool. The CTO proposes building a second, separate server for ChatGPT. What should the founder do? *Choose one.*
 
-- **A.** The AI apps share one account system, so a customer signed in to one is signed in to all
-- **B.** The startup builds a separate copy of the server for each AI app and keeps them in step
-- **C.** Each AI app's model is trained on the startup's tools, so it already knows how to call them
-- **D.** MCP is an open protocol, so any AI app that supports it can connect to the same server
+- **A.** Build the second server, since each AI app needs a server built in its own format
+- **B.** Keep two servers, each with tool descriptions written for one app's model
+- **C.** Offer ChatGPT users a separate web app instead, since tool calling there isn't reliable
+- **D.** Keep one server, since MCP is open; test and improve the descriptions in each app
 
 **93.** Exhibit: a founder's vertical screen, scored 1 (weak) to 5 (strong).
 
@@ -798,33 +849,40 @@ Which order is right? *Choose one.*
 - **C.** 1, 2, 3, 4
 - **D.** 2, 1, 3, 4
 
-**96.** A worker finishes a long import task and must tell the customer's systems. How should it send the event? *Choose one.*
+**96.** A worker finishes a long import and must tell the customer's ERP through its webhook. The ERP is down for maintenance two hours every night, and it must not record the same import twice. How should the worker send the event? *Choose one.*
 
-- **A.** By calling the receiver directly, and giving up if it doesn't answer in time
-- **B.** Through a queue, so it arrives even if the receiver is down, handled once
-- **C.** By writing it in the task's final message, so the model can tell the customer
-- **D.** By emailing the customer's IT team, who forward it to the right system
+- **A.** Call the webhook directly with three quick retries, then mark it failed for a person to resend by hand
+- **B.** Put it on a queue with retries and a dead-letter queue, with an id the receiver uses to drop repeats
+- **C.** Call the webhook directly, and if it fails, tell the customer in the chat to update the ERP
+- **D.** Hold every event until the maintenance window ends, then send them all once in a single batch
 
-**97.** A customer buys 500 prepaid result credits. Which design handles them correctly? *Choose one.*
+**97.** A customer buys 500 prepaid result credits. Three of its staff run jobs at the same time; some jobs are retried, and some results are rejected by a reviewer. Which design handles the credits correctly? *Choose one.*
 
-- **A.** The customer reports their usage at the end of the month, and credits are deducted then
-- **B.** The model keeps count of the credits in the conversation and stops when they run out
-- **C.** The server meters each accepted result from usage and checks the balance on every call
-- **D.** Credits are deducted when a job starts, whether or not its result is accepted
+- **A.** Take a credit when a job starts, and refund it by hand when the customer reports a rejected result
+- **B.** Take a credit when a result is accepted, checking the balance in the tool's code before each job
+- **C.** Meter each accepted result on the server, reserving credits in one strongly consistent counter
+- **D.** Let the model track the balance in the chat, and call a billing tool when it reaches zero
 
-**98.** A founder plans to expand from dental clinics to veterinary clinics. What must exist before the expansion starts? *Choose one.*
+**98.** Exhibit: a startup's segments.
 
-- **A.** A new logo and website, so veterinary clinics see a brand made for them
-- **B.** Proof from veterinary customers, a message for them, and that segment's numbers
-- **C.** The same sales message used for dentists, since both are small clinics
-- **D.** A large ad budget, since awareness is the main barrier to growth in any new segment
+| Segment | Customers | Cost to win one | Payback |
+| --- | --- | --- | --- |
+| Dental clinics | 40 | $900 | 4 months |
+| Veterinary clinics | 2, from 3 pilots | not measured | not measured |
 
-**99.** A connector's `ask_books` tool answers "what did we spend on supplies in March?" Which design does the academy require? *Choose one.*
+An investor wants $20,000 of ads aimed at vets next month. What should come first? *Choose one.*
 
-- **A.** The tool returns a total rounded to the nearest hundred, to keep it short
-- **B.** The tool returns March's rows, and the model adds them up in its answer
-- **C.** The model estimates from similar months, since exact totals take too long
-- **D.** The model picks a typed query, and code computes the total as an exact decimal
+- **A.** Run the ads, since the dental numbers show the model works for small clinics in general
+- **B.** Win more vets directly, write a message for them, and measure the vet segment's own numbers
+- **C.** Run half the ads, and stop if the cost to win a vet is twice the dental cost after a month
+- **D.** Rebrand for vets first, since two of three pilots converting shows only awareness is missing
+
+**99.** A connector's `ask_books` tool must answer questions like "what did we spend on supplies in March?" for the signed-in company. Which design does the academy require? *Choose one.*
+
+- **A.** The model writes SQL against the company's tables, and code runs it and returns the result
+- **B.** The tool returns March's supply rows, and the model adds them up and states the total
+- **C.** The tool returns a total from last night's summary table, rounded to the nearest dollar
+- **D.** The model picks a typed query and its period, and code computes the exact decimal total
 
 **100.** A new customer signs up, and a Cloudflare Workflow must create their account and welcome them. Put the steps in order.
 1. Send the welcome email with an idempotency key
@@ -853,8 +911,8 @@ Which change would most improve this customer's contribution? *Choose one.*
 
 - **A.** Move the worker to a cheaper runtime provider
 - **B.** Raise the customer's price by $70 to cover runtime
-- **C.** Cut the review time, for example by raising autonomy
-- **D.** Switch to a cheaper model, since model calls are a direct cost
+- **C.** Cut the review time, by raising autonomy only where the evals show quality and safety hold
+- **D.** Switch to a cheaper model, since model calls are a direct cost that rises with every single job run
 
 **102.** A founder sorts the company's weekly work into automate, delegate and founder-only. Which TWO belong in founder-only? *Choose two.*
 
@@ -866,7 +924,7 @@ Which change would most improve this customer's contribution? *Choose one.*
 **103.** A large customer asks for single sign-on before signing. The startup has never offered it.
 What does enterprise readiness ask of the founder? *Choose one.*
 
-- **A.** Decline the customer, since single sign-on is only for large software companies
+- **A.** Decline the customer for now, since single sign-on is really only for large software companies
 - **B.** Promise SSO in the contract now, and work out how to build it after signing
 - **C.** A gap analysis, then SSO through Better Auth's SSO plugin, tested with a sandbox tenant
 - **D.** Share one admin password for the customer's whole team until SSO is ready

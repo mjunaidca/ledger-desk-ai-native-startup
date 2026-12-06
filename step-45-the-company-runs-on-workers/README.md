@@ -123,7 +123,7 @@ Review the week-away log with me. For every stall, ask whether a worker, a rule 
 
 **4.** A founder plans a week away but keeps answering messages "just in case". What does the academy say? *Choose one.*
 
-- **A.** The founder should be reachable for anything above a set amount
+- **A.** The founder should stay reachable for anything above a set amount, and let the rest wait for their return
 - **B.** The week can be replaced by a written plan of what would happen
 - **C.** Answering a few messages is fine, as long as they are short
 - **D.** A week away planned but not taken proves nothing; take it and log what broke
@@ -138,7 +138,7 @@ Review the week-away log with me. For every stall, ask whether a worker, a rule 
 What does the log show? *Choose one.*
 
 - **A.** Refund escalations still went to the founder; add a second approver
-- **B.** The weekly brief should be dropped, since it ran fine alone
+- **B.** The weekly brief should be dropped next time, since it ran fine on its own
 - **C.** The week failed and should be repeated without any change
 - **D.** Refunds should be paused whenever the founder is away
 
@@ -158,7 +158,7 @@ What does the log show? *Choose one.*
 
 **8.** Which operation is the best first candidate to hand to a worker? *Choose one.*
 
-- **A.** The task the founder spends the most time on, whatever it is
+- **A.** The task the founder spends the most time on each week, whatever it is, since it frees the most hours
 - **B.** A frequent, documented operation with clear rules, such as routine invoices
 - **C.** A task nobody has written down, so the worker can define it
 - **D.** A rare, high-stakes decision such as signing a new partner
@@ -166,7 +166,7 @@ What does the log show? *Choose one.*
 **9.** A founder's week away was five working days with the founder unreachable. Two things stalled. Has the step passed? *Choose one.*
 
 - **A.** No; nothing may stall during the week
-- **B.** No; the founder must repeat it until nothing stalls
+- **B.** No; the founder must repeat it until nothing at all stalls
 - **C.** It can, with the log of what stalled and the fixes made
 - **D.** Yes, but only if the stalls are left out of the log
 

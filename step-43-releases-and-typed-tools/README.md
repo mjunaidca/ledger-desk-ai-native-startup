@@ -117,14 +117,14 @@ Argue against my canary share and my rollback rule as well as you can: what a sm
 
 **1.** A lesson passed the evaluation gate. Why isn't it trusted for every job yet? *Choose one.*
 
-- **A.** It must be approved by every customer before any of their jobs use it
+- **A.** It must be approved by every customer before any of their own jobs can use it
 - **B.** It must wait a fixed six months in case it turns out to be wrong
 - **C.** It must be rewritten by the founder in their own words before use
 - **D.** It must first run as a canary on a small share of work, with rollback ready
 
 **2.** What is a release in the self-improvement platform? *Choose one.*
 
-- **A.** Any change to memory, applied to every job as soon as it is made
+- **A.** Any change to memory, applied to every job everywhere as soon as it is made
 - **B.** A public announcement to customers of the worker's new features
 - **C.** An immutable, numbered set of what the worker reads, with a manifest
 - **D.** The worker's code deployed together with the newest model
@@ -138,7 +138,7 @@ Argue against my canary share and my rollback rule as well as you can: what a sm
 
 **4.** A worker repeatedly calls a model through AI Gateway to compute the same date arithmetic. What should the founder consider? *Choose one.*
 
-- **A.** A bigger model, which will get the dates right more often
+- **A.** A bigger model through AI Gateway, which will get the dates right more often
 - **B.** A typed tool: code with typed input and output that calls no model
 - **C.** Removing the date step from the job
 - **D.** A longer prompt explaining date arithmetic in detail
@@ -168,7 +168,7 @@ Argue against my canary share and my rollback rule as well as you can: what a sm
 What does the founder report? *Choose one.*
 
 - **A.** Nothing yet, because one quarter is too short to report on
-- **B.** Autonomy improved, so the $900 learning cost no longer matters
+- **B.** Autonomy improved, so the $900 learning cost no longer matters very much
 - **C.** Autonomy and cost per assignment improved, at a learning cost of $900
 - **D.** Learning cost $900 in the quarter, so the program failed
 
@@ -177,14 +177,14 @@ What does the founder report? *Choose one.*
 - **A.** It limits the harm if the release is worse, while giving enough work to measure
 - **B.** Because customers pay less for canary work
 - **C.** Because the model can only handle ten percent of the work
-- **D.** Because one in ten is the legal maximum for testing on customers
+- **D.** Because one in ten is the legal maximum share of customers a startup may test a new release on at any one time
 
 **9.** A founder chooses a canary share of 50 percent to learn faster. What does the academy ask? *Choose one.*
 
 - **A.** That the share is cut to exactly ten percent, the academy's rule
 - **B.** That the canary is skipped, since learning faster is the goal
 - **C.** That the founder records why, as their call, with what would change it
-- **D.** That the coding agent sets the share instead, from the error rate
+- **D.** That the coding agent sets the share instead, from the release's error rate
 
 **10.** Put these in order: (1) canary on a share of assignments; (2) freeze an immutable release; (3) full rollout, or rollback; (4) pass the evaluation gate. *Choose one.*
 

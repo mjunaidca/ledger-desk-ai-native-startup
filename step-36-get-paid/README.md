@@ -137,7 +137,7 @@ Play a customer disputing an invoice: 'Your worker's result was wrong, so we won
 
 - **A.** The cost of the model calls, passed on to the customer at cost
 - **B.** Nothing for the rejected draft; only results a person accepted are charged
-- **C.** The full price, because the worker did the work even if it was rejected
+- **C.** The full price, because the worker did the work even though it was rejected
 - **D.** Half the price, because the worker did half of the useful work
 
 **2.** Where must the check that a company has paid happen? *Choose one.*
@@ -151,7 +151,7 @@ Play a customer disputing an invoice: 'Your worker's result was wrong, so we won
 
 - **A.** Payment always happens outside the AI, never through a checkout inside a chat screen
 - **B.** It is fine for small amounts below a set limit per month
-- **C.** It is the best option, because customers never have to leave the chat
+- **C.** It is the best option, because customers never have to leave the chat and so are far more likely to complete the payment
 - **D.** It is fine if the screen is built with the standard MCP Apps API
 
 **4.** Which TWO make metered billing reliable? *Choose two.*
@@ -170,7 +170,7 @@ Play a customer disputing an invoice: 'Your worker's result was wrong, so we won
 
 **6.** A founder sells to customers abroad. What should they work out before the first invoice? *Choose one.*
 
-- **A.** The tax rules of the customer's country, from a detailed forum post by other founders
+- **A.** The tax rules of the customer's country, taken from a long and detailed forum post by other founders
 - **B.** Nothing yet, because the payment processor handles every country's rules for them
 - **C.** A clause promising to absorb any foreign fees, so customers abroad aren't put off
 - **D.** How they will receive payments from abroad, checked with official sources and a local adviser
@@ -195,12 +195,12 @@ A Starter customer has 26 accepted results this month. What do they pay? *Choose
 - **A.** Give the customer a free month, whatever the size of the error
 - **B.** Delete the usage row, so the result was never counted
 - **C.** Issue a credit against that result, recorded so the meter and the books agree
-- **D.** Ignore it, because the customer accepted the result at the time
+- **D.** Ignore it, because the customer accepted the result at the time and can't dispute it now
 
 **9.** A startup offers four plan shapes: per seat, per organization, subscription and per use. What should decide which a customer gets? *Choose one.*
 
 - **A.** How the customer values the work, with limits per customer, recorded as a decision
-- **B.** Whichever shape the main competitor uses, so buyers can compare like with like
+- **B.** Whichever shape the main competitor uses, so that buyers can compare like with like
 - **C.** Whichever the coding agent recommends after reading the code and the costs
 - **D.** Whichever earns the startup the most revenue in the first month of sales
 

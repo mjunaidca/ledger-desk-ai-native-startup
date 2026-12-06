@@ -154,14 +154,14 @@ Be a sceptical co-founder. For each vertical on my shortlist, make the strongest
 **4.** A founder scored their favourite vertical highly on all eight tests, with notes like "seems likely" and "I think so" as evidence. What should change before the score counts? *Choose one.*
 
 - **A.** The vertical should be scored again a week later, to check that the founder still feels the same way about it
-- **B.** The scores should be averaged with the agent's scores, so that the founder's bias is cancelled out by the model
+- **B.** The scores should be averaged with the agent's own scores for the same vertical, so the founder's bias is cancelled out by the model's
 - **C.** More tests should be added, so that a single optimistic score has less weight in the total than it has now
 - **D.** Each score needs evidence, such as a source, a number or a conversation, and the agent should argue against the vertical first
 
 **5.** A founder answers the four PPP questions for a market. The vendors have complete APIs, busy marketplaces and no standard between them, but the work is one-off advice that differs every time and can't be checked against a rule.
 What does this point to? *Choose one.*
 
-- **A.** Native first, since one-off advice is best kept in the startup's own records
+- **A.** Native first, since one-off advice that differs every time is best kept in the startup's own records from the start
 - **B.** Pivot first, since a market without a standard needs its own platform
 - **C.** The work doesn't suit an AI Worker, so the vertical itself needs rethinking, not just the route
 - **D.** Piggyback first, since three of the four questions are answered yes
@@ -192,14 +192,14 @@ What does this point to? *Choose one.*
 What does the screen suggest? *Choose one.*
 
 - **A.** The work is promising, but reach and the founder's edge are weak; find a way in or a partner before committing
-- **B.** The vertical is clearly strong, because its average score is above 3 and the highest scores are perfect
+- **B.** The vertical is clearly strong, because its average score is above 3 and its highest scores are both perfect fives
 - **C.** The evidence column should be removed, because the scores alone already summarize the screen
 - **D.** The vertical should be rejected, because any score below 3 on any test should rule a vertical out
 
 **9.** A founder records the entry route in the vertical decision. Why does the academy ask them to revisit it at each gate? *Choose one.*
 
 - **A.** Because the gates are scored on how many times the route has been reconsidered
-- **B.** Because the academy requires every startup to switch route at least once before Demo Day
+- **B.** Because the academy requires every startup to switch its route at least once before Demo Day, so the decision must be ready
 - **C.** Because vendors change their marketplaces every month, so any route expires after a gate
 - **D.** The route is a choice based on evidence, and new evidence about the vendors or customers can change it
 

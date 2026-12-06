@@ -111,7 +111,7 @@ Rehearse an interview with me. You play a busy person from my target profile who
 
 - **A.** It asks about the future and pitches the product, so it invites a polite yes that predicts nothing
 - **B.** It names a price, and prices should never be discussed at any point during an interview
-- **C.** It mentions AI, which makes people nervous, so the word should be replaced with "software"
+- **C.** It mentions AI, which makes many people nervous, so the word should be replaced with "software" throughout
 - **D.** It is too short, so the person can't give a detailed enough answer to be useful later
 
 **2.** Which question is the best opener for a discovery interview with a small-hotel manager about guest invoicing? *Choose one.*
@@ -171,7 +171,7 @@ Rehearse an interview with me. You play a busy person from my target profile who
 
 Which questions should stay? *Choose one.*
 
-- **A.** Question 2 only, because pricing is the most important thing a founder must learn early
+- **A.** Question 2 only, because pricing is the most important thing a founder must learn as early as possible
 - **B.** All three, because each one asks about a different part of the same problem
 - **C.** None, because questions about invoices are too narrow for a first interview
 - **D.** Questions 1 and 3, which ask about the past; question 2 asks for a prediction and should go

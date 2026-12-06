@@ -139,7 +139,7 @@ A founding pair shares one fork, owned by one partner, who adds the other as a c
 
 - **A.** The instructions file is read only at the start of each session, so the rule is forgotten partway through a long one
 - **B.** The rule is too broad; it should list the exact commands to avoid, such as each form of the commit and push commands
-- **C.** Agents ignore negative instructions, so the rule should be written in positive form, as "always ask before committing"
+- **C.** Agents tend to ignore negative instructions, so the rule should be written in positive form instead, as "always ask before committing"
 - **D.** An instruction is a request the agent usually follows, not a permission it lacks; least access means the tool cannot commit at all
 
 **3.** A founder works in Claude Code; their co-founder prefers Codex. They want both agents to follow the same company rules without keeping two copies in sync. What setup does that best? *Choose one.*
@@ -165,7 +165,7 @@ A founding pair shares one fork, owned by one partner, who adds the other as a c
 
 **6.** A founder's brief to the coding agent says only: "Write our onboarding email." The result is generic. Which revision follows the four-part brief? *Choose one.*
 
-- **A.** Ask the agent to produce ten versions of the onboarding email, then pick whichever one of them reads the best
+- **A.** Ask the agent to produce ten different versions of the onboarding email, then pick whichever one of them reads the best to the founder
 - **B.** State the outcome, the context about the customer, the format and length, and the constraints such as tone and what to avoid
 - **C.** Ask the agent to be more creative and less generic, and to write as if it were the company's founder
 - **D.** Give the agent a famous company's onboarding email and ask it to rewrite that example for this company
@@ -179,7 +179,7 @@ A founding pair shares one fork, owned by one partner, who adds the other as a c
 
 **8.** A founder keeps an API key in a file inside the repository "just for testing" and asks the agent to make sure it is never committed. What is the safest arrangement? *Choose one.*
 
-- **A.** Encode the key in base64 before it is committed, so that nobody who browses the repository can read it at a glance
+- **A.** Encode the key in base64 before it is committed, so that nobody who browses the repository can read it at a single glance
 - **B.** Keep the key in a git-ignored local file, commit a placeholder example, and use the host's secret store when deployed
 - **C.** Ask the agent to remove the key before each commit and to put it back again after each commit is made
 - **D.** Commit the key, but in a private repository, since only the founding pair can see a private repository anyway
@@ -203,7 +203,7 @@ A founding pair shares one fork, owned by one partner, who adds the other as a c
 <details>
 <summary>Open the answers only after you have answered all ten</summary>
 
-**1. B.** A diff shows exactly what changed, line by line, and the person who commits has read it, so a silent edit can't slip through. (A) the summary is the agent's own account, and it can leave out exactly the change that matters; (C) a backup helps after the damage is found; it doesn't help anyone notice the change in the first place; (D) an instruction asks the agent; it doesn't show the founder what changed, and the next unwanted edit may be elsewhere. *Domain 1, The AI-Native Founder's Toolkit (1.1 Working with an AI Teammate Under Human Control).* Re-read: [Key concepts](#key-concepts)
+**1. B.** A diff shows exactly what changed, line by line, and the person who commits has read it, so a silent edit is far less likely to slip through. (A) the summary is the agent's own account, and it can leave out exactly the change that matters; (C) a backup helps after the damage is found; it doesn't help anyone notice the change in the first place; (D) an instruction asks the agent; it doesn't show the founder what changed, and the next unwanted edit may be elsewhere. *Domain 1, The AI-Native Founder's Toolkit (1.1 Working with an AI Teammate Under Human Control).* Re-read: [Key concepts](#key-concepts)
 
 **2. D.** Least access is enforced by permission settings, not by wording; the agent should have no permission to commit or push, so a mistake can't happen. (A) standing instructions stay in the session; the real gap is that an instruction is not a permission; (B) a longer list is still only a request, and the safe fix is to remove the permission itself; (C) rewording still leaves a request, not a permission the tool lacks. *Domain 1, The AI-Native Founder's Toolkit (1.1 Working with an AI Teammate Under Human Control).* Re-read: [Key concepts](#key-concepts)
 

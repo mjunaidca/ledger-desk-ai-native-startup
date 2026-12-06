@@ -131,7 +131,7 @@ Read our directory listing as a sceptical customer comparing three similar plugi
 
 > 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all ten against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 51](../step-51-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
 
-**1.** A founder prepares to distribute through AI apps. Which TWO are separate deliverables? *Choose two.*
+**1.** A founder prepares to distribute through AI apps. Which TWO options list only real deliverables, each prepared on its own? *Choose two.*
 
 - **A.** A plugin, plus a directory listing for the connector
 - **B.** A press release announcing the connector, in place of a listing
@@ -140,7 +140,7 @@ Read our directory listing as a sceptical customer comparing three similar plugi
 
 **2.** A founder lists the connector in one accounting vendor's marketplace and in the Claude and ChatGPT directories. Under the PPP strategy, why also keep direct installation by URL? *Choose one.*
 
-- **A.** Because direct installation always brings more customers than any marketplace
+- **A.** Because direct installation always brings in more customers than any marketplace or directory does
 - **B.** Because a URL install skips the startup's sign-in and its tenant checks
 - **C.** Because marketplaces forbid startups from listing in more than one place
 - **D.** Piggybacking is a dependency; a direct channel keeps it in business if a listing changes
@@ -149,12 +149,12 @@ Read our directory listing as a sceptical customer comparing three similar plugi
 
 - **A.** The source code of the product, for reviewers to read
 - **B.** Text, screenshots, privacy statements, a test account and test steps
-- **C.** Customers' data, so reviewers can test with real records
+- **C.** Customers' real data, so the directory's reviewers can test the connector with real records
 - **D.** The founder's passport, to prove the company is real
 
 **4.** A directory hasn't approved the startup's listing after six weeks. Has the step failed? *Choose one.*
 
-- **A.** Yes; the connector must be listed in the directory to pass the step
+- **A.** Yes; the connector must be listed in the directory before the step can pass its review
 - **B.** Yes, unless the founder pays the directory for a faster review
 - **C.** No; approval is the directory's decision, and the step grades the submission
 - **D.** No, but the connector must be offline until the listing is approved
@@ -162,7 +162,7 @@ Read our directory listing as a sceptical customer comparing three similar plugi
 **5.** Why does the academy keep direct installation by URL as a route? *Choose one.*
 
 - **A.** A connector installed by URL gets more tool calls from the model
-- **B.** Directories require every listed connector to be installable by URL as well
+- **B.** Directories require every connector they list to be installable by URL as well, so the route has to exist either way
 - **C.** Payments only work when the connector is installed directly by URL
 - **D.** Customers can connect without waiting for a directory, and the founder keeps the relationship
 
@@ -179,7 +179,7 @@ What should the founder do? *Choose one.*
 
 - **A.** Find and fix the update error, then walk through an update again
 - **B.** Release updates less often so customers meet the error less
-- **C.** Ask customers to reinstall the connector instead of updating
+- **C.** Ask customers to reinstall the connector from scratch instead of updating it
 - **D.** Nothing, because the update worked in the end after a retry
 
 **7.** A vendor's marketplace changes its terms to take a larger share of revenue. Which pivot trigger has this touched? *Choose one.*
@@ -187,14 +187,14 @@ What should the founder do? *Choose one.*
 - **A.** Market validation, since the startup has now proved demand across several vendors
 - **B.** Pressure: an incumbent changed its terms, so the founder checks the trigger's threshold and decides
 - **C.** Domain expertise, since the edge-case suite now covers more cases
-- **D.** None, since pivot triggers only cover the startup's own numbers, not vendors' moves
+- **D.** None of them, since pivot triggers only cover the startup's own numbers, never moves that a vendor makes on its own platform
 
 **8.** Which test of a Universal AI Application does distribution through several AI apps support? *Choose one.*
 
 - **A.** Works where customers work
 - **B.** You own it
 - **C.** One core
-- **D.** Works on its own
+- **D.** Works on its own, without an AI app
 
 **9.** A directory's rules ask for a privacy statement. The founder's statement doesn't mention model providers. What should change? *Choose one.*
 

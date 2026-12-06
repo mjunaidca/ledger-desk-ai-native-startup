@@ -134,7 +134,7 @@ Pick the mechanism choice in my architecture decision you think is weakest, and 
 **2.** A worker starts the April close, a Cloudflare Workflow, for Company A twice, because two people asked. What makes the second start harmless? *Choose one.*
 
 - **A.** A rule in the worker's prompt telling it never to start a close twice
-- **B.** A random process ID, so each start creates a fresh process with no conflict
+- **B.** A random process ID for each start, so each request creates a fresh process of its own and the two never conflict with each other
 - **C.** A check of the time, so only starts before noon are accepted each day
 - **D.** The process ID is built from the company and the period, so the second start finds the first
 
@@ -155,7 +155,7 @@ Pick the mechanism choice in my architecture decision you think is weakest, and 
 **5.** A worker coordinates several jobs for one customer and must stop at once if its budget runs out. Its jobs run as Cloudflare Workflows. What does the academy use? *Choose one.*
 
 - **A.** A separate database row per job, each with its own budget that the job checks
-- **B.** A monthly report of spending, reviewed by the founder at the end of each month
+- **B.** A monthly report of the worker's spending, reviewed by the founder at the end of each month against the budget
 - **C.** A budget line in the worker's prompt, which the model checks before each job
 - **D.** A coordinator Durable Object per worker that holds its budget, its locks and a stop switch
 
@@ -185,7 +185,7 @@ Pick the mechanism choice in my architecture decision you think is weakest, and 
 What does it show? *Choose one.*
 
 - **A.** The process failed, because matching took three attempts instead of one
-- **B.** The process must be restarted from the beginning, because it is stuck waiting
+- **B.** The process must be restarted from the beginning, because a process that waits this long is stuck and won't resume
 - **C.** The process retried matching twice, then reached the review, where it waits without running
 - **D.** Closing the period started early, because the review step has no attempts yet
 

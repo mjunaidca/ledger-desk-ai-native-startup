@@ -154,7 +154,7 @@ Argue for the foundation my memo didn't choose, as well as you can, with our own
 
 **3.** A founder's memo chooses a hosted managed-agent service for production, while the academy's steps teach an open reference stack. What does the academy allow? *Choose one.*
 
-- **A.** Nothing: every founder must use the reference stack, or the steps can't be graded on equal terms
+- **A.** Nothing: every founder must use the reference stack in production, or the steps can't be graded on equal terms
 - **B.** Using the service only for the demo, while the graded product stays on the reference stack
 - **C.** Using the service without tests, since a managed service is already tested by its vendor
 - **D.** Building on the chosen service with each step's tests, since grading checks behaviour, not the library
@@ -162,7 +162,7 @@ Argue for the foundation my memo didn't choose, as well as you can, with our own
 **4.** A founder kills a Pi Durable worker, running in a Cloudflare Durable Object, mid-run during a test. Which result shows the foundation is durable? *Choose one.*
 
 - **A.** After restart, the worker continues from its last saved turn without repeating a side effect it already made
-- **B.** After restart, the worker starts the job again from the beginning and finishes it correctly in the end
+- **B.** After the restart, the worker starts the job again from the very beginning and finishes it correctly in the end
 - **C.** After restart, the worker asks the customer to repeat their request, then finishes the job
 - **D.** The worker can't be killed, because durable foundations prevent crashes from happening at all
 
@@ -200,14 +200,14 @@ What does the comparison support? *Choose one.*
 - **A.** The founder lets two coding agents vote, and takes whichever option wins
 - **B.** The founder chooses first and writes why; the co-founder argues for an alternative without picking
 - **C.** The founder copies the choice of a well-known startup in the same market
-- **D.** The co-founder chooses, because it knows more about harnesses than the founder does
+- **D.** The co-founder chooses, because it knows far more about harnesses and foundations than the founder does at this stage
 
 **9.** A founder runs workers on Pi Durable in Durable Objects, and plans a control plane for later. What is the difference between a foundation and the platform that manages workers? *Choose one.*
 
 - **A.** There is no difference; both words mean the cloud account the workers are deployed to
 - **B.** The foundation is for testing; the platform is what runs in production for customers
 - **C.** The foundation is what each worker runs on; the platform registers, routes and governs many workers above it
-- **D.** The foundation is the model; the platform is the code that calls the model through an API
+- **D.** The foundation is the model the workers use; the platform is the code that calls that model through its API for each worker
 
 **10.** Put these in order for choosing a foundation: (1) write a priced memo with the choice and why; (2) build one small worker on two harnesses; (3) kill each mid-run and record what happens; (4) price each option with your cost model's numbers. *Choose one.*
 

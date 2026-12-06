@@ -151,7 +151,7 @@ Show me the three worst misses from the last eval run. For each, ask me whether 
 
 **4.** A founder's change works in Claude but breaks the screen in ChatGPT. What stops it reaching production? *Choose one.*
 
-- **A.** Testing only in the founder's favourite AI app, which most customers use
+- **A.** Testing only in the founder's favourite AI app, which most customers use anyway
 - **B.** A note in the release asking ChatGPT users to wait for a fix
 - **C.** Rolling back after the first complaint
 - **D.** A release gate in CI that runs the cross-client checks and blocks the deploy

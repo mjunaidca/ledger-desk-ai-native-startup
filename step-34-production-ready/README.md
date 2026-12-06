@@ -132,12 +132,12 @@ Run a tabletop incident with me: invent a realistic outage at 2 a.m. in a custom
 
 - **A.** "Any error was logged anywhere"
 - **B.** "Close jobs are finishing late for customers"
-- **C.** "A new version of a library was released"
+- **C.** "A new version of a library we use was released"
 - **D.** "CPU on one server is above 70 percent"
 
 **3.** A startup has nightly backups but has never restored one. What does the academy require? *Choose one.*
 
-- **A.** A written promise from the database vendor that backups work
+- **A.** A written promise from the database vendor that the nightly backups work
 - **B.** A second backup every night, in case the first is bad
 - **C.** Nothing; backups are made automatically, so they work
 - **D.** A restore drill: restore a backup to a database branch and check it
@@ -151,7 +151,7 @@ Run a tabletop incident with me: invent a realistic outage at 2 a.m. in a custom
 
 **5.** What is a service level? *Choose one.*
 
-- **A.** The number of servers the product runs on
+- **A.** The number of servers the product runs on, by region
 - **B.** A measured promise about a job customers care about
 - **C.** The price plan a customer is on
 - **D.** The founder's working hours
@@ -159,7 +159,7 @@ Run a tabletop incident with me: invent a realistic outage at 2 a.m. in a custom
 **6.** A job crosses a Worker, a Durable Object, a Workflow and AI Gateway. How do traces and logs help in an incident? *Choose one.*
 
 - **A.** They replace the runbook, since every step taken can be read back from the logs
-- **B.** They show every error as it happens, which prevents most incidents from starting
+- **B.** They show every error as it happens, which prevents most incidents from starting in the first place
 - **C.** The correlation ID ties each job's logs and traces together, so one job can be followed
 - **D.** They alert the customer directly, so the customer can report the cause first
 
@@ -175,13 +175,13 @@ Run a tabletop incident with me: invent a realistic outage at 2 a.m. in a custom
 What should the founder do first? *Choose one.*
 
 - **A.** Fix the database connection limit, the first thing that broke
-- **B.** Nothing, because the pilot volume is far below 6×
+- **B.** Nothing yet, because the pilot's real volume is far below the 6× point where things broke
 - **C.** Lower the load test to 5×, so everything passes
 - **D.** Upgrade every component to the largest plan
 
 **8.** A status page is part of production readiness. Why? *Choose one.*
 
-- **A.** It replaces alerts, so the founder learns of problems from customers
+- **A.** It replaces alerts, so the founder learns about problems from customers' reports instead of from noisy monitoring
 - **B.** It tells customers what is happening during an incident, without them having to ask
 - **C.** It shows customers the product's source code
 - **D.** It is required for the product to appear in AI app directories
@@ -189,7 +189,7 @@ What should the founder do first? *Choose one.*
 **9.** An incident drill takes the founder two hours, mostly searching for passwords and steps. What should change? *Choose one.*
 
 - **A.** Save all the passwords in the runbook itself, so they are found at once
-- **B.** Run drills less often, since each one takes a large part of the founder's day
+- **B.** Run drills less often, since each one takes up such a large part of the founder's day
 - **C.** Nothing, because two hours is an acceptable time for a first incident drill
 - **D.** Update the runbook with the missing steps and where access is kept, then drill again
 

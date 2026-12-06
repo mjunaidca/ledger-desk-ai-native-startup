@@ -138,7 +138,7 @@ Play a careful customer's security reviewer. Ask me how I know company A can nev
 
 - **A.** Erase the personal content through an appended erasure record
 - **B.** Delete the whole case file table for every customer
-- **C.** Leave it, and tell the customer their data is deleted
+- **C.** Leave it in place, and tell the customer their data is deleted
 - **D.** Refuse, because append-only records can never change
 
 **4.** Each customer's connectors to outside systems, such as QuickBooks, need OAuth credentials. How should they be held? *Choose one.*
@@ -153,7 +153,7 @@ Play a careful customer's security reviewer. Ask me how I know company A can nev
 - **A.** A note in the README that the store is shared
 - **B.** Its keys carry the company, and the cross-tenant suite covers it
 - **C.** A promise from the store's vendor that it is secure
-- **D.** Nothing; the suite is only for stores that existed in step 30
+- **D.** Nothing; the suite is only for the stores that existed in step 30
 
 **6.** Exhibit: cross-tenant suite results in CI.
 
@@ -168,7 +168,7 @@ What should happen? *Choose one.*
 - **A.** The build fails, and the file storage read is fixed before any release
 - **B.** Release, because writes are refused everywhere
 - **C.** Remove the file storage test so the suite passes
-- **D.** Release, but tell customers not to upload sensitive files
+- **D.** Release on schedule, but tell customers not to upload any sensitive files until it is fixed
 
 **7.** What is a tenant key? *Choose one.*
 

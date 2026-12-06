@@ -143,7 +143,7 @@ Ask me ten questions a customer of mine might ask, and show me which parts you w
 
 **1.** A customer asks "show me which suppliers cost us most this quarter". There is no screen for it. What does generative UI do? *Choose one.*
 
-- **A.** The founder builds a new screen within the day, then tells the customer it is ready
+- **A.** The founder builds a new screen within the day, then tells the customer when it is ready to use
 - **B.** The model writes its own query for the data and passes the rows to a chart part
 - **C.** The model chooses and fills a layout from approved parts, and the server fetches the data
 - **D.** The model writes new screen code on the spot, and the AI app runs it in the chat
@@ -152,7 +152,7 @@ Ask me ten questions a customer of mine might ask, and show me which parts you w
 
 - **A.** New screen parts, when no approved part fits
 - **B.** Which data the customer is allowed to see
-- **C.** The query that fetches the data from the database
+- **C.** The query that fetches the company's data from the database
 - **D.** The layout: which approved parts to show and in what order
 
 **3.** Which TWO keep generative UI safe? *Choose two.*
@@ -164,7 +164,7 @@ Ask me ten questions a customer of mine might ask, and show me which parts you w
 
 **4.** How does a founder test that the model picks the right parts for requests? *Choose one.*
 
-- **A.** A customer survey about which screens they like
+- **A.** A customer survey asking which screens they like best and which they never use
 - **B.** A unit test of each part's code
 - **C.** A visual check of each screen in one AI app
 - **D.** An intent eval: requests with the parts each should produce
@@ -179,7 +179,7 @@ Ask me ten questions a customer of mine might ask, and show me which parts you w
 **6.** A generative UI dashboard part, built on `@modelcontextprotocol/ext-apps`, shows "spend by supplier". Company A's admin asks for it. Where does the company come from? *Choose one.*
 
 - **A.** From the signed-in admin's token, applied by the server's fixed query
-- **B.** From the model, which reads the company name from the request
+- **B.** From the model, which reads the company's name from the person's request
 - **C.** From whichever company was last shown on screen
 - **D.** From the part's settings, which the model fills in
 
@@ -191,7 +191,7 @@ Ask me ten questions a customer of mine might ask, and show me which parts you w
 
 What does this result mean? *Choose one.*
 
-- **A.** The comparison part itself is broken and must be rebuilt from scratch
+- **A.** The comparison part itself is broken, and it must be rebuilt from scratch before release
 - **B.** The model chose the wrong parts for this request; check the parts' descriptions
 - **C.** Nothing, because any chart can answer a comparison request well
 - **D.** The customer worded the request badly and needs better instructions
@@ -200,7 +200,7 @@ What does this result mean? *Choose one.*
 
 - **A.** Screens must work for every customer, including those using assistive technology
 - **B.** Because accessible screens are smaller and load faster in the chat
-- **C.** Because AI apps refuse to show screens that fail an accessibility check
+- **C.** Because AI apps refuse to show any screen that fails an automated accessibility check
 - **D.** Because an accessible screen means the text answer is no longer needed
 
 **9.** A customer asks for a screen showing "every close for my three shops". The customer manages two shops in one company and one in another, each a Better Auth organization. What should the dashboard show? *Choose one.*
@@ -208,7 +208,7 @@ What does this result mean? *Choose one.*
 - **A.** All three shops, because the customer has a role in both companies
 - **B.** Only the shops in the company the customer is signed in to for this call
 - **C.** All three shops, after asking the customer to confirm in a form
-- **D.** The two shops in the larger company, since it holds most of the data
+- **D.** The two shops in the larger company, since that company holds most of the data
 
 **10.** Put these in order to add generative UI: (1) the model fills a dashboard tool from approved parts; (2) build and test the approved parts; (3) define the fixed list of data queries; (4) run the intent eval. *Choose one.*
 

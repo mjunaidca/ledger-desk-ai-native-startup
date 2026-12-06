@@ -105,7 +105,7 @@ Challenge my problem hypothesis like a co-founder who wants it to be wrong. Ask 
 
 **1.** Which problem statement can be proved wrong? *Choose one.*
 
-- **A.** "The property management market is worth billions and is ready for disruption by AI-native tools"
+- **A.** "The property management market is worth billions of dollars and is ready for disruption by AI-native tools like ours"
 - **B.** "Owners of 2 to 5 rental flats spend 4 to 8 hours a month chasing late rent, and use spreadsheets or nothing"
 - **C.** "Our AI will save landlords time and money by automating everything they currently do by hand"
 - **D.** "Landlords find property management stressful and would welcome a smarter way of handling it"
@@ -122,12 +122,12 @@ Challenge my problem hypothesis like a co-founder who wants it to be wrong. Ask 
 - **A.** "If fewer than 4 of 10 owners have paid for help with this in the last year, we change the problem or the buyer"
 - **B.** "If the interviews go badly, we will rethink the idea and decide what to do next with the team"
 - **C.** "If nobody likes the idea after hearing the pitch, we will stop and look for a new one"
-- **D.** "We will keep going whatever the interviews show, since persistence is what makes startups succeed"
+- **D.** "We will keep going whatever the interviews show, since persistence is what makes most startups succeed in the end"
 
 **4.** A founder says their only competitor is a large software company. Interviews show most owners use a spreadsheet and a part-time bookkeeper. What does the founder's statement miss? *Choose one.*
 
 - **A.** That the software company will soon copy the founder, so the founder should move faster than it can
-- **B.** Nothing, because a spreadsheet isn't a product, so it doesn't count as competition for a software startup
+- **B.** Nothing, because a spreadsheet isn't a product, so it doesn't count as competition for a software startup like theirs
 - **C.** That bookkeepers are customers, not competitors, so the founder should sell to them instead of owners
 - **D.** The current alternative, the spreadsheet and the bookkeeper, is the real competitor, even though it isn't software
 
@@ -141,7 +141,7 @@ Challenge my problem hypothesis like a co-founder who wants it to be wrong. Ask 
 **6.** With an AI coding agent a founder could build a working demo by tonight. Why does the academy say that isn't validation? *Choose one.*
 
 - **A.** Validation needs a finished product, so a demo is too early to show anyone anything useful
-- **B.** Demos built with AI can't be shown to customers, because customers don't trust AI-built software
+- **B.** Demos built with AI can't be shown to customers, because most customers don't trust AI-built software yet
 - **C.** A demo proves only that it can be built, not that anyone has the problem or would pay to have it solved
 - **D.** A demo built in one night will have too many bugs to show to anyone, so it can't be used
 
@@ -155,7 +155,7 @@ Challenge my problem hypothesis like a co-founder who wants it to be wrong. Ask 
 
 What should the founder add? *Choose one.*
 
-- **A.** A fourth assumption about the product's features, so that the table covers the solution as well
+- **A.** A fourth assumption about the product's main features, so that the table covers the solution as well as the problem
 - **B.** What must be true and what they will do if false for the second and third assumptions, before the interviews
 - **C.** Nothing, because the first assumption is the only one that interviews can actually test
 - **D.** A column for the agent's estimate of how likely each assumption is to be true
@@ -165,7 +165,7 @@ What should the founder add? *Choose one.*
 - **A.** Follow the plan written before the interviews: change the buyer, the problem or the approach, and record why
 - **B.** Run ten more interviews with friends and family, who are more likely to understand the idea
 - **C.** Reword the assumption so that the interview results now support it, and continue as planned
-- **D.** Ignore the result, because ten interviews is too small a sample to change a startup's direction
+- **D.** Ignore the result for now, because ten interviews is too small a sample to change a startup's direction on its own
 
 **9.** Put these in the order a founder should use: (1) write the riskiest assumptions with thresholds; (2) hold interviews; (3) write the problem hypothesis; (4) sharpen it until a stranger could test it. *Choose one.*
 
@@ -176,7 +176,7 @@ What should the founder add? *Choose one.*
 
 **10.** A founder's hypothesis says shop owners "lose money" to late bookkeeping. Which revision is most testable? *Choose one.*
 
-- **A.** "Owners lose significant amounts of money every year because their bookkeeping is always out of date"
+- **A.** "Owners lose significant amounts of money every single year, because their bookkeeping is always weeks out of date"
 - **B.** "Owners find cash shortfalls an average of three weeks late, and paid an overdraft fee in the last six months"
 - **C.** "Owners would save money if they had an AI bookkeeper keeping their books up to date every day"
 - **D.** "Owners agree that bookkeeping is one of the most frustrating parts of running a small business"

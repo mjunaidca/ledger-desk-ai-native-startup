@@ -111,7 +111,7 @@ Play our first salesperson on their first day, with only our go-to-market docume
 
 - **A.** Add all three, but spend less on each, so the total cost stays the same as now
 - **B.** Add whichever segment has the biggest market size, and work out the message later
-- **C.** Add all three, because one channel has already proven the product works for everyone
+- **C.** Add all three next month, because one channel has already proven the product works for every kind of business
 - **D.** Add a segment only with its own proof, message and numbers, and let it beat the step 40 baseline
 
 **2.** Which TWO belong in a go-to-market function? *Choose two.*
@@ -146,7 +146,7 @@ What does the evidence support? *Choose one.*
 
 - **A.** Keep growing shops; rethink the hotel message or offer before spending more there
 - **B.** Move all spending to hotels, since hotel deals are probably larger
-- **C.** Treat both the same, since a quarter is too short to compare segments
+- **C.** Treat both the same for now, since a single quarter is too short to compare two segments fairly
 - **D.** Stop selling to shops, since their pipeline is already full
 
 **6.** A startup's marketplace channel works well for firms on one vendor. The founder wants to reach firms on a second vendor. What does the PPP strategy suggest? *Choose one.*
@@ -167,13 +167,13 @@ What does the evidence support? *Choose one.*
 
 - **A.** The baseline is lowered so the new channel passes
 - **B.** It doesn't get more money or time until it beats the baseline
-- **C.** It gets more money, since new channels always start slowly
+- **C.** It gets more money, since new channels always start slowly at first
 - **D.** The old channel is stopped to focus on the new one
 
 **9.** Which work in go-to-market can run on a schedule without the founder? *Choose one.*
 
 - **A.** Setting prices for new segments from competitors' price pages
-- **B.** Choosing which new segment to enter next, from the pipeline data
+- **B.** Choosing which new segment to enter next, worked out from the pipeline data each week
 - **C.** Signing contracts with new customers once they accept a quote
 - **D.** Drafting follow-ups and updating the pipeline, with a person approving sends
 
