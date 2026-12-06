@@ -96,6 +96,10 @@ What Codex found, and what Claude changed at 22:42 UTC (all in `market.md` unles
 
 **Not fixed yet:** Codex's note that the expansion path is incomplete, and the rest of its review, which my paste cut off.
 
+## Screenshot added after the tag
+
+- [`screenshots/wishup-hvac-from-300-a-month.png`](screenshots/wishup-hvac-from-300-a-month.png): Wishup's live HVAC page with its FAQ open, captured by Claude with headless Google Chrome on 5 December 2026 at 23:44 UTC: "managed HVAC bookkeeping starts at $300 per month" (source A1 in `market.md`, the only working source for the $300 price). The caption bar gives the URL and time. Added after `step-10-done` was tagged, so the tag doesn't contain it.
+
 ## Reflection (my words, 5 December 2026, sent 22:37 to 22:39 UTC; placed by Claude with spelling fixes only; b's ending picked by me on a card at 22:39 UTC; c joins my two lines as Claude read them)
 
 - **What I learned:** I have learned how a startup is valued, what TAM, SAM and SOM are, and at the end, research for our competitors and what they are doing, divided into 4 categories. Understanding how a company is valued and why firms and software are different. Now I can easily calculate valuation.

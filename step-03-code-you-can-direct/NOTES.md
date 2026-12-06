@@ -52,6 +52,10 @@ My answers: 1 A, 2 B, 3 C+D, 4 D (guess), 5 A, 6 A, 7 C, 8 A, 9 D, 10 C
 Score: 9/10 (right but guessed: 1, Q4)
 Missed: Q6 (I was sure). Domain 1 (1.2)
 
+## Screenshot added after the tag
+
+- [`screenshots/npm-test-17-of-17.png`](screenshots/npm-test-17-of-17.png): `npm test` in `venture/toolkit/match-bank-line`, run by Claude on my Mac on 5 December 2026 at 23:37 UTC: 17 of 17 pass. Added after `step-03-done` was tagged, so the tag doesn't contain it.
+
 ## Reflection
 
 - What I learned: I learned that the order of lines, like a tool running before the stop check, decides what code does, not its name; today I misread 2 of 3 lines in my first check.
