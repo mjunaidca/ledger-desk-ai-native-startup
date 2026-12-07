@@ -1,0 +1,59 @@
+
+ RUN  v5.1.2 venture/toolkit/cost-model
+
+ ✓ model.test.ts > 1. hand-worked example (SPEC test 1) > categorizing 400 lines on Sonnet costs $2.65 (400 x (1,653.5 x $2 + 199.3 x $10) / 1M x 1.25) 2ms
+ ✓ model.test.ts > 1. hand-worked example (SPEC test 1) > model calls for the month cost $4.2625 0ms
+ ✓ model.test.ts > 1. hand-worked example (SPEC test 1) > runtime $0.50, review $12.18 (30 min at $24.36/h), card fee $11.90 (2.9% of $400 + $0.30) 0ms
+ ✓ model.test.ts > 1. hand-worked example (SPEC test 1) > data $1.00, support $8.12 (20 min at $24.36/h), refunds $20.00 (5% of $400) 0ms
+ ✓ model.test.ts > 1. hand-worked example (SPEC test 1) > total cost $57.9625, revenue $400, Contribution I $342.0375 0ms
+ ✓ model.test.ts > 2. cost is the sum of its parts (SPEC test 2) > for 150 lines a month 0ms
+ ✓ model.test.ts > 2. cost is the sum of its parts (SPEC test 2) > for 400 lines a month 0ms
+ ✓ model.test.ts > 2. cost is the sum of its parts (SPEC test 2) > for 900 lines a month 0ms
+ ✓ model.test.ts > 3. a price below cost shows a negative contribution (SPEC test 3) > $0.01 a line is below cost 1ms
+ ✓ model.test.ts > 3. a price below cost shows a negative contribution (SPEC test 3) > a flat $5 a month with 60 review minutes at $40.23 is below cost 1ms
+ ✓ model.test.ts > 4. one change, one effect (SPEC test 4) > changing reviewMinutes changes only its own lines 1ms
+ ✓ model.test.ts > 4. one change, one effect (SPEC test 4) > changing reviewerHourly changes only its own lines 0ms
+ ✓ model.test.ts > 4. one change, one effect (SPEC test 4) > changing runtimePerMonth changes only its own lines 0ms
+ ✓ model.test.ts > 4. one change, one effect (SPEC test 4) > changing receiptsPerMonth changes only its own lines 0ms
+ ✓ model.test.ts > 4. one change, one effect (SPEC test 4) > changing pricePerLine changes only its own lines 0ms
+ ✓ model.test.ts > 4. one change, one effect (SPEC test 4) > changing supportMinutes changes only its own lines 0ms
+ ✓ model.test.ts > 4. one change, one effect (SPEC test 4) > changing dataPerMonth changes only its own lines 0ms
+ ✓ model.test.ts > 4. one change, one effect (SPEC test 4) > changing refundShare changes only its own lines 0ms
+ ✓ model.test.ts > 4. one change, one effect (SPEC test 4) > changing retryExtra changes only its own lines 0ms
+ ✓ model.test.ts > 4. one change, one effect (SPEC test 4) > changing linesPerMonth changes only its own lines 0ms
+ ✓ model.test.ts > 4. one change, one effect (SPEC test 4) > changing Sonnet's price changes only the model lines 0ms
+ ✓ model.test.ts > 5. every input is labelled (SPEC test 5) > every assumption is measured, quoted or guessed, with a source 4ms
+ ✓ model.test.ts > 5. every input is labelled (SPEC test 5) > every model price is quoted, with a link and the date it was read 1ms
+ ✓ model.test.ts > 5. every input is labelled (SPEC test 5) > only step 6 (and step 3) measurements are labelled measured 0ms
+ ✓ model.test.ts > 6. sensitivity (SPEC test 6) > has one row per numeric input, halved and doubled 11ms
+ ✓ model.test.ts > 6. sensitivity (SPEC test 6) > is sorted by swing, biggest first 1ms
+ ✓ model.test.ts > 6. sensitivity (SPEC test 6) > names review minutes first when review is the biggest cost 2ms
+ ✓ model.test.ts > 6. sensitivity (SPEC test 6) > never doubles a share above 1 2ms
+ ✓ model.test.ts > 7. the owner's own Claude pays for the model (SPEC test 7) > model cost to us is $0, but the work is still listed with its tokens 0ms
+ ✓ model.test.ts > 7. the owner's own Claude pays for the model (SPEC test 7) > runtime, review and card fee still count against $59 0ms
+ ✓ model.test.ts > 8. bad input is refused (SPEC test 8) > linesPerMonth = -1 throws an error naming it 1ms
+ ✓ model.test.ts > 8. bad input is refused (SPEC test 8) > unmatchedShare = 1.2 throws an error naming it 0ms
+ ✓ model.test.ts > 8. bad input is refused (SPEC test 8) > refundShare = 1.2 throws an error naming it 0ms
+ ✓ model.test.ts > 8. bad input is refused (SPEC test 8) > retryExtra = -0.1 throws an error naming it 0ms
+ ✓ model.test.ts > 8. bad input is refused (SPEC test 8) > reviewMinutes = NaN throws an error naming it 0ms
+ ✓ model.test.ts > 8. bad input is refused (SPEC test 8) > a model with no price throws an error naming the model 0ms
+ ✓ model.test.ts > 9. scenarios > a flat price ignores the line count 0ms
+ ✓ model.test.ts > 9. scenarios > Opus costs exactly twice Sonnet's model bill (its prices are twice Sonnet's) 0ms
+ ✓ model.test.ts > 10. a monthly price up to a limit, then a price per extra line (founder's choice z) > 100 lines bill $249 0ms
+ ✓ model.test.ts > 10. a monthly price up to a limit, then a price per extra line (founder's choice z) > 400 lines bill $249 0ms
+ ✓ model.test.ts > 10. a monthly price up to a limit, then a price per extra line (founder's choice z) > 401 lines bill $249.25 0ms
+ ✓ model.test.ts > 10. a monthly price up to a limit, then a price per extra line (founder's choice z) > 800 lines bill $349 0ms
+ ✓ model.test.ts > 10. a monthly price up to a limit, then a price per extra line (founder's choice z) > changing the extra price changes nothing at or under the limit 0ms
+ ✓ model.test.ts > 11. the two plans (founder's final pick, 7 Dec 2026 09:45 UTC) > Books: $149 a month up to 400 lines, then $0.25 a line, with a 30-minute spot check at $24.36 an hour (cards, 10:27 and 10:29 UTC) 0ms
+ ✓ model.test.ts > 11. the two plans (founder's final pick, 7 Dec 2026 09:45 UTC) > Books checked by a vetted accountant: $100 more, with 60 minutes at $40.23 an hour counted as a cost 0ms
+ ✓ model.test.ts > 11. the two plans (founder's final pick, 7 Dec 2026 09:45 UTC) > the checked plan's reviewer rate carries its own source (S7, accountants), not the bookkeeping clerks' (S6) 0ms
+ ✓ model.test.ts > 11. the two plans (founder's final pick, 7 Dec 2026 09:45 UTC) > the two plans differ only in price and review 0ms
+ ✓ model.test.ts > 12. practices pay per client file (founder's pick on a card, 7 Dec 2026 10:21 UTC) > a practice file is $25 a month up to 400 lines, then $0.25 a line, and we don't review it 0ms
+ ✓ model.test.ts > 12. practices pay per client file (founder's pick on a card, 7 Dec 2026 10:21 UTC) > a practice file differs from the owners' Books plan only in price, card fee, refunds, review (none) and our support time (5 minutes) 0ms
+ ✓ model.test.ts > 12. practices pay per client file (founder's pick on a card, 7 Dec 2026 10:21 UTC) > a practice file still leaves a positive contribution at 150 and 400 lines: $14.93 at 400, worked by hand 0ms
+
+ Test Files  1 passed (1)
+      Tests  50 passed (50)
+   Start at  10:42:14
+   Duration  214ms (tests 51%, import 26%, transform 15%, worker 7%)
+

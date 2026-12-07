@@ -1,0 +1,5 @@
+BREAK: support and refunds left out of total cost -> ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  5 failed | 44 passed (49)
+BREAK: checked plan's reviewer at $1 an hour (Codex's example) -> ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 48 passed (49)
+BREAK: refund share allowed above 1 ->       Tests  49 passed (49)

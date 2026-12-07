@@ -1,0 +1,5 @@
+     × Books: $149 a month up to 400 lines, then $0.25 a line, no person checks 3ms
+     × Books checked by a vetted accountant: $100 more, with the accountant's time counted as a cost 0ms
+     × the two plans differ only in price and review 0ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  3 failed | 38 passed (41)

@@ -1,0 +1,6 @@
+     × 100 lines bill $249 4ms
+     × 400 lines bill $249 1ms
+     × 401 lines bill $249.25 0ms
+     × 800 lines bill $349 0ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  4 failed | 34 passed (38)

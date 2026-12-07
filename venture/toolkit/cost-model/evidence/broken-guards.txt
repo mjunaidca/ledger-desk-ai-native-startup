@@ -1,0 +1,27 @@
+BREAK: card fee left out of total cost -> ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  6 failed | 27 passed (33)
+× total cost $28.8425, revenue $400, Contribution I $371.1575 3ms
+× for 150 lines a month 1ms
+× for 400 lines a month 0ms
+BREAK: contribution never shown below zero -> ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  3 failed | 30 passed (33)
+× $0.01 a line is below cost 4ms
+× a flat $5 a month with 60 review minutes at $40.23 is below cost 1ms
+× names review minutes first when review is the biggest cost 3ms
+BREAK: owner-pays-model flag ignored -> ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  2 failed | 31 passed (33)
+× model cost to us is $0, but the work is still listed with its tokens 4ms
+× runtime, review and card fee still count against $59 0ms
+BREAK: share above 1 allowed -> ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 32 passed (33)
+× unmatchedShare = 1.2 throws an error naming it 5ms
+BREAK: retry allowance dropped -> ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  4 failed | 29 passed (33)
+× categorizing 400 lines on Sonnet costs $2.65 (400 x (1,653.5 x $2 + 199.3 x $10) / 1M x 1.25) 4ms
+× model calls for the month cost $4.2625 0ms
+× total cost $28.8425, revenue $400, Contribution I $371.1575 0ms
+BREAK: receipts tied to line count -> ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  4 failed | 29 passed (33)
+× model calls for the month cost $4.2625 3ms
+× total cost $28.8425, revenue $400, Contribution I $371.1575 0ms
+× changing receiptsPerMonth changes only its own lines 2ms

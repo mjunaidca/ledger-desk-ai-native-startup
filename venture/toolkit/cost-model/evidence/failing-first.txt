@@ -1,0 +1,447 @@
+
+ RUN  v5.1.2 venture/toolkit/cost-model
+
+ ❯ model.test.ts (33 tests | 33 failed) 19ms
+   ❯ 1. hand-worked example (SPEC test 1) (4)
+     × categorizing 400 lines on Sonnet costs $2.65 (400 x (1,653.5 x $2 + 199.3 x $10) / 1M x 1.25) 3ms
+     × model calls for the month cost $4.2625 1ms
+     × runtime $0.50, review $12.18 (30 min at $24.36/h), card fee $11.90 (2.9% of $400 + $0.30) 1ms
+     × total cost $28.8425, revenue $400, Contribution I $371.1575 0ms
+   ❯ 2. cost is the sum of its parts (SPEC test 2) (3)
+     × for 150 lines a month 0ms
+     × for 400 lines a month 0ms
+     × for 900 lines a month 0ms
+   ❯ 3. a price below cost shows a negative contribution (SPEC test 3) (2)
+     × $0.01 a line is below cost 0ms
+     × a flat $5 a month with 60 review minutes at $40.23 is below cost 0ms
+   ❯ 4. one change, one effect (SPEC test 4) (8)
+     × changing reviewMinutes changes only its own lines 0ms
+     × changing reviewerHourly changes only its own lines 0ms
+     × changing runtimePerMonth changes only its own lines 0ms
+     × changing receiptsPerMonth changes only its own lines 0ms
+     × changing pricePerLine changes only its own lines 0ms
+     × changing retryFactor changes only its own lines 0ms
+     × changing linesPerMonth changes only its own lines 0ms
+     × changing Sonnet's price changes only the model lines 1ms
+   ❯ 5. every input is labelled (SPEC test 5) (3)
+     × every assumption is measured, quoted or guessed, with a source 1ms
+     × every model price is quoted, with a link and the date it was read 3ms
+     × only step 6 (and step 3) measurements are labelled measured 1ms
+   ❯ 6. sensitivity (SPEC test 6) (4)
+     × has one row per numeric input, halved and doubled 0ms
+     × is sorted by swing, biggest first 0ms
+     × names review minutes first when review is the biggest cost 0ms
+     × never doubles a share above 1 0ms
+   ❯ 7. the owner's own Claude pays for the model (SPEC test 7) (2)
+     × model cost to us is $0, but the work is still listed with its tokens 0ms
+     × runtime, review and card fee still count against $59 0ms
+   ❯ 8. bad input is refused (SPEC test 8) (5)
+     × linesPerMonth = -1 throws an error naming it 2ms
+     × unmatchedShare = 1.2 throws an error naming it 1ms
+     × retryFactor = 0.5 throws an error naming it 0ms
+     × reviewMinutes = NaN throws an error naming it 0ms
+     × a model with no price throws an error naming the model 0ms
+   ❯ 9. scenarios (2)
+     × a flat price ignores the line count 0ms
+     × Opus costs exactly twice Sonnet's model bill (its prices are twice Sonnet's) 0ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 33 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  model.test.ts > 1. hand-worked example (SPEC test 1) > categorizing 400 lines on Sonnet costs $2.65 (400 x (1,653.5 x $2 + 199.3 x $10) / 1M x 1.25)
+Error: not built yet
+ ❯ month model.ts:8:54
+      6| export const DEFAULTS: any = { inputs: {} };
+      7| export const PRICES: any = {};
+      8| export function month(..._a: unknown[]): any { throw new Error("not bu…
+       |                                                      ^
+      9| export function sensitivity(..._a: unknown[]): any { throw new Error("…
+     10| export function withValue(..._a: unknown[]): any { throw new Error("no…
+ ❯ model.test.ts:42:24
+ ❯ model.test.ts:17:23
+ ❯ model.test.ts:44:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/25]⎯
+
+ FAIL  model.test.ts > 1. hand-worked example (SPEC test 1) > model calls for the month cost $4.2625
+Error: not built yet
+ ❯ month model.ts:8:54
+      6| export const DEFAULTS: any = { inputs: {} };
+      7| export const PRICES: any = {};
+      8| export function month(..._a: unknown[]): any { throw new Error("not bu…
+       |                                                      ^
+      9| export function sensitivity(..._a: unknown[]): any { throw new Error("…
+     10| export function withValue(..._a: unknown[]): any { throw new Error("no…
+ ❯ model.test.ts:42:24
+ ❯ model.test.ts:17:23
+ ❯ model.test.ts:46:60
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/25]⎯
+
+ FAIL  model.test.ts > 1. hand-worked example (SPEC test 1) > runtime $0.50, review $12.18 (30 min at $24.36/h), card fee $11.90 (2.9% of $400 + $0.30)
+Error: not built yet
+ ❯ month model.ts:8:54
+      6| export const DEFAULTS: any = { inputs: {} };
+      7| export const PRICES: any = {};
+      8| export function month(..._a: unknown[]): any { throw new Error("not bu…
+       |                                                      ^
+      9| export function sensitivity(..._a: unknown[]): any { throw new Error("…
+     10| export function withValue(..._a: unknown[]): any { throw new Error("no…
+ ❯ model.test.ts:42:24
+ ❯ model.test.ts:17:23
+ ❯ model.test.ts:48:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/25]⎯
+
+ FAIL  model.test.ts > 1. hand-worked example (SPEC test 1) > total cost $28.8425, revenue $400, Contribution I $371.1575
+Error: not built yet
+ ❯ month model.ts:8:54
+      6| export const DEFAULTS: any = { inputs: {} };
+      7| export const PRICES: any = {};
+      8| export function month(..._a: unknown[]): any { throw new Error("not bu…
+       |                                                      ^
+      9| export function sensitivity(..._a: unknown[]): any { throw new Error("…
+     10| export function withValue(..._a: unknown[]): any { throw new Error("no…
+ ❯ model.test.ts:42:24
+ ❯ model.test.ts:17:23
+ ❯ model.test.ts:53:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/25]⎯
+
+ FAIL  model.test.ts > 2. cost is the sum of its parts (SPEC test 2) > for 150 lines a month
+ FAIL  model.test.ts > 2. cost is the sum of its parts (SPEC test 2) > for 400 lines a month
+ FAIL  model.test.ts > 2. cost is the sum of its parts (SPEC test 2) > for 900 lines a month
+Error: not built yet
+ ❯ withValue model.ts:10:58
+      8| export function month(..._a: unknown[]): any { throw new Error("not bu…
+      9| export function sensitivity(..._a: unknown[]): any { throw new Error("…
+     10| export function withValue(..._a: unknown[]): any { throw new Error("no…
+       |                                                          ^
+     11|
+ ❯ model.test.ts:61:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/25]⎯
+
+ FAIL  model.test.ts > 3. a price below cost shows a negative contribution (SPEC test 3) > $0.01 a line is below cost
+Error: not built yet
+ ❯ withValue model.ts:10:58
+      8| export function month(..._a: unknown[]): any { throw new Error("not bu…
+      9| export function sensitivity(..._a: unknown[]): any { throw new Error("…
+     10| export function withValue(..._a: unknown[]): any { throw new Error("no…
+       |                                                          ^
+     11|
+ ❯ model.test.ts:70:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/25]⎯
+
+ FAIL  model.test.ts > 3. a price below cost shows a negative contribution (SPEC test 3) > a flat $5 a month with 60 review minutes at $40.23 is below cost
+Error: not built yet
+ ❯ withValue model.ts:10:58
+      8| export function month(..._a: unknown[]): any { throw new Error("not bu…
+      9| export function sensitivity(..._a: unknown[]): any { throw new Error("…
+     10| export function withValue(..._a: unknown[]): any { throw new Error("no…
+       |                                                          ^
+     11|
+ ❯ model.test.ts:73:35
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/25]⎯
+
+ FAIL  model.test.ts > 4. one change, one effect (SPEC test 4) > changing reviewMinutes changes only its own lines
+ FAIL  model.test.ts > 4. one change, one effect (SPEC test 4) > changing reviewerHourly changes only its own lines
+ FAIL  model.test.ts > 4. one change, one effect (SPEC test 4) > changing runtimePerMonth changes only its own lines
+ FAIL  model.test.ts > 4. one change, one effect (SPEC test 4) > changing receiptsPerMonth changes only its own lines
+ FAIL  model.test.ts > 4. one change, one effect (SPEC test 4) > changing pricePerLine changes only its own lines
+ FAIL  model.test.ts > 4. one change, one effect (SPEC test 4) > changing retryFactor changes only its own lines
+ FAIL  model.test.ts > 4. one change, one effect (SPEC test 4) > changing linesPerMonth changes only its own lines
+Error: not built yet
+ ❯ month model.ts:8:54
+      6| export const DEFAULTS: any = { inputs: {} };
+      7| export const PRICES: any = {};
+      8| export function month(..._a: unknown[]): any { throw new Error("not bu…
+       |                                                      ^
+      9| export function sensitivity(..._a: unknown[]): any { throw new Error("…
+     10| export function withValue(..._a: unknown[]): any { throw new Error("no…
+ ❯ model.test.ts:81:27
+ ❯ model.test.ts:17:23
+ ❯ model.test.ts:92:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/25]⎯
+
+ FAIL  model.test.ts > 4. one change, one effect (SPEC test 4) > changing Sonnet's price changes only the model lines
+Error: not built yet
+ ❯ month model.ts:8:54
+      6| export const DEFAULTS: any = { inputs: {} };
+      7| export const PRICES: any = {};
+      8| export function month(..._a: unknown[]): any { throw new Error("not bu…
+       |                                                      ^
+      9| export function sensitivity(..._a: unknown[]): any { throw new Error("…
+     10| export function withValue(..._a: unknown[]): any { throw new Error("no…
+ ❯ model.test.ts:81:27
+ ❯ model.test.ts:17:23
+ ❯ model.test.ts:96:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/25]⎯
+
+ FAIL  model.test.ts > 5. every input is labelled (SPEC test 5) > every assumption is measured, quoted or guessed, with a source
+AssertionError: expected 0 to be greater than or equal to 20
+ ❯ model.test.ts:102:49
+    100| describe("5. every input is labelled (SPEC test 5)", () => {
+    101|   it("every assumption is measured, quoted or guessed, with a source",…
+    102|     expect(Object.keys(DEFAULTS.inputs).length).toBeGreaterThanOrEqual…
+       |                                                 ^
+    103|     for (const [key, input] of Object.entries(DEFAULTS.inputs)) {
+    104|       expect(["measured", "quoted", "guessed"], key).toContain(input.l…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/25]⎯
+
+ FAIL  model.test.ts > 5. every input is labelled (SPEC test 5) > every model price is quoted, with a link and the date it was read
+AssertionError: expected [] to deeply equal [ 'claude-haiku-5-5', …(2) ]
+
+- Expected
++ Received
+
+- [
+-   "claude-haiku-5-5",
+-   "claude-opus-5-5",
+-   "claude-sonnet-5-5",
+- ]
++ []
+
+ ❯ model.test.ts:109:40
+    107|   });
+    108|   it("every model price is quoted, with a link and the date it was rea…
+    109|     expect(Object.keys(PRICES).sort()).toEqual(["claude-haiku-5-5", "c…
+       |                                        ^
+    110|     for (const [name, p] of Object.entries(PRICES)) {
+    111|       expect(p.label, name).toBe("quoted");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/25]⎯
+
+ FAIL  model.test.ts > 5. every input is labelled (SPEC test 5) > only step 6 (and step 3) measurements are labelled measured
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ model.test.ts:117:80
+    115|   });
+    116|   it("only step 6 (and step 3) measurements are labelled measured", ()…
+    117|     expect(Object.values(DEFAULTS.inputs).some((i) => i.label === "mea…
+       |                                                                                ^
+    118|     for (const [key, input] of Object.entries(DEFAULTS.inputs)) {
+    119|       if (input.label === "measured") expect(input.source, key).toMatc…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/25]⎯
+
+ FAIL  model.test.ts > 6. sensitivity (SPEC test 6) > has one row per numeric input, halved and doubled
+Error: not built yet
+ ❯ sensitivity model.ts:9:60
+      7| export const PRICES: any = {};
+      8| export function month(..._a: unknown[]): any { throw new Error("not bu…
+      9| export function sensitivity(..._a: unknown[]): any { throw new Error("…
+       |                                                            ^
+     10| export function withValue(..._a: unknown[]): any { throw new Error("no…
+     11|
+ ❯ model.test.ts:125:27
+ ❯ model.test.ts:17:23
+ ❯ model.test.ts:127:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/25]⎯
+
+ FAIL  model.test.ts > 6. sensitivity (SPEC test 6) > is sorted by swing, biggest first
+Error: not built yet
+ ❯ sensitivity model.ts:9:60
+      7| export const PRICES: any = {};
+      8| export function month(..._a: unknown[]): any { throw new Error("not bu…
+      9| export function sensitivity(..._a: unknown[]): any { throw new Error("…
+       |                                                            ^
+     10| export function withValue(..._a: unknown[]): any { throw new Error("no…
+     11|
+ ❯ model.test.ts:125:27
+ ❯ model.test.ts:17:23
+ ❯ model.test.ts:135:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/25]⎯
+
+ FAIL  model.test.ts > 6. sensitivity (SPEC test 6) > names review minutes first when review is the biggest cost
+Error: not built yet
+ ❯ withValue model.ts:10:58
+      8| export function month(..._a: unknown[]): any { throw new Error("not bu…
+      9| export function sensitivity(..._a: unknown[]): any { throw new Error("…
+     10| export function withValue(..._a: unknown[]): any { throw new Error("no…
+       |                                                          ^
+     11|
+ ❯ model.test.ts:138:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/25]⎯
+
+ FAIL  model.test.ts > 6. sensitivity (SPEC test 6) > never doubles a share above 1
+Error: not built yet
+ ❯ withValue model.ts:10:58
+      8| export function month(..._a: unknown[]): any { throw new Error("not bu…
+      9| export function sensitivity(..._a: unknown[]): any { throw new Error("…
+     10| export function withValue(..._a: unknown[]): any { throw new Error("no…
+       |                                                          ^
+     11|
+ ❯ model.test.ts:143:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/25]⎯
+
+ FAIL  model.test.ts > 7. the owner's own Claude pays for the model (SPEC test 7) > model cost to us is $0, but the work is still listed with its tokens
+Error: not built yet
+ ❯ withValue model.ts:10:58
+      8| export function month(..._a: unknown[]): any { throw new Error("not bu…
+      9| export function sensitivity(..._a: unknown[]): any { throw new Error("…
+     10| export function withValue(..._a: unknown[]): any { throw new Error("no…
+       |                                                          ^
+     11|
+ ❯ a model.test.ts:149:38
+ ❯ model.test.ts:150:30
+ ❯ model.test.ts:17:23
+ ❯ model.test.ts:152:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/25]⎯
+
+ FAIL  model.test.ts > 7. the owner's own Claude pays for the model (SPEC test 7) > runtime, review and card fee still count against $59
+Error: not built yet
+ ❯ withValue model.ts:10:58
+      8| export function month(..._a: unknown[]): any { throw new Error("not bu…
+      9| export function sensitivity(..._a: unknown[]): any { throw new Error("…
+     10| export function withValue(..._a: unknown[]): any { throw new Error("no…
+       |                                                          ^
+     11|
+ ❯ a model.test.ts:149:38
+ ❯ model.test.ts:150:30
+ ❯ model.test.ts:17:23
+ ❯ model.test.ts:156:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/25]⎯
+
+ FAIL  model.test.ts > 8. bad input is refused (SPEC test 8) > linesPerMonth = -1 throws an error naming it
+AssertionError: expected [Function] to throw error matching /linesPerMonth/ but got 'not built yet'
+
+- Expected:
+/linesPerMonth/
+
++ Received:
+"not built yet"
+
+ ❯ model.test.ts:168:58
+    166|     ["reviewMinutes", Number.NaN, /reviewMinutes/],
+    167|   ] as const)("%s = %s throws an error naming it", (key, value, messag…
+    168|     expect(() => month(withValue(DEFAULTS, key, value))).toThrow(messa…
+       |                                                          ^
+    169|   });
+    170|   it("a model with no price throws an error naming the model", () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/25]⎯
+
+ FAIL  model.test.ts > 8. bad input is refused (SPEC test 8) > unmatchedShare = 1.2 throws an error naming it
+AssertionError: expected [Function] to throw error matching /unmatchedShare/ but got 'not built yet'
+
+- Expected:
+/unmatchedShare/
+
++ Received:
+"not built yet"
+
+ ❯ model.test.ts:168:58
+    166|     ["reviewMinutes", Number.NaN, /reviewMinutes/],
+    167|   ] as const)("%s = %s throws an error naming it", (key, value, messag…
+    168|     expect(() => month(withValue(DEFAULTS, key, value))).toThrow(messa…
+       |                                                          ^
+    169|   });
+    170|   it("a model with no price throws an error naming the model", () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/25]⎯
+
+ FAIL  model.test.ts > 8. bad input is refused (SPEC test 8) > retryFactor = 0.5 throws an error naming it
+AssertionError: expected [Function] to throw error matching /retryFactor/ but got 'not built yet'
+
+- Expected:
+/retryFactor/
+
++ Received:
+"not built yet"
+
+ ❯ model.test.ts:168:58
+    166|     ["reviewMinutes", Number.NaN, /reviewMinutes/],
+    167|   ] as const)("%s = %s throws an error naming it", (key, value, messag…
+    168|     expect(() => month(withValue(DEFAULTS, key, value))).toThrow(messa…
+       |                                                          ^
+    169|   });
+    170|   it("a model with no price throws an error naming the model", () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/25]⎯
+
+ FAIL  model.test.ts > 8. bad input is refused (SPEC test 8) > reviewMinutes = NaN throws an error naming it
+AssertionError: expected [Function] to throw error matching /reviewMinutes/ but got 'not built yet'
+
+- Expected:
+/reviewMinutes/
+
++ Received:
+"not built yet"
+
+ ❯ model.test.ts:168:58
+    166|     ["reviewMinutes", Number.NaN, /reviewMinutes/],
+    167|   ] as const)("%s = %s throws an error naming it", (key, value, messag…
+    168|     expect(() => month(withValue(DEFAULTS, key, value))).toThrow(messa…
+       |                                                          ^
+    169|   });
+    170|   it("a model with no price throws an error naming the model", () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/25]⎯
+
+ FAIL  model.test.ts > 8. bad input is refused (SPEC test 8) > a model with no price throws an error naming the model
+AssertionError: expected [Function] to throw error matching /claude-unknown/ but got 'not built yet'
+
+- Expected:
+/claude-unknown/
+
++ Received:
+"not built yet"
+
+ ❯ model.test.ts:171:67
+    169|   });
+    170|   it("a model with no price throws an error naming the model", () => {
+    171|     expect(() => month({ ...DEFAULTS, model: "claude-unknown" })).toTh…
+       |                                                                   ^
+    172|   });
+    173| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/25]⎯
+
+ FAIL  model.test.ts > 9. scenarios > a flat price ignores the line count
+Error: not built yet
+ ❯ withValue model.ts:10:58
+      8| export function month(..._a: unknown[]): any { throw new Error("not bu…
+      9| export function sensitivity(..._a: unknown[]): any { throw new Error("…
+     10| export function withValue(..._a: unknown[]): any { throw new Error("no…
+       |                                                          ^
+     11|
+ ❯ model.test.ts:177:33
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/25]⎯
+
+ FAIL  model.test.ts > 9. scenarios > Opus costs exactly twice Sonnet's model bill (its prices are twice Sonnet's)
+Error: not built yet
+ ❯ month model.ts:8:54
+      6| export const DEFAULTS: any = { inputs: {} };
+      7| export const PRICES: any = {};
+      8| export function month(..._a: unknown[]): any { throw new Error("not bu…
+       |                                                      ^
+      9| export function sensitivity(..._a: unknown[]): any { throw new Error("…
+     10| export function withValue(..._a: unknown[]): any { throw new Error("no…
+ ❯ model.test.ts:182:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/25]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  33 failed (33)
+   Start at  09:27:05
+   Duration  166ms (transform 54%, tests 26%, import 15%, worker 4%)
+

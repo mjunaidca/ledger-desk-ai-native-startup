@@ -1,0 +1,4 @@
+     × Books: $149 a month up to 400 lines, then $0.25 a line, with a 30-minute spot check at $24.36 an hour (cards, 10:27 and 10:29 UTC) 5ms
+     × a practice file differs from the owners' Books plan only in price, card fee, refunds, review (none) and our support time (5 minutes) 2ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  2 failed | 48 passed (50)

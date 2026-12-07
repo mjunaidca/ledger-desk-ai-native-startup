@@ -225,3 +225,23 @@ Claude's view, from this step's files and messages. Updated on 7 December 2026 a
 **In one line (Claude):** the founder's sharpest move this step was rejecting Claude's outreach as something he would block himself, and his weakest was handing Claude the parts that were his to write; the rehearsal showed he fixes a line fast once he sees what it costs him.
 
 **In my words:**
+
+## Step 13: Price it before you build (7 December 2026; draft, updated before the commit)
+
+Claude's view, from this step's files and messages. Written on 7 December 2026 at 09:50 UTC and updated at 10:35 UTC after the Codex review.
+
+| | Before | After |
+| --- | --- | --- |
+| The price | $300 a month, one working source (Wishup), from step 10 | Two plans, my pick: **Books** $149 a month up to 400 transactions then $0.25 each, with a 30-minute spot check; **Books checked** $249 with a vetted accountant; practices $25 a client file. Both guessed until 5 interviews. My guesses moved from $200 a month, to $0.01 then $1 a transaction, to $249, to the two plans |
+| What a month costs us | Never added up | About $38 for Books and $74 for Books checked at 400 transactions: model calls $4.26, runtime and data $1.50, our support $8.12, refunds $7.45 to $12.45, card fee $4.62 to $7.52, and the person who checks ($12.18 for a 30-minute spot check, $40.23 for an accountant's hour) |
+| What I thought costs most | "Model will be most costly as we need good model" | The model is the smallest real cost; Haiku or Opus move the month by about $4. The price and the number of transactions move it by $88 to $137; the person's time is the biggest cost we control |
+| What owners pay today | Public price pages | Also job posts: a US home improvement contractor offers a person $6 to $9 an hour for 5 hours a week (about $130 to $195 a month). I found the first post; Claude found the rest |
+| Who checks the work | A qualified reviewer checks each close (steps 7 and 8) | "We don't offer human resources at the moment"; a full check became a $100 add-on. After Codex pointed at the step 7 rule, Books got a 30-minute spot check (my card, then "30 minutes") |
+| The cost model | None | 50 tests in TypeScript, written before the code, 10 guards broken on purpose (one missed at first, so a test was added); every input labelled measured, quoted or guessed, with a source row |
+| Understanding | | I said I was "fully confused" by the model; the money-in, money-out version of four lines is what made it make sense |
+
+**Not changed yet:** no interviewee has said what they pay or how many transactions they have; nobody has agreed to be the vetted accountant; the step 9 pain ($1,000 to $1,400 a year) is still below both plans; I haven't answered the check question about 100 transactions.
+
+**In one line (Claude):** the founder's best move was bringing a real job post that showed what the work is worth on the open market; his weakest was setting a price and a contribution target before seeing the costs, which the model then corrected.
+
+**In my words:** Before this step I thought our price is just the same as what is paid to a bookkeeper. Now I know how to make a pricing model that breaks price to different units of work from AI inference and compute to domain experts minutes cost, because I have build a model for HVACs.
