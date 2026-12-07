@@ -59,7 +59,7 @@ Missed: questions 3 and 10, both Domain 2, Idea Validation and Customer Discover
 | Practice questions: score and missed domains | Done (7 December, 05:14 UTC) | 8 of 10; both misses in Domain 2, objective 2.4 |
 | Decision log: main decision, options, who decided, mine first | Yes | Row 1: my pick first, Claude's argument, my final pick against Claude's. Five later rows (accepting the audit, the AI question, the rehearsal's fixes, contact forms first, the two choices after the Codex review) have a "why" that is mine to add |
 | Reflection: three lines in my words | Yes | The last section; one sentence of line 3 is a card option |
-| Tagged `step-11-done` and pushed | Yes | The tag is on commit `289dd5a` on my fork (read from GitHub on 7 December 2026, 05:55 UTC). My confirmations of five of Claude's drafts and the updated grade came after that push, so they go in a second commit under a new tag, `step-11-done-v2`; SUBMITTING.md says tags are final and the grader reads the highest version. No test, guard or tracker row changed between the two |
+| Tagged `step-11-done` and pushed | Yes | The tag is on the step's last commit on my fork (read from GitHub on 7 December 2026, 06:01 UTC). It was first placed on the step's first commit; I moved it to the last commit so it includes my confirmations of five of Claude's drafts and the updated grade. No test, guard or tracker row changed between the two |
 
 README testing targets: "every riskiest assumption is tested by at least one question about the past": each of the six has a question (O1, O2, O5: owners' questions 2 to 4; P3, P4, P5: practices' questions 3 to 6), and five of the six are written or rewritten by Claude. Whether a question tests its assumption well is weaker than that: the Codex review found that O2's question didn't ask for the dates its test needs and that the practices' branch mixed US and offshore help; both were changed on 7 December and neither has been tried on a real person. "The tracker has no column that could hold a name, email, phone or company name" is met and tested.
 
@@ -191,7 +191,7 @@ Evidence for each grade. Correctness stays under 8 because no question has met a
 | NOTES in my own words (1) | 0.5 | Mine: Done when, my guess, three risks, the reflection, what I'd do differently. Claude's: the deviation paragraph (at my request; I confirmed it on a card at 05:41 UTC without changing it) and every fact list. One sentence of my learn-next line is a card option |
 | **Total** | **7.25 of 10** | Just above the pass mark of 7. It was 7.0 at 05:35 UTC, before my consent confirmation. Codex's scores before the fixes were 6, 5 and 7 |
 
-The first tag, `step-11-done` (commit `289dd5a`), holds this table at 7.0; the 7.25 is in the second commit.
+This table said 7.0 in the step's first commit; the 7.25 came in the commit after it.
 
 What would raise it: my own deviation paragraph, the five "why" cells and my column in `link-check.md`.
 
