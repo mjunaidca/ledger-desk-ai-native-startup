@@ -100,3 +100,18 @@ Run by Claude with the `cold-email-review` skill on the version 4 plain form mes
 ## 8. What this flow can't do
 
 A contact form reaches whoever answers service requests, so a perfect run of this flow can still end with few owners reached. Ten held interviews by 19 December most likely needs calls as well as forms, and calls wait for the number. Claude has no figure for the reply rate of a contact form; the first 40 give mine by 9 December.
+
+## 9. State of the pipeline on 7 December 2026 (17:08 UTC; Claude's check, made when I asked for a thorough one)
+
+| Stage | What does it | State |
+| --- | --- | --- |
+| Find new firms | Nothing | The lead finder in `scheduled-tasks.md` was never created. My sheet holds 201 heating and air firms, all in Florida and Arizona |
+| Enrich and check | Claude, by hand, from each firm's own site | Site, contact page, phone and one detail for most firms; 83 publish an email. Staff size is checked for nobody (it is asked on the call). Of 20 details re-read on 7 December, 3 didn't match the site as worded, so each detail is re-read before it is used |
+| Draft, approve, send | Sheet column AB (the draft), column U (my approved or skip), then my "send" | 19 first messages out on 7 December (18 emails, 1 form); 20 more drafted, waiting for my mark |
+| Replies | The evening task, by Gmail thread ids only | Widened at 17:06 UTC; 0 replies and 0 bounces at 17:10 UTC. Not yet proven on a real reply |
+| Follow-ups | The morning task lists who is due, from the tracker on GitHub | Works only after I push. The 19 fall due on Wednesday 9 December. The follow-up text needs rewriting for message version 6 |
+| Records | My sheet (private), the tracker (this repo), GitHub | Sheet and tracker agree: 19 sent, the same IDs. GitHub shows 0 sent until I commit and push |
+
+What this means: email reaches 83 of the 201 firms and contact forms almost none, so this list can't give 200 first messages by 19 December. More firms that publish an email, a phone number of my own, or forms I send myself are the three ways out, and none is in place yet.
+
+**Update by Claude, 7 December 2026 (18:13 UTC):** 39 first messages are out (38 emails, 1 form), 1 bounce was sent again, 0 replies, no drafts wait, and 44 firms with an email have no draft. The lead finder's hand test is done (5 candidates in my sheet, not screened). The newest state and a rebuild guide are in `venture/toolkit/outreach-pipeline/README.md`.

@@ -1,0 +1,82 @@
+# The first message (version 6) and the guide page
+
+Drafted by Claude on 7 December 2026 (18:09 UTC). The wording below is the version the founder approved for sending on 7 December; the history of versions 1 to 5 is in `venture/docs/discovery/outreach.md` and the decision log.
+
+## What the message is for
+
+It is research, not sales. It gives the owner something free that is useful on its own (a one-page guide), then asks one favor: one question about the last time a customer paid late. It never names our product and offers nothing to buy.
+
+## Subject
+
+```text
+A one-page estimate guide for <short firm name>
+```
+
+The short name is the name the firm uses for itself in running text, without "LLC" or "Inc".
+
+## Body, sent by email
+
+Five short paragraphs with a blank line between them:
+
+```text
+Hi, I'm Muhammad. I saw that <one real detail from the firm's own site>.
+
+I made a free one-page guide for your company: say the job out loud and Claude, a free AI assistant, types up the estimate with your prices. Here it is: <the firm's guide link>
+
+One favor for my research, only if you want to, from the owner or whoever chases the invoices: when did a customer last pay late for a finished job, and how long did it take to get the money?
+
+I'm an independent founder and I'm not selling anything. I keep answers without your name or company name, in notes for a public course project. Reply "no" and I won't write again.
+
+Muhammad
+```
+
+Through a contact form the sign-off is left out, because the form has its own name field.
+
+## Rules for the per-firm sentence
+
+- It starts "I saw that" and states one fact the firm's own site states: how long it has traded, who owns it, the area it serves, a warranty.
+- Read it on the site again just before the draft is written. On 7 December, 3 of 20 details were wrong as first worded.
+- Never a person's name, never a guess about size or money, never praise.
+- A detail about how the firm gets paid (financing, the cards it takes, when payment is due) is the best kind, because it is what the question is about. Few sites show one.
+
+## The question
+
+One question, about the last time it happened, never "what would you do". An owner who answers with an event and a length of time has given a full answer; the follow-up about how wages were covered that week comes in the reply or on a call (`venture/docs/discovery/interview-guide.md`).
+
+## The guide page
+
+`guide-page/template.html` is the page: "Say the job. Get the estimate typed up." It shows an owner how to speak a job into the free Claude app and get a typed estimate, then how to teach it the firm's prices once. `scripts/build_pages.py` makes one copy per firm with the firm's name in three places. Each copy is published as its own Claude page and shared as "Anyone with the link" (`runbook.md`).
+
+Rules for the page:
+
+- No mention of Ledger Desk, no email address, no mail link. The builder stops if it finds one.
+- The page is public by link and shows the firm's name, so the list of links is private (never in Git).
+- Not proven: that an owner on a free Claude account gets the same result the page promises, and how often a visitor meets claude.ai's "security verification" screen before the page. One signed-out visit worked on 7 December; a check of many pages from Claude's cloud machine was stopped by that screen.
+
+## The promise that goes with this message
+
+These emails go out from the founder's own Gmail with no postal address and no unsubscribe link, on the reading that they are research and not advertising (Claude's reading, not legal advice; decision log, 7 December 2026). **The day an email or the guide page pitches Ledger Desk, that email needs the founder's postal address and an unsubscribe line.** Keep the page and the message free of any pitch, or change the footer first.
+
+## Templates under test
+
+From 7 December 2026 (19:07 UTC, the founder's ask) the first message is tested in three forms. A is the version above. B (three numbered questions first, guide last) and C (one question, no link, guide only after an answer) are Claude's drafts in `experiments.md`, with the rules for reading the test. The founder approved the wording of B and C on 7 December 2026 at 20:19 UTC (a card tap). Neither is sent until he says "send" for a batch. The sheet builds each firm's full message from its letter (`sheet.md`, column AB). For plumbing and electrical firms the words "heating and air" change to the firm's trade, and the guide page needs a version with a job from that trade before B can go to them.
+
+## Follow-ups
+
+Claude drafts them, the founder reads each draft and changes or approves the wording, and Claude sends approved rows only on his "send". The founder asked for this on 7 December 2026 at 18:16 UTC ("you will do followups right just discuss wit me?"), and Claude said yes. Before that hour this section said the founder writes them himself.
+
+Rules: a follow-up does not repeat the question; it goes as a reply in the same Gmail thread, from the same address; a firm that replied, said no or bounced gets none. Follow-up 1 is due 2 working days after the first message and follow-up 2 after 5. The first 39 fall due on Wednesday 9 December 2026.
+
+Follow-up 1, drafted by Claude on 7 December 2026 (18:23 UTC). The founder approved the wording at 18:38 UTC and asked for the guide link to be added back ("looks good the draft you can reaadd link aswell so they see it"); the version below has it. Approving the words is not approving a send: each batch still needs his "send" on the day.
+
+```text
+Hi, Muhammad again. Did the estimate guide I sent on Monday open for you? Here it is again: <the firm's guide link>
+
+If the link gives you trouble, tell me and I'll send it another way. And if you have a minute for my question about late payers, one line back is plenty. Reply "no" and I won't write again.
+
+Muhammad
+```
+
+"Monday" is the day the first message went; change the word for a batch sent on another day. Because it carries a link, it goes from Gmail in the founder's Chrome like the first message (`runbook.md`, part 4), as a reply in the same thread.
+
+Follow-up 2 is not drafted yet. The follow-ups for templates B and C are not drafted either: the approved wording above asks about a guide, which template C has not sent.

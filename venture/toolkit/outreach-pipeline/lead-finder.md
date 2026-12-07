@@ -1,0 +1,114 @@
+# Lead finder: plan and first hand test
+
+Drafted by Claude on 7 December 2026 (18:10 UTC), updated at 18:50, 19:05 and 19:20 UTC. This file records the plan, one hand test of 5 candidates, what the test changed, the task as it was created, and the task's first test run.
+
+## The task as created (7 December 2026, 18:49 UTC)
+
+The founder asked in the step 12 thread at 18:45 UTC why no task was finding more heating and air firms and enriching the leads in the sheet. Claude read that as his word to create it, for heating and air in Florida and Arizona only, and created the scheduled task "Lead finder". Its full prompt is in `tasks/lead-finder.prompt.md`.
+
+- **When:** every day at 3:17 pm Karachi time, until 19 December 2026. The older plan below said twice a week; daily is Claude's choice, because the list cannot reach 200 first messages by 19 December without about 120 more firms that publish an email.
+- **Part A, find:** three new towns a day, up to 20 candidates that publish an email (at most 70 site reads), added as `C-` rows with status `candidate`.
+- **Part B, enrich:** up to 12 listed heating and air rows with a website and no email are re-read, one page each; column AI records what was found and when, with the address if there is one. Column O is not changed by the task (changed at 19:05 UTC, see the test run below).
+- **Never:** sends, drafts, fills a form, spends credits, writes the tracker or the repo, or writes a person's name.
+- **Screening:** a candidate is not contacted until the founder approves a drafted message for that row, so his screen and his approval are one step.
+- **Log:** the sheet tab "Lead finder log" has one row per town searched.
+- **Claude's choices he can change:** daily instead of twice a week, the caps, the town lists, and re-checking existing rows for an email.
+
+## The task since 19:12 UTC on 7 December 2026
+
+The founder wrote "move to 8 towns a day" (19:08 UTC) and "you can send to hvacs plumbers, electricians" (19:07 UTC). Claude changed the task at 19:12 UTC:
+
+- **When:** twice a day, 3:17 am and 3:17 pm Karachi time, four towns a run. Two runs of four instead of one run of eight is Claude's choice, to keep one run small enough to finish.
+- **Trades:** each town is searched three times, once for heating and air, once for plumbing, once for electrical. Column B of a candidate row says which.
+- **Caps for one run:** 40 candidates, 190 page reads, 12 re-checks of old rows.
+- **When the 42 towns left on the lists are used up** (about 13 December at this pace), it goes back over the towns that were searched for heating and air only, for the other two trades.
+- **Not tested:** the plumbing and electrical search phrases. The 3:17 am run on 8 December 2026 is their first use.
+- **How the trades are counted:** `venture/docs/discovery/target-profile.md` already says plumbing and electrical owners are reported beside the kill rule, not inside it. The 200 in the kill rule stays heating and air only. Electrical firms are outside the market counted in `venture/docs/market.md`.
+
+## First test run of the task (7 December 2026, 18:52 to 19:05 UTC)
+
+Claude fired the task once by hand after creating it. Counts and IDs only; the firms are in the private sheet.
+
+| Part | What happened |
+| --- | --- |
+| Towns | Lakeland and Fort Myers in Florida, Chandler in Arizona; 1 search each, directory sites blocked |
+| Already listed | 4 results were firms already in the sheet and were skipped |
+| Firm sites read | 23 firms, 39 page reads |
+| Publish an email | **7 of 23**, added as `C-006` to `C-012` (3 from the Lakeland search, 2 from Fort Myers, 2 from Chandler) |
+| No readable email | 13 of 23; 2 of those hide the address from automated readers, so a person opening the page may see one |
+| Skipped as too large | 3 (one states over sixty employees, one works in about ten states, one shows three offices and calls itself one of the state's largest) |
+| Odd things noted in the rows | 2 emails are on a different domain from the firm's website; 1 email looks like one person's mailbox; 2 offices are in a neighbouring town to the one searched; 1 firm lists 23 cities and may be over 20 staff |
+| Part B as first written | Matched **0 rows**: it looked for an empty email cell, and the sheet writes "not shown" there |
+| Part B with the fixed rule | 12 rows read, one page each (`H-005`, `H-007`, `H-009`, `H-013`, `H-014`, `H-017`, `H-019`, `H-021`, `H-022`, `H-024`, `H-025`, `H-027`): 1 shows an email (`H-009`), 1 hides one from automated readers (`H-014`), 10 show none. Results are in column AI; column O was not changed |
+| Sent, drafted, tracker, credits | Nothing |
+
+What it shows (Claude's view):
+
+1. **About 3 in 10 again.** 7 of 23 here, 5 of 17 in the hand test. One search per town gives 2 or 3 candidates, so the 42 towns left on the lists give roughly 100 firms, not several hundred.
+2. **Re-checking old rows is thin.** 1 readable email in 12. Those sites were already read by hand when the list was built. It is kept because it costs 12 page reads a day.
+3. **Hidden addresses need a browser.** 3 of the 24 firms without a readable email hide it from automated readers. Opening those pages in Chrome in the live chat would show them; the scheduled run cannot.
+4. **A long run can lose what it read.** In this test the firm names from the first reads had to be read again before the rows were written. The task now writes each town's rows before it starts the next town.
+5. **The search town is not the office town.** Two candidates have their office in the next town over. Column D holds the office town; column M holds the search town.
+
+The task's prompt was changed at 19:05 UTC for points 2 and 4 and for the Part B rule; the change is described at the top of `tasks/lead-finder.prompt.md`.
+
+## Why it is needed (numbers read from the sheet's Pipeline tab, 7 December 2026, 18:00 UTC)
+
+- 201 heating and air firms are in the list; 39 have had a first message.
+- 44 more publish an email and have no draft, and some of those are in the video groups that wait.
+- Contact forms do not work as a route: 22 of 23 need a phone number or a robot check.
+- The kill rule counts 200 first messages to Florida and Arizona heating and air owners by 19 December 2026. This list alone cannot reach 200.
+
+`venture/docs/market.md` counts about 3,278 Florida and Arizona sites in the trade group (plumbers included), so the two states are far from used up: the first 201 came from 8 cities.
+
+## The plan (from `venture/docs/discovery/scheduled-tasks.md`, section 3)
+
+Twice a week, find heating and air firms in Florida and Arizona that fit `target-profile.md`; open each firm's own site; skip a firm whose website is already in the sheet, a franchise or national brand, and a firm with no public business email and no form; add up to 40 rows at the end of the sheet marked `candidate`, with the town, website, contact page, trades, one real detail, and the business phone and email the site publishes. Never a person's name. Never a tracker row. No paid lookups. The founder screens candidates; only then do they get an `H-` ID and a tracker row.
+
+## Hand test, 7 December 2026 (about 18:01 to 18:05 UTC, in the live chat)
+
+Three places the first list did not cover: Tampa and Ocala in Florida, Gilbert in Arizona. Plus one search in Sarasota, which the list does cover, to see a listed firm come back.
+
+| Step | What happened |
+| --- | --- |
+| 4 plain web searches ("family owned air conditioning contractor" and the town) | Almost every result was a directory page (review sites, map sites, a manufacturer's dealer pages), not a firm's own site |
+| 8 searches by firm name | The firm's own site still did not come up; directories again |
+| 8 directory pages read | None showed the firm's website to the reader; 1 did not load |
+| 3 searches with about 30 directory sites blocked | 27 different firm websites in 30 results |
+| Already-listed check | 1 of the 27 was already in the sheet's Website column and was skipped. In the Sarasota search two listed firms came back under directory pages and were skipped by name |
+| Franchises | Two franchise brands appeared and were skipped by name |
+| 18 firm sites opened | 17 read, 1 did not load |
+| Of the 17 | **5 publish an email that can be read**; 11 show a form and no readable email (one hides its address from readers); 1 showed neither on the page read |
+| Staff size | Shown by 0 of 17 |
+| How the firm gets paid | Most mention financing; 1 lists the cards and cash it takes; 0 say when payment is due |
+
+The 5 with an email are in the sheet as `C-001` to `C-005`, status `candidate`, screen "candidate: not screened by Muhammad". Nothing was written to the tracker. No message was drafted or sent.
+
+## What the test changes in the plan (Claude's view; the founder decides)
+
+1. **Search must block the directory sites**, or a run finds almost nothing. The block list used is at the end of this file.
+2. **Keep only firms that publish an email.** A form-only firm cannot be reached today, so adding it as a candidate is noise. Count form-only firms in the run's report instead.
+3. **Expect about 3 in 10.** 5 of 17 sites published an email. 40 email candidates is about 140 site reads a run.
+4. **These candidates are not the same kind as the first 201.** Those came from Google Maps with 15 to 700 reviews. A web search favors firms that pay for search marketing, and gives no review count. Column G says how each row was found so the two groups can be compared later.
+5. **Size is still unknown** for every firm, as before. It stays the first thing learned from a reply.
+6. **Each site was read once by a page reader, not seen in a browser.** A detail is re-read before it goes into a message.
+
+## What is still the founder's to decide
+
+- Whether to create the task: done on 7 December 2026 (see the top of this file).
+- Its scope: heating and air in Florida and Arizona only (the group the kill rule names), or also plumbing and electrical firms (profiles 2 and 3, whose volumes are not set), or more states (which changes the group the kill rule was written for).
+- Whether a candidate found by web search counts toward the 200 the same as a Maps firm: **yes**, the founder's answer in the thread on 7 December 2026 (18:56 UTC), "yes they count".
+- How many first messages go out a day, and how many towns the task searches a day: he first wrote "maybe 100+ emails daily" (18:56 UTC); Claude argued that firms, not Gmail, are the limit; his answer at 19:08 UTC was at least 50 a day and 8 towns a day.
+- The numbers for plumbing and electrical owners (`target-profile.md` still says "not decided").
+
+## Judging it later
+
+Of the candidates it adds, the share that pass the founder's screen; later, counted replies per 100 first messages for firms it found, beside firms found by hand. Stop or change it when fewer than half of a run's candidates pass the screen, twice.
+
+## Block list used in the test
+
+```text
+homeguide.com, angi.com, match.angi.com, thumbtack.com, mapquest.com, yelp.com, homeadvisor.com, carrier.com, bbb.org, houzz.com, yellowpages.com, facebook.com, craigslist.org, thebluebook.com, patch.com, buildzoom.com, experience.com, trustpilot.com, birdeye.com, superpages.com, nextdoor.com, linkedin.com, consumeraffairs.com, onehourheatandair.com, trane.com, lennox.com, rheem.com, expertise.com, homeyou.com, porch.com, manta.com, chamberofcommerce.com
+```
+
+The search phrase that worked: `family owned air conditioning company <town> <state> "contact us" AC repair installation`.
