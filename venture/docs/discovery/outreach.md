@@ -281,7 +281,30 @@ Email adds a subject with no "AI" in it, and a postal address in the footer befo
 
 **Paid recruiting:** suspended (my decision, 7 December 2026). If it is ever used, each interview file says "paid: yes".
 
+**Email, from which mailbox** (my decision, 7 December 2026, 08:32 UTC; decision log step 12 row 9): my own Gmail. Claude sends only the rows I approved, when I say "send". No email goes out before the footer has a postal address. *(Claude's addition: the first email of any batch goes to me, so I see the sender name and the footer before an owner does.)*
+
+**How every draft reads** (my instruction, 7 December 2026, 08:32 UTC): simple English, short, written as me. No technical words.
+
+**Paused** (my decision, 7 December 2026, 08:32 UTC; row 11): the communities and LinkedIn route, stop rules per route and the Friday review from my outside plan.
+
 **Touches:** the tracker's `touches` column counts the first message or call plus every follow-up to a firm, so reach is read per 100 touches by route.
+
+## Lessons we work by (7 December 2026)
+
+Taken from how Anthropic's own sales development team describes its work (my plan doc, section 6), at my request at 09:24 UTC. Written down by Claude; the status column is what the repo shows today.
+
+| Lesson | How we use it | Status today |
+| --- | --- | --- |
+| Build the knowledge base before the workflows | This file, `consent.md` and `interview-guide.md` are what every draft is written from | In place |
+| Give Claude examples of messages that worked | A message that gets a counted reply is copied here by tracker ID, without the firm's name | None yet: nothing is sent |
+| Keep a human on every send | Rule 1: Claude sends only rows I approved, when I say "send"; I submit every form and make every call | In place |
+| Record the reason for each correction where the work is done | When I change a draft, the reason goes in the table below, and Claude reads it before drafting again | Starts with my first edit |
+| Share skills in a team plugin | Not needed for one founder; plugins are taught in step 39 | Parked |
+
+**Corrections** (tracker ID, what I changed, why):
+
+| Date | ID | What I changed | Why |
+| --- | --- | --- | --- |
 
 ## What counts toward step 7's 5 (decision log, 6 December 2026, 12:55 UTC)
 
