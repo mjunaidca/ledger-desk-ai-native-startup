@@ -128,7 +128,7 @@ Drafted by Claude on 5 December 2026 (21:55 UTC) from the sources linked; every 
 | --- | --- | --- |
 | Plumbing, heating and air-conditioning contractors (NAICS 238220), 5 to 19 employees, Florida | 1,515 + 1,004 = 2,519 | [Census, Florida](https://data.census.gov/table/CBP2023.CB2300CBP?n=238220&g=040XX00US12) |
 | Same, Arizona | 459 + 300 = 759 | [Census, Arizona](https://data.census.gov/table/CBP2023.CB2300CBP?n=238220&g=040XX00US04) |
-| Same, United States | **Unverified:** 20,587 + 13,148 = 33,735 | [Census, US](https://data.census.gov/table/CBP2023.CB2300CBP?n=238220&g=010XX00US): "Data not available for this filter combination" on 5 Dec 2026; reopen the table with US geography and NAICS 238220 |
+| Same, United States | 20,587 + 13,148 = 33,735 | [Census, US](https://data.census.gov/table/CBP2023.CB2300CBP?q=238220&g=010XX00US), re-read by Claude in my Chrome on 6 December 2026, 12:57 UTC: 5 to 9 employees 20,587; 10 to 19 employees 13,148; all sizes 111,207. The link used on 5 December (`?n=238220`) showed "Data not available for this filter combination"; this one (`?q=238220`) shows the rows |
 | Offices of CPAs (541211), fewer than 10 employees, US | 35,650 + 10,334 = 45,984 | [Census, 541211](https://data.census.gov/table/CBP2023.CB2300CBP?n=541211&g=010XX00US) |
 | Other accounting services incl. bookkeeping (541219), fewer than 10 employees, US | 37,450 + 6,201 = 43,651 | [Census, 541219](https://data.census.gov/table/CBP2023.CB2300CBP?n=541219&g=010XX00US) |
 
@@ -139,7 +139,7 @@ Limits of these counts: they count establishments (sites), not companies, so a f
 | | Sum | Assumption | Challenge |
 | --- | --- | --- | --- |
 | Spend per owner | $300 a month, $3,600 a year | **A1.** What an owner would spend is what done-for-you trades bookkeeping costs today. **One working source since the 5 Dec 2026 link check:** Wishup, managed HVAC bookkeeping from $300 a month ([page](https://www.wishup.co/industry/professional-services/bookkeeping-services-for-hvac-businesses), opened in my Chrome at 23:27 UTC). Housecall Pro's $300 and QuickBooks Live's "from $300" are unverified (pages gone). Steph's Books says $1,000 to $4,000 for $1M to $10M contractors. I keep $300 as the planning price until step 12 (decision log, card at 23:23 UTC) | Those are prices sellers ask, not what owners pay. Some pay nothing (the owner at midnight); Steph's Books says firms with $1M to $10M revenue pay $1,000 to $4,000. And step 9's pain is only about $1,000 to $1,400 a year, less than $3,600 |
-| TAM: US, NAICS 238220, 5 to 19 staff | 33,735 x $3,600 = **$121.4 million a year** (unverified: the US count's Census link shows no data, and the price rests on A1) | **A2.** All of them could buy | Includes plumbers; electricians (238210) not counted, so it could be bigger or smaller |
+| TAM: US, NAICS 238220, 5 to 19 staff | 33,735 x $3,600 = **$121.4 million a year** (the US count was re-read with a working link on 6 December 2026; the price still rests on A1, unverified) | **A2.** All of them could buy | Includes plumbers; electricians (238210) not counted, so it could be bigger or smaller |
 | SAM: Florida and Arizona | 3,278 x $3,600 = **$11.8 million a year** | **A3.** The beachhead is all we can serve in the next few years | Includes plumbers; we have no reach yet in either state |
 | SOM: 1% of SAM in about 3 years | 33 x $3,600 = **$118,800 a year** (smallest) | **A4.** 1% is the low end; 3% (98 owners, $352,800) the high end | Step 7's kill rule expects 5 conversations from 200 messages; 33 paying owners needs many more messages than that. Even 1% is unproven |
 
@@ -156,7 +156,7 @@ Limits of these counts: they count establishments (sites), not companies, so a f
 
 **Who is in the count (eligibility):** NAICS 238220 mixes plumbers with HVAC firms and Census does not split them, and it counts sites, not companies. Neither share is sourced here, so no factor is applied; both make the real number smaller. Step 11 records, for every firm on the outreach list, whether it does HVAC and whether it has more than one site.
 
-**Unverified, and the step that checks each:** A1, the $300 a month, now resting on one seller's page (Wishup) instead of three (step 12 asks owners what they pay today; step 13 prices it), the US count of 33,735 behind the TAM, the US shares in section 6 and the expansion row, whose Census link shows no data (reopen the table before step 11), A4 (step 11's outreach numbers), B1 (step 12 practice interviews), B4 (step 11: count trades clients in the practices we reach).
+**Unverified, and the step that checks each:** A1, the $300 a month, now resting on one seller's page (Wishup) instead of three (step 12 asks owners what they pay today; step 13 prices it), the US shares in section 6 and the expansion row (the US count of 33,735 itself was re-read with a working Census link on 6 December 2026, in step 11), A4 (step 11's outreach numbers), B1 (step 12 practice interviews), B4 (step 11: count trades clients in the practices we reach).
 
 ## 4. Who decides
 

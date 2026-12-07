@@ -203,3 +203,25 @@ Claude's view, from this step's files and messages.
 **In one line (Claude):** the founder found that the AI alone is not what anyone would pay for, and sized a market whose smallest number still has to be proven by outreach.
 
 **In my words:**
+
+## Step 11: Plan customer discovery (5 to 7 December 2026; draft, updated before the commit)
+
+Claude's view, from this step's files and messages. Updated on 7 December 2026 at 05:04 UTC, before the practice questions, the Codex review and my own lines.
+
+| | Before | After |
+| --- | --- | --- |
+| Who I reach | 200 messages to Florida and Arizona HVAC owners (step 7); practices added as an equal buyer (step 9) | Four profiles in parallel, my pick against Claude's; the kill rule still judged on HVAC rows only. In the interview I said the problem belongs to firms with 5 to 20 staff, a day after choosing that a reply from any size counts toward the 5 |
+| What counts | "Agreed conversations", undefined | A booked call, or a written reply answering all 3 questions with a real past event. My first words were "consent", then "any reply"; both changed after Claude's argument |
+| The ask | 20 minutes with a stranger (Claude's first draft) | 3 questions by reply or 10 minutes, after I called the draft "too Claude pilled and generic" and said a call with a stranger is effort |
+| Standing out | Not thought about | A test in three groups: a personal 60 to 90 second video, one recorded cash tip, and a plain message. My first idea, a 10-minute Claude tutorial per firm, was dropped after Claude's argument |
+| Use of AI | "Make it 100x with you Claude", and "I review and ask you to send" | Claude researches public pages, drafts and builds the list; I send every message myself. I also asked Claude to write the practices' questions and to "show simulated answers" for my interview; it wrote the first, labelled as its own, and refused the second |
+| Evidence | No list, no tracker | 200 screened HVAC firms in a private sheet (141 Florida, 59 Arizona), staff size known for almost none; a tracker that refuses personal details, with 22 tests, 19 guards broken on purpose, and the first day's 40 rows listed |
+| My questions | None written | 6 by hand, all for owners; the audit found 4 that lead or ask about the future and none that test O1 or O5 as written. I accepted the audit's rewrites; the practices' questions are Claude's |
+| Talking to an owner | Never tried | One rehearsal with a made-up owner: I pitched in my opening, asked 2 of 9 questions and ended early. Three tries later my opening had my name, no pitch and a time asked as a question; in two tries I stopped offering answers to pick from. My answer to "why do you need to know what I pay?" isn't settled |
+| First channel | Email and calls assumed | Contact forms first, because email needs a postal address and calls a US number, and I have chosen neither |
+
+**Not changed yet:** no one has been contacted; the step 7 date of 19 December leaves 5 working days for 200 messages; the footer address, a US number, video hosting and the volumes for three profiles are undecided; the form message is Claude's draft and I haven't made it mine; several "why" cells in the decision log are empty.
+
+**In one line (Claude):** the founder's sharpest move this step was rejecting Claude's outreach as something he would block himself, and his weakest was handing Claude the parts that were his to write; the rehearsal showed he fixes a line fast once he sees what it costs him.
+
+**In my words:**
