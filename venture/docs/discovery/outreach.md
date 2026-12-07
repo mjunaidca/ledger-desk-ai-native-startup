@@ -73,6 +73,7 @@ Practices (screening questions, drafted by Claude; my own hand-written practice 
 | Owners' question 2 | "What did you do about payroll and bills that week?" |
 | Owners' question 3, if yes | "When did you first find out?" Then: "Where did that information come from?" |
 | Practices' question 2, if yes | "Where were they based?" |
+| Practices' question 2, if they used outside help and stopped | "What would have made you keep going?" (added 7 December 2026, step 12) |
 | Practices' question 3 | "Why was that?" |
 
 **What the cut changes (Claude's note; part of the file I confirmed at 05:53 UTC on 7 December):** a first reply now says less, so one reply can answer all 3 questions without any date, amount or job in it. The rule for what counts keeps its words (decision log, 6 December): all 3 answered, each with a real past event. So a reply counts as `answered_full` only once the thread, the first reply plus my follow-ups, holds a real past event for each question, or a plain "that hasn't happened". Until then it is `answered_partial`.

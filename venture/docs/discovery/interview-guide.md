@@ -162,6 +162,7 @@ Asked the same way as the owners' guide ("How I ask", section 3): one question, 
    - Then: "In the last 3 months, did an error from that work reach a client?"
 6. If no one did, or only people in the US (P5): "Have you ever looked at sending bookkeeping work outside the US?"
    - If yes: "When was that?" Then: "What happened?" Then: "What decided it?"
+   - If they tried it and stopped: "What would have made you keep going?" (added 7 December 2026 in step 12, my choice C on how a "tried and stopped" story is filed)
    - If no, I write that down and move on.
 
 **If they give more time:**

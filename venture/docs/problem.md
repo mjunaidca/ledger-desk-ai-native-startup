@@ -230,3 +230,4 @@ Every figure above is my guess from 5 December 2026, with no source and no inter
 | A lost 2% supplier discount (Claude's guess at common terms) | Section 1, round 3 check | Step 10 or step 12 |
 | About 5 of 10 practices that don't outsource close late monthly and turn away about 3 clients a year ($12,000 to $18,000 in fees) | Section 2, version 3 | Step 12 |
 | Most full practices outsource offshore | Section 2, round 3 answers | Step 10 (desk research), step 12 |
+| Practices check our AI-prepared work faster than they checked offshore work ("our AI accountant doesn't take that much time", my words, 7 December 2026, 07:10 UTC). Nobody has timed a practice checking our work; step 6 measured categories, not checking time | P5, step 12 decision log row 3 | Step 14 (a practice times checking one month of the prop's work), step 26 pilot |
