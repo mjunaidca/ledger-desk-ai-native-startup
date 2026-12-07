@@ -50,7 +50,7 @@ Missed: questions 3 and 10, both Domain 2, Idea Validation and Customer Discover
 | Item | Status | Evidence or what's missing |
 | --- | --- | --- |
 | Fork synced with the academy repo | Yes | The academy's `main` is at `144af68` (read from GitHub on 7 December, 05:43 UTC). My fork on GitHub has it (merge `12db050`), and my Mac's copy is on that same merge since I pulled (checked at 05:43 UTC). The pull changed two lines inside this step's practice questions; the answer key's letters are the same in both versions (checked by a script that reads only the letters) |
-| Work in `venture/`, notes in this file | Partly | Files are in place; nothing is committed yet |
+| Work in `venture/`, notes in this file | Yes | Committed in 289dd5a, 11909fe and 974a524 |
 | No secrets, personal details or customer data | Yes | Scan above; the tracker's 40 rows hold IDs and bands only; firms' names are only in the private sheet |
 | The four discovery files exist | Yes | `venture/docs/discovery/` |
 | Guide written by hand first, audit findings and my changes recorded | Partly | Hand-written first: 6 owner questions and my call opening. Audit recorded; my choices recorded (section 3). The practices' questions were not hand-written first (deviation 19) |
@@ -63,7 +63,7 @@ Missed: questions 3 and 10, both Domain 2, Idea Validation and Customer Discover
 
 README testing targets: "every riskiest assumption is tested by at least one question about the past": each of the six has a question (O1, O2, O5: owners' questions 2 to 4; P3, P4, P5: practices' questions 3 to 6), and five of the six are written or rewritten by Claude. Whether a question tests its assumption well is weaker than that: the Codex review found that O2's question didn't ask for the dates its test needs and that the practices' branch mixed US and offshore help; both were changed on 7 December and neither has been tried on a real person. "The tracker has no column that could hold a name, email, phone or company name" is met and tested.
 
-Done since 13:05 UTC on 6 December: the rehearsal (prompt 5), the interview summary in the decision log, the practice questions. Done on 7 December after that: the Codex review, the three Gilsdorf rounds, my reflection, and this step's learn-next row. Still not done: my founder-journey line, the five "why" cells, my column in `link-check.md`, the commit and the tag.
+Done since 13:05 UTC on 6 December: the rehearsal (prompt 5), the interview summary in the decision log, the practice questions. Done on 7 December after that: the Codex review, the three Gilsdorf rounds, my reflection, and this step's learn-next row. Still not done: my founder-journey line, the five "why" cells and my column in `link-check.md`. The commit and the tag are done (checklist above).
 
 ## Interim grade against the rubric (6 December, 13:05 UTC; graded by Claude; kept as the record of where the step stood then)
 

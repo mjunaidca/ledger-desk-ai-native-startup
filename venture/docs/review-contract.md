@@ -57,6 +57,8 @@ The month is not delivered. It goes back to whoever prepared it with the failed 
 
 Rules 2, 3, 4, 6, 7, 8 and 19 are drafts (retainage, equipment, subcontractors, owner's pay, sales tax, mixed-use costs, payroll). A real contractor's month contains those payments, so check 7 would fail it. Version 1 can be tried on made-up books only.
 
+Note by Claude (7 December): in step 9 I parked whether a person reviews the AI's work before the client gets it; until I decide, this contract stands as written (decision log, step 9).
+
 ## Signatures
 
 A change to any check makes a new version, which needs a new signature.

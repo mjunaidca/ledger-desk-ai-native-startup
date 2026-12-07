@@ -2,7 +2,9 @@
 
 **Done when:** the eval runs my twenty cases on two models and writes eval-report.md with the score, each failure, the cost per case and per job and a separate held-out score, and NOTES.md names the model I'd choose and why.
 
-Demo video: https://www.youtube.com/watch?v=RN3fLmrVex0&feature=youtu.be
+Defence 1: not done yet.
+
+Footage recorded by Claude (silent; founder narration not done yet; not Defence 1, as its README says): https://www.youtube.com/watch?v=RN3fLmrVex0&feature=youtu.be
 
 ## The model I would choose, and why
 

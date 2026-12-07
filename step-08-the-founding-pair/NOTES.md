@@ -80,7 +80,7 @@ How I answered: all by me only.
 | Test | Result | Evidence |
 | --- | --- | --- |
 | My build on my Mac | 24 documents, 15 admitted (11:14 UTC) | `venture/ksor/build.lock.json`; copy in `evidence/build-lock-15-admitted-after-takedown-lift-2026-12-05.json` |
-| Claude's rebuild of the same files, with the takedown ledger | 24 documents, 15 admitted (11:57 UTC), and still 15 as of 21 December. An earlier rebuild at 11:43 UTC gave the same counts but its output was not saved, and this row wrongly pointed to the 11:01 run; Codex caught that. | `evidence/approval-gate-run-2026-12-05-1157-current-record.txt` |
+| Claude's rebuild of the same files, with the takedown ledger | 24 documents, 15 admitted (11:57 UTC), and still 15 in the last build, at 12:21 UTC (row below; this cell said "as of 21 December", a date not yet reached, until it was corrected on 7 December). An earlier rebuild at 11:43 UTC gave the same counts but its output was not saved, and this row wrongly pointed to the 11:01 run; Codex caught that. | `evidence/approval-gate-run-2026-12-05-1157-current-record.txt` |
 | Approval gate test, 8 checks, with the interim role still in the policy (11:57 UTC) | 8 passed, 0 failed | same file |
 | Guard broken on purpose (my ordinary role added as an approver in a temporary copy) | check 3 fails, as it should | same file |
 | After I removed the interim role (12:05 UTC): Claude's rebuild and the new gate test, 9 checks | 24 documents, 15 admitted; 9 passed, 0 failed; the interim role is refused with and without an expiry date; guard-break still fails check 3 | `evidence/approval-gate-run-2026-12-05-1207-interim-role-removed.txt` |
@@ -109,7 +109,7 @@ How I answered: all by me only.
 | NOTES starts with "Done when", says what I did, has grades and what I would do differently | "Done when" and "What I did" are mine. "What I would do differently" was picked by me on a card from Claude's options at 12:27 UTC |
 | Practice questions | 10 of 10, answered alone |
 | Decision log: the step's main decision is mine | Thirteen step 8 rows (rows 12 and 13, removing the interim role and leaving the approval evidence as a listed gap, added after 12:05 UTC). Four are marked "Me" (interim approval, treating the reply as approval, keeping the approvals on the finalist's typed yes, leaving the approval evidence as a gap), three of them against Claude's recommendation. Every "why" cell now has a reason in my words (12:32 and 12:34 UTC) |
-| Reflection | Not written yet |
+| Reflection | Written at 11:53 UTC; I added to it at 12:20 UTC (last section) |
 | Tagged and pushed | Mine to do |
 
 ### Claude's grades, three rounds
@@ -135,7 +135,7 @@ Before Codex: about 7. After weighing its findings: real evidence 1 of 2 (the ap
 - The approval times in the rule files (10:59 to 11:00 UTC) are from before the finalist's own yes (11:31 UTC).
 - The sealed answers Claude wrote to ten cases before round 1 were never compared, because the finalist saw Claude's drafts first.
 - Every figure in the review contract (10%, 20 entries, $1,000, 20%, $500, two working days) is a starting figure with no evidence.
-- A second, independent AI review (Codex) has not been run yet.
+- The independent AI review (Codex) ran at about 11:55 UTC (section below); it read the files and did not rerun the builds.
 - Reflection line 2 says a frontier model can stand in as committed domain expert. The record does not allow that: the interim approver was me, as `human:founder-interim`, and the build refuses Claude's role (gate test, check 3).
 - I confirmed the second wording of `venture/docs/founders.md` (Claude, 11:53 UTC) on a card at 11:56 UTC. The first wording I confirmed is in `evidence/founders-first-wording-confirmed-0655-2026-12-05.md`.
 

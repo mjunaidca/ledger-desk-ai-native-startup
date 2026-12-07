@@ -52,7 +52,7 @@ Every decision is mine.
 
 - `venture/docs/vertical-decision.md`: what we do, for whom, the eight tests, the beachhead, work or software, the case against and the entry route.
 - `venture/docs/decision-log.md`: one row per decision (date, decision, options, who decided, why, evidence, what would change it).
-- `venture/evidence/`: anonymized evidence (interview notes from step 11 on; competitor pages). Names, contact details and outreach lists stay outside Git.
+- `venture/evidence/`: anonymized evidence (interview notes from step 12 on; competitor pages). Names, contact details and outreach lists stay outside Git.
 - `venture/founder-bio.md`: one page on the founder.
 - `venture/docs/founders.md`: who owns what, how we decide, how we settle a disputed rule, and the time each gives.
 - `venture/ksor/`: the approved knowledge record. Rules are in `knowledge/rules/`; `.ksor/governance.yaml` says who may approve or take down; only the expert's role approves, and Claude and Codex never record an approval. Tools I run myself are in `system/tools/`; the approval gate test is `system/tests/approval-gate.sh`.
