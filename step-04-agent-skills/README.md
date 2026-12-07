@@ -8,7 +8,7 @@ An Agent Skill is a folder with a `SKILL.md` file (and any scripts or references
 
 ## Learn first
 
-Skills are half of the academy's distribution strategy: this step and step 38 practise Chapter 16, part of the first part of Part III of the book, [Chapters 12 to 20](https://agentfactory.panaversity.org/building-ai-workers/overview/), which teaches MCP and skills in depth.
+Skills are half of the academy's distribution strategy: this step and step 39 practise Chapter 16, part of the first part of Part III of the book, [Chapters 12 to 20](https://agentfactory.panaversity.org/building-ai-workers/overview/), which teaches MCP and skills in depth.
 
 - [16.1 From a prompt you repeat to a skill](https://agentfactory.panaversity.org/building-ai-workers/skills-and-plugins/from-a-prompt-to-a-skill/). When a prompt you keep pasting should become a skill.
 - [16.2 Choosing the right piece](https://agentfactory.panaversity.org/building-ai-workers/skills-and-plugins/choosing-the-right-piece/). A skill, a command, a subagent, a connector or a plugin: which fits which job.
@@ -23,7 +23,7 @@ Skills are half of the academy's distribution strategy: this step and step 38 pr
 
 ## Why this step matters
 
-Skills come back four times in this academy: here, inside your product's worker, shipped to customers over MCP (step 38), and as the heart of your moat (step 44). A founder who can write a skill that Claude picks at the right moment, and does the same way each time, can package expertise. That is what an AI-native services company sells.
+Skills come back four times in this academy: here, inside your product's worker, shipped to customers over MCP (step 39), and as the heart of your moat (step 45). A founder who can write a skill that Claude picks at the right moment, and does the same way each time, can package expertise. That is what an AI-native services company sells.
 
 ## Why this technology for a startup: Agent Skills
 
@@ -121,7 +121,7 @@ Interview me (or my expert, if they are with me) about how the work is really do
 
 ## Practice questions
 
-> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all ten against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 51](../step-51-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
+> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all ten against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
 
 **1.** A founder writes a skill for drafting customer apology emails. Claude Code or Codex never uses it, even when asked to "write a sorry note to a customer". What is the most likely problem? *Choose one.*
 

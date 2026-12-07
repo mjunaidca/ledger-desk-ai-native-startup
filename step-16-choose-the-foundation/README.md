@@ -49,7 +49,7 @@ A foundation chosen by habit costs you twice: once in the bill, every month, and
 
 `venture/product/`, the one codebase your company will run, starting with:
 
-- Part IV's setup: Cloudflare (with its billing notification from step 5), Wrangler, a Neon project for the company with `production` and `dev` branches, Node 24, and `venture/product/CLAUDE.md` pinning `agents` 0.34.x, `@earendil-works/pi-durable` 1.6.x and `@earendil-works/pi-ai` 1.6.x, and telling Claude Code or Codex to read the installed Pi Durable docs before using any API.
+- Part IV's setup: Cloudflare (with its billing notification from step 5), Wrangler, a Neon project for the company with `production` and `dev` branches, Node 24, and `venture/product/CLAUDE.md` pinning `agents` 0.35.x, `@earendil-works/pi-durable` 1.8.x and `@earendil-works/pi-ai` 1.8.x, and telling Claude Code or Codex to read the installed Pi Durable docs before using any API.
 - `spec.md` for one small worker for your venture with **one read-only tool** (for Ledger Desk: answer "what did this shop spend on supplies last month?" from made-up records), and its failure tests.
 - The worker built twice, in Durable Objects: on Pi Durable, and on the OpenAI Agents SDK. Each killed mid-run in a test, with what happened recorded.
 - The Pi worker moved to an economy model through its model setting, scored on five golden questions from step 6's method.
@@ -96,8 +96,10 @@ You are my co-founder for this step. Read AGENTS.md, step-16-choose-the-foundati
 **2. Set up once.**
 
 ```text
-Read book lesson 32.8. Set up venture/product/ as in its setup section: TypeScript strict, Node 24, Wrangler, Vitest with Cloudflare's Workers pool (so tests run in the Workers runtime), Promptfoo for evals, and the versions it pins (agents 0.34.x, @earendil-works/pi-durable 1.6.x, @earendil-works/pi-ai 1.6.x, @openai/agents 0.22.x). Write venture/product/CLAUDE.md with those pins and the rules: read node_modules/@earendil-works/pi-durable/README.md before using any Pi API, never guess an API, tools with side effects save their idempotency key with api.memo() first, keys never go in files. Also write a one-line venture/product/AGENTS.md telling Codex to read and follow venture/product/CLAUDE.md. Create a Neon project for my company with production and dev branches, and put the dev connection string in .dev.vars only. Ask me before creating any cloud resource.
+Read book lesson 32.8. Set up venture/product/ as in its setup section: TypeScript strict, Node 24, Wrangler, Vitest with Cloudflare's Workers pool (so tests run in the Workers runtime), Promptfoo for evals, and these versions: agents 0.35.x, @earendil-works/pi-durable 1.8.x, @earendil-works/pi-ai 1.8.x and @openai/agents 0.23.x. If the lesson still shows older versions (agents 0.34.x with Pi 1.6.x, or @openai/agents 0.22.x), use these: agents 0.35 is the first release that supports Pi 1.8. Write venture/product/CLAUDE.md with those pins and the rules: read node_modules/@earendil-works/pi-durable/README.md before using any Pi API, never guess an API, tools with side effects save their idempotency key with api.memo() first, keys never go in files. Also write a one-line venture/product/AGENTS.md telling Codex to read and follow venture/product/CLAUDE.md. Create a Neon project for my company with production and dev branches, and put the dev connection string in .dev.vars only. Ask me before creating any cloud resource.
 ```
+
+> 📌 **Versions, checked 7 December 2026.** Pi Durable 1.8.0 (3 December) is the latest, and Cloudflare's `agents` 0.35.0 (4 December) is the first release that supports it; `agents` 0.34.x supports Pi 1.6 only, so move both together. The OpenAI Agents SDK you compare it with is at 0.23.1 (1 December), a release of fixes over 0.22. If you already built on Pi 1.6.x, upgrade on a branch and a dev Durable Object first: Pi 1.8's SQLite storage migrates its stored data to a new schema the first time it opens, and there is no way back. Pi's own docs are the installed `README.md` and the normative spec, [`docs/spec.md`](https://github.com/earendil-works/pi/blob/main/packages/durable/docs/spec.md). Pi names a repeated submission's key `requestId`; Cloudflare's Pi harness calls the same idea `operationId`.
 
 **3. Write the spec and tests yourself.** Write `venture/product/spec.md` for one small worker with one read-only tool, and three failure tests (it answers from the tool, it refuses a question outside its job, it survives being killed mid-run). Commit them before any code.
 
@@ -136,7 +138,7 @@ Argue for the foundation my memo didn't choose, as well as you can, with our own
 
 ## Practice questions
 
-> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all ten against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 51](../step-51-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
+> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all ten against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
 
 **1.** A startup must choose what its AI Workers run on. Its jobs are long, wait days for people, and the founder wants to be free to use any model. Which foundation fits these needs best? *Choose one.*
 
@@ -173,7 +175,7 @@ Argue for the foundation my memo didn't choose, as well as you can, with our own
 - **C.** Compare cost per successful job, not just price per token
 - **D.** Ask the economy model whether it can do the job as well as the bigger one
 
-**6.** A founder's `CLAUDE.md` pins `@earendil-works/pi-durable` to the 1.6.x range. Why? *Choose one.*
+**6.** A founder's `CLAUDE.md` pins `@earendil-works/pi-durable` to the 1.8.x range. Why? *Choose one.*
 
 - **A.** So an update can't change the worker's behaviour without the founder knowing
 - **B.** So the library runs faster, because pinned versions are compiled ahead of time
