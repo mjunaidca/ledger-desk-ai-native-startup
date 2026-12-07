@@ -24,7 +24,7 @@ export const COLUMNS = {
   offshore: /^(yes|no|unknown|n_a)$/, // practices only
   trades_clients_band: /^(0|1-4|5-9|10_plus|unknown|n_a)$/, // practices only (assumption B4)
   channel: /^(phone|web_form|email|linkedin|community)$/, // the channel of the first message
-  variant: /^(plain|video|tip_video)$/, // the three outreach groups (decision log, 6 Dec 2026)
+  variant: /^(plain|video|tip_video|guide)$/, // outreach groups (decision log, 6 Dec 2026; guide added 7 Dec 2026, step 12)
   status: /^(listed|sent|replied_no|replied_yes|answered_full|answered_partial|booked|held|no_show|opted_out)$/,
   first_sent_date: DATE,
   follow_ups: /^[0-2]$/, // at most 2 (outreach.md)
@@ -32,6 +32,7 @@ export const COLUMNS = {
   consent_notes: /^(yes|no)?$/,
   consent_recording: /^(yes|no)?$/,
   held_date: DATE,
+  touches: /^\d{1,2}$/, // first messages, calls and follow-ups to this firm (added 7 Dec 2026, step 12: reach per 100 touches)
 };
 
 const PROFILE_OF_PREFIX = { H: 'hvac_owner', P: 'plumbing_owner', E: 'electrical_owner', A: 'practice' };
@@ -97,7 +98,8 @@ export function check(text) {
 
     const contacted = r.status !== 'listed';
     if (contacted && r.first_sent_date === '') errors.push(`row ${row}: status ${r.status} needs first_sent_date`);
-    if (!contacted && (r.first_sent_date !== '' || r.follow_ups !== '0')) errors.push(`row ${row}: status listed must have no first_sent_date and 0 follow_ups`);
+    if (!contacted && (r.first_sent_date !== '' || r.follow_ups !== '0' || r.touches !== '0')) errors.push(`row ${row}: status listed must have no first_sent_date, 0 follow_ups and 0 touches`);
+    if (contacted && Number(r.touches) < 1 + Number(r.follow_ups)) errors.push(`row ${row}: touches must count the first message plus every follow-up (at least ${1 + Number(r.follow_ups)})`);
     const needsBooking = ['booked', 'held', 'no_show'].includes(r.status);
     if (needsBooking && r.booked_date === '') errors.push(`row ${row}: status ${r.status} needs booked_date`);
     if (r.status === 'held' && (r.held_date === '' || r.consent_notes === '')) errors.push(`row ${row}: status held needs held_date and consent_notes (yes or no)`);

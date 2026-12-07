@@ -73,6 +73,12 @@ All six are for owners. None yet for practices (P3, P4, P5).
 
 > Hi, this is [my first name]. I'm a software builder and teacher. I'm not selling anything. I'm asking HVAC owners how they work and manage finances especially cash flows and accounts. Do you have 10 minutes?
 
+### My call opening, version 2 (my words, 7 December 2026, 08:17 UTC; placed by Claude with "[my first name]" for my name, as I chose on 7 December at 05:25 UTC)
+
+> Hi, this is [my first name]. I'm an independent founder with accounting training, and I'm not selling anything. I have one question for the owner about customers who pay late. Is he or she in for two minutes?
+
+If asked what I do: "I build software." The same description, "an independent founder with accounting training", is used everywhere (`consent.md`, `outreach.md` version 4). Version 1 above is kept as the record.
+
 If the owner says yes, the consent lines in `consent.md` come next, before the first question.
 
 **Not settled yet (listed by Claude):** `consent.md`'s script, which Claude drafted and I confirmed on 7 December 2026 at 05:50 UTC, introduces me as "the founder of a small company called Ledger Desk (working name)", based in Pakistan, with accounting training. My opening says "a software builder and teacher". Both can be true; which one an owner hears is my choice, and the two files should then say the same thing.

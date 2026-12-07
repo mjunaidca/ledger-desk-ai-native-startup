@@ -11,7 +11,7 @@ const row = (over = {}) => {
     interview_id: 'H-001', profile: 'hvac_owner', trade: 'hvac', state: 'FL', role: 'owner',
     size_band: '5-9', multi_site: 'no', offshore: 'n_a', trades_clients_band: 'n_a',
     channel: 'phone', variant: 'plain', status: 'booked', first_sent_date: '2026-12-08',
-    follow_ups: '1', booked_date: '2026-12-10', consent_notes: '', consent_recording: '', held_date: '',
+    follow_ups: '1', booked_date: '2026-12-10', consent_notes: '', consent_recording: '', held_date: '', touches: '2',
   };
   return Object.values({ ...base, ...over }).join(',');
 };
@@ -30,7 +30,7 @@ test('well-formed synthetic rows pass: an owner booked, a practice held, a firm 
     size_band: '1-4', offshore: 'no', trades_clients_band: '5-9', channel: 'linkedin', variant: 'video',
     status: 'held', consent_notes: 'yes', consent_recording: 'no', held_date: '2026-12-11',
   });
-  const listed = row({ interview_id: 'P-001', profile: 'plumbing_owner', trade: 'plumbing', status: 'listed', first_sent_date: '', follow_ups: '0', booked_date: '' });
+  const listed = row({ interview_id: 'P-001', profile: 'plumbing_owner', trade: 'plumbing', status: 'listed', first_sent_date: '', follow_ups: '0', booked_date: '', touches: '0' });
   assert.deepEqual(check(file(row(), practice, listed)), []);
 });
 
@@ -72,12 +72,12 @@ test('a comma inside a value (a free-text note) is refused', () => {
   assert.match(check(`${HEADER}\n${row()},called back, nice guy\n`)[0], /cells, expected/);
 });
 
-test('a variant other than plain, video or tip_video is refused', () => {
+test('a variant other than plain, video, tip_video or guide is refused', () => {
   assert.equal(check(file(row({ variant: 'long_video' }))).length, 1);
 });
 
 test('a third follow-up is refused (outreach.md allows at most 2)', () => {
-  assert.equal(check(file(row({ follow_ups: '3' }))).length, 1);
+  assert.equal(check(file(row({ follow_ups: '3', touches: '4' }))).length, 1);
 });
 
 // --- guard 2: rows that would make the step 12 counts wrong ---
@@ -136,4 +136,23 @@ test('dates in order pass: sent, booked the next day, held two days later', () =
     status: 'held', first_sent_date: '2026-12-07', booked_date: '2026-12-08', held_date: '2026-12-10',
     consent_notes: 'yes', consent_recording: 'no',
   }))), []);
+});
+
+// --- added 7 December 2026 (step 12): the guide group and the touches count ---
+
+test('the guide group is allowed', () => {
+  assert.deepEqual(check(file(row({ variant: 'guide' }))), []);
+});
+
+test('a listed firm with touches is refused (it was contacted, so it is not just listed)', () => {
+  const listed = row({ status: 'listed', first_sent_date: '', follow_ups: '0', booked_date: '', touches: '1' });
+  assert.match(check(file(listed))[0], /status listed must have/);
+});
+
+test('touches fewer than the first message plus follow-ups are refused (reach per 100 touches would be overstated)', () => {
+  assert.match(check(file(row({ follow_ups: '2', touches: '2' })))[0], /touches must count/);
+});
+
+test('free text in touches is refused', () => {
+  assert.equal(check(file(row({ touches: 'many' }))).length, 1);
 });

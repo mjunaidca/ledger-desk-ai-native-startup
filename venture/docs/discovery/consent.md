@@ -8,7 +8,7 @@ Said at the start of every conversation, before the first question, whatever the
 
 > Thanks for making the time. Before we start, four quick things.
 >
-> 1. **Who I am:** I'm [my first name], the founder of a small company called Ledger Desk (working name). I'm based in Pakistan and have accounting training.
+> 1. **Who I am:** I'm [my first name], an independent founder with accounting training, based in Pakistan. *(Changed 7 December 2026, step 12, my decision: the Ledger Desk name waits until step 14.)*
 > 2. **Why I'm asking:** I'm learning how [owners like you / practices like yours] handle books, cash and month-end today. I'm not selling anything on this call.
 > 3. **How notes are kept:** I'll take notes. What I keep for my work has no names: you and your company are a code, and I keep only your role, trade, state and a size band. Those no-name notes go into a project folder that is public, and a course reviewer and an AI assistant read them. My raw notes stay private, where only I can open them.
 > 4. **You're in control:** you can skip any question or stop at any time. If you later want your notes deleted, reply to my email. I'll delete my raw notes and take the no-name note out of the project, and tell you when it's done. An older copy of that no-name note can stay in the project's history, which is one reason it never has your name in it.

@@ -5,6 +5,7 @@ Version 3, drafted by Claude on 6 December 2026 (13:05 UTC); the whole file, wit
 - **Version 1** (03:05 UTC) asked for 20 minutes and read like a sales email. My review (12:24 UTC): "too Claude pilled and generic. I get similar questions every week on email, it's just bad and blocked by me... Coming on call to a stranger is effort."
 - **Version 2** (12:42 UTC) made the ask smaller and added the video test (my decisions, in the decision log).
 - **Version 3** is Claude's own review of version 2; what it changed is listed at the end.
+- **Version 4** (7 December 2026, step 12): my new outreach plan, checked against this file by Claude. My decisions are in the decision log (step 12, rows 4 to 6); the section "Version 4" below has the new rules and templates. Where this file still shows version 3 text, version 4 wins.
 
 Square brackets are filled in by hand for each firm, from that firm's own public page. The filled-in copies, the videos' links and the list of firms stay outside the repo.
 
@@ -19,13 +20,13 @@ Square brackets are filled in by hand for each firm, from that firm's own public
 
 ## Rules for every message
 
-1. **I send every message and make every call myself, one at a time.** Claude finds public sources and drafts; it never sends, posts or calls. No automation tools.
-2. **No pitch.** Ledger Desk is not described, priced or offered. No video shows Claude, Ledger Desk or any tool.
+1. **I approve every message and make every call myself.** *(Changed 7 December 2026, step 12.)* Claude finds public sources and writes drafts into my private sheet; I edit each one and mark it approved or skip. When I say "send" in the chat, Claude sends the approved emails exactly as approved, after checking opt-outs, duplicates and the daily cap, and marks them in the tracker. Claude never fills in or submits a contact form, never calls and never posts in a community. Scheduled runs only prepare and draft; they never send.
+2. **No pitch.** Ledger Desk is not described, priced or offered. *(Changed 7 December 2026, step 12:)* a free gift may name public tools (the one-page guide names Claude and its Small Business plugin), but it never mentions books, cash or month-end, and never names Ledger Desk.
 3. **One real detail about their firm first,** re-read on their own site the day I send. If I can't find one, the firm waits.
 4. **Truthful about who I am.** Owners hear who I am, and where I am whenever they ask.
 5. **Easy to say no.** Every written message ends with "Reply 'no' and I won't write again". A no becomes `opted_out` in the tracker and the firm is never contacted again, on any channel.
 6. **They know how their answer is kept** before they give it: one line in every message (see the templates), because a written reply never hears the consent script in `consent.md`.
-7. **Privacy in any AI session:** no real name, email, phone number or company name in a prompt or a repo file. Use the tracker ID.
+7. **Privacy** *(changed 7 December 2026, step 12):* a firm's name and its public business contacts may be in my private sheet, my Gmail and the sessions that draft messages, because they are published business details. A person's own name, a personal email or phone, and anything from the sheet except tracker IDs and statuses, never go in a repo file. A guide shared with a firm carries the firm's name only, never a person's, because anyone with the link can open it.
 
 ## Before each send (a checklist for me)
 
@@ -133,7 +134,7 @@ Rules for forms (drafted by Claude):
 
 ### Phone call to the business line (only once I have a US number to call from)
 
-> Hi, I'm [my first name]. I'm not selling anything. I'm studying how [trade] companies around [town] deal with customers who pay late. Is the owner around for 10 minutes, now or later this week? ... When's a good time to call back?
+> *(Replaced 7 December 2026 by my new call opening in `interview-guide.md`, section 3.)* Hi, I'm [my first name]. I'm not selling anything. I'm studying how [trade] companies around [town] deal with customers who pay late. Is the owner around for 10 minutes, now or later this week? ... When's a good time to call back?
 
 Once the owner is on the line, I use my own opening, which is in `interview-guide.md` (section 3, "My call opening", my words). If someone other than the owner answers: ask when the owner is free; don't leave the whole message. If the owner agrees to a time: status `booked`. If the owner talks there and then: say the consent script first.
 
@@ -236,6 +237,51 @@ A firm whose second follow-up goes out on 18 December has one day to answer. If 
 | Yes, but no time yet | `replied_yes` | Offer two times in their time zone |
 
 The reply itself stays in my mailbox. Only an anonymized note goes in the repo, in step 12.
+
+## Version 4 (7 December 2026, step 12)
+
+Drafted by Claude from my plan and my answers in the chat on 7 December 2026 (07:56 to 08:10 UTC).
+
+**Who I am, in writing:** "an independent founder with accounting training". On a call, the consent script also says I'm based in Pakistan. The Ledger Desk name isn't used until step 14. *(My call opening in `interview-guide.md` still says "a software builder and teacher"; it's in my words, so I change it myself.)*
+
+**Groups, by ID** (set before sending, so I can't pick):
+
+| IDs | Group | `variant` |
+| --- | --- | --- |
+| ending in 0, up to 050 | personal video (waits for the video) | `video` |
+| ending in 5, up to 045 | cash-tip video (waits for the video) | `tip_video` |
+| all other odd IDs | one question plus the one-page guide | `guide` |
+| all other even IDs | one question only | `plain` |
+
+The video groups keep version 3's size: 5 per profile (the table under "Who gets which group").  
+
+The even group never sees an AI tool first, so the two can be compared: replies per 100 first touches, and what people said.
+
+**The first message, one question, one part.** The payroll part is my follow-up, asked only after they answer.
+
+> This isn't a service request, so please pass it to the owner. *(forms only)*
+>
+> I saw [real detail]. I'm [my first name], an independent founder with accounting training, and I'm studying how small heating and air companies handle customers who pay late. I'm not selling anything.
+>
+> [guide group only] As a thank-you either way, here's a one-page guide I wrote for [company name]: how to set up Claude to win more jobs in about 20 minutes. [link]
+>
+> One question, if you have a minute: when did a finished job last pay you late? (If that hasn't happened this year, just say so.)
+>
+> Or, if talking is easier, 15 minutes at a time that suits you. I keep answers without your name or your company's name, in notes that are part of a public course project. Reply "no" and I won't write again.
+>
+> [my first name]
+
+Email adds a subject with no "AI" in it, and a postal address in the footer before any email is sent (the FTC's CAN-SPAM guide asks for one on email that promotes a product, with "no exception for business-to-business email"; a message built around a guide to a product may count).
+
+**Follow-up after an answer:** "What did you do about payroll and bills that week?"
+
+**After a call:** a one-page thank-you note of AI shortcuts for the chores the owner described. Claude drafts it from my anonymized notes; I personalise and send it. One line says these are ideas, and their own accountant decides anything about the books.
+
+**What counts in writing now** (my decision, 7 December 2026, 08:17 UTC; decision log step 12 row 7): `answered_full` is either (a) a reply that names a real late-payment event (a date, an amount or a job) and answers the payroll follow-up, or (b) a reply that says plainly it hasn't happened in the last 12 months. A booked call still counts. Case (b) counts toward reach only and is recorded as evidence against the problem. "Who did your books" leaves the written rule and moves to the call or a later follow-up. Replies to the old three-question message are judged by the old rule.
+
+**Paid recruiting:** suspended (my decision, 7 December 2026). If it is ever used, each interview file says "paid: yes".
+
+**Touches:** the tracker's `touches` column counts the first message or call plus every follow-up to a firm, so reach is read per 100 touches by route.
 
 ## What counts toward step 7's 5 (decision log, 6 December 2026, 12:55 UTC)
 

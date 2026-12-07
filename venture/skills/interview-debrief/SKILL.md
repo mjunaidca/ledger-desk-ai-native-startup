@@ -24,15 +24,15 @@ One real interview in, one INT file out, the same day. The file is evidence a gr
 5. **"It hasn't happened" is an answer.** It counts against the assumption it was asked about.
 6. **Judge each assumption by its own test** in problem.md section 3 (O1, O2, O5 for owners; P3, P4, P5, P9 for practices): pass, fail or not enough from this one interview. Never mark one interview as passing a test that needs several people.
 7. **Flag the founder's hopes.** Any line in the notes that is the founder's reading rather than the person's words ("he clearly needs this") is listed under *Founder's reading, not their words*.
-8. No score for how much the person liked the idea.
+8. No score for how much the person liked the idea. If the person got the guide (`variant` guide), note under Surprised anything they said about it, and never count praise of the guide as evidence for an assumption.
 9. **Tried outside help and stopped = Challenged.** If a practice (or owner) used offshore or outside help and stopped, file it under Challenged for P5 (or the matching owner assumption), even if the reason sounds fixable. A fixable-sounding reason is not a yes until they say what would have made them keep going; if the notes don't say, put "What would have made you keep going?" in Ask next time. (Founder's decision, 7 December 2026.)
 
 ## Output: venture/evidence/interviews/INT-NN.md
 
 ```markdown
 # INT-NN
-| Tracker ID | Role | Segment | State | Size band | Date held | Channel | Consent: notes / recording |
-|---|---|---|---|---|---|---|---|
+| Tracker ID | Role | Segment | State | Size band | Date held | Channel | Group (variant) | Said they set up the guide | Consent: notes / recording |
+|---|---|---|---|---|---|---|---|---|---|
 
 ## Confirmed
 - [assumption ID] point. "quote" (question)

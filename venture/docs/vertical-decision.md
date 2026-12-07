@@ -50,6 +50,8 @@ Scores: 0 fails, 1 unclear, 2 passes. A 1 names the later step that must answer 
 
 **Kill rule:** if fewer than 5 owners have agreed to a conversation from 200 personalised messages, with one follow-up each, to HVAC owners in Florida and Arizona by 19 December 2026, I switch to B and C together, with 150 messages to each.
 
+*Note, 7 December 2026 (step 12, decision log row 5):* the rule stands unchanged; "200 personalised messages" is counted as 200 firms reached for the first time, by a first message or a first call, and the problem metric is reported beside it.
+
 Note by Claude (7 December): step 11 changed how this rule is counted. A booked call or a full written answer counts as agreed; an owner of any staff size counts; each message gets at most 2 follow-ups; the first messages go through contact forms. The result on 19 December is reported both ways: by this rule as written (5 to 20 staff) and by the step 11 rule (step 11 NOTES, deviations 3, 10, 18 and 20).
 
 5 is a "keep going" bar, not a pass. Test 5 stays at 1 until I have 20 agreed conversations inside any 30-day window.
