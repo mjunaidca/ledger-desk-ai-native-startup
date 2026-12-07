@@ -1,0 +1,51 @@
+== Broken on purpose: payroll changed from -16800 to -16000 (gap no longer matches what the page claims)
+not ok 1 - 1. the gap the note shows is the sum of the lines it shows: short by $6,400
+not ok 3 - 3. the two unpaid jobs total $8,200, and chasing both closes the gap with $1,800 left
+not ok 4 - 4. moving the supply house bill does NOT fix it: still short $500 (the page must say so)
+not ok 5 - 5. a deposit on the next job leaves it short $3,460
+not ok 6 - 6. ignoring changes nothing
+not ok 17 - 17. the chart's daily balances: 21 days, flat until a move, and payroll day is the low point
+not ok 21 - 21. payroll that would land on Christmas or New Year's Day moves to the business day before
+# pass 15 # fail 7 
+== Broken on purpose: 'move the bill' answer computed from the unchanged forecast (would claim it doesn't help at all)
+not ok 4 - 4. moving the supply house bill does NOT fix it: still short $500 (the page must say so)
+# pass 21 # fail 1 
+== Broken on purpose: note date uses the wrong weekday sum (Sunday instead of Monday)
+not ok 7 - 7. the note's Monday is the Monday on or before today, for every day of a week
+not ok 8 - 8. the gap day is a Friday 18 days after the note's Monday (2+ weeks ahead, as O2 asks), even across a month end
+not ok 21 - 21. payroll that would land on Christmas or New Year's Day moves to the business day before
+# pass 19 # fail 3 
+== Broken on purpose: result line leaks a typed email into the summary
+not ok 12 - 12. the result line never carries typed text, an email address or a phone number
+# pass 21 # fail 1 
+== Broken on purpose: a network call added to the page
+not ok 14 - 14. the page makes no network calls and stores nothing
+# pass 21 # fail 1 
+== Broken on purpose: a hard-coded dollar figure in the page text
+not ok 16 - 16. every number the page shows comes from the data: the page's own text has no dollar figures
+# pass 21 # fail 1 
+== Broken on purpose: a price put back on the page
+not ok 15 - 15. no price is shown: the last question asks for a follow-up, not a plan (decision 12:11 UTC)
+not ok 16 - 16. every number the page shows comes from the data: the page's own text has no dollar figures
+# pass 20 # fail 2 
+== Broken on purpose: the reply keeps blank or padded box text
+not ok 18 - 18. the reply keeps what they did and what they said apart, and only holds words they typed
+# pass 21 # fail 1 
+== Broken on purpose: the reply no longer caps the note at 500 characters
+not ok 19 - 19. a very long note is cut at 500 characters
+# pass 21 # fail 1 
+== Broken on purpose: 'made-up' removed from the firm's name
+not ok 13 - 13. the data is marked made-up, and the firm's name says so on screen
+# pass 21 # fail 1 
+== Broken on purpose: an event saved to localStorage
+not ok 14 - 14. the page makes no network calls and stores nothing
+# pass 21 # fail 1 
+== Broken on purpose: the chart's line goes up when money goes out
+not ok 17 - 17. the chart's daily balances: 21 days, flat until a move, and payroll day is the low point
+# pass 21 # fail 1 
+== Broken on purpose: the box given the same id as the note section
+not ok 20 - 20. every id on the page is used once (a repeated id once hid the owner's own words)
+# pass 21 # fail 1 
+== Broken on purpose: the summary says consent: yes even when the start button was never pressed
+not ok 22 - 22. the line says consent only when the owner pressed 'I agree, open Monday's note' (the 'open' event)
+# pass 21 # fail 1 

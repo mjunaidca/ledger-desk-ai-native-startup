@@ -1,0 +1,29 @@
+== Broken on purpose: 'I'll handle it myself' says 'Nothing changes' with a red shortfall again
+FAIL B3. 'I'll handle it myself' is neutral: no red shortfall, no 'nothing changes'
+9 passed, 1 failed
+(Copy is kept current two ways: every tap after 'I'm done' refreshes the summary, and Copy rebuilds it. Breaking only one is not caught, because the other still works; so both are broken together.)
+== Broken on purpose: the summary goes stale: neither refreshed after 'I'm done' nor rebuilt on Copy
+FAIL B5. a tap after 'I'm done' still reaches the copied summary
+9 passed, 1 failed
+== Broken on purpose: the start button no longer asks for agreement
+FAIL B8. the start button is the consent: it says 'I agree', the terms sit right above it, and the summary records it
+9 passed, 1 failed
+== Broken on purpose: the copied reply takes the 'Something else' box instead of the end box
+FAIL B4. words typed under 'Something else' never reach the copied reply; words in the end box do, apart from the taps
+9 passed, 1 failed
+== Broken on purpose: the sources panel claims links again
+FAIL B6. the sources panel says where each figure comes from, and claims no links
+9 passed, 1 failed
+== Broken on purpose: the page replaced by a stub that only says 'made-up company' (Codex's test)
+# pass 22 # fail 0 (node tests)
+FAIL B1. the note shows -$6,400 short on payroll day, 18 days after its Monday (17 if that is Christmas or New Year's Day)
+FAIL B2. 'chase' opens under its button and shows what it would change
+FAIL B2. 'deposit' opens under its button and shows what it would change
+FAIL B2. 'delay' opens under its button and shows what it would change
+FAIL B3. 'I'll handle it myself' is neutral: no red shortfall, no 'nothing changes'
+FAIL B4. words typed under 'Something else' never reach the copied reply; words in the end box do, apart from the taps
+FAIL B5. a tap after 'I'm done' still reaches the copied summary
+FAIL B6. the sources panel says where each figure comes from, and claims no links
+FAIL B7. a whole run makes no outside request and no script error
+FAIL B8. the start button is the consent: it says 'I agree', the terms sit right above it, and the summary records it
+0 passed, 10 failed

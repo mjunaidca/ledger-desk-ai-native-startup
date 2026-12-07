@@ -1,0 +1,40 @@
+First test run, 7 December 2026, about 11:20 UTC, in Claude's cloud shell (Node 22.23.5), before index.html existed.
+Copied from the terminal by Claude.
+
+Honest note: cash-note.js (the data and the sums) was written before its tests, so tests 1 to 12 passed on their first run.
+Their guards were then broken on purpose instead (evidence/broken-guards.txt). Tests 13, 14 and 16 check the page and failed first, as below.
+
+ok 1 - 1. the gap the note shows is the sum of the lines it shows: short by $6,400
+ok 2 - 2. the lowest point falls on payroll Friday (day 4 from the Monday)
+ok 3 - 3. the two unpaid jobs total $8,200, and chasing both closes the gap with $1,800 left
+ok 4 - 4. moving the supply house bill does NOT fix it: still short $500 (the page must say so)
+ok 5 - 5. a deposit on the next job leaves it short $3,460
+ok 6 - 6. ignoring changes nothing
+ok 7 - 7. the note's Monday is the Monday on or before today, for every day of a week
+ok 8 - 8. the gap day is a Friday, 4 days after the note's Monday, even across a month end
+ok 9 - 9. the result line records what they did, in order, with times
+ok 10 - 10. someone who opens it and does nothing gets an honest 'none' line
+ok 11 - 11. the last plan tapped wins (people change their minds)
+ok 12 - 12. the result line never carries typed text, an email address or a phone number
+not ok 13 - 13. the data is marked made-up, and the firm's name says so on screen
+not ok 14 - 14. the page makes no network calls and stores nothing
+ok 15 - 15. the plans and prices match step 13's first-price.md (guessed)
+not ok 16 - 16. every number the page shows comes from the data: the page's own text has no dollar figures
+# pass 13
+# fail 3
+
+Later change (11:21 UTC): the gap moved from this week's Friday (4 days) to next week's (11 days), as the card offered;
+tests 2 and 8 were updated, and the guards were broken again on the final files.
+
+Redesign (7 December 2026, 11:56 to 12:05 UTC), after the founder said the first page "looks a bit rough" and asked for a design that fits HVAC owners:
+test 17 (the chart's daily balances) was written first and failed (# pass 16, # fail 1: CN.dailySeries did not exist), then dailySeries was added and all 17 passed.
+
+Follow-up instead of prices, and the founder's own-words box (7 December 2026, 12:12 to 12:14 UTC; his picks B a and C a at 12:11 UTC):
+tests 15 (no price on the page), 18 and 19 (the reply keeps the tap line apart from typed words, trims and caps them) were written first and failed (# pass 16, # fail 3), then passed.
+A browser check then showed the box never reached the copied reply: the box and the note section shared the id "note". Test 20 (every id used once) was written, failed (# pass 19, # fail 1), and passed after the box was renamed. The browser check then copied the tap line plus the typed words.
+
+Fixes after the Codex review (7 December 2026, 12:19 to 12:29 UTC):
+- Node tests 8 and 17 (payroll 18 days out, a 21-day chart) and 21 (payroll moved off Christmas and New Year's Day) were changed or written first and failed (# pass 18, # fail 3), then passed.
+- browser-check.mjs (clicks the real page in Chromium) was written first and failed 4 of 9 checks on the old page: B1 (payroll date), B3 ("I'll handle it myself" said "Nothing changes" in red), B5 (a tap after "I'm done" did not reach the copied summary), B6 (the sources panel claimed links). All passed after the fixes.
+- Consent (founder's yes, 12:26 UTC): node tests 9, 10 and 22 and browser check B8 were changed or written first and failed (# pass 19, # fail 3; B8 failed), then passed.
+- evidence/broken-guards-browser.txt: 6 page behaviours broken on purpose, each caught, including Codex's own test (the page replaced by a stub that only says "made-up company": 0 of 10 browser checks pass).

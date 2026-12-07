@@ -1,0 +1,12 @@
+ok   B1. the note shows -$6,400 short on payroll day, 18 days after its Monday (17 if that is Christmas or New Year's Day)
+ok   B2. 'chase' opens under its button and shows what it would change
+ok   B2. 'deposit' opens under its button and shows what it would change
+ok   B2. 'delay' opens under its button and shows what it would change
+ok   B3. 'I'll handle it myself' is neutral: no red shortfall, no 'nothing changes'
+ok   B4. words typed under 'Something else' never reach the copied reply; words in the end box do, apart from the taps
+ok   B5. a tap after 'I'm done' still reaches the copied summary
+ok   B6. the sources panel says where each figure comes from, and claims no links
+ok   B7. a whole run makes no outside request and no script error
+ok   B8. the start button is the consent: it says 'I agree', the terms sit right above it, and the summary records it
+
+10 passed, 0 failed

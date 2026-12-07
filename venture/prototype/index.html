@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monday cash note (demo)</title>
+<style>
+/* VOICE: a trade owner's phone app on a Monday morning: short, plain, no jargon.
+   IDEA: the service-ticket look of the job apps HVAC owners already use, with cash drawn like a gauge reading.
+   PICTURE: three weeks of cash as one line that drops below zero on payroll day.
+   COLOUR and TYPE: truck-navy bar, white cards, safety-orange for actions, red for short, green for covered; system fonts only (no outside requests).
+   LAYOUT: one phone column, max 440px; a choice opens its details right under it, so nothing jumps. */
+:root { --navy:#0f2a44; --navy2:#16395c; --ink:#14202b; --muted:#5d6b78; --line:#e2e7ec; --bg:#eef2f5; --card:#fff; --orange:#e8590c; --red:#c92a2a; --red-bg:#fff0f0; --green:#2b8a3e; --green-bg:#ebfbee; --amber:#b35c00; --amber-bg:#fff4e6; }
+* { box-sizing:border-box; min-width:0; }
+html { -webkit-text-size-adjust:100%; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+main { max-width:440px; margin:0 auto; padding:0 0 48px; }
+.ribbon { font-size:13px; color:#7a4a00; background:#fff3c4; text-align:center; padding:7px 12px; }
+.bar { background:var(--navy); color:#fff; padding:14px 16px 20px; }
+.bar .row { display:flex; align-items:center; gap:10px; }
+.logo { width:30px; height:30px; border-radius:8px; background:var(--orange); display:grid; place-items:center; flex:none; }
+.bar .name { font-weight:700; font-size:17px; }
+.bar .date { margin-left:auto; font-size:13px; background:var(--navy2); padding:4px 9px; border-radius:20px; white-space:nowrap; }
+.bar .firm { font-size:13px; color:#b9c7d6; margin-top:6px; }
+.wrap { padding:0 12px; }
+.card { background:var(--card); border-radius:16px; padding:16px; margin-top:12px; box-shadow:0 1px 2px rgba(15,42,68,.08); }
+.hero { margin-top:-10px; border-top:4px solid var(--red); }
+.kicker { font-size:14px; color:var(--muted); }
+.big { font-size:44px; line-height:1.05; font-weight:800; color:var(--red); letter-spacing:-.5px; font-variant-numeric:tabular-nums; margin:4px 0 2px; }
+.lead { font-size:17px; font-weight:600; margin:0; }
+.fig { position:relative; height:150px; margin:14px -4px 0; }
+.fig svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
+h2 { font-size:17px; margin:0 0 4px; }
+.sub { color:var(--muted); font-size:14px; margin:0 0 6px; }
+.job { display:flex; align-items:center; gap:12px; padding:12px 0; border-top:1px solid var(--line); }
+.job:first-of-type { border-top:0; }
+.ico { width:38px; height:38px; border-radius:10px; background:#e7eef6; display:grid; place-items:center; flex:none; color:var(--navy); }
+.job .t { flex:1; font-size:15px; }
+.pill { display:inline-block; font-size:12.5px; font-weight:600; color:var(--amber); background:var(--amber-bg); border-radius:20px; padding:1px 8px; margin-top:3px; }
+.amt { font-weight:700; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.rows { margin:6px 0 0; padding:0; list-style:none; }
+.rows li { display:flex; justify-content:space-between; gap:12px; padding:9px 0; border-top:1px solid var(--line); font-size:15px; }
+.rows li span:last-child { white-space:nowrap; font-variant-numeric:tabular-nums; font-weight:600; }
+.rows li.low { font-weight:700; }
+#howRows li { flex-direction:column; gap:1px; }
+#howRows li span:last-child { white-space:normal; color:var(--muted); font-size:14px; font-weight:400; }
+.neg { color:var(--red); } .pos { color:var(--green); }
+button { font:inherit; cursor:pointer; color:inherit; }
+button:focus-visible { outline:3px solid #74c0fc; outline-offset:2px; }
+.link { background:none; border:0; color:#1c63b8; padding:12px 0 2px; font-weight:600; }
+.act { display:flex; align-items:center; gap:12px; width:100%; text-align:left; min-height:56px; padding:10px 12px; margin-top:8px; border:1px solid var(--line); border-radius:12px; background:#fff; }
+.act .ico { width:34px; height:34px; background:#fff1e6; color:var(--orange); }
+.act .lbl { flex:1; font-weight:600; font-size:15.5px; }
+.act .chev { color:#9aa7b4; font-size:22px; line-height:1; }
+.act.on { border-color:var(--orange); background:#fff8f2; }
+.primary { display:block; width:100%; min-height:50px; padding:12px; border:0; border-radius:12px; background:var(--orange); color:#fff; font-weight:700; font-size:16px; margin-top:12px; }
+.primary:disabled { background:var(--green); opacity:1; }
+.secondary { display:block; width:100%; min-height:46px; padding:10px; border:1px solid var(--line); border-radius:12px; background:#fff; font-weight:600; margin-top:8px; }
+.start { background:var(--navy); }
+.done-note { font-size:14px; margin:10px 0 0; color:var(--green); font-weight:600; }
+.verdict { border-radius:10px; padding:10px 12px; margin-top:12px; font-weight:700; }
+.verdict.bad { background:var(--red-bg); color:var(--red); }
+.verdict.good { background:var(--green-bg); color:var(--green); }
+.draft { background:#f4f6f8; border-radius:10px; padding:10px 12px; font-size:14.5px; margin-top:8px; border-left:3px solid #c5d0db; }
+textarea { width:100%; min-height:90px; font:inherit; font-size:16px; padding:10px; border:1px solid var(--line); border-radius:10px; margin-top:8px; }
+.plan { display:block; width:100%; text-align:left; padding:12px 14px; margin-top:8px; border:1px solid var(--line); border-radius:12px; background:#fff; }
+.plan b { font-size:16px; }
+.ask { display:block; font-weight:600; font-size:15px; margin-top:14px; }
+.plan small { display:block; color:var(--muted); font-size:13.5px; margin-top:2px; clear:both; }
+.plan.on { border-color:var(--orange); background:#fff8f2; }
+.code { white-space:pre-wrap; font:13px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; background:#f4f6f8; border:1px dashed #9aa7b4; border-radius:10px; padding:10px; user-select:all; -webkit-user-select:all; word-break:break-word; }
+.small { font-size:13.5px; color:var(--muted); }
+.terms { border-top:1px solid var(--line); padding-top:10px; }
+.hidden { display:none !important; }
+.intro { padding:28px 20px; margin:12px; }
+.intro h1 { font-size:26px; line-height:1.15; margin:14px 0 10px; }
+.intro p { margin:0 0 12px; }
+.detail { margin-top:10px; padding:14px; border:2px solid var(--orange); border-radius:14px; background:#fffaf5; }
+@media (prefers-reduced-motion:no-preference) { .detail { animation:fade .2s ease-out; } @keyframes fade { from { opacity:.4; } } }
+</style>
+</head>
+<body>
+<main>
+  <div class="ribbon">Demo: a made-up company with made-up numbers. Nothing here is real.</div>
+
+  <!-- Screen 0: what this is, before anything is timed -->
+  <section id="intro" class="card intro">
+    <div class="logo" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></div>
+    <h1>A two-minute demo</h1>
+    <p>Imagine you own a heating and air company with about 12 people. It's Monday morning, and this note has just come in on your phone.</p>
+    <p><strong>Do what you'd really do.</strong> There are no wrong answers, and you can stop at any time.</p>
+    <p class="small">Nothing you tap leaves this page. At the end you'll see a one-line summary of what you tapped, and you can add a few words of your own. Send it back only if you want to.</p>
+    <p class="small terms" id="terms">By pressing the button, you agree that if you send your summary back, it is kept without your name or your company's name, in notes for a public course project that a reviewer and an AI assistant read. Reply to my email any time to have it deleted.</p>
+    <button class="primary start" id="start">I agree, open Monday's note</button>
+  </section>
+
+  <!-- Screen 1: the note -->
+  <section id="note" class="hidden">
+    <div class="bar">
+      <div class="row">
+        <div class="logo" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></div>
+        <div class="name">Ledger Desk</div>
+        <div class="date" id="noteDate"></div>
+      </div>
+      <div class="firm"><span id="firm"></span> · Monday cash note</div>
+    </div>
+
+    <div class="wrap">
+      <div class="card hero">
+        <div class="kicker" id="kicker"></div>
+        <div class="big" id="bigShort"></div>
+        <p class="lead" id="headline"></p>
+        <div class="fig"><svg id="chart" role="img" aria-label="Cash balance over the next three weeks"></svg></div>
+      </div>
+
+      <div class="card">
+        <h2 id="unpaidTitle"></h2>
+        <p class="sub">Finished, invoiced and not paid yet.</p>
+        <div id="unpaid"></div>
+      </div>
+
+      <div class="card">
+        <h2>The next three weeks</h2>
+        <ul class="rows" id="week"></ul>
+        <button class="link" id="howBtn">How did you get these numbers?</button>
+        <div id="how" class="hidden">
+          <ul class="rows" id="howRows"></ul>
+          <p class="small">Each figure says where it came from, and a person checks each month's books before you get them.</p>
+        </div>
+      </div>
+
+      <div class="card" id="actions">
+        <h2>What do you want to do?</h2>
+        <button class="act" data-act="chase"><span class="ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z"/><path d="M4 7l8 6 8-6"/></svg></span><span class="lbl">Chase the 2 unpaid invoices</span><span class="chev" aria-hidden="true">›</span></button>
+        <button class="act" data-act="deposit"><span class="ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6v10H3z"/><path d="M9 20v-6h6v6"/></svg></span><span class="lbl">Ask for a deposit on next week's job</span><span class="chev" aria-hidden="true">›</span></button>
+        <button class="act" data-act="delay"><span class="ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span><span class="lbl">Ask the supply house to move the bill</span><span class="chev" aria-hidden="true">›</span></button>
+        <button class="act" data-act="self"><span class="ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></span><span class="lbl">I'll handle it myself</span><span class="chev" aria-hidden="true">›</span></button>
+        <button class="act" data-act="else"><span class="ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="6" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="18" cy="12" r="1.8"/></svg></span><span class="lbl">Something else…</span><span class="chev" aria-hidden="true">›</span></button>
+        <div id="sheet" class="detail hidden">
+          <h2 id="sheetTitle"></h2>
+          <div id="panel"></div>
+          <button class="secondary" id="back">Back to the choices</button>
+        </div>
+        <p class="done-note hidden" id="outcome"></p>
+      </div>
+
+      <div id="more" class="card hidden">
+        <h2>Want a note like this every Monday, with your own numbers?</h2>
+        <div id="plans"></div>
+        <p class="small" id="planNote"></p>
+      </div>
+
+      <div id="done" class="card hidden">
+        <h2>Your summary</h2>
+        <p class="small">What you tapped and when. Nothing about you or your business is in it.</p>
+        <div class="code" id="code"></div>
+        <label class="ask" for="ownWords">Is your real problem something else, or is this no use to you? (optional)</label>
+        <textarea id="ownWords" maxlength="500" placeholder="A few words, if you like"></textarea>
+        <button class="primary" id="copy">Copy my summary</button>
+        <p class="small">Then paste it into a reply to the email that sent you this page.</p>
+        <p class="small" id="copied"></p>
+        <p class="small">Thank you. You can close this page.</p>
+      </div>
+
+      <button class="link" id="finish">I'm done</button>
+    </div>
+  </section>
+
+</main>
+
+<script src="cash-note.js"></script>
+<script>
+{
+  const CN = window.CashNote, $ = id => document.getElementById(id);
+  const events = [];
+  const log = a => { events.push({ t: Date.now(), a }); if (!$("done").classList.contains("hidden")) $("code").textContent = CN.resultCode(events); };
+
+  const monday = CN.noteMonday(new Date());
+  const D = CN.scheduleFor(CN.DATA, monday);
+  const dayName = (n, long) => CN.addDays(monday, n).toLocaleDateString("en-US", long ? { weekday: "long", month: "short", day: "numeric" } : { weekday: "short", month: "short", day: "numeric" });
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const li = (left, right, cls) => { const r = el("li"); r.appendChild(el("span", "", left)); r.appendChild(el("span", cls || "", right)); return r; };
+  const signed = n => (n > 0 ? "+" : "") + CN.money(n);
+
+  const f = CN.forecast(D);
+  const payDay = f.lowestDay;
+  $("noteDate").textContent = dayName(0);
+  $("firm").textContent = D.firm;
+  $("kicker").textContent = "Payroll on " + dayName(payDay, true);
+  $("bigShort").textContent = CN.money(f.lowest);
+  $("headline").textContent = "You're " + CN.money(f.shortBy) + " short for payroll.";
+  $("unpaidTitle").textContent = D.unpaid.length + " finished jobs still unpaid: " + CN.money(CN.unpaidTotal(D));
+
+  // Fixed icons (no data goes into markup).
+  const iconBuilding = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5l8-2v18M12 9h8v12M8 8h.01M8 12h.01M8 16h.01M16 13h.01M16 17h.01"/></svg>';
+  const iconHouse = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9H3z"/><path d="M10 20v-5h4v5"/></svg>';
+  D.unpaid.forEach((u, i) => {
+    const row = el("div", "job");
+    const ic = el("div", "ico"); ic.innerHTML = i === 0 ? iconBuilding : iconHouse;
+    const t = el("div", "t", u.label);
+    t.appendChild(el("br")); t.appendChild(el("span", "pill", "Invoiced " + u.daysSinceInvoice + " days ago"));
+    row.appendChild(ic); row.appendChild(t); row.appendChild(el("div", "amt", CN.money(u.amount)));
+    $("unpaid").appendChild(row);
+  });
+
+  $("week").appendChild(li("In the bank today", CN.money(D.cashToday)));
+  f.steps.forEach(s => {
+    const m = D.moves.find(x => x.id === s.id);
+    $("week").appendChild(li(dayName(s.day) + ": " + m.label, signed(s.amount), s.amount < 0 ? "neg" : "pos"));
+  });
+  const low = li("Lowest point, " + dayName(payDay), CN.money(f.lowest), "neg"); low.className = "low";
+  $("week").appendChild(low);
+
+  $("howRows").appendChild(li("In the bank today", "Bank feed, read Monday 6:00 am"));
+  D.moves.forEach(m => $("howRows").appendChild(li(m.label, m.source)));
+  $("howRows").appendChild(li("Unpaid jobs", "Invoices in QuickBooks with no payment"));
+
+  D.followUp.forEach(f => {
+    const b = el("button", "plan"); b.setAttribute("data-plan", f.id);
+    b.appendChild(el("b", "", f.label));
+    $("plans").appendChild(b);
+  });
+
+  // The chart: one line for two weeks, red below zero. Numbers only, built from the data.
+  const svg = $("chart"), series = CN.dailySeries(D, 21);
+  const draw = () => {
+    const W = svg.clientWidth, H = svg.clientHeight, padL = 6, padR = 6, padT = 14, padB = 22;
+    if (!W || !H) return;
+    const vals = series.map(d => d.balance), max = Math.max(...vals, 0), min = Math.min(...vals, 0);
+    const x = d => padL + d * (W - padL - padR) / (series.length - 1);
+    const y = v => padT + (max - v) * (H - padT - padB) / (max - min);
+    let path = "M" + x(0) + "," + y(series[0].balance);
+    for (let i = 1; i < series.length; i++) path += " L" + x(i) + "," + y(series[i - 1].balance) + " L" + x(i) + "," + y(series[i].balance);
+    const z = y(0), area = path + " L" + x(series.length - 1) + "," + z + " L" + x(0) + "," + z + " Z";
+    const lx = x(payDay), ly = y(series[payDay].balance);
+    const anchor = lx > W - 60 ? "end" : "middle";
+    svg.innerHTML =
+      '<defs><clipPath id="below"><rect x="0" y="' + z + '" width="' + W + '" height="' + (H - z) + '"/></clipPath>' +
+      '<clipPath id="above"><rect x="0" y="0" width="' + W + '" height="' + z + '"/></clipPath></defs>' +
+      '<path d="' + area + '" fill="#2b8a3e" opacity=".10" clip-path="url(#above)"/>' +
+      '<path d="' + area + '" fill="#c92a2a" opacity=".16" clip-path="url(#below)"/>' +
+      '<line x1="0" x2="' + W + '" y1="' + z + '" y2="' + z + '" stroke="#5d6b78" stroke-dasharray="3 4"/>' +
+      '<text x="' + (W - 2) + '" y="' + (z - 5) + '" text-anchor="end" font-size="11" fill="#5d6b78">zero</text>' +
+      '<path d="' + path + '" fill="none" stroke="#0f2a44" stroke-width="2.5" stroke-linejoin="round"/>' +
+      '<circle cx="' + lx + '" cy="' + ly + '" r="5" fill="#c92a2a" stroke="#fff" stroke-width="2"/>' +
+      '<text x="' + x(0) + '" y="' + (H - 4) + '" font-size="11.5" fill="#5d6b78">Today</text>' +
+      '<text x="' + lx + '" y="' + (H - 4) + '" text-anchor="' + anchor + '" font-size="11.5" font-weight="700" fill="#c92a2a">Payroll</text>';
+  };
+  const ro = new ResizeObserver(draw); ro.observe(svg);
+
+  // Bottom sheet
+  const openSheet = (title, btn) => { $("sheetTitle").textContent = title; btn.after($("sheet")); $("sheet").classList.remove("hidden"); btn.scrollIntoView({ behavior: "smooth", block: "start" }); };
+  const closeSheet = () => { $("sheet").classList.add("hidden"); actButtons.forEach(b => b.classList.remove("on")); };
+  $("back").addEventListener("click", () => { log("back"); closeSheet(); });
+
+  $("start").addEventListener("click", () => {
+    log("open");
+    $("intro").classList.add("hidden");
+    $("note").classList.remove("hidden");
+    window.scrollTo(0, 0);
+    draw();
+  });
+
+  $("howBtn").addEventListener("click", () => { log("how"); $("how").classList.toggle("hidden"); });
+
+  const verdict = shortBy => shortBy > 0
+    ? el("div", "verdict bad", "Even if this works, you're still " + CN.money(shortBy) + " short on " + dayName(payDay) + ".")
+    : el("div", "verdict good", "If both pay before " + dayName(payDay) + ", payroll is covered.");
+  const showMore = () => $("more").classList.remove("hidden");
+  const outcome = text => { $("outcome").textContent = text; $("outcome").classList.remove("hidden"); };
+  const approve = (act, label, done) => {
+    const b = el("button", "primary", label);
+    b.addEventListener("click", () => {
+      log("approve:" + act);
+      b.disabled = true; b.textContent = "Approved (demo: nothing was sent)";
+      outcome(done + " (demo: nothing was sent).");
+      showMore();
+      setTimeout(() => { $("more").scrollIntoView({ behavior: "smooth", block: "start" }); }, 700);
+    });
+    return b;
+  };
+
+  const titles = { chase: "Chase the 2 unpaid invoices", deposit: "Ask for a deposit", delay: "Move the supply house bill", self: "You'll handle it", else: "Something else" };
+  const actButtons = document.querySelectorAll("[data-act]");
+  actButtons.forEach(btn => btn.addEventListener("click", () => {
+    const act = btn.getAttribute("data-act");
+    log("action:" + act);
+    actButtons.forEach(b => b.classList.toggle("on", b === btn));
+    const p = $("panel"); p.textContent = "";
+    const w = CN.whatIf(D, act);
+    if (act === "chase") {
+      p.appendChild(el("p", "sub", "Ledger Desk drafted two reminders. You approve, and they go from your email."));
+      D.unpaid.forEach(u => p.appendChild(el("div", "draft", "Hi, a quick reminder that the invoice for " + u.label.split(":")[0] + " (" + CN.money(u.amount) + ") was sent " + u.daysSinceInvoice + " days ago. You can pay it by card from the invoice link. Thank you!")));
+      p.appendChild(verdict(w.shortBy));
+      p.appendChild(approve(act, "Approve both reminders", "Reminders approved"));
+    } else if (act === "deposit") {
+      p.appendChild(el("p", "sub", D.nextJob.label + " (" + CN.money(D.nextJob.amount) + ") starts " + dayName(D.nextJob.startsDay) + "."));
+      p.appendChild(el("div", "draft", "Hi, to hold your install date, we ask for a deposit of " + CN.money(D.nextJob.deposit) + " this week. Here's the payment link. Thank you!"));
+      p.appendChild(verdict(w.shortBy));
+      p.appendChild(approve(act, "Approve the deposit request", "Deposit request approved"));
+    } else if (act === "delay") {
+      p.appendChild(el("p", "sub", "A note to the supply house, for you to approve."));
+      p.appendChild(el("div", "draft", "Hi, could we move the bill due " + dayName(D.moves.find(m => m.id === "bill").day) + " to after " + dayName(payDay) + "? Thanks for working with us."));
+      p.appendChild(verdict(w.shortBy));
+      p.appendChild(approve(act, "Approve the note", "Note to the supply house approved"));
+    } else if (act === "self") {
+      p.appendChild(el("p", "", "OK. You'll handle it yourself."));
+      showMore();
+    } else if (act === "else") {
+      p.appendChild(el("p", "", "What would you do instead? This stays on this page. It's not in your summary."));
+      const t = el("textarea"); t.setAttribute("aria-label", "What would you do instead");
+      p.appendChild(t);
+      showMore();
+    }
+    openSheet(titles[act], btn);
+  }));
+
+  document.addEventListener("click", e => {
+    const b = e.target.closest && e.target.closest("[data-plan]");
+    if (!b) return;
+    const id = b.getAttribute("data-plan");
+    log("plan:" + id);
+    document.querySelectorAll("[data-plan]").forEach(x => x.classList.toggle("on", x === b));
+    $("planNote").textContent = id === "not-now" ? "Got it." : "Thanks. Send your summary below and I'll be in touch.";
+    finish();
+  });
+
+  function finish() { $("code").textContent = CN.resultCode(events); $("done").classList.remove("hidden"); }
+  $("finish").addEventListener("click", () => { log("done"); finish(); $("done").scrollIntoView({ behavior: "smooth" }); });
+
+  $("copy").addEventListener("click", () => {
+    $("code").textContent = CN.resultCode(events);
+    const text = CN.composeReply($("code").textContent, $("ownWords").value);
+    const fallback = () => {
+      $("code").textContent = text; // show exactly what to copy, their words included
+      const r = document.createRange(); r.selectNodeContents($("code"));
+      const s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      $("copied").textContent = "Selected. Press and hold (or Ctrl/Cmd+C) to copy.";
+    };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => { $("copied").textContent = "Copied. Paste it into your reply."; }, fallback);
+      else fallback();
+    } catch (err) { fallback(); }
+  });
+}
+</script>
+</body>
+</html>

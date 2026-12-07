@@ -19,6 +19,8 @@ Said at the start of every conversation, before the first question, whatever the
 
 A person who answers by reply never hears the script, so every outreach message carries this line before they answer: "I keep answers without your name or your company's name, in notes that are part of a public course project." If they answer, the reply itself stays in my mailbox, and only an anonymized note goes in the repo. Consent for a written answer is recorded as `consent_notes = yes` only if I later talk to them and ask; a written answer on its own leaves both consent columns empty.
 
+*Added 7 December 2026 (step 14), drafted by Claude, my "yes" at 12:26 UTC:* an emailed prototype session counts only if the person pressed "I agree, open Monday's note" under the page's consent line, so their summary shows `consent: yes`. A summary without it is not used.
+
 ## Rules
 
 - **Ask everyone on the call, every time, before recording.** If anyone says no, or doesn't answer clearly, don't record. Florida, one of my two states, makes recording lawful "when all of the parties to the communication have given prior consent" ([Florida Statutes 934.03(2)(d)](https://www.flsenate.gov/Laws/Statutes/2026/934.03), opened 6 December 2026). Other states' rules were not checked; asking everyone, every time, is the strictest version, so it is the one I follow everywhere.

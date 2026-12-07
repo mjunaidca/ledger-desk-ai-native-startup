@@ -1,0 +1,142 @@
+TAP version 13
+# Subtest: 1. the gap the note shows is the sum of the lines it shows: short by $6,400
+ok 1 - 1. the gap the note shows is the sum of the lines it shows: short by $6,400
+  ---
+  duration_ms: 0.733702
+  type: 'test'
+  ...
+# Subtest: 2. the lowest point falls on payroll Friday
+ok 2 - 2. the lowest point falls on payroll Friday
+  ---
+  duration_ms: 0.167326
+  type: 'test'
+  ...
+# Subtest: 3. the two unpaid jobs total $8,200, and chasing both closes the gap with $1,800 left
+ok 3 - 3. the two unpaid jobs total $8,200, and chasing both closes the gap with $1,800 left
+  ---
+  duration_ms: 0.120156
+  type: 'test'
+  ...
+# Subtest: 4. moving the supply house bill does NOT fix it: still short $500 (the page must say so)
+ok 4 - 4. moving the supply house bill does NOT fix it: still short $500 (the page must say so)
+  ---
+  duration_ms: 0.168578
+  type: 'test'
+  ...
+# Subtest: 5. a deposit on the next job leaves it short $3,460
+ok 5 - 5. a deposit on the next job leaves it short $3,460
+  ---
+  duration_ms: 0.078204
+  type: 'test'
+  ...
+# Subtest: 6. ignoring changes nothing
+ok 6 - 6. ignoring changes nothing
+  ---
+  duration_ms: 0.063608
+  type: 'test'
+  ...
+# Subtest: 7. the note's Monday is the Monday on or before today, for every day of a week
+ok 7 - 7. the note's Monday is the Monday on or before today, for every day of a week
+  ---
+  duration_ms: 0.225573
+  type: 'test'
+  ...
+# Subtest: 8. the gap day is a Friday 18 days after the note's Monday (2+ weeks ahead, as O2 asks), even across a month end
+ok 8 - 8. the gap day is a Friday 18 days after the note's Monday (2+ weeks ahead, as O2 asks), even across a month end
+  ---
+  duration_ms: 0.087881
+  type: 'test'
+  ...
+# Subtest: 9. the result line records what they did, in order, with times
+ok 9 - 9. the result line records what they did, in order, with times
+  ---
+  duration_ms: 0.342649
+  type: 'test'
+  ...
+# Subtest: 10. someone who opens it and does nothing gets an honest 'none' line
+ok 10 - 10. someone who opens it and does nothing gets an honest 'none' line
+  ---
+  duration_ms: 0.201062
+  type: 'test'
+  ...
+# Subtest: 11. the last plan tapped wins (people change their minds)
+ok 11 - 11. the last plan tapped wins (people change their minds)
+  ---
+  duration_ms: 0.147479
+  type: 'test'
+  ...
+# Subtest: 12. the result line never carries typed text, an email address or a phone number
+ok 12 - 12. the result line never carries typed text, an email address or a phone number
+  ---
+  duration_ms: 0.112428
+  type: 'test'
+  ...
+# Subtest: 13. the data is marked made-up, and the firm's name says so on screen
+ok 13 - 13. the data is marked made-up, and the firm's name says so on screen
+  ---
+  duration_ms: 0.208714
+  type: 'test'
+  ...
+# Subtest: 14. the page makes no network calls and stores nothing
+ok 14 - 14. the page makes no network calls and stores nothing
+  ---
+  duration_ms: 1.117114
+  type: 'test'
+  ...
+# Subtest: 15. no price is shown: the last question asks for a follow-up, not a plan (decision 12:11 UTC)
+ok 15 - 15. no price is shown: the last question asks for a follow-up, not a plan (decision 12:11 UTC)
+  ---
+  duration_ms: 0.692424
+  type: 'test'
+  ...
+# Subtest: 16. every number the page shows comes from the data: the page's own text has no dollar figures
+ok 16 - 16. every number the page shows comes from the data: the page's own text has no dollar figures
+  ---
+  duration_ms: 0.20445
+  type: 'test'
+  ...
+# Subtest: 17. the chart's daily balances: 21 days, flat until a move, and payroll day is the low point
+ok 17 - 17. the chart's daily balances: 21 days, flat until a move, and payroll day is the low point
+  ---
+  duration_ms: 0.173378
+  type: 'test'
+  ...
+# Subtest: 18. the reply keeps what they did and what they said apart, and only holds words they typed
+ok 18 - 18. the reply keeps what they did and what they said apart, and only holds words they typed
+  ---
+  duration_ms: 0.060492
+  type: 'test'
+  ...
+# Subtest: 19. a very long note is cut at 500 characters
+ok 19 - 19. a very long note is cut at 500 characters
+  ---
+  duration_ms: 0.039302
+  type: 'test'
+  ...
+# Subtest: 20. every id on the page is used once (a repeated id once hid the owner's own words)
+ok 20 - 20. every id on the page is used once (a repeated id once hid the owner's own words)
+  ---
+  duration_ms: 0.151788
+  type: 'test'
+  ...
+# Subtest: 21. payroll that would land on Christmas or New Year's Day moves to the business day before
+ok 21 - 21. payroll that would land on Christmas or New Year's Day moves to the business day before
+  ---
+  duration_ms: 0.134899
+  type: 'test'
+  ...
+# Subtest: 22. the line says consent only when the owner pressed 'I agree, open Monday's note' (the 'open' event)
+ok 22 - 22. the line says consent only when the owner pressed 'I agree, open Monday's note' (the 'open' event)
+  ---
+  duration_ms: 0.084246
+  type: 'test'
+  ...
+1..22
+# tests 22
+# suites 0
+# pass 22
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 55.602781
