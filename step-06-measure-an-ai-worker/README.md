@@ -24,7 +24,7 @@ A worker you can't measure is a worker you can't sell, price or improve. In this
 
 ## Why this step matters
 
-"It seems to work" is how founders end up with a product that is right 80 percent of the time and priced as if it were right every time. A golden set and a cost per job turn opinions into numbers you can defend to a customer, an investor and yourself. You will build on them in steps 13, 16, 25 and 35.
+"It seems to work" is how founders end up with a product that is right 80 percent of the time and priced as if it were right every time. A golden set and a cost per job turn opinions into numbers you can defend to a customer, an investor and yourself. You will build on them in steps 13, 16, 25 and 36.
 
 ## Why this technology for a startup: evaluation and cost per job
 
@@ -119,7 +119,7 @@ Look at our golden-set scores and our price per job with me. Which number would 
 
 ## Practice questions
 
-> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all ten against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 51](../step-51-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
+> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all ten against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
 
 **1.** A founder improves their worker's prompt for two weeks, checking it each day against the same twenty cases, and the score climbs from 70 to 95 percent. A new customer's jobs score 72 percent. What most likely happened? *Choose one.*
 

@@ -8,6 +8,8 @@ A **one-person unicorn** is a private startup valued at $1 billion or more that 
 
 The idea became widely discussed in 2024, when OpenAI's CEO, Sam Altman, [said he expected AI to make a one-person billion-dollar company possible](https://fortune.com/2024/02/04/sam-altman-one-person-unicorn-silicon-valley-founder-myth/). Be clear about where things stand: as of late 2026, no solo-founder company has been confirmed at that value. But lean, AI-enabled startups already show how much one founder can create. Base44, an AI app builder that its solo founder, Maor Shlomo, started without outside funding, was [bought by Wix in June 2025 for about $80 million plus earn-out payments](https://www.nasdaq.com/press-release/wix-further-expands-vibe-coding-acquisition-base44-hyper-growth-startup-simplifies), about six months after launch, when its whole team was still under ten people.
 
+Altman came back to the idea in December 2026. On [the a16z podcast, from 32:02](https://www.youtube.com/watch?v=oXqDllZfe5g&t=1922s) with Ben Horowitz and Erik Torenberg, he said startups that are "mega users of AI", such as those with "three founders and a gigantic fleet of agents", give a glimpse of where the economy is heading, and that some of them have only now got there ([Business Insider's report](https://www.businessinsider.com/sam-altman-openai-agents-startups-future-economy-business-2026-12)). He described many agents coordinating on a single problem, imagined a fleet of 10,000 of them working together without a leader, and said companies are still not ambitious enough with what these models can do. The same report gives a smaller, concrete case: Rachel Woods, a cofounder of AMP, estimates that her eight-person company would need about twice as many people without its AI systems. Read both as claims, not proof. Altman runs a company that sells AI, the 10,000-agent fleet is an illustration rather than something anyone has shown, three founders are not one, and the AMP figure is the founder's own estimate. What they support is the direction this academy builds toward: a few people, with AI doing much of the work, running a company that once needed many more.
+
 Treat the one-person unicorn as a direction, not a promise. A unicorn is rare for any company, with any number of founders. This academy grades the skills you show and reports your traction as it is ([SUBMITTING](../SUBMITTING.md#9-how-each-step-is-graded)), and it never grades a valuation. Its aim is a company that delivers valuable work to real customers and keeps running without you. That is the foundation any unicorn is built on.
 
 ## One human, AI in three roles
@@ -22,9 +24,9 @@ A founding pair is still welcome: two founders and AI are stronger than one. You
 
 ## How AI makes solo scale possible, and where you practise it
 
-- **Execution leverage.** AI now does routine coding, testing, customer support, writing and operations that used to need a team. Claude Code or Codex builds your product in the build steps (16 to 24), and your own AI Workers run your company's back office in step 45.
-- **Lower overhead.** Cloud infrastructure that costs nothing when idle, usage-based models and digital payments let one person launch and serve customers worldwide with small fixed costs. You deploy in step 5, know your numbers in step 35, get paid in step 36 and sell across borders with [Founding across borders](founding-across-borders.md).
-- **Founder focus.** You spend your time on product direction, decisions, trust and key relationships, not on managing headcount. Step 41 builds your founder operating system, and every step's **Talk it through with your co-founder** prompt is where you make decisions.
+- **Execution leverage.** AI now does routine coding, testing, customer support, writing and operations that used to need a team. Claude Code or Codex builds your product in the build steps (16 to 24), and your own AI Workers run your company's back office in step 46.
+- **Lower overhead.** Cloud infrastructure that costs nothing when idle, usage-based models and digital payments let one person launch and serve customers worldwide with small fixed costs. You deploy in step 5, know your numbers in step 36, get paid in step 37 and sell across borders with [Founding across borders](founding-across-borders.md).
+- **Founder focus.** You spend your time on product direction, decisions, trust and key relationships, not on managing headcount. Step 42 builds your founder operating system, and every step's **Talk it through with your co-founder** prompt is where you make decisions.
 
 ## From a profitable company to a unicorn
 
@@ -33,9 +35,9 @@ A profitable AI-native company and a unicorn need many of the same things, but n
 | Question | Where you answer it |
 | --- | --- |
 | Is the market big enough? Work back from the valuation you want to the revenue and customers it needs, and plan the adjacent markets if one isn't enough | Step 10, the road to scale |
-| Does growth compound? Name your growth loops and network effects with a measure for each, or say there are none yet | Step 44, growth loops |
-| Would you survive losing your biggest platform? | Step 44, the platform cut-off test |
-| What does outside money cost? A cap table, dilution over several rounds, and when not to raise | Step 48, raising |
+| Does growth compound? Name your growth loops and network effects with a measure for each, or say there are none yet | Step 45, growth loops |
+| Would you survive losing your biggest platform? | Step 45, the platform cut-off test |
+| What does outside money cost? A cap table, dilution over several rounds, and when not to raise | Step 49, raising |
 
 "A strong, profitable company in a smaller market" is a good outcome, and the academy grades it the same as a venture-scale plan when the evidence is honest.
 
@@ -43,10 +45,10 @@ A profitable AI-native company and a unicorn need many of the same things, but n
 
 | Risk | Why it matters | Where the academy answers it |
 | --- | --- | --- |
-| **The bottlenecks stay human** | Finding a high-value problem, earning customer trust and handling regulation and compliance still need human judgment and domain expertise | Real interviews and a gate before you build (steps 9 to 15); a qualified professional signs the rules (step 8); security and compliance as product work (steps 24, 32 and 46) |
-| **Generic output** | Relying on generic AI output makes a product feel like everyone else's, without human taste and oversight | Your expert's rules and skills (steps 4 and 8), the review contract (step 8), evals against a golden set (step 6) and your moat (step 44) |
-| **Burnout and isolation** | Running a high-stakes company alone is heavy work, without the built-in checks of a founding team | A human advisory circle you meet each quarter (an experienced founder, a technical reviewer, a professional in your field, cohort peers; see [the README](../README.md#one-human-and-ai-claude-code-or-codex-as-your-co-founder-developer-and-domain-expert)); your AI as the co-founder who is always available; Dr. Gilsdorf rounds and a review by the other company's AI before each commit; project defences; a founder operating system (step 41); and a company that runs on workers while you are away (step 45) |
-| **No one checks the founder** | One person can fool themselves | Stage gates passed only with real evidence (steps 15, 27, 41 and 50); "hear the case against" prompts; a decision log; honest exits pass and fabrication fails |
+| **The bottlenecks stay human** | Finding a high-value problem, earning customer trust and handling regulation and compliance still need human judgment and domain expertise | Real interviews and a gate before you build (steps 9 to 15); a qualified professional signs the rules (step 8); security and compliance as product work (steps 24, 33 and 47) |
+| **Generic output** | Relying on generic AI output makes a product feel like everyone else's, without human taste and oversight | Your expert's rules and skills (steps 4 and 8), the review contract (step 8), evals against a golden set (step 6) and your moat (step 45) |
+| **Burnout and isolation** | Running a high-stakes company alone is heavy work, without the built-in checks of a founding team | A human advisory circle you meet each quarter (an experienced founder, a technical reviewer, a professional in your field, cohort peers; see [the README](../README.md#one-human-and-ai-claude-code-or-codex-as-your-co-founder-developer-and-domain-expert)); your AI as the co-founder who is always available; Dr. Gilsdorf rounds and a review by the other company's AI before each commit; project defences; a founder operating system (step 42); and a company that runs on workers while you are away (step 46) |
+| **No one checks the founder** | One person can fool themselves | Stage gates passed only with real evidence (steps 15, 27, 42 and 51); "hear the case against" prompts; a decision log; honest exits pass and fabrication fails |
 
 ## What stays yours
 

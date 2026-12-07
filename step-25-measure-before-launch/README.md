@@ -19,7 +19,7 @@ Before your first user arrives, you decide what success would look like, so you 
 
 ## Why this step matters
 
-After launch, every number looks like good news if you want it to. Targets written before the first user, with a definition of a false positive, make your step 27 verdict honest. And usage rows built in now become your contribution statement (step 35) and your learning loop (step 42).
+After launch, every number looks like good news if you want it to. Targets written before the first user, with a definition of a false positive, make your step 27 verdict honest. And usage rows built in now become your contribution statement (step 36) and your learning loop (step 43).
 
 ## The trap to avoid
 
@@ -116,7 +116,7 @@ Ask me to predict our activation, retention, revenue and referral numbers for th
 
 ## Practice questions
 
-> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all ten against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 51](../step-51-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
+> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all ten against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
 
 **1.** Why does the academy ask founders to write product-market fit targets before the first user arrives? *Choose one.*
 

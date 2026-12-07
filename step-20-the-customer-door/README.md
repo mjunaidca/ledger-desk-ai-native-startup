@@ -30,7 +30,7 @@ A cross-company leak is the one mistake a multi-tenant startup can't apologize i
 ## Why this technology for a startup: Better Auth with organizations
 
 - **What it is.** An open-source TypeScript sign-in library that runs in your own Worker, stores its tables in your own Neon database, and, with its organization plugin, gives you companies, members, roles and invitations.
-- **Why a founder uses it.** Your customers are companies, not just people, and you own the sign-in, its data and its cost. Its single sign-on plugin is there when enterprise customers ask (step 46).
+- **Why a founder uses it.** Your customers are companies, not just people, and you own the sign-in, its data and its cost. Its single sign-on plugin is there when enterprise customers ask (step 47).
 - **What it solves.** Who is calling, for which company, with what right, on every request.
 - **Alternatives.** A hosted sign-in service such as Clerk or Auth0 (less to run, a monthly bill per user, your users in their database), or building sign-in yourself (don't).
 
@@ -135,7 +135,7 @@ Challenge my role table: for each role, argue that it lets a real customer's sta
 
 ## Practice questions
 
-> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all ten against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 51](../step-51-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
+> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all ten against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
 
 **1.** A startup's API reads the company from a "company" field in each request body, then sets it with `set_config` for Neon's row-level security. Which change fixes the design? *Choose one.*
 

@@ -20,7 +20,7 @@ A price is a hypothesis too, and the cheapest time to test it is before you buil
 ## Why this technology for a startup: a cost model as code
 
 - **What it is.** A small TypeScript module that computes the cost of one job from its parts (tokens per kind of work, model prices, runtime, review minutes) and the contribution at a given price, with tests.
-- **Why a founder uses it.** Numbers in code can be tested, changed in one place and run for many scenarios, and steps 16, 18 and 35 replace its guesses with measurements.
+- **Why a founder uses it.** Numbers in code can be tested, changed in one place and run for many scenarios, and steps 16, 18 and 36 replace its guesses with measurements.
 - **What it solves.** Prices set by feel, and costs nobody added up.
 - **Alternatives.** A spreadsheet (fine for a first look, but hard to test and easy to break), or no model at all.
 
@@ -105,7 +105,7 @@ Negotiate with me: you are a buyer from my target profile who thinks my price is
 
 ## Practice questions
 
-> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all ten against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 51](../step-51-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
+> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all ten against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
 
 **1.** A founder plans to set the price after building the product. What does the academy say goes wrong? *Choose one.*
 
