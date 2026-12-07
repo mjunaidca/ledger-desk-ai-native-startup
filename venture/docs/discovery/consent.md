@@ -1,6 +1,6 @@
 # What I say before every conversation
 
-Drafted by Claude on 6 December 2026 (03:05 UTC) from step 11's README and `docs/privacy-and-evidence.md`; reviewed by Claude at 13:05 UTC (written replies, the recording rule's source, and how to ask for deletion were added). I read the first draft at 12:24 UTC ("all look ok except for outreach"); this version is not yet confirmed by me. Changed by Claude on 7 December 2026 (05:22 UTC) after the Codex review: the script and the written line now say that the no-name notes are public and read by a reviewer and an AI, and the deletion promise says what can't be removed from history.
+Drafted by Claude on 6 December 2026 (03:05 UTC) from step 11's README and `docs/privacy-and-evidence.md`; reviewed by Claude at 13:05 UTC (written replies, the recording rule's source, and how to ask for deletion were added). I read the first draft at 12:24 UTC ("all look ok except for outreach"); Changed by Claude on 7 December 2026 (05:22 UTC) after the Codex review: the script and the written line now say that the no-name notes are public and read by a reviewer and an AI, and the deletion promise says what can't be removed from history. Confirmed by me in the chat on 7 December 2026 at 05:50 UTC, after reading it: "consent is ok, I read".
 
 ## On a call: the script
 

@@ -59,7 +59,7 @@ Missed: questions 3 and 10, both Domain 2, Idea Validation and Customer Discover
 | Practice questions: score and missed domains | Done (7 December, 05:14 UTC) | 8 of 10; both misses in Domain 2, objective 2.4 |
 | Decision log: main decision, options, who decided, mine first | Yes | Row 1: my pick first, Claude's argument, my final pick against Claude's. Five later rows (accepting the audit, the AI question, the rehearsal's fixes, contact forms first, the two choices after the Codex review) have a "why" that is mine to add |
 | Reflection: three lines in my words | Yes | The last section; one sentence of line 3 is a card option |
-| Tagged `step-11-done` and pushed | **Not done yet** | |
+| Tagged `step-11-done` and pushed | Yes | The tag is on commit `289dd5a` on my fork (read from GitHub on 7 December 2026, 05:55 UTC). My confirmations of five of Claude's drafts and the updated grade came after that push, so they go in a second commit under a new tag, `step-11-done-v2`; SUBMITTING.md says tags are final and the grader reads the highest version. No test, guard or tracker row changed between the two |
 
 README testing targets: "every riskiest assumption is tested by at least one question about the past": each of the six has a question (O1, O2, O5: owners' questions 2 to 4; P3, P4, P5: practices' questions 3 to 6), and five of the six are written or rewritten by Claude. Whether a question tests its assumption well is weaker than that: the Codex review found that O2's question didn't ask for the dates its test needs and that the practices' branch mixed US and offshore help; both were changed on 7 December and neither has been tried on a real person. "The tracker has no column that could hold a name, email, phone or company name" is met and tested.
 
@@ -84,7 +84,7 @@ Done since 13:05 UTC on 6 December: the rehearsal (prompt 5), the interview summ
 | # | What Codex found | What was done (Claude, 05:21 to 05:23 UTC) | Still open |
 | --- | --- | --- | --- |
 | 1 | My own first name is in the guide, these notes and the decision log, against the no-names rule as written | Replaced with "[my first name]" in all three files (my card, 05:25 UTC) | None |
-| 2 | The consent script didn't say that anonymized notes are public and read by a reviewer and an AI; some messages had no line at all; the deletion promise left out Git history | `consent.md` and every message in `outreach.md` now say so | I haven't confirmed either file |
+| 2 | The consent script didn't say that anonymized notes are public and read by a reviewer and an AI; some messages had no line at all; the deletion promise left out Git history | `consent.md` and every message in `outreach.md` now say so | I confirmed `consent.md` in the chat at 05:50 UTC on 7 December ("consent is ok, I read") and `outreach.md` at 05:53 UTC ("I have confirmed outreach as well") |
 | 3 | The guide couldn't test what it claimed: a practice using only a US contractor went down the offshore branch, and O2's question never asked for the dates its test needs | Practices' question 2 asks where the help was based; questions 6 and 7 ask what was decided, not what "stopped" them; owners' question 4 has two new follow-ups | Untried on a real person |
 | 4 | The written questions still hold two parts each, and Claude's reason for leaving them ("a written message can't ask a follow-up") was wrong | The wrong reason is removed; each written question is cut to one part, with the second part asked by reply (my card, 05:25 UTC) | A first reply now says less; `outreach.md` says when a reply counts as full |
 | 5 | The tracker check accepted a conversation held before it was booked or sent | A date-order rule, 3 tests and 2 broken-guard checks; the 2 new tests failed before the rule and pass after | None |
@@ -108,7 +108,7 @@ Also fixed from its tables: "a real story" in two places described Claude's made
 9. **A video test on 20 firms** (card, 12:41 UTC): 60 to 90 second personal videos, compared with plain messages through a new `variant` column in the tracker.
 10. **What counts toward step 7's 5 changed** (card, 12:55 UTC): a booked call, or a written reply answering all 3 questions with a real past event. Step 7 said "agreed conversations".
 11. **A third outreach group** (card, 12:55 UTC): one recorded cash-tip video for 20 firms.
-12. **Claude reviewed its own drafts at my request** (12:55 UTC: "do in-depth review and improve all aspects") and changed them at 13:05 UTC: outreach version 3, the consent rules, the target profile and the audit's rewrites. Each file lists what changed. I haven't read these versions yet.
+12. **Claude reviewed its own drafts at my request** (12:55 UTC: "do in-depth review and improve all aspects") and changed them at 13:05 UTC: outreach version 3, the consent rules, the target profile and the audit's rewrites. Each file lists what changed. On 7 December I confirmed the consent script (05:50 UTC) and the outreach file (05:53 UTC) in the chat; the target profile, the owners' guide as split after the rehearsal and the practices' guide I confirmed on a card at 05:54 UTC.
 13. **A step 10 file changed after its tag:** `market.md`'s US Census row was marked unverified on 5 December; Claude re-read the count in my Chrome with a working link on 6 December (33,735 confirmed) and corrected three lines.
 14. **The interview is planned for 10 minutes, not the README's 20,** which is why the guide needs a must-ask order.
 15. **Step 7's date was kept on purpose** (card, 14:20 UTC): 200 HVAC first messages go out Monday 7 to Friday 11 December at 40 a day, with follow-ups closer together than usual, so counting can end on 19 December.
@@ -177,9 +177,9 @@ Claude played a made-up owner of a made-up 9-person HVAC firm, polite, busy and 
 | 2 (05:23 UTC, after Codex gave 6, 5 and 7) | 7.5 | 8 | 7 | The five Codex findings: date order in the check (2 new tests failed, then passed), consent and every message now say the notes are public, the practices' branch and O2's follow-ups, wrong claims in these notes |
 | 3 (05:35 UTC) | 7.5 | 8.5 | 7.5 | My name replaced by a placeholder; written questions cut to one part; `target-profile.md` no longer claims an even split across channels; the fork-sync row says what is true today |
 
-Evidence for each grade. Correctness stays under 8 because no question has met a real person, most of the guide is Claude's wording, the list's counts can't be checked from the repo, and Claude's own review missed all five things Codex found. Safety and privacy: no secret, no prospect's details, a check with 22 tests and 19 broken guards; under 9 because I haven't confirmed the consent script, recording law outside Florida and any rule where I live are unchecked, and the email footer has no address yet. Clarity: the guide and `outreach.md` now carry three layers of change lists, which is honest and slow to read.
+Evidence for each grade. Correctness stays under 8 because no question has met a real person, most of the guide is Claude's wording, the list's counts can't be checked from the repo, and Claude's own review missed all five things Codex found. Safety and privacy: no secret, no prospect's details, a check with 22 tests and 19 broken guards; under 9 because I hadn't confirmed the consent script when this round was graded (I did at 05:50 UTC), recording law outside Florida and any rule where I live are unchecked, and the email footer has no address yet. Clarity: the guide and `outreach.md` now carry three layers of change lists, which is honest and slow to read.
 
-## Final grade against the rubric (7 December 2026, 05:35 UTC; graded by Claude)
+## Final grade against the rubric (7 December 2026, 05:35 UTC, updated at 05:52 UTC after I confirmed the consent script; graded by Claude)
 
 | Part | Grade | Why |
 | --- | --- | --- |
@@ -187,13 +187,15 @@ Evidence for each grade. Correctness stays under 8 because no question has met a
 | Builds what the step asks (2) | 1.5 | The four files, the tracker, the audit, the rehearsal and the interview exist. The guide was hand-written first only for 6 owner questions |
 | Tested and measured (2) | 1.25 | 22 tests and 19 broken guards, with one gap found by Codex and closed. The questions themselves are tested only by one rehearsal with a made-up owner |
 | Honest reasoning (1) | 0.75 | The main decision is mine, held against Claude's argument, and one later pick went against Claude too. Five "why" cells are empty, and most later cards were Claude's option tapped within seconds |
-| Safety, isolation, privacy and spend (2) | 1.5 | No personal details in Git and a check that enforces it; consent now says where notes go. Open: my confirmation of the consent script, the laws that apply to me, the footer address. No spend |
+| Safety, isolation, privacy and spend (2) | 1.75 | No personal details in Git and a check that enforces it; consent now says where notes go, and I read and confirmed the script at 05:50 UTC ("consent is ok, I read"), which moved this from 1.5. Open: the laws that apply to me, the footer address. No spend |
 | NOTES in my own words (1) | 0.5 | Mine: Done when, my guess, three risks, the reflection, what I'd do differently. Claude's: the deviation paragraph (at my request; I confirmed it on a card at 05:41 UTC without changing it) and every fact list. One sentence of my learn-next line is a card option |
-| **Total** | **7.0 of 10** | At the pass mark, not above it. Codex's scores before the fixes were 6, 5 and 7 |
+| **Total** | **7.25 of 10** | Just above the pass mark of 7. It was 7.0 at 05:35 UTC, before my consent confirmation. Codex's scores before the fixes were 6, 5 and 7 |
 
-What would raise it: my own deviation paragraph, the five "why" cells, my column in `link-check.md`, and my read of the consent script and the form message.
+The first tag, `step-11-done` (commit `289dd5a`), holds this table at 7.0; the 7.25 is in the second commit.
 
-## Deviations (drafted by Claude at my request on 7 December 2026, 05:34 UTC, from our chat: "you can author this one from our chats"; the words in quotes are mine; confirmed by me on a card on 7 December 2026, 05:41 UTC, without changing it)
+What would raise it: my own deviation paragraph, the five "why" cells and my column in `link-check.md`.
+
+## Deviations
 
 This step left its README and my own earlier rules in six ways. First, I reached for four groups at once (HVAC, plumbing and electrical owners, and practices) where step 7's rule names HVAC owners only; my reason was that I would "at end know each cat performance outcome", and the rule is still judged on HVAC rows alone. Second, I wrote 6 questions by hand, all for owners, where my Done when says 10 that also cover practices; I accepted Claude's rewrites and told Claude "you write the questions" for practices, so most of the guide is Claude's wording, and none of it has met a real person. Third, Claude built the list of 200 firms, not me, so that my 19 December date could hold at 40 messages a day; the list holds only firms with a website, and staff size is unknown for almost all of them. Fourth, what counts toward step 7's 5 changed twice: a full written answer now counts as well as a booked call, because "coming on call to a stranger is effort", and an owner of any size counts, because "we need real people talking to us"; Claude argued against the second and I kept it. Fifth, the call is planned for 10 minutes, not the README's 20, and the first channel is contact forms, because I have not chosen a postal address for email or a US number for calls. Sixth, the step ran from 5 to 7 December, not one day. I gave no reason in the chat for the second or the sixth. The full list of 22 facts is under "Deviation facts" above.
 

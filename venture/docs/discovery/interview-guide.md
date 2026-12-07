@@ -75,7 +75,7 @@ All six are for owners. None yet for practices (P3, P4, P5).
 
 If the owner says yes, the consent lines in `consent.md` come next, before the first question.
 
-**Not settled yet (listed by Claude):** `consent.md`'s script, which Claude drafted and I haven't confirmed, introduces me as "the founder of a small company called Ledger Desk (working name)", based in Pakistan, with accounting training. My opening says "a software builder and teacher". Both can be true; which one an owner hears is my choice, and the two files should then say the same thing.
+**Not settled yet (listed by Claude):** `consent.md`'s script, which Claude drafted and I confirmed on 7 December 2026 at 05:50 UTC, introduces me as "the founder of a small company called Ledger Desk (working name)", based in Pakistan, with accounting training. My opening says "a software builder and teacher". Both can be true; which one an owner hears is my choice, and the two files should then say the same thing.
 
 ### How I ask (drafted by Claude from the rehearsal on 7 December 2026; confirmed by me on a card at 04:34 UTC, the option Claude recommended)
 
@@ -85,7 +85,7 @@ If the owner says yes, the consent lines in `consent.md` come next, before the f
 4. **"It hasn't happened" is an answer.** Several questions ask about the last time something went wrong. If nothing comes to mind, I write that down and move on; I don't push for an example. (Added on 7 December after the Codex review.)
 5. **If one question is pushed back** ("why do you need to know what I pay?"), I give a true reason, say how the answer is kept (no name and no company name, as in `consent.md`), and offer a rough range or to skip that one question. I don't offer to end the call. **My answer, in my words:** not written yet; my three tries are in `NOTES.md`.
 
-### The owners' guide as it now stands (assembled by Claude from the rows I accepted; split into one question at a time on 7 December 2026, 04:36 UTC, after the rehearsal; not yet read back by me)
+### The owners' guide as it now stands (assembled by Claude from the rows I accepted; split into one question at a time on 7 December 2026, 04:36 UTC, after the rehearsal; read and confirmed by me on a card on 7 December 2026 at 05:54 UTC)
 
 Each numbered line is the one question I ask. The lines under it are follow-ups, asked one at a time.
 
@@ -134,7 +134,7 @@ Each numbered line is the one question I ask. The lines under it are follow-ups,
 - **`problem.md` is not edited.** Its step 12 wording for O1 ("How did you cover payroll and bills that week?") assumes a gap; step 12 uses question 3 above instead. The pass, inconclusive and fail thresholds in `problem.md` stay as they are.
 - **The three questions in `outreach.md`** are the openers of questions 2, 3 and 4 above, one part each since 7 December; the follow-ups are asked by reply. If I change one here, it changes there too.
 
-## 4. The practices' guide (drafted by Claude on 6 December 2026, 19:40 UTC, at my request; not written by me first, and not yet confirmed by me)
+## 4. The practices' guide (drafted by Claude on 6 December 2026, 19:40 UTC, at my request; not written by me first; read and confirmed by me on a card on 7 December 2026 at 05:54 UTC)
 
 **Where it comes from:** the step 12 questions I kept for P3, P4, P5 and P9 in `venture/docs/problem.md` (step 9, after Codex's review), and the two screening questions in `target-profile.md`. Claude changed the wording only where a question assumed its answer; the table under the questions shows each change. The pass, inconclusive and fail results in `problem.md` are unchanged.
 

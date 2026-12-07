@@ -1,6 +1,6 @@
 # Outreach messages and follow-ups
 
-Version 3, drafted by Claude on 6 December 2026 (13:05 UTC). Not yet confirmed by me. The history:
+Version 3, drafted by Claude on 6 December 2026 (13:05 UTC); the whole file, with its later changes, confirmed by me in the chat on 7 December 2026 at 05:53 UTC ("I have confirmed outreach as well"). The history:
 
 - **Version 1** (03:05 UTC) asked for 20 minutes and read like a sales email. My review (12:24 UTC): "too Claude pilled and generic. I get similar questions every week on email, it's just bad and blocked by me... Coming on call to a stranger is effort."
 - **Version 2** (12:42 UTC) made the ask smaller and added the video test (my decisions, in the decision log).
@@ -75,7 +75,7 @@ Practices (screening questions, drafted by Claude; my own hand-written practice 
 | Practices' question 2, if yes | "Where were they based?" |
 | Practices' question 3 | "Why was that?" |
 
-**What the cut changes (Claude's note, not yet confirmed by me):** a first reply now says less, so one reply can answer all 3 questions without any date, amount or job in it. The rule for what counts keeps its words (decision log, 6 December): all 3 answered, each with a real past event. So a reply counts as `answered_full` only once the thread, the first reply plus my follow-ups, holds a real past event for each question, or a plain "that hasn't happened". Until then it is `answered_partial`.
+**What the cut changes (Claude's note; part of the file I confirmed at 05:53 UTC on 7 December):** a first reply now says less, so one reply can answer all 3 questions without any date, amount or job in it. The rule for what counts keeps its words (decision log, 6 December): all 3 answered, each with a real past event. So a reply counts as `answered_full` only once the thread, the first reply plus my follow-ups, holds a real past event for each question, or a plain "that hasn't happened". Until then it is `answered_partial`.
 
 **A risk in question 1 for owners:** asking a stranger what they pay is personal. After the cut, the first message asks only who did the books, and the cost is asked in my reply, once they have answered something. O5 (owners already pay someone) still decides whether owners are buyers at all.
 
@@ -101,7 +101,7 @@ Practices (screening questions, drafted by Claude; my own hand-written practice 
 > [my first name]
 > [postal address] · Reply "no" and I won't write again.
 
-### Contact form on the firm's own site (the first channel, from 7 December 2026; my card at 04:37 UTC, the option Claude recommended; the text below is Claude's draft and not yet confirmed by me)
+### Contact form on the firm's own site (the first channel, from 7 December 2026; my card at 04:37 UTC, the option Claude recommended; the text below is Claude's draft, confirmed by me with the rest of this file at 05:53 UTC)
 
 Email needs a postal address in its footer and calls need a US number, and I have chosen neither yet. A firm's own contact form needs neither, so the first messages go there. Tracker `channel`: `web_form`.
 
