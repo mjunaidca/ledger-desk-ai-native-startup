@@ -1,0 +1,2 @@
+# Copy to .dev.vars (git-ignored). Never commit the real file.
+DATABASE_URL=postgresql://USER:PASSWORD@HOST/ledger_desk?sslmode=require

@@ -1,0 +1,19 @@
+{
+  // Ledger Desk product Worker (step 16: three foundations side by side, dev only).
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ledger-desk-dev",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "durable_objects": {
+    "bindings": [
+      { "name": "PI_WORKER", "class_name": "PiWorker" },
+      { "name": "SDK_WORKER", "class_name": "SdkWorker" },
+      { "name": "MANAGED_WORKER", "class_name": "ManagedWorker" }
+    ]
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["PiWorker", "SdkWorker", "ManagedWorker"] }
+  ],
+  "observability": { "enabled": true }
+}
