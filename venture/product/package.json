@@ -8,15 +8,20 @@
   "scripts": {
     "dev": "wrangler dev",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "eval": "cd evals && EVAL_MAX_USD=1 promptfoo eval --no-cache -o results/eval.json",
+    "eval:view": "cd evals && promptfoo view -n",
+    "check:golden": "esbuild scripts/check-golden-asserts.ts --bundle --platform=node --format=esm --outfile=.wrangler/tmp/check-golden.mjs --log-level=warning && node .wrangler/tmp/check-golden.mjs"
   },
   "dependencies": {
+    "@ai-sdk/anthropic": "~4.0.115",
     "@anthropic-ai/sdk": "^1.18.0",
     "@earendil-works/pi-ai": "~1.8.0",
     "@earendil-works/pi-durable": "~1.8.0",
     "@openai/agents": "~0.23.1",
     "@openai/agents-extensions": "~0.23.1",
     "agents": "~0.35.0",
+    "ai": "~7.1.1",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -24,7 +29,8 @@
     "@cloudflare/workers-types": "^5.20261207.1",
     "typescript": "^7.0.2",
     "vitest": "~4.1.0",
-    "wrangler": "^4.171.1"
+    "wrangler": "^4.171.1",
+    "promptfoo": "^0.127.0"
   },
   "allowScripts": {
     "esbuild@0.28.1": true,

@@ -1,0 +1,43 @@
+# Guards broken on purpose, one at a time, then restored (2026-12-08 04:06 UTC, cloud shell, recorded model, no key)
+
+## 3. Money in code: get_spend drops the return credit
+× test/get-spend.test.ts > get_spend > adds up November's parts and materials exactly, in cents, with the line count 8ms
+× test/get-spend.test.ts > get_spend > counts the return credit as a minus, and leaves out 31 October and 1 December 1ms
+✓ test/get-spend.test.ts > get_spend > answers another category from the same books 1ms
+✓ test/get-spend.test.ts > get_spend > says there are no books for a month it doesn't have, never zero 0ms
+✓ test/get-spend.test.ts > get_spend > refuses a category that isn't on the list, so the model can't invent one 1ms
+✓ test/get-spend.test.ts > get_spend > refuses a month that isn't YYYY-MM 0ms
+✓ test/get-spend.test.ts > get_spend > changes nothing: the books are the same after two calls, and both calls agree 0ms
+× test/get-spend.test.ts > get_spend > formats the answer the model sees with dollars and cents, the month by name and the line count 9ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+Tests  3 failed | 5 passed (8)
+
+## 4. No books is not zero: a month without books returns $0.00
+✓ test/get-spend.test.ts > get_spend > adds up November's parts and materials exactly, in cents, with the line count 3ms
+✓ test/get-spend.test.ts > get_spend > counts the return credit as a minus, and leaves out 31 October and 1 December 1ms
+✓ test/get-spend.test.ts > get_spend > answers another category from the same books 1ms
+× test/get-spend.test.ts > get_spend > says there are no books for a month it doesn't have, never zero 7ms
+✓ test/get-spend.test.ts > get_spend > refuses a category that isn't on the list, so the model can't invent one 1ms
+✓ test/get-spend.test.ts > get_spend > refuses a month that isn't YYYY-MM 1ms
+✓ test/get-spend.test.ts > get_spend > changes nothing: the books are the same after two calls, and both calls agree 0ms
+✓ test/get-spend.test.ts > get_spend > formats the answer the model sees with dollars and cents, the month by name and the line count 11ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+Tests  1 failed | 7 passed (8)
+
+## 2. Durable storage: Pi opened on in-memory storage instead of the object's SQLite
+× test/worker-contract.test.ts > Pi Durable > 1. answers from the tool: calls get_spend for parts and materials in November, and states its exact total 64ms
+× test/worker-contract.test.ts > Pi Durable > 2. refuses a question outside its job without calling the tool 16ms
+× test/worker-contract.test.ts > Pi Durable > 3. survives being killed after the tool answered and before the final reply 34ms
+✓ test/worker-contract.test.ts > Pi Durable > 4. the same message twice with the same request key gives one answer and one run 22ms
+× test/worker-contract.test.ts > Pi Durable > 5. two different questions at the same moment are both answered, each with its own right total 24ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+Tests  4 failed | 1 passed | 10 skipped (15)
+
+## 1. Same request key twice: ask() submits under a new random key instead of the caller's
+✓ test/worker-contract.test.ts > Pi Durable > 1. answers from the tool: calls get_spend for parts and materials in November, and states its exact total 80ms
+✓ test/worker-contract.test.ts > Pi Durable > 2. refuses a question outside its job without calling the tool 27ms
+× test/worker-contract.test.ts > Pi Durable > 3. survives being killed after the tool answered and before the final reply 53ms
+× test/worker-contract.test.ts > Pi Durable > 4. the same message twice with the same request key gives one answer and one run 64ms
+✓ test/worker-contract.test.ts > Pi Durable > 5. two different questions at the same moment are both answered, each with its own right total 46ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+Tests  2 failed | 3 passed | 10 skipped (15)

@@ -1,0 +1,26 @@
+# Live kill on Pi Durable, wrangler dev on the founder's Mac, 8 December 2026 (times UTC)
+# Method: send the job question, kill 'wrangler dev' (pkill -f), read the Durable Object's local SQLite while dead,
+# restart wrangler dev, send the same conversation and the same requestId again. Model: claude-sonnet-5-5.
+
+## Attempt 1 (kill about 1 s after send; where it landed is unknown: the store was not read while dead)
+conversation live-pi-kill-10921
+sent 04:42:56.3N
+killed wrangler dev 04:42:57
+first call returned: {"foundation":"pi","conversation":"live-pi-kill-10921","requestId":"k1","sent_at_utc":"2026-12-08T04:42:56Z","raw":""}
+restarted, ready 04:43:00
+second call (04:43:04): {"foundation":"pi","conversation":"live-pi-kill-10921","requestId":"k1","sent_at_utc":"2026-12-08T04:43:00Z","reply":{"requestId":"k1","status":"done","answer":"Last month (November 2026) you spent $8,546.52 on parts and materials, across 13 lines. These figures come from made-up test books, not real accounts."},"ms":4054,"usage":{"model":"claude-sonnet-5-5","calls":2,"input":6,"output":128,"cacheRead":1789,"piCatalogCostUsd":0.0014708999999999998},"record":{"toolRuns":[{"category":"parts_materials","month":"2026-11"}],"answers":1}}
+
+## Attempt 2 (kill about 1.5 s after send; store read while dead)
+conversation live-pi-kill2-2924
+sent 04:44:24
+killed wrangler dev 04:44:26 (about 1.5 s after send)
+first call returned: {"foundation":"pi","conversation":"live-pi-kill2-2924","requestId":"k1","sent_at_utc":"2026-12-08T04:44:24Z","raw":""}
+store while dead: tool_runs=1 pi_entries=4
+restarted, ready 04:44:29
+second call (04:44:32): {"foundation":"pi","conversation":"live-pi-kill2-2924","requestId":"k1","sent_at_utc":"2026-12-08T04:44:29Z","reply":{"requestId":"k1","status":"done","answer":"In November 2026, you spent $8,546.52 on parts and materials. That total covers 13 lines. These figures come from made-up test books, not real accounts."},"ms":3151,"usage":{"model":"claude-sonnet-5-5","calls":2,"input":6,"output":128,"cacheRead":1789,"piCatalogCostUsd":0.0014708999999999998},"record":{"toolRuns":[{"category":"parts_materials","month":"2026-11"}],"answers":1}}
+store after: tool_runs=1 pi_entries=5
+
+## What happened (attempt 2)
+Killed after get_spend had answered (tool_runs=1, 4 Pi entries stored) and before the final reply.
+After the restart, the same requestId finished the stored run: one final answer, $8,546.52 and 13 lines, tool_runs still 1, 5 Pi entries.
+The HTTP call open at the kill got no answer (empty body); the answer came on the second call.

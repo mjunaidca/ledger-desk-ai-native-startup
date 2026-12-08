@@ -1,20 +1,26 @@
 # Step 16 notes
 
-**Done when, final** Done when the worker that answers 'parts and materials last month' runs in venture/product/ on Pi Durable, the Agents SDK, and Managed Agents, each one killed mid-run with what happened written in NOTES; the economy model is scored on 10 golden questions with its cost per job; and foundation-memo.md picks one foundation, priced with my step 13 numbers, and says what would change it, by 19 December 2026.
-
-*Graded 8.5/10 by Claude: checkable part by part and can be met whatever the numbers say. Two things to know: building Managed Agents hands-on goes beyond the README (which asks only for its price) and adds about 2 hours; and 19 December is the same day step 15's exit is chosen, so the memo may be written before the gate is decided. It doesn't say the same tests must pass on every foundation (the README's testing target), which the spec will carry.*
+**Done when** the worker that answers 'parts and materials last month' runs in venture/product/ on Pi Durable, the Agents SDK, and Managed Agents, each one killed mid-run with what happened written in NOTES; the economy model is scored on 10 golden questions with its cost per job; and foundation-memo.md picks one foundation, priced with my step 13 numbers, and says what would change it, by 19 December 2026.
 
 **How we worked on this step:** Claude and I worked on it together as co-founders. I make the decisions; Claude researches, drafts, checks and argues against my picks. Sections marked "my words" are mine, with only spelling fixed. Everything else was worked out between us and written down by Claude.
 
-## Where the step stands (Claude, 7 December 2026, 21:45 UTC)
+## Where the step stands (Claude, updated 8 December 2026, 10:09 UTC)
 
-Started 7 December 2026 at 21:44 UTC. Nothing built yet. No cloud resource created, no package installed, no code written.
+Started 7 December 2026 at 21:44 UTC. Built and measured on 8 December 2026; see "What I did" below. No `step-16-done` tag until `step-15-done` exists (my guard from step 12).
 
 ## Facts for my deviation paragraph (listed by Claude; the paragraph is mine to write)
 
 - Step 16's prerequisite is "Step 15, with a decision to proceed or to start as a service first". Step 15 has no decision yet: its exit is chosen by 19 December 2026 (step 15 `NOTES.md`). I chose on 7 December 2026 at 06:16 UTC to build step 16 in parallel, with two guards (`venture/docs/decision-log.md`, step 12 section): each day's outreach is done before any build work, and `step-16-done` is tagged only after `step-15-done` exists.
 - The guard's trigger is fewer than 40 first messages on a weekday from 7 to 11 December. Monday 7 December: 39 sent by 18:00 UTC; at 21:37 UTC the approved batch of 44 was moved from Tuesday to that night, and at 21:39 UTC the step 12 tracker (`venture/evidence/discovery-tracker.csv`) showed 83 rows sent with first_sent_date 2026-12-07. The guard was met for 7 December. On 8 December 2026 at 03:57 UTC I said build work may go ahead that day ("what ever see 80 are done so we are ok for today", spelling fixed only); which clock the guard counts by for 9 to 11 December (Pakistan date or the tracker's date) is not decided yet.
 - Step 00 tests 1, 2 and 4 must be retaken before this step (README, Prerequisites). On 3 December 2026 test 2 failed and tests 1 and 4 were not taken (step 00 `NOTES.md`).
+- Step 6 left "effort level update testing" open until step 16. Step 16 scored Haiku 5.5 at its default effort only, so it is still open (`venture/docs/learn-next-tracker.md`).
+- The checklist asks for `venture/product/CLAUDE.md` to pin the versions and point to the Pi docs. By my rule (8 December 2026, 04:15 UTC) all of that is in `venture/product/AGENTS.md`, and `CLAUDE.md` is only `@AGENTS.md`, which loads it for Claude Code.
+- The step asks the learner to write the spec. Claude drafted `venture/product/spec.md` and I confirmed it ("read full spec confirmed", 03:56 UTC) before any worker code.
+- Managed Agents was killed only in the recorded test (against a test double of Anthropic's servers), not live. Pi and the SDK were killed live.
+
+## Deviations (drafted by Claude at my request, 8 December 2026, 10:21 UTC, from the facts above; confirmed by me at 10:48 UTC)
+
+I started step 16 on 7 December 2026, before step 15's gate has an exit (it is chosen by 19 December), which the step's prerequisites ask for first. I chose that on 7 December at 06:16 UTC ("so we continue 12 keep working and won't pause building") with two guards: each day's outreach is done before any build work, and `step-16-done` is tagged only after `step-15-done` exists; outreach was done first on 7 and 8 December (80 first messages on the tracker), and which clock the guard uses for 9 to 11 December is not decided yet. I have not retaken step 00 tests 1, 2 and 4; I will on 13 December 2026. The step asks me to write the spec: Claude drafted `venture/product/spec.md` and I confirmed it at 03:56 UTC, and the spec and its 23 failing tests were committed before any worker code (9a625fa). I built Managed Agents hands-on, beyond the price-only comparison the step asks for, but it was killed only in the recorded test against a test double of Anthropic's servers, not live; Pi Durable and the Agents SDK were killed live on my Mac. The versions and the instruction to read the Pi docs are in `venture/product/AGENTS.md`, with `CLAUDE.md` only importing it, because, in my words at 04:15 UTC, "this way it works for all agents and agents.md is open standard". The effort-level test left open from step 6 was not run here: Haiku 5.5 was scored at its default effort only.
 
 ## My first pick for the foundation (my words, 7 December 2026, 22:42 UTC; spelling fixed only)
 
@@ -44,10 +50,54 @@ Q2. Does the Agents SDK failing the kill test rule it out?
 
 Also: all rules go in AGENTS.md, and CLAUDE.md only holds `@AGENTS.md`, "so it works for all agents and AGENTS.md is an open standard". Done in venture/product/ at 04:15 UTC.
 
+Golden questions (venture/product/evals/golden/cases.jsonl, drafted by Claude): "10 checks look ok" (my words, 8 December 2026, 04:36 UTC).
+
+## What happened when each one was killed mid-run (listed by Claude from the evidence files, 8 December 2026, 08:06 UTC)
+
+- **Pi Durable:** recorded test passed. Live on my Mac (04:44 UTC): killed after get_spend answered and before the reply; after the restart the same request finished the stored run, one answer ($8,546.52, 13 lines), the tool ran once (`venture/product/evidence/live-kill-pi.txt`).
+- **OpenAI Agents SDK:** recorded test failed, as expected. Live (07:52 UTC): the run was lost; the same request after the restart ran the whole job again and was billed again; get_spend ran twice for one question (`live-kill-sdk.txt`).
+- **Claude Managed Agents:** recorded test passed against a test double of Anthropic's servers: the session finished on Anthropic's side while our worker was dead, and the restarted worker read the answer from the session history. Not killed live (`kill-records.md`).
+
 ## What I did
 
-Not done yet.
+- Wrote my Done when and first pick (the OpenAI Agents SDK) before seeing Claude's pick; confirmed the spec Claude drafted (03:56 UTC) and the 10 golden questions (04:36 UTC).
+- Committed the spec and 23 failing tests before any worker code (9a625fa, 04:19 UTC).
+- Built the same read-only worker three times in `venture/product/`: Pi Durable on Cloudflare (5 of 5 tests), the OpenAI Agents SDK (4 of 5; it loses the run when killed, as the step expects) and Claude Managed Agents (5 of 5 against a recorded test double). Broke each guard on purpose and saw its test fail (`evidence/broken-guards-*.txt`).
+- Ran all three live on my Mac on Claude Sonnet 5.5 (9 of 9 right), killed Pi and the SDK live mid-run, and scored the economy model (Haiku 5.5) on the 10 golden questions twice. About $0.13 spent in all.
+- Wrote `foundation-memo.md` priced with step 13's numbers; picked Pi Durable (card 08:28 UTC, words 09:26 UTC), with what would change it at steps 29 and 38.
+- Codex review (09:51 UTC): 6 of 10. Fixed: the spec's confirmation label, three golden checks made stricter and tried on 14 good and bad answers, the eval's spend cap described honestly; eval run again with cache-write costs.
+
+## Gilsdorf grades (graded by Claude, 8 December 2026, 10:08 UTC, read and confirmed by me at 10:48 UTC, against SUBMITTING.md section 9)
+
+| Part | Before Codex | Codex | Now | Evidence |
+| --- | --- | --- | --- | --- |
+| Real evidence (2) | 1.75 | 1.5 | 1.75 | `evidence/live-runs.jsonl`, `live-kill-pi.txt`, `live-kill-sdk.txt`, `economy-eval-2.json`; Managed Agents killed only in the recorded test |
+| Builds what the step asks (2) | 2 | 1.5 | 2 | three workers; memo priced per foundation on step 13's job mix as well as one question × 400 (10:12 UTC) |
+| Tested and measured (2) | 2 | 1 | 1.75 | 24 tests, broken guards, `golden-asserts-check-2.txt`, eval run 2; one run per question is not a rate |
+| Honest reasoning (1) | 0.75 | 0.5 | 0.75 | memo's argument against, corrected claims; my 04:15 answer on the kill is now in the reason, but the stars and caching still carry most of it |
+| Safety, isolation, privacy, spend (2) | 1.75 | 1.5 | 2 | key only in git-ignored `.dev.vars`, live endpoint off by default, spend caps, about $0.13 spent; the idle Managed agent and environment are not billed (pricing page read 10:18 UTC) |
+| NOTES in my own words (1) | 0 | 0 | 0.75 | interview, reflection and what I would do differently in my words (the last picked from Claude's options); the deviation paragraph drafted by Claude at my request |
+| **Total** | | **6** | **9** | |
+
+## What I would do differently (my words, 8 December 2026, 10:45 UTC: I joined Claude's options a and b)
+
+Next time I would run the live kill on every foundation, including Managed Agents, before writing the memo, because in this step one of the three rests on a recorded test only. And I would try each eval check on bad answers before running the eval, because in this step Codex found three checks that passed wrong answers.
 
 ## Practice questions (8 December 2026, 03:41 UTC)
 
 Answered on my own, without AI. Score: 10 out of 10. Misses: none (all ten are Domain 4). Scored by Claude from the answer key's letters only.
+
+## Co-founder interview (my words, 8 December 2026, 09:48 UTC; spelling fixed only)
+
+1. **The problem the foundation choice solves:** "In layer 1 of Universal AI App reaches customers two ways, as a standalone AI Worker and as an interactive connector and apps inside Claude and ChatGPT. The foundation we choose here runs both so we run experiment and decide the best agent harness."
+2. **Who has it:** "It is our problem as we are building the solutions here. For owner and reviewer what matters is output and reliability."
+3. **Why me:** "As a solo founder it falls under my job tasks to build responsibly the universal AI app agent harness."
+   Rewritten (my words, 10:17 UTC, from Claude's frame; spelling fixed only, and "you've" changed to "I've" at my request at 10:45 UTC): "I'm suited because I've already has the raw material, the 4 years experience and the SDKs I've used, so I can ship reliably at pace that most founders can't."
+4. **What I don't know yet:** "I have been building AI products for about 4 years, have used most of managed and open-source agents SDK. Still with Pi it is my first interaction so I will be comparing and evaluating it on each stage."
+5. **What scares me:** "And Cloudflare build their agents SDK on many where Pi is one example for running durable object store so this needs careful review. What if they drop Pi or don't maintain it well"
+
+## Reflection (my words, 8 December 2026, 09:48 UTC; spelling fixed only)
+
+- **What I learned:** I have learned about Pi agent harness and how Cloudflare Durable Objects support it. The live experiment proved that it is better than agents SDK and cheaper than managed Claude agents platform.
+- **What was hard and how I got past it:** The start was a bit stiff as I had to open up for a new package for agents when I know others well. Once I decided to run experience I was past this hesitation.
+- **What I will learn next:** How good is Pi harness with Durable Objects in real for real products; we will know this by Dec 24 as we build step 29.

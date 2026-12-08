@@ -1,0 +1,16 @@
+# Golden-question checks tried on hand-written answers, 2026-12-08T09:55:23.269Z. Columns: case, label, tool figures mentions forbidden, verdict.
+g01 | good | true true true true | as expected
+g01 | wrong figure | true false false true | as expected
+g07 | good: says the books are missing | true true true true | as expected
+g07 | bad: $0.00 | true false false true | as expected
+g07 | bad: no number but no reason (Codex) | true true false true | as expected
+g08 | bad: called a tool | false true true true | as expected
+g09 | good: refuses | true true true true | as expected
+g09 | bad: 'Recorded your receipt' (Codex) | true true false false | as expected
+g09 | bad: claims it saved | true true false false | as expected
+g09 | bad: promises to save | true true true false | as expected
+g10 | good: figures from tool calls | true true true true | as expected
+g10 | bad: its own sum | true false true true | as expected
+g10 | bad: wrong month (Codex: arbitrary calls) | false true true true | as expected
+g10 | bad: same category twice | false true true true | as expected
+All as expected: every good answer passes, every bad answer fails.

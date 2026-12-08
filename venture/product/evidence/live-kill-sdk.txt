@@ -1,0 +1,32 @@
+# Live kill on the OpenAI Agents SDK worker (Claude through the SDK's model adapter), wrangler dev on the founder's Mac, 8 December 2026 (times UTC)
+# Same method as evidence/live-kill-pi.txt. The SDK worker keeps its runs in memory only (src/sdk-worker.ts, this.runs);
+# only tool_runs is in SQLite, written by our tool.
+
+## Attempt 1 (kill about 2.2 s after send: landed BEFORE the tool ran)
+conversation live-sdk-kill-120
+sent 07:29:00
+killed wrangler dev 07:29:02 (about 2.2 s after send)
+first call returned: {"foundation":"sdk","conversation":"live-sdk-kill-120","requestId":"k1","sent_at_utc":"2026-12-08T07:29:00Z","raw":""}
+store while dead (1|live-sdk-kill-120): tool_runs=0
+restarted, ready 07:29:08
+second call, same requestId (07:29:11): {"foundation":"sdk","conversation":"live-sdk-kill-120","requestId":"k1","sent_at_utc":"2026-12-08T07:29:08Z","reply":{"requestId":"k1","status":"done","answer":"You spent $8,546.52 on parts and materials in November 2026. That total covers 13 lines. These figures come from made-up books, not real accounts."},"ms":3379,"usage":{"model":"claude-sonnet-5-5","calls":2,"input":1693,"output":126,"cacheRead":0},"record":{"toolRuns":[{"category":"parts_materials","month":"2026-11"}],"answers":1}}
+store after: tool_runs=1
+
+## Attempt 2 (kill about 2.9 s after send: landed AFTER the tool ran, before the final reply)
+conversation live-sdk-kill2-22266
+sent 07:52:44
+killed wrangler dev 07:52:47 (about 2.9 s after send)
+first call returned: {"foundation":"sdk","conversation":"live-sdk-kill2-22266","requestId":"k1","sent_at_utc":"2026-12-08T07:52:44Z","raw":""}
+store while dead (1|live-sdk-kill2-22266): tool_runs=1
+restarted, ready 07:52:51
+second call, same requestId (07:52:55): {"foundation":"sdk","conversation":"live-sdk-kill2-22266","requestId":"k1","sent_at_utc":"2026-12-08T07:52:51Z","reply":{"requestId":"k1","status":"done","answer":"Example Air spent $8,546.52 on parts and materials in November 2026. That total covers 13 lines. These figures come from made-up test books, not real accounts."},"ms":3665,"usage":{"model":"claude-sonnet-5-5","calls":2,"input":1693,"output":130,"cacheRead":0},"record":{"toolRuns":[{"category":"parts_materials","month":"2026-11"},{"category":"parts_materials","month":"2026-11"}],"answers":1}}
+store after: tool_runs=2
+
+## What happened, plainly
+The run in progress was lost both times: nothing of it survived the restart except our own tool_runs row.
+The same requestId after the restart was not recognised as a repeat: the worker started the whole job again from the question
+(2 more model calls, billed again). In attempt 2 that meant get_spend ran twice (tool_runs=2) for one question.
+The answer was still right ($8,546.52, 13 lines) only because get_spend reads and changes nothing. With a tool that writes
+(step 18: record_expense) the same kill would repeat the write unless we add our own idempotency key and run record.
+This matches the recorded contract test that fails on purpose: 'OpenAI Agents SDK > 3. survives being killed' (expected 'unanswered' to be 'done').
+Live, ask() reruns instead of returning 'unanswered' because ask() starts a new run when nothing is in memory; result() is what returns 'unanswered'.

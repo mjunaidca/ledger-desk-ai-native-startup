@@ -245,3 +245,23 @@ Claude's view, from this step's files and messages. Written on 7 December 2026 a
 **In one line (Claude):** the founder's best move was bringing a real job post that showed what the work is worth on the open market; his weakest was setting a price and a contribution target before seeing the costs, which the model then corrected.
 
 **In my words:** Before this step I thought our price is just the same as what is paid to a bookkeeper. Now I know how to make a pricing model that breaks price to different units of work from AI inference and compute to domain experts minutes cost, because I have build a model for HVACs.
+
+## Step 16: Choose the foundation (7 to 8 December 2026)
+
+Claude's view, from this step's files and messages. Written on 8 December 2026 at 09:35 UTC, updated at 10:15 UTC after the Codex review; confirmed by me at 10:48 UTC.
+
+| | Before | After |
+| --- | --- | --- |
+| The foundation | A guess: "c" (the OpenAI Agents SDK), "but I am biased, don't know about b" | Pi Durable on Cloudflare, picked on a card after the evidence; my reason names GitHub stars, building over a managed service, and caching |
+| What I had tried | The Agents SDK, which I know well; Pi never | The same read-only worker built three times (Pi Durable, Agents SDK, Managed Agents), the same 5 failure tests written first and seen failing (23 of 23), then 5/5, 4/5 and 5/5 |
+| What a kill does | Not known | On my Mac, Pi was killed after the tool and before the reply and finished with one answer; the SDK lost the run, ran the whole job again and paid twice; Managed Agents' session finished on Anthropic's side (recorded, not live) |
+| What a foundation costs | Not known | On step 13's job mix, about $2.10 a customer month apart at most (under 2% of Books' contribution); the gap I saw was prompt caching, a default and not the foundation |
+| A cheaper model | Not tried on this worker | Haiku 5.5: 9 of 10 twice, at about a fifteenth of Sonnet's cost. Run 1 missed by adding money itself; run 2, with stricter checks, missed by calling missing books "empty". Sonnet dropped to 9 of 10 under the stricter checks |
+| Guards | | 8 broken on purpose across the three workers and the live endpoint; one break first passed, so test 4 was made stronger. After Codex (6 of 10), three golden checks were made stricter and tried on 14 good and bad answers |
+| What would change my pick | Not asked | Two measured triggers: a chart that won't stream into Claude after 3 days at step 38, or Pi resuming fewer than 7 of 10 killed runs at step 29 |
+
+**Not changed yet:** Managed Agents was not killed live; categorizing (the real job) was not run on any foundation; the reason for my pick doesn't name the live kill; step 15's gate is still open, so this step can't be tagged; step 00 tests 1, 2 and 4 wait for 13 December.
+
+**In one line (Claude):** the founder's best move was insisting on building all three hands-on instead of pricing one from a page, which is what produced the live kill evidence; his weakest was a reason that leaned on GitHub stars rather than the kill that ran on his own Mac.
+
+**In my words:**

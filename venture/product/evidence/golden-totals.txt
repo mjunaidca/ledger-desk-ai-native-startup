@@ -1,0 +1,21 @@
+# get_spend run in code over the made-up books, 8 December 2026 04:18 UTC. Columns: month, category, total cents, lines.
+2026-09 parts_materials no books for that month
+2026-09 fuel no books for that month
+2026-09 tools_equipment no books for that month
+2026-09 subcontractors no books for that month
+2026-09 office no books for that month
+2026-10 parts_materials 466705 5
+2026-10 fuel 99279 2
+2026-10 tools_equipment 32999 1
+2026-10 subcontractors 275000 1
+2026-10 office 7421 1
+2026-11 parts_materials 854652 13
+2026-11 fuel 96195 2
+2026-11 tools_equipment 18450 1
+2026-11 subcontractors 310000 1
+2026-11 office 5960 1
+2026-12 parts_materials 77777 1
+2026-12 fuel 0 0
+2026-12 tools_equipment 0 0
+2026-12 subcontractors 0 0
+2026-12 office 0 0

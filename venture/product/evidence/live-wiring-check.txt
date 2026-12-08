@@ -1,0 +1,9 @@
+Live wiring check, 8 December 2026 04:25 UTC, cloud shell, wrangler dev with LIVE_RUNS=on and a FAKE key
+("sk-ant-not-a-real-key"), so every call is refused and nothing is spent. Question: "What did we spend on parts and
+materials last month?". Proves each foundation reaches Anthropic with the key from .dev.vars and nothing else.
+
+pi       -> reply unanswered, reason "model_error" (Pi records the refused call; 0 tokens)
+sdk      -> AI_APICallError: invalid x-api-key
+managed  -> AuthenticationError: 401 invalid x-api-key (path /v1/sessions)
+
+Without LIVE_RUNS=on the endpoints answer 404 (test/live-guard.test.ts; its guard was broken on purpose and the test failed).

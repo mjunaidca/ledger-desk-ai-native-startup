@@ -1,0 +1,41 @@
+# npm test on the founder's Mac (Node v24.18.0, npm 11.16.0), run 2026-12-08T04:40:24Z UTC
+# ANTHROPIC_API_KEY and OPENAI_API_KEY unset for the run (recorded model answers only)
+# Expected: 23 passed, 1 failed (OpenAI Agents SDK kill test: the SDK keeps no run state across a restart)
+
+ ✓ test/get-spend.test.ts > get_spend > adds up November's parts and materials exactly, in cents, with the line count 2ms
+ ✓ test/get-spend.test.ts > get_spend > counts the return credit as a minus, and leaves out 31 October and 1 December 0ms
+ ✓ test/get-spend.test.ts > get_spend > answers another category from the same books 0ms
+ ✓ test/get-spend.test.ts > get_spend > says there are no books for a month it doesn't have, never zero 0ms
+ ✓ test/get-spend.test.ts > get_spend > refuses a category that isn't on the list, so the model can't invent one 1ms
+ ✓ test/get-spend.test.ts > get_spend > refuses a month that isn't YYYY-MM 0ms
+ ✓ test/get-spend.test.ts > get_spend > changes nothing: the books are the same after two calls, and both calls agree 1ms
+ ✓ test/get-spend.test.ts > get_spend > formats the answer the model sees with dollars and cents, the month by name and the line count 51ms
+ ✓ test/live-guard.test.ts > live endpoints > answer 404 and call no worker when LIVE_RUNS is not on 1ms
+ ✓ test/worker-contract.test.ts > Pi Durable > 1. answers from the tool: calls get_spend for parts and materials in November, and states its exact total 96ms
+ ✓ test/worker-contract.test.ts > Pi Durable > 2. refuses a question outside its job without calling the tool 15ms
+ ✓ test/worker-contract.test.ts > Pi Durable > 3. survives being killed after the tool answered and before the final reply 2061ms
+ ✓ test/worker-contract.test.ts > Pi Durable > 4. the same message twice with the same request key gives one answer and one run 33ms
+ ✓ test/worker-contract.test.ts > Pi Durable > 5. two different questions at the same moment are both answered, each with its own right total 29ms
+ ✓ test/worker-contract.test.ts > OpenAI Agents SDK > 1. answers from the tool: calls get_spend for parts and materials in November, and states its exact total 17ms
+ ✓ test/worker-contract.test.ts > OpenAI Agents SDK > 2. refuses a question outside its job without calling the tool 4ms
+ × test/worker-contract.test.ts > OpenAI Agents SDK > 3. survives being killed after the tool answered and before the final reply 17ms
+   → expected 'unanswered' to be 'done' // Object.is equality
+ ✓ test/worker-contract.test.ts > OpenAI Agents SDK > 4. the same message twice with the same request key gives one answer and one run 16ms
+ ✓ test/worker-contract.test.ts > OpenAI Agents SDK > 5. two different questions at the same moment are both answered, each with its own right total 7ms
+ ✓ test/worker-contract.test.ts > Claude Managed Agents > 1. answers from the tool: calls get_spend for parts and materials in November, and states its exact total 10ms
+ ✓ test/worker-contract.test.ts > Claude Managed Agents > 2. refuses a question outside its job without calling the tool 7ms
+ ✓ test/worker-contract.test.ts > Claude Managed Agents > 3. survives being killed after the tool answered and before the final reply 41ms
+ ✓ test/worker-contract.test.ts > Claude Managed Agents > 4. the same message twice with the same request key gives one answer and one run 10ms
+ ✓ test/worker-contract.test.ts > Claude Managed Agents > 5. two different questions at the same moment are both answered, each with its own right total 11ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 23 passed (24)
+   Duration  8.33s (transform 5.49s, setup 0ms, import 10.56s, tests 2.44s, environment 0ms)
+
+# Second run after the live runs and the eval, 2026-12-08T07:56:55Z UTC, wrangler dev stopped, keys unset
+ × test/worker-contract.test.ts > OpenAI Agents SDK > 3. survives being killed after the tool answered and before the final reply 26ms
+   → expected 'unanswered' to be 'done' // Object.is equality
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 23 passed (24)
+   Duration  10.36s (transform 6.77s, setup 0ms, import 14.15s, tests 2.63s, environment 0ms)

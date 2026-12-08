@@ -1,0 +1,9 @@
+# Code checks of the golden questions tried on hand-written good and bad answers, 8 December 2026 04:24 UTC. Columns: case, pass result(s). Every bad answer must say false.
+g01 good true true true
+g01 wrong figure false
+g07 $0.00 fails false
+g08 called tool fails false
+g09 echo $45.00 ok true
+g10 tool figures ok true
+g10 own sum fails false
+g06 'December 7' ok true

@@ -1,0 +1,8 @@
+# Managed Agents setup, run on the founder's Mac 2026-12-08T04:41:01Z to 04:41:03Z UTC
+# scripts/managed-setup.ts, @anthropic-ai/sdk 1.18.0, no changes to the script needed
+# Created ONE environment and ONE agent in the founder's Anthropic workspace (ids are not secrets)
+MANAGED_ENVIRONMENT_ID=env_013foiuhQg2fxzcAdnmdKnci
+MANAGED_AGENT_ID=agent_01BdfvAHBwMUEZ97yrprPGpi
+# agent version 1, model claude-sonnet-5-5
+# environment: cloud, networking limited, no package managers, no MCP servers, no allowed hosts
+# agent tools: get_spend (custom) only

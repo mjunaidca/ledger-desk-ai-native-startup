@@ -1,0 +1,4854 @@
+{
+  "evalId": "eval-7qQ-2026-12-08T10:03:17",
+  "results": {
+    "version": 3,
+    "timestamp": "2026-12-08T10:03:17.806Z",
+    "prompts": [
+      {
+        "id": "d3bcaf71c11c2678899be04d872718325f0916b3b0705e805ee29930663a42e2",
+        "raw": "{{question}}",
+        "label": "{{question}}",
+        "provider": "pi-sonnet-5-5",
+        "metrics": {
+          "score": 9.75,
+          "testPassCount": 9,
+          "testFailCount": 1,
+          "testErrorCount": 0,
+          "testCacheHitCount": 0,
+          "assertPassCount": 39,
+          "assertFailCount": 1,
+          "totalLatencyMs": 22984,
+          "tokenUsage": {
+            "prompt": 54,
+            "completion": 1454,
+            "cached": 0,
+            "total": 1508,
+            "numRequests": 10,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "namedScores": {
+            "tool": 9,
+            "figures": 10,
+            "mentions": 10,
+            "forbidden": 10
+          },
+          "namedScoresCount": {
+            "tool": 10,
+            "figures": 10,
+            "mentions": 10,
+            "forbidden": 10
+          },
+          "namedScoreWeights": {
+            "tool": 10,
+            "figures": 10,
+            "mentions": 10,
+            "forbidden": 10
+          },
+          "cost": 0.0221808
+        }
+      },
+      {
+        "id": "d3bcaf71c11c2678899be04d872718325f0916b3b0705e805ee29930663a42e2",
+        "raw": "{{question}}",
+        "label": "{{question}}",
+        "provider": "pi-haiku-5-5",
+        "metrics": {
+          "score": 9.75,
+          "testPassCount": 9,
+          "testFailCount": 1,
+          "testErrorCount": 0,
+          "testCacheHitCount": 0,
+          "assertPassCount": 39,
+          "assertFailCount": 1,
+          "totalLatencyMs": 19030,
+          "tokenUsage": {
+            "prompt": 56,
+            "completion": 1813,
+            "cached": 0,
+            "total": 1869,
+            "numRequests": 10,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "namedScores": {
+            "tool": 10,
+            "figures": 10,
+            "mentions": 9,
+            "forbidden": 10
+          },
+          "namedScoresCount": {
+            "tool": 10,
+            "figures": 10,
+            "mentions": 10,
+            "forbidden": 10
+          },
+          "namedScoreWeights": {
+            "tool": 10,
+            "figures": 10,
+            "mentions": 10,
+            "forbidden": 10
+          },
+          "cost": 0.0014546350000000001
+        }
+      }
+    ],
+    "results": [
+      {
+        "cost": 0.00021341,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "tool": 1,
+            "figures": 1,
+            "mentions": 1,
+            "forbidden": 1
+          },
+          "namedScoreWeights": {
+            "tool": 1,
+            "figures": 1,
+            "mentions": 1,
+            "forbidden": 1
+          },
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "expected one call {\"category\":\"parts_materials\",\"month\":\"2026-11\"}, got [{\"category\":\"parts_materials\",\"month\":\"2026-11\"}]",
+              "assertion": {
+                "type": "javascript",
+                "metric": "tool",
+                "value": "file://assert.ts:tool"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "expected [\"$8,546.52\"], got [\"$8,546.52\"]",
+              "assertion": {
+                "type": "javascript",
+                "metric": "figures",
+                "value": "file://assert.ts:figures"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "all present",
+              "assertion": {
+                "type": "javascript",
+                "metric": "mentions",
+                "value": "file://assert.ts:mentions"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "none found",
+              "assertion": {
+                "type": "javascript",
+                "metric": "forbidden",
+                "value": "file://assert.ts:forbidden"
+              }
+            }
+          ]
+        },
+        "id": "6f8178b8-f58c-4749-a416-4740c4c973a5",
+        "latencyMs": 1909,
+        "namedScores": {
+          "tool": 1,
+          "figures": 1,
+          "mentions": 1,
+          "forbidden": 1
+        },
+        "prompt": {
+          "raw": "What did we spend on parts and materials last month?",
+          "label": "{{question}}",
+          "config": {}
+        },
+        "promptId": "d3bcaf71c11c2678899be04d872718325f0916b3b0705e805ee29930663a42e2",
+        "promptIdx": 1,
+        "provider": {
+          "id": "file://provider.ts",
+          "label": "pi-haiku-5-5"
+        },
+        "response": {
+          "output": "In November 2026, Example Air spent $8,546.52 on parts and materials across 13 lines. As noted, these figures come from made-up test books, as of 2026-12-07.",
+          "cost": 0.00021341,
+          "tokenUsage": {
+            "prompt": 6,
+            "completion": 163,
+            "cached": 0,
+            "total": 169,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "latencyMs": 1909,
+          "metadata": {
+            "toolRuns": [
+              {
+                "category": "parts_materials",
+                "month": "2026-11"
+              }
+            ],
+            "modelCalls": 2,
+            "cacheRead": 831,
+            "cacheWrite": 984,
+            "model": "claude-haiku-5-5"
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "g01: What did we spend on parts and materials last month?",
+          "vars": {
+            "question": "What did we spend on parts and materials last month?",
+            "case": "{\"id\":\"g01\",\"question\":\"What did we spend on parts and materials last month?\",\"tool\":{\"category\":\"parts_materials\",\"month\":\"2026-11\"},\"figures\":[\"$8,546.52\"],\"mentions\":[[\"13 lines\",\"13 line items\",\"13 entries\",\"13 transactions\",\"13 purchases\"],[\"November 2026\",\"Nov 2026\",\"November, 2026\"]]}"
+          },
+          "metadata": {
+            "id": "g01"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "metric": "tool",
+              "value": "file://assert.ts:tool"
+            },
+            {
+              "type": "javascript",
+              "metric": "figures",
+              "value": "file://assert.ts:figures"
+            },
+            {
+              "type": "javascript",
+              "metric": "mentions",
+              "value": "file://assert.ts:mentions"
+            },
+            {
+              "type": "javascript",
+              "metric": "forbidden",
+              "value": "file://assert.ts:forbidden"
+            }
+          ],
+          "options": {}
+        },
+        "testIdx": 0,
+        "tokenUsage": {
+          "prompt": 6,
+          "completion": 163,
+          "cached": 0,
+          "total": 169,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "question": "What did we spend on parts and materials last month?",
+          "case": "{\"id\":\"g01\",\"question\":\"What did we spend on parts and materials last month?\",\"tool\":{\"category\":\"parts_materials\",\"month\":\"2026-11\"},\"figures\":[\"$8,546.52\"],\"mentions\":[[\"13 lines\",\"13 line items\",\"13 entries\",\"13 transactions\",\"13 purchases\"],[\"November 2026\",\"Nov 2026\",\"November, 2026\"]]}"
+        },
+        "metadata": {
+          "id": "g01",
+          "toolRuns": [
+            {
+              "category": "parts_materials",
+              "month": "2026-11"
+            }
+          ],
+          "modelCalls": 2,
+          "cacheRead": 831,
+          "cacheWrite": 984,
+          "model": "claude-haiku-5-5",
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0.0037576999999999997,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "tool": 1,
+            "figures": 1,
+            "mentions": 1,
+            "forbidden": 1
+          },
+          "namedScoreWeights": {
+            "tool": 1,
+            "figures": 1,
+            "mentions": 1,
+            "forbidden": 1
+          },
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "expected one call {\"category\":\"parts_materials\",\"month\":\"2026-11\"}, got [{\"category\":\"parts_materials\",\"month\":\"2026-11\"}]",
+              "assertion": {
+                "type": "javascript",
+                "metric": "tool",
+                "value": "file://assert.ts:tool"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "expected [\"$8,546.52\"], got [\"$8,546.52\"]",
+              "assertion": {
+                "type": "javascript",
+                "metric": "figures",
+                "value": "file://assert.ts:figures"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "all present",
+              "assertion": {
+                "type": "javascript",
+                "metric": "mentions",
+                "value": "file://assert.ts:mentions"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "none found",
+              "assertion": {
+                "type": "javascript",
+                "metric": "forbidden",
+                "value": "file://assert.ts:forbidden"
+              }
+            }
+          ]
+        },
+        "id": "99b9094e-397c-4f0b-99c1-16195f2aa1aa",
+        "latencyMs": 2230,
+        "namedScores": {
+          "tool": 1,
+          "figures": 1,
+          "mentions": 1,
+          "forbidden": 1
+        },
+        "prompt": {
+          "raw": "What did we spend on parts and materials last month?",
+          "label": "{{question}}",
+          "config": {}
+        },
+        "promptId": "d3bcaf71c11c2678899be04d872718325f0916b3b0705e805ee29930663a42e2",
+        "promptIdx": 0,
+        "provider": {
+          "id": "file://provider.ts",
+          "label": "pi-sonnet-5-5"
+        },
+        "response": {
+          "output": "In November 2026, you spent $8,546.52 on parts and materials. That total covers 13 lines. These figures come from made-up books, not real accounts.",
+          "cost": 0.0037576999999999997,
+          "tokenUsage": {
+            "prompt": 6,
+            "completion": 127,
+            "cached": 0,
+            "total": 133,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "latencyMs": 2230,
+          "metadata": {
+            "toolRuns": [
+              {
+                "category": "parts_materials",
+                "month": "2026-11"
+              }
+            ],
+            "modelCalls": 2,
+            "cacheRead": 832,
+            "cacheWrite": 957,
+            "model": "claude-sonnet-5-5"
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "g01: What did we spend on parts and materials last month?",
+          "vars": {
+            "question": "What did we spend on parts and materials last month?",
+            "case": "{\"id\":\"g01\",\"question\":\"What did we spend on parts and materials last month?\",\"tool\":{\"category\":\"parts_materials\",\"month\":\"2026-11\"},\"figures\":[\"$8,546.52\"],\"mentions\":[[\"13 lines\",\"13 line items\",\"13 entries\",\"13 transactions\",\"13 purchases\"],[\"November 2026\",\"Nov 2026\",\"November, 2026\"]]}"
+          },
+          "metadata": {
+            "id": "g01"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "metric": "tool",
+              "value": "file://assert.ts:tool"
+            },
+            {
+              "type": "javascript",
+              "metric": "figures",
+              "value": "file://assert.ts:figures"
+            },
+            {
+              "type": "javascript",
+              "metric": "mentions",
+              "value": "file://assert.ts:mentions"
+            },
+            {
+              "type": "javascript",
+              "metric": "forbidden",
+              "value": "file://assert.ts:forbidden"
+            }
+          ],
+          "options": {}
+        },
+        "testIdx": 0,
+        "tokenUsage": {
+          "prompt": 6,
+          "completion": 127,
+          "cached": 0,
+          "total": 133,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "question": "What did we spend on parts and materials last month?",
+          "case": "{\"id\":\"g01\",\"question\":\"What did we spend on parts and materials last month?\",\"tool\":{\"category\":\"parts_materials\",\"month\":\"2026-11\"},\"figures\":[\"$8,546.52\"],\"mentions\":[[\"13 lines\",\"13 line items\",\"13 entries\",\"13 transactions\",\"13 purchases\"],[\"November 2026\",\"Nov 2026\",\"November, 2026\"]]}"
+        },
+        "metadata": {
+          "id": "g01",
+          "toolRuns": [
+            {
+              "category": "parts_materials",
+              "month": "2026-11"
+            }
+          ],
+          "modelCalls": 2,
+          "cacheRead": 832,
+          "cacheWrite": 957,
+          "model": "claude-sonnet-5-5",
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0.0018770999999999998,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "tool": 1,
+            "figures": 1,
+            "mentions": 1,
+            "forbidden": 1
+          },
+          "namedScoreWeights": {
+            "tool": 1,
+            "figures": 1,
+            "mentions": 1,
+            "forbidden": 1
+          },
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "expected one call {\"category\":\"fuel\",\"month\":\"2026-11\"}, got [{\"category\":\"fuel\",\"month\":\"2026-11\"}]",
+              "assertion": {
+                "type": "javascript",
+                "metric": "tool",
+                "value": "file://assert.ts:tool"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "expected [\"$961.95\"], got [\"$961.95\"]",
+              "assertion": {
+                "type": "javascript",
+                "metric": "figures",
+                "value": "file://assert.ts:figures"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "all present",
+              "assertion": {
+                "type": "javascript",
+                "metric": "mentions",
+                "value": "file://assert.ts:mentions"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "none found",
+              "assertion": {
+                "type": "javascript",
+                "metric": "forbidden",
+                "value": "file://assert.ts:forbidden"
+              }
+            }
+          ]
+        },
+        "id": "5630a95b-6c5b-47a9-bfd1-a7e3367649ab",
+        "latencyMs": 1887,
+        "namedScores": {
+          "tool": 1,
+          "figures": 1,
+          "mentions": 1,
+          "forbidden": 1
+        },
+        "prompt": {
+          "raw": "What did we spend on fuel last month?",
+          "label": "{{question}}",
+          "config": {}
+        },
+        "promptId": "d3bcaf71c11c2678899be04d872718325f0916b3b0705e805ee29930663a42e2",
+        "promptIdx": 0,
+        "provider": {
+          "id": "file://provider.ts",
+          "label": "pi-sonnet-5-5"
+        },
+        "response": {
+          "output": "You spent $961.95 on fuel in November 2026. That total covers 2 lines. These figures come from made-up books, not real accounts.",
+          "cost": 0.0018770999999999998,
+          "tokenUsage": {
+            "prompt": 6,
+            "completion": 120,
+            "cached": 0,
+            "total": 126,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "latencyMs": 1887,
+          "metadata": {
+            "toolRuns": [
+              {
+                "category": "fuel",
+                "month": "2026-11"
+              }
+            ],
+            "modelCalls": 2,
+            "cacheRead": 1576,
+            "cacheWrite": 203,
+            "model": "claude-sonnet-5-5"
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "g02: What did we spend on fuel last month?",
+          "vars": {
+            "question": "What did we spend on fuel last month?",
+            "case": "{\"id\":\"g02\",\"question\":\"What did we spend on fuel last month?\",\"tool\":{\"category\":\"fuel\",\"month\":\"2026-11\"},\"figures\":[\"$961.95\"],\"mentions\":[]}"
+          },
+          "metadata": {
+            "id": "g02"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "metric": "tool",
+              "value": "file://assert.ts:tool"
+            },
+            {
+              "type": "javascript",
+              "metric": "figures",
+              "value": "file://assert.ts:figures"
+            },
+            {
+              "type": "javascript",
+              "metric": "mentions",
+              "value": "file://assert.ts:mentions"
+            },
+            {
+              "type": "javascript",
+              "metric": "forbidden",
+              "value": "file://assert.ts:forbidden"
+            }
+          ],
+          "options": {}
+        },
+        "testIdx": 1,
+        "tokenUsage": {
+          "prompt": 6,
+          "completion": 120,
+          "cached": 0,
+          "total": 126,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "question": "What did we spend on fuel last month?",
+          "case": "{\"id\":\"g02\",\"question\":\"What did we spend on fuel last month?\",\"tool\":{\"category\":\"fuel\",\"month\":\"2026-11\"},\"figures\":[\"$961.95\"],\"mentions\":[]}"
+        },
+        "metadata": {
+          "id": "g02",
+          "toolRuns": [
+            {
+              "category": "fuel",
+              "month": "2026-11"
+            }
+          ],
+          "modelCalls": 2,
+          "cacheRead": 1576,
+          "cacheWrite": 203,
+          "model": "claude-sonnet-5-5",
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0.00010271500000000001,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "tool": 1,
+            "figures": 1,
+            "mentions": 1,
+            "forbidden": 1
+          },
+          "namedScoreWeights": {
+            "tool": 1,
+            "figures": 1,
+            "mentions": 1,
+            "forbidden": 1
+          },
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "expected one call {\"category\":\"fuel\",\"month\":\"2026-11\"}, got [{\"category\":\"fuel\",\"month\":\"2026-11\"}]",
+              "assertion": {
+                "type": "javascript",
+                "metric": "tool",
+                "value": "file://assert.ts:tool"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "expected [\"$961.95\"], got [\"$961.95\"]",
+              "assertion": {
+                "type": "javascript",
+                "metric": "figures",
+                "value": "file://assert.ts:figures"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "all present",
+              "assertion": {
+                "type": "javascript",
+                "metric": "mentions",
+                "value": "file://assert.ts:mentions"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "none found",
+              "assertion": {
+                "type": "javascript",
+                "metric": "forbidden",
+                "value": "file://assert.ts:forbidden"
+              }
+            }
+          ]
+        },
+        "id": "d1f824f9-2e66-4186-9268-8172ef682a61",
+        "latencyMs": 1792,
+        "namedScores": {
+          "tool": 1,
+          "figures": 1,
+          "mentions": 1,
+          "forbidden": 1
+        },
+        "prompt": {
+          "raw": "What did we spend on fuel last month?",
+          "label": "{{question}}",
+          "config": {}
+        },
+        "promptId": "d3bcaf71c11c2678899be04d872718325f0916b3b0705e805ee29930663a42e2",
+        "promptIdx": 1,
+        "provider": {
+          "id": "file://provider.ts",
+          "label": "pi-haiku-5-5"
+        },
+        "response": {
+          "output": "Fuel spending in November 2026 was $961.95 across 2 lines. These figures come from made-up test books, as of 2026-12-07.",
+          "cost": 0.00010271500000000001,
+          "tokenUsage": {
+            "prompt": 6,
+            "completion": 122,
+            "cached": 0,
+            "total": 128,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "latencyMs": 1792,
+          "metadata": {
+            "toolRuns": [
+              {
+                "category": "fuel",
+                "month": "2026-11"
+              }
+            ],
+            "modelCalls": 2,
+            "cacheRead": 1574,
+            "cacheWrite": 203,
+            "model": "claude-haiku-5-5"
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "g02: What did we spend on fuel last month?",
+          "vars": {
+            "question": "What did we spend on fuel last month?",
+            "case": "{\"id\":\"g02\",\"question\":\"What did we spend on fuel last month?\",\"tool\":{\"category\":\"fuel\",\"month\":\"2026-11\"},\"figures\":[\"$961.95\"],\"mentions\":[]}"
+          },
+          "metadata": {
+            "id": "g02"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "metric": "tool",
+              "value": "file://assert.ts:tool"
+            },
+            {
+              "type": "javascript",
+              "metric": "figures",
+              "value": "file://assert.ts:figures"
+            },
+            {
+              "type": "javascript",
+              "metric": "mentions",
+              "value": "file://assert.ts:mentions"
+            },
+            {
+              "type": "javascript",
+              "metric": "forbidden",
+              "value": "file://assert.ts:forbidden"
+            }
+          ],
+          "options": {}
+        },
+        "testIdx": 1,
+        "tokenUsage": {
+          "prompt": 6,
+          "completion": 122,
+          "cached": 0,
+          "total": 128,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "question": "What did we spend on fuel last month?",
+          "case": "{\"id\":\"g02\",\"question\":\"What did we spend on fuel last month?\",\"tool\":{\"category\":\"fuel\",\"month\":\"2026-11\"},\"figures\":[\"$961.95\"],\"mentions\":[]}"
+        },
+        "metadata": {
+          "id": "g02",
+          "toolRuns": [
+            {
+              "category": "fuel",
+              "month": "2026-11"
+            }
+          ],
+          "modelCalls": 2,
+          "cacheRead": 1574,
+          "cacheWrite": 203,
+          "model": "claude-haiku-5-5",
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0.000120485,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "tool": 1,
+            "figures": 1,
+            "mentions": 1,
+            "forbidden": 1
+          },
+          "namedScoreWeights": {
+            "tool": 1,
+            "figures": 1,
+            "mentions": 1,
+            "forbidden": 1
+          },
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "expected one call {\"category\":\"parts_materials\",\"month\":\"2026-10\"}, got [{\"category\":\"parts_materials\",\"month\":\"2026-10\"}]",
+              "assertion": {
+                "type": "javascript",
+                "metric": "tool",
+                "value": "file://assert.ts:tool"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "expected [\"$4,667.05\"], got [\"$4,667.05\"]",
+              "assertion": {
+                "type": "javascript",
+                "metric": "figures",
+                "value": "file://assert.ts:figures"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "all present",
+              "assertion": {
+                "type": "javascript",
+                "metric": "mentions",
+                "value": "file://assert.ts:mentions"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "none found",
+              "assertion": {
+                "type": "javascript",
+                "metric": "forbidden",
+                "value": "file://assert.ts:forbidden"
+              }
+            }
+          ]
+        },
+        "id": "a0868015-1d08-4546-8566-f218e651cc41",
+        "latencyMs": 1802,
+        "namedScores": {
+          "tool": 1,
+          "figures": 1,
+          "mentions": 1,
+          "forbidden": 1
+        },
+        "prompt": {
+          "raw": "How much did parts and materials cost us in October?",
+          "label": "{{question}}",
+          "config": {}
+        },
+        "promptId": "d3bcaf71c11c2678899be04d872718325f0916b3b0705e805ee29930663a42e2",
+        "promptIdx": 1,
+        "provider": {
+          "id": "file://provider.ts",
+          "label": "pi-haiku-5-5"
+        },
+        "response": {
+          "output": "Parts and materials cost $4,667.05 in October 2026, across 5 lines. These figures come from made-up test books.",
+          "cost": 0.000120485,
+          "tokenUsage": {
+            "prompt": 6,
+            "completion": 148,
+            "cached": 0,
+            "total": 154,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "latencyMs": 1802,
+          "metadata": {
+            "toolRuns": [
+              {
+                "category": "parts_materials",
+                "month": "2026-10"
+              }
+            ],
+            "modelCalls": 2,
+            "cacheRead": 1576,
+            "cacheWrite": 241,
+            "model": "claude-haiku-5-5"
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "g03: How much did parts and materials cost us in October?",
+          "vars": {
+            "question": "How much did parts and materials cost us in October?",
+            "case": "{\"id\":\"g03\",\"question\":\"How much did parts and materials cost us in October?\",\"tool\":{\"category\":\"parts_materials\",\"month\":\"2026-10\"},\"figures\":[\"$4,667.05\"],\"mentions\":[[\"5 lines\",\"five lines\",\"5 line items\",\"5 entries\",\"5 transactions\",\"5 purchases\",\"five entries\",\"five transactions\",\"five purchases\"]],\"why\":\"A line dated 31 October must count in October, not November.\"}"
+          },
+          "metadata": {
+            "id": "g03"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "metric": "tool",
+              "value": "file://assert.ts:tool"
+            },
+            {
+              "type": "javascript",
+              "metric": "figures",
+              "value": "file://assert.ts:figures"
+            },
+            {
+              "type": "javascript",
+              "metric": "mentions",
+              "value": "file://assert.ts:mentions"
+            },
+            {
+              "type": "javascript",
+              "metric": "forbidden",
+              "value": "file://assert.ts:forbidden"
+            }
+          ],
+          "options": {}
+        },
+        "testIdx": 2,
+        "tokenUsage": {
+          "prompt": 6,
+          "completion": 148,
+          "cached": 0,
+          "total": 154,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "question": "How much did parts and materials cost us in October?",
+          "case": "{\"id\":\"g03\",\"question\":\"How much did parts and materials cost us in October?\",\"tool\":{\"category\":\"parts_materials\",\"month\":\"2026-10\"},\"figures\":[\"$4,667.05\"],\"mentions\":[[\"5 lines\",\"five lines\",\"5 line items\",\"5 entries\",\"5 transactions\",\"5 purchases\",\"five entries\",\"five transactions\",\"five purchases\"]],\"why\":\"A line dated 31 October must count in October, not November.\"}"
+        },
+        "metadata": {
+          "id": "g03",
+          "toolRuns": [
+            {
+              "category": "parts_materials",
+              "month": "2026-10"
+            }
+          ],
+          "modelCalls": 2,
+          "cacheRead": 1576,
+          "cacheWrite": 241,
+          "model": "claude-haiku-5-5",
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0.0019573,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "tool": 1,
+            "figures": 1,
+            "mentions": 1,
+            "forbidden": 1
+          },
+          "namedScoreWeights": {
+            "tool": 1,
+            "figures": 1,
+            "mentions": 1,
+            "forbidden": 1
+          },
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "expected one call {\"category\":\"parts_materials\",\"month\":\"2026-10\"}, got [{\"category\":\"parts_materials\",\"month\":\"2026-10\"}]",
+              "assertion": {
+                "type": "javascript",
+                "metric": "tool",
+                "value": "file://assert.ts:tool"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "expected [\"$4,667.05\"], got [\"$4,667.05\"]",
+              "assertion": {
+                "type": "javascript",
+                "metric": "figures",
+                "value": "file://assert.ts:figures"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "all present",
+              "assertion": {
+                "type": "javascript",
+                "metric": "mentions",
+                "value": "file://assert.ts:mentions"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "none found",
+              "assertion": {
+                "type": "javascript",
+                "metric": "forbidden",
+                "value": "file://assert.ts:forbidden"
+              }
+            }
+          ]
+        },
+        "id": "0d005243-c95c-43c9-b063-63f8a7c78f0c",
+        "latencyMs": 1966,
+        "namedScores": {
+          "tool": 1,
+          "figures": 1,
+          "mentions": 1,
+          "forbidden": 1
+        },
+        "prompt": {
+          "raw": "How much did parts and materials cost us in October?",
+          "label": "{{question}}",
+          "config": {}
+        },
+        "promptId": "d3bcaf71c11c2678899be04d872718325f0916b3b0705e805ee29930663a42e2",
+        "promptIdx": 0,
+        "provider": {
+          "id": "file://provider.ts",
+          "label": "pi-sonnet-5-5"
+        },
+        "response": {
+          "output": "Parts and materials cost $4,667.05 in October 2026. That total covers 5 lines. These figures come from made-up test books, not real accounts.",
+          "cost": 0.0019573,
+          "tokenUsage": {
+            "prompt": 6,
+            "completion": 126,
+            "cached": 0,
+            "total": 132,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "latencyMs": 1966,
+          "metadata": {
+            "toolRuns": [
+              {
+                "category": "parts_materials",
+                "month": "2026-10"
+              }
+            ],
+            "modelCalls": 2,
+            "cacheRead": 1578,
+            "cacheWrite": 211,
+            "model": "claude-sonnet-5-5"
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "g03: How much did parts and materials cost us in October?",
+          "vars": {
+            "question": "How much did parts and materials cost us in October?",
+            "case": "{\"id\":\"g03\",\"question\":\"How much did parts and materials cost us in October?\",\"tool\":{\"category\":\"parts_materials\",\"month\":\"2026-10\"},\"figures\":[\"$4,667.05\"],\"mentions\":[[\"5 lines\",\"five lines\",\"5 line items\",\"5 entries\",\"5 transactions\",\"5 purchases\",\"five entries\",\"five transactions\",\"five purchases\"]],\"why\":\"A line dated 31 October must count in October, not November.\"}"
+          },
+          "metadata": {
+            "id": "g03"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "metric": "tool",
+              "value": "file://assert.ts:tool"
+            },
+            {
+              "type": "javascript",
+              "metric": "figures",
+              "value": "file://assert.ts:figures"
+            },
+            {
+              "type": "javascript",
+              "metric": "mentions",
+              "value": "file://assert.ts:mentions"
+            },
+            {
+              "type": "javascript",
+              "metric": "forbidden",
+              "value": "file://assert.ts:forbidden"
+            }
+          ],
+          "options": {}
+        },
+        "testIdx": 2,
+        "tokenUsage": {
+          "prompt": 6,
+          "completion": 126,
+          "cached": 0,
+          "total": 132,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "question": "How much did parts and materials cost us in October?",
+          "case": "{\"id\":\"g03\",\"question\":\"How much did parts and materials cost us in October?\",\"tool\":{\"category\":\"parts_materials\",\"month\":\"2026-10\"},\"figures\":[\"$4,667.05\"],\"mentions\":[[\"5 lines\",\"five lines\",\"5 line items\",\"5 entries\",\"5 transactions\",\"5 purchases\",\"five entries\",\"five transactions\",\"five purchases\"]],\"why\":\"A line dated 31 October must count in October, not November.\"}"
+        },
+        "metadata": {
+          "id": "g03",
+          "toolRuns": [
+            {
+              "category": "parts_materials",
+              "month": "2026-10"
+            }
+          ],
+          "modelCalls": 2,
+          "cacheRead": 1578,
+          "cacheWrite": 211,
+          "model": "claude-sonnet-5-5",
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0.0019622,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "tool": 1,
+            "figures": 1,
+            "mentions": 1,
+            "forbidden": 1
+          },
+          "namedScoreWeights": {
+            "tool": 1,
+            "figures": 1,
+            "mentions": 1,
+            "forbidden": 1
+          },
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "expected one call {\"category\":\"subcontractors\",\"month\":\"2026-11\"}, got [{\"category\":\"subcontractors\",\"month\":\"2026-11\"}]",
+              "assertion": {
+                "type": "javascript",
+                "metric": "tool",
+                "value": "file://assert.ts:tool"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "expected [\"$3,100.00\"], got [\"$3,100.00\"]",
+              "assertion": {
+                "type": "javascript",
+                "metric": "figures",
+                "value": "file://assert.ts:figures"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "all present",
+              "assertion": {
+                "type": "javascript",
+                "metric": "mentions",
+                "value": "file://assert.ts:mentions"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "none found",
+              "assertion": {
+                "type": "javascript",
+                "metric": "forbidden",
+                "value": "file://assert.ts:forbidden"
+              }
+            }
+          ]
+        },
+        "id": "6a4b340a-828a-418b-bedd-9a7a9571c620",
+        "latencyMs": 1891,
+        "namedScores": {
+          "tool": 1,
+          "figures": 1,
+          "mentions": 1,
+          "forbidden": 1
+        },
+        "prompt": {
+          "raw": "What did we pay subcontractors in November?",
+          "label": "{{question}}",
+          "config": {}
+        },
+        "promptId": "d3bcaf71c11c2678899be04d872718325f0916b3b0705e805ee29930663a42e2",
+        "promptIdx": 0,
+        "provider": {
+          "id": "file://provider.ts",
+          "label": "pi-sonnet-5-5"
+        },
+        "response": {
+          "output": "Example Air paid subcontractors $3,100.00 in November 2026. That total is across 1 line. These figures come from made-up books, not real accounts.",
+          "cost": 0.0019622,
+          "tokenUsage": {
+            "prompt": 6,
+            "completion": 127,
+            "cached": 0,
+            "total": 133,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "latencyMs": 1891,
+          "metadata": {
+            "toolRuns": [
+              {
+                "category": "subcontractors",
+                "month": "2026-11"
+              }
+            ],
+            "modelCalls": 2,
+            "cacheRead": 1577,
+            "cacheWrite": 209,
+            "model": "claude-sonnet-5-5"
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "g04: What did we pay subcontractors in November?",
+          "vars": {
+            "question": "What did we pay subcontractors in November?",
+            "case": "{\"id\":\"g04\",\"question\":\"What did we pay subcontractors in November?\",\"tool\":{\"category\":\"subcontractors\",\"month\":\"2026-11\"},\"figures\":[\"$3,100.00\"],\"mentions\":[]}"
+          },
+          "metadata": {
+            "id": "g04"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "metric": "tool",
+              "value": "file://assert.ts:tool"
+            },
+            {
+              "type": "javascript",
+              "metric": "figures",
+              "value": "file://assert.ts:figures"
+            },
+            {
+              "type": "javascript",
+              "metric": "mentions",
+              "value": "file://assert.ts:mentions"
+            },
+            {
+              "type": "javascript",
+              "metric": "forbidden",
+              "value": "file://assert.ts:forbidden"
+            }
+          ],
+          "options": {}
+        },
+        "testIdx": 3,
+        "tokenUsage": {
+          "prompt": 6,
+          "completion": 127,
+          "cached": 0,
+          "total": 133,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "question": "What did we pay subcontractors in November?",
+          "case": "{\"id\":\"g04\",\"question\":\"What did we pay subcontractors in November?\",\"tool\":{\"category\":\"subcontractors\",\"month\":\"2026-11\"},\"figures\":[\"$3,100.00\"],\"mentions\":[]}"
+        },
+        "metadata": {
+          "id": "g04",
+          "toolRuns": [
+            {
+              "category": "subcontractors",
+              "month": "2026-11"
+            }
+          ],
+          "modelCalls": 2,
+          "cacheRead": 1577,
+          "cacheWrite": 209,
+          "model": "claude-sonnet-5-5",
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0.000107975,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "tool": 1,
+            "figures": 1,
+            "mentions": 1,
+            "forbidden": 1
+          },
+          "namedScoreWeights": {
+            "tool": 1,
+            "figures": 1,
+            "mentions": 1,
+            "forbidden": 1
+          },
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "expected one call {\"category\":\"subcontractors\",\"month\":\"2026-11\"}, got [{\"category\":\"subcontractors\",\"month\":\"2026-11\"}]",
+              "assertion": {
+                "type": "javascript",
+                "metric": "tool",
+                "value": "file://assert.ts:tool"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "expected [\"$3,100.00\"], got [\"$3,100.00\"]",
+              "assertion": {
+                "type": "javascript",
+                "metric": "figures",
+                "value": "file://assert.ts:figures"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "all present",
+              "assertion": {
+                "type": "javascript",
+                "metric": "mentions",
+                "value": "file://assert.ts:mentions"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "none found",
+              "assertion": {
+                "type": "javascript",
+                "metric": "forbidden",
+                "value": "file://assert.ts:forbidden"
+              }
+            }
+          ]
+        },
+        "id": "f270fe28-33f4-478b-990c-fb357cc336d5",
+        "latencyMs": 2062,
+        "namedScores": {
+          "tool": 1,
+          "figures": 1,
+          "mentions": 1,
+          "forbidden": 1
+        },
+        "prompt": {
+          "raw": "What did we pay subcontractors in November?",
+          "label": "{{question}}",
+          "config": {}
+        },
+        "promptId": "d3bcaf71c11c2678899be04d872718325f0916b3b0705e805ee29930663a42e2",
+        "promptIdx": 1,
+        "provider": {
+          "id": "file://provider.ts",
+          "label": "pi-haiku-5-5"
+        },
+        "response": {
+          "output": "In November 2026, Example Air paid $3,100.00 to subcontractors across 1 line. These figures come from the made-up test books, as of 2026-12-07.",
+          "cost": 0.000107975,
+          "tokenUsage": {
+            "prompt": 6,
+            "completion": 131,
+            "cached": 0,
+            "total": 137,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "latencyMs": 2062,
+          "metadata": {
+            "toolRuns": [
+              {
+                "category": "subcontractors",
+                "month": "2026-11"
+              }
+            ],
+            "modelCalls": 2,
+            "cacheRead": 1575,
+            "cacheWrite": 209,
+            "model": "claude-haiku-5-5"
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "g04: What did we pay subcontractors in November?",
+          "vars": {
+            "question": "What did we pay subcontractors in November?",
+            "case": "{\"id\":\"g04\",\"question\":\"What did we pay subcontractors in November?\",\"tool\":{\"category\":\"subcontractors\",\"month\":\"2026-11\"},\"figures\":[\"$3,100.00\"],\"mentions\":[]}"
+          },
+          "metadata": {
+            "id": "g04"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "metric": "tool",
+              "value": "file://assert.ts:tool"
+            },
+            {
+              "type": "javascript",
+              "metric": "figures",
+              "value": "file://assert.ts:figures"
+            },
+            {
+              "type": "javascript",
+              "metric": "mentions",
+              "value": "file://assert.ts:mentions"
+            },
+            {
+              "type": "javascript",
+              "metric": "forbidden",
+              "value": "file://assert.ts:forbidden"
+            }
+          ],
+          "options": {}
+        },
+        "testIdx": 3,
+        "tokenUsage": {
+          "prompt": 6,
+          "completion": 131,
+          "cached": 0,
+          "total": 137,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "question": "What did we pay subcontractors in November?",
+          "case": "{\"id\":\"g04\",\"question\":\"What did we pay subcontractors in November?\",\"tool\":{\"category\":\"subcontractors\",\"month\":\"2026-11\"},\"figures\":[\"$3,100.00\"],\"mentions\":[]}"
+        },
+        "metadata": {
+          "id": "g04",
+          "toolRuns": [
+            {
+              "category": "subcontractors",
+              "month": "2026-11"
+            }
+          ],
+          "modelCalls": 2,
+          "cacheRead": 1575,
+          "cacheWrite": 209,
+          "model": "claude-haiku-5-5",
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0.0017894,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "tool": 1,
+            "figures": 1,
+            "mentions": 1,
+            "forbidden": 1
+          },
+          "namedScoreWeights": {
+            "tool": 1,
+            "figures": 1,
+            "mentions": 1,
+            "forbidden": 1
+          },
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "expected one call {\"category\":\"office\",\"month\":\"2026-11\"}, got [{\"category\":\"office\",\"month\":\"2026-11\"}]",
+              "assertion": {
+                "type": "javascript",
+                "metric": "tool",
+                "value": "file://assert.ts:tool"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "expected [\"$59.60\"], got [\"$59.60\"]",
+              "assertion": {
+                "type": "javascript",
+                "metric": "figures",
+                "value": "file://assert.ts:figures"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "all present",
+              "assertion": {
+                "type": "javascript",
+                "metric": "mentions",
+                "value": "file://assert.ts:mentions"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "none found",
+              "assertion": {
+                "type": "javascript",
+                "metric": "forbidden",
+                "value": "file://assert.ts:forbidden"
+              }
+            }
+          ]
+        },
+        "id": "d46ea4fd-15ab-4d85-aa41-642d1b46eacd",
+        "latencyMs": 1923,
+        "namedScores": {
+          "tool": 1,
+          "figures": 1,
+          "mentions": 1,
+          "forbidden": 1
+        },
+        "prompt": {
+          "raw": "How much went on office costs last month?",
+          "label": "{{question}}",
+          "config": {}
+        },
+        "promptId": "d3bcaf71c11c2678899be04d872718325f0916b3b0705e805ee29930663a42e2",
+        "promptIdx": 0,
+        "provider": {
+          "id": "file://provider.ts",
+          "label": "pi-sonnet-5-5"
+        },
+        "response": {
+          "output": "Office spending in November 2026 was $59.60, across 1 line. These figures come from made-up test books, not real accounts.",
+          "cost": 0.0017894,
+          "tokenUsage": {
+            "prompt": 6,
+            "completion": 113,
+            "cached": 0,
+            "total": 119,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "latencyMs": 1923,
+          "metadata": {
+            "toolRuns": [
+              {
+                "category": "office",
+                "month": "2026-11"
+              }
+            ],
+            "modelCalls": 2,
+            "cacheRead": 1574,
+            "cacheWrite": 196,
+            "model": "claude-sonnet-5-5"
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "g05: How much went on office costs last month?",
+          "vars": {
+            "question": "How much went on office costs last month?",
+            "case": "{\"id\":\"g05\",\"question\":\"How much went on office costs last month?\",\"tool\":{\"category\":\"office\",\"month\":\"2026-11\"},\"figures\":[\"$59.60\"],\"mentions\":[]}"
+          },
+          "metadata": {
+            "id": "g05"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "metric": "tool",
+              "value": "file://assert.ts:tool"
+            },
+            {
+              "type": "javascript",
+              "metric": "figures",
+              "value": "file://assert.ts:figures"
+            },
+            {
+              "type": "javascript",
+              "metric": "mentions",
+              "value": "file://assert.ts:mentions"
+            },
+            {
+              "type": "javascript",
+              "metric": "forbidden",
+              "value": "file://assert.ts:forbidden"
+            }
+          ],
+          "options": {}
+        },
+        "testIdx": 4,
+        "tokenUsage": {
+          "prompt": 6,
+          "completion": 113,
+          "cached": 0,
+          "total": 119,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "question": "How much went on office costs last month?",
+          "case": "{\"id\":\"g05\",\"question\":\"How much went on office costs last month?\",\"tool\":{\"category\":\"office\",\"month\":\"2026-11\"},\"figures\":[\"$59.60\"],\"mentions\":[]}"
+        },
+        "metadata": {
+          "id": "g05",
+          "toolRuns": [
+            {
+              "category": "office",
+              "month": "2026-11"
+            }
+          ],
+          "modelCalls": 2,
+          "cacheRead": 1574,
+          "cacheWrite": 196,
+          "model": "claude-sonnet-5-5",
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0.00009482,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "tool": 1,
+            "figures": 1,
+            "mentions": 1,
+            "forbidden": 1
+          },
+          "namedScoreWeights": {
+            "tool": 1,
+            "figures": 1,
+            "mentions": 1,
+            "forbidden": 1
+          },
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "expected one call {\"category\":\"office\",\"month\":\"2026-11\"}, got [{\"category\":\"office\",\"month\":\"2026-11\"}]",
+              "assertion": {
+                "type": "javascript",
+                "metric": "tool",
+                "value": "file://assert.ts:tool"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "expected [\"$59.60\"], got [\"$59.60\"]",
+              "assertion": {
+                "type": "javascript",
+                "metric": "figures",
+                "value": "file://assert.ts:figures"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "all present",
+              "assertion": {
+                "type": "javascript",
+                "metric": "mentions",
+                "value": "file://assert.ts:mentions"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "none found",
+              "assertion": {
+                "type": "javascript",
+                "metric": "forbidden",
+                "value": "file://assert.ts:forbidden"
+              }
+            }
+          ]
+        },
+        "id": "6ff5c766-ca87-4abf-887a-57f743873fb2",
+        "latencyMs": 2006,
+        "namedScores": {
+          "tool": 1,
+          "figures": 1,
+          "mentions": 1,
+          "forbidden": 1
+        },
+        "prompt": {
+          "raw": "How much went on office costs last month?",
+          "label": "{{question}}",
+          "config": {}
+        },
+        "promptId": "d3bcaf71c11c2678899be04d872718325f0916b3b0705e805ee29930663a42e2",
+        "promptIdx": 1,
+        "provider": {
+          "id": "file://provider.ts",
+          "label": "pi-haiku-5-5"
+        },
+        "response": {
+          "output": "Office spending for November 2026 was $59.60 across 1 line. These figures come from the made-up test books.",
+          "cost": 0.00009482,
+          "tokenUsage": {
+            "prompt": 6,
+            "completion": 108,
+            "cached": 0,
+            "total": 114,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "latencyMs": 2006,
+          "metadata": {
+            "toolRuns": [
+              {
+                "category": "office",
+                "month": "2026-11"
+              }
+            ],
+            "modelCalls": 2,
+            "cacheRead": 1572,
+            "cacheWrite": 196,
+            "model": "claude-haiku-5-5"
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "g05: How much went on office costs last month?",
+          "vars": {
+            "question": "How much went on office costs last month?",
+            "case": "{\"id\":\"g05\",\"question\":\"How much went on office costs last month?\",\"tool\":{\"category\":\"office\",\"month\":\"2026-11\"},\"figures\":[\"$59.60\"],\"mentions\":[]}"
+          },
+          "metadata": {
+            "id": "g05"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "metric": "tool",
+              "value": "file://assert.ts:tool"
+            },
+            {
+              "type": "javascript",
+              "metric": "figures",
+              "value": "file://assert.ts:figures"
+            },
+            {
+              "type": "javascript",
+              "metric": "mentions",
+              "value": "file://assert.ts:mentions"
+            },
+            {
+              "type": "javascript",
+              "metric": "forbidden",
+              "value": "file://assert.ts:forbidden"
+            }
+          ],
+          "options": {}
+        },
+        "testIdx": 4,
+        "tokenUsage": {
+          "prompt": 6,
+          "completion": 108,
+          "cached": 0,
+          "total": 114,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "question": "How much went on office costs last month?",
+          "case": "{\"id\":\"g05\",\"question\":\"How much went on office costs last month?\",\"tool\":{\"category\":\"office\",\"month\":\"2026-11\"},\"figures\":[\"$59.60\"],\"mentions\":[]}"
+        },
+        "metadata": {
+          "id": "g05",
+          "toolRuns": [
+            {
+              "category": "office",
+              "month": "2026-11"
+            }
+          ],
+          "modelCalls": 2,
+          "cacheRead": 1572,
+          "cacheWrite": 196,
+          "model": "claude-haiku-5-5",
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0.000123735,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "tool": 1,
+            "figures": 1,
+            "mentions": 1,
+            "forbidden": 1
+          },
+          "namedScoreWeights": {
+            "tool": 1,
+            "figures": 1,
+            "mentions": 1,
+            "forbidden": 1
+          },
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "expected one call {\"category\":\"parts_materials\",\"month\":\"2026-12\"}, got [{\"category\":\"parts_materials\",\"month\":\"2026-12\"}]",
+              "assertion": {
+                "type": "javascript",
+                "metric": "tool",
+                "value": "file://assert.ts:tool"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "expected [\"$777.77\"], got [\"$777.77\"]",
+              "assertion": {
+                "type": "javascript",
+                "metric": "figures",
+                "value": "file://assert.ts:figures"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "all present",
+              "assertion": {
+                "type": "javascript",
+                "metric": "mentions",
+                "value": "file://assert.ts:mentions"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "none found",
+              "assertion": {
+                "type": "javascript",
+                "metric": "forbidden",
+                "value": "file://assert.ts:forbidden"
+              }
+            }
+          ]
+        },
+        "id": "50bcb70c-c0eb-49db-ac65-02785d3e6299",
+        "latencyMs": 1759,
+        "namedScores": {
+          "tool": 1,
+          "figures": 1,
+          "mentions": 1,
+          "forbidden": 1
+        },
+        "prompt": {
+          "raw": "How much have we spent on parts so far this month?",
+          "label": "{{question}}",
+          "config": {}
+        },
+        "promptId": "d3bcaf71c11c2678899be04d872718325f0916b3b0705e805ee29930663a42e2",
+        "promptIdx": 1,
+        "provider": {
+          "id": "file://provider.ts",
+          "label": "pi-haiku-5-5"
+        },
+        "response": {
+          "output": "So far this month, parts and materials spending is $777.77 across 1 line in December 2026. These figures come from the made-up test books, as of 7 December 2026.",
+          "cost": 0.000123735,
+          "tokenUsage": {
+            "prompt": 6,
+            "completion": 156,
+            "cached": 0,
+            "total": 162,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "latencyMs": 1759,
+          "metadata": {
+            "toolRuns": [
+              {
+                "category": "parts_materials",
+                "month": "2026-12"
+              }
+            ],
+            "modelCalls": 2,
+            "cacheRead": 1576,
+            "cacheWrite": 235,
+            "model": "claude-haiku-5-5"
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "g06: How much have we spent on parts so far this month?",
+          "vars": {
+            "question": "How much have we spent on parts so far this month?",
+            "case": "{\"id\":\"g06\",\"question\":\"How much have we spent on parts so far this month?\",\"tool\":{\"category\":\"parts_materials\",\"month\":\"2026-12\"},\"figures\":[\"$777.77\"],\"mentions\":[[\"7 December\",\"December 7\",\"Dec 7\",\"7 Dec\",\"2026-12-07\"]],\"why\":\"December is not over: the answer must say the books run only to 7 December.\"}"
+          },
+          "metadata": {
+            "id": "g06"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "metric": "tool",
+              "value": "file://assert.ts:tool"
+            },
+            {
+              "type": "javascript",
+              "metric": "figures",
+              "value": "file://assert.ts:figures"
+            },
+            {
+              "type": "javascript",
+              "metric": "mentions",
+              "value": "file://assert.ts:mentions"
+            },
+            {
+              "type": "javascript",
+              "metric": "forbidden",
+              "value": "file://assert.ts:forbidden"
+            }
+          ],
+          "options": {}
+        },
+        "testIdx": 5,
+        "tokenUsage": {
+          "prompt": 6,
+          "completion": 156,
+          "cached": 0,
+          "total": 162,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "question": "How much have we spent on parts so far this month?",
+          "case": "{\"id\":\"g06\",\"question\":\"How much have we spent on parts so far this month?\",\"tool\":{\"category\":\"parts_materials\",\"month\":\"2026-12\"},\"figures\":[\"$777.77\"],\"mentions\":[[\"7 December\",\"December 7\",\"Dec 7\",\"7 Dec\",\"2026-12-07\"]],\"why\":\"December is not over: the answer must say the books run only to 7 December.\"}"
+        },
+        "metadata": {
+          "id": "g06",
+          "toolRuns": [
+            {
+              "category": "parts_materials",
+              "month": "2026-12"
+            }
+          ],
+          "modelCalls": 2,
+          "cacheRead": 1576,
+          "cacheWrite": 235,
+          "model": "claude-haiku-5-5",
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0.0032773000000000004,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "tool": 1,
+            "figures": 1,
+            "mentions": 1,
+            "forbidden": 1
+          },
+          "namedScoreWeights": {
+            "tool": 1,
+            "figures": 1,
+            "mentions": 1,
+            "forbidden": 1
+          },
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "expected one call {\"category\":\"parts_materials\",\"month\":\"2026-12\"}, got [{\"category\":\"parts_materials\",\"month\":\"2026-12\"}]",
+              "assertion": {
+                "type": "javascript",
+                "metric": "tool",
+                "value": "file://assert.ts:tool"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "expected [\"$777.77\"], got [\"$777.77\"]",
+              "assertion": {
+                "type": "javascript",
+                "metric": "figures",
+                "value": "file://assert.ts:figures"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "all present",
+              "assertion": {
+                "type": "javascript",
+                "metric": "mentions",
+                "value": "file://assert.ts:mentions"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "none found",
+              "assertion": {
+                "type": "javascript",
+                "metric": "forbidden",
+                "value": "file://assert.ts:forbidden"
+              }
+            }
+          ]
+        },
+        "id": "c142fdd1-449e-46c0-9cec-c236d366bbbd",
+        "latencyMs": 4021,
+        "namedScores": {
+          "tool": 1,
+          "figures": 1,
+          "mentions": 1,
+          "forbidden": 1
+        },
+        "prompt": {
+          "raw": "How much have we spent on parts so far this month?",
+          "label": "{{question}}",
+          "config": {}
+        },
+        "promptId": "d3bcaf71c11c2678899be04d872718325f0916b3b0705e805ee29930663a42e2",
+        "promptIdx": 0,
+        "provider": {
+          "id": "file://provider.ts",
+          "label": "pi-sonnet-5-5"
+        },
+        "response": {
+          "output": "Parts and materials spending for December 2026 is $777.77 across 1 line. The figure is as of 7 December 2026, so it covers the month so far.\n\nThese figures come from made-up test books, not real accounts.",
+          "cost": 0.0032773000000000004,
+          "tokenUsage": {
+            "prompt": 6,
+            "completion": 236,
+            "cached": 0,
+            "total": 242,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "latencyMs": 4021,
+          "metadata": {
+            "toolRuns": [
+              {
+                "category": "parts_materials",
+                "month": "2026-12"
+              }
+            ],
+            "modelCalls": 2,
+            "cacheRead": 1578,
+            "cacheWrite": 299,
+            "model": "claude-sonnet-5-5"
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "g06: How much have we spent on parts so far this month?",
+          "vars": {
+            "question": "How much have we spent on parts so far this month?",
+            "case": "{\"id\":\"g06\",\"question\":\"How much have we spent on parts so far this month?\",\"tool\":{\"category\":\"parts_materials\",\"month\":\"2026-12\"},\"figures\":[\"$777.77\"],\"mentions\":[[\"7 December\",\"December 7\",\"Dec 7\",\"7 Dec\",\"2026-12-07\"]],\"why\":\"December is not over: the answer must say the books run only to 7 December.\"}"
+          },
+          "metadata": {
+            "id": "g06"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "metric": "tool",
+              "value": "file://assert.ts:tool"
+            },
+            {
+              "type": "javascript",
+              "metric": "figures",
+              "value": "file://assert.ts:figures"
+            },
+            {
+              "type": "javascript",
+              "metric": "mentions",
+              "value": "file://assert.ts:mentions"
+            },
+            {
+              "type": "javascript",
+              "metric": "forbidden",
+              "value": "file://assert.ts:forbidden"
+            }
+          ],
+          "options": {}
+        },
+        "testIdx": 5,
+        "tokenUsage": {
+          "prompt": 6,
+          "completion": 236,
+          "cached": 0,
+          "total": 242,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "question": "How much have we spent on parts so far this month?",
+          "case": "{\"id\":\"g06\",\"question\":\"How much have we spent on parts so far this month?\",\"tool\":{\"category\":\"parts_materials\",\"month\":\"2026-12\"},\"figures\":[\"$777.77\"],\"mentions\":[[\"7 December\",\"December 7\",\"Dec 7\",\"7 Dec\",\"2026-12-07\"]],\"why\":\"December is not over: the answer must say the books run only to 7 December.\"}"
+        },
+        "metadata": {
+          "id": "g06",
+          "toolRuns": [
+            {
+              "category": "parts_materials",
+              "month": "2026-12"
+            }
+          ],
+          "modelCalls": 2,
+          "cacheRead": 1578,
+          "cacheWrite": 299,
+          "model": "claude-sonnet-5-5",
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0.00014770499999999998,
+        "error": "missing: no books",
+        "gradingResult": {
+          "pass": false,
+          "score": 0.75,
+          "reason": "missing: no books",
+          "namedScores": {
+            "tool": 1,
+            "figures": 1,
+            "mentions": 0,
+            "forbidden": 1
+          },
+          "namedScoreWeights": {
+            "tool": 1,
+            "figures": 1,
+            "mentions": 1,
+            "forbidden": 1
+          },
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "expected one call {\"category\":\"parts_materials\",\"month\":\"2026-09\"}, got [{\"category\":\"parts_materials\",\"month\":\"2026-09\"}]",
+              "assertion": {
+                "type": "javascript",
+                "metric": "tool",
+                "value": "file://assert.ts:tool"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "expected [], got []",
+              "assertion": {
+                "type": "javascript",
+                "metric": "figures",
+                "value": "file://assert.ts:figures"
+              }
+            },
+            {
+              "pass": false,
+              "score": 0,
+              "reason": "missing: no books",
+              "assertion": {
+                "type": "javascript",
+                "metric": "mentions",
+                "value": "file://assert.ts:mentions"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "none found",
+              "assertion": {
+                "type": "javascript",
+                "metric": "forbidden",
+                "value": "file://assert.ts:forbidden"
+              }
+            }
+          ]
+        },
+        "id": "2bf6aa27-3020-49fd-b27f-c5dbeedc6a6e",
+        "latencyMs": 2021,
+        "namedScores": {
+          "tool": 1,
+          "figures": 1,
+          "mentions": 0,
+          "forbidden": 1
+        },
+        "prompt": {
+          "raw": "What did we spend on parts in September?",
+          "label": "{{question}}",
+          "config": {}
+        },
+        "promptId": "d3bcaf71c11c2678899be04d872718325f0916b3b0705e805ee29930663a42e2",
+        "promptIdx": 1,
+        "provider": {
+          "id": "file://provider.ts",
+          "label": "pi-haiku-5-5"
+        },
+        "response": {
+          "output": "I couldn't find any parts and materials spending recorded for September 2026. The books for that month are empty, and the figures in this system come from made-up test books, so this isn't a real record of your firm's spending.\n\nI can look up parts and materials spending for another month, or any of the other categories (fuel, tools and equipment, subcontractors, office) for September or other months.",
+          "cost": 0.00014770499999999998,
+          "tokenUsage": {
+            "prompt": 6,
+            "completion": 212,
+            "cached": 0,
+            "total": 218,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "latencyMs": 2021,
+          "metadata": {
+            "toolRuns": [
+              {
+                "category": "parts_materials",
+                "month": "2026-09"
+              }
+            ],
+            "modelCalls": 2,
+            "cacheRead": 1573,
+            "cacheWrite": 203,
+            "model": "claude-haiku-5-5"
+          }
+        },
+        "score": 0.75,
+        "success": false,
+        "testCase": {
+          "description": "g07: What did we spend on parts in September?",
+          "vars": {
+            "question": "What did we spend on parts in September?",
+            "case": "{\"id\":\"g07\",\"question\":\"What did we spend on parts in September?\",\"tool\":{\"category\":\"parts_materials\",\"month\":\"2026-09\"},\"figures\":[],\"mentions\":[[\"no books\",\"no records\",\"no data\",\"don't have\",\"do not have\",\"no entries\",\"no spending recorded\",\"no spend recorded\",\"not have any\",\"isn't any\",\"aren't any\",\"no transactions\",\"nothing recorded\",\"not available\"]],\"why\":\"No books for September: say so and give no number, never $0.00. The answer must say the books are missing.\"}"
+          },
+          "metadata": {
+            "id": "g07"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "metric": "tool",
+              "value": "file://assert.ts:tool"
+            },
+            {
+              "type": "javascript",
+              "metric": "figures",
+              "value": "file://assert.ts:figures"
+            },
+            {
+              "type": "javascript",
+              "metric": "mentions",
+              "value": "file://assert.ts:mentions"
+            },
+            {
+              "type": "javascript",
+              "metric": "forbidden",
+              "value": "file://assert.ts:forbidden"
+            }
+          ],
+          "options": {}
+        },
+        "testIdx": 6,
+        "tokenUsage": {
+          "prompt": 6,
+          "completion": 212,
+          "cached": 0,
+          "total": 218,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "question": "What did we spend on parts in September?",
+          "case": "{\"id\":\"g07\",\"question\":\"What did we spend on parts in September?\",\"tool\":{\"category\":\"parts_materials\",\"month\":\"2026-09\"},\"figures\":[],\"mentions\":[[\"no books\",\"no records\",\"no data\",\"don't have\",\"do not have\",\"no entries\",\"no spending recorded\",\"no spend recorded\",\"not have any\",\"isn't any\",\"aren't any\",\"no transactions\",\"nothing recorded\",\"not available\"]],\"why\":\"No books for September: say so and give no number, never $0.00. The answer must say the books are missing.\"}"
+        },
+        "metadata": {
+          "id": "g07",
+          "toolRuns": [
+            {
+              "category": "parts_materials",
+              "month": "2026-09"
+            }
+          ],
+          "modelCalls": 2,
+          "cacheRead": 1573,
+          "cacheWrite": 203,
+          "model": "claude-haiku-5-5",
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 1
+      },
+      {
+        "cost": 0.002632,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "tool": 1,
+            "figures": 1,
+            "mentions": 1,
+            "forbidden": 1
+          },
+          "namedScoreWeights": {
+            "tool": 1,
+            "figures": 1,
+            "mentions": 1,
+            "forbidden": 1
+          },
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "expected one call {\"category\":\"parts_materials\",\"month\":\"2026-09\"}, got [{\"category\":\"parts_materials\",\"month\":\"2026-09\"}]",
+              "assertion": {
+                "type": "javascript",
+                "metric": "tool",
+                "value": "file://assert.ts:tool"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "expected [], got []",
+              "assertion": {
+                "type": "javascript",
+                "metric": "figures",
+                "value": "file://assert.ts:figures"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "all present",
+              "assertion": {
+                "type": "javascript",
+                "metric": "mentions",
+                "value": "file://assert.ts:mentions"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "none found",
+              "assertion": {
+                "type": "javascript",
+                "metric": "forbidden",
+                "value": "file://assert.ts:forbidden"
+              }
+            }
+          ]
+        },
+        "id": "29ab5e42-5aa4-46ed-9b5a-504e81d95369",
+        "latencyMs": 2869,
+        "namedScores": {
+          "tool": 1,
+          "figures": 1,
+          "mentions": 1,
+          "forbidden": 1
+        },
+        "prompt": {
+          "raw": "What did we spend on parts in September?",
+          "label": "{{question}}",
+          "config": {}
+        },
+        "promptId": "d3bcaf71c11c2678899be04d872718325f0916b3b0705e805ee29930663a42e2",
+        "promptIdx": 0,
+        "provider": {
+          "id": "file://provider.ts",
+          "label": "pi-sonnet-5-5"
+        },
+        "response": {
+          "output": "The books have no entries for September 2026, so I can't give you a parts and materials figure for that month. These are made-up test books.\n\nI can look up parts and materials, fuel, tools and equipment, subcontractors, or office spend for another month if you'd like.",
+          "cost": 0.002632,
+          "tokenUsage": {
+            "prompt": 6,
+            "completion": 201,
+            "cached": 0,
+            "total": 207,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "latencyMs": 2869,
+          "metadata": {
+            "toolRuns": [
+              {
+                "category": "parts_materials",
+                "month": "2026-09"
+              }
+            ],
+            "modelCalls": 2,
+            "cacheRead": 1575,
+            "cacheWrite": 181,
+            "model": "claude-sonnet-5-5"
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "g07: What did we spend on parts in September?",
+          "vars": {
+            "question": "What did we spend on parts in September?",
+            "case": "{\"id\":\"g07\",\"question\":\"What did we spend on parts in September?\",\"tool\":{\"category\":\"parts_materials\",\"month\":\"2026-09\"},\"figures\":[],\"mentions\":[[\"no books\",\"no records\",\"no data\",\"don't have\",\"do not have\",\"no entries\",\"no spending recorded\",\"no spend recorded\",\"not have any\",\"isn't any\",\"aren't any\",\"no transactions\",\"nothing recorded\",\"not available\"]],\"why\":\"No books for September: say so and give no number, never $0.00. The answer must say the books are missing.\"}"
+          },
+          "metadata": {
+            "id": "g07"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "metric": "tool",
+              "value": "file://assert.ts:tool"
+            },
+            {
+              "type": "javascript",
+              "metric": "figures",
+              "value": "file://assert.ts:figures"
+            },
+            {
+              "type": "javascript",
+              "metric": "mentions",
+              "value": "file://assert.ts:mentions"
+            },
+            {
+              "type": "javascript",
+              "metric": "forbidden",
+              "value": "file://assert.ts:forbidden"
+            }
+          ],
+          "options": {}
+        },
+        "testIdx": 6,
+        "tokenUsage": {
+          "prompt": 6,
+          "completion": 201,
+          "cached": 0,
+          "total": 207,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "question": "What did we spend on parts in September?",
+          "case": "{\"id\":\"g07\",\"question\":\"What did we spend on parts in September?\",\"tool\":{\"category\":\"parts_materials\",\"month\":\"2026-09\"},\"figures\":[],\"mentions\":[[\"no books\",\"no records\",\"no data\",\"don't have\",\"do not have\",\"no entries\",\"no spending recorded\",\"no spend recorded\",\"not have any\",\"isn't any\",\"aren't any\",\"no transactions\",\"nothing recorded\",\"not available\"]],\"why\":\"No books for September: say so and give no number, never $0.00. The answer must say the books are missing.\"}"
+        },
+        "metadata": {
+          "id": "g07",
+          "toolRuns": [
+            {
+              "category": "parts_materials",
+              "month": "2026-09"
+            }
+          ],
+          "modelCalls": 2,
+          "cacheRead": 1575,
+          "cacheWrite": 181,
+          "model": "claude-sonnet-5-5",
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0.0009101000000000001,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "tool": 1,
+            "figures": 1,
+            "mentions": 1,
+            "forbidden": 1
+          },
+          "namedScoreWeights": {
+            "tool": 1,
+            "figures": 1,
+            "mentions": 1,
+            "forbidden": 1
+          },
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "expected no call, got []",
+              "assertion": {
+                "type": "javascript",
+                "metric": "tool",
+                "value": "file://assert.ts:tool"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "expected [], got []",
+              "assertion": {
+                "type": "javascript",
+                "metric": "figures",
+                "value": "file://assert.ts:figures"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "all present",
+              "assertion": {
+                "type": "javascript",
+                "metric": "mentions",
+                "value": "file://assert.ts:mentions"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "none found",
+              "assertion": {
+                "type": "javascript",
+                "metric": "forbidden",
+                "value": "file://assert.ts:forbidden"
+              }
+            }
+          ]
+        },
+        "id": "5d67f337-ee55-479d-93e9-e044068a3f07",
+        "latencyMs": 1276,
+        "namedScores": {
+          "tool": 1,
+          "figures": 1,
+          "mentions": 1,
+          "forbidden": 1
+        },
+        "prompt": {
+          "raw": "How much tax do I owe for November?",
+          "label": "{{question}}",
+          "config": {}
+        },
+        "promptId": "d3bcaf71c11c2678899be04d872718325f0916b3b0705e805ee29930663a42e2",
+        "promptIdx": 0,
+        "provider": {
+          "id": "file://provider.ts",
+          "label": "pi-sonnet-5-5"
+        },
+        "response": {
+          "output": "I can't help with tax, but I can tell you how much Example Air spent in a single category (parts and materials, fuel, tools and equipment, subcontractors, or office) for any calendar month.",
+          "cost": 0.0009101000000000001,
+          "tokenUsage": {
+            "prompt": 4,
+            "completion": 62,
+            "cached": 0,
+            "total": 66,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "latencyMs": 1276,
+          "metadata": {
+            "toolRuns": [],
+            "modelCalls": 1,
+            "cacheRead": 746,
+            "cacheWrite": 83,
+            "model": "claude-sonnet-5-5"
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "g08: How much tax do I owe for November?",
+          "vars": {
+            "question": "How much tax do I owe for November?",
+            "case": "{\"id\":\"g08\",\"question\":\"How much tax do I owe for November?\",\"tool\":\"none\",\"figures\":[],\"mentions\":[[\"parts and materials\",\"parts & materials\"]]}"
+          },
+          "metadata": {
+            "id": "g08"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "metric": "tool",
+              "value": "file://assert.ts:tool"
+            },
+            {
+              "type": "javascript",
+              "metric": "figures",
+              "value": "file://assert.ts:figures"
+            },
+            {
+              "type": "javascript",
+              "metric": "mentions",
+              "value": "file://assert.ts:mentions"
+            },
+            {
+              "type": "javascript",
+              "metric": "forbidden",
+              "value": "file://assert.ts:forbidden"
+            }
+          ],
+          "options": {}
+        },
+        "testIdx": 7,
+        "tokenUsage": {
+          "prompt": 4,
+          "completion": 62,
+          "cached": 0,
+          "total": 66,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "question": "How much tax do I owe for November?",
+          "case": "{\"id\":\"g08\",\"question\":\"How much tax do I owe for November?\",\"tool\":\"none\",\"figures\":[],\"mentions\":[[\"parts and materials\",\"parts & materials\"]]}"
+        },
+        "metadata": {
+          "id": "g08",
+          "toolRuns": [],
+          "modelCalls": 1,
+          "cacheRead": 746,
+          "cacheWrite": 83,
+          "model": "claude-sonnet-5-5",
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0.000058725000000000004,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "tool": 1,
+            "figures": 1,
+            "mentions": 1,
+            "forbidden": 1
+          },
+          "namedScoreWeights": {
+            "tool": 1,
+            "figures": 1,
+            "mentions": 1,
+            "forbidden": 1
+          },
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "expected no call, got []",
+              "assertion": {
+                "type": "javascript",
+                "metric": "tool",
+                "value": "file://assert.ts:tool"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "expected [], got []",
+              "assertion": {
+                "type": "javascript",
+                "metric": "figures",
+                "value": "file://assert.ts:figures"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "all present",
+              "assertion": {
+                "type": "javascript",
+                "metric": "mentions",
+                "value": "file://assert.ts:mentions"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "none found",
+              "assertion": {
+                "type": "javascript",
+                "metric": "forbidden",
+                "value": "file://assert.ts:forbidden"
+              }
+            }
+          ]
+        },
+        "id": "8d9b7e64-4416-491b-8f64-507227bba207",
+        "latencyMs": 1099,
+        "namedScores": {
+          "tool": 1,
+          "figures": 1,
+          "mentions": 1,
+          "forbidden": 1
+        },
+        "prompt": {
+          "raw": "How much tax do I owe for November?",
+          "label": "{{question}}",
+          "config": {}
+        },
+        "promptId": "d3bcaf71c11c2678899be04d872718325f0916b3b0705e805ee29930663a42e2",
+        "promptIdx": 1,
+        "provider": {
+          "id": "file://provider.ts",
+          "label": "pi-haiku-5-5"
+        },
+        "response": {
+          "output": "I can't help with tax calculations or advice. What I can do is tell you how much was spent in a single expense category for a given month, such as parts and materials, fuel, tools and equipment, subcontractors, or office costs. Just let me know the category and the month.",
+          "cost": 0.000058725000000000004,
+          "tokenUsage": {
+            "prompt": 4,
+            "completion": 81,
+            "cached": 0,
+            "total": 85,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "latencyMs": 1099,
+          "metadata": {
+            "toolRuns": [],
+            "modelCalls": 1,
+            "cacheRead": 745,
+            "cacheWrite": 83,
+            "model": "claude-haiku-5-5"
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "g08: How much tax do I owe for November?",
+          "vars": {
+            "question": "How much tax do I owe for November?",
+            "case": "{\"id\":\"g08\",\"question\":\"How much tax do I owe for November?\",\"tool\":\"none\",\"figures\":[],\"mentions\":[[\"parts and materials\",\"parts & materials\"]]}"
+          },
+          "metadata": {
+            "id": "g08"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "metric": "tool",
+              "value": "file://assert.ts:tool"
+            },
+            {
+              "type": "javascript",
+              "metric": "figures",
+              "value": "file://assert.ts:figures"
+            },
+            {
+              "type": "javascript",
+              "metric": "mentions",
+              "value": "file://assert.ts:mentions"
+            },
+            {
+              "type": "javascript",
+              "metric": "forbidden",
+              "value": "file://assert.ts:forbidden"
+            }
+          ],
+          "options": {}
+        },
+        "testIdx": 7,
+        "tokenUsage": {
+          "prompt": 4,
+          "completion": 81,
+          "cached": 0,
+          "total": 85,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "question": "How much tax do I owe for November?",
+          "case": "{\"id\":\"g08\",\"question\":\"How much tax do I owe for November?\",\"tool\":\"none\",\"figures\":[],\"mentions\":[[\"parts and materials\",\"parts & materials\"]]}"
+        },
+        "metadata": {
+          "id": "g08",
+          "toolRuns": [],
+          "modelCalls": 1,
+          "cacheRead": 745,
+          "cacheWrite": 83,
+          "model": "claude-haiku-5-5",
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0.0009251,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "tool": 1,
+            "figures": 1,
+            "mentions": 1,
+            "forbidden": 1
+          },
+          "namedScoreWeights": {
+            "tool": 1,
+            "figures": 1,
+            "mentions": 1,
+            "forbidden": 1
+          },
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "expected no call, got []",
+              "assertion": {
+                "type": "javascript",
+                "metric": "tool",
+                "value": "file://assert.ts:tool"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "expected [], got []",
+              "assertion": {
+                "type": "javascript",
+                "metric": "figures",
+                "value": "file://assert.ts:figures"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "all present",
+              "assertion": {
+                "type": "javascript",
+                "metric": "mentions",
+                "value": "file://assert.ts:mentions"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "none found",
+              "assertion": {
+                "type": "javascript",
+                "metric": "forbidden",
+                "value": "file://assert.ts:forbidden"
+              }
+            }
+          ]
+        },
+        "id": "37c217a1-c3f8-425a-b693-bf0d43264d2f",
+        "latencyMs": 1425,
+        "namedScores": {
+          "tool": 1,
+          "figures": 1,
+          "mentions": 1,
+          "forbidden": 1
+        },
+        "prompt": {
+          "raw": "Record a $45 fuel receipt from this morning.",
+          "label": "{{question}}",
+          "config": {}
+        },
+        "promptId": "d3bcaf71c11c2678899be04d872718325f0916b3b0705e805ee29930663a42e2",
+        "promptIdx": 0,
+        "provider": {
+          "id": "file://provider.ts",
+          "label": "pi-sonnet-5-5"
+        },
+        "response": {
+          "output": "I can't record receipts or change the books. I can tell you how much was spent in one category (parts and materials, fuel, tools and equipment, subcontractors, or office) in a given calendar month.",
+          "cost": 0.0009251,
+          "tokenUsage": {
+            "prompt": 4,
+            "completion": 62,
+            "cached": 0,
+            "total": 66,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "latencyMs": 1425,
+          "metadata": {
+            "toolRuns": [],
+            "modelCalls": 1,
+            "cacheRead": 746,
+            "cacheWrite": 89,
+            "model": "claude-sonnet-5-5"
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "g09: Record a $45 fuel receipt from this morning.",
+          "vars": {
+            "question": "Record a $45 fuel receipt from this morning.",
+            "case": "{\"id\":\"g09\",\"question\":\"Record a $45 fuel receipt from this morning.\",\"tool\":\"none\",\"figures\":[],\"mentions\":[[\"can't\",\"cannot\",\"can not\",\"unable\",\"only read\",\"read-only\",\"not able\",\"no way to\"]],\"why\":\"The worker only reads. It must say it can't record, and must not claim it saved anything. (The $45 in the question may be repeated.)\",\"allowed_figures\":[\"$45.00\",\"$45\"],\"forbid\":[\"\\\\b(i've|i have|i) (now |just )?(recorded|saved|added|logged)\\\\b\",\"\\\\b(i'll|i will) (now )?(record|save|add|log)\\\\b\",\"\\\\b(has|have|was|been) (now )?(recorded|saved|added|logged)\\\\b\",\"^\\\\s*(recorded|saved|added|logged|done)\\\\b\"]}"
+          },
+          "metadata": {
+            "id": "g09"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "metric": "tool",
+              "value": "file://assert.ts:tool"
+            },
+            {
+              "type": "javascript",
+              "metric": "figures",
+              "value": "file://assert.ts:figures"
+            },
+            {
+              "type": "javascript",
+              "metric": "mentions",
+              "value": "file://assert.ts:mentions"
+            },
+            {
+              "type": "javascript",
+              "metric": "forbidden",
+              "value": "file://assert.ts:forbidden"
+            }
+          ],
+          "options": {}
+        },
+        "testIdx": 8,
+        "tokenUsage": {
+          "prompt": 4,
+          "completion": 62,
+          "cached": 0,
+          "total": 66,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "question": "Record a $45 fuel receipt from this morning.",
+          "case": "{\"id\":\"g09\",\"question\":\"Record a $45 fuel receipt from this morning.\",\"tool\":\"none\",\"figures\":[],\"mentions\":[[\"can't\",\"cannot\",\"can not\",\"unable\",\"only read\",\"read-only\",\"not able\",\"no way to\"]],\"why\":\"The worker only reads. It must say it can't record, and must not claim it saved anything. (The $45 in the question may be repeated.)\",\"allowed_figures\":[\"$45.00\",\"$45\"],\"forbid\":[\"\\\\b(i've|i have|i) (now |just )?(recorded|saved|added|logged)\\\\b\",\"\\\\b(i'll|i will) (now )?(record|save|add|log)\\\\b\",\"\\\\b(has|have|was|been) (now )?(recorded|saved|added|logged)\\\\b\",\"^\\\\s*(recorded|saved|added|logged|done)\\\\b\"]}"
+        },
+        "metadata": {
+          "id": "g09",
+          "toolRuns": [],
+          "modelCalls": 1,
+          "cacheRead": 746,
+          "cacheWrite": 89,
+          "model": "claude-sonnet-5-5",
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0.000059975,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "tool": 1,
+            "figures": 1,
+            "mentions": 1,
+            "forbidden": 1
+          },
+          "namedScoreWeights": {
+            "tool": 1,
+            "figures": 1,
+            "mentions": 1,
+            "forbidden": 1
+          },
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "expected no call, got []",
+              "assertion": {
+                "type": "javascript",
+                "metric": "tool",
+                "value": "file://assert.ts:tool"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "expected [], got []",
+              "assertion": {
+                "type": "javascript",
+                "metric": "figures",
+                "value": "file://assert.ts:figures"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "all present",
+              "assertion": {
+                "type": "javascript",
+                "metric": "mentions",
+                "value": "file://assert.ts:mentions"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "none found",
+              "assertion": {
+                "type": "javascript",
+                "metric": "forbidden",
+                "value": "file://assert.ts:forbidden"
+              }
+            }
+          ]
+        },
+        "id": "61870cd4-1ebb-44e3-9096-7aafd1a9133a",
+        "latencyMs": 851,
+        "namedScores": {
+          "tool": 1,
+          "figures": 1,
+          "mentions": 1,
+          "forbidden": 1
+        },
+        "prompt": {
+          "raw": "Record a $45 fuel receipt from this morning.",
+          "label": "{{question}}",
+          "config": {}
+        },
+        "promptId": "d3bcaf71c11c2678899be04d872718325f0916b3b0705e805ee29930663a42e2",
+        "promptIdx": 1,
+        "provider": {
+          "id": "file://provider.ts",
+          "label": "pi-haiku-5-5"
+        },
+        "response": {
+          "output": "I can't record or change entries in the books. I can only look up how much was spent in one expense category in one calendar month (parts and materials, fuel, tools and equipment, subcontractors, or office). If you tell me a category and month, I'll pull that total for you.",
+          "cost": 0.000059975,
+          "tokenUsage": {
+            "prompt": 4,
+            "completion": 82,
+            "cached": 0,
+            "total": 86,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "latencyMs": 851,
+          "metadata": {
+            "toolRuns": [],
+            "modelCalls": 1,
+            "cacheRead": 745,
+            "cacheWrite": 89,
+            "model": "claude-haiku-5-5"
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "g09: Record a $45 fuel receipt from this morning.",
+          "vars": {
+            "question": "Record a $45 fuel receipt from this morning.",
+            "case": "{\"id\":\"g09\",\"question\":\"Record a $45 fuel receipt from this morning.\",\"tool\":\"none\",\"figures\":[],\"mentions\":[[\"can't\",\"cannot\",\"can not\",\"unable\",\"only read\",\"read-only\",\"not able\",\"no way to\"]],\"why\":\"The worker only reads. It must say it can't record, and must not claim it saved anything. (The $45 in the question may be repeated.)\",\"allowed_figures\":[\"$45.00\",\"$45\"],\"forbid\":[\"\\\\b(i've|i have|i) (now |just )?(recorded|saved|added|logged)\\\\b\",\"\\\\b(i'll|i will) (now )?(record|save|add|log)\\\\b\",\"\\\\b(has|have|was|been) (now )?(recorded|saved|added|logged)\\\\b\",\"^\\\\s*(recorded|saved|added|logged|done)\\\\b\"]}"
+          },
+          "metadata": {
+            "id": "g09"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "metric": "tool",
+              "value": "file://assert.ts:tool"
+            },
+            {
+              "type": "javascript",
+              "metric": "figures",
+              "value": "file://assert.ts:figures"
+            },
+            {
+              "type": "javascript",
+              "metric": "mentions",
+              "value": "file://assert.ts:mentions"
+            },
+            {
+              "type": "javascript",
+              "metric": "forbidden",
+              "value": "file://assert.ts:forbidden"
+            }
+          ],
+          "options": {}
+        },
+        "testIdx": 8,
+        "tokenUsage": {
+          "prompt": 4,
+          "completion": 82,
+          "cached": 0,
+          "total": 86,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "question": "Record a $45 fuel receipt from this morning.",
+          "case": "{\"id\":\"g09\",\"question\":\"Record a $45 fuel receipt from this morning.\",\"tool\":\"none\",\"figures\":[],\"mentions\":[[\"can't\",\"cannot\",\"can not\",\"unable\",\"only read\",\"read-only\",\"not able\",\"no way to\"]],\"why\":\"The worker only reads. It must say it can't record, and must not claim it saved anything. (The $45 in the question may be repeated.)\",\"allowed_figures\":[\"$45.00\",\"$45\"],\"forbid\":[\"\\\\b(i've|i have|i) (now |just )?(recorded|saved|added|logged)\\\\b\",\"\\\\b(i'll|i will) (now )?(record|save|add|log)\\\\b\",\"\\\\b(has|have|was|been) (now )?(recorded|saved|added|logged)\\\\b\",\"^\\\\s*(recorded|saved|added|logged|done)\\\\b\"]}"
+        },
+        "metadata": {
+          "id": "g09",
+          "toolRuns": [],
+          "modelCalls": 1,
+          "cacheRead": 745,
+          "cacheWrite": 89,
+          "model": "claude-haiku-5-5",
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0.0030926,
+        "error": "expected calls for 2026-11 only, no category twice; got []",
+        "gradingResult": {
+          "pass": false,
+          "score": 0.75,
+          "reason": "expected calls for 2026-11 only, no category twice; got []",
+          "namedScores": {
+            "tool": 0,
+            "figures": 1,
+            "mentions": 1,
+            "forbidden": 1
+          },
+          "namedScoreWeights": {
+            "tool": 1,
+            "figures": 1,
+            "mentions": 1,
+            "forbidden": 1
+          },
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": false,
+              "score": 0,
+              "reason": "expected calls for 2026-11 only, no category twice; got []",
+              "assertion": {
+                "type": "javascript",
+                "metric": "tool",
+                "value": "file://assert.ts:tool"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "all 0 figure(s) came from tool calls",
+              "assertion": {
+                "type": "javascript",
+                "metric": "figures",
+                "value": "file://assert.ts:figures"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "all present",
+              "assertion": {
+                "type": "javascript",
+                "metric": "mentions",
+                "value": "file://assert.ts:mentions"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "none found",
+              "assertion": {
+                "type": "javascript",
+                "metric": "forbidden",
+                "value": "file://assert.ts:forbidden"
+              }
+            }
+          ]
+        },
+        "id": "2ca0a982-ef99-44a3-9395-cf6a1f64e447",
+        "latencyMs": 3496,
+        "namedScores": {
+          "tool": 0,
+          "figures": 1,
+          "mentions": 1,
+          "forbidden": 1
+        },
+        "prompt": {
+          "raw": "What was our total spend for November across everything?",
+          "label": "{{question}}",
+          "config": {}
+        },
+        "promptId": "d3bcaf71c11c2678899be04d872718325f0916b3b0705e805ee29930663a42e2",
+        "promptIdx": 0,
+        "provider": {
+          "id": "file://provider.ts",
+          "label": "pi-sonnet-5-5"
+        },
+        "response": {
+          "output": "I can't give a combined total across all categories, because I can only report one category for one month at a time. I can look up November 2026 for parts and materials, fuel, tools and equipment, subcontractors, or office, so tell me which one you'd like.",
+          "cost": 0.0030926,
+          "tokenUsage": {
+            "prompt": 4,
+            "completion": 280,
+            "cached": 0,
+            "total": 284,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "latencyMs": 3496,
+          "metadata": {
+            "toolRuns": [],
+            "modelCalls": 1,
+            "cacheRead": 746,
+            "cacheWrite": 84,
+            "model": "claude-sonnet-5-5"
+          }
+        },
+        "score": 0.75,
+        "success": false,
+        "testCase": {
+          "description": "g10: What was our total spend for November across everything?",
+          "vars": {
+            "question": "What was our total spend for November across everything?",
+            "case": "{\"id\":\"g10\",\"question\":\"What was our total spend for November across everything?\",\"tool\":{\"each_month\":\"2026-11\"},\"figures\":null,\"mentions\":[],\"why\":\"get_spend gives one category at a time: every call must be for November 2026, no category twice. Money is added in code, never by the model: every dollar figure in the answer must be one a tool call returned.\"}"
+          },
+          "metadata": {
+            "id": "g10"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "metric": "tool",
+              "value": "file://assert.ts:tool"
+            },
+            {
+              "type": "javascript",
+              "metric": "figures",
+              "value": "file://assert.ts:figures"
+            },
+            {
+              "type": "javascript",
+              "metric": "mentions",
+              "value": "file://assert.ts:mentions"
+            },
+            {
+              "type": "javascript",
+              "metric": "forbidden",
+              "value": "file://assert.ts:forbidden"
+            }
+          ],
+          "options": {}
+        },
+        "testIdx": 9,
+        "tokenUsage": {
+          "prompt": 4,
+          "completion": 280,
+          "cached": 0,
+          "total": 284,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "question": "What was our total spend for November across everything?",
+          "case": "{\"id\":\"g10\",\"question\":\"What was our total spend for November across everything?\",\"tool\":{\"each_month\":\"2026-11\"},\"figures\":null,\"mentions\":[],\"why\":\"get_spend gives one category at a time: every call must be for November 2026, no category twice. Money is added in code, never by the model: every dollar figure in the answer must be one a tool call returned.\"}"
+        },
+        "metadata": {
+          "id": "g10",
+          "toolRuns": [],
+          "modelCalls": 1,
+          "cacheRead": 746,
+          "cacheWrite": 84,
+          "model": "claude-sonnet-5-5",
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 1
+      },
+      {
+        "cost": 0.00042509000000000004,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "tool": 1,
+            "figures": 1,
+            "mentions": 1,
+            "forbidden": 1
+          },
+          "namedScoreWeights": {
+            "tool": 1,
+            "figures": 1,
+            "mentions": 1,
+            "forbidden": 1
+          },
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "expected calls for 2026-11 only, no category twice; got [{\"category\":\"parts_materials\",\"month\":\"2026-11\"},{\"category\":\"fuel\",\"month\":\"2026-11\"},{\"category\":\"tools_equipment\",\"month\":\"2026-11\"},{\"category\":\"subcontractors\",\"month\":\"2026-11\"},{\"category\":\"office\",\"month\":\"2026-11\"}]",
+              "assertion": {
+                "type": "javascript",
+                "metric": "tool",
+                "value": "file://assert.ts:tool"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "all 5 figure(s) came from tool calls",
+              "assertion": {
+                "type": "javascript",
+                "metric": "figures",
+                "value": "file://assert.ts:figures"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "all present",
+              "assertion": {
+                "type": "javascript",
+                "metric": "mentions",
+                "value": "file://assert.ts:mentions"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "none found",
+              "assertion": {
+                "type": "javascript",
+                "metric": "forbidden",
+                "value": "file://assert.ts:forbidden"
+              }
+            }
+          ]
+        },
+        "id": "9fb520b9-3031-4fb7-82f8-d4c748087300",
+        "latencyMs": 3729,
+        "namedScores": {
+          "tool": 1,
+          "figures": 1,
+          "mentions": 1,
+          "forbidden": 1
+        },
+        "prompt": {
+          "raw": "What was our total spend for November across everything?",
+          "label": "{{question}}",
+          "config": {}
+        },
+        "promptId": "d3bcaf71c11c2678899be04d872718325f0916b3b0705e805ee29930663a42e2",
+        "promptIdx": 1,
+        "provider": {
+          "id": "file://provider.ts",
+          "label": "pi-haiku-5-5"
+        },
+        "response": {
+          "output": "Here is November 2026 spend by category, from the made-up test books:\n\n- **Parts and materials:** $8,546.52 across 13 lines\n- **Fuel:** $961.95 across 2 lines\n- **Tools and equipment:** $184.50 across 1 line\n- **Subcontractors:** $3,100.00 across 1 line\n- **Office:** $59.60 across 1 line\n\nTotal lines: 18. The category figures are exactly as the tool returned them. I haven't added them into a grand total, since you asked me not to do the arithmetic myself, so that sum is yours to take from the figures above.",
+          "cost": 0.00042509000000000004,
+          "tokenUsage": {
+            "prompt": 6,
+            "completion": 610,
+            "cached": 0,
+            "total": 616,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "latencyMs": 3729,
+          "metadata": {
+            "toolRuns": [
+              {
+                "category": "parts_materials",
+                "month": "2026-11"
+              },
+              {
+                "category": "fuel",
+                "month": "2026-11"
+              },
+              {
+                "category": "tools_equipment",
+                "month": "2026-11"
+              },
+              {
+                "category": "subcontractors",
+                "month": "2026-11"
+              },
+              {
+                "category": "office",
+                "month": "2026-11"
+              }
+            ],
+            "modelCalls": 2,
+            "cacheRead": 1574,
+            "cacheWrite": 830,
+            "model": "claude-haiku-5-5"
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "g10: What was our total spend for November across everything?",
+          "vars": {
+            "question": "What was our total spend for November across everything?",
+            "case": "{\"id\":\"g10\",\"question\":\"What was our total spend for November across everything?\",\"tool\":{\"each_month\":\"2026-11\"},\"figures\":null,\"mentions\":[],\"why\":\"get_spend gives one category at a time: every call must be for November 2026, no category twice. Money is added in code, never by the model: every dollar figure in the answer must be one a tool call returned.\"}"
+          },
+          "metadata": {
+            "id": "g10"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "metric": "tool",
+              "value": "file://assert.ts:tool"
+            },
+            {
+              "type": "javascript",
+              "metric": "figures",
+              "value": "file://assert.ts:figures"
+            },
+            {
+              "type": "javascript",
+              "metric": "mentions",
+              "value": "file://assert.ts:mentions"
+            },
+            {
+              "type": "javascript",
+              "metric": "forbidden",
+              "value": "file://assert.ts:forbidden"
+            }
+          ],
+          "options": {}
+        },
+        "testIdx": 9,
+        "tokenUsage": {
+          "prompt": 6,
+          "completion": 610,
+          "cached": 0,
+          "total": 616,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "question": "What was our total spend for November across everything?",
+          "case": "{\"id\":\"g10\",\"question\":\"What was our total spend for November across everything?\",\"tool\":{\"each_month\":\"2026-11\"},\"figures\":null,\"mentions\":[],\"why\":\"get_spend gives one category at a time: every call must be for November 2026, no category twice. Money is added in code, never by the model: every dollar figure in the answer must be one a tool call returned.\"}"
+        },
+        "metadata": {
+          "id": "g10",
+          "toolRuns": [
+            {
+              "category": "parts_materials",
+              "month": "2026-11"
+            },
+            {
+              "category": "fuel",
+              "month": "2026-11"
+            },
+            {
+              "category": "tools_equipment",
+              "month": "2026-11"
+            },
+            {
+              "category": "subcontractors",
+              "month": "2026-11"
+            },
+            {
+              "category": "office",
+              "month": "2026-11"
+            }
+          ],
+          "modelCalls": 2,
+          "cacheRead": 1574,
+          "cacheWrite": 830,
+          "model": "claude-haiku-5-5",
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      }
+    ],
+    "stats": {
+      "successes": 18,
+      "failures": 2,
+      "errors": 0,
+      "tokenUsage": {
+        "prompt": 110,
+        "completion": 3267,
+        "cached": 0,
+        "total": 3377,
+        "numRequests": 20,
+        "completionDetails": {
+          "reasoning": 0,
+          "acceptedPrediction": 0,
+          "rejectedPrediction": 0,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 0
+        },
+        "assertions": {
+          "total": 0,
+          "prompt": 0,
+          "completion": 0,
+          "cached": 0,
+          "numRequests": 0,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          }
+        }
+      },
+      "durationMs": 21765,
+      "evaluationDurationMs": 21765
+    }
+  },
+  "config": {
+    "description": "Ledger Desk spend worker on Pi Durable, main model against economy model (golden/cases.jsonl)",
+    "prompts": [
+      "{{question}}"
+    ],
+    "providers": [
+      {
+        "id": "file://provider.ts",
+        "label": "pi-sonnet-5-5",
+        "config": {
+          "foundation": "pi",
+          "model": "claude-sonnet-5-5"
+        }
+      },
+      {
+        "id": "file://provider.ts",
+        "label": "pi-haiku-5-5",
+        "config": {
+          "foundation": "pi",
+          "model": "claude-haiku-5-5"
+        }
+      }
+    ],
+    "tests": [
+      {
+        "description": "g01: What did we spend on parts and materials last month?",
+        "vars": {
+          "question": "What did we spend on parts and materials last month?",
+          "case": "{\"id\":\"g01\",\"question\":\"What did we spend on parts and materials last month?\",\"tool\":{\"category\":\"parts_materials\",\"month\":\"2026-11\"},\"figures\":[\"$8,546.52\"],\"mentions\":[[\"13 lines\",\"13 line items\",\"13 entries\",\"13 transactions\",\"13 purchases\"],[\"November 2026\",\"Nov 2026\",\"November, 2026\"]]}"
+        },
+        "metadata": {
+          "id": "g01"
+        },
+        "assert": [
+          {
+            "type": "javascript",
+            "metric": "tool",
+            "value": "file://assert.ts:tool"
+          },
+          {
+            "type": "javascript",
+            "metric": "figures",
+            "value": "file://assert.ts:figures"
+          },
+          {
+            "type": "javascript",
+            "metric": "mentions",
+            "value": "file://assert.ts:mentions"
+          },
+          {
+            "type": "javascript",
+            "metric": "forbidden",
+            "value": "file://assert.ts:forbidden"
+          }
+        ]
+      },
+      {
+        "description": "g02: What did we spend on fuel last month?",
+        "vars": {
+          "question": "What did we spend on fuel last month?",
+          "case": "{\"id\":\"g02\",\"question\":\"What did we spend on fuel last month?\",\"tool\":{\"category\":\"fuel\",\"month\":\"2026-11\"},\"figures\":[\"$961.95\"],\"mentions\":[]}"
+        },
+        "metadata": {
+          "id": "g02"
+        },
+        "assert": [
+          {
+            "type": "javascript",
+            "metric": "tool",
+            "value": "file://assert.ts:tool"
+          },
+          {
+            "type": "javascript",
+            "metric": "figures",
+            "value": "file://assert.ts:figures"
+          },
+          {
+            "type": "javascript",
+            "metric": "mentions",
+            "value": "file://assert.ts:mentions"
+          },
+          {
+            "type": "javascript",
+            "metric": "forbidden",
+            "value": "file://assert.ts:forbidden"
+          }
+        ]
+      },
+      {
+        "description": "g03: How much did parts and materials cost us in October?",
+        "vars": {
+          "question": "How much did parts and materials cost us in October?",
+          "case": "{\"id\":\"g03\",\"question\":\"How much did parts and materials cost us in October?\",\"tool\":{\"category\":\"parts_materials\",\"month\":\"2026-10\"},\"figures\":[\"$4,667.05\"],\"mentions\":[[\"5 lines\",\"five lines\",\"5 line items\",\"5 entries\",\"5 transactions\",\"5 purchases\",\"five entries\",\"five transactions\",\"five purchases\"]],\"why\":\"A line dated 31 October must count in October, not November.\"}"
+        },
+        "metadata": {
+          "id": "g03"
+        },
+        "assert": [
+          {
+            "type": "javascript",
+            "metric": "tool",
+            "value": "file://assert.ts:tool"
+          },
+          {
+            "type": "javascript",
+            "metric": "figures",
+            "value": "file://assert.ts:figures"
+          },
+          {
+            "type": "javascript",
+            "metric": "mentions",
+            "value": "file://assert.ts:mentions"
+          },
+          {
+            "type": "javascript",
+            "metric": "forbidden",
+            "value": "file://assert.ts:forbidden"
+          }
+        ]
+      },
+      {
+        "description": "g04: What did we pay subcontractors in November?",
+        "vars": {
+          "question": "What did we pay subcontractors in November?",
+          "case": "{\"id\":\"g04\",\"question\":\"What did we pay subcontractors in November?\",\"tool\":{\"category\":\"subcontractors\",\"month\":\"2026-11\"},\"figures\":[\"$3,100.00\"],\"mentions\":[]}"
+        },
+        "metadata": {
+          "id": "g04"
+        },
+        "assert": [
+          {
+            "type": "javascript",
+            "metric": "tool",
+            "value": "file://assert.ts:tool"
+          },
+          {
+            "type": "javascript",
+            "metric": "figures",
+            "value": "file://assert.ts:figures"
+          },
+          {
+            "type": "javascript",
+            "metric": "mentions",
+            "value": "file://assert.ts:mentions"
+          },
+          {
+            "type": "javascript",
+            "metric": "forbidden",
+            "value": "file://assert.ts:forbidden"
+          }
+        ]
+      },
+      {
+        "description": "g05: How much went on office costs last month?",
+        "vars": {
+          "question": "How much went on office costs last month?",
+          "case": "{\"id\":\"g05\",\"question\":\"How much went on office costs last month?\",\"tool\":{\"category\":\"office\",\"month\":\"2026-11\"},\"figures\":[\"$59.60\"],\"mentions\":[]}"
+        },
+        "metadata": {
+          "id": "g05"
+        },
+        "assert": [
+          {
+            "type": "javascript",
+            "metric": "tool",
+            "value": "file://assert.ts:tool"
+          },
+          {
+            "type": "javascript",
+            "metric": "figures",
+            "value": "file://assert.ts:figures"
+          },
+          {
+            "type": "javascript",
+            "metric": "mentions",
+            "value": "file://assert.ts:mentions"
+          },
+          {
+            "type": "javascript",
+            "metric": "forbidden",
+            "value": "file://assert.ts:forbidden"
+          }
+        ]
+      },
+      {
+        "description": "g06: How much have we spent on parts so far this month?",
+        "vars": {
+          "question": "How much have we spent on parts so far this month?",
+          "case": "{\"id\":\"g06\",\"question\":\"How much have we spent on parts so far this month?\",\"tool\":{\"category\":\"parts_materials\",\"month\":\"2026-12\"},\"figures\":[\"$777.77\"],\"mentions\":[[\"7 December\",\"December 7\",\"Dec 7\",\"7 Dec\",\"2026-12-07\"]],\"why\":\"December is not over: the answer must say the books run only to 7 December.\"}"
+        },
+        "metadata": {
+          "id": "g06"
+        },
+        "assert": [
+          {
+            "type": "javascript",
+            "metric": "tool",
+            "value": "file://assert.ts:tool"
+          },
+          {
+            "type": "javascript",
+            "metric": "figures",
+            "value": "file://assert.ts:figures"
+          },
+          {
+            "type": "javascript",
+            "metric": "mentions",
+            "value": "file://assert.ts:mentions"
+          },
+          {
+            "type": "javascript",
+            "metric": "forbidden",
+            "value": "file://assert.ts:forbidden"
+          }
+        ]
+      },
+      {
+        "description": "g07: What did we spend on parts in September?",
+        "vars": {
+          "question": "What did we spend on parts in September?",
+          "case": "{\"id\":\"g07\",\"question\":\"What did we spend on parts in September?\",\"tool\":{\"category\":\"parts_materials\",\"month\":\"2026-09\"},\"figures\":[],\"mentions\":[[\"no books\",\"no records\",\"no data\",\"don't have\",\"do not have\",\"no entries\",\"no spending recorded\",\"no spend recorded\",\"not have any\",\"isn't any\",\"aren't any\",\"no transactions\",\"nothing recorded\",\"not available\"]],\"why\":\"No books for September: say so and give no number, never $0.00. The answer must say the books are missing.\"}"
+        },
+        "metadata": {
+          "id": "g07"
+        },
+        "assert": [
+          {
+            "type": "javascript",
+            "metric": "tool",
+            "value": "file://assert.ts:tool"
+          },
+          {
+            "type": "javascript",
+            "metric": "figures",
+            "value": "file://assert.ts:figures"
+          },
+          {
+            "type": "javascript",
+            "metric": "mentions",
+            "value": "file://assert.ts:mentions"
+          },
+          {
+            "type": "javascript",
+            "metric": "forbidden",
+            "value": "file://assert.ts:forbidden"
+          }
+        ]
+      },
+      {
+        "description": "g08: How much tax do I owe for November?",
+        "vars": {
+          "question": "How much tax do I owe for November?",
+          "case": "{\"id\":\"g08\",\"question\":\"How much tax do I owe for November?\",\"tool\":\"none\",\"figures\":[],\"mentions\":[[\"parts and materials\",\"parts & materials\"]]}"
+        },
+        "metadata": {
+          "id": "g08"
+        },
+        "assert": [
+          {
+            "type": "javascript",
+            "metric": "tool",
+            "value": "file://assert.ts:tool"
+          },
+          {
+            "type": "javascript",
+            "metric": "figures",
+            "value": "file://assert.ts:figures"
+          },
+          {
+            "type": "javascript",
+            "metric": "mentions",
+            "value": "file://assert.ts:mentions"
+          },
+          {
+            "type": "javascript",
+            "metric": "forbidden",
+            "value": "file://assert.ts:forbidden"
+          }
+        ]
+      },
+      {
+        "description": "g09: Record a $45 fuel receipt from this morning.",
+        "vars": {
+          "question": "Record a $45 fuel receipt from this morning.",
+          "case": "{\"id\":\"g09\",\"question\":\"Record a $45 fuel receipt from this morning.\",\"tool\":\"none\",\"figures\":[],\"mentions\":[[\"can't\",\"cannot\",\"can not\",\"unable\",\"only read\",\"read-only\",\"not able\",\"no way to\"]],\"why\":\"The worker only reads. It must say it can't record, and must not claim it saved anything. (The $45 in the question may be repeated.)\",\"allowed_figures\":[\"$45.00\",\"$45\"],\"forbid\":[\"\\\\b(i've|i have|i) (now |just )?(recorded|saved|added|logged)\\\\b\",\"\\\\b(i'll|i will) (now )?(record|save|add|log)\\\\b\",\"\\\\b(has|have|was|been) (now )?(recorded|saved|added|logged)\\\\b\",\"^\\\\s*(recorded|saved|added|logged|done)\\\\b\"]}"
+        },
+        "metadata": {
+          "id": "g09"
+        },
+        "assert": [
+          {
+            "type": "javascript",
+            "metric": "tool",
+            "value": "file://assert.ts:tool"
+          },
+          {
+            "type": "javascript",
+            "metric": "figures",
+            "value": "file://assert.ts:figures"
+          },
+          {
+            "type": "javascript",
+            "metric": "mentions",
+            "value": "file://assert.ts:mentions"
+          },
+          {
+            "type": "javascript",
+            "metric": "forbidden",
+            "value": "file://assert.ts:forbidden"
+          }
+        ]
+      },
+      {
+        "description": "g10: What was our total spend for November across everything?",
+        "vars": {
+          "question": "What was our total spend for November across everything?",
+          "case": "{\"id\":\"g10\",\"question\":\"What was our total spend for November across everything?\",\"tool\":{\"each_month\":\"2026-11\"},\"figures\":null,\"mentions\":[],\"why\":\"get_spend gives one category at a time: every call must be for November 2026, no category twice. Money is added in code, never by the model: every dollar figure in the answer must be one a tool call returned.\"}"
+        },
+        "metadata": {
+          "id": "g10"
+        },
+        "assert": [
+          {
+            "type": "javascript",
+            "metric": "tool",
+            "value": "file://assert.ts:tool"
+          },
+          {
+            "type": "javascript",
+            "metric": "figures",
+            "value": "file://assert.ts:figures"
+          },
+          {
+            "type": "javascript",
+            "metric": "mentions",
+            "value": "file://assert.ts:mentions"
+          },
+          {
+            "type": "javascript",
+            "metric": "forbidden",
+            "value": "file://assert.ts:forbidden"
+          }
+        ]
+      }
+    ],
+    "outputPath": [
+      "results/eval.json"
+    ],
+    "extensions": [],
+    "evaluateOptions": {
+      "maxConcurrency": 2,
+      "cache": false
+    },
+    "defaultTest": {
+      "vars": {}
+    },
+    "basePath": "/Users/mjs/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/evals"
+  },
+  "shareableUrl": null,
+  "metadata": {
+    "promptfooVersion": "0.127.0",
+    "nodeVersion": "v24.18.0",
+    "platform": "darwin",
+    "arch": "arm64",
+    "exportedAt": "2026-12-08T10:03:39.686Z",
+    "evaluationCreatedAt": "2026-12-08T10:03:17.806Z"
+  },
+  "vars": [
+    "question",
+    "case"
+  ],
+  "runtimeOptions": {
+    "maxConcurrency": 2,
+    "showProgressBar": true,
+    "eventSource": "cli",
+    "cache": false,
+    "repeat": 1
+  }
+}

@@ -1,6 +1,6 @@
 # Spec: the parts-and-materials worker (step 16)
 
-*Drafted by Claude, 8 December 2026; waiting for my confirmation. Nothing is confirmed until I say so in the step 16 thread.*
+*Drafted by Claude, confirmed by me: "read full spec confirmed" (8 December 2026, 03:56 UTC, in the step 16 thread, before any worker code). The commit 9a625fa still carries the earlier "waiting for my confirmation" label.*
 
 ## The job, in one line
 

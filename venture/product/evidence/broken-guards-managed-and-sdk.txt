@@ -1,0 +1,30 @@
+Guards broken on purpose, 8 December 2026, 04:12-04:16 UTC (cloud shell, recorded model answers, no key).
+Each break was made on a copy, the tests run, and the original put back (checked with diff: identical).
+Drafted by Claude, confirmed by me (confirmed by me on the step 16 close card, 8 December 2026, 10:48 UTC).
+
+CLAUDE MANAGED AGENTS (src/managed-worker.ts)
+1. Same request key no longer one request (UNIQUE dropped, plain INSERT).
+   First run: test 4 still PASSED. The second message's work was left queued and only ran later,
+   after the test had counted. Test 4 was then made stronger: it runs the alarm a restart would get
+   before counting. Re-run with the break: test 4 FAILED (2 answers, 2 tool runs). Without the break,
+   all 5 pass on all three foundations except the SDK kill test (expected).
+2. Session id kept in memory only (not saved).
+   Test 3 (the kill) FAILED: timed out. After the restart the worker started a new session and could
+   not find its own message in it, so the answer never came.
+3. A tool call that already has a result is answered again.
+   Tests 1, 3, 4 and 5 FAILED: every extra tool result made the model take another turn.
+
+OPENAI AGENTS SDK (src/sdk-worker.ts)
+1. No same-key check.
+   Tests 3 and 4 FAILED.
+2. No one-at-a-time queue (two questions may run at the same moment).
+   Test 5 still PASSED. Claude first told the founder (04:16 UTC) that one question would drop out of
+   the conversation history. That was read from the code, not seen. Checked at 04:17 UTC: the
+   worker now counts answers in the conversation history itself (not runs finished), and with the
+   queue removed the history still held both answers. With recorded answers the two runs did not
+   overlap, so this test can't show the race. A live model's network wait might. Not proven either way.
+
+NOT TESTED YET (Managed Agents)
+- A kill between saving "sending" and the user message reaching Anthropic (the worker looks for its
+  message in the session history and re-sends it only if it isn't there).
+- A tool call whose input fails the schema (the worker answers with an error result and runs nothing).
