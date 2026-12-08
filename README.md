@@ -141,7 +141,7 @@ An FDE is an engineer who goes into a client company to solve its problems with 
 | Prove it pays: what each AI Worker costs against what it saves | Steps 6 and 36 |
 | Hand over something that runs without you | Steps 35, 42 and 46 |
 
-What is for founders only: choosing a vertical and a beachhead, pricing and billing your own product, the four stage gates, the financial model, fundraising and the company story (steps 7, 13, 15, 37 and 48 to 51). An FDE gains from them too, because clients buy from people who understand their business. The book's [FDE 2027 Master Plan](https://agentfactory.panaversity.org/fde-2027-master-plan/) sets out the FDE career path, and [Build and Sell MCP Apps: The CCDV-F Bootcamp Part I](https://github.com/panaversity/learn-mcp) is its hands-on engineering route.
+What is for founders only: choosing a vertical and a beachhead, pricing and billing your own product, the four stage gates, the financial model, fundraising and the company story (steps 7, 13, 15, 37 and 48 to 51). An FDE gains from them too, because clients buy from people who understand their business. The book's [FDE 2027 Master Plan](https://agentfactory.panaversity.org/fde-2027-master-plan/) sets out the FDE career path, and [Build and Sell MCP Apps: The CCDV-F Bootcamp Part I](https://github.com/panaversity/learn-mcp) is its hands-on engineering route. New to the role? Read [How to Become a Forward Deployed Engineer](docs/becoming-an-fde.md), adapted with permission from Muhammad Usman Akbar's seminar and rewritten for the academy's stack: the FDE formula, the job and the steps that teach it, how FDEs get hired, the seven-step vertical playbook and a first 90-day deployment.
 
 ## Certification: PCSF-F
 
@@ -453,6 +453,7 @@ This academy follows the **Panaversity AI Method** ([How the Panaversity team wo
 - [Costs](docs/costs.md): what you pay for, the limits to set first, and cleanup
 - [The Quratulain Zero-Cost AI Workflow](docs/quratulain-zero-cost-ai-workflow.md): how to build for $0 with Codex on ChatGPT's free plan and a free AI API
 - [The Universal AI Application](docs/universal-ai-application.md): what it is, why it matters now, what you own, the architecture layer by layer, one request traced through it and the steps that build each part
+- [How to Become a Forward Deployed Engineer](docs/becoming-an-fde.md): the FDE role, skills, hiring and a first 90-day deployment, with a seven-step playbook for becoming an insider in an industry; adapted with permission from Muhammad Usman Akbar's seminar
 - [The Domain Switch Fork](docs/domain-switch-fork.md): after step 51, turn your finished Ledger Desk into your own company or a client's solution: what you keep, rewrite and redo, the domains you can choose and the types of problem you can solve
 - [The Piggyback Protocol Pivot](docs/piggyback-protocol-pivot.md): the entry strategy, piggyback on incumbents' platforms, standardize behind one contract, pivot to independence on evidence
 - [The One-Person Unicorn](docs/one-person-unicorn.md): how one human and AI (Claude Code or Codex), in three roles, can build a startup; the idea's honest limits; and where each of its risks is answered in the steps
