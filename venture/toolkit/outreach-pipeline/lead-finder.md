@@ -1,6 +1,6 @@
 # Lead finder: plan and first hand test
 
-Drafted by Claude on 7 December 2026 (18:10 UTC), updated at 18:50, 19:05 and 19:20 UTC. This file records the plan, one hand test of 5 candidates, what the test changed, the task as it was created, and the task's first test run.
+Drafted by Claude on 7 December 2026 (18:10 UTC), updated at 18:50, 19:05, 19:20 and 22:40 UTC. This file records the plan, one hand test of 5 candidates, what the test changed, the task as it was created, the task's first test run and its first scheduled run.
 
 ## The task as created (7 December 2026, 18:49 UTC)
 
@@ -51,6 +51,32 @@ What it shows (Claude's view):
 5. **The search town is not the office town.** Two candidates have their office in the next town over. Column D holds the office town; column M holds the search town.
 
 The task's prompt was changed at 19:05 UTC for points 2 and 4 and for the Part B rule; the change is described at the top of `tasks/lead-finder.prompt.md`.
+
+## First scheduled run (7 December 2026, 22:17 to 22:37 UTC)
+
+The first run on the twice-a-day schedule, with four towns and three trades. Written by Claude at 22:40 UTC, after the run's report was posted. Counts and IDs only; the firms are in the private sheet, and each town has a row in the sheet's "Lead finder log" tab.
+
+| Part | What happened |
+| --- | --- |
+| Towns | Cape Coral and Port St. Lucie in Florida, Glendale and Peoria in Arizona; 3 searches each, one per trade, directory sites blocked |
+| Firm sites read | About 85 firms, 126 page reads (one town's count may leave out 2 sites that did not load) |
+| Publish an email | **38**, added as `C-013` to `C-050`: 8 heating and air, 11 plumbing, 19 electrical. By town: 13, 7, 9, 9 |
+| No readable email | 41; 6 of those hide the address from automated readers; 1 page looked like a lead-collection page under another name |
+| Did not load | 5 sites. They were counted, not worked around |
+| Skipped | 1 already listed; 2 a franchise or too large; 3 search results were directories the block list missed; 3 results in the fourth town were firms already read under the third |
+| Odd things noted in the rows | At least 19 firms have their office in another town than the one searched. 13 of the 25 candidates from the last three towns use a free mailbox, not an address on the firm's own domain. At least 5 addresses look like one person's own mailbox. 1 phone number came back garbled from the reader |
+| Part B | 12 rows, 13 page reads (`H-028`, `H-029`, `H-030`, `H-032`, `H-034`, `H-036`, `H-040`, `H-041`, `H-043`, `H-044`, `H-046`, `H-048`): 2 show an email (`H-041`, `H-046`), 10 show none; 3 pages came from the reader's stored copies. Results are in column AI; column O was not changed |
+| Caps | 38 of 40 candidates, 139 of 190 page reads |
+| Sent, drafted, tracker, credits | Nothing |
+
+What it shows (Claude's view):
+
+1. **More firms publish an email than the test said, and it differs by trade.** 38 of about 85 here against 3 in 10 before. Electrical firms gave half the candidates (19). Heating and air gave 8, and in Peoria none of the 7 heating and air firms read shows an email. Plumbing and electrical search phrases had not been tried before this run.
+2. **Four towns is the right size.** The run stopped 2 candidates short of its cap of 40. A fifth town would not have fitted. The candidate cap is the limit, not the page reads.
+3. **Writing each town before the next one held.** The run's working memory was cut down once, with the fourth town read and not yet written. Its rows survived because they had been carried over in full; the three towns before it were already in the sheet.
+4. **The reader leaves out some addresses.** Twice it dropped an address that contains what looks like a first name, until the question asked for "the business contact email address, written out exactly in full". The run's questions now use that wording. The task's prompt has not been changed (changing it needs the founder's yes).
+5. **The list is turning into plumbers and electricians.** 30 of the 38 are not heating and air. The kill rule counts heating and air only, templates A and B carry a guide page made for heating and air, and the tracker has held only heating and air rows so far. Before the first plumbing or electrical send: the founder's numbers for those trades, a guide page for each or template C, and a check that the tracker accepts the profile.
+6. **None of these addresses was read in a browser.** Every row's note says to read the detail again before use. 5 of the 83 addresses used on 7 December bounced, all read the same way.
 
 ## Why it is needed (numbers read from the sheet's Pipeline tab, 7 December 2026, 18:00 UTC)
 

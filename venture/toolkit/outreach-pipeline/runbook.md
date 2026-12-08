@@ -26,7 +26,7 @@ This pipeline has the AI send messages to real people on the founder's approval.
 2. `python3 scripts/build_pages.py guide-page/template.html <firms.json> <out dir>`.
 3. Publish each `index.html` as a private Claude page titled as the page's own title. More than about 13 pages a minute hits a rate limit; wait 20 seconds and carry on.
 4. Set each page to "Anyone with the link" in the share panel in the founder's Chrome: Share, the General access dropdown, "Anyone with the link", then **Tab and Enter** on the confirm box. Do not click the confirm button by position: the box changes height and 17 of 42 clicks missed that way. Opening a claude.ai page must be its own browser call, not part of a batch. Each share copies the link, which overwrites the founder's clipboard: warn him.
-5. Confirm each page reads as public from the publishing tool, then write the link in AD. Keep the ID-to-link list private.
+5. Confirm each page reads as public from the publishing tool, then write the link in AD. Keep the ID-to-link list private. If a page cannot be made (the limit is 100 new pages a day, counted from 00:00 UTC), AD stays empty and the message shows "[guide link]": that row is taken out of the batch until its page exists.
 6. File each page in the folder "Personalised guides" on the founder's Artifacts page. Moving a page does not change its link or who can open it: on 7 December 2026 all 62 pages were moved, and the 3 checked afterwards still read as public at the same links.
 
 ## 3. Approval
@@ -37,28 +37,31 @@ Show the founder where to read the drafts (the Pipeline tab lists them as "Email
 
 The Gmail connector is not used to send: it rewrites every link into a long tracking link. The email is typed into Gmail's own compose page instead.
 
+Before the first email of a batch, compare the sheet with the send list by script: the rows marked approved, each address, and a sample of the message bodies. Stop on any difference.
+
 For each row:
 
-1. **Tracker first:** `python3 scripts/mark_sent.py venture/evidence/discovery-tracker.csv sent <date> <ID>`. A firm with no tracker row yet gets its row added first.
-2. Open the compose-only page: `https://mail.google.com/mail/u/N/?view=cm&fs=1` (`N` is the outreach account's position in Chrome). Check the tab title names the outreach account. Never open or screenshot the inbox.
+1. **Tracker first:** `python3 scripts/mark_sent.py venture/evidence/discovery-tracker.csv sent <date> <ID>`. A firm with no tracker row yet gets its row added first. A lead finder candidate (`C-` ID) first gets the next free `H-` ID in the sheet's column A. The script writes the variant `guide`; for a template C row the variant is then changed to `plain` (the tracker has no column for the letter).
+2. Open the compose-only page: `https://mail.google.com/mail/u/N/?view=cm&fs=1` (`N` is the outreach account's position in Chrome). Check the tab title names the outreach account. Wait 4 seconds before typing. Never open or screenshot the inbox.
 3. Type the subject, then the body with a blank line between paragraphs, then the address and Enter.
 4. Take a screenshot and check five things: the address chip, the subject, the firm's own sentence, the firm's own guide link, the sign-off.
 5. Click Send, reading the button's place from that screenshot (the window was resized twice during one run). Read the "Message sent" notice.
-6. Only then open the compose page for the next row. In one browser batch nothing can follow a page load, so "send" and "type the next one" are two calls.
+6. Only then open the compose page for the next row. In one browser batch nothing can follow a page load, but the page load can be the batch's last action. So each email is two calls: type and screenshot; then send, read the notice and load the next compose page.
 
 If a send fails, put the tracker row back with `mark_sent.py ... revert` using the old channel and variant it printed.
 
-Pace on 7 December: about 30 seconds an email once its guide page was shared; the 20 emails of the last batch went out between 10:37 and 10:57 pm Karachi time. On 7 December batches stayed at 20 or fewer. On the same evening (19:08 UTC) the founder set the pace at 50 or more first messages a day. Gmail's own limit is 500 emails a day (Gmail Help, "Limits for sending & getting mail", stored copy of 6 December 2026); what number of spam reports locks a personal account is not published, so the risk at 50 a day is not known. Claude's suggestion: send the day's 50 in two or three sittings, and stop at once if Gmail shows a warning.
+Pace on 7 December: about 30 seconds an email once its guide page was shared; the 20 emails of the last batch went out between 10:37 and 10:57 pm Karachi time. On 7 December the first three batches stayed at 20 or fewer; the fourth was 44 emails in 20 minutes (2:43 to 3:03 am Karachi time on 8 December), with no warning shown. On the same evening (19:08 UTC) the founder set the pace at 50 or more first messages a day. Gmail's own limit is 500 emails a day (Gmail Help, "Limits for sending & getting mail", stored copy of 6 December 2026); what number of spam reports locks a personal account is not published, so the risk at 50 a day is not known. Claude's suggestion: send the day's 50 in two or three sittings, and stop at once if Gmail shows a warning.
 
 ## 5. Record
 
 1. Find the sent emails by a search of sent mail for the subject phrase, ids and recipients only.
-2. **Bounce check before reading any thread back:** search for mail from `mailer-daemon` or `postmaster`, ids only. A sent-mail search reports one message in a thread even when a bounce sits in it.
+2. **Bounce check before reading any thread back:** search for mail from `mailer-daemon` or `postmaster`, ids only. A sent-mail search reports one message in a thread even when a bounce sits in it. Run the check right after the batch and again about an hour later: one bounce on 7 December arrived 6 minutes after its email. A bounce can also arrive as a thread of its own, so match bounce notices to rows by time and address, not only by thread id.
 3. Read back one or two of Claude's own sent emails in threads with no bounce, to confirm the link arrived as plain text.
 4. Write L = `sent`, V = the Karachi time, AE = the thread id. The send time can be worked out from the message id without opening the email: the id is a hexadecimal number, and dropping its last five digits leaves the time in milliseconds since 1970 (checked against a known row).
 5. Check: Pipeline tab's sent count equals the tracker's sent count.
+6. Audit: compare each thread id in AE with the recipient of that thread in sent mail (ids and recipients only).
 
-A bounce: note it in column M, send again only to another address the firm itself publishes, and keep one thread id (the delivered one) in AE.
+A bounce means the firm was not reached. Put the tracker row back with `mark_sent.py ... revert`, set L back to `listed`, leave V and AE empty (the send time and the thread id go in the note in column M), and re-read the firm's site for another address. If there is none, set Q to `form (email bounced <date>)` so that no follow-up is ever sent to the dead address. If there is one, send again only to an address the firm itself publishes, and keep one thread id (the delivered one) in AE. On 7 December one firm was sent again in the same sitting under its batch's approval (`H-033`); for a bounce found hours later (`H-079`) Claude asks the founder first.
 
 ## 6. Replies
 

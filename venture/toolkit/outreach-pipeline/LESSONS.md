@@ -49,9 +49,37 @@ Drafted by Claude on 7 December 2026 (18:11 UTC). These are Claude's notes from 
 | 26 | Re-read the firm's page on the day the sentence is written, not on the day the firm was listed. | Of 48 details in the list, 4 were only partly supported when re-read on 7 December 2026: one claimed a dealer status the page only describes, one named a region that is only in hidden keywords |
 | 27 | When the founder is lost, send one question he can tap. Decide the small things yourself, say which way, and keep working. | A reply with three asks got "what to approve or edit i am lostt"; one card got an answer in four minutes |
 
+## Added after the fourth batch (7 December 2026, 22:15 UTC)
+
+| # | Lesson | What showed it |
+| --- | --- | --- |
+| 28 | An address on a firm's own site can be dead. Count firms reached, not emails sent. | 5 of 83 emails came back "address not found" on 7 December; 4 firms were not reached |
+| 29 | Look for bounces twice: right after the batch and again an hour later. Then compare every thread id in the sheet with sent mail. | One bounce arrived 6 minutes after its email and stayed unrecorded for 4 hours, until the check after the next batch |
+| 30 | A page load can be the last action of a browser batch (this sharpens lesson 8). Send, read the notice and load the next compose page in one call. | 44 emails at two calls and about 27 seconds each |
+| 31 | Wait 4 seconds after the compose page loads before typing. | With 2 seconds one page load was reported as unfinished. No text was lost, and the wait was raised |
+| 32 | Compare the sheet with the send list by script just before sending. | 44 approved rows, 44 addresses and the sampled bodies matched; it took a minute |
+| 33 | The sheet connector skips empty values in a write and drops trailing empty rows in a read. Use the first to fill scattered rows in one call; never assume a read has as many rows as its range. | 41 rows of three columns were written in three calls; a script that expected 130 rows got 129 |
+| 34 | Gmail's search here does not take a time in seconds after `after:`. Search by subject, by recipient or with `newer_than:1d`. | Two searches with a seconds value found nothing while the mail was there |
+| 35 | When the founder moves a planned send to "now", delete the reminder for the old time in the same sitting and tell him. | The Tuesday 7 pm reminder would have woken Claude to send a batch that was already out |
+
+## Added after the first scheduled lead finder run (7 December 2026, 22:40 UTC)
+
+| # | Lesson | What showed it |
+| --- | --- | --- |
+| 36 | A long run must write each town to the sheet before it starts the next one. | The run's working memory was cut down once, with the fourth town read and not yet written; the three towns before it were already safe in the sheet |
+| 37 | Ask the page reader for "the business contact email address, written out exactly in full". | Twice it left out an address that contains what looks like a first name, and gave it when asked that way |
+| 38 | Ask about a dead address with one card, then do the whole chain in one sitting: mark the tracker, send, check for a bounce, write the sheet. | `H-079`: card at 22:17 UTC, his yes at 22:28, sent at 22:29, sheet and tracker both at 80 by 22:36 |
+| 39 | Supply is not the same as supply for the test. Count what can be sent with the templates that exist. | The first scheduled run found 38 firms with an email, but 30 are plumbers and electricians, and the guide page in templates A and B is made for heating and air |
+| 40 | Only 100 new pages can be made in a day, and the count starts again at 00:00 UTC. Templates A and B need a page for each firm, so count the day's pages before promising a batch. | The fifth page of the evening was refused at about 22:46 UTC on 7 December; that draft shows "[guide link]" until its page exists |
+| 41 | Open a re-checked address in a real browser before it goes into the email column. | 3 of 3 addresses the reader found were on the firm's contact page in Chrome; one of the three pages had loaded only partly for the reader |
+| 42 | Run a page's example in an incognito chat. An ordinary chat on the founder's account uses saved memory, which a new owner does not have. | The first plumbing run began by reading memory and spoke of earlier test estimates under another company name; the incognito run gave a clean answer |
+| 43 | Check every new page at 360 and 390 pixels wide before showing it. | The plumbing answer's four-column table ran off a 390-pixel screen until it was set smaller for phones |
+
 ## Not known yet
 
 - Whether email to these firms gets replies at all. The first reading is on Wednesday 9 December 2026.
 - Whether owners open the guide page, and whether a free Claude account does what the page shows.
-- Whether sending 20 emails in 20 minutes from a personal Gmail hurts delivery. No warning was shown; nothing proves it is safe.
+- Whether sending 20 emails in 20 minutes from a personal Gmail hurts delivery. No warning was shown; nothing proves it is safe. The same holds for 44 in 20 minutes later that evening.
+- Whether 6 bounces in 100 emails hurts the account's standing with mail providers.
 - Whether firms found by web search answer like firms found on Maps.
+- Whether plumbers and electricians answer like heating and air firms, and whether a free mailbox (13 of 25 candidates in three towns) reaches the owner better than an office address.

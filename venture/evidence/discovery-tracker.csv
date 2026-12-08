@@ -142,8 +142,8 @@ H-160,hvac_owner,hvac,FL,owner,unknown,no,n_a,n_a,web_form,plain,listed,,0,,,,,0
 H-161,hvac_owner,hvac,FL,owner,unknown,no,n_a,n_a,email,guide,sent,2026-12-07,0,,,,,1
 H-163,hvac_owner,hvac,FL,owner,unknown,no,n_a,n_a,web_form,guide,listed,,0,,,,,0
 H-164,hvac_owner,hvac,AZ,owner,unknown,no,n_a,n_a,email,plain,sent,2026-12-07,0,,,,,1
-H-165,hvac_owner,hvac,AZ,owner,unknown,unknown,n_a,n_a,email,guide,sent,2026-12-07,0,,,,,1
-H-167,hvac_owner,hvac,FL,owner,unknown,no,n_a,n_a,email,plain,sent,2026-12-07,0,,,,,1
+H-165,hvac_owner,hvac,AZ,owner,unknown,unknown,n_a,n_a,web_form,guide,listed,,0,,,,,0
+H-167,hvac_owner,hvac,FL,owner,unknown,no,n_a,n_a,web_form,guide,listed,,0,,,,,0
 H-168,hvac_owner,hvac,FL,owner,unknown,no,n_a,n_a,web_form,plain,listed,,0,,,,,0
 H-169,hvac_owner,hvac,FL,owner,unknown,no,n_a,n_a,email,guide,sent,2026-12-07,0,,,,,1
 H-171,hvac_owner,hvac,FL,owner,unknown,unknown,n_a,n_a,email,guide,sent,2026-12-07,0,,,,,1
@@ -174,7 +174,7 @@ H-211,hvac_owner,hvac_and_plumbing,FL,owner,unknown,no,n_a,n_a,web_form,guide,li
 H-212,hvac_owner,hvac,AZ,owner,unknown,no,n_a,n_a,web_form,plain,listed,,0,,,,,0
 H-213,hvac_owner,hvac,AZ,owner,unknown,no,n_a,n_a,web_form,guide,listed,,0,,,,,0
 H-220,hvac_owner,hvac_and_plumbing,AZ,owner,unknown,no,n_a,n_a,email,plain,sent,2026-12-07,0,,,,,1
-H-221,hvac_owner,hvac_and_plumbing,AZ,owner,unknown,no,n_a,n_a,email,guide,sent,2026-12-07,0,,,,,1
+H-221,hvac_owner,hvac_and_plumbing,AZ,owner,unknown,no,n_a,n_a,web_form,guide,listed,,0,,,,,0
 H-228,hvac_owner,hvac,AZ,owner,unknown,no,n_a,n_a,email,plain,sent,2026-12-07,0,,,,,1
 H-229,hvac_owner,hvac,AZ,owner,unknown,no,n_a,n_a,web_form,guide,listed,,0,,,,,0
 H-237,hvac_owner,hvac,AZ,owner,unknown,no,n_a,n_a,email,guide,sent,2026-12-07,0,,,,,1
