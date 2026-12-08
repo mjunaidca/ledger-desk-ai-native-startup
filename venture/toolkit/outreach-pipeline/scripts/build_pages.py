@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
 """Make one estimate-guide page per firm from the generic template.
 
-Written by Claude, 7 December 2026.
+Written by Claude, 7 December 2026. Changed on 8 December 2026 so it takes the template
+of any trade (heating and air, plumbing, electrical), not only heating and air.
 
 Usage: python3 build_pages.py TEMPLATE.html FIRMS.json OUT_DIR
+
+TEMPLATE.html is the template of the firm's own trade. Run the script once per trade, with
+only that trade's firms in FIRMS.json: a plumber must not get the heating and air page.
 
 FIRMS.json is a list of [tracker ID, sheet row, firm name]. It holds firm names, so it
 is PRIVATE: keep it outside the repo. OUT_DIR and the manifest it writes are private too.
@@ -19,7 +23,8 @@ import os
 import re
 import sys
 
-A = '<p class="for">For small heating and air companies</p>'
+# the line that names the trade, for example "For small plumbing companies"
+A = re.compile(r'<p class="for">For small [a-z ]+ companies</p>')
 B = "(say your company's name)"
 T = "<title>Say the job. Get the estimate typed up.</title>"
 BANNED = ("Ledger Desk", "ledgerdesk", "@gmail", "mailto:")
@@ -30,7 +35,8 @@ def main():
         sys.exit("usage: build_pages.py TEMPLATE.html FIRMS.json OUT_DIR")
     tpl_path, firms_path, out_dir = sys.argv[1:]
     tpl = open(tpl_path, encoding="utf-8").read()
-    for needle in (A, B, T):
+    assert len(A.findall(tpl)) == 1, 'template must hold one "For small ... companies" line'
+    for needle in (B, T):
         assert tpl.count(needle) == 1, f"template must hold this exactly once: {needle}"
     firms = json.load(open(firms_path, encoding="utf-8"))
     ids = [f[0] for f in firms]
@@ -42,10 +48,10 @@ def main():
         assert shown, f"{fid}: empty name"
         e = html.escape(shown, quote=True)
         title = f"{shown}: say the job, get the estimate typed up"
-        page = tpl.replace(A, f'<p class="for">Made for {e}</p>')
+        page = A.sub(lambda m: f'<p class="for">Made for {e}</p>', tpl)
         page = page.replace(B, e)
         page = page.replace(T, f"<title>{html.escape(title, quote=True)}</title>")
-        assert "small heating and air companies" not in page and "say your company" not in page
+        assert not A.search(page) and "say your company" not in page
         assert page.count(e) >= 3, f"{fid}: name not in all three places"
         for bad in BANNED:
             assert bad not in page, f"{fid}: page contains {bad!r}"

@@ -74,6 +74,9 @@ Drafted by Claude on 7 December 2026 (18:11 UTC). These are Claude's notes from 
 | 41 | Open a re-checked address in a real browser before it goes into the email column. | 3 of 3 addresses the reader found were on the firm's contact page in Chrome; one of the three pages had loaded only partly for the reader |
 | 42 | Run a page's example in an incognito chat. An ordinary chat on the founder's account uses saved memory, which a new owner does not have. | The first plumbing run began by reading memory and spoke of earlier test estimates under another company name; the incognito run gave a clean answer |
 | 43 | Check every new page at 360 and 390 pixels wide before showing it. | The plumbing answer's four-column table ran off a 390-pixel screen until it was set smaller for phones |
+| 44 | Open a candidate's contact page in a real browser before its first line is written, not after. The lead finder's reader gets the address right and the detail only roughly. | 8 December 2026: all 30 addresses matched, but 16 of 30 first lines had to change, 8 of them because a fact ("family owned", a year, a pricing claim) was not on the pages opened |
+| 45 | Try a site with and without `www.` before calling it dead. | One firm's site answered "not found" without `www.` and opened normally with it |
+| 46 | A page that fetches the firm's home and About pages from inside the open tab checks a detail in one step. A browser batch cannot act after it navigates, so each firm costs two calls: open the page, then read it. | 30 firms were checked in about 9 minutes this way |
 
 ## Not known yet
 

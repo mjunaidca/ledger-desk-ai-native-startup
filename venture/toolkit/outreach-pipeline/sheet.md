@@ -44,7 +44,7 @@ The first tab must stay first and keep the name `Sheet1`: the scheduled tasks an
 | AF | Open the sent email | Formula | Link built from AE |
 | AG | Follow-ups sent | Claude | Empty, `1` or `2` |
 | AH | Next step and date | Formula | What is due for this firm and when |
-| AI | Email re-check (lead finder) | The lead finder task | What the daily task found when it re-read a listed firm's own site for an email, and the date. Added 7 December 2026 |
+| AI | Email re-check (lead finder) | The lead finder task | What the daily task found when it re-read a listed firm's own site for an email, and the date. Added 7 December 2026. Since 8 December 2026 Claude also writes here, on a candidate's row, what opening its contact page in a real browser showed (address and first line) |
 
 Rows: `H-001` is row 2. From `H-006` to `H-161` the row is the ID number plus 16. Later IDs are not evenly spaced, so find a row by its ID, never by arithmetic.
 
