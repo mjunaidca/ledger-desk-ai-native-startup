@@ -147,7 +147,7 @@ Argue against one choice in my platform-policy.md (which model may see which dat
 
 **1.** A startup runs twelve Pi Durable workers for thirty companies, all calling models through AI Gateway. What does a control plane give it? *Choose one.*
 
-- **A.** One model chosen automatically for every worker, so that all twelve of them behave consistently
+- **A.** One model chosen automatically for every worker, so all twelve behave the same
 - **B.** A registry of workers with versioned definitions, assignments and usage charged to each
 - **C.** A chat interface customers use to talk to all twelve workers from one place
 - **D.** An hourly backup of every company's data, kept separately for each of the thirty
@@ -162,23 +162,23 @@ Argue against one choice in my platform-policy.md (which model may see which dat
 **3.** A worker definition changes its tools. What does the platform keep? *Choose one.*
 
 - **A.** Nothing; the code in the repository is the only record
-- **B.** A copy in the model's memory, so it remembers its old tools
+- **B.** A note in the deploy log of which tools were added or removed
 - **C.** Only the newest version, so the registry stays small
 - **D.** The previous version, so assignments know which version ran
 
 **4.** Where must a worker's role contract be enforced? *Choose one.*
 
 - **A.** In code, on every tool call and workflow start
-- **B.** In the customer's AI app settings
+- **B.** In AI Gateway, which blocks model calls that break a role's rules
 - **C.** In the worker's instructions, which the model reads first
-- **D.** In the monthly governance report
+- **D.** In a nightly job that reviews each worker's calls against its role
 
 **5.** A founder trials an open-weight model on Workers AI against the frontier model on the same golden set. What decides which to use? *Choose one.*
 
-- **A.** How many people use each model worldwide
+- **A.** Which model scores higher on the golden set, whatever the cost
 - **B.** Cost per successful job on this work
 - **C.** Price per million tokens alone
-- **D.** Which model the founder enjoys working with most
+- **D.** Which model has the longer support window from its provider
 
 **6.** A startup opens a public API beside its connector. Which TWO keep it consistent and safe? *Choose two.*
 
@@ -203,16 +203,16 @@ Which costs less per job, including review of wrong jobs? *Choose one.*
 
 **8.** A public API on the startup's Worker sends events to customers' systems. How should it prove an event came from the startup? *Choose one.*
 
-- **A.** Send events only during office hours
-- **B.** Send each event twice, so the receiver can compare them
-- **C.** Include the founder's email in each event
+- **A.** Send events from a fixed IP address the customer can allow-list
+- **B.** Send events over HTTPS, so they can't be altered on the way
+- **C.** Include a fixed secret token in each event's header
 - **D.** Sign each webhook, so the receiver can verify it
 
 **9.** Why does the platform route models by activity? *Choose one.*
 
 - **A.** Each activity needs different capability, so it gets the cheapest model that qualifies
 - **B.** So customers can pick a different model for each message they send to a worker
-- **C.** So the founder can drop quality checks, since each model suits its activity by design
+- **C.** So the founder can drop quality checks; each model suits its activity by design
 - **D.** So every activity uses the single strongest model, keeping quality the same everywhere
 
 **10.** Put these in order for adding a worker to the platform: (1) route assignments to it; (2) register its versioned definition; (3) charge its usage to each company; (4) check its role contract on every call. *Choose one.*
@@ -231,17 +231,17 @@ Which costs less per job, including review of wrong jobs? *Choose one.*
 
 **2. C.** Routing by data class keeps data where it may go. (A) cost comes after the data rule, never before it; (B) a fallback must obey the same data rule; (D) guessing from words is not a rule; the data class decides. *Domain 4, Building Universal AI Applications (4.12 Running Workers as a Platform with AI Gateway).* Re-read: [Key concepts](#key-concepts)
 
-**3. D.** Versioned definitions make changes traceable and reversible. (A) the platform records which version each assignment used; (B) memory isn't the registry; (C) without versions nobody knows what ran. *Domain 4, Building Universal AI Applications (4.12 Running Workers as a Platform with AI Gateway).* Re-read: [Key concepts](#key-concepts)
+**3. D.** Versioned definitions make changes traceable and reversible. (A) the platform records which version each assignment used; (B) a log line doesn't let assignments say which version ran, or roll back; (C) without versions nobody knows what ran. *Domain 4, Building Universal AI Applications (4.12 Running Workers as a Platform with AI Gateway).* Re-read: [Key concepts](#key-concepts)
 
-**4. A.** Role contracts are checked in code, never left to the model. (B) the founder's platform owns the contract; (C) instructions ask; code enforces; (D) a report is after the fact. *Domain 4, Building Universal AI Applications (4.12 Running Workers as a Platform with AI Gateway).* Re-read: [Key concepts](#key-concepts)
+**4. A.** Role contracts are checked in code, never left to the model. (B) the gateway sees model calls, not tool calls and workflow starts; (C) instructions ask; code enforces; (D) a nightly review finds a breach after it happened. *Domain 4, Building Universal AI Applications (4.12 Running Workers as a Platform with AI Gateway).* Re-read: [Key concepts](#key-concepts)
 
-**5. B.** The cheaper model must win on cost per job done right. (A) popularity isn't this company's measure; (C) it ignores failures and their cost; (D) preference isn't evidence. *Domain 4, Building Universal AI Applications (4.12 Running Workers as a Platform with AI Gateway).* Re-read: [Key concepts](#key-concepts)
+**5. B.** The cheaper model must win on cost per job done right. (A) the higher score may still cost more per job done right; (C) it ignores failures and their cost; (D) support matters, but cost per successful job decides here. *Domain 4, Building Universal AI Applications (4.12 Running Workers as a Platform with AI Gateway).* Re-read: [Key concepts](#key-concepts)
 
 **6. A, D.** One tool layer means one set of rules. Keys identify the company and can be withdrawn. (B) a second copy drifts from the first; (C) the key, not a parameter, decides the company. *Domain 4, Building Universal AI Applications (4.8 The Product as an MCP Connector).* Re-read: [Key concepts](#key-concepts)
 
 **7. C.** Frontier: $0.05 + 6/100 × $1.50 = $0.14. Open-weight: $0.01 + 10/100 × $1.50 = $0.16, so the frontier model costs less per job here. (A) it ignores the review cost of the wrong jobs; (B) the totals differ by about two cents a job; (D) it gives the open-weight model the frontier model's error rate. *Domain 4, Building Universal AI Applications (4.12 Running Workers as a Platform with AI Gateway).* Re-read: [Key concepts](#key-concepts)
 
-**8. D.** Signed webhooks prove their origin. (A) timing isn't proof of origin; (B) duplicates prove nothing; (C) anyone can copy an email address. *Domain 4, Building Universal AI Applications (4.8 The Product as an MCP Connector).* Re-read: [Key concepts](#key-concepts)
+**8. D.** Signed webhooks prove their origin. (A) IP addresses change and can be shared; a signature proves origin; (B) HTTPS protects the trip, not who sent it; (C) a fixed token can leak and be replayed; a signature over each event proves it. *Domain 4, Building Universal AI Applications (4.8 The Product as an MCP Connector).* Re-read: [Key concepts](#key-concepts)
 
 **9. A.** Routing by activity matches model to job. (B) customers don't route; the platform does, by rule; (C) each route still needs its quality measured; (D) that overpays for simple activities. *Domain 4, Building Universal AI Applications (4.12 Running Workers as a Platform with AI Gateway).* Re-read: [Key concepts](#key-concepts)
 
