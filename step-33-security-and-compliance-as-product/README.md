@@ -123,9 +123,9 @@ Act as the procurement officer of one of my target buyers. Ask me the questions 
 **1.** A buyer's security team sends a questionnaire before signing. What is the academy's approach? *Choose one.*
 
 - **A.** Answer the questionnaire once, carefully, and reuse those answers for every buyer from then on
-- **B.** Treat security as product work: controls in the product, answers in the repository, updated each release
-- **C.** Ask the buyer to accept the cloud host's certifications, since the product runs on that host
-- **D.** Claim the buyer's framework to win the deal, then close any gaps quickly after the contract is signed and live
+- **B.** Treat security as product work: controls in the product, answers kept current each release
+- **C.** Ask the buyer to accept the cloud host's certifications; the product runs on that host
+- **D.** Claim the buyer's framework to win the deal, then close the gaps after signing
 
 **2.** Which TWO controls does the academy build into the product? *Choose two.*
 
@@ -137,23 +137,23 @@ Act as the procurement officer of one of my target buyers. Ask me the questions 
 **3.** A founder's subprocessor list names the cloud host and the database. What is missing? *Choose one.*
 
 - **A.** The coding agent the founder uses to write code
-- **B.** The founder's own laptop manufacturer
-- **C.** The customers themselves, since they are the ones who send the data in
+- **B.** The startup's accountant, who sees the startup's own invoices
+- **C.** The customers' own staff, who enter the data into the product
 - **D.** The model providers, which process customers' data too
 
 **4.** The coding agent maps the product to a framework's controls and says the product is "compliant". What should the founder do? *Choose one.*
 
-- **A.** Publish "compliant" on the website, since the agent's mapping covered every control
+- **A.** Publish "compliant" on the website: the agent's mapping covered every control
 - **B.** Use the mapping to prepare, but have a qualified person review it before claiming anything
 - **C.** Ask a second AI to check the mapping, and claim compliance if both of them agree
-- **D.** Discard the mapping and start again by hand, since AI output can't be used for compliance
+- **D.** Discard the mapping and start again by hand; AI output can't be used for compliance
 
 **5.** What is an audit log? *Choose one.*
 
-- **A.** A list of every tool the product offers
-- **B.** A file of the errors the product writes whenever something breaks in production
+- **A.** A dashboard of each company's usage and costs, broken down by month
+- **B.** A file of the errors the product writes when something breaks
 - **C.** An append-only record of who did what, for which company, and when
-- **D.** The founder's notes from each security review
+- **D.** A daily export of the database, kept for recovery
 
 **6.** Exhibit: a retention policy draft.
 
@@ -165,28 +165,28 @@ Act as the procurement officer of one of my target buyers. Ask me the questions 
 
 What should the founder question first? *Choose one.*
 
-- **A.** Keeping logs with prompts forever, which holds customer data with no limit
-- **B.** Keeping the audit log for seven years, which is far too long
+- **A.** Keeping prompt logs forever, which holds customer data with no limit
+- **B.** Keeping the audit log for seven years, which is far longer than buyers need
 - **C.** Deleting customer books 90 days after the contract ends
-- **D.** Writing a retention policy at all, since startups at this stage don't need one yet
+- **D.** Its length: a one-page policy is easier for buyers to accept
 
 **7.** A founder's target buyers are clinics. Which framework should the review use? *Choose one.*
 
 - **A.** The one the coding agent picks after reading the product's code and docs
-- **B.** The best-known general framework, since every buyer recognises its name
-- **C.** The one with the fewest controls, so that the first review can finish quickly
+- **B.** The best-known general framework; every buyer recognises its name
+- **C.** The one the largest competitor lists on its security page
 - **D.** The one those buyers expect for health data, checked with a qualified adviser
 
 **8.** Why does the academy keep the security page and questionnaire answers in the repository? *Choose one.*
 
-- **A.** So competitors can't read them, since the academy's repositories are kept private
+- **A.** So competitors can't read them: the repositories are private
 - **B.** So the coding agent can answer questionnaires alone
-- **C.** They change with each release, so they are reviewed and updated like code
-- **D.** So customers can edit them to suit their needs
+- **C.** They change each release, so they are reviewed and updated like code
+- **D.** So the cloud host's auditors can check them during its yearly audit
 
 **9.** A buyer asks whether the product is certified. It isn't. What should the founder say? *Choose one.*
 
-- **A.** Nothing, and change the subject to the product's features
+- **A.** That certification is in progress; an audit is planned for next year
 - **B.** That it is "certification-ready", which most buyers take to mean certified
 - **C.** That certification isn't needed for a product like this
 - **D.** That it isn't certified, which controls are in place, and what the plan is
@@ -207,19 +207,19 @@ What should the founder question first? *Choose one.*
 
 **2. A, C.** An append-only audit log answers what happened. Regular access reviews and retention are controls buyers expect. (B) a policy alone isn't a control built into the product; (D) a badge isn't a control. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [Key concepts](#key-concepts)
 
-**3. D.** Every company processing customers' data is a subprocessor. (A) it shouldn't receive customers' data; (B) a laptop maker doesn't process customers' data; (C) customers are the controllers, not subprocessors. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [Key concepts](#key-concepts)
+**3. D.** Every company processing customers' data is a subprocessor. (A) it shouldn't receive customers' data; (B) the accountant handles the startup's own data, not its customers'; (C) customers are the controllers, not subprocessors. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [Key concepts](#key-concepts)
 
 **4. B.** An AI can't certify; a qualified person reviews before any claim. (A) a claim needs qualified review and often an audit; (C) two AIs agreeing isn't a qualified review; (D) the mapping is useful preparation; it just isn't a claim. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [Key concepts](#key-concepts)
 
-**5. C.** It can't be edited, so it answers what happened. (A) a tool list records nothing that happened; (B) an error log isn't an audit log; (D) notes aren't a record of actions. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [Key concepts](#key-concepts)
+**5. C.** It can't be edited, so it answers what happened. (A) usage isn't a record of who did what; (B) an error log isn't an audit log; (D) a backup restores data; it doesn't record actions. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [Key concepts](#key-concepts)
 
-**6. A.** Data kept forever is a risk with no clear need. (B) long audit retention is often expected; (C) a short tail after the contract is reasonable; (D) buyers expect one. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [Key concepts](#key-concepts)
+**6. A.** Data kept forever is a risk with no clear need. (B) long audit retention is often expected; (C) a short tail after the contract is reasonable; (D) length isn't the issue; data kept forever is. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [Key concepts](#key-concepts)
 
-**7. D.** The framework follows the buyers and their data. (A) the buyer's needs decide, checked with a qualified adviser; (B) clinics expect the framework for health data; (C) the buyer's expectation decides, not the size of the list. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [Key concepts](#key-concepts)
+**7. D.** The framework follows the buyers and their data. (A) the buyer's needs decide, checked with a qualified adviser; (B) clinics expect the framework for health data; (C) a competitor's buyers may differ; follow these buyers and their data. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [Key concepts](#key-concepts)
 
-**8. C.** Kept with the code, they stay current. (A) privacy isn't the reason; (B) a person approves what is sent; (D) customers don't edit them. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [Key concepts](#key-concepts)
+**8. C.** Kept with the code, they stay current. (A) privacy isn't the reason; (B) a person approves what is sent; (D) the host's auditors check the host; these answers change with each release. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [Key concepts](#key-concepts)
 
-**9. D.** Honesty about status, backed by evidence of controls. (A) avoiding the question loses trust; (B) a phrase designed to mislead is dishonest; (C) the buyer decides what they need. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [Key concepts](#key-concepts)
+**9. D.** Honesty about status, backed by evidence of controls. (A) a planned audit isn't "in progress"; say plainly it isn't certified, then the controls and the plan; (B) a phrase designed to mislead is dishonest; (C) the buyer decides what they need. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [Key concepts](#key-concepts)
 
 **10. B.** Review, plan the gaps, build controls, then describe them. (A) writing answers before review describes controls that may not exist; (C) building before review may build the wrong controls; (D) answers before the fixes describe gaps as controls. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [Key concepts](#key-concepts)
 

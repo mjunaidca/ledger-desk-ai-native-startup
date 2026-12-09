@@ -134,14 +134,14 @@ Read our directory listing as a sceptical customer comparing three similar plugi
 **1.** A founder prepares to distribute through AI apps. Which TWO options list only real deliverables, each prepared on its own? *Choose two.*
 
 - **A.** A plugin, plus a directory listing for the connector
-- **B.** A press release announcing the connector, in place of a listing
+- **B.** A connector listing in one directory, reused unchanged as the plugin
 - **C.** An app submission for another AI app, plus direct installation by URL
 - **D.** A single package that every AI app accepts without changes
 
 **2.** A founder lists the connector in one accounting vendor's marketplace and in the Claude and ChatGPT directories. Under the PPP strategy, why also keep direct installation by URL? *Choose one.*
 
-- **A.** Because direct installation always brings in more customers than any marketplace or directory does
-- **B.** Because a URL install skips the startup's sign-in and its tenant checks
+- **A.** Because direct installs convert better than marketplace listings in most markets
+- **B.** Because a URL install lets the startup skip the directory's review of each update
 - **C.** Because marketplaces forbid startups from listing in more than one place
 - **D.** Piggybacking is a dependency; a direct channel keeps it in business if a listing changes
 
@@ -149,22 +149,22 @@ Read our directory listing as a sceptical customer comparing three similar plugi
 
 - **A.** The source code of the product, for reviewers to read
 - **B.** Text, screenshots, privacy statements, a test account and test steps
-- **C.** Customers' real data, so the directory's reviewers can test the connector with real records
-- **D.** The founder's passport, to prove the company is real
+- **C.** A sample of real customer records, so reviewers can test with real data
+- **D.** The startup's incorporation papers, to prove the company is real
 
 **4.** A directory hasn't approved the startup's listing after six weeks. Has the step failed? *Choose one.*
 
-- **A.** Yes; the connector must be listed in the directory before the step can pass its review
-- **B.** Yes, unless the founder pays the directory for a faster review
+- **A.** Yes; the step passes only once the directory has listed the connector
+- **B.** Yes, unless the founder escalates to the directory's partner team
 - **C.** No; approval is the directory's decision, and the step grades the submission
 - **D.** No, but the connector must be offline until the listing is approved
 
 **5.** Why does the academy keep direct installation by URL as a route? *Choose one.*
 
 - **A.** A connector installed by URL gets more tool calls from the model
-- **B.** Directories require every connector they list to be installable by URL as well, so the route has to exist either way
-- **C.** Payments only work when the connector is installed directly by URL
-- **D.** Customers can connect without waiting for a directory, and the founder keeps the relationship
+- **B.** Because directories require connectors to be installable by URL as well
+- **C.** Because only URL installs can be configured separately for each company
+- **D.** Customers needn't wait for a directory, and the founder keeps the relationship
 
 **6.** Exhibit: a founder's setup walk-through with a customer.
 
@@ -180,14 +180,14 @@ What should the founder do? *Choose one.*
 - **A.** Find and fix the update error, then walk through an update again
 - **B.** Release updates less often so customers meet the error less
 - **C.** Ask customers to reinstall the connector from scratch instead of updating it
-- **D.** Nothing, because the update worked in the end after a retry
+- **D.** Nothing: the update worked in the end after a retry
 
 **7.** A vendor's marketplace changes its terms to take a larger share of revenue. Which pivot trigger has this touched? *Choose one.*
 
-- **A.** Market validation, since the startup has now proved demand across several vendors
-- **B.** Pressure: an incumbent changed its terms, so the founder checks the trigger's threshold and decides
-- **C.** Domain expertise, since the edge-case suite now covers more cases
-- **D.** None of them, since pivot triggers only cover the startup's own numbers, never moves that a vendor makes on its own platform
+- **A.** Market validation; the startup has now proved demand across several vendors
+- **B.** Pressure: an incumbent changed its terms; check that trigger's threshold
+- **C.** Domain expertise: the edge-case suite now covers more of the hard cases
+- **D.** None; pivot triggers cover only the startup's own numbers
 
 **8.** Which test of a Universal AI Application does distribution through several AI apps support? *Choose one.*
 
@@ -200,7 +200,7 @@ What should the founder do? *Choose one.*
 
 - **A.** Nothing; model providers are part of the AI app, not the startup
 - **B.** Remove model use from the connector until approved
-- **C.** Ask the directory to waive the rule
+- **C.** Link to each model provider's own privacy policy instead
 - **D.** Name the model providers as processors of customer data
 
 **10.** Put these in order: (1) submit listings where customers are; (2) build the plugin; (3) walk a customer through setup and an update; (4) fix the errors the walk-through found. *Choose one.*
@@ -215,15 +215,15 @@ What should the founder do? *Choose one.*
 <details>
 <summary>Open the answers only after you have answered all ten</summary>
 
-**1. A, C.** They are related but not interchangeable. Each host has its own route. (B) a press release isn't a deliverable to an AI app; (D) each app has its own deliverable. *Domain 4, Building Universal AI Applications (4.11 Search with pgvector, Skills over MCP and Distribution).* Re-read: [Key concepts](#key-concepts)
+**1. A, C.** They are related but not interchangeable. Each host has its own route. (B) a listing and a plugin are separate deliverables, each prepared on its own; (D) each app has its own deliverable. *Domain 4, Building Universal AI Applications (4.11 Search with pgvector, Skills over MCP and Distribution).* Re-read: [Key concepts](#key-concepts)
 
-**2. D.** The academy keeps a direct channel from day one. (A) the numbers differ per venture; the reason is independence; (B) every route keeps the same checks; (C) they don't; the reason is dependency. *Domain 3, Market Entry and Defensibility (3.1 Market Entry with the PPP Strategy).* Re-read: [Key concepts](#key-concepts)
+**2. D.** The academy keeps a direct channel from day one. (A) the numbers differ by venture; the reason is independence; (B) updates still need the same care; the reason is not depending on one channel; (C) they don't; the reason is dependency. *Domain 3, Market Entry and Defensibility (3.1 Market Entry with the PPP Strategy).* Re-read: [Key concepts](#key-concepts)
 
 **3. B.** Reviewers need all of these. (A) directories don't need source code; (C) never share customer data; (D) identity checks are separate. *Domain 4, Building Universal AI Applications (4.11 Search with pgvector, Skills over MCP and Distribution).* Re-read: [Key concepts](#key-concepts)
 
-**4. C.** Directory approval isn't a gate. (A) approval is outside the founder's control; (B) the step grades the submission, not approval; (D) direct installation still serves customers. *Domain 4, Building Universal AI Applications (4.11 Search with pgvector, Skills over MCP and Distribution).* Re-read: [Key concepts](#key-concepts)
+**4. C.** Directory approval isn't a gate. (A) approval is outside the founder's control; (B) the step grades the submission; approval is the directory's call; (D) direct installation still serves customers. *Domain 4, Building Universal AI Applications (4.11 Search with pgvector, Skills over MCP and Distribution).* Re-read: [Key concepts](#key-concepts)
 
-**5. D.** It keeps the founder in control of the channel. (A) the model treats both the same; (B) that isn't why the academy keeps it; (C) payments work on either route. *Domain 4, Building Universal AI Applications (4.1 The Universal AI Application).* Re-read: [Key concepts](#key-concepts)
+**5. D.** It keeps the founder in control of the channel. (A) the model treats both the same; (B) that isn't why the academy keeps it; (C) per-company setup works on either route. *Domain 4, Building Universal AI Applications (4.1 The Universal AI Application).* Re-read: [Key concepts](#key-concepts)
 
 **6. A.** The walk-through exists to find gaps. (B) the error remains for every update; (C) a reinstall hides the error and loses settings; (D) customers would meet the same error. *Domain 4, Building Universal AI Applications (4.11 Search with pgvector, Skills over MCP and Distribution).* Re-read: [Key concepts](#key-concepts)
 
@@ -231,7 +231,7 @@ What should the founder do? *Choose one.*
 
 **8. A.** The core job runs from Claude and ChatGPT. (B) that is about accounts and data; (C) that is about shared tools and data; (D) that test is about the standalone worker. *Domain 4, Building Universal AI Applications (4.1 The Universal AI Application).* Re-read: [Key concepts](#key-concepts)
 
-**9. D.** The statement must match the subprocessor list. (A) the startup's connector sends data to its own model providers; (B) it can stay, described honestly; (C) the statement should be accurate. *Domain 4, Building Universal AI Applications (4.11 Search with pgvector, Skills over MCP and Distribution).* Re-read: [Key concepts](#key-concepts)
+**9. D.** The statement must match the subprocessor list. (A) the startup's connector sends data to its own model providers; (B) it can stay, described honestly; (C) their policies don't say what the startup sends them; the statement must name them as processors. *Domain 4, Building Universal AI Applications (4.11 Search with pgvector, Skills over MCP and Distribution).* Re-read: [Key concepts](#key-concepts)
 
 **10. C.** Build, walk a customer through, fix what broke, then submit a listing that works. (A) submitting before the walk-through lists errors customers will meet; (B) submitting before building has nothing to submit; (D) a walk-through needs a plugin to walk through. *Domain 4, Building Universal AI Applications (4.11 Search with pgvector, Skills over MCP and Distribution).* Re-read: [Key concepts](#key-concepts)
 
