@@ -78,6 +78,14 @@ Drafted by Claude on 7 December 2026 (18:11 UTC). These are Claude's notes from 
 | 45 | Try a site with and without `www.` before calling it dead. | One firm's site answered "not found" without `www.` and opened normally with it |
 | 46 | A page that fetches the firm's home and About pages from inside the open tab checks a detail in one step. A browser batch cannot act after it navigates, so each firm costs two calls: open the page, then read it. | 30 firms were checked in about 9 minutes this way |
 
+## Added after the 7 pm send of 8 December 2026 (14:45 UTC)
+
+- **Read the highest ID in the sheet before numbering new rows.** The stored task text said plumbing and electrical IDs start at 001; the sheet already held 001 to 005 from an older list. A number written into a task hours earlier is a guess by send time.
+- **A step that fails after the Send click is not a failed send.** The window got shorter mid-run; the click had landed and only the close-up failed. Screenshot first, and never click Send again unseen.
+- **Promise only a check Claude can run.** The card said Claude would open the practice guide page signed out. Its cloud browser got a robot check, and the founder's Chrome is signed in. Claude sent on the page's public status and said so. Next time the card says "its status reads public", and the founder opens one link in a private window before the send, not after.
+- **The first tap on new words is provisional.** Three times on 8 December the founder changed a practice send in words within about a minute of tapping. Show the whole email and the gift before the card, and read the thread again before acting on a tap for a send.
+- **Gmail leaves the lines "A." to "D." alone.** Typed into the compose page, the four lettered lines stayed plain text; no list formatting was added.
+
 ## Not known yet
 
 - Whether email to these firms gets replies at all. The first reading is on Wednesday 9 December 2026.
@@ -86,3 +94,4 @@ Drafted by Claude on 7 December 2026 (18:11 UTC). These are Claude's notes from 
 - Whether 6 bounces in 100 emails hurts the account's standing with mail providers.
 - Whether firms found by web search answer like firms found on Maps.
 - Whether plumbers and electricians answer like heating and air firms, and whether a free mailbox (13 of 25 candidates in three towns) reaches the owner better than an office address.
+- Whether a practice answers a one-letter question, and whether any opens the skill guide. The first reading is the evening reply check of 8 December 2026 and the days after.

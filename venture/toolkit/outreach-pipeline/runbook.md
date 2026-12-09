@@ -29,6 +29,8 @@ This pipeline has the AI send messages to real people on the founder's approval.
 5. Confirm each page reads as public from the publishing tool, then write the link in AD. Keep the ID-to-link list private. If a page cannot be made (the limit is 100 new pages a day, counted from 00:00 UTC), AD stays empty and the message shows "[guide link]": that row is taken out of the batch until its page exists.
 6. File each page in the folder "Personalised guides" on the founder's Artifacts page. Moving a page does not change its link or who can open it: on 7 December 2026 all 62 pages were moved, and the 3 checked afterwards still read as public at the same links.
 
+Claude cannot see a claude.ai page signed out: its cloud browser gets a robot check, which it does not try to get past, and the founder's Chrome is signed in. What Claude can check is that the publishing tool reports the page as public. The signed-out look is the founder's: one link in a private window, before the send. Tried on 8 December 2026 with the practice guide page.
+
 ## 3. Approval
 
 Show the founder where to read the drafts (the Pipeline tab lists them as "Email drafted: waits for approval"). Send nothing until he approves the named rows.
@@ -41,16 +43,18 @@ Before the first email of a batch, compare the sheet with the send list by scrip
 
 For each row:
 
-1. **Tracker first:** `python3 scripts/mark_sent.py venture/evidence/discovery-tracker.csv sent <date> <ID>`. A firm with no tracker row yet gets its row added first. A lead finder candidate (`C-` ID) first gets the next free ID of its trade in the sheet's column A: `H-` for heating and air, `P-` for plumbing, `E-` for electrical (the tracker's checker ties the first letter to the profile). Tried on 8 December 2026 on a copy of the tracker with a made-up `P-` and a made-up `E-` row: the script marked both and the checker passed; a plumbing row under an `H-` ID was refused. The script writes the variant `guide`; for a template C row the variant is then changed to `plain` (the tracker has no column for the letter).
+1. **Tracker first:** `python3 scripts/mark_sent.py venture/evidence/discovery-tracker.csv sent <date> <ID>`. A firm with no tracker row yet gets its row added first. A lead finder candidate (`C-` ID) first gets the next free ID of its trade in the sheet's column A: `H-` for heating and air, `P-` for plumbing, `E-` for electrical (the tracker's checker ties the first letter to the profile). Read column A for the highest ID of that trade first: on 8 December 2026 the sheet already held `P-001` to `P-005` and `E-001` to `E-005`, so the new rows started at 006, not at 001 as the task's stored text said. Tried on 8 December 2026 on a copy of the tracker with a made-up `P-` and a made-up `E-` row: the script marked both and the checker passed; a plumbing row under an `H-` ID was refused. The script writes the variant `guide`; for a template C row the variant is then changed to `plain` (the tracker has no column for the letter).
 2. Open the compose-only page: `https://mail.google.com/mail/u/N/?view=cm&fs=1` (`N` is the outreach account's position in Chrome). Check the tab title names the outreach account. Wait 4 seconds before typing. Never open or screenshot the inbox.
 3. Type the subject, then the body with a blank line between paragraphs, then the address and Enter.
 4. Take a screenshot and check five things: the address chip, the subject, the firm's own sentence, the firm's own guide link, the sign-off.
-5. Click Send, reading the button's place from that screenshot (the window was resized twice during one run). Read the "Message sent" notice.
+5. Click Send, reading the button's place from that screenshot (the window was resized twice during one run). Read the "Message sent" notice. If a step fails after the click, take a screenshot before anything else and never click Send a second time unseen: on 8 December 2026 the window got 56 pixels shorter mid-run, the click had landed and only the close-up of the notice failed.
 6. Only then open the compose page for the next row. In one browser batch nothing can follow a page load, but the page load can be the batch's last action. So each email is two calls: type and screenshot; then send, read the notice and load the next compose page.
 
 If a send fails, put the tracker row back with `mark_sent.py ... revert` using the old channel and variant it printed.
 
 Pace on 7 December: about 30 seconds an email once its guide page was shared; the 20 emails of the last batch went out between 10:37 and 10:57 pm Karachi time. On 7 December the first three batches stayed at 20 or fewer; the fourth was 44 emails in 20 minutes (2:43 to 3:03 am Karachi time on 8 December), with no warning shown. On the same evening (19:08 UTC) the founder set the pace at 50 or more first messages a day. Gmail's own limit is 500 emails a day (Gmail Help, "Limits for sending & getting mail", stored copy of 6 December 2026); what number of spam reports locks a personal account is not published, so the risk at 50 a day is not known. Claude's suggestion: send the day's 50 in two or three sittings, and stop at once if Gmail shows a warning.
+
+Pace on 8 December 2026: 39 owner emails in 20 minutes (7:05 to 7:25 pm Karachi time) and, a few minutes later, 15 practice emails in 8 minutes (7:32 to 7:40 pm). 54 in the day, no warning shown.
 
 ## 5. Record
 

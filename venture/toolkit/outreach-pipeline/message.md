@@ -80,3 +80,49 @@ Muhammad
 "Monday" is the day the first message went; change the word for a batch sent on another day. Because it carries a link, it goes from Gmail in the founder's Chrome like the first message (`runbook.md`, part 4), as a reply in the same thread.
 
 Follow-up 2 is not drafted yet. The follow-ups for templates B and C are not drafted either: the approved wording above asks about a guide, which template C has not sent.
+
+### Follow-up 1, a new draft with a one-letter answer (8 December 2026)
+
+Drafted by Claude on 8 December 2026 at 12:22 UTC, with the cold-email skills. **Not approved.** Until the founder approves it, the wording above is the approved follow-up 1 for template A, and B and C have none.
+
+Why a new draft: on 8 December the founder asked for the emails to be written from the reader's side, with an easy reply, and to use what a qualified accountant told him that day (invoices that are never paid are one of the hard parts of the books). The first message asks for two facts in the owner's own words. This follow-up asks for the same thing as one letter, and option D lets an owner say the money never came. Option E is the answer the test rules already count: late payment has not happened in the last 12 months. The time bands are Claude's and are his to change.
+
+For templates A and B, which sent the guide link (89 words):
+
+```text
+Hi, Muhammad again. Did the estimate guide I sent on Monday open for you? Here it is again: <the firm's guide link>
+
+I've made my question easier. The last finished job that paid you late: how late did the money come?
+
+A. Up to 2 weeks late
+B. 2 to 8 weeks late
+C. More than 8 weeks late
+D. Still waiting, or gave up on it
+E. Nobody paid late in the last 12 months
+
+One letter back is plenty. Reply "no" and I won't write again.
+
+Muhammad
+```
+
+For template C, which sent no link (81 words):
+
+```text
+Hi, Muhammad again. I've made Monday's question easier.
+
+The last finished job that paid you late: how late did the money come?
+
+A. Up to 2 weeks late
+B. 2 to 8 weeks late
+C. More than 8 weeks late
+D. Still waiting, or gave up on it
+E. Nobody paid late in the last 12 months
+
+One letter back is plenty, and it gets you the free one-page estimate guide I mentioned. Reply "no" and I won't write again.
+
+Muhammad
+```
+
+It still follows the rules above: same thread, same address, none to a firm that replied, said no or bounced. "Monday" is the day the first message went, in the owner's time zone. A reply of one letter counts as an answer under rule 3 of the template test (`experiments.md`), which was fixed before any reply was read: it answers one question. It does not tell us how the owner covered wages that week; that is asked by reply or on a call.
+
+Follow-up 2 for owners is still not drafted.

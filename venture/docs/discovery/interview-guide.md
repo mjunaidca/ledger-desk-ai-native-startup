@@ -198,3 +198,50 @@ Asked the same way as the owners' guide ("How I ask", section 3): one question, 
 **What these questions can't do (Claude's view):** question 5 only reaches practices that outsource, and none of the 5 practices listed so far says whether it does, so the P3 sample of about 5 may take more than 10 conversations to fill. Question 6 hears reasons, and a reason we could fix is not yet a yes to Ledger Desk (the limit `problem.md` already states).
 
 **Coverage after sections 3 and 4:** O1, O2 and O5 (owners' questions 2, 3 and 4), P3, P4, P5 and P9 (practices' questions 3 to 7). Hand-written by me first: 6 owner questions, and my call opening. Written by Claude: every rewrite, the split into follow-ups, "How I ask" and all of section 4.
+
+## 5. The local accountants' guide (drafted by Claude on 9 December 2026, 06:06 UTC, after my message at 05:51 UTC that I will talk to five local accountants)
+
+**Why it exists:** on 8 December 2026 QuickBooks arrived inside Claude (links in `step-17-architecture-scope-and-claude-md/NOTES.md`, "Market change"), and the private sheet shows no reply noted from the 118 owners emailed (read 9 December 2026, 03:08 UTC). The direction under discussion is a month-end review for accounting firms, on whatever system the client's books are in. Nobody has asked for that yet. These questions find out what a firm's last close really took, before anything is built. Sections 3 and 4 stay as they are.
+
+**Who:** someone at an accounting firm who did or reviewed a client's month-end or period-end close in the last 3 months. I write down their role, because a partner can say yes to buying and a junior can't. Who counts toward my ten interviews is set in `target-profile.md`, and that change is mine to word.
+
+**Opening, every time:** the script in `consent.md`, said before the first question, even to someone I know. To a student of mine I add: "This is separate from the course, and saying no changes nothing."
+
+**Must-ask, about 10 minutes** (asked as in "How I ask", section 3: one question, then the follow-ups one at a time, no answers offered):
+
+1. "About how many clients does your firm keep the books for?"
+   - Then: "What kinds of business are they?"
+2. "Think of the last client month or period you closed. What kind of business was it?"
+   - Then: "What system were their books in?"
+3. "Walk me through that close, from the first file you received to the day it went out."
+   - Then: "Which part took the longest?"
+   - Then: "About how many hours was that part?" Then: "Who did it?"
+4. "Who checked it before it went out?"
+   - Then: "What did they change?"
+5. (P4) "Which software or AI tools did you use on that close?"
+   - Then, for each one they name: "What did it do?" Then: "What did you check in what it produced?"
+6. (money) "The last time your firm paid for something to make closes faster, such as software, a hire or outside help: what was it?"
+   - Then: "Who decided?" Then: "What did it cost?" A band is fine.
+
+**If they give more time:**
+
+7. (P9) "In the last 12 months, has work prepared by AI gone into a client's books or statements at your firm?"
+   - If yes: "What did you check before it went out?"
+   - If no: "Was it ever considered?" Then: "What decided it?"
+8. (trust, the same as question 8 in section 4) "Tell me about the last time a number in a client's books turned out to be wrong after it went out."
+   - Then: "How was it found?" Then: "What did it cost you?"
+9. (fee) "What does that client pay for the work?" A band is fine, and "I'd rather not say" is an answer.
+
+**Close:** "Who else should I talk to?" Then: "What should I have asked that I didn't?"
+
+**When they give an opinion about AI** (for example that AI applying one accounting standard properly would be a win), I don't write it as evidence. I ask: "When did you last have to apply that? What happened?"
+
+**Never asked:** "Would you use it?", "Would you pay for it?", "Is this a good idea?"
+
+### What these questions can and can't do (Claude's view)
+
+- Only P4 and P9 in `problem.md` fit a firm outside the US as they are written. P3 and P5 are about US practices sending work abroad, so they are marked "does not apply" in these interview files.
+- Questions 1 to 4, 6, 8 and 9 have no pass mark yet. A pass mark set after hearing the answers proves nothing, so it has to be written before the next talk, with a number and a date. Mine to set.
+- A talk held before this guide existed can't be made to fit it afterwards. It can be repeated: ten more minutes, the opening first, these questions.
+- A student may tell their teacher what the teacher hopes to hear. Each interview file says whether the person is my student, someone I knew, or new to me, and at least some of the five should be people who owe me nothing.
+- Local firms are not the US practices in profile 4. What they say is reported beside profile 4, never added to it, and it never counts toward the step 7 kill rule.

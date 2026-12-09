@@ -17,20 +17,23 @@ find firms -> read each firm's own site -> draft one sentence and a subject
    -> follow-ups on day 2 and day 5, in the same thread
 ```
 
-## State on 7 December 2026, 22:40 UTC (each number with where it was read)
+## State on 8 December 2026, 14:45 UTC (each number with where it was read)
 
 | What | Number | Read from |
 | --- | --- | --- |
-| Heating and air firms listed | 209 | Sheet, Pipeline tab, 22:36 UTC |
-| First messages sent | To 83 firms; 80 reached (79 emails, 1 contact form) | Pipeline tab (80) and the tracker check (80 sent, 107 listed, 187 rows), 22:36 UTC |
-| Bounces | 5 emails came back "address not found". 2 were sent again to the firm's other published address (`H-033`; `H-079` on the founder's yes at 22:28 UTC) and no bounce notice came back. 3 firms were not reached: `H-165`, `H-167`, `H-221` | Gmail search for bounce notices, senders and ids only, 22:35 UTC |
-| Replies | 0 noted in the sheet | No reply check has run since the last send at 22:29 UTC |
-| Firms with an email and no draft | 8 | Pipeline tab, 22:51 UTC |
-| Email drafts waiting for the founder | 45 in the sheet. 39 are approved for the 7 pm send on 8 December (card tap, 04:15 UTC); 6 are held: `C-013`, `C-042` and the 4 from 7 December | Pipeline tab, 8 December 2026, 03:57 UTC; `experiments.md` |
-| Lead finder candidates | 50 found: 5 from the hand test, 7 from the task's test run, 38 from its first scheduled run (22:17 to 22:37 UTC: 8 heating and air, 11 plumbing, 19 electrical). 8 were sent to and renumbered `H-238` to `H-245`; 4 are held: `C-001`, `C-008`, `C-010`, `C-012`; of the 38 new ones, `C-013` to `C-050`, the 8 heating and air firms were drafted at 22:50 UTC and the 30 plumbing and electrical firms have no draft; none is screened by the founder | Sheet, column A; `lead-finder.md` |
-| Scheduled tasks | 3 (morning report, evening reply check, lead finder since 7 December 2026, 18:49 UTC; twice a day and three trades since 19:12 UTC). Also one one-time task, created on 8 December 2026 at 04:16 UTC on the founder's card tap: it sends the 39 approved first emails at 14:00 UTC that day and then ends | `tasks/` |
-| Message templates | A sent to 43 firms, B to 22, C to 18; reached 43, 20 and 17. B and C wording approved by the founder on 7 December 2026 at 20:19 UTC; the 44 of the last batch sent on his words at 21:37 UTC | `experiments.md` |
-| Pace the founder set | At least 50 first messages a day, each batch on his "send" | His words, 19:08 UTC |
+| Heating and air firms listed | 209 on 7 December 2026; 7 more were added and sent to on 8 December (`H-246` to `H-252`) | Sheet, Pipeline tab, 7 December 22:36 UTC; sheet column A, 8 December 14:41 UTC |
+| First messages sent | To 137 firms; 133 reached (132 by email, 1 by contact form): 118 owners (90 heating and air, 9 plumbing, 19 electrical) and 15 bookkeeping practices | The tracker check (133 sent, 105 listed, 238 rows), 8 December 14:40 UTC |
+| Bounces | 6 emails came back in all. 2 were sent again to the firm's other published address (`H-033`, `H-079`) and no notice came back. 4 firms were not reached: `H-165`, `H-167`, `H-221`, `P-008` | Gmail search for bounce notices, ids only, 8 December 14:40 UTC |
+| Replies | 0 noted in the sheet | Sheet, column W, 8 December 14:41 UTC; the evening reply check had not yet run after the send |
+| Firms with an email and no draft | 8 heating and air firms on 7 December; not counted again on 8 December | Pipeline tab, 7 December 22:51 UTC |
+| Email drafts waiting for the founder | 6, all held by his card taps: `C-013`, `C-042`, `C-001`, `C-008`, `C-010`, `C-012`. No approved draft is waiting | `experiments.md`; sheet rows read 8 December 14:41 UTC |
+| Lead finder candidates | 82 owner candidates found, `C-001` to `C-082`. 44 were sent to and renumbered (8 on 7 December; 36 on 8 December: `H-246` to `H-252`, `P-006` to `P-015`, `E-006` to `E-024`); 6 are held; the 32 of the second scheduled run (`C-051` to `C-082`) have no draft. Separately, 49 practice candidates (`A-025` to `A-073`), found by web search on 8 December, have no draft | Sheet, column A; `lead-finder.md`; `experiments.md` |
+| Scheduled tasks | 3 (morning report, evening reply check, lead finder twice a day). The one-time task for the 7 pm send ran once on 8 December 2026 at 14:00 UTC and ended | The task list, read on 8 December after the send; `tasks/` |
+| Message templates (owners) | A sent to 47 firms, B to 39, C to 36; reached 47, 37 and 34 | `experiments.md`, "Results" |
+| Practice email | Wording 4 with the skill guide page, sent to 15 practices on 8 December; no bounce notice by 14:40 UTC | `experiments.md`, "The 7 pm send of 8 December 2026" |
+| Pace the founder set | At least 50 first messages a day, each batch on his "send" | His words, 7 December 19:08 UTC |
+
+**Changed since that table (9 December 2026, 06:10 UTC):** one more of the 8 December emails had bounced (`H-046`, address not found), so 132 firms are reached: 117 owners (89 heating and air, 9 plumbing, 19 electrical) and 15 practices. The tracker check says 132 sent, 106 listed, 238 rows. 5 firms were not reached: `H-165`, `H-167`, `H-221`, `P-008`, `H-046`. One 7 December email (`H-240`) is delayed, not failed. The lead finder's third run added 27 candidates (`C-083` to `C-109`), so 59 candidates wait for a browser check. Every send and follow-up has been on hold since 8 December 16:29 UTC, when the founder rejected the tone of the practice email (`experiments.md`, "After the send").
 
 ## The parts
 
@@ -41,7 +44,7 @@ find firms -> read each firm's own site -> draft one sentence and a subject
 | The list of firms, drafts, approvals, sent times, thread ids | Private Google Sheet | **No, never** |
 | Sheet layout and every formula | `sheet.md` | Yes |
 | The message and the rules for its one personal sentence | `message.md` | Yes |
-| The guide pages | `guide-page/template.html` (heating and air), `guide-page/template-plumbing.html`, `guide-page/template-electrical.html`; the real runs behind the two new ones are in `guide-page/trade-runs.md` | Yes (the generic pages; per-firm copies are private) |
+| The guide pages | `guide-page/template.html` (heating and air), `guide-page/template-plumbing.html`, `guide-page/template-electrical.html`; the real runs behind the two new ones are in `guide-page/trade-runs.md`. For bookkeeping practices: `guide-page/template-practice.html`, with its runs in `guide-page/practice-runs.md` | Yes (the generic pages; per-firm copies are private) |
 | Page builders | `scripts/build_pages.py` (one page per firm, from the template of the firm's trade) and `scripts/build_trade_templates.py` (the plumbing and electrical templates from the heating and air one) | Yes |
 | Tracker (IDs and statuses only) and its checker | `venture/evidence/discovery-tracker.csv`, `venture/toolkit/discovery-tracker-check/` | Yes |
 | Mark a row sent, or undo it | `scripts/mark_sent.py` | Yes |
@@ -115,12 +118,17 @@ Not tested: a full rebuild by someone who was not there. The first person to reb
 ## Waiting on the founder
 
 - His paragraph in step 12's `NOTES.md` explaining why the AI sends messages to real people here, when the academy's default is that it never contacts one.
-- His answer on follow-up 1 (Claude's draft is in `message.md`; he changes or approves it), before Wednesday 9 December 2026.
+- **First of all: whether draft 5 of the practice email sounds like him** (shown 8 December 2026, 16:35 UTC; `experiments.md`, "After the send"). Until he says he likes the words, nothing is sent to anyone, and owner follow-up 1 (due 9 and 10 December) waits with it.
+- The four facts about each of his three talks with local accountants (asked 9 December 2026, 06:04 UTC), then his wording of the change to `target-profile.md` and a pass mark set before the next talk. See section 5 of `venture/docs/discovery/interview-guide.md`.
+- His choice of owner follow-up 1 before it goes on Wednesday 9 December 2026: the wording he approved on 7 December (18:38 UTC), or the one-letter draft in `message.md`. It goes only on his "send".
 - His "ok" or changes to the test rules, and whether "AI researcher" is a title he uses (`experiments.md`; asked 7 December 2026, 19:10 UTC). He approved the wording of templates B and C at 20:19 UTC.
 - Answered on 7 December 2026 at 21:33 UTC (card tap): send 44 of the 48 drafts, hold `C-001`, `C-008`, `C-010` and `C-012`. At 21:37 UTC he wrote "approved al now send noww", so the 44 went out at once (21:43 to 22:03 UTC) instead of on Tuesday evening. His look at the 4 held firms is still owed.
 - Answered on 7 December 2026 at 22:28 UTC (card tap): yes, send `H-079`'s message again to the second address its site shows. It went at 22:29 UTC.
 - Answered on 8 December 2026 at 03:23 UTC (card tap): plumbers and electricians get their own guide page. Claude built a plumbing and an electrical version and showed him both at 03:32 UTC, and he tapped "Yes, use both" at 03:39 UTC; see `experiments.md`.
 - Answered on 8 December 2026 at 04:15 UTC (card tap "Send 39 at 7 pm, hold 2"): 39 of the drafts at positions 49 to 89 go out at 14:00 UTC that day (7 pm in Karachi), by a one-time scheduled task; `C-013` and `C-042` are held. His look at those two, and at the 4 held earlier, is owed. See `experiments.md`.
+- Done on 8 December 2026: the 39 went out between 14:05 and 14:25 UTC (one came back: `P-008`), and the 15 practice emails between 14:32 and 14:40 UTC on his card tap of 13:13 UTC. See `experiments.md`, "The 7 pm send of 8 December 2026".
+- The practice guide link opened once in a private window. Claude could not see the page signed out: a robot check stopped its browser.
+- Practice follow-ups 1 and 2: drafted in `experiments.md`, not approved.
 - Follow-up wording for templates B and C, which Claude drafts and he approves, before Thursday 10 December 2026.
 - The numbers for plumbing and electrical owners: `venture/docs/discovery/target-profile.md` still says "not decided".
 - Answered on 7 December 2026: firms found by web search count toward the 200 (18:56 UTC); at least 50 first messages a day and 8 towns a day for the lead finder (19:08 UTC).

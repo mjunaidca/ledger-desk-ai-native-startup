@@ -78,6 +78,62 @@ What it shows (Claude's view):
 5. **The list is turning into plumbers and electricians.** 30 of the 38 are not heating and air. The kill rule counts heating and air only, templates A and B carry a guide page made for heating and air, and the tracker has held only heating and air rows so far. Before the first plumbing or electrical send: the founder's numbers for those trades, a guide page for each or template C, and a check that the tracker accepts the profile.
 6. **None of these addresses was read in a browser.** Every row's note says to read the detail again before use. 5 of the 83 addresses used on 7 December bounced, all read the same way.
 
+## Second scheduled run (8 December 2026, 10:17 to 10:30 UTC)
+
+The 3:17 pm run, Karachi time, on 8 December. Written by Claude at 10:31 UTC, after the run's report was posted. Counts and IDs only; the firms are in the private sheet, and the run's rows in the "Lead finder log" tab are rows 14 to 18.
+
+| Part | What happened |
+| --- | --- |
+| Towns | Pensacola and Tallahassee in Florida, Surprise and Yuma in Arizona; 3 searches each, one per trade, directory sites blocked |
+| Firm sites read | 78 firms, 114 page reads (by town 29, 28, 30, 27) |
+| Publish an email | **32**, added as `C-051` to `C-082`: 12 heating and air, 6 plumbing, 14 electrical. By town: 6, 9, 9, 8 |
+| No readable email | 45; 8 of those hide the address from automated readers; 1 page looked like a lead-collection page under another name |
+| Did not load | 3 sites. They were counted, not worked around |
+| Skipped | 6 already listed (4 of them are candidates the 3:17 am run added from the two towns next to Surprise); 2 a franchise or too large; 7 search results were directories the block list missed; 1 result was a firm already skipped in the first town |
+| Odd things noted in the rows | 9 of the 32 addresses are not on the firm's own domain (7 free mailboxes, 2 at an internet provider). 3 more are on a different domain from the website. 6 look like one person's own mailbox. 6 candidates have their office in another town than the one searched, and 2 do not name their office town. 4 may be too large (`C-053`, `C-059`, `C-066`, `C-070`). 1 has a name that reads like a web address, not a company (`C-076`). 1 says it has traded only since 2025 (`C-062`). 3 have a thin detail (`C-065`, `C-077`, `C-078`) |
+| Stored copies | 22 of the 126 pages came from the reader's stored copy, up to a day old (19 in Part A, 3 in Part B). The row's note says so where it matters |
+| Part B | 12 rows, 12 page reads (`H-049`, `H-051`, `H-053`, `H-057`, `H-060`, `H-061`, `H-062`, `H-064`, `H-065`, `H-066`, `H-067`, `H-068`, sheet rows 65 to 84): 0 show an email, 1 hides one from automated readers (`H-061`), 11 show none. Results are in column AI; column O was not changed. The next run starts after row 84 |
+| Caps | 32 of 40 candidates, 126 of 190 page reads |
+| Sent, drafted, tracker, credits | Nothing |
+| Next free | Sheet row 319, ID `C-083` |
+
+What it shows (Claude's view):
+
+1. **The yield held.** 32 of 78 sites publish an email, about 4 in 10, as in the first scheduled run (38 of about 85).
+2. **Electrical gives the most again, plumbing the least.** 14 electrical, 12 heating and air, 6 plumbing. In Pensacola none of the 6 plumbing firms read shows an email.
+3. **Heating and air did better than before:** 12 against 8, with 4 each in Tallahassee and Surprise. The kill rule counts only these. After the 7 pm send of 8 December the count of heating and air firms reached is 90 of 200 at most, and these 12 would bring it to about 100 if all pass. The other 100 need about ten more runs at this yield, which is past 13 December, with 19 December as the end date. The founder has not been asked what to do about that yet.
+4. **About one page in six was a stored copy.** An address or a detail can have changed since the copy was made. It is one more reason to open every candidate's page in a browser before a first line is written (lesson 44).
+5. **Neighbouring towns overlap.** The Surprise searches returned 4 firms the earlier run had already added from Glendale and Peoria. The Arizona towns left on the list around Phoenix will overlap more, so their yield of new firms will fall.
+6. **Part B found nothing.** 0 of 12 this time, 2 of 12 in the run before, 1 of 12 in the test. Most listed firms without an email are form-only firms, as the sheet says.
+7. **None of the 32 is covered by a send approval.** The founder's tap of 04:15 UTC on 8 December covers 39 named rows. These need the browser check, a first line, a guide page where the letter is A or B, and a new approval.
+
+## Third scheduled run (8 December 2026, 22:17 to 22:31 UTC)
+
+The 3:17 am run, Karachi time, on 9 December. Written by Claude on 9 December 2026 at 06:07 UTC from the run's report, the sheet rows it wrote and its rows 19 to 23 in the "Lead finder log" tab. Counts and IDs only; the firms are in the private sheet. Every send was on hold during this run (the founder's message of 16:29 UTC on 8 December).
+
+| Part | What happened |
+| --- | --- |
+| Towns | Gainesville and Daytona Beach in Florida, Flagstaff and Prescott in Arizona; 3 searches each, one per trade, directory sites blocked |
+| Firm sites read | 71 firms, 102 page reads (by town 20, 28, 22, 32) |
+| Publish an email | **27**, added as `C-083` to `C-109` (sheet rows 368 to 394): 3 heating and air, 9 plumbing, 15 electrical. By town: 6, 7, 6, 8 |
+| No readable email | 38; 4 of those hide the address from automated readers |
+| Did not load | 6 sites. They were counted, not worked around |
+| Skipped | 4 already listed; 4 a franchise or too large; 8 search results were directories the block list missed; 2 lead-collection pages (one showed made-up contact details from a website template, one called itself a lead service in its footer); 3 firms of another trade |
+| Odd things noted in the rows | 13 of the 27 addresses are not on the firm's own domain. 3 look like one person's own mailbox (`C-091`, `C-092`, `C-101`). 1 shows only a mailbox for job applicants (`C-096`). 3 may be lead pages (`C-085`, `C-095`, `C-108`). 4 may be too large or part of a group (`C-089`, `C-090`, `C-091`, `C-094`). 3 have their office far from the town searched (`C-086`, `C-089`, `C-090`) |
+| Stored copies | 12 pages came from the reader's stored copy, up to a day old |
+| Part B | 12 rows, 12 page reads (`H-069`, `H-070`, `H-071`, `H-072`, `H-075`, `H-076`, `H-077`, `H-078`, `H-081`, `H-082`, `H-083`, `H-084`, sheet rows 85 to 100): 1 shows an email (`H-083`, written in column AI only), 11 show none. Column O was not changed. The next run starts after row 100 |
+| Caps | 27 of 40 candidates, 114 of 190 page reads |
+| Sent, drafted, tracker, credits | Nothing |
+| Next free | Sheet row 395, ID `C-110`. Next towns: Melbourne and Naples in Florida, Lake Havasu City and Casa Grande in Arizona |
+
+What it shows (Claude's view):
+
+1. **Heating and air is drying up on this route.** 8, 12, then 3 candidates a run. The Gainesville search returned 1 heating and air firm, and in Prescott none of the 7 read shows an email. The kill rule counts only these firms: 90 of 200 are reached, 19 December is the end date, and at 3 to 12 a run this route will not find the other 110 in time. The founder was told in the run's report in one clause; he has not been asked what to do about it.
+2. **Electrical is now more than half:** 15 of 27. The route finds what the kill rule does not count.
+3. **The yield per site fell a little:** 27 of 71 sites, under 4 in 10, against 32 of 78 and 38 of about 85.
+4. **Smaller towns have more lead pages and more addresses on free mailboxes.** 13 of 27 addresses are off the firm's own domain, against 9 of 32 in the run before. Each needs the browser check more, not less.
+5. **None of the 27 is covered by a send approval**, and nothing is being sent to anyone until the founder likes the words.
+
 ## Why it is needed (numbers read from the sheet's Pipeline tab, 7 December 2026, 18:00 UTC)
 
 - 201 heating and air firms are in the list; 39 have had a first message.
