@@ -4,10 +4,14 @@
 # - human:expert is Ledger Desk's committed expert (step 8). Only this role may
 #   approve a rule in knowledge/rules/, so `ksor build` refuses an approval from
 #   anyone else, including the founder (human:founder) and Claude or Codex.
-# - A rule must also be countersigned by a qualified accountant before any pilot
-#   client relies on it (decision log, 4 December 2026). That countersign is a
-#   `verified:` entry by human:qualified-reviewer; ksor does not gate it, so the
-#   founder checks it before step 26.
+# - How it was on 5 December 2026: a rule was also to be countersigned by a
+#   qualified accountant before any pilot client relied on it (decision log,
+#   4 December 2026), recorded as a `verified:` entry by human:qualified-reviewer,
+#   which ksor does not gate.
+#   Now: since 7 December 2026 the committed expert is a fully qualified chartered
+#   accountant, so for Rulebook v1 no separate countersign is recorded and no rule
+#   carries a `verified:` entry; the expert's approval is the qualified check
+#   (founders.md).
 # - On 5 December 2026, from about 08:20 to 12:05 UTC, the founder could also
 #   approve a rule, as human:founder-interim (founder's decision that day).
 #   The founder removed that role the same day on a decision card after an
@@ -24,3 +28,6 @@ approval_authorities:
     actors: [human:expert]
 takedown_authorities:
   actors: [human:expert, human:founder]
+# Assumed by Claude (10 December 2026, about 08:45 UTC, comments only; no policy key changed):
+# - The countersign comment is marked as how it was on 5 December because no Rulebook v1
+#   document carries a `verified:` entry (checked by grep that day).

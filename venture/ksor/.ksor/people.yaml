@@ -3,6 +3,6 @@
 # .ksor/governance.yaml decides who may approve or take down.
 version: "0.1"
 people:
-  "human:expert": Committed expert (CA finalist)
+  "human:expert": Committed expert (qualified chartered accountant)
   "human:founder": Founder
   "human:qualified-reviewer": Qualified accountant (countersigns)

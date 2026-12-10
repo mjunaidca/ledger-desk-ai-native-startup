@@ -164,6 +164,28 @@ Claude's view, from this step's files and messages.
 
 **In my words:** "How shall founders define their roles and responsibilities and later how to interact with domain expert and discuss your idea to get their response. I drafted a msg that was sent to them in text. And used AI in different roles with an in-depth discussion on each aspect." (my reflection line from the step 8 NOTES, placed here by Claude at my request on 5 December 2026, 12:46 UTC)
 
+## Step 8, version 2: the expert's rulebook (7 to 10 December 2026)
+
+Claude's view, from this step's files and messages.
+
+| | Before | After |
+| --- | --- | --- |
+| The venture | 22 short rules written by Claude, 15 approved by a CA finalist | A rulebook written for Ledger Desk by a fully qualified chartered accountant: 71 rules, a chart of accounts, a month-end close and a review process, in 143 knowledge-record documents, plus 20 worked examples and review contract version 2 (both approved by the expert, as reported by the founder) |
+| Next move | Five more approved rules and a US tax reviewer | Test the 36 QuickBooks points in a sandbox and settle at least 20 `[VERIFY]` markers by 17 December 2026 |
+| Who's responsible | A finalist approves bookkeeping rules; tax waits for a US reviewer | A qualified expert approves; tax stays with the owner's accountant by the rulebook's own boundary; the monthly reviewer is still nobody |
+| Evidence | My report of the finalist's typed messages | My report of the expert's approval; scripts that check every rule document against its own rulebook section and every example against its row of the expert's pack; a gate test with each guard broken on purpose; my build admitting 163 of 165 documents |
+| Use of AI | Claude drafted the rules | The expert's own AI team assembled the rulebook; Claude reviewed it, measured its confidence rule on 52 made-up events and split it into documents |
+| Deciding | Accepted Claude's picks on structure | Chose against Claude's pick (one document per section, old rules removed but kept under the step-08-done tag), chose no separate cash set, and stopped the circling on proof of approval |
+| Rules | "Only words the expert types count" | "The approval is settled on my report; say its source once, plainly" |
+
+**Not changed yet:** 51 of the 71 rules have no worked example, and the 20 examples are made up, not real cases; 90 `[VERIFY]` markers are open; no monthly reviewer; no customer has used the rules.
+
+**In one line (Claude):** the knowledge record went from Claude's guesses checked by a finalist to a qualified accountant's own rulebook, and the founder chose how it is stored.
+
+**In my words:**
+
+Assumed by Claude: the "Before" column is the state at the step-08-done tag on 5 December. (About 09:30 UTC, 10 December: the After column and "Not changed yet" updated for the 20 worked examples, which the founder recorded as approved at 09:21 UTC, and review contract version 2; the founder's next move is the founder's own learn-next line.)
+
 ## Step 9: A problem you can test (5 December 2026)
 
 Claude's view, from this step's files and messages.

@@ -9,9 +9,9 @@
 # (The interim role this tool used to replace was removed on 5 December 2026.)
 #
 # Usage (from venture/ksor):
-#   bash system/tools/record-expert-approval.sh knowledge/rules/05-personal-bill-on-business-card.md
+#   bash system/tools/record-expert-approval.sh knowledge/rules/lr-c1-03-customer-deposit-received.md
 set -euo pipefail
-f="${1:?give the rule file, for example knowledge/rules/05-personal-bill-on-business-card.md}"
+f="${1:?give the rule file, for example knowledge/rules/lr-c1-03-customer-deposit-received.md}"
 [ -f "$f" ] || { echo "No such file: $f"; exit 1; }
 case "$f" in knowledge/rules/*.md) ;; *) echo "Only rules in knowledge/rules/ can be approved here."; exit 1;; esac
 if grep -q '^  approval: { by: "human:expert"' "$f"; then echo "Already approved by the expert: $f"; exit 1; fi

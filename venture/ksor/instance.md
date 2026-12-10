@@ -2,7 +2,7 @@
 format: 2
 name: ledger-desk-rules
 title: Ledger Desk rules
-description: The bookkeeping rules Ledger Desk follows for US heating, plumbing and electrical contractors, each approved by its committed expert.
+description: The bookkeeping rules Ledger Desk follows for US heating and air conditioning contractors (Ledger Desk Rulebook v1), approved by its committed expert.
 toolchain:
   requires: ">=0.0.61"
   scaffolded: "0.0.61"
@@ -29,7 +29,7 @@ database:
 ---
 
 This record is authoritative for the bookkeeping rules Ledger Desk follows when it
-keeps and closes the books of US heating, plumbing and electrical contractors with
+keeps and closes the books of US heating and air conditioning contractors with
 5 to 20 staff: how a payment, deposit, bill or transfer is recorded, and when a
 month is closed. It does not cover tax filing or tax advice (the owner's own
 accountant does that), and it does not hold any customer's records.
@@ -40,7 +40,7 @@ When a model's memory, a prompt or a chat disagrees with this record, this
 record wins. When this record has no rule for a case, say so and ask the owner
 or the expert; never invent one.
 
-Each rule names its source (a standard, a law, a professional body's guidance,
-or the expert's own practice, said so) and carries an anonymized example.
+Each rule names its source: its section of Ledger Desk Rulebook v1, which the
+expert wrote, with the accounting standard it rests on where the rule gives one.
 No rule is checked by a qualified accountant until it carries a `verified`
 entry by the qualified reviewer; until then, no pilot client relies on it.

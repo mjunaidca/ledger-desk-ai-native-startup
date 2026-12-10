@@ -8,9 +8,9 @@
 # The rule's text is not changed.
 #
 # Usage (from venture/ksor):
-#   bash system/tools/withdraw-expert-approval.sh knowledge/rules/10-month-close.md
+#   bash system/tools/withdraw-expert-approval.sh knowledge/rules/lr-c1-03-customer-deposit-received.md
 set -euo pipefail
-f="${1:?give the rule file, for example knowledge/rules/10-month-close.md}"
+f="${1:?give the rule file, for example knowledge/rules/lr-c1-03-customer-deposit-received.md}"
 [ -f "$f" ] || { echo "No such file: $f"; exit 1; }
 case "$f" in knowledge/rules/*.md) ;; *) echo "Only rules in knowledge/rules/ can be changed here."; exit 1;; esac
 grep -q '^  approval: { by: "human:expert"' "$f" || { echo "No approval under human:expert in: $f"; exit 1; }

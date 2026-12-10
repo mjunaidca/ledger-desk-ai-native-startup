@@ -1,76 +1,48 @@
-# Review contract, version 1
+# Review contract, version 2
 
-**Status: confirmed by the founder and signed by the committed expert, 5 December 2026.** Drafted by Claude on 5 December 2026 from rules 0a, 0b, 1, 5, 9 to 18 and 20 in `venture/ksor/knowledge/rules/`. I confirmed a first wording at 11:20 UTC; an AI review I shared at 11:24 UTC found gaps, and this wording answers them. At 11:28 UTC I asked Claude to finalize it and approve it in my name, so it is confirmed by me as founder. The committed expert signed it the same day by a typed message that I keep outside Git. Every dollar, percentage and day below is a starting figure with no evidence behind it yet, for the expert to correct. The first wording is kept in `step-08-the-founding-pair/evidence/`.
+**Status: version 2, approved and signed by the committed expert on 10 December 2026, as reported by the founder; the expert's messages are kept outside Git. Confirmed by the founder the same day.** Drafted by Claude to match Ledger Desk Rulebook v1, Part D (D4 Review and lock), which the committed expert wrote and approved. It replaces version 1 (signed on 5 December 2026 by the earlier committed expert, a CA finalist), which was drafted from rules no longer in the record. Every point below cites the rulebook section it comes from. One point (section 4) is carried over from version 1 and is not in the rulebook: the expert decides whether it stays.
 
-## Two roles
+## 1. Roles
 
-- **The committed expert** (a CA finalist) approves the design of this contract: the checks below. The expert does not sign months.
-- **The monthly reviewer** signs each client's month. The reviewer is a qualified accountant, meaning a full member of a professional accounting body (for example a CA, ACCA or CPA); a CA finalist does not meet this. The reviewer is a person, not an AI, and not whoever prepared the books, so I, the founder, cannot be the reviewer. Ledger Desk names and pays the reviewer, and a reviewer is never removed or paid less for rejecting a month.
+- **The committed expert** (a fully qualified chartered accountant) approves the design of this contract. The expert does not sign months unless also named as a client's reviewer.
+- **The monthly reviewer** (S08) signs each client's month: a person, never an AI, and never anyone who posted or edited an entry dated in that month (0.3.1, D4.2.1). If only one human is available, the month does not close until a second human reviews (0.3.1). Ledger Desk names and pays the reviewer, and a reviewer is never removed or paid less for rejecting a month (carried from version 1).
 
-No monthly reviewer has been found yet, so no client's month can be delivered.
+## 2. Before the review
 
-## My three checks (my words, written before I read the first draft, 5 December 2026)
+The AI preparer completes its close checklist (D4.1): every feed clear, every reconciliation R01 to R27 prepared with pass or fail, every close journal posted or its reason stated, the flag listing complete, the report pack drafted, and its own entries listed with confidence scores, none below S18 posted. Any line not met is listed as an exception, never ticked.
 
-1. The reported transactions match with bank statement or petty cash.
-2. Every entry is reviewed and verified or escalated.
-3. We have accurate cashflow measurements.
+## 3. What the reviewer reads (D4.2)
 
-Claude's comparison (not mine yet): my check 1 is check 1 below, with petty cash added from my words. My check 2 became my choice on a card: the worker checks every entry, and the reviewer reads the entries listed under "What the reviewer reads". My check 3 is not in version 1: the weekly cash note is left out until "accurate" has a number to be measured against.
+1. Confirms from the QBO audit log that they posted and edited nothing in the month (D4.2.1).
+2. Reads the income statement and balance sheet on the accrual basis against the prior month, the same month last year where held, and the owner's budget where given; every line that moved more than S15 has a written explanation the reviewer accepts or rejects (D4.2.2).
+3. Makes the specific checks in D4.2.3: gross margin and negative-margin Projects; failed reconciliations and items older than S42; 14900, 25500, 39100 and "Job not identified" item by item; payroll and labor to jobs; sales tax payable movement; entries by anyone other than the AI preparer; changes to locked months; loss provisions on measured Projects.
+4. Checks each close journal against its workpaper, and every estimate journal line by line (D4.2.4).
 
-## What the reviewer reads
+## 4. Sample of ordinary entries (carried from version 1; not in the rulebook)
 
-Each closed month, before anything goes to the owner: the profit and loss, the balance sheet, the reconciliations, and the list of pending items, open questions and "no document" items (rule 10). Of the entries, the reviewer always reads: every flagged or escalated entry; every entry of $1,000 or more; every entry made by hand as a journal entry; and every entry that touches an owner account or the pending account. From the rest, the reviewer reads a random sample of 10%, and at least 20 (my choice on a card). The sample is drawn by a random number generator in code, never by the AI model or the preparer, and the list of entries read is kept with the signature.
+The reviewer also reads a sample of the AI preparer's ordinary entries that carry no flag: 10% of them, at least 20, or all of them when there are fewer than 20, drawn from entries not already read under section 3. The expert kept this point (10 December 2026).
 
-## Checks verified in full (pass or fail)
+## 5. Corrections, flags and lock
 
-1. Every bank, card and loan account is reconciled to its statement, with outstanding items listed; the only exception is an item carried under rule 0a, shown with its amount (rule 10). Petty cash, where kept, is counted and agrees with the books (my addition; no approved rule covers it yet).
-2. Nothing is uncategorised. The pending account shows money in and money out as two totals, and every pending item and open question has its question, who was asked, the date and a level (rule 0a).
-3. Each clearing account is at zero, or every item in it is explained with its age (rules 10 and 16).
-4. Money owed by customers and to suppliers agrees with the customer and supplier lists, and deposits are checked job by job (rules 1 and 10).
-5. Labour charged to jobs plus unassigned labour equals the total on the payroll report (rule 20).
-6. Opening balances match last month's saved reports, and nothing was changed inside a locked month (rules 0a and 10).
-7. Nothing was recorded by a rule that is still a draft.
+- The reviewer gives every correction as a written instruction; the AI preparer posts it and the reviewer rechecks it. The reviewer never posts in QBO (D4.2.5, 0.3).
+- The month locks only when no flag that blocks the close is open, apart from items the reviewer carries in writing under A4.5 (D4.3.2).
+- The reviewer signs the close record: client, month, rulebook version, that they posted and edited nothing, reconciliations and close journals reviewed, flags carried with reasons, date and time of lock (D4.5).
+- Only the reviewer locks the month, with the QBO closing date and its password; the close file is saved read only that day; a locked month is never reopened except under A1.4.6 (D4.6).
 
-## Checks verified on the entries read (pass or fail for those entries)
+## 6. What the client receives
 
-8. No deposit is counted as income without a sale or invoice behind it (rules 1, 14, 15, 17 and 18).
-9. No personal bill sits in a business expense, and no loan payment is recorded as one expense (rules 5 and 15).
-10. Each entry has its evidence, or is flagged "no document" and listed (rule 12).
-
-An entry is wrong when its account, job, amount or period is wrong. Every wrong entry found is corrected in the open month and logged, whatever happens next. One wrong entry in the random sample means a second sample of the same size; a wrong entry in the second sample rejects the month.
-
-## Checks that need judgment (one line each)
-
-1. The profit and loss and the balance sheet against last month: any line that moved by more than 20% and more than $500 is explained or queried (rule 10).
-2. Job costs: do labour, materials and callbacks sit on the right jobs (rules 9 and 20)?
-3. Is each open question at the right level, and is each carried item acceptable to carry (rules 0a and 11)?
-
-## What the monthly reviewer signs
-
-"I checked [month] for client [code] against review contract version 1. Checks 1 to 7, verified in full: passed, or failed [numbers]. Checks 8 to 10, verified on the [number] entries I read (list attached): passed, or failed [numbers]. Wrong entries found and corrected: [number]. Judgment notes: [lines]." With the date and the reviewer's role; no name or personal details go in Git. It is not a tax opinion: tax questions go to the owner's accountant (rule 11). The reviewer answers within two working days of getting the month, so the close can meet the tenth working day (rule 10).
-
-## When the reviewer rejects a month
-
-The month is not delivered. It goes back to whoever prepared it with the failed check and the entries concerned. The fix is made in the open month (rule 0a), and the reviewer checks the failed item again, with anything the fix touched. Neither the founder nor an AI can override a rejection. If no reviewer is available, the month waits; it is never delivered unreviewed. If the same check fails two months running for the same reason, the rule or the worker is changed. A changed bookkeeping rule goes back to the committed expert; a rule that touches tax goes to a US CPA or enrolled agent.
-
-## What version 1 cannot do yet
-
-Rules 2, 3, 4, 6, 7, 8 and 19 are drafts (retainage, equipment, subcontractors, owner's pay, sales tax, mixed-use costs, payroll). A real contractor's month contains those payments, so check 7 would fail it. Version 1 can be tried on made-up books only.
-
-Note by Claude (7 December): in step 9 I parked whether a person reviews the AI's work before the client gets it; until I decide, this contract stands as written (decision log, step 9).
+The report pack in D4.4, including the reviewer's signed close record and the rulebook version in force. No client's month is delivered without a reviewer's signature.
 
 ## Signatures
 
-A change to any check makes a new version, which needs a new signature.
+A change to any point makes a new version, which needs a new signature.
 
-- Committed expert (CA finalist), for the design of the checks: signed, 5 December 2026, by a typed message kept outside Git.
-- Founder: confirmed, 5 December 2026 (at my request, in my own name as founder; this is not the expert's signature).
+- Committed expert, for the design of the review: signed, 10 December 2026, as reported by the founder.
+- Founder: confirmed, 10 December 2026.
 
-## Notes added after signing (by Claude, 5 December 2026, 12:00 UTC; not part of the signed text)
+Version 1, as signed on 5 December 2026, is kept unchanged in `step-08-the-founding-pair/evidence/review-contract-v1-signed-2026-12-05.md` and in Git history.
 
-An independent AI review (Codex) read this contract after it was signed. The checks above were not changed, because a change needs a new signature. For version 2:
-
-1. **Which text is version 1.** Two wordings carried the heading "version 1". The first (confirmed by me at 11:20 UTC) was never signed and is kept in `step-08-the-founding-pair/evidence/review-contract-first-draft-confirmed-1120-2026-12-05.txt`. The signed text is this second wording. Claude prepared it for the expert as a one-page PDF, kept in `step-08-the-founding-pair/evidence/review-contract-v1-as-prepared-for-the-expert-2026-12-05.pdf` (sha256 `6696f236c8cee336614ffccaffa0cbf82a7d9da459ccfe675be74371ad55be5d`). That the expert read this one-page PDF before approving is my report (confirmed by me on a card at 12:39 UTC, 5 December); the message is kept outside Git.
-2. **Fewer than 20 entries.** The first wording said the reviewer reads all of the unflagged entries when there are fewer than 20. The signed wording lost that line.
-3. **The second sample.** The signed wording does not say that the second sample is drawn from entries the reviewer has not already read.
-4. **Rules 0a and 10.** Check 1 allows "an item carried under rule 0a". Whether an account that does not reconcile can ever be carried is an open question for the expert (see `venture/ksor/knowledge/not-covered-yet.md`).
+Assumed by Claude:
+- The reviewer's pay and independence line in section 1 comes from version 1, which the founder confirmed on 5 December 2026.
+- Section 4 is kept as a proposal because the founder chose the 10%, at least 20 sample on 5 December 2026 and the rulebook's D4.2 has no sample. (Updated about 09:42 UTC, 10 December 2026: the expert kept section 4, as reported by the founder. The opening paragraph's words "the expert decides whether it stays" are left as signed, because changing signed text makes a new version.)
+- (10 December 2026, about 09:10 UTC) The status line, the signature lines and the last sentence of section 4 record the founder's report, in the founder's own message in the project thread at 09:03 UTC: "expert have already given yes you can note". Claude has not seen the expert's messages.
