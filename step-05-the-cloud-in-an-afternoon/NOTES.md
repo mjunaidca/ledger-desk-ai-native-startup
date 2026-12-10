@@ -45,6 +45,27 @@ Facts for each, drafted by Claude; I confirmed them as written on a card.
 - Neon: Free plan, $0; about 5 minutes of compute used before the project was deleted.
 - Claude: my Max plan; no API key was used in this step.
 
+## Ported to the Cloudflare CLI (`cf`), 10 December 2026 (facts listed by Claude at about 15:45 UTC; not confirmed by me yet)
+
+Cloudflare made `cf` 1.0 its recommended CLI on 8 December 2026, and the academy switched step 5 to it on 10 December. This happened after the tag, so the tagged `step-05-done` snapshot stays on Wrangler, which the academy grades the same.
+
+- **What changed in `venture/toolkit/cloud-afternoon/`:**
+  - `cf` 1.0.0 is a dev dependency.
+  - `cloudflare.config.ts` replaces `wrangler.jsonc`, which is deleted.
+  - The `dev` and `deploy` scripts call `cf`.
+  - `tsconfig.json` type-checks the new config.
+  - Three comments and the README now say `cf` (the secret is `cf workers secrets update`, not `wrangler secret put`).
+- **Wrangler stays** (4.171.0): with no Vite plugin, `cf` builds through it ("Delegating to Wrangler").
+- **What `cf migrate` did:** it wrote the config and flagged no required work. It turned the old `migrations` block (tag v1) into `exports.durableObject({ storage: "sqlite" })`. It suggested reaching the counter through `ctx.exports` instead of the `COUNTER` binding; Claude kept the binding so `src/` didn't change.
+- **Ran with `--force`.** `cf migrate` refuses while `git status` shows changes anywhere in the repo, and other threads had uncommitted work in it. `--force` only skips that check. Nothing outside this folder was touched.
+- **Checks** (`evidence/cf-port-2026-12-10.txt`):
+  - Typecheck passes.
+  - `npx cf build` passes.
+  - `npx cf deploy --prebuilt --dry-run` uploads nothing and shows the one Durable Object binding (203 KiB).
+  - `npx cf dev` answered `/hello`; `/count/shop-a` counted 1, 2, 3 while `/count/shop-b` stayed at 1; a bad company name got 400; `/rows` with no company got 400.
+- **Nothing broke that worked before.** The 2 Worker tests pass. `test/wall.test.ts` can't run, because `.dev.vars` and the Neon database were deleted at cleanup; it failed the same way before the port. The wall tests' proof is still the final run in `evidence/final-test-run.txt`.
+- **Not done:** no real deploy, because the toolkit Worker was deleted at cleanup. Nothing at Cloudflare or Neon changed.
+
 ## Gilsdorf grades
 Claude's review and a second, independent review are in `review.md` (both 7.0/10 before my own parts).
 

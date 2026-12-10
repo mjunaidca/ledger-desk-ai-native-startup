@@ -13,4 +13,4 @@ Run it:
 3. `npm run setup-db`: creates `toolkit_owner` and `toolkit_worker` with new passwords, runs `migrations/`, and writes their connection strings into `.dev.vars`. Prints no secrets.
 4. `npm test`: the wall tests, as both roles, against the real database.
 5. Fail first: `npm run force -- off`, `npm test` (the three owner tests fail), `npm run force -- on`, `npm test` (all pass).
-6. `npx wrangler dev`, then `curl -H "x-test-company: shop-a" localhost:8787/rows`.
+6. `npx cf dev`, then `curl -H "x-test-company: shop-a" localhost:8787/rows`. (`cf` is Cloudflare's CLI; the config is `cloudflare.config.ts`. Ported from Wrangler on 10 December 2026.)

@@ -7,7 +7,7 @@ export { CompanyCounter };
 
 export interface Env {
   COUNTER: DurableObjectNamespace<CompanyCounter>;
-  // The toolkit_worker connection string: .dev.vars locally, a Wrangler secret when deployed.
+  // The toolkit_worker connection string: .dev.vars locally, a Worker secret when deployed.
   DATABASE_URL: string;
 }
 

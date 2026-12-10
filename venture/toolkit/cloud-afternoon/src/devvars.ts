@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 
 // Reads KEY=value lines from .dev.vars (git-ignored). Used by the scripts and
 // tests that run in Node; the deployed Worker gets the same values from
-// `wrangler secret put`.
+// a Worker secret (`cf workers secrets update`).
 export function readDevVars(path = ".dev.vars"): Record<string, string> {
   let text: string;
   try {
