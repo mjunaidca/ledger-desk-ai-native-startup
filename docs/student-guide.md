@@ -1762,7 +1762,7 @@ Help me understand the problem and guide me through fixing it, one step at a tim
 - **You make the main decisions.** Write your options and your choice first; your co-founder argues, but never picks.
 - **Real evidence only.** Never invent an interview, a user, a letter of intent, a pilot or a payment, and never let your AI speak to a real customer for you.
 - **Real people stay out of Git.** Roles, never names; anonymized notes; consent recorded; raw notes and recordings outside the repo.
-- **No secrets in git.** Keys go in `.env` and `.dev.vars` (never committed) and `wrangler secret put`. If you commit one, rotate it first, then clean it up.
+- **No secrets in git.** Keys go in `.env` and `.dev.vars` (never committed) and Worker secrets (`cf workers secrets update`). If you commit one, rotate it first, then clean it up.
 - **A spending limit before anything can spend.** Your model workspace has a monthly limit, and Cloudflare a billing notification, before the step that needs them.
 - **Never paste a mock or practice question into an AI.**
 - **Never open a pull request** to the academy's repository. Your work stays in your fork; questions go in an issue.
