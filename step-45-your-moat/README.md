@@ -147,7 +147,7 @@ Be the well-funded rival who has just copied our product. Tell me your plan to w
 
 ## Practice questions
 
-> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all ten against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
+> 📝 **Practice in the PCSF-F style.** Twelve questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all twelve against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
 
 **1.** A rival with more money copies a startup's product feature for feature. What is most likely to keep customers? *Choose one.*
 
@@ -223,10 +223,24 @@ What is wrong with it? *Choose one.*
 - **C.** 4, 1, 2, 3
 - **D.** 3, 1, 2, 4
 
+**11.** In the platform cut-off test, the founder rehearses one part in staging. What does that rehearsal do? *Choose one.*
+
+- **A.** Asks the marketplace's partner team how much notice it would give before a removal
+- **B.** Estimates the revenue lost from the platform's share and adds it to the model's risks
+- **C.** Switches the platform off for one made-up company and runs its work through the direct channel
+- **D.** Moves every customer to the direct channel now, so the platform can never cut them off
+
+**12.** Every time a reviewer accepts or rejects a worker's draft, the product records it. How does the academy use these signals? *Choose one.*
+
+- **A.** As a score shown to customers, so they can see how often the worker was right
+- **B.** As a reason to retrain the base model on each customer's data every weekend
+- **C.** As a ranking of reviewers, so the strictest ones can be moved to other work
+- **D.** As evidence for experience records, so learning and the edge-case suite grow
+
 ### Answers
 
 <details>
-<summary>Open the answers only after you have answered all ten</summary>
+<summary>Open the answers only after you have answered all twelve</summary>
 
 **1. A.** A moat is what can't be copied quickly. (B) a richer rival outspends the startup; (C) a richer rival wins a price war; (D) features are easy to copy. *Domain 3, Market Entry and Defensibility (3.2 The Moat).* Re-read: [Key concepts](#key-concepts)
 
@@ -247,6 +261,10 @@ What is wrong with it? *Choose one.*
 **9. B.** Integration creates workflow lock-in. (A) the integration serves the customer's own work; access isn't the aim; (C) charging isn't the reason; (D) speed isn't the reason. *Domain 3, Market Entry and Defensibility (3.2 The Moat).* Re-read: [Key concepts](#key-concepts)
 
 **10. A.** Evidence, then product, then triggers, then the story. (B) a narrative before the evidence is a claim; (C) triggers before any evidence have nothing to measure; (D) the story before the suite has no map. *Domain 3, Market Entry and Defensibility (3.2 The Moat).* Re-read: [Key concepts](#key-concepts)
+
+**11. C.** The rehearsal proves the product still runs and reaches customers without the platform. (A) the platform's promise isn't evidence of what survives; (B) an estimate is one of the test's four answers, not the rehearsal; (D) the test prepares for a cut-off; it doesn't abandon a channel that works. *Domain 3, Market Entry and Defensibility (3.1 Market Entry with the PPP Strategy).* Re-read: [What you will build](#what-you-will-build)
+
+**12. D.** Accept and reject signals feed the learning loop and the moat's edge cases. (A) a public score isn't their purpose, and it would mix companies' data; (B) the startup doesn't train base models, and customer data stays inside its wall; (C) they measure the worker, not the reviewers. *Domain 4, Building Universal AI Applications (4.13 Improving the Worker Safely).* Re-read: [What you will build](#what-you-will-build)
 
 </details>
 

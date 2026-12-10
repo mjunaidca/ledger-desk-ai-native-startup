@@ -143,7 +143,7 @@ Ask me ten questions a customer of mine might ask, and show me which parts you w
 
 ## Practice questions
 
-> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all ten against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
+> 📝 **Practice in the PCSF-F style.** Eleven questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all eleven against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
 
 **1.** A customer asks "show me which suppliers cost us most this quarter". There is no screen for it. What does generative UI do? *Choose one.*
 
@@ -221,10 +221,17 @@ What does this result mean? *Choose one.*
 - **C.** 2, 3, 1, 4
 - **D.** 1, 2, 3, 4
 
+**11.** A generated dashboard shows overdue invoices, and the customer wants to approve a batch of reminders from it. What does the academy's design do? *Choose one.*
+
+- **A.** Adds approve buttons to the generated parts, which call the sending tools directly
+- **B.** Asks the model to draft the reminders and send them once the dashboard is closed
+- **C.** Rebuilds the review screen inside the dashboard, so both features share one bundle
+- **D.** Links the dashboard to the step 22 review screen, where the server checks each approval
+
 ### Answers
 
 <details>
-<summary>Open the answers only after you have answered all ten</summary>
+<summary>Open the answers only after you have answered all eleven</summary>
 
 **1. C.** The model picks the layout; the server decides data and permissions. (A) generative UI answers now from approved parts; (B) the server fetches data, never a model-written query; (D) generated code isn't tested or governed. *Domain 4, Building Universal AI Applications (4.9 MCP Apps and Generative UI).* Re-read: [Key concepts](#key-concepts)
 
@@ -245,6 +252,8 @@ What does this result mean? *Choose one.*
 **9. B.** One company per call; the dashboard never crosses companies. (A) one call serves one company only; (C) a confirmation can't cross companies; (D) the signed-in company decides, not the size. *Domain 4, Building Universal AI Applications (4.9 MCP Apps and Generative UI).* Re-read: [Key concepts](#key-concepts)
 
 **10. C.** Parts first, then the data list, then the dashboard, then measure the choices. (A) the model can't use parts that don't exist yet; (B) an eval needs something to evaluate; (D) the dashboard needs parts and data to choose from. *Domain 4, Building Universal AI Applications (4.9 MCP Apps and Generative UI).* Re-read: [Key concepts](#key-concepts)
+
+**11. D.** Generated screens link to the existing review screen and long work, so approvals keep one checked path. (A) generated parts show data, and actions go through the checked review path; (B) sending without a confirmation skips the person; (C) a second copy of the review screen splits its checks. *Domain 4, Building Universal AI Applications (4.9 MCP Apps and Generative UI).* Re-read: [What you will build](#what-you-will-build)
 
 </details>
 

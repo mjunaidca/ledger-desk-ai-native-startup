@@ -151,7 +151,7 @@ I'll name the design choice in this worker I'm least sure of (for example how co
 
 ## Practice questions
 
-> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all ten against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
+> 📝 **Practice in the PCSF-F style.** Eleven questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all eleven against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
 
 **1.** A Pi Durable worker posts a payment to a supplier, then crashes before saving that it did. On restart it replays its turns. What prevents a second payment? *Choose one.*
 
@@ -230,10 +230,17 @@ What does the log show? *Choose one.*
 - **C.** 3, 4, 1, 2
 - **D.** 4, 1, 2, 3
 
+**11.** A founder's worker and MCP connector each have their own copy of the `record_expense` tool, and a fix lands in only one of them. What does the academy's design use instead? *Choose one.*
+
+- **A.** A nightly job that compares the two copies and alerts the founder when they differ
+- **B.** A shared prompt telling both faces to follow the same rules when they record expenses
+- **C.** One tool registry in the product's code, used by the worker and exposed over MCP
+- **D.** A rule in `CLAUDE.md` that any change to one copy is made to the other the same day
+
 ### Answers
 
 <details>
-<summary>Open the answers only after you have answered all ten</summary>
+<summary>Open the answers only after you have answered all eleven</summary>
 
 **1. D.** Saving the key before the call makes the repeat recognizable, so it changes nothing. (A) two real payments to one supplier in a day are possible, so "paid today" can't tell a repeat from a new one; the key can; (B) balances can't reliably show which payment happened; (C) the crash came before anything was saved, so the flag never exists; the key must be saved before the call. *Domain 4, Building Universal AI Applications (4.4 Durable Workers on Pi Durable and Durable Objects).* Re-read: [Key concepts](#key-concepts)
 
@@ -254,6 +261,8 @@ What does the log show? *Choose one.*
 **9. C.** One object per conversation keeps state separate and durable. (A) billing comes from usage records; separation and durability are the reasons; (B) cost is a side effect; separation and durability are the reasons; (D) model choice isn't what the object separates. *Domain 4, Building Universal AI Applications (4.4 Durable Workers on Pi Durable and Durable Objects).* Re-read: [Key concepts](#key-concepts)
 
 **10. B.** Decide, save the key, call, record; the key must exist before the call. (A) saving the key after the call leaves a crash window with no key; (C) a key saved before deciding the action has nothing to identify; (D) the key comes last, so a crash after the call repeats it. *Domain 4, Building Universal AI Applications (4.4 Durable Workers on Pi Durable and Durable Objects).* Re-read: [Key concepts](#key-concepts)
+
+**11. C.** Step 18 defines the tools once in a registry, and step 21 exposes the same layer over MCP, so one fix reaches both faces. (A) an alert finds drift only after it has happened; (B) a prompt doesn't make two code paths behave the same; (D) a rule people must remember still lets the copies drift. *Domain 4, Building Universal AI Applications (4.4 Durable Workers on Pi Durable and Durable Objects).* Re-read: [What you will build](#what-you-will-build)
 
 </details>
 

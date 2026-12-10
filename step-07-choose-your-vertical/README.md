@@ -128,7 +128,7 @@ Be a sceptical co-founder. For each vertical on my shortlist, make the strongest
 
 ## Practice questions
 
-> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all ten against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
+> 📝 **Practice in the PCSF-F style.** Eleven questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all eleven against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
 
 **1.** A founder says their startup will be "AI for healthcare". Which rewrite turns it into a vertical in the academy's sense? *Choose one.*
 
@@ -210,10 +210,17 @@ What does the screen suggest? *Choose one.*
 - **C.** Keep native first, and export entries to a file that customers import into that system
 - **D.** Wait until every customer uses that system, then switch the product to piggyback on it
 
+**11.** Before scoring their favourite vertical, a founder asks the coding agent to argue against it as a sceptical investor, and gets five objections. What should the founder do with them? *Choose one.*
+
+- **A.** Score the vertical first, then read the objections to see which ones the scores already answer
+- **B.** Write down what evidence would prove each objection wrong, and look for it while scoring
+- **C.** Ask the agent to rank the objections, and drop any that it rates as less than likely
+- **D.** Keep the vertical if most objections are generic, as any AI startup would face them too
+
 ### Answers
 
 <details>
-<summary>Open the answers only after you have answered all ten</summary>
+<summary>Open the answers only after you have answered all eleven</summary>
 
 **1. D.** A vertical is one body of work for one kind of buyer, specific enough to test, price and deliver. (A) clinical judgment for any condition is broad, risky and hard to check, so it can't be tested and priced as one body of work; (B) it names the work, but every kind of provider is many buyers with different problems; (C) it names a buyer, but a chatbot is a tool, not a body of work with a result the clinic pays for. *Domain 2, Idea Validation and Customer Discovery (2.1 Vertical, Beachhead and Business Model).* Re-read: [Key concepts](#key-concepts)
 
@@ -234,6 +241,8 @@ What does the screen suggest? *Choose one.*
 **9. D.** A route is a decision with conditions, not a rule fixed in step 7. (A) copying a competitor isn't the reason; new evidence about this market is; (B) no switch is required; native first is one option, chosen on evidence; (C) the reason is evidence, not a fixed expiry. *Domain 3, Market Entry and Defensibility (3.1 Market Entry with the PPP Strategy).* Re-read: [Key concepts](#key-concepts)
 
 **10. B.** The route is revisited at each gate; new adapters go behind the one port and pass the same contract suite. (A) one system for some customers doesn't justify abandoning the core the others rely on; (C) an export file leaves customers doing the posting; an adapter behind the port serves them properly; (D) waiting ignores demand that is already there; an adapter serves those customers now without abandoning the rest. *Domain 3, Market Entry and Defensibility (3.1 Market Entry with the PPP Strategy).* Re-read: [Key concepts](#key-concepts)
+
+**11. B.** The point is to meet the strongest objection while changing course is still cheap, and to turn each one into evidence to look for. (A) scoring first anchors the founder before the objections are heard; (C) the agent's sense of what is likely isn't evidence; (D) a generic objection can still be the one that sinks this vertical. *Domain 2, Idea Validation and Customer Discovery (2.1 Vertical, Beachhead and Business Model).* Re-read: [What you will build](#what-you-will-build)
 
 </details>
 

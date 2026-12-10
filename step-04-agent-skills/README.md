@@ -121,7 +121,7 @@ Interview me (or my expert, if they are with me) about how the work is really do
 
 ## Practice questions
 
-> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all ten against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
+> 📝 **Practice in the PCSF-F style.** Eleven questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all eleven against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
 
 **1.** A founder writes a skill for drafting customer apology emails. Claude Code or Codex never uses it, even when asked to "write a sorry note to a customer". What is the most likely problem? *Choose one.*
 
@@ -200,10 +200,17 @@ The agent loads this skill for invoices, emails and meeting notes, and makes a m
 - **C.** They make the company's agent faster than a competitor's agent, which is what keeps customers loyal to it
 - **D.** They let the company license its method to other startups through a skills marketplace
 
+**11.** A founder tests a new invoice-chasing skill on three real inputs, and it handles all three well. Why does the academy also ask for one request that should not trigger it? *Choose one.*
+
+- **A.** To check the skill's body still works when an input is empty or badly formatted
+- **B.** To prove the agent can't read the skill's files unless the founder names them
+- **C.** To measure how many tokens the skill adds to every conversation in the repository
+- **D.** To catch a description so broad that the skill loads for work it wasn't written for
+
 ### Answers
 
 <details>
-<summary>Open the answers only after you have answered all ten</summary>
+<summary>Open the answers only after you have answered all eleven</summary>
 
 **1. D.** The agent reads only the description to decide whether to load a skill; most skill failures are description failures. (A) the name matters less than the description, which is what the agent reads to decide; (B) the agent never reads the instructions until it decides to load, which depends on the description; (C) examples sit in the body, which the agent reads only after it decides to load; that decision rests on the description. *Domain 4, Building Universal AI Applications (4.2 How AI Workers, Skills and MCP Work).* Re-read: [Key concepts](#key-concepts)
 
@@ -224,6 +231,8 @@ The agent loads this skill for invoices, emails and meeting notes, and makes a m
 **9. D.** Standing instructions load every session; moving task procedures into skills frees context for the task itself. (A) a request can't make 900 lines of always-loaded context less crowded; (B) a summary written without review can drop the rules that matter most; (C) rules every session needs, such as never committing, must not depend on a loading decision. *Domain 4, Building Universal AI Applications (4.2 How AI Workers, Skills and MCP Work).* Re-read: [Key concepts](#key-concepts)
 
 **10. B.** A skill writes the method down, so it survives a person leaving and is applied the same way each time. (A) skills don't change what a provider trains on; their value is capturing and applying the method; (C) speed isn't the point; consistent, captured judgment is; (D) licensing is possible, but the protection comes from capturing judgment that would otherwise leave with a person. *Domain 4, Building Universal AI Applications (4.2 How AI Workers, Skills and MCP Work).* Re-read: [Key concepts](#key-concepts)
+
+**11. D.** A skill loads when its description matches a request, so one that matches too much is as much a fault as one that matches too little. (A) that tests the body on bad input, not when the skill loads; (B) the agent finds skills in their folders without being told; (C) only the description is read until the skill is chosen, so cost isn't what this test measures. *Domain 4, Building Universal AI Applications (4.2 How AI Workers, Skills and MCP Work).* Re-read: [What you will build](#what-you-will-build)
 
 </details>
 

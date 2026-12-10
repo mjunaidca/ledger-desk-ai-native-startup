@@ -129,7 +129,7 @@ Read our directory listing as a sceptical customer comparing three similar plugi
 
 ## Practice questions
 
-> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all ten against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
+> 📝 **Practice in the PCSF-F style.** Eleven questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all eleven against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
 
 **1.** A founder prepares to distribute through AI apps. Which TWO options list only real deliverables, each prepared on its own? *Choose two.*
 
@@ -210,10 +210,17 @@ What should the founder do? *Choose one.*
 - **C.** 2, 3, 4, 1
 - **D.** 3, 2, 4, 1
 
+**11.** A founder builds a plugin for Claude apps. What should it bundle, and what should stay on the server? *Choose one.*
+
+- **A.** The skills, a few commands and the connector; the rules and data stay on the server
+- **B.** Everything, including the expert's rules and a copy of customers' data for offline use
+- **C.** Only the connector's address; skills and commands go in a separate download per user
+- **D.** The skills and the worker's full code, so the plugin runs even when the server is down
+
 ### Answers
 
 <details>
-<summary>Open the answers only after you have answered all ten</summary>
+<summary>Open the answers only after you have answered all eleven</summary>
 
 **1. A, C.** They are related but not interchangeable. Each host has its own route. (B) a listing and a plugin are separate deliverables, each prepared on its own; (D) each app has its own deliverable. *Domain 4, Building Universal AI Applications (4.11 Search with pgvector, Skills over MCP and Distribution).* Re-read: [Key concepts](#key-concepts)
 
@@ -234,6 +241,8 @@ What should the founder do? *Choose one.*
 **9. D.** The statement must match the subprocessor list. (A) the startup's connector sends data to its own model providers; (B) it can stay, described honestly; (C) their policies don't say what the startup sends them; the statement must name them as processors. *Domain 4, Building Universal AI Applications (4.11 Search with pgvector, Skills over MCP and Distribution).* Re-read: [Key concepts](#key-concepts)
 
 **10. C.** Build, walk a customer through, fix what broke, then submit a listing that works. (A) submitting before the walk-through lists errors customers will meet; (B) submitting before building has nothing to submit; (D) a walk-through needs a plugin to walk through. *Domain 4, Building Universal AI Applications (4.11 Search with pgvector, Skills over MCP and Distribution).* Re-read: [Key concepts](#key-concepts)
+
+**11. A.** A plugin packages how to use the product; its value, the rules and the data, stays behind the server's checks. (B) copies of rules and data leave the founder's control and the tenant wall; (C) a plugin is how skills and commands ship together; (D) shipping the worker's code gives away the product and its checks. *Domain 4, Building Universal AI Applications (4.11 Search with pgvector, Skills over MCP and Distribution).* Re-read: [What you will build](#what-you-will-build)
 
 </details>
 

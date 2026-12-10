@@ -105,7 +105,7 @@ Negotiate with me: you are a buyer from my target profile who thinks my price is
 
 ## Practice questions
 
-> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all ten against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
+> 📝 **Practice in the PCSF-F style.** Eleven questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all eleven against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
 
 **1.** A founder plans to set the price after building the product. What does the academy say goes wrong? *Choose one.*
 
@@ -185,10 +185,17 @@ What is the biggest risk this table shows? *Choose one.*
 - **C.** Cut the review line in half on paper; the worker will improve before launch
 - **D.** Raise the price to whatever makes the contribution positive, whatever buyers pay today
 
+**11.** In a founder's cost model, review takes 6 minutes per job (timed on the prototype), model calls cost $0.30 per job (an interviewee's figure for a similar tool), and the price is $25 (the founder's own estimate). Which labels are honest, in that order? *Choose one.*
+
+- **A.** Measured, quoted and guessed
+- **B.** Measured, measured and quoted
+- **C.** Quoted, measured and guessed
+- **D.** Guessed, quoted and measured
+
 ### Answers
 
 <details>
-<summary>Open the answers only after you have answered all ten</summary>
+<summary>Open the answers only after you have answered all eleven</summary>
 
 **1. A.** Pricing before building shows whether a margin is possible while the idea is still cheap to change. (B) anchoring matters, but the reason to price first is checking a margin while the idea is cheap to change; (C) development is a fixed cost for the company model; the risk is each job costing more than it earns; (D) competition doesn't explain why pricing comes first. *Domain 7, Unit Economics, Pricing and Growth (7.1 Pricing per Result and Getting Paid).* Re-read: [Key concepts](#key-concepts)
 
@@ -209,6 +216,8 @@ What is the biggest risk this table shows? *Choose one.*
 **9. C.** A hand-worked example catches formula mistakes in the core calculation. (A) speed isn't what goes wrong in a cost model; (B) a model that never crashes can still compute the wrong number; (D) formatting doesn't catch wrong numbers. *Domain 7, Unit Economics, Pricing and Growth (7.1 Pricing per Result and Getting Paid).* Re-read: [Key concepts](#key-concepts)
 
 **10. A.** A negative margin found early is cheap to act on. (B) hope isn't a plan; the assumption must be tested; (C) cutting a real cost on paper hides the problem; the improvement must be tested; (D) a price above what buyers spend needs evidence that they would pay it. *Domain 7, Unit Economics, Pricing and Growth (7.1 Pricing per Result and Getting Paid).* Re-read: [Key concepts](#key-concepts)
+
+**11. A.** A number is measured when you timed or counted it, quoted when someone else gave it to you, and guessed otherwise. (B) an interviewee's figure is quoted, and the price is a guess until buyers confirm it; (C) the review time was timed on the prototype, so it is measured; (D) it reverses the first and last labels. *Domain 7, Unit Economics, Pricing and Growth (7.1 Pricing per Result and Getting Paid).* Re-read: [What you will build](#what-you-will-build)
 
 </details>
 

@@ -113,7 +113,7 @@ Run our weekly pilot review as my co-founder, from the anonymized feedback and t
 
 ## Practice questions
 
-> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all ten against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
+> 📝 **Practice in the PCSF-F style.** Eleven questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all eleven against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
 
 **1.** A founder starts a pilot with a logistics company. Who should be the named sponsor? *Choose one.*
 
@@ -192,10 +192,17 @@ What is missing from cycle 2? *Choose one.*
 - **C.** 2, 3, 1, 4
 - **D.** 1, 2, 3, 4
 
+**11.** A new pilot company on a native-first product wants to bring in last year's bank statements and chart of accounts. How should onboarding do it? *Choose one.*
+
+- **A.** The founder loads the files straight into Neon with SQL, to save the customer the effort
+- **B.** The customer pastes each statement into the chat, and the worker records lines one by one
+- **C.** As an import of the export, validated and written through the governed door with its evidence
+- **D.** As a fresh start with no history, as imported records can't be trusted until a person re-checks them
+
 ### Answers
 
 <details>
-<summary>Open the answers only after you have answered all ten</summary>
+<summary>Open the answers only after you have answered all eleven</summary>
 
 **1. C.** A sponsor wants the result and can say yes to paying. (A) a contact without authority can't make the pilot a sale; (B) IT can block, but doesn't own the result or the budget; (D) users matter, but they can't approve paying. *Domain 6, Product-Market Fit (6.2 Pilots and the Product-Market Fit Verdict).* Re-read: [Key concepts](#key-concepts)
 
@@ -216,6 +223,8 @@ What is missing from cycle 2? *Choose one.*
 **9. A.** The repository holds no customer data, and case studies need permission. (B) a pilot isn't permission to publish data; (C) private branches still hold the data in history; (D) numbers can identify a customer and are still their data. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.3 Real People, Privacy and Honest Evidence).* Re-read: [Key concepts](#key-concepts)
 
 **10. C.** Agree success first, deploy, onboard, then start listening in a loop. (A) onboarding before production is deployed can't work; (B) agreeing success after onboarding risks moving the goalposts; (D) onboarding before deploying has nothing to onboard to. *Domain 6, Product-Market Fit (6.2 Pilots and the Product-Market Fit Verdict).* Re-read: [Key concepts](#key-concepts)
+
+**11. C.** Existing records enter through the same governed door as everything else, with their evidence. (A) a hand edit in the database skips validation and the record of where the data came from; (B) it is slow and error-prone for a year of records; (D) history is part of the product's value, and the door's checks are what make imported records trustworthy. *Domain 4, Building Universal AI Applications (4.6 The Three Governed Records).* Re-read: [What you will build](#what-you-will-build)
 
 </details>
 

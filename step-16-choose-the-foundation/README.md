@@ -138,7 +138,7 @@ Argue for the foundation my memo didn't choose, as well as you can, with our own
 
 ## Practice questions
 
-> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all ten against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
+> 📝 **Practice in the PCSF-F style.** Eleven questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all eleven against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
 
 **1.** A startup must choose what its AI Workers run on. Its jobs are long, wait days for people, and the founder wants to be free to use any model. Which foundation fits these needs best? *Choose one.*
 
@@ -218,10 +218,17 @@ What does the comparison support? *Choose one.*
 - **C.** 2, 4, 1, 3
 - **D.** 1, 2, 3, 4
 
+**11.** A founder builds the same small worker on Pi Durable and on the OpenAI Agents SDK to compare them. Which setup makes the comparison fair? *Choose one.*
+
+- **A.** Each version gets the prompt and tools its framework's examples recommend, to show each at its best
+- **B.** The version the founder finishes first is measured, and the other is estimated from its documentation
+- **C.** Each runs on the cheapest model its framework supports, so the cost comparison reflects real budgets
+- **D.** One spec, one read-only tool and the same cases for both, each crashed and priced the same way
+
 ### Answers
 
 <details>
-<summary>Open the answers only after you have answered all ten</summary>
+<summary>Open the answers only after you have answered all eleven</summary>
 
 **1. C.** Durability, waiting cheaply and any model are what the open stack offers, at the price of running more yourself. (A) a request dies with its connection, so days-long work and crash recovery fail; (B) state in memory is lost when the server restarts, so days-long jobs fail; (D) it saves effort but gives up the free choice of model the founder wants. *Domain 4, Building Universal AI Applications (4.3 Foundation, Architecture and Scope on the Reference Stack).* Re-read: [Key concepts](#key-concepts)
 
@@ -242,6 +249,8 @@ What does the comparison support? *Choose one.*
 **9. C.** The foundation runs one worker; the platform's control plane manages many. (A) both are code the founder deploys; the foundation runs one worker, the platform manages many; (B) both run in production; they do different jobs; (D) the harness runs the loop; the model is one part. *Domain 4, Building Universal AI Applications (4.3 Foundation, Architecture and Scope on the Reference Stack).* Re-read: [Key concepts](#key-concepts)
 
 **10. A.** Build on both, crash each, price each with your numbers, then decide in the memo. (B) pricing and deciding before building anything has no runs behind it; (C) deciding before the crash test skips the evidence durability needs; (D) writing the choice first turns the tests into a formality. *Domain 4, Building Universal AI Applications (4.3 Foundation, Architecture and Scope on the Reference Stack).* Re-read: [Key concepts](#key-concepts)
+
+**11. D.** The same work, the same failures and the same costing mean the numbers differ only by foundation. (A) different prompts and tools compare the authors, not the foundations; (B) an estimate from documentation isn't a measurement; (C) different models make the cost difference the models', not the foundations'. *Domain 4, Building Universal AI Applications (4.3 Foundation, Architecture and Scope on the Reference Stack).* Re-read: [What you will build](#what-you-will-build)
 
 </details>
 

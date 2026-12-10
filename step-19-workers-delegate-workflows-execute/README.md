@@ -122,7 +122,7 @@ Pick the mechanism choice in my architecture decision you think is weakest, and 
 
 ## Practice questions
 
-> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all ten against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
+> 📝 **Practice in the PCSF-F style.** Twelve questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all twelve against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
 
 **1.** A monthly close must run its steps in order, survive restarts and happen once per company per month. What should run it? *Choose one.*
 
@@ -203,10 +203,24 @@ What does it show? *Choose one.*
 - **C.** 1, 4, 2, 3
 - **D.** 2, 4, 1, 3
 
+**11.** A Cron Trigger fires at 2 a.m. to start every customer company's nightly bank import. How should the work be started? *Choose one.*
+
+- **A.** Loop over every company inside the Cron handler and import all of them before it returns
+- **B.** Start one Workflow per company, carrying that company, with an ID per company per night
+- **C.** Let the first company's import run, then have it start the next company's when it ends
+- **D.** Import every company's lines in one Neon transaction, so the night fully works or not at all
+
+**12.** A month-end close Workflow needs an accountant's review before it posts the entries. How does the academy have the Workflow wait? *Choose one.*
+
+- **A.** The Workflow ends, and the approval page starts a new Workflow that posts the entries
+- **B.** A loop in the Workflow sleeps for a minute, then checks Neon for the approval each time
+- **C.** The worker holds the entries in its conversation and posts them when someone says yes
+- **D.** With `step.waitForEvent` and a timeout, the event sent when the accountant approves
+
 ### Answers
 
 <details>
-<summary>Open the answers only after you have answered all ten</summary>
+<summary>Open the answers only after you have answered all twelve</summary>
 
 **1. A.** A workflow saves each step, and a stable ID makes a second start find the first. (B) nothing tracks the process or guarantees each step once; (C) a script with no saved state can repeat or skip steps; (D) a conversation is fragile and costly for a fixed process. *Domain 4, Building Universal AI Applications (4.5 Business Processes on Workflows, Queues and Cron Triggers).* Re-read: [Key concepts](#key-concepts)
 
@@ -227,6 +241,10 @@ What does it show? *Choose one.*
 **9. D.** A signed endpoint refuses events anyone else forges. (A) checking later lets forged events act first; (B) a model's view isn't verification; (C) IP ranges change and can be shared; a signature proves the sender. *Domain 4, Building Universal AI Applications (4.5 Business Processes on Workflows, Queues and Cron Triggers).* Re-read: [Key concepts](#key-concepts)
 
 **10. A.** Decide, record the decision before acting, act through the door, then reference its evidence. (B) recording the decision after the action loses the reason if the action fails; (C) acting before deciding is backwards; (D) a decision can't be recorded before it is made. *Domain 4, Building Universal AI Applications (4.6 The Three Governed Records).* Re-read: [Key concepts](#key-concepts)
+
+**11. B.** The schedule only starts the work; each company's import is its own durable run, carrying its tenant, and its ID stops a second start. (A) one long handler can't resume, and a failure stops everyone after it; (C) a chain stops at the first failure; (D) one transaction across companies mixes tenants and fails for all of them together. *Domain 4, Building Universal AI Applications (4.5 Business Processes on Workflows, Queues and Cron Triggers).* Re-read: [What you will build](#what-you-will-build)
+
+**12. D.** The Workflow waits durably at no cost and resumes with its saved steps; the timeout is a path to escalate. (A) splitting it loses the process's saved state and its run-once guarantee; (B) polling builds the wait by hand; (C) the process, not the worker's chat, owns the posting. *Domain 4, Building Universal AI Applications (4.5 Business Processes on Workflows, Queues and Cron Triggers).* Re-read: [What you will build](#what-you-will-build)
 
 </details>
 

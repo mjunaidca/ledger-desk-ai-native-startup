@@ -116,7 +116,7 @@ Argue for the opposite of the verdict I'm leaning towards, with our own evidence
 
 ## Practice questions
 
-> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all ten against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
+> 📝 **Practice in the PCSF-F style.** Eleven questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all eleven against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
 
 **1.** A founder's step 25 target was 60 percent Day 30 retention. The pilot reached 45 percent. The founder now says 40 percent was "always the real bar". What is this? *Choose one.*
 
@@ -196,10 +196,17 @@ What is the most defensible verdict? *Choose one.*
 - **C.** 1, 2, 3, 4
 - **D.** 3, 1, 2, 4
 
+**11.** Which observation shows a product starting to pull rather than being pushed? *Choose one.*
+
+- **A.** The founder still reminds each pilot customer every week to upload their documents
+- **B.** Customers start jobs without being asked, and one asks to add a colleague's company
+- **C.** Pilot customers reply politely to every check-in and say the product looks promising
+- **D.** Usage rises in the week after each email from the founder, then falls back again
+
 ### Answers
 
 <details>
-<summary>Open the answers only after you have answered all ten</summary>
+<summary>Open the answers only after you have answered all eleven</summary>
 
 **1. B.** Targets set before launch stand; changing them after the result defeats them. (A) a pivot changes the product or market, not the target; (C) sensitivity is for models, not pass marks; (D) learning changes next steps, not the bar for this verdict. *Domain 6, Product-Market Fit (6.2 Pilots and the Product-Market Fit Verdict).* Re-read: [Key concepts](#key-concepts)
 
@@ -220,6 +227,8 @@ What is the most defensible verdict? *Choose one.*
 **9. C.** Signals and risks are weighed together. (A) a discount may help, but the risk must be tested before launch, not assumed fixed; (B) it may be negotiating, but weak loyalty is a risk to test, not explain away; (D) a price cut is one option, not the verdict. *Domain 6, Product-Market Fit (6.2 Pilots and the Product-Market Fit Verdict).* Re-read: [Key concepts](#key-concepts)
 
 **10. B.** Compare with targets, diagnose misses, hear the case against, then decide. (A) deciding before the diagnosis skips what it would show; (C) deciding first makes the rest a formality; (D) deciding before comparing with targets ignores them. *Domain 6, Product-Market Fit (6.2 Pilots and the Product-Market Fit Verdict).* Re-read: [Key concepts](#key-concepts)
+
+**11. B.** Pull is customers acting without being chased. (A) weekly reminders are push; (C) polite replies are opinions, not behaviour; (D) usage that follows the founder's emails is push. *Domain 6, Product-Market Fit (6.2 Pilots and the Product-Market Fit Verdict).* Re-read: [What you will build](#what-you-will-build)
 
 </details>
 

@@ -131,7 +131,7 @@ Ask me five questions, one at a time, to check that I understand the agent loop,
 
 ## Practice questions
 
-> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all ten against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
+> 📝 **Practice in the PCSF-F style.** Eleven questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all eleven against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
 
 **1.** A founder's first agent loop keeps calling a search tool again and again on a confusing question, and a test run cost $40 overnight. What should the loop's own code include? *Choose one.*
 
@@ -211,10 +211,17 @@ What does the trace show? *Choose one.*
 - **C.** Per-token prices change every week, so a choice based on today's prices will be wrong within a month
 - **D.** A cheaper model has a smaller context window, so long jobs would have to be split into several runs
 
+**11.** A founder's worker has one tool, `lookup`, described as "Looks things up." The model often skips it and guesses a category instead. What should change first? *Choose one.*
+
+- **A.** Add a line to the system prompt telling the model to use its tools before it answers
+- **B.** Name and describe the tool for what it does and when to use it, with a typed input schema
+- **C.** Switch to a larger model that is better at judging when a tool would help with a question
+- **D.** Raise the turn cap, so the model gets more chances to decide to call the tool on its own
+
 ### Answers
 
 <details>
-<summary>Open the answers only after you have answered all ten</summary>
+<summary>Open the answers only after you have answered all eleven</summary>
 
 **1. D.** Caps written in code stop a confused loop whatever the model decides, so a bad run can't run forever or spend without end. (A) a prompt asks; the model can ignore it when confused, which is exactly when the cap matters; (B) a bigger model may loop less, but nothing stops it when it does, and it costs more per call; (C) more context doesn't stop a loop; only a limit the code enforces does. *Domain 4, Building Universal AI Applications (4.2 How AI Workers, Skills and MCP Work).* Re-read: [Key concepts](#key-concepts)
 
@@ -235,6 +242,8 @@ What does the trace show? *Choose one.*
 **9. D.** The code calls the model with the conversation and tools, the model asks for a tool, the code runs it, and the result goes back in the next call. (A) running a tool before the model has asked for one skips the model's decision; (B) the model can't ask for a tool before the code has called it with the tool list; (C) the code runs a tool only after the model has asked for it. *Domain 4, Building Universal AI Applications (4.2 How AI Workers, Skills and MCP Work).* Re-read: [Key concepts](#key-concepts)
 
 **10. A.** Price per token ignores failures; a model that gets more jobs wrong can cost more per successful job once rework is counted. (B) many cheaper models call tools; the question is quality per job; (C) prices change, but measuring quality and cost per successful job is the lasting fix; (D) some do, but that is a design detail; the lasting cost is wrong jobs and the rework they cause. *Domain 1, The AI-Native Founder's Toolkit (1.3 Measuring and Costing an AI Worker).* Re-read: [Key concepts](#key-concepts)
+
+**11. B.** The model chooses a tool from its name, description and schema, so those must say what it is for. (A) a general instruction still doesn't tell the model what this tool does or when it fits; (C) a bigger model can't know what "Looks things up" means either; (D) more turns don't help a model that doesn't know the tool fits the question. *Domain 4, Building Universal AI Applications (4.2 How AI Workers, Skills and MCP Work).* Re-read: [What you will build](#what-you-will-build)
 
 </details>
 
