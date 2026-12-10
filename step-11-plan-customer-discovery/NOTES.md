@@ -258,7 +258,7 @@ Mine, and only mine:
 1. The practices' questions: Claude drafted the list, and I reviewed its 13 questions in chat on 10 December 2026 and approved them without a change (`interview-guide.md`, section 7). The step asks for a list written by me first, and this one was not.
 2. A spoken rehearsal of both lists: I read both lists aloud (told to Claude in chat on 10 December 2026, shortly before 14:49 UTC). No recording or note of the run is kept.
 3. The rules on calling, recording and storing details: no further reading is planned. On 10 December 2026 I told Claude in chat that step 12 dealt with this when it set up the outreach (my words, spelling fixed: "that was all done by step 12 as it set up the outreach loop, why are you doing it again"). What step 12 holds is a decision of 7 December that the emails are research and not advertising, which is Claude's reading and not legal advice (`venture/toolkit/outreach-pipeline/message.md`). Florida's and Arizona's recording laws and the FTC's email guide were read; Pakistan's rules were not, and I record no call.
-4. An account in my own words, and the last reflection line in my own words. A short account, drafted by Claude and approved by me, is at the end of this section; its one blank (what I will learn next) is still mine to fill.
+4. An account in my own words, and the last reflection line in my own words. A short account, drafted by Claude and approved by me, is at the end of this section; its one blank (what I will learn next) is filled below it, in Claude's wording that I approved.
 
 Settled since the older lists. At about 14:05 UTC on 10 December 2026 I went through Claude's picks for this step in chat, as a table in Claude's short wording, each with the option it did not take. Left as they are: one call length (15 minutes), the scored questions first, the rule that judges a reply, and which practices "don't outsource" means. Changed by me: talks with local firms count toward step 12's interviews (Claude's pick was that they don't). Kept by me at about 14:15 UTC, after Claude set out the options: my two allowances stay withdrawn, with no call recorded until the rule where I live is checked, and written consent stays a yes in writing before anything from a reply is written down (decision log). Done on 10 December 2026: my column in `link-check.md`.
 
@@ -273,6 +273,10 @@ Claude could do, and has not: tests for the 56 unproven checks named above.
 > I planned who to talk to and how. I chose whom to reach first against Claude's pick, wrote my six owner questions by hand, and accepted Claude's audit of them. Claude wrote the practices' questions at my request, so my own draft of them is still to do. I rehearsed with Claude playing an owner and retried my answers after it. On 10 December I went through Claude's picks. I changed one, so talks with local firms now count, and I kept the written yes that comes before any note of a reply. A spoken run of both lists and the check of the rules where I live are still to do.
 
 One blank in the draft was left empty, so its sentence is not in it: what I will learn next (not said yet). My reflection line of 7 December stands until I write a new one.
+
+**What I will learn next (10 December 2026, shortly before 15:08 UTC).** Suggested by Claude at my word ("you suggest, I approve") and approved by me in chat ("yes to all"); the wording is Claude's. My reflection of 7 December below is unchanged.
+
+> Next I will learn whether a new message gets practices to reply, because 132 messages have booked no call. I will know by 19 December 2026, when the first round closes.
 
 ## Reflection (my words, 7 December 2026, 05:29 to 05:31 UTC)
 
