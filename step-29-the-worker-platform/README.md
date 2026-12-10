@@ -143,7 +143,7 @@ Argue against one choice in my platform-policy.md (which model may see which dat
 
 ## Practice questions
 
-> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all ten against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
+> 📝 **Practice in the PCSF-F style.** Eleven questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all eleven against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
 
 **1.** A startup runs twelve Pi Durable workers for thirty companies, all calling models through AI Gateway. What does a control plane give it? *Choose one.*
 
@@ -222,10 +222,17 @@ Which costs less per job, including review of wrong jobs? *Choose one.*
 - **C.** 2, 1, 3, 4
 - **D.** 3, 2, 4, 1
 
+**11.** A platform assembles context for each assignment. One worker's prompts have grown to include every rule, every past job and the whole customer file. What does the academy's design do? *Choose one.*
+
+- **A.** Plans context per assignment: the rules and records it needs, within a token budget
+- **B.** Moves to a model with a larger window, so all of the context still fits every time
+- **C.** Caches the whole prompt, so the repeated context costs less on every later call
+- **D.** Lets the worker decide each turn which records to load, with no set limit on size
+
 ### Answers
 
 <details>
-<summary>Open the answers only after you have answered all ten</summary>
+<summary>Open the answers only after you have answered all eleven</summary>
 
 **1. B.** The control plane registers, routes and charges workers. (A) routing is one part; the plane's job is registry, versions, assignment and usage; (C) that is a face, not the control plane behind it; (D) backups matter but aren't what a control plane gives. *Domain 4, Building Universal AI Applications (4.12 Running Workers as a Platform with AI Gateway).* Re-read: [Key concepts](#key-concepts)
 
@@ -246,6 +253,8 @@ Which costs less per job, including review of wrong jobs? *Choose one.*
 **9. A.** Routing by activity matches model to job. (B) customers don't route; the platform does, by rule; (C) each route still needs its quality measured; (D) that overpays for simple activities. *Domain 4, Building Universal AI Applications (4.12 Running Workers as a Platform with AI Gateway).* Re-read: [Key concepts](#key-concepts)
 
 **10. B.** Register it, guard it, route work to it, and charge what it uses. (A) routing work to an unregistered worker has no definition to run; (C) adding the role check last lets it run unguarded; (D) there is no usage to charge before it runs. *Domain 4, Building Universal AI Applications (4.12 Running Workers as a Platform with AI Gateway).* Re-read: [Key concepts](#key-concepts)
+
+**11. A.** Context is planned per assignment and kept to a budget, so cost and accuracy stay under control. (B) a larger window raises cost and buries what matters; (C) caching lowers the price of a bloated prompt but keeps it bloated; (D) no limit means no budget. *Domain 4, Building Universal AI Applications (4.12 Running Workers as a Platform with AI Gateway).* Re-read: [What you will build](#what-you-will-build)
 
 </details>
 

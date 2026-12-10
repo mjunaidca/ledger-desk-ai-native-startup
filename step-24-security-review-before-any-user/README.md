@@ -133,7 +133,7 @@ Be an attacker who wants another company's data or a free approval. Describe, wi
 
 ## Practice questions
 
-> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all ten against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
+> 📝 **Practice in the PCSF-F style.** Eleven questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all eleven against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
 
 **1.** A founder ran their coding agent's security scan and fixed what it found. They plan to launch. What does the academy say is missing? *Choose one.*
 
@@ -211,10 +211,17 @@ What is the best fix? *Choose one.*
 - **C.** 2, 4, 1, 3
 - **D.** 4, 3, 2, 1
 
+**11.** A founder sets up an automated red-team run with Promptfoo. Which setup fits the academy's security review? *Choose one.*
+
+- **A.** Run it against production with a real customer's account, so the attacks meet real data
+- **B.** Run only the default prompt-injection plugin; the other attack types belong to later steps
+- **C.** Run it against staging as a made-up company, with injection, cross-company and role attacks
+- **D.** Run it once before launch and then delete the config, so attack prompts aren't kept in the repo
+
 ### Answers
 
 <details>
-<summary>Open the answers only after you have answered all ten</summary>
+<summary>Open the answers only after you have answered all eleven</summary>
 
 **1. B.** An AI scan is a first pass; a person reviews what it may have missed. (A) a person's review is required; a firm is one way, not the only one; (C) a second AI is still a scan; a person must review sign-in, secrets and data handling; (D) coverage shows code ran, not that it is safe; a person reviews the risky parts. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.1 Security Review and Threats).* Re-read: [Key concepts](#key-concepts)
 
@@ -235,6 +242,8 @@ What is the best fix? *Choose one.*
 **9. A.** Customers should know how their data is used and on what terms. (B) both help, but customers need to know how their data is used and on what terms; (C) service levels come later; the pilot needs a privacy notice and terms; (D) useful, but they don't say how the pilot's data is used or on what terms. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.3 Real People, Privacy and Honest Evidence).* Re-read: [Key concepts](#key-concepts)
 
 **10. C.** Threats first, then the AI pass, then a person's review, then fixes or written acceptance. (A) the person's review is best aimed with the threat model and AI findings in hand; (B) reviewing by a person after the fixes misses what the AI pass didn't find; (D) the threat model should shape the review, not come after it. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.1 Security Review and Threats).* Re-read: [Key concepts](#key-concepts)
+
+**11. C.** The run targets staging as a made-up company and covers injection in documents, other companies' data, actions beyond the person's role and secrets. (A) attacks never run against real customers' data; (B) cross-company and excess-agency attacks are the risks this product most needs tested; (D) the config is kept, so the run repeats after later changes. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.1 Security Review and Threats).* Re-read: [What you will build](#what-you-will-build)
 
 </details>
 

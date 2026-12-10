@@ -116,7 +116,7 @@ Ask me to predict our activation, retention, revenue and referral numbers for th
 
 ## Practice questions
 
-> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all ten against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
+> 📝 **Practice in the PCSF-F style.** Eleven questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all eleven against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
 
 **1.** Why does the academy ask founders to write product-market fit targets before the first user arrives? *Choose one.*
 
@@ -194,10 +194,17 @@ What is the verified autonomy rate? *Choose one.*
 - **C.** How many activated and came back, by cohort
 - **D.** How many came from paid ads versus free channels
 
+**11.** Before launch, a founder adds a measure of how often a person had to correct the worker's output. What does it become in the Scale stage? *Choose one.*
+
+- **A.** The verified autonomy rate: work a person accepted without correcting it
+- **B.** The activation rate: the share of new companies that finish a first job
+- **C.** The Day 30 retention rate: companies still using the product a month later
+- **D.** The refund rate: jobs credited back because a customer disputed them
+
 ### Answers
 
 <details>
-<summary>Open the answers only after you have answered all ten</summary>
+<summary>Open the answers only after you have answered all eleven</summary>
 
 **1. A.** Targets set in advance can't be bent to fit the result. (B) the dashboard needs targets, but honesty is the reason; (C) targets are internal measures, not customer promises; (D) investors may see them, but that isn't the reason. *Domain 6, Product-Market Fit (6.1 Measures Before Launch).* Re-read: [Key concepts](#key-concepts)
 
@@ -218,6 +225,8 @@ What is the verified autonomy rate? *Choose one.*
 **9. D.** Targets, then false positives, then the data to measure them, then the reports. (A) false positives are defined against targets, which come first; (B) building reports before deciding what they measure risks measuring the wrong things; (C) targets come last here, after the data could shape them. *Domain 6, Product-Market Fit (6.1 Measures Before Launch).* Re-read: [Key concepts](#key-concepts)
 
 **10. C.** Sign-ups alone are a classic false positive. (A) email type doesn't show value; (B) liking isn't use; (D) source matters, but activation comes first. *Domain 6, Product-Market Fit (6.1 Measures Before Launch).* Re-read: [Key concepts](#key-concepts)
+
+**11. A.** Work accepted without correction is what the self-improvement platform later measures as verified autonomy. (B) activation is about first use; (C) retention is about staying; (D) disputes are billing events, a narrower signal. *Domain 6, Product-Market Fit (6.1 Measures Before Launch).* Re-read: [What you will build](#what-you-will-build)
 
 </details>
 

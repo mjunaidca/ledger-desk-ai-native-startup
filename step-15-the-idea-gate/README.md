@@ -120,7 +120,7 @@ Be the investor at my Idea gate. Ask me the hardest question for each of the fou
 
 ## Practice questions
 
-> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all ten against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
+> 📝 **Practice in the PCSF-F style.** Eleven questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all eleven against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
 
 **1.** At the Idea gate a founder lists: twelve interviews; three owners who said "great idea"; two who agreed to a four-week pilot with their own data; one signed letter of intent. Which items are signals rather than compliments? *Choose one.*
 
@@ -201,10 +201,17 @@ What is the most defensible decision? *Choose one.*
 - **C.** 2, 3, 1, 4
 - **D.** 3, 2, 4, 1
 
+**11.** A founder's Idea gate memo was written with Claude Code. Which second opinion does the academy prefer before the decision? *Choose one.*
+
+- **A.** The same Claude Code session, asked to grade the memo again after a short break
+- **B.** The other company's AI, such as Codex on the same folder, reviewing without editing
+- **C.** A friend who likes the idea and knows the founder's work, asked to rate it out of ten
+- **D.** A larger model in the same app, asked to rewrite the memo into its strongest form
+
 ### Answers
 
 <details>
-<summary>Open the answers only after you have answered all ten</summary>
+<summary>Open the answers only after you have answered all eleven</summary>
 
 **1. C.** Signals are actions that cost the person something; "great idea" is a compliment. (A) interest stated in words isn't a signal; (B) a pilot with their own data is also an action with a cost; (D) interviews are the evidence base, and comments are compliments. *Domain 2, Idea Validation and Customer Discovery (2.5 Gate Decisions from Evidence).* Re-read: [Key concepts](#key-concepts)
 
@@ -225,6 +232,8 @@ What is the most defensible decision? *Choose one.*
 **9. D.** A threshold set in advance must stand, or the gate measures nothing. (A) learning changes the plan, not the pass mark after the fact; (B) a pivot changes the idea, not the test; (C) sensitivity tests assumptions in a model, not pass marks. *Domain 2, Idea Validation and Customer Discovery (2.5 Gate Decisions from Evidence).* Re-read: [Key concepts](#key-concepts)
 
 **10. C.** Map the evidence, hear the strongest case against, decide, then record the decision. (A) deciding before mapping the evidence makes the gate a formality; (B) hearing the case against after deciding comes too late to change the decision; (D) recording before deciding has nothing to record. *Domain 2, Idea Validation and Customer Discovery (2.5 Gate Decisions from Evidence).* Re-read: [Key concepts](#key-concepts)
+
+**11. B.** A review from the other company's AI, in review-only mode, doesn't share the first AI's blind spots. (A) the same session shares the author's assumptions; (C) a friend's rating isn't independent of the founder; (D) rewriting isn't reviewing, and a stronger memo isn't stronger evidence. *Domain 2, Idea Validation and Customer Discovery (2.5 Gate Decisions from Evidence).* Re-read: [What you will build](#what-you-will-build)
 
 </details>
 

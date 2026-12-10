@@ -156,7 +156,7 @@ Act as the co-founder who wants more features. Propose three tempting additions 
 
 ## Practice questions
 
-> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all ten against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
+> 📝 **Practice in the PCSF-F style.** Eleven questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all eleven against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
 
 **1.** A founder's MVP plan lists twelve features, each partly built. What does the academy recommend instead? *Choose one.*
 
@@ -234,10 +234,17 @@ Why is this decision worth writing down? *Choose one.*
 - **C.** It keeps the tools short, so each coding session uses less of its context window
 - **D.** It lets each tool skip its own tenant test: the module is tested once
 
+**11.** A founder's long coding session has drifted: it forgets decisions made hours earlier and contradicts them. What does the academy recommend? *Choose one.*
+
+- **A.** Paste the key decisions back into the chat every hour so they stay in the recent context
+- **B.** Keep one session running for the whole build, so its memory of the decisions is never lost
+- **C.** Switch to a model with a larger context window, so the earlier decisions still fit in it
+- **D.** Start new sessions that read the decisions from `CLAUDE.md` and the spec, kept up to date
+
 ### Answers
 
 <details>
-<summary>Open the answers only after you have answered all ten</summary>
+<summary>Open the answers only after you have answered all eleven</summary>
 
 **1. B.** A complete slice delivers one paid outcome fully, instead of many halfway. (A) twelve half-built features deliver no complete outcome; (C) speed of building doesn't choose what customers pay for; (D) halfway features still deliver nothing complete. *Domain 4, Building Universal AI Applications (4.3 Foundation, Architecture and Scope on the Reference Stack).* Re-read: [Key concepts](#key-concepts)
 
@@ -258,6 +265,8 @@ Why is this decision worth writing down? *Choose one.*
 **9. D.** Data permission is agreed in writing before the slice uses it. (A) a notice isn't the customer's written permission; (B) verbal agreement isn't written permission; (C) approval to start isn't written permission for the specific data the slice touches. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.3 Real People, Privacy and Honest Evidence).* Re-read: [Key concepts](#key-concepts)
 
 **10. B.** A written rule every session reads stops the drift that causes leaks. (A) it is the founder's design rule, not the vendor's; (C) shorter tools are a side effect; consistent tenant checks are the reason; (D) each tool's behaviour still needs the cross-tenant suite; a rule needs tests to prove it holds. *Domain 4, Building Universal AI Applications (4.3 Foundation, Architecture and Scope on the Reference Stack).* Re-read: [Key concepts](#key-concepts)
+
+**11. D.** Decisions live in files, so every new session starts from them instead of from a long chat. (A) pasting keeps the chat growing, and the decisions still drift; (B) a longer session is exactly what drifts and bloats; (C) a bigger window delays drift but doesn't change where decisions live. *Domain 4, Building Universal AI Applications (4.3 Foundation, Architecture and Scope on the Reference Stack).* Re-read: [What you will build](#what-you-will-build)
 
 </details>
 

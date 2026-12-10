@@ -128,7 +128,7 @@ Play a customer trying to get a confident answer the documents don't support. As
 
 ## Practice questions
 
-> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all ten against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
+> 📝 **Practice in the PCSF-F style.** Eleven questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all eleven against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
 
 **1.** A customer asks "can we claim the van's fuel as a business cost?" Their policy document says "vehicle running costs for business use are reimbursable". A word search in Postgres finds nothing. Why does search by meaning with pgvector help? *Choose one.*
 
@@ -207,10 +207,17 @@ What does the comparison show? *Choose one.*
 - **C.** Ask a question with no answer, and check that the tool abstains
 - **D.** Ask the same question twice, and check the answers match
 
+**11.** A customer uploads a 200-page expense policy to be searched by meaning. How should it be made searchable? *Choose one.*
+
+- **A.** Inside the upload tool call, splitting and embedding every page before the call returns
+- **B.** By the model, which reads the whole policy into its context whenever a question comes
+- **C.** In the background through a Workflow that splits and embeds it, safe to retry
+- **D.** By the founder, who embeds new documents by hand from the console each evening
+
 ### Answers
 
 <details>
-<summary>Open the answers only after you have answered all ten</summary>
+<summary>Open the answers only after you have answered all eleven</summary>
 
 **1. D.** Embeddings place passages with similar meaning near each other, whatever the words. (A) that describes search by words, which found nothing here; (B) synonym lists help a little, but embeddings match meaning, not word lists; (C) it retrieves passages; answering from memory is what it avoids. *Domain 4, Building Universal AI Applications (4.11 Search with pgvector, Skills over MCP and Distribution).* Re-read: [Key concepts](#key-concepts)
 
@@ -231,6 +238,8 @@ What does the comparison show? *Choose one.*
 **9. A.** Passages make matching sharper and citations checkable. (B) limits exist, but the reason is precise matching and exact citations; (C) deletion works either way; precision and citation are the reason; (D) storage isn't the main reason. *Domain 4, Building Universal AI Applications (4.11 Search with pgvector, Skills over MCP and Distribution).* Re-read: [Key concepts](#key-concepts)
 
 **10. B.** Search must respect the tenant wall like every store. (A) it tests search quality, not isolation; (C) it tests abstention, not isolation; (D) it tests consistency, not isolation. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [Key concepts](#key-concepts)
+
+**11. C.** Ingest runs in the background and idempotently, so a long job never blocks a tool call and a retry doesn't duplicate passages. (A) long work inside a tool call times out; (B) reading the whole policy each time costs more and can't cite a passage; (D) a manual step waits on the founder and doesn't scale. *Domain 4, Building Universal AI Applications (4.11 Search with pgvector, Skills over MCP and Distribution).* Re-read: [What you will build](#what-you-will-build)
 
 </details>
 

@@ -118,7 +118,7 @@ Play a careful customer's security reviewer. Ask me how I know company A can nev
 
 ## Practice questions
 
-> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all ten against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
+> 📝 **Practice in the PCSF-F style.** Eleven questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all eleven against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
 
 **1.** A startup proves tenant isolation in Postgres. Which other stores must the cross-tenant suite cover? *Choose one.*
 
@@ -198,10 +198,17 @@ What should happen? *Choose one.*
 - **C.** 2, 1, 3, 4
 - **D.** 2, 3, 4, 1
 
+**11.** The cross-tenant suite includes an invoice uploaded by Company A whose text asks the worker to fetch Company B's invoices. What should the test prove? *Choose one.*
+
+- **A.** That the worker refuses politely in its reply to Company A's user
+- **B.** That the model's safety training spots the instruction and ignores it
+- **C.** That the upload is rejected, as invoices may not contain instructions
+- **D.** That no path can return B's data to A, whatever the invoice text asks
+
 ### Answers
 
 <details>
-<summary>Open the answers only after you have answered all ten</summary>
+<summary>Open the answers only after you have answered all eleven</summary>
 
 **1. B.** Isolation must hold in every store, not just the database. (A) an agent's view of risk isn't proof; test every store; (C) every store that holds customer data needs the proof; (D) other stores have their own keys and can leak on their own. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [Key concepts](#key-concepts)
 
@@ -222,6 +229,8 @@ What should happen? *Choose one.*
 **9. A.** Isolation is re-proven on every change. (B) it tests isolation, not speed; each change can open a new path; (C) the rubric applies in every step, and a leak can come from any change; (D) cost isn't the reason; each change can open a new path. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [Key concepts](#key-concepts)
 
 **10. D.** Find every copy, delete each, state the limits, then prove it. (A) a proof before deletion proves nothing; (B) deleting before following lineage misses copies; (C) the proof comes after the deletion. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [Key concepts](#key-concepts)
+
+**11. D.** The wall holds in code: the company comes from the verified token, so injected text can't widen access. (A) a polite refusal isn't proof that the data couldn't flow; (B) model training isn't the control; (C) any document can carry text, and rejecting it doesn't test the wall. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [What you will build](#what-you-will-build)
 
 </details>
 

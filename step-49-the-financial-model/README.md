@@ -123,7 +123,7 @@ Challenge our financial model as an investor who has seen many. Ask which assump
 
 ## Practice questions
 
-> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all ten against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
+> 📝 **Practice in the PCSF-F style.** Twelve questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all twelve against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
 
 **1.** A startup's fixed costs are $9,000 a month. Each accepted job contributes $6. How many jobs a month does it need to break even? *Choose one.*
 
@@ -203,10 +203,24 @@ What does the model show? *Choose one.*
 - **C.** 2, 3, 4, 1
 - **D.** 3, 2, 4, 1
 
+**11.** A founder owns 100 percent of the company, sells 20 percent in a first round, then 25 percent in a second round. What share does the founder own after both? *Choose one.*
+
+- **A.** 55 percent
+- **B.** 60 percent
+- **C.** 64 percent
+- **D.** 75 percent
+
+**12.** A new AI-native firm plans its first year's income. In which order do its three earning routes usually start to pay? *Choose one.*
+
+- **A.** Recurring revenue first, then services, then training and enablement
+- **B.** Training first, then recurring revenue, then services once trust is built
+- **C.** Services first, then recurring revenue, then training and enablement
+- **D.** All three together from the first month, if the pricing is set up well
+
 ### Answers
 
 <details>
-<summary>Open the answers only after you have answered all ten</summary>
+<summary>Open the answers only after you have answered all twelve</summary>
 
 **1. B.** $9,000 / $6 = 1,500 jobs. (A) it divides by $10 rather than $6; (C) it multiplies the wrong figures; (D) it multiplies $9,000 by $6. *Domain 7, Unit Economics, Pricing and Growth (7.4 The Financial Model and the Company Story).* Re-read: [Key concepts](#key-concepts)
 
@@ -227,6 +241,10 @@ What does the model show? *Choose one.*
 **9. A.** Assumptions come from evidence, with sensitivity. (B) it isn't supported by evidence; (C) shifting the start doesn't make the growth rate evidence-based; (D) a footnote doesn't fix an unsupported number. *Domain 7, Unit Economics, Pricing and Growth (7.4 The Financial Model and the Company Story).* Re-read: [Key concepts](#key-concepts)
 
 **10. C.** Costs and prices, then break-even and runway, then build or rent, then the funding choice. (A) funding before runway is known decides blind; (B) choosing funding before the numbers decides blind; (D) break-even needs the costs first. *Domain 7, Unit Economics, Pricing and Growth (7.4 The Financial Model and the Company Story).* Re-read: [Key concepts](#key-concepts)
+
+**11. B.** Each round dilutes what is left: 100 × 0.8 × 0.75 = 60 percent. (A) subtracting both percentages ignores that the second round dilutes the first investors too; (C) it applies the 20 percent round twice; (D) it counts only the second round. *Domain 7, Unit Economics, Pricing and Growth (7.4 The Financial Model and the Company Story).* Re-read: [What you will build](#what-you-will-build)
+
+**12. C.** Services pay soonest, recurring revenue builds as customers stay, and training follows deployments. (A) recurring revenue needs customers who have stayed; (B) training needs deployments to teach from; (D) they pay at different times, whatever the pricing. *Domain 7, Unit Economics, Pricing and Growth (7.4 The Financial Model and the Company Story).* Re-read: [The three earning routes](#the-three-earning-routes)
 
 </details>
 

@@ -105,7 +105,7 @@ Play our first salesperson on their first day, with only our go-to-market docume
 
 ## Practice questions
 
-> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all ten against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
+> 📝 **Practice in the PCSF-F style.** Eleven questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all eleven against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
 
 **1.** A channel works for independent shops. A founder wants to add hotels, restaurants and clinics next month. What does the academy advise? *Choose one.*
 
@@ -184,10 +184,17 @@ What does the evidence support? *Choose one.*
 - **C.** 2, 3, 1, 4
 - **D.** 1, 2, 3, 4
 
+**11.** A founder's coding agent drafts content for three segments, and the messages read like three different companies. What fixes this? *Choose one.*
+
+- **A.** One message for every segment, so all audiences hear exactly the same words
+- **B.** A written brand voice with examples, which the agent and new people both follow
+- **C.** The founder rewriting every draft by hand before it goes out to anyone
+- **D.** A different AI tool for each segment, chosen for the tone that suits it
+
 ### Answers
 
 <details>
-<summary>Open the answers only after you have answered all ten</summary>
+<summary>Open the answers only after you have answered all eleven</summary>
 
 **1. D.** Expand one proven segment at a time. (A) spreading thin hides which works; (B) size without proof or message is a guess; (C) proof for shops isn't proof for clinics. *Domain 7, Unit Economics, Pricing and Growth (7.3 Channels and Go-to-Market).* Re-read: [Key concepts](#key-concepts)
 
@@ -208,6 +215,8 @@ What does the evidence support? *Choose one.*
 **9. D.** Recurring work runs; people approve messages. (A) pricing is a founder decision; (B) that is a founder decision; (C) signing needs a person. *Domain 7, Unit Economics, Pricing and Growth (7.3 Channels and Go-to-Market).* Re-read: [Key concepts](#key-concepts)
 
 **10. C.** Segments, messages, pipeline, measure. (A) messages need their segment first; (B) messages come before the pipeline runs; (D) a pipeline without segments has nothing to track. *Domain 7, Unit Economics, Pricing and Growth (7.3 Channels and Go-to-Market).* Re-read: [Key concepts](#key-concepts)
+
+**11. B.** A brand voice written down, with examples, keeps drafts consistent while messages still differ by audience. (A) audiences need different messages, in one voice; (C) that makes the founder the bottleneck again; (D) more tools make the voice less consistent. *Domain 7, Unit Economics, Pricing and Growth (7.3 Channels and Go-to-Market).* Re-read: [What you will build](#what-you-will-build)
 
 </details>
 

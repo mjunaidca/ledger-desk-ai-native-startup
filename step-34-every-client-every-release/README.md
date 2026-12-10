@@ -126,7 +126,7 @@ Show me the three worst misses from the last eval run. For each, ask me whether 
 
 ## Practice questions
 
-> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all ten against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
+> 📝 **Practice in the PCSF-F style.** Eleven questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all eleven against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
 
 **1.** A model update makes an AI app stop choosing the startup's tool for common requests. The startup changed nothing. How would it find out first? *Choose one.*
 
@@ -205,10 +205,17 @@ The gate blocks drops of more than 3 points. What happens? *Choose one.*
 - **C.** 3, 1, 2, 4
 - **D.** 2, 4, 1, 3
 
+**11.** After an AI app updates its model, the eval for "show this month's unpaid invoices" fails: the model now calls `list_invoices` without its status filter. The startup changed nothing. What is the likeliest fix? *Choose one.*
+
+- **A.** Rewrite the eval's expected answer to accept the unfiltered call
+- **B.** Sharpen the tool's description and schema so the filter's purpose is clear
+- **C.** Add a new tool for unpaid invoices only, and leave the failing eval in place
+- **D.** Accept the change and close the eval; clients' models are outside the founder's control
+
 ### Answers
 
 <details>
-<summary>Open the answers only after you have answered all ten</summary>
+<summary>Open the answers only after you have answered all eleven</summary>
 
 **1. B.** Scheduled evals catch changes the founder didn't make. (A) release notes rarely list such changes; (C) customers find it after the harm, if they report it; (D) nothing was committed, and unit tests don't call the model. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [Key concepts](#key-concepts)
 
@@ -229,6 +236,8 @@ The gate blocks drops of more than 3 points. What happens? *Choose one.*
 **9. B.** Automated, scheduled checks keep up with changes. (A) speed matters, but the deeper reason is that apps change on their own; (C) tool choice can be watched by hand; the deeper reason is that apps change on their own; (D) they can check screens; apps changing is the reason. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [Key concepts](#key-concepts)
 
 **10. A.** Merge, run the checks, pass the gate, then deploy. (B) deploying first exposes customers before any check; (C) checks after deploy are too late; (D) the merged change is what the checks must test. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [Key concepts](#key-concepts)
+
+**11. B.** When the model's choice changes, the tool's description is the first suspect: fix it and rerun the evals. (A) changing the expected answer hides the regression; (C) a near-duplicate tool adds confusion and leaves the gate failing; (D) a failing eval needs a decision with reasons, and here the fix is in the founder's hands. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [What you will build](#what-you-will-build)
 
 </details>
 

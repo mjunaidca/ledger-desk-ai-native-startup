@@ -149,7 +149,7 @@ This academy prepares you for **Panaversity Certified Startup Founders Fundament
 
 **The exam.** PCSF-F is Panaversity's own exam, because no Claude certification covers founding a company on AI Workers. It stands alone, with no prerequisite: 105 questions in 180 minutes, across eight domains from the Founder's Toolkit to scaling a company that runs without its founder, with a pass mark of 72 percent (76 of 105). Most questions are short scenarios about another startup at a moment of decision, in the style of Anthropic's certification exams, with some exhibit, calculation and ordering questions where the subject calls for them. The [PCSF-F exam guide](docs/pcsf-f-exam-guide.md) is its blueprint: the domains and their weights (half the exam is Domain 4, Building Universal AI Applications, on the academy's reference stack), the 34 objectives, the question types, six sample questions, scoring and exam day.
 
-**How the academy prepares you.** Every step from 1 to 51 ends with ten practice questions in the exam's style, with the answers, each naming its domain, its objective and the section to re-read, collected at the end. After the capstone, three exam-preparation steps take you the rest of the way: [step 52](step-52-know-the-exam/) maps the objectives to your own evidence and measures your starting point, [step 53](step-53-revise-weak-domains/) revises your weak domains with case drills and fault drills, and [step 54](step-54-timed-practice/) has two full mock exams and a readiness gate before you book. Claude wrote the questions and a second AI checked every key without seeing it; a human expert has not yet reviewed them.
+**How the academy prepares you.** Every step from 1 to 51 ends with ten to twelve practice questions in the exam's style, with the answers, each naming its domain, its objective and the section to re-read, collected at the end. After the capstone, three exam-preparation steps take you the rest of the way: [step 52](step-52-know-the-exam/) maps the objectives to your own evidence and measures your starting point, [step 53](step-53-revise-weak-domains/) revises your weak domains with case drills and fault drills, and [step 54](step-54-timed-practice/) has two full mock exams and a readiness gate before you book. Claude wrote the questions and a second AI checked every key without seeing it; a human expert has not yet reviewed them.
 
 Each stage gate you pass is also a portfolio achievement you can show, before you finish (these are milestones in your portfolio, not separate certifications):
 
@@ -270,7 +270,7 @@ One rule keeps them apart: **every fact has exactly one authority.** The KSoR sa
 
 ## How long it takes
 
-About **508 hours of work**, including about 17 hours of practice questions and 30 of exam preparation, plus the time real people take: interviews wait for their calendars, a pilot runs for weeks, and a channel needs a month of experiments. At ten hours a week, plan on about **a year**; at twenty, about **six to eight months**. Each step states its own time.
+About **511 hours of work**, including about 18 hours of practice questions and 30 of exam preparation, plus the time real people take: interviews wait for their calendars, a pilot runs for weeks, and a channel needs a month of experiments. At ten hours a week, plan on about **a year**; at twenty, about **six to eight months**. Each step states its own time.
 
 | Part | Steps | Work | Waiting on people |
 | --- | --- | --- | --- |

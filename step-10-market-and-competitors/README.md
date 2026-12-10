@@ -123,7 +123,7 @@ Play the best-funded competitor in my map. Tell me how you would beat my venture
 
 ## Practice questions
 
-> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all ten against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
+> 📝 **Practice in the PCSF-F style.** Twelve questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all twelve against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
 
 **1.** A founder sizes their market by saying "the global accounting market is $600 billion, and if we win 1 percent we make $6 billion". What is the main problem? *Choose one.*
 
@@ -204,10 +204,24 @@ What does the competitor map suggest for the route? *Choose one.*
 - **C.** Native first for the work that needs writes, and check again if the vendors open writes
 - **D.** Piggyback first, posting entries by driving the vendors' screens with a browser
 
+**11.** A founder selling a scheduling worker to small clinics finds that the nurses love it, the practice manager would recommend it, and the owner-doctor signs every purchase over $100. Who is the budget holder? *Choose one.*
+
+- **A.** The nurses, who would use it every day and feel the problem most
+- **B.** The practice manager, who would recommend it and run the rollout
+- **C.** The owner-doctor, who signs every purchase over $100 for the practice
+- **D.** Whoever replies first to the outreach, as the one most interested
+
+**12.** A founder aims for a $1 billion company. At a revenue multiple of 10, labelled as an assumption, it needs $100 million a year. At $2,000 per customer a year that is 50,000 customers, but the SAM holds 8,000. What does the road to scale call for? *Choose one.*
+
+- **A.** Raising the price to $12,500 a year, which brings the customers it needs inside the SAM
+- **B.** Choosing a multiple of 50 instead, the figure that makes 8,000 customers enough for the target
+- **C.** An expansion path into further markets, or an honest verdict that one market can't carry it
+- **D.** Leaving the target valuation out of the plan, as valuations can't be predicted at this stage
+
 ### Answers
 
 <details>
-<summary>Open the answers only after you have answered all ten</summary>
+<summary>Open the answers only after you have answered all twelve</summary>
 
 **1. D.** Bottom-up sizing counts buyers you can reach times what each spends, with every assumption stated. (A) a smaller share of a top-down number is still a guess; (B) sizing uses what buyers spend; the flaw is the top-down method, not revenue versus savings; (C) a country's share of a top-down number is still a guess; count reachable buyers and what each spends. *Domain 2, Idea Validation and Customer Discovery (2.3 Problem Hypotheses and Markets).* Re-read: [Key concepts](#key-concepts)
 
@@ -228,6 +242,10 @@ What does the competitor map suggest for the route? *Choose one.*
 **9. A.** Every assumption is stated so evidence can change it; the defended number is the one evidence supports. (B) averaging a guess with evidence still keeps the guess; (C) that changes the wrong number; the evidence was about price; (D) "much better" is untested; what buyers spend today anchors the price. *Domain 2, Idea Validation and Customer Discovery (2.3 Problem Hypotheses and Markets).* Re-read: [Key concepts](#key-concepts)
 
 **10. C.** API maturity includes writes; read-only APIs can't do the job. (A) customers retyping the worker's output defeats the product; (B) that is the pivot, a later option on evidence; native first for the work that needs writes is the entry route; (D) screen-driving is fragile and usually breaks the vendors' terms. *Domain 3, Market Entry and Defensibility (3.1 Market Entry with the PPP Strategy).* Re-read: [Key concepts](#key-concepts)
+
+**11. C.** The budget holder is the person who signs. (A) users can champion a product, but they don't pay for it; (B) an influencer can recommend a purchase but can't sign it; (D) interest isn't the authority to buy. *Domain 2, Idea Validation and Customer Discovery (2.3 Problem Hypotheses and Markets).* Re-read: [What you will build](#what-you-will-build)
+
+**12. C.** When one market can't carry the target, the road to scale adds an expansion path, or says honestly that it can't. (A) a price the interviews don't support isn't evidence; (B) picking the multiple to fit the answer defeats labelling it an assumption; (D) the step asks for the calculation with its assumptions labelled, not for leaving it out. *Domain 2, Idea Validation and Customer Discovery (2.3 Problem Hypotheses and Markets).* Re-read: [What you will build](#what-you-will-build)
 
 </details>
 

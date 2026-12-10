@@ -126,7 +126,7 @@ A founding pair shares one fork, owned by one partner, who adds the other as a c
 
 ## Practice questions
 
-> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all ten against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
+> 📝 **Practice in the PCSF-F style.** Eleven questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all eleven against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
 
 **1.** A founder lets their coding agent edit files in the company's repository. On Friday the agent "tidied up" a pricing document while fixing a typo, and nobody noticed until a customer quoted the old price back. Which practice would most likely have caught the change? *Choose one.*
 
@@ -198,10 +198,17 @@ A founding pair shares one fork, owned by one partner, who adds the other as a c
 - **C.** The same Claude Code session, asked to review its own plan again, critically and from the very beginning
 - **D.** Codex, or another company's AI, reviewing the plan in a fresh session without the original conversation
 
+**11.** A founder is ready to start step 1 and wants to set up the way the academy works. Which setup matches it? *Choose one.*
+
+- **A.** Fork the repo on GitHub, clone the fork with GitHub Desktop, and open that local folder in Claude Code or Codex
+- **B.** Clone the academy's own repo directly, work on its main branch, and send each change back as a pull request
+- **C.** Download the repo as a zip, edit it in Claude Code or Codex, and upload changed files through the GitHub website
+- **D.** Ask the coding agent to fork, clone and push for you, so the setup and every later commit happen in one place
+
 ### Answers
 
 <details>
-<summary>Open the answers only after you have answered all ten</summary>
+<summary>Open the answers only after you have answered all eleven</summary>
 
 **1. B.** A diff shows exactly what changed, line by line, and the person who commits has read it, so a silent edit is far less likely to slip through. (A) the summary is the agent's own account, and it can leave out exactly the change that matters; (C) a backup helps after the damage is found; it doesn't help anyone notice the change in the first place; (D) an instruction asks the agent; it doesn't show the founder what changed, and the next unwanted edit may be elsewhere. *Domain 1, The AI-Native Founder's Toolkit (1.1 Working with an AI Teammate Under Human Control).* Re-read: [Key concepts](#key-concepts)
 
@@ -222,6 +229,8 @@ A founding pair shares one fork, owned by one partner, who adds the other as a c
 **9. C.** Improve the work first, then prove it with the tests, then read exactly what will be committed, and commit last, so the commit holds checked work. (A) reading the diff after committing is too late to keep an unwanted change out; (B) a commit made first holds untested, unreviewed work, and every later step happens after the fact; (D) committing before improving and testing records work that may still fail its checks. *Domain 1, The AI-Native Founder's Toolkit (1.1 Working with an AI Teammate Under Human Control).* Re-read: [Key concepts](#key-concepts)
 
 **10. D.** A different company's model, in a fresh session, shares the fewest blind spots with the author and isn't anchored on its reasoning. (A) a fresh session helps, but the same model shares the author's blind spots; another company's model shares fewer; (B) giving it the whole conversation hands it the same framing, which defeats the independence; (C) the same session is anchored on the reasoning that produced the plan, so it tends to confirm it. *Domain 1, The AI-Native Founder's Toolkit (1.1 Working with an AI Teammate Under Human Control).* Re-read: [Key concepts](#key-concepts)
+
+**11. A.** Your fork is your own copy, GitHub Desktop does the Git work, and the agent works in the local folder. (B) your work stays in your fork, and nothing goes back to the academy as a pull request; (C) a zip loses the history, the tags and the diff you review before each commit; (D) the founder commits and pushes after reading the diff; the agent never does. *Domain 1, The AI-Native Founder's Toolkit (1.1 Working with an AI Teammate Under Human Control).* Re-read: [What you will build](#what-you-will-build)
 
 </details>
 

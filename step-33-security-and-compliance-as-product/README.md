@@ -118,7 +118,7 @@ Act as the procurement officer of one of my target buyers. Ask me the questions 
 
 ## Practice questions
 
-> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all ten against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
+> 📝 **Practice in the PCSF-F style.** Eleven questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all eleven against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
 
 **1.** A buyer's security team sends a questionnaire before signing. What is the academy's approach? *Choose one.*
 
@@ -198,10 +198,17 @@ What should the founder question first? *Choose one.*
 - **C.** 1, 2, 3, 4
 - **D.** 2, 4, 1, 3
 
+**11.** What does an access review, built into the product, do? *Choose one.*
+
+- **A.** Lists who can reach customer data, and in which role, for someone to confirm or remove
+- **B.** Checks each sign-in's password strength and asks weak ones to change at the next login
+- **C.** Records every tool call with who made it, so an auditor can replay any day's activity
+- **D.** Scans the code for routes that skip the role check and fails the build when it finds one
+
 ### Answers
 
 <details>
-<summary>Open the answers only after you have answered all ten</summary>
+<summary>Open the answers only after you have answered all eleven</summary>
 
 **1. B.** Treat it like code, not paperwork done once. (A) answers drift as the product changes; they must be kept current; (C) the host's controls don't cover the startup's own product; (D) claiming what isn't true is misrepresentation. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [Key concepts](#key-concepts)
 
@@ -222,6 +229,8 @@ What should the founder question first? *Choose one.*
 **9. D.** Honesty about status, backed by evidence of controls. (A) a planned audit isn't "in progress"; say plainly it isn't certified, then the controls and the plan; (B) a phrase designed to mislead is dishonest; (C) the buyer decides what they need. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [Key concepts](#key-concepts)
 
 **10. B.** Review, plan the gaps, build controls, then describe them. (A) writing answers before review describes controls that may not exist; (C) building before review may build the wrong controls; (D) answers before the fixes describe gaps as controls. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [Key concepts](#key-concepts)
+
+**11. A.** An access review regularly confirms that each person's access is still needed. (B) that is a password policy; (C) that is the audit log; (D) that is an architecture check, useful but not a review of people's access. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [What you will build](#what-you-will-build)
 
 </details>
 
