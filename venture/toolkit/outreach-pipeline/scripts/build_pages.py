@@ -2,15 +2,21 @@
 """Make one estimate-guide page per firm from the generic template.
 
 Written by Claude, 7 December 2026. Changed on 8 December 2026 so it takes the template
-of any trade (heating and air, plumbing, electrical), not only heating and air.
+of any trade (heating and air, plumbing, electrical), not only heating and air. Changed on
+10 December 2026 so the sender's first name is given when the pages are built: the templates
+hold the slot {{SENDER_FIRST_NAME}} and no longer the founder's name (see fill_sender.py).
 
-Usage: python3 build_pages.py TEMPLATE.html FIRMS.json OUT_DIR
+Usage: python3 build_pages.py TEMPLATE.html FIRMS.json OUT_DIR SENDER_FIRST_NAME
 
 TEMPLATE.html is the template of the firm's own trade. Run the script once per trade, with
 only that trade's firms in FIRMS.json: a plumber must not get the heating and air page.
 
 FIRMS.json is a list of [tracker ID, sheet row, firm name]. It holds firm names, so it
 is PRIVATE: keep it outside the repo. OUT_DIR and the manifest it writes are private too.
+
+SENDER_FIRST_NAME is the first name the owner saw under the email. It goes into the line
+"From ..., who wrote to you." The script stops, and writes no page, if it is missing or is
+a placeholder, or if the template does not hold the slot exactly once.
 
 Each page is the template with the firm's name in three places: the "Made for" line,
 the sentence the owner says out loud, and the page title. Nothing else changes.
@@ -23,6 +29,8 @@ import os
 import re
 import sys
 
+from fill_sender import fill_sender
+
 # the line that names the trade, for example "For small plumbing companies"
 A = re.compile(r'<p class="for">For small [a-z ]+ companies</p>')
 B = "(say your company's name)"
@@ -31,10 +39,11 @@ BANNED = ("Ledger Desk", "ledgerdesk", "@gmail", "mailto:")
 
 
 def main():
-    if len(sys.argv) != 4:
-        sys.exit("usage: build_pages.py TEMPLATE.html FIRMS.json OUT_DIR")
-    tpl_path, firms_path, out_dir = sys.argv[1:]
-    tpl = open(tpl_path, encoding="utf-8").read()
+    if len(sys.argv) != 5:
+        sys.exit("usage: build_pages.py TEMPLATE.html FIRMS.json OUT_DIR SENDER_FIRST_NAME")
+    tpl_path, firms_path, out_dir, sender = sys.argv[1:]
+    # the sender's name goes in first, so a missing name stops the run before any page is written
+    tpl = fill_sender(open(tpl_path, encoding="utf-8").read(), sender)
     assert len(A.findall(tpl)) == 1, 'template must hold one "For small ... companies" line'
     for needle in (B, T):
         assert tpl.count(needle) == 1, f"template must hold this exactly once: {needle}"
@@ -66,3 +75,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# Assumed by Claude: None.

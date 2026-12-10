@@ -1,5 +1,7 @@
 # Step 5 notes
 
+**Status (9 December 2026):** tagged `step-05-done` (commit 5d16a64, 4 December 2026). 8 of 8 wall tests pass, and the 3 owner-role tests failed first with FORCE off ([evidence/wall-tests-mac.md](evidence/wall-tests-mac.md)); the final run before deletion is in [evidence/final-test-run.txt](evidence/final-test-run.txt). Every cloud resource is deleted ([CLEANUP.md](CLEANUP.md)); spend was $0. Practice questions: 10 of 10, answered after the tag. No defence is due in this step. Open: three gaps that can't be shown on a deleted database (worker-role tests never seen failing, `WITH CHECK` and `INSERT` untested, the NULL "no company" case); each is carried to step 20 as a test to write first, in `venture/docs/learn-next-tracker.md`.
+
 **Done when:** we have a TypeScript Worker here `venture/toolkit/cloud-afternoon/` with three routes: `/hello`, `/count/<company>` and `/rows`; three tests pass (company A sees only A's rows, A asking for B's rows gets nothing, no company set gets nothing), and the owner-role tests failed first when FORCE ROW LEVEL SECURITY was removed; `cloud.png` shows the deployed `/rows`; and every resource is deleted, as `CLEANUP.md` records.
 
 ## Alert first

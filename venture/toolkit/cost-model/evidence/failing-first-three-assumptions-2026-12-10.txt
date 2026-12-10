@@ -1,0 +1,400 @@
+Failing first: group 4 of whatif.test.ts (the three assumptions together) run before withThreeAssumptions() and picksFor() existed in whatif.ts. 2026-12-10 08:51 UTC. Run by Claude: npx vitest run whatif.test.ts
+All 23 new tests fail (picksFor and withThreeAssumptions are not functions yet); the 47 tests that were in this file before still pass. The run's own clock below is local time (UTC+5).
+(Local folder path shortened to <repo> by Claude on 10 December 2026, 09:07 UTC; nothing else in this log changed.)
+
+
+ RUN  v5.1.2 <repo>/venture/toolkit/cost-model
+
+ ❯ whatif.test.ts (70 tests | 23 failed) 25ms
+   ❯ 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) (23)
+     × the picks: 5% of months redone; 120 onboarding minutes for an owner, 30 for a practice file, over 12 months 4ms
+     × books at 400 transactions 0ms
+     × booksChecked at 400 transactions 0ms
+     × practiceFile at 400 transactions 0ms
+     × books at 800 transactions 0ms
+     × booksChecked at 800 transactions 0ms
+     × practiceFile at 800 transactions 0ms
+     × leaves $105.58, $168.23 and $13.60 at 400 transactions, and $172.56, $205.75 and $99.77 at 800 0ms
+     × takes $5.29, $6.69 and $1.33 a month off the model's figures at 400, and $26.78, $57.64 and $3.64 at 800 0ms
+     × with all three switched off it is the model's own figure 0ms
+     × below the plan's 400 transactions the minutes do not shrink: Books at 200 keeps its 50 minutes 0ms
+     × the refund share stays its own input: at 10% refunded the refunds double and the redo does not move 0ms
+     × the other option for the redo, 10% of months: Books loses another $1.23 0ms
+     × the other option for onboarding, all of it in the first month: Books leaves $60.92, Books checked $123.57 and a practice file $2.44 0ms
+     × onboarding is paid at the plan's own support rate and does not grow with volume: $5 a month at $30 an hour, at 400 and at 800 0ms
+     × does not hide a loss: a practice file that took an owner's 120 minutes and left after 3 months loses $1.62 in each of them 0ms
+     × refuses a redo share below 0, with an error that names the wrong value 3ms
+     × refuses a redo share above 1, with an error that names the wrong value 0ms
+     × refuses a redo share that is not a number, with an error that names the wrong value 0ms
+     × refuses onboarding minutes below 0, with an error that names the wrong value 1ms
+     × refuses no months to spread onboarding over, with an error that names the wrong value 0ms
+     × refuses a number of transactions below 0, with an error that names the wrong value 0ms
+     × refuses a plan with no included transactions, and leaves the plan it was given unchanged 0ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 23 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > the picks: 5% of months redone; 120 onboarding minutes for an owner, 30 for a practice file, over 12 months
+TypeError: picksFor is not a function
+ ❯ whatif.test.ts:223:12
+    221| describe("4. the three assumptions together (Claude's picks, 10 Decemb…
+    222|   it("the picks: 5% of months redone; 120 onboarding minutes for an ow…
+    223|     expect(picksFor("books")).toEqual({ redoShare: 0.05, onboardingMin…
+       |            ^
+    224|     expect(picksFor("booksChecked")).toEqual({ redoShare: 0.05, onboar…
+    225|     expect(picksFor("practiceFile")).toEqual({ redoShare: 0.05, onboar…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/18]⎯
+
+ FAIL  whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > books at 400 transactions
+ FAIL  whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > booksChecked at 400 transactions
+ FAIL  whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > practiceFile at 400 transactions
+ FAIL  whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > books at 800 transactions
+ FAIL  whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > booksChecked at 800 transactions
+ FAIL  whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > practiceFile at 800 transactions
+TypeError: picksFor is not a function
+ ❯ whatif.test.ts:245:57
+    243|     "%s at %i transactions",
+    244|     (name, lines, factor, model, volumeExtra, redoExtra, onboardingPer…
+    245|       const c = withThreeAssumptions(plan(name), lines, picksFor(name)…
+       |                                                         ^
+    246|       expect(c.lines).toBe(lines);
+    247|       close(c.factor, factor);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/18]⎯
+
+ FAIL  whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > leaves $105.58, $168.23 and $13.60 at 400 transactions, and $172.56, $205.75 and $99.77 at 800
+TypeError: picksFor is not a function
+ ❯ whatif.test.ts:257:103
+    255|   );
+    256|   it("leaves $105.58, $168.23 and $13.60 at 400 transactions, and $172…
+    257|     const left = (lines: number) => PLANS.map((name) => cents(withThre…
+       |                                                                                                       ^
+    258|     expect(left(400)).toEqual([105.58, 168.23, 13.6]);
+    259|     expect(left(800)).toEqual([172.56, 205.75, 99.77]);
+ ❯ left whatif.test.ts:257:43
+ ❯ whatif.test.ts:258:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/18]⎯
+
+ FAIL  whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > takes $5.29, $6.69 and $1.33 a month off the model's figures at 400, and $26.78, $57.64 and $3.64 at 800
+TypeError: picksFor is not a function
+ ❯ whatif.test.ts:264:59
+    262|     const off = (lines: number) =>
+    263|       PLANS.map((name) => {
+    264|         const c = withThreeAssumptions(plan(name), lines, picksFor(nam…
+       |                                                           ^
+    265|         return cents(c.model - c.contribution);
+    266|       });
+ ❯ off whatif.test.ts:263:13
+ ❯ whatif.test.ts:268:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/18]⎯
+
+ FAIL  whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > with all three switched off it is the model's own figure
+TypeError: withThreeAssumptions is not a function
+ ❯ whatif.test.ts:274:17
+    272|   it("with all three switched off it is the model's own figure", () =>…
+    273|     for (const name of PLANS) {
+    274|       const c = withThreeAssumptions(plan(name), 400, { redoShare: 0, …
+       |                 ^
+    275|       close(c.redoExtra, 0);
+    276|       close(c.onboardingPerMonth, 0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/18]⎯
+
+ FAIL  whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > below the plan's 400 transactions the minutes do not shrink: Books at 200 keeps its 50 minutes
+TypeError: picksFor is not a function
+ ❯ whatif.test.ts:282:56
+    280|   it("below the plan's 400 transactions the minutes do not shrink: Boo…
+    281|     // Model work at 200: 1.325 + 0.40 + 0.0875 + 0.42 + 0.0875 + 0.13…
+    282|     const c = withThreeAssumptions(plan("books"), 200, picksFor("books…
+       |                                                        ^
+    283|     close(c.factor, 1);
+    284|     close(c.volumeExtra, 0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/18]⎯
+
+ FAIL  whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > the refund share stays its own input: at 10% refunded the refunds double and the redo does not move
+TypeError: picksFor is not a function
+ ❯ whatif.test.ts:290:87
+    288|   });
+    289|   it("the refund share stays its own input: at 10% refunded the refund…
+    290|     const c = withThreeAssumptions(withValue(plan("books"), "refundSha…
+       |                                                                                       ^
+    291|     close(c.model, 110.8665 - 7.45); // refunds 14.90, not 7.45
+    292|     close(c.redoExtra, 1.228125);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/18]⎯
+
+ FAIL  whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > the other option for the redo, 10% of months: Books loses another $1.23
+TypeError: picksFor is not a function
+ ❯ whatif.test.ts:296:61
+    294|   });
+    295|   it("the other option for the redo, 10% of months: Books loses anothe…
+    296|     const c = withThreeAssumptions(plan("books"), 400, { ...picksFor("…
+       |                                                             ^
+    297|     close(c.redoExtra, 2.45625);
+    298|     close(c.contribution, 110.8665 - 2.45625 - 4.06); // 104.35025
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/18]⎯
+
+ FAIL  whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > the other option for onboarding, all of it in the first month: Books leaves $60.92, Books checked $123.57 and a practice file $2.44
+TypeError: picksFor is not a function
+ ❯ first whatif.test.ts:301:96
+    299|   });
+    300|   it("the other option for onboarding, all of it in the first month: B…
+    301|     const first = (name: (typeof PLANS)[number]) => withThreeAssumptio…
+       |                                                                                                ^
+    302|     close(first("books").contribution, 110.8665 - 1.228125 - 48.72); /…
+    303|     close(first("booksChecked").contribution, 174.9165 - 2.630625 - 48…
+ ❯ whatif.test.ts:302:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/18]⎯
+
+ FAIL  whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > onboarding is paid at the plan's own support rate and does not grow with volume: $5 a month at $30 an hour, at 400 and at 800
+TypeError: picksFor is not a function
+ ❯ whatif.test.ts:309:40
+    307|   it("onboarding is paid at the plan's own support rate and does not g…
+    308|     const a = withValue(plan("books"), "supportHourly", 30);
+    309|     close(withThreeAssumptions(a, 400, picksFor("books")).onboardingPe…
+       |                                        ^
+    310|     close(withThreeAssumptions(a, 800, picksFor("books")).onboardingPe…
+    311|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/18]⎯
+
+ FAIL  whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > does not hide a loss: a practice file that took an owner's 120 minutes and left after 3 months loses $1.62 in each of them
+TypeError: withThreeAssumptions is not a function
+ ❯ whatif.test.ts:313:15
+    311|   });
+    312|   it("does not hide a loss: a practice file that took an owner's 120 m…
+    313|     const c = withThreeAssumptions(plan("practiceFile"), 400, { redoSh…
+       |               ^
+    314|     close(c.onboardingPerMonth, 16.24); // 48.72 / 3
+    315|     close(c.contribution, 14.9325 - 0.314625 - 16.24); // -1.622125
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/18]⎯
+
+ FAIL  whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > refuses a redo share below 0, with an error that names the wrong value
+AssertionError: expected [Function] to throw error matching /share of months redone must be betwee…/ but got '(0 , __vite_ssr_import_2__.withThreeA…'
+
+- Expected:
+/share of months redone must be between 0 and 1, got -0\.1/
+
++ Received:
+"(0 , __vite_ssr_import_2__.withThreeAssumptions) is not a function"
+
+ ❯ whatif.test.ts:327:69
+    325|     ["a number of transactions below 0", { redoShare: 0.05, onboarding…
+    326|   ] as const)("refuses %s, with an error that names the wrong value", …
+    327|     expect(() => withThreeAssumptions(plan("books"), lines, picks)).to…
+       |                                                                     ^
+    328|   });
+    329|   it("refuses a plan with no included transactions, and leaves the pla…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/18]⎯
+
+ FAIL  whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > refuses a redo share above 1, with an error that names the wrong value
+AssertionError: expected [Function] to throw error matching /share of months redone must be betwee…/ but got '(0 , __vite_ssr_import_2__.withThreeA…'
+
+- Expected:
+/share of months redone must be between 0 and 1, got 1\.5/
+
++ Received:
+"(0 , __vite_ssr_import_2__.withThreeAssumptions) is not a function"
+
+ ❯ whatif.test.ts:327:69
+    325|     ["a number of transactions below 0", { redoShare: 0.05, onboarding…
+    326|   ] as const)("refuses %s, with an error that names the wrong value", …
+    327|     expect(() => withThreeAssumptions(plan("books"), lines, picks)).to…
+       |                                                                     ^
+    328|   });
+    329|   it("refuses a plan with no included transactions, and leaves the pla…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/18]⎯
+
+ FAIL  whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > refuses a redo share that is not a number, with an error that names the wrong value
+AssertionError: expected [Function] to throw error matching /share of months redone must be betwee…/ but got '(0 , __vite_ssr_import_2__.withThreeA…'
+
+- Expected:
+/share of months redone must be between 0 and 1, got NaN/
+
++ Received:
+"(0 , __vite_ssr_import_2__.withThreeAssumptions) is not a function"
+
+ ❯ whatif.test.ts:327:69
+    325|     ["a number of transactions below 0", { redoShare: 0.05, onboarding…
+    326|   ] as const)("refuses %s, with an error that names the wrong value", …
+    327|     expect(() => withThreeAssumptions(plan("books"), lines, picks)).to…
+       |                                                                     ^
+    328|   });
+    329|   it("refuses a plan with no included transactions, and leaves the pla…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/18]⎯
+
+ FAIL  whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > refuses onboarding minutes below 0, with an error that names the wrong value
+AssertionError: expected [Function] to throw error matching /onboarding minutes must be zero or mo…/ but got '(0 , __vite_ssr_import_2__.withThreeA…'
+
+- Expected:
+/onboarding minutes must be zero or more, got -1/
+
++ Received:
+"(0 , __vite_ssr_import_2__.withThreeAssumptions) is not a function"
+
+ ❯ whatif.test.ts:327:69
+    325|     ["a number of transactions below 0", { redoShare: 0.05, onboarding…
+    326|   ] as const)("refuses %s, with an error that names the wrong value", …
+    327|     expect(() => withThreeAssumptions(plan("books"), lines, picks)).to…
+       |                                                                     ^
+    328|   });
+    329|   it("refuses a plan with no included transactions, and leaves the pla…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/18]⎯
+
+ FAIL  whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > refuses no months to spread onboarding over, with an error that names the wrong value
+AssertionError: expected [Function] to throw error matching /months to spread onboarding over must…/ but got '(0 , __vite_ssr_import_2__.withThreeA…'
+
+- Expected:
+/months to spread onboarding over must be 1 or more, got 0/
+
++ Received:
+"(0 , __vite_ssr_import_2__.withThreeAssumptions) is not a function"
+
+ ❯ whatif.test.ts:327:69
+    325|     ["a number of transactions below 0", { redoShare: 0.05, onboarding…
+    326|   ] as const)("refuses %s, with an error that names the wrong value", …
+    327|     expect(() => withThreeAssumptions(plan("books"), lines, picks)).to…
+       |                                                                     ^
+    328|   });
+    329|   it("refuses a plan with no included transactions, and leaves the pla…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/18]⎯
+
+ FAIL  whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > refuses a number of transactions below 0, with an error that names the wrong value
+AssertionError: expected [Function] to throw error matching /linesPerMonth/ but got '(0 , __vite_ssr_import_2__.withThreeA…'
+
+- Expected:
+/linesPerMonth/
+
++ Received:
+"(0 , __vite_ssr_import_2__.withThreeAssumptions) is not a function"
+
+ ❯ whatif.test.ts:327:69
+    325|     ["a number of transactions below 0", { redoShare: 0.05, onboarding…
+    326|   ] as const)("refuses %s, with an error that names the wrong value", …
+    327|     expect(() => withThreeAssumptions(plan("books"), lines, picks)).to…
+       |                                                                     ^
+    328|   });
+    329|   it("refuses a plan with no included transactions, and leaves the pla…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/18]⎯
+
+ FAIL  whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > refuses a plan with no included transactions, and leaves the plan it was given unchanged
+AssertionError: expected [Function] to throw error matching /tierIncludedLines/ but got '(0 , __vite_ssr_import_2__.picksFor) …'
+
+- Expected:
+/tierIncludedLines/
+
++ Received:
+"(0 , __vite_ssr_import_2__.picksFor) is not a function"
+
+ ❯ whatif.test.ts:330:114
+    328|   });
+    329|   it("refuses a plan with no included transactions, and leaves the pla…
+    330|     expect(() => withThreeAssumptions(withValue(plan("books"), "tierIn…
+       |                                                                                                                  ^
+    331|     const a = plan("booksChecked");
+    332|     const before = JSON.stringify(a);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/18]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  23 failed | 47 passed (70)
+   Start at  13:52:01
+   Duration  373ms (transform 58%, tests 20%, import 18%, worker 4%)
+
+==========
+Second run, 2026-12-10 08:56 UTC. Run by Claude: npx vitest run whatif.test.ts
+Between the two runs the functions were written and all 23 tests of the first run passed (135 tests in all). Then the third assumption became a switch in the picks (minutesGrowWithVolume), so that each assumption can be turned off on its own, and the tests were changed first. Run before the code had the switch: 4 of the 26 tests in group 4 fail (the picks, all three switched off at 800, each one on its own, and minutes held flat), and the type check reports the missing property.
+
+
+ RUN  v5.1.2 <repo>/venture/toolkit/cost-model
+
+ ❯ whatif.test.ts (73 tests | 4 failed) 22ms
+   ❯ 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) (26)
+     × the picks: 5% of months redone; 120 onboarding minutes for an owner, 30 for a practice file, over 12 months; minutes that grow with volume 7ms
+     × with all three switched off it is the model's own figure, at 400 and at 800 transactions 1ms
+     × each one on its own takes its own amount off Books at 800 transactions: $20.30, $1.41 and $4.06 0ms
+     × the other option for volume, minutes held flat: at 800 the plans would leave $193.87, $256.52 and $101.90 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > the picks: 5% of months redone; 120 onboarding minutes for an owner, 30 for a practice file, over 12 months; minutes that grow with volume
+AssertionError: expected { redoShare: 0.05, …(2) } to deeply equal { redoShare: 0.05, …(3) }
+
+- Expected
++ Received
+
+  {
+-   "minutesGrowWithVolume": true,
+    "onboardingMinutes": 120,
+    "onboardingMonths": 12,
+    "redoShare": 0.05,
+  }
+
+ ❯ whatif.test.ts:226:31
+    224| describe("4. the three assumptions together (Claude's picks, 10 Decemb…
+    225|   it("the picks: 5% of months redone; 120 onboarding minutes for an ow…
+    226|     expect(picksFor("books")).toEqual({ redoShare: 0.05, onboardingMin…
+       |                               ^
+    227|     expect(picksFor("booksChecked")).toEqual({ redoShare: 0.05, onboar…
+    228|     expect(picksFor("practiceFile")).toEqual({ redoShare: 0.05, onboar…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > with all three switched off it is the model's own figure, at 400 and at 800 transactions
+AssertionError: expected 179.04149999999998 to be close to 199.3415, received difference is 20.30000000000001, but expected 5e-7
+ ❯ close whatif.test.ts:10:51
+      8| import { onboarding, picksFor, redo, spreadInWords, timeInStepWithVolu…
+      9|
+     10| const close = (a: number, b: number) => expect(a).toBeCloseTo(b, 6);
+       |                                                   ^
+     11| /** Rounded to cents, as the report prints it. */
+     12| const cents = (n: number) => Math.round(n * 100) / 100;
+ ❯ whatif.test.ts:284:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > each one on its own takes its own amount off Books at 800 transactions: $20.30, $1.41 and $4.06
+AssertionError: expected 176.617125 to be close to 197.93212499999998, received difference is 21.314999999999998, but expected 5e-7
+ ❯ close whatif.test.ts:10:51
+      8| import { onboarding, picksFor, redo, spreadInWords, timeInStepWithVolu…
+      9|
+     10| const close = (a: number, b: number) => expect(a).toBeCloseTo(b, 6);
+       |                                                   ^
+     11| /** Rounded to cents, as the report prints it. */
+     12| const cents = (n: number) => Math.round(n * 100) / 100;
+ ❯ whatif.test.ts:291:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > the other option for volume, minutes held flat: at 800 the plans would leave $193.87, $256.52 and $101.90
+AssertionError: expected 172.55712499999998 to be close to 193.87212499999998, received difference is 21.314999999999998, but expected 5e-7
+ ❯ close whatif.test.ts:10:51
+      8| import { onboarding, picksFor, redo, spreadInWords, timeInStepWithVolu…
+      9|
+     10| const close = (a: number, b: number) => expect(a).toBeCloseTo(b, 6);
+       |                                                   ^
+     11| /** Rounded to cents, as the report prints it. */
+     12| const cents = (n: number) => Math.round(n * 100) / 100;
+ ❯ whatif.test.ts:303:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 69 passed (73)
+   Start at  13:56:31
+   Duration  284ms (transform 49%, tests 27%, import 19%, worker 5%)
+

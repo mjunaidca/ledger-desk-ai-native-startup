@@ -1,5 +1,7 @@
 # Step 3: Code You Can Direct
 
+**Status (9 December 2026):** tagged `step-03-done` (commit 282858f, 3 December 2026). Tests were committed failing before any code (commit 8081fff); 17 of 17 pass, run again on 9 December 2026. The terminal output of every run is pasted in [test-runs.md](test-runs.md). Tests 1 to 12 are unchanged since 8081fff. `REVIEW.md` line numbers match `match.ts` as it is now. Practice questions: 9 of 10, answered after the tag. No defence is due in this step. Open: review findings 1, 3 to 5 and 7 to 9, listed in `REVIEW.md` and in `SPEC.md` under "Open questions"; three have briefs in [briefs.md](briefs.md).
+
 **Done when** venture/toolkit/match-bank-line/ has SPEC.md with 12 cases (7 awkward) at the first commit, match.test.ts was committed failing before match.ts existed, `npm test` passes on my Mac, the diff shows Claude never changed tests 1 to 12 (tests 13 to 17 were added after the review, each answer decided by me), REVIEW.md names one real mistake Claude made, and I wrote 3 briefs graded 8/10 or higher.
 
 ## Tests first

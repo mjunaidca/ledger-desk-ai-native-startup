@@ -1,0 +1,543 @@
+Problem-test scorer, second round: the tests were changed first and run against score.ts as it stood.
+Run by Claude on 10 December 2026 at 10:28 UTC, with no key and no network: npx vitest run score.test.ts --reporter=verbose
+score.ts had not been changed yet. A failure here is a rule the code did not follow, a report it did not give,
+or (for the tests that only use the new shape of a gap's cost, two named parts) a record it could not read.
+Paths under the home folder are shortened to ~.
+
+ × score.test.ts > O1: one gap > meets the test at exactly $7,500 and exactly $375 7ms
+   → Cannot read properties of undefined (reading 'reduce')
+ × score.test.ts > O1: one gap > is ruled out one dollar under either floor 0ms
+   → Cannot read properties of undefined (reading 'reduce')
+ ✓ score.test.ts > O1: one gap > is not an O1 gap when something other than an unpaid finished job caused it 0ms
+ × score.test.ts > O1: one gap > is unknown when the owner can't say what caused it 0ms
+   → Cannot read properties of undefined (reading 'reduce')
+ × score.test.ts > O1: one gap > takes the amount borrowed as the least the gap can have been 0ms
+   → Cannot read properties of undefined (reading 'reduce')
+ × score.test.ts > O1: one gap > reads the $7,500 against how much the owner was short by, not how much was borrowed 0ms
+   → Cannot read properties of undefined (reading 'reduce')
+ × score.test.ts > O1: one gap > O1, part of a cost: stated parts that already reach $375 meet the floor 0ms
+   → Cannot read properties of undefined (reading 'reduce')
+ × score.test.ts > O1: one gap > a cost is ruled out only when both parts are stated: $90 in interest and fees with the discount never asked is unknown 0ms
+   → Cannot read properties of undefined (reading 'reduce')
+ × score.test.ts > O1: one gap > O1, a card and a line for one shortfall: one gap of $12,000, not two 0ms
+   → Cannot read properties of undefined (reading 'reduce')
+ × score.test.ts > O1: one owner > counts with 2 gaps that meet the test 0ms
+   → Cannot read properties of undefined (reading 'reduce')
+ × score.test.ts > O1: one owner > doesn't count with no gaps, with one gap, or with two low costs 0ms
+   → Cannot read properties of undefined (reading 'reduce')
+ × score.test.ts > O1: one owner > O1, one cost known and low: doesn't count, and stays in the total 0ms
+   → Cannot read properties of undefined (reading 'reduce')
+ × score.test.ts > O1: one owner > O1, three gaps, mixed: not measured 0ms
+   → Cannot read properties of undefined (reading 'reduce')
+ × score.test.ts > O1: one owner > O1, two gaps meet and a third is unknown: counts 0ms
+   → Cannot read properties of undefined (reading 'reduce')
+ × score.test.ts > O1: one owner > O1, a size the owner can't give: not measured 0ms
+   → Cannot read properties of undefined (reading 'reduce')
+ ✓ score.test.ts > O1: one owner > is not measured when B was never asked 0ms
+ × score.test.ts > O1: one owner > ignores a gap from another cause 0ms
+   → Cannot read properties of undefined (reading 'reduce')
+ ✓ score.test.ts > O1: who fills a place > only an HVAC owner in Florida or Arizona with 5 to 20 on the payroll 0ms
+ × score.test.ts > O1: who fills a place > a plumbing owner who counts is reported beside and fills no place 0ms
+   → Cannot read properties of undefined (reading 'reduce')
+ × score.test.ts > O1: the verdict > O1, everyone measured: 3 of 10 passes 0ms
+   → Cannot read properties of undefined (reading 'reduce')
+ × score.test.ts > O1: the verdict > O1, one short: 2 of 10 gets 5 more owners, once; then 4 of 15 passes and 3 of 15 fails 0ms
+   → Cannot read properties of undefined (reading 'reduce')
+ × score.test.ts > O1: the verdict > 1 or none of 10 fails outright 0ms
+   → Cannot read properties of undefined (reading 'reduce')
+ × score.test.ts > O1: the verdict > O1, some left out: 6 measured gives no verdict and the extra round follows (it was a pass at 2 of 6) 0ms
+   → Cannot read properties of undefined (reading 'reduce')
+ × score.test.ts > O1: the verdict > O1, the same group after the extra round: 3 of 11 passes, 2 of 11 fails 0ms
+   → Cannot read properties of undefined (reading 'reduce')
+ × score.test.ts > O1: the verdict > O1, the guard applies: more than half of the owners with 2 big gaps can't be scored on cost 0ms
+   → Cannot read properties of undefined (reading 'reduce')
+ × score.test.ts > O1: the verdict > the guard does not apply at exactly half 0ms
+   → Cannot read properties of undefined (reading 'reduce')
+ × score.test.ts > O1: the verdict > an owner with one known low cost and one unknown is on the guard's scored side 0ms
+   → Cannot read properties of undefined (reading 'reduce')
+ × score.test.ts > O1: the verdict > with 7 measured, 3 pass and 1 fails 0ms
+   → Cannot read properties of undefined (reading 'reduce')
+ × score.test.ts > O1: the verdict > with 6 measured the first round gives no verdict, even when 3 count or none does 0ms
+   → Cannot read properties of undefined (reading 'reduce')
+ × score.test.ts > O1: the verdict > after the extra round, 12 measured need 4 and 10 or fewer measured is not tested 0ms
+   → Cannot read properties of undefined (reading 'reduce')
+ × score.test.ts > O1: the verdict > O1, the guard and shortfalls of unknown cause: those owners are on neither side of the guard 0ms
+   → Cannot read properties of undefined (reading 'reduce')
+ × score.test.ts > O1: the verdict > owners whose shortfalls have no known cause can't water the guard down either 0ms
+   → Cannot read properties of undefined (reading 'reduce')
+ × score.test.ts > O1: the verdict > O1, more owners than places: the first 10 fill the places, and the rest of the first round fill no extra-round place 0ms
+   → Cannot read properties of undefined (reading 'reduce')
+ × score.test.ts > O1: the verdict > an extra round takes its first 5 owners, in the order talked to 0ms
+   → Cannot read properties of undefined (reading 'reduce')
+ × score.test.ts > O1: the verdict > after the extra round the marks are the table's: 4 for 12 to 15 measured and 3 for 11, which is 4 in every 15 by dividing 0ms
+   → Cannot read properties of undefined (reading 'reduce')
+ × score.test.ts > O1: the verdict > O1, too few owners reached: 8 owners by the closing day is not tested, whatever they said 0ms
+   → Cannot read properties of undefined (reading 'reduce')
+ × score.test.ts > O1: the verdict > an extra round that can't reach 5 more owners is not tested once it closes 0ms
+   → Cannot read properties of undefined (reading 'reduce')
+ ✓ score.test.ts > O2 > one owner: counts at 7 days and 14 days, not at 8 or 13 0ms
+ ✓ score.test.ts > O2 > one owner: invoices recorded nowhere, or none past due, doesn't count 0ms
+ ✓ score.test.ts > O2 > one owner: an answer they can't give leaves them not measured, unless another answer rules them out 0ms
+ ✓ score.test.ts > O2 > O2, some not measured: 3 of 5 measured passes 1ms
+ ✓ score.test.ts > O2 > fewer than half is a fail 0ms
+ ✓ score.test.ts > O2 > exactly half passes 0ms
+ ✓ score.test.ts > O2 > O2, too few: 2 owners with a short week is too few to judge; still fewer than 3 after the extra round is not tested 0ms
+ ✓ score.test.ts > O5 > O5, who counts: 3 of 10 passes; the other 7 are in the total and don't count 0ms
+ ✓ score.test.ts > O5 > 2 of 10 gets 5 more owners; then 4 of 15 passes and 3 of 15 fails 0ms
+ ✓ score.test.ts > O5 > 1 or none of 10 fails 0ms
+ ✓ score.test.ts > O5 > an owner who wasn't asked question 2 doesn't fill a place 0ms
+ × score.test.ts > O5 > reports the same count among the owners who count for O1, with no pass mark 0ms
+   → Cannot read properties of undefined (reading 'reduce')
+ × score.test.ts > owners reported beside the tests > an owner outside the who is scored by the same rules and reported beside, test by test 0ms
+   → ownersBeside is not a function
+ ✓ score.test.ts > P1: who is in the group > at least 5 monthly contractor clients, 1 to 10 staff, in the US, no work sent outside the US 0ms
+ ✓ score.test.ts > P1: who is in the group > a practice that uses a bookkeeper elsewhere in the US is in the group 0ms
+ ✓ score.test.ts > P1: one practice > a month is late at exactly half 0ms
+ ✓ score.test.ts > P1: one practice > P1, a client with no date: 2 late of 5 with 1 no date is 0.4, not a late month 0ms
+ ✓ score.test.ts > P1: one practice > a month the practice can't give is unknown 0ms
+ ✓ score.test.ts > P1: one practice > P1, a month the practice can't give: 2 late months meet the lateness part whatever the third was 0ms
+ ✓ score.test.ts > P1: one practice > counts only with the lateness and 2 or more clients turned away for lack of room 0ms
+ ✓ score.test.ts > P1: one practice > is not measured when the deciding answer is missing 0ms
+ ✓ score.test.ts > P1: the verdict > P1, pass: 2 of 5 0ms
+ ✓ score.test.ts > P1: the verdict > 1 of 5 gets 5 more practices, once; then 4 of 10 passes and 3 of 10 fails 0ms
+ ✓ score.test.ts > P1: the verdict > 0 of 5 fails 0ms
+ ✓ score.test.ts > P1: the verdict > P1, too few practices reached: 4 in the group by the closing day is not tested 0ms
+ ✓ score.test.ts > P1: the verdict > a practice that is not measured, or not in the group, fills no place 0ms
+ × score.test.ts > P1: the verdict > P1, more practices than places: a sixth practice fills no place, and no extra-round place either 3ms
+   → expected { test: 'P1', verdict: 'pass', …(5) } to match object { verdict: 'extra round', …(3) }
+ × score.test.ts > P1: the verdict > P1, mostly no dates: marked when more than half of the clients closed had no date, and not at exactly half 0ms
+   → mostlyNoDates is not a function
+ × score.test.ts > P1: the fee, and what replaces the statement's figures > P1, the fee with 3 practices: middle count 2, middle fee $4,250, middle total $8,500 0ms
+   → practices.filter is not a function
+ × score.test.ts > P1: the fee, and what replaces the statement's figures > holds when the middles sit inside the statement's ranges 0ms
+   → practices.filter is not a function
+ × score.test.ts > P1: the fee, and what replaces the statement's figures > P1, the fee with 2 practices: not tested, and the statement keeps its figures 0ms
+   → practices.filter is not a function
+ × score.test.ts > P1: the fee, and what replaces the statement's figures > 3 count but one can't give its fees: the fee and the total are not tested, the count is 0ms
+   → practices.filter is not a function
+ × score.test.ts > P1: the fee, and what replaces the statement's figures > P1, the fee and a practice beyond the places: the figures and the hand-over sign are read on the practices in P1's places only 0ms
+   → practices.filter is not a function
+ × score.test.ts > P1: the fee, and what replaces the statement's figures > after an extra round, the figures are read on all 10 places 0ms
+   → practices.filter is not a function
+ ✓ score.test.ts > P4: one practice > counts when a tool in use for 3 months or more ended both problems, by its own counts too 0ms
+ ✓ score.test.ts > P4: one practice > doesn't count with no tool, with one outcome ended, or when the change is put down to something else 0ms
+ × score.test.ts > P4: one practice > P4, a tool that is too new: left out of the share as too new to say 1ms
+   → expected 'left out' to be 'too new to say' // Object.is equality
+ × score.test.ts > P4: one practice > too new to say as well when no new client has asked since the tool started 0ms
+   → expected 'left out' to be 'too new to say' // Object.is equality
+ × score.test.ts > P4: one practice > P4, an answer the practice can't give: not measured, and left out of the share 2ms
+   → expected 'left out' to be 'not measured' // Object.is equality
+ ✓ score.test.ts > P4: one practice > its own counts are read first: a late month says the late closes haven't ended, however new the tool and whatever else is missing 0ms
+ ✓ score.test.ts > P4: one practice > P4, the counts disagree: doesn't count for P4, and meets P1's lateness part 0ms
+ ✓ score.test.ts > P4: one practice > one late month in the last 3 is enough to say the late closes haven't ended 0ms
+ ✓ score.test.ts > P4: one practice > a practice that counts for P1 can never count for P4 0ms
+ × score.test.ts > P4: one practice > is left out when it wasn't asked 0ms
+   → expected 'left out' to be 'not asked' // Object.is equality
+ ✓ score.test.ts > P4: the verdict > fewer than half count: pass; more than half: fail 0ms
+ ✓ score.test.ts > P4: the verdict > P4, exactly half: one extra round; still exactly half, or no new answer, is not tested 0ms
+ ✓ score.test.ts > P4: the verdict > fewer than 3 in the share is too few to judge, then not tested 0ms
+ × score.test.ts > P4: the verdict > is not finished while the first round is open, however many practices in the group have been reached 0ms
+   → expected 'pass' to be 'not finished' // Object.is equality
+ × score.test.ts > P4: the verdict > an extra round takes up to 5 more practices, and only from the extra round 1ms
+   → expected { test: 'P4', verdict: 'pass', …(3) } to match object { verdict: 'pass', share: 9, …(2) }
+ × score.test.ts > P4: the verdict > P4, an extra round with no answer that can be scored: not tested, and the result says why 0ms
+   → expected { test: 'P4', …(4) } to match object { verdict: 'not tested', …(4) }
+ × score.test.ts > P4: the verdict > P4 only matters if P1 passes 0ms
+   → p4Bearing is not a function
+ ✓ score.test.ts > P5: one practice > counts with a reason about the work and no confirmed bar 0ms
+ ✓ score.test.ts > P5: one practice > P5, a bar and a fixable reason: the confirmed bar wins 0ms
+ ✓ score.test.ts > P5: one practice > P5, never considered, with a bar: doesn't count, and stays in the share 0ms
+ × score.test.ts > P5: one practice > P5, never considered, bar not confirmed: left out of the share 0ms
+   → expected 'left out' to be 'never considered' // Object.is equality
+ ✓ score.test.ts > P5: one practice > a reason outside the list stays in the share and doesn't count 0ms
+ × score.test.ts > P5: one practice > is left out when it wasn't asked 0ms
+   → expected 'left out' to be 'not asked' // Object.is equality
+ ✓ score.test.ts > P5: the verdict > P5, clear: 3 of 5 in the share passes at 0.6 0ms
+ ✓ score.test.ts > P5: the verdict > 2 of 3 and 3 of 4 pass; 2 of 4 and 3 of 6 fail 0ms
+ ✓ score.test.ts > P5: the verdict > P5, one usable answer: too few to judge, then not tested 0ms
+ ✓ score.test.ts > P5: the verdict > no usable answer at all is too few to judge, then not tested 0ms
+ ✓ score.test.ts > P5: the verdict > P5, a short first round: 3 or 4 practices in the group by the closing day can still be read, where P1 can't 0ms
+ ✓ score.test.ts > P5: the verdict > is read on every practice in the group in the first round, a sixth and a seventh included 0ms
+ × score.test.ts > practices reported apart > a practice outside the group is scored by the same rules and reported apart, test by test 0ms
+   → practicesBeside is not a function
+ FAIL  score.test.ts > O1: one gap > meets the test at exactly $7,500 and exactly $375
+ ❯ sumKnown score.ts:70:56
+ ❯ costOf score.ts:80:7
+ ❯ gapStatus score.ts:89:16
+ ❯ score.test.ts:76:12
+ FAIL  score.test.ts > O1: one gap > is ruled out one dollar under either floor
+ ❯ sumKnown score.ts:70:56
+ ❯ costOf score.ts:80:7
+ ❯ gapStatus score.ts:89:16
+ ❯ score.test.ts:79:12
+ FAIL  score.test.ts > O1: one gap > is unknown when the owner can't say what caused it
+ ❯ sumKnown score.ts:70:56
+ ❯ costOf score.ts:80:7
+ ❯ gapStatus score.ts:89:16
+ ❯ score.test.ts:86:12
+ FAIL  score.test.ts > O1: one gap > takes the amount borrowed as the least the gap can have been
+ ❯ sumKnown score.ts:70:56
+ ❯ costOf score.ts:80:7
+ ❯ gapStatus score.ts:89:16
+ ❯ score.test.ts:89:12
+ FAIL  score.test.ts > O1: one gap > reads the $7,500 against how much the owner was short by, not how much was borrowed
+ ❯ sumKnown score.ts:70:56
+ ❯ costOf score.ts:80:7
+ ❯ gapStatus score.ts:89:16
+ ❯ score.test.ts:94:12
+ FAIL  score.test.ts > O1: one gap > O1, part of a cost: stated parts that already reach $375 meet the floor
+ ❯ sumKnown score.ts:70:56
+ ❯ costOf score.ts:80:7
+ ❯ gapStatus score.ts:89:16
+ ❯ score.test.ts:97:12
+ FAIL  score.test.ts > O1: one gap > a cost is ruled out only when both parts are stated: $90 in interest and fees with the discount never asked is unknown
+ ❯ sumKnown score.ts:70:56
+ ❯ costOf score.ts:80:7
+ ❯ gapStatus score.ts:89:16
+ ❯ score.test.ts:103:12
+ FAIL  score.test.ts > O1: one gap > O1, a card and a line for one shortfall: one gap of $12,000, not two
+ ❯ sumKnown score.ts:70:56
+ ❯ costOf score.ts:80:7
+ ❯ gapStatus score.ts:89:16
+ ❯ score.test.ts:110:12
+ FAIL  score.test.ts > O1: one owner > counts with 2 gaps that meet the test
+ ❯ sumKnown score.ts:70:56
+ ❯ costOf score.ts:80:7
+ ❯ gapStatus score.ts:89:16
+ ❯ ownerO1 score.ts:99:27
+ ❯ score.test.ts:117:12
+ FAIL  score.test.ts > O1: one owner > doesn't count with no gaps, with one gap, or with two low costs
+ ❯ sumKnown score.ts:70:56
+ ❯ costOf score.ts:80:7
+ ❯ gapStatus score.ts:89:16
+ ❯ ownerO1 score.ts:99:27
+ ❯ score.test.ts:121:12
+ FAIL  score.test.ts > O1: one owner > O1, one cost known and low: doesn't count, and stays in the total
+ ❯ sumKnown score.ts:70:56
+ ❯ costOf score.ts:80:7
+ ❯ gapStatus score.ts:89:16
+ ❯ ownerO1 score.ts:99:27
+ ❯ score.test.ts:125:12
+ FAIL  score.test.ts > O1: one owner > O1, three gaps, mixed: not measured
+ ❯ sumKnown score.ts:70:56
+ ❯ costOf score.ts:80:7
+ ❯ gapStatus score.ts:89:16
+ ❯ ownerO1 score.ts:99:27
+ ❯ score.test.ts:129:12
+ FAIL  score.test.ts > O1: one owner > O1, two gaps meet and a third is unknown: counts
+ ❯ sumKnown score.ts:70:56
+ ❯ costOf score.ts:80:7
+ ❯ gapStatus score.ts:89:16
+ ❯ ownerO1 score.ts:99:27
+ ❯ score.test.ts:133:12
+ FAIL  score.test.ts > O1: one owner > O1, a size the owner can't give: not measured
+ ❯ sumKnown score.ts:70:56
+ ❯ costOf score.ts:80:7
+ ❯ gapStatus score.ts:89:16
+ ❯ ownerO1 score.ts:99:27
+ ❯ score.test.ts:136:12
+ FAIL  score.test.ts > O1: one owner > ignores a gap from another cause
+ ❯ sumKnown score.ts:70:56
+ ❯ costOf score.ts:80:7
+ ❯ gapStatus score.ts:89:16
+ ❯ ownerO1 score.ts:99:27
+ ❯ score.test.ts:143:12
+ FAIL  score.test.ts > O1: who fills a place > a plumbing owner who counts is reported beside and fills no place
+ ❯ sumKnown score.ts:70:56
+ ❯ costOf score.ts:80:7
+ ❯ gapStatus score.ts:89:16
+ ❯ ownerO1 score.ts:99:27
+ ❯ tallyO1 score.ts:128:28
+ ❯ scoreO1 score.ts:148:14
+ ❯ score.test.ts:160:15
+ FAIL  score.test.ts > O1: the verdict > O1, everyone measured: 3 of 10 passes
+ ❯ sumKnown score.ts:70:56
+ ❯ costOf score.ts:80:7
+ ❯ gapStatus score.ts:89:16
+ ❯ ownerO1 score.ts:99:27
+ ❯ tallyO1 score.ts:128:28
+ ❯ scoreO1 score.ts:148:14
+ ❯ score.test.ts:169:15
+ FAIL  score.test.ts > O1: the verdict > O1, one short: 2 of 10 gets 5 more owners, once; then 4 of 15 passes and 3 of 15 fails
+ ❯ sumKnown score.ts:70:56
+ ❯ costOf score.ts:80:7
+ ❯ gapStatus score.ts:89:16
+ ❯ ownerO1 score.ts:99:27
+ ❯ tallyO1 score.ts:128:28
+ ❯ scoreO1 score.ts:148:14
+ ❯ score.test.ts:174:12
+ FAIL  score.test.ts > O1: the verdict > 1 or none of 10 fails outright
+ ❯ sumKnown score.ts:70:56
+ ❯ costOf score.ts:80:7
+ ❯ gapStatus score.ts:89:16
+ ❯ ownerO1 score.ts:99:27
+ ❯ tallyO1 score.ts:128:28
+ ❯ scoreO1 score.ts:148:14
+ ❯ score.test.ts:181:12
+ FAIL  score.test.ts > O1: the verdict > O1, some left out: 6 measured gives no verdict and the extra round follows (it was a pass at 2 of 6)
+ ❯ sumKnown score.ts:70:56
+ ❯ costOf score.ts:80:7
+ ❯ gapStatus score.ts:89:16
+ ❯ ownerO1 score.ts:99:27
+ ❯ tallyO1 score.ts:128:28
+ ❯ scoreO1 score.ts:148:14
+ ❯ score.test.ts:186:15
+ FAIL  score.test.ts > O1: the verdict > O1, the same group after the extra round: 3 of 11 passes, 2 of 11 fails
+ ❯ sumKnown score.ts:70:56
+ ❯ costOf score.ts:80:7
+ ❯ gapStatus score.ts:89:16
+ ❯ ownerO1 score.ts:99:27
+ ❯ tallyO1 score.ts:128:28
+ ❯ scoreO1 score.ts:148:14
+ ❯ score.test.ts:190:18
+ FAIL  score.test.ts > O1: the verdict > O1, the guard applies: more than half of the owners with 2 big gaps can't be scored on cost
+ ❯ sumKnown score.ts:70:56
+ ❯ costOf score.ts:80:7
+ ❯ gapStatus score.ts:89:16
+ ❯ ownerO1 score.ts:99:27
+ ❯ tallyO1 score.ts:128:28
+ ❯ scoreO1 score.ts:148:14
+ ❯ score.test.ts:196:15
+ FAIL  score.test.ts > O1: the verdict > the guard does not apply at exactly half
+ ❯ sumKnown score.ts:70:56
+ ❯ costOf score.ts:80:7
+ ❯ gapStatus score.ts:89:16
+ ❯ ownerO1 score.ts:99:27
+ ❯ tallyO1 score.ts:128:28
+ ❯ scoreO1 score.ts:148:14
+ ❯ score.test.ts:200:15
+ FAIL  score.test.ts > O1: the verdict > an owner with one known low cost and one unknown is on the guard's scored side
+ ❯ sumKnown score.ts:70:56
+ ❯ costOf score.ts:80:7
+ ❯ gapStatus score.ts:89:16
+ ❯ ownerO1 score.ts:99:27
+ ❯ tallyO1 score.ts:128:28
+ ❯ scoreO1 score.ts:148:14
+ ❯ score.test.ts:205:15
+ FAIL  score.test.ts > O1: the verdict > with 7 measured, 3 pass and 1 fails
+ ❯ sumKnown score.ts:70:56
+ ❯ costOf score.ts:80:7
+ ❯ gapStatus score.ts:89:16
+ ❯ ownerO1 score.ts:99:27
+ ❯ tallyO1 score.ts:128:28
+ ❯ scoreO1 score.ts:148:14
+ ❯ score.test.ts:209:18
+ FAIL  score.test.ts > O1: the verdict > with 6 measured the first round gives no verdict, even when 3 count or none does
+ ❯ sumKnown score.ts:70:56
+ ❯ costOf score.ts:80:7
+ ❯ gapStatus score.ts:89:16
+ ❯ ownerO1 score.ts:99:27
+ ❯ tallyO1 score.ts:128:28
+ ❯ scoreO1 score.ts:148:14
+ ❯ score.test.ts:216:19
+ FAIL  score.test.ts > O1: the verdict > after the extra round, 12 measured need 4 and 10 or fewer measured is not tested
+ ❯ sumKnown score.ts:70:56
+ ❯ costOf score.ts:80:7
+ ❯ gapStatus score.ts:89:16
+ ❯ ownerO1 score.ts:99:27
+ ❯ tallyO1 score.ts:128:28
+ ❯ scoreO1 score.ts:148:14
+ ❯ score.test.ts:223:12
+ FAIL  score.test.ts > O1: the verdict > O1, the guard and shortfalls of unknown cause: those owners are on neither side of the guard
+ ❯ sumKnown score.ts:70:56
+ ❯ costOf score.ts:80:7
+ ❯ gapStatus score.ts:89:16
+ ❯ ownerO1 score.ts:99:27
+ ❯ tallyO1 score.ts:128:28
+ ❯ scoreO1 score.ts:148:14
+ ❯ score.test.ts:238:15
+ FAIL  score.test.ts > O1: the verdict > owners whose shortfalls have no known cause can't water the guard down either
+ ❯ sumKnown score.ts:70:56
+ ❯ costOf score.ts:80:7
+ ❯ gapStatus score.ts:89:16
+ ❯ ownerO1 score.ts:99:27
+ ❯ tallyO1 score.ts:128:28
+ ❯ scoreO1 score.ts:148:14
+ ❯ score.test.ts:242:15
+ FAIL  score.test.ts > O1: the verdict > O1, more owners than places: the first 10 fill the places, and the rest of the first round fill no extra-round place
+ ❯ sumKnown score.ts:70:56
+ ❯ costOf score.ts:80:7
+ ❯ gapStatus score.ts:89:16
+ ❯ ownerO1 score.ts:99:27
+ ❯ tallyO1 score.ts:128:28
+ ❯ scoreO1 score.ts:148:14
+ ❯ score.test.ts:247:12
+ FAIL  score.test.ts > O1: the verdict > an extra round takes its first 5 owners, in the order talked to
+ ❯ sumKnown score.ts:70:56
+ ❯ costOf score.ts:80:7
+ ❯ gapStatus score.ts:89:16
+ ❯ ownerO1 score.ts:99:27
+ ❯ tallyO1 score.ts:128:28
+ ❯ scoreO1 score.ts:148:14
+ ❯ score.test.ts:254:15
+ FAIL  score.test.ts > O1: the verdict > after the extra round the marks are the table's: 4 for 12 to 15 measured and 3 for 11, which is 4 in every 15 by dividing
+ ❯ sumKnown score.ts:70:56
+ ❯ costOf score.ts:80:7
+ ❯ gapStatus score.ts:89:16
+ ❯ ownerO1 score.ts:99:27
+ ❯ tallyO1 score.ts:128:28
+ ❯ scoreO1 score.ts:148:14
+ ❯ make score.test.ts:265:9
+ ❯ score.test.ts:269:14
+ FAIL  score.test.ts > O1: the verdict > O1, too few owners reached: 8 owners by the closing day is not tested, whatever they said
+ ❯ sumKnown score.ts:70:56
+ ❯ costOf score.ts:80:7
+ ❯ gapStatus score.ts:89:16
+ ❯ ownerO1 score.ts:99:27
+ ❯ tallyO1 score.ts:128:28
+ ❯ scoreO1 score.ts:148:14
+ ❯ score.test.ts:275:12
+ FAIL  score.test.ts > O1: the verdict > an extra round that can't reach 5 more owners is not tested once it closes
+ ❯ sumKnown score.ts:70:56
+ ❯ costOf score.ts:80:7
+ ❯ gapStatus score.ts:89:16
+ ❯ ownerO1 score.ts:99:27
+ ❯ tallyO1 score.ts:128:28
+ ❯ scoreO1 score.ts:148:14
+ ❯ score.test.ts:280:12
+ FAIL  score.test.ts > O5 > reports the same count among the owners who count for O1, with no pass mark
+ ❯ sumKnown score.ts:70:56
+ ❯ costOf score.ts:80:7
+ ❯ gapStatus score.ts:89:16
+ ❯ ownerO1 score.ts:99:27
+ ❯ score.ts:242:37
+ ❯ among score.ts:242:23
+ ❯ out score.ts:251:14
+ ❯ scoreO5 score.ts:255:23
+ FAIL  score.test.ts > owners reported beside the tests > an owner outside the who is scored by the same rules and reported beside, test by test
+ ❯ score.test.ts:368:12
+ FAIL  score.test.ts > P1: the verdict > P1, more practices than places: a sixth practice fills no place, and no extra-round place either
+ ❯ score.test.ts:467:28
+ FAIL  score.test.ts > P1: the verdict > P1, mostly no dates: marked when more than half of the clients closed had no date, and not at exactly half
+ ❯ score.test.ts:473:12
+ FAIL  score.test.ts > P1: the fee, and what replaces the statement's figures > P1, the fee with 3 practices: middle count 2, middle fee $4,250, middle total $8,500
+ ❯ p1Figures score.ts:430:30
+ ❯ score.test.ts:484:15
+ FAIL  score.test.ts > P1: the fee, and what replaces the statement's figures > holds when the middles sit inside the statement's ranges
+ ❯ p1Figures score.ts:430:30
+ ❯ score.test.ts:492:15
+ FAIL  score.test.ts > P1: the fee, and what replaces the statement's figures > P1, the fee with 2 practices: not tested, and the statement keeps its figures
+ ❯ p1Figures score.ts:430:30
+ ❯ score.test.ts:498:15
+ FAIL  score.test.ts > P1: the fee, and what replaces the statement's figures > 3 count but one can't give its fees: the fee and the total are not tested, the count is
+ ❯ p1Figures score.ts:430:30
+ ❯ score.test.ts:505:15
+ FAIL  score.test.ts > P1: the fee, and what replaces the statement's figures > P1, the fee and a practice beyond the places: the figures and the hand-over sign are read on the practices in P1's places only
+ ❯ p1Figures score.ts:430:30
+ ❯ score.test.ts:514:12
+ FAIL  score.test.ts > P1: the fee, and what replaces the statement's figures > after an extra round, the figures are read on all 10 places
+ ❯ p1Figures score.ts:430:30
+ ❯ score.test.ts:525:12
+ FAIL  score.test.ts > P4: one practice > P4, a tool that is too new: left out of the share as too new to say
+ ❯ score.test.ts:557:80
+ FAIL  score.test.ts > P4: one practice > too new to say as well when no new client has asked since the tool started
+ ❯ score.test.ts:561:87
+ FAIL  score.test.ts > P4: one practice > P4, an answer the practice can't give: not measured, and left out of the share
+ ❯ score.test.ts:564:81
+ FAIL  score.test.ts > P4: one practice > is left out when it wasn't asked
+ ❯ score.test.ts:588:56
+ FAIL  score.test.ts > P4: the verdict > is not finished while the first round is open, however many practices in the group have been reached
+ ❯ score.test.ts:611:82
+ FAIL  score.test.ts > P4: the verdict > an extra round takes up to 5 more practices, and only from the extra round
+ ❯ score.test.ts:618:35
+ FAIL  score.test.ts > P4: the verdict > P4, an extra round with no answer that can be scored: not tested, and the result says why
+ ❯ score.test.ts:623:36
+ FAIL  score.test.ts > P4: the verdict > P4 only matters if P1 passes
+ ❯ score.test.ts:630:12
+ FAIL  score.test.ts > P5: one practice > P5, never considered, bar not confirmed: left out of the share
+ ❯ score.test.ts:657:91
+ FAIL  score.test.ts > P5: one practice > is left out when it wasn't asked
+ ❯ score.test.ts:666:39
+ FAIL  score.test.ts > practices reported apart > a practice outside the group is scored by the same rules and reported apart, test by test
+ ❯ score.test.ts:713:12
+ Test Files  1 failed (1)
+      Tests  55 failed | 46 passed (101)
+   Start at  15:28:40
+   Duration  761ms (tests 56%, import 27%, transform 13%, worker 5%)
+
+----------------------------------------------------------------
+The same tests at 10:28 UTC, after ONE change to score.ts: a gap's cost read as two named parts (interest and fees; lost discounts).
+Nothing else in score.ts had changed. What still fails below is a rule the code did not follow or a report it did not give.
+
+ × score.test.ts > O1: the verdict > O1, the guard and shortfalls of unknown cause: those owners are on neither side of the guard 6ms
+   → expected { test: 'O1', …(8) } to match object { verdict: 'extra round', …(4) }
+ × score.test.ts > O1: the verdict > owners whose shortfalls have no known cause can't water the guard down either 1ms
+   → expected { test: 'O1', …(8) } to match object { verdict: 'not tested', guard: true }
+ × score.test.ts > O1: the verdict > O1, more owners than places: the first 10 fill the places, and the rest of the first round fill no extra-round place 1ms
+   → expected { test: 'O1', verdict: 'pass', …(7) } to match object { verdict: 'extra round', …(4) }
+ × score.test.ts > O1: the verdict > an extra round takes its first 5 owners, in the order talked to 0ms
+   → expected { test: 'O1', verdict: 'fail', …(7) } to match object { verdict: 'fail', places: 15, …(2) }
+ × score.test.ts > owners reported beside the tests > an owner outside the who is scored by the same rules and reported beside, test by test 0ms
+   → ownersBeside is not a function
+ × score.test.ts > P1: the verdict > P1, more practices than places: a sixth practice fills no place, and no extra-round place either 0ms
+   → expected { test: 'P1', verdict: 'pass', …(5) } to match object { verdict: 'extra round', …(3) }
+ × score.test.ts > P1: the verdict > P1, mostly no dates: marked when more than half of the clients closed had no date, and not at exactly half 0ms
+   → mostlyNoDates is not a function
+ × score.test.ts > P1: the fee, and what replaces the statement's figures > P1, the fee with 3 practices: middle count 2, middle fee $4,250, middle total $8,500 1ms
+   → practices.filter is not a function
+ × score.test.ts > P1: the fee, and what replaces the statement's figures > holds when the middles sit inside the statement's ranges 0ms
+   → practices.filter is not a function
+ × score.test.ts > P1: the fee, and what replaces the statement's figures > P1, the fee with 2 practices: not tested, and the statement keeps its figures 0ms
+   → practices.filter is not a function
+ × score.test.ts > P1: the fee, and what replaces the statement's figures > 3 count but one can't give its fees: the fee and the total are not tested, the count is 0ms
+   → practices.filter is not a function
+ × score.test.ts > P1: the fee, and what replaces the statement's figures > P1, the fee and a practice beyond the places: the figures and the hand-over sign are read on the practices in P1's places only 0ms
+   → practices.filter is not a function
+ × score.test.ts > P1: the fee, and what replaces the statement's figures > after an extra round, the figures are read on all 10 places 0ms
+   → practices.filter is not a function
+ × score.test.ts > P4: one practice > P4, a tool that is too new: left out of the share as too new to say 1ms
+   → expected 'left out' to be 'too new to say' // Object.is equality
+ × score.test.ts > P4: one practice > too new to say as well when no new client has asked since the tool started 0ms
+   → expected 'left out' to be 'too new to say' // Object.is equality
+ × score.test.ts > P4: one practice > P4, an answer the practice can't give: not measured, and left out of the share 0ms
+   → expected 'left out' to be 'not measured' // Object.is equality
+ × score.test.ts > P4: one practice > is left out when it wasn't asked 0ms
+   → expected 'left out' to be 'not asked' // Object.is equality
+ × score.test.ts > P4: the verdict > is not finished while the first round is open, however many practices in the group have been reached 0ms
+   → expected 'pass' to be 'not finished' // Object.is equality
+ × score.test.ts > P4: the verdict > an extra round takes up to 5 more practices, and only from the extra round 0ms
+   → expected { test: 'P4', verdict: 'pass', …(3) } to match object { verdict: 'pass', share: 9, …(2) }
+ × score.test.ts > P4: the verdict > P4, an extra round with no answer that can be scored: not tested, and the result says why 0ms
+   → expected { test: 'P4', …(4) } to match object { verdict: 'not tested', …(4) }
+ × score.test.ts > P4: the verdict > P4 only matters if P1 passes 0ms
+   → p4Bearing is not a function
+ × score.test.ts > P5: one practice > P5, never considered, bar not confirmed: left out of the share 0ms
+   → expected 'left out' to be 'never considered' // Object.is equality
+ × score.test.ts > P5: one practice > is left out when it wasn't asked 0ms
+   → expected 'left out' to be 'not asked' // Object.is equality
+ × score.test.ts > practices reported apart > a practice outside the group is scored by the same rules and reported apart, test by test 0ms
+   → practicesBeside is not a function
+ FAIL  score.test.ts > O1: the verdict > O1, the guard and shortfalls of unknown cause: those owners are on neither side of the guard
+ FAIL  score.test.ts > O1: the verdict > owners whose shortfalls have no known cause can't water the guard down either
+ FAIL  score.test.ts > O1: the verdict > O1, more owners than places: the first 10 fill the places, and the rest of the first round fill no extra-round place
+ FAIL  score.test.ts > O1: the verdict > an extra round takes its first 5 owners, in the order talked to
+ FAIL  score.test.ts > owners reported beside the tests > an owner outside the who is scored by the same rules and reported beside, test by test
+ FAIL  score.test.ts > P1: the verdict > P1, more practices than places: a sixth practice fills no place, and no extra-round place either
+ FAIL  score.test.ts > P1: the verdict > P1, mostly no dates: marked when more than half of the clients closed had no date, and not at exactly half
+ FAIL  score.test.ts > P1: the fee, and what replaces the statement's figures > P1, the fee with 3 practices: middle count 2, middle fee $4,250, middle total $8,500
+ FAIL  score.test.ts > P1: the fee, and what replaces the statement's figures > holds when the middles sit inside the statement's ranges
+ FAIL  score.test.ts > P1: the fee, and what replaces the statement's figures > P1, the fee with 2 practices: not tested, and the statement keeps its figures
+ FAIL  score.test.ts > P1: the fee, and what replaces the statement's figures > 3 count but one can't give its fees: the fee and the total are not tested, the count is
+ FAIL  score.test.ts > P1: the fee, and what replaces the statement's figures > P1, the fee and a practice beyond the places: the figures and the hand-over sign are read on the practices in P1's places only
+ FAIL  score.test.ts > P1: the fee, and what replaces the statement's figures > after an extra round, the figures are read on all 10 places
+ FAIL  score.test.ts > P4: one practice > P4, a tool that is too new: left out of the share as too new to say
+ FAIL  score.test.ts > P4: one practice > too new to say as well when no new client has asked since the tool started
+ FAIL  score.test.ts > P4: one practice > P4, an answer the practice can't give: not measured, and left out of the share
+ FAIL  score.test.ts > P4: one practice > is left out when it wasn't asked
+ FAIL  score.test.ts > P4: the verdict > is not finished while the first round is open, however many practices in the group have been reached
+ FAIL  score.test.ts > P4: the verdict > an extra round takes up to 5 more practices, and only from the extra round
+ FAIL  score.test.ts > P4: the verdict > P4, an extra round with no answer that can be scored: not tested, and the result says why
+ FAIL  score.test.ts > P4: the verdict > P4 only matters if P1 passes
+ FAIL  score.test.ts > P5: one practice > P5, never considered, bar not confirmed: left out of the share
+ FAIL  score.test.ts > P5: one practice > is left out when it wasn't asked
+ FAIL  score.test.ts > practices reported apart > a practice outside the group is scored by the same rules and reported apart, test by test
+ Test Files  1 failed (1)
+      Tests  24 failed | 77 passed (101)
+   Start at  15:28:56
+
+=== 3. The second round's later tests (10 December 2026; written by Claude from its notes of the session: the terminal output of these four runs was not kept)
+
+- 10:47 UTC: dry-run.test.ts failed before derive.ts existed: "Cannot find module './derive.ts'".
+- 10:51 UTC: the first run against derive.ts passed 41 of 42 tests. The one failure was the test's own wrong expectation (3 places filled where the rule gives 2). The test was corrected, not the code.
+- 10:56 UTC: seven more tests failed before questionsIn, questionsNeverAsked and the five checks for answers that can't both be true existed. They passed once those were written.
+- 11:01 UTC: worked-cases.test.ts failed at "expected 37 to be 29" after eight rows were added to problem.md and before the test was rewritten for 37 rows and their fingerprints.

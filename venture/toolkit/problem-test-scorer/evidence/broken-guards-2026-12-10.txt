@@ -1,0 +1,104 @@
+Broken guards: venture/toolkit/problem-test-scorer (10 December 2026, by Claude)
+
+Each guard in score.ts was changed on a scratch copy outside the repo, the tests were run, and the copy was put back.
+A guard is proved only when at least one test fails with it broken. The repo's score.ts was never changed for this.
+
+Before any change (09:09 UTC): Test Files  1 passed (1); Tests  82 passed (82)
+
+1. the size floor lowered from $7,500 to $5,000
+   Tests  3 failed | 79 passed (82)
+2. the cost floor lowered from $375 to $250
+   Tests  2 failed | 80 passed (82)
+3. an unknown part of a cost treated as zero (so a known low part rules the gap out)
+   Tests  6 failed | 76 passed (82)
+4. the amount borrowed no longer taken as the least the gap can have been
+   Tests  1 failed | 81 passed (82)
+5. a gap from another cause counted as an O1 gap
+   Tests  2 failed | 80 passed (82)
+6. an owner with one gap that meets the test counts
+   Tests  8 failed | 74 passed (82)
+7. a low known cost plus an unknown cost left out instead of not counting
+   Tests  5 failed | 77 passed (82)
+8. any HVAC owner fills a place, whatever the state
+   Tests  1 failed | 81 passed (82)
+9. any trade fills a place
+   Tests  2 failed | 80 passed (82)
+10. O1's guard switched off
+   Tests  1 failed | 81 passed (82)
+11. O1's guard applied at exactly half
+   Tests  5 failed | 77 passed (82)
+12. O1 gives a verdict with 5 measured (the old 2 of 6 pass comes back with the next line)
+   Tests  1 failed | 81 passed (82)
+13. O1 passes with 2 owners who count
+   Tests  3 failed | 79 passed (82)
+14. O1 after the extra round read with 7 measured instead of 11
+   Tests  1 failed | 81 passed (82)
+15. O1 after the extra round passes at 3 in every 15
+   Tests  2 failed | 80 passed (82)
+16. too few owners reached scored anyway (O1)
+   Tests  2 failed | 80 passed (82)
+17. O2: knowing 8 days ahead still counts
+   Tests  1 failed | 81 passed (82)
+18. O2: 13 days on record still counts
+   Tests  1 failed | 81 passed (82)
+19. O2: invoices recorded nowhere still count
+   Tests  2 failed | 80 passed (82)
+20. O2 judged on 2 owners
+   Tests  1 failed | 81 passed (82)
+21. O2 needs more than half
+   Tests  1 failed | 81 passed (82)
+22. O5 passes at 2 of 10
+   Tests  1 failed | 81 passed (82)
+23. O5: an owner not asked question 2 fills a place
+   Tests  1 failed | 81 passed (82)
+24. P1: a client with no date left out of the month's count
+   Tests  1 failed | 81 passed (82)
+25. P1: one late month is enough
+   Tests  2 failed | 80 passed (82)
+26. P1: one client turned away is enough
+   Tests  1 failed | 81 passed (82)
+27. P1 passes at 1 of 5
+   Tests  1 failed | 81 passed (82)
+28. P1 after the extra round passes at 3 of 10
+   Tests  1 failed | 81 passed (82)
+29. the group takes a practice with 3 monthly contractor clients
+   Tests  2 failed | 80 passed (82)
+30. the group takes a practice that sends work outside the US
+   Tests  1 failed | 81 passed (82)
+31. a practice that is not measured fills a place
+   Tests  1 failed | 81 passed (82)
+32. the fee is tested on 2 practices
+   Tests  2 failed | 80 passed (82)
+33. a practice with a missing fee still enters the fee figures
+   Tests  1 failed | 81 passed (82)
+34. P4: a tool counts after 1 month
+   Tests  1 failed | 81 passed (82)
+35. P4: the practice's own counts are ignored
+   Tests  3 failed | 79 passed (82)
+36. P4: no new client needs to have asked
+   Tests  1 failed | 81 passed (82)
+37. P4: a change put down to something else still counts
+   Tests  1 failed | 81 passed (82)
+38. P4: exactly half passes
+   Tests  1 failed | 81 passed (82)
+39. P5: a confirmed bar no longer wins
+   Tests  3 failed | 79 passed (82)
+40. P5: never considered stays in the share
+   Tests  2 failed | 80 passed (82)
+41. P5: any reason counts
+   Tests  3 failed | 79 passed (82)
+42. P5 passes at half
+   Tests  1 failed | 81 passed (82)
+43. P4 and P5 judged on 1 practice
+   Tests  2 failed | 80 passed (82)
+44. P4 and P5: a tie or too few after the extra round forced to a verdict
+   Tests  4 failed | 78 passed (82)
+
+Restored (09:10 UTC): Test Files  1 passed (1); Tests  82 passed (82)
+
+Guards with no failing test: none
+
+The first run of this script, at 09:08 UTC with 81 tests, found one guard with no failing test: number 12 (the least
+number of owners measured for a first-round verdict). A test was added to score.test.ts ("with 6 measured the first round
+gives no verdict, even when 3 count or none does"), and the run above, at 09:09 UTC with 82 tests, is the second.
+The script is kept outside the repo; each change it makes is named in the list above.

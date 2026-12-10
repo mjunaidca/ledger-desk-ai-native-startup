@@ -45,7 +45,7 @@ find firms -> read each firm's own site -> draft one sentence and a subject
 | Sheet layout and every formula | `sheet.md` | Yes |
 | The message and the rules for its one personal sentence | `message.md` | Yes |
 | The guide pages | `guide-page/template.html` (heating and air), `guide-page/template-plumbing.html`, `guide-page/template-electrical.html`; the real runs behind the two new ones are in `guide-page/trade-runs.md`. For bookkeeping practices: `guide-page/template-practice.html`, with its runs in `guide-page/practice-runs.md` | Yes (the generic pages; per-firm copies are private) |
-| Page builders | `scripts/build_pages.py` (one page per firm, from the template of the firm's trade) and `scripts/build_trade_templates.py` (the plumbing and electrical templates from the heating and air one) | Yes |
+| Page builders | `scripts/build_pages.py` (one page per firm, from the template of the firm's trade), `scripts/build_trade_templates.py` (the plumbing and electrical templates from the heating and air one) and `scripts/fill_sender.py` (puts the sender's first name into a page; the templates hold the slot `{{SENDER_FIRST_NAME}}` and not the name, from 10 December 2026), with `scripts/test_fill_sender.py` | Yes |
 | Tracker (IDs and statuses only) and its checker | `venture/evidence/discovery-tracker.csv`, `venture/toolkit/discovery-tracker-check/` | Yes |
 | Mark a row sent, or undo it | `scripts/mark_sent.py` | Yes |
 | Morning report | `scripts/morning_report.py`, `tasks/morning-report.prompt.md` | Yes |
@@ -97,6 +97,9 @@ The founder decides who is contacted, approves every message and every batch, re
 | | Guard broken on purpose: template that names our product | Stopped: "page contains 'Ledger Desk'" |
 | | Guard broken on purpose: template missing the name slot | Stopped |
 | | Guard broken on purpose: same ID twice | Stopped |
+| `scripts/fill_sender.py` and `scripts/build_pages.py`, changed on 10 December 2026 so the sender's first name is given when a page is built and is no longer in the templates | 12 tests in `scripts/test_fill_sender.py`, written first, with made-up firms and a made-up name | 11 of 12 failed before the change (`evidence/failing-first-sender-slot-2026-12-10.txt`; the twelfth passed only because the script did not exist yet, and guard 3 below shows it fail); 12 of 12 pass after (`evidence/passing-12-sender-slot-2026-12-10.txt`) |
+| | The same pages as before: two made-up firms on each of the three owner templates, and the practice page, built with the committed files and with the changed ones | 7 of 7 pages byte for byte the same; the two trade templates equal a fresh build from the new base (`evidence/same-pages-proof-sender-slot-2026-12-10.txt`) |
+| | Six guards broken on purpose in a copy: any text accepted as the name; no check that the slot is there once; writing over the template allowed; a fixed name put back in a template; the build not filling the slot; the name checked only after the pages are written | Each one made at least one test fail (`evidence/broken-guards-sender-slot-2026-12-10.txt`) |
 
 `scripts/mark_sent.py`, run on a copy of the tracker on the founder's Mac at 18:12 UTC (the real tracker was compared before and after and was untouched):
 
@@ -133,3 +136,7 @@ Not tested: a full rebuild by someone who was not there. The first person to reb
 - The numbers for plumbing and electrical owners: `venture/docs/discovery/target-profile.md` still says "not decided".
 - Answered on 7 December 2026: firms found by web search count toward the 200 (18:56 UTC); at least 50 first messages a day and 8 towns a day for the lead finder (19:08 UTC).
 - One guide link opened in a private window on a phone, to see what an owner sees.
+
+## Assumed by Claude
+
+- 10 December 2026 (the sender's first-name slot): the tests table above is still the place for a later change's tests, although its heading says 7 December 2026.

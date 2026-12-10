@@ -1,0 +1,725 @@
+Broken guards, round 2: venture/toolkit/problem-test-scorer (10 December 2026, by Claude) - first run, before any test was added for it
+
+Each line below is one deliberate break: a rule in score.ts, a reading or a check in derive.ts, a check in dry-run.ts,
+or a change to a document or the case file that the tests read (problem.md, interview-guide.md, consent.md, cases.json).
+Each was made on a scratch copy outside the repo, the whole test suite was run, and the copy was put back before the next.
+A guard is proved only when at least one test fails with it broken. The repo's own files were never changed for this.
+'not an assertion' marks a run where a test failed on an error thrown by the broken code, not on a failed expectation.
+
+Before any change (11:12 UTC): Test Files  3 passed (3); Tests  157 passed (157)
+
+--- score.ts
+1. O1: the size floor lowered from $7,500 to $5,000
+   Tests  4 failed | 153 passed (157)
+   caught by: has no mismatch; is ruled out one dollar under either floor ...
+2. O1: the cost floor lowered from $375 to $250
+   Tests  2 failed | 155 passed (157)
+   caught by: O1, part of a cost: stated parts that already reach $375 meet the floor; is ruled out one dollar under either floor
+3. O1: a cost ruled out when only one of its two parts is stated
+   Tests  9 failed | 148 passed (157)
+   caught by: O1, part of a cost: stated parts that already reach $375 meet the floor; O1, some left out: 6 measured gives no verdict and the extra round follows (it was a pass at 2 of 6) ...
+4. O1: an unknown part of a cost treated as zero, so any cost under the floor is ruled out
+   Tests  9 failed | 148 passed (157)
+   caught by: O1, part of a cost: stated parts that already reach $375 meet the floor; O1, some left out: 6 measured gives no verdict and the extra round follows (it was a pass at 2 of 6) ...
+5. O1: stated parts of a cost that already reach $375 no longer meet the floor while a part is unknown
+   Tests  2 failed | 155 passed (157)
+   caught by: O1, part of a cost: stated parts that already reach $375 meet the floor; a cost is ruled out only when both parts are stated: $90 in interest and fees with the discount never asked is unknown
+6. O1: the amount borrowed no longer taken as the least the gap can have been
+   Tests  1 failed | 156 passed (157)
+   caught by: takes the amount borrowed as the least the gap can have been
+7. O1: the $7,500 read against the amount borrowed even when the owner says how much they were short by
+   Tests  2 failed | 155 passed (157)
+   caught by: is ruled out one dollar under either floor; reads the $7,500 against how much the owner was short by, not how much was borrowed
+8. O1: a gap from another cause counted as an O1 gap
+   Tests  3 failed | 154 passed (157)
+   caught by: has no mismatch; ignores a gap from another cause ...
+9. O1: a gap whose cause the owner can't give counted as meeting the test
+   Tests  2 failed | 155 passed (157)
+   caught by: O1, the guard and shortfalls of unknown cause: those owners are on neither side of the guard; is unknown when the owner can't say what caused it
+10. O1: a gap ruled out only when both its size and its cost are too low
+   Tests  10 failed | 147 passed (157)
+   caught by: O1, one cost known and low: doesn't count, and stays in the total; O1, part of a cost: stated parts that already reach $375 meet the floor ...
+11. O1: a gap meets the test on size or cost alone
+   Tests  15 failed | 142 passed (157)
+   caught by: O1, a size the owner can't give: not measured; O1, part of a cost: stated parts that already reach $375 meet the floor ...
+12. O1: an owner with one gap that meets the test counts
+   Tests  10 failed | 147 passed (157)
+   caught by: O1, a card and a line for one shortfall: one gap of $12,000, not two; O1, a size the owner can't give: not measured ...
+13. O1: a low known cost plus an unknown cost left out instead of not counting
+   Tests  6 failed | 151 passed (157)
+   caught by: O1, a card and a line for one shortfall: one gap of $12,000, not two; O1, one cost known and low: doesn't count, and stays in the total ...
+14. O1: an owner never asked B put in the total as not counting
+   Tests  1 failed | 156 passed (157)
+   caught by: is not measured when B was never asked
+15. the who: any state fills a place
+   Tests  2 failed | 155 passed (157)
+   caught by: an owner outside the who is scored by the same rules and reported beside, test by test; only an HVAC owner in Florida or Arizona with 5 to 20 on the payroll
+16. the who: any trade fills a place
+   Tests  3 failed | 154 passed (157)
+   caught by: a plumbing owner who counts is reported beside and fills no place; an owner outside the who is scored by the same rules and reported beside, test by test ...
+17. the who: fewer than 5 on the payroll fills a place
+   Tests  1 failed | 156 passed (157)
+   caught by: only an HVAC owner in Florida or Arizona with 5 to 20 on the payroll
+18. the who: more than 20 on the payroll fills a place
+   Tests  2 failed | 155 passed (157)
+   caught by: an owner outside the who is scored by the same rules and reported beside, test by test; only an HVAC owner in Florida or Arizona with 5 to 20 on the payroll
+19. O1: the guard switched off
+   Tests  2 failed | 155 passed (157)
+   caught by: O1, the guard applies: more than half of the owners with 2 big gaps can't be scored on cost; owners whose shortfalls have no known cause can't water the guard down either
+20. O1: the guard applied at exactly half
+   Tests  5 failed | 152 passed (157)
+   caught by: 1 or none of 10 fails outright; O1, some left out: 6 measured gives no verdict and the extra round follows (it was a pass at 2 of 6) ...
+21. O1: the guard counts big shortfalls of unknown cause
+   Tests  2 failed | 155 passed (157)
+   caught by: O1, the guard and shortfalls of unknown cause: those owners are on neither side of the guard; owners whose shortfalls have no known cause can't water the guard down either
+22. O1: the guard not read again after the extra round
+   Tests  157 passed (157)   <-- NO TEST FAILED
+23. O1: a verdict in the first round with 5 measured
+   Tests  2 failed | 155 passed (157)
+   caught by: O1, the guard and shortfalls of unknown cause: those owners are on neither side of the guard; with 6 measured the first round gives no verdict, even when 3 count or none does
+24. O1: passes with 2 owners who count
+   Tests  6 failed | 151 passed (157)
+   caught by: O1, more owners than places: the first 10 fill the places, and the rest of the first round fill no extra-round place; O1, one short: 2 of 10 gets 5 more owners, once; then 4 of 15 passes and 3 of 15 fails ...
+25. O1: fails at 2 of 10 with no extra round
+   Tests  6 failed | 151 passed (157)
+   caught by: O1, more owners than places: the first 10 fill the places, and the rest of the first round fill no extra-round place; O1, one short: 2 of 10 gets 5 more owners, once; then 4 of 15 passes and 3 of 15 fails ...
+26. O1: after the extra round read with 7 measured
+   Tests  1 failed | 156 passed (157)
+   caught by: after the extra round, 12 measured need 4 and 10 or fewer measured is not tested
+27. O1: after the extra round the mark is 3 whatever the number measured
+   Tests  3 failed | 154 passed (157)
+   caught by: O1, one short: 2 of 10 gets 5 more owners, once; then 4 of 15 passes and 3 of 15 fails; after the extra round the marks are the table's: 4 for 12 to 15 measured and 3 for 11, which is 4 in every 15 by dividing ...
+28. O1: after the extra round the mark is 4 at 11 measured
+   Tests  2 failed | 155 passed (157)
+   caught by: O1, the same group after the extra round: 3 of 11 passes, 2 of 11 fails; after the extra round the marks are the table's: 4 for 12 to 15 measured and 3 for 11, which is 4 in every 15 by dividing
+29. O1: too few owners reached, scored anyway
+   Tests  3 failed | 154 passed (157)
+   caught by: O1, too few owners reached: 8 owners by the closing day is not tested, whatever they said; a plumbing owner who counts is reported beside and fills no place ...
+30. O1: a first round still open and short of 10 called not tested
+   Tests  3 failed | 154 passed (157)
+   caught by: O1, too few owners reached: 8 owners by the closing day is not tested, whatever they said; a plumbing owner who counts is reported beside and fills no place ...
+31. places: owners of the first round beyond its 10 places fill the extra round's places
+   Tests  2 failed | 155 passed (157)
+   caught by: O1, more owners than places: the first 10 fill the places, and the rest of the first round fill no extra-round place; P1, more practices than places: a sixth practice fills no place, and no extra-round place either
+32. places: an extra round takes more than 5
+   Tests  1 failed | 156 passed (157)
+   caught by: an extra round takes its first 5 owners, in the order talked to
+33. places: people of the first round beyond its places are not reported
+   Tests  2 failed | 155 passed (157)
+   caught by: O1, more owners than places: the first 10 fill the places, and the rest of the first round fill no extra-round place; P1, more practices than places: a sixth practice fills no place, and no extra-round place either
+34. O1: the extra round read before it has its 5 owners
+   Tests  7 failed | 150 passed (157)
+   caught by: O1, more owners than places: the first 10 fill the places, and the rest of the first round fill no extra-round place; O1, one short: 2 of 10 gets 5 more owners, once; then 4 of 15 passes and 3 of 15 fails ...
+35. O1: an extra round that closed short of 5 still waits
+   Tests  1 failed | 156 passed (157)
+   caught by: an extra round that can't reach 5 more owners is not tested once it closes
+36. O1: owners outside the who not reported beside
+   Tests  1 failed | 156 passed (157)
+   caught by: a plumbing owner who counts is reported beside and fills no place
+37. O2: knowing 8 days ahead still counts
+   Tests  1 failed | 156 passed (157)
+   caught by: one owner: counts at 7 days and 14 days, not at 8 or 13
+38. O2: 13 days on record still counts
+   Tests  1 failed | 156 passed (157)
+   caught by: one owner: counts at 7 days and 14 days, not at 8 or 13
+39. O2: invoices recorded nowhere still count
+   Tests  2 failed | 155 passed (157)
+   caught by: one owner: an answer they can't give leaves them not measured, unless another answer rules them out; one owner: invoices recorded nowhere, or none past due, doesn't count
+40. O2: an owner with no past-due invoice that week still counts
+   Tests  1 failed | 156 passed (157)
+   caught by: one owner: invoices recorded nowhere, or none past due, doesn't count
+41. O2: an owner who can't give an answer counts
+   Tests  3 failed | 154 passed (157)
+   caught by: O2, some not measured: 3 of 5 measured passes; has no mismatch ...
+42. O2: an owner with no short week put in the share
+   Tests  7 failed | 150 passed (157)
+   caught by: O2, some not measured: 3 of 5 measured passes; O2, too few: 2 owners with a short week is too few to judge; still fewer than 3 after the extra round is not tested ...
+43. O2: an owner never asked about a short week treated as having none
+   Tests  1 failed | 156 passed (157)
+   caught by: one owner: an answer they can't give leaves them not measured, unless another answer rules them out
+44. O2: judged on 2 owners
+   Tests  1 failed | 156 passed (157)
+   caught by: O2, too few: 2 owners with a short week is too few to judge; still fewer than 3 after the extra round is not tested
+45. O2: needs more than half
+   Tests  1 failed | 156 passed (157)
+   caught by: exactly half passes
+46. O2: after the extra round judged on fewer than 3
+   Tests  1 failed | 156 passed (157)
+   caught by: O2, too few: 2 owners with a short week is too few to judge; still fewer than 3 after the extra round is not tested
+47. O2: after the extra round needs more than half
+   Tests  157 passed (157)   <-- NO TEST FAILED
+48. O2: too few owners reached, scored anyway
+   Tests  1 failed | 156 passed (157)
+   caught by: gives no verdict from four people on either side
+49. O2: the extra round read before it has its 5 owners
+   Tests  1 failed | 156 passed (157)
+   caught by: O2, too few: 2 owners with a short week is too few to judge; still fewer than 3 after the extra round is not tested
+50. O2: an extra round that closed short of 5 still waits
+   Tests  157 passed (157)   <-- NO TEST FAILED
+51. O5: passes at 2 of 10
+   Tests  2 failed | 155 passed (157)
+   caught by: 2 of 10 gets 5 more owners; then 4 of 15 passes and 3 of 15 fails; O1, more owners than places: the first 10 fill the places, and the rest of the first round fill no extra-round place
+52. O5: fails at 2 of 10 with no extra round
+   Tests  2 failed | 155 passed (157)
+   caught by: 2 of 10 gets 5 more owners; then 4 of 15 passes and 3 of 15 fails; O1, more owners than places: the first 10 fill the places, and the rest of the first round fill no extra-round place
+53. O5: after the extra round passes at 3 of 15
+   Tests  1 failed | 156 passed (157)
+   caught by: 2 of 10 gets 5 more owners; then 4 of 15 passes and 3 of 15 fails
+54. O5: an owner not asked question 2 fills a place
+   Tests  1 failed | 156 passed (157)
+   caught by: an owner who wasn't asked question 2 doesn't fill a place
+55. O5: the count among O1's owners taken over every owner
+   Tests  1 failed | 156 passed (157)
+   caught by: reports the same count among the owners who count for O1, with no pass mark
+56. O5: too few owners reached, scored anyway
+   Tests  2 failed | 155 passed (157)
+   caught by: an owner who wasn't asked question 2 doesn't fill a place; gives no verdict from four people on either side
+57. O5: the extra round read before it has its 5 owners
+   Tests  2 failed | 155 passed (157)
+   caught by: 2 of 10 gets 5 more owners; then 4 of 15 passes and 3 of 15 fails; O1, more owners than places: the first 10 fill the places, and the rest of the first round fill no extra-round place
+58. O5: an extra round that closed short of 5 still waits
+   Tests  157 passed (157)   <-- NO TEST FAILED
+59. owners beside: everyone listed, not only owners outside the who
+   Tests  1 failed | 156 passed (157)
+   caught by: an owner outside the who is scored by the same rules and reported beside, test by test
+60. the group: a practice outside the US is in it
+   Tests  1 failed | 156 passed (157)
+   caught by: at least 5 monthly contractor clients, 1 to 10 staff, in the US, no work sent outside the US
+61. the group: more than 10 staff is in it
+   Tests  1 failed | 156 passed (157)
+   caught by: at least 5 monthly contractor clients, 1 to 10 staff, in the US, no work sent outside the US
+62. the group: no staff number needed
+   Tests  157 passed (157)   <-- NO TEST FAILED
+63. the group: fewer than 5 monthly contractor clients is in it
+   Tests  3 failed | 154 passed (157)
+   caught by: a practice outside the group is scored by the same rules and reported apart, test by test; a practice that is not measured, or not in the group, fills no place ...
+64. the group: a practice that sends work outside the US is in it
+   Tests  3 failed | 154 passed (157)
+   caught by: P4, an extra round with no answer that can be scored: not tested, and the result says why; a practice outside the group is scored by the same rules and reported apart, test by test ...
+65. the group: a practice not asked where its work goes is in it
+   Tests  1 failed | 156 passed (157)
+   caught by: at least 5 monthly contractor clients, 1 to 10 staff, in the US, no work sent outside the US
+66. P1: a client with no date left out of the month's count
+   Tests  1 failed | 156 passed (157)
+   caught by: P1, a client with no date: 2 late of 5 with 1 no date is 0.4, not a late month
+67. P1: a late month needs more than half
+   Tests  22 failed | 135 passed (157)
+   caught by: 1 of 5 gets 5 more practices, once; then 4 of 10 passes and 3 of 10 fails; 3 count but one can't give its fees: the fee and the total are not tested, the count is ...
+68. P1: a month with no client closed is a late month
+   Tests  157 passed (157)   <-- NO TEST FAILED
+69. P1: a month with the late count missing read as not late
+   Tests  3 failed | 154 passed (157)
+   caught by: a month the practice can't give is unknown; has no mismatch ...
+70. P1: one late month is enough
+   Tests  4 failed | 153 passed (157)
+   caught by: P1, a month the practice can't give: 2 late months meet the lateness part whatever the third was; has no mismatch ...
+71. P1: a month the practice can't give read as not late
+   Tests  4 failed | 153 passed (157)
+   caught by: P1, a month the practice can't give: 2 late months meet the lateness part whatever the third was; has no mismatch ...
+72. P1: one client turned away is enough
+   Tests  1 failed | 156 passed (157)
+   caught by: counts only with the lateness and 2 or more clients turned away for lack of room
+73. P1: a practice that can't say how many it turned away read as none
+   Tests  3 failed | 154 passed (157)
+   caught by: a practice that is not measured, or not in the group, fills no place; has no mismatch ...
+74. P1: a practice counts on lateness alone
+   Tests  3 failed | 154 passed (157)
+   caught by: a practice that is not measured, or not in the group, fills no place; counts only with the lateness and 2 or more clients turned away for lack of room ...
+75. P1: a practice with one part not met and the other unknown left out instead of not counting
+   Tests  4 failed | 153 passed (157)
+   caught by: counts only with the lateness and 2 or more clients turned away for lack of room; has no mismatch ...
+76. P1: 'mostly no dates' marked at exactly half
+   Tests  1 failed | 156 passed (157)
+   caught by: P1, mostly no dates: marked when more than half of the clients closed had no date, and not at exactly half
+77. P1: 'mostly no dates' read from the newest month alone
+   Tests  157 passed (157)   <-- NO TEST FAILED
+78. P1: 'mostly no dates' left out of the result
+   Tests  1 failed | 156 passed (157)
+   caught by: P1, mostly no dates: marked when more than half of the clients closed had no date, and not at exactly half
+79. P1: a practice that can't be measured fills a place
+   Tests  2 failed | 155 passed (157)
+   caught by: a practice that is not measured, or not in the group, fills no place; reports the practice outside the group apart: it fills no place
+80. P1: passes at 1 of 5
+   Tests  3 failed | 154 passed (157)
+   caught by: 1 of 5 gets 5 more practices, once; then 4 of 10 passes and 3 of 10 fails; P1, more practices than places: a sixth practice fills no place, and no extra-round place either ...
+81. P1: fails at 1 of 5 with no extra round
+   Tests  3 failed | 154 passed (157)
+   caught by: 1 of 5 gets 5 more practices, once; then 4 of 10 passes and 3 of 10 fails; P1, more practices than places: a sixth practice fills no place, and no extra-round place either ...
+82. P1: after the extra round passes at 3 of 10
+   Tests  1 failed | 156 passed (157)
+   caught by: 1 of 5 gets 5 more practices, once; then 4 of 10 passes and 3 of 10 fails
+83. P1: too few practices reached, scored anyway
+   Tests  4 failed | 153 passed (157)
+   caught by: P1, too few practices reached: 4 in the group by the closing day is not tested; P5, a short first round: 3 or 4 practices in the group by the closing day can still be read, where P1 can't ...
+84. P1: the extra round read before it has its 5 practices
+   Tests  2 failed | 155 passed (157)
+   caught by: 1 of 5 gets 5 more practices, once; then 4 of 10 passes and 3 of 10 fails; P1, more practices than places: a sixth practice fills no place, and no extra-round place either
+85. P1: an extra round that closed short of 5 still waits
+   Tests  157 passed (157)   <-- NO TEST FAILED
+86. P1: read on 10 places though the first round already gave a verdict
+   Tests  1 failed | 156 passed (157)
+   caught by: P1, the fee and a practice beyond the places: the figures and the hand-over sign are read on the practices in P1's places only
+87. P1: practices that can't be measured not reported
+   Tests  1 failed | 156 passed (157)
+   caught by: a practice that is not measured, or not in the group, fills no place
+88. P1: practices outside the group not reported apart
+   Tests  1 failed | 156 passed (157)
+   caught by: a practice that is not measured, or not in the group, fills no place
+89. P1's figures: read on every practice talked to, not on P1's places
+   Tests  2 failed | 155 passed (157)
+   caught by: P1, the fee and a practice beyond the places: the figures and the hand-over sign are read on the practices in P1's places only; after an extra round, the figures are read on all 10 places
+90. the hand-over sign: read on every practice talked to, not on P1's places
+   Tests  1 failed | 156 passed (157)
+   caught by: P1, the fee and a practice beyond the places: the figures and the hand-over sign are read on the practices in P1's places only
+91. the hand-over sign: a practice whose answer is unknown counted as a yes
+   Tests  157 passed (157)   <-- NO TEST FAILED
+92. P1's figures: tested on 2 practices
+   Tests  2 failed | 155 passed (157)
+   caught by: 3 count but one can't give its fees: the fee and the total are not tested, the count is; P1, the fee with 2 practices: not tested, and the statement keeps its figures
+93. P1's figures: a practice with a missing fee still enters the fee figures
+   Tests  1 failed | 156 passed (157)
+   caught by: 3 count but one can't give its fees: the fee and the total are not tested, the count is
+94. P1's figures: 'about 3' holds at 2
+   Tests  3 failed | 154 passed (157)
+   caught by: 3 count but one can't give its fees: the fee and the total are not tested, the count is; P1, the fee with 3 practices: middle count 2, middle fee $4,250, middle total $8,500 ...
+95. P1's figures: the fee holds from $3,000
+   Tests  157 passed (157)   <-- NO TEST FAILED
+96. P1's figures: the fee holds up to $7,000
+   Tests  157 passed (157)   <-- NO TEST FAILED
+97. P1's figures: the yearly total holds from $10,000
+   Tests  157 passed (157)   <-- NO TEST FAILED
+98. P1's figures: the yearly total holds up to $20,000
+   Tests  157 passed (157)   <-- NO TEST FAILED
+99. P1's figures: the middle of two figures taken as the lower one
+   Tests  2 failed | 155 passed (157)
+   caught by: P1, the fee and a practice beyond the places: the figures and the hand-over sign are read on the practices in P1's places only; P1, the fee with 3 practices: middle count 2, middle fee $4,250, middle total $8,500
+100. P4: a tool counts after 1 month
+   Tests  2 failed | 155 passed (157)
+   caught by: P4, a tool that is too new: left out of the share as too new to say; has no mismatch
+101. P4: no new client needs to have asked
+   Tests  1 failed | 156 passed (157)
+   caught by: too new to say as well when no new client has asked since the tool started
+102. P4: the practice's own counts are ignored
+   Tests  4 failed | 153 passed (157)
+   caught by: P4, the counts disagree: doesn't count for P4, and meets P1's lateness part; a practice that counts for P1 can never count for P4 ...
+103. P4: a change put down to something else still counts
+   Tests  1 failed | 156 passed (157)
+   caught by: doesn't count with no tool, with one outcome ended, or when the change is put down to something else
+104. P4: turned-away work needn't have ended
+   Tests  1 failed | 156 passed (157)
+   caught by: doesn't count with no tool, with one outcome ended, or when the change is put down to something else
+105. P4: late closes needn't have ended, by what the practice says
+   Tests  157 passed (157)   <-- NO TEST FAILED
+106. P4: no late closes before the tool needed
+   Tests  1 failed | 156 passed (157)
+   caught by: doesn't count with no tool, with one outcome ended, or when the change is put down to something else
+107. P4: no turned-away work before the tool needed
+   Tests  157 passed (157)   <-- NO TEST FAILED
+108. P4: a tool of unknown age counts
+   Tests  1 failed | 156 passed (157)
+   caught by: P4, an answer the practice can't give: not measured, and left out of the share
+109. P4: an unknown number of new clients counts
+   Tests  1 failed | 156 passed (157)
+   caught by: P4, an answer the practice can't give: not measured, and left out of the share
+110. P4: a month the practice can't give is passed over
+   Tests  1 failed | 156 passed (157)
+   caught by: P4, an answer the practice can't give: not measured, and left out of the share
+111. P4: 'not measured' put back in the share as not counting
+   Tests  1 failed | 156 passed (157)
+   caught by: P4, an answer the practice can't give: not measured, and left out of the share
+112. P4: 'too new to say' put in the share as not counting
+   Tests  3 failed | 154 passed (157)
+   caught by: P4, a tool that is too new: left out of the share as too new to say; has no mismatch ...
+113. P4: a practice not asked put in the share
+   Tests  5 failed | 152 passed (157)
+   caught by: P4, an extra round with no answer that can be scored: not tested, and the result says why; P4, exactly half: one extra round; still exactly half, or no new answer, is not tested ...
+114. P4: exactly half passes
+   Tests  3 failed | 154 passed (157)
+   caught by: P4, an extra round with no answer that can be scored: not tested, and the result says why; P4, exactly half: one extra round; still exactly half, or no new answer, is not tested ...
+115. P5: a confirmed bar no longer wins
+   Tests  4 failed | 153 passed (157)
+   caught by: P5, a bar and a fixable reason: the confirmed bar wins; P5, clear: 3 of 5 in the share passes at 0.6 ...
+116. P5: 'never considered' stays in the share
+   Tests  3 failed | 154 passed (157)
+   caught by: P5, never considered, bar not confirmed: left out of the share; P5, one usable answer: too few to judge, then not tested ...
+117. P5: any reason counts
+   Tests  5 failed | 152 passed (157)
+   caught by: 2 of 3 and 3 of 4 pass; 2 of 4 and 3 of 6 fail; P5, a short first round: 3 or 4 practices in the group by the closing day can still be read, where P1 can't ...
+118. P5: a practice not asked put in the share
+   Tests  7 failed | 150 passed (157)
+   caught by: 2 of 3 and 3 of 4 pass; 2 of 4 and 3 of 6 fail; P5, a short first round: 3 or 4 practices in the group by the closing day can still be read, where P1 can't ...
+119. P5: passes at half
+   Tests  2 failed | 155 passed (157)
+   caught by: 2 of 3 and 3 of 4 pass; 2 of 4 and 3 of 6 fail; is read on every practice in the group in the first round, a sixth and a seventh included
+120. P4 and P5: judged on 1 answer in the first round
+   Tests  2 failed | 155 passed (157)
+   caught by: P5, one usable answer: too few to judge, then not tested; fewer than 3 in the share is too few to judge, then not tested
+121. P4 and P5: judged on 1 answer after the extra round
+   Tests  1 failed | 156 passed (157)
+   caught by: P5, one usable answer: too few to judge, then not tested
+122. P4 and P5: a tie or too few after the extra round forced to a verdict
+   Tests  5 failed | 152 passed (157)
+   caught by: P4, an extra round with no answer that can be scored: not tested, and the result says why; P4, exactly half: one extra round; still exactly half, or no new answer, is not tested ...
+123. P4 and P5: too few answers called a tie
+   Tests  3 failed | 154 passed (157)
+   caught by: P5, one usable answer: too few to judge, then not tested; fewer than 3 in the share is too few to judge, then not tested ...
+124. P4 and P5: a verdict before the first round is closed
+   Tests  3 failed | 154 passed (157)
+   caught by: P5, a short first round: 3 or 4 practices in the group by the closing day can still be read, where P1 can't; gives no verdict from four people on either side ...
+125. P4 and P5: a first round that closes with fewer than 5 in the group is not tested
+   Tests  4 failed | 153 passed (157)
+   caught by: P4, an answer the practice can't give: not measured, and left out of the share; P4, an extra round with no answer that can be scored: not tested, and the result says why ...
+126. P4 and P5: read on the first 5 practices only
+   Tests  3 failed | 154 passed (157)
+   caught by: 2 of 3 and 3 of 4 pass; 2 of 4 and 3 of 6 fail; is not finished while the first round is open, however many practices in the group have been reached ...
+127. P4 and P5: practices outside the group put in the share
+   Tests  157 passed (157)   <-- NO TEST FAILED
+128. P4 and P5: an extra round takes more than 5
+   Tests  1 failed | 156 passed (157)
+   caught by: an extra round takes up to 5 more practices, and only from the extra round
+129. P4 and P5: an extra round takes practices outside the group
+   Tests  1 failed | 156 passed (157)
+   caught by: P4, an extra round with no answer that can be scored: not tested, and the result says why
+130. P4 and P5: an extra round read while it is open and short of 5
+   Tests  157 passed (157)   <-- NO TEST FAILED
+131. P4 and P5: an extra round with its 5 not read until its closing day
+   Tests  157 passed (157)   <-- NO TEST FAILED
+132. P4 and P5: the answers an extra round added misreported
+   Tests  1 failed | 156 passed (157)
+   caught by: P4, an extra round with no answer that can be scored: not tested, and the result says why
+133. P4's bearing: read when P1 has not passed
+   Tests  1 failed | 156 passed (157)
+   caught by: P4 only matters if P1 passes
+134. P4's bearing: a P1 fail not told apart from no verdict
+   Tests  1 failed | 156 passed (157)
+   caught by: P4 only matters if P1 passes
+135. practices beside: everyone listed, not only practices outside the group
+   Tests  2 failed | 155 passed (157)
+   caught by: a practice outside the group is scored by the same rules and reported apart, test by test; reports the practice outside the group apart: it fills no place
+--- derive.ts
+136. reading: 'None' not read as 0
+   Tests  2 failed | 155 passed (157)
+   caught by: reads a count, and never a dollar figure as one; reads the record the case file holds from each of the eight conversations, with no problem found on the way
+137. reading: a dollar figure read as a count
+   Tests  1 failed | 156 passed (157)
+   caught by: reads a count, and never a dollar figure as one
+138. reading: a yes taken from anywhere in the answer
+   Tests  1 failed | 156 passed (157)
+   caught by: reads a yes or a no only from an answer that starts with one
+139. reading: a no taken from anywhere in the answer
+   Tests  1 failed | 156 passed (157)
+   caught by: reads a yes or a no only from an answer that starts with one
+140. reading: 'the end of' a month taken at its first day
+   Tests  5 failed | 152 passed (157)
+   caught by: catches a date changed in an answer: the days on the record no longer follow; catches an answer changed without its record ...
+141. reading: weeks counted at 4 to a month
+   Tests  2 failed | 155 passed (157)
+   caught by: reads how long ago in months: a year is 12, and weeks go at 30 days a month; reads the record the case file holds from each of the eight conversations, with no problem found on the way
+142. reading: a year counted as 10 months
+   Tests  2 failed | 155 passed (157)
+   caught by: reads how long ago in months: a year is 12, and weeks go at 30 days a month; reads the record the case file holds from each of the eight conversations, with no problem found on the way
+143. record: a close still not finished is not counted late
+   Tests  2 failed | 155 passed (157)
+   caught by: counts a close that is still not finished as late, and inside that month's clients; reads the record the case file holds from each of the eight conversations, with no problem found on the way
+144. record: a close still not finished is left out of the month's clients
+   Tests  2 failed | 155 passed (157)
+   caught by: counts a close that is still not finished as late, and inside that month's clients; reads the record the case file holds from each of the eight conversations, with no problem found on the way
+145. record: a whole close they did not pay for is not ruled out
+   Tests  1 failed | 156 passed (157)
+   caught by: needs a yes to 'Did you pay them for it?' before a whole close counts as handed over
+146. record: a whole close counted without knowing it was paid for
+   Tests  157 passed (157)   <-- NO TEST FAILED
+147. record: a whole close counted without knowing it was for a contractor client
+   Tests  157 passed (157)   <-- NO TEST FAILED
+148. record: someone who did part of the books counted as a whole close
+   Tests  157 passed (157)   <-- NO TEST FAILED
+149. record: a bar confirmed though it has ended, or they can't say
+   Tests  1 failed | 156 passed (157)
+   caught by: leaves a bar 'not confirmed' unless it is named, described, in force and covers every client
+150. record: a bar confirmed though it covers only some clients
+   Tests  1 failed | 156 passed (157)
+   caught by: leaves a bar 'not confirmed' unless it is named, described, in force and covers every client
+151. record: a bar confirmed though it doesn't forbid the work
+   Tests  157 passed (157)   <-- NO TEST FAILED
+152. record: a bar confirmed though they can't say what it says
+   Tests  157 passed (157)   <-- NO TEST FAILED
+153. record: a bar confirmed without asking which one
+   Tests  157 passed (157)   <-- NO TEST FAILED
+154. record: a bar they named read as no bar
+   Tests  2 failed | 155 passed (157)
+   caught by: leaves a bar 'not confirmed' unless it is named, described, in force and covers every client; reads the record the case file holds from each of the eight conversations, with no problem found on the way
+155. record: a fee range taken at its lower end
+   Tests  2 failed | 155 passed (157)
+   caught by: reads the record the case file holds from each of the eight conversations, with no problem found on the way; takes one range of fees at its midpoint for each client, and the number said with the reason over the number turned away
+156. record: every client turned away counted as turned away for lack of room
+   Tests  3 failed | 154 passed (157)
+   caught by: catches more clients turned away for lack of room than were turned away at all; reads the record the case file holds from each of the eight conversations, with no problem found on the way ...
+157. record: a turn-away for another reason counted as lack of room
+   Tests  157 passed (157)   <-- NO TEST FAILED
+158. record: nobody turned away not read as 0
+   Tests  157 passed (157)   <-- NO TEST FAILED
+159. record: any unpaid invoice read as past due
+   Tests  1 failed | 156 passed (157)
+   caught by: calls an invoice past due only when its due date is before the first day of the short week
+160. record: the short week's first day read from the week's name, not its date
+   Tests  4 failed | 153 passed (157)
+   caught by: catches a date changed in an answer: the days on the record no longer follow; catches an answer changed without its record ...
+161. record: 'no short week' not read from a no
+   Tests  1 failed | 156 passed (157)
+   caught by: reads the record the case file holds from each of the eight conversations, with no problem found on the way
+162. record: 'no one outside the firm' not read as no work sent abroad
+   Tests  1 failed | 156 passed (157)
+   caught by: reads the record the case file holds from each of the eight conversations, with no problem found on the way
+163. record: a 'no' to the lost discount not read as $0
+   Tests  2 failed | 155 passed (157)
+   caught by: catches an answer changed without its record; reads the record the case file holds from each of the eight conversations, with no problem found on the way
+164. record: interest and fees read from the first figure only
+   Tests  157 passed (157)   <-- NO TEST FAILED
+165. record: the size of a gap read from the amount borrowed
+   Tests  3 failed | 154 passed (157)
+   caught by: catches an answer changed without its record; catches more put on a card or a line than the owner was short by ...
+166. check: the number of times said in B is not checked against the gaps asked about
+   Tests  1 failed | 156 passed (157)
+   caught by: catches a count in B that the times asked about don't add up to
+167. check: a hand reading that rests on no answer passes
+   Tests  157 passed (157)   <-- NO TEST FAILED
+168. check: a hand reading tied to words nobody said passes
+   Tests  1 failed | 156 passed (157)
+   caught by: catches a hand reading that rests on no answer in the conversation
+169. check: causes read by hand are not counted against the causes asked for
+   Tests  157 passed (157)   <-- NO TEST FAILED
+170. check: a place read by hand with no question behind it passes (owners' 4)
+   Tests  157 passed (157)   <-- NO TEST FAILED
+171. check: where the outside help was based, read by hand with no question behind it, passes
+   Tests  157 passed (157)   <-- NO TEST FAILED
+172. check: where the outside help was based, asked and not read, passes
+   Tests  157 passed (157)   <-- NO TEST FAILED
+173. check: what the outside help did, read by hand with no question behind it, passes
+   Tests  157 passed (157)   <-- NO TEST FAILED
+174. check: what the outside help did, asked and not read, passes
+   Tests  157 passed (157)   <-- NO TEST FAILED
+175. check: tools read by hand are not counted against the tools asked about
+   Tests  157 passed (157)   <-- NO TEST FAILED
+176. check: 'put down to the tool' read by hand with no question behind it passes
+   Tests  157 passed (157)   <-- NO TEST FAILED
+177. check: 'put down to' asked and not read passes
+   Tests  157 passed (157)   <-- NO TEST FAILED
+178. check: a turn-away reason asked and not read passes
+   Tests  157 passed (157)   <-- NO TEST FAILED
+179. check: a turn-away reason read by hand with no question behind it passes
+   Tests  157 passed (157)   <-- NO TEST FAILED
+180. check: question 6 with no yes or no to 'ever looked' passes
+   Tests  157 passed (157)   <-- NO TEST FAILED
+181. check: question 6 without the bar question passes
+   Tests  157 passed (157)   <-- NO TEST FAILED
+182. check: a reason read by hand with 'What decided it?' not asked passes
+   Tests  157 passed (157)   <-- NO TEST FAILED
+183. check: 'What decided it?' asked and not read passes
+   Tests  157 passed (157)   <-- NO TEST FAILED
+184. check: a bar read by hand when they named none passes
+   Tests  1 failed | 156 passed (157)
+   caught by: catches a hand reading with no question behind it, and a question with no hand reading
+185. check: a bar they named and nobody read passes
+   Tests  157 passed (157)   <-- NO TEST FAILED
+186. check: a reason or a bar read by hand when question 6 was not asked passes
+   Tests  157 passed (157)   <-- NO TEST FAILED
+187. check: more on the card or line than they were short by passes
+   Tests  1 failed | 156 passed (157)
+   caught by: catches more put on a card or a line than the owner was short by
+188. check: an invoice shown as unpaid from after the short week began passes
+   Tests  1 failed | 156 passed (157)
+   caught by: catches an invoice said to show as unpaid from a day after the short week began
+189. check: more closes late than clients that month passes
+   Tests  157 passed (157)   <-- NO TEST FAILED
+190. check: late and undated clients that come to more than the month's clients pass
+   Tests  1 failed | 156 passed (157)
+   caught by: catches late and undated clients that together come to more than the month's clients
+191. check: more turned away for lack of room than turned away at all passes
+   Tests  1 failed | 156 passed (157)
+   caught by: catches more clients turned away for lack of room than were turned away at all
+--- dry-run.ts
+192. wording: the word-for-word check switched off
+   Tests  1 failed | 156 passed (157)
+   caught by: catches a reworded question
+193. wording: a question checked against both lists, not that person's
+   Tests  157 passed (157)   <-- NO TEST FAILED
+194. wording: a question that is only part of a longer quoted line passes
+   Tests  157 passed (157)   <-- NO TEST FAILED
+195. consent: the script taken from the whole section, notes under it included
+   Tests  157 passed (157)   <-- NO TEST FAILED
+196. time: the script's own question not counted among the questions
+   Tests  1 failed | 156 passed (157)
+   caught by: counts the script's own question, 'Is it OK if I take notes?', among the questions that need an answer
+197. time: my own speech not taken off the call before dividing
+   Tests  1 failed | 156 passed (157)
+   caught by: works out the seconds left for each answer from the call length, my own speech and the number of questions
+198. coverage: questions nobody is asked are not listed
+   Tests  1 failed | 156 passed (157)
+   caught by: lists the questions in the live list that no conversation asks, so nothing here is taken for the whole list
+199. order: the order check switched off
+   Tests  1 failed | 156 passed (157)
+   caught by: catches a conversation that asks two parts the other way round
+200. order: F wanted of a practice that sends work outside the US
+   Tests  1 failed | 156 passed (157)
+   caught by: is followed in every conversation, and each ends on the close
+201. order: the branch always question 6
+   Tests  1 failed | 156 passed (157)
+   caught by: is followed in every conversation, and each ends on the close
+202. order: the close not wanted of an owner
+   Tests  1 failed | 156 passed (157)
+   caught by: is followed in every conversation, and each ends on the close
+203. branches: a question with no answer passes
+   Tests  1 failed | 156 passed (157)
+   caught by: catches a question left without an answer
+204. branches: an answer that follows no question passes
+   Tests  157 passed (157)   <-- NO TEST FAILED
+205. branches: owners' 3 need not open with its question
+   Tests  157 passed (157)   <-- NO TEST FAILED
+206. branches: owners' 3 may go on after a no
+   Tests  157 passed (157)   <-- NO TEST FAILED
+207. branches: B's first question need not be asked
+   Tests  1 failed | 156 passed (157)
+   caught by: catches an owner who is not asked B's first question
+208. branches: B may go on after 'none'
+   Tests  157 passed (157)   <-- NO TEST FAILED
+209. branches: a gap from an unpaid finished job need not get both cost questions
+   Tests  157 passed (157)   <-- NO TEST FAILED
+210. branches: a gap from another cause may be asked its size and cost
+   Tests  157 passed (157)   <-- NO TEST FAILED
+211. branches: owners' 4 need not open with its question
+   Tests  157 passed (157)   <-- NO TEST FAILED
+212. branches: owners' 4 may go on after a no
+   Tests  1 failed | 156 passed (157)
+   caught by: catches a follow-up asked after a 'no' that should have ended the part
+213. branches: owners' 4 may ask about unpaid invoices after hearing there were none
+   Tests  157 passed (157)   <-- NO TEST FAILED
+214. branches: owners' 4 need not ask when the unpaid invoices were due, where recorded and since when
+   Tests  157 passed (157)   <-- NO TEST FAILED
+215. branches: a practice that sends work outside the US may be asked F or question 6
+   Tests  1 failed | 156 passed (157)
+   caught by: catches question 6 asked, as well as question 5, of a practice that sends work outside the US
+216. branches: a practice in the group may be asked question 5, or miss F or question 6
+   Tests  1 failed | 156 passed (157)
+   caught by: catches a practice in the group that is asked question 5 in place of question 6
+217. branches: practices' 2 need not open with its question
+   Tests  157 passed (157)   <-- NO TEST FAILED
+218. branches: practices' 2 may go on after a no
+   Tests  157 passed (157)   <-- NO TEST FAILED
+219. branches: a whole close need not get the contractor and payment follow-ups
+   Tests  157 passed (157)   <-- NO TEST FAILED
+220. branches: the whole-close follow-ups may be asked where no whole close was done
+   Tests  157 passed (157)   <-- NO TEST FAILED
+221. branches: G may ask only one of the two before-and-since pairs
+   Tests  157 passed (157)   <-- NO TEST FAILED
+222. branches: G need not ask 'And since?' after each 'before'
+   Tests  157 passed (157)   <-- NO TEST FAILED
+223. branches: G may ask more about a tool always used
+   Tests  157 passed (157)   <-- NO TEST FAILED
+224. branches: F need not ask whether a new client was turned away
+   Tests  157 passed (157)   <-- NO TEST FAILED
+225. branches: F may ask for a reason or a fee after hearing nobody was turned away
+   Tests  157 passed (157)   <-- NO TEST FAILED
+226. branches: F need not ask all 3 months for late and still-open closes
+   Tests  157 passed (157)   <-- NO TEST FAILED
+227. branches: question 6 may ask what decided it of a practice that never looked
+   Tests  157 passed (157)   <-- NO TEST FAILED
+228. branches: question 6 need not ask a practice that looked what decided it
+   Tests  157 passed (157)   <-- NO TEST FAILED
+229. branches: question 6 need not ask about a bar
+   Tests  157 passed (157)   <-- NO TEST FAILED
+230. branches: question 6 need not ask all four follow-ups about a bar
+   Tests  157 passed (157)   <-- NO TEST FAILED
+231. branches: question 6 may ask about a bar after hearing there is none
+   Tests  157 passed (157)   <-- NO TEST FAILED
+232. branches: practices' 4 turn-away follow-up may be asked with F, or left out without it
+   Tests  157 passed (157)   <-- NO TEST FAILED
+233. records: the record in the case file is not compared with the one read from the answers
+   Tests  3 failed | 154 passed (157)
+   caught by: calls an invoice past due only when its due date is before the first day of the short week; catches a date changed in an answer: the days on the record no longer follow ...
+234. records: what the reading tripped on is dropped
+   Tests  3 failed | 154 passed (157)
+   caught by: catches a count in B that the times asked about don't add up to; catches a hand reading that rests on no answer in the conversation ...
+235. scores: the expected scores are not compared
+   Tests  1 failed | 156 passed (157)
+   caught by: catches a record that no longer matches its expected score
+--- problem.md
+236. a worked case's result changed in the document only
+   Tests  1 failed | 156 passed (157)
+   caught by: has every row as it stood when its test was last checked against it
+237. what was heard in a worked case changed in the document only
+   Tests  1 failed | 156 passed (157)
+   caught by: has every row as it stood when its test was last checked against it
+238. a worked case renamed in the document only
+   Tests  3 failed | 154 passed (157)
+   caught by: has a test named after every case; has every row as it stood when its test was last checked against it ...
+239. a worked case dropped from the document
+   Tests  2 failed | 155 passed (157)
+   caught by: finds the table: 37 cases, each on O1, O2, O5, P1, P4 or P5; has no pin left over for a row that is gone
+240. a worked case added to the document with no test
+   Tests  3 failed | 154 passed (157)
+   caught by: finds the table: 37 cases, each on O1, O2, O5, P1, P4 or P5; has a test named after every case ...
+--- interview-guide.md
+241. a question reworded in the guide and not in the conversations
+   Tests  3 failed | 154 passed (157)
+   caught by: asks nothing that is not word for word in that person's list; catches a reworded question ...
+242. the owners' order changed in the guide (B after question 4)
+   Tests  3 failed | 154 passed (157)
+   caught by: is followed in every conversation, and each ends on the close; puts everything that feeds a test before anything that doesn't: the part timed as 'asked first' is the start of that order ...
+243. the practices' order changed in the guide (F before G)
+   Tests  3 failed | 154 passed (157)
+   caught by: is followed in every conversation, and each ends on the close; puts everything that feeds a test before anything that doesn't: the part timed as 'asked first' is the start of that order ...
+--- consent.md
+244. the recording question put back at the end of the call script
+   Tests  1 failed | 156 passed (157)
+   caught by: ends on the question about notes and asks nothing about recording, since no call is recorded for now
+245. the call script's last question reworded
+   Tests  1 failed | 156 passed (157)
+   caught by: ends on the question about notes and asks nothing about recording, since no call is recorded for now
+--- cases.json
+246. an answer changed in a conversation, and the record left as it was
+   Tests  2 failed | 155 passed (157)
+   caught by: catches more put on a card or a line than the owner was short by; reads the record the case file holds from each of the eight conversations, with no problem found on the way
+247. a record changed, and the answers left as they were
+   Tests  1 failed | 156 passed (157)
+   caught by: reads the record the case file holds from each of the eight conversations, with no problem found on the way
+248. a question reworded in a conversation and not in the guide
+   Tests  3 failed | 154 passed (157)
+   caught by: asks nothing that is not word for word in that person's list; reads the record the case file holds from each of the eight conversations, with no problem found on the way ...
+249. an expected score changed in the case file
+   Tests  1 failed | 156 passed (157)
+   caught by: has no mismatch
+250. a part read by hand changed, and the record left as it was
+   Tests  2 failed | 155 passed (157)
+   caught by: leaves a bar 'not confirmed' unless it is named, described, in force and covers every client; reads the record the case file holds from each of the eight conversations, with no problem found on the way
+251. a conversation that asks B after question 4
+   Tests  1 failed | 156 passed (157)
+   caught by: is followed in every conversation, and each ends on the close
+252. a conversation that drops 'Did you pay them for it?' after a whole close
+   Tests  3 failed | 154 passed (157)
+   caught by: has no branch problem in the eight; needs a yes to 'Did you pay them for it?' before a whole close counts as handed over ...
+253. a conversation with a question left unanswered
+   Tests  3 failed | 154 passed (157)
+   caught by: counts a close that is still not finished as late, and inside that month's clients; has no branch problem in the eight ...
+254. a hand reading tied to words nobody said
+   Tests  3 failed | 154 passed (157)
+   caught by: catches more put on a card or a line than the owner was short by; reads the record the case file holds from each of the eight conversations, with no problem found on the way ...
+255. the made-up label taken off the case file
+   Tests  1 failed | 156 passed (157)
+   caught by: says made-up, not an interview, and uses IDs that can't be tracker IDs
+256. a person given an ID that isn't a dry-run ID
+   Tests  12 failed | 145 passed (157)
+   caught by: calls an invoice past due only when its due date is before the first day of the short week; catches a conversation that asks two parts the other way round ...
+
+Restored (11:16 UTC): Test Files  3 passed (3); Tests  157 passed (157)
+
+Breaks made: 256. With a failing test: 182. With no failing test: 74 (22, 47, 50, 58, 62, 68, 77, 85, 91, 95, 96, 97, 98, 105, 107, 127, 130, 131, 146, 147, 148, 151, 152, 153, 157, 158, 164, 167, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 185, 186, 189, 193, 194, 195, 204, 205, 206, 208, 209, 210, 211, 213, 214, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232).
+Failed on a thrown error, not an expectation: none.
+
+What this run is, and what was not done after it (written by Claude at 11:24 UTC on 10 December 2026)
+
+This is the first and only run of the second round. Of the 256 breaks, 182 made a test fail and 74 did not:
+18 of 135 in score.ts (the scoring rules), 28 of 56 in derive.ts (reading a record out of the answers, and its checks),
+28 of 44 in dry-run.ts (the checks on the made-up conversations), and 0 of 21 in the documents and the case file.
+Each line marked "NO TEST FAILED" above is a rule or a check that is in the code with no test proving it.
+No test was added after this run, so nothing here was fixed: the work was paused at this point.
+The first round's file, broken-guards-2026-12-10.txt, covers 44 rules of score.ts only and is kept as it was.

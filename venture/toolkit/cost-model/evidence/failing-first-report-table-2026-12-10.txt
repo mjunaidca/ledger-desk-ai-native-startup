@@ -1,0 +1,121 @@
+Failing first: report.test.ts run before report.ts printed the table "With the three assumptions". 2026-12-10 08:54 UTC. Run by Claude: npx vitest run report.test.ts
+2 of its 3 tests fail: the table's heading is not in the report yet, and the report prints 13 tables, not 14. The third test checks a table the report already printed (token prices halved and doubled), so it passes here; it was broken on purpose afterwards (broken-guards-2026-12-10.txt). The run's own clock below is local time (UTC+5).
+(Local folder path shortened to <repo> by Claude on 10 December 2026, 09:07 UTC; nothing else in this log changed.)
+
+
+ RUN  v5.1.2 <repo>/venture/toolkit/cost-model
+
+ ❯ report.test.ts (3 tests | 2 failed) 13ms
+   ❯ the printed report (3)
+     × has the table of the three assumptions together: three plans at 400 and 800 transactions, with the hand-worked figures 4ms
+     × prints 14 tables, and every row has as many cells as its header, so no cell holds a stray pipe 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  report.test.ts > the printed report > has the table of the three assumptions together: three plans at 400 and 800 transactions, with the hand-worked figures
+Error: the report has no heading "## With the three assumptions (Claude's picks, 10 December 2026; guesses)"
+ ❯ table report.test.ts:16:21
+     14| function table(heading: string): string[][] {
+     15|   const at = LINES.indexOf(heading);
+     16|   if (at < 0) throw new Error(`the report has no heading "${heading}"`…
+       |                     ^
+     17|   const rows: string[][] = [];
+     18|   for (const line of LINES.slice(at + 1)) {
+ ❯ report.test.ts:37:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  report.test.ts > the printed report > prints 14 tables, and every row has as many cells as its header, so no cell holds a stray pipe
+AssertionError: expected 13 to be 14 // Object.is equality
+
+- Expected
++ Received
+
+- 14
++ 13
+
+ ❯ report.test.ts:82:20
+     80|       expect(cells, `line ${i + 1} of the report: ${line}`).toBe(heade…
+     81|     });
+     82|     expect(tables).toBe(14);
+       |                    ^
+     83|   });
+     84| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed (3)
+   Start at  13:54:46
+   Duration  478ms (import 85%, transform 9%, tests 5%, worker 1%)
+
+==========
+Second run, 2026-12-10 08:57 UTC. Run by Claude: npx vitest run report.test.ts
+One more test was added first, for the line under the table that says what the options not chosen would leave. Still before report.ts changed: 3 of the 4 tests fail.
+
+
+ RUN  v5.1.2 <repo>/venture/toolkit/cost-model
+
+ ❯ report.test.ts (4 tests | 3 failed) 16ms
+   ❯ the printed report (4)
+     × has the table of the three assumptions together: three plans at 400 and 800 transactions, with the hand-worked figures 4ms
+     × says what the options not chosen would leave: 10% of months redone, onboarding in the first month, minutes held flat 5ms
+     × prints 14 tables, and every row has as many cells as its header, so no cell holds a stray pipe 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  report.test.ts > the printed report > has the table of the three assumptions together: three plans at 400 and 800 transactions, with the hand-worked figures
+Error: the report has no heading "## With the three assumptions (Claude's picks, 10 December 2026; guesses)"
+ ❯ table report.test.ts:16:21
+     14| function table(heading: string): string[][] {
+     15|   const at = LINES.indexOf(heading);
+     16|   if (at < 0) throw new Error(`the report has no heading "${heading}"`…
+       |                     ^
+     17|   const rows: string[][] = [];
+     18|   for (const line of LINES.slice(at + 1)) {
+ ❯ report.test.ts:37:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  report.test.ts > the printed report > says what the options not chosen would leave: 10% of months redone, onboarding in the first month, minutes held flat
+AssertionError: expected 'the report has no line that starts wi…' to contain '10% of months redone would leave $104…'
+
+Expected: "10% of months redone would leave $104.35, $165.60, $13.29 at 400 transactions"
+Received: "the report has no line that starts with: The options not chosen"
+
+ ❯ report.test.ts:53:18
+     51|     //   minutes held flat, at 800:    193.872125, 256.519625, 101.896…
+     52|     const line = LINES.find((l) => l.startsWith("The options not chose…
+     53|     expect(line).toContain("10% of months redone would leave $104.35, …
+       |                  ^
+     54|     expect(line).toContain("all the onboarding counted in the first mo…
+     55|     expect(line).toContain("minutes held flat at any volume, as the mo…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  report.test.ts > the printed report > prints 14 tables, and every row has as many cells as its header, so no cell holds a stray pipe
+AssertionError: expected 13 to be 14 // Object.is equality
+
+- Expected
++ Received
+
+- 14
++ 13
+
+ ❯ report.test.ts:93:20
+     91|       expect(cells, `line ${i + 1} of the report: ${line}`).toBe(heade…
+     92|     });
+     93|     expect(tables).toBe(14);
+       |                    ^
+     94|   });
+     95| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 1 passed (4)
+   Start at  13:57:32
+   Duration  480ms (import 83%, transform 10%, tests 6%, worker 1%)
+

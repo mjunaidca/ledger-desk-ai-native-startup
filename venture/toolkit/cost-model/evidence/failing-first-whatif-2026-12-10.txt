@@ -1,0 +1,27 @@
+Failing first: whatif.test.ts run before whatif.ts existed. 2026-12-10 07:17 UTC. Run by Claude: npx vitest run whatif.test.ts
+(Local folder path shortened to <repo> by Claude on 10 December 2026, 09:07 UTC; nothing else in this log changed.)
+
+ RUN  v5.1.2 <repo>/venture/toolkit/cost-model
+
+ ❯ whatif.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  whatif.test.ts [ whatif.test.ts ]
+Error: Cannot find module './whatif.ts' imported from <repo>/venture/toolkit/cost-model/whatif.test.ts
+ ❯ whatif.test.ts:8:1
+      6| import { describe, expect, it } from "vitest";
+      7| import { plan, withValue } from "./model.ts";
+      8| import { onboarding, redo, spreadInWords, timeInStepWithVolume } from …
+       | ^
+      9|
+     10| const close = (a: number, b: number) => expect(a).toBeCloseTo(b, 6);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  12:17:46
+   Duration  297ms (worker 97%, environment 3%)
+

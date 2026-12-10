@@ -1,0 +1,171 @@
+Passing tests, second round: venture/toolkit/problem-test-scorer (10 December 2026, run by Claude at 11:25 UTC)
+Command: npx vitest run --reporter=verbose, with no key and no network. Paths shortened to <repo>.
+This is the listing after the second round's changes. The first round's listing, passing-96-2026-12-10.txt, is kept as it was.
+Passing is not the same as proven: broken-guards-round-2-2026-12-10.txt shows 74 deliberate breaks that none of these tests catches.
+
+
+ RUN  v5.1.2 <repo>/venture/toolkit/problem-test-scorer
+
+ ✓ worked-cases.test.ts > the worked cases in problem.md and the tests > finds the table: 37 cases, each on O1, O2, O5, P1, P4 or P5 3ms
+ ✓ worked-cases.test.ts > the worked cases in problem.md and the tests > has a test named after every case 1ms
+ ✓ worked-cases.test.ts > the worked cases in problem.md and the tests > has every row as it stood when its test was last checked against it 2ms
+ ✓ worked-cases.test.ts > the worked cases in problem.md and the tests > has no pin left over for a row that is gone 0ms
+ ✓ score.test.ts > O1: one gap > meets the test at exactly $7,500 and exactly $375 2ms
+ ✓ score.test.ts > O1: one gap > is ruled out one dollar under either floor 0ms
+ ✓ score.test.ts > O1: one gap > is not an O1 gap when something other than an unpaid finished job caused it 0ms
+ ✓ score.test.ts > O1: one gap > is unknown when the owner can't say what caused it 0ms
+ ✓ score.test.ts > O1: one gap > takes the amount borrowed as the least the gap can have been 0ms
+ ✓ score.test.ts > O1: one gap > reads the $7,500 against how much the owner was short by, not how much was borrowed 0ms
+ ✓ score.test.ts > O1: one gap > O1, part of a cost: stated parts that already reach $375 meet the floor 0ms
+ ✓ score.test.ts > O1: one gap > a cost is ruled out only when both parts are stated: $90 in interest and fees with the discount never asked is unknown 0ms
+ ✓ score.test.ts > O1: one gap > O1, a card and a line for one shortfall: one gap of $12,000, not two 1ms
+ ✓ score.test.ts > O1: one owner > counts with 2 gaps that meet the test 0ms
+ ✓ score.test.ts > O1: one owner > doesn't count with no gaps, with one gap, or with two low costs 0ms
+ ✓ score.test.ts > O1: one owner > O1, one cost known and low: doesn't count, and stays in the total 0ms
+ ✓ score.test.ts > O1: one owner > O1, three gaps, mixed: not measured 0ms
+ ✓ score.test.ts > O1: one owner > O1, two gaps meet and a third is unknown: counts 0ms
+ ✓ score.test.ts > O1: one owner > O1, a size the owner can't give: not measured 0ms
+ ✓ score.test.ts > O1: one owner > is not measured when B was never asked 0ms
+ ✓ score.test.ts > O1: one owner > ignores a gap from another cause 0ms
+ ✓ score.test.ts > O1: who fills a place > only an HVAC owner in Florida or Arizona with 5 to 20 on the payroll 0ms
+ ✓ score.test.ts > O1: who fills a place > a plumbing owner who counts is reported beside and fills no place 1ms
+ ✓ score.test.ts > O1: the verdict > O1, everyone measured: 3 of 10 passes 1ms
+ ✓ score.test.ts > O1: the verdict > O1, one short: 2 of 10 gets 5 more owners, once; then 4 of 15 passes and 3 of 15 fails 1ms
+ ✓ score.test.ts > O1: the verdict > 1 or none of 10 fails outright 0ms
+ ✓ score.test.ts > O1: the verdict > O1, some left out: 6 measured gives no verdict and the extra round follows (it was a pass at 2 of 6) 0ms
+ ✓ score.test.ts > O1: the verdict > O1, the same group after the extra round: 3 of 11 passes, 2 of 11 fails 0ms
+ ✓ score.test.ts > O1: the verdict > O1, the guard applies: more than half of the owners with 2 big gaps can't be scored on cost 0ms
+ ✓ score.test.ts > O1: the verdict > the guard does not apply at exactly half 0ms
+ ✓ score.test.ts > O1: the verdict > an owner with one known low cost and one unknown is on the guard's scored side 0ms
+ ✓ score.test.ts > O1: the verdict > with 7 measured, 3 pass and 1 fails 0ms
+ ✓ score.test.ts > O1: the verdict > with 6 measured the first round gives no verdict, even when 3 count or none does 0ms
+ ✓ score.test.ts > O1: the verdict > after the extra round, 12 measured need 4 and 10 or fewer measured is not tested 0ms
+ ✓ score.test.ts > O1: the verdict > O1, the guard and shortfalls of unknown cause: those owners are on neither side of the guard 0ms
+ ✓ score.test.ts > O1: the verdict > owners whose shortfalls have no known cause can't water the guard down either 0ms
+ ✓ score.test.ts > O1: the verdict > O1, more owners than places: the first 10 fill the places, and the rest of the first round fill no extra-round place 1ms
+ ✓ score.test.ts > O1: the verdict > an extra round takes its first 5 owners, in the order talked to 0ms
+ ✓ score.test.ts > O1: the verdict > after the extra round the marks are the table's: 4 for 12 to 15 measured and 3 for 11, which is 4 in every 15 by dividing 1ms
+ ✓ score.test.ts > O1: the verdict > O1, too few owners reached: 8 owners by the closing day is not tested, whatever they said 0ms
+ ✓ score.test.ts > O1: the verdict > an extra round that can't reach 5 more owners is not tested once it closes 0ms
+ ✓ score.test.ts > O2 > one owner: counts at 7 days and 14 days, not at 8 or 13 0ms
+ ✓ score.test.ts > O2 > one owner: invoices recorded nowhere, or none past due, doesn't count 0ms
+ ✓ score.test.ts > O2 > one owner: an answer they can't give leaves them not measured, unless another answer rules them out 0ms
+ ✓ score.test.ts > O2 > O2, some not measured: 3 of 5 measured passes 0ms
+ ✓ score.test.ts > O2 > fewer than half is a fail 0ms
+ ✓ score.test.ts > O2 > exactly half passes 0ms
+ ✓ score.test.ts > O2 > O2, too few: 2 owners with a short week is too few to judge; still fewer than 3 after the extra round is not tested 0ms
+ ✓ score.test.ts > O5 > O5, who counts: 3 of 10 passes; the other 7 are in the total and don't count 0ms
+ ✓ score.test.ts > O5 > 2 of 10 gets 5 more owners; then 4 of 15 passes and 3 of 15 fails 0ms
+ ✓ score.test.ts > O5 > 1 or none of 10 fails 0ms
+ ✓ score.test.ts > O5 > an owner who wasn't asked question 2 doesn't fill a place 0ms
+ ✓ score.test.ts > O5 > reports the same count among the owners who count for O1, with no pass mark 0ms
+ ✓ score.test.ts > owners reported beside the tests > an owner outside the who is scored by the same rules and reported beside, test by test 0ms
+ ✓ score.test.ts > P1: who is in the group > at least 5 monthly contractor clients, 1 to 10 staff, in the US, no work sent outside the US 0ms
+ ✓ score.test.ts > P1: who is in the group > a practice that uses a bookkeeper elsewhere in the US is in the group 0ms
+ ✓ score.test.ts > P1: one practice > a month is late at exactly half 0ms
+ ✓ score.test.ts > P1: one practice > P1, a client with no date: 2 late of 5 with 1 no date is 0.4, not a late month 0ms
+ ✓ score.test.ts > P1: one practice > a month the practice can't give is unknown 0ms
+ ✓ score.test.ts > P1: one practice > P1, a month the practice can't give: 2 late months meet the lateness part whatever the third was 0ms
+ ✓ score.test.ts > P1: one practice > counts only with the lateness and 2 or more clients turned away for lack of room 0ms
+ ✓ score.test.ts > P1: one practice > is not measured when the deciding answer is missing 0ms
+ ✓ score.test.ts > P1: the verdict > P1, pass: 2 of 5 0ms
+ ✓ score.test.ts > P1: the verdict > 1 of 5 gets 5 more practices, once; then 4 of 10 passes and 3 of 10 fails 0ms
+ ✓ score.test.ts > P1: the verdict > 0 of 5 fails 0ms
+ ✓ score.test.ts > P1: the verdict > P1, too few practices reached: 4 in the group by the closing day is not tested 0ms
+ ✓ score.test.ts > P1: the verdict > a practice that is not measured, or not in the group, fills no place 0ms
+ ✓ score.test.ts > P1: the verdict > P1, more practices than places: a sixth practice fills no place, and no extra-round place either 0ms
+ ✓ score.test.ts > P1: the verdict > P1, mostly no dates: marked when more than half of the clients closed had no date, and not at exactly half 0ms
+ ✓ score.test.ts > P1: the fee, and what replaces the statement's figures > P1, the fee with 3 practices: middle count 2, middle fee $4,250, middle total $8,500 0ms
+ ✓ score.test.ts > P1: the fee, and what replaces the statement's figures > holds when the middles sit inside the statement's ranges 0ms
+ ✓ score.test.ts > P1: the fee, and what replaces the statement's figures > P1, the fee with 2 practices: not tested, and the statement keeps its figures 1ms
+ ✓ score.test.ts > P1: the fee, and what replaces the statement's figures > 3 count but one can't give its fees: the fee and the total are not tested, the count is 0ms
+ ✓ score.test.ts > P1: the fee, and what replaces the statement's figures > P1, the fee and a practice beyond the places: the figures and the hand-over sign are read on the practices in P1's places only 0ms
+ ✓ score.test.ts > P1: the fee, and what replaces the statement's figures > after an extra round, the figures are read on all 10 places 0ms
+ ✓ score.test.ts > P4: one practice > counts when a tool in use for 3 months or more ended both problems, by its own counts too 0ms
+ ✓ score.test.ts > P4: one practice > doesn't count with no tool, with one outcome ended, or when the change is put down to something else 0ms
+ ✓ score.test.ts > P4: one practice > P4, a tool that is too new: left out of the share as too new to say 0ms
+ ✓ score.test.ts > P4: one practice > too new to say as well when no new client has asked since the tool started 0ms
+ ✓ score.test.ts > P4: one practice > P4, an answer the practice can't give: not measured, and left out of the share 0ms
+ ✓ score.test.ts > P4: one practice > its own counts are read first: a late month says the late closes haven't ended, however new the tool and whatever else is missing 0ms
+ ✓ score.test.ts > P4: one practice > P4, the counts disagree: doesn't count for P4, and meets P1's lateness part 0ms
+ ✓ score.test.ts > P4: one practice > one late month in the last 3 is enough to say the late closes haven't ended 0ms
+ ✓ score.test.ts > P4: one practice > a practice that counts for P1 can never count for P4 0ms
+ ✓ score.test.ts > P4: one practice > is left out when it wasn't asked 0ms
+ ✓ score.test.ts > P4: the verdict > fewer than half count: pass; more than half: fail 0ms
+ ✓ score.test.ts > P4: the verdict > P4, exactly half: one extra round; still exactly half, or no new answer, is not tested 0ms
+ ✓ score.test.ts > P4: the verdict > fewer than 3 in the share is too few to judge, then not tested 0ms
+ ✓ score.test.ts > P4: the verdict > is not finished while the first round is open, however many practices in the group have been reached 0ms
+ ✓ score.test.ts > P4: the verdict > an extra round takes up to 5 more practices, and only from the extra round 0ms
+ ✓ score.test.ts > P4: the verdict > P4, an extra round with no answer that can be scored: not tested, and the result says why 0ms
+ ✓ score.test.ts > P4: the verdict > P4 only matters if P1 passes 0ms
+ ✓ score.test.ts > P5: one practice > counts with a reason about the work and no confirmed bar 0ms
+ ✓ score.test.ts > P5: one practice > P5, a bar and a fixable reason: the confirmed bar wins 0ms
+ ✓ score.test.ts > P5: one practice > P5, never considered, with a bar: doesn't count, and stays in the share 0ms
+ ✓ score.test.ts > P5: one practice > P5, never considered, bar not confirmed: left out of the share 0ms
+ ✓ score.test.ts > P5: one practice > a reason outside the list stays in the share and doesn't count 0ms
+ ✓ score.test.ts > P5: one practice > is left out when it wasn't asked 0ms
+ ✓ score.test.ts > P5: the verdict > P5, clear: 3 of 5 in the share passes at 0.6 0ms
+ ✓ score.test.ts > P5: the verdict > 2 of 3 and 3 of 4 pass; 2 of 4 and 3 of 6 fail 0ms
+ ✓ score.test.ts > P5: the verdict > P5, one usable answer: too few to judge, then not tested 0ms
+ ✓ score.test.ts > P5: the verdict > no usable answer at all is too few to judge, then not tested 0ms
+ ✓ score.test.ts > P5: the verdict > P5, a short first round: 3 or 4 practices in the group by the closing day can still be read, where P1 can't 0ms
+ ✓ score.test.ts > P5: the verdict > is read on every practice in the group in the first round, a sixth and a seventh included 0ms
+ ✓ score.test.ts > practices reported apart > a practice outside the group is scored by the same rules and reported apart, test by test 0ms
+ ✓ dry-run.test.ts > the dry run is labelled for what it is > says made-up, not an interview, and uses IDs that can't be tracker IDs 3ms
+ ✓ dry-run.test.ts > the dry run is labelled for what it is > has an ordinary, a missing and a mixed case on each side, an owner with no gap and a practice outside the group 1ms
+ ✓ dry-run.test.ts > every question asked is in the live list > finds the two lists in section 7 of the guide 12ms
+ ✓ dry-run.test.ts > every question asked is in the live list > asks nothing that is not word for word in that person's list 1ms
+ ✓ dry-run.test.ts > every question asked is in the live list > catches a reworded question 3ms
+ ✓ dry-run.test.ts > every question asked is in the live list > lists the questions in the live list that no conversation asks, so nothing here is taken for the whole list 7ms
+ ✓ dry-run.test.ts > every question asked is in the live list > has every question the record is read from in the live list too, word for word 1ms
+ ✓ dry-run.test.ts > the consent script is the one said on a call now > starts every conversation with it 1ms
+ ✓ dry-run.test.ts > the consent script is the one said on a call now > is read from consent.md, for an owner and for a practice 2ms
+ ✓ dry-run.test.ts > the consent script is the one said on a call now > ends on the question about notes and asks nothing about recording, since no call is recorded for now 1ms
+ ✓ dry-run.test.ts > the order asked is the order the live guide gives > reads the order out of the guide's own sentence 1ms
+ ✓ dry-run.test.ts > the order asked is the order the live guide gives > is followed in every conversation, and each ends on the close 3ms
+ ✓ dry-run.test.ts > the order asked is the order the live guide gives > catches a conversation that asks two parts the other way round 2ms
+ ✓ dry-run.test.ts > the order asked is the order the live guide gives > puts everything that feeds a test before anything that doesn't: the part timed as 'asked first' is the start of that order 0ms
+ ✓ dry-run.test.ts > the order asked is the order the live guide gives > counts the script's own question, 'Is it OK if I take notes?', among the questions that need an answer 0ms
+ ✓ dry-run.test.ts > the order asked is the order the live guide gives > works out the seconds left for each answer from the call length, my own speech and the number of questions 0ms
+ ✓ dry-run.test.ts > each conversation takes the branches the guide gives > has no branch problem in the eight 2ms
+ ✓ dry-run.test.ts > each conversation takes the branches the guide gives > asks B's first question of an owner whose finished jobs were never paid late, and nothing more of B after 'None' 0ms
+ ✓ dry-run.test.ts > each conversation takes the branches the guide gives > catches an owner who is not asked B's first question 1ms
+ ✓ dry-run.test.ts > each conversation takes the branches the guide gives > takes a practice that sends work outside the US to question 5, and asks it neither F nor question 6 0ms
+ ✓ dry-run.test.ts > each conversation takes the branches the guide gives > catches question 6 asked, as well as question 5, of a practice that sends work outside the US 1ms
+ ✓ dry-run.test.ts > each conversation takes the branches the guide gives > catches a practice in the group that is asked question 5 in place of question 6 1ms
+ ✓ dry-run.test.ts > each conversation takes the branches the guide gives > catches a question left without an answer 1ms
+ ✓ dry-run.test.ts > each conversation takes the branches the guide gives > catches a follow-up asked after a 'no' that should have ended the part 1ms
+ ✓ dry-run.test.ts > the readers: what a program can take from an answer > reads a count, and never a dollar figure as one 0ms
+ ✓ dry-run.test.ts > the readers: what a program can take from an answer > reads every dollar figure in an answer, in order 0ms
+ ✓ dry-run.test.ts > the readers: what a program can take from an answer > reads a yes or a no only from an answer that starts with one 0ms
+ ✓ dry-run.test.ts > the readers: what a program can take from an answer > reads a day in 2026, and takes 'the end of' a month at its last day 1ms
+ ✓ dry-run.test.ts > the readers: what a program can take from an answer > reads how long ago in months: a year is 12, and weeks go at 30 days a month 0ms
+ ✓ dry-run.test.ts > each record is the one read out of that person's answers > reads the record the case file holds from each of the eight conversations, with no problem found on the way 3ms
+ ✓ dry-run.test.ts > each record is the one read out of that person's answers > says which answer each part of a record rests on, and whether the program or a person read it 0ms
+ ✓ dry-run.test.ts > each record is the one read out of that person's answers > catches an answer changed without its record 2ms
+ ✓ dry-run.test.ts > each record is the one read out of that person's answers > catches a record changed without its answer 1ms
+ ✓ dry-run.test.ts > each record is the one read out of that person's answers > catches a date changed in an answer: the days on the record no longer follow 2ms
+ ✓ dry-run.test.ts > each record is the one read out of that person's answers > catches a hand reading that rests on no answer in the conversation 1ms
+ ✓ dry-run.test.ts > each record is the one read out of that person's answers > catches a hand reading with no question behind it, and a question with no hand reading 2ms
+ ✓ dry-run.test.ts > each record is the one read out of that person's answers > catches a count in B that the times asked about don't add up to 1ms
+ ✓ dry-run.test.ts > each record is the one read out of that person's answers > counts a close that is still not finished as late, and inside that month's clients 1ms
+ ✓ dry-run.test.ts > each record is the one read out of that person's answers > takes a vague date at the last day it can mean, so the days counted are the fewest the words allow 0ms
+ ✓ dry-run.test.ts > each record is the one read out of that person's answers > calls an invoice past due only when its due date is before the first day of the short week 1ms
+ ✓ dry-run.test.ts > each record is the one read out of that person's answers > takes one range of fees at its midpoint for each client, and the number said with the reason over the number turned away 0ms
+ ✓ dry-run.test.ts > each record is the one read out of that person's answers > needs a yes to 'Did you pay them for it?' before a whole close counts as handed over 1ms
+ ✓ dry-run.test.ts > each record is the one read out of that person's answers > leaves a bar 'not confirmed' unless it is named, described, in force and covers every client 1ms
+ ✓ dry-run.test.ts > answers that can't both be true are caught while the record is read > catches more put on a card or a line than the owner was short by 5ms
+ ✓ dry-run.test.ts > answers that can't both be true are caught while the record is read > catches an invoice said to show as unpaid from a day after the short week began 1ms
+ ✓ dry-run.test.ts > answers that can't both be true are caught while the record is read > catches more closes finished after their date than closes that month 1ms
+ ✓ dry-run.test.ts > answers that can't both be true are caught while the record is read > catches late and undated clients that together come to more than the month's clients 1ms
+ ✓ dry-run.test.ts > answers that can't both be true are caught while the record is read > catches more clients turned away for lack of room than were turned away at all 1ms
+ ✓ dry-run.test.ts > the eight records score as the case file says > has no mismatch 1ms
+ ✓ dry-run.test.ts > the eight records score as the case file says > catches a record that no longer matches its expected score 1ms
+ ✓ dry-run.test.ts > the eight records score as the case file says > gives no verdict from four people on either side 1ms
+ ✓ dry-run.test.ts > the eight records score as the case file says > reports the practice outside the group apart: it fills no place 0ms
+
+ Test Files  3 passed (3)
+      Tests  157 passed (157)
+   Start at  16:25:09
+   Duration  417ms (tests 44%, import 36%, transform 13%, worker 7%)
+

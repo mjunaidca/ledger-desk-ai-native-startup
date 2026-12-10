@@ -1,0 +1,78 @@
+O1 as the founder changed it on 10 December 2026: the share of the owners measured, with at least 3 measured.
+Captured by Claude. All people in the tests are made up.
+
+1. The tests were changed first, and run against the program as it was
+----------------------------------------------------------------------
+captured 2026-12-10 14:18 UTC, tests changed and score.ts not yet
+     × O1, some left out: 2 of 6 measured passes in the first round 9ms
+     × O1, one short with some left out: 1 of 5 measured gets 5 more owners; then 3 of 10 passes and 2 of 10 fails 1ms
+     × O1, fewer than 3 owners measured: too few to judge, whatever they said; then 2 of 3 passes, and still fewer than 3 is not tested 1ms
+     × in the first round the mark is 3 in every 10 of the owners measured: one short is the extra round, two short fails 1ms
+     × fewer than 3 owners measured is too few to judge in the first round, even when none could be measured 0ms
+     × after the extra round the share is 4 in every 15 of the owners measured, whatever their number from 3 up 1ms
+     × O1, the guard and shortfalls of unknown cause: those owners are on neither side of the guard 0ms
+     × after the extra round the marks are 4 in every 15 by dividing: 3 for 8 to 11 owners measured and 4 for 12 to 15 0ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  score.test.ts > O1: the verdict > O1, some left out: 2 of 6 measured passes in the first round
+ FAIL  score.test.ts > O1: the verdict > O1, one short with some left out: 1 of 5 measured gets 5 more owners; then 3 of 10 passes and 2 of 10 fails
+ FAIL  score.test.ts > O1: the verdict > O1, fewer than 3 owners measured: too few to judge, whatever they said; then 2 of 3 passes, and still fewer than 3 is not tested
+ FAIL  score.test.ts > O1: the verdict > in the first round the mark is 3 in every 10 of the owners measured: one short is the extra round, two short fails
+ FAIL  score.test.ts > O1: the verdict > fewer than 3 owners measured is too few to judge in the first round, even when none could be measured
+ FAIL  score.test.ts > O1: the verdict > after the extra round the share is 4 in every 15 of the owners measured, whatever their number from 3 up
+ FAIL  score.test.ts > O1: the verdict > O1, the guard and shortfalls of unknown cause: those owners are on neither side of the guard
+ FAIL  score.test.ts > O1: the verdict > after the extra round the marks are 4 in every 15 by dividing: 3 for 8 to 11 owners measured and 4 for 12 to 15
+ Test Files  1 failed (1)
+      Tests  8 failed | 95 passed (103)
+
+2. With the program changed (2026-12-10 14:24 UTC)
+----------------------------------------------------------------------
+npx tsc --noEmit: clean
+npx vitest run:
+  Test Files  3 passed (3)
+  Tests  160 passed (160)
+
+3. Each guard broken on purpose
+----------------------------------------------------------------------
+A first run at 14:21 UTC caught 9 of 10. It missed "the guard is not read after the extra round": every test still passed.
+One test was added for it ("the guard is read again after the extra round, on the owners of the two rounds together"), and the run below followed.
+
+O1 as the founder changed it on 10 December 2026: each guard broken on purpose, one at a time (run by Claude, 2026-12-10 14:21 UTC)
+
+CAUGHT  the floor of 3 owners measured is lowered to 2: 2 test(s) fail
+          x O1, fewer than 3 owners measured: too few to judge, whatever they said; then 2 of 3 passes, and still fewer than 3 is not tested
+          x fewer than 3 owners measured is too few to judge in the first round, even when none could be measured
+CAUGHT  the floor of 3 owners measured is raised to 4: 2 test(s) fail
+          x O1, fewer than 3 owners measured: too few to judge, whatever they said; then 2 of 3 passes, and still fewer than 3 is not tested
+          x in the first round the mark is 3 in every 10 of the owners measured: one short is the extra round, two short fails
+CAUGHT  a share must be more than the mark, not the mark or more: 8 test(s) fail
+          x O1, everyone measured: 3 of 10 passes
+          x O1, one short: 2 of 10 gets 5 more owners, once; then 4 of 15 passes and 3 of 15 fails
+          x an owner with one known low cost and one unknown is on the guard's scored side
+          and 5 more
+CAUGHT  the first round passes at 4 in every 15, not 3 in every 10: 4 test(s) fail
+          x the guard is read again after the extra round, on the owners of the two rounds together
+          x in the first round the mark is 3 in every 10 of the owners measured: one short is the extra round, two short fails
+          x after the extra round the share is 4 in every 15 of the owners measured, whatever their number from 3 up
+          and 1 more
+CAUGHT  two short of the mark gets the extra round too: 3 test(s) fail
+          x 1 or none of 10 fails outright
+          x with 7 measured, 3 pass and 1 fails
+          x in the first round the mark is 3 in every 10 of the owners measured: one short is the extra round, two short fails
+CAUGHT  one short of the mark fails, with no extra round: 9 test(s) fail
+          x O1, one short: 2 of 10 gets 5 more owners, once; then 4 of 15 passes and 3 of 15 fails
+          x O1, one short with some left out: 1 of 5 measured gets 5 more owners; then 3 of 10 passes and 2 of 10 fails
+          x the guard is read again after the extra round, on the owners of the two rounds together
+          and 6 more
+CAUGHT  after the extra round the share is 3 in every 10, not 4 in every 15: 3 test(s) fail
+          x O1, one short: 2 of 10 gets 5 more owners, once; then 4 of 15 passes and 3 of 15 fails
+          x after the extra round the share is 4 in every 15 of the owners measured, whatever their number from 3 up
+          x after the extra round the marks are 4 in every 15 by dividing: 3 for 8 to 11 owners measured and 4 for 12 to 15
+CAUGHT  after the extra round there is no floor of 3 owners measured: 1 test(s) fail
+          x O1, fewer than 3 owners measured: too few to judge, whatever they said; then 2 of 3 passes, and still fewer than 3 is not tested
+CAUGHT  fewer than 3 measured is called an extra round, not too few to judge: 2 test(s) fail
+          x O1, fewer than 3 owners measured: too few to judge, whatever they said; then 2 of 3 passes, and still fewer than 3 is not tested
+          x fewer than 3 owners measured is too few to judge in the first round, even when none could be measured
+CAUGHT  the guard is not read after the extra round: 1 test(s) fail
+          x the guard is read again after the extra round, on the owners of the two rounds together
+
+10 of 10 caught. score.ts put back and compared with the saved copy: the same.

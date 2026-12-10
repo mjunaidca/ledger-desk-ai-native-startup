@@ -1,0 +1,334 @@
+Codex's second review of step 13, findings on the cost model's tests (10 Dec 2026, 07:24 UTC): each new guard broken on purpose, one at a time.
+Run by Claude on a copy of this folder (with a copy of the source register beside it), so the real files were never broken.
+Command each time: npx vitest run --reporter=verbose. "New" means a test added on 10 December 2026 (whatif.test.ts, 6b, and the register checks in test 5).
+
+1. Guard broken on purpose (whatif.ts): redo() also repeats runtime and data in the second pass. Result:
+     × whatif.test.ts > 1. redoing a wrong month: one more pass of model work, review and support for the refunded share of months > books: the redo adds $1.23 a month, one part in twenty of one more pass
+     × whatif.test.ts > 1. redoing a wrong month: one more pass of model work, review and support for the refunded share of months > booksChecked: the redo adds $2.63 a month, one part in twenty of one more pass
+     × whatif.test.ts > 1. redoing a wrong month: one more pass of model work, review and support for the refunded share of months > practiceFile: the redo adds $0.31 a month, one part in twenty of one more pass
+     × whatif.test.ts > 1. redoing a wrong month: one more pass of model work, review and support for the refunded share of months > leaves Books $109.64, Books checked $172.29 and a practice file $14.62
+     × whatif.test.ts > 1. redoing a wrong month: one more pass of model work, review and support for the refunded share of months > repeats model work, review and support only: runtime, data, the card fee and the price leave the extra cost alone
+     × whatif.test.ts > 1. redoing a wrong month: one more pass of model work, review and support for the refunded share of months > moves with each part it repeats: 60 review minutes add 5% of another $12.18
+     ... and 1 more
+     Tests  7 failed | 105 passed (112)   (failing: 7 new, 0 of the 50 tests that were there before)
+
+2. Guard broken on purpose (whatif.ts): redo() charges a second pass for every month, not for the refunded share. Result:
+     × whatif.test.ts > 1. redoing a wrong month: one more pass of model work, review and support for the refunded share of months > books: the redo adds $1.23 a month, one part in twenty of one more pass
+     × whatif.test.ts > 1. redoing a wrong month: one more pass of model work, review and support for the refunded share of months > booksChecked: the redo adds $2.63 a month, one part in twenty of one more pass
+     × whatif.test.ts > 1. redoing a wrong month: one more pass of model work, review and support for the refunded share of months > practiceFile: the redo adds $0.31 a month, one part in twenty of one more pass
+     × whatif.test.ts > 1. redoing a wrong month: one more pass of model work, review and support for the refunded share of months > leaves Books $109.64, Books checked $172.29 and a practice file $14.62
+     × whatif.test.ts > 1. redoing a wrong month: one more pass of model work, review and support for the refunded share of months > repeats model work, review and support only: runtime, data, the card fee and the price leave the extra cost alone
+     × whatif.test.ts > 1. redoing a wrong month: one more pass of model work, review and support for the refunded share of months > moves with each part it repeats: 60 review minutes add 5% of another $12.18
+     ... and 1 more
+     Tests  7 failed | 105 passed (112)   (failing: 7 new, 0 of the 50 tests that were there before)
+
+3. Guard broken on purpose (whatif.ts): onboarding() uses the reviewer's hourly rate instead of the support rate. Result:
+     × whatif.test.ts > 2. onboarding a new customer: a one-off cost at the support rate, counted on top of the month's support minutes > 60 minutes at $24.36 an hour cost $24.36 once, on all three plans
+     × whatif.test.ts > 2. onboarding a new customer: a one-off cost at the support rate, counted on top of the month's support minutes > 120 minutes at $24.36 an hour cost $48.72 once, on all three plans
+     × whatif.test.ts > 2. onboarding a new customer: a one-off cost at the support rate, counted on top of the month's support minutes > 240 minutes at $24.36 an hour cost $97.44 once, on all three plans
+     × whatif.test.ts > 2. onboarding a new customer: a one-off cost at the support rate, counted on top of the month's support minutes > booksChecked with 60 minutes of onboarding: the first month leaves 150.56 dollars
+     × whatif.test.ts > 2. onboarding a new customer: a one-off cost at the support rate, counted on top of the month's support minutes > booksChecked with 120 minutes of onboarding: the first month leaves 126.2 dollars
+     × whatif.test.ts > 2. onboarding a new customer: a one-off cost at the support rate, counted on top of the month's support minutes > booksChecked with 240 minutes of onboarding: the first month leaves 77.48 dollars
+     ... and 1 more
+     Tests  7 failed | 105 passed (112)   (failing: 7 new, 0 of the 50 tests that were there before)
+
+4. Guard broken on purpose (whatif.ts): onboarding() takes only one month's share off the first month. Result:
+     × whatif.test.ts > 2. onboarding a new customer: a one-off cost at the support rate, counted on top of the month's support minutes > books with 60 minutes of onboarding: the first month leaves 86.51 dollars
+     × whatif.test.ts > 2. onboarding a new customer: a one-off cost at the support rate, counted on top of the month's support minutes > books with 120 minutes of onboarding: the first month leaves 62.15 dollars
+     × whatif.test.ts > 2. onboarding a new customer: a one-off cost at the support rate, counted on top of the month's support minutes > books with 240 minutes of onboarding: the first month leaves 13.43 dollars
+     × whatif.test.ts > 2. onboarding a new customer: a one-off cost at the support rate, counted on top of the month's support minutes > booksChecked with 60 minutes of onboarding: the first month leaves 150.56 dollars
+     × whatif.test.ts > 2. onboarding a new customer: a one-off cost at the support rate, counted on top of the month's support minutes > booksChecked with 120 minutes of onboarding: the first month leaves 126.2 dollars
+     × whatif.test.ts > 2. onboarding a new customer: a one-off cost at the support rate, counted on top of the month's support minutes > booksChecked with 240 minutes of onboarding: the first month leaves 77.48 dollars
+     ... and 4 more
+     Tests  10 failed | 102 passed (112)   (failing: 10 new, 0 of the 50 tests that were there before)
+
+5. Guard broken on purpose (whatif.ts): onboarding() accepts negative or non-numeric minutes. Result:
+     × whatif.test.ts > 2. onboarding a new customer: a one-off cost at the support rate, counted on top of the month's support minutes > refuses -1 minutes over 12 months with an error that names the wrong value
+     × whatif.test.ts > 2. onboarding a new customer: a one-off cost at the support rate, counted on top of the month's support minutes > refuses NaN minutes over 12 months with an error that names the wrong value
+     Tests  2 failed | 110 passed (112)   (failing: 2 new, 0 of the 50 tests that were there before)
+
+6. Guard broken on purpose (whatif.ts): spreadInWords() goes back to the old wording ("10 of the 5"). Result:
+     × whatif.test.ts > 2. onboarding a new customer: a one-off cost at the support rate, counted on top of the month's support minutes > says in words how the spread minutes compare with the plan's support minutes: under, the same, or over
+     Tests  1 failed | 111 passed (112)   (failing: 1 new, 0 of the 50 tests that were there before)
+
+7. Guard broken on purpose (whatif.ts): timeInStepWithVolume() grows review time only, not support time. Result:
+     × whatif.test.ts > 3. review and support time that grows in step with the number of transactions > books at 800 lines: 2 times the minutes
+     × whatif.test.ts > 3. review and support time that grows in step with the number of transactions > booksChecked at 800 lines: 2 times the minutes
+     × whatif.test.ts > 3. review and support time that grows in step with the number of transactions > practiceFile at 800 lines: 2 times the minutes
+     × whatif.test.ts > 3. review and support time that grows in step with the number of transactions > books at 1200 lines: 3 times the minutes
+     × whatif.test.ts > 3. review and support time that grows in step with the number of transactions > booksChecked at 1200 lines: 3 times the minutes
+     × whatif.test.ts > 3. review and support time that grows in step with the number of transactions > practiceFile at 1200 lines: 3 times the minutes
+     Tests  6 failed | 106 passed (112)   (failing: 6 new, 0 of the 50 tests that were there before)
+
+8. Guard broken on purpose (whatif.ts): timeInStepWithVolume() ignores the number of lines it was given. Result:
+     × whatif.test.ts > 3. review and support time that grows in step with the number of transactions > books at 800 lines: 2 times the minutes
+     × whatif.test.ts > 3. review and support time that grows in step with the number of transactions > booksChecked at 800 lines: 2 times the minutes
+     × whatif.test.ts > 3. review and support time that grows in step with the number of transactions > practiceFile at 800 lines: 2 times the minutes
+     × whatif.test.ts > 3. review and support time that grows in step with the number of transactions > books at 1200 lines: 3 times the minutes
+     × whatif.test.ts > 3. review and support time that grows in step with the number of transactions > booksChecked at 1200 lines: 3 times the minutes
+     × whatif.test.ts > 3. review and support time that grows in step with the number of transactions > practiceFile at 1200 lines: 3 times the minutes
+     ... and 1 more
+     Tests  7 failed | 105 passed (112)   (failing: 7 new, 0 of the 50 tests that were there before)
+
+9. Guard broken on purpose (whatif.ts): timeInStepWithVolume() has no check on the plan's included lines. Result:
+     × whatif.test.ts > 3. review and support time that grows in step with the number of transactions > refuses a plan with no included lines, and a negative line count, with an error that names the input
+     Tests  1 failed | 111 passed (112)   (failing: 1 new, 0 of the 50 tests that were there before)
+
+10. Guard broken on purpose (model.ts): an input cites a source row that is not in the register (S999). Result:
+     × model.test.ts > 5. every input is labelled (SPEC test 5) > the source register has a row for every source ID an input cites, in the defaults and the three plans
+     Tests  1 failed | 111 passed (112)   (failing: 1 new, 0 of the 50 tests that were there before)
+
+11. Guard broken on purpose (model.ts): the model prices carry a link that is not the one in register row S1. Result:
+     × model.test.ts > 5. every input is labelled (SPEC test 5) > every model price carries the link in register row S1, and a real date that is the day S1 was read
+     Tests  1 failed | 111 passed (112)   (failing: 1 new, 0 of the 50 tests that were there before)
+
+12. Guard broken on purpose (model.ts): one model price says it was read on a day row S1 does not show (8 December). Result:
+     × model.test.ts > 5. every input is labelled (SPEC test 5) > every model price carries the link in register row S1, and a real date that is the day S1 was read
+     Tests  1 failed | 111 passed (112)   (failing: 1 new, 0 of the 50 tests that were there before)
+
+13. Guard broken on purpose (model.ts): one model price has a date that is not a real calendar date (30 February). Result:
+     × model.test.ts > 5. every input is labelled (SPEC test 5) > every model price carries the link in register row S1, and a real date that is the day S1 was read
+     Tests  1 failed | 111 passed (112)   (failing: 1 new, 0 of the 50 tests that were there before)
+
+14. Guard broken on purpose (model.ts): a quoted figure differs from its register row (support rate $25, row S6 says $24.36). Result:
+     × whatif.test.ts > 1. redoing a wrong month: one more pass of model work, review and support for the refunded share of months > books: the redo adds $1.23 a month, one part in twenty of one more pass
+     × whatif.test.ts > 1. redoing a wrong month: one more pass of model work, review and support for the refunded share of months > booksChecked: the redo adds $2.63 a month, one part in twenty of one more pass
+     × whatif.test.ts > 1. redoing a wrong month: one more pass of model work, review and support for the refunded share of months > practiceFile: the redo adds $0.31 a month, one part in twenty of one more pass
+     × whatif.test.ts > 1. redoing a wrong month: one more pass of model work, review and support for the refunded share of months > leaves Books $109.64, Books checked $172.29 and a practice file $14.62
+     × whatif.test.ts > 1. redoing a wrong month: one more pass of model work, review and support for the refunded share of months > repeats model work, review and support only: runtime, data, the card fee and the price leave the extra cost alone
+     × whatif.test.ts > 1. redoing a wrong month: one more pass of model work, review and support for the refunded share of months > moves with each part it repeats: 60 review minutes add 5% of another $12.18
+     ... and 37 more
+     Tests  43 failed | 69 passed (112)   (failing: 39 new, 4 of the 50 tests that were there before)
+
+15. Guard broken on purpose (model.ts): sensitivity() reports the smaller move as the swing. Result:
+     × model.test.ts > 6b. sensitivity rows of the three chosen plans, checked against sums done by hand (added 10 December 2026) > books, reviewMinutes: halved to 15 and doubled to 60
+     × model.test.ts > 6b. sensitivity rows of the three chosen plans, checked against sums done by hand (added 10 December 2026) > books, refundShare: halved to 0.025 and doubled to 0.1
+     × model.test.ts > 6b. sensitivity rows of the three chosen plans, checked against sums done by hand (added 10 December 2026) > books, linesPerMonth: halved to 200 and doubled to 800
+     × model.test.ts > 6b. sensitivity rows of the three chosen plans, checked against sums done by hand (added 10 December 2026) > booksChecked, reviewerHourly: halved to 20.115 and doubled to 80.46
+     × model.test.ts > 6b. sensitivity rows of the three chosen plans, checked against sums done by hand (added 10 December 2026) > booksChecked, refundShare: halved to 0.025 and doubled to 0.1
+     × model.test.ts > 6b. sensitivity rows of the three chosen plans, checked against sums done by hand (added 10 December 2026) > practiceFile, tierMonthlyPrice: halved to 12.5 and doubled to 50
+     ... and 4 more
+     Tests  10 failed | 102 passed (112)   (failing: 10 new, 0 of the 50 tests that were there before)
+
+16. Guard broken on purpose (model.ts): sensitivity() works out the "at half" column at the doubled value. Result:
+     × model.test.ts > 6b. sensitivity rows of the three chosen plans, checked against sums done by hand (added 10 December 2026) > books, reviewMinutes: halved to 15 and doubled to 60
+     × model.test.ts > 6b. sensitivity rows of the three chosen plans, checked against sums done by hand (added 10 December 2026) > books, refundShare: halved to 0.025 and doubled to 0.1
+     × model.test.ts > 6b. sensitivity rows of the three chosen plans, checked against sums done by hand (added 10 December 2026) > books, linesPerMonth: halved to 200 and doubled to 800
+     × model.test.ts > 6b. sensitivity rows of the three chosen plans, checked against sums done by hand (added 10 December 2026) > booksChecked, reviewerHourly: halved to 20.115 and doubled to 80.46
+     × model.test.ts > 6b. sensitivity rows of the three chosen plans, checked against sums done by hand (added 10 December 2026) > booksChecked, refundShare: halved to 0.025 and doubled to 0.1
+     × model.test.ts > 6b. sensitivity rows of the three chosen plans, checked against sums done by hand (added 10 December 2026) > practiceFile, tierMonthlyPrice: halved to 12.5 and doubled to 50
+     ... and 1 more
+     Tests  7 failed | 105 passed (112)   (failing: 7 new, 0 of the 50 tests that were there before)
+
+17. Guard broken on purpose (a copy of the source register): the register's row S6 states a different figure from the model ($24.37 an hour, the model has $24.36). Result:
+     × model.test.ts > 5. every input is labelled (SPEC test 5) > every quoted input cites a register row first, and that row states the figure
+     Tests  1 failed | 111 passed (112)   (failing: 1 new, 0 of the 50 tests that were there before)
+
+18. Guard broken on purpose (a copy of the source register): the register has no row S7 (renamed S70), though the model's reviewer rates cite S7. Result:
+     × model.test.ts > 5. every input is labelled (SPEC test 5) > the source register has a row for every source ID an input cites, in the defaults and the three plans
+     × model.test.ts > 5. every input is labelled (SPEC test 5) > an invented source ID fails that check
+     × model.test.ts > 5. every input is labelled (SPEC test 5) > every quoted input cites a register row first, and that row states the figure
+     Tests  3 failed | 109 passed (112)   (failing: 3 new, 0 of the 50 tests that were there before)
+
+Restored: Tests  112 passed (112)
+
+Added at 07:34 UTC after Codex's third review of step 13, which found that test 5 checked the model prices' link and day but not their amounts or the year. Claude extended that test, then broke it two ways on a fresh copy.
+
+19. Guard broken on purpose (model.ts): every model price's readOn changed from 2026-12-07 to 2025-12-07. Result:
+     × model.test.ts > 5. every input is labelled (SPEC test 5) > every model price carries the link and the amounts in register row S1, and a real date that is the day S1 was read, year included
+     AssertionError: claude-haiku-5-5: the register should say it was gathered on 2025-12-07
+     Tests  1 failed | 64 passed (65) in model.test.ts   (no other test notices a wrong year)
+
+20. Guard broken on purpose (model.ts): Sonnet's output price changed from $10 to $12 per million tokens. Result (14 failures; the first lines):
+     × categorizing 400 lines on Sonnet costs $2.65 (400 x (1,653.5 x $2 + 199.3 x $10) / 1M x 1.25)
+     × model calls for the month cost $4.2625
+     × every model price carries the link and the amounts in register row S1, and a real date that is the day S1 was read, year included
+
+Restored: Tests  112 passed (112)
+
+Added at 09:00 UTC on 10 December 2026, after the three cost assumptions were set as Claude's picks (the founder put steps 9, 10, 11 and 13 in Claude's ownership that day and did not choose first). Claude broke each new guard one at a time, 26 in all, on a fresh copy of this folder in the session's scratch folder (with a copy of the source register beside it), so the real files were never broken: 18 in withThreeAssumptions() and picksFor() in whatif.ts (entries 21 to 38), 6 in the report's new table and the line under it (39 to 44), and 2 in the report's token-price table (45 and 46), which had no test before report.test.ts was written today. Command each time: npx vitest run --reporter=verbose. Every one was caught. The 112 tests that were there before don't touch the new function or what the report prints, so none of them fails in any entry. Up to six failing tests are listed for each.
+
+21. Guard broken on purpose (whatif.ts): withThreeAssumptions() takes the redo share from the plan's refundShare, not from the picks. Result:
+     × whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > with all three switched off it is the model's own figure, at 400 and at 800 transactions
+     × whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > each one on its own takes its own amount off Books at 800 transactions: $20.30, $1.41 and $4.06
+     × whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > the refund share stays its own input: at 10% refunded the refunds double and the redo does not move
+     × whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > the other option for the redo, 10% of months: at 400 the plans would leave $104.35, $165.60 and $13.29
+     × report.test.ts > the printed report > says what the options not chosen would leave: 10% of months redone, onboarding in the first month, minutes held flat
+     Tests  5 failed | 137 passed (142)   (failing: 4 in group 4 of whatif.test.ts, 1 in report.test.ts, 0 of the 112 tests that were there before)
+
+22. Guard broken on purpose (whatif.ts): review and support minutes also shrink below the plan's 400 transactions (no floor of 1 on the factor). Result:
+     × whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > below the plan's 400 transactions the minutes do not shrink: Books at 200 keeps its 50 minutes
+     Tests  1 failed | 141 passed (142)   (failing: 1 in group 4 of whatif.test.ts, 0 in report.test.ts, 0 of the 112 tests that were there before)
+
+23. Guard broken on purpose (whatif.ts): the second pass of a redone month uses the plan's own minutes, not that month's grown minutes. Result:
+     × whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > books at 800 transactions
+     × whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > booksChecked at 800 transactions
+     × whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > practiceFile at 800 transactions
+     × whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > leaves $105.58, $168.23 and $13.60 at 400 transactions, and $172.56, $205.75 and $99.77 at 800
+     × whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > takes $5.29, $6.69 and $1.33 a month off the model's figures at 400, and $26.78, $57.64 and $3.64 at 800
+     × report.test.ts > the printed report > has the table of the three assumptions together: three plans at 400 and 800 transactions, with the hand-worked figures
+     Tests  6 failed | 136 passed (142)   (failing: 5 in group 4 of whatif.test.ts, 1 in report.test.ts, 0 of the 112 tests that were there before)
+
+24. Guard broken on purpose (whatif.ts): the second pass also repeats runtime and data. Result:
+     × whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > books at 400 transactions
+     × whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > booksChecked at 400 transactions
+     × whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > practiceFile at 400 transactions
+     × whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > books at 800 transactions
+     × whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > booksChecked at 800 transactions
+     × whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > practiceFile at 800 transactions
+     ... and 12 more
+     Tests  18 failed | 124 passed (142)   (failing: 16 in group 4 of whatif.test.ts, 2 in report.test.ts, 0 of the 112 tests that were there before)
+
+25. Guard broken on purpose (whatif.ts): only review minutes grow with volume; support minutes are held flat. Result:
+     × whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > books at 800 transactions
+     × whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > booksChecked at 800 transactions
+     × whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > practiceFile at 800 transactions
+     × whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > leaves $105.58, $168.23 and $13.60 at 400 transactions, and $172.56, $205.75 and $99.77 at 800
+     × whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > takes $5.29, $6.69 and $1.33 a month off the model's figures at 400, and $26.78, $57.64 and $3.64 at 800
+     × whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > each one on its own takes its own amount off Books at 800 transactions: $20.30, $1.41 and $4.06
+     ... and 1 more
+     Tests  7 failed | 135 passed (142)   (failing: 6 in group 4 of whatif.test.ts, 1 in report.test.ts, 0 of the 112 tests that were there before)
+
+26. Guard broken on purpose (whatif.ts): the switch is ignored: minutes always grow with volume, even when the picks say to hold them flat. Result:
+     × whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > with all three switched off it is the model's own figure, at 400 and at 800 transactions
+     × whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > each one on its own takes its own amount off Books at 800 transactions: $20.30, $1.41 and $4.06
+     × whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > the other option for volume, minutes held flat: at 800 the plans would leave $193.87, $256.52 and $101.90
+     × report.test.ts > the printed report > says what the options not chosen would leave: 10% of months redone, onboarding in the first month, minutes held flat
+     Tests  4 failed | 138 passed (142)   (failing: 3 in group 4 of whatif.test.ts, 1 in report.test.ts, 0 of the 112 tests that were there before)
+
+27. Guard broken on purpose (whatif.ts): what the grown minutes add has the wrong sign (grown minus fixed). Result:
+     × whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > books at 800 transactions
+     × whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > booksChecked at 800 transactions
+     × whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > practiceFile at 800 transactions
+     × report.test.ts > the printed report > has the table of the three assumptions together: three plans at 400 and 800 transactions, with the hand-worked figures
+     Tests  4 failed | 138 passed (142)   (failing: 3 in group 4 of whatif.test.ts, 1 in report.test.ts, 0 of the 112 tests that were there before)
+
+28. Guard broken on purpose (whatif.ts): onboarding grows with volume (the monthly share is multiplied by the factor). Result:
+     × whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > books at 800 transactions
+     × whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > booksChecked at 800 transactions
+     × whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > practiceFile at 800 transactions
+     × whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > leaves $105.58, $168.23 and $13.60 at 400 transactions, and $172.56, $205.75 and $99.77 at 800
+     × whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > takes $5.29, $6.69 and $1.33 a month off the model's figures at 400, and $26.78, $57.64 and $3.64 at 800
+     × whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > onboarding is paid at the plan's own support rate and does not grow with volume: $5 a month at $30 an hour, at 400 and at 800
+     ... and 1 more
+     Tests  7 failed | 135 passed (142)   (failing: 6 in group 4 of whatif.test.ts, 1 in report.test.ts, 0 of the 112 tests that were there before)
+
+29. Guard broken on purpose (whatif.ts): onboarding is not spread: the whole cost is taken off every month. Result:
+     × whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > books at 400 transactions
+     × whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > booksChecked at 400 transactions
+     × whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > practiceFile at 400 transactions
+     × whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > books at 800 transactions
+     × whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > booksChecked at 800 transactions
+     × whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > practiceFile at 800 transactions
+     ... and 12 more
+     Tests  18 failed | 124 passed (142)   (failing: 16 in group 4 of whatif.test.ts, 2 in report.test.ts, 0 of the 112 tests that were there before)
+
+30. Guard broken on purpose (whatif.ts): onboarding is not on top of the support minutes: only the spread minutes over the plan's support minutes are counted. Result:
+     × whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > books at 400 transactions
+     × whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > booksChecked at 400 transactions
+     × whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > practiceFile at 400 transactions
+     × whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > books at 800 transactions
+     × whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > booksChecked at 800 transactions
+     × whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > practiceFile at 800 transactions
+     ... and 13 more
+     Tests  19 failed | 123 passed (142)   (failing: 17 in group 4 of whatif.test.ts, 2 in report.test.ts, 0 of the 112 tests that were there before)
+
+31. Guard broken on purpose (whatif.ts): onboarding is left out of the result (worked out, shown, but not taken off). Result:
+     × whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > books at 400 transactions
+     × whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > booksChecked at 400 transactions
+     × whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > practiceFile at 400 transactions
+     × whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > books at 800 transactions
+     × whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > booksChecked at 800 transactions
+     × whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > practiceFile at 800 transactions
+     ... and 12 more
+     Tests  18 failed | 124 passed (142)   (failing: 16 in group 4 of whatif.test.ts, 2 in report.test.ts, 0 of the 112 tests that were there before)
+
+32. Guard broken on purpose (whatif.ts): the check on the redo share is removed. Result:
+     × whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > refuses a redo share below 0, with an error that names the wrong value
+     × whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > refuses a redo share above 1, with an error that names the wrong value
+     × whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > refuses a redo share that is not a number, with an error that names the wrong value
+     Tests  3 failed | 139 passed (142)   (failing: 3 in group 4 of whatif.test.ts, 0 in report.test.ts, 0 of the 112 tests that were there before)
+
+33. Guard broken on purpose (whatif.ts): the check on a plan with no included transactions is removed. Result:
+     × whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > refuses a plan with no included transactions when minutes grow with volume, and leaves the plan it was given unchanged
+     Tests  1 failed | 141 passed (142)   (failing: 1 in group 4 of whatif.test.ts, 0 in report.test.ts, 0 of the 112 tests that were there before)
+
+34. Guard broken on purpose (whatif.ts): withThreeAssumptions() changes the plan it was given (sets its linesPerMonth). Result:
+     × whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > refuses a plan with no included transactions when minutes grow with volume, and leaves the plan it was given unchanged
+     Tests  1 failed | 141 passed (142)   (failing: 1 in group 4 of whatif.test.ts, 0 in report.test.ts, 0 of the 112 tests that were there before)
+
+35. Guard broken on purpose (whatif.ts): picksFor() gives a practice client file an owner's 120 onboarding minutes. Result:
+     × whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > the picks: 5% of months redone; 120 onboarding minutes for an owner, 30 for a practice file, over 12 months; minutes that grow with volume
+     × whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > practiceFile at 400 transactions
+     × whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > practiceFile at 800 transactions
+     × whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > leaves $105.58, $168.23 and $13.60 at 400 transactions, and $172.56, $205.75 and $99.77 at 800
+     × whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > takes $5.29, $6.69 and $1.33 a month off the model's figures at 400, and $26.78, $57.64 and $3.64 at 800
+     × whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > the other option for volume, minutes held flat: at 800 the plans would leave $193.87, $256.52 and $101.90
+     ... and 4 more
+     Tests  10 failed | 132 passed (142)   (failing: 8 in group 4 of whatif.test.ts, 2 in report.test.ts, 0 of the 112 tests that were there before)
+
+36. Guard broken on purpose (whatif.ts): picksFor() says 10% of months are redone, not 5%. Result:
+     × whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > the picks: 5% of months redone; 120 onboarding minutes for an owner, 30 for a practice file, over 12 months; minutes that grow with volume
+     × whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > books at 400 transactions
+     × whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > booksChecked at 400 transactions
+     × whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > practiceFile at 400 transactions
+     × whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > books at 800 transactions
+     × whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > booksChecked at 800 transactions
+     ... and 11 more
+     Tests  17 failed | 125 passed (142)   (failing: 15 in group 4 of whatif.test.ts, 2 in report.test.ts, 0 of the 112 tests that were there before)
+
+37. Guard broken on purpose (whatif.ts): picksFor() spreads onboarding over 6 months, not 12. Result:
+     × whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > the picks: 5% of months redone; 120 onboarding minutes for an owner, 30 for a practice file, over 12 months; minutes that grow with volume
+     × whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > books at 400 transactions
+     × whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > booksChecked at 400 transactions
+     × whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > practiceFile at 400 transactions
+     × whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > books at 800 transactions
+     × whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > booksChecked at 800 transactions
+     ... and 11 more
+     Tests  17 failed | 125 passed (142)   (failing: 15 in group 4 of whatif.test.ts, 2 in report.test.ts, 0 of the 112 tests that were there before)
+
+38. Guard broken on purpose (whatif.ts): picksFor() holds the minutes flat (minutesGrowWithVolume: false). Result:
+     × whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > the picks: 5% of months redone; 120 onboarding minutes for an owner, 30 for a practice file, over 12 months; minutes that grow with volume
+     × whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > books at 800 transactions
+     × whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > booksChecked at 800 transactions
+     × whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > practiceFile at 800 transactions
+     × whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > leaves $105.58, $168.23 and $13.60 at 400 transactions, and $172.56, $205.75 and $99.77 at 800
+     × whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > takes $5.29, $6.69 and $1.33 a month off the model's figures at 400, and $26.78, $57.64 and $3.64 at 800
+     ... and 2 more
+     Tests  8 failed | 134 passed (142)   (failing: 7 in group 4 of whatif.test.ts, 1 in report.test.ts, 0 of the 112 tests that were there before)
+
+39. Guard broken on purpose (report.ts): the new table's last column prints the model's figure, not the figure with the three assumptions. Result:
+     × report.test.ts > the printed report > has the table of the three assumptions together: three plans at 400 and 800 transactions, with the hand-worked figures
+     Tests  1 failed | 141 passed (142)   (failing: 0 in group 4 of whatif.test.ts, 1 in report.test.ts, 0 of the 112 tests that were there before)
+
+40. Guard broken on purpose (report.ts): the new table rounds the onboarding share to cents (a practice file's $1.015 a month loses its half cent). Result:
+     × report.test.ts > the printed report > has the table of the three assumptions together: three plans at 400 and 800 transactions, with the hand-worked figures
+     Tests  1 failed | 141 passed (142)   (failing: 0 in group 4 of whatif.test.ts, 1 in report.test.ts, 0 of the 112 tests that were there before)
+
+41. Guard broken on purpose (report.ts): the new table prints 400 and 1,200 transactions, not 400 and 800. Result:
+     × report.test.ts > the printed report > has the table of the three assumptions together: three plans at 400 and 800 transactions, with the hand-worked figures
+     Tests  1 failed | 141 passed (142)   (failing: 0 in group 4 of whatif.test.ts, 1 in report.test.ts, 0 of the 112 tests that were there before)
+
+42. Guard broken on purpose (report.ts): the new table's heading loses its label (Claude's picks, the date, guesses). Result:
+     × report.test.ts > the printed report > has the table of the three assumptions together: three plans at 400 and 800 transactions, with the hand-worked figures
+     Tests  1 failed | 141 passed (142)   (failing: 0 in group 4 of whatif.test.ts, 1 in report.test.ts, 0 of the 112 tests that were there before)
+
+43. Guard broken on purpose (report.ts): a stray pipe in the new table's header (Onboarding takes | a month). Result:
+     × report.test.ts > the printed report > prints 14 tables, and every row has as many cells as its header, so no cell holds a stray pipe
+     Tests  1 failed | 141 passed (142)   (failing: 0 in group 4 of whatif.test.ts, 1 in report.test.ts, 0 of the 112 tests that were there before)
+
+44. Guard broken on purpose (report.ts): the line of options not chosen works the redo at 20%, not 10%. Result:
+     × report.test.ts > the printed report > says what the options not chosen would leave: 10% of months redone, onboarding in the first month, minutes held flat
+     Tests  1 failed | 141 passed (142)   (failing: 0 in group 4 of whatif.test.ts, 1 in report.test.ts, 0 of the 112 tests that were there before)
+
+45. Guard broken on purpose (report.ts): the token-price table takes 40% of each price and calls it half. Result:
+     × report.test.ts > the printed report > halves and doubles each token price for the three chosen plans: input tokens swing $2.65, output tokens $1.61
+     Tests  1 failed | 141 passed (142)   (failing: 0 in group 4 of whatif.test.ts, 1 in report.test.ts, 0 of the 112 tests that were there before)
+
+46. Guard broken on purpose (report.ts): the token-price table swaps the words input and output. Result:
+     × report.test.ts > the printed report > halves and doubles each token price for the three chosen plans: input tokens swing $2.65, output tokens $1.61
+     Tests  1 failed | 141 passed (142)   (failing: 0 in group 4 of whatif.test.ts, 1 in report.test.ts, 0 of the 112 tests that were there before)
+
+Restored: Tests  142 passed (142)
+
+Run again at 09:04 UTC on a second fresh copy, after the hand working in whatif.test.ts was tidied (the model's figures at 800 transactions became named sums; no check changed): the same 26 results, line for line.

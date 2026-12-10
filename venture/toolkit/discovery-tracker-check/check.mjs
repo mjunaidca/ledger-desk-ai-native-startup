@@ -14,16 +14,16 @@ import { fileURLToPath } from 'node:url';
 const DATE = /^(\d{4}-\d{2}-\d{2})?$/;
 
 export const COLUMNS = {
-  interview_id: /^[HPEA]-\d{3}$/, // H, P, E = trades owners; A = accounting practice
-  profile: /^(hvac_owner|plumbing_owner|electrical_owner|practice)$/,
-  trade: /^(hvac|plumbing|electrical|hvac_and_plumbing|accounting)$/,
+  interview_id: /^[HPEAR]-\d{3}$/, // H, P, E, R = trades owners (R = roofing, added 9 Dec 2026, step 12); A = accounting practice
+  profile: /^(hvac_owner|plumbing_owner|electrical_owner|roofing_owner|practice)$/,
+  trade: /^(hvac|plumbing|electrical|hvac_and_plumbing|roofing|accounting)$/,
   state: /^(FL|AZ|US_other)$/,
   role: /^(owner|co_owner|manager|partner|other)$/,
   size_band: /^(1-4|5-9|10-20|21_plus|unknown)$/,
   multi_site: /^(yes|no|unknown)$/,
   offshore: /^(yes|no|unknown|n_a)$/, // practices only
   trades_clients_band: /^(0|1-4|5-9|10_plus|unknown|n_a)$/, // practices only (assumption B4)
-  channel: /^(phone|web_form|email|linkedin|community)$/, // the channel of the first message
+  channel: /^(phone|web_form|email|linkedin|community|facebook_dm)$/, // the channel of the first message (facebook_dm added 9 Dec 2026, step 12: a Facebook message sent by hand)
   variant: /^(plain|video|tip_video|guide)$/, // outreach groups (decision log, 6 Dec 2026; guide added 7 Dec 2026, step 12)
   status: /^(listed|sent|replied_no|replied_yes|answered_full|answered_partial|booked|held|no_show|opted_out)$/,
   first_sent_date: DATE,
@@ -35,11 +35,12 @@ export const COLUMNS = {
   touches: /^\d{1,2}$/, // first messages, calls and follow-ups to this firm (added 7 Dec 2026, step 12: reach per 100 touches)
 };
 
-const PROFILE_OF_PREFIX = { H: 'hvac_owner', P: 'plumbing_owner', E: 'electrical_owner', A: 'practice' };
+const PROFILE_OF_PREFIX = { H: 'hvac_owner', P: 'plumbing_owner', E: 'electrical_owner', R: 'roofing_owner', A: 'practice' };
 const TRADES_OF_PROFILE = {
   hvac_owner: ['hvac', 'hvac_and_plumbing'],
   plumbing_owner: ['plumbing'],
   electrical_owner: ['electrical'],
+  roofing_owner: ['roofing'],
   practice: ['accounting'],
 };
 

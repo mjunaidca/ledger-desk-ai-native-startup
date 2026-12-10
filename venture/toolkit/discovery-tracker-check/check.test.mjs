@@ -156,3 +156,40 @@ test('touches fewer than the first message plus follow-ups are refused (reach pe
 test('free text in touches is refused', () => {
   assert.equal(check(file(row({ touches: 'many' }))).length, 1);
 });
+
+// --- added 9 December 2026 (step 12): roofing owners and Facebook messages ---
+// The Facebook experiment adds roofing owners as their own profile, reported apart
+// from the HVAC kill-rule group, and a channel for a Facebook message sent by hand.
+
+const roofer = (over = {}) => row({
+  interview_id: 'R-001', profile: 'roofing_owner', trade: 'roofing', channel: 'facebook_dm',
+  status: 'sent', follow_ups: '0', booked_date: '', touches: '1', ...over,
+});
+
+test('a roofing owner first reached by a Facebook message passes', () => {
+  assert.deepEqual(check(file(roofer())), []);
+});
+
+test('an HVAC firm first reached by a Facebook message passes', () => {
+  assert.deepEqual(check(file(row({ channel: 'facebook_dm' }))), []);
+});
+
+test('a roofer filed under the HVAC kill-rule group is refused', () => {
+  assert.deepEqual(check(file(row({ trade: 'roofing' }))), ['row 2: trade roofing does not fit profile hvac_owner']);
+});
+
+test('an HVAC firm filed under the roofing profile is refused', () => {
+  assert.deepEqual(check(file(roofer({ trade: 'hvac' }))), ['row 2: trade hvac does not fit profile roofing_owner']);
+});
+
+test('a roofer ID on an HVAC row is refused', () => {
+  assert.deepEqual(check(file(row({ interview_id: 'R-001' }))), ['row 2: interview_id R-001 does not match profile hvac_owner']);
+});
+
+test('a channel that is not on the list is still refused, and the error does not repeat it', () => {
+  assert.deepEqual(check(file(row({ channel: 'whatsapp' }))), ['row 2, channel: value not allowed (value hidden in case it is personal)']);
+});
+
+test('an ID letter that is not on the list is still refused', () => {
+  assert.deepEqual(check(file(row({ interview_id: 'X-001' }))), ['row 2, interview_id: value not allowed (value hidden in case it is personal)']);
+});

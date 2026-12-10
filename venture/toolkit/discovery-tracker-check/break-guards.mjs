@@ -13,8 +13,8 @@ const original = readFileSync(join(here, 'check.mjs'), 'utf8');
 
 const GUARDS = [
   ['role accepts anything', 'role: /^(owner|co_owner|manager|partner|other)$/,', 'role: /.*/,'],
-  ['channel accepts anything', 'channel: /^(phone|web_form|email|linkedin|community)$/,', 'channel: /.*/,'],
-  ['interview_id accepts anything', 'interview_id: /^[HPEA]-\\d{3}$/,', 'interview_id: /.*/,'],
+  ['channel accepts anything', 'channel: /^(phone|web_form|email|linkedin|community|facebook_dm)$/,', 'channel: /.*/,'],
+  ['interview_id accepts anything', 'interview_id: /^[HPEAR]-\\d{3}$/,', 'interview_id: /.*/,'],
   ['variant accepts anything', 'variant: /^(plain|video|tip_video|guide)$/,', 'variant: /.*/,'],
   ['touches accepts anything', 'touches: /^\\d{1,2}$/,', 'touches: /.*/,'],
   ['listed-with-touches check removed', "r.follow_ups !== '0' || r.touches !== '0'))", "r.follow_ups !== '0'))"],
@@ -24,6 +24,8 @@ const GUARDS = [
   ['cell-count check removed', 'if (cells.length !== expected.length)', 'if (false)'],
   ['duplicate-firm check removed', 'if (seen.has(r.interview_id))', 'if (false)'],
   ['ID-and-profile check removed', 'if (PROFILE_OF_PREFIX[r.interview_id[0]] !== r.profile)', 'if (false)'],
+  ['a roofer can be filed under the HVAC group', "hvac_owner: ['hvac', 'hvac_and_plumbing'],", "hvac_owner: ['hvac', 'hvac_and_plumbing', 'roofing'],"],
+  ['an HVAC firm can be filed under roofing', "roofing_owner: ['roofing'],", "roofing_owner: ['roofing', 'hvac'],"],
   ['trade-and-profile check removed', 'if (!TRADES_OF_PROFILE[r.profile].includes(r.trade))', 'if (false)'],
   ['owner n_a check removed', "if (!isPractice && (r.offshore !== 'n_a' || r.trades_clients_band !== 'n_a'))", 'if (false)'],
   ['real-date check removed', 'if (!realDate(r[col]))', 'if (false)'],

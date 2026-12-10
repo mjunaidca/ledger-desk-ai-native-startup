@@ -1,7 +1,8 @@
 // Ledger Desk cost model: one month of books for one HVAC firm.
 // Built by Claude on 7 December 2026 to the tests in model.test.ts, from SPEC.md.
-// Every input carries a label (measured, quoted or guessed) and a source. Source rows S1 to S15 are in
-// venture/evidence/research/step-13-price-sources.md. Change a number here, in one place, and rerun the tests.
+// Every input carries a label (measured, quoted or guessed) and a source. Source rows S1 to S21 are in
+// venture/evidence/research/step-13-price-sources.md (model.test.ts reads that file and fails if a cited row is missing).
+// Change a number here, in one place, and rerun the tests.
 
 export type Label = "measured" | "quoted" | "guessed";
 export type Input = { value: number; label: Label; source: string };
@@ -60,7 +61,8 @@ const INPUTS = {
   // Our own time per customer: onboarding spread over the months, support, chasing answers
   supportMinutes: { value: 20, label: "guessed", source: "Claude's guess; my time log from the first pilot (step 26) checks it" },
   supportHourly: { value: 24.36, label: "quoted", source: "BLS median, bookkeeping clerks, May 2025 (S6), as a stand-in for whoever answers the owner" },
-  // Months refunded or redone free because a number was wrong
+  // Months whose fee is refunded because a number was wrong. The refund only: the cost of redoing the work is not in
+  // month(). (Corrected 10 December 2026; this comment first said "refunded or redone free". See redo() in whatif.ts.)
   refundShare: { value: 0.05, label: "guessed", source: "Claude's guess: 1 month in 20 refunded; step 26 pilot checks it" },
   // Review by a person
   reviewMinutes: { value: 30, label: "guessed", source: "Claude's guess: minutes a person spends checking the month; scenarios 0, 15, 30, 60 (founder's choice B a); step 16 or 18 times a real check" },

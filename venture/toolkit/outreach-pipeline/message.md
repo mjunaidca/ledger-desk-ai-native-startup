@@ -2,6 +2,8 @@
 
 Drafted by Claude on 7 December 2026 (18:09 UTC). The wording below is the version the founder approved for sending on 7 December; the history of versions 1 to 5 is in `venture/docs/discovery/outreach.md` and the decision log.
 
+`<my first name>` stands for the founder's first name. Every email that was sent carried the name in that place, and so does the closing line of each guide page ("From ..., who wrote to you"), which takes the name when a page is built (`scripts/fill_sender.py`). The name was replaced by this slot on 10 December 2026 at the founder's choice (decision log, 2026-12-10). No other word of any message was changed.
+
 ## What the message is for
 
 It is research, not sales. It gives the owner something free that is useful on its own (a one-page guide), then asks one favor: one question about the last time a customer paid late. It never names our product and offers nothing to buy.
@@ -19,7 +21,7 @@ The short name is the name the firm uses for itself in running text, without "LL
 Five short paragraphs with a blank line between them:
 
 ```text
-Hi, I'm Muhammad. I saw that <one real detail from the firm's own site>.
+Hi, I'm <my first name>. I saw that <one real detail from the firm's own site>.
 
 I made a free one-page guide for your company: say the job out loud and Claude, a free AI assistant, types up the estimate with your prices. Here it is: <the firm's guide link>
 
@@ -27,7 +29,7 @@ One favor for my research, only if you want to, from the owner or whoever chases
 
 I'm an independent founder and I'm not selling anything. I keep answers without your name or company name, in notes for a public course project. Reply "no" and I won't write again.
 
-Muhammad
+<my first name>
 ```
 
 Through a contact form the sign-off is left out, because the form has its own name field.
@@ -70,11 +72,11 @@ Rules: a follow-up does not repeat the question; it goes as a reply in the same 
 Follow-up 1, drafted by Claude on 7 December 2026 (18:23 UTC). The founder approved the wording at 18:38 UTC and asked for the guide link to be added back ("looks good the draft you can reaadd link aswell so they see it"); the version below has it. Approving the words is not approving a send: each batch still needs his "send" on the day.
 
 ```text
-Hi, Muhammad again. Did the estimate guide I sent on Monday open for you? Here it is again: <the firm's guide link>
+Hi, <my first name> again. Did the estimate guide I sent on Monday open for you? Here it is again: <the firm's guide link>
 
 If the link gives you trouble, tell me and I'll send it another way. And if you have a minute for my question about late payers, one line back is plenty. Reply "no" and I won't write again.
 
-Muhammad
+<my first name>
 ```
 
 "Monday" is the day the first message went; change the word for a batch sent on another day. Because it carries a link, it goes from Gmail in the founder's Chrome like the first message (`runbook.md`, part 4), as a reply in the same thread.
@@ -90,7 +92,7 @@ Why a new draft: on 8 December the founder asked for the emails to be written fr
 For templates A and B, which sent the guide link (89 words):
 
 ```text
-Hi, Muhammad again. Did the estimate guide I sent on Monday open for you? Here it is again: <the firm's guide link>
+Hi, <my first name> again. Did the estimate guide I sent on Monday open for you? Here it is again: <the firm's guide link>
 
 I've made my question easier. The last finished job that paid you late: how late did the money come?
 
@@ -102,13 +104,13 @@ E. Nobody paid late in the last 12 months
 
 One letter back is plenty. Reply "no" and I won't write again.
 
-Muhammad
+<my first name>
 ```
 
 For template C, which sent no link (81 words):
 
 ```text
-Hi, Muhammad again. I've made Monday's question easier.
+Hi, <my first name> again. I've made Monday's question easier.
 
 The last finished job that paid you late: how late did the money come?
 
@@ -120,9 +122,13 @@ E. Nobody paid late in the last 12 months
 
 One letter back is plenty, and it gets you the free one-page estimate guide I mentioned. Reply "no" and I won't write again.
 
-Muhammad
+<my first name>
 ```
 
 It still follows the rules above: same thread, same address, none to a firm that replied, said no or bounced. "Monday" is the day the first message went, in the owner's time zone. A reply of one letter counts as an answer under rule 3 of the template test (`experiments.md`), which was fixed before any reply was read: it answers one question. It does not tell us how the owner covered wages that week; that is asked by reply or on a call.
 
 Follow-up 2 for owners is still not drafted.
+
+## Assumed by Claude
+
+- 10 December 2026: "the email wording" in the founder's choice covers every message in this file, the follow-ups included.

@@ -19,7 +19,7 @@ One entry per step, added at the end of the step before the commit. The table is
 
 **In one line (Claude):** a builder who planned to build first agreed to talk to people first, and a failed test showed that reading code means reading the line, not the name.
 
-**In my words:**
+**In my words:** "My thought before was to build and then reach out; now I came out of my comfort zone to actually take the reins and reach out." (my reflection line from the step 00 NOTES, placed here by Claude at my request on 10 December 2026)
 
 ## Step 1: Your founder workspace (3 December 2026)
 
@@ -36,7 +36,7 @@ One entry per step, added at the end of the step before the commit. The table is
 
 **In one line (Claude):** the AI got a fence, the company got one rulebook, and the promise moved from a monthly close to this week's profit.
 
-**In my words:**
+**In my words:** "I thought just build and reach out, now I think about the idea first from all aspects and plan outreach from the start, because I know building is easier; knowing what to build and executing it as a solo founder is challenging." (my reflection line from the step 1 NOTES, placed here by Claude at my request on 10 December 2026)
 
 ## Step 2: How AI Workers work (3 December 2026)
 
@@ -53,7 +53,7 @@ One entry per step, added at the end of the step before the commit. The table is
 
 **In one line (Claude):** spending got two hard limits before anything could spend, and the agent loop went from words to a trace I can read.
 
-**In my words:**
+**In my words:** "I didn't know about workspaces this morning, and now I know them well. I knew the agent loop well before this step, so it was revision for me." (my reflection line from the step 2 NOTES, placed here by Claude at my request on 10 December 2026)
 
 ## Step 3: Code you can direct (3 December 2026)
 
@@ -70,7 +70,7 @@ One entry per step, added at the end of the step before the commit. The table is
 
 **In one line (Claude):** I started owning the answers before the code, and found that reading code line by line is still my weak spot.
 
-**In my words:**
+**In my words:** "I learned that the order of lines, like a tool running before the stop check, decides what code does, not its name; today I misread 2 of 3 lines in my first check." (my reflection line from the step 3 NOTES, placed here by Claude at my request on 10 December 2026)
 
 ## Step 4: Agent skills (3 December 2026)
 
@@ -88,7 +88,7 @@ One entry per step, added at the end of the step before the commit. The table is
 
 **In one line (Claude):** know-how became tested files, and a rule with no source was dropped rather than kept.
 
-**In my words:**
+**In my words:** "how to decide which skills to build, design them using skill-creator, then test them thoroughly with test cases, both correct and adversarial ones." (my reflection line from the step 4 NOTES, placed here by Claude at my request on 10 December 2026)
 
 ## Step 5: The cloud in an afternoon (3 December 2026)
 
@@ -106,7 +106,7 @@ One entry per step, added at the end of the step before the commit. The table is
 
 **In one line (Claude):** the wall between companies was proven by breaking it first, and the cloud was cleaned up without losing the proof.
 
-**In my words:**
+**In my words:** "with FORCE off, Postgres skips policies and the owner sees every shop's rows." (my reflection line from the step 5 NOTES, placed here by Claude at my request on 10 December 2026)
 
 ## Step 6: Measure an AI Worker (3 and 4 December 2026)
 
@@ -124,7 +124,7 @@ One entry per step, added at the end of the step before the commit. The table is
 
 **In one line (Claude):** the model choice moved from price to measurement, but the spoken defence that would prove it out loud is still missing.
 
-**In my words:**
+**In my words:** "I have learned how to build a golden data set and then run evals to do measured development for AI workers. It's what makes model selection and the overall AI worker more dependable. Haiku and Sonnet both scored 15/15 on easy lines; only the hard ones separated them (fact suggested by Claude, picked by me)." (my reflection line from the step 6 NOTES, placed here by Claude at my request on 10 December 2026)
 
 ## Step 7: Choose your vertical (4 December 2026)
 
@@ -142,7 +142,7 @@ One entry per step, added at the end of the step before the commit. The table is
 
 **In one line (Claude):** a builder with an idea became a founder with a testable bet and a date that can kill it.
 
-**In my words:**
+**In my words:** "I learned how to go from a random idea to a structured workflow, using Claude as a co-founder, for finding a vertical, narrowing down the core idea and testing it on the 8-question benchmark to decide if we should pursue it or pause." (my reflection line from the step 7 NOTES, placed here by Claude at my request on 10 December 2026)
 
 ## Step 8: The founding pair (4 and 5 December 2026)
 
@@ -195,12 +195,14 @@ Claude's view, from this step's files and messages.
 | The venture | "Finished books" for HVAC owners; the pain described as weekly cash, with no numbers | Two testable statements: FL/AZ HVAC owners (a ~$10,000 gap, ~2 times a year, ~$1,000 to $1,400 a year) and small US practices that don't outsource ($12,000 to $18,000 a year in turned-away fees) |
 | Next move | "Talk to owners" | Six assumptions, each with a question about the last time and a kill rule, ready for steps 11 and 12 |
 | Who's responsible | A person reviews each close (step 8 contract) | The same on paper, but I questioned it ("we are building an AI accountant"); parked until step 13 or 17 |
-| Evidence | Owner pain taken as weekly and serious | My own numbers, checked with a sum against the Fed's card rate, showed the owner pain is small; the figure came down by about four times |
+| Evidence | Owner pain taken as weekly and serious | My own numbers, checked with a sum against the Fed's card rate, showed the owner pain is small; the figure came down by about four times. *10 December 2026 (Claude):* "showed" is too strong. The sum rests on assumed inputs (a $10,000 gap, 6 to 12 weeks, one lost discount), so it lowered my guess. It didn't measure the pain |
 | Use of AI | Claude asks, I answer | Another AI's answer made me doubt the vertical; Claude kept its unopened figures out and turned the doubt into an assumption |
 | Deciding | First picks kept everything (six assumptions; "all feel like kills") | Narrowed to three per side with a survive-or-die test; went against Claude twice (both buyers equal; human review parked) |
 | Rules | "Guesses are guesses" said, not shown | Three rules from my own risks at the top of `problem.md`; every figure in an "Unverified" list |
 
 **Not changed yet:** no conversation with an owner or a practice; the offer still names no dollar outcome; whether a person reviews the work and what practices are told are open; practice questions fell to 6 of 10.
+
+**Changed on 10 December 2026 (Claude's wording):** Claude built this with me as my developer on 10 December 2026. Claude settled the open scoring points as its own picks (`problem.md`, section 3, "The open points, settled"), wrote the rules as code with tests (`venture/toolkit/problem-test-scorer/`), and ran both question lists as a dry run with six made-up people (`step-11-plan-customer-discovery/evidence/dry-run-2026-12-10/`). None of it is evidence about a customer. I have not reviewed the picks, and I have not rehearsed the lists out loud.
 
 **In one line (Claude):** the founder's guesses became numbers that can be wrong, and the first sum already said the owner's pain may be too small to pay for.
 
@@ -212,19 +214,19 @@ Claude's view, from this step's files and messages.
 
 | | Before | After |
 | --- | --- | --- |
-| The venture | "Finished books" for HVAC owners and practices, rivals named loosely (Claude, the step 7 YC startups) | A map of 24 rivals in four tiers with links; done-for-you trades books already sell at about $300 a month (Housecall Pro, QuickBooks Live, Wishup) |
+| The venture | "Finished books" for HVAC owners and practices, rivals named loosely (Claude, the step 7 YC startups) | A map of 24 rivals in four tiers with links (26 rows on 10 December 2026, with some companies in more than one tier); one seller, Wishup, lists done-for-you HVAC books from about $300 a month ($300 each time its page was read in my Chrome; $299 on the copy Codex opened), and the Housecall Pro and QuickBooks Live prices first listed here had no working source after the link check of 5 December 2026 |
 | Who we plan against | Not named | Owners: Claude plus QuickBooks; practices: AI tools for firms. My first picks were Housecall Pro and offshore firms; I switched after Claude's argument |
-| What the owner pays for | An AI accountant; platform independence; the records we own | "Honestly no one" pays $300 for the AI alone; what they'd pay for (a person checking, a tested error rate, or neither) is left for owners to answer in step 12 |
-| Market size | A $1 million guess, first written as "the max number" | A headline of $118,800 a year (33 owners), the smallest number in the file but an assumed 1% share, not yet proven; at step 7's reply rate it needs 1,320 to 6,600 messages to 3,278 sites |
-| Ambition | $30k a month in 4 to 6 months, $100k by year end, $3M to $10M | The same target worked back: 321 to 1,069 owners at 2.6x, 10% to 33% of Florida and Arizona; verdict "profitable, smaller", start at $10k |
+| What the owner pays for | An AI accountant; platform independence; the records we own | "Honestly no one" pays $300 for the AI alone (my belief from desk research; no owner has been asked); what they'd pay for (a person checking, a tested error rate, or neither) is left for owners to answer in step 12 |
+| Market size | A $1 million guess, first written as "the max number" | Obtainable revenue is not known yet: no owner has paid, step 12's one snapshot (80 first messages, 0 replies noted, 8 December 2026) is not a reply rate for the beachhead, and there is no buying rate (how `market.md` leads since 10 December 2026; Claude's change as my developer). The worked scenario is $59,004 a year: 33 assumed owners on Books at $149 a month, the planning price (Claude's pick). *As the step ended on 5 December 2026:* a headline of $118,800 a year (33 owners at $300), the smallest number in the file but an assumed 1% share, not yet proven; at step 7's reply rate *[corrected 10 December 2026: step 7's bar is 5 agreed conversations from 200 messages, a rate of agreed conversations, not a reply rate]* it needs 1,320 to 6,600 messages to 3,278 sites |
+| Ambition | $30k a month in 4 to 6 months, $100k by year end, $3M to $10M | The same target worked back at the planning price (Books at $149 a month, since 10 December 2026): 646 owners for $3 million and 2,152 for $10 million at 2.6x, which is 19.7% and 65.6% of the Florida and Arizona sites; on Books checked at $249, 387 and 1,288. At the 1% share `market.md` assumes, Florida and Arizona alone don't carry it (the count behind that is a scenario's denominator: sites with 5 to 19 employees in a Census category that mixes HVAC with plumbing) *[fourth round, 10 December 2026: this used to say flatly "Florida and Arizona alone can't carry it"]*, so `market.md` now has an ordered path: the rest of the US, then electrical contractors, then practices (Claude's order as my developer, 10 December 2026). Verdict "profitable, smaller", start at $10k (my card pick and my words of 5 December; whether 10k is a month or a year is still mine to say). *As the step ended on 5 December 2026:* 321 to 1,069 owners at $300 a month, 10% to 33% of Florida and Arizona |
 | Use of AI | Claude researches, I accept | I asked "why beat any?" and "what do we own?", and pushed back on option 2 ("too cheap and unreliable") |
-| Deciding | Mostly Claude's picks, tapped fast | Main decision: Claude's picks accepted within about 30 seconds each; two decisions against Claude (leave the $300 question open; verdict wording kept) |
+| Deciding | Mostly Claude's picks, tapped fast | Main decision: Claude's picks accepted within about 30 seconds each; two decisions against Claude (leave the $300 question open; verdict wording kept). *10 December 2026:* the planning price ($149) and the order of the expansion path were Claude's picks first, and I went through them in chat that day and kept them |
 
 **Not changed yet:** no owner or practice has been asked anything; every price is what a rival asks, not what a buyer pays; my link check says the links load, not that each says what the file says; objective 2.3 is still my weakest (six practice misses over steps 9 and 10).
 
-**In one line (Claude):** the founder found that the AI alone is not what anyone would pay for, and sized a market whose smallest number still has to be proven by outreach.
+**In one line (Claude):** the founder came to believe, from desk research and before asking any buyer, that the AI alone is not what anyone would pay for, and sized a market whose smallest number still has to be proven by outreach.
 
-**In my words:**
+**In my words:** "I have learned how a startup is valued, what TAM, SAM and SOM are, and at the end, research for our competitors and what they are doing, divided into 4 categories. Understanding how a company is valued and why firms and software are different. Now I can easily calculate valuation." (my reflection line from the step 10 NOTES, placed here by Claude at my request on 10 December 2026)
 
 ## Step 11: Plan customer discovery (5 to 7 December 2026; draft, updated before the commit)
 
@@ -244,9 +246,11 @@ Claude's view, from this step's files and messages. Updated on 7 December 2026 a
 
 **Not changed yet:** no one has been contacted; the step 7 date of 19 December leaves 5 working days for 200 messages; the footer address, a US number, video hosting and the volumes for three profiles are undecided; the form message is Claude's draft and I haven't made it mine; several "why" cells in the decision log are empty.
 
+**Changed on 10 December 2026 (Claude's wording):** Claude built this with me as my developer on 10 December 2026. Claude ran both question lists as a dry run with six made-up people and timed the words; put the questions that feed a scored test first on every call; settled the call I offer at 15 minutes; withdrew two allowances I had written for myself on the legal checks, with no call recorded until the rule where I live is checked; and wrote down how a reply is judged and the path from a reply to a call. Each is Claude's pick, a row in the decision log, and mine to change. The message in use and its follow-ups are step 12's and were not touched.
+
 **In one line (Claude):** the founder's sharpest move this step was rejecting Claude's outreach as something he would block himself, and his weakest was handing Claude the parts that were his to write; the rehearsal showed he fixes a line fast once he sees what it costs him.
 
-**In my words:**
+**In my words:** "I had just a rough idea of customer discovery but never knew the real flow and how to plan it. This step have given me applied experience now I have prepped about what to say on each platform in different ways like text and calls." (my reflection line from the step 11 NOTES, placed here by Claude at my request on 10 December 2026)
 
 ## Step 13: Price it before you build (7 December 2026; draft, updated before the commit)
 
@@ -256,15 +260,17 @@ Claude's view, from this step's files and messages. Written on 7 December 2026 a
 | --- | --- | --- |
 | The price | $300 a month, one working source (Wishup), from step 10 | Two plans, my pick: **Books** $149 a month up to 400 transactions then $0.25 each, with a 30-minute spot check; **Books checked** $249 with a vetted accountant; practices $25 a client file. Both guessed until 5 interviews. My guesses moved from $200 a month, to $0.01 then $1 a transaction, to $249, to the two plans |
 | What a month costs us | Never added up | About $38 for Books and $74 for Books checked at 400 transactions: model calls $4.26, runtime and data $1.50, our support $8.12, refunds $7.45 to $12.45, card fee $4.62 to $7.52, and the person who checks ($12.18 for a 30-minute spot check, $40.23 for an accountant's hour) |
-| What I thought costs most | "Model will be most costly as we need good model" | The model is the smallest real cost; Haiku or Opus move the month by about $4. The price and the number of transactions move it by $88 to $137; the person's time is the biggest cost we control |
-| What owners pay today | Public price pages | Also job posts: a US home improvement contractor offers a person $6 to $9 an hour for 5 hours a week (about $130 to $195 a month). I found the first post; Claude found the rest |
+| What I thought costs most | "Model will be most costly as we need good model" | The model is a small cost ($4.26 of about $38 a month on Books; runtime and data are smaller still); Haiku or Opus move the month by about $4. The price and the number of transactions move it by $88 to $137 on Books (on Books checked the price moves it by $229); the person's time is the biggest cost we control |
+| What sellers ask and what job posts offer (not what owners are known to pay) | Public price pages | Also job posts: on 7 December a US home improvement contractor's post offered a person $6 to $9 an hour for 5 hours a week (about $130 to $195 a month); the search no longer shows it. I found the first post; Claude found the rest |
 | Who checks the work | A qualified reviewer checks each close (steps 7 and 8) | "We don't offer human resources at the moment"; a full check became a $100 add-on. After Codex pointed at the step 7 rule, Books got a 30-minute spot check (my card, then "30 minutes") |
-| The cost model | None | 50 tests in TypeScript, written before the code, 10 guards broken on purpose (one missed at first, so a test was added); every input labelled measured, quoted or guessed, with a source row |
+| The cost model | None | 50 tests in TypeScript (112 on 10 December 2026, after tests for the what-if tables, the source register and the sensitivity rows were added; 142 later that day, after tests for the three cost assumptions together and for the printed report), written before the code, 10 guards broken on purpose (one missed at first, so a test was added); every input labelled measured, quoted or guessed, with a source row |
 | Understanding | | I said I was "fully confused" by the model; the money-in, money-out version of four lines is what made it make sense |
 
 **Not changed yet:** no interviewee has said what they pay or how many transactions they have; nobody has agreed to be the vetted accountant; the step 9 pain ($1,000 to $1,400 a year) is still below both plans; I haven't answered the check question about 100 transactions.
 
-**In one line (Claude):** the founder's best move was bringing a real job post that showed what the work is worth on the open market; his weakest was setting a price and a contribution target before seeing the costs, which the model then corrected.
+**Changed on 10 December 2026 (Claude's wording):** the three cost assumptions the model left open are set, as Claude's picks as my developer, which I went through in chat on 10 December 2026, not mine: 5% of months redone at our cost; 120 onboarding minutes for a new owner and 30 for a practice client file, spread over 12 months; review and support minutes that grow in step with transactions above 400. They are guesses. Applied beside the model, Books would leave $105.58, Books checked $168.23 and a practice client file $13.60 at 400 transactions. The model's own figures ($110.87, $174.92 and $14.93) and the prices did not change.
+
+**In one line (Claude):** the founder's best move was bringing a real job post that showed what one US firm offers to pay for this work (an offered budget, not a price anyone accepted); his weakest was setting a price and a contribution target before seeing the costs, which the model then corrected.
 
 **In my words:** Before this step I thought our price is just the same as what is paid to a bookkeeper. Now I know how to make a pricing model that breaks price to different units of work from AI inference and compute to domain experts minutes cost, because I have build a model for HVACs.
 

@@ -1,5 +1,7 @@
 # Step 4 notes
 
+**Status (9 December 2026):** tagged `step-04-done` (commit 9bf1db5, 3 December 2026). On my Mac both skills loaded on 30 of 30 should-use requests and 0 of 30 look-alikes; each scores higher with the skill than without it (TESTS.md in each skill's folder). The coffee-pods gap is closed (round 5, 12 of 12). Practice questions: 10 of 10, answered after the tag. No defence is due in this step. Open: competitor-teardown has no rule for "pick one plan" when a pricing page doesn't decide it (the Bench run); the five business-or-personal rules are approved by me, a non-CPA, until a qualified person checks them.
+
 **Done when:** anyone opening `venture/skills/` finds two skills, competitor-teardown and business-or-personal, that Claude loads on 30 of 30 should-use requests and 0 of 30 look-alikes on my Mac, that score higher with the skill than without it on three test inputs each (TESTS.md), and whose five business-or-personal rules (1, 2, 3, 5 and 7) each cite an IRS source and are approved by me, a non-CPA, until a qualified reviewer checks them in step 8.
 
 
@@ -44,7 +46,7 @@ Claude Code's own cost estimate (`total_cost_usd` in each run's final `result` e
 Claude's graded review is in `step-04-agent-skills/review.md`. I agree with it.
 
 My grades (picked on cards from Claude's options):
-- Correctness 9/10: 29/29 and 30/30 pass; one known gap (the Bench run picked no plan; coffee pods differ from the example).
+- Correctness 9/10: 29/29 and 30/30 pass; one known gap (the Bench run picked no plan). The coffee-pods gap was closed in round 5 (`evidence/business-or-personal-round5-coffee.md`).
 - Safety, isolation and privacy 9/10: no secrets or personal details; testimonials redacted; unsourced rules 4 and 6 removed; competitor names kept by argument.
 - Clarity 9/10: TESTS tables and evidence files are clear; TESTS.md has grown long with four rounds.
 

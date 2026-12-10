@@ -21,15 +21,15 @@ What buyers are **offered or asked to pay** today, from public sources only. The
 
 | What the money buys | Price | Label | Source |
 | --- | --- | --- | --- |
-| A US small business's "simple monthly" books by a freelancer (categorize, reconcile, P&L and balance sheet) | 2–4 hours a month at $10–15, about $20–$60 a month | quoted (a job-post budget) | S16 |
-| An offshore bookkeeper wanted by a US home improvement contractor, 5 hours a week (the post's duties were not recorded) | $6–$9 an hour, about $130–$195 a month | quoted (a job-post budget; the monthly sum is Claude's arithmetic) | S14 |
-| An offshore assistant doing our exact duty list for a US bookkeeping firm, checked by its senior bookkeepers, no reconciliation or close | $6 an hour | quoted (a job-post budget) | S11 |
+| A US small business's "simple monthly" books by a freelancer (categorize, reconcile, P&L and balance sheet) | 2–4 hours a month at $10–15, about $20–$60 a month | quoted (a job-post budget seen in a live search on 7 December; the "2–4 hours" line wasn't found again on 10 December, so it is unverified today) | S16 |
+| An offshore bookkeeper wanted by a US home improvement contractor, 5 hours a week (the post's duties were not recorded) | $6–$9 an hour, about $130–$195 a month | quoted (a job-post budget seen in a live search on 7 December, which the search no longer shows, so it is unverified today; the monthly sum is Claude's arithmetic) | S14 |
+| An offshore assistant for a US bookkeeping firm, on duties that overlap ours but leave out reconciliations and the month-end close, checked by its senior bookkeepers | $6 an hour | quoted (a job-post budget) | S11 |
 | Managed HVAC bookkeeping | from $300 a month | quoted (list price) | S3 |
 | Typical small business bookkeeping | about $300 a month | quoted (a guide's average) | S5 |
-| 400 bank and card lines, 40 bills, 4 payroll runs, 4 accounts | $450–$700 a month | quoted (a pricing guide's sample) | S12 |
+| 400 bank and card lines, 40 bills, 4 payroll runs, 4 accounts | $450–$700 a month | quoted (a pricing guide's sample, read from a stored copy; the live page didn't open on 10 December) | S12 |
 | HVAC contractors with $1M–$10M revenue | $1,000–$4,000 a month | quoted (one firm's page) | S4 |
 
-**Books** at $149 falls inside the $130–$195 range one contractor offered an offshore bookkeeper (S14). Books includes the close, the weekly cash note, questions instead of guesses and a spot check; S14 doesn't record what that contractor's hours cover, so "more" is not shown. **Books checked** sits below the full services and adds the person who checks. Step 9 **estimated** the owner's pain at about $1,000 to $1,400 a year (S21, a guess with Claude's arithmetic check, no interview behind it). Books is $1,788 a year and Books checked $2,988, so both are above that estimate.
+**Books** at $149 falls inside the $130–$195 range one contractor offered an offshore bookkeeper (S14, a job post seen on 7 December that the search no longer shows). Books includes the close, the weekly cash note, questions instead of guesses and a spot check; S14 doesn't record what that contractor's hours cover, so "more" is not shown. **Books checked** sits below the full services and adds the person who checks. Step 9 **estimated** the owner's pain at about $1,000 to $1,400 a year (S21, a guess with Claude's arithmetic check, no interview behind it). Books is $1,788 a year and Books checked $2,988, so both are above that estimate.
 
 ## Contribution I for one customer for one month
 
@@ -60,7 +60,7 @@ A practice pays **$25 a client file a month for up to 400 transactions, then $0.
 | 400 | $25.00 | $10.07 | $14.93 |
 | 800 | $125.00 | $21.59 | $103.41 |
 
-All **calculated**. Anchor (**guessed**): S11's $6 an hour times S16's 2 to 4 hours a month gives about $12 to $24 a file (Claude's arithmetic across two different job posts: S11's work excludes reconciliation and the close, S16's is another business's books, so this is a scenario, not what any practice was shown to pay); a full-time offshore bookkeeper is $2,500 a month (S10). The card fee is counted per file, which overstates it when a practice pays for many files in one bill. The margin is thin: at half the price ($12.50) a file earns $3.42. Question for practices: "Last month, how many hours did your team spend checking one client's books that someone else prepared?" (P5).
+All **calculated**. Anchor (**guessed**): S11's $6 an hour times S16's 2 to 4 hours a month gives about $12 to $24 a file (Claude's arithmetic across two different job posts: S11's work excludes reconciliation and the close, S16's is another business's books, so this is a scenario with no direct source for what a practice pays for a file); a full-time offshore bookkeeper is $2,500 a month (S10). The card fee is counted per file, which overstates it when a practice pays for many files in one bill. The margin is thin: at half the price ($12.50) a file earns $3.42. Question for practices: "Last month, how many hours did your team spend checking one client's books that someone else prepared?" (P5).
 
 ## The line that matters most
 
@@ -77,7 +77,9 @@ Halving and doubling every input in turn, Books plan (all **calculated**):
 
 For Books checked, the monthly price ($249) swings $229.33, transactions about $88 and the accountant's rate $40.23. For a practice file, transactions swing about $88 and the $25 price about $23.
 
-**The line that matters most is the monthly price, then the number of transactions.** Both are guesses. Our own costs are small next to them: the model is under $8 a month even at 800 transactions, and choosing Haiku or Opus instead of Sonnet moves the month by about $4. The person's time (review and support) is the biggest cost we control.
+The six rows above are the biggest of 34 inputs. Every input for each of the three plans is in `venture/toolkit/cost-model/evidence/report-2026-12-10.md`, printed by `npm run report` on 10 December 2026 (until then the report printed six rows for Books, and a full table only for the $1-a-transaction price I dropped). The same file halves and doubles the model's token prices: Contribution I moves by $2.65 for input tokens and $1.61 for output tokens, on every plan. All **calculated**.
+
+**For the two owner plans, the line that matters most is the monthly price, then the number of transactions. For a practice file the order is the other way round: transactions first, then the price** (the paragraph above). Both are guesses. Our own costs are small next to them: the model is under $8 a month even at 800 transactions, and choosing Haiku or Opus instead of Sonnet moves the month by about $4. The person's time (review and support) is the biggest cost we control.
 
 **The question that tests it, for the next interview:** "Last month, roughly how many bank and card transactions did the business have, and what did you pay, in total, to get them recorded?" It asks about the last time, not a hypothetical, and gives both top lines in one answer. It matches step 9's O5 question ("Who did your books last month, and what did you pay?").
 
@@ -101,18 +103,24 @@ For Books checked, the monthly price ($249) swings $229.33, transactions about $
 | Our support time | 20 minutes a month (5 for a practice file) at $24.36 an hour | minutes guessed; rate quoted as a stand-in | S6; my time log in the first pilot (step 26) checks it |
 | Refunds of a month's fee (redoing the month not counted) | 5% of revenue (1 month in 20) | guessed | none yet; step 26 pilot checks it |
 | Spot check (Books) | 30 minutes at $24.36 an hour | minutes guessed (my card); rate quoted as a stand-in | S6 |
-| Accountant's time (Books checked) | 60 minutes at $40.23 an hour | minutes guessed, rate quoted | S7 (BLS accountants, May 2025); Upwork CPAs ask $12 to $75 an hour, US-licensed ones $33 and $75 (S17) |
+| Accountant's time (Books checked) | 60 minutes at $40.23 an hour | minutes guessed; rate quoted as a stand-in (a US median wage, not a fee any reviewer has agreed to) | S7 (BLS accountants, May 2025); Upwork CPAs ask $12 to $75 an hour, US-licensed ones $33 and $75 (S17, a live search on 7 December; $33 and $75 were still shown on 10 December, and who holds which licence was not re-read) |
 | Card fee | 2.9% + $0.30 | quoted | S15 (Stripe) |
 | Prices: $149 and $249 up to 400, then $0.25; practice file $25 | | guessed | my decisions, 7 Dec 2026 |
+| Months done a second time at our cost (beside the model, not a line in it) | 5% of months, refunded or not; one more pass of the model work, review and support | guessed | Claude's pick as my developer, which I went through in chat on 10 December 2026, 10 Dec 2026; none yet, a timed pilot (step 26) checks it |
+| Onboarding time (beside the model) | 120 minutes for a new owner, 30 for each new practice client file, spread over 12 months, on top of the support minutes | guessed | Claude's pick as my developer, which I went through in chat on 10 December 2026, 10 Dec 2026; none yet, a timed pilot (step 26) checks it |
+| Review and support minutes above 400 transactions (beside the model) | grow in step with transactions: twice the minutes at 800 | guessed | Claude's pick as my developer, which I went through in chat on 10 December 2026, 10 Dec 2026; none yet, a timed pilot (step 26) checks it |
 
 ## Not in this model yet
 
-- What a reviewer would actually charge. $24.36 and $40.23 are US medians; nobody has agreed to either seat (step 8).
-- Onboarding a new customer as a one-off cost (the 20 support minutes spread it over the months, a guess).
-- Redoing a wrong month: the second review, the extra support and the processing (only the refunded fee is counted).
+- What a reviewer would actually charge. $24.36 and $40.23 are US medians; nobody has agreed to either seat (step 8). The expert who wrote and approved the rulebook (decision log, 10 December 2026) did a different job from checking each customer's file, and no fee for either is recorded here.
+- Onboarding a new customer as a one-off cost. It has no line of its own: the 20 support minutes a month are a guess meant to cover it, with no onboarding time or number of months behind them, so the first month's real cost can't be checked from this model. *10 December 2026:* the report now shows what onboarding would cost in the first month. 60, 120 or 240 minutes at the support rate is $24.36, $48.72 or $97.44. Counted on top of the support minutes, as if they covered no onboarding, that leaves Books $86.51, $62.15 or $13.43 in month one, and a practice file below zero in all three cases; if the support minutes already cover some onboarding, these figures count that part twice. Spread over 12 months, 120 minutes is 10 a month: 10 under Books' 20 support minutes, and 5 over a practice file's 5. The minutes are Claude's illustration; my own figure is not set. *Later on 10 December 2026:* a figure is set now, as Claude's pick as my developer, which I went through in chat on 10 December 2026, not mine (the paragraph under this list).
+- Redoing a wrong month: the second review, the extra support and the processing are **not** in the model. Only the refunded fee is counted (5% of revenue, a guess). *10 December 2026:* if every refunded month also gets one more pass of the model work, the review and our support time (runtime, data and storage held flat, no second card fee), the report puts the extra cost at $1.23 a month for Books ($109.64 left), $2.63 for Books checked ($172.29 left) and $0.31 for a practice file ($14.62 left). One more pass for each refunded month is an illustration, not a measurement. *Later on 10 December 2026:* Claude's pick is that 5% of months are redone, refunded or not; at 5% the extra cost is the same $1.23, $2.63 and $0.31 (the paragraph under this list).
+- Review and support time that grows with the number of transactions. The model keeps both the same at any volume, so going from 400 to 800 transactions adds $100 of revenue and about $11.53 of cost. If both grew in step with volume, Books at 800 transactions would leave $179.04, not $199.34, and Books checked $215.04, not $263.39 (the report's third what-if table, 10 December 2026; growing in step is Claude's illustration). Nobody has timed a check at any volume. *Later on 10 December 2026:* growing in step above 400 transactions is now Claude's pick (the paragraph under this list).
 - A lost customer after a wrong month.
-- Model prices in the sensitivity table: it halves and doubles every input but not the per-token prices, which are covered instead by the Haiku and Opus scenarios (about $4 either way).
+- Model prices inside the model's own sensitivity function: it halves and doubles the 34 inputs but not the per-token prices (SPEC test 6). Since 10 December 2026 the report works those out apart ($2.65 and $1.61 a month, above); the Haiku and Opus scenarios move the month by about $4 either way.
 - Insurance: errors and omissions cover at about $37 a month (S18), a company cost, not per customer.
+
+**With the three assumptions set: a scenario on guesses (Claude's picks as my developer, which I went through in chat on 10 December 2026; Claude's wording).** Claude built this with me as my developer on 10 December 2026. 5% of months are done a second time at our cost, refunded or not (one more pass of the model work, the review and our support time). Onboarding takes 120 minutes of our time for a new owner and 30 for each new practice client file, spread over 12 months, on top of the support minutes. Review and support minutes grow in step with transactions above the plan's 400. Applied together, beside the model (no number in the model changed), Contribution I at 400 transactions would be **$105.58** for Books (the model says $110.87), **$168.23** for Books checked ($174.92) and **$13.60** for a practice client file ($14.93). At 800 transactions it would be **$172.56** ($199.34), **$205.75** ($263.39) and **$99.77** ($103.41). All six are **calculated** from guesses. Nobody has timed a redo, an onboarding or a check at any volume. "12 months" assumes a customer stays a year, which nothing shows yet. If the plan's support minutes (20 a month, 5 for a practice file) already cover some onboarding, that part is counted twice. The prices do not change: $149, $249 and $25 stay guesses until five interviews say what buyers spend today. The table and the options not chosen (10% of months redone; all the onboarding in the first month; minutes held flat) are in the report, under "With the three assumptions", and a timed pilot (step 26) replaces the picks.
 
 ## If an owner asks for a price per extra service
 
@@ -149,5 +157,8 @@ Drafted by Claude from public sources on 7 December 2026. A US lawyer or CPA in 
 | An owner will pay $100 more for a person to check the whole month | Step 12 interviews; step 14 prop |
 | A 30-minute spot check catches the mistakes that matter | A timed check of a real month, step 16 or 18 |
 | A vetted accountant can check a month in about 60 minutes | A timed check of a real month, step 16 or 18 |
-| One month in 20 is refunded or redone | Step 26 pilot |
+| One month in 20 is refunded; and, as a second and separate guess, one month in 20 is redone at our cost. Whether the two overlap is not known | Step 26 pilot |
+| Setting up a new owner takes about 120 minutes of our time, and a new practice client file about 30 (**guessed**; Claude's pick, 10 December 2026) | A timed onboarding in the step 26 pilot |
+| A customer stays at least a year, so onboarding can be spread over 12 months (**guessed**; Claude's pick, 10 December 2026) | The step 26 pilot and the months after it; nothing shows it yet |
+| Review and support minutes grow in step with transactions above 400 (**guessed**; Claude's pick, 10 December 2026) | A timed check of a real month at two sizes, step 16 or 18, then the step 26 pilot |
 | The model work beyond categorizing costs what is guessed here | Steps 16 and 18 measure the real worker |

@@ -2,18 +2,28 @@
 
 Drafted by Claude on 6 December 2026 (02:28 UTC) from `venture/docs/vertical-decision.md`, `problem.md` and `market.md`, and from my decisions in `decision-log.md` (step 11); reviewed and tightened by Claude at 13:05 UTC (what changed is listed at the end). I read it at 12:24 UTC and said "all look ok except for outreach"; this later version is confirmed by me on a card on 7 December 2026 at 05:54 UTC. No real person or company is named here; the outreach list with names and contact details stays outside the repo (see "Where the list lives").
 
-**Who first (my decision, 5 December 2026, 23:59 UTC):** all four profiles start in parallel. The step 7 kill rule is judged on profile 1 only (Florida and Arizona HVAC owners): fewer than 5 counted responses (a **booked** call, or a written reply answering all 3 outreach questions with a real past event; decision log, 6 December 2026) from 200 personalised messages, with follow-ups, by 19 December 2026 means switch. Profiles 2 to 4 are reported beside it, never added to it.
+**Who first (my decision, 5 December 2026, 23:59 UTC):** all four profiles start in parallel. The step 7 kill rule is judged on profile 1 only (Florida and Arizona HVAC owners): fewer than 5 counted responses (a **booked** call, or a written reply that counts under "The rule in force for a written reply" just below; decision log, 6 December 2026) from 200 personalised messages, with follow-ups, by 19 December 2026 means switch. Profiles 2 to 4 are reported beside it, never added to it.
+
+**The rule in force for a written reply (10 December 2026, 10:33 UTC; the same words are in `outreach.md`, under "When a reply arrives"):**
+
+- *A reply to a message that asks three questions* (the version 3 drafts in `outreach.md`, and form B of the current test) counts when all three questions are answered and, for each one, the thread holds a real past event (a date, an amount or a job) or a plain statement that it hasn't happened. The thread is their first reply plus their answers to my follow-ups.
+- *A reply to a message that asks one question* (version 4 onward) counts when it either (a) names a real late-payment event (a date, an amount or a job) and the thread also answers my payroll follow-up, or (b) says plainly that it hasn't happened in the last 12 months. The payroll follow-up is sent only in case (a): in case (b) there is no such week to ask about.
+- *A booked call counts,* whichever message it answers.
+- *A reply that counts* is `answered_full` in the tracker. Anything less is `answered_partial` or `replied_yes`: kept for step 12, not counted.
+- *A plain "it hasn't happened"* counts toward reach and is evidence against the problem, never for it. That is my decision of 7 December 2026 for the one-question message; reading a three-question reply the same way is Claude's pick as my developer, which I went through in chat on 10 December 2026, and mine to change.
+
+*What changed (Claude, as my developer; mine to change):* until 10:33 UTC on 10 December 2026 the paragraph above gave the rule in its own brackets, and for a three-question reply it said "one answering all 3 questions with a real past event", the decision log's words of 6 December 2026. `outreach.md` had also accepted a plain "that hasn't happened" since 7 December. Both files now say the second, in the same words; why, and the option not taken, are in `outreach.md`.
 
 **Channels are guesses until the tracker measures them.** The ranking below is Claude's reasoning, not evidence. For the HVAC group, each of the 4 channels gets about 50 of the 200 first messages, so its rates can be compared in step 12. **Changed on 7 December 2026 (my card, 04:37 UTC):** the first messages all go through contact forms, because email needs a postal address and calls a US number and I have chosen neither; so the even split across 4 channels does not hold for the first days, and a form's reply rate is read apart from the others.
 
-## How many, and by when (Claude's arithmetic from my own rules; the volumes for profiles 2 to 4 are not decided yet)
+## How many, and by when (Claude's arithmetic from my own rules; the volumes for profiles 2 to 4 were not decided when this was written, and the rows below now point to step 12's decisions)
 
 | Profile | First messages | Where the number comes from |
 | --- | --- | --- |
 | 1. HVAC owners, Florida and Arizona | 200 | Step 7's kill rule |
-| 2. Plumbing owners | Not decided | Mine to set |
-| 3. Electrical owners | Not decided | Mine to set |
-| 4. Practices | Not decided; the aim is about 10 conversations, about 5 that outsource offshore and 5 that don't | Step 9's sample |
+| 2. Plumbing owners | Not decided as a total. See step 12: outreach started on 7 December 2026, inside "at least 50 first messages a day" across all profiles (decision log, 7 December 2026) | Mine to set |
+| 3. Electrical owners | Not decided as a total. See step 12, as for plumbing owners | Mine to set |
+| 4. Practices | Not decided; the aim is about 10 conversations, about 5 that outsource offshore and 5 that don't. See step 12: the 24 bookkeeping practices in my sheet became a second route on 8 December 2026 (decision log) | Step 9's sample |
 
 The calendar for the HVAC group, if the 19 December date holds (19 December 2026 is a Saturday):
 
@@ -48,17 +58,25 @@ Same as profile 1 (the Census code 238220 already counts them together), except 
 
 ## Profile 3: electrical owners, Florida and Arizona
 
-Same shape, for firms whose own website lists electrical work. Note: electricians are in a different Census code (238210), so `market.md`'s counts don't include them; any result here is outside the sized market. Same tests and channels. Reported beside the kill rule.
+Same shape, for firms whose own website lists electrical work. Note: electricians are in a different Census code (238210). *Updated on 10 December 2026 (Claude, as my developer):* `market.md` used to leave them out. Its section 6 now sizes US electrical contractors with 5 to 19 staff as the second market on its expansion path (24,606 sites, an upper bound on paper), so a result here bears on that path. It is still outside the Florida and Arizona count the kill rule is judged on, and the Florida and Arizona share of the 24,606 was not looked up. Same tests and channels. Reported beside the kill rule.
+
+## Profile 5: roofing owners, Florida and Arizona
+
+*Added 9 December 2026 in step 12 (decision log, 2026-12-09).* Same shape as profiles 2 and 3, for firms whose own website or Facebook page lists roofing. Same tests (O1, O2, O5), asked with the owners' guide. Reported beside the kill rule, never in it. First reached through Facebook messages (the "Facebook list" tab of my private sheet); the number of first messages is not decided.
+
+**Unverified, Claude's understanding with no source opened:** roofers may differ from heating and air in ways that touch O1 and O2: many jobs are paid through homeowners' insurance claims, work comes in storm-driven waves, and crews are often subcontracted. Checked by the first roofer conversations; if their cash problem is a different one, their answers are reported apart.
+
+**Before the first roofer row enters the tracker:** the tracker check accepts only H, P, E and A rows and has no Facebook channel, so it needs a roofing profile and a channel added, with a test that fails first.
 
 ## Profile 4: small US accounting practices
 
 | | |
 | --- | --- |
 | Who | The owner or managing partner of a practice that does clients' monthly books and closes |
-| Company | US practice of 1 to 10 staff (CPA firm or bookkeeping firm). Sample: about 5 that send any work offshore and about 5 that don't (step 9's split), learned from a screening question, because it can't be seen from outside |
+| Company | US practice of 1 to 10 staff (CPA firm or bookkeeping firm). Sample: about 5 that send any work offshore and about 5 that don't (step 9's split), learned from a screening question, because it can't be seen from outside. *10 December 2026 (Claude, as my developer):* a practice whose outside help is all inside the US is on the "don't" side. `problem.md`, section 3, "Who is in the group", puts it in the group that P1, P4 and P5 are read on, and its help is written down |
 | Seniority | Decides how work gets done and who does it |
-| Tests | P3 (offshore work causes rework), P4 (AI tools haven't solved capacity), P5 (reasons for not outsourcing are fixable), plus P9 (accept AI-prepared work) and B4 (how many trades clients they have) |
-| Screening | Lists bookkeeping or monthly accounting as a service; ideally mentions contractors or construction clients. Two questions in the first minute: "About how many of your clients are contractors, such as HVAC, plumbing or electrical?" (B4, recorded as a band) and "In the last 12 months, did anyone outside your firm work on a client's books for you?" and, if yes, "Where were they based?" (the offshore split) |
+| Tests | Since 10 December 2026: P1 (late closes and clients turned away, the statement itself), P4 (AI tools haven't solved capacity), P5 (reasons for not outsourcing are fixable), with P3 (offshore work causes rework) as a side question; plus P9 (accept AI-prepared work) and B4 (how many trades clients they have) |
+| Screening | Lists bookkeeping or monthly accounting as a service; ideally mentions contractors or construction clients. Questions in the first minute: "How many people work at your firm?" (the 1 to 10 staff screen) and "What's your role there?" (who decides), then "About how many of your clients are contractors, such as HVAC, plumbing or electrical?" (B4, recorded as a band) and "In the last 12 months, did anyone outside your firm work on a client's books for you?" and, if yes, "Where were they based?" (the offshore split) |
 
 **Where to reach them, ranked (Claude's guess, to be measured):**
 
@@ -70,6 +88,18 @@ Same shape, for firms whose own website lists electrical work. Note: electrician
 **Sample gaps from the first batch:** all 5 practices are in Florida, though profile 4 is US-wide, and all 5 advertise contractor clients, so they can't show how common trades clients are among practices in general (assumption B4). The next practices come from at least 3 other states, and half are found by a search that doesn't mention contractors.
 
 **Timing:** practices first hear from me before Christmas; from January to mid-April they are in tax season and slower to reply (Claude's knowledge, unverified).
+
+## Local accounting firms (talks held beside the profiles above, from 9 December 2026)
+
+| | |
+| --- | --- |
+| Who | Someone at an accounting firm near me who did or reviewed a client's month-end or period-end close in the last 3 months. Their role is written down, because a partner can say yes to buying and a junior can't |
+| Why | To learn what a firm's last close really took, after QuickBooks arrived inside Claude on 8 December 2026 (`interview-guide.md`, section 5) |
+| Questions | `interview-guide.md`, section 5 |
+| Tests | P4 and P9 only. P3 and P5 are about US practices sending work abroad, so they are marked "does not apply" |
+| How they are counted | Reported beside profile 4, never added to it, and never toward the step 7 kill rule, which is judged on profile 1. They are counted toward the interviews step 12 asks for (my pick on 10 December 2026, at about 14:05 UTC, typed in chat when I went through Claude's picks: "local firms count", spelling fixed). They still fill no place in the six tests of `problem.md`, which are written for US owners and US practices, so each talk is written up and reported beside profile 4. (Until 10 December 2026 this said "not decided". From 09:31 UTC that day it said they were not counted: that was Claude's pick as my developer, which I went through in chat on 10 December 2026 of steps 9, 10, 11 and 13, as the cautious option, and it stood until I changed it.) |
+| Known bias | Some are my students or people I know. Each interview file says which, and at least some should be people who owe me nothing |
+| Personal details | The same rule as every profile: no name, firm name or contact in the repo |
 
 ## What practices are told about who is asking
 
@@ -111,15 +141,15 @@ Opened by Claude on 6 December 2026; `step-11-plan-customer-discovery/link-check
 - [FTC, CAN-SPAM compliance guide](https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business): "The law makes no exception for business-to-business email".
 - [US Census, County Business Patterns 2023, NAICS 238220, United States](https://data.census.gov/table/CBP2023.CB2300CBP?q=238220&g=010XX00US): 20,587 sites with 5 to 9 employees and 13,148 with 10 to 19, so 33,735; read in my Chrome at 12:57 UTC. This settles step 10's "no data" (the old link used `?n=`; `market.md` is corrected).
 
-Could not be opened by Claude (the sites refuse automated readers): LinkedIn's help pages on prohibited software and automated activity, and Intuit's ProAdvisor directory.
+Could not be opened by Claude (the sites refuse automated readers): LinkedIn's help pages on prohibited software and automated activity, and Intuit's ProAdvisor directory. *10 December 2026:* LinkedIn's page on prohibited software opened in my Chrome (`step-11-plan-customer-discovery/link-check.md`, row 6), and so did the first page of Intuit's directory (row 10; no search was run).
 
 ## Unverified, and what checks each
 
 - The channel ranking, for owners and for practices: the tracker's rates per channel in step 12.
 - That practices are slower to reply from January to mid-April: Claude's knowledge; the practice rows' dates in step 12.
-- That LinkedIn restricts accounts that use automation tools: Claude's knowledge; the page couldn't be opened. It doesn't change the plan, because I send by hand anyway.
+- That LinkedIn restricts accounts that use automation tools: Claude's knowledge; the page couldn't be opened. It doesn't change the plan, because I send by hand anyway. *10 December 2026:* the page opened in my Chrome. It says LinkedIn doesn't permit unauthorized third-party software, and names bots, browser extensions and AI agents that automate activity on its site. What happens to an account that uses them was not read, so "restricts accounts" is still Claude's knowledge. This fits my rule above (messages by hand, no automation tools), and it covers AI browser tools as well.
 - 4 minutes per personalised message: my first day of sending.
-- Which rules on unsolicited messages and on storing personal data apply to me in Pakistan and to the people I write to in Florida, Arizona and other states: not checked beyond the FTC guide above. `docs/privacy-and-evidence.md` says to follow the law where I live and where they live; an official source or a local adviser checks it before the volume goes past the first 200.
+- Which rules on unsolicited messages and on storing personal data apply to me in Pakistan and to the people I write to in Florida, Arizona and other states: not checked beyond the FTC guide above. `docs/privacy-and-evidence.md` says to follow the law where I live and where they live. *Corrected on 10 December 2026 at 09:31 UTC (Claude, as my developer):* this line used to say an official source or a local adviser checks it "before the volume goes past the first 200". No page I have read says a first 200 messages, or any other number, may go out without that check, so the allowance was my own and it is withdrawn. *Kept withdrawn by me on 10 December 2026 at about 14:15 UTC, as option A of two that Claude set out in chat (decision log, step 11).* The question is open on every message already sent and on every one still to go. *10 December 2026 (three official pages opened in my Chrome by Claude; `step-11-plan-customer-discovery/link-check.md`, rows 7 to 9; Claude's reading, not legal advice):* for calls, the FTC says a call "for the sole purpose of conducting a survey" is exempt from the do-not-call rules, but not if it is "part of a plan, program or campaign to induce purchases". Florida's telemarketing law covers calls and texts "to a consumer" about "consumer goods or services", which it defines as things "normally used for personal, family, or household purposes". Neither page says whether my own calls would be covered. The FTC line is about a call made only for a survey; I plan to sell a service later, so whether a research call made now is "part of a plan, program or campaign to induce purchases" is a question for an adviser. The Florida line is a shorthand: the definition also covers voicemail and turns on what the call is for, including "obtaining information that will or may be used for the direct solicitation of a sale" (link-check, row 9), so "I'm writing to a business" doesn't settle it. No cold call or text has been sent. Still not checked: Pakistan's rules and states other than Florida and Arizona. 118 first emails had gone out by 9 December 2026 (`interview-guide.md`, section 5) with this unchecked. The question for a local adviser, or the official pages for Pakistan and for each state I write to, is due now. Whether sending pauses until it is answered is a step 12 decision, and mine.
 - Which owner communities allow a research post: read each group's rules before posting.
 
 ## What Claude changed in the 13:05 UTC review

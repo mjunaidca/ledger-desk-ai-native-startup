@@ -18,12 +18,12 @@ This pipeline has the AI send messages to real people on the founder's approval.
 1. Pick rows that publish a business email (column O) and have no draft. Skip the video groups (IDs ending 0 up to 050 and 5 up to 045) unless the founder says otherwise.
 2. Open each firm's own site and re-read the detail. Claude's cloud shell cannot reach firm sites; the page reader can.
 3. Write S (subject) and T (the draft holding "I saw that ..."), Q = `email`, R = `guide`. The sheet builds the full message in AB. Before a lead finder candidate is drafted, open its contact page in a real browser and compare the address and the detail with it: on 8 December 2026 all 30 addresses matched and 16 of 30 first lines needed a change. Write what the check found in column AI.
-4. While the template test in `experiments.md` runs, each row also gets its template letter (A, B or C) by the order rule written there, never by choice. The founder approved the wording of B and C on 7 December 2026 at 20:19 UTC. For a new row, column T holds only the per-firm sentence, written as `I saw that <detail>. I'm Muhammad`, and the sheet builds the rest from the letter. Guide pages are built for A and B rows only.
+4. While the template test in `experiments.md` runs, each row also gets its template letter (A, B or C) by the order rule written there, never by choice. The founder approved the wording of B and C on 7 December 2026 at 20:19 UTC. For a new row, column T holds only the per-firm sentence, written as `I saw that <detail>. I'm <my first name>`, and the sheet builds the rest from the letter. Guide pages are built for A and B rows only.
 
 ## 2. Make and share the guide pages
 
 1. Put `[ID, sheet row, firm name]` for the batch in a private `firms.json` outside the repo.
-2. `python3 scripts/build_pages.py <template of the firms' trade> <firms.json> <out dir>`, once per trade: `guide-page/template.html` for heating and air, `guide-page/template-plumbing.html`, `guide-page/template-electrical.html`. Only that trade's firms go in the `firms.json` of a run, so a plumber never gets the heating and air page.
+2. `python3 scripts/build_pages.py <template of the firms' trade> <firms.json> <out dir> <my first name>`, once per trade (the last argument is the founder's first name, which the templates no longer hold; the script stops and writes nothing without it): `guide-page/template.html` for heating and air, `guide-page/template-plumbing.html`, `guide-page/template-electrical.html`. Only that trade's firms go in the `firms.json` of a run, so a plumber never gets the heating and air page.
 3. Publish each `index.html` as a private Claude page titled as the page's own title. More than about 13 pages a minute hits a rate limit; wait 20 seconds and carry on.
 4. Set each page to "Anyone with the link" in the share panel in the founder's Chrome: Share, the General access dropdown, "Anyone with the link", then **Tab and Enter** on the confirm box. Do not click the confirm button by position: the box changes height and 17 of 42 clicks missed that way. Opening a claude.ai page must be its own browser call, not part of a batch. Each share copies the link, which overwrites the founder's clipboard: warn him.
 5. Confirm each page reads as public from the publishing tool, then write the link in AD. Keep the ID-to-link list private. If a page cannot be made (the limit is 100 new pages a day, counted from 00:00 UTC), AD stays empty and the message shows "[guide link]": that row is taken out of the batch until its page exists.
@@ -93,3 +93,7 @@ Due dates come from the sheet's AH column and from the morning report. Claude dr
 - **A short link service on Cloudflare** for the guide: rejected by the founder; one Claude page per firm instead.
 - **Checking the public pages from Claude's cloud machine:** stopped by claude.ai's security screen. Do not work around it; open one link in a private window instead.
 - **Apollo for owner names:** not in the free plan. Its staff estimates were unreliable on a 10-firm test.
+
+## Assumed by Claude
+
+- 10 December 2026: none for the change to step 2 of the page build. In the cell pattern of step 4, `<my first name>` stands for the founder's first name, which the live sheet holds.

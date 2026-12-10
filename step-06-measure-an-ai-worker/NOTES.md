@@ -14,6 +14,8 @@ Sonnet costs about $1.59 per 300 lines against Haiku's $0.10. Haiku missed the a
 
 *Where the numbers come from (drafted by Claude):* in `venture/toolkit/tiny-worker/eval/results/eval-report.md`, Sonnet's category score is 15 + 5 + 9 = 29 of 30 and Haiku's is 15 + 5 + 5 = 25 of 30 (tuning, held-out and hard tables). 29/30 counts the category check only; trajectory was right 30/30 for both, and the judge's reason grades are reported separately. A repeat run the same day (eval/results/repeat-2026-12-04/) gave Sonnet 29/30 again and Haiku 26/30, at the same cost within 2%. Sonnet's worker cost over the three tables is $0.07299 + $0.02480 + $0.06121 = $0.159 for 30 lines, so about $1.59 per 300 lines; Haiku's is $0.00961, so about $0.10. Judge cost is extra and not included.
 
+*What this result shows, and what it doesn't:* on the 20 ordinary lines (tuning and held-out) both models scored 20 of 20. The whole difference is on the 10 hard lines, where Sonnet got 9 and Haiku got 5. A second run the same day gave almost the same totals: 29 and 26 of 30. So Sonnet is the better model on this set, and it is the default for now. This is not yet proof for real bank lines: the set is small, no expert has checked the answers, and two of the hard answers (h05 and h09) were corrected after a run.
+
 ## Deviations
 
 - **A 10-line hard set beyond the 20 cases** (`golden/hard.jsonl`): those 15 were straight scores passed by both models.
