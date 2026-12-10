@@ -1,0 +1,497 @@
+Step 8 version 2: build and gate evidence, 10 December 2026 (UTC), run by Claude in its cloud shell
+with Node 24 and @panaversity/ksor 0.0.61, on copies of venture/ksor taken from my folder that morning.
+
+1. My record as it is now (143 rulebook documents, all drafts, no approval recorded yet), 03:55 UTC:
+
+ksor build: 145 document(s), 0 admitted to a machine surface at 2026-12-10T03:55:31.498Z
+  wrote build.lock.json, build_id sha256:7b3bfaa0757dd8f34ffddd95f14581c44b6f97666f94bac5804fa965dd041fdd
+
+2. Rehearsal on a throwaway copy (not my record): Claude ran
+   system/tools/record-expert-approval-rulebook.sh there, to test the script, then built, 03:55 UTC.
+   This is a rehearsal, not an approval. The real approval is recorded only when I run the script on my record.
+
+ksor build: 145 document(s), 143 admitted to a machine surface at 2026-12-10T03:55:32.223Z
+  wrote build.lock.json, build_id sha256:8178915012e745985d959258022890bf5a4f455c12fcf06ae8035e0cddb78623
+  (145 = 143 rule documents + about.md + not-covered-yet.md, which stay drafts on purpose)
+
+   The script was also tried with a wrong confirmation (refused, nothing changed) and with one
+   changed line in a rule document (refused: the text no longer matches the rulebook).
+
+3. Approval gate test on the rehearsal copy, 03:55 UTC:
+   PASS  1. a draft rule is not admitted
+   PASS  2. an approval by Claude's role is refused
+   PASS  3. an approval by the founder's role is refused
+   PASS  4. an approval by the expert's role is admitted
+   PASS  5. an approval by a Claude producer actor is refused
+   PASS  6a. an approval by the removed interim role is refused (with an expiry date)
+   PASS  6b. an approval by the removed interim role is refused (with no expiry date)
+   PASS  7. an approval by any other role is refused
+   PASS  8. every approval in the real record is by the expert's role
+   9 passed, 0 failed
+   exit 0
+
+4. The same test with the guard broken on purpose (--break), 03:55 UTC. Check 3 must fail, and does:
+
+   PASS  1. a draft rule is not admitted
+   PASS  2. an approval by Claude's role is refused
+   FAIL  3. an approval by the founder's role is refused
+         ksor build: 3 document(s), 1 admitted to a machine surface at 2026-12-10T00:00:00.000Z
+   PASS  4. an approval by the expert's role is admitted
+   PASS  5. an approval by a Claude producer actor is refused
+   PASS  6a. an approval by the removed interim role is refused (with an expiry date)
+   PASS  6b. an approval by the removed interim role is refused (with no expiry date)
+   PASS  7. an approval by any other role is refused
+   PASS  8. every approval in the real record is by the expert's role
+   8 passed, 1 failed
+   exit 1
+
+Every build also printed: "source: unspecified, knowledge/ is not in a git repository" because the
+copies had no .git folder. My own build on my Mac, after my commit, records the commit.
+
+Done at 06:26 UTC: see section 5 below.
+
+5. My record after I ran the approval script myself (143 documents now carry approval by human:expert).
+   Claude copied the record to its cloud shell and built it, 06:26 UTC (Node 24, ksor 0.0.61):
+
+ksor build: 145 document(s), 143 admitted to a machine surface at 2026-12-10T06:26:06.002Z
+  wrote build.lock.json, build_id sha256:26b7a11f7877bcc9d0eb673610b83cd501afd2e6a2da069ac65828b8e5905494
+  (this build.lock.json is the one now in venture/ksor/; it records no commit because the copy had no .git)
+
+   Approval gate test on my record: 9 passed, 0 failed. With --break: check 3 fails (8 passed, 1 failed), as it should.
+
+6. Rebuilt at 06:28 UTC after Claude's tidy-up of stale lines (people.yaml now names the expert's role as a qualified
+   chartered accountant; a governance comment; example paths in two tools):
+
+ksor build: 145 document(s), 143 admitted to a machine surface at 2026-12-10T06:28:13.869Z
+  wrote build.lock.json, build_id sha256:e8ae0e8e3dec93f9fd1782028d1bf5fa72724004f9f6ab2fd613d6992bebddc3
+  (this replaces the 06:26 lock in venture/ksor/)
+
+   Approval gate test: 9 passed, 0 failed. With --break: check 3 fails (8 passed, 1 failed).
+
+7. After the Codex review of version 2 (6.5/10, step-08-the-founding-pair/evidence/codex-review-v2-2026-12-10.txt):
+   Claude added an exact-match check and an approval-gate check 9, and ran everything again on my record
+   on my Mac (not a copy; Node 24.18, ksor 0.0.61, python3), 10 December 2026, 08:44 to 08:48 UTC.
+   Each block starts with the date -u time it was run. The scripts are in venture/ksor/system/tests/.
+
+7a. rulebook-match.py: each rule document's text equals its own rulebook section exactly
+    (every line, in order, nothing added, dropped, moved or borrowed; rulebook SHA-256 checked):
+   2026-12-10T08:45:40Z
+   143 of 143 documents match their rulebook section exactly; rulebook SHA-256 matches
+   exit 0
+
+7b. rulebook-match.py --break: one rule line swapped with the next, in a temporary copy only. It must fail, and does:
+   2026-12-10T08:45:40Z
+   BREAK  in a temporary copy, swapped lines 14 and 15 of lr-0-03-roles.md
+   FAIL  lr-0-03-roles.md: rule line 1 differs from rulebook line 68 at character 1 (document: '|---|---|---|---|'; rulebook: '| Role | Who | Does | Never does |')
+   142 of 143 documents match their rulebook section exactly; rulebook SHA-256 matches
+   BREAK TEST PASSED: the checker reported the swapped lines, as it should.
+   exit 0
+
+7c. Split coverage, rulebook-coverage.py: every rulebook line from "# Part 0" on is in the documents.
+    This replaces the one-off "1,525 lines kept, none missing" check of 03:5x UTC, whose code was not kept.
+    It also counts the 20 fourth-level heading lines that stay in the rule text, so the total is 1,545.
+    The three left-out kinds of section ("Source substance", "Source coverage", "Not carried forward") are not counted.
+   2026-12-10T08:44:30Z
+   1545 rulebook lines counted from Part 0 on (blank lines, separators, headings and the three left-out kinds of section not counted): 1545 kept, 0 missing; 143 of 143 headings with text of their own are document titles (12 group headings have no text of their own, so no document: B1, B2, B4, C1, C2, C3, C4, D1, D2, D3, D4, D5)
+   exit 0
+
+7d. ksor build of my record (from venture/ksor; replaced by the 08:47 build in 7h):
+   2026-12-10T08:44:30Z
+   ksor build: 145 document(s), 143 admitted to a machine surface at 2026-12-10T08:44:35.516Z
+   source: b4f4b70d0ca8969f39112438c75ae81efc2d6301 (dirty) — an input differs from that commit, so it does not contain the bytes this build published.
+     fix: commit the inputs (git add -A && git commit) and re-run; `ksor build --strict` refuses this state instead of stamping it
+     wrote build.lock.json — build_id sha256:b06fadc508c946a3582b0567c622ef85256fe4f04496966b59b99e3440e6ed95
+   exit 0
+   It names commit b4f4b70 as "dirty": my changes since then are not committed yet. After I commit, a build
+   names my commit; Codex's point that the lock has no clean source commit stays open until then.
+
+7e. Approval gate test, normal (10 checks; check 9 is new):
+   2026-12-10T08:44:35Z
+   PASS  1. a draft rule is not admitted
+   PASS  2. an approval by Claude's role is refused
+   PASS  3. an approval by the founder's role is refused
+   PASS  4. an approval by the expert's role is admitted
+   PASS  5. an approval by a Claude producer actor is refused
+   PASS  6a. an approval by the removed interim role is refused (with an expiry date)
+   PASS  6b. an approval by the removed interim role is refused (with no expiry date)
+   PASS  7. an approval by any other role is refused
+   PASS  8. every approval in the real record is by the expert's role
+   PASS  9. every approved rule in the real record is the expert's rulebook text, unchanged (143 documents)
+   10 passed, 0 failed
+   exit 0
+
+7f. With --break (founder added to the approvers in a temporary copy). Check 3 must fail, and does:
+   2026-12-10T08:44:54Z
+   PASS  1. a draft rule is not admitted
+   PASS  2. an approval by Claude's role is refused
+   FAIL  3. an approval by the founder's role is refused
+         ksor build: 3 document(s), 1 admitted to a machine surface at 2026-12-10T00:00:00.000Z
+         source: unspecified — knowledge/ is not in a git repository, so this build cannot be traced back to a reviewed commit.
+           fix: git init, commit the record, and re-run
+           if it IS committed: .git did not reach this machine — an upload-based deploy
+             excludes it (Vercel's CLI does). Deploy from the Git connection instead
+           change-control: not checked — knowledge/ is not in a git repository (or git is not installed), so whether a stable concept's body changed under its `generated.at` (KSP R23) was not checked
+           wrote knowledge/rules/index.md
+           wrote build.lock.json — build_id sha256:8a408953ba5b14e0bff2499688110f6ca2f82d4c87f28f1ff44f87f221f5dafa
+   PASS  4. an approval by the expert's role is admitted
+   PASS  5. an approval by a Claude producer actor is refused
+   PASS  6a. an approval by the removed interim role is refused (with an expiry date)
+   PASS  6b. an approval by the removed interim role is refused (with no expiry date)
+   PASS  7. an approval by any other role is refused
+   PASS  8. every approval in the real record is by the expert's role
+   PASS  9. every approved rule in the real record is the expert's rulebook text, unchanged (143 documents)
+   9 passed, 1 failed
+   exit 1
+
+7g. With --break9 (in a temporary copy: one word changed in an approved rulebook document, and a made-up
+    rule with the expert's role label on it). Check 9 must fail, and does; checks 1 to 8 still pass:
+   2026-12-10T08:45:40Z
+   PASS  1. a draft rule is not admitted
+   PASS  2. an approval by Claude's role is refused
+   PASS  3. an approval by the founder's role is refused
+   PASS  4. an approval by the expert's role is admitted
+   PASS  5. an approval by a Claude producer actor is refused
+   PASS  6a. an approval by the removed interim role is refused (with an expiry date)
+   PASS  6b. an approval by the removed interim role is refused (with no expiry date)
+   PASS  7. an approval by any other role is refused
+   PASS  8. every approval in the real record is by the expert's role
+   BREAK9  in a temporary copy: changed one word in lr-0-01-purpose-and-who-the-rules-serve.md, added zz-test-not-from-the-rulebook.md with an approval by human:expert
+   FAIL  9. approved rules that are not the expert's rulebook text, unchanged: zz-test-not-from-the-rulebook.md(not-a-rulebook-document) (text-differs-from-rulebook)
+         FAIL  lr-0-01-purpose-and-who-the-rules-serve.md: rule line 3 differs from rulebook line 48 at character 347 (document: 'o expressly; it may always contradict Part 0 or Part A.'; rulebook: 'o expressly; it may never contradict Part 0 or Part A.')
+         142 of 143 documents match their rulebook section exactly; rulebook SHA-256 matches
+   9 passed, 1 failed
+   exit 1
+
+7h. Rebuilt at 08:47 UTC, because Claude then changed two inputs of the build: a time in a comment of
+    .ksor/governance.yaml ("08:4x" written as "about 08:45") and the same in not-covered-yet.md (a draft).
+    This build.lock.json replaces the 08:44 one in venture/ksor/ and is the one now there:
+   2026-12-10T08:47:10Z
+   ksor build: 145 document(s), 143 admitted to a machine surface at 2026-12-10T08:47:14.856Z
+   source: b4f4b70d0ca8969f39112438c75ae81efc2d6301 (dirty) — an input differs from that commit, so it does not contain the bytes this build published.
+     fix: commit the inputs (git add -A && git commit) and re-run; `ksor build --strict` refuses this state instead of stamping it
+     wrote build.lock.json — build_id sha256:a59402ee30b33ac7193e4d428120442f748567e982037ee563d12fcf52052e8c
+   exit 0
+    Approval gate test again on the final files:
+   2026-12-10T08:47:14Z
+   PASS  1. a draft rule is not admitted
+   PASS  2. an approval by Claude's role is refused
+   PASS  3. an approval by the founder's role is refused
+   PASS  4. an approval by the expert's role is admitted
+   PASS  5. an approval by a Claude producer actor is refused
+   PASS  6a. an approval by the removed interim role is refused (with an expiry date)
+   PASS  6b. an approval by the removed interim role is refused (with no expiry date)
+   PASS  7. an approval by any other role is refused
+   PASS  8. every approval in the real record is by the expert's role
+   PASS  9. every approved rule in the real record is the expert's rulebook text, unchanged (143 documents)
+   10 passed, 0 failed
+   exit 0
+
+8. After the Codex re-score of version 2 (6.75/10, evidence/codex-review-v2-rescore-2026-12-10.txt), whose
+   new finding was that rulebook-match.py trusted each document's own "line N" pointer. From about 09:00 UTC
+   Claude changed the matcher to derive each document's section from the rulebook itself, using the
+   splitter's own functions (venture/docs/rulebook/split_to_ksor.py, moved into functions so the matcher can
+   import them), and to check that the Source line names that section and line. Runs from venture/ksor.
+
+8a. The splitter writes exactly what it wrote before the move into functions (old copy kept outside Git,
+    both run on the rulebook into two temporary folders with the same time stamp, every file compared):
+   143 documents; sha 7b9bb08f4a5981b19e98681e32404297fea00fda1fd31fcea31533dd7d612c02   (old)
+   143 documents; sha 7b9bb08f4a5981b19e98681e32404297fea00fda1fd31fcea31533dd7d612c02   (new)
+   IDENTICAL: 144 files in out/ plus split-manifest.json
+
+8b. python3 system/tests/rulebook-match.py   (2026-12-10T09:03:32Z)
+   143 of 143 documents hold their own rulebook section exactly (section derived from the rulebook, 143 sections); rulebook SHA-256 matches
+   exit 0
+
+8c. python3 system/tests/rulebook-match.py --break   (one rule line swapped with the next, temporary copy)
+   BREAK  in a temporary copy, swapped lines 14 and 15 of lr-0-03-roles.md
+   FAIL  lr-0-03-roles.md: rule line 1 differs from section 0.3's line 1 (document: '|---|---|---|---|'; rulebook: '| Role | Who | Does | Never does |')
+   142 of 143 documents hold their own rulebook section exactly (section derived from the rulebook, 143 sections); rulebook SHA-256 matches
+   BREAK TEST PASSED: the checker reported the swapped lines, as it should.
+   exit 0
+
+8d. python3 system/tests/rulebook-match.py --break2   (one document's text AND its Source pointer moved
+    together to another section, temporary copy)
+   BREAK2  in a temporary copy, lr-0-01-purpose-and-who-the-rules-serve.md now holds the text of lr-0-02-accounting-basis.md and points to section 0.2, line 52
+   FAIL  lr-0-01-purpose-and-who-the-rules-serve.md: the Source line says section 0.2, line 52, but this file holds section 0.1, line 44
+   142 of 143 documents hold their own rulebook section exactly (section derived from the rulebook, 143 sections); rulebook SHA-256 matches
+   BREAK2 TEST PASSED: the checker reported the moved section, as it should.
+   exit 0
+
+8e. The gap was real: the first version of the matcher (copy kept outside Git), run on a temporary copy
+    with the same change as --break2, passed it:
+   same change as --break2: lr-0-01-purpose-and-who-the-rules-serve.md holds lr-0-02-accounting-basis.md text and pointer
+   143 of 143 documents match their rulebook section exactly; rulebook SHA-256 matches
+   exit 0
+
+8f. The derived text check catches a moved text on its own (text of 0.2 in the 0.1 document, the 0.1
+    pointer kept; one-off run on a temporary copy):
+   FAIL  lr-0-01-purpose-and-who-the-rules-serve.md: rule line 1 differs from section 0.1's line 1 (document: '0.2.1 **US GAAP, accrual, for every client.** There is one l'; rulebook: '0.1.1 Ledger Desk keeps the books of US heating and air cond')
+   0 of 1 documents hold their own rulebook section exactly (section derived from the rulebook, 143 sections); rulebook SHA-256 matches
+   exit 1
+
+8g. bash system/tests/approval-gate.sh   (2026-12-10T09:04:01Z; check 9 uses the new matcher; builds only in a temporary copy)
+   PASS  1. a draft rule is not admitted
+   PASS  2. an approval by Claude's role is refused
+   PASS  3. an approval by the founder's role is refused
+   PASS  4. an approval by the expert's role is admitted
+   PASS  5. an approval by a Claude producer actor is refused
+   PASS  6a. an approval by the removed interim role is refused (with an expiry date)
+   PASS  6b. an approval by the removed interim role is refused (with no expiry date)
+   PASS  7. an approval by any other role is refused
+   PASS  8. every approval in the real record is by the expert's role
+   PASS  9. every approved rule in the real record is the expert's rulebook text, unchanged (143 documents)
+   10 passed, 0 failed
+   exit 0
+
+8h. bash system/tests/approval-gate.sh --break9   (about 09:04:40Z)
+   BREAK9  in a temporary copy: changed one word in lr-0-01-purpose-and-who-the-rules-serve.md, added zz-test-not-from-the-rulebook.md with an approval by human:expert
+   FAIL  9. approved rules that are not the expert's rulebook text, unchanged: zz-test-not-from-the-rulebook.md(not-a-rulebook-document) (text-differs-from-rulebook)
+         FAIL  lr-0-01-purpose-and-who-the-rules-serve.md: rule line 3 differs from section 0.1's line 3 (document: 'o expressly; it may always contradict Part 0 or Part A.'; rulebook: 'o expressly; it may never contradict Part 0 or Part A.')
+         142 of 143 documents hold their own rulebook section exactly (section derived from the rulebook, 143 sections); rulebook SHA-256 matches
+   9 passed, 1 failed
+   exit 1
+
+8i. python3 system/tests/rulebook-coverage.py   (09:04 UTC, unchanged script)
+   1545 rulebook lines counted from Part 0 on (blank lines, separators, headings and the three left-out kinds of section not counted): 1545 kept, 0 missing; 143 of 143 headings with text of their own are document titles (12 group headings have no text of their own, so no document: B1, B2, B4, C1, C2, C3, C4, D1, D2, D3, D4, D5)
+   exit 0
+   None of these runs changed venture/ksor/build.lock.json (still build_id sha256:a59402ee30b3..., from 08:47 UTC; the founder's own build at 08:51:36 UTC wrote the same build_id).
+
+9. Worked examples and review contract version 2 (10 December 2026, from about 09:05 UTC; Claude's runs, from venture/ksor).
+   The founder reports (own message in the project thread, 09:03 UTC: "expert have already given yes you can note") that the expert approved the 20 worked
+   examples and signed review contract version 2; the expert's messages are kept outside Git. Claude wrote the 20 example
+   documents as drafts and did not run the approval tool.
+
+9a. Pack: venture/docs/rulebook/worked-examples-v1.md, SHA-256 822e70c2ce404b57be6cc4f1a6867256c7d3b592bcacd6942b52b26e2cb072d8
+    Split at 2026-12-10T09:06:41Z: python3 ../docs/rulebook/split_examples_to_ksor.py ../docs/rulebook/worked-examples-v1.md knowledge/rules 2026-12-10T09:06:41Z
+   20 example documents; sha 822e70c2ce404b57be6cc4f1a6867256c7d3b592bcacd6942b52b26e2cb072d8
+
+9b. python3 system/tests/examples-match.py   (2026-12-10T09:18:45Z)
+   20 of 20 example documents hold their own row of the pack exactly (20 rows); pack SHA-256 matches
+   exit 0
+
+9c. python3 system/tests/examples-match.py --break   (one amount changed in a temporary copy)
+   BREAK  in a temporary copy, changed one amount in the Entry line of ex-c1-01-customer-invoice.md
+   FAIL  ex-c1-01-customer-invoice.md: text line 5 differs from example 1 of the pack (document: 'Entry: Dr 11000 Accounts receivable 386.00 / Cr 40200 Service and repair revenue 385.00 (P'; pack: 'Entry: Dr 11000 Accounts receivable 385.00 / Cr 40200 Service and repair revenue 385.00 (P')
+   19 of 20 example documents hold their own row of the pack exactly (20 rows); pack SHA-256 matches
+   BREAK TEST PASSED: the checker reported the changed amount, as it should.
+   exit 0
+
+9d. python3 system/tests/rulebook-match.py   (the rule documents are unchanged)
+   143 of 143 documents hold their own rulebook section exactly (section derived from the rulebook, 143 sections); rulebook SHA-256 matches
+   exit 0
+
+9e. bash system/tests/approval-gate.sh   (2026-12-10T09:07:56Z; check 9 now also covers approved ex-*.md documents)
+   PASS  1. a draft rule is not admitted
+   PASS  2. an approval by Claude's role is refused
+   PASS  3. an approval by the founder's role is refused
+   PASS  4. an approval by the expert's role is admitted
+   PASS  5. an approval by a Claude producer actor is refused
+   PASS  6a. an approval by the removed interim role is refused (with an expiry date)
+   PASS  6b. an approval by the removed interim role is refused (with no expiry date)
+   PASS  7. an approval by any other role is refused
+   PASS  8. every approval in the real record is by the expert's role
+   PASS  9. every approved rule in the real record is the expert's rulebook text, unchanged (143 documents), and every approved worked example is its row of the expert's pack, unchanged (0 documents)
+   10 passed, 0 failed
+   exit 0
+
+9f. bash system/tests/approval-gate.sh --break9   (2026-12-10T09:08:12Z)
+   PASS  1. a draft rule is not admitted
+   PASS  2. an approval by Claude's role is refused
+   PASS  3. an approval by the founder's role is refused
+   PASS  4. an approval by the expert's role is admitted
+   PASS  5. an approval by a Claude producer actor is refused
+   PASS  6a. an approval by the removed interim role is refused (with an expiry date)
+   PASS  6b. an approval by the removed interim role is refused (with no expiry date)
+   PASS  7. an approval by any other role is refused
+   PASS  8. every approval in the real record is by the expert's role
+   BREAK9  in a temporary copy: changed one word in lr-0-01-purpose-and-who-the-rules-serve.md, added zz-test-not-from-the-rulebook.md with an approval by human:expert
+   FAIL  9. approved rules that are not the expert's rulebook text, unchanged: zz-test-not-from-the-rulebook.md(not-a-rulebook-document) (text-differs-from-rulebook)
+         FAIL  lr-0-01-purpose-and-who-the-rules-serve.md: rule line 3 differs from section 0.1's line 3 (document: 'o expressly; it may always contradict Part 0 or Part A.'; rulebook: 'o expressly; it may never contradict Part 0 or Part A.')
+         142 of 143 documents hold their own rulebook section exactly (section derived from the rulebook, 143 sections); rulebook SHA-256 matches
+   9 passed, 1 failed
+   exit 1
+
+9g. bash system/tests/approval-gate.sh --break10   (2026-12-10T09:08:27Z; every example approved in a temporary copy: check 9 passes;
+    then one amount changed: check 9 fails. One failure is the expected result of this mode.)
+   PASS  1. a draft rule is not admitted
+   PASS  2. an approval by Claude's role is refused
+   PASS  3. an approval by the founder's role is refused
+   PASS  4. an approval by the expert's role is admitted
+   PASS  5. an approval by a Claude producer actor is refused
+   PASS  6a. an approval by the removed interim role is refused (with an expiry date)
+   PASS  6b. an approval by the removed interim role is refused (with no expiry date)
+   PASS  7. an approval by any other role is refused
+   PASS  8. every approval in the real record is by the expert's role
+   BREAK10  in a temporary copy: every ex-*.md carries an approval by human:expert, text unchanged (check 9 must pass)
+   PASS  9. every approved rule in the real record is the expert's rulebook text, unchanged (143 documents), and every approved worked example is its row of the expert's pack, unchanged (20 documents)
+   BREAK10  then one amount changed in the Entry line of ex-c1-01-customer-invoice.md (check 9 must fail)
+   FAIL  9. approved rules that are not the expert's rulebook text, unchanged: (text-differs-from-worked-examples)
+         143 of 143 documents hold their own rulebook section exactly (section derived from the rulebook, 143 sections); rulebook SHA-256 matches
+         FAIL  ex-c1-01-customer-invoice.md: text line 5 differs from example 1 of the pack (document: 'Entry: Dr 11000 Accounts receivable 386.00 / Cr 40200 Service and repair revenue 385.00 (P'; pack: 'Entry: Dr 11000 Accounts receivable 385.00 / Cr 40200 Service and repair revenue 385.00 (P')
+         19 of 20 example documents hold their own row of the pack exactly (20 rows); pack SHA-256 matches
+   10 passed, 1 failed
+   exit 1
+
+9h. npx -y -p node@24 -p @panaversity/ksor@0.0.61 -- ksor build   (2026-12-10T09:10:37Z, on the real folder; the 20 examples are drafts)
+   ksor build: 165 document(s), 143 admitted to a machine surface at 2026-12-10T09:10:42.384Z
+   source: b4f4b70d0ca8969f39112438c75ae81efc2d6301 (dirty) — an input differs from that commit, so it does not contain the bytes this build published.
+     fix: commit the inputs (git add -A && git commit) and re-run; `ksor build --strict` refuses this state instead of stamping it
+     wrote knowledge/rules/index.md
+     wrote build.lock.json — build_id sha256:822d7b7ead613ec5fe070352e913355a86e30edfc664d58c7f35d36830ce4022
+   exit 0
+   This build.lock.json replaces the 08:47 one (build_id a59402ee...) in venture/ksor/, and knowledge/rules/index.md now lists the 20 examples.
+
+9i. Rehearsal of the founder's examples approval on a temporary copy (2026-12-10T09:18:20Z): every ex-*.md given status
+    stable and an approval by human:expert, as record-expert-approval-examples.sh would write it, then ksor build on the copy.
+    The real record was not changed. The copy is outside Git, so the build cannot name a commit:
+   ksor build: 165 document(s), 163 admitted to a machine surface at 2026-12-10T09:18:25.089Z
+   exit 0
+
+9j. Review contract: version 1 copied unchanged to step-08-the-founding-pair/evidence/review-contract-v1-signed-2026-12-05.md
+    (SHA-256 f2f4c87b7b1654a6c6cbae0d41088a14c2bd39c11242f4786764d6940b1c13c0, the same as the file it replaced);
+    venture/docs/review-contract.md is now version 2.
+
+10. The founder's approval of the 20 worked examples, and every check on the real record afterwards (10 December 2026).
+
+10a. Run by the founder on the founder's own Mac, as reported in the project thread at 09:24 UTC (output pasted by the founder):
+   cd venture/ksor && bash system/tools/record-expert-approval-examples.sh
+   20 of 20 example documents hold their own row of the pack exactly (20 rows); pack SHA-256 matches
+   20 worked-example documents are drafts, and their text equals their rows of the pack exactly.
+   Do you hold the expert's own yes to the 20 worked examples, kept outside Git?
+   Type EXPERT APPROVED WORKED EXAMPLES V1 to record all of them: EXPERT APPROVED WORKED EXAMPLES V1
+   Recorded the expert's approval at 2026-12-10T09:21:46Z on 20 documents.
+   The expert's yes behind it is the founder's report (09:03 UTC); the expert's messages are kept outside Git.
+
+10b. The founder's build, as the founder reported it:
+   npx -y -p node@24 -p @panaversity/ksor@0.0.61 -- ksor build
+   ksor build: 165 document(s), 163 admitted to a machine surface at 2026-12-10T09:23:58.251Z
+   source: b4f4b70d0ca8969f39112438c75ae81efc2d6301 (dirty) — an input differs from that commit, so it does not contain the bytes this build published.
+     wrote build.lock.json — build_id sha256:4ed64f6bd034c9797716d8a9ca83bd11b2ea2492758720af36859f6b82f00d4a
+   Claude checked at 09:24:18 UTC: venture/ksor/build.lock.json has that build_id; all 20 ex-*.md are status: stable with
+   approval { by: "human:expert", at: 2026-12-10T09:21:46Z }.
+
+10c. Claude's runs on the real record afterwards (from venture/ksor). --break, --break9 and --break10 are expected to end
+     with one failure each; that is the guard working.
+
+   $ python3 system/tests/rulebook-match.py  (2026-12-10T09:24:42Z)
+   143 of 143 documents hold their own rulebook section exactly (section derived from the rulebook, 143 sections); rulebook SHA-256 matches
+   exit 0
+   
+   $ python3 system/tests/rulebook-match.py --break  (2026-12-10T09:24:42Z)
+   BREAK  in a temporary copy, swapped lines 14 and 15 of lr-0-03-roles.md
+   FAIL  lr-0-03-roles.md: rule line 1 differs from section 0.3's line 1 (document: '|---|---|---|---|'; rulebook: '| Role | Who | Does | Never does |')
+   142 of 143 documents hold their own rulebook section exactly (section derived from the rulebook, 143 sections); rulebook SHA-256 matches
+   BREAK TEST PASSED: the checker reported the swapped lines, as it should.
+   exit 0
+   
+   $ python3 system/tests/rulebook-match.py --break2  (2026-12-10T09:24:42Z)
+   BREAK2  in a temporary copy, lr-0-01-purpose-and-who-the-rules-serve.md now holds the text of lr-0-02-accounting-basis.md and points to section 0.2, line 52
+   FAIL  lr-0-01-purpose-and-who-the-rules-serve.md: the Source line says section 0.2, line 52, but this file holds section 0.1, line 44
+   142 of 143 documents hold their own rulebook section exactly (section derived from the rulebook, 143 sections); rulebook SHA-256 matches
+   BREAK2 TEST PASSED: the checker reported the moved section, as it should.
+   exit 0
+   
+   $ python3 system/tests/examples-match.py  (2026-12-10T09:24:42Z)
+   20 of 20 example documents hold their own row of the pack exactly (20 rows); pack SHA-256 matches
+   exit 0
+   
+   $ python3 system/tests/examples-match.py --break  (2026-12-10T09:24:42Z)
+   BREAK  in a temporary copy, changed one amount in the Entry line of ex-c1-01-customer-invoice.md
+   FAIL  ex-c1-01-customer-invoice.md: text line 5 differs from example 1 of the pack (document: 'Entry: Dr 11000 Accounts receivable 386.00 / Cr 40200 Service and repair revenue 385.00 (P'; pack: 'Entry: Dr 11000 Accounts receivable 385.00 / Cr 40200 Service and repair revenue 385.00 (P')
+   19 of 20 example documents hold their own row of the pack exactly (20 rows); pack SHA-256 matches
+   BREAK TEST PASSED: the checker reported the changed amount, as it should.
+   exit 0
+   
+   $ python3 system/tests/rulebook-coverage.py  (2026-12-10T09:24:43Z)
+   1545 rulebook lines counted from Part 0 on (blank lines, separators, headings and the three left-out kinds of section not counted): 1545 kept, 0 missing; 143 of 143 headings with text of their own are document titles (12 group headings have no text of their own, so no document: B1, B2, B4, C1, C2, C3, C4, D1, D2, D3, D4, D5)
+   exit 0
+   
+   $ bash system/tests/approval-gate.sh  (2026-12-10T09:24:43Z)
+   PASS  1. a draft rule is not admitted
+   PASS  2. an approval by Claude's role is refused
+   PASS  3. an approval by the founder's role is refused
+   PASS  4. an approval by the expert's role is admitted
+   PASS  5. an approval by a Claude producer actor is refused
+   PASS  6a. an approval by the removed interim role is refused (with an expiry date)
+   PASS  6b. an approval by the removed interim role is refused (with no expiry date)
+   PASS  7. an approval by any other role is refused
+   PASS  8. every approval in the real record is by the expert's role
+   PASS  9. every approved rule in the real record is the expert's rulebook text, unchanged (143 documents), and every approved worked example is its row of the expert's pack, unchanged (20 documents)
+   10 passed, 0 failed
+   exit 0
+   
+   $ bash system/tests/approval-gate.sh --break  (2026-12-10T09:24:58Z)
+   PASS  1. a draft rule is not admitted
+   PASS  2. an approval by Claude's role is refused
+   FAIL  3. an approval by the founder's role is refused
+         ksor build: 3 document(s), 1 admitted to a machine surface at 2026-12-10T00:00:00.000Z
+         source: unspecified — knowledge/ is not in a git repository, so this build cannot be traced back to a reviewed commit.
+           fix: git init, commit the record, and re-run
+           if it IS committed: .git did not reach this machine — an upload-based deploy
+             excludes it (Vercel's CLI does). Deploy from the Git connection instead
+           change-control: not checked — knowledge/ is not in a git repository (or git is not installed), so whether a stable concept's body changed under its `generated.at` (KSP R23) was not checked
+           wrote knowledge/rules/index.md
+           wrote build.lock.json — build_id sha256:3bf60190d9e2150123ac4c1d8e882ae7613c8614a88cba30c456e9e94741ba15
+   PASS  4. an approval by the expert's role is admitted
+   PASS  5. an approval by a Claude producer actor is refused
+   PASS  6a. an approval by the removed interim role is refused (with an expiry date)
+   PASS  6b. an approval by the removed interim role is refused (with no expiry date)
+   PASS  7. an approval by any other role is refused
+   PASS  8. every approval in the real record is by the expert's role
+   PASS  9. every approved rule in the real record is the expert's rulebook text, unchanged (143 documents), and every approved worked example is its row of the expert's pack, unchanged (20 documents)
+   9 passed, 1 failed
+   exit 1
+   
+   $ bash system/tests/approval-gate.sh --break9  (2026-12-10T09:25:14Z)
+   PASS  1. a draft rule is not admitted
+   PASS  2. an approval by Claude's role is refused
+   PASS  3. an approval by the founder's role is refused
+   PASS  4. an approval by the expert's role is admitted
+   PASS  5. an approval by a Claude producer actor is refused
+   PASS  6a. an approval by the removed interim role is refused (with an expiry date)
+   PASS  6b. an approval by the removed interim role is refused (with no expiry date)
+   PASS  7. an approval by any other role is refused
+   PASS  8. every approval in the real record is by the expert's role
+   BREAK9  in a temporary copy: changed one word in lr-0-01-purpose-and-who-the-rules-serve.md, added zz-test-not-from-the-rulebook.md with an approval by human:expert
+   FAIL  9. approved rules that are not the expert's rulebook text, unchanged: zz-test-not-from-the-rulebook.md(not-a-rulebook-document) (text-differs-from-rulebook)
+         FAIL  lr-0-01-purpose-and-who-the-rules-serve.md: rule line 3 differs from section 0.1's line 3 (document: 'o expressly; it may always contradict Part 0 or Part A.'; rulebook: 'o expressly; it may never contradict Part 0 or Part A.')
+         142 of 143 documents hold their own rulebook section exactly (section derived from the rulebook, 143 sections); rulebook SHA-256 matches
+         20 of 20 example documents hold their own row of the pack exactly (20 rows); pack SHA-256 matches
+   9 passed, 1 failed
+   exit 1
+   
+   $ bash system/tests/approval-gate.sh --break10  (2026-12-10T09:25:31Z)
+   PASS  1. a draft rule is not admitted
+   PASS  2. an approval by Claude's role is refused
+   PASS  3. an approval by the founder's role is refused
+   PASS  4. an approval by the expert's role is admitted
+   PASS  5. an approval by a Claude producer actor is refused
+   PASS  6a. an approval by the removed interim role is refused (with an expiry date)
+   PASS  6b. an approval by the removed interim role is refused (with no expiry date)
+   PASS  7. an approval by any other role is refused
+   PASS  8. every approval in the real record is by the expert's role
+   BREAK10  in a temporary copy: every ex-*.md carries an approval by human:expert, text unchanged (check 9 must pass)
+   PASS  9. every approved rule in the real record is the expert's rulebook text, unchanged (143 documents), and every approved worked example is its row of the expert's pack, unchanged (20 documents)
+   BREAK10  then one amount changed in the Entry line of ex-c1-01-customer-invoice.md (check 9 must fail)
+   FAIL  9. approved rules that are not the expert's rulebook text, unchanged: (text-differs-from-worked-examples)
+         143 of 143 documents hold their own rulebook section exactly (section derived from the rulebook, 143 sections); rulebook SHA-256 matches
+         FAIL  ex-c1-01-customer-invoice.md: text line 5 differs from example 1 of the pack (document: 'Entry: Dr 11000 Accounts receivable 386.00 / Cr 40200 Service and repair revenue 385.00 (P'; pack: 'Entry: Dr 11000 Accounts receivable 385.00 / Cr 40200 Service and repair revenue 385.00 (P')
+         19 of 20 example documents hold their own row of the pack exactly (20 rows); pack SHA-256 matches
+   10 passed, 1 failed
+   exit 1
+   
+
+Assumed by Claude:
+- The rehearsal copy matches my record apart from the approvals the script added (both made from the same split that morning).
+- (Section 7, about 08:45 UTC) The runs in section 7 were on my real folder, so the build rewrote venture/ksor/build.lock.json and
+  regenerated knowledge/index.md (it now carries the newer description of not-covered-yet.md).
+- (Section 7) Check 9 proves an approved rule's text is the rulebook's; it does not prove who wrote the approval line.
+  That the expert approved Rulebook v1 rests on my report, as I decided on 10 December.
+- (Section 8, about 09:05 UTC) A document's file name is its identity in the record, so the name the splitter gives a
+  section is the key that says which section a document must hold. The matcher now proves the text and the pointer;
+  it still does not prove who wrote the approval line.
+- (Section 9, about 09:20 UTC) The expert's yes to the 20 worked examples and to review contract version 2 rests on the founder's
+  report (09:03 UTC, project thread); examples-match.py proves the documents equal the pack file, not who approved it.
+- (Section 9) The rehearsal in 9i stands for what the founder's approval tool will write; the real count of 163 is known only after
+  the founder runs it and builds.
+- (Section 10, about 09:27 UTC) 10a and 10b are the founder's own runs as pasted; Claude did not run the approval tool.

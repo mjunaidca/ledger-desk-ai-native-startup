@@ -1,0 +1,546 @@
+{
+  "measured": "2026-12-10 09:46 UTC",
+  "how": "Each part was turned into speech by the macOS `say` tool with its rate set to 150 (`say -r 150`), and the length of the sound file was read with `afinfo`: once for my words and theirs together, once for my words alone. Speech only: no pauses, no thinking, no looking things up, no note-taking, and the made-up answers are one line each.",
+  "people": {
+    "DRY-O-A": [
+      {
+        "q": "consent",
+        "questions": 0,
+        "myWords": 216,
+        "theirWords": 8,
+        "both": 75.3,
+        "mine": 72.1
+      },
+      {
+        "q": "1",
+        "questions": 2,
+        "myWords": 16,
+        "theirWords": 6,
+        "both": 8.4,
+        "mine": 5.4
+      },
+      {
+        "q": "2",
+        "questions": 3,
+        "myWords": 40,
+        "theirWords": 28,
+        "both": 22.8,
+        "mine": 12.1
+      },
+      {
+        "q": "3",
+        "questions": 5,
+        "myWords": 34,
+        "theirWords": 36,
+        "both": 26.3,
+        "mine": 10.8
+      },
+      {
+        "q": "B",
+        "questions": 18,
+        "myWords": 130,
+        "theirWords": 90,
+        "both": 76,
+        "mine": 39.9
+      },
+      {
+        "q": "4",
+        "questions": 12,
+        "myWords": 77,
+        "theirWords": 86,
+        "both": 56.9,
+        "mine": 26
+      },
+      {
+        "q": "A",
+        "questions": 2,
+        "myWords": 30,
+        "theirWords": 19,
+        "both": 18,
+        "mine": 9.5
+      },
+      {
+        "q": "C",
+        "questions": 4,
+        "myWords": 31,
+        "theirWords": 17,
+        "both": 16.3,
+        "mine": 8.9
+      },
+      {
+        "q": "D",
+        "questions": 5,
+        "myWords": 33,
+        "theirWords": 28,
+        "both": 19.8,
+        "mine": 9.8
+      },
+      {
+        "q": "close",
+        "questions": 2,
+        "myWords": 14,
+        "theirWords": 11,
+        "both": 8.7,
+        "mine": 3.9
+      }
+    ],
+    "DRY-O-B": [
+      {
+        "q": "consent",
+        "questions": 0,
+        "myWords": 216,
+        "theirWords": 7,
+        "both": 75.6,
+        "mine": 72.1
+      },
+      {
+        "q": "1",
+        "questions": 2,
+        "myWords": 16,
+        "theirWords": 2,
+        "both": 6.7,
+        "mine": 5.4
+      },
+      {
+        "q": "2",
+        "questions": 8,
+        "myWords": 63,
+        "theirWords": 49,
+        "both": 39.9,
+        "mine": 19.4
+      },
+      {
+        "q": "3",
+        "questions": 5,
+        "myWords": 34,
+        "theirWords": 27,
+        "both": 21.8,
+        "mine": 10.8
+      },
+      {
+        "q": "B",
+        "questions": 25,
+        "myWords": 180,
+        "theirWords": 90,
+        "both": 92.7,
+        "mine": 54.8
+      },
+      {
+        "q": "4",
+        "questions": 12,
+        "myWords": 77,
+        "theirWords": 68,
+        "both": 51.7,
+        "mine": 26
+      },
+      {
+        "q": "A",
+        "questions": 2,
+        "myWords": 30,
+        "theirWords": 19,
+        "both": 18.2,
+        "mine": 9.5
+      },
+      {
+        "q": "C",
+        "questions": 4,
+        "myWords": 31,
+        "theirWords": 14,
+        "both": 14.9,
+        "mine": 8.9
+      },
+      {
+        "q": "D",
+        "questions": 1,
+        "myWords": 13,
+        "theirWords": 4,
+        "both": 5.3,
+        "mine": 3.7
+      },
+      {
+        "q": "close",
+        "questions": 2,
+        "myWords": 14,
+        "theirWords": 11,
+        "both": 7.9,
+        "mine": 3.9
+      }
+    ],
+    "DRY-O-C": [
+      {
+        "q": "consent",
+        "questions": 0,
+        "myWords": 216,
+        "theirWords": 7,
+        "both": 75.5,
+        "mine": 72.1
+      },
+      {
+        "q": "1",
+        "questions": 2,
+        "myWords": 16,
+        "theirWords": 8,
+        "both": 9,
+        "mine": 5.4
+      },
+      {
+        "q": "2",
+        "questions": 4,
+        "myWords": 47,
+        "theirWords": 26,
+        "both": 24.9,
+        "mine": 14.3
+      },
+      {
+        "q": "3",
+        "questions": 5,
+        "myWords": 34,
+        "theirWords": 22,
+        "both": 21.9,
+        "mine": 10.8
+      },
+      {
+        "q": "B",
+        "questions": 19,
+        "myWords": 134,
+        "theirWords": 58,
+        "both": 68.1,
+        "mine": 41.1
+      },
+      {
+        "q": "4",
+        "questions": 12,
+        "myWords": 77,
+        "theirWords": 68,
+        "both": 52.1,
+        "mine": 26
+      },
+      {
+        "q": "A",
+        "questions": 2,
+        "myWords": 30,
+        "theirWords": 5,
+        "both": 11.6,
+        "mine": 9.5
+      },
+      {
+        "q": "C",
+        "questions": 4,
+        "myWords": 31,
+        "theirWords": 15,
+        "both": 15.4,
+        "mine": 8.9
+      },
+      {
+        "q": "D",
+        "questions": 4,
+        "myWords": 28,
+        "theirWords": 14,
+        "both": 15,
+        "mine": 8.3
+      },
+      {
+        "q": "close",
+        "questions": 2,
+        "myWords": 14,
+        "theirWords": 20,
+        "both": 10.2,
+        "mine": 3.9
+      }
+    ],
+    "DRY-P-A": [
+      {
+        "q": "consent",
+        "questions": 0,
+        "myWords": 216,
+        "theirWords": 5,
+        "both": 75,
+        "mine": 72.7
+      },
+      {
+        "q": "first minute",
+        "questions": 2,
+        "myWords": 11,
+        "theirWords": 13,
+        "both": 8.2,
+        "mine": 3.6
+      },
+      {
+        "q": "1",
+        "questions": 1,
+        "myWords": 14,
+        "theirWords": 3,
+        "both": 7.6,
+        "mine": 6.4
+      },
+      {
+        "q": "2",
+        "questions": 1,
+        "myWords": 17,
+        "theirWords": 4,
+        "both": 7.3,
+        "mine": 5.5
+      },
+      {
+        "q": "3",
+        "questions": 7,
+        "myWords": 43,
+        "theirWords": 59,
+        "both": 36.2,
+        "mine": 14.5
+      },
+      {
+        "q": "G",
+        "questions": 6,
+        "myWords": 34,
+        "theirWords": 19,
+        "both": 22.5,
+        "mine": 13.2
+      },
+      {
+        "q": "F",
+        "questions": 13,
+        "myWords": 133,
+        "theirWords": 63,
+        "both": 68.2,
+        "mine": 40.8
+      },
+      {
+        "q": "6",
+        "questions": 6,
+        "myWords": 42,
+        "theirWords": 45,
+        "both": 30.9,
+        "mine": 15.4
+      },
+      {
+        "q": "4",
+        "questions": 2,
+        "myWords": 10,
+        "theirWords": 20,
+        "both": 11.2,
+        "mine": 4.2
+      },
+      {
+        "q": "7",
+        "questions": 2,
+        "myWords": 26,
+        "theirWords": 13,
+        "both": 13.3,
+        "mine": 8.2
+      },
+      {
+        "q": "E",
+        "questions": 2,
+        "myWords": 17,
+        "theirWords": 13,
+        "both": 10.2,
+        "mine": 5.5
+      },
+      {
+        "q": "close",
+        "questions": 2,
+        "myWords": 14,
+        "theirWords": 22,
+        "both": 11.1,
+        "mine": 3.9
+      }
+    ],
+    "DRY-P-B": [
+      {
+        "q": "consent",
+        "questions": 0,
+        "myWords": 216,
+        "theirWords": 6,
+        "both": 75.3,
+        "mine": 72.7
+      },
+      {
+        "q": "first minute",
+        "questions": 2,
+        "myWords": 11,
+        "theirWords": 3,
+        "both": 5.4,
+        "mine": 3.6
+      },
+      {
+        "q": "1",
+        "questions": 1,
+        "myWords": 14,
+        "theirWords": 3,
+        "both": 7.5,
+        "mine": 6.4
+      },
+      {
+        "q": "2",
+        "questions": 4,
+        "myWords": 33,
+        "theirWords": 31,
+        "both": 23.1,
+        "mine": 10.7
+      },
+      {
+        "q": "3",
+        "questions": 3,
+        "myWords": 32,
+        "theirWords": 13,
+        "both": 16.6,
+        "mine": 10.3
+      },
+      {
+        "q": "G",
+        "questions": 1,
+        "myWords": 6,
+        "theirWords": 3,
+        "both": 2.9,
+        "mine": 1.8
+      },
+      {
+        "q": "F",
+        "questions": 14,
+        "myWords": 147,
+        "theirWords": 69,
+        "both": 70.4,
+        "mine": 45.6
+      },
+      {
+        "q": "6",
+        "questions": 6,
+        "myWords": 46,
+        "theirWords": 40,
+        "both": 29.6,
+        "mine": 15.6
+      },
+      {
+        "q": "4",
+        "questions": 2,
+        "myWords": 10,
+        "theirWords": 22,
+        "both": 10.9,
+        "mine": 4.2
+      },
+      {
+        "q": "7",
+        "questions": 2,
+        "myWords": 22,
+        "theirWords": 3,
+        "both": 9.1,
+        "mine": 7.5
+      },
+      {
+        "q": "E",
+        "questions": 2,
+        "myWords": 17,
+        "theirWords": 14,
+        "both": 11.1,
+        "mine": 5.5
+      },
+      {
+        "q": "close",
+        "questions": 2,
+        "myWords": 14,
+        "theirWords": 15,
+        "both": 9.5,
+        "mine": 3.9
+      }
+    ],
+    "DRY-P-C": [
+      {
+        "q": "consent",
+        "questions": 0,
+        "myWords": 216,
+        "theirWords": 8,
+        "both": 75.8,
+        "mine": 72.7
+      },
+      {
+        "q": "first minute",
+        "questions": 2,
+        "myWords": 11,
+        "theirWords": 7,
+        "both": 7,
+        "mine": 3.6
+      },
+      {
+        "q": "1",
+        "questions": 1,
+        "myWords": 14,
+        "theirWords": 2,
+        "both": 7.4,
+        "mine": 6.4
+      },
+      {
+        "q": "2",
+        "questions": 1,
+        "myWords": 17,
+        "theirWords": 1,
+        "both": 6.1,
+        "mine": 5.5
+      },
+      {
+        "q": "3",
+        "questions": 4,
+        "myWords": 36,
+        "theirWords": 42,
+        "both": 27.7,
+        "mine": 11.5
+      },
+      {
+        "q": "G",
+        "questions": 8,
+        "myWords": 56,
+        "theirWords": 51,
+        "both": 41.9,
+        "mine": 20.1
+      },
+      {
+        "q": "F",
+        "questions": 13,
+        "myWords": 133,
+        "theirWords": 41,
+        "both": 60.8,
+        "mine": 40.8
+      },
+      {
+        "q": "6",
+        "questions": 6,
+        "myWords": 46,
+        "theirWords": 32,
+        "both": 30.5,
+        "mine": 15.6
+      },
+      {
+        "q": "4",
+        "questions": 2,
+        "myWords": 10,
+        "theirWords": 20,
+        "both": 11.3,
+        "mine": 4.2
+      },
+      {
+        "q": "7",
+        "questions": 2,
+        "myWords": 26,
+        "theirWords": 21,
+        "both": 16.9,
+        "mine": 8.2
+      },
+      {
+        "q": "E",
+        "questions": 2,
+        "myWords": 17,
+        "theirWords": 17,
+        "both": 12.3,
+        "mine": 5.5
+      },
+      {
+        "q": "close",
+        "questions": 2,
+        "myWords": 14,
+        "theirWords": 10,
+        "both": 7.3,
+        "mine": 3.9
+      }
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+Independent review: codex-cli 0.175.0, codex exec --sandbox read-only, run started 2026-12-10T09:26:32Z, saved 2026-12-10T09:40:40Z. Final verdict only (score line to end); full log kept outside Git. Local paths shortened to ~.
+
+## Step 8 v2 — 8.0/10
+
+**Above the 7/10 pass mark.** This grades the current working tree. The local `step-08-done-v2` tag is still absent.
+
+| Rubric | Score | Basis |
+|---|---:|---|
+| Real evidence | 2/2 | The expert’s rulebook and saved build are traceable. The rulebook, examples and contract consistently attribute approval to the founder’s report. |
+| Builds what the step asks | 1.5/2 | Ownership, the governed record and the signed v2 contract are present. The 20 linked examples are synthetic. The step explicitly asks for real, anonymized cases. |
+| Tested and measured | 1.75/2 | All three read-only checks passed. Saved evidence shows 163 of 165 documents admitted and 10 gate checks passed. The build lock points to a dirty baseline revision. |
+| Honest reasoning | 1/1 | The founder’s decisions, alternatives and evidence limits are recorded. |
+| Safety, isolation, privacy and spend | 1/2 | The role allowlist works as tested. Admission still trusts the recorded role label. |
+| NOTES in own words | 0.75/1 | The founder wrote the completion criteria and v2 reflection. Claude wrote most of the v2 account. |
+
+I sampled 10 rule documents across Parts 0, A, B, C and D and five example documents. The live checks matched **143/143 rule sections**, accounted for **1,545/1,545 source lines**, and matched **20/20 examples**. Build and gate results come from the saved run. [Build and gate evidence](~/Documents/code/mjunaidca/learn-ai-native-startup/step-08-the-founding-pair/evidence/rulebook-v1-build-and-gate-2026-12-10.txt:351)
+
+**Automatic-fail risks.** None established in the reviewed material. A workspace writer can still assert the expert role at admission, creating a route for unapproved knowledge to reach a machine surface. The evidence shows no unapproved customer action. The synthetic examples are clearly labelled. [Rubric](~/Documents/code/mjunaidca/learn-ai-native-startup/SUBMITTING.md:132)
+
+### Earlier findings
+
+| Finding | Verdict |
+|---|---|
+| 1. Claimed expert role | **Partly.** The separate content check is stronger. Admission still trusts the role label. Bind admission to a protected record of the founder’s attestation for the approved content. |
+| 2. Altered text could be stamped | **Fixed.** The batch tool checks the full expected section. The splitter now distinguishes source approval from approval recorded in KSoR. |
+| 3. Twenty rules with worked examples | **Partly.** Twenty approved, linked examples were admitted. Replace them with approved, de-identified real cases to meet the build requirement. |
+| 4. Contract signed by the previous expert | **Fixed.** Part D-aligned v2 records the current expert’s signature by role and date, explicitly sourced to the founder. V1 is archived. |
+| 5. Stale governance language | **Fixed.** The current approval count, tax boundary and countersign status are clear. |
+| 6. Verification and revision traceability | **Partly.** Coverage is reproducible and the 104-answer figure is labelled as planning. A clean source revision and local v2 tag are still pending. |
+| 7. Reflection cast AI as the committed expert | **Fixed.** The historical entry is dated and the founder’s three v2 reflection lines are present. |
+| Re-score 1. Self-declared section identity | **Fixed.** The matcher derives identity from the pinned rulebook. The saved moved-section regression was caught. |
+| Re-score 2. Top status overstated completion | **Fixed.** The status distinguishes the import, contract and tag. The completion criteria immediately above it still name v1. |
+
+### New findings
+
+- **Completion criteria still name the historical contract.** Update the founder’s v2 “Done when” to name the v2 contract and the real, anonymized example requirement. Mark finding 3 **partly** in the same file. [NOTES.md, line 7](~/Documents/code/mjunaidca/learn-ai-native-startup/step-08-the-founding-pair/NOTES.md:7) · [Finding 3, line 204](~/Documents/code/mjunaidca/learn-ai-native-startup/step-08-the-founding-pair/NOTES.md:204)
+- **The matchers stop at the source footer.** They can confirm the expected body while leaving trailing text unchecked. Validate the complete footer and reject extra trailing content. [Rule matcher, line 87](~/Documents/code/mjunaidca/learn-ai-native-startup/venture/ksor/system/tests/rulebook-match.py:87) · [Example matcher, line 83](~/Documents/code/mjunaidca/learn-ai-native-startup/venture/ksor/system/tests/examples-match.py:83)
+- **The contract describes the sampling clause as both proposed and agreed.** Update the status and drafting note to match section 4’s founder-reported decision that the expert kept it. [Review contract, line 3](~/Documents/code/mjunaidca/learn-ai-native-startup/venture/docs/review-contract.md:3) · [Drafting note, line 47](~/Documents/code/mjunaidca/learn-ai-native-startup/venture/docs/review-contract.md:47)
+
+
+Files read: 40 unique, 2 referenced from memory.

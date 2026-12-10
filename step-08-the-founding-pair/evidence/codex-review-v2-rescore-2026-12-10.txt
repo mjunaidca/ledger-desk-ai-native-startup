@@ -1,0 +1,33 @@
+Independent review: codex-cli 0.175.0, codex exec --sandbox read-only, run started 2026-12-10T08:51:58Z, saved 2026-12-10T08:58:50Z. Final verdict only (score line to end); full log kept outside Git. Local paths shortened to ~.
+
+## Step 8 v2 — 6.75/10
+
+**Below the 7/10 pass mark.** I graded the current working tree and accepted the founder’s report of the expert’s approval. The decision log, KSoR About page and sampled rules identify that source honestly. Both read-only checks passed across all 143 documents, with 1,545 source lines accounted for. I used the saved build and gate results, which show 143 admissions and 10 passing checks, and did not rerun the build or gate. [Decision log](~/Documents/code/mjunaidca/learn-ai-native-startup/venture/docs/decision-log.md:179) · [Build and gate evidence](~/Documents/code/mjunaidca/learn-ai-native-startup/step-08-the-founding-pair/evidence/rulebook-v1-build-and-gate-2026-12-10.txt)
+
+| Rubric | Score | Basis |
+|---|---:|---|
+| Real evidence | 2/2 | Expert rulebook, matching hash and traceable build output |
+| Builds what the step asks | 0.75/2 | Ownership and KSoR delivered. Twenty approved rules with worked examples and the current expert’s signed contract are pending |
+| Tested and measured | 1.5/2 | Admission, role rejection and coverage evidenced. Section identity has a validation gap |
+| Honest reasoning | 1/1 | Founder decisions and alternatives are recorded. The v2 notes disclose the historical signature and open work |
+| Safety, isolation, privacy and spend | 1/2 | Draft and role controls are evidenced. Admission still trusts the claimed actor |
+| NOTES in own words | 0.5/1 | Founder’s completion criteria and baseline reflection are present. Claude wrote the v2 account and the founder’s v2 reflection is pending |
+
+**Automatic-fail risks.** None established in the reviewed material. The admission gap could let unapproved text reach a worker and enable a later action without required approval. The reviewed evidence shows no such action. [Rubric](~/Documents/code/mjunaidca/learn-ai-native-startup/SUBMITTING.md:132)
+
+### Earlier findings
+
+1. **Partly fixed.** Check 9 adds a content check to the test suite. `ksor build` still trusts the claimed role, and the test suite is separate from admission. This is a control gap independent of the accepted founder report. [Approval gate](~/Documents/code/mjunaidca/learn-ai-native-startup/venture/ksor/system/tests/approval-gate.sh:90)
+2. **Partly fixed.** The matcher catches the recorded line swap, and the splitter clarifies approval wording for future drafts. The matcher still trusts the document’s own section pointer. [Matcher](~/Documents/code/mjunaidca/learn-ai-native-startup/venture/ksor/system/tests/rulebook-match.py:84)
+3. **Open.** Twenty approved rules with real anonymized worked examples are still pending. [NOTES](~/Documents/code/mjunaidca/learn-ai-native-startup/step-08-the-founding-pair/NOTES.md:195)
+4. **Open.** The former expert’s signature is documented. A Part D-aligned contract signed by the current expert is pending. [Review contract](~/Documents/code/mjunaidca/learn-ai-native-startup/venture/docs/review-contract.md:78)
+5. **Fixed.** The cited approval count, tax boundary and countersign language now describe the current record and date the historical policy. [Founders](~/Documents/code/mjunaidca/learn-ai-native-startup/venture/docs/founders.md:24) · [Governance](~/Documents/code/mjunaidca/learn-ai-native-startup/venture/ksor/.ksor/governance.yaml:7)
+6. **Partly fixed.** Coverage is reproducible and the 104-answer result is labelled planning only. The matching lock points to a dirty baseline revision, and the local v2 tag is absent. [Build lock](~/Documents/code/mjunaidca/learn-ai-native-startup/venture/ksor/build.lock.json:10)
+7. **Open.** The dated baseline reflection still contains the AI-as-committed-expert wording. The founder’s v2 reflection is pending. [NOTES](~/Documents/code/mjunaidca/learn-ai-native-startup/step-08-the-founding-pair/NOTES.md:218)
+
+### New findings
+
+- **Section identity is self-declared.** The matcher takes the source line number from the document and accepts any heading as a section boundary. The smallest fix is to derive each expected section from the pinned rulebook using the document ID and the splitter’s heading rules, then compare the full body. Add a regression check for a body and source pointer moved together. [Matcher](~/Documents/code/mjunaidca/learn-ai-native-startup/venture/ksor/system/tests/rulebook-match.py:84)
+- **The top status overstates completion.** “Version 2 is built but not tagged yet” omits the unsigned current contract and missing worked examples. State that the rulebook import is built and name the two open checklist items in that status line. [NOTES](~/Documents/code/mjunaidca/learn-ai-native-startup/step-08-the-founding-pair/NOTES.md:9)
+
+Files read: 30 unique, 10 referenced from memory.

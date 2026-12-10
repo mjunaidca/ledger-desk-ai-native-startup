@@ -1,0 +1,1377 @@
+{
+  "label": "DRY RUN. Six made-up people, written by Claude on 10 December 2026. Not interviews, not evidence about any customer, and not my spoken rehearsal. Nothing here goes in the tracker or counts toward any test.",
+  "people": [
+    {
+      "id": "DRY-O-A",
+      "kind": "owner",
+      "case": "ordinary",
+      "sketch": "A made-up HVAC owner in Florida with 12 on the payroll. Two shortfalls from unpaid finished jobs, an outside bookkeeper, records kept in accounting software.",
+      "fromList": "Trade (HVAC) and state (Florida) come from the tracker row, as they would for a real firm; they are not asked on the call.",
+      "blocks": [
+        {
+          "q": "consent",
+          "script": true,
+          "turns": [
+            ["them", "Notes are fine. I'd rather you didn't record."]
+          ],
+          "wrote": "consent_notes yes, consent_recording no"
+        },
+        {
+          "q": "1",
+          "turns": [
+            ["me", "How many people are on the payroll right now?"],
+            ["them", "Twelve, counting me."],
+            ["me", "How many offices do you run from?"],
+            ["them", "Just the one."]
+          ],
+          "wrote": "payroll 12 (inside 5 to 20); 1 office"
+        },
+        {
+          "q": "2",
+          "turns": [
+            ["me", "Who did your books last month?"],
+            ["them", "A bookkeeper I use. She has her own little firm."],
+            ["me", "Roughly what did that cost you last month?"],
+            ["them", "Four hundred and fifty."],
+            ["me", "In the last 12 months, did you pay anyone else to keep your books, or for any other work on your books or your cash numbers?"],
+            ["them", "No, just her. And the accountant at tax time, but that's the tax return."]
+          ],
+          "wrote": "O5: paid an outside bookkeeper, $450 last month, so paidForBooks is yes. The tax return is not bookkeeping and is written down apart."
+        },
+        {
+          "q": "3",
+          "turns": [
+            ["me", "In the last 12 months, did a finished job pay you late?"],
+            ["them", "Yes. All the time on the commercial side."],
+            ["me", "When was the last time?"],
+            ["them", "October. A property manager, two rooftop units, forty-five days late."],
+            ["me", "What did you do about payroll and bills that week?"],
+            ["them", "Payroll went on the credit line."],
+            ["me", "How much was it?"],
+            ["them", "The invoice was about eighteen thousand."],
+            ["me", "For how long?"],
+            ["them", "About six weeks until they paid."]
+          ],
+          "wrote": "context for B: October, an $18,000 invoice about 6 weeks late"
+        },
+        {
+          "q": "B",
+          "turns": [
+            ["me", "In the last 12 months, how many times did you put payroll or bills on a card or a credit line?"],
+            ["them", "Twice. October, and back in June."],
+            ["note", "First time."],
+            ["me", "Which month was that?"],
+            ["them", "October."],
+            ["me", "What caused it?"],
+            ["them", "That property manager not paying for the rooftop job."],
+            ["me", "How much were you short by?"],
+            ["them", "About eleven thousand."],
+            ["me", "How much of that went on the card or the line?"],
+            ["them", "All of it."],
+            ["me", "Card or credit line?"],
+            ["them", "Eight on the line and three on the business card."],
+            ["me", "How long until it was paid back?"],
+            ["them", "About six weeks."],
+            ["me", "What did it cost you in interest or fees?"],
+            ["them", "The line was maybe a hundred and fifty in interest. The card I paid off before any interest."],
+            ["me", "Did you lose a supplier discount because of it?"],
+            ["them", "Yes, I missed the early-pay discount at my supply house."],
+            ["me", "About how much?"],
+            ["them", "Around three hundred."],
+            ["note", "Second time."],
+            ["me", "Which month was that?"],
+            ["them", "June."],
+            ["me", "What caused it?"],
+            ["them", "Two commercial jobs we finished in May that hadn't paid."],
+            ["me", "How much were you short by?"],
+            ["them", "Nine thousand, about."],
+            ["me", "How much of that went on the card or the line?"],
+            ["them", "All nine."],
+            ["me", "Card or credit line?"],
+            ["them", "The line."],
+            ["me", "How long until it was paid back?"],
+            ["them", "Two months."],
+            ["me", "What did it cost you in interest or fees?"],
+            ["them", "About four hundred."],
+            ["me", "Did you lose a supplier discount because of it?"],
+            ["them", "No."]
+          ],
+          "wrote": "Gap 1, October: unpaid finished job; short by $11,000; $8,000 on the line and $3,000 on a card (one shortfall, so one gap); cost $150 + $0 + $300 = $450. Gap 2, June: unpaid finished jobs; short by $9,000; $9,000 on the line; cost $400."
+        },
+        {
+          "q": "4",
+          "turns": [
+            ["me", "In the last 12 months, was there a week when cash was short?"],
+            ["them", "Yes, those two times."],
+            ["note", "More than one, so I ask about the most recent."],
+            ["me", "Which week was that?"],
+            ["them", "The week of October twelfth."],
+            ["me", "When did you first find out?"],
+            ["them", "That Monday, when I looked at the bank balance before payroll."],
+            ["me", "How many days before that week was that?"],
+            ["them", "None. It was that week."],
+            ["me", "Where did that information come from?"],
+            ["them", "The bank app."],
+            ["me", "Were any customers' invoices unpaid that week?"],
+            ["them", "Yes, the rooftop job and a couple of small ones."],
+            ["me", "When had you sent them?"],
+            ["them", "The rooftop one at the end of August."],
+            ["me", "When were they due?"],
+            ["them", "Net thirty, so the end of September."],
+            ["me", "Where were those unpaid invoices recorded at the time?"],
+            ["them", "In our accounting software. My bookkeeper enters them."],
+            ["me", "From what date did they show there as unpaid?"],
+            ["them", "From when it was sent, the end of August."],
+            ["me", "What did you do?"],
+            ["them", "Drew on the line and called the property manager."],
+            ["me", "What happened?"],
+            ["them", "They paid in the middle of November."]
+          ],
+          "wrote": "O2: short week began 12 October; found out 0 days before; the rooftop invoice was due at the end of September, so past due that week; recorded in their own records; shown as unpaid since 31 August, 42 days before."
+        },
+        {
+          "q": "A",
+          "turns": [
+            ["me", "Last month, about how much of your sales was paid the day the job was finished?"],
+            ["them", "Maybe sixty percent. The rest we invoice."],
+            ["me", "About how much of your work is for businesses, and how much for homeowners?"],
+            ["them", "About a third is commercial, property managers mostly. The rest is homeowners."]
+          ],
+          "wrote": "about 60% paid on the day; about one third commercial (not scored)"
+        },
+        {
+          "q": "C",
+          "turns": [
+            ["me", "When did you last see a profit and loss for a finished month?"],
+            ["them", "Last week."],
+            ["me", "Which month was it for?"],
+            ["them", "October."],
+            ["me", "On what date did you see it?"],
+            ["them", "Around the twentieth of November."],
+            ["me", "And the two months before that?"],
+            ["them", "About the same, three weeks after the month ends."]
+          ],
+          "wrote": "sees a P&L about 3 weeks after month end (not scored)"
+        },
+        {
+          "q": "D",
+          "turns": [
+            ["me", "Tell me about the last time a number in the business surprised you."],
+            ["them", "The fuel bill in July."],
+            ["me", "When did you find out?"],
+            ["them", "When the report came, in August."],
+            ["me", "How did you find out?"],
+            ["them", "It was on the profit and loss."],
+            ["me", "Did anything come of it?"],
+            ["them", "I changed the routes."],
+            ["me", "What did it cost you?"],
+            ["them", "Maybe a thousand extra that month."]
+          ],
+          "wrote": "fuel cost surprise, found a month later (not scored)"
+        },
+        {
+          "q": "close",
+          "turns": [
+            ["me", "Who else should I talk to?"],
+            ["them", "My bookkeeper, maybe."],
+            ["me", "What should I have asked that I didn't?"],
+            ["them", "How long the commercial customers take to pay."]
+          ],
+          "wrote": "one referral offered; no name written"
+        }
+      ],
+      "record": {
+        "id": "DRY-O-A",
+        "trade": "hvac",
+        "state": "FL",
+        "payroll": 12,
+        "paidForBooks": true,
+        "gaps": [
+          {
+            "month": "October",
+            "cause": "finished job not yet paid",
+            "shortBy": 11000,
+            "borrowed": [8000, 3000],
+            "costs": [150, 0, 300]
+          },
+          {
+            "month": "June",
+            "cause": "finished job not yet paid",
+            "shortBy": 9000,
+            "borrowed": [9000],
+            "costs": [400]
+          }
+        ],
+        "shortWeek": {
+          "foundOutDaysBefore": 0,
+          "pastDueInvoices": true,
+          "recorded": "own records",
+          "shownUnpaidDaysBefore": 42
+        }
+      },
+      "expect": {
+        "inWho": true,
+        "O1": "counts",
+        "gaps": ["meets", "meets"],
+        "O2": "counts",
+        "O5": true
+      }
+    },
+    {
+      "id": "DRY-O-B",
+      "kind": "owner",
+      "case": "missing",
+      "sketch": "A made-up HVAC owner in Arizona with 8 on the payroll who can't give several of the figures: one gap's size, another gap's cost, and when they first knew cash would be short.",
+      "fromList": "Trade (HVAC) and state (Arizona) come from the tracker row.",
+      "blocks": [
+        {
+          "q": "consent",
+          "script": true,
+          "turns": [
+            ["them", "Sure, take notes. Recording is fine too."]
+          ],
+          "wrote": "consent_notes yes, consent_recording yes"
+        },
+        {
+          "q": "1",
+          "turns": [
+            ["me", "How many people are on the payroll right now?"],
+            ["them", "Eight."],
+            ["me", "How many offices do you run from?"],
+            ["them", "One."]
+          ],
+          "wrote": "payroll 8 (inside 5 to 20); 1 office"
+        },
+        {
+          "q": "2",
+          "turns": [
+            ["me", "Who did your books last month?"],
+            ["them", "My wife does them."],
+            ["me", "Are they on your payroll?"],
+            ["them", "Yes, she's on the payroll."],
+            ["me", "Is keeping the books their main job?"],
+            ["them", "No. She runs the office, dispatch, everything."],
+            ["me", "Roughly what did that cost you last month?"],
+            ["them", "I couldn't split it out. It's part of her pay."],
+            ["me", "In the last 12 months, did you pay anyone else to keep your books, or for any other work on your books or your cash numbers?"],
+            ["them", "Yes, an accounting firm cleaned up the books in the spring."],
+            ["me", "What was it for?"],
+            ["them", "Catch-up. We were four months behind."],
+            ["me", "When was that?"],
+            ["them", "March or April."],
+            ["me", "How much was it?"],
+            ["them", "About twenty-two hundred."]
+          ],
+          "wrote": "O5: the person who keeps the books is an employee with other duties, which doesn't count; an outside firm was paid about $2,200 for catch-up work in the last 12 months, which does. paidForBooks is yes."
+        },
+        {
+          "q": "3",
+          "turns": [
+            ["me", "In the last 12 months, did a finished job pay you late?"],
+            ["them", "Yes, a builder we did new-construction installs for."],
+            ["me", "When was the last time?"],
+            ["them", "August."],
+            ["me", "What did you do about payroll and bills that week?"],
+            ["them", "Put the supplier bill on the card."],
+            ["me", "How much was it?"],
+            ["them", "He owed us around fourteen thousand."],
+            ["me", "For how long?"],
+            ["them", "Two months, give or take."]
+          ],
+          "wrote": "context for B: August, about $14,000 owed for about 2 months"
+        },
+        {
+          "q": "B",
+          "turns": [
+            ["me", "In the last 12 months, how many times did you put payroll or bills on a card or a credit line?"],
+            ["them", "Three times, I think."],
+            ["note", "First time."],
+            ["me", "Which month was that?"],
+            ["them", "August."],
+            ["me", "What caused it?"],
+            ["them", "The builder not paying."],
+            ["me", "How much were you short by?"],
+            ["them", "About ten thousand."],
+            ["me", "How much of that went on the card or the line?"],
+            ["them", "All of it."],
+            ["me", "Card or credit line?"],
+            ["them", "Card."],
+            ["me", "How long until it was paid back?"],
+            ["them", "About two months."],
+            ["me", "What did it cost you in interest or fees?"],
+            ["them", "Around four hundred and fifty in interest."],
+            ["me", "Did you lose a supplier discount because of it?"],
+            ["them", "No."],
+            ["note", "Second time."],
+            ["me", "Which month was that?"],
+            ["them", "May."],
+            ["me", "What caused it?"],
+            ["them", "Same builder, an earlier job we'd finished."],
+            ["me", "How much were you short by?"],
+            ["them", "I don't know. I'd have to look."],
+            ["me", "How much of that went on the card or the line?"],
+            ["them", "Maybe five thousand."],
+            ["me", "Card or credit line?"],
+            ["them", "Card."],
+            ["me", "How long until it was paid back?"],
+            ["them", "A month or so."],
+            ["me", "What did it cost you in interest or fees?"],
+            ["them", "About four hundred, with the fee."],
+            ["me", "Did you lose a supplier discount because of it?"],
+            ["them", "No."],
+            ["note", "Third time."],
+            ["me", "Which month was that?"],
+            ["them", "February."],
+            ["me", "What caused it?"],
+            ["them", "A commercial job that was done and paid sixty days out."],
+            ["me", "How much were you short by?"],
+            ["them", "Eight thousand."],
+            ["me", "How much of that went on the card or the line?"],
+            ["them", "All eight."],
+            ["me", "Card or credit line?"],
+            ["them", "Card."],
+            ["me", "How long until it was paid back?"],
+            ["them", "Six weeks."],
+            ["me", "What did it cost you in interest or fees?"],
+            ["them", "I really don't know. It's buried in the statement."],
+            ["me", "Did you lose a supplier discount because of it?"],
+            ["them", "No, we don't get one."]
+          ],
+          "wrote": "Gap 1, August: unpaid finished job; short by $10,000; cost $450. Gap 2, May: unpaid finished job; short by \"I don't know\"; $5,000 on the card, which is the least it can have been and is under $7,500, so its size is unknown; cost $400. Gap 3, February: unpaid finished job; short by $8,000; cost \"I really don't know\"."
+        },
+        {
+          "q": "4",
+          "turns": [
+            ["me", "In the last 12 months, was there a week when cash was short?"],
+            ["them", "Yes. August was the worst."],
+            ["note", "August is also the most recent."],
+            ["me", "Which week was that?"],
+            ["them", "The third week of August."],
+            ["me", "When did you first find out?"],
+            ["them", "I couldn't tell you exactly. It crept up."],
+            ["me", "How many days before that week was that?"],
+            ["them", "I don't know."],
+            ["me", "Where did that information come from?"],
+            ["them", "My wife said the account was low."],
+            ["me", "Were any customers' invoices unpaid that week?"],
+            ["them", "Yes, the builder's."],
+            ["me", "When had you sent them?"],
+            ["them", "June."],
+            ["me", "When were they due?"],
+            ["them", "Thirty days, so July."],
+            ["me", "Where were those unpaid invoices recorded at the time?"],
+            ["them", "In the accounting software."],
+            ["me", "From what date did they show there as unpaid?"],
+            ["them", "Since the end of June, when she sent it."],
+            ["me", "What did you do?"],
+            ["them", "Used the card, and I drove to his office."],
+            ["me", "What happened?"],
+            ["them", "He paid half in September and the rest in October."]
+          ],
+          "wrote": "O2: short week began 17 August; when they found out: \"I don't know\"; the builder's invoice was due in July, so past due that week; recorded in their own records; shown as unpaid since 30 June, 48 days before."
+        },
+        {
+          "q": "A",
+          "turns": [
+            ["me", "Last month, about how much of your sales was paid the day the job was finished?"],
+            ["them", "Most of it. We're mostly residential service, card on the day. Maybe eighty percent."],
+            ["me", "About how much of your work is for businesses, and how much for homeowners?"],
+            ["them", "Ten, fifteen percent is commercial."]
+          ],
+          "wrote": "about 80% paid on the day; 10 to 15% commercial (not scored)"
+        },
+        {
+          "q": "C",
+          "turns": [
+            ["me", "When did you last see a profit and loss for a finished month?"],
+            ["them", "After the clean-up, in April."],
+            ["me", "Which month was it for?"],
+            ["them", "March."],
+            ["me", "On what date did you see it?"],
+            ["them", "Late April."],
+            ["me", "And the two months before that?"],
+            ["them", "They came in the same batch."]
+          ],
+          "wrote": "last P&L seen in April, for March (not scored)"
+        },
+        {
+          "q": "D",
+          "turns": [
+            ["me", "Tell me about the last time a number in the business surprised you."],
+            ["them", "Nothing comes to mind."]
+          ],
+          "wrote": "nothing came to mind (not scored)"
+        },
+        {
+          "q": "close",
+          "turns": [
+            ["me", "Who else should I talk to?"],
+            ["them", "I can't think of anyone."],
+            ["me", "What should I have asked that I didn't?"],
+            ["them", "Nothing, I think you covered it."]
+          ],
+          "wrote": "no referral"
+        }
+      ],
+      "record": {
+        "id": "DRY-O-B",
+        "trade": "hvac",
+        "state": "AZ",
+        "payroll": 8,
+        "paidForBooks": true,
+        "gaps": [
+          {
+            "month": "August",
+            "cause": "finished job not yet paid",
+            "shortBy": 10000,
+            "borrowed": [10000],
+            "costs": [450]
+          },
+          {
+            "month": "May",
+            "cause": "finished job not yet paid",
+            "shortBy": null,
+            "borrowed": [5000],
+            "costs": [400]
+          },
+          {
+            "month": "February",
+            "cause": "finished job not yet paid",
+            "shortBy": 8000,
+            "borrowed": [8000],
+            "costs": [null]
+          }
+        ],
+        "shortWeek": {
+          "foundOutDaysBefore": null,
+          "pastDueInvoices": true,
+          "recorded": "own records",
+          "shownUnpaidDaysBefore": 48
+        }
+      },
+      "expect": {
+        "inWho": true,
+        "O1": "not measured",
+        "gaps": ["meets", "unknown", "unknown"],
+        "O2": "not measured",
+        "O5": true
+      }
+    },
+    {
+      "id": "DRY-O-C",
+      "kind": "owner",
+      "case": "mixed",
+      "sketch": "A made-up HVAC owner in Florida with 15 on the payroll. One gap with a known low cost, one with an unknown cost, one from a broken truck; saw the short week coming three weeks ahead; books kept by an office manager among other duties.",
+      "fromList": "Trade (HVAC) and state (Florida) come from the tracker row.",
+      "blocks": [
+        {
+          "q": "consent",
+          "script": true,
+          "turns": [
+            ["them", "Go ahead with notes. No recording, please."]
+          ],
+          "wrote": "consent_notes yes, consent_recording no"
+        },
+        {
+          "q": "1",
+          "turns": [
+            ["me", "How many people are on the payroll right now?"],
+            ["them", "Fifteen."],
+            ["me", "How many offices do you run from?"],
+            ["them", "Two, the shop and a small office."]
+          ],
+          "wrote": "payroll 15 (inside 5 to 20); 2 sites"
+        },
+        {
+          "q": "2",
+          "turns": [
+            ["me", "Who did your books last month?"],
+            ["them", "Our office manager."],
+            ["me", "Is keeping the books their main job?"],
+            ["them", "No, it's one of ten things she does."],
+            ["me", "Roughly what did that cost you last month?"],
+            ["them", "Nothing extra. It's in her salary."],
+            ["me", "In the last 12 months, did you pay anyone else to keep your books, or for any other work on your books or your cash numbers?"],
+            ["them", "No. The accountant does the tax return, that's it."]
+          ],
+          "wrote": "O5: books kept by an employee with other duties; nobody else paid for bookkeeping, catch-up or a cash forecast. paidForBooks is no. The tax return is written down apart."
+        },
+        {
+          "q": "3",
+          "turns": [
+            ["me", "In the last 12 months, did a finished job pay you late?"],
+            ["them", "Sure. A school district job, ninety days."],
+            ["me", "When was the last time?"],
+            ["them", "September."],
+            ["me", "What did you do about payroll and bills that week?"],
+            ["them", "We had the cash, barely. I held two supplier bills."],
+            ["me", "How much was it?"],
+            ["them", "Twenty-six thousand."],
+            ["me", "For how long?"],
+            ["them", "Three months."]
+          ],
+          "wrote": "context for B: September, a $26,000 invoice about 3 months late; covered that week by holding supplier bills, not by borrowing"
+        },
+        {
+          "q": "B",
+          "turns": [
+            ["me", "In the last 12 months, how many times did you put payroll or bills on a card or a credit line?"],
+            ["them", "Three."],
+            ["note", "First time."],
+            ["me", "Which month was that?"],
+            ["them", "July."],
+            ["me", "What caused it?"],
+            ["them", "A general contractor sitting on our invoice for a finished job."],
+            ["me", "How much were you short by?"],
+            ["them", "Twelve thousand."],
+            ["me", "How much of that went on the card or the line?"],
+            ["them", "All twelve."],
+            ["me", "Card or credit line?"],
+            ["them", "The line."],
+            ["me", "How long until it was paid back?"],
+            ["them", "Three weeks."],
+            ["me", "What did it cost you in interest or fees?"],
+            ["them", "About ninety dollars."],
+            ["me", "Did you lose a supplier discount because of it?"],
+            ["them", "No."],
+            ["note", "Second time."],
+            ["me", "Which month was that?"],
+            ["them", "April."],
+            ["me", "What caused it?"],
+            ["them", "The same thing, a finished job that hadn't paid."],
+            ["me", "How much were you short by?"],
+            ["them", "Nine thousand."],
+            ["me", "How much of that went on the card or the line?"],
+            ["them", "All nine."],
+            ["me", "Card or credit line?"],
+            ["them", "The line."],
+            ["me", "How long until it was paid back?"],
+            ["them", "A couple of months."],
+            ["me", "What did it cost you in interest or fees?"],
+            ["them", "No idea."],
+            ["me", "Did you lose a supplier discount because of it?"],
+            ["them", "No."],
+            ["note", "Third time."],
+            ["me", "Which month was that?"],
+            ["them", "January."],
+            ["me", "What caused it?"],
+            ["them", "A truck's transmission went. Nothing to do with customers."],
+            ["note", "Another cause, so I write it down and stop there: its size and cost feed no test."]
+          ],
+          "wrote": "Gap 1, July: unpaid finished job; short by $12,000; cost $90, every part stated. Gap 2, April: unpaid finished job; short by $9,000; cost \"no idea\". January: a truck repair, not an O1 gap."
+        },
+        {
+          "q": "4",
+          "turns": [
+            ["me", "In the last 12 months, was there a week when cash was short?"],
+            ["them", "Yes, September, with the school job."],
+            ["me", "Which week was that?"],
+            ["them", "The last week of September."],
+            ["me", "When did you first find out?"],
+            ["them", "Early in the month. I could see it coming."],
+            ["me", "How many days before that week was that?"],
+            ["them", "About three weeks. Twenty days or so."],
+            ["me", "Where did that information come from?"],
+            ["them", "The receivables report our office manager prints."],
+            ["me", "Were any customers' invoices unpaid that week?"],
+            ["them", "The school district's."],
+            ["me", "When had you sent them?"],
+            ["them", "The end of June."],
+            ["me", "When were they due?"],
+            ["them", "The end of July."],
+            ["me", "Where were those unpaid invoices recorded at the time?"],
+            ["them", "In our accounting system."],
+            ["me", "From what date did they show there as unpaid?"],
+            ["them", "From the day we sent it."],
+            ["me", "What did you do?"],
+            ["them", "Held two supplier bills for a few weeks."],
+            ["me", "What happened?"],
+            ["them", "The district paid in October."]
+          ],
+          "wrote": "O2: short week began 28 September; found out about 20 days before; the invoice was due at the end of July, so past due that week; recorded in their own records; shown as unpaid since 30 June, 90 days before."
+        },
+        {
+          "q": "A",
+          "turns": [
+            ["me", "Last month, about how much of your sales was paid the day the job was finished?"],
+            ["them", "About half."],
+            ["me", "About how much of your work is for businesses, and how much for homeowners?"],
+            ["them", "Half and half."]
+          ],
+          "wrote": "about half paid on the day; half commercial (not scored)"
+        },
+        {
+          "q": "C",
+          "turns": [
+            ["me", "When did you last see a profit and loss for a finished month?"],
+            ["them", "I get one every month."],
+            ["me", "Which month was it for?"],
+            ["them", "October."],
+            ["me", "On what date did you see it?"],
+            ["them", "About the tenth of November."],
+            ["me", "And the two months before that?"],
+            ["them", "Same, around the tenth."]
+          ],
+          "wrote": "sees a P&L about 10 days after month end (not scored)"
+        },
+        {
+          "q": "D",
+          "turns": [
+            ["me", "Tell me about the last time a number in the business surprised you."],
+            ["them", "Our warranty callbacks last quarter."],
+            ["me", "When did you find out?"],
+            ["them", "In October."],
+            ["me", "How did you find out?"],
+            ["them", "I counted the tickets myself."],
+            ["me", "Did anything come of it?"],
+            ["them", "Not yet."]
+          ],
+          "wrote": "warranty callbacks, counted by hand (not scored)"
+        },
+        {
+          "q": "close",
+          "turns": [
+            ["me", "Who else should I talk to?"],
+            ["them", "A friend who runs a plumbing shop. I'd have to ask him first."],
+            ["me", "What should I have asked that I didn't?"],
+            ["them", "What the slow payers have in common."]
+          ],
+          "wrote": "one referral offered; no name written"
+        }
+      ],
+      "record": {
+        "id": "DRY-O-C",
+        "trade": "hvac",
+        "state": "FL",
+        "payroll": 15,
+        "paidForBooks": false,
+        "gaps": [
+          {
+            "month": "July",
+            "cause": "finished job not yet paid",
+            "shortBy": 12000,
+            "borrowed": [12000],
+            "costs": [90]
+          },
+          {
+            "month": "April",
+            "cause": "finished job not yet paid",
+            "shortBy": 9000,
+            "borrowed": [9000],
+            "costs": [null]
+          },
+          {
+            "month": "January",
+            "cause": "other",
+            "shortBy": null,
+            "borrowed": [],
+            "costs": []
+          }
+        ],
+        "shortWeek": {
+          "foundOutDaysBefore": 20,
+          "pastDueInvoices": true,
+          "recorded": "own records",
+          "shownUnpaidDaysBefore": 90
+        }
+      },
+      "expect": {
+        "inWho": true,
+        "O1": "does not count",
+        "gaps": ["ruled out", "unknown", "not an O1 gap"],
+        "O2": "does not count",
+        "O5": false
+      }
+    },
+    {
+      "id": "DRY-P-A",
+      "kind": "practice",
+      "case": "ordinary",
+      "sketch": "A made-up US practice with 4 staff that closes the books every month for 8 contractor clients, was late for at least half of them in two of the last three months, turned 3 away for lack of room, and once tried a team abroad.",
+      "fromList": "That the practice is in the US comes from the tracker row.",
+      "blocks": [
+        {
+          "q": "consent",
+          "script": true,
+          "turns": [
+            ["them", "Notes are fine. No recording."]
+          ],
+          "wrote": "consent_notes yes, consent_recording no"
+        },
+        {
+          "q": "first minute",
+          "turns": [
+            ["me", "How many people work at your firm?"],
+            ["them", "Four, with me."],
+            ["me", "What's your role there?"],
+            ["them", "I'm the owner. I still do some of the closes."]
+          ],
+          "wrote": "staff 4 (inside 1 to 10); owner"
+        },
+        {
+          "q": "1",
+          "turns": [
+            ["me", "About how many of your clients are contractors, such as HVAC, plumbing or electrical?"],
+            ["them", "Maybe a dozen."]
+          ],
+          "wrote": "about 12 contractor clients (B4, not scored)"
+        },
+        {
+          "q": "2",
+          "turns": [
+            ["me", "In the last 12 months, did anyone outside your firm work on a client's books for you?"],
+            ["them", "No. All in house."]
+          ],
+          "wrote": "no work outside the firm in the last 12 months, so none outside the US and no close handed over"
+        },
+        {
+          "q": "3",
+          "turns": [
+            ["me", "Which software or AI tools did you use on last month's closes?"],
+            ["them", "Our accounting software, and a receipt-capture app."],
+            ["me", "What did it do?"],
+            ["them", "The accounting software is the ledger. Everything is in it."],
+            ["me", "What did it do?"],
+            ["them", "The app reads the receipts clients photograph and puts them into the ledger."],
+            ["me", "Is there any other software or AI tool you tried on the closes and stopped using?"],
+            ["them", "Yes, an AI add-on that categorizes transactions."],
+            ["me", "Which one?"],
+            ["them", "[names it]"],
+            ["me", "When was that?"],
+            ["them", "March to May."],
+            ["me", "What happened?"],
+            ["them", "It kept putting materials in the wrong accounts, so we went back to doing it by hand."]
+          ],
+          "wrote": "two tools in use; one AI add-on tried from March to May and dropped (written down here, not asked about again in G)"
+        },
+        {
+          "q": "G",
+          "turns": [
+            ["note", "The accounting software."],
+            ["me", "When did you start using it?"],
+            ["them", "Since I opened the firm."],
+            ["note", "Always used: no before-and-since questions for it."],
+            ["note", "The receipt-capture app."],
+            ["me", "When did you start using it?"],
+            ["them", "About two years ago."],
+            ["me", "Before that, were contractor clients' books finished after their date?"],
+            ["them", "Yes, often."],
+            ["me", "And since?"],
+            ["them", "Still, some months."],
+            ["me", "Before that, had you turned away new clients?"],
+            ["them", "Yes."],
+            ["me", "And since?"],
+            ["them", "Yes, three this year."],
+            ["note", "Neither changed, so the last two questions of G aren't asked."]
+          ],
+          "wrote": "P4: accounting software always used; receipt app in use about 24 months, late before and since, turned away before and since. No tool has ended both."
+        },
+        {
+          "q": "F",
+          "turns": [
+            ["me", "How many contractor clients do you close the books for every month?"],
+            ["them", "Eight. The other four are quarterly."],
+            ["me", "Over the last three months, what date did you give them for the books?"],
+            ["them", "The fifteenth of the following month, all of them."],
+            ["me", "How many contractor clients did you close the books for last month?"],
+            ["them", "Eight."],
+            ["me", "For how many of them were the books finished after that client's date?"],
+            ["them", "Let me look. Five."],
+            ["me", "How many did you close the books for in the month before?"],
+            ["them", "Eight."],
+            ["me", "For how many of them were the books finished after that client's date?"],
+            ["them", "Four."],
+            ["me", "And in the month before that?"],
+            ["them", "Eight again."],
+            ["me", "For how many of them were the books finished after that client's date?"],
+            ["them", "Two."],
+            ["me", "In the last 12 months, did you turn away a new bookkeeping client?"],
+            ["them", "Yes."],
+            ["me", "How many?"],
+            ["them", "Four."],
+            ["me", "What was the reason?"],
+            ["them", "Three of them, we just had no room. The fourth was a restaurant, and we don't do restaurants."],
+            ["me", "What does a client like that pay you a year?"],
+            ["them", "The first, about forty-eight hundred. The second, six thousand. The third was small, thirty-six hundred."],
+            ["me", "Did you put any off to a later start?"],
+            ["them", "One, to January."]
+          ],
+          "wrote": "P1: 8 monthly contractor clients (in the group); one promised date for all, no client without a date; late for 5 of 8, 4 of 8 and 2 of 8; 4 turned away, 3 of them for lack of room; fees $4,800, $6,000 and $3,600 a year; 1 put off (not a turn-away)."
+        },
+        {
+          "q": "6",
+          "turns": [
+            ["me", "Have you ever looked at sending bookkeeping work outside the US?"],
+            ["them", "Yes."],
+            ["me", "When was that?"],
+            ["them", "Two years ago."],
+            ["me", "What happened?"],
+            ["them", "We tried a team overseas on three clients for about four months."],
+            ["me", "What decided it?"],
+            ["them", "I was spending more time fixing their work than it would have taken to do it myself."],
+            ["me", "What happened just before you stopped?"],
+            ["them", "A client's sales tax got booked to income two months running."],
+            ["me", "Has a client's contract, an insurer or a rule ever stopped you sending work outside the US?"],
+            ["them", "No."]
+          ],
+          "wrote": "P5: looked and tried; own reason is the time to review and fix the work, which is about the work itself; no bar."
+        },
+        {
+          "q": "4",
+          "turns": [
+            ["me", "Which client's close took longest last month?"],
+            ["them", "A plumbing contractor with three crews."],
+            ["me", "Why was that?"],
+            ["them", "Job costing. Their receipts come in late and nothing is tagged to a job."],
+            ["note", "F has been asked, so its 12-month question takes the place of the turn-away follow-up here."]
+          ],
+          "wrote": "longest close: job costing with late, untagged receipts (not scored)"
+        },
+        {
+          "q": "7",
+          "turns": [
+            ["me", "In the last 12 months, has work prepared by AI gone into a client's books at your firm?"],
+            ["them", "Only that add-on in the spring."],
+            ["me", "What did you check before it went out?"],
+            ["them", "Every category it picked, against the receipt."]
+          ],
+          "wrote": "AI-prepared work went in for about 3 months, every line checked (P9, not scored)"
+        },
+        {
+          "q": "E",
+          "turns": [
+            ["me", "Think of the last contractor client whose books went out later than planned."],
+            ["them", "The plumbing one, last month."],
+            ["me", "What held it up?"],
+            ["them", "Waiting on their receipts and the job list."]
+          ],
+          "wrote": "last late close held up by the client's receipts (not scored)"
+        },
+        {
+          "q": "close",
+          "turns": [
+            ["me", "Who else should I talk to?"],
+            ["them", "There's a bookkeepers' group I'm in. I could mention it there."],
+            ["me", "What should I have asked that I didn't?"],
+            ["them", "How much of the delay is the client's fault, not ours."]
+          ],
+          "wrote": "offered to mention it in a group; no name written"
+        }
+      ],
+      "record": {
+        "id": "DRY-P-A",
+        "inUS": true,
+        "staff": 4,
+        "monthlyContractorClients": 8,
+        "workSentOutsideUS": false,
+        "handedOverAWholeClose": false,
+        "months": [
+          {
+            "clients": 8,
+            "late": 5,
+            "noDate": 0
+          },
+          {
+            "clients": 8,
+            "late": 4,
+            "noDate": 0
+          },
+          {
+            "clients": 8,
+            "late": 2,
+            "noDate": 0
+          }
+        ],
+        "turnedAwayForRoom": 3,
+        "fees": [4800, 6000, 3600],
+        "tools": [
+          {
+            "kind": "accounting software, always used",
+            "monthsInUse": null,
+            "lateBefore": null,
+            "lateSince": null,
+            "turnedAwayBefore": null,
+            "turnedAwaySince": null,
+            "newClientsAskedSince": null,
+            "putDownToTool": null
+          },
+          {
+            "kind": "receipt-capture app",
+            "monthsInUse": 24,
+            "lateBefore": true,
+            "lateSince": true,
+            "turnedAwayBefore": true,
+            "turnedAwaySince": true,
+            "newClientsAskedSince": null,
+            "putDownToTool": null
+          }
+        ],
+        "p5": {
+          "looked": true,
+          "reason": "the work",
+          "bar": "none"
+        }
+      },
+      "expect": {
+        "inGroup": true,
+        "P1": "counts",
+        "months": ["late", "late", "not late"],
+        "P4": "does not count",
+        "P5": "counts"
+      }
+    },
+    {
+      "id": "DRY-P-B",
+      "kind": "practice",
+      "case": "missing",
+      "sketch": "A made-up solo bookkeeper in the US with 6 monthly contractor clients who gives most clients no date, can't give the count for one month or a fee for one client turned away, and half remembers a clause in one client's contract.",
+      "fromList": "That the practice is in the US comes from the tracker row.",
+      "blocks": [
+        {
+          "q": "consent",
+          "script": true,
+          "turns": [
+            ["them", "That's all fine, notes and recording."]
+          ],
+          "wrote": "consent_notes yes, consent_recording yes"
+        },
+        {
+          "q": "first minute",
+          "turns": [
+            ["me", "How many people work at your firm?"],
+            ["them", "Just me."],
+            ["me", "What's your role there?"],
+            ["them", "Everything."]
+          ],
+          "wrote": "staff 1 (inside 1 to 10)"
+        },
+        {
+          "q": "1",
+          "turns": [
+            ["me", "About how many of your clients are contractors, such as HVAC, plumbing or electrical?"],
+            ["them", "Seven or eight."]
+          ],
+          "wrote": "7 or 8 contractor clients (B4, not scored)"
+        },
+        {
+          "q": "2",
+          "turns": [
+            ["me", "In the last 12 months, did anyone outside your firm work on a client's books for you?"],
+            ["them", "Yes, another bookkeeper helped me in tax season."],
+            ["me", "Where were they based?"],
+            ["them", "Here in the US. Two towns over."],
+            ["me", "What did they do for you?"],
+            ["them", "She took over two clients' monthly books completely for three months."],
+            ["me", "Was that for a contractor client?"],
+            ["them", "One of them, an electrician."]
+          ],
+          "wrote": "help from a bookkeeper in the US, so no work sent outside the US and the practice stays in the group; a contractor client's monthly books were handed over start to finish"
+        },
+        {
+          "q": "3",
+          "turns": [
+            ["me", "Which software or AI tools did you use on last month's closes?"],
+            ["them", "Just the accounting software."],
+            ["me", "What did it do?"],
+            ["them", "It's where the books live. Bank feeds, reports."],
+            ["me", "Is there any other software or AI tool you tried on the closes and stopped using?"],
+            ["them", "No."]
+          ],
+          "wrote": "one tool in use; none tried and dropped"
+        },
+        {
+          "q": "G",
+          "turns": [
+            ["me", "When did you start using it?"],
+            ["them", "From day one."],
+            ["note", "Always used: no before-and-since questions for it."]
+          ],
+          "wrote": "P4: accounting software always used. No tool has ended both."
+        },
+        {
+          "q": "F",
+          "turns": [
+            ["me", "How many contractor clients do you close the books for every month?"],
+            ["them", "Six."],
+            ["me", "Over the last three months, what date did you give them for the books?"],
+            ["them", "I don't really give a date."],
+            ["me", "In those three months, did that client expect the books by a certain date?"],
+            ["them", "Four of them want it by the tenth, for their bank. The other two, no."],
+            ["note", "They have said what date and how many have none, so those two follow-ups aren't asked."],
+            ["me", "How many contractor clients did you close the books for last month?"],
+            ["them", "Six."],
+            ["me", "For how many of them were the books finished after that client's date?"],
+            ["them", "Three of the four with a date."],
+            ["me", "How many did you close the books for in the month before?"],
+            ["them", "Six."],
+            ["me", "For how many of them were the books finished after that client's date?"],
+            ["them", "I'd have to look that up. I don't have it here."],
+            ["me", "And in the month before that?"],
+            ["them", "Six."],
+            ["me", "For how many of them were the books finished after that client's date?"],
+            ["them", "One."],
+            ["me", "In the last 12 months, did you turn away a new bookkeeping client?"],
+            ["them", "Yes."],
+            ["me", "How many?"],
+            ["them", "Two."],
+            ["me", "What was the reason?"],
+            ["them", "No room, both times."],
+            ["me", "What does a client like that pay you a year?"],
+            ["them", "The first would have been about five thousand. The second, I never got as far as a price."],
+            ["me", "Did you put any off to a later start?"],
+            ["them", "No."]
+          ],
+          "wrote": "P1: 6 monthly contractor clients (in the group); 4 with an expected date, 2 with no date, who stay in each month's count as on time; late for 3 of 6 last month, \"I'd have to look that up\" for the month before, 1 of 6 before that; 2 turned away for lack of room; fees $5,000 and \"never got as far as a price\"."
+        },
+        {
+          "q": "6",
+          "turns": [
+            ["me", "Have you ever looked at sending bookkeeping work outside the US?"],
+            ["them", "No."],
+            ["note", "I write \"never considered\"."],
+            ["me", "Has a client's contract, an insurer or a rule ever stopped you sending work outside the US?"],
+            ["them", "I think one client's contract says something about data staying in the country."],
+            ["me", "Which one?"],
+            ["them", "A client's contract."],
+            ["me", "What did it say?"],
+            ["them", "I'd have to read it again. I don't remember the wording."],
+            ["me", "Is it still in force?"],
+            ["them", "I don't know if that job is still going."],
+            ["me", "Which of your clients does it cover?"],
+            ["them", "Just that one."]
+          ],
+          "wrote": "P5: never considered; a bar they can't describe, don't know is in force, and that covers one client, so \"bar not confirmed\"."
+        },
+        {
+          "q": "4",
+          "turns": [
+            ["me", "Which client's close took longest last month?"],
+            ["them", "A heating and air company."],
+            ["me", "Why was that?"],
+            ["them", "The owner pays personal things from the business card and I have to ask about each one."],
+            ["note", "F has been asked, so its 12-month question takes the place of the turn-away follow-up here."]
+          ],
+          "wrote": "longest close: personal spending on the business card (not scored)"
+        },
+        {
+          "q": "7",
+          "turns": [
+            ["me", "In the last 12 months, has work prepared by AI gone into a client's books at your firm?"],
+            ["them", "No."],
+            ["me", "Was it ever considered?"],
+            ["them", "Not really."],
+            ["note", "It wasn't considered, so \"What decided it?\" isn't asked."]
+          ],
+          "wrote": "no AI-prepared work; not considered (P9, not scored)"
+        },
+        {
+          "q": "E",
+          "turns": [
+            ["me", "Think of the last contractor client whose books went out later than planned."],
+            ["them", "The heating and air company, last month."],
+            ["me", "What held it up?"],
+            ["them", "Waiting for answers about the card charges."]
+          ],
+          "wrote": "last late close held up by questions to the owner (not scored)"
+        },
+        {
+          "q": "close",
+          "turns": [
+            ["me", "Who else should I talk to?"],
+            ["them", "The bookkeeper who helped me. I'd ask her first."],
+            ["me", "What should I have asked that I didn't?"],
+            ["them", "Whether I'd even want more clients."]
+          ],
+          "wrote": "one referral offered; no name written"
+        }
+      ],
+      "record": {
+        "id": "DRY-P-B",
+        "inUS": true,
+        "staff": 1,
+        "monthlyContractorClients": 6,
+        "workSentOutsideUS": false,
+        "handedOverAWholeClose": true,
+        "months": [
+          {
+            "clients": 6,
+            "late": 3,
+            "noDate": 2
+          },
+          {
+            "clients": 6,
+            "late": null,
+            "noDate": 2
+          },
+          {
+            "clients": 6,
+            "late": 1,
+            "noDate": 2
+          }
+        ],
+        "turnedAwayForRoom": 2,
+        "fees": [5000, null],
+        "tools": [
+          {
+            "kind": "accounting software, always used",
+            "monthsInUse": null,
+            "lateBefore": null,
+            "lateSince": null,
+            "turnedAwayBefore": null,
+            "turnedAwaySince": null,
+            "newClientsAskedSince": null,
+            "putDownToTool": null
+          }
+        ],
+        "p5": {
+          "looked": false,
+          "reason": null,
+          "bar": "not confirmed"
+        }
+      },
+      "expect": {
+        "inGroup": true,
+        "P1": "not measured",
+        "months": ["late", "unknown", "not late"],
+        "P4": "does not count",
+        "P5": "left out"
+      }
+    },
+    {
+      "id": "DRY-P-C",
+      "kind": "practice",
+      "case": "mixed",
+      "sketch": "A made-up US practice with 6 staff and 14 monthly contractor clients. An AI tool six weeks old that they say ended the late closes and the turn-aways; no late month by their own counts; fees given as a range; an insurer's rule that is still in force.",
+      "fromList": "That the practice is in the US comes from the tracker row.",
+      "blocks": [
+        {
+          "q": "consent",
+          "script": true,
+          "turns": [
+            ["them", "Yes to notes. I'd rather not be recorded."]
+          ],
+          "wrote": "consent_notes yes, consent_recording no"
+        },
+        {
+          "q": "first minute",
+          "turns": [
+            ["me", "How many people work at your firm?"],
+            ["them", "Six."],
+            ["me", "What's your role there?"],
+            ["them", "Partner. I run the bookkeeping side."]
+          ],
+          "wrote": "staff 6 (inside 1 to 10); partner"
+        },
+        {
+          "q": "1",
+          "turns": [
+            ["me", "About how many of your clients are contractors, such as HVAC, plumbing or electrical?"],
+            ["them", "About twenty."]
+          ],
+          "wrote": "about 20 contractor clients (B4, not scored)"
+        },
+        {
+          "q": "2",
+          "turns": [
+            ["me", "In the last 12 months, did anyone outside your firm work on a client's books for you?"],
+            ["them", "No."]
+          ],
+          "wrote": "no work outside the firm in the last 12 months"
+        },
+        {
+          "q": "3",
+          "turns": [
+            ["me", "Which software or AI tools did you use on last month's closes?"],
+            ["them", "Our accounting software, and since October an AI tool that drafts the categorizing and the bank matching."],
+            ["me", "What did it do?"],
+            ["them", "The accounting software is the ledger and the reports."],
+            ["me", "What did it do?"],
+            ["them", "The AI tool drafts the categories and matches the bank lines. We review and post."],
+            ["me", "Is there any other software or AI tool you tried on the closes and stopped using?"],
+            ["them", "No."]
+          ],
+          "wrote": "two tools in use; none tried and dropped"
+        },
+        {
+          "q": "G",
+          "turns": [
+            ["note", "The accounting software."],
+            ["me", "When did you start using it?"],
+            ["them", "Years ago, before we had any contractor clients."],
+            ["note", "Always used: no before-and-since questions for it."],
+            ["note", "The AI drafting tool."],
+            ["me", "When did you start using it?"],
+            ["them", "The last week of October. About six weeks ago."],
+            ["me", "Before that, were contractor clients' books finished after their date?"],
+            ["them", "Yes, most months some were."],
+            ["me", "And since?"],
+            ["them", "No. November's books all went out on time."],
+            ["me", "Before that, had you turned away new clients?"],
+            ["them", "Yes, we had stopped taking anyone."],
+            ["me", "And since?"],
+            ["them", "No. We've taken on two."],
+            ["me", "Since then, how many new clients have asked you to take on their books?"],
+            ["them", "Two, and we took both."],
+            ["me", "What do you put that change down to?"],
+            ["them", "The tool. Nothing else changed."]
+          ],
+          "wrote": "P4: accounting software always used; AI tool in use about 6 weeks (1.4 months); late before, not since; turned away before, not since; 2 new clients asked since; both put down to the tool."
+        },
+        {
+          "q": "F",
+          "turns": [
+            ["me", "How many contractor clients do you close the books for every month?"],
+            ["them", "Fourteen."],
+            ["me", "Over the last three months, what date did you give them for the books?"],
+            ["them", "The twentieth, for everyone. It's in the engagement letter."],
+            ["me", "How many contractor clients did you close the books for last month?"],
+            ["them", "Fourteen."],
+            ["me", "For how many of them were the books finished after that client's date?"],
+            ["them", "None."],
+            ["me", "How many did you close the books for in the month before?"],
+            ["them", "Fourteen."],
+            ["me", "For how many of them were the books finished after that client's date?"],
+            ["them", "Four."],
+            ["me", "And in the month before that?"],
+            ["them", "Thirteen."],
+            ["me", "For how many of them were the books finished after that client's date?"],
+            ["them", "Six."],
+            ["me", "In the last 12 months, did you turn away a new bookkeeping client?"],
+            ["them", "Yes, before October."],
+            ["me", "How many?"],
+            ["them", "Five."],
+            ["me", "What was the reason?"],
+            ["them", "No room, all of them."],
+            ["me", "What does a client like that pay you a year?"],
+            ["them", "They'd each have been four to five thousand. I didn't price them one by one."],
+            ["me", "Did you put any off to a later start?"],
+            ["them", "No."]
+          ],
+          "wrote": "P1: 14 monthly contractor clients (in the group); one promised date for all; late for 0 of 14, 4 of 14 and 6 of 13; 5 turned away for lack of room; fees given as one range, \"four to five thousand\" each, written as said and taken at the midpoint, $4,500."
+        },
+        {
+          "q": "6",
+          "turns": [
+            ["me", "Have you ever looked at sending bookkeeping work outside the US?"],
+            ["them", "No, never."],
+            ["note", "I write \"never considered\"."],
+            ["me", "Has a client's contract, an insurer or a rule ever stopped you sending work outside the US?"],
+            ["them", "Yes. Our insurer."],
+            ["me", "Which one?"],
+            ["them", "The professional liability policy."],
+            ["me", "What did it say?"],
+            ["them", "It excludes cover if client records are processed outside the US."],
+            ["me", "Is it still in force?"],
+            ["them", "Yes, we renewed in July."],
+            ["me", "Which of your clients does it cover?"],
+            ["them", "All of them. It's the firm's policy."]
+          ],
+          "wrote": "P5: never considered; a bar they can name and describe, still in force, covering every client, so a confirmed bar."
+        },
+        {
+          "q": "4",
+          "turns": [
+            ["me", "Which client's close took longest last month?"],
+            ["them", "An electrical contractor with a lot of open jobs."],
+            ["me", "Why was that?"],
+            ["them", "Work in progress. Every open job has to be looked at."],
+            ["note", "F has been asked, so its 12-month question takes the place of the turn-away follow-up here."]
+          ],
+          "wrote": "longest close: work in progress on open jobs (not scored)"
+        },
+        {
+          "q": "7",
+          "turns": [
+            ["me", "In the last 12 months, has work prepared by AI gone into a client's books at your firm?"],
+            ["them", "Yes, since October, the drafts from that tool."],
+            ["me", "What did you check before it went out?"],
+            ["them", "A bookkeeper reviews every draft entry, and I spot-check five clients a month."]
+          ],
+          "wrote": "AI drafts since October, every entry reviewed (P9, not scored)"
+        },
+        {
+          "q": "E",
+          "turns": [
+            ["me", "Think of the last contractor client whose books went out later than planned."],
+            ["them", "An electrical contractor, back in September."],
+            ["me", "What held it up?"],
+            ["them", "We were short a person, and their job costing is heavy."]
+          ],
+          "wrote": "last late close in September, short-staffed (not scored)"
+        },
+        {
+          "q": "close",
+          "turns": [
+            ["me", "Who else should I talk to?"],
+            ["them", "Nobody comes to mind."],
+            ["me", "What should I have asked that I didn't?"],
+            ["them", "What we pay for that tool."]
+          ],
+          "wrote": "no referral"
+        }
+      ],
+      "record": {
+        "id": "DRY-P-C",
+        "inUS": true,
+        "staff": 6,
+        "monthlyContractorClients": 14,
+        "workSentOutsideUS": false,
+        "handedOverAWholeClose": false,
+        "months": [
+          {
+            "clients": 14,
+            "late": 0,
+            "noDate": 0
+          },
+          {
+            "clients": 14,
+            "late": 4,
+            "noDate": 0
+          },
+          {
+            "clients": 13,
+            "late": 6,
+            "noDate": 0
+          }
+        ],
+        "turnedAwayForRoom": 5,
+        "fees": [4500, 4500, 4500, 4500, 4500],
+        "tools": [
+          {
+            "kind": "accounting software, always used",
+            "monthsInUse": null,
+            "lateBefore": null,
+            "lateSince": null,
+            "turnedAwayBefore": null,
+            "turnedAwaySince": null,
+            "newClientsAskedSince": null,
+            "putDownToTool": null
+          },
+          {
+            "kind": "AI drafting tool",
+            "monthsInUse": 1.4,
+            "lateBefore": true,
+            "lateSince": false,
+            "turnedAwayBefore": true,
+            "turnedAwaySince": false,
+            "newClientsAskedSince": 2,
+            "putDownToTool": true
+          }
+        ],
+        "p5": {
+          "looked": false,
+          "reason": null,
+          "bar": "confirmed"
+        }
+      },
+      "expect": {
+        "inGroup": true,
+        "P1": "does not count",
+        "months": ["not late", "not late", "not late"],
+        "P4": "left out",
+        "P5": "does not count"
+      }
+    }
+  ],
+  "order": "Asked in the order section 7 of the interview guide gives for every call since 10 December 2026: the consent script, the screen and every question that feeds a scored test first, then the rest."
+}
