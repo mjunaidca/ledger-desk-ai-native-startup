@@ -8,6 +8,8 @@ The tracker is public once pushed. A rule that says "don't type a name here" fai
 
 A second set of rules keeps the counts honest: one row per firm, the ID agrees with the profile, the trade agrees with the profile (a plumber can't be filed in the HVAC kill-rule group), dates are real, and a status needs what it claims (a `booked` row needs a booked date; a `held` row needs a consent answer).
 
+Since 11 December 2026 (step 12) the tracker also holds talks that came by warm introduction, through people the founder knows rather than from the outreach lists: local accounting firms (`local_firm`, state `PK`) and a US construction and remodeling company (`construction_firm`). Neither profile ends in `_owner`, so a count of owner rows leaves them out, and a local firm can't be counted as a US practice. A `warm_intro` row is in no outreach group (`variant` `n_a`) and has no first-message date, booking date or follow-ups, so it never enters a reply or booking rate. Its `held_date` may be empty when the day of the talk isn't remembered: that is the only `held` row the check accepts without a date, and its INT file says so.
+
 ## How to use it
 
 | What | Command, run from the repo's root |
@@ -20,27 +22,30 @@ Results on 7 December 2026, 05:21 UTC: the tracker passes; 22 of 22 tests pass; 
 
 Results on 9 December 2026, 09:35 UTC, after roofing owners and Facebook messages were added for the step 12 Facebook experiment: the tracker passes (238 rows); 33 of 33 tests pass; 24 of 24 broken guards are caught. Seven tests were written first, and five of them failed before `check.mjs` was changed. A roofer can't be filed in the HVAC kill-rule group and an HVAC firm can't be filed under roofing, so the two are counted apart. Whether a Facebook message to an HVAC firm counts toward the kill rule's 200 messages is the founder's decision, asked on 9 December; the check does not decide it.
 
+Results on 11 December 2026, 08:09 UTC, after local accounting firms, a construction company and warm introductions were added for step 12: the tracker passes (243 rows, with the talks INT-01 to INT-05 as L-001 to L-004 and C-001); 49 of 49 tests pass; 33 of 33 broken guards are caught. Sixteen tests were written first, and all sixteen failed before `check.mjs` was changed. Two older tests were changed because their error messages would no longer be true: a local firm isn't an owner, and a warm-introduction talk may have no date. The first run of `break-guards.mjs` read every guard as MISSED, the 24 old ones too: on this Mac's Node (v24.18), `node --test` prints its `spec` report even into a pipe, so no `not ok` line was found. It now asks for TAP by name, and says UNREAD if a run prints none.
+
 ## The columns
 
 | Column | Allowed values | Notes |
 | --- | --- | --- |
-| `interview_id` | `H-`, `P-`, `E-`, `R-` or `A-` and three digits | The same ID as in the private sheet. H HVAC, P plumbing, E electrical, R roofing (added 9 December 2026), A accounting practice |
-| `profile` | `hvac_owner`, `plumbing_owner`, `electrical_owner`, `roofing_owner`, `practice` | Must agree with the ID's letter |
-| `trade` | `hvac`, `hvac_and_plumbing`, `plumbing`, `electrical`, `roofing`, `accounting` | Must fit the profile; a firm doing both HVAC and plumbing is `hvac_and_plumbing` under `hvac_owner` |
-| `state` | `FL`, `AZ`, `US_other` | |
-| `role` | `owner`, `co_owner`, `manager`, `partner`, `other` | |
+| `interview_id` | `H-`, `P-`, `E-`, `R-`, `A-`, `L-` or `C-` and three digits | The same ID as in the private sheet. H HVAC, P plumbing, E electrical, R roofing (added 9 December 2026), A accounting practice. L local accounting firm and C construction and remodeling firm (both added 11 December 2026) came by warm introduction, so they aren't in the sheet: each INT file's Tracker ID cell links its talk to its row |
+| `profile` | `hvac_owner`, `plumbing_owner`, `electrical_owner`, `roofing_owner`, `practice`, `local_firm`, `construction_firm` | Must agree with the ID's letter. `local_firm` and `construction_firm` (added 11 December 2026) are reported beside profile 4 and the owner profiles, never in them; neither ends in `_owner` |
+| `trade` | `hvac`, `hvac_and_plumbing`, `plumbing`, `electrical`, `roofing`, `accounting`, `construction_and_remodeling` | Must fit the profile; a firm doing both HVAC and plumbing is `hvac_and_plumbing` under `hvac_owner`; `accounting` fits `practice` and `local_firm`; `construction_and_remodeling` fits only `construction_firm` |
+| `state` | `FL`, `AZ`, `US_other`, `US_unknown`, `PK` | `US_unknown`: a US firm whose state isn't in the notes. `PK` (Pakistan) goes with `local_firm`, and only with it. Both added 11 December 2026 |
+| `role` | `owner`, `co_owner`, `manager`, `partner`, `other`, `unknown` | `unknown` (added 11 December 2026) when the notes don't say |
 | `size_band` | `1-4`, `5-9`, `10-20`, `21_plus`, `unknown` | `unknown` until asked |
 | `multi_site` | `yes`, `no`, `unknown` | |
-| `offshore` | `yes`, `no`, `unknown`; `n_a` for owners | Practices only: has anyone outside the US worked on a client's books |
-| `trades_clients_band` | `0`, `1-4`, `5-9`, `10_plus`, `unknown`; `n_a` for owners | Practices only (assumption B4) |
-| `channel` | `phone`, `web_form`, `email`, `linkedin`, `community`, `facebook_dm` | The channel of the first message. `facebook_dm` (added 9 December 2026) is a Facebook message sent by hand |
-| `variant` | `plain`, `video`, `tip_video` | The outreach group, set by ID before sending (`outreach.md`) |
+| `offshore` | `yes`, `no`, `unknown`; `n_a` for every other profile | Practices only: has anyone outside the US worked on a client's books |
+| `trades_clients_band` | `0`, `1-4`, `5-9`, `10_plus`, `unknown`; `n_a` for every other profile | Practices only (assumption B4) |
+| `channel` | `phone`, `web_form`, `email`, `linkedin`, `community`, `facebook_dm`, `warm_intro` | The channel of the first message. `facebook_dm` (added 9 December 2026) is a Facebook message sent by hand. `warm_intro` (added 11 December 2026): met through someone the founder knows, not from the outreach lists |
+| `variant` | `plain`, `video`, `tip_video`, `guide`, `n_a` | The outreach group, set by ID before sending (`outreach.md`); `guide` was added 7 December 2026. `n_a` (added 11 December 2026) goes with `warm_intro`, and only with it |
 | `status` | `listed`, `sent`, `replied_no`, `replied_yes`, `answered_full`, `answered_partial`, `booked`, `held`, `no_show`, `opted_out` | The latest state; `outreach.md` says what each means |
-| `first_sent_date` | A real date, `YYYY-MM-DD`, or empty | Needed for every status except `listed` |
-| `follow_ups` | `0`, `1`, `2` | At most 2 |
-| `booked_date` | A real date or empty | The day a time was agreed. Needed for `booked`, `held`, `no_show`; never before `first_sent_date` |
+| `first_sent_date` | A real date, `YYYY-MM-DD`, or empty | Needed for every status except `listed`; always empty on a `warm_intro` row |
+| `follow_ups` | `0`, `1`, `2` | At most 2; `0` on a `warm_intro` row |
+| `booked_date` | A real date or empty | The day a time was agreed. Needed for `booked`, `held`, `no_show`, except on a `warm_intro` row, where it is always empty; never before `first_sent_date` |
 | `consent_notes`, `consent_recording` | `yes`, `no` or empty | `held` needs `consent_notes` |
-| `held_date` | A real date or empty | Only with `held`; never before `booked_date` or `first_sent_date` |
+| `held_date` | A real date or empty | Only with `held`, and needed there, except on a `warm_intro` row whose day isn't remembered; never before `booked_date` or `first_sent_date` |
+| `touches` | A whole number, 0 to 99 | First messages, calls and follow-ups to this firm (added 7 December 2026): 0 while `listed`, then at least 1 plus `follow_ups` |
 
 ## Limits
 
@@ -48,3 +53,5 @@ Results on 9 December 2026, 09:35 UTC, after roofing owners and Facebook message
 - The check can't tell whether a row is true, only whether it is allowed and agrees with itself.
 - A firm reached on a second channel keeps the first channel in `channel`.
 - Values are separated by commas with no quoting, so no value may contain a comma. That is deliberate: it leaves no room for free text.
+- A `held` row from a warm introduction may have no `held_date`. The check can't tell a forgotten day from a missing one; the INT file says which.
+- The morning report's script (`venture/toolkit/outreach-pipeline/scripts/morning_report.py`) counts heating and air owners from outreach only, so its "held" count is theirs alone. Since 11 December it leaves `warm_intro` rows out of its errors and its counts and shows them on their own line, and it compares the number of held rows of every kind with the number of interview files: a count check, not a match of each row to its file. The 8 am task runs its own copy of the script from the claude.ai project's files, so that copy has to be replaced before the report changes.

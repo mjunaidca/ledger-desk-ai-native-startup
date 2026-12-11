@@ -237,3 +237,8 @@ E-021,electrical_owner,electrical,AZ,owner,unknown,unknown,n_a,n_a,email,plain,s
 E-022,electrical_owner,electrical,AZ,owner,unknown,unknown,n_a,n_a,email,guide,sent,2026-12-08,0,,,,,1
 E-023,electrical_owner,electrical,AZ,owner,unknown,unknown,n_a,n_a,email,plain,sent,2026-12-08,0,,,,,1
 E-024,electrical_owner,electrical,AZ,owner,unknown,unknown,n_a,n_a,email,guide,sent,2026-12-08,0,,,,,1
+L-001,local_firm,accounting,PK,partner,unknown,unknown,n_a,n_a,warm_intro,n_a,held,,0,,yes,no,2026-12-10,1
+L-002,local_firm,accounting,PK,other,unknown,unknown,n_a,n_a,warm_intro,n_a,held,,0,,yes,no,2026-12-10,1
+L-003,local_firm,accounting,PK,unknown,unknown,unknown,n_a,n_a,warm_intro,n_a,held,,0,,yes,no,2026-12-10,1
+L-004,local_firm,accounting,PK,unknown,unknown,unknown,n_a,n_a,warm_intro,n_a,held,,0,,yes,no,2026-12-09,1
+C-001,construction_firm,construction_and_remodeling,US_unknown,manager,5-9,unknown,n_a,n_a,warm_intro,n_a,held,,0,,yes,no,2026-12-10,1

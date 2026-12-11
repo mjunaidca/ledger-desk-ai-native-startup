@@ -252,6 +252,22 @@ Claude's view, from this step's files and messages. Updated on 7 December 2026 a
 
 **In my words:** "I had just a rough idea of customer discovery but never knew the real flow and how to plan it. This step have given me applied experience now I have prepped about what to say on each platform in different ways like text and calls." (my reflection line from the step 11 NOTES, placed here by Claude at my request on 10 December 2026)
 
+## Step 12: Talk to real people (7 to 11 December 2026)
+
+Claude's view, from this step's files and messages. Written on 11 December 2026 at 08:14 UTC, and updated later that day after my answers and the close at five talks.
+
+| | Before | After |
+| --- | --- | --- |
+| Outreach | 175 firms listed and none sent (7 December, 09:27 UTC) | First messages to 132 firms on 7 and 8 December (117 owners in Florida and Arizona, 15 US practices), with a daily lead finder and reply check; no reply is recorded in the tracker yet |
+| Who I talked to | Nobody | Five people I know personally: a CA partner, a CA intern and two employed CAs at local accounting firms, and the manager of a small US remodeling company. No HVAC owner or US practice yet |
+| What the talks showed | The riskiest assumptions written in `problem.md`, none tested | No test in `problem.md` moved. In one shared summary of three local firm talks, the firms use AI chat tools with their own prompts and templates; the remodeler keeps its books in a Google Sheet and sees an accountant once a year ([synthesis 1](../evidence/interviews/synthesis-1.md)) |
+| Who counts | Owners and practices from the outreach lists | Local firms and the remodeler count toward step 12's interviews, reported beside the profiles and never in them; simulated interviews never count |
+| How talks are written up | Same-day debriefs with the interview-debrief skill, planned | All five written on 11 December from my memory, the day after the talks (two days after for INT-04), with no exact words; the next five are to be written the same day, in their words |
+| The tracker | Cold outreach only | Warm introductions too, with their own rules (49 tests, 33 broken guards caught); its guard-breaker had read every guard as MISSED on this Mac's Node, and now works |
+| The step's close | Ten talks and two syntheses, in my Done when | Closed at five, the floor, with one synthesis ("We have completed baseline already", my words, 11 December 2026) |
+
+**In my words:** "I have understand what it means to talk to real customers mean by using different channels and outreaching them. In this step I have learned about warm and cold leads, funnels setup." (from my step 12 reflection, spelling fixed only; placed here on 11 December 2026, as for the earlier steps)
+
 ## Step 13: Price it before you build (7 December 2026; draft, updated before the commit)
 
 Claude's view, from this step's files and messages. Written on 7 December 2026 at 09:50 UTC and updated at 10:35 UTC after the Codex review.

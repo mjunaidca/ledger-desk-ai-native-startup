@@ -110,11 +110,11 @@ test('"sent" without a sent date is refused', () => {
 });
 
 test('"held" without a consent answer is refused', () => {
-  assert.match(check(file(row({ status: 'held', held_date: '2026-12-11' })))[0], /needs held_date and consent_notes/);
+  assert.match(check(file(row({ status: 'held', held_date: '2026-12-11' })))[0], /status held needs consent_notes/);
 });
 
 test('an owner row with practice-only fields filled is refused', () => {
-  assert.match(check(file(row({ offshore: 'yes' })))[0], /must be n_a for an owner/);
+  assert.match(check(file(row({ offshore: 'yes' })))[0], /must be n_a for profile hvac_owner/);
 });
 
 // --- dates in order (found by the Codex review, 7 December 2026: a row held before it was booked or sent passed) ---
@@ -192,4 +192,105 @@ test('a channel that is not on the list is still refused, and the error does not
 
 test('an ID letter that is not on the list is still refused', () => {
   assert.deepEqual(check(file(row({ interview_id: 'X-001' }))), ['row 2, interview_id: value not allowed (value hidden in case it is personal)']);
+});
+
+// --- added 11 December 2026 (step 12): local accounting firms and a construction company, met by warm introduction ---
+// The founder decided that talks with local accounting firms (10 December) and with a small US construction
+// and remodeling company (11 December) count toward step 12's interviews, reported beside profile 4 and the
+// owner profiles, never in them. They came through people the founder knows, not the outreach lists, so they
+// have no outreach group and no first-message or booking date, and a talk whose day isn't remembered may have
+// no held_date. The rows below are shaped like INT-01 to INT-05; synthetic, like every row in this file.
+
+const WARM_DATES = 'row 2: a warm_intro row has no first_sent_date, booked_date or follow_ups (it is not cold outreach)';
+const PK_RULE = 'row 2: state PK is for local_firm rows only, and a local_firm row needs state PK';
+const GROUP_RULE = 'row 2: variant n_a goes with channel warm_intro, and only with it';
+
+const localFirm = (over = {}) => row({
+  interview_id: 'L-001', profile: 'local_firm', trade: 'accounting', state: 'PK', role: 'unknown',
+  size_band: 'unknown', multi_site: 'unknown', channel: 'warm_intro', variant: 'n_a', status: 'held',
+  first_sent_date: '', follow_ups: '0', booked_date: '', consent_notes: 'yes', consent_recording: '',
+  held_date: '', touches: '1', ...over,
+});
+const builder = (over = {}) => row({
+  interview_id: 'C-001', profile: 'construction_firm', trade: 'construction_and_remodeling', state: 'US_unknown',
+  role: 'manager', size_band: '5-9', multi_site: 'unknown', channel: 'warm_intro', variant: 'n_a', status: 'held',
+  first_sent_date: '', follow_ups: '0', booked_date: '', consent_notes: 'yes', consent_recording: '',
+  held_date: '', touches: '1', ...over,
+});
+
+test('a local accounting firm met by warm introduction, its day not remembered, passes (like INT-01 to INT-03)', () => {
+  assert.deepEqual(check(file(localFirm())), []);
+});
+
+test('a dated warm-introduction talk passes (like INT-04, held on 9 December)', () => {
+  assert.deepEqual(check(file(localFirm({ interview_id: 'L-004', held_date: '2026-12-09' }))), []);
+});
+
+test('a construction and remodeling company\'s manager, state not in the notes, passes (like INT-05)', () => {
+  assert.deepEqual(check(file(builder())), []);
+});
+
+test('a warm introduction to an HVAC owner passes, with its day', () => {
+  assert.deepEqual(check(file(row({
+    channel: 'warm_intro', variant: 'n_a', status: 'held', first_sent_date: '', follow_ups: '0', booked_date: '',
+    consent_notes: 'yes', held_date: '2026-12-15', touches: '1',
+  }))), []);
+});
+
+test('a local firm filed as a US practice is refused (it would count in profile 4)', () => {
+  assert.deepEqual(check(file(row({
+    interview_id: 'A-001', profile: 'practice', trade: 'accounting', state: 'PK', offshore: 'unknown', trades_clients_band: 'unknown',
+  }))), [PK_RULE]);
+});
+
+test('a local firm given a US state is refused', () => {
+  assert.deepEqual(check(file(localFirm({ state: 'FL' }))), [PK_RULE]);
+});
+
+test('a local firm ID on a US practice row is refused', () => {
+  assert.deepEqual(check(file(row({
+    interview_id: 'L-001', profile: 'practice', trade: 'accounting', state: 'US_other', offshore: 'unknown', trades_clients_band: 'unknown',
+  }))), ['row 2: interview_id L-001 does not match profile practice']);
+});
+
+test('a construction company filed under the HVAC kill-rule group is refused', () => {
+  assert.deepEqual(check(file(row({ trade: 'construction_and_remodeling' }))), ['row 2: trade construction_and_remodeling does not fit profile hvac_owner']);
+});
+
+test('an HVAC firm filed under the construction profile is refused', () => {
+  assert.deepEqual(check(file(builder({ trade: 'hvac' }))), ['row 2: trade hvac does not fit profile construction_firm']);
+});
+
+test('a cold-outreach row with no outreach group is refused', () => {
+  assert.deepEqual(check(file(row({ variant: 'n_a' }))), [GROUP_RULE]);
+});
+
+test('a warm introduction that claims an outreach group is refused (it would count in that group\'s rates)', () => {
+  assert.deepEqual(check(file(localFirm({ variant: 'guide' }))), [GROUP_RULE]);
+});
+
+test('a warm introduction with a first-message date, a booking date or a follow-up is refused (it would enter the reply and booking rates)', () => {
+  for (const over of [{ first_sent_date: '2026-12-08' }, { booked_date: '2026-12-09' }, { follow_ups: '1', touches: '2' }]) {
+    assert.deepEqual(check(file(localFirm(over))), [WARM_DATES]);
+  }
+});
+
+test('a cold-outreach talk with no held_date is still refused', () => {
+  assert.deepEqual(check(file(row({ status: 'held', consent_notes: 'yes' }))), [
+    'row 2: status held needs held_date (only a warm_intro talk may leave it empty, when its day is not remembered)',
+  ]);
+});
+
+test('a warm-introduction talk still needs a consent answer', () => {
+  assert.deepEqual(check(file(localFirm({ consent_notes: '' }))), ['row 2: status held needs consent_notes (yes or no)']);
+});
+
+test('a local firm answers no practice-only questions, and the error names its profile', () => {
+  assert.deepEqual(check(file(localFirm({ offshore: 'yes' }))), ['row 2: offshore and trades_clients_band must be n_a for profile local_firm (practices only)']);
+});
+
+test('a city in the state column is refused, and the error does not repeat it', () => {
+  const errors = check(file(localFirm({ state: 'Springfield' })));
+  assert.deepEqual(errors, ['row 2, state: value not allowed (value hidden in case it is personal)']);
+  assert.doesNotMatch(errors[0], /Springfield/);
 });

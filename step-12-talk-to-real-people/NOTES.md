@@ -19,3 +19,71 @@ My answers: 1 C, 2 B, 3 A, 4 A, 5 A, 6 D, 7 D, 8 A, 9 B, 10 C.
 Score: 7 of 10. None marked as a guess.
 
 Missed: questions 3 (choose two; one answer given, one of the two right), 4 and 6, all Domain 2, Idea Validation and Customer Discovery (2.4 Customer Discovery and Prototypes). Re-read: this step's README, "Key concepts".
+
+## Why five, not ten (worked out together, 11 December 2026)
+
+None of the 132 firms I sent a first message to (117 owners in Florida and Arizona, 15 US practices) has replied in the tracker, so all five interviews came from people I reached directly: four at local accounting firms and one manager of a small US remodeling company.
+
+Four of the five meet the local firm profile, which asks for someone who did or reviewed a client's close in the last 3 months, with their role written down: a CA partner, a CA intern and a qualified CA in a job, all active in client closes ("yes they are all active", my answer on 11 December 2026), and an employed CA who works on client closes ([INT-01](../venture/evidence/interviews/INT-01.md) to [INT-04](../venture/evidence/interviews/INT-04.md)). [INT-05](../venture/evidence/interviews/INT-05.md) fits no written profile and counts by my decision after the talk ([decision log](../venture/docs/decision-log.md), 11 December). All five are people I know personally. INT-04's talk was on 9 December and the other four on 10 December; all five were written up on 11 December. On the timing, my words (11:23 UTC; spelling fixed only): "overall half were within 24 hours i.e. it is 10 Dec evening and reported before 24 hours".
+
+On 11 December I stopped at five: "We have completed baseline already" (my words, 10:11 UTC; [decision log](../venture/docs/decision-log.md)). Why, in my words (11:23 UTC; spelling fixed only): "We paused at 5 as we have spent 7 days build a complete outreach loop researched on AI driven and AI native sales and setup auto sales loop. Now we have decided to focus on shipping in next steps rather than making this a blocker". So there is no synthesis 2: with five talks there is nothing for it to cover, though the checklist asks for two syntheses; that conflict is in [bootcamp-feedback.md](bootcamp-feedback.md).
+
+Against my Done when: five talks with the reason in these notes, an INT file for each and a tracker row for each: met. A same-day debrief for each, and two syntheses: not met.
+
+## What we did (worked out together, 11 December 2026)
+
+- **Outreach:** first messages to 132 firms on 7 and 8 December, sent by Claude from my Gmail and Chrome on my approval (see "Sends, and the academy's rule" below), with a daily lead finder and reply check. The tracker records no replies yet.
+- **Five interviews,** written up on 11 December from my notes with the interview-debrief skill: [INT-01](../venture/evidence/interviews/INT-01.md) to [INT-03](../venture/evidence/interviews/INT-03.md) (three local accounting firm talks, written as one shared summary), [INT-04](../venture/evidence/interviews/INT-04.md) (an employed CA) and [INT-05](../venture/evidence/interviews/INT-05.md) (a manager, not the owner, of a small US remodeling company). Local firms count toward step 12 (my decision, 10 December); the remodeler counts beside the owner profiles (my decision, 11 December, in the [decision log](../venture/docs/decision-log.md)). None counts in a test's share or toward the kill rule.
+- **Consent:** all five agreed to public notes without names. The three local firm talks agreed on condition that nothing identifies them or reads like their firm's AI strategy, so their lines about AI tools are kept general. None was recorded. That a course reviewer and an AI read the notes wasn't said in those words ("they know I am an AI builder", my answer on 11 December 2026), Asked to confirm that part with each of them, I answered "done it's fine no need for this" (11 December 2026, 10:11 UTC).
+- **[Synthesis 1](../venture/evidence/interviews/synthesis-1.md):** after five interviews, no test in `problem.md` has moved. The notes were written from memory, with no exact words and no single recent event.
+- **Tracker:** the five talks are rows L-001 to L-004 and C-001 in [the tracker](../venture/evidence/discovery-tracker.csv). Its check now accepts local accounting firms and a construction company met by warm introduction: 16 new tests written failing first, 49 of 49 passing, and 33 of 33 broken guards caught ([its README](../venture/toolkit/discovery-tracker-check/README.md)). On its first run today, the guard-breaker read every guard as MISSED, the old ones too, because of how this Mac's Node prints test results; it now asks for the format it reads.
+- **Not counted:** three simulated interviews, made with AI from public information, with no real person in them. They are practice material, not evidence, and are not in the repo.
+
+## Sends, and the academy's rule (worked out together from the decision log, 11 December 2026)
+
+The academy's rule is that the AI co-founder never contacts a real person. On 7 December I changed that for this step: Claude sent the emails I approved from my Gmail, and submitted contact forms in my Chrome ([decision log](../venture/docs/decision-log.md), 7 December). The first messages, and the approval behind each batch:
+
+| When (UTC) | Sent | My approval |
+| --- | --- | --- |
+| 7 December, 14:01 | 1 contact form, the first message | "you can submit all using claude chrome extension" (11:57, [decision log](../venture/docs/decision-log.md)), the words changed by me (12:10 to 12:25), and "you do yourself" (13:47). The one-word "send" for each message started on 10 December |
+| 7 December, from 15:05 | 18 emails | My go-ahead to send them one at a time (15:00) and the card "Wait, send from my Chrome" (16:21) |
+| 7 December, 17:37 to 17:57 | 20 emails | The card "Send all 20 now" (17:34). One bounced, and Claude sent it again to the firm's other published address as its own step |
+| 7 December, 21:43 to 22:03 | 44 emails, 41 delivered and 3 bounced | "approved all now send now" (21:37) |
+| 8 December, from 14:00 | 39 owner emails, 37 recorded as sent in the tracker | The card "Send 39 at 7 pm, hold 2" (04:15), naming these rows only |
+| 8 December, after the owner emails | 15 practice emails | The card "I press Save first, then send" (13:13), naming these rows only |
+
+That is the 132 in the tracker: 80 on 7 December and 52 on 8 December. Every one went out on my approval ("all went on send on my approval", my words, 11 December 2026; spelling fixed only). Since 10 December, sends go only on my "send" ([decision log](../venture/docs/decision-log.md), 10 December). Against sending twice: each tracker row is marked `sent` just before its send, so a rerun skips it, and a bounced row is put back with `mark_sent.py revert` ([runbook](../venture/toolkit/outreach-pipeline/runbook.md)); no test covers this yet. My own paragraph on this departure, promised in the decision log on 7 December, isn't written yet.
+
+The outreach sheet's own view on 11 December ([screenshot](evidence/lead-status-dashboard-2026-12-11.webp), a claude.ai artifact in my project): 89 of 200 heating and air firms reached, 132 sent, 0 replies and 0 calls booked. It counts the outreach sheet only. The five talks came by warm introduction and are in the repo tracker (L-001 to L-004 and C-001), so its "Interviews held" shows 0. `#REF!` in its next-step column is a formula error in the sheet. Every email sent has its Gmail message ID in the sheet, and the outreach is paused, not stopped: on restart it continues from where it paused (as I reported on 11 December 2026).
+
+## Gilsdorf grades (11 December 2026, a mid-step check)
+
+| Rubric line (points) | Claude, 08:13 UTC | Codex, 08:29 UTC ([its review](evidence/codex-review-2026-12-11.md)) | Claude, after the fixes | Codex, after the fixes, 08:43 UTC ([its review](evidence/codex-review-2026-12-11-after-fixes.md)) | Claude, after the close and my answers, 11:26 UTC |
+| --- | --- | --- | --- | --- | --- |
+| Real evidence (2) | 1 | 1 | 1 | 1 | 1 |
+| Builds what the step asks (2) | 1.5 | 0.5 | 1 | 0.5 | 1.5 |
+| Tested and measured (2) | 1.5 | 0 | 0 | 0 | 0 |
+| Honest reasoning (1) | 1 | 0.5 | 1 | 0.75 | 1 |
+| Safety, isolation, privacy, spend (2) | 2 | 1 | 1.5 | 1 | 1.5 |
+| NOTES in my own words (1) | 1 | 0.75 | 0.75 | 0.75 | 1 |
+| **Total** | **8 of 10** | **3.75 of 10** | **5.25 of 10** | **4 of 10** | **6 of 10** |
+
+Claude's 8 was too high. `SUBMITTING.md` says a failed step test outweighs everything else in the Tested row. These grades were given on 11 December, eight days before the step's 19 December deadline, as if the step were submitted that day. I stopped at five talks later that day, so there is no synthesis 2. Claude graded the step again after the close and my answers (the last column): with these five talks it can't reach the pass mark of 7: none was written up on the day of the talk, so the Tested row stays at 0, and three of the five INT files are one shared summary, which holds the real evidence at 1. Its best with these five is about 6.5. Five talks are enough for a pass when each is written up the same day. Within 24 hours doesn't change that row: INT-04's talk was two days before its write-up, and at the floor of five every talk counts. My why, added at 11:23 UTC, moved Honest reasoning from 0.75 to 1 (5.75 at 10:22 UTC, 6 at 11:26 UTC). What is settled is that none of these five was written up on the day of its talk: four were written up the next day, and INT-04 two days later. Codex read the files without Claude's grades. Fixed after its review: synthesis 1 (three points that can't meet their test moved out of the two lists, and a line for each assumption), details in INT-04 and INT-05 that could identify someone, the country and channel of each talk in its file, the claim that all five meet the written profiles, and the sends section above. What holds the grade down would need real people: talks written up the same day in their exact words, and a second synthesis. One line is still mine to write: my paragraph on the sends. Trust the lower grade.
+
+Codex's regrade found synthesis 1 fixed and the flagged details made general. It also reads the first contact form (7 December, 14:01 UTC) as an automatic fail under `SUBMITTING.md`, section 9: a message sent without the approval the step requires, because my go-ahead covered forms in general, not that row or its final words. That send can't be undone. My answer on 11 December: "all went on send on my approval". The record: at 11:57 on 7 December I wrote "you can submit all using claude chrome extension", from 12:10 to 12:25 I changed the words myself, and Claude sent it after I wrote "you do yourself" at 13:47 ([decision log](../venture/docs/decision-log.md), 7 December; the sends table above). Three smaller points it found were fixed at about 08:50 UTC, without another regrade: "the owner says no" in synthesis 1 (it was the manager's account), the balance check's reason for the empty lists, and where INT-05's size band comes from. My answers on 11 December (roles, the days of the talks, no recording, who I know, and that the local firm people are active in closes, my learn-next line and the close at five) went into the files after both regrades.
+
+## What I would do differently (worked out together, 11 December 2026)
+
+"I'd write each talk up the same day, with the person's exact words and the date, and ask about the last time something happened, not how things usually go."
+
+## Reflection (my words, 11 December 2026, 07:58 UTC; spelling fixed only)
+
+What I did: I have understand what it means to talk to real customers mean by using different channels and outreaching them. In this step I have learned about warm and cold leads, funnels setup. A complete lead gen funnel running 24/7 in claude.ai targeting US practices, HVACs and industry. At end. I used warm introductions here in market to understand the thinking and perspective about people on what I have planned to build.
+
+Next time I will use warm intro more quickly and make phone calls and go more out of way to show the effort than how I did today
+
+Reaching out to warm intros felt difficult and likewise trying new things but it worked out well
+
+Next I will make phone calls in our lead gen list and start with 10 by 19th Dec
+
+What I will learn next on my own (my words, 11 December 2026, 10:11 UTC; spelling fixed only): Next I will make a habit to ask questions and get domain knowledge and understand business how to apply there. For this I will do practical rehearsals starting from 19th of Dec with Claude

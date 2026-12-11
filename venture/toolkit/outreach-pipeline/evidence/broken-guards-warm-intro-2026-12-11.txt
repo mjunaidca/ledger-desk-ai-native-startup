@@ -1,0 +1,10 @@
+Broken on purpose: each part of the warm-introduction change to morning_report.py, broken one at a time in a temporary copy, run on 2026-12-11 at 08:25 UTC. The real script was not changed.
+Command: python3 break_morning_report.py <scripts folder> (a throwaway script outside the repo; the five breaks are listed below)
+
+CAUGHT  warm skip removed: warm rows reported as errors again -> fails: test_a_warm_introduction_is_not_reported_as_an_error (and 1 more)
+CAUGHT  only the error is skipped: warm rows counted as outreach -> fails: test_a_warm_introduction_to_an_hvac_owner_is_not_counted_as_outreach_or_toward_the_kill_rule
+CAUGHT  skip widened to every row with no first_sent_date -> fails: test_a_cold_row_past_listed_with_no_first_sent_date_is_still_an_error
+CAUGHT  interview-file check back to heating and air owners only -> fails: test_the_held_rows_matched_with_interview_files_include_warm_introductions
+CAUGHT  warm line removed: warm rows vanish without a word -> fails: test_warm_introductions_are_shown_on_their_own_line
+
+5 of 5 breaks were caught by a test.

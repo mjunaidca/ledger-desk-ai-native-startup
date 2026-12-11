@@ -1,0 +1,11 @@
+Passing: morning_report.py tests for warm-introduction rows, run on 2026-12-11 at 08:24 UTC after the script was changed.
+Command, from venture/toolkit/outreach-pipeline/scripts: python3 -B -m unittest test_morning_report -v
+
+test_a_cold_row_past_listed_with_no_first_sent_date_is_still_an_error (test_morning_report.GuardsThatStay.test_a_cold_row_past_listed_with_no_first_sent_date_is_still_an_error) ... ok
+test_a_warm_introduction_to_an_hvac_owner_is_not_counted_as_outreach_or_toward_the_kill_rule (test_morning_report.GuardsThatStay.test_a_warm_introduction_to_an_hvac_owner_is_not_counted_as_outreach_or_toward_the_kill_rule) ... ok
+test_no_warm_line_when_there_are_none (test_morning_report.GuardsThatStay.test_no_warm_line_when_there_are_none) ... ok
+test_a_warm_introduction_is_not_reported_as_an_error (test_morning_report.WarmIntroductions.test_a_warm_introduction_is_not_reported_as_an_error) ... ok
+test_the_held_rows_matched_with_interview_files_include_warm_introductions (test_morning_report.WarmIntroductions.test_the_held_rows_matched_with_interview_files_include_warm_introductions) ... ok
+test_warm_introductions_are_shown_on_their_own_line (test_morning_report.WarmIntroductions.test_warm_introductions_are_shown_on_their_own_line) ... ok
+Ran 6 tests in 0.264s
+OK

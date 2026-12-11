@@ -8,23 +8,25 @@
 // profile, real dates, and a status only with the dates and consent it needs.
 //
 // Drafted by Claude, 6 December 2026 (step 11). Run: node check.mjs [path]
+// Changed on 11 December 2026 (step 12), with Claude, my developer: local accounting firms, a construction and
+// remodeling company, and talks that came by warm introduction rather than from the outreach lists.
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const DATE = /^(\d{4}-\d{2}-\d{2})?$/;
 
 export const COLUMNS = {
-  interview_id: /^[HPEAR]-\d{3}$/, // H, P, E, R = trades owners (R = roofing, added 9 Dec 2026, step 12); A = accounting practice
-  profile: /^(hvac_owner|plumbing_owner|electrical_owner|roofing_owner|practice)$/,
-  trade: /^(hvac|plumbing|electrical|hvac_and_plumbing|roofing|accounting)$/,
-  state: /^(FL|AZ|US_other)$/,
-  role: /^(owner|co_owner|manager|partner|other)$/,
+  interview_id: /^[HPEARLC]-\d{3}$/, // H, P, E, R = trades owners (R = roofing, added 9 Dec 2026, step 12); A = accounting practice; L = local accounting firm, C = construction and remodeling firm (both added 11 Dec 2026, step 12)
+  profile: /^(hvac_owner|plumbing_owner|electrical_owner|roofing_owner|practice|local_firm|construction_firm)$/, // the two firms added 11 Dec 2026 don't end in _owner, so a count of owner rows leaves them out
+  trade: /^(hvac|plumbing|electrical|hvac_and_plumbing|roofing|accounting|construction_and_remodeling)$/,
+  state: /^(FL|AZ|US_other|US_unknown|PK)$/, // US_unknown: a US firm whose state isn't in the notes; PK: a local firm (both added 11 Dec 2026)
+  role: /^(owner|co_owner|manager|partner|other|unknown)$/, // unknown added 11 Dec 2026: the role isn't in the notes
   size_band: /^(1-4|5-9|10-20|21_plus|unknown)$/,
   multi_site: /^(yes|no|unknown)$/,
   offshore: /^(yes|no|unknown|n_a)$/, // practices only
   trades_clients_band: /^(0|1-4|5-9|10_plus|unknown|n_a)$/, // practices only (assumption B4)
-  channel: /^(phone|web_form|email|linkedin|community|facebook_dm)$/, // the channel of the first message (facebook_dm added 9 Dec 2026, step 12: a Facebook message sent by hand)
-  variant: /^(plain|video|tip_video|guide)$/, // outreach groups (decision log, 6 Dec 2026; guide added 7 Dec 2026, step 12)
+  channel: /^(phone|web_form|email|linkedin|community|facebook_dm|warm_intro)$/, // the channel of the first message (facebook_dm added 9 Dec 2026, step 12: a Facebook message sent by hand; warm_intro added 11 Dec 2026: met through someone the founder knows, not from the outreach lists)
+  variant: /^(plain|video|tip_video|guide|n_a)$/, // outreach groups (decision log, 6 Dec 2026; guide added 7 Dec 2026, step 12); n_a (added 11 Dec 2026) only for a warm introduction, which is in no group
   status: /^(listed|sent|replied_no|replied_yes|answered_full|answered_partial|booked|held|no_show|opted_out)$/,
   first_sent_date: DATE,
   follow_ups: /^[0-2]$/, // at most 2 (outreach.md)
@@ -35,13 +37,15 @@ export const COLUMNS = {
   touches: /^\d{1,2}$/, // first messages, calls and follow-ups to this firm (added 7 Dec 2026, step 12: reach per 100 touches)
 };
 
-const PROFILE_OF_PREFIX = { H: 'hvac_owner', P: 'plumbing_owner', E: 'electrical_owner', R: 'roofing_owner', A: 'practice' };
+const PROFILE_OF_PREFIX = { H: 'hvac_owner', P: 'plumbing_owner', E: 'electrical_owner', R: 'roofing_owner', A: 'practice', L: 'local_firm', C: 'construction_firm' };
 const TRADES_OF_PROFILE = {
   hvac_owner: ['hvac', 'hvac_and_plumbing'],
   plumbing_owner: ['plumbing'],
   electrical_owner: ['electrical'],
   roofing_owner: ['roofing'],
   practice: ['accounting'],
+  local_firm: ['accounting'],
+  construction_firm: ['construction_and_remodeling'],
 };
 
 function realDate(text) {
@@ -84,8 +88,19 @@ export function check(text) {
     if (!TRADES_OF_PROFILE[r.profile].includes(r.trade)) errors.push(`row ${row}: trade ${r.trade} does not fit profile ${r.profile}`);
 
     const isPractice = r.profile === 'practice';
-    if (!isPractice && (r.offshore !== 'n_a' || r.trades_clients_band !== 'n_a')) errors.push(`row ${row}: offshore and trades_clients_band must be n_a for an owner`);
+    if (!isPractice && (r.offshore !== 'n_a' || r.trades_clients_band !== 'n_a')) errors.push(`row ${row}: offshore and trades_clients_band must be n_a for profile ${r.profile} (practices only)`);
     if (isPractice && (r.offshore === 'n_a' || r.trades_clients_band === 'n_a')) errors.push(`row ${row}: offshore and trades_clients_band must not be n_a for a practice (use unknown)`);
+
+    // Added 11 December 2026 (step 12). A local firm is in Pakistan and every other row is a US firm,
+    // so a local firm can't be counted in profile 4's share.
+    if ((r.profile === 'local_firm') !== (r.state === 'PK')) errors.push(`row ${row}: state PK is for local_firm rows only, and a local_firm row needs state PK`);
+
+    // Added 11 December 2026 (step 12). A warm introduction is not cold outreach: it has no outreach group,
+    // no first-message or booking date and no follow-ups, so it never enters a reply or booking rate.
+    // Its talk may be undated when the day isn't remembered; its INT file says so.
+    const warm = r.channel === 'warm_intro';
+    if (warm !== (r.variant === 'n_a')) errors.push(`row ${row}: variant n_a goes with channel warm_intro, and only with it`);
+    if (warm && (r.first_sent_date !== '' || r.booked_date !== '' || r.follow_ups !== '0')) errors.push(`row ${row}: a warm_intro row has no first_sent_date, booked_date or follow_ups (it is not cold outreach)`);
 
     for (const col of ['first_sent_date', 'booked_date', 'held_date']) {
       if (!realDate(r[col])) errors.push(`row ${row}, ${col}: ${r[col]} is not a real calendar date`);
@@ -98,12 +113,13 @@ export function check(text) {
     if (!inOrder(r.booked_date, r.held_date) || !inOrder(r.first_sent_date, r.held_date)) errors.push(`row ${row}: held_date is before booked_date or first_sent_date`);
 
     const contacted = r.status !== 'listed';
-    if (contacted && r.first_sent_date === '') errors.push(`row ${row}: status ${r.status} needs first_sent_date`);
+    if (contacted && !warm && r.first_sent_date === '') errors.push(`row ${row}: status ${r.status} needs first_sent_date`);
     if (!contacted && (r.first_sent_date !== '' || r.follow_ups !== '0' || r.touches !== '0')) errors.push(`row ${row}: status listed must have no first_sent_date, 0 follow_ups and 0 touches`);
     if (contacted && Number(r.touches) < 1 + Number(r.follow_ups)) errors.push(`row ${row}: touches must count the first message plus every follow-up (at least ${1 + Number(r.follow_ups)})`);
     const needsBooking = ['booked', 'held', 'no_show'].includes(r.status);
-    if (needsBooking && r.booked_date === '') errors.push(`row ${row}: status ${r.status} needs booked_date`);
-    if (r.status === 'held' && (r.held_date === '' || r.consent_notes === '')) errors.push(`row ${row}: status held needs held_date and consent_notes (yes or no)`);
+    if (needsBooking && !warm && r.booked_date === '') errors.push(`row ${row}: status ${r.status} needs booked_date`);
+    if (r.status === 'held' && r.consent_notes === '') errors.push(`row ${row}: status held needs consent_notes (yes or no)`);
+    if (r.status === 'held' && r.held_date === '' && !warm) errors.push(`row ${row}: status held needs held_date (only a warm_intro talk may leave it empty, when its day is not remembered)`);
     if (r.status !== 'held' && r.held_date !== '') errors.push(`row ${row}: held_date is set but status is ${r.status}`);
   });
   return errors;
