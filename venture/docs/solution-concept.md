@@ -47,3 +47,24 @@ Ledger Desk keeps the books for heating and air contractors with 5 to 20 staff, 
 | Owners would let us draft reminders that go from their own email | This step (approve taps), then step 18 |
 | Owners do not already open QuickBooks' cash flow planner weekly | Step 12 interviews ("which apps") |
 | What owners pay today for books (O5), and whether they pay $100 more for a check | Step 12 and 13 interviews (no price on the prop) |
+
+## Version 2 (11 December 2026, after the five prototype sessions)
+
+*Worked out together on 11 December 2026. The change is the one Claude read from the sessions, and I chose to make it ("yes count these five and update solution concept", 11 December 2026). The sessions are in `venture/evidence/prototype-sessions.md` (S-01 to S-05). Version 1 above is kept as it was. Which side Ledger Desk builds first is decided at the Idea gate (step 15), not here.*
+
+### What changed because of watching
+
+**The accountant's prop changes from a quiz to a side-by-side comparison.** Version 1's accountant page ("Would you approve it?") asked an accountant to approve or send back ten entries one by one. Two of the four CAs stopped at its first screen (S-04, S-05), one said it sounded like a quiz (S-02), and one said (his own report, not seen) he already checks AI by running it on sample data and comparing its output with his own work (S-03). So the next accountant prop is: the AI keeps a month of books for a made-up business, and the accountant puts it next to the same month done their own way, with the differences listed. It tests what S-03 raised, reliability, the way he already checks it.
+
+### What stays, and why
+
+- **The Monday cash note stays as built.** The one owner-side session (S-01, a manager, not an owner) moved around it easily but saw no direct value he would pay for. One session with a manager is a signal, not a verdict, so the note is not rebuilt; whether the owner side goes on is my call at the Idea gate.
+- **My call for the owner side: park.** "Thinking to park and decide in step 15 unless required here" (my words, 11 December 2026). The owner side is neither built further nor dropped; the Idea gate decides with whatever owner evidence comes in by then.
+- **Everything in "What the prop leaves out on purpose"** still holds for both props: made-up data only, no sign-in, no database, nothing sent.
+
+### Unverified, added in version 2
+
+| Belief | Checked in |
+| --- | --- |
+| Accountants would spend time comparing an AI's month with their own, where they would not answer ten items one by one | The next accountant sessions (after the Idea gate, if the accountant side goes on) |
+| Seeing differences side by side builds the trust ("reliability") accountants say they need | The same sessions |

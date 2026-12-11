@@ -28,6 +28,7 @@ Built by Claude on 4 December 2026 from the NOTES.md of steps 00 to 07. Status a
 | 07 | "US sales tax for HVAC jobs in Florida and Arizona, by reading 2 state guides by 10 Dec 2026." | 2 guides | 10 Dec 2026 | Not done yet | Suggested by Claude, accepted by me. On 5 Dec Claude opened the Florida guide (GT-800007) and two Arizona pages for rule 7; my own reading of them is not shown in any file. |
 | 12 | "Next I will make phone calls in our lead gen list and start with 10 by 19th Dec" | 10 | 19 Dec 2026 | Not done yet | 10 what isn't said (calls or interviews); step 12's Done when asks for 10 interviews by 19 December. |
 | 12 | "Next I will make a habit to ask questions and get domain knowledge and understand business how to apply there. For this I will do practical rehearsals starting from 19th of Dec with Claude" | None given | From 19 Dec 2026 | Not started | My third reflection line (what I will learn next on my own), 11 December 2026, 10:11 UTC. Rehearsals with Claude are practice, not evidence. |
+| 14 | "I will learn to build more interactive and value-driven prototypes to show core value in under a day or 2, by 19th Dec" | None given | 19 Dec 2026 | Not started | My third reflection line, step 14. Done when a prototype in the fork shows its core value and was built in two days or less, with the dates in its README. |
 
 ## Other open items written in NOTES or the decision log
 

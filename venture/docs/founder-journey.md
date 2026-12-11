@@ -268,6 +268,20 @@ Claude's view, from this step's files and messages. Written on 11 December 2026 
 
 **In my words:** "I have understand what it means to talk to real customers mean by using different channels and outreaching them. In this step I have learned about warm and cold leads, funnels setup." (from my step 12 reflection, spelling fixed only; placed here on 11 December 2026, as for the earlier steps)
 
+## Step 14: The prototype as a prop (7 to 11 December 2026)
+
+Claude's view, from this step's files and messages. Written on 11 December 2026.
+
+| | Before | After |
+| --- | --- | --- |
+| The prop | An idea: the owner adds an expense (my first pick) | The Monday cash note, built and tested on 7 December (22 tests), published as a claude.ai artifact; the step 13 "Would you approve it?" page also used |
+| Who tried it | Nobody | Five people from the step 12 talks on 10 December: a remodeling manager on the cash note, and four CAs (two of them CA interns) on the approve page. No HVAC owner |
+| What they did | My prediction: excitement, then either stuck or end to end | The manager moved around the note easily and saw no value he would pay for; two CAs stopped at the first screen, one said it sounded like a quiz, one checks AI by comparing its work on sample data with his own |
+| The concept | Version 1: the Monday cash note for HVAC owners | Version 2: the accountant prop becomes a side-by-side comparison; the owner side parked until the Idea gate |
+| Who I lean toward | HVAC owners, the beachhead | Accounting firms, if no HVAC owner replies by step 15 (my words in the co-founder interview) |
+
+**In my words:** "Building prototypes early can help you find if the thing you are building is actually a real problem that you are the right fit to solve, before you spend weeks or months in engineering the initial prototype." (from my step 14 reflection, spelling fixed only)
+
 ## Step 13: Price it before you build (7 December 2026; draft, updated before the commit)
 
 Claude's view, from this step's files and messages. Written on 7 December 2026 at 09:50 UTC and updated at 10:35 UTC after the Codex review.

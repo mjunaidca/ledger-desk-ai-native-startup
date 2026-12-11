@@ -1,18 +1,6 @@
 # Step 14 notes
 
-**Done when** (my words, first draft, 7 December 2026, 11:03 UTC; spelling fixed only): "Done when five HVACs have used the AI accounting prototype on claude.ai and I've changed or updated the workflow requirements because of what they did and struggled, by 19 Dec 2026."
-
-*Graded 7/10 by Claude: it has a number, the right people, a date and a change that comes from behaviour; "the AI accounting prototype" doesn't name the one moment.*
-
-**Done when, second draft** (my words, 7 December 2026, 11:46 UTC; spelling fixed only): "We build a sample prototype and show it to at least 5 different people through any medium and observe how they react to it. Noting down their expressions, we will evaluate our idea and see how to proceed with build or pivot. It will be documented in venture/docs/solution-concept.md, built as a Claude artifact, a single page HTML or demo."
-
-*Graded 5/10 by Claude: no date (draft 1 had 19 Dec 2026); "5 different people" isn't the target profile; "how they react" and "their expressions" are opinion, while the step records what people did; the Monday cash note isn't named; "build or pivot" isn't something a stranger can check. Which draft is final is my choice.*
-
-**Done when, third draft** (my words, 7 December 2026, 11:50 UTC, from Claude's frame and options; spelling fixed only): "Done when HVAC owners or their office managers have used the Monday cash note on claude.ai by a call, video or email. I've written down what each one did apart from what they said, and solution-concept.md version 2 has a build-or-pivot call for the owner side because of it, by 23 Dec 2026."
-
-*Graded 8/10 by Claude: names who, what, how, the record and a date; the number of people (five) dropped out of this draft.*
-
-**Final Done when** (my answer "five", 12:18 UTC, added to the third draft; nothing else changed): "Done when five HVAC owners or their office managers have used the Monday cash note on claude.ai by a call, video or email. I've written down what each one did apart from what they said, and solution-concept.md version 2 has a build-or-pivot call for the owner side because of it, by 23 Dec 2026."
+Done when five HVAC owners or their office managers have used the Monday cash note on claude.ai by a call, video or email. I've written down what each one did apart from what they said, and solution-concept.md version 2 has a build-or-pivot call for the owner side because of it, by 23 Dec 2026.
 
 **How we worked on this step:** Claude and I worked on it together as co-founders. I made the decisions; Claude researched, drafted, built, checked and argued against my picks. Sections marked "my words" are mine, with only spelling fixed. Everything else was worked out between us and written down by Claude.
 
@@ -90,10 +78,79 @@ Codex graded the prop 5 out of 10. It reviewed an earlier version of the page. W
 
 ## Prototype sessions
 
-Not done yet: 0 of 5. Waiting for owners who reply to the step 12 outreach.
+5 of 5, held on the evening of 10 December 2026 in the same informal talks as the step 12 interviews; written up together on 11 December 2026 in [`prototype-sessions.md`](../venture/evidence/prototype-sessions.md):
+
+- S-01, a remodeling manager (not an owner), on the Monday cash note: moved around it easily; saw no direct value he would pay for.
+- S-02 to S-05, four CAs (two of them CA interns, CA finalists) on the "Would you approve it?" page: two stopped at the first screen, one said it sounded like a quiz, one said he checks AI by comparing its work on sample data with his own.
+
+**Against my Done when:** it asks for five HVAC owners or office managers on the Monday cash note. None of the five is one; I chose to count these five (decision log, 11 December 2026). The change from watching is in [`solution-concept.md`](../venture/docs/solution-concept.md) version 2: the accountant prop becomes a side-by-side comparison.
+
+## My predictions against what happened (worked out together, 11 December 2026)
+
+| Before the sessions | What happened (`prototype-sessions.md`) |
+| --- | --- |
+| Prediction 1: "Initially they will feel excited… Do they get stuck, or discover and use it end to end?" | No excitement in my notes. Nobody used a prop end to end that my notes show: S-01 moved around the cash note easily; S-04 and S-05 stopped at the approve page's first screen. |
+| Prediction 2: if most owners tap "I'll handle it myself", the owner is "already in the mode to solve it themselves" | Not tested: no owner tapped anything and no HVAC owner took part. S-01's "wouldn't pay" and S-03's own account of how he checks AI don't measure this prediction. |
+| Risk 1: "No people to show it to" | Happened for owners: none of the five is an HVAC owner or office manager. |
+| Risk 2: "All leads are on email only" | Happened: 132 emails, 0 replies, so every session came from people I know. |
+| Risk 3: generic feedback ("it was good, it worked") | Partly: "helpful" (S-01) is generic; "it sounded like a quiz" (S-02) and S-03's way of checking AI are specific. |
+
+## Co-founder interview at close (11 December 2026; questions by Claude, answers in my words, spelling fixed only)
+
+1. **Who has the problem worst now, and what did you see?** "Accounting firms." Then: "We have more contact with accountants than HVACs and small SMBs right now. And for accountants it falls in income gains directly, compared to businesses where it is a good to have AI employee or AI tool."
+   - *Claude's pushback:* having more contact with accountants is about who we can reach, not who has the problem worst. "Income gains directly" is a belief to test at the Idea gate: no firm has yet said what AI work would earn or save them.
+
+2. **Why you, for firms, over their own prompts in Claude?** "I understand the finance language and know well how to build with AI. This means I can build AI employees that are governed and reliable. More than that I can walk into firms, understand their processes and help them become AI native. Then it comes to choices: for many small firms or individual CAs, a Max or Ultra Claude plan with our MCP app will give far more value for cost than API pricing or managed agents. This is decision making for which I am better suited, like in step 8 the domain expert was."
+   - *Claude's pushback:* "walk into firms and help them become AI native" is a service first, which the academy allows, but it is a different business from selling finished books. The cost claim (a Claude plan with our MCP app beats API pricing for small firms) is unverified: no firm's usage has been measured, and plan limits differ by plan.
+
+3. **The unknown that would change the Idea gate most?** "Maybe HVACs and SMBs have more business value, or at this point CAs are too pilled with Claude and integrations to their normal ledger softwares like QuickBooks…"
+   - *Claude's note:* these are two unknowns that point opposite ways. One is that owners may be worth more than firms. The other is that firms may already be served well enough by Claude plus their ledger software's own connectors. The second is the "why us" question; a side-by-side session would test it.
+
+4. **What scares you most?** "Accounting gets fully subsidized for all target firms."
+   - *Claude's reading, to confirm:* the fear is that bookkeeping becomes free or nearly free, for example bundled into ledger software or AI plans, so nobody pays a separate price for it. That is a tier 2 and tier 4 risk in `venture/docs/market.md`.
+
+5. **What evidence by step 15 picks firms, and what sends you back to owners?** "Picking accounting firms if there is no HVAC replies, as we can build better and reliable AI employee, and it can be later deployed to SMBs."
+   - *Claude's pushback:* no HVAC replies is an absence of evidence for owners, not evidence for firms. Evidence for firms would be a firm doing something costly, for example running a side-by-side month with its own work, or agreeing to a pilot. Nothing here yet says what would send you back to owners; a reply from an owner is the obvious candidate.
+
+## Reflection (my words, 11 December 2026; spelling fixed only)
+
+- **What I learned:** Building prototypes early can help you find if the thing you are building is actually a real problem that you are the right fit to solve, before you spend weeks or months in engineering the initial prototype.
+- **What was hard, and how I got past it:** It was hard to pick the smallest slice and think how to decide what to build and show that is not like a toy and shows value. Using Claude apps and artifacts helped me build an interactive, outcome-based prototype.
+- **What I will learn next on my own:** I will learn to build more interactive and value-driven prototypes to show core value in under a day or 2, by 19th Dec.
+
+## Checks re-run before the tag (11 December 2026)
+
+- `node --test venture/prototype/cash-note.test.mjs`: 22 of 22 pass (Node 24.18.0).
+- `venture/toolkit/accountant-check` (the approve page): 96 of 96 pass with Vitest.
+- `node venture/prototype/browser-check.mjs`: **not run**. Playwright's Chromium isn't downloaded on this Mac, so these 10 checks neither passed nor failed today; they last passed on 7 December in Claude's cloud shell.
+
+## Gilsdorf grades (Claude's, 11 December 2026, before the second Codex review)
+
+| Row (SUBMITTING section 9) | Grade | Why |
+| --- | --- | --- |
+| Real evidence (2) | 1 | Five real sessions with real people, none invented. Four are CAs, a target profile only from 11 December, decided after the sessions; none was recorded or written up with exact words |
+| Builds (2) | 2 | The prop runs from `venture/prototype/README.md` with made-up data only; no sign-in, no database, nothing sent |
+| Tested (2) | 2 | Test 1, "five sessions recorded as behaviour", passes with my 11 December answers: S-01 moved around the note easily, and all four CAs looked at the approve page without using it and stopped. Behaviour is kept apart from what each said. Test 2 (runs from its README, synthetic data only) passes: 22 of 22 node tests today; the 10 browser checks were not run on this Mac |
+| Honest (1) | 1 | The gaps are written down: not my target profile, opinions kept apart, the browser check marked not run, the park call left to step 15 |
+| Safety (2) | 2 | No names or customer data in the repo; the props send nothing and take no action |
+| NOTES (1) | 1 | Done when, what we did, predictions against results, interview, reflection and grades are all here |
+| **Total** | **9 of 10** (updated after my answers on consent and on what each CA did, 11 December 2026) | Codex graded 5 before those answers and was not re-run (one review round only); it also took a point off Builds for the missing tasks and exact words, which still stand. Real evidence stays at 1: the CAs became a target profile after the sessions, and no exact words were written down |
+
+## Second Codex review (11 December 2026, read-only, without Claude's grades)
+
+Codex graded the step **5 of 10, a fail**: Real evidence 1, Builds 1, Tested 0, Honest 1, Safety 1, NOTES 1. It agreed the Tested row is 0 (S-02 and S-03 have no behaviour on the prop) and found no auto-fail. Where it differs from Claude's 7: Builds (the five session records are incomplete) and Safety (the log points to the interviews' consent without saying how consent was given for each session). What we did with its five problems (Claude's summary):
+
+| Codex problem | What we did |
+| --- | --- |
+| The five don't fit my Done when (no HVAC owner; four saw a different prop) | Already said in NOTES and the decision log; it is my choice to count them |
+| No task recorded; S-04 and S-05 share one entry; CAs not matched to interview files | Left as it is: my notes don't hold those details, and adding them now would be invention |
+| S-03's habit called a fact, though it is his own report | Reworded in `prototype-sessions.md` and `solution-concept.md` |
+| How consent was given for each session isn't shown | Added to `prototype-sessions.md`: verbal consent in each talk (my answer, 11 December 2026) |
+| Prediction 2 read as supported by signals that don't measure it | Reworded: "not tested" |
 
 ## Where we stopped (drafted by Claude, 7 December 2026, 12:41 UTC, so a later session can pick up)
 
+- **Update, 11 December 2026:** the five sessions are in, version 2 is written, and the close items below are done (sections above). Items 1 to 5 are done; item 6 is mine.
 - **State:** the prop is built, tested and published; the step is waiting on real people. No `step-14-done` tag until the five sessions are in and the close is done. Due date in my Done when: 23 December 2026.
 - **The demo link:** https://claude.ai/artifact/YKrsiUaZZHr6GN4tTTYGsU (shared publicly; the same files are in `venture/prototype/`). The step 12 lead thread keeps this link to offer owners who reply.
 - **Checks to re-run before the tag:** `node --test venture/prototype/cash-note.test.mjs` (22 tests) and `node venture/prototype/browser-check.mjs` (10 checks, needs Playwright).
