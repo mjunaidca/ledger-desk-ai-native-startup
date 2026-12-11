@@ -46,7 +46,7 @@ Built by Claude on 4 December 2026 from the NOTES.md of steps 00 to 07. Status a
 | 15 | Reversal test A: of 5 talks with CAs or firms (at least 2 who owe me nothing), at least 3 describe a tie-out in the last 3 months that took an hour or more per client | [Idea gate](idea-gate.md), section 3; [test log](../evidence/tie-out-test-log.md) | 31 Dec 2026 | Not started |
 | 15 | Reversal test B: a firm offers a month of a client's books to try | [Idea gate](idea-gate.md), section 3; [test log](../evidence/tie-out-test-log.md) | 31 Jan 2027 | Not started |
 | 15 | Defence 2, recorded with Defences 1 and 3 | [Step 15 NOTES](../../step-15-the-idea-gate/NOTES.md) | Step 24 | Not done yet |
-| 16 | No `step-16-done` tag until `step-15-done` exists (my guard) | [Decision log](decision-log.md), step 12 section | 19 Dec 2026 (step 15 exit) | Waiting |
+| 16 | No `step-16-done` tag until `step-15-done` exists (my guard) | [Decision log](decision-log.md), step 12 section | 19 Dec 2026 (step 15 exit) | Cleared: `step-15-done` was tagged on 11 December 2026 ([step 15 NOTES](../../step-15-the-idea-gate/NOTES.md)) |
 
 ## What I said I would do differently
 

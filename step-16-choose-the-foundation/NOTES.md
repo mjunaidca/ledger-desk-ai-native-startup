@@ -1,14 +1,22 @@
 # Step 16 notes
 
-**Done when** the worker that answers 'parts and materials last month' runs in venture/product/ on Pi Durable, the Agents SDK, and Managed Agents, each one killed mid-run with what happened written in NOTES; the economy model is scored on 10 golden questions with its cost per job; and foundation-memo.md picks one foundation, priced with my step 13 numbers, and says what would change it, by 19 December 2026.
+**Done when**, by 19 December 2026:
 
-**URLs (SUBMITTING.md section 5):** Production: none yet. Staging: none yet (from step 18). Dev test deploy: `ledger-desk-dev` at https://ledger-desk-dev.mr-junaid-ca.workers.dev, deployed with `cf` on 10 December 2026; every route answers 404 (`venture/product/evidence/cf-deploy-2026-12-10.txt`).
+1. the worker that answers 'parts and materials last month' runs in venture/product/ on Pi Durable, the Agents SDK, and Managed Agents, each one killed mid-run with what happened written in NOTES;
+2. the economy model is scored on 10 golden questions with its cost per job;
+3. and foundation-memo.md picks one foundation, priced with my step 13 numbers, and says what would change it.
+
+*Layout only, at my request on 12 December 2026: my 7 December sentence split at its own semicolons, with the date moved to the top; words unchanged.*
+
+**Where it runs:** only one place, a dev test Worker, `ledger-desk-dev`, at https://ledger-desk-dev.mr-junaid-ca.workers.dev (deployed with `cf` on 10 December 2026; every route answers 404; `venture/product/evidence/cf-deploy-2026-12-10.txt`). There is no staging or production Worker yet: the product isn't built, and SUBMITTING.md section 5 asks for those later.
 
 **How we worked on this step:** Claude and I worked on it together as co-founders. I make the decisions; Claude researches, drafts, checks and argues against my picks. Sections marked "my words" are mine, with only spelling fixed. Everything else was worked out between us and written down by Claude.
 
 ## Where the step stands (Claude, updated 8 December 2026, 10:09 UTC)
 
 Started 7 December 2026 at 21:44 UTC. Built and measured on 8 December 2026; see "What I did" below. No `step-16-done` tag until `step-15-done` exists (my guard from step 12).
+
+*Update (Claude, 12 December 2026):* `step-15-done` was tagged on 11 December 2026, so the guard is cleared. I confirmed the `cf` port section below on 12 December.
 
 ## Facts for my deviation paragraph (listed by Claude; the paragraph is mine to write)
 
@@ -69,7 +77,7 @@ Golden questions (venture/product/evals/golden/cases.jsonl, drafted by Claude): 
 - Wrote `foundation-memo.md` priced with step 13's numbers; picked Pi Durable (card 08:28 UTC, words 09:26 UTC), with what would change it at steps 29 and 38.
 - Codex review (09:51 UTC): 6 of 10. Fixed: the spec's confirmation label, three golden checks made stricter and tried on 14 good and bad answers, the eval's spend cap described honestly; eval run again with cache-write costs.
 
-## Ported to the Cloudflare CLI (`cf`), 10 December 2026 (facts listed by Claude at about 15:45 UTC; not confirmed by me yet)
+## Ported to the Cloudflare CLI (`cf`), 10 December 2026 (facts listed by Claude at about 15:45 UTC; confirmed by me on 12 December 2026)
 
 Cloudflare made `cf` 1.0 its recommended CLI on 8 December 2026, and the academy's step 16 prompt now asks for it with a typed `cloudflare.config.ts`. There is no `step-16-done` tag yet, so the port will be in the tagged snapshot.
 
