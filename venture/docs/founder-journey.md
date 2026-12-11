@@ -268,6 +268,19 @@ Claude's view, from this step's files and messages. Written on 11 December 2026 
 
 **In my words:** "I have understand what it means to talk to real customers mean by using different channels and outreaching them. In this step I have learned about warm and cold leads, funnels setup." (from my step 12 reflection, spelling fixed only; placed here on 11 December 2026, as for the earlier steps)
 
+## Step 15: The Idea gate (7 to 11 December 2026)
+
+Claude's view, from this step's files and messages. Written on 11 December 2026.
+
+| | Before | After |
+| --- | --- | --- |
+| The gates | Four pass marks set on 7 December, before any reply | 1 not passed, 2 partly passed, 3 not passed (0 owner signals against 2), 4 not passed; no pass mark moved |
+| The company | HVAC owners, a monthly fee for finished books, Florida first | A tie-out layer on a client's books, sold to accounting firms, through MCP apps in claude.ai, reading spreadsheets or QuickBooks; a new hypothesis |
+| What would undo it | The step 7 kill rule | Tests A (5 firm talks by 31 Dec) and B (a month of client books by 31 Jan), logged in `tie-out-test-log.md` |
+| `vertical-decision.md` | A draft | Final, entry route piggyback first |
+
+**In my words:** "Firms won't pay for coding, because QBO and chat AI already do it. What they will pay for is proof that the books are right: each balance tied to an outside document, with only the breaks sent to a reviewer who signs off." (from my step 15 reflection, spelling fixed only)
+
 ## Step 14: The prototype as a prop (7 to 11 December 2026)
 
 Claude's view, from this step's files and messages. Written on 11 December 2026.

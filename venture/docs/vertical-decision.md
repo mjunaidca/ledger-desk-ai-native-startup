@@ -1,6 +1,30 @@
 # Vertical decision
 
-Draft, 4 December 2026 (step 7). Finalized at the Idea gate (step 15).
+**Final, 11 December 2026 (the Idea gate, step 15).** The section below is the final decision. Sections 1 to 6 are the step 7 draft of 4 December 2026, kept as written so the change can be seen.
+
+## Final decision (11 December 2026)
+
+Drawn by Claude from my gate decision in `idea-gate.md`, section 3; the decisions are mine.
+
+| | Step 7 draft (4 December 2026) | Final (11 December 2026) |
+| --- | --- | --- |
+| The work | Keep the books for trades contractors and close them every month | A tie-out layer on top of a client's books: every month it proves each balance-sheet account against an outside document and shows the reviewer only the balances that don't agree |
+| Buyer and user | The owner, or their accountant (open) | The accounting firm buys and uses it; a company's in-house finance team is the second market. The owner gets a read-only "books health" page through the firm and doesn't buy at this stage |
+| Beachhead | HVAC contractors with 5 to 20 staff, Florida, then Arizona | Accounting firms I can reach (the firms of steps 12 and 14). Country packs: Pakistan first, then the US; not the EU or UK for now |
+| Work or software | Sell the work: a monthly fee for finished books | A junior "AI employee" prepares work for review; it never posts or signs, and the reviewer approves every change. Priced against a junior already using ChatGPT or Claude: we charge only for what chat can't do (memory across months, access across systems, evidence) |
+| Kill rule | Fewer than 5 agreed conversations from 200 messages by 19 December 2026 (profile 1) | Replaced by the gate's reversal condition (`idea-gate.md`, section 3): fewer than 3 of the next 5 CAs or firms describe a recent tie-out of an hour or more per client by 31 December 2026, or no firm gives a month of client books to try by 31 January 2027 |
+
+### The entry route, checked against the interviews
+
+**Piggyback first** (drawn from my answer "at start we can use spreadsheet and QuickBooks", and confirmed by me on 11 December 2026: "yes and we piggyback on claude.ai as MCP apps"): the tie-out reads the ledger the client already keeps, through one contract with an adapter per system, and reaches the firm's reviewers inside the AI apps they already use.
+
+| What the talks found about the systems buyers run | What it means for the route |
+| --- | --- |
+| The firms use general AI chat tools with their own prompts, skills and templates ([INT-01](../evidence/interviews/INT-01.md) to [INT-03](../evidence/interviews/INT-03.md)) | Reach them inside those apps: first as MCP apps in claude.ai (my choice), not a new app they must open. Unverified: no firm has used an MCP app yet |
+| An employed CA uses whatever software his firm provides ([INT-04](../evidence/interviews/INT-04.md)) | The firm, not the person, chooses tools: sell to the partner |
+| A small US company keeps its books in a Google Sheet, adjusted once a year by an accountant friend ([INT-05](../evidence/interviews/INT-05.md)) | A spreadsheet adapter is likely needed from the start, beside QuickBooks (one case so far, and not a firm's client: unverified) |
+| No talk named the ledger software the firms' clients use | Unverified: ask in the five reversal-test talks |
+
 
 Who wrote what: the decisions and answers are mine. Claude asked the questions, assembled the sentence in section 1 from my answers (I confirmed it), and wrote the case against in section 5. Nothing here is evidence from customers yet: there have been no interviews.
 

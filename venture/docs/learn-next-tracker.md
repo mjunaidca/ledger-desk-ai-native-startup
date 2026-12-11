@@ -29,6 +29,7 @@ Built by Claude on 4 December 2026 from the NOTES.md of steps 00 to 07. Status a
 | 12 | "Next I will make phone calls in our lead gen list and start with 10 by 19th Dec" | 10 | 19 Dec 2026 | Not done yet | 10 what isn't said (calls or interviews); step 12's Done when asks for 10 interviews by 19 December. |
 | 12 | "Next I will make a habit to ask questions and get domain knowledge and understand business how to apply there. For this I will do practical rehearsals starting from 19th of Dec with Claude" | None given | From 19 Dec 2026 | Not started | My third reflection line (what I will learn next on my own), 11 December 2026, 10:11 UTC. Rehearsals with Claude are practice, not evidence. |
 | 14 | "I will learn to build more interactive and value-driven prototypes to show core value in under a day or 2, by 19th Dec" | None given | 19 Dec 2026 | Not started | My third reflection line, step 14. Done when a prototype in the fork shows its core value and was built in two days or less, with the dates in its README. |
+| 15 | "By 31 December 2026 I'll run three CA interviews and ask each firm what it spends on sales tax matching today and what it last paid for help, so I can test whether the margin works." | None given | 31 Dec 2026 | Not started | My third reflection line, step 15. Done when three CA interviews are in `venture/evidence/interviews/` with the spend and last-paid answers, and logged in `tie-out-test-log.md`. |
 
 ## Other open items written in NOTES or the decision log
 
@@ -42,6 +43,9 @@ Built by Claude on 4 December 2026 from the NOTES.md of steps 00 to 07. Status a
 | 08 | "No qualified monthly reviewer has been found, so the review contract can only be tried on made-up books." | Step 8 NOTES, End-of-step check (written by Claude) | Before step 26 | Not done yet |
 | 08 | "The finalist has not answered whether the approvals may be recorded under the role, or whether they can give about 2 hours a week." | Step 8 NOTES, End-of-step check (written by Claude) | Not set | Replaced, 7 December 2026: a fully qualified chartered accountant became the committed expert and agreed to about 2 hours a week (as reported by me; `founders.md`). |
 | 16 | Retake step 00 tests 1, 2 and 4 ("say 13 dec for 00") | [Step 16 NOTES](../../step-16-choose-the-foundation/NOTES.md) | 13 Dec 2026 | Not done yet |
+| 15 | Reversal test A: of 5 talks with CAs or firms (at least 2 who owe me nothing), at least 3 describe a tie-out in the last 3 months that took an hour or more per client | [Idea gate](idea-gate.md), section 3; [test log](../evidence/tie-out-test-log.md) | 31 Dec 2026 | Not started |
+| 15 | Reversal test B: a firm offers a month of a client's books to try | [Idea gate](idea-gate.md), section 3; [test log](../evidence/tie-out-test-log.md) | 31 Jan 2027 | Not started |
+| 15 | Defence 2, recorded with Defences 1 and 3 | [Step 15 NOTES](../../step-15-the-idea-gate/NOTES.md) | Step 24 | Not done yet |
 | 16 | No `step-16-done` tag until `step-15-done` exists (my guard) | [Decision log](decision-log.md), step 12 section | 19 Dec 2026 (step 15 exit) | Waiting |
 
 ## What I said I would do differently
