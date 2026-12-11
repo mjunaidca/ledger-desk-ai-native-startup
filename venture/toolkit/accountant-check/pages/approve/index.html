@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ledger Desk approve check</title>
+<meta name="claude:search" content="An interactive approval check for accountants and bookkeepers: ten everyday entries an AI bookkeeper would record under Ledger Desk's draft rules for a made-up heating contractor, each told in plain words with the rule it followed, to approve, send back with a reason, or mark not sure. At the end you can copy a summary of your answers. It looks like a green ledger voucher that gets stamped. Also a bookkeeping review quiz, entry approval practice or month-end review exercise.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@600;800&family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a reviewer's sign-off sheet, calm and exact; one question at a time, plain words first
+   IDEA the reviewer's stamp on a voucher: each item is a voucher you stamp Approved, Sent back or Not sure
+   PICTURE the voucher itself, large under the title, the stamp landing on it when you answer
+   COLOUR ledger green cover and approve, accounting red for send back, one blue for not sure, white or night-green paper
+   TYPE Libre Franklin 800 for titles, figures and the stamp; Public Sans for text, tabular figures in the entry
+   LAYOUT cover band (title, one sentence, Start); a strip of ten; the voucher (62%) beside a sticky tally; on a phone one column and a slim bar */
+:root{color-scheme:light dark;--cover:light-dark(#165a39,#0d3523);--cover-ink:light-dark(#ffffff,#e6f4ec);--bg:light-dark(#ffffff,#0c1510);--sheet:light-dark(#f4f9f3,#101d16);--zone:light-dark(#e6f1e8,#16271d);--rule:light-dark(#bdd7c5,#294434);--rule2:light-dark(#6f9f82,#47735a);--ink:light-dark(#12201a,#e2ede5);--muted:light-dark(#4a5d52,#a1b7aa);--green:light-dark(#17663f,#62c993);--red:light-dark(#b3311b,#ff8b73);--blue:light-dark(#2f5d9e,#8ab4ff);--field:light-dark(#ffffff,#0f1a14);--focus:light-dark(#2f5d9e,#7fb2ff)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--green);text-underline-offset:2px}
+h1,h2,h3{font-family:"Libre Franklin","Public Sans",system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,5.4vw,56px)}
+h2{font-size:clamp(22px,2.6vw,28px)}
+h3{font-size:19px;letter-spacing:-.01em}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(24px,3.4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.cover{background:var(--cover);color:var(--cover-ink)}
+.cover .lede{max-width:52ch;margin-top:14px;font-size:clamp(18px,1.8vw,21px);line-height:1.45}
+.start{margin-top:22px;font:700 17px "Public Sans",system-ui,sans-serif;background:var(--cover-ink);color:var(--cover);border:0;border-radius:8px;min-height:52px;padding:0 24px;cursor:pointer}
+.start:hover{background:color-mix(in srgb,var(--cover-ink) 88%,var(--green))}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.stripband{padding-top:22px;padding-bottom:0}
+.strip{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;max-width:760px}
+.cell{font:600 15px "Public Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink);background:var(--sheet);border:1px solid var(--rule2);border-radius:4px;min-height:46px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.cell .g{font-size:13px;min-height:15px}
+.cell.approve{background:color-mix(in srgb,var(--green) 18%,var(--sheet));border-color:var(--green);color:var(--green)}
+.cell.send{background:color-mix(in srgb,var(--red) 13%,var(--sheet));border-color:var(--red);color:var(--red)}
+.cell.unsure{background:color-mix(in srgb,var(--blue) 13%,var(--sheet));border-color:var(--blue);color:var(--blue)}
+.cell.cur{outline:3px solid var(--ink);outline-offset:1px}
+.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:start}
+.voucher{position:relative;background:var(--sheet);border:1px solid var(--rule);border-left:4px double var(--green);border-radius:4px;padding:18px clamp(14px,2.2vw,26px) 22px}
+.ref{font-size:14px;color:var(--muted);font-weight:600}
+.label{display:block;font:700 14px/1.3 "Public Sans",system-ui,sans-serif;letter-spacing:0;color:var(--green);margin:16px 0 3px}
+.ref+.label{margin-top:10px}
+.happened{font-size:clamp(19px,2vw,22px);line-height:1.4;font-weight:600;max-width:42ch}
+.recorded{font-size:17px;max-width:52ch}
+.rule{font-size:15px;color:var(--muted);max-width:60ch}
+.rule q{color:var(--ink);quotes:"\201C" "\201D"}
+details{margin-top:12px;border-top:1px dashed var(--rule2);padding-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--green);min-height:44px;display:flex;align-items:center}
+.as{font-size:14px;color:var(--muted);margin:4px 0 8px}
+.jl{display:grid;grid-template-columns:minmax(0,1fr) 7em 7em;gap:10px;padding:5px 0;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums;font-size:15px}
+.jl>span+span{text-align:right;white-space:nowrap}
+.jl.h{font-weight:600;font-size:12.5px;color:var(--green);border-bottom:1.5px solid var(--rule2)}
+.jl.c .a{padding-left:1.6em}
+.jl.out .a{font-style:italic;color:var(--muted)}
+.job{font-size:12.5px;font-weight:700;color:var(--muted);border:1px solid var(--rule);border-radius:3px;padding:0 4px;white-space:nowrap}
+.memo{font-size:14px;font-style:italic;color:var(--muted);padding-top:6px}
+.stamp{position:absolute;top:14px;right:16px;font:800 20px/1 "Libre Franklin",system-ui,sans-serif;padding:7px 12px;border:3px double currentColor;border-radius:6px;transform:rotate(-7deg);background:color-mix(in srgb,currentColor 9%,var(--sheet))}
+.stamp.approve{color:var(--green)}
+.stamp.send{color:var(--red)}
+.stamp.unsure{color:var(--blue)}
+.stamp.land{animation:land .28s ease-out}
+@keyframes land{from{transform:rotate(-7deg) scale(1.5);opacity:0}}
+.ask{margin-top:20px;padding-top:16px;border-top:1px solid var(--rule)}
+.verdicts{display:flex;flex-wrap:wrap;gap:10px}
+.v{font:700 17px "Public Sans",system-ui,sans-serif;min-height:52px;padding:0 22px;border-radius:8px;cursor:pointer;background:var(--bg);border:2px solid var(--rule2);color:var(--ink)}
+.v.approve{border-color:var(--green);color:var(--green)}
+.v.send{border-color:var(--red);color:var(--red)}
+.v.unsure{border-color:var(--blue);color:var(--blue)}
+.v[aria-pressed=true]{color:var(--bg)}
+.v.approve[aria-pressed=true]{background:var(--green)}
+.v.send[aria-pressed=true]{background:var(--red)}
+.v.unsure[aria-pressed=true]{background:var(--blue)}
+fieldset{border:0;margin:0;padding:0}
+legend{font-weight:700;margin-bottom:8px;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:600 15px "Public Sans",system-ui,sans-serif;min-height:44px;padding:0 14px;border-radius:999px;cursor:pointer;background:var(--bg);border:1px solid var(--rule2);color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--red);border-color:var(--red);color:var(--bg)}
+.chip.role[aria-pressed=true]{background:var(--blue);border-color:var(--blue)}
+.more{display:grid;gap:14px;margin-top:16px}
+.need{color:var(--red);font-weight:600;font-size:15px}
+textarea{width:100%;font:16px/1.4 "Public Sans",system-ui,sans-serif;color:var(--ink);background:var(--field);border:1px solid var(--rule2);border-radius:6px;padding:10px 12px;min-height:76px;resize:vertical}
+.nlabel{font-weight:700;display:block;margin-bottom:6px}
+.small{font-size:14px;color:var(--muted);font-weight:400}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:20px}
+.btn{font:600 15px "Public Sans",system-ui,sans-serif;color:var(--ink);background:var(--zone);border:1px solid var(--rule2);border-radius:6px;min-height:44px;padding:0 16px;cursor:pointer}
+.btn:hover:not(:disabled){background:color-mix(in srgb,var(--green) 14%,var(--zone))}
+.btn.pri{background:var(--green);border-color:var(--green);color:var(--bg)}
+.btn.link{background:transparent;border-color:transparent;color:var(--muted);text-decoration:underline;padding:0 6px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn:focus-visible,.v:focus-visible,.chip:focus-visible,.cell:focus-visible,.start:focus-visible,summary:focus-visible,textarea:focus-visible,.res button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.side{position:sticky;top:16px}
+.panel{background:var(--sheet);border:1px solid var(--rule);border-radius:4px;padding:18px}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0 14px}
+.figs div{font-size:14px;color:var(--muted);line-height:1.3}
+.figs b{display:block;font:800 30px/1.05 "Libre Franklin",system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink);margin-top:2px}
+.figs .approve b{color:var(--green)}
+.figs .send b{color:var(--red)}
+.figs .unsure b{color:var(--blue)}
+.how{list-style:none;margin:0 0 16px;padding:12px 0 0;border-top:1px solid var(--rule);display:grid;gap:8px;font-size:15px}
+.how b{font-weight:700}
+.panel .btn{width:100%}
+.after{background:var(--zone)}
+.after[hidden]{display:none}
+.headline{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 26px;align-items:center;margin-bottom:24px}
+.big{font:800 clamp(52px,7vw,80px)/1 "Libre Franklin",system-ui,sans-serif;letter-spacing:-.04em;color:var(--green);font-variant-numeric:tabular-nums;white-space:nowrap}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;align-items:start}
+.res{list-style:none;margin:10px 0 18px;padding:0;display:grid;gap:10px}
+.res li{padding:10px 12px;background:var(--bg);border:1px solid var(--rule);border-radius:4px;font-size:15px}
+.res button{all:unset;box-sizing:border-box;cursor:pointer;font-weight:700;color:var(--green);text-decoration:underline;text-underline-offset:2px;min-height:44px;display:inline-flex;align-items:center}
+.res q{quotes:"\201C" "\201D"}
+.pill{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap;background:color-mix(in srgb,var(--red) 14%,transparent);color:var(--red)}
+.summary{font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;min-height:230px;margin-top:10px}
+.foot{font-size:14px;color:var(--muted)}
+.foot p{max-width:80ch}
+.foot p+p{margin-top:10px}
+.mbar{display:none}
+@media (max-width:980px){
+.grid,.cols{grid-template-columns:minmax(0,1fr)}
+.side{position:static}
+.mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:5;align-items:center;justify-content:space-between;gap:10px;background:var(--cover);color:var(--cover-ink);padding:8px max(16px,env(safe-area-inset-left,0px)) calc(8px + env(safe-area-inset-bottom,0px));font-weight:600;font-size:15px}
+.mbar button{font:700 15px "Public Sans",system-ui,sans-serif;background:var(--cover-ink);color:var(--cover);border:0;border-radius:6px;min-height:44px;padding:0 14px;cursor:pointer}
+body{padding-bottom:72px}
+}
+@media (max-width:600px){
+.strip{grid-template-columns:repeat(5,minmax(0,1fr))}
+.stamp{position:static;display:inline-block;margin-top:8px}
+.v{flex:1 1 100%}
+.jl{grid-template-columns:minmax(0,1fr) 5.8em 5.8em;gap:6px;font-size:14px}
+.jl.c .a{padding-left:.9em}
+.headline{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){.stamp.land{animation:none}}
+</style>
+</head>
+<body>
+<header class="cover band" id="opening">
+  <div class="wrap">
+    <h1>Would you approve it?</h1>
+    <p class="lede">Here is how an AI bookkeeper, following Ledger Desk's draft rules, would record 10 everyday sales and costs for a made-up heating firm. Approve each one, or send it back.</p>
+    <button type="button" class="start" id="start" data-act="start">Start · about 3 minutes</button>
+  </div>
+</header>
+<nav class="band stripband" aria-label="The ten items">
+  <div class="wrap"><div class="strip" id="strip"></div></div>
+</nav>
+<main class="band">
+  <div class="wrap grid">
+    <div id="voucher"></div>
+    <aside class="side" id="side" aria-label="Your answers so far"></aside>
+  </div>
+  <p class="sr" aria-live="polite" id="live"></p>
+</main>
+<section class="band after" id="results" hidden></section>
+<footer class="band foot">
+  <div class="wrap">
+    <p>A made-up heating firm with one owner (a sole proprietor, as the rulebook's examples assume). Each item is a worked example from Ledger Desk's draft Rulebook v1: the rule, its check and the entry are quoted word for word, and the plain words are Claude's, checked against each entry's amounts. Your answers are your own view: they approve nothing and change nothing in the rulebook. What you choose stays in this browser.</p>
+    <p>Built by Claude, Ledger Desk's AI developer. Ledger Desk is a bookkeeping service in design for heating, plumbing and electrical contractors; under its rules a person reviews every month before the owner sees it. Nothing here is advice on any real client's books.</p>
+    <p>Also from Ledger Desk: <a href="https://claude.ai/artifact/3pkGusaFSY7kiGBXjKWvgX" target="_blank" rel="noopener">the price check</a>, what a month of finished books costs.</p>
+  </div>
+</footer>
+<div class="mbar" id="mbar"></div>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

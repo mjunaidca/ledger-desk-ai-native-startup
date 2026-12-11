@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "price-check-page",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-c", "import functools, http.server as h\nclass NoStore(h.SimpleHTTPRequestHandler):\n    def end_headers(self):\n        self.send_header('Cache-Control', 'no-store')\n        super().end_headers()\nh.ThreadingHTTPServer(('127.0.0.1', 8765), functools.partial(NoStore, directory='venture/toolkit/cost-model/page')).serve_forever()"],
+      "port": 8765
+    },
+    {
+      "name": "accountant-pages",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-c", "import functools, http.server as h\nclass NoStore(h.SimpleHTTPRequestHandler):\n    def end_headers(self):\n        self.send_header('Cache-Control', 'no-store')\n        super().end_headers()\nh.ThreadingHTTPServer(('127.0.0.1', 8766), functools.partial(NoStore, directory='venture/toolkit/accountant-check/pages')).serve_forever()"],
+      "port": 8766
+    }
+  ]
+}

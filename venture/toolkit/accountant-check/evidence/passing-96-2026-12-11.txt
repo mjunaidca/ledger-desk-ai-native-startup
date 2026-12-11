@@ -1,0 +1,111 @@
+# accountant-check: the full suite and the type check after the review fixes (10 December 2026, 21:27 UTC)
+# Commands: npx vitest run --reporter=verbose, then npx tsc --noEmit
+
+
+ RUN  v5.1.2 <repo>/venture/toolkit/accountant-check
+
+ ✓ sources.test.ts > Rulebook v1 quotes on the sign-off page > each rule quote is in the rulebook, word for word 7ms
+ ✓ sources.test.ts > Rulebook v1 quotes on the sign-off page > each setting shows the rulebook's own name and default 2ms
+ ✓ sources.test.ts > Rulebook v1 quotes on the sign-off page > the client is the made-up business of the worked examples 0ms
+ ✓ sources.test.ts > the worked examples on the booking page > rule, event, entry and check are the approved text, unchanged 1ms
+ ✓ sources.test.ts > the worked examples on the booking page > every account name is the chart's own 13ms
+ ✓ approve.test.ts > the ten items > are the five disputed rules and five more, in the rulebook's order 2ms
+ ✓ approve.test.ts > the ten items > are each worked example's rule, event, entry and check, word for word 0ms
+ ✓ approve.test.ts > the ten items > show what the rulebook records, never a planted slip 0ms
+ ✓ approve.test.ts > the ten items > each balance, debits equal to credits, with at least two lines 0ms
+ ✓ approve.test.ts > the ten items > post the accounts, sides and amounts the worked examples file gives 0ms
+ ✓ approve.test.ts > the ten items > split example 16's wages to the jobs the timesheet gives 0ms
+ ✓ approve.test.ts > the plain words > name only amounts that are in the event or the entry 1ms
+ ✓ approve.test.ts > the plain words > say every amount the entry records 0ms
+ ✓ approve.test.ts > the plain words > use no codes or bookkeeping terms 1ms
+ ✓ approve.test.ts > the plain words > give the event's date 0ms
+ ✓ approve.test.ts > the plain words say what the entry means > example 6 sets no due date and claims no listing the entry doesn't make 0ms
+ ✓ approve.test.ts > the plain words say what the entry means > example 7 says when the plan becomes income 0ms
+ ✓ approve.test.ts > the plain words say what the entry means > example 9 says the part of the bill reduced had no sales tax, not the whole bill 0ms
+ ✓ approve.test.ts > the plain words say what the entry means > example 14 is entered once 0ms
+ ✓ approve.test.ts > the plain words say what the entry means > example 16 gives wages before deductions, shared out from what payroll recorded 0ms
+ ✓ approve.test.ts > the plain words say what the entry means > example 18 is the owner's personal spending and a debt on the business card, not money taken out 0ms
+ ✓ approve.test.ts > the plain words say what the entry means > example 19's repayment clears the debt to the owner 0ms
+ ✓ approve.test.ts > answers > a send back needs one of the page's reasons; approve and not sure don't 0ms
+ ✓ approve.test.ts > answers > tally counts each verdict, and an unfinished send back as still open 0ms
+ ✓ approve.test.ts > answers > a note is trimmed, kept on one line and cut at 400 characters 0ms
+ ✓ approve.test.ts > answers > count only the page's own verdicts, never a name every object has 0ms
+ ✓ approve.test.ts > answers a browser kept > keep only the page's items, verdicts, reasons and written notes 0ms
+ ✓ approve.test.ts > answers a browser kept > keep nothing from something that isn't a set of answers 0ms
+ ✓ approve.test.ts > the text a reader copies to send > lists every item, with each answer, reason and note 0ms
+ ✓ approve.test.ts > the text a reader copies to send > asks for no name and says the answers approve nothing 0ms
+ ✓ approve.test.ts > the text a reader copies to send > leaves out a role the page doesn't offer 0ms
+ ✓ book.test.ts > the twenty examples > are numbered 1 to 20 3ms
+ ✓ book.test.ts > the twenty examples > each structured line matches the entry as written 39ms
+ ✓ book.test.ts > the twenty examples > every entry balances; example 16 shows only the split of $1,120 of wages 0ms
+ ✓ book.test.ts > the choices > exactly one choice is the rulebook's entry, at the place the page says 2ms
+ ✓ book.test.ts > the choices > every other choice balances and says why the rulebook doesn't book it that way 1ms
+ ✓ book.test.ts > the choices > the rulebook's choice is not always in the same place 0ms
+ ✓ book.test.ts > the choices > uses only accounts the page can name 1ms
+ ✓ book.test.ts > the month the twenty entries make > balances, and the checks in the examples hold 0ms
+ ✓ book.test.ts > the month the twenty entries make > shows where your books and the rulebook's differ 0ms
+ ✓ book.test.ts > differences the trial balance can't show > names the examples where your choice differs from the rulebook's only by Project or memo 0ms
+ ✓ close.test.ts > the made-up month adds up > the statement foots for October and November 2ms
+ ✓ close.test.ts > the made-up month adds up > exactly three lines move more than S15, whatever the reviewer corrects 35ms
+ ✓ close.test.ts > the made-up month adds up > the explanations that are fine add up to the change they explain 0ms
+ ✓ close.test.ts > the made-up month adds up > the fuel card shows a second van, not higher prices 0ms
+ ✓ close.test.ts > the made-up month adds up > net income moves only by the corrections the reviewer asks for 0ms
+ ✓ close.test.ts > each slip is a real slip, and its fix fixes it > there are six slips, five fine items and one call 0ms
+ ✓ close.test.ts > each slip is a real slip, and its fix fixes it > J-2058 loses money only because of a cost that belongs to J-2061 1ms
+ ✓ close.test.ts > each slip is a real slip, and its fix fixes it > labor to jobs is $56 short of field wages until the warranty hours are moved 1ms
+ ✓ close.test.ts > each slip is a real slip, and its fix fixes it > the personal charge leaves expenses and the owner's repayment clears 25300 1ms
+ ✓ close.test.ts > each slip is a real slip, and its fix fixes it > the fuel line gets an explanation from the workpaper once sent back 0ms
+ ✓ close.test.ts > working days and carrying flags (A4.5) > counts Monday to Friday after the day asked, skipping Thanksgiving 0ms
+ ✓ close.test.ts > working days and carrying flags (A4.5) > the Pending total is $372, under S15 0ms
+ ✓ close.test.ts > working days and carrying flags (A4.5) > S21: a blocking flag may be carried from five working days after it was asked 0ms
+ ✓ close.test.ts > working days and carrying flags (A4.5) > A4.5.4: no Pending carry above S15 in total, and none at the year-end close 0ms
+ ✓ close.test.ts > working days and carrying flags (A4.5) > A4.5.3: a flag carried at S27 closes is escalated to you 1ms
+ ✓ close.test.ts > working days and carrying flags (A4.5) > the bill held for your answer can't be carried: it was asked today 1ms
+ ✓ close.test.ts > working days and carrying flags (A4.5) > a carry needs a written reason 0ms
+ ✓ close.test.ts > when the month can lock (D4.2, D4.3.2) > at the start, independence, twelve decisions and two flags stand in the way 0ms
+ ✓ close.test.ts > when the month can lock (D4.2, D4.3.2) > a correction needs a written instruction, then your recheck (D4.2.5) 0ms
+ ✓ close.test.ts > when the month can lock (D4.2, D4.3.2) > the careless path can sign: the rules can't see what the reviewer misses 1ms
+ ✓ close.test.ts > when the month can lock (D4.2, D4.3.2) > the careful path can sign and catches all six slips 1ms
+ ✓ close.test.ts > when the month can lock (D4.2, D4.3.2) > waiting for the owner, or holding the bill, keeps the month open 1ms
+ ✓ close.test.ts > when the month can lock (D4.2, D4.3.2) > taking back the send-back removes the held bill and its question 0ms
+ ✓ close.test.ts > when the month can lock (D4.2, D4.3.2) > fine items sent back count as questions asked, not as misses 0ms
+ ✓ close.test.ts > the close record (D4.5) > states every field D4.5 asks for 1ms
+ ✓ close.test.ts > what the accountant review found > opens a question to the accountant, needed before a filing, when depreciation isn't posted (D3.4) 0ms
+ ✓ close.test.ts > what the accountant review found > says why P-01 waits in 14900 and N-03 is posted to its usual account (A4.8) 0ms
+ ✓ pages.test.ts > the close page > pages/close/close.js is close.ts with its types stripped 50ms
+ ✓ pages.test.ts > the close page > its script imports only its own logic file 0ms
+ ✓ pages.test.ts > the close page > makes no network call and loads nothing but its fonts 1ms
+ ✓ pages.test.ts > the close page > has the head claude.ai needs 0ms
+ ✓ pages.test.ts > the close page > never carries the founder's name, the fork's owner, its address or a local path 1ms
+ ✓ pages.test.ts > the close page > says on the page that the business and its figures are made up 0ms
+ ✓ pages.test.ts > the book page > pages/book/book.js is book.ts with its types stripped 2ms
+ ✓ pages.test.ts > the book page > its script imports only its own logic file 0ms
+ ✓ pages.test.ts > the book page > makes no network call and loads nothing but its fonts 0ms
+ ✓ pages.test.ts > the book page > has the head claude.ai needs 0ms
+ ✓ pages.test.ts > the book page > never carries the founder's name, the fork's owner, its address or a local path 0ms
+ ✓ pages.test.ts > the book page > says on the page that the business and its figures are made up 0ms
+ ✓ pages.test.ts > the approve page > pages/approve/approve.js is approve.ts with its types stripped 1ms
+ ✓ pages.test.ts > the approve page > pages/approve/book.js is book.ts with its types stripped 1ms
+ ✓ pages.test.ts > the approve page > its script imports only its own logic file 0ms
+ ✓ pages.test.ts > the approve page > makes no network call and loads nothing but its fonts 0ms
+ ✓ pages.test.ts > the approve page > has the head claude.ai needs 0ms
+ ✓ pages.test.ts > the approve page > never carries the founder's name, the fork's owner, its address or a local path 0ms
+ ✓ pages.test.ts > the approve page > says on the page that the business and its figures are made up 0ms
+ ✓ pages.test.ts > the approve page's opening > is a title, one sentence and a Start button 0ms
+ ✓ pages.test.ts > the approve page's opening > has at most 40 words before the Start button 0ms
+ ✓ pages.test.ts > the approve page's opening > uses no bookkeeping terms or codes 0ms
+ ✓ pages.test.ts > the approve page's foot > says the firm is made up, the rules a draft, the plain words Claude's, and that answers approve nothing and stay in this browser 0ms
+ ✓ pages.test.ts > the approve page's foot > links the price check and neither page it replaces 0ms
+ ✓ pages.test.ts > the approve page after the review > says whose draft rules the AI would follow, and claims no AI recorded anything 0ms
+ ✓ pages.test.ts > the approve page after the review > checks what a browser kept with the tested approve.ts, and hands no answers to the host page 0ms
+ ✓ pages.test.ts > the approve page after the review > announces what Copy did, for any device, and says plainly where the answers go 0ms
+ ✓ pages.test.ts > the name check > has the founder's name from git to check against, so it checks something 0ms
+
+ Test Files  5 passed (5)
+      Tests  96 passed (96)
+   Start at  02:27:06
+   Duration  284ms (tests 58%, import 30%, transform 8%, worker 4%)
+
+
+$ npx tsc --noEmit
+(no type errors)

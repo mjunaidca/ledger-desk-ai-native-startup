@@ -2,11 +2,15 @@
   "name": "cost-model",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=24" },
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "report": "node --experimental-strip-types report.ts"
+    "report": "node --experimental-strip-types report.ts",
+    "page": "node --experimental-strip-types build-page.ts",
+    "browser": "node browser-check.mjs"
   },
   "devDependencies": {
     "@types/node": "^24.19.4",

@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ledger Desk price check</title>
+<meta name="claude:search" content="An interactive price check for bookkeeping. Trades contractors and accounting practices drag sliders for their own hours, pay and fees and watch a balance scale tip between what a closed month costs today and two guessed plans; founders drag a price through a waterfall of costs and a tornado chart of what moves the margin. It looks like a green columnar ledger with index tabs and double-ruled totals. Also a pricing calculator, cost-to-serve model or unit economics worksheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@600;800&family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a money tool, plain and exact, honest about every guess
+   IDEA a green columnar ledger book: cloth cover, index tabs, ruled sheets, double rules under totals, red ink for what goes against you
+   PICTURE the live ledger sheet of each tab, its totals and verdict changing as the numbers change
+   COLOUR ledger green cover and rules, white or night-green paper, accounting red; blue and orange only for halved and doubled
+   TYPE Libre Franklin 800 for titles and big figures, Public Sans with tabular figures for everything else
+   LAYOUT cover band with tabs; then the sheet (60%) beside its inputs (40%); stacked on a phone as title, sheet, inputs */
+:root{color-scheme:light dark;--c-own:light-dark(#f47230,#e76624);--c-off:light-dark(#6a4ce2,#9887ef);--c-out:light-dark(#00b894,#00a888);--c-cat:light-dark(#ee7fac,#e24d8b);--c-q:light-dark(#257de0,#338ced);--c-rev:light-dark(#257de0,#338ced);--c-fee:light-dark(#008a17,#0aac23);--metal:light-dark(#4a5a52,#8fa59a);--cover:light-dark(#165a39,#0d3523);--cover-ink:light-dark(#ffffff,#e6f4ec);--bg:light-dark(#ffffff,#0c1510);--sheet:light-dark(#f4f9f3,#101d16);--zone:light-dark(#e6f1e8,#16271d);--rule:light-dark(#bdd7c5,#294434);--rule2:light-dark(#6f9f82,#47735a);--ink:light-dark(#12201a,#e2ede5);--muted:light-dark(#4a5d52,#a1b7aa);--green:light-dark(#17663f,#62c993);--red:light-dark(#b3311b,#ff8b73);--half:light-dark(#2f5d9e,#5b8fe0);--double:light-dark(#c8701e,#d9822b);--field:light-dark(#ffffff,#0f1a14);--focus:light-dark(#2f5d9e,#7fb2ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--green);text-underline-offset:2px}
+h1,h2,h3{font-family:"Libre Franklin","Public Sans",system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,4.6vw,50px)}
+h2{font-size:clamp(24px,3vw,34px)}
+h3{font-size:20px;letter-spacing:-.01em}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.cover{background:var(--cover);color:var(--cover-ink);padding-bottom:0}
+.cover .lede{max-width:62ch;margin-top:14px;font-size:17px;opacity:.95}
+.cover .lede b{font-weight:700}
+.cover .start{display:inline-flex;align-items:center;margin-top:20px;font:700 16px/1.2 "Public Sans",system-ui,sans-serif;color:var(--cover);background:var(--cover-ink);border:0;border-radius:8px;min-height:48px;padding:0 22px;cursor:pointer}
+.cover .start:hover{background:color-mix(in srgb,var(--cover-ink) 86%,var(--cover))}
+.cover .start:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.waitnote{display:none;font-size:16px;line-height:1.5;padding:26px 4px 18px;color:var(--muted)}
+.waitnote b{display:block;color:var(--ink);font-family:"Libre Franklin",system-ui,sans-serif;font-size:21px;letter-spacing:-.01em;margin-bottom:4px}
+.sheet.wait .waitnote{display:block}
+.sheet.wait .fig,.sheet.wait .key,.sheet.wait .scroll,.sheet.wait .verdict,.sheet.wait .figtop>.small{display:none}
+.plans{list-style:none;margin:0 0 10px;padding:0;font-size:13.5px;line-height:1.4;color:var(--muted)}
+.plans li{padding:3px 0}
+.plans li.on{color:var(--ink)}
+.f.unset input[type=range]{opacity:.4}
+.box input::placeholder{color:var(--muted);opacity:.8}
+.tabs{display:flex;gap:6px;margin-top:28px;overflow-x:auto;scrollbar-width:none}
+.tabs button{flex:none;font:600 15px/1.2 "Public Sans",system-ui,sans-serif;color:var(--cover-ink);background:color-mix(in srgb,var(--cover-ink) 14%,transparent);border:0;border-radius:10px 10px 0 0;padding:13px 18px 14px;min-height:46px;cursor:pointer}
+.tabs button:hover{background:color-mix(in srgb,var(--cover-ink) 24%,transparent)}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+.tabs .short{display:none}
+.tabs button:focus-visible{outline:3px solid var(--focus);outline-offset:-3px}
+.view{display:none}
+.view.on{display:block}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 32px;margin-bottom:22px}
+.head p{color:var(--muted);max-width:60ch}
+.grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:28px;align-items:start}
+.sheet{background:var(--sheet);border:1px solid var(--rule);border-left:4px double var(--red);border-radius:4px;padding:18px clamp(12px,2vw,22px) 20px;box-shadow:0 1px 0 var(--rule)}
+.ledger{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.ledger th{font-weight:600;font-size:14px;color:var(--green);text-align:right;padding:6px 10px 8px;border-bottom:1.5px solid var(--rule2);vertical-align:bottom;white-space:nowrap}
+.ledger th:first-child{text-align:left}
+.ledger td{padding:8px 10px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap;vertical-align:top}
+.ledger td:first-child{text-align:left;white-space:normal}
+.ledger td+td,.ledger th+th{border-left:1px solid var(--rule)}
+.ledger td small{display:block;color:var(--muted);font-size:13px;line-height:1.35}
+.ledger tr.total td{font-weight:700;border-top:1.5px solid var(--ink);border-bottom:4px double var(--ink)}
+.ledger tr.sub td{font-weight:600;background:var(--zone)}
+.ledger .hi{background:color-mix(in srgb,var(--green) 9%,transparent)}
+.ledger .nil{color:var(--muted)}
+.neg{color:var(--red)}
+.verdict{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;align-items:baseline;margin-top:18px;padding-top:16px;border-top:1px solid var(--rule)}
+.big{font-family:"Libre Franklin",system-ui,sans-serif;font-weight:800;font-size:clamp(40px,6vw,64px);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--green);white-space:nowrap}
+.big.neg{color:var(--red)}
+.verdict p{font-size:17px}
+.fig{position:relative;min-height:330px;margin-bottom:10px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig text{paint-order:stroke;stroke:var(--sheet);stroke-width:4px;stroke-linejoin:round}
+.figtop{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;margin-bottom:6px}
+.figtop .small{margin:0}
+.seg.mini{display:inline-flex;flex-wrap:nowrap}
+.seg.mini button{min-height:44px;font-size:13.5px}
+.ledger th small{display:block;font-size:12.5px;font-weight:600;color:var(--muted);text-transform:none;letter-spacing:0}
+#f-svg .grab{cursor:ns-resize;touch-action:none}
+.key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--muted);margin:0 0 14px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 6px}
+.chips button{font:600 14px "Public Sans",system-ui,sans-serif;color:var(--green);background:transparent;border:1.5px solid var(--rule2);border-radius:999px;min-height:44px;padding:0 14px;cursor:pointer}
+.chips button:hover{background:var(--zone)}
+.chips button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.f input[type=range]{grid-column:1/-1;height:36px;margin:0}
+.bars{display:grid;gap:8px;margin-top:18px}
+.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 6.5em;gap:10px;align-items:center;font-size:14px}
+.bar i{display:block;height:14px;border-radius:0 4px 4px 0;background:var(--rule2);transition:width .45s ease}
+.bar i.g{background:var(--green)}
+.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.panel{background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:18px 18px 20px}
+.panel h3{margin-bottom:4px}
+.panel>p{color:var(--muted);font-size:14px;margin-bottom:10px}
+.peek{display:none}
+.f{display:grid;grid-template-columns:minmax(0,1fr) 9.5em;gap:2px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--rule)}
+.f label{font-weight:600;font-size:15px;line-height:1.3}
+.f .note{grid-column:1/-1;font-size:13.5px;color:var(--muted);line-height:1.4}
+.box{display:flex;align-items:center;border:1px solid var(--rule2);border-radius:6px;background:var(--field);height:44px;padding:0 10px}
+.box:focus-within{outline:3px solid var(--focus);outline-offset:1px}
+.box span{color:var(--muted);font-size:15px;white-space:nowrap}
+.box input{width:100%;border:0;background:transparent;color:var(--ink);font:16px "Public Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums;text-align:right;outline:0;padding:0 4px;min-width:0}
+.box.bad{border-color:var(--red)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.btn{font:600 15px "Public Sans",system-ui,sans-serif;color:var(--ink);background:var(--zone);border:1px solid var(--rule2);border-radius:6px;min-height:44px;padding:0 16px;cursor:pointer}
+.btn:hover{background:color-mix(in srgb,var(--green) 14%,var(--zone))}
+.btn:focus-visible,.seg button:focus-visible,input[type=checkbox]:focus-visible,input[type=range]:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.small{font-size:13.5px;color:var(--muted)}
+.err{color:var(--red);font-weight:600;font-size:14px;min-height:1.2em;margin-top:8px}
+.seg{display:flex;flex-wrap:wrap;gap:4px;padding:4px;background:var(--zone);border-radius:8px}
+.seg button{flex:1 1 auto;font:600 14px "Public Sans",system-ui,sans-serif;color:var(--ink);background:transparent;border:0;border-radius:6px;min-height:44px;padding:0 10px;cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--bg);box-shadow:0 0 0 1px var(--rule2);color:var(--green)}
+.ctl{padding:12px 0;border-bottom:1px solid var(--rule)}
+.ctl>label,.ctl>.lab{display:flex;justify-content:space-between;gap:12px;font-weight:600;font-size:15px;margin-bottom:8px}
+.ctl output{font-variant-numeric:tabular-nums;color:var(--green)}
+input[type=range]{width:100%;accent-color:var(--green);height:32px}
+.check{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;align-items:start;padding:12px 0;border-bottom:1px solid var(--rule);font-size:15px;cursor:pointer}
+.check input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--green)}
+.check small{display:block;color:var(--muted);font-size:13.5px}
+.honest{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:12px 28px;margin-top:22px;padding-top:18px;border-top:1px solid var(--rule)}
+.honest p{font-size:15px}
+.honest b{display:block;font-family:"Libre Franklin",system-ui,sans-serif;font-size:16px;margin-bottom:2px}
+.sec{border-top:1px solid var(--rule)}
+.sec .head{margin-bottom:16px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.torn{display:grid;gap:2px}
+.tr{display:grid;grid-template-columns:13rem minmax(0,1fr) 6.2rem;gap:12px;align-items:center;padding:6px 0;border-bottom:1px solid var(--rule)}
+.tr .lab{font-size:14.5px;line-height:1.3}
+.tr .lab small{display:block;color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+.tr .num{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.plot{position:relative;height:38px}
+.plot .mid{position:absolute;top:-6px;bottom:-6px;width:0;border-left:1.5px solid var(--ink)}
+.plot .b{position:absolute;height:13px;border-radius:2px}
+.plot .b.h{top:4px;background:var(--half)}
+.plot .b.d{top:21px;background:var(--double)}
+.plot .v{position:absolute;font-size:12.5px;line-height:13px;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.axis{display:grid;grid-template-columns:13rem minmax(0,1fr) 6.2rem;gap:12px;font-size:13px;color:var(--muted);padding-bottom:6px}
+.axis .plot{height:18px}
+.axis .plot span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.anch{display:grid;gap:0}
+.ar{display:grid;grid-template-columns:15rem minmax(0,1fr) 9rem;gap:14px;align-items:center;padding:9px 0;border-bottom:1px solid var(--rule)}
+.ar .lab{font-size:14.5px;line-height:1.3}
+.ar .lab small{display:block;color:var(--muted);font-size:13px}
+.ar .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:14.5px}
+.ar.ours .lab{font-weight:700;color:var(--green)}
+.ar .plot{height:22px}
+.ar .plot .dot{position:absolute;top:5px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--muted);box-shadow:0 0 0 2px var(--bg)}
+.ar.ours .plot .dot{background:var(--green);width:14px;height:14px;top:4px;margin-left:-7px}
+.ar .plot .rng{position:absolute;top:8px;height:6px;border-radius:3px;background:var(--muted)}
+.ar .plot .from{position:absolute;top:10px;height:2px;background:linear-gradient(90deg,var(--muted),transparent)}
+.ar .plot .gl{position:absolute;top:0;bottom:0;border-left:1px dashed var(--rule)}
+.ar-axis{display:grid;grid-template-columns:15rem minmax(0,1fr) 9rem;gap:14px;font-size:13px;color:var(--muted);padding-bottom:6px}
+.ar-axis .plot{position:relative;height:18px}
+.ar-axis .plot span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.cells{display:flex;flex-wrap:wrap;gap:4px;margin:14px 0 10px}
+.cells i{width:26px;height:26px;border-radius:3px}
+.cells .measured{background:var(--green)}
+.cells .quoted{background:color-mix(in srgb,var(--green) 45%,var(--bg))}
+.cells .guessed{border:1.5px solid var(--rule2);background:repeating-linear-gradient(135deg,transparent 0 4px,var(--rule) 4px 5.5px)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(18em,1fr));gap:22px 36px}
+.q{font-family:"Libre Franklin",system-ui,sans-serif;font-weight:600;font-size:19px;line-height:1.35;border-left:4px double var(--red);padding-left:14px;margin:10px 0 6px}
+ul.plain{margin:10px 0 0;padding:0;list-style:none}
+ul.plain li{padding:8px 0;border-bottom:1px solid var(--rule);font-size:15px}
+ul.plain li small{display:block;color:var(--muted);font-size:13.5px}
+.scroll{overflow-x:auto}
+.foot{background:var(--cover);color:var(--cover-ink)}
+.foot p{max-width:75ch;font-size:15px;margin-top:8px;opacity:.95}
+.foot a{color:var(--cover-ink)}
+.srcs{columns:2 22em;column-gap:36px;margin-top:14px;font-size:14px}
+.srcs p{break-inside:avoid;margin:0 0 6px}
+#tip{position:fixed;z-index:9;pointer-events:none;max-width:280px;background:var(--ink);color:var(--bg);font-size:13.5px;line-height:1.4;padding:8px 10px;border-radius:6px;opacity:0;transition:opacity .12s}
+#tip.on{opacity:1}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.peek{display:block;position:sticky;top:0;z-index:3;margin:-18px -18px 12px;padding:10px 18px;background:var(--cover);color:var(--cover-ink);border-radius:6px 6px 0 0;font-size:14px;font-variant-numeric:tabular-nums}}
+@media(max-width:600px){.tabs .long{display:none}.tabs .short{display:inline}.tabs button{flex:1 1 0;padding:10px 8px 11px;text-align:center}.sheet{padding:14px 8px 16px}.ledger{font-size:13px}.ledger th{white-space:normal;font-size:12.5px}.ledger td:first-child{min-width:6.4em}.ledger th,.ledger td{padding:6px 4px}.fig{min-height:260px}.ar-axis{grid-template-columns:minmax(0,1fr) 7.6rem}.ar-axis>span:first-child{display:none}.ledger td small{font-size:12.5px}.f{grid-template-columns:minmax(0,1fr) 8.2em}.tr,.axis{grid-template-columns:minmax(0,1fr) 5.2rem;row-gap:2px}.tr .lab,.axis>span:first-child{grid-column:1/-1}.tr .plot,.axis .plot{grid-column:1}.ar{grid-template-columns:minmax(0,1fr) 7.6rem;row-gap:4px}.ar .num{font-size:13.5px}.ar .lab{grid-column:1/-1}.bar{grid-template-columns:6.8em minmax(0,1fr) 5.8em}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band cover" id="opening">
+  <div class="wrap">
+    <h1>Would Ledger Desk cost you less?</h1>
+    <p class="lede">Compare what your books cost today with the draft prices of Ledger Desk, a bookkeeping service still being tested.</p>
+    <button type="button" class="start" id="start">Start · about 2 minutes</button>
+    <nav class="tabs" role="tablist" aria-label="Who is reading">
+      <button role="tab" id="t-owner" aria-controls="v-owner" data-v="owner"><span class="long">I run a trades business</span><span class="short">Trades business</span></button>
+      <button role="tab" id="t-practice" aria-controls="v-practice" data-v="practice"><span class="long">I run an accounting practice</span><span class="short">Accounting firm</span></button>
+      <button role="tab" id="t-founder" aria-controls="v-founder" data-v="founder"><span class="long">How the price was built</span><span class="short">How we priced it</span></button>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="view band" id="v-owner" role="tabpanel" aria-labelledby="t-owner">
+  <div class="wrap">
+    <div class="head"><h2 id="o-title">What do your books cost you a month?</h2><p>For heating, plumbing and electrical firms with 5 to 20 staff. Put in last month's numbers, or pick an example. Nothing is for sale: every price here is a guess until five interviews.</p></div>
+    <div class="grid">
+      <div class="sheet wait" id="o-sheet" aria-live="polite">
+        <div class="figtop"><span class="small">The heavier side costs more a month</span><div class="seg mini" id="o-plan" aria-label="Plan on the right pan"></div></div>
+        <ul class="plans" id="o-plans"></ul>
+        <p class="waitnote" id="o-wait"><b>Nothing to weigh yet.</b>Fill in the boxes with last month's numbers, or pick an example.</p>
+        <div class="fig"><svg id="o-svg" role="img" aria-label="A balance scale comparing today's monthly cost with a Ledger Desk plan"></svg></div>
+        <div class="scroll"><table class="ledger" id="o-ledger"><tr><td>The calculator needs JavaScript to run.</td></tr></table></div>
+        <div class="verdict"><div class="big" id="o-big">–</div><p id="o-say"></p></div>
+      </div>
+      <form class="panel" id="o-form" novalidate>
+        <div class="peek" id="o-peek"></div>
+        <h3>Last month, in your business</h3>
+        <p>Only the work Ledger Desk would take over: recording transactions and receipts, reconciling, closing the month. Not payroll, bills or tax. Drag or type.</p>
+        <div class="chips" id="o-presets" aria-label="Example firms"></div>
+        <p class="small">Quick starts are examples, not real firms.</p>
+        <div id="o-fields"></div>
+        <div class="err" id="o-err" role="alert"></div>
+        <div class="row"><button class="btn" type="button" id="o-reset">Clear</button><span class="small">Your numbers stay in this browser.</span></div>
+      </form>
+    </div>
+    <div class="honest">
+      <p><b>What each plan is</b>Books: $149 a month for up to 400 transactions, then $0.25 each; a person spot-checks the flagged lines and the reconciliation totals. Books checked: $249, and an accountant checks the whole month. Both categorize and match every transaction, record receipts, ask instead of guessing, close the month with a report pack and send a cash note each week.</p>
+      <p><b>What it assumes</b>That a plan takes over all the work you entered, leaving you only its questions. No customer has tried it, the person who checks each month isn't signed up yet, and your own accountant still does your tax.</p>
+      <p><b>What it leaves out</b>The problem being tested is a cash gap of about $10,000 covered on a card about twice a year, at about $500 to $700 each time. That is a guess, and whether a weekly cash note avoids it is untested, so it isn't counted here.</p>
+    </div>
+  </div>
+</section>
+
+<section class="view band" id="v-practice" role="tabpanel" aria-labelledby="t-practice">
+  <div class="wrap">
+    <div class="head"><h2 id="p-title">What does one client's close cost your firm?</h2><p>For US practices with 1 to 10 staff that close contractors' books each month. Ledger Desk would prepare; your firm still reviews and signs. Put in last month's numbers, or pick an example.</p></div>
+    <div class="grid">
+      <div class="sheet wait" id="p-sheet" aria-live="polite">
+        <div class="figtop"><span class="small">One client's close: the heavier side costs your firm more</span></div>
+        <p class="small" id="p-plan-note" style="margin-bottom:10px"></p>
+        <p class="waitnote" id="p-wait"><b>Nothing to weigh yet.</b>Fill in the boxes with last month's numbers, or pick an example.</p>
+        <div class="fig"><svg id="p-svg" role="img" aria-label="A balance scale comparing one close today with one prepared by Ledger Desk"></svg></div>
+        <div class="scroll"><table class="ledger" id="p-ledger"><tr><td>The calculator needs JavaScript to run.</td></tr></table></div>
+        <div class="verdict"><div class="big" id="p-big">–</div><p id="p-say"></p></div>
+      </div>
+      <form class="panel" id="p-form" novalidate>
+        <div class="peek" id="p-peek"></div>
+        <h3>Last month, in your practice</h3>
+        <p>Contractor clients only. Hours are per client, per month. Drag or type.</p>
+        <div class="chips" id="p-presets" aria-label="Example practices"></div>
+        <p class="small">Quick starts are examples, not real practices.</p>
+        <div id="p-fields"></div>
+        <div class="err" id="p-err" role="alert"></div>
+        <div class="row"><button class="btn" type="button" id="p-reset">Clear</button><span class="small">Your numbers stay in this browser.</span></div>
+      </form>
+    </div>
+    <div class="honest">
+      <p><b>The plan for a practice</b>$25 a client file a month for up to 400 transactions, then $0.25 each. Your firm checks every file before it goes to your client, so the review stays on your side of the ledger.</p>
+      <p><b>What it assumes</b>That a review of work prepared outside your firm takes the time you enter. Whether practices accept such work at all is one of the three riskiest assumptions being tested.</p>
+      <p><b>What it leaves out</b>The thin margin on the other side: at $25 a file, Ledger Desk keeps about $15 a month (the last tab shows the working).</p>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-founder" role="tabpanel" aria-labelledby="t-founder">
+  <div class="band"><div class="wrap">
+    <div class="head"><div><h2 id="f-title">How the price was built</h2><p id="f-sub" class="small" style="margin-top:10px;font-size:16px"></p></div><p>One customer, one month, from the same cost model and code that 201 tests check (11 December 2026). The founder set the prices; the rest is worked from public prices and labelled guesses.</p></div>
+    <div class="grid">
+      <div class="sheet" aria-live="polite">
+        <div class="figtop"><span class="small" id="f-figcap">From the fee down to what is left, one customer, one month. Drag the fee bar to try another price.</span></div>
+        <div class="fig"><svg id="f-svg" role="img" aria-label="A waterfall from the monthly fee through each cost to Contribution I"></svg></div>
+        <div class="scroll"><table class="ledger" id="f-ledger"><tr><td>The calculator needs JavaScript to run.</td></tr></table></div>
+        <p class="small" style="margin-top:12px">Contribution I is the fee less what serving that one customer costs: the model, hosting, a person's time, refunds and the card fee. It leaves out salaries, insurance and finding the customer.</p>
+      </div>
+      <div class="panel">
+        <div class="peek" id="f-peek"></div>
+        <h3>Change the month</h3>
+        <div class="ctl"><div class="lab"><span>Plan in focus</span></div><div class="seg" id="f-plan"></div></div>
+        <div class="ctl"><label for="f-price"><span>Try another monthly price</span><output id="f-price-out"></output></label><input type="range" id="f-price" min="25" max="600" step="1" value="149"><p class="small" id="f-price-note">A what-if for the plan in focus. The founder's prices stay $149, $249 and $25.</p></div>
+        <div class="ctl"><label for="f-lines"><span>Transactions a month</span><output id="f-lines-out"></output></label><input type="range" id="f-lines" min="50" max="1600" step="50" value="400"></div>
+        <div class="ctl"><div class="lab"><span>Claude model</span><span class="small">per million tokens, in / out</span></div><div class="seg" id="f-model"></div></div>
+        <label class="check"><input type="checkbox" id="f-owner-pays"><span>The owner's own Claude plan pays for the model<small>As when the work runs through Ledger Desk's connector inside the owner's Claude.</small></span></label>
+        <label class="check"><input type="checkbox" id="f-three"><span>Add the three costs the model leaves out<small>Guessed: 1 month in 20 done twice; 120 minutes to set up an owner (30 a practice file) spread over 12 months; review and support time that grows above 400 transactions.</small></span></label>
+        <div class="row"><button class="btn" type="button" id="f-reset">Back to 400 on Sonnet</button></div>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap">
+    <div class="head"><h2 id="tn-title">The line that matters most</h2><div class="legend"><span><i style="background:var(--half)"></i>Input halved</span><span><i style="background:var(--double)"></i>Input doubled</span><span><i style="background:var(--ink);width:2px"></i>As set</span></div></div>
+    <p class="small" style="margin-bottom:12px" id="tn-sub"></p>
+    <div class="axis" id="tn-axis"></div>
+    <div class="torn" id="tn"></div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap">
+    <div class="head"><h2>Both owner plans sit below every public price found</h2><p>List prices read on 10 December 2026. They may cover more or less work than a Ledger Desk month, and none is what an owner was shown to pay; that is what interviews ask.</p></div>
+    <div class="ar-axis" id="an-axis"></div>
+    <div class="anch" id="an"></div>
+    <p class="small" style="margin-top:12px">Left out: a contractor's job post offering about $130 to $195 a month for an offshore bookkeeper, seen on 7 December, which could not be found again.</p>
+  </div></div>
+
+  <div class="band sec"><div class="wrap cols">
+    <div>
+      <h2 id="lb-title">How sure each number is</h2>
+      <div class="cells" id="lb"></div>
+      <div class="legend"><span><i style="background:var(--green)"></i>Measured in a test run</span><span><i style="background:color-mix(in srgb,var(--green) 45%,var(--bg))"></i>Quoted from a public page</span><span><i style="border:1.5px solid var(--rule2);background:repeating-linear-gradient(135deg,transparent 0 4px,var(--rule) 4px 5.5px)"></i>Guessed</span></div>
+      <p style="margin-top:14px">Interviews so far: <b>0 of 5</b> (10 December 2026). Until they happen, no price here is what anyone pays.</p>
+    </div>
+    <div>
+      <h2>What would change it</h2>
+      <p class="q">"Last month, roughly how many bank and card transactions did the business have, and what did you pay, in total, to get them recorded?"</p>
+      <p class="small">For owners: one answer gives the two lines that matter most.</p>
+      <p class="q">"Last month, how many hours did your team spend checking one client's books that someone else prepared?"</p>
+      <p class="small">For practices: it prices the review the $25 file leaves on their side.</p>
+    </div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap">
+    <h2>Beliefs under the price, not yet checked</h2>
+    <ul class="plain cols" style="gap:0 36px">
+      <li>A firm with 5 to 20 staff has about 400 bank and card transactions a month<small>Checked by interviews</small></li>
+      <li>Owners pay $130 or more a month today for their books<small>Checked by interviews</small></li>
+      <li>An owner will pay $100 more for a person to check the whole month<small>Checked by interviews and a prototype</small></li>
+      <li>A 30-minute spot check catches the mistakes that matter<small>Checked by timing a real month</small></li>
+      <li>An accountant can check a month in about 60 minutes<small>Checked by timing a real month</small></li>
+      <li>One month in 20 is refunded, and one in 20 is done twice<small>Checked by a paid pilot</small></li>
+    </ul>
+  </div></div>
+</section>
+</main>
+
+<footer class="band foot">
+  <div class="wrap">
+    <h3>About this page</h3>
+    <p>Made in step 13, <a href="https://github.com/panaversity/learn-ai-native-startup/blob/main/step-13-price-it-before-you-build/README.md">Price it before you build</a>, of The AI-Native Founders Academy. The founder chose the prices and plans; Claude built the cost model, its tests and this page as the founder's developer. Ledger Desk is a working name for an idea being tested. This is not financial, tax or legal advice.</p>
+    <div class="srcs" id="srcs"></div>
+  </div>
+</footer>
+<div id="tip" role="tooltip"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

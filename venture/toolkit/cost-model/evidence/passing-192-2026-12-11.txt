@@ -1,0 +1,206 @@
+# All cost-model tests after the price check's blank start and new opening
+# 2026-12-10 21:02 UTC, npx vitest run --reporter=verbose, then npx tsc --noEmit (no API key, no network)
+
+
+ RUN  v5.1.2 <repo>/venture/toolkit/cost-model
+
+ ✓ customer.test.ts > the owner today > adds the owner's time, the office's time, an outside fee and a twelfth of the yearly catch-up 2ms
+ ✓ customer.test.ts > the owner today > refuses a negative or missing number, and says which 2ms
+ ✓ customer.test.ts > the owner with a plan > charges the plan's fee from the cost model and counts the time to answer its questions 1ms
+ ✓ customer.test.ts > the owner with a plan > adds $0.25 for each transaction above the 400 the fee includes 0ms
+ ✓ customer.test.ts > the owner with a plan > says plainly when a plan costs more than today 1ms
+ ✓ customer.test.ts > the owner with a plan > names the cheaper of the two plans and today 0ms
+ ✓ customer.test.ts > the practice > costs a close today as preparing plus reviewing, and keeps the review when Ledger Desk prepares 1ms
+ ✓ customer.test.ts > the practice > frees the preparing hours and counts the turned-away clients they could take back, after the fee and the review 0ms
+ ✓ customer.test.ts > the practice > takes back no more clients than the freed hours can review 1ms
+ ✓ customer.test.ts > the practice > treats a review of zero hours as no limit from review time 0ms
+ ✓ customer.test.ts > the practice > charges $0.25 a transaction above 400 in a file, as the model does 0ms
+ ✓ customer.test.ts > the practice > refuses a negative number of clients, and says which 0ms
+ ✓ whatif.test.ts > 1. redoing a wrong month: one more pass of model work, review and support for the refunded share of months > books: the redo adds $1.23 a month, one part in twenty of one more pass 2ms
+ ✓ whatif.test.ts > 1. redoing a wrong month: one more pass of model work, review and support for the refunded share of months > booksChecked: the redo adds $2.63 a month, one part in twenty of one more pass 0ms
+ ✓ whatif.test.ts > 1. redoing a wrong month: one more pass of model work, review and support for the refunded share of months > practiceFile: the redo adds $0.31 a month, one part in twenty of one more pass 0ms
+ ✓ whatif.test.ts > 1. redoing a wrong month: one more pass of model work, review and support for the refunded share of months > leaves Books $109.64, Books checked $172.29 and a practice file $14.62 1ms
+ ✓ whatif.test.ts > 1. redoing a wrong month: one more pass of model work, review and support for the refunded share of months > repeats model work, review and support only: runtime, data, the card fee and the price leave the extra cost alone 0ms
+ ✓ whatif.test.ts > 1. redoing a wrong month: one more pass of model work, review and support for the refunded share of months > moves with each part it repeats: 60 review minutes add 5% of another $12.18 0ms
+ ✓ whatif.test.ts > 1. redoing a wrong month: one more pass of model work, review and support for the refunded share of months > no refunded months, no redo; every month refunded, a whole second pass 0ms
+ ✓ whatif.test.ts > 2. onboarding a new customer: a one-off cost at the support rate, counted on top of the month's support minutes > 60 minutes at $24.36 an hour cost $24.36 once, on all three plans 0ms
+ ✓ whatif.test.ts > 2. onboarding a new customer: a one-off cost at the support rate, counted on top of the month's support minutes > 120 minutes at $24.36 an hour cost $48.72 once, on all three plans 0ms
+ ✓ whatif.test.ts > 2. onboarding a new customer: a one-off cost at the support rate, counted on top of the month's support minutes > 240 minutes at $24.36 an hour cost $97.44 once, on all three plans 0ms
+ ✓ whatif.test.ts > 2. onboarding a new customer: a one-off cost at the support rate, counted on top of the month's support minutes > books with 60 minutes of onboarding: the first month leaves 86.51 dollars 0ms
+ ✓ whatif.test.ts > 2. onboarding a new customer: a one-off cost at the support rate, counted on top of the month's support minutes > books with 120 minutes of onboarding: the first month leaves 62.15 dollars 0ms
+ ✓ whatif.test.ts > 2. onboarding a new customer: a one-off cost at the support rate, counted on top of the month's support minutes > books with 240 minutes of onboarding: the first month leaves 13.43 dollars 0ms
+ ✓ whatif.test.ts > 2. onboarding a new customer: a one-off cost at the support rate, counted on top of the month's support minutes > booksChecked with 60 minutes of onboarding: the first month leaves 150.56 dollars 0ms
+ ✓ whatif.test.ts > 2. onboarding a new customer: a one-off cost at the support rate, counted on top of the month's support minutes > booksChecked with 120 minutes of onboarding: the first month leaves 126.2 dollars 0ms
+ ✓ whatif.test.ts > 2. onboarding a new customer: a one-off cost at the support rate, counted on top of the month's support minutes > booksChecked with 240 minutes of onboarding: the first month leaves 77.48 dollars 0ms
+ ✓ whatif.test.ts > 2. onboarding a new customer: a one-off cost at the support rate, counted on top of the month's support minutes > practiceFile with 60 minutes of onboarding: the first month leaves -9.43 dollars 0ms
+ ✓ whatif.test.ts > 2. onboarding a new customer: a one-off cost at the support rate, counted on top of the month's support minutes > practiceFile with 120 minutes of onboarding: the first month leaves -33.79 dollars 0ms
+ ✓ whatif.test.ts > 2. onboarding a new customer: a one-off cost at the support rate, counted on top of the month's support minutes > practiceFile with 240 minutes of onboarding: the first month leaves -82.51 dollars 0ms
+ ✓ whatif.test.ts > 2. onboarding a new customer: a one-off cost at the support rate, counted on top of the month's support minutes > a practice file's first month is below zero in all three cases 0ms
+ ✓ whatif.test.ts > 2. onboarding a new customer: a one-off cost at the support rate, counted on top of the month's support minutes > 60 minutes spread over 12 months are 5 minutes and $2.03 a month 0ms
+ ✓ whatif.test.ts > 2. onboarding a new customer: a one-off cost at the support rate, counted on top of the month's support minutes > 120 minutes spread over 12 months are 10 minutes and $4.06 a month 0ms
+ ✓ whatif.test.ts > 2. onboarding a new customer: a one-off cost at the support rate, counted on top of the month's support minutes > 240 minutes spread over 12 months are 20 minutes and $8.12 a month 0ms
+ ✓ whatif.test.ts > 2. onboarding a new customer: a one-off cost at the support rate, counted on top of the month's support minutes > books, 20 support minutes a month: 60 onboarding minutes spread over 12 months are 5 a month, -15 against the support minutes 0ms
+ ✓ whatif.test.ts > 2. onboarding a new customer: a one-off cost at the support rate, counted on top of the month's support minutes > books, 20 support minutes a month: 120 onboarding minutes spread over 12 months are 10 a month, -10 against the support minutes 0ms
+ ✓ whatif.test.ts > 2. onboarding a new customer: a one-off cost at the support rate, counted on top of the month's support minutes > books, 20 support minutes a month: 240 onboarding minutes spread over 12 months are 20 a month, 0 against the support minutes 0ms
+ ✓ whatif.test.ts > 2. onboarding a new customer: a one-off cost at the support rate, counted on top of the month's support minutes > booksChecked, 20 support minutes a month: 120 onboarding minutes spread over 12 months are 10 a month, -10 against the support minutes 0ms
+ ✓ whatif.test.ts > 2. onboarding a new customer: a one-off cost at the support rate, counted on top of the month's support minutes > practiceFile, 5 support minutes a month: 60 onboarding minutes spread over 12 months are 5 a month, 0 against the support minutes 0ms
+ ✓ whatif.test.ts > 2. onboarding a new customer: a one-off cost at the support rate, counted on top of the month's support minutes > practiceFile, 5 support minutes a month: 120 onboarding minutes spread over 12 months are 10 a month, 5 against the support minutes 0ms
+ ✓ whatif.test.ts > 2. onboarding a new customer: a one-off cost at the support rate, counted on top of the month's support minutes > practiceFile, 5 support minutes a month: 240 onboarding minutes spread over 12 months are 20 a month, 15 against the support minutes 0ms
+ ✓ whatif.test.ts > 2. onboarding a new customer: a one-off cost at the support rate, counted on top of the month's support minutes > says in words how the spread minutes compare with the plan's support minutes: under, the same, or over 0ms
+ ✓ whatif.test.ts > 2. onboarding a new customer: a one-off cost at the support rate, counted on top of the month's support minutes > spreads over another number of months when asked: 120 minutes over 6 months are 20 a month and $8.12 0ms
+ ✓ whatif.test.ts > 2. onboarding a new customer: a one-off cost at the support rate, counted on top of the month's support minutes > uses the plan's own support rate: at $30 an hour, 60 minutes cost $30 0ms
+ ✓ whatif.test.ts > 2. onboarding a new customer: a one-off cost at the support rate, counted on top of the month's support minutes > no onboarding, no change 0ms
+ ✓ whatif.test.ts > 2. onboarding a new customer: a one-off cost at the support rate, counted on top of the month's support minutes > refuses -1 minutes over 12 months with an error that names the wrong value 1ms
+ ✓ whatif.test.ts > 2. onboarding a new customer: a one-off cost at the support rate, counted on top of the month's support minutes > refuses NaN minutes over 12 months with an error that names the wrong value 0ms
+ ✓ whatif.test.ts > 2. onboarding a new customer: a one-off cost at the support rate, counted on top of the month's support minutes > refuses 60 minutes over 0 months with an error that names the wrong value 0ms
+ ✓ whatif.test.ts > 2. onboarding a new customer: a one-off cost at the support rate, counted on top of the month's support minutes > refuses 60 minutes over NaN months with an error that names the wrong value 0ms
+ ✓ whatif.test.ts > 3. review and support time that grows in step with the number of transactions > books at 800 lines: 2 times the minutes 0ms
+ ✓ whatif.test.ts > 3. review and support time that grows in step with the number of transactions > booksChecked at 800 lines: 2 times the minutes 0ms
+ ✓ whatif.test.ts > 3. review and support time that grows in step with the number of transactions > practiceFile at 800 lines: 2 times the minutes 0ms
+ ✓ whatif.test.ts > 3. review and support time that grows in step with the number of transactions > books at 1200 lines: 3 times the minutes 0ms
+ ✓ whatif.test.ts > 3. review and support time that grows in step with the number of transactions > booksChecked at 1200 lines: 3 times the minutes 0ms
+ ✓ whatif.test.ts > 3. review and support time that grows in step with the number of transactions > practiceFile at 1200 lines: 3 times the minutes 0ms
+ ✓ whatif.test.ts > 3. review and support time that grows in step with the number of transactions > at the plan's own 400 lines nothing grows: both figures are the plan's own Contribution I 0ms
+ ✓ whatif.test.ts > 3. review and support time that grows in step with the number of transactions > leaves the plan it was given unchanged 0ms
+ ✓ whatif.test.ts > 3. review and support time that grows in step with the number of transactions > refuses a plan with no included lines, and a negative line count, with an error that names the input 0ms
+ ✓ whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > the picks: 5% of months redone; 120 onboarding minutes for an owner, 30 for a practice file, over 12 months; minutes that grow with volume 0ms
+ ✓ whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > books at 400 transactions 0ms
+ ✓ whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > booksChecked at 400 transactions 0ms
+ ✓ whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > practiceFile at 400 transactions 0ms
+ ✓ whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > books at 800 transactions 0ms
+ ✓ whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > booksChecked at 800 transactions 0ms
+ ✓ whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > practiceFile at 800 transactions 0ms
+ ✓ whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > leaves $105.58, $168.23 and $13.60 at 400 transactions, and $172.56, $205.75 and $99.77 at 800 0ms
+ ✓ whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > takes $5.29, $6.69 and $1.33 a month off the model's figures at 400, and $26.78, $57.64 and $3.64 at 800 0ms
+ ✓ whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > with all three switched off it is the model's own figure, at 400 and at 800 transactions 0ms
+ ✓ whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > each one on its own takes its own amount off Books at 800 transactions: $20.30, $1.41 and $4.06 0ms
+ ✓ whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > at the plan's own 400 transactions the volume assumption changes nothing: on or off, Books leaves $105.58 0ms
+ ✓ whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > the other option for volume, minutes held flat: at 800 the plans would leave $193.87, $256.52 and $101.90 0ms
+ ✓ whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > below the plan's 400 transactions the minutes do not shrink: Books at 200 keeps its 50 minutes 0ms
+ ✓ whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > the refund share stays its own input: at 10% refunded the refunds double and the redo does not move 0ms
+ ✓ whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > the other option for the redo, 10% of months: at 400 the plans would leave $104.35, $165.60 and $13.29 0ms
+ ✓ whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > the other option for onboarding, all of it in the first month: Books leaves $60.92, Books checked $123.57 and a practice file $2.44 0ms
+ ✓ whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > onboarding is paid at the plan's own support rate and does not grow with volume: $5 a month at $30 an hour, at 400 and at 800 0ms
+ ✓ whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > does not hide a loss: a practice file that took an owner's 120 minutes and left after 3 months loses $1.62 in each of them 0ms
+ ✓ whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > refuses a redo share below 0, with an error that names the wrong value 0ms
+ ✓ whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > refuses a redo share above 1, with an error that names the wrong value 0ms
+ ✓ whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > refuses a redo share that is not a number, with an error that names the wrong value 0ms
+ ✓ whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > refuses onboarding minutes below 0, with an error that names the wrong value 0ms
+ ✓ whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > refuses no months to spread onboarding over, with an error that names the wrong value 0ms
+ ✓ whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > refuses a number of transactions below 0, with an error that names the wrong value 0ms
+ ✓ whatif.test.ts > 4. the three assumptions together (Claude's picks, 10 December 2026; guesses) > refuses a plan with no included transactions when minutes grow with volume, and leaves the plan it was given unchanged 0ms
+ ✓ start.test.ts > what the reader has given > keeps only the page's own boxes that hold a number of 0 or more 3ms
+ ✓ start.test.ts > what the reader has given > keeps nothing from something that isn't a set of boxes 0ms
+ ✓ start.test.ts > what the reader has given > lists the boxes still empty in the page's order, and counts 0 as filled 0ms
+ ✓ start.test.ts > a result shows only when every box is filled > is not ready with nothing, or with one box short 0ms
+ ✓ start.test.ts > a result shows only when every box is filled > is ready with every box filled, zeros included, and keeps only the page's boxes 3ms
+ ✓ start.test.ts > the headline > asks its question, with no figure, until every box is filled 1ms
+ ✓ start.test.ts > the headline > gives the reader's own cost once every box is filled 20ms
+ ✓ start.test.ts > the headline > says when the numbers are an example, and when the reader changed one 0ms
+ ✓ start.test.ts > each plan's name comes with what it is > says the price, what it covers and who checks 0ms
+ ✓ start.test.ts > each plan's name comes with what it is > takes its numbers from the cost model 0ms
+ ✓ model.test.ts > 1. hand-worked example (SPEC test 1) > categorizing 400 lines on Sonnet costs $2.65 (400 x (1,653.5 x $2 + 199.3 x $10) / 1M x 1.25) 3ms
+ ✓ model.test.ts > 1. hand-worked example (SPEC test 1) > model calls for the month cost $4.2625 0ms
+ ✓ model.test.ts > 1. hand-worked example (SPEC test 1) > runtime $0.50, review $12.18 (30 min at $24.36/h), card fee $11.90 (2.9% of $400 + $0.30) 0ms
+ ✓ model.test.ts > 1. hand-worked example (SPEC test 1) > data $1.00, support $8.12 (20 min at $24.36/h), refunds $20.00 (5% of $400) 0ms
+ ✓ model.test.ts > 1. hand-worked example (SPEC test 1) > total cost $57.9625, revenue $400, Contribution I $342.0375 0ms
+ ✓ model.test.ts > 2. cost is the sum of its parts (SPEC test 2) > for 150 lines a month 0ms
+ ✓ model.test.ts > 2. cost is the sum of its parts (SPEC test 2) > for 400 lines a month 0ms
+ ✓ model.test.ts > 2. cost is the sum of its parts (SPEC test 2) > for 900 lines a month 0ms
+ ✓ model.test.ts > 3. a price below cost shows a negative contribution (SPEC test 3) > $0.01 a line is below cost 0ms
+ ✓ model.test.ts > 3. a price below cost shows a negative contribution (SPEC test 3) > a flat $5 a month with 60 review minutes at $40.23 is below cost 0ms
+ ✓ model.test.ts > 4. one change, one effect (SPEC test 4) > changing reviewMinutes changes only its own lines 1ms
+ ✓ model.test.ts > 4. one change, one effect (SPEC test 4) > changing reviewerHourly changes only its own lines 0ms
+ ✓ model.test.ts > 4. one change, one effect (SPEC test 4) > changing runtimePerMonth changes only its own lines 0ms
+ ✓ model.test.ts > 4. one change, one effect (SPEC test 4) > changing receiptsPerMonth changes only its own lines 0ms
+ ✓ model.test.ts > 4. one change, one effect (SPEC test 4) > changing pricePerLine changes only its own lines 0ms
+ ✓ model.test.ts > 4. one change, one effect (SPEC test 4) > changing supportMinutes changes only its own lines 0ms
+ ✓ model.test.ts > 4. one change, one effect (SPEC test 4) > changing dataPerMonth changes only its own lines 0ms
+ ✓ model.test.ts > 4. one change, one effect (SPEC test 4) > changing refundShare changes only its own lines 0ms
+ ✓ model.test.ts > 4. one change, one effect (SPEC test 4) > changing retryExtra changes only its own lines 0ms
+ ✓ model.test.ts > 4. one change, one effect (SPEC test 4) > changing linesPerMonth changes only its own lines 0ms
+ ✓ model.test.ts > 4. one change, one effect (SPEC test 4) > changing Sonnet's price changes only the model lines 0ms
+ ✓ model.test.ts > 5. every input is labelled (SPEC test 5) > every assumption is measured, quoted or guessed, with a source 2ms
+ ✓ model.test.ts > 5. every input is labelled (SPEC test 5) > every model price is quoted, with a link and the date it was read 0ms
+ ✓ model.test.ts > 5. every input is labelled (SPEC test 5) > only step 6 (and step 3) measurements are labelled measured 0ms
+ ✓ model.test.ts > 5. every input is labelled (SPEC test 5) > the source register has a row for every source ID an input cites, in the defaults and the three plans 1ms
+ ✓ model.test.ts > 5. every input is labelled (SPEC test 5) > an invented source ID fails that check 0ms
+ ✓ model.test.ts > 5. every input is labelled (SPEC test 5) > every quoted input cites a register row first, and that row states the figure 0ms
+ ✓ model.test.ts > 5. every input is labelled (SPEC test 5) > every model price carries the link and the amounts in register row S1, and a real date that is the day S1 was read, year included 6ms
+ ✓ model.test.ts > 6. sensitivity (SPEC test 6) > has one row per numeric input, halved and doubled 12ms
+ ✓ model.test.ts > 6. sensitivity (SPEC test 6) > is sorted by swing, biggest first 0ms
+ ✓ model.test.ts > 6. sensitivity (SPEC test 6) > names review minutes first when review is the biggest cost 0ms
+ ✓ model.test.ts > 6. sensitivity (SPEC test 6) > never doubles a share above 1 0ms
+ ✓ model.test.ts > 6b. sensitivity rows of the three chosen plans, checked against sums done by hand (added 10 December 2026) > books, reviewMinutes: halved to 15 and doubled to 60 1ms
+ ✓ model.test.ts > 6b. sensitivity rows of the three chosen plans, checked against sums done by hand (added 10 December 2026) > books, refundShare: halved to 0.025 and doubled to 0.1 0ms
+ ✓ model.test.ts > 6b. sensitivity rows of the three chosen plans, checked against sums done by hand (added 10 December 2026) > books, linesPerMonth: halved to 200 and doubled to 800 4ms
+ ✓ model.test.ts > 6b. sensitivity rows of the three chosen plans, checked against sums done by hand (added 10 December 2026) > booksChecked, reviewerHourly: halved to 20.115 and doubled to 80.46 0ms
+ ✓ model.test.ts > 6b. sensitivity rows of the three chosen plans, checked against sums done by hand (added 10 December 2026) > booksChecked, refundShare: halved to 0.025 and doubled to 0.1 0ms
+ ✓ model.test.ts > 6b. sensitivity rows of the three chosen plans, checked against sums done by hand (added 10 December 2026) > practiceFile, tierMonthlyPrice: halved to 12.5 and doubled to 50 0ms
+ ✓ model.test.ts > 6b. sensitivity rows of the three chosen plans, checked against sums done by hand (added 10 December 2026) > practiceFile, supportMinutes: halved to 2.5 and doubled to 10 4ms
+ ✓ model.test.ts > 6b. sensitivity rows of the three chosen plans, checked against sums done by hand (added 10 December 2026) > books: the biggest mover is tierMonthlyPrice 0ms
+ ✓ model.test.ts > 6b. sensitivity rows of the three chosen plans, checked against sums done by hand (added 10 December 2026) > booksChecked: the biggest mover is tierMonthlyPrice 0ms
+ ✓ model.test.ts > 6b. sensitivity rows of the three chosen plans, checked against sums done by hand (added 10 December 2026) > practiceFile: the biggest mover is linesPerMonth 0ms
+ ✓ model.test.ts > 6b. sensitivity rows of the three chosen plans, checked against sums done by hand (added 10 December 2026) > an input that changes nothing at the plan's own numbers swings $0: review minutes on a practice file, which has none 0ms
+ ✓ model.test.ts > 7. the owner's own Claude pays for the model (SPEC test 7) > model cost to us is $0, but the work is still listed with its tokens 0ms
+ ✓ model.test.ts > 7. the owner's own Claude pays for the model (SPEC test 7) > runtime, review and card fee still count against $59 0ms
+ ✓ model.test.ts > 8. bad input is refused (SPEC test 8) > linesPerMonth = -1 throws an error naming it 1ms
+ ✓ model.test.ts > 8. bad input is refused (SPEC test 8) > unmatchedShare = 1.2 throws an error naming it 0ms
+ ✓ model.test.ts > 8. bad input is refused (SPEC test 8) > refundShare = 1.2 throws an error naming it 0ms
+ ✓ model.test.ts > 8. bad input is refused (SPEC test 8) > retryExtra = -0.1 throws an error naming it 0ms
+ ✓ model.test.ts > 8. bad input is refused (SPEC test 8) > reviewMinutes = NaN throws an error naming it 0ms
+ ✓ model.test.ts > 8. bad input is refused (SPEC test 8) > a model with no price throws an error naming the model 0ms
+ ✓ model.test.ts > 9. scenarios > a flat price ignores the line count 0ms
+ ✓ model.test.ts > 9. scenarios > Opus costs exactly twice Sonnet's model bill (its prices are twice Sonnet's) 0ms
+ ✓ model.test.ts > 10. a monthly price up to a limit, then a price per extra line (founder's choice z) > 100 lines bill $249 0ms
+ ✓ model.test.ts > 10. a monthly price up to a limit, then a price per extra line (founder's choice z) > 400 lines bill $249 0ms
+ ✓ model.test.ts > 10. a monthly price up to a limit, then a price per extra line (founder's choice z) > 401 lines bill $249.25 0ms
+ ✓ model.test.ts > 10. a monthly price up to a limit, then a price per extra line (founder's choice z) > 800 lines bill $349 0ms
+ ✓ model.test.ts > 10. a monthly price up to a limit, then a price per extra line (founder's choice z) > changing the extra price changes nothing at or under the limit 0ms
+ ✓ model.test.ts > 11. the two plans (founder's final pick, 7 Dec 2026 09:45 UTC) > Books: $149 a month up to 400 lines, then $0.25 a line, with a 30-minute spot check at $24.36 an hour (cards, 10:27 and 10:29 UTC) 0ms
+ ✓ model.test.ts > 11. the two plans (founder's final pick, 7 Dec 2026 09:45 UTC) > Books checked by a vetted accountant: $100 more, with 60 minutes at $40.23 an hour counted as a cost 0ms
+ ✓ model.test.ts > 11. the two plans (founder's final pick, 7 Dec 2026 09:45 UTC) > the checked plan's reviewer rate carries its own source (S7, accountants), not the bookkeeping clerks' (S6) 0ms
+ ✓ model.test.ts > 11. the two plans (founder's final pick, 7 Dec 2026 09:45 UTC) > the two plans differ only in price and review 0ms
+ ✓ model.test.ts > 12. practices pay per client file (founder's pick on a card, 7 Dec 2026 10:21 UTC) > a practice file is $25 a month up to 400 lines, then $0.25 a line, and we don't review it 0ms
+ ✓ model.test.ts > 12. practices pay per client file (founder's pick on a card, 7 Dec 2026 10:21 UTC) > a practice file differs from the owners' Books plan only in price, card fee, refunds, review (none) and our support time (5 minutes) 0ms
+ ✓ model.test.ts > 12. practices pay per client file (founder's pick on a card, 7 Dec 2026 10:21 UTC) > a practice file still leaves a positive contribution at 150 and 400 lines: $14.93 at 400, worked by hand 0ms
+ ✓ page.test.ts > the page runs the tested code > page/model.js is model.ts with its types stripped 59ms
+ ✓ page.test.ts > the page runs the tested code > page/whatif.js is whatif.ts with its types stripped 2ms
+ ✓ page.test.ts > the page runs the tested code > page/customer.js is customer.ts with its types stripped 1ms
+ ✓ page.test.ts > the page runs the tested code > points every import at the page's own .js files 0ms
+ ✓ page.test.ts > every public price on the page is in the source register > has anchors to check 0ms
+ ✓ page.test.ts > every public price on the page is in the source register > S3: the link and "From $300 Monthly" are in its row, and the row was opened on 10 December 2026 1ms
+ ✓ page.test.ts > every public price on the page is in the source register > S5: the link and "around $300 per month" are in its row, and the row was opened on 10 December 2026 0ms
+ ✓ page.test.ts > every public price on the page is in the source register > S3: the link and "from $999 per month" are in its row, and the row was opened on 10 December 2026 0ms
+ ✓ page.test.ts > every public price on the page is in the source register > S4: the link and "pay between $1,000 and $4,000 per month" are in its row, and the row was opened on 10 December 2026 0ms
+ ✓ page.test.ts > every public price on the page is in the source register > S6: the link and "$24.36/hour" are in its row, and the row was opened on 10 December 2026 0ms
+ ✓ page.test.ts > every public price on the page is in the source register > S7: the link and "$40.23/hour" are in its row, and the row was opened on 10 December 2026 0ms
+ ✓ page.test.ts > every public price on the page is in the source register > S1: the link and "Sonnet 5.5 $2 / $10" are in its row, and the row was opened on 10 December 2026 0ms
+ ✓ page.test.ts > every public price on the page is in the source register > S9: the link and "$5/month minimum" are in its row, and the row was opened on 10 December 2026 0ms
+ ✓ page.test.ts > every public price on the page is in the source register > S15: the link and "2.9% + 30¢" are in its row, and the row was opened on 10 December 2026 0ms
+ ✓ page.test.ts > the page sends nothing anywhere > has no network call in its own script 0ms
+ ✓ page.test.ts > the opening > is a question, one line and a Start button 1ms
+ ✓ page.test.ts > the opening > has at most 40 words before the Start button 0ms
+ ✓ page.test.ts > the opening > shows no price or other figure before the Start button 0ms
+ ✓ page.test.ts > the opening > uses no bookkeeping or pricing-model terms 0ms
+ ✓ page.test.ts > no figure before the reader's own numbers > each sheet's headline starts as its question 0ms
+ ✓ page.test.ts > no figure before the reader's own numbers > the forms start from what the reader gave, never from the examples 0ms
+ ✓ page.test.ts > no figure before the reader's own numbers > renderOwner works out a figure only once every box is filled 0ms
+ ✓ page.test.ts > no figure before the reader's own numbers > renderOwner sets its headline only through ownerHeadline 0ms
+ ✓ page.test.ts > no figure before the reader's own numbers > renderPractice works out a figure only once every box is filled 0ms
+ ✓ page.test.ts > no figure before the reader's own numbers > renderPractice sets its headline only through practiceHeadline 0ms
+ ✓ page.test.ts > no figure before the reader's own numbers > labels a picked example, and an example the reader changed 0ms
+ ✓ page.test.ts > no figure before the reader's own numbers > clears to blank, not back to an example 1ms
+ ✓ page.test.ts > no figure before the reader's own numbers > explains each plan's name beside it, from the tested notes 0ms
+ ✓ report.test.ts > the printed report > has the table of the three assumptions together: three plans at 400 and 800 transactions, with the hand-worked figures 1ms
+ ✓ report.test.ts > the printed report > says what the options not chosen would leave: 10% of months redone, onboarding in the first month, minutes held flat 0ms
+ ✓ report.test.ts > the printed report > halves and doubles each token price for the three chosen plans: input tokens swing $2.65, output tokens $1.61 0ms
+ ✓ report.test.ts > the printed report > prints 14 tables, and every row has as many cells as its header, so no cell holds a stray pipe 2ms
+
+ Test Files  6 passed (6)
+      Tests  192 passed (192)
+   Start at  02:02:20
+   Duration  403ms (import 49%, tests 36%, transform 9%, worker 5%)
+
+
+tsc --noEmit: no errors

@@ -1,0 +1,25 @@
+# cost-model: browser check after the review fixes (10 December 2026, 21:26 UTC)
+# Command: npm run browser (node browser-check.mjs; Google Chrome, headless, through a global Playwright; outside requests blocked)
+
+PASS  a fresh page asks its question and shows no figure
+PASS  the waiting note names the first box
+PASS  with every box filled, the reader's own cost shows
+PASS  a box changed to -1 stops counting: the result goes and the sheet waits
+PASS  the box is marked and the error names it
+PASS  fixing another box keeps the first box's error on screen
+PASS  after a reload the bad box is empty, not its old number
+PASS  a count takes whole numbers only
+PASS  fixed, the result is back and the error gone
+PASS  a plan picked from the keyboard keeps focus
+PASS  a picked example is named in the headline and labelled below the figure
+PASS  a changed example says so
+PASS  Clear empties every box and the sheet waits again
+PASS  with no review time, no estimate of extra closes or of clients taken back
+PASS  with a review time, clients taken back are an if
+PASS  bad founder settings fall back to the page's own
+PASS  a saved price outside its plan's slider is dropped
+PASS  at phone width the three tabs fit on screen, named in full
+PASS  no request left the page except for its fonts
+PASS  no script error
+
+20 passed, 0 failed

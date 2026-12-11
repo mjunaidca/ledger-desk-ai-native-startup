@@ -1,0 +1,19 @@
+{
+  "name": "accountant-check",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "pages": "node --experimental-strip-types build-pages.ts",
+    "browser": "node browser-check.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

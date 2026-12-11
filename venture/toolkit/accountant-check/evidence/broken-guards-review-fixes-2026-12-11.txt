@@ -1,0 +1,111 @@
+# accountant-check: each guard added in the review fix round, broken on purpose (10 December 2026, 21:28 UTC)
+# Written by Claude, as the founder's developer. For each guard: what was changed, the command run, the
+# checks that failed, and the file put back (SHA-256 compared before and after). 'browser check' guards run
+# npm run browser (Google Chrome, headless); the rest run the vitest suite.
+
+1. isVerdict takes only the page's own three verdicts
+   Broken: in approve.ts: 'typeof v === "string" && Object.hasOwn(VERDICTS, v)' -> 'typeof v === "string" && v in VERDICTS'
+   Ran: npx vitest run -> exit 1 (Tests  3 failed | 93 passed (96)); 1 s
+   Caught: yes
+     failed: count only the page's own verdicts, never a name every object has
+     failed: keep only the page's items, verdicts, reasons and written notes
+     failed: pages/approve/approve.js is approve.ts with its types stripped
+   Restored: yes, SHA-256 matches
+
+2. cleanAnswers drops a verdict that isn't one of the three
+   Broken: in approve.ts: 'if (!a || typeof a !== "object" || !isVerdict(a.verdict)) continue;' -> 'if (!a || typeof a !== "object") continue;'
+   Ran: npx vitest run -> exit 1 (Tests  2 failed | 94 passed (96)); 1 s
+   Caught: yes
+     failed: keep only the page's items, verdicts, reasons and written notes
+     failed: pages/approve/approve.js is approve.ts with its types stripped
+   Restored: yes, SHA-256 matches
+
+3. postings written by hand catch $18,000 and $2,000 swapped in book.ts (example 6)
+   Broken: in book.ts: 'lines: [D("11100", 2000), D("11000", 18000), C("40400", 20000, "J-2060")], right:' -> 'lines: [D("11100", 18000), D("11000", 2000), C("40400", 20000, "J-2060")], right:'
+   Ran: npx vitest run -> exit 1 (Tests  4 failed | 92 passed (96)); 1 s
+   Caught: yes
+     failed: balances, and the checks in the examples hold
+     failed: pages/approve/book.js is book.ts with its types stripped
+     failed: pages/book/book.js is book.ts with its types stripped
+     failed: post the accounts, sides and amounts the worked examples file gives
+   Restored: yes, SHA-256 matches
+
+4. example 6's plain words set no due date
+   Broken: in approve.ts: '$18,000 is owed on the bill as usual' -> '$18,000 is due now'
+   Ran: npx vitest run -> exit 1 (Tests  2 failed | 94 passed (96)); 1 s
+   Caught: yes
+     failed: example 6 sets no due date and claims no listing the entry doesn't make
+     failed: pages/approve/approve.js is approve.ts with its types stripped
+   Restored: yes, SHA-256 matches
+
+5. the page checks what a browser kept with approve.js
+   Broken: in pages/approve/app.js: 'out.answers = A.cleanAnswers(s.answers);' -> 'out.answers = s.answers ?? {};'
+   Ran: npx vitest run -> exit 1 (Tests  1 failed | 95 passed (96)); 1 s
+   Caught: yes
+     failed: checks what a browser kept with the tested approve.ts, and hands no answers to the host page
+   Restored: yes, SHA-256 matches
+
+6. the page hands no answers to the host page
+   Broken: in pages/approve/app.js: '// What this browser kept, if it allows storage; the page works without it.\n  load();' -> 'window.claude?.hot?.snapshot?.(() => ({ st }));\n  load();'
+   Ran: npx vitest run -> exit 1 (Tests  1 failed | 95 passed (96)); 1 s
+   Caught: yes
+     failed: checks what a browser kept with the tested approve.ts, and hands no answers to the host page
+   Restored: yes, SHA-256 matches
+
+7. the opening claims no AI recorded anything
+   Broken: in pages/approve/index.html: 'would record 10 everyday' -> 'recorded 10 everyday'
+   Ran: npx vitest run -> exit 1 (Tests  1 failed | 95 passed (96)); 1 s
+   Caught: yes
+     failed: says whose draft rules the AI would follow, and claims no AI recorded anything
+   Restored: yes, SHA-256 matches
+
+8. Copy's message is a status a screen reader announces
+   Broken: in pages/approve/app.js: 'id="copied" role="status"' -> 'id="copied"'
+   Ran: npx vitest run -> exit 1 (Tests  1 failed | 95 passed (96)); 1 s
+   Caught: yes
+     failed: announces what Copy did, for any device, and says plainly where the answers go
+   Restored: yes, SHA-256 matches
+
+9. the network check reads the generated logic files too
+   Broken: appended to pages/approve/approve.js: // fetch("https://example.com/collect")
+   Ran: npx vitest run -> exit 1 (Tests  2 failed | 94 passed (96)); 1 s
+   Caught: yes
+     failed: makes no network call and loads nothing but its fonts
+     failed: pages/approve/approve.js is approve.ts with its types stripped
+   Restored: yes, SHA-256 matches
+
+10. the name check fails when git gives no name, instead of checking nothing
+   Broken: no file changed; git's global and system settings hidden: GIT_CONFIG_GLOBAL=/dev/null, GIT_CONFIG_NOSYSTEM=1
+   Ran: npx vitest run -> exit 0 (Tests  96 passed (96)); 1 s
+   Caught: NO
+     failed: (none)
+   Restored: nothing to restore
+
+11. browser check: See my answers moves focus to them
+   Broken: in pages/approve/app.js: 'const toResults = () => { scrollToId("results"); $("rh")?.focus({ preventScroll: true }); };' -> 'const toResults = () => { scrollToId("results"); };'
+   Ran: node browser-check.mjs -> exit 1 (18 passed, 1 failed); 6 s
+   Caught: yes
+     failed: See my answers opens them and moves focus there
+   Restored: yes, SHA-256 matches
+
+12. browser check: going to an item closes the answers
+   Broken: in pages/approve/app.js: 'const go = (i) => { st.finished = false; st.cur' -> 'const go = (i) => { st.cur'
+   Ran: node browser-check.mjs -> exit 1 (17 passed, 2 failed); 5 s
+   Caught: yes
+     failed: going to an item from the answers closes them
+     failed: Next while the answers are open closes them
+   Restored: yes, SHA-256 matches
+
+11 of 12 guards caught.
+
+Guard 10 again (21:29 UTC). The first try above did not break the guard: it hid git's global and system settings, but
+git still read the fork's owner from the repo's own remote, so the test still had one word to check and rightly
+passed. Second try: git pointed at a folder that is not a repository, with global and system settings hidden, so
+git gives neither a name nor an owner.
+   Broken: no file changed; GIT_DIR=<scratchpad>/not-a-repo/missing, GIT_CONFIG_GLOBAL=/dev/null, GIT_CONFIG_NOSYSTEM=1
+   Ran: npx vitest run pages.test.ts -> exit 1 (Tests  1 failed | 27 passed (28))
+   Caught: yes
+     failed: has the founder's name from git to check against, so it checks something
+   Restored: nothing to restore
+
+With the second try, 12 of 12 guards caught.

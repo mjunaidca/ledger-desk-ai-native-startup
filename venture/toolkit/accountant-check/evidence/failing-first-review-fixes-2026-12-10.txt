@@ -1,0 +1,15 @@
+Failing first, 10 December 2026: the three tests added after the second AI's accountant review, run before the fixes.
+Command: npx vitest run close.test.ts book.test.ts
+
+     × names the examples where your choice differs from the rulebook's only by Project or memo 3ms
+     × opens a question to the accountant, needed before a filing, when depreciation isn't posted (D3.4) 5ms
+     × says why P-01 waits in 14900 and N-03 is posted to its usual account (A4.8) 1ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  book.test.ts > differences the trial balance can't show > names the examples where your choice differs from the rulebook's only by Project or memo
+TypeError: projectOnly is not a function
+ FAIL  close.test.ts > what the accountant review found > opens a question to the accountant, needed before a filing, when depreciation isn't posted (D3.4)
+AssertionError: expected undefined to be 'Question open' // Object.is equality
+ FAIL  close.test.ts > what the accountant review found > says why P-01 waits in 14900 and N-03 is posted to its usual account (A4.8)
+AssertionError: expected '7 Nov card line at a hardware store, …' to match /no entry in any closed month/
+ Test Files  2 failed (2)
+      Tests  3 failed | 34 passed (37)

@@ -1,0 +1,59 @@
+Passing run, 10 December 2026, after the review fixes. Command: npx vitest run --reporter=verbose; npx tsc --noEmit
+
+ ✓ sources.test.ts > Rulebook v1 quotes on the sign-off page > each rule quote is in the rulebook, word for word 9ms
+ ✓ sources.test.ts > Rulebook v1 quotes on the sign-off page > each setting shows the rulebook's own name and default 2ms
+ ✓ sources.test.ts > Rulebook v1 quotes on the sign-off page > the client is the made-up business of the worked examples 0ms
+ ✓ sources.test.ts > the worked examples on the booking page > rule, event, entry and check are the approved text, unchanged 2ms
+ ✓ sources.test.ts > the worked examples on the booking page > every account name is the chart's own 19ms
+ ✓ book.test.ts > the twenty examples > are numbered 1 to 20 3ms
+ ✓ book.test.ts > the twenty examples > each structured line matches the entry as written 26ms
+ ✓ book.test.ts > the twenty examples > every entry balances; example 16 shows only the split of $1,120 of wages 1ms
+ ✓ book.test.ts > the choices > exactly one choice is the rulebook's entry, at the place the page says 2ms
+ ✓ book.test.ts > the choices > every other choice balances and says why the rulebook doesn't book it that way 1ms
+ ✓ book.test.ts > the choices > the rulebook's choice is not always in the same place 0ms
+ ✓ book.test.ts > the choices > uses only accounts the page can name 1ms
+ ✓ book.test.ts > the month the twenty entries make > balances, and the checks in the examples hold 0ms
+ ✓ book.test.ts > the month the twenty entries make > shows where your books and the rulebook's differ 1ms
+ ✓ book.test.ts > differences the trial balance can't show > names the examples where your choice differs from the rulebook's only by Project or memo 1ms
+ ✓ close.test.ts > the made-up month adds up > the statement foots for October and November 3ms
+ ✓ close.test.ts > the made-up month adds up > exactly three lines move more than S15, whatever the reviewer corrects 24ms
+ ✓ close.test.ts > the made-up month adds up > the explanations that are fine add up to the change they explain 0ms
+ ✓ close.test.ts > the made-up month adds up > the fuel card shows a second van, not higher prices 0ms
+ ✓ close.test.ts > the made-up month adds up > net income moves only by the corrections the reviewer asks for 1ms
+ ✓ close.test.ts > each slip is a real slip, and its fix fixes it > there are six slips, five fine items and one call 1ms
+ ✓ close.test.ts > each slip is a real slip, and its fix fixes it > J-2058 loses money only because of a cost that belongs to J-2061 1ms
+ ✓ close.test.ts > each slip is a real slip, and its fix fixes it > labor to jobs is $56 short of field wages until the warranty hours are moved 1ms
+ ✓ close.test.ts > each slip is a real slip, and its fix fixes it > the personal charge leaves expenses and the owner's repayment clears 25300 1ms
+ ✓ close.test.ts > each slip is a real slip, and its fix fixes it > the fuel line gets an explanation from the workpaper once sent back 1ms
+ ✓ close.test.ts > working days and carrying flags (A4.5) > counts Monday to Friday after the day asked, skipping Thanksgiving 0ms
+ ✓ close.test.ts > working days and carrying flags (A4.5) > the Pending total is $372, under S15 0ms
+ ✓ close.test.ts > working days and carrying flags (A4.5) > S21: a blocking flag may be carried from five working days after it was asked 0ms
+ ✓ close.test.ts > working days and carrying flags (A4.5) > A4.5.4: no Pending carry above S15 in total, and none at the year-end close 0ms
+ ✓ close.test.ts > working days and carrying flags (A4.5) > A4.5.3: a flag carried at S27 closes is escalated to you 1ms
+ ✓ close.test.ts > working days and carrying flags (A4.5) > the bill held for your answer can't be carried: it was asked today 1ms
+ ✓ close.test.ts > working days and carrying flags (A4.5) > a carry needs a written reason 0ms
+ ✓ close.test.ts > when the month can lock (D4.2, D4.3.2) > at the start, independence, twelve decisions and two flags stand in the way 0ms
+ ✓ close.test.ts > when the month can lock (D4.2, D4.3.2) > a correction needs a written instruction, then your recheck (D4.2.5) 1ms
+ ✓ close.test.ts > when the month can lock (D4.2, D4.3.2) > the careless path can sign: the rules can't see what the reviewer misses 1ms
+ ✓ close.test.ts > when the month can lock (D4.2, D4.3.2) > the careful path can sign and catches all six slips 1ms
+ ✓ close.test.ts > when the month can lock (D4.2, D4.3.2) > waiting for the owner, or holding the bill, keeps the month open 1ms
+ ✓ close.test.ts > when the month can lock (D4.2, D4.3.2) > taking back the send-back removes the held bill and its question 0ms
+ ✓ close.test.ts > when the month can lock (D4.2, D4.3.2) > fine items sent back count as questions asked, not as misses 1ms
+ ✓ close.test.ts > the close record (D4.5) > states every field D4.5 asks for 1ms
+ ✓ close.test.ts > what the accountant review found > opens a question to the accountant, needed before a filing, when depreciation isn't posted (D3.4) 0ms
+ ✓ close.test.ts > what the accountant review found > says why P-01 waits in 14900 and N-03 is posted to its usual account (A4.8) 0ms
+ ✓ pages.test.ts > the close page > pages/close/close.js is close.ts with its types stripped 70ms
+ ✓ pages.test.ts > the close page > its script imports only its own logic file 1ms
+ ✓ pages.test.ts > the close page > makes no network call and loads nothing but its fonts 1ms
+ ✓ pages.test.ts > the close page > has the head claude.ai needs 0ms
+ ✓ pages.test.ts > the close page > never carries the founder's name or the fork's address 1ms
+ ✓ pages.test.ts > the close page > says on the page that the business and its figures are made up 0ms
+ ✓ pages.test.ts > the book page > pages/book/book.js is book.ts with its types stripped 2ms
+ ✓ pages.test.ts > the book page > its script imports only its own logic file 0ms
+ ✓ pages.test.ts > the book page > makes no network call and loads nothing but its fonts 0ms
+ ✓ pages.test.ts > the book page > has the head claude.ai needs 0ms
+ ✓ pages.test.ts > the book page > never carries the founder's name or the fork's address 0ms
+ ✓ pages.test.ts > the book page > says on the page that the business and its figures are made up 0ms
+ Test Files  4 passed (4)
+      Tests  54 passed (54)
+tsc --noEmit: no errors

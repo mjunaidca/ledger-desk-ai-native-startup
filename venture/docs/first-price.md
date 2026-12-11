@@ -106,9 +106,9 @@ The six rows above are the biggest of 34 inputs. Every input for each of the thr
 | Accountant's time (Books checked) | 60 minutes at $40.23 an hour | minutes guessed; rate quoted as a stand-in (a US median wage, not a fee any reviewer has agreed to) | S7 (BLS accountants, May 2025); Upwork CPAs ask $12 to $75 an hour, US-licensed ones $33 and $75 (S17, a live search on 7 December; $33 and $75 were still shown on 10 December, and who holds which licence was not re-read) |
 | Card fee | 2.9% + $0.30 | quoted | S15 (Stripe) |
 | Prices: $149 and $249 up to 400, then $0.25; practice file $25 | | guessed | my decisions, 7 Dec 2026 |
-| Months done a second time at our cost (beside the model, not a line in it) | 5% of months, refunded or not; one more pass of the model work, review and support | guessed | Claude's pick as my developer, which I went through in chat on 10 December 2026, 10 Dec 2026; none yet, a timed pilot (step 26) checks it |
-| Onboarding time (beside the model) | 120 minutes for a new owner, 30 for each new practice client file, spread over 12 months, on top of the support minutes | guessed | Claude's pick as my developer, which I went through in chat on 10 December 2026, 10 Dec 2026; none yet, a timed pilot (step 26) checks it |
-| Review and support minutes above 400 transactions (beside the model) | grow in step with transactions: twice the minutes at 800 | guessed | Claude's pick as my developer, which I went through in chat on 10 December 2026, 10 Dec 2026; none yet, a timed pilot (step 26) checks it |
+| Months done a second time at our cost (beside the model, not a line in it) | 5% of months, refunded or not; one more pass of the model work, review and support | guessed | Claude's pick as my developer, which I went through in chat on 10 December 2026; none yet, a timed pilot (step 26) checks it |
+| Onboarding time (beside the model) | 120 minutes for a new owner, 30 for each new practice client file, spread over 12 months, on top of the support minutes | guessed | Claude's pick as my developer, which I went through in chat on 10 December 2026; none yet, a timed pilot (step 26) checks it |
+| Review and support minutes above 400 transactions (beside the model) | grow in step with transactions: twice the minutes at 800 | guessed | Claude's pick as my developer, which I went through in chat on 10 December 2026; none yet, a timed pilot (step 26) checks it |
 
 ## Not in this model yet
 

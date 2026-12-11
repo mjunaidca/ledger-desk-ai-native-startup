@@ -1,0 +1,97 @@
+# Broken on purpose: each guard of the approve page, its test failing, then the file put back
+# 2026-12-10 20:52 UTC, scratchpad script break_approve_guards.py, npx vitest run <test file>
+# Names read from git are masked as [name]; local paths as <repo> and ~.
+
+1. The plain words name an amount the entry doesn't have
+   Changed approve.ts; ran approve.test.ts: Tests  2 failed | 11 passed (13)
+   failed as it should: name only amounts that are in the event or the entry
+   failed as it should: say every amount the entry records
+   File put back byte for byte: yes (SHA-256 8573a331f59e…)
+
+2. A code creeps into the plain words
+   Changed approve.ts; ran approve.test.ts: Tests  1 failed | 12 passed (13)
+   failed as it should: use no codes or bookkeeping terms
+   File put back byte for byte: yes (SHA-256 8573a331f59e…)
+
+3. A planted slip: item 9 shows one of Claude's wrong entries
+   Changed approve.ts; ran approve.test.ts: Tests  1 failed | 12 passed (13)
+   failed as it should: show what the rulebook records, never a planted slip
+   File put back byte for byte: yes (SHA-256 8573a331f59e…)
+
+4. A disputed rule is dropped (example 19 swapped for 20)
+   Changed approve.ts; ran approve.test.ts: Tests  4 failed | 9 passed (13)
+   failed as it should: are the five disputed rules and five more, in the rulebook's order
+   failed as it should: lists every item, with each answer, reason and note
+   failed as it should: name only amounts that are in the event or the entry
+   failed as it should: say every amount the entry records
+   File put back byte for byte: yes (SHA-256 8573a331f59e…)
+
+5. A send back counts without a reason
+   Changed approve.ts; ran approve.test.ts: Tests  2 failed | 11 passed (13)
+   failed as it should: a send back needs one of the page's reasons; approve and not sure don't
+   failed as it should: tally counts each verdict, and an unfinished send back as still open
+   File put back byte for byte: yes (SHA-256 8573a331f59e…)
+
+6. The copy text asks for a name
+   Changed approve.ts; ran approve.test.ts: Tests  1 failed | 12 passed (13)
+   failed as it should: asks for no name and says the answers approve nothing
+   File put back byte for byte: yes (SHA-256 8573a331f59e…)
+
+7. The copy text keeps a role the page doesn't offer
+   Changed approve.ts; ran approve.test.ts: Tests  1 failed | 12 passed (13)
+   failed as it should: leaves out a role the page doesn't offer
+   File put back byte for byte: yes (SHA-256 8573a331f59e…)
+
+8. A note is no longer cut at 400 characters
+   Changed approve.ts; ran approve.test.ts: Tests  1 failed | 12 passed (13)
+   failed as it should: a note is trimmed, kept on one line and cut at 400 characters
+   File put back byte for byte: yes (SHA-256 8573a331f59e…)
+
+9. The opening grows a second paragraph (50 words before Start)
+   Changed pages/approve/index.html; ran pages.test.ts: Tests  2 failed | 22 passed (24)
+   failed as it should: has at most 40 words before the Start button
+   failed as it should: is a title, one sentence and a Start button
+   File put back byte for byte: yes (SHA-256 da5cec66d0af…)
+
+10. Bookkeeping words in the opening
+   Changed pages/approve/index.html; ran pages.test.ts: Tests  1 failed | 23 passed (24)
+   failed as it should: uses no bookkeeping terms or codes
+   File put back byte for byte: yes (SHA-256 da5cec66d0af…)
+
+11. The foot no longer says answers approve nothing
+   Changed pages/approve/index.html; ran pages.test.ts: Tests  1 failed | 23 passed (24)
+   failed as it should: says the firm is made up, the rules a draft, the plain words Claude's, and that answers approve nothing and stay in this browser
+   File put back byte for byte: yes (SHA-256 da5cec66d0af…)
+
+12. The foot links a page this one replaces
+   Changed pages/approve/index.html; ran pages.test.ts: Tests  1 failed | 23 passed (24)
+   failed as it should: links the price check and neither page it replaces
+   File put back byte for byte: yes (SHA-256 da5cec66d0af…)
+
+13. A hand edit of the page's logic file
+   Changed pages/approve/approve.js; ran pages.test.ts: Tests  1 failed | 23 passed (24)
+   failed as it should: pages/approve/approve.js is approve.ts with its types stripped
+   File put back byte for byte: yes (SHA-256 f6f4933cf55f…)
+
+14. A hand edit of the copied book.js
+   Changed pages/approve/book.js; ran pages.test.ts: Tests  1 failed | 23 passed (24)
+   failed as it should: pages/approve/book.js is book.ts with its types stripped
+   File put back byte for byte: yes (SHA-256 afea522fb29d…)
+
+15. A network call from the page
+   Changed pages/approve/app.js; ran pages.test.ts: Tests  1 failed | 23 passed (24)
+   failed as it should: makes no network call and loads nothing but its fonts
+   File put back byte for byte: yes (SHA-256 d0b4f413da8f…)
+
+16. A second import in the page's script
+   Changed pages/approve/app.js; ran pages.test.ts: Tests  1 failed | 23 passed (24)
+   failed as it should: its script imports only its own logic file
+   File put back byte for byte: yes (SHA-256 d0b4f413da8f…)
+
+17. The fork owner's handle on the page (read from git, masked here)
+   Changed pages/approve/app.js; ran pages.test.ts: Tests  1 failed | 23 passed (24)
+   failed as it should: never carries the founder's name, the fork's owner, its address or a local path
+   File put back byte for byte: yes (SHA-256 d0b4f413da8f…)
+
+After every file was put back, the whole suite: Tests  79 passed (79)
+Every guard caught and every file restored: yes

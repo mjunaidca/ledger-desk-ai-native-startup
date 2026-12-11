@@ -1,0 +1,99 @@
+# cost-model: each guard added in the review fix round, broken on purpose (10 December 2026, 21:28 UTC)
+# Written by Claude, as the founder's developer. For each guard: what was changed, the command run, the
+# checks that failed, and the file put back (SHA-256 compared before and after). 'browser check' guards run
+# npm run browser (Google Chrome, headless); the rest run the vitest suite.
+
+1. counts take whole numbers only
+   Broken: in customer.ts: 'isAmount(v) && (!isWhole(k) || Number.isInteger(v))' -> 'isAmount(v)'
+   Ran: npx vitest run -> exit 1 (Tests  3 failed | 198 passed (201)); 1 s
+   Caught: yes
+     failed: keeps no fraction a browser kept for a count
+     failed: page/customer.js is customer.ts with its types stripped
+     failed: takes whole numbers only for counts: transactions, clients and clients turned away
+   Restored: yes, SHA-256 matches
+
+2. no clients taken back without a review time
+   Broken: in customer.ts: 'const takenBack = closesTheHoursCouldReview === null ? null : Math.min(' -> 'const takenBack = closesTheHoursCouldReview === null ? i.turnedAway : Math.min('
+   Ran: npx vitest run -> exit 1 (Tests  2 failed | 199 passed (201)); 1 s
+   Caught: yes
+     failed: gives no estimate of closes the freed hours could review, or of clients taken back, with no review time
+     failed: page/customer.js is customer.ts with its types stripped
+   Restored: yes, SHA-256 matches
+
+3. an example's headline names it
+   Broken: in customer.ts: 'In the “${from.example}” example' -> 'In this example'
+   Ran: npx vitest run -> exit 1 (Tests  2 failed | 199 passed (201)); 1 s
+   Caught: yes
+     failed: names the example when the numbers are one, and says when the reader changed one
+     failed: page/customer.js is customer.ts with its types stripped
+   Restored: yes, SHA-256 matches
+
+4. a box the page can't use stops counting (vitest)
+   Broken: in page/app.js: 'delete state[key][k];\n        $(`${p}-${k}-r`).value = "0";' -> 'if ("error" in r) return;\n        delete state[key][k];\n        $(`${p}-${k}-r`).value = "0";'
+   Ran: npx vitest run -> exit 1 (Tests  1 failed | 200 passed (201)); 1 s
+   Caught: yes
+     failed: a box the page can't use stops counting, so no earlier result stays on screen
+   Restored: yes, SHA-256 matches
+
+5. a box the page can't use stops counting (browser check)
+   Broken: in page/app.js: 'delete state[key][k];\n        $(`${p}-${k}-r`).value = "0";' -> 'if ("error" in r) return;\n        delete state[key][k];\n        $(`${p}-${k}-r`).value = "0";'
+   Ran: node browser-check.mjs -> exit 1 (15 passed, 5 failed); 1 s
+   Caught: yes
+     failed: a box changed to -1 stops counting: the result goes and the sheet waits
+     failed: the box is marked and the error names it
+     failed: fixing another box keeps the first box's error on screen
+     failed: after a reload the bad box is empty, not its old number
+     failed: a count takes whole numbers only
+   Restored: yes, SHA-256 matches
+
+6. the founder tab takes only the page's own plan names
+   Broken: in page/app.js: 'Object.hasOwn(PLAN_NAMES, sf.plan)' -> 'PLAN_NAMES[sf.plan]'
+   Ran: npx vitest run -> exit 1 (Tests  1 failed | 200 passed (201)); 1 s
+   Caught: yes
+     failed: checks what a browser kept for the founder's tab against the page's own plans, models and controls
+   Restored: yes, SHA-256 matches
+
+7. the waiting note is given the empty boxes, not a count
+   Broken: in page/app.js: 'return wait("o", missing(OWNER_EXAMPLE, state.owner), OWNER_FIELDS)' -> 'return wait("o", missing(OWNER_EXAMPLE, state.owner).length, OWNER_FIELDS.length)'
+   Ran: npx vitest run -> exit 1 (Tests  1 failed | 200 passed (201)); 1 s
+   Caught: yes
+     failed: names the next box to fill while it waits
+   Restored: yes, SHA-256 matches
+
+8. no 'any number of closes' without a review time
+   Broken: in page/app.js: '". With no review time entered, the page can\'t say how many more closes those hours could review."' -> '"any number of closes, since you entered no review time"'
+   Ran: npx vitest run -> exit 1 (Tests  1 failed | 200 passed (201)); 1 s
+   Caught: yes
+     failed: gives no number of closes or clients taken back without a review time
+   Restored: yes, SHA-256 matches
+
+9. the phone-width tabs say who each is for
+   Broken: in page/index.html: '<span class="short">Accounting firm</span>' -> '<span class="short">Practice</span>'
+   Ran: npx vitest run -> exit 1 (Tests  1 failed | 200 passed (201)); 1 s
+   Caught: yes
+     failed: names each phone-width tab for who or what it is
+   Restored: yes, SHA-256 matches
+
+10. a picked plan or model button gets focus back
+   Broken: in page/app.js: 'if (had != null) $(id).querySelector(`button[data-v="${CSS.escape(had)}"]`)?.focus();' -> ''
+   Ran: npx vitest run -> exit 1 (Tests  1 failed | 200 passed (201)); 1 s
+   Caught: yes
+     failed: gives focus back to the plan or model button just picked
+   Restored: yes, SHA-256 matches
+
+11. the network check reads the generated logic files too
+   Broken: appended to page/customer.js: // fetch("https://example.com/collect")
+   Ran: npx vitest run -> exit 1 (Tests  2 failed | 199 passed (201)); 1 s
+   Caught: yes
+     failed: has no network call in any file it runs
+     failed: page/customer.js is customer.ts with its types stripped
+   Restored: yes, SHA-256 matches
+
+12. browser check: the waiting note names the first empty box in the form's order
+   Broken: in page/app.js: 'fields.find(([k]) => left.includes(k))' -> 'fields.find(([k]) => k === left[0])'
+   Ran: node browser-check.mjs -> exit 1 (19 passed, 1 failed); 1 s
+   Caught: yes
+     failed: the waiting note names the first box
+   Restored: yes, SHA-256 matches
+
+12 of 12 guards caught.

@@ -1,0 +1,704 @@
+# accountant-check: the tests for the review fixes, run before the fixes (10 December 2026, 21:20 UTC)
+# Written by Claude, as the founder's developer, after Codex's review of 11 December 2026. Command: npx vitest run
+
+
+ RUN  v5.1.2 <repo>/venture/toolkit/accountant-check
+
+ ❯ approve.test.ts (26 tests | 10 failed) 13ms
+   ❯ the plain words say what the entry means (7)
+     × example 6 sets no due date and claims no listing the entry doesn't make 3ms
+     × example 7 says when the plan becomes income 1ms
+     × example 9 says the part of the bill reduced had no sales tax, not the whole bill 0ms
+     × example 14 is entered once 0ms
+     × example 16 gives wages before deductions, shared out from what payroll recorded 0ms
+     × example 18 is the owner's personal spending and a debt on the business card, not money taken out 0ms
+     × example 19's repayment clears the debt to the owner 0ms
+   ❯ answers (4)
+     × count only the page's own verdicts, never a name every object has 0ms
+   ❯ answers a browser kept (2)
+     × keep only the page's items, verdicts, reasons and written notes 0ms
+     × keep nothing from something that isn't a set of answers 0ms
+ ❯ pages.test.ts (28 tests | 3 failed) 62ms
+   ❯ the approve page after the review (3)
+     × says whose draft rules the AI would follow, and claims no AI recorded anything 2ms
+     × checks what a browser kept with the tested approve.ts, and hands no answers to the host page 0ms
+     × announces what Copy did, for any device, and says plainly where the answers go 0ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 13 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  approve.test.ts > the plain words say what the entry means > example 6 sets no due date and claims no listing the entry doesn't make
+AssertionError: expected 'The full $20,000 as income. Of what t…' not to match /due now|listed by job/
+
+- Expected:
+/due now|listed by job/
+
++ Received:
+"The full $20,000 as income. Of what the customer owes, $18,000 is due now and $2,000 is held back, kept apart and listed by job with the condition and date for its release."
+
+ ❯ approve.test.ts:117:32
+    115|
+    116|   it("example 6 sets no due date and claims no listing the entry doesn…
+    117|     expect(by(6).recorded).not.toMatch(/due now|listed by job/);
+       |                                ^
+    118|   });
+    119|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/13]⎯
+
+ FAIL  approve.test.ts > the plain words say what the entry means > example 7 says when the plan becomes income
+AssertionError: expected '$240 as two visits the business still…' to match /until the visits are done/
+
+- Expected:
+/until the visits are done/
+
++ Received:
+"$240 as two visits the business still owes, not as income yet. Until the card company pays it out, the $240 is counted as money on its way."
+
+ ❯ approve.test.ts:121:28
+    119|
+    120|   it("example 7 says when the plan becomes income", () => {
+    121|     expect(by(7).recorded).toMatch(/until the visits are done/);
+       |                            ^
+    122|   });
+    123|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/13]⎯
+
+ FAIL  approve.test.ts > the plain words say what the entry means > example 9 says the part of the bill reduced had no sales tax, not the whole bill
+AssertionError: expected 'On 18 November, after a complaint, th…' not to match /That bill had no sales tax/
+
+- Expected:
+/That bill had no sales tax/
+
++ Received:
+"On 18 November, after a complaint, the owner agreed to take $150 off a customer's bill. That bill had no sales tax."
+
+ ❯ approve.test.ts:125:32
+    123|
+    124|   it("example 9 says the part of the bill reduced had no sales tax, no…
+    125|     expect(by(9).happened).not.toMatch(/That bill had no sales tax/);
+       |                                ^
+    126|     expect(by(9).happened).toMatch(/part of the bill/);
+    127|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/13]⎯
+
+ FAIL  approve.test.ts > the plain words say what the entry means > example 14 is entered once
+AssertionError: expected '$2,340 as a cost of that job and $2,3…' to match /entered once/
+
+- Expected:
+/entered once/
+
++ Received:
+"$2,340 as a cost of that job and $2,340 owed to the supplier, on the bill's date. Paying it later only settles what is owed; it is never a second cost."
+
+ ❯ approve.test.ts:130:29
+    128|
+    129|   it("example 14 is entered once", () => {
+    130|     expect(by(14).recorded).toMatch(/entered once/);
+       |                             ^
+    131|   });
+    132|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/13]⎯
+
+ FAIL  approve.test.ts > the plain words say what the entry means > example 16 gives wages before deductions, shared out from what payroll recorded
+AssertionError: expected 'In the payroll week to 20 November a …' to match /before deductions/
+
+- Expected:
+/before deductions/
+
++ Received:
+"In the payroll week to 20 November a technician was paid for 40 hours at $28, $1,120 in all: 32 hours on one job, 6 on another and 2 in the shop."
+
+ ❯ approve.test.ts:134:29
+    132|
+    133|   it("example 16 gives wages before deductions, shared out from what p…
+    134|     expect(by(16).happened).toMatch(/before deductions/);
+       |                             ^
+    135|     expect(by(16).recorded).toMatch(/payroll/);
+    136|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/13]⎯
+
+ FAIL  approve.test.ts > the plain words say what the entry means > example 18 is the owner's personal spending and a debt on the business card, not money taken out
+AssertionError: expected '$15.99 as money the owner took for pe…' not to match /money the owner took/
+
+- Expected:
+/money the owner took/
+
++ Received:
+"$15.99 as money the owner took for personal use, not as a business cost, counted in the month's total of personal charges."
+
+ ❯ approve.test.ts:139:33
+    137|
+    138|   it("example 18 is the owner's personal spending and a debt on the bu…
+    139|     expect(by(18).recorded).not.toMatch(/money the owner took/);
+       |                                 ^
+    140|     expect(by(18).recorded).toMatch(/owed on the business card/);
+    141|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/13]⎯
+
+ FAIL  approve.test.ts > the plain words say what the entry means > example 19's repayment clears the debt to the owner
+AssertionError: expected '$96 as a permit cost of that job, and…' to match /clears that debt/
+
+- Expected:
+/clears that debt/
+
++ Received:
+"$96 as a permit cost of that job, and $96 the business owes the owner. Paying the owner back later is not a second cost."
+
+ ❯ approve.test.ts:144:29
+    142|
+    143|   it("example 19's repayment clears the debt to the owner", () => {
+    144|     expect(by(19).recorded).toMatch(/clears that debt/);
+       |                             ^
+    145|   });
+    146| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/13]⎯
+
+ FAIL  approve.test.ts > answers > count only the page's own verdicts, never a name every object has
+TypeError: isVerdict is not a function
+ ❯ approve.test.ts:171:14
+    169|   it("count only the page's own verdicts, never a name every object ha…
+    170|     for (const v of ["toString", "constructor", "__proto__", "hasOwnPr…
+    171|       expect(isVerdict(v), String(v)).toBe(false);
+       |              ^
+    172|       expect(complete({ verdict: v } as never), String(v)).toBe(false);
+    173|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/13]⎯
+
+ FAIL  approve.test.ts > answers a browser kept > keep only the page's items, verdicts, reasons and written notes
+TypeError: cleanAnswers is not a function
+ ❯ approve.test.ts:191:12
+    189|       14: { verdict: "approve", note: "   " },
+    190|     };
+    191|     expect(cleanAnswers(raw)).toEqual({
+       |            ^
+    192|       1: { verdict: "approve", note: "  fine as is " },
+    193|       6: { verdict: "send", reason: "Wrong account", note: "x".repeat(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/13]⎯
+
+ FAIL  approve.test.ts > answers a browser kept > keep nothing from something that isn't a set of answers
+TypeError: cleanAnswers is not a function
+ ❯ approve.test.ts:201:120
+    199|
+    200|   it("keep nothing from something that isn't a set of answers", () => {
+    201|     for (const raw of [null, undefined, "approve", 3, true, JSON.parse…
+       |                                                                                                                        ^
+    202|   });
+    203| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/13]⎯
+
+ FAIL  pages.test.ts > the approve page after the review > says whose draft rules the AI would follow, and claims no AI recorded anything
+AssertionError: expected 'Would you approve it? An AI bookkeepe…' to match /Ledger Desk's draft rules/
+
+- Expected:
+/Ledger Desk's draft rules/
+
++ Received:
+"Would you approve it? An AI bookkeeper recorded 10 everyday jobs for a made-up heating firm. Approve each one, or send it back."
+
+ ❯ pages.test.ts:121:21
+    119|
+    120|   it("says whose draft rules the AI would follow, and claims no AI rec…
+    121|     expect(opening).toMatch(/Ledger Desk's draft rules/);
+       |                     ^
+    122|     expect(opening).toMatch(/would record/);
+    123|     expect(opening).not.toMatch(/\brecorded\b|everyday jobs/);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/13]⎯
+
+ FAIL  pages.test.ts > the approve page after the review > checks what a browser kept with the tested approve.ts, and hands no answers to the host page
+AssertionError: expected '// "Would you approve it?": the page.…' to match /A\.cleanAnswers\(/
+
+- Expected:
+/A\.cleanAnswers\(/
+
++ Received:
+"// \"Would you approve it?\": the page. Written by Claude on 11 December 2026, as the founder's developer.
+// The items, what counts as an answer and the text to copy come from approve.js, the tested approve.ts with its
+// types stripped. Nothing is sent anywhere: answers are kept in this browser's localStorage only.
+import * as A from \"./approve.js\";
+
+{
+  const KEY = \"ledger-desk-approve:v1\";
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>\"']/g, (ch) => ({ \"&\": \"&amp;\", \"<\": \"&lt;\", \">\": \"&gt;\", '\"': \"&quot;\", \"'\": \"&#39;\" })[ch]);
+  const reduced = matchMedia(\"(prefers-reduced-motion: reduce)\");
+  const N = A.ITEMS.length;
+  const KINDS = [\"approve\", \"send\", \"unsure\"];
+  const STAMP = { approve: \"Approved\", send: \"Sent back\", unsure: \"Not sure\" };
+  const MARK = { approve: \"✓\", send: \"↩\", unsure: \"?\" };
+
+  const blank = () => ({ cur: 0, answers: {}, role: \"\", finished: false });
+  let st = blank();
+  let land = null; // the item whose stamp lands on this render
+
+  // What a browser kept is checked before use: only this page's items, verdicts, reasons and roles.
+  const tidy = (s) => {
+    const out = blank();
+    if (!s || typeof s !== \"object\") return out;
+    if (Number.isInteger(s.cur) && s.cur >= 0 && s.cur < N) out.cur = s.cur;
+    for (const item of A.ITEMS) {
+      const a = s.answers?.[item.n];
+      if (!a || !A.VERDICTS[a.verdict]) continue;
+      out.answers[item.n] = { verdict: a.verdict };
+      if (a.verdict === \"send\" && A.REASONS.includes(a.reason)) out.answers[item.n].reason = a.reason;
+      if (typeof a.note === \"string\" && a.note.trim()) out.answers[item.n].note = a.note.slice(0, 400);
+    }
+    if (A.ROLES.includes(s.role)) out.role = s.role;
+    out.finished = s.finished === true;
+    return out;
+  };
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch { /* private mode: the page still works */ } };
+  const load = () => { try { st = tidy(JSON.parse(localStorage.getItem(KEY) || \"null\")); } catch { st = blank(); } };
+
+  const btn = (text, act, id = \"\", cls = \"\", extra = \"\") => `<button type=\"button\" class=\"btn ${cls}\" data-act=\"${act}\" data-id=\"${esc(id)}\" ${extra}>${text}</button>`;
+  const label = (acct) => (acct === \"PAYROLL\" ? \"Payroll run’s gross wages (shown so the split balances)\" : `${acct} ${A.ACCOUNTS[acct] ?? \"\"}`);
+  const done = (n) => (A.complete(st.answers[n]) ? st.answers[n].verdict : \"\");
+
+  // ---------- the strip of ten ----------
+  function strip() {
+    return A.ITEMS.map((item, i) => {
+      const v = done(item.n);
+      const aria = `Item ${i + 1}: ${v ? STAMP[v].toLowerCase() : \"not answered yet\"}`;
+      return `<button type=\"button\" class=\"cell ${v} ${i === st.cur ? \"cur\" : \"\"}\" data-act=\"go\" data-id=\"${i}\" aria-label=\"${esc(aria)}\" ${i === st.cur ? 'aria-current=\"step\"' : \"\"}>` +
+        `<span>${i + 1}</span><span class=\"g\" aria-hidden=\"true\">${v ? MARK[v] : \"\"}</span></button>`;
+    }).join(\"\");
+  }
+
+  // ---------- the voucher ----------
+  function entry(item) {
+    const rows = item.lines.map((l) => `<span class=\"jl ${l.cr ? \"c\" : \"\"} ${l.outside ? \"out\" : \"\"}\"><span class=\"a\">${esc(label(l.acct))}${l.job ? ` <span class=\"job\">${esc(l.job)}</span>` : \"\"}</span><span>${l.dr ? A.money(l.dr) : \"\"}</span><span>${l.cr ? A.money(l.cr) : \"\"}</span></span>`).join(\"\");
+    return `<details><summary>Show the entry (for accountants)</summary>` +
+      `<p class=\"as\">The event as the rulebook writes it: ${esc(item.event)}</p>` +
+      `<span class=\"jl h\"><span>Account</span><span>Debit</span><span>Credit</span></span>${rows}` +
+      (item.memo ? `<p class=\"memo\">${esc(item.memo)}</p>` : \"\") +
+      `<p class=\"as\" style=\"margin-top:8px\">The rulebook’s entry: ${esc(item.entry)}</p></details>`;
+  }
+
+  function voucher() {
+    const item = A.ITEMS[st.cur];
+    const a = st.answers[item.n];
+    const v = a?.verdict ?? \"\";
+    const stamp = A.complete(a) ? `<span class=\"stamp ${v} ${land === item.n ? \"land\" : \"\"}\" aria-hidden=\"true\">${STAMP[v]}</span>` : \"\";
+    const verdict = (k) => `<button type=\"button\" class=\"v ${k}\" data-act=\"verdict\" data-id=\"${k}\" aria-pressed=\"${v === k}\">${A.VERDICTS[k]}</button>`;
+    const reasons = v === \"send\"
+      ? `<fieldset><legend>Why are you sending it back?</legend><div class=\"chips\">${A.REASONS.map((r) => `<button type=\"button\" class=\"chip\" data-act=\"reason\" data-id=\"${esc(r)}\" aria-pressed=\"${a.reason === r}\">${esc(r)}</button>`).join(\"\")}</div>` +
+        (a.reason ? \"\" : `<p class=\"need\" style=\"margin-top:8px\">Pick a reason to finish this answer.</p>`) + `</fieldset>`
+      : \"\";
+    const note = v ? `<div><label class=\"nlabel\" for=\"note\">Your note <span class=\"small\">(optional)</span></label><textarea id=\"note\" data-note=\"${item.n}\" maxlength=\"400\" placeholder=\"What you’d change, or what it depends on. No names or client details, please.\">${esc(a.note ?? \"\")}</textarea></div>` : \"\";
+    const last = st.cur === N - 1;
+    return `<section class=\"voucher\" aria-labelledby=\"vh\">${stamp}` +
+      `<span class=\"ref\" id=\"vh\" tabindex=\"-1\">Item ${st.cur + 1} of ${N}</span>` +
+      `<h3 class=\"label\">What happened</h3><p class=\"happened\">${esc(item.happened)}</p>` +
+      `<h3 class=\"label\">What the AI recorded</h3><p class=\"recorded\">${esc(item.recorded)}</p>` +
+      `<h3 class=\"label\">The rule it followed</h3><p class=\"rule\">Draft Rulebook v1, worked example ${item.n}: ${esc(item.rule)}. Its check: <q>${esc(item.check)}</q></p>` +
+      entry(item) +
+      `<div class=\"ask\"><fieldset><legend>Would you approve this for a real client’s books?</legend><div class=\"verdicts\">${KINDS.map(verdict).join(\"\")}</div></fieldset>` +
+      (reasons || note ? `<div class=\"more\">${reasons}${note}</div>` : \"\") + `</div>` +
+      `<div class=\"acts\">${btn(\"← Previous\", \"prev\", \"\", \"\", st.cur === 0 ? \"disabled\" : \"\")}` +
+      (last ? btn(\"See my answers\", \"finish\", \"\", \"pri\") : btn(\"Next item →\", \"next\", \"\", A.complete(a) ? \"pri\" : \"\")) + `</div></section>`;
+  }
+
+  // ---------- the tally ----------
+  function side() {
+    const t = A.tally(st.answers);
+    return `<div class=\"panel\"><h2>Your answers so far</h2>` +
+      `<div class=\"figs\"><div class=\"approve\">Approved<b>${t.approve}</b></div><div class=\"send\">Sent back<b>${t.send}</b></div><div class=\"unsure\">Not sure<b>${t.unsure}</b></div><div>Still to answer<b>${t.open}</b></div></div>` +
+      `<ul class=\"how\"><li><b>Approve</b> if you would accept it this way for a real client.</li><li><b>Send back</b> if you wouldn’t, and say why.</li><li><b>Not sure</b> if it depends on something.</li></ul>` +
+      btn(t.open ? `See my answers (${t.open} still open)` : \"See my answers\", \"finish\", \"\", t.open ? \"\" : \"pri\") + `</div>`;
+  }
+
+  // ---------- the answers ----------
+  function results() {
+    const t = A.tally(st.answers);
+    const of = (k) => A.ITEMS.filter((item) => done(item.n) === k);
+    const li = (item) => {
+      const a = st.answers[item.n];
+      const note = A.cleanNote(a.note ?? \"\");
+      return `<li><button type=\"button\" data-act=\"go\" data-id=\"${A.ITEMS.indexOf(item)}\">${item.n}. ${esc(item.rule)}</button>` +
+        (a.verdict === \"send\" ? `<br><span class=\"pill\">${esc(a.reason)}</span>` : \"\") + (note ? `<br><q>${esc(note)}</q>` : \"\") + `</li>`;
+    };
+    const list = (title, xs) => `<h3>${title}</h3>` + (xs.length ? `<ul class=\"res\">${xs.map(li).join(\"\")}</ul>` : `<p style=\"margin:8px 0 18px\">None.</p>`);
+    const role = (r) => `<button type=\"button\" class=\"chip role\" data-act=\"role\" data-id=\"${esc(r)}\" aria-pressed=\"${st.role === r}\">${esc(r)}</button>`;
+    return `<div class=\"wrap\"><div class=\"headline\"><div class=\"big\">${t.approve} of ${N}</div><div><h2>approved${t.open ? `, ${t.open} still to answer` : \"\"}</h2>` +
+      `<p style=\"margin-top:8px\">You sent back ${t.send} and weren’t sure about ${t.unsure}. Where you differ from the draft rulebook is what Ledger Desk most needs to hear.</p></div></div>` +
+      `<div class=\"cols\"><div>${list(\"Sent back\", of(\"send\"))}${list(\"Not sure\", of(\"unsure\"))}</div>` +
+      `<div><fieldset><legend>You are <span class=\"small\">(optional)</span></legend><div class=\"chips\">${A.ROLES.map(role).join(\"\")}</div></fieldset>` +
+      `<h3 style=\"margin-top:20px\">Your answers to send</h3><textarea class=\"summary\" id=\"summary\" readonly aria-label=\"Your answers to send\">${esc(A.answerText(st.answers, st.role))}</textarea>` +
+      `<div class=\"acts\" style=\"justify-content:flex-start\">${btn(\"Copy my answers\", \"copy\", \"\", \"pri\")}${btn(\"Back to the items\", \"back\")}${btn(\"Start again\", \"reset\", \"\", \"link\")}</div>` +
+      `<p class=\"small\" id=\"copied\" style=\"margin-top:8px\">No name is asked. Nothing leaves your browser unless you paste it somewhere.</p></div></div></div>`;
+  }
+
+  // ---------- render and act ----------
+  function render() {
+    $(\"strip\").innerHTML = strip();
+    $(\"voucher\").innerHTML = voucher();
+    $(\"side\").innerHTML = side();
+    const r = $(\"results\");
+    if (st.finished) { r.hidden = false; r.innerHTML = results(); } else { r.hidden = true; r.innerHTML = \"\"; }
+    const t = A.tally(st.answers);
+    $(\"mbar\").innerHTML = `<span>Item ${st.cur + 1} of ${N} · ${t.approve} approved · ${t.send} sent back</span>` +
+      `<button type=\"button\" data-act=\"${st.finished ? \"results\" : \"finish\"}\">${st.finished ? \"My answers\" : \"See my answers\"}</button>`;
+    land = null;
+    save();
+  }
+
+  const scrollToId = (id) => $(id)?.scrollIntoView({ behavior: reduced.matches ? \"auto\" : \"smooth\", block: \"start\" });
+  const toVoucher = () => {
+    const r = $(\"voucher\").getBoundingClientRect();
+    if (r.top < 0 || r.top > innerHeight * 0.6) scrollToId(\"voucher\");
+    $(\"vh\")?.focus({ preventScroll: true });
+  };
+  const go = (i) => { st.cur = Math.min(N - 1, Math.max(0, i)); render(); toVoucher(); };
+  const refocus = (where, act, id) => $(where)?.querySelector(`button[data-act=\"${act}\"][data-id=\"${CSS.escape(id)}\"]`)?.focus();
+
+  function act(name, id) {
+    const item = A.ITEMS[st.cur];
+    switch (name) {
+      case \"start\": scrollToId(\"voucher\"); $(\"vh\")?.focus({ preventScroll: true }); return;
+      case \"verdict\": {
+        if (!A.VERDICTS[id]) return;
+        const before = st.answers[item.n];
+        const was = A.complete(before) ? before.verdict : \"\";
+        st.answers[item.n] = { verdict: id };
+        if (id === \"send\" && before?.reason) st.answers[item.n].reason = before.reason;
+        if (before?.note) st.answers[item.n].note = before.note;
+        const now = A.complete(st.answers[item.n]);
+        land = now && was !== id ? item.n : null;
+        render();
+        refocus(\"voucher\", \"verdict\", id);
+        $(\"live\").textContent = now ? `${STAMP[id]}.` : \"Pick a reason for sending it back.\";
+        return;
+      }
+      case \"reason\": {
+        const a = st.answers[item.n];
+        if (!a || a.verdict !== \"send\" || !A.REASONS.includes(id)) return;
+        land = a.reason ? null : item.n;
+        a.reason = id;
+        render();
+        refocus(\"voucher\", \"reason\", id);
+        $(\"live\").textContent = `Sent back: ${id}.`;
+        return;
+      }
+      case \"prev\": go(st.cur - 1); return;
+      case \"next\": go(st.cur + 1); return;
+      case \"go\": st.finished = false; go(Number(id)); return;
+      case \"finish\": st.finished = true; render(); scrollToId(\"results\"); return;
+      case \"results\": scrollToId(\"results\"); return;
+      case \"back\": st.finished = false; render(); scrollToId(\"voucher\"); return;
+      case \"role\":
+        st.role = st.role === id || !A.ROLES.includes(id) ? \"\" : id;
+        render();
+        refocus(\"results\", \"role\", id);
+        return;
+      case \"reset\":
+        try { localStorage.removeItem(KEY); } catch { /* nothing kept */ }
+        st = blank(); render(); window.scrollTo({ top: 0 }); return;
+      case \"copy\": copy(); return;
+      default:
+    }
+  }
+
+  function copy() {
+    const box = $(\"summary\");
+    const text = A.answerText(st.answers, st.role);
+    const say = (msg) => { const p = $(\"copied\"); if (p) p.textContent = msg; };
+    const fallback = () => { box?.focus(); box?.select(); say(\"Your browser didn’t allow copying, so the text is selected: copy it with your keyboard.\"); };
+    if (navigator.clipboard?.writeText) navigator.clipboard.writeText(text).then(() => say(\"Copied. Paste it into your reply; please leave out names and client details.\"), fallback);
+    else fallback();
+  }
+
+  document.addEventListener(\"click\", (e) => {
+    const b = e.target.closest(\"button[data-act]\");
+    if (b && !b.disabled) act(b.dataset.act, b.dataset.id);
+  });
+  document.addEventListener(\"input\", (e) => {
+    const t = e.target;
+    if (!t.dataset?.note) return;
+    const a = st.answers[Number(t.dataset.note)];
+    if (!a) return;
+    if (t.value.trim()) a.note = t.value.slice(0, 400); else delete a.note;
+    save();
+    const box = $(\"summary\");
+    if (box) box.value = A.answerText(st.answers, st.role);
+  });
+  document.addEventListener(\"keydown\", (ev) => {
+    if (ev.metaKey || ev.ctrlKey || ev.altKey || ev.target.closest?.(\"textarea, input, summary\")) return;
+    if (ev.key === \"ArrowRight\" && st.cur < N - 1) { ev.preventDefault(); act(\"next\"); }
+    else if (ev.key === \"ArrowLeft\" && st.cur > 0) { ev.preventDefault(); act(\"prev\"); }
+  });
+
+  const boot = (data) => {
+    if (data && data.st) st = tidy(data.st); else load();
+    render();
+  };
+  window.claude?.hot?.snapshot?.(() => ({ st: JSON.parse(JSON.stringify(st)) }));
+  if (window.claude?.hot?.ready) window.claude.hot.ready(boot); else boot(window.claude?.hot?.data ?? {});
+}
+"
+
+ ❯ pages.test.ts:129:17
+    127|
+    128|   it("checks what a browser kept with the tested approve.ts, and hands…
+    129|     expect(app).toMatch(/A\.cleanAnswers\(/);
+       |                 ^
+    130|     expect(app).not.toMatch(/A\.VERDICTS\[/);
+    131|     expect(app).not.toMatch(/claude\??\.hot/);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/13]⎯
+
+ FAIL  pages.test.ts > the approve page after the review > announces what Copy did, for any device, and says plainly where the answers go
+AssertionError: expected '// "Would you approve it?": the page.…' to match /id="copied"[^>]*role="status"/
+
+- Expected:
+/id="copied"[^>]*role="status"/
+
++ Received:
+"// \"Would you approve it?\": the page. Written by Claude on 11 December 2026, as the founder's developer.
+// The items, what counts as an answer and the text to copy come from approve.js, the tested approve.ts with its
+// types stripped. Nothing is sent anywhere: answers are kept in this browser's localStorage only.
+import * as A from \"./approve.js\";
+
+{
+  const KEY = \"ledger-desk-approve:v1\";
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>\"']/g, (ch) => ({ \"&\": \"&amp;\", \"<\": \"&lt;\", \">\": \"&gt;\", '\"': \"&quot;\", \"'\": \"&#39;\" })[ch]);
+  const reduced = matchMedia(\"(prefers-reduced-motion: reduce)\");
+  const N = A.ITEMS.length;
+  const KINDS = [\"approve\", \"send\", \"unsure\"];
+  const STAMP = { approve: \"Approved\", send: \"Sent back\", unsure: \"Not sure\" };
+  const MARK = { approve: \"✓\", send: \"↩\", unsure: \"?\" };
+
+  const blank = () => ({ cur: 0, answers: {}, role: \"\", finished: false });
+  let st = blank();
+  let land = null; // the item whose stamp lands on this render
+
+  // What a browser kept is checked before use: only this page's items, verdicts, reasons and roles.
+  const tidy = (s) => {
+    const out = blank();
+    if (!s || typeof s !== \"object\") return out;
+    if (Number.isInteger(s.cur) && s.cur >= 0 && s.cur < N) out.cur = s.cur;
+    for (const item of A.ITEMS) {
+      const a = s.answers?.[item.n];
+      if (!a || !A.VERDICTS[a.verdict]) continue;
+      out.answers[item.n] = { verdict: a.verdict };
+      if (a.verdict === \"send\" && A.REASONS.includes(a.reason)) out.answers[item.n].reason = a.reason;
+      if (typeof a.note === \"string\" && a.note.trim()) out.answers[item.n].note = a.note.slice(0, 400);
+    }
+    if (A.ROLES.includes(s.role)) out.role = s.role;
+    out.finished = s.finished === true;
+    return out;
+  };
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch { /* private mode: the page still works */ } };
+  const load = () => { try { st = tidy(JSON.parse(localStorage.getItem(KEY) || \"null\")); } catch { st = blank(); } };
+
+  const btn = (text, act, id = \"\", cls = \"\", extra = \"\") => `<button type=\"button\" class=\"btn ${cls}\" data-act=\"${act}\" data-id=\"${esc(id)}\" ${extra}>${text}</button>`;
+  const label = (acct) => (acct === \"PAYROLL\" ? \"Payroll run’s gross wages (shown so the split balances)\" : `${acct} ${A.ACCOUNTS[acct] ?? \"\"}`);
+  const done = (n) => (A.complete(st.answers[n]) ? st.answers[n].verdict : \"\");
+
+  // ---------- the strip of ten ----------
+  function strip() {
+    return A.ITEMS.map((item, i) => {
+      const v = done(item.n);
+      const aria = `Item ${i + 1}: ${v ? STAMP[v].toLowerCase() : \"not answered yet\"}`;
+      return `<button type=\"button\" class=\"cell ${v} ${i === st.cur ? \"cur\" : \"\"}\" data-act=\"go\" data-id=\"${i}\" aria-label=\"${esc(aria)}\" ${i === st.cur ? 'aria-current=\"step\"' : \"\"}>` +
+        `<span>${i + 1}</span><span class=\"g\" aria-hidden=\"true\">${v ? MARK[v] : \"\"}</span></button>`;
+    }).join(\"\");
+  }
+
+  // ---------- the voucher ----------
+  function entry(item) {
+    const rows = item.lines.map((l) => `<span class=\"jl ${l.cr ? \"c\" : \"\"} ${l.outside ? \"out\" : \"\"}\"><span class=\"a\">${esc(label(l.acct))}${l.job ? ` <span class=\"job\">${esc(l.job)}</span>` : \"\"}</span><span>${l.dr ? A.money(l.dr) : \"\"}</span><span>${l.cr ? A.money(l.cr) : \"\"}</span></span>`).join(\"\");
+    return `<details><summary>Show the entry (for accountants)</summary>` +
+      `<p class=\"as\">The event as the rulebook writes it: ${esc(item.event)}</p>` +
+      `<span class=\"jl h\"><span>Account</span><span>Debit</span><span>Credit</span></span>${rows}` +
+      (item.memo ? `<p class=\"memo\">${esc(item.memo)}</p>` : \"\") +
+      `<p class=\"as\" style=\"margin-top:8px\">The rulebook’s entry: ${esc(item.entry)}</p></details>`;
+  }
+
+  function voucher() {
+    const item = A.ITEMS[st.cur];
+    const a = st.answers[item.n];
+    const v = a?.verdict ?? \"\";
+    const stamp = A.complete(a) ? `<span class=\"stamp ${v} ${land === item.n ? \"land\" : \"\"}\" aria-hidden=\"true\">${STAMP[v]}</span>` : \"\";
+    const verdict = (k) => `<button type=\"button\" class=\"v ${k}\" data-act=\"verdict\" data-id=\"${k}\" aria-pressed=\"${v === k}\">${A.VERDICTS[k]}</button>`;
+    const reasons = v === \"send\"
+      ? `<fieldset><legend>Why are you sending it back?</legend><div class=\"chips\">${A.REASONS.map((r) => `<button type=\"button\" class=\"chip\" data-act=\"reason\" data-id=\"${esc(r)}\" aria-pressed=\"${a.reason === r}\">${esc(r)}</button>`).join(\"\")}</div>` +
+        (a.reason ? \"\" : `<p class=\"need\" style=\"margin-top:8px\">Pick a reason to finish this answer.</p>`) + `</fieldset>`
+      : \"\";
+    const note = v ? `<div><label class=\"nlabel\" for=\"note\">Your note <span class=\"small\">(optional)</span></label><textarea id=\"note\" data-note=\"${item.n}\" maxlength=\"400\" placeholder=\"What you’d change, or what it depends on. No names or client details, please.\">${esc(a.note ?? \"\")}</textarea></div>` : \"\";
+    const last = st.cur === N - 1;
+    return `<section class=\"voucher\" aria-labelledby=\"vh\">${stamp}` +
+      `<span class=\"ref\" id=\"vh\" tabindex=\"-1\">Item ${st.cur + 1} of ${N}</span>` +
+      `<h3 class=\"label\">What happened</h3><p class=\"happened\">${esc(item.happened)}</p>` +
+      `<h3 class=\"label\">What the AI recorded</h3><p class=\"recorded\">${esc(item.recorded)}</p>` +
+      `<h3 class=\"label\">The rule it followed</h3><p class=\"rule\">Draft Rulebook v1, worked example ${item.n}: ${esc(item.rule)}. Its check: <q>${esc(item.check)}</q></p>` +
+      entry(item) +
+      `<div class=\"ask\"><fieldset><legend>Would you approve this for a real client’s books?</legend><div class=\"verdicts\">${KINDS.map(verdict).join(\"\")}</div></fieldset>` +
+      (reasons || note ? `<div class=\"more\">${reasons}${note}</div>` : \"\") + `</div>` +
+      `<div class=\"acts\">${btn(\"← Previous\", \"prev\", \"\", \"\", st.cur === 0 ? \"disabled\" : \"\")}` +
+      (last ? btn(\"See my answers\", \"finish\", \"\", \"pri\") : btn(\"Next item →\", \"next\", \"\", A.complete(a) ? \"pri\" : \"\")) + `</div></section>`;
+  }
+
+  // ---------- the tally ----------
+  function side() {
+    const t = A.tally(st.answers);
+    return `<div class=\"panel\"><h2>Your answers so far</h2>` +
+      `<div class=\"figs\"><div class=\"approve\">Approved<b>${t.approve}</b></div><div class=\"send\">Sent back<b>${t.send}</b></div><div class=\"unsure\">Not sure<b>${t.unsure}</b></div><div>Still to answer<b>${t.open}</b></div></div>` +
+      `<ul class=\"how\"><li><b>Approve</b> if you would accept it this way for a real client.</li><li><b>Send back</b> if you wouldn’t, and say why.</li><li><b>Not sure</b> if it depends on something.</li></ul>` +
+      btn(t.open ? `See my answers (${t.open} still open)` : \"See my answers\", \"finish\", \"\", t.open ? \"\" : \"pri\") + `</div>`;
+  }
+
+  // ---------- the answers ----------
+  function results() {
+    const t = A.tally(st.answers);
+    const of = (k) => A.ITEMS.filter((item) => done(item.n) === k);
+    const li = (item) => {
+      const a = st.answers[item.n];
+      const note = A.cleanNote(a.note ?? \"\");
+      return `<li><button type=\"button\" data-act=\"go\" data-id=\"${A.ITEMS.indexOf(item)}\">${item.n}. ${esc(item.rule)}</button>` +
+        (a.verdict === \"send\" ? `<br><span class=\"pill\">${esc(a.reason)}</span>` : \"\") + (note ? `<br><q>${esc(note)}</q>` : \"\") + `</li>`;
+    };
+    const list = (title, xs) => `<h3>${title}</h3>` + (xs.length ? `<ul class=\"res\">${xs.map(li).join(\"\")}</ul>` : `<p style=\"margin:8px 0 18px\">None.</p>`);
+    const role = (r) => `<button type=\"button\" class=\"chip role\" data-act=\"role\" data-id=\"${esc(r)}\" aria-pressed=\"${st.role === r}\">${esc(r)}</button>`;
+    return `<div class=\"wrap\"><div class=\"headline\"><div class=\"big\">${t.approve} of ${N}</div><div><h2>approved${t.open ? `, ${t.open} still to answer` : \"\"}</h2>` +
+      `<p style=\"margin-top:8px\">You sent back ${t.send} and weren’t sure about ${t.unsure}. Where you differ from the draft rulebook is what Ledger Desk most needs to hear.</p></div></div>` +
+      `<div class=\"cols\"><div>${list(\"Sent back\", of(\"send\"))}${list(\"Not sure\", of(\"unsure\"))}</div>` +
+      `<div><fieldset><legend>You are <span class=\"small\">(optional)</span></legend><div class=\"chips\">${A.ROLES.map(role).join(\"\")}</div></fieldset>` +
+      `<h3 style=\"margin-top:20px\">Your answers to send</h3><textarea class=\"summary\" id=\"summary\" readonly aria-label=\"Your answers to send\">${esc(A.answerText(st.answers, st.role))}</textarea>` +
+      `<div class=\"acts\" style=\"justify-content:flex-start\">${btn(\"Copy my answers\", \"copy\", \"\", \"pri\")}${btn(\"Back to the items\", \"back\")}${btn(\"Start again\", \"reset\", \"\", \"link\")}</div>` +
+      `<p class=\"small\" id=\"copied\" style=\"margin-top:8px\">No name is asked. Nothing leaves your browser unless you paste it somewhere.</p></div></div></div>`;
+  }
+
+  // ---------- render and act ----------
+  function render() {
+    $(\"strip\").innerHTML = strip();
+    $(\"voucher\").innerHTML = voucher();
+    $(\"side\").innerHTML = side();
+    const r = $(\"results\");
+    if (st.finished) { r.hidden = false; r.innerHTML = results(); } else { r.hidden = true; r.innerHTML = \"\"; }
+    const t = A.tally(st.answers);
+    $(\"mbar\").innerHTML = `<span>Item ${st.cur + 1} of ${N} · ${t.approve} approved · ${t.send} sent back</span>` +
+      `<button type=\"button\" data-act=\"${st.finished ? \"results\" : \"finish\"}\">${st.finished ? \"My answers\" : \"See my answers\"}</button>`;
+    land = null;
+    save();
+  }
+
+  const scrollToId = (id) => $(id)?.scrollIntoView({ behavior: reduced.matches ? \"auto\" : \"smooth\", block: \"start\" });
+  const toVoucher = () => {
+    const r = $(\"voucher\").getBoundingClientRect();
+    if (r.top < 0 || r.top > innerHeight * 0.6) scrollToId(\"voucher\");
+    $(\"vh\")?.focus({ preventScroll: true });
+  };
+  const go = (i) => { st.cur = Math.min(N - 1, Math.max(0, i)); render(); toVoucher(); };
+  const refocus = (where, act, id) => $(where)?.querySelector(`button[data-act=\"${act}\"][data-id=\"${CSS.escape(id)}\"]`)?.focus();
+
+  function act(name, id) {
+    const item = A.ITEMS[st.cur];
+    switch (name) {
+      case \"start\": scrollToId(\"voucher\"); $(\"vh\")?.focus({ preventScroll: true }); return;
+      case \"verdict\": {
+        if (!A.VERDICTS[id]) return;
+        const before = st.answers[item.n];
+        const was = A.complete(before) ? before.verdict : \"\";
+        st.answers[item.n] = { verdict: id };
+        if (id === \"send\" && before?.reason) st.answers[item.n].reason = before.reason;
+        if (before?.note) st.answers[item.n].note = before.note;
+        const now = A.complete(st.answers[item.n]);
+        land = now && was !== id ? item.n : null;
+        render();
+        refocus(\"voucher\", \"verdict\", id);
+        $(\"live\").textContent = now ? `${STAMP[id]}.` : \"Pick a reason for sending it back.\";
+        return;
+      }
+      case \"reason\": {
+        const a = st.answers[item.n];
+        if (!a || a.verdict !== \"send\" || !A.REASONS.includes(id)) return;
+        land = a.reason ? null : item.n;
+        a.reason = id;
+        render();
+        refocus(\"voucher\", \"reason\", id);
+        $(\"live\").textContent = `Sent back: ${id}.`;
+        return;
+      }
+      case \"prev\": go(st.cur - 1); return;
+      case \"next\": go(st.cur + 1); return;
+      case \"go\": st.finished = false; go(Number(id)); return;
+      case \"finish\": st.finished = true; render(); scrollToId(\"results\"); return;
+      case \"results\": scrollToId(\"results\"); return;
+      case \"back\": st.finished = false; render(); scrollToId(\"voucher\"); return;
+      case \"role\":
+        st.role = st.role === id || !A.ROLES.includes(id) ? \"\" : id;
+        render();
+        refocus(\"results\", \"role\", id);
+        return;
+      case \"reset\":
+        try { localStorage.removeItem(KEY); } catch { /* nothing kept */ }
+        st = blank(); render(); window.scrollTo({ top: 0 }); return;
+      case \"copy\": copy(); return;
+      default:
+    }
+  }
+
+  function copy() {
+    const box = $(\"summary\");
+    const text = A.answerText(st.answers, st.role);
+    const say = (msg) => { const p = $(\"copied\"); if (p) p.textContent = msg; };
+    const fallback = () => { box?.focus(); box?.select(); say(\"Your browser didn’t allow copying, so the text is selected: copy it with your keyboard.\"); };
+    if (navigator.clipboard?.writeText) navigator.clipboard.writeText(text).then(() => say(\"Copied. Paste it into your reply; please leave out names and client details.\"), fallback);
+    else fallback();
+  }
+
+  document.addEventListener(\"click\", (e) => {
+    const b = e.target.closest(\"button[data-act]\");
+    if (b && !b.disabled) act(b.dataset.act, b.dataset.id);
+  });
+  document.addEventListener(\"input\", (e) => {
+    const t = e.target;
+    if (!t.dataset?.note) return;
+    const a = st.answers[Number(t.dataset.note)];
+    if (!a) return;
+    if (t.value.trim()) a.note = t.value.slice(0, 400); else delete a.note;
+    save();
+    const box = $(\"summary\");
+    if (box) box.value = A.answerText(st.answers, st.role);
+  });
+  document.addEventListener(\"keydown\", (ev) => {
+    if (ev.metaKey || ev.ctrlKey || ev.altKey || ev.target.closest?.(\"textarea, input, summary\")) return;
+    if (ev.key === \"ArrowRight\" && st.cur < N - 1) { ev.preventDefault(); act(\"next\"); }
+    else if (ev.key === \"ArrowLeft\" && st.cur > 0) { ev.preventDefault(); act(\"prev\"); }
+  });
+
+  const boot = (data) => {
+    if (data && data.st) st = tidy(data.st); else load();
+    render();
+  };
+  window.claude?.hot?.snapshot?.(() => ({ st: JSON.parse(JSON.stringify(st)) }));
+  if (window.claude?.hot?.ready) window.claude.hot.ready(boot); else boot(window.claude?.hot?.data ?? {});
+}
+"
+
+ ❯ pages.test.ts:135:17
+    133|
+    134|   it("announces what Copy did, for any device, and says plainly where …
+    135|     expect(app).toMatch(/id="copied"[^>]*role="status"/);
+       |                 ^
+    136|     expect(app).not.toMatch(/with your keyboard/);
+    137|     expect(app).not.toMatch(/Nothing leaves your browser/);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/13]⎯
+
+
+ Test Files  2 failed | 3 passed (5)
+      Tests  13 failed | 83 passed (96)
+   Start at  02:20:10
+   Duration  393ms (transform 38%, tests 32%, import 27%, worker 2%)
+

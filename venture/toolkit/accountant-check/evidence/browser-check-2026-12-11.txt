@@ -1,0 +1,24 @@
+# accountant-check: browser check after the review fixes (10 December 2026, 21:26 UTC)
+# Command: npm run browser (node browser-check.mjs; Google Chrome, headless, through a global Playwright; outside requests blocked)
+
+PASS  the opening says whose draft rules the AI would follow
+PASS  item 1 shows what the AI would record
+PASS  a send back without a reason doesn't count yet
+PASS  with a reason it counts
+PASS  a note that looks like page code stays text
+PASS  the right arrow moves to the next item and focus follows
+PASS  See my answers opens them and moves focus there
+PASS  the answers show the note as text
+PASS  going to an item from the answers closes them
+PASS  a note typed while the answers are open shows in them at once
+PASS  Back to the items closes the answers and focus goes to the item
+PASS  Next while the answers are open closes them
+PASS  Copy says it copied, as a status a screen reader announces
+PASS  the copied text is the answers, with the note as typed
+PASS  when copying is refused, the text is selected and the message fits any device
+PASS  Start again clears the answers and puts focus on Start
+PASS  answers a browser kept with names every object has don't stop the page
+PASS  no request left the page except for its fonts
+PASS  no script error
+
+19 passed, 0 failed

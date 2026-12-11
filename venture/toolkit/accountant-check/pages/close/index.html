@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ledger Desk month sign-off</title>
+<meta name="claude:search" content="An interactive month-end review for accountants. You review a made-up HVAC contractor's November close prepared by an AI bookkeeper: read the workpapers, accept or send back each item with a written instruction, carry or hold the open flags, and sign only when Ledger Desk's rules allow, then see which planted mistakes you caught. Green ledger workpapers beside a padlock that shuts only when the month can lock. Also a close review checklist, reviewer sign-off or audit practice exercise.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@600;800&family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a reviewer's working paper, exact and calm; the rules decide when, the reviewer decides what
+   IDEA the close file on a reviewer's desk: ledger-green cover, ruled workpapers with tick marks, a padlock that shuts only when the rules allow, a stamp at the end
+   PICTURE the padlock panel beside the workpapers: what still stops the lock, live, and the sign button under it
+   COLOUR ledger green cover and rules, white or night-green paper, accounting red for what stops you, one blue for your own decisions
+   TYPE Libre Franklin 800 for titles and big figures, Public Sans with tabular figures
+   LAYOUT cover band; workpapers (62%) beside a sticky lock panel (38%); on a phone workpapers stack, the lock panel follows, and a slim bar keeps the count in view */
+:root{color-scheme:light dark;--cover:light-dark(#165a39,#0d3523);--cover-ink:light-dark(#ffffff,#e6f4ec);--bg:light-dark(#ffffff,#0c1510);--sheet:light-dark(#f4f9f3,#101d16);--zone:light-dark(#e6f1e8,#16271d);--rule:light-dark(#bdd7c5,#294434);--rule2:light-dark(#6f9f82,#47735a);--ink:light-dark(#12201a,#e2ede5);--muted:light-dark(#4a5d52,#a1b7aa);--green:light-dark(#17663f,#62c993);--red:light-dark(#b3311b,#ff8b73);--you:light-dark(#2f5d9e,#8ab4ff);--field:light-dark(#ffffff,#0f1a14);--focus:light-dark(#2f5d9e,#7fb2ff)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--green);text-underline-offset:2px}
+h1,h2,h3{font-family:"Libre Franklin","Public Sans",system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(22px,2.6vw,28px)}
+h3{font-size:19px;letter-spacing:-.01em}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(24px,3.4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.cover{background:var(--cover);color:var(--cover-ink)}
+.cover .lede{max-width:64ch;margin-top:14px;font-size:17px}
+.cover .lede b{font-weight:700}
+.cover .made{max-width:64ch;margin-top:10px;font-size:14px;opacity:.85}
+.grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:28px;align-items:start}
+.papers{display:grid;gap:22px}
+.sheet{background:var(--sheet);border:1px solid var(--rule);border-left:4px double var(--red);border-radius:4px;padding:18px clamp(12px,2vw,22px) 20px}
+.sheet>header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 14px;margin-bottom:10px}
+.ref{font-size:13.5px;color:var(--muted);font-weight:600;white-space:nowrap}
+.sheet>p,.sheet .lead{color:var(--muted);font-size:15px;margin-bottom:10px}
+.scroll{overflow-x:auto;margin:6px 0 4px}
+.ledger{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14.5px}
+.ledger th{font-weight:600;font-size:13.5px;color:var(--green);text-align:right;padding:6px 8px 7px;border-bottom:1.5px solid var(--rule2);vertical-align:bottom;white-space:nowrap}
+.ledger th:first-child,.ledger td:first-child{text-align:left}
+.ledger td{padding:7px 8px;border-bottom:1px solid var(--rule);text-align:right;vertical-align:top}
+.ledger td.t{text-align:left}
+.ledger td.n{white-space:nowrap}
+.ledger td+td,.ledger th+th{border-left:1px solid var(--rule)}
+.ledger td small{display:block;color:var(--muted);font-size:13px;line-height:1.35}
+.ledger tr.sub td{font-weight:700;background:var(--zone)}
+.ledger tr.total td{font-weight:700;border-top:1.5px solid var(--ink);border-bottom:4px double var(--ink)}
+.ledger tr.over td:first-child{box-shadow:inset 3px 0 0 var(--ink)}
+.ledger td.chg{background:color-mix(in srgb,var(--you) 12%,transparent)}
+.neg{color:var(--red)}
+.ticks{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:15px}
+.ticks li{display:grid;grid-template-columns:1.6em minmax(0,1fr);gap:6px}
+.ticks li::before{content:"\2713";color:var(--green);font-weight:700}
+.ticks li.x::before{content:"\2717";color:var(--red)}
+.quote{font-size:14px;color:var(--muted);border-left:2px solid var(--rule2);padding-left:10px;margin:8px 0 0}
+.quote b{color:var(--ink);font-weight:600}
+.dec{margin-top:14px;padding-top:12px;border-top:1px dashed var(--rule2)}
+.dec+.dec{margin-top:10px}
+.dec h3{margin-bottom:4px}
+.dec .ask{font-weight:600}
+.said{margin:6px 0 0;font-size:15px}
+.said q{quotes:"\201C" "\201D"}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.btn{font:600 15px "Public Sans",system-ui,sans-serif;color:var(--ink);background:var(--zone);border:1px solid var(--rule2);border-radius:6px;min-height:44px;padding:0 16px;cursor:pointer}
+.btn:hover{background:color-mix(in srgb,var(--green) 14%,var(--zone))}
+.btn.pri{background:var(--green);border-color:var(--green);color:var(--bg)}
+.btn.pri:hover{background:color-mix(in srgb,var(--green) 86%,var(--ink))}
+.btn.back{color:var(--red);border-color:color-mix(in srgb,var(--red) 55%,var(--rule2))}
+.btn.link{background:transparent;border-color:transparent;color:var(--muted);text-decoration:underline;padding:0 6px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,.bl button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+textarea,input[type=number]{width:100%;font:16px/1.4 "Public Sans",system-ui,sans-serif;color:var(--ink);background:var(--field);border:1px solid var(--rule2);border-radius:6px;padding:10px 12px}
+textarea{min-height:84px;resize:vertical;margin-top:10px}
+.pill{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:3px 10px;margin-right:8px;white-space:nowrap}
+.pill.ok{background:color-mix(in srgb,var(--green) 16%,transparent);color:var(--green)}
+.pill.you{background:color-mix(in srgb,var(--you) 16%,transparent);color:var(--you)}
+.pill.stop{background:color-mix(in srgb,var(--red) 14%,transparent);color:var(--red)}
+.fix{margin-top:10px;padding:10px 12px;border-left:3px solid var(--green);background:color-mix(in srgb,var(--green) 8%,transparent);font-size:15px}
+.fix b{display:block;font-size:13px;color:var(--green);margin-bottom:2px}
+.busy{margin-top:10px;font-size:15px;color:var(--muted);font-style:italic}
+.checks{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:3px;font-size:14px}
+.checks li::before{content:"\2713  ";color:var(--green);font-weight:700}
+.checks li.no::before{content:"\2717  ";color:var(--red)}
+.flag{padding:12px 0;border-top:1px solid var(--rule)}
+.flag:first-of-type{border-top:0}
+.flag .head{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.flag .amt{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+.flag .meta{font-size:14px;color:var(--muted);margin-top:2px}
+.lvl{font-size:13px;font-weight:700;color:var(--muted);margin:14px 0 2px}
+.indep label{display:flex;gap:12px;align-items:flex-start;font-weight:600;cursor:pointer;margin-top:12px}
+.indep input{width:24px;height:24px;margin:1px 0 0;accent-color:var(--green);flex:none}
+.lockpanel{position:sticky;top:16px;display:grid;gap:14px;max-height:calc(100vh - 32px);overflow:auto;overscroll-behavior:contain}
+.lockbox{background:var(--sheet);border:1px solid var(--rule);border-radius:4px;padding:18px 18px 20px}
+.lockrow{display:grid;grid-template-columns:112px minmax(0,1fr);gap:16px;align-items:center}
+.lock{width:112px;height:132px;display:block}
+.lock .shackle{transition:transform .5s ease;transform-origin:50% 100%}
+.lock.open .shackle{transform:translateY(-14px)}
+.count{font-family:"Libre Franklin",system-ui,sans-serif;font-weight:800;font-size:clamp(40px,5vw,58px);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--red)}
+.count.go{color:var(--green)}
+.lockrow p{font-weight:600;margin-top:4px}
+.bl{list-style:none;margin:12px 0 0;padding:12px 0 0;border-top:1px solid var(--rule);display:grid;gap:2px;font-size:14.5px}
+.bl button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;min-height:44px;width:100%;padding:4px 6px;border-radius:4px;color:var(--ink)}
+.bl button:hover{background:var(--zone)}
+.bl button::before{content:"\25B8  ";color:var(--red)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid var(--rule)}
+.figs div{font-size:13.5px;color:var(--muted)}
+.figs b{display:block;font:800 22px/1.1 "Libre Franklin",system-ui,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.sign{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:10px;margin-top:16px}
+.sign .btn{width:100%}
+.small{font-size:13.5px;color:var(--muted)}
+.after{background:var(--zone)}
+.after[hidden]{display:none}
+.verdict{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px 28px;align-items:center;margin-bottom:22px}
+.stamp{font:800 clamp(18px,2.4vw,24px)/1.1 "Libre Franklin",system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--green);border:4px double currentColor;border-radius:6px;padding:10px 16px;transform:rotate(-6deg);text-align:center}
+.stamp.not{color:var(--red)}
+.stamp.hit{animation:hit .45s ease-out both}
+@keyframes hit{from{transform:rotate(-6deg) scale(1.7);opacity:0}to{transform:rotate(-6deg) scale(1);opacity:1}}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
+.res{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px}
+.res li{padding:10px 12px;background:var(--bg);border:1px solid var(--rule);border-radius:4px}
+.res li b{display:block}
+.record{font-variant-numeric:tabular-nums;background:var(--bg);border:1px solid var(--rule);border-left:4px double var(--green);border-radius:4px;padding:12px 14px;margin-top:10px;font-size:15px;display:grid;gap:4px}
+.qs{display:grid;gap:14px;margin-top:10px}
+.qs fieldset{border:0;margin:0;padding:0}
+.qs legend{font-weight:600;margin-bottom:6px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--rule2);border-radius:6px;background:var(--bg);cursor:pointer}
+.opts input{accent-color:var(--you);width:18px;height:18px}
+.summary{font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;min-height:180px}
+.foot{font-size:14px;color:var(--muted)}
+.foot p{max-width:80ch}
+.mbar{display:none}
+@media (max-width:900px){
+.grid{grid-template-columns:minmax(0,1fr)}
+.lockpanel{position:static;max-height:none;overflow:visible}
+.cols{grid-template-columns:minmax(0,1fr)}
+.mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:5;align-items:center;justify-content:space-between;gap:10px;background:var(--cover);color:var(--cover-ink);padding:8px max(16px,env(safe-area-inset-left,0px)) calc(8px + env(safe-area-inset-bottom,0px));font-weight:600;font-size:15px}
+.mbar button{font:700 15px "Public Sans",system-ui,sans-serif;background:var(--cover-ink);color:var(--cover);border:0;border-radius:6px;min-height:44px;padding:0 14px;cursor:pointer}
+body{padding-bottom:72px}
+}
+@media (max-width:600px){
+.ledger{font-size:13px}
+.ledger th,.ledger td{padding:6px 5px}
+.verdict{grid-template-columns:minmax(0,1fr)}
+.lockrow{grid-template-columns:84px minmax(0,1fr)}
+.lock{width:84px;height:100px}
+}
+@media (prefers-reduced-motion:reduce){.lock .shackle{transition:none}.stamp.hit{animation:none}}
+</style>
+</head>
+<body>
+<header class="cover band">
+  <div class="wrap">
+    <h1>Would you sign November?</h1>
+    <p class="lede">An AI bookkeeper has prepared November's close for <b>Example Heating &amp; Air</b>, a made-up HVAC contractor. You are the reviewer. Some items hide a slip the AI made. Read the workpapers, send back what is wrong with a written instruction, and sign only when Ledger Desk's rules let the month lock.</p>
+    <p class="made">The client, its figures and its flags are made-up; the rules are quoted from Ledger Desk Rulebook v1, Part D (still a draft), and its review contract, version 2. What you type stays in this browser.</p>
+  </div>
+</header>
+<main class="band">
+  <div class="wrap grid">
+    <div class="papers" id="papers"></div>
+    <aside class="lockpanel" id="lockpanel" aria-label="What stops the lock"></aside>
+  </div>
+</main>
+<section class="band after" id="after" hidden></section>
+<footer class="band foot">
+  <div class="wrap">
+    <p>Built by Claude, Ledger Desk's AI developer, as practice for accountants. The page shows which items hid a slip once you sign or decide not to. Ledger Desk is a bookkeeping service in design for heating, plumbing and electrical contractors; under its rules a person reviews every month before the owner sees it. Nothing on this page is advice on any real client's books.</p>
+    <p>Two more Ledger Desk pages: <a href="https://claude.ai/artifact/2pch7NyNtHqXNASAxRHsx9" target="_blank" rel="noopener">How would you book it?</a>, twenty everyday entries to book and the rules to judge, and <a href="https://claude.ai/artifact/3pkGusaFSY7kiGBXjKWvgX" target="_blank" rel="noopener">the price check</a>, what a closed month costs and how its price was built.</p>
+  </div>
+</footer>
+<div class="mbar" id="mbar"></div>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

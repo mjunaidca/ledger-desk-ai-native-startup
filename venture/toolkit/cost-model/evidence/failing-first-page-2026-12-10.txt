@@ -1,0 +1,12 @@
+# The page's two new test files, run before the code they test existed
+
+Run by Claude, as the founder's developer, on 10 December 2026, in venture/toolkit/cost-model. Both fail because customer.ts and build-page.ts did not exist yet: the tests were written first.
+
+```text
+FAIL  customer.test.ts [ customer.test.ts ]
+Error: Cannot find module './customer.ts' imported from <repo>/venture/toolkit/cost-model/customer.test.ts
+ FAIL  page.test.ts [ page.test.ts ]
+Error: Cannot find module './build-page.ts' imported from <repo>/venture/toolkit/cost-model/page.test.ts
+ Test Files  2 failed (2)
+      Tests  no tests
+```

@@ -1,0 +1,104 @@
+# Broken on purpose: each guard of the price check's opening and blank start, its test failing, then the file put back
+# 2026-12-10 21:05 UTC, scratchpad script break_price_opening_guards.py, npx vitest run <test file>
+# Names read from git are masked as [name]; local paths as <repo> and ~.
+
+1. A result shows while a box is still empty
+   Changed customer.ts; ran start.test.ts: Tests  2 failed | 8 passed (10)
+   failed as it should: a result shows only when every box is filled > is not ready with nothing, or with one box short
+   failed as it should: the headline > asks its question, with no figure, until every box is filled
+   File put back byte for byte: yes (SHA-256 bf3e72fd9d7f…)
+
+2. A negative number counts as filled
+   Changed customer.ts; ran start.test.ts: Tests  1 failed | 9 passed (10)
+   failed as it should: what the reader has given > keeps only the page's own boxes that hold a number of 0 or more
+   File put back byte for byte: yes (SHA-256 bf3e72fd9d7f…)
+
+3. The headline shows a figure before every box is filled
+   Changed customer.ts; ran start.test.ts: Tests  1 failed | 9 passed (10)
+   failed as it should: the headline > asks its question, with no figure, until every box is filled
+   File put back byte for byte: yes (SHA-256 bf3e72fd9d7f…)
+
+4. An example's result reads as the reader's own
+   Changed customer.ts; ran start.test.ts: Tests  1 failed | 9 passed (10)
+   failed as it should: the headline > says when the numbers are an example, and when the reader changed one
+   File put back byte for byte: yes (SHA-256 bf3e72fd9d7f…)
+
+5. A plan note with a price the model doesn't charge
+   Changed customer.ts; ran start.test.ts: Tests  2 failed | 8 passed (10)
+   failed as it should: each plan's name comes with what it is > says the price, what it covers and who checks
+   failed as it should: each plan's name comes with what it is > takes its numbers from the cost model
+   File put back byte for byte: yes (SHA-256 bf3e72fd9d7f…)
+
+6. A price in the opening
+   Changed page/index.html; ran page.test.ts: Tests  1 failed | 27 passed (28)
+   failed as it should: the opening > shows no price or other figure before the Start button
+   File put back byte for byte: yes (SHA-256 bcff51eb6c8a…)
+
+7. The opening grows a second paragraph
+   Changed page/index.html; ran page.test.ts: Tests  2 failed | 26 passed (28)
+   failed as it should: the opening > has at most 40 words before the Start button
+   failed as it should: the opening > is a question, one line and a Start button
+   File put back byte for byte: yes (SHA-256 bcff51eb6c8a…)
+
+8. Bookkeeping words in the opening
+   Changed page/index.html; ran page.test.ts: Tests  1 failed | 27 passed (28)
+   failed as it should: the opening > uses no bookkeeping or pricing-model terms
+   File put back byte for byte: yes (SHA-256 bcff51eb6c8a…)
+
+9. The owner's headline no longer starts as its question
+   Changed page/index.html; ran page.test.ts: Tests  1 failed | 27 passed (28)
+   failed as it should: no figure before the reader's own numbers > each sheet's headline starts as its question
+   File put back byte for byte: yes (SHA-256 bcff51eb6c8a…)
+
+10. The Clear button goes back to its old name
+   Changed page/index.html; ran page.test.ts: Tests  1 failed | 27 passed (28)
+   failed as it should: no figure before the reader's own numbers > clears to blank, not back to an example
+   File put back byte for byte: yes (SHA-256 bcff51eb6c8a…)
+
+11. The plan notes are gone from beside the toggle
+   Changed page/index.html; ran page.test.ts: Tests  1 failed | 27 passed (28)
+   failed as it should: no figure before the reader's own numbers > explains each plan's name beside it, from the tested notes
+   File put back byte for byte: yes (SHA-256 bcff51eb6c8a…)
+
+12. The forms start from the examples again
+   Changed page/app.js; ran page.test.ts: Tests  1 failed | 27 passed (28)
+   failed as it should: no figure before the reader's own numbers > the forms start from what the reader gave, never from the examples
+   File put back byte for byte: yes (SHA-256 726a9857531e…)
+
+13. The owner's sheet falls back to the example when boxes are empty
+   Changed page/app.js; ran page.test.ts: Tests  1 failed | 27 passed (28)
+   failed as it should: no figure before the reader's own numbers > renderOwner works out a figure only once every box is filled
+   File put back byte for byte: yes (SHA-256 726a9857531e…)
+
+14. A practice figure worked out before the gate
+   Changed page/app.js; ran page.test.ts: Tests  1 failed | 27 passed (28)
+   failed as it should: no figure before the reader's own numbers > renderPractice works out a figure only once every box is filled
+   File put back byte for byte: yes (SHA-256 726a9857531e…)
+
+15. The owner's headline set with a figure, not through ownerHeadline
+   Changed page/app.js; ran page.test.ts: Tests  1 failed | 27 passed (28)
+   failed as it should: no figure before the reader's own numbers > renderOwner sets its headline only through ownerHeadline
+   File put back byte for byte: yes (SHA-256 726a9857531e…)
+
+16. A picked example isn't labelled
+   Changed page/app.js; ran page.test.ts: Tests  1 failed | 27 passed (28)
+   failed as it should: no figure before the reader's own numbers > labels a picked example, and an example the reader changed
+   File put back byte for byte: yes (SHA-256 726a9857531e…)
+
+17. A changed example still reads as untouched
+   Changed page/app.js; ran page.test.ts: Tests  1 failed | 27 passed (28)
+   failed as it should: no figure before the reader's own numbers > labels a picked example, and an example the reader changed
+   File put back byte for byte: yes (SHA-256 726a9857531e…)
+
+18. Clear goes back to the example in code
+   Changed page/app.js; ran page.test.ts: Tests  1 failed | 27 passed (28)
+   failed as it should: no figure before the reader's own numbers > clears to blank, not back to an example
+   File put back byte for byte: yes (SHA-256 726a9857531e…)
+
+19. A hand edit of the page's copy of customer.ts
+   Changed page/customer.js; ran page.test.ts: Tests  1 failed | 27 passed (28)
+   failed as it should: the page runs the tested code > page/customer.js is customer.ts with its types stripped
+   File put back byte for byte: yes (SHA-256 b98b3a5a6e4b…)
+
+After every file was put back, the whole suite: Tests  192 passed (192)
+Every guard caught and every file restored: yes

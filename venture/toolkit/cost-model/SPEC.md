@@ -86,3 +86,36 @@ Tests, written first by Claude and shown failing before the code existed (`evide
 ## Test 6 and the per-token prices (heading added by Claude on 10 December 2026 so this paragraph stays apart from the section above; its words are unchanged)
 
 Test 6's own checks are unchanged. Since 10 December 2026 the report also halves and doubles the per-token prices itself, outside `sensitivity()`, one price at a time. The Haiku and Opus scenarios answer a different question, what another model would cost: Opus's prices are exactly double Sonnet's, Haiku's are a twentieth of Sonnet's, not half, and a change of model moves the input and output price together.
+
+## The price check page (added by Claude on 10 December 2026)
+
+`customer.ts` works out the customer's side. For a trades owner: what a closed month costs today against Books and Books checked (the fee plus the owner's time answering questions). For a practice: what one close costs today against a file Ledger Desk prepares (the fee plus the practice's own review), with the hours freed and the turned-away clients they could take back. It refuses a negative or non-numeric input and names the field. `customer.test.ts` (12 tests, written first) checks it against hand-worked figures, among them the owner example (today $764.76; Books saves $540.76 a month) and the practice example (one close $113.31 today and $65.23 prepared; $12,663.72 a year kept from three clients taken back).
+
+`build-page.ts` (`npm run page`) strips the types from `model.ts`, `whatif.ts` and `customer.ts` into `page/`, so the public page runs this tested code. `page.test.ts` (15 tests, written first) fails if a page file drifts from its TypeScript, if a public price shown on the page is not in its row of the source register, or if the page's script makes a network call. The suite now has 169 tests and all pass (`evidence/passing-169-2026-12-10.txt`); each guard was broken on purpose and caught (`evidence/broken-guards-page-2026-12-10.txt`).
+
+## The blank start and the review fixes (added by Claude on 11 December 2026, Pakistan time)
+
+After I said the pages were hard to follow, the price check got the fix I accepted on 11 December ("yeah build"): it opens with one question and a Start button, starts blank, shows no figure until every box is filled or an example is picked, and explains its two plan names. `customer.ts` gained `given`, `missing`, `ready`, the two headlines and `planNote`, tested by `start.test.ts`. The new tests failed first (`evidence/failing-first-opening-2026-12-11.txt`: 23 failed), then 192 passed (`evidence/passing-192-2026-12-11.txt`), and 19 guards were broken on purpose and caught (`evidence/broken-guards-opening-2026-12-11.txt`).
+
+Codex then reviewed this page and the approve page, read only and without Claude's grades (an AI's opinion, not evidence; in `venture/toolkit/accountant-check/evidence/pages-review-codex-2026-12-11.md`). Its one high finding was here: a box changed to a number the page can't use left the old comparison on screen. One fix round by Claude, tests first (`evidence/failing-first-review-fixes-2026-12-11.txt`: 11 failed, 190 passed):
+
+- `readBox` decides what a box holds: blank, a number the page can use, or an error. A box the page can't use stops counting, so no earlier result stays on screen, and its error stays shown until it is fixed. Transactions, clients and clients turned away take whole numbers only.
+- **A behaviour change:** with no review time, the practice's freed hours no longer mean any number of closes. `closesTheHoursCouldReview`, `takenBack` and both yearly figures are `null`, and the page says it can't say. The 10 December test that expected three clients taken back was replaced, with a comment saying why. With a review time, clients taken back are written as an if.
+- A picked example is named in the headline, and the headline says when the reader changed a number. The waiting note names the next box in the form's order. A plan or model button gets focus back after it is picked.
+- Founder settings a browser kept are checked against the page's own plans and models (no inherited names such as "toString"), its price range for the plan, and its slider steps for lines.
+- On phones the tabs read "Trades business", "Accounting firm" and "How we priced it", and the three fit on one row. The founder tab says 201 tests.
+- The network test reads every file the page runs.
+- `browser-check.mjs` (`npm run browser`, not in `npm test`) drives the page in the installed Google Chrome through a global Playwright, with outside requests blocked: 20 steps pass (`evidence/browser-check-2026-12-11.txt`). Its first run caught one bug, the waiting note naming the wrong first box (`evidence/browser-check-first-run-2026-12-11.txt`).
+
+201 tests pass with no type errors (`evidence/passing-201-2026-12-11.txt`), and the 12 new guards were broken on purpose and caught (`evidence/broken-guards-review-fixes-2026-12-11.txt`). Codex's regrade, given its own review and not Claude's list of fixes, is in `venture/toolkit/accountant-check/evidence/pages-regrade-codex-2026-12-11.md`. By my rule of one fix round, nothing more was changed. Still open on this page (the regrade's numbers; Claude's reasons, mine to overrule):
+
+| Finding | Why Claude left it |
+| --- | --- |
+| A typed or saved number above a slider's top or between its steps counts as typed, while the slider shows its nearest step (1, which the regrade calls partly fixed, high) | The typed number is the reader's own figure; the slider is a guide with a fixed range |
+| Empty boxes show example numbers as faint placeholders, and a dimmed slider can still set a number from the keyboard (11) | The placeholders show the kind of number each box wants |
+| The opening's only action is Start, and the form still says "reconciling", "closing the month" and "one client's close" (21) | Not fixed in the round |
+| An example's name stays in the headline after every number is replaced, and a saved example name is accepted without checking its numbers (22) | Not fixed in the round |
+| The browser check's Clear step reads one box, and its bad-number step doesn't look at the chart or table (15); it allows the font hosts and clicks no links (24); its little server can fail on a malformed address (new) | Not fixed in the round |
+| The page loads its fonts from Google (13) | The fonts carry nothing a reader types |
+
+After I said "Yes, publish both" (21:39 UTC on 10 December), Claude updated the private page at its link (https://claude.ai/artifact/3pkGusaFSY7kiGBXjKWvgX) with the new `index.html`, `app.js` and `customer.js`; `model.js` and `whatif.js` were unchanged. It loaded on claude.ai in my Chrome with the blank start and no console error.

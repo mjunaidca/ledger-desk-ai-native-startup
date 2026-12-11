@@ -1,0 +1,34 @@
+Deleting the two old accountant pages from claude.ai
+
+I said "Yes, delete both" at 22:50 UTC on 10 December 2026 (03:50 on 11 December, Pakistan time), after Claude told me
+that deleting them can't be undone and that their files stay in the repo. Claude, my developer, then checked the two
+pages, deleted them and checked again with the claude-artifacts tools, between 22:51 and 22:53 UTC. The tool answers
+below are copied from those tool results. Before deleting, Claude compared the hashes by eye; the table in part 2 was
+then made by a script at 22:56 UTC, from the hashes claude.ai gave before the delete and the files in pages/ as they are now.
+
+1. Before deleting: what claude.ai said about each page (get_artifact)
+   {"contract":"0.0.0","favicon":"","folder_audience":"owner","icon":"Checklist","link_fails_for":"everyone but the user","read":"owner","slug":"bcf0d481-f3b3-44ca-a2a8-7f481c8b40ef","title":"Ledger Desk month sign-off","url":"https://claude.ai/artifact/QLDBjUfhMVqCn1R4m1Jb6W","version":"1796924238-5b8e"}
+   {"contract":"0.0.0","favicon":"","folder_audience":"owner","icon":"Spreadsheet","link_fails_for":"everyone but the user","read":"owner","slug":"0ebf176f-d2c1-4716-aac3-dca6250580a6","title":"Ledger Desk booking check","url":"https://claude.ai/artifact/2pch7NyNtHqXNASAxRHsx9","version":"1796924227-5fe4"}
+   Both say "read":"owner": only I could open them, so no one else lost a page.
+
+2. Before deleting: each published file (list_files) against the file in pages/
+   month sign-off  app.js       32502 bytes  592d5c68947fd49f7a559333ae5e2c30e1d73402860fe3b664935238c83041e4  pages/close/app.js     same
+   month sign-off  close.js     32844 bytes  14548e5763a35b894ac4c9ee5f00c5acc6ee79ce7e279f1bee91d18d6ba2f045  pages/close/close.js   same
+   month sign-off  index.html   14424 bytes  29ae3bc08c1df47b38e63c1a1d00acd7c9726f333062544b388ff025fe37bcb0  pages/close/index.html same
+   booking check   app.js       18285 bytes  5380f0e77011b9a76ca9cef9d1b34c3158eddecce7461a8a029b7456cb36622c  pages/book/app.js      same
+   booking check   book.js      25934 bytes  afea522fb29d55ebc4e60ad32aeb3cd7a2dbba6523f1f9e8c47caf41c6ca5759  pages/book/book.js     same
+   booking check   index.html   16658 bytes  85470279d27363fe5ac6298fba2e8fac09e1ed7e87497c297cbb228b8861e793  pages/book/index.html  same
+   6 of 6 files are the same, byte for byte, so pages/close/ and pages/book/ hold exactly what was published.
+
+3. Deleting (delete_artifact, between 22:51 and 22:53 UTC)
+   Ledger Desk month sign-off: {"deleted":true,"slug":"bcf0d481-f3b3-44ca-a2a8-7f481c8b40ef"}
+   Ledger Desk booking check: {"deleted":true,"slug":"0ebf176f-d2c1-4716-aac3-dca6250580a6"}
+
+4. After deleting (about 22:53 UTC)
+   get_artifact https://claude.ai/artifact/QLDBjUfhMVqCn1R4m1Jb6W: not found
+   get_artifact https://claude.ai/artifact/2pch7NyNtHqXNASAxRHsx9: not found
+   list_artifacts, search "Ledger Desk", newest first: "Ledger Desk price check" and "Ledger Desk approve check",
+   then pages from 9 December and earlier. Neither old page (published at about 17:37 UTC on 10 December) was listed.
+
+The files in pages/close/ and pages/book/ are kept unchanged, so the link each old page has to the other
+(in pages/close/index.html and pages/book/index.html) now leads to a deleted page.

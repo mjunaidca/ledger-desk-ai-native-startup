@@ -1,0 +1,64 @@
+
+ RUN  v5.1.2 <repo>/venture/toolkit/accountant-check
+
+ ❯ pages.test.ts (0 test)
+ ❯ sources.test.ts (0 test)
+ ❯ close.test.ts (0 test)
+ ❯ book.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  book.test.ts [ book.test.ts ]
+Error: Cannot find module './book.ts' imported from <repo>/venture/toolkit/accountant-check/book.test.ts
+ ❯ book.test.ts:6:1
+      4|
+      5| import { describe, expect, it } from "vitest";
+      6| import { EXAMPLES, ACCOUNTS, balance, ledger, rulebookPicks, differenc…
+       | ^
+      7|
+      8| describe("the twenty examples", () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  close.test.ts [ close.test.ts ]
+Error: Cannot find module './close.ts' imported from <repo>/venture/toolkit/accountant-check/close.test.ts
+ ❯ close.test.ts:6:1
+      4|
+      5| import { describe, expect, it } from "vitest";
+      6| import {
+       | ^
+      7|   ITEMS, FLAGS, STATEMENT, JOBS, SETTINGS, FUEL_CARD, PAYROLL_REPORT,
+      8|   c, workingDays, start, confirm, accept, sendBack, recheck, undo, car…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  pages.test.ts [ pages.test.ts ]
+Error: Cannot find module './build-pages.ts' imported from <repo>/venture/toolkit/accountant-check/pages.test.ts
+ ❯ pages.test.ts:7:1
+      5| import { readFileSync } from "node:fs";
+      6| import { describe, expect, it } from "vitest";
+      7| import { pageCode, PAGES } from "./build-pages.ts";
+       | ^
+      8|
+      9| const read = (path: string) => readFileSync(new URL(path, import.meta.…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  sources.test.ts [ sources.test.ts ]
+Error: Cannot find module './close.ts' imported from <repo>/venture/toolkit/accountant-check/sources.test.ts
+ ❯ sources.test.ts:7:1
+      5| import { readFileSync } from "node:fs";
+      6| import { describe, expect, it } from "vitest";
+      7| import { RULES, SETTINGS, CLIENT } from "./close.ts";
+       | ^
+      8| import { EXAMPLES, ACCOUNTS } from "./book.ts";
+      9|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  4 failed (4)
+      Tests  no tests
+   Start at  22:04:46
+   Duration  297ms (worker 97%, environment 3%)
+
