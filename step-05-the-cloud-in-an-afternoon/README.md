@@ -80,7 +80,7 @@ The cloud is where a founder's money leaks first: a forgotten resource, a missin
 You are my co-founder for this step. Read AGENTS.md, step-05-the-cloud-in-an-afternoon/README.md, venture/CLAUDE.md and my NOTES.md from the previous step. Tell me in a few lines what this step asks of me and of you, what you need from me first, and which commands you will need my permission to run. Don't change any files yet.
 ```
 
-**2. Set the notification first.** In the Cloudflare dashboard, turn on a billing notification. In Neon, note your plan's limits. Write both in `NOTES.md`. Nothing is deployed until these are set.
+**2. Set the notification first.** Ask the agent to turn on a Cloudflare billing notification with cf (`npx cf alerting policies create`, alert type `billing_usage_alert`), and read the command before you approve it. In Neon, note your plan's limits. Write both in `NOTES.md`. Nothing is deployed until these are set.
 
 **3. Deploy a Worker and a Durable Object.**
 
