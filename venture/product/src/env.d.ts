@@ -10,7 +10,7 @@ interface LedgerDeskEnv {
   MANAGED_ENVIRONMENT_ID?: string;
   /** Live runs only: the model id for Pi and the SDK, such as claude-sonnet-5-5 or claude-haiku-5-5. */
   LIVE_MODEL?: string;
-  /** "on" only in .dev.vars, for wrangler dev on the founder's computer: turns on the /live endpoints. */
+  /** "on" only in .dev.vars, for cf dev on the founder's computer: turns on the /live endpoints. */
   LIVE_RUNS?: string;
 }
 interface Env extends LedgerDeskEnv {}

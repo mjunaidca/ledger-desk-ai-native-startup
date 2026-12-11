@@ -2,6 +2,8 @@
 
 **Done when** the worker that answers 'parts and materials last month' runs in venture/product/ on Pi Durable, the Agents SDK, and Managed Agents, each one killed mid-run with what happened written in NOTES; the economy model is scored on 10 golden questions with its cost per job; and foundation-memo.md picks one foundation, priced with my step 13 numbers, and says what would change it, by 19 December 2026.
 
+**URLs (SUBMITTING.md section 5):** Production: none yet. Staging: none yet (from step 18). Dev test deploy: `ledger-desk-dev` at https://ledger-desk-dev.mr-junaid-ca.workers.dev, deployed with `cf` on 10 December 2026; every route answers 404 (`venture/product/evidence/cf-deploy-2026-12-10.txt`).
+
 **How we worked on this step:** Claude and I worked on it together as co-founders. I make the decisions; Claude researches, drafts, checks and argues against my picks. Sections marked "my words" are mine, with only spelling fixed. Everything else was worked out between us and written down by Claude.
 
 ## Where the step stands (Claude, updated 8 December 2026, 10:09 UTC)
@@ -66,6 +68,38 @@ Golden questions (venture/product/evals/golden/cases.jsonl, drafted by Claude): 
 - Ran all three live on my Mac on Claude Sonnet 5.5 (9 of 9 right), killed Pi and the SDK live mid-run, and scored the economy model (Haiku 5.5) on the 10 golden questions twice. About $0.13 spent in all.
 - Wrote `foundation-memo.md` priced with step 13's numbers; picked Pi Durable (card 08:28 UTC, words 09:26 UTC), with what would change it at steps 29 and 38.
 - Codex review (09:51 UTC): 6 of 10. Fixed: the spec's confirmation label, three golden checks made stricter and tried on 14 good and bad answers, the eval's spend cap described honestly; eval run again with cache-write costs.
+
+## Ported to the Cloudflare CLI (`cf`), 10 December 2026 (facts listed by Claude at about 15:45 UTC; not confirmed by me yet)
+
+Cloudflare made `cf` 1.0 its recommended CLI on 8 December 2026, and the academy's step 16 prompt now asks for it with a typed `cloudflare.config.ts`. There is no `step-16-done` tag yet, so the port will be in the tagged snapshot.
+
+- **What changed in `venture/product/`:**
+  - `cf` 1.0.0 is a dev dependency.
+  - `cloudflare.config.ts` replaces `wrangler.jsonc`, which is deleted.
+  - `npm run dev` is `cf dev`.
+  - `.cloudflare/` is git-ignored.
+  - `tsconfig.json` type-checks the new config.
+  - The "wrangler dev" comments in `.dev.vars.example`, `src/index.ts`, `src/env.d.ts` and `evals/` now say `cf dev`.
+  - The pinned versions are unchanged (`agents` 0.35, Pi 1.8, `@openai/agents` 0.23, Vitest 4.1).
+- **Wrangler stays** (4.171.1): `cf` builds through it, and `check:golden` and `scripts/managed-setup.ts` still use `.wrangler/tmp` as a scratch folder.
+- **What `cf migrate` did:** it flagged no required work. The four Durable Objects (`PiWorker`, `SdkWorker`, `ManagedWorker`, `FakeManagedAgents`; migration tags v1 and v2) became `exports.durableObject({ storage: "sqlite" })`, and `observability` carried over. It suggested `ctx.exports` instead of the four `env` bindings; Claude kept the bindings, so `src/` and the tests didn't change.
+- **The tests now read `cloudflare.config.ts`.** `vitest.config.ts` uses `cloudflareTest({ config: true })`, an option the installed `@cloudflare/vitest-plugin` 1.10.4 has; Cloudflare's migrate page doesn't mention it. To prove the tests really read the new file, Claude removed the `FAKE_MANAGED_AGENTS` binding: 6 tests failed. Restored, they were back to the run before the port.
+- **Checks** (`evidence/cf-port-2026-12-10.txt`):
+  - Typecheck passes.
+  - `npm test`: 23 passed, 1 failed, the same as before the port and as `evidence/mac-test-run.txt` on 8 December. The failure is the deliberate one ("OpenAI Agents SDK > 3. survives being killed").
+  - `check:golden` passes ("All as expected").
+  - `npx cf build` passes.
+  - `npx cf deploy --prebuilt --dry-run` uploads nothing and lists the four Durable Object bindings (8.9 MB, 1.6 MB gzipped).
+  - `npx cf dev` started on my Mac with `.dev.vars`; `/live/usage` answered for Pi, the SDK and Managed Agents with no model call.
+- **Ran with `--force`**, as in step 5: other threads had uncommitted work in the repo.
+- **Not done in the port itself:** no paid eval and no live run.
+- **Deployed afterwards, at my request** ("Deploy it now", 10 December 2026, 17:07 UTC; `evidence/cf-deploy-2026-12-10.txt`):
+  - I approved `cf`'s own sign-in in my browser. It is the same Cloudflare account Wrangler uses, and no Worker named `ledger-desk-dev` existed there before.
+  - `npx cf deploy --prebuilt` created the Worker and its four Durable Object classes, on the Workers Free plan.
+  - No secret went up: `cf workers secrets list` shows none, and `.dev.vars` stays on the Mac.
+  - Every route at the workers.dev address answers 404, because `LIVE_RUNS` isn't set there. No conversation is started and no model is called.
+  - It is still live. To delete it, run `npx cf workers delete ledger-desk-dev` from `venture/product`; that is my call to make.
+- **Local state moved.** `cf dev` keeps its local Durable Object state in `.cloudflare/state`, not `.wrangler/state`, so conversations stored locally on 8 December under Wrangler are not seen by `cf dev`. They are still in `.wrangler/state`, which nothing deletes.
 
 ## Gilsdorf grades (graded by Claude, 8 December 2026, 10:08 UTC, read and confirmed by me at 10:48 UTC, against SUBMITTING.md section 9)
 

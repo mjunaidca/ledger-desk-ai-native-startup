@@ -14,7 +14,7 @@ type Live = {
 };
 
 export default {
-  // Live runs only, from `wrangler dev` on the founder's own computer. Off unless LIVE_RUNS=on is in
+  // Live runs only, from `cf dev` on the founder's own computer. Off unless LIVE_RUNS=on is in
   // the git-ignored .dev.vars, so a deployed Worker never answers (and never spends) for a stranger.
   async fetch(request: Request, env: Env): Promise<Response> {
     if (env.LIVE_RUNS !== "on") return new Response("not found", { status: 404 });

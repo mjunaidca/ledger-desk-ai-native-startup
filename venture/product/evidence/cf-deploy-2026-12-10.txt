@@ -1,0 +1,47 @@
+# First deploy of the product Worker with the Cloudflare CLI (cf 1.0)
+# Run by Claude Code on the founder's Mac, approved by the founder in chat ("Deploy it now"). The founder approved cf's sign-in in the browser.
+# Account and secret IDs are replaced with <id>; the account is the same one Wrangler uses on this Mac.
+
+## Before
+- cf auth whoami: signed in, one account (the same account ID wrangler whoami shows).
+- cf workers scripts search --name ledger-desk: [] (no Worker of that name existed).
+
+## npx cf build && npx cf deploy --prebuilt (started 2026-12-10T17:07:08Z)
+├  Deploy
+│  Total Upload: 8897.56 KiB / gzip: 1600.41 KiB
+│
+│  Durable Object exports reconciliation:
+│    Created: FakeManagedAgents, ManagedWorker, PiWorker, SdkWorker
+│
+│  Worker Startup Time: 221 ms
+│  Your Worker has access to the following bindings:
+│  Binding                                                                      Resource            
+│  env.PI_WORKER (PiWorker, defined in ledger-desk-dev)                         Durable Object      
+│  env.SDK_WORKER (SdkWorker, defined in ledger-desk-dev)                       Durable Object      
+│  env.MANAGED_WORKER (ManagedWorker, defined in ledger-desk-dev)               Durable Object      
+│  env.FAKE_MANAGED_AGENTS (FakeManagedAgents, defined in ledger-desk-dev)      Durable Object      
+│
+│  Uploaded ledger-desk-dev (12.26 sec)
+│  Deployed ledger-desk-dev triggers (1.99 sec)
+│    https://ledger-desk-dev.mr-junaid-ca.workers.dev
+│  Current Version ID: f9fc8934-cbaa-4145-b015-947cd3ab2ff0
+◆  Deploy complete
+
+## After
+- cf workers secrets list --worker ledger-desk-dev: [] (no secret went up; .dev.vars stays on the Mac).
+- cf workers scripts search --name ledger-desk-dev: ledger-desk-dev, created 2026-12-10T17:07:30Z.
+
+# Live checks, 2026-12-10T17:07:47Z UTC
+GET  /                                                    -> 404  body: not found
+GET  /live/usage                                          -> 404  body: not found
+GET  /live/usage?foundation=pi&conversation=probe         -> 404  body: not found
+GET  /live/usage?foundation=sdk&conversation=probe        -> 404  body: not found
+GET  /live/usage?foundation=managed&conversation=probe    -> 404  body: not found
+POST /live/ask?foundation=pi&conversation=probe           -> 404  body: not found
+POST /live/ask?foundation=sdk&conversation=probe          -> 404  body: not found
+POST /live/ask?foundation=managed&conversation=probe      -> 404  body: not found
+
+Every route answers 404 because LIVE_RUNS is not set on the deployed Worker (src/index.ts), so no Durable Object is reached and no model is called.
+
+## To delete it (not run)
+From venture/product: npx cf workers delete ledger-desk-dev

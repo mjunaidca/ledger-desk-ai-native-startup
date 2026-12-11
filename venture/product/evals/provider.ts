@@ -1,5 +1,5 @@
 // The Pi worker as a Promptfoo provider: each question goes to a fresh conversation on the local
-// `wrangler dev` (LIVE_RUNS=on in .dev.vars), on the model named in promptfooconfig.yaml.
+// `cf dev` (LIVE_RUNS=on in .dev.vars), on the model named in promptfooconfig.yaml.
 // The worker runs exactly as it would for a customer; this file only asks and measures.
 import { costUsd, PRICES_PER_MTOK } from "../src/prices";
 
