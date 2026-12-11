@@ -2,6 +2,8 @@
 
 Drafted by Claude on 7 December 2026 (19:25 UTC). The founder asked for this test in the step 12 thread at 19:07 UTC: test three templates on the first 150 firms, and if there is still no response, change the message again with the copywriting skill.
 
+`<my first name>` in a message below stands for the founder's first name, which every sent email carried in that place. The name was replaced by this slot on 10 December 2026 at the founder's choice (decision log, 2026-12-10); no other word of any message was changed.
+
 **State on 7 December 2026, 22:40 UTC: all three templates are out. First messages went to 83 firms and reached 80 (A 43, B 20, C 17). 3 firms' emails bounced and were not delivered. 0 replies are noted. 4 drafts are held for the founder's look.** The send is described in "The first send of B and C" below. On 7 December 2026 at 20:19 UTC the founder tapped "Yes, test both B and C" on a decision card that asked "Approve the two new emails, B and C, to test from tomorrow?". That approves the wording of B and C. It does not approve a send: each batch still needs his "send" on the day. The rules below were not on the card. Claude told him at 20:15 UTC that it would use them, and leave "AI researcher" out, unless he said otherwise, and he has not objected. Both stay Claude's proposal until he says "ok" in words.
 
 ## Why test at all
@@ -31,7 +33,7 @@ The skill's order for "why nobody replies" is delivery, list, offer, then copy. 
 ```text
 Subject: Three questions for <short firm name>
 
-Hi, I'm Muhammad. I saw that <one real detail from the firm's own site>.
+Hi, I'm <my first name>. I saw that <one real detail from the firm's own site>.
 
 I'm studying how small <heating and air / plumbing / electrical> companies deal with customers who pay late. I'm not selling anything. Could the owner, or whoever chases the invoices, answer three short questions? One line each is plenty.
 
@@ -43,7 +45,7 @@ As a thank-you, here is a free one-page estimate guide I made for your company: 
 
 I keep answers without your name or company name, in notes for a public course project. Reply "no" and I won't write again.
 
-Muhammad
+<my first name>
 ```
 
 **C. One question, no link** (Claude's draft; the founder approved the wording on 7 December 2026 at 20:19 UTC). The guide goes only to owners who answer, so no page is built until then.
@@ -51,7 +53,7 @@ Muhammad
 ```text
 Subject: A question for <short firm name>
 
-Hi, I'm Muhammad. I saw that <one real detail from the firm's own site>.
+Hi, I'm <my first name>. I saw that <one real detail from the firm's own site>.
 
 I'm studying how small <heating and air / plumbing / electrical> companies deal with customers who pay late, and I'm not selling anything. One question for the owner, or whoever chases the invoices:
 
@@ -59,7 +61,7 @@ When did a customer last pay late for a finished job, and how long did it take t
 
 One line back is plenty. If you answer, I'll send you a free one-page guide I wrote for companies like yours. I keep answers without your name or company name, in notes for a public course project. Reply "no" and I won't write again.
 
-Muhammad
+<my first name>
 ```
 
 | | A | B | C |
@@ -162,7 +164,7 @@ Written by Claude at 11:54 UTC, with the points on the changed wording and the s
 - **First lines.** One detail per firm, read on the firm's own site on 8 December. 7 of the 15 drafted firms mention contractors, construction or the trades (`A-001`, `A-004`, `A-006`, `A-007`, `A-009`, `A-011`, `A-017`). 6 first lines are thin, years in business only (`A-010`, `A-013`, `A-014`, `A-015`, `A-020`, `A-022`). A detail is true for the day it was read: if the send is on another day, each one is read again.
 - **Drafted: 15.** `A-001`, `A-004`, `A-006`, `A-007`, `A-009`, `A-010`, `A-011`, `A-013`, `A-014`, `A-015`, `A-016`, `A-017`, `A-018`, `A-020`, `A-022`. In the sheet: the route in Q, the subject in S, the whole message in T, the check result in AI. Column R stays empty, because R holds an owner template letter.
 - **Held by Claude, no draft: 4.** `A-003`: its contact page did not load in two tries, so the address from an older check is not confirmed. `A-021`: its site is about real estate and law firms and does not mention contractors. `A-023` and `A-024`: the shared address on a third domain means one network or a lead page, not a practice of 1 to 10 staff.
-- **A trap in the sheet, and its guard.** Column AA pulls an owner's first line out of column T with the pattern "I saw that ... I'm Muhammad", and column AB builds an owner message with a guide link from it. The practice template has both phrases, so a practice message beginning "I saw that" would get an owner message beside it. Guard: practice first lines begin "I saw your" or "I saw contractors", never "I saw that". Read back after writing: AA and AB are empty on all 24 practice rows. Guard broken on purpose at 11:52 UTC on empty row 400 with a made-up line beginning "I saw that": AA filled and AB built the owner message with "[guide link]". The test cell was cleared and rows 398 to 401 read back empty.
+- **A trap in the sheet, and its guard.** Column AA pulls an owner's first line out of column T with the pattern "I saw that ... I'm <my first name>", and column AB builds an owner message with a guide link from it. The practice template has both phrases, so a practice message beginning "I saw that" would get an owner message beside it. Guard: practice first lines begin "I saw your" or "I saw contractors", never "I saw that". Read back after writing: AA and AB are empty on all 24 practice rows. Guard broken on purpose at 11:52 UTC on empty row 400 with a made-up line beginning "I saw that": AA filled and AB built the owner message with "[guide link]". The test cell was cleared and rows 398 to 401 read back empty.
 - **Doubts put to the founder with the send card.** One: "founder in Pakistan" beside the question about work done outside the firm can read like an outsourcing pitch, and a spam mark would hurt the same Gmail account the owner emails use. Two: question 3 ("Which client's close took longest last month?") can read as asking for a client's name; Claude offered "What kind of client took longest to close last month?". Three: only 7 of the 15 mention contractors. Also: `A-010`, `A-015` and `A-020` were set aside in step 11 for a video message, and no video exists, so one card option keeps them unsent.
 - **The send card.** Posted at about 11:50 UTC with four options: send 15 and hold 4 (Claude's pick), send 12 and keep 3 for a video, change the words first, or don't email practices. The founder tapped "Send 15, hold 4" at 11:53 UTC. The option he read says the 15 go from his Gmail tonight after the 7 pm owner emails, or the next US morning if he taps late. The tap approves these 15 rows and this wording, and no other row: Claude wrote "approved" in column U for the 15 right after it. At that moment he had asked for no change to the words; a minute later he did (see "The wording changed after the approval" below). `A-010`, `A-015` and `A-020` leave the video groups and get the plain message.
 - **Tracker rows, added before any send (11:54 UTC).** The tracker had no `A-` rows. Claude added 15, one per approved practice: profile `practice`, trade `accounting`, state `FL` for `A-001` and `A-004` and `US_other` for the rest, offshore and trades-client band `unknown`, channel `email`, variant `plain`, status `listed`. The checker passed on a copy first and then on the real file (203 lines: the header, 187 owner rows and 15 practice rows). Guard broken on purpose on a copy: a practice row with offshore `n_a` was refused ("must not be n_a for a practice"). At send time `scripts/mark_sent.py` marks each row sent before its email goes; the script writes the variant `guide`, so it is put back to `plain` for these rows.
@@ -190,7 +192,7 @@ Written by Claude at 11:54 UTC, with the points on the changed wording and the s
   Either way, this one-page guide is yours: paste a client's month-end reports (names removed) into Claude, a free AI assistant, and it lists adjusting entries that may be missing, for you to check.
   <the guide link>
 
-  I'm Muhammad, a founder in Pakistan with accounting training. This is research and I have nothing to sell. I keep answers without your name or firm name, in notes for a public course project. Reply "no" and I won't write again.
+  I'm <my first name>, a founder in Pakistan with accounting training. This is research and I have nothing to sell. I keep answers without your name or firm name, in notes for a public course project. Reply "no" and I won't write again.
   ```
 
   The 7 firms whose sites mention contractors get that version. The other 8 get the subject "Slowest part of a month-end close", the question "On your last month-end close, which part took longest?" and option C "(accruals, prepaid costs, bad debts)". 4 of those 8 (`A-010`, `A-014`, `A-015`, `A-020`) get no first line, because their sites gave only a generic fact such as years in business. The messages are 138 to 157 words, more than the skill's guide of 50 to 125; 41 of the words are the lines about who he is and how answers are kept, which he decided earlier.
@@ -205,7 +207,7 @@ Written by Claude at 11:54 UTC, with the points on the changed wording and the s
 
   On your last month-end close, was the slow part A the bank lines, B the client's paperwork, C the month-end adjustments, or D something else? One letter is enough.
 
-  Muhammad, a founder in Pakistan with accounting training. Research only, nothing to sell. Reply "no" and I won't write again.
+  <my first name>, a founder in Pakistan with accounting training. Research only, nothing to sell. Reply "no" and I won't write again.
   ```
 
   Follow-up 2, the last note, 50 words:
@@ -213,7 +215,7 @@ Written by Claude at 11:54 UTC, with the points on the changed wording and the s
   ```text
   Hi, this is my last note. The guide stays free at the link in my first email, whether or not you answer. If one letter (A, B, C or D) is ever easy to send, I'd value it.
 
-  Muhammad, a founder in Pakistan with accounting training. I won't write again.
+  <my first name>, a founder in Pakistan with accounting training. I won't write again.
   ```
 
   The date in follow-up 1 is a promise he would have to keep. If the first emails go later than 9 December, the date moves.
@@ -253,7 +255,7 @@ Written by Claude at 14:45 UTC from the send screenshots, the sheet, the tracker
 Written by Claude on 9 December 2026 at 06:07 UTC from the thread. Nothing in this section was sent to anyone.
 
 - **His verdict (16:29 UTC, his words as typed):** "Just looked at the open email its worse my intro at bottom is hateful and the openingis too abrubt you need to upskill yourself first no ne will reply wit this - feels like you are doing them a favor anda re there boss". He was reading the compose tab Claude had left open in his Chrome after the last practice email. The 15 practice emails with wording 4 had gone out about two hours earlier.
-- **What was wrong (Claude's reading, told to him, not yet answered):** wording 4 read like marketing copy. "One letter back is plenty" reads as an order. "Either way, this is yours" reads as a favour handed down. "Your site says ..." straight after "Hi there," gives no hello and no reason. The closing block reads like a legal notice. Claude had also moved his introduction to the bottom on a guess with no source, against his decision of 6 December 2026 that every message to a practice says upfront that he is a founder in Pakistan with accounting training.
+- **What was wrong (Claude's reading, told to him at 16:30 UTC):** wording 4 read like marketing copy. "One letter back is plenty" reads as an order. "Either way, this is yours" reads as a favour handed down. "Your site says ..." straight after "Hi there," gives no hello and no reason. The closing block reads like a legal notice. Claude had also moved his introduction to the bottom on a guess with no source, against his decision of 6 December 2026 that every message to a practice says upfront that he is a founder in Pakistan with accounting training.
 - **The hold.** From 16:29 UTC on 8 December no email and no follow-up goes to a practice or an owner until he says he likes the words. That holds owner follow-up 1 (due 9 December for the 38 owners emailed on 7 December, 10 December for the rest) and every practice follow-up.
 - **What Claude read before drafting again** (the reader's stored copies, 8 December 2026): the framing "vision, framing, weakness, pedestal, ask" from *The Mom Test* (goodreads.com/quotes/10670156); customerdevlabs.com/?p=1810 (greet, a personal opener, not selling, one ask, thanks, about five sentences; its reply figure is the author's own claim); "The Anatomy of a Research Recruitment Email" (researchmethodscommunity.sagepub.com: the introduction comes right after the greeting, then why them); and fastcompany.com/3036672 (1,000 cold emails, 12 replies, where wording tweaks made no clear difference). The last one is the honest limit: better words may not bring replies.
 - **Draft 5 (shown to him at 16:35 UTC with the question "Does this sound like you? If a line is off, tell me which one"; no answer by 06:07 UTC on 9 December):**
@@ -262,7 +264,7 @@ Written by Claude on 9 December 2026 at 06:07 UTC from the thread. Nothing in th
   >
   > Hello [firm name] team,
   >
-  > My name is Muhammad. I'm a founder in Pakistan with accounting training, and I'm trying to learn how small US practices close the books each month for contractor clients. I have nothing to sell.
+  > My name is <my first name>. I'm a founder in Pakistan with accounting training, and I'm trying to learn how small US practices close the books each month for contractor clients. I have nothing to sell.
   >
   > I'm writing to you because your site says [the fact read on the firm's own site]. You do this work every month, and I have only studied it.
   >
@@ -274,7 +276,7 @@ Written by Claude on 9 December 2026 at 06:07 UTC from the thread. Nothing in th
   >
   > Thank you for your time. If you would rather I didn't write again, reply "no" and I won't.
   >
-  > Muhammad
+  > <my first name>
 
   The thank-you sentence is given here in outline, not word for word. The open question replaced the lettered list, and the line about the chartered accountant's answer is gone.
 - **Rules Claude took from this** (its own, until he changes them): agree how the email should sound in a line or two before drafting more versions; before a send card, show the email as it will look in the inbox and ask him to read it once as the reader; never leave a sent compose tab open in his Chrome; never answer criticism by pointing at his approval.
@@ -318,3 +320,7 @@ Practices, which are not part of the A, B, C test: 15 sent on 8 December 2026 (7
 - The `cold-email-review` and `cold-email-write` skills in the founder's Claude account: the order "delivery, list, offer, copy"; one clear ask per email; a first email of 50 to 125 words; a subject of two to six words that says what the email is about; "free" should not be the main hook.
 - Hunter, "State of Email Outreach 2026 Report", https://hunter.io/the-state-of-cold-email (stored copy read on 7 December 2026): average reply rate 4.5% across 31 million emails by Hunter's users; three messages got 6.8% against 3.3% for one; manually edited emails 5.2% against 4.4% for automated; the day of the week made no measurable difference. One vendor's users, and what goes together, not what causes what.
 - Jonathan Stark, "Market Research Cold Email Template", https://jonathanstark.com/market-research-cold-email-template (read on 7 December 2026): a research email with no link, one small ask, and something useful offered in return. The response rate he reports for his students is his claim, not evidence, and is not used here.
+
+## Assumed by Claude
+
+- 10 December 2026: "the email wording" in the founder's choice covers the message texts recorded in this file, and the one sentence that quotes the sheet's pattern for them.

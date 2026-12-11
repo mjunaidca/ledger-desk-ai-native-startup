@@ -1,0 +1,20 @@
+Same pages as before: proof for the sender's first-name slot (10 December 2026, 11:41 UTC).
+Run by Claude in the founder's repo folder. Old = build_pages.py and the templates as committed (HEAD fff269b).
+New = the changed script and templates in the working tree, with the founder's first name given as the last argument.
+Firms: two made-up ones (T-001, T-002). The name itself is not printed here.
+
+template.html  T-001  old c549b19aece764cf  new c549b19aece764cf  51274 bytes  byte for byte the same
+template.html  T-002  old da1b6158a80f01ce  new da1b6158a80f01ce  51307 bytes  byte for byte the same
+template-plumbing.html  T-001  old 0b23f1d0bd116ffd  new 0b23f1d0bd116ffd  52314 bytes  byte for byte the same
+template-plumbing.html  T-002  old 1f42e78d2314f543  new 1f42e78d2314f543  52347 bytes  byte for byte the same
+template-electrical.html  T-001  old f9e0008390004ef2  new f9e0008390004ef2  52322 bytes  byte for byte the same
+template-electrical.html  T-002  old 42711d6499895d1b  new 42711d6499895d1b  52355 bytes  byte for byte the same
+template-practice.html (filled with fill_sender.py, against the committed page)  old bed0cb545e408415  new bed0cb545e408415  byte for byte the same
+
+Result: 7 of 7 pages are byte for byte what the old script and templates made.
+
+Trade templates: build_trade_templates.py run on the new template.html, compared with the two changed trade templates:
+template-plumbing.html  the same as a fresh build from the new base
+template-electrical.html  the same as a fresh build from the new base
+
+The founder's first name in the changed files (word count): 0

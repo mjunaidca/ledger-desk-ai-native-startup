@@ -1,0 +1,43 @@
+Guards broken on purpose: the sender's first-name slot (10 December 2026, 11:41 UTC).
+Each guard was removed in a COPY of scripts/ and guide-page/ outside the repo, and the 12 tests were run on the copy.
+A guard counts as caught when at least one test fails. The real files were not touched.
+
+0. No guard broken (the copy as it is):
+Ran 12 tests in 0.162s
+OK
+
+1. fill_sender accepts any text as the name (the plain-name check removed):
+FAIL: test_stops_on_a_placeholder_name_and_writes_no_page (BuildPages)
+FAIL: test_stops_on_a_placeholder_given_as_the_name (FillSender)
+FAIL: test_stops_on_markup_in_the_name (FillSender)
+FAIL: test_stops_without_a_name (FillSender)
+Ran 12 tests in 0.148s
+FAILED (failures=4)
+
+2. fill_sender no longer checks that the template holds the slot exactly once:
+FAIL: test_stops_when_the_template_has_no_slot (FillSender)
+FAIL: test_stops_when_the_template_has_the_slot_twice (FillSender)
+Ran 12 tests in 0.143s
+FAILED (failures=2)
+
+3. fill_sender.py may write over the template (the same-file check removed):
+FAIL: test_never_writes_over_the_template (FillOnePage)
+Ran 12 tests in 0.148s
+FAILED (failures=1)
+
+4. A fixed name put back in template.html in place of the slot:
+FAIL: test_every_page_carries_the_sender_name_and_no_open_slot (BuildPages)
+FAIL: test_each_template_names_the_sender_only_through_the_slot (TemplatesHoldTheSlot)
+Ran 12 tests in 0.090s
+FAILED (failures=2)
+
+5. build_pages.py no longer fills the slot (the fill_sender call replaced by a plain read):
+FAIL: test_every_page_carries_the_sender_name_and_no_open_slot (BuildPages)
+FAIL: test_stops_on_a_placeholder_name_and_writes_no_page (BuildPages)
+Ran 12 tests in 0.113s
+FAILED (failures=2)
+
+6. build_pages.py fills the slot only AFTER the pages are written (order swapped, so a bad name could leave pages behind):
+FAIL: test_stops_on_a_placeholder_name_and_writes_no_page (BuildPages)
+Ran 12 tests in 0.159s
+FAILED (failures=1)

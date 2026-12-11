@@ -134,6 +134,32 @@ What it shows (Claude's view):
 4. **Smaller towns have more lead pages and more addresses on free mailboxes.** 13 of 27 addresses are off the firm's own domain, against 9 of 32 in the run before. Each needs the browser check more, not less.
 5. **None of the 27 is covered by a send approval**, and nothing is being sent to anyone until the founder likes the words.
 
+## Fourth scheduled run (9 December 2026, 10:17 to 10:33 UTC)
+
+The 3:17 pm run, Karachi time, on 9 December. Written by Claude on 10 December 2026 at about 15:37 UTC from the run's report in the outreach thread (10:33 UTC), the sheet rows it wrote and rows 25 to 29 of the "Lead finder log" tab. Counts and IDs only; the firms are in the private sheet. Every send was on hold during this run. The founder chose one more push on owners at 11:59 UTC, after the run.
+
+| Part | What happened |
+| --- | --- |
+| Towns | Melbourne and Naples in Florida, Lake Havasu City and Casa Grande in Arizona; 3 searches each, one per trade, directory sites blocked |
+| Firm sites read | 78 firms, 114 page reads (by town 25, 21, 15, 17 firms; 37, 30, 23, 24 page reads) |
+| Publish an email | **34**, added as `C-110` to `C-143` (sheet rows 395 to 428): 12 heating and air, 10 plumbing, 12 electrical. By town: 9, 11, 6, 8 |
+| No readable email | 35 (by town 15, 8, 6, 6); 11 of those hide the address from automated readers |
+| Did not load | 4 sites, plus 1 firm whose contact page did not load. They were counted, not worked around |
+| Skipped | 4 already listed; 6 a franchise or too large; 5 lead pages (3 read, 2 not read); 4 directory results not read |
+| Odd things noted in the rows | 15 of the 34 addresses are flagged in the log: off the firm's own domain (`C-120`, `C-122`, `C-123`, `C-127`, `C-128`), on a free mail service (`C-133`, `C-140`, `C-142`), one person's own mailbox (`C-119`, `C-132`, `C-138`, `C-139`, `C-141`, `C-143`) or spelled one letter differently from the site's domain (`C-136`). `C-130`'s page shows two addresses. 3 have their office in another town (`C-129`, `C-137`, `C-143`) |
+| Stored copies | At least 13 pages came from the reader's stored copy, up to a day old |
+| Part B | 12 rows, 12 page reads (`H-085`, `H-086`, `H-088`, `H-090`, `H-093`, `H-102`, `H-105`, `H-106`, `H-108`, `H-109`, `H-110`, `H-111`, sheet rows 101 to 127): 1 shows an email (`H-088`, on a free mail service without the firm's name, written in column AI only, to be confirmed in a browser), 11 show none. Column O was not changed |
+| Caps | 34 of 40 candidates, 126 of 190 page reads (90 firm sites) |
+| Sent, drafted, tracker, credits | Nothing |
+| Next free | Sheet row 429, ID `C-144` |
+
+What it shows (Claude's view):
+
+1. **Heating and air came back in bigger towns:** 12 this run against 3 the run before (8, 12, 3, then 12 over four runs). Melbourne and Naples gave 7 of the 12.
+2. **The browser check still matters.** On 10 December Claude opened each of the 12 heating and air candidates in the founder's Chrome: 10 got a first email drafted in the private sheet (`C-110`, `C-111`, `C-112`, `C-113`, `C-119`, `C-120`, `C-130`, `C-131`, `C-132`, `C-137`), and 2 wait for the founder (`C-121`, three trades and maybe more than 20 staff; `C-136`, the address may be misspelled on the firm's own page).
+3. **Two runs were missed after this one** (9 December 22:17 UTC and 10 December 10:17 UTC), because the founder paused the scheduled tasks at 12:16 UTC on 9 December. They were switched back on at 15:12 UTC on 10 December.
+4. **None of the 34 is covered by a send approval.** The 10 drafts above, with the other 10 checked firms, wait for the founder's send.
+
 ## Why it is needed (numbers read from the sheet's Pipeline tab, 7 December 2026, 18:00 UTC)
 
 - 201 heating and air firms are in the list; 39 have had a first message.
@@ -194,3 +220,7 @@ homeguide.com, angi.com, match.angi.com, thumbtack.com, mapquest.com, yelp.com, 
 ```
 
 The search phrase that worked: `family owned air conditioning company <town> <state> "contact us" AC repair installation`.
+
+## Assumed by Claude
+
+- 10 December 2026, about 15:37 UTC, the fourth run section: "Did not load" counts the 4 sites the run's report named, and the firm whose contact page did not load is counted beside them; "lead pages" adds the read and the unread ones from the log rows; the stored-copy count is a floor, because the Naples row says "at least 8".

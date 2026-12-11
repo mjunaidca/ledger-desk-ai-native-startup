@@ -4,3 +4,5 @@ links*.tsv
 manifest*.json
 out/
 *.undo
+# Python's cache folders, made when a script here is run
+__pycache__/

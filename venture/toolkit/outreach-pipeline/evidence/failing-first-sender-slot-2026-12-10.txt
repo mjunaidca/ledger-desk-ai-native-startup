@@ -1,0 +1,128 @@
+Failing first: the tests for the sender's first-name slot, run BEFORE the change (10 December 2026, 11:40 UTC).
+Command, from venture/toolkit/outreach-pipeline/scripts: python3 -B -m unittest test_fill_sender
+
+~/repo/venture/toolkit/outreach-pipeline/scripts/test_fill_sender.py:77: ResourceWarning: unclosed file <_io.TextIOWrapper name='~/tmp/tmptnrpet71/firms.json' mode='w' encoding='utf-8'>
+  json.dump(FIRMS, open(firms, "w", encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+F~/repo/venture/toolkit/outreach-pipeline/scripts/test_fill_sender.py:77: ResourceWarning: unclosed file <_io.TextIOWrapper name='~/tmp/tmpljqgjqxl/firms.json' mode='w' encoding='utf-8'>
+  json.dump(FIRMS, open(firms, "w", encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+F~/repo/venture/toolkit/outreach-pipeline/scripts/test_fill_sender.py:77: ResourceWarning: unclosed file <_io.TextIOWrapper name='~/tmp/tmpybxduxay/firms.json' mode='w' encoding='utf-8'>
+  json.dump(FIRMS, open(firms, "w", encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+FF~/repo/venture/toolkit/outreach-pipeline/scripts/test_fill_sender.py:123: ResourceWarning: unclosed file <_io.TextIOWrapper name='~/tmp/tmpnhyj4a3_/t.html' mode='w' encoding='utf-8'>
+  open(tpl, "w", encoding="utf-8").write(FillSender.TPL)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+~/repo/venture/toolkit/outreach-pipeline/scripts/test_fill_sender.py:126: ResourceWarning: unclosed file <_io.TextIOWrapper name='~/tmp/tmpnhyj4a3_/t.html' mode='r' encoding='utf-8'>
+  self.assertEqual(open(tpl, encoding="utf-8").read(), FillSender.TPL)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.EEEEEE~/repo/venture/toolkit/outreach-pipeline/scripts/test_fill_sender.py:34: ResourceWarning: unclosed file <_io.TextIOWrapper name='~/repo/venture/toolkit/outreach-pipeline/scripts/../guide-page/template.html' mode='r' encoding='utf-8'>
+  text = open(os.path.join(PAGES, t), encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+F
+======================================================================
+ERROR: test_fills_the_slot_and_changes_nothing_else (test_fill_sender.FillSender)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/repo/venture/toolkit/outreach-pipeline/scripts/test_fill_sender.py", line 48, in test_fills_the_slot_and_changes_nothing_else
+    self.assertEqual(self.fill(self.TPL, "Testname"), self.TPL.replace(SLOT, "Testname"))
+  File "~/repo/venture/toolkit/outreach-pipeline/scripts/test_fill_sender.py", line 44, in fill
+    from fill_sender import fill_sender
+ModuleNotFoundError: No module named 'fill_sender'
+
+======================================================================
+ERROR: test_stops_on_a_placeholder_given_as_the_name (test_fill_sender.FillSender)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/repo/venture/toolkit/outreach-pipeline/scripts/test_fill_sender.py", line 58, in test_stops_on_a_placeholder_given_as_the_name
+    self.fill(self.TPL, bad)
+  File "~/repo/venture/toolkit/outreach-pipeline/scripts/test_fill_sender.py", line 44, in fill
+    from fill_sender import fill_sender
+ModuleNotFoundError: No module named 'fill_sender'
+
+======================================================================
+ERROR: test_stops_on_markup_in_the_name (test_fill_sender.FillSender)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/repo/venture/toolkit/outreach-pipeline/scripts/test_fill_sender.py", line 63, in test_stops_on_markup_in_the_name
+    self.fill(self.TPL, bad)
+  File "~/repo/venture/toolkit/outreach-pipeline/scripts/test_fill_sender.py", line 44, in fill
+    from fill_sender import fill_sender
+ModuleNotFoundError: No module named 'fill_sender'
+
+======================================================================
+ERROR: test_stops_when_the_template_has_no_slot (test_fill_sender.FillSender)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/repo/venture/toolkit/outreach-pipeline/scripts/test_fill_sender.py", line 67, in test_stops_when_the_template_has_no_slot
+    self.fill(self.TPL.replace(SLOT, "Somebody"), "Testname")
+  File "~/repo/venture/toolkit/outreach-pipeline/scripts/test_fill_sender.py", line 44, in fill
+    from fill_sender import fill_sender
+ModuleNotFoundError: No module named 'fill_sender'
+
+======================================================================
+ERROR: test_stops_when_the_template_has_the_slot_twice (test_fill_sender.FillSender)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/repo/venture/toolkit/outreach-pipeline/scripts/test_fill_sender.py", line 71, in test_stops_when_the_template_has_the_slot_twice
+    self.fill(self.TPL + self.TPL, "Testname")
+  File "~/repo/venture/toolkit/outreach-pipeline/scripts/test_fill_sender.py", line 44, in fill
+    from fill_sender import fill_sender
+ModuleNotFoundError: No module named 'fill_sender'
+
+======================================================================
+ERROR: test_stops_without_a_name (test_fill_sender.FillSender)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/repo/venture/toolkit/outreach-pipeline/scripts/test_fill_sender.py", line 53, in test_stops_without_a_name
+    self.fill(self.TPL, bad)
+  File "~/repo/venture/toolkit/outreach-pipeline/scripts/test_fill_sender.py", line 44, in fill
+    from fill_sender import fill_sender
+ModuleNotFoundError: No module named 'fill_sender'
+
+======================================================================
+FAIL: test_every_page_carries_the_sender_name_and_no_open_slot (test_fill_sender.BuildPages)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/repo/venture/toolkit/outreach-pipeline/scripts/test_fill_sender.py", line 88, in test_every_page_carries_the_sender_name_and_no_open_slot
+    self.assertEqual(r.returncode, 0, r.stderr)
+AssertionError: 1 != 0 : usage: build_pages.py TEMPLATE.html FIRMS.json OUT_DIR
+
+
+======================================================================
+FAIL: test_stops_on_a_placeholder_name_and_writes_no_page (test_fill_sender.BuildPages)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/repo/venture/toolkit/outreach-pipeline/scripts/test_fill_sender.py", line 106, in test_stops_on_a_placeholder_name_and_writes_no_page
+    self.assertIn("sender's first name", r.stderr)
+AssertionError: "sender's first name" not found in 'usage: build_pages.py TEMPLATE.html FIRMS.json OUT_DIR\n'
+
+======================================================================
+FAIL: test_stops_without_the_sender_name_and_writes_no_page (test_fill_sender.BuildPages)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/repo/venture/toolkit/outreach-pipeline/scripts/test_fill_sender.py", line 98, in test_stops_without_the_sender_name_and_writes_no_page
+    self.assertNotEqual(r.returncode, 0)
+AssertionError: 0 == 0
+
+======================================================================
+FAIL: test_fills_the_practice_page (test_fill_sender.FillOnePage)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/repo/venture/toolkit/outreach-pipeline/scripts/test_fill_sender.py", line 115, in test_fills_the_practice_page
+    self.assertEqual(r.returncode, 0, r.stderr)
+AssertionError: 2 != 0 : /usr/bin/python3: can't open file '~/repo/venture/toolkit/outreach-pipeline/scripts/fill_sender.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_each_template_names_the_sender_only_through_the_slot (test_fill_sender.TemplatesHoldTheSlot)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/repo/venture/toolkit/outreach-pipeline/scripts/test_fill_sender.py", line 35, in test_each_template_names_the_sender_only_through_the_slot
+    self.assertEqual(text.count(SLOT), 1, t)
+AssertionError: 0 != 1 : template.html
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.499s
+
+FAILED (failures=5, errors=6)

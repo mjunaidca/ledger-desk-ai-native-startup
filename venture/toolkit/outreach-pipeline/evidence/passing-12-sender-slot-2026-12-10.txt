@@ -1,0 +1,38 @@
+Passing: the 12 tests for the sender's first-name slot, run AFTER the change (10 December 2026, 11:41 UTC).
+Command, from venture/toolkit/outreach-pipeline/scripts: python3 -B -m unittest test_fill_sender -v
+
+  json.dump(FIRMS, open(firms, "w", encoding="utf-8"))
+  page = open(os.path.join(out, fid, "index.html"), encoding="utf-8").read()
+  page = open(os.path.join(out, fid, "index.html"), encoding="utf-8").read()
+  json.dump(FIRMS, open(firms, "w", encoding="utf-8"))
+  page = open(os.path.join(out, fid, "index.html"), encoding="utf-8").read()
+  page = open(os.path.join(out, fid, "index.html"), encoding="utf-8").read()
+  json.dump(FIRMS, open(firms, "w", encoding="utf-8"))
+  page = open(os.path.join(out, fid, "index.html"), encoding="utf-8").read()
+  page = open(os.path.join(out, fid, "index.html"), encoding="utf-8").read()
+ok
+  json.dump(FIRMS, open(firms, "w", encoding="utf-8"))
+ok
+  json.dump(FIRMS, open(firms, "w", encoding="utf-8"))
+ok
+  page = open(out, encoding="utf-8").read()
+ok
+  open(tpl, "w", encoding="utf-8").write(FillSender.TPL)
+  self.assertEqual(open(tpl, encoding="utf-8").read(), FillSender.TPL)
+ok
+test_fills_the_slot_and_changes_nothing_else (test_fill_sender.FillSender) ... ok
+test_stops_on_a_placeholder_given_as_the_name (test_fill_sender.FillSender) ... ok
+test_stops_on_markup_in_the_name (test_fill_sender.FillSender) ... ok
+test_stops_when_the_template_has_no_slot (test_fill_sender.FillSender) ... ok
+test_stops_when_the_template_has_the_slot_twice (test_fill_sender.FillSender) ... ok
+test_stops_without_a_name (test_fill_sender.FillSender) ... ok
+  text = open(os.path.join(PAGES, t), encoding="utf-8").read()
+  text = open(os.path.join(PAGES, t), encoding="utf-8").read()
+  text = open(os.path.join(PAGES, t), encoding="utf-8").read()
+  text = open(os.path.join(PAGES, t), encoding="utf-8").read()
+ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.171s
+
+OK

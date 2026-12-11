@@ -18,20 +18,22 @@ A second set of rules keeps the counts honest: one row per firm, the ID agrees w
 
 Results on 7 December 2026, 05:21 UTC: the tracker passes; 22 of 22 tests pass; 19 of 19 broken guards are caught. (On 6 December: 19 tests and 17 guards. The Codex review then found that a row held before it was booked or sent passed; three tests and a date-order rule were added.) `break-guards.mjs` works on a temporary copy and never changes `check.mjs`.
 
+Results on 9 December 2026, 09:35 UTC, after roofing owners and Facebook messages were added for the step 12 Facebook experiment: the tracker passes (238 rows); 33 of 33 tests pass; 24 of 24 broken guards are caught. Seven tests were written first, and five of them failed before `check.mjs` was changed. A roofer can't be filed in the HVAC kill-rule group and an HVAC firm can't be filed under roofing, so the two are counted apart. Whether a Facebook message to an HVAC firm counts toward the kill rule's 200 messages is the founder's decision, asked on 9 December; the check does not decide it.
+
 ## The columns
 
 | Column | Allowed values | Notes |
 | --- | --- | --- |
-| `interview_id` | `H-`, `P-`, `E-` or `A-` and three digits | The same ID as in the private sheet. H HVAC, P plumbing, E electrical, A accounting practice |
-| `profile` | `hvac_owner`, `plumbing_owner`, `electrical_owner`, `practice` | Must agree with the ID's letter |
-| `trade` | `hvac`, `hvac_and_plumbing`, `plumbing`, `electrical`, `accounting` | Must fit the profile; a firm doing both HVAC and plumbing is `hvac_and_plumbing` under `hvac_owner` |
+| `interview_id` | `H-`, `P-`, `E-`, `R-` or `A-` and three digits | The same ID as in the private sheet. H HVAC, P plumbing, E electrical, R roofing (added 9 December 2026), A accounting practice |
+| `profile` | `hvac_owner`, `plumbing_owner`, `electrical_owner`, `roofing_owner`, `practice` | Must agree with the ID's letter |
+| `trade` | `hvac`, `hvac_and_plumbing`, `plumbing`, `electrical`, `roofing`, `accounting` | Must fit the profile; a firm doing both HVAC and plumbing is `hvac_and_plumbing` under `hvac_owner` |
 | `state` | `FL`, `AZ`, `US_other` | |
 | `role` | `owner`, `co_owner`, `manager`, `partner`, `other` | |
 | `size_band` | `1-4`, `5-9`, `10-20`, `21_plus`, `unknown` | `unknown` until asked |
 | `multi_site` | `yes`, `no`, `unknown` | |
 | `offshore` | `yes`, `no`, `unknown`; `n_a` for owners | Practices only: has anyone outside the US worked on a client's books |
 | `trades_clients_band` | `0`, `1-4`, `5-9`, `10_plus`, `unknown`; `n_a` for owners | Practices only (assumption B4) |
-| `channel` | `phone`, `web_form`, `email`, `linkedin`, `community` | The channel of the first message |
+| `channel` | `phone`, `web_form`, `email`, `linkedin`, `community`, `facebook_dm` | The channel of the first message. `facebook_dm` (added 9 December 2026) is a Facebook message sent by hand |
 | `variant` | `plain`, `video`, `tip_video` | The outreach group, set by ID before sending (`outreach.md`) |
 | `status` | `listed`, `sent`, `replied_no`, `replied_yes`, `answered_full`, `answered_partial`, `booked`, `held`, `no_show`, `opted_out` | The latest state; `outreach.md` says what each means |
 | `first_sent_date` | A real date, `YYYY-MM-DD`, or empty | Needed for every status except `listed` |
