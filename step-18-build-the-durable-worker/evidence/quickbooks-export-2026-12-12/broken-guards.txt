@@ -1,0 +1,40 @@
+Eight guards in the export reader broken on purpose, one at a time, each restored and compared byte for byte. 12 December 2026.
+
+BREAK 1 an export as of another day is accepted: 1 test(s) failed
+    test/quickbooks-export.test.ts > an export that cannot be trusted stops the month > an export as of another day is refused, and the reason names both dates
+BREAK 2 an export with no date row is accepted: 0 test(s) failed
+BREAK 3 rows after the TOTAL row are dropped quietly: 1 test(s) failed
+    test/quickbooks-export.test.ts > an export that cannot be trusted stops the month > an account row after the TOTAL row is refused, not dropped
+BREAK 4 an odd amount is cleaned up and read anyway: 1 test(s) failed
+    test/quickbooks-export.test.ts > an export that cannot be trusted stops the month > an amount in a shape we do not know is refused, never guessed
+BREAK 5 two rows with one account name are both kept: 1 test(s) failed
+    test/quickbooks-export.test.ts > an export that cannot be trusted stops the month > two rows with the same account name are refused, because a name is all that tells them apart
+BREAK 6 rows need not add up to the TOTAL row: 0 test(s) failed
+BREAK 7 ledger lines and aging lists of a report export read as empty lists: 1 test(s) failed
+    test/quickbooks-export.test.ts > what this export does not hold > ledger lines and aging lists are refused for a QuickBooks report export, and nothing is ever written
+BREAK 8 the header is taken to be the first row: 6 test(s) failed
+    test/quickbooks-export.test.ts > a QuickBooks Trial Balance export is read as it is > a balance that disagrees with its document becomes a break, and nothing is proposed to close it
+    test/quickbooks-export.test.ts > a QuickBooks Trial Balance export is read as it is > after the reviewer ticks three known balances and confirms the export, a workpaper can be signed
+After tightening the two tests:
+BREAK 2 again: an export with no date row is accepted: 1 test(s) failed
+    test/quickbooks-export.test.ts > an export that cannot be trusted stops the month > an export with no date row is refused
+BREAK 6 again: rows need not add up to the TOTAL row: 1 test(s) failed
+    test/quickbooks-export.test.ts > an export that cannot be trusted stops the month > rows that do not add up to the TOTAL row are refused, even when debits still equal credits
+
+Breaks 2 and 6 failed no test at first: a second check behind each still stopped the file. Each test now checks the reason given, and test 6 uses a file whose debits still equal its credits.
+
+Seven more, for the aging reader and account numbers. All caught at the first try:
+BREAK 9 aging: open items need not add up to the TOTAL row: 1 test(s) failed
+    test/quickbooks-export.test.ts > the aging reports of a QuickBooks export > open items that do not add up to the report's TOTAL are refused
+BREAK 10 aging: a report as of another day is accepted: 1 test(s) failed
+    test/quickbooks-export.test.ts > the aging reports of a QuickBooks export > an aging report as of another day is refused
+BREAK 11 aging: days past due copied to the export day (counted from today, not the month's last day): 3 test(s) failed
+    test/quickbooks-export.test.ts > the aging reports of a QuickBooks export > a vendor credit is read as a negative open item, and the list adds up to the report's own TOTAL
+BREAK 12 aging: an open item after the TOTAL row is dropped quietly: 1 test(s) failed
+    test/quickbooks-export.test.ts > the aging reports of a QuickBooks export > an open item after the TOTAL row, a due date we cannot read, or a missing column is refused
+BREAK 13 aging: a due date in another order is read anyway: 1 test(s) failed
+    test/quickbooks-export.test.ts > the aging reports of a QuickBooks export > an open item after the TOTAL row, a due date we cannot read, or a missing column is refused
+BREAK 14 aging: a vendor credit loses its minus sign: 2 test(s) failed
+    test/quickbooks-export.test.ts > the aging reports of a QuickBooks export > a vendor credit is read as a negative open item, and the list adds up to the report's own TOTAL
+BREAK 15 numbers: a leading number is split off the account's name: 1 test(s) failed
+    test/quickbooks-export.test.ts > a client whose QuickBooks has account numbers turned on > the account is known by the whole label QuickBooks prints, number and name together, and is never split by gu

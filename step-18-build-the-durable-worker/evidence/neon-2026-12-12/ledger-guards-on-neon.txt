@@ -1,0 +1,25 @@
+Our own ledger's schema and guards on Neon. 12 December 2026.
+
+Where: my Neon project "ledger-desk", branch "dev" (never "production"), PostgreSQL 17.12. Run by Claude through the Neon connector, after I said to use Neon.
+What was applied: venture/product/src/dsor/adapters/native/schema.sql as it is (24 statements, sent as one). The branch was empty before.
+How the guards were run: one statement that sets up a made-up firm and client, tries each thing a guard forbids, collects what happened, and then fails on purpose so that every row and grant is rolled back. Checked afterwards: 0 entries, 0 accounts, 6 ledger tables, no leftover grant, row-level security forced on all six.
+
+What it reported, word for word:
+0 balanced entry accepted as ledger_app
+1 unbalanced entry refused (23514 UNBALANCED)
+2 same key twice refused (23505)
+3 post into a closed month refused (23514 PERIOD_CLOSED)
+4 update as ledger_app refused (42501)
+5 delete as ledger_app refused (42501)
+6 reversal that is not the exact opposite refused (23514 BAD_REVERSAL)
+7 another client of the same firm sees 0 of client-1's entries
+8 write into client-1 while acting for client-2 refused (42501)
+9 another firm sees 0 entries
+10 with no firm set, 0 entries are visible
+11 update as the owner refused by the trigger (23001)
+12 the owner itself, acting for another firm, sees 1 entries (forced row-level security)
+13 ledger_app: bypassrls=false, superuser=false, tables owned=0
+
+Line 12 is a finding, not a pass. On Neon the owner role has BYPASSRLS (checked: true), so forcing row-level security does not wall the owner in, although it did in plain Postgres. Both walls hold for ledger_app, the role the Worker uses. This is why the Worker must never connect as the owner.
+
+Not done: the 32 ledger tests have not run against Neon (they need a connection string in my own environment), the Worker does not connect to Neon yet, and the door's own records have no tables there yet.

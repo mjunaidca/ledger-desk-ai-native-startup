@@ -194,3 +194,51 @@ Each exception now gets its own signed link, beside the one link for the batch. 
 - **A test I corrected:** I had guessed the made-up exception's ID as `prop_2`; it is `prop_3`. Only the ID in the test changed.
 
 **Not built, and waiting on a decision of mine:** the page a reviewer's link opens. Until sign-in exists (step 20), a route cannot know who is following a link. Whether the link alone is enough, or the reviewer must also be signed in, is my choice to make.
+
+### Stage 7: one made-up QuickBooks export through the export reader (12 December 2026)
+
+At my request Claude opened Intuit's own sample company in my Chrome and exported four reports as CSV, as of 30 November 2026: Trial Balance, General Ledger, A/R Aging Detail and A/P Aging Detail. I signed in myself. The reader was then built against the real Trial Balance layout, tests first (`evidence/quickbooks-export-2026-12-12/`).
+
+- **Tests:** 174 in the Workers run and 32 on our own ledger, all passing. Eleven new tests in `venture/product/test/quickbooks-export.test.ts`.
+- **What works:** a made-up client's month, supplied as a QuickBooks Trial Balance export, goes through `start_month`: twelve workpapers, breaks listed, every figure marked reported. After the reviewer ticks three known balances and confirms the export, a workpaper can be signed.
+- **What the reader now refuses, each with a true reason:**
+  1. an export as of any day but the month's last day, or with no date row;
+  2. rows that do not add up to the export's own TOTAL row;
+  3. a row with an amount after the TOTAL row;
+  4. an amount in a shape it does not know (it never guesses);
+  5. two rows with the same account name.
+- **Guards broken on purpose:** eight. Two failed no test at first, because a second check still stopped the file; those two tests now check the reason given.
+- **Checked against the real file:** Intuit's sample export was read once from my Downloads folder: 46 accounts, tying to its own total. The file is not in the repo. The test file is made up, in the same layout.
+- **The layouts of all four reports** are written down in `evidence/quickbooks-export-2026-12-12/export-shapes.md`, without the sample's data.
+
+**Assumed by Claude, for me to confirm or change:**
+
+1. In an export with no account numbers, the account's full name is its ID (`Truck:Original Cost` style). So each client needs its own list of which account each of the twelve reconciliations proves. Today the documents carry that; there is no per-client setting yet.
+2. A new refusal reason, `WRONG_EXPORT`, reaches the caller as `VALIDATION_FAILED` with the reason in words.
+
+**Not done, and not claimed:**
+
+1. **The General Ledger report is not read yet.** It is refused with a plain reason. Its sub-accounts are nested and its amounts need each account's type for their sign.
+2. Nothing was written to any QuickBooks company of mine or a client's.
+
+### Stage 7, continued: aging reports, account numbers and Neon (12 December 2026)
+
+I asked why the aging reports, the General Ledger, account numbers, Intuit's connector and Neon were left out. Claude's answer: my Done when did not need them, so it kept to the slice. I said we need them, so:
+
+- **Aging reports: read.** The A/R and A/P Aging Detail reports are read item by item and checked against their own TOTAL row. Days past due are counted in code to the month's last day; the report's own "Past due" column counted to the export day. Intuit's sample files tied to the Trial Balance: 20 receivable items and 5 payable items.
+- **Account numbers: seen and handled.** Claude turned account numbers on in Intuit's sample company and numbered its bank account. QuickBooks prints `10100 Checking` in one cell and leaves an unnumbered account's name alone. The reader keeps the whole label as the account's ID and never splits it by guess, because a name can itself begin with digits.
+- **Our ledger's guards on Neon: 12 of 13 held** (`evidence/neon-2026-12-12/ledger-guards-on-neon.txt`). The schema is on the `dev` branch of my `ledger-desk` project. The one that did not hold is a finding: on Neon the owner role bypasses row-level security even when it is forced. Both walls hold for `ledger_app`, the role the Worker uses.
+- **Tests:** 182 in the Workers run and 32 on our own ledger. Fifteen guards of the reader broken on purpose in all.
+
+**What Claude changed outside the repo, at my request:**
+
+1. In Intuit's sample company: account numbers turned on, and the bank account given the number 10100. The sample company is Intuit's and resets itself.
+2. On Neon's `dev` branch: six ledger tables, four functions, the triggers, the policies and the role `ledger_app`. No rows.
+3. Six files in my Downloads folder. One, the chart of accounts export, was downloaded by a mis-click on the wrong icon; it turned out to be useful.
+
+**Still open:**
+
+1. **The General Ledger reader.** What it needs is now known: the nested layout, and the chart of accounts export for each account's type.
+2. **Intuit's connector: read once, not wired.** I confirmed its company holds only made-up data. Claude made five reads and no writes (`evidence/intuit-connector-2026-12-12/what-the-connector-gives.md`). Both aging reports tied to the Trial Balance. It gives each account an ID and a type, which the export lacks. Its company has no November activity and no bank balance, so it cannot replace the made-up client. A connector adapter behind the door is not built.
+3. **The Worker on Neon:** a connection string in my own environment, tables for the door's records, and the 32 ledger tests run against Neon.
+4. Each client still needs its own list of which account each reconciliation proves.

@@ -47,6 +47,11 @@ export interface ExportFile {
   books: BooksRef;
   month: string;
   currency: string;
+  /**
+   * "simple" (the default) is our own plain layout. "quickbooks-report" is a Trial Balance report
+   * exported from QuickBooks Online as CSV: title rows, an "As of" row, a TOTAL row and a footer.
+   */
+  format?: "simple" | "quickbooks-report";
   /** The trial balance as CSV text, exactly as the firm supplied it. */
   trialBalanceCsv: string;
   /** The month's lines as CSV text. */

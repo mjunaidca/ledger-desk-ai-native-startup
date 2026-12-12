@@ -130,6 +130,8 @@ export function createDoor(deps: DoorDeps): Door {
         return ["CONNECTOR_UNAVAILABLE", "Access to the client's books was revoked. Nothing was read or posted."];
       case "MAPPING_MISMATCH":
         return ["MAPPING_MISMATCH", e.message];
+      case "WRONG_EXPORT":
+        return ["VALIDATION_FAILED", e.message];
       case "NOT_FOUND":
         return ["RESOURCE_NOT_FOUND", NOT_FOUND];
       case "READ_ONLY":

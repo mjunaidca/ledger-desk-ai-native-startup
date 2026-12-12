@@ -118,6 +118,8 @@ export type AdapterErrorCode =
   | "IMMUTABLE"
   | "PERIOD_CLOSED"
   | "MAPPING_MISMATCH"
+  /** The export is for another day, or holds only part of what was asked for. The message says which. */
+  | "WRONG_EXPORT"
   | "NOT_FOUND";
 
 export class AdapterError extends Error {
