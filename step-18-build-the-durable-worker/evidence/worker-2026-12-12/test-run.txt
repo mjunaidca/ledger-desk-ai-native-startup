@@ -1,0 +1,8 @@
+Stage 5, the close worker: npm test in venture/product, 12 December 2026. Recorded model answers only; no key, no model call.
+
+ Test Files  9 passed (9)
+      Tests  157 passed (157)
+ Test Files  1 passed (1)
+      Tests  32 passed (32)
+
+The 'uncaught exception ... test: stopped after the post landed' lines in the raw output are hard test 1 stopping the object on purpose.

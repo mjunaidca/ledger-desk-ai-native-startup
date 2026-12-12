@@ -177,7 +177,7 @@ export type DoorErrorCode =
 export type RetryClass = "never" | "safe_same_key" | "after_delay" | "after_state_refresh" | "after_reconciliation";
 
 /** HANDED_OVER is our extension: the entry was returned as a file because the books are read-only to us. */
-export type DoorOutcome = "READ" | "PENDING_APPROVAL" | "APPROVED" | "REJECTED" | "COMMITTED" | "HANDED_OVER" | "SIGNED" | "CONFIRMED" | "RECONCILED" | "ATTACHED" | "MAPPING_SHOWN" | "MAPPING_CONFIRMED";
+export type DoorOutcome = "READ" | "PENDING_APPROVAL" | "APPROVED" | "REJECTED" | "EXPIRED" | "COMMITTED" | "HANDED_OVER" | "SIGNED" | "CONFIRMED" | "RECONCILED" | "ATTACHED" | "MAPPING_SHOWN" | "MAPPING_CONFIRMED";
 
 export interface DoorOk<T> {
   ok: true;
@@ -302,8 +302,22 @@ export interface Door {
     caller: Caller,
     req: { proposalId: string; payloadHash: string; decision: "approve" | "reject"; channel: ApprovalChannel },
   ): Promise<DoorResult<Proposal>>;
-  /** Executes the stored payload of an approved proposal. Takes no payload from its caller. */
-  execute(caller: Caller, req: { proposalId: string }): Promise<DoorResult<ExecuteValue>>;
+  /** The month's proposals and workpapers for one client, behind both walls like every read, and the reviewers who may decide it. */
+  month(caller: Caller, req: { clientId: string; month: string }): Promise<DoorResult<{ proposals: Proposal[]; workpapers: import("../prove/types").Workpaper[]; reviewers: string[] }>>;
+  /** The reviewer rejects the month's batch, on the screen or by their signed link. Rejected entries never post. */
+  rejectBatch(
+    caller: Caller,
+    req: { clientId: string; month: string; payloadHashes: Record<string, string>; channel: ApprovalChannel },
+  ): Promise<DoorResult<{ rejected: string[] }>>;
+  /** Marks a batch nobody decided as expired. Only once the deadline inside our own signed link has passed. */
+  expireBatch(caller: Caller, req: { clientId: string; month: string; payloadHashes: Record<string, string>; token: string }): Promise<DoorResult<{ expired: string[] }>>;
+  /**
+   * Executes the stored payload of an approved proposal. Takes no payload from its caller.
+   * `attemptId` names the caller's one attempt, saved before the call. The same attempt coming
+   * back for an entry still marked as being posted means the caller died mid-post: the outcome
+   * is then unknown, and is recorded so.
+   */
+  execute(caller: Caller, req: { proposalId: string; attemptId?: string }): Promise<DoorResult<ExecuteValue>>;
   /** Settles an unknown outcome by reading the books. Never by an AI caller, never by posting again. */
   reconcileUnknown(caller: Caller, req: { proposalId: string }): Promise<DoorResult<Proposal>>;
   /** Shows three known balances (cash, receivables, payables) as the export's mapping reads them. */

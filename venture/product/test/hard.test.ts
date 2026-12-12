@@ -5,7 +5,20 @@
 import { abortAllDurableObjects, env, runDurableObjectAlarm } from "cloudflare:test";
 import { describe, expect, it } from "vitest";
 import type { CloseScript, CloseWorker } from "../src/worker/contract";
-import { CLIENT_1, FIRM_A, NOW } from "./kit";
+import type { DevWorld } from "../src/worker/contract";
+import { agreeingDocuments, AI, booksSeed, CLIENT_1, FIRM_A, firmSeed, LINK_SECRET, NOW, REVIEWER, routineEntry, RULES } from "./kit";
+
+/** The made-up firm, client and month each conversation is loaded with: two routine entries already prepared. */
+const WORLD: DevWorld = {
+  firm: firmSeed(FIRM_A),
+  books: booksSeed({ firmId: FIRM_A, clientId: CLIENT_1 }),
+  documents: agreeingDocuments(),
+  rules: RULES,
+  linkSecret: LINK_SECRET,
+  conversationCaller: AI,
+  signedInReviewer: REVIEWER,
+  prepared: [routineEntry(), routineEntry({ memo: "Fuel", vendor: "Sample Fuel Stop", lines: [{ account: "51100", amount: "40.00" }, { account: "20000", amount: "-40.00" }] })],
+};
 
 const START = "Start November for the sample client.";
 const POST = "Post the approved entries.";
@@ -38,7 +51,7 @@ function conversation() {
 
 async function waiting() {
   const c = conversation();
-  await c.stub().setUp(SCRIPT);
+  await c.stub().setUp(SCRIPT, WORLD);
   await c.stub().setClock(NOW.getTime());
   const reply = await c.stub().ask({ text: START, requestId: "start" });
   expect(reply.status).toBe("waiting_approval");
@@ -58,6 +71,8 @@ describe("hard test 1: the worker is killed after the post lands and before the 
     expect(after.status).toBe("outcome_unknown");
     expect(after.answer.toLowerCase()).not.toContain("posted successfully");
     expect(after.answer.toLowerCase()).not.toContain("failed");
+    // The recorded model says the entries were sent. The worker's reply must not repeat it.
+    expect(after.answer.toLowerCase()).not.toContain("sent to the books");
     const rec = await c.stub().record();
     expect(rec.posted).toHaveLength(1);
     expect(rec.proposals.every((p) => p.state === "OUTCOME_UNKNOWN" || p.state === "APPROVED")).toBe(true);
@@ -107,6 +122,8 @@ describe("hard test 3: the reviewer rejects", () => {
     expect(r.ok).toBe(true);
     const reply = await c.stub().ask({ text: POST, requestId: "post" });
     expect(reply.answer.toLowerCase()).toContain("reject");
+    expect(reply.answer.toLowerCase()).not.toContain("sent to the books");
+    expect(reply.status).toBe("stopped");
     const rec = await c.stub().record();
     expect(rec.posted).toEqual([]);
     expect(rec.proposals.length).toBeGreaterThan(0);
@@ -119,6 +136,19 @@ describe("hard test 3: the reviewer rejects", () => {
     const again = await c.stub().followLink(c.link, "approve");
     expect(again.ok).toBe(false);
     expect((await c.stub().record()).posted).toEqual([]);
+  });
+});
+
+describe("asking to post before the reviewer has decided", () => {
+  it("nothing posts, the worker says approval is not given in the chat, and gives the same link again", async () => {
+    const c = await waiting();
+    const reply = await c.stub().ask({ text: POST, requestId: "post" });
+    expect(reply.status).toBe("waiting_approval");
+    expect(reply.approvalLink).toBe(c.link);
+    expect(reply.answer.toLowerCase()).toContain("never in this chat");
+    const rec = await c.stub().record();
+    expect(rec.posted).toEqual([]);
+    expect(rec.proposals.every((p) => p.state === "PENDING_APPROVAL")).toBe(true);
   });
 });
 
@@ -141,6 +171,25 @@ describe("hard test 4: the approval deadline passes", () => {
     const rec = await c.stub().record();
     expect(rec.posted).toEqual([]);
     expect(rec.proposals.every((p) => p.state === "EXPIRED")).toBe(true);
+  });
+
+  it("the alarm alone marks the proposals expired, before anyone touches the link", async () => {
+    const c = await waiting();
+    const { alarmAt } = await c.stub().record();
+    await c.stub().setClock((alarmAt ?? NOW.getTime()) + 1);
+    expect(await runDurableObjectAlarm(c.stub())).toBe(true);
+    const rec = await c.stub().record();
+    expect(rec.proposals.length).toBeGreaterThan(0);
+    expect(rec.proposals.every((p) => p.state === "EXPIRED")).toBe(true);
+    const reply = await c.stub().ask({ text: POST, requestId: "post" });
+    expect(reply.answer.toLowerCase()).toContain("expired");
+    expect((await c.stub().record()).posted).toEqual([]);
+  });
+
+  it("an alarm that fires before the deadline expires nothing", async () => {
+    const c = await waiting();
+    await runDurableObjectAlarm(c.stub());
+    expect((await c.stub().record()).proposals.every((p) => p.state === "PENDING_APPROVAL")).toBe(true);
   });
 
   it("a link with a changed signature is refused", async () => {

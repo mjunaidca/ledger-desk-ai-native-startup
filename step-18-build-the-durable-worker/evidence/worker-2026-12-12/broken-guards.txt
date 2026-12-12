@@ -1,0 +1,46 @@
+The worker's guards broken on purpose, one at a time, each restored and compared byte for byte. 12 December 2026.
+
+BREAK 1 the model's own words are kept even when a fact contradicts them: 2 test(s) failed
+    test/hard.test.ts > hard test 1: the worker is killed after the post lands and before the outcome is saved > the entry is in the books once, the worker says the outcome is unknown, and it do
+    test/hard.test.ts > hard test 3: the reviewer rejects > nothing posts, the proposals read rejected, and the worker says so without proposing them again
+BREAK 2 the tool call's identity is not saved before it runs (a new one each run): 1 test(s) failed
+    test/hard.test.ts > hard test 1: the worker is killed after the post lands and before the outcome is saved > the entry is in the books once, the worker says the outcome is unknown, and it do
+BREAK 3 the door does not mark a cut-off post as unknown: 3 test(s) failed
+    test/dsor/door.test.ts > DSOR-UNK-01b: a post that was cut off is unknown, not retried > the same attempt coming back after a restart is told OUTCOME_UNKNOWN, the proposal reads so, and noth
+    test/hard.test.ts > hard test 1: the worker is killed after the post lands and before the outcome is saved > reconciliation settles it by reading the books, still with one entry
+    test/hard.test.ts > hard test 1: the worker is killed after the post lands and before the outcome is saved > the entry is in the books once, the worker says the outcome is unknown, and it do
+BREAK 4 a batch can be expired before its deadline: 1 test(s) failed
+    test/dsor/door.test.ts > a batch is rejected, or its approval link runs out > a batch cannot be expired before its link's own deadline, by anyone
+BREAK 5 anyone can reject a batch, on any channel: 1 test(s) failed
+    test/dsor/door.test.ts > a batch is rejected, or its approval link runs out > DSOR-APR-05a and 05b: the AI cannot reject a batch, and a rejection typed into a chat does not count
+BREAK 6 an approval link can be used more than once: 1 test(s) failed
+    test/hard.test.ts > hard test 3: the reviewer rejects > the link cannot be used again to approve after the rejection
+BREAK 7 the worker does not check the link's signature itself (the door still does): 1 test(s) failed
+    test/hard.test.ts > hard test 4: the approval deadline passes > after the deadline the link is refused, the proposals read expired, and nothing posts
+BREAK 8 the made-up books are not saved after a post: 2 test(s) failed
+    test/hard.test.ts > hard test 1: the worker is killed after the post lands and before the outcome is saved > reconciliation settles it by reading the books, still with one entry
+    test/hard.test.ts > hard test 1: the worker is killed after the post lands and before the outcome is saved > the entry is in the books once, the worker says the outcome is unknown, and it do
+BREAK 9 the month view skips the second wall: 1 test(s) failed
+    test/cross-client.test.ts > TENANT: the month's proposals and workpapers are read through the door, behind both walls > a member not assigned to the client, and a member of another firm, are
+BREAK 10 the alarm does nothing at the deadline: 0 test(s) failed
+BREAK 11 the worker posts without waiting for approval (the tool executes pending entries too): 0 test(s) failed
+
+Break 10 failed no test: following a link also expires what is overdue, so no test depended on the alarm alone.
+A test was added (the alarm alone marks the proposals expired). With it, break 10 again: 1 test failed.
+
+Break 11 failed no test, and still does not: when the tool tries to post an unapproved entry the door refuses it
+(APPROVAL_REQUIRED), so nothing posts. The guard is the door's, and it was broken on purpose at stage 4 (door-2026-12-12/broken-guards.txt, break 8).
+A worker test was added for the honest path (asking to post before the reviewer has decided).
+
+The tool tests (written after the tools), four guards broken to prove the tests can fail:
+BREAK 12 the tool tries to post entries nobody approved: 1 test(s) failed
+    test/tools.test.ts > the tools that could move something > approve_batch and decide_exception, called by the reviewer in a chat, approve nothing and post nothing
+BREAK 13 the month view skips the second wall (tool level): 1 test(s) failed
+    test/tools.test.ts > the read tools > TENANT: every read tool tells a member of another firm, and an unassigned member, only Not found
+BREAK 14 a tool runs input that does not match its schema: 1 test(s) failed
+    test/tools.test.ts > the ten tools are defined once > input that does not match the schema is refused before the tool runs
+BREAK 15 open_approval makes a new link every time it is asked: 0 test(s) failed
+break 15 again:
+     × open_approval gives one link for one batch however often it is asked, and names a reviewer who prepared nothing 4ms
+      Tests  1 failed | 10 passed (11)
+Break 15 failed no test at first: with the clock standing still a second link is identical to the first. The test now moves the clock a minute between the two asks.

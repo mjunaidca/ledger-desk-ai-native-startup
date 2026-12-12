@@ -2,6 +2,8 @@
 export { PiWorker } from "./pi-worker";
 export { SdkWorker } from "./sdk-worker";
 export { ManagedWorker } from "./managed-worker";
+// The close worker (step 18): one object per conversation, the ten tools, every one through the door.
+export { CloseWorker } from "./worker/close-worker";
 // Test double of Anthropic's Managed Agents servers, for the recorded contract tests.
 export { FakeManagedAgents } from "./managed/fake-managed-agents";
 

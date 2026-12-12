@@ -51,7 +51,7 @@ export interface StoredDocument {
   usedBy?: string;
 }
 
-export type StoredProposal = Proposal & { firmId: string; entryId?: string; file?: { name: string; content: string } };
+export type StoredProposal = Proposal & { firmId: string; entryId?: string; file?: { name: string; content: string }; /** The one attempt that is posting it, while EXECUTING. */ attemptId?: string };
 
 export interface DoorStore {
   seed(firm: FirmSeed): Promise<void>;
@@ -75,7 +75,7 @@ export interface DoorStore {
   claimProposal(scope: KeyScope, payloadHash: string, make: (id: string) => Proposal): Promise<ClaimResult>;
   proposal(firmId: string, proposalId: string): Promise<StoredProposal | null>;
   /** Atomic compare-and-set on a proposal's state. False when the state was not one of `from`. */
-  moveProposal(proposalId: string, from: ProposalState[], to: ProposalState, actor: string, cause: string, result?: { entryId?: string; file?: { name: string; content: string } }): Promise<boolean>;
+  moveProposal(proposalId: string, from: ProposalState[], to: ProposalState, actor: string, cause: string, result?: { entryId?: string; file?: { name: string; content: string }; attemptId?: string }): Promise<boolean>;
   recordApproval(a: Approval): Promise<void>;
   approval(proposalId: string): Promise<Approval | null>;
   /** True when this person prepared any entry for the client's month. */
@@ -97,31 +97,43 @@ export interface DoorStore {
   markBooksMoved(workpaperId: string): Promise<void>;
   signWorkpaper(workpaperId: string, by: string, at: string): Promise<void>;
   proposalsFor(firmId: string, clientId: string, month: string): Promise<Proposal[]>;
+  workpapersFor(firmId: string, clientId: string, month: string): Promise<Workpaper[]>;
+  /** The human reviewers assigned to the client, in the order the firm listed them. */
+  reviewersFor(firmId: string, clientId: string): Promise<string[]>;
 }
 
 const copy = <T>(v: T): T => structuredClone(v);
-const plain = ({ firmId: _f, entryId: _e, file: _x, ...p }: StoredProposal): Proposal => copy(p);
+const plain = ({ firmId: _f, entryId: _e, file: _x, attemptId: _a, ...p }: StoredProposal): Proposal => copy(p);
 
 /** An in-memory store for tests. Records are copied in and out, so a caller cannot change what is stored. */
-export function memoryStore(): DoorStore {
-  const firms = new Map<string, FirmSeed>();
-  const decisions: DecisionRecord[] = [];
-  const intents: IntentRecord[] = [];
-  const proposals = new Map<string, StoredProposal>();
-  const keys = new Map<string, { hash: string; proposalId: string }>();
-  const approvals = new Map<string, Approval>();
-  const transitions: Array<{ proposalId: string; from: ProposalState; to: ProposalState; actor: string; cause: string }> = [];
-  const confirmed = new Set<string>();
-  const documents: StoredDocument[] = [];
-  const workpapers = new Map<string, Workpaper & { firmId: string }>();
+export function memoryStore(saved?: unknown): DoorStore & { dump(): unknown } {
+  // `saved` is an earlier dump(): the development worker keeps the store across a restart this way.
+  const from = (saved ? copy(saved) : {}) as Partial<{ firms: Map<string, FirmSeed>; decisions: DecisionRecord[]; intents: IntentRecord[]; proposals: Map<string, StoredProposal>; keys: Map<string, { hash: string; proposalId: string }>; approvals: Map<string, Approval>; transitions: Array<{ proposalId: string; from: ProposalState; to: ProposalState; actor: string; cause: string }>; confirmed: Set<string>; documents: StoredDocument[]; workpapers: Map<string, Workpaper & { firmId: string }>; seq: number }>;
+  const firms = from.firms ?? new Map<string, FirmSeed>();
+  const decisions: DecisionRecord[] = from.decisions ?? [];
+  const intents: IntentRecord[] = from.intents ?? [];
+  const proposals = from.proposals ?? new Map<string, StoredProposal>();
+  const keys = from.keys ?? new Map<string, { hash: string; proposalId: string }>();
+  const approvals = from.approvals ?? new Map<string, Approval>();
+  const transitions: Array<{ proposalId: string; from: ProposalState; to: ProposalState; actor: string; cause: string }> = from.transitions ?? [];
+  const confirmed = from.confirmed ?? new Set<string>();
+  const documents: StoredDocument[] = from.documents ?? [];
+  const workpapers = from.workpapers ?? new Map<string, Workpaper & { firmId: string }>();
   let down = false;
-  let seq = 0;
+  let seq = from.seq ?? 0;
   const id = (prefix: string) => `${prefix}_${++seq}`;
   const write = () => {
     if (down) throw new StoreUnavailable();
   };
 
   return {
+    workpapersFor: async (firmId, clientId, month) => [...workpapers.values()].filter((w) => w.firmId === firmId && w.clientId === clientId && w.month === month).map(({ firmId: _f, ...w }) => copy(w)),
+    async reviewersFor(firmId, clientId) {
+      const f = firms.get(firmId);
+      if (!f) return [];
+      return f.members.filter((m) => m.role === "reviewer" && m.kind === "human" && f.assignments.some((a) => a.userId === m.userId && a.clientId === clientId)).map((m) => m.userId);
+    },
+    dump: () => copy({ firms, decisions, intents, proposals, keys, approvals, transitions, confirmed, documents, workpapers, seq }),
     async seed(firm) {
       firms.set(firm.firmId, copy(firm));
     },
@@ -181,6 +193,7 @@ export function memoryStore(): DoorStore {
       p.state = to;
       if (result?.entryId) p.entryId = result.entryId;
       if (result?.file) p.file = copy(result.file);
+      if (result?.attemptId) p.attemptId = result.attemptId;
       return true;
     },
     async recordApproval(a) {

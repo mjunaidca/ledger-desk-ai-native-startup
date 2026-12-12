@@ -140,3 +140,45 @@ Claude built the ledger I chose: tables and guards in `venture/product/src/dsor/
 3. **The two-posts-at-once test does not truly overlap** on this computer. The key's uniqueness is proved by the plain-SQL test instead.
 4. **Nobody but the test loader closes a month or sets up a chart.** Those operations for a person are not built.
 5. **Lines in one entry share the entry's date.**
+
+### Stage 5: the worker and the ten tools (12 December 2026)
+
+Claude built the close worker: one Durable Object per conversation on Pi Durable (`venture/product/src/worker/close-worker.ts`), with the ten tools defined once in `src/tools/index.ts`. Every tool goes through the door. Pi's and Lifecycle's installed documentation was read first.
+
+- **Tests:** `npm test` passes in full for the first time in this step: **157** in the Workers run and **32** on our own ledger. The architecture check passes. Recorded model answers only: no key and no model call.
+- **The four hard tests pass** (now twelve tests): killed after the post, two messages at once, a rejection, and a deadline that passes.
+- **Guards broken on purpose:** fifteen, each restored (`evidence/worker-2026-12-12/broken-guards.txt`). Three failed no test at first:
+  1. The alarm doing nothing at the deadline. No test depended on the alarm alone, so one was added.
+  2. A second approval link for the same batch. With the clock standing still the two links were identical, so the test now moves the clock.
+  3. The tool trying to post unapproved entries. Nothing posts, because the door refuses. The guard is the door's.
+- **The worker writes the facts itself.** When a tool reports an unknown outcome, a rejection, an expiry or a refusal, the reply states that in words written in code, and the model's own sentence is dropped.
+
+**Added to the door, tests first** (`evidence/worker-2026-12-12/tests-first.txt`):
+
+1. `rejectBatch`: the reviewer rejects a batch, on the screen or by their link.
+2. `expireBatch`: a batch nobody decided expires, only after the deadline inside our own signed link.
+3. A post that was cut off: when the same attempt comes back for an entry still marked "being posted", the outcome is recorded as unknown.
+4. `month`: the month's proposals and workpapers, behind both walls.
+
+**Tests changed or written late, each said plainly:**
+
+1. `test/hard.test.ts`: `setUp` now takes the made-up firm and month; two tests also check that the model's false sentence is not repeated; three tests were added.
+2. `test/tools.test.ts` (11 tests) was written after the tools, not before. Four guards were broken afterwards to show the tests can fail.
+
+**Assumed by Claude, for me to confirm or change:**
+
+1. `approve_batch` and `decide_exception`, as tools the model calls, never approve. They send to the books what the reviewer already approved by link or screen, and otherwise say what is missing. The spec's table can be read as if they record the approval.
+2. `open_approval` may be called by the worker as preparer; the spec's table says Reviewer. Opening a link approves nothing.
+3. The link goes to the first assigned reviewer who prepared nothing in the month, and lasts 7 days. The batch sample shows 5 entries. All three numbers and the choice of reviewer are placeholders.
+4. A cut-off request does not carry on posting when it restarts. A person asks again.
+5. The wording of the worker's instructions (`src/worker/instructions.ts`).
+
+**Not done, and not claimed:**
+
+1. **Preparing entries from the month's transactions is not built.** The tests load two entries already prepared. The only tool that proposes an entry is `record_expense`.
+2. **The worker's records and books are a stand-in** kept in the conversation object's own storage (`src/worker/dev-world.ts`), not Neon and not our own ledger. Each conversation has its own copy.
+3. **No sign-in.** Who a conversation acts as, and who follows a link, is set by the test. Step 20 builds it.
+4. **Links for single exceptions are not built** (stage 6). No route serves a link yet; the tests call the worker directly.
+5. **No real model has run the worker**, and it is not deployed.
+6. **Reconciliation can be wrong if a post lands late:** a read that finds nothing marks the entry failed.
+7. Documents come from the test's made-up set. Receipts are not stored in R2.

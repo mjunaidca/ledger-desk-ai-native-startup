@@ -2,8 +2,8 @@
 // it checks. These tests do not claim full conformance: they cover the requirements this slice relies on.
 import { describe, expect, it } from "vitest";
 import { signLink } from "../../src/approval/link";
-import { payloadHash } from "../../src/dsor/door";
-import { AI, approved, CLIENT_1, DRAFT_RULE, FIRM_A, lastDecision, LINK_SECRET, MONTH, PREPARER, proposed, REVIEWER, REVIEWER_2, routineEntry, world } from "../kit";
+import { createDoor, payloadHash } from "../../src/dsor/door";
+import { AI, approved, CLIENT_1, DRAFT_RULE, FIRM_A, lastDecision, LINK_SECRET, MONTH, PREPARER, proposed, REVIEWER, REVIEWER_2, routineEntry, RULES, world } from "../kit";
 
 describe("the command pipeline (section 21)", () => {
   it("DSOR-EXE-02: an allowed command has its decision recorded before the answer returns", async () => {
@@ -340,5 +340,115 @@ describe("audit (sections 28 to 30)", () => {
       expect(r.value.meta.fingerprint).toMatch(/^sha256:/);
       expect(r.value.meta.origin).toBe("observed");
     }
+  });
+});
+
+// Added at stage 5 (the worker): what the worker needs from the door that it did not have.
+describe("a batch is rejected, or its approval link runs out", () => {
+  const DAY = 24 * 60 * 60 * 1000;
+  async function batchWithLink(w: Awaited<ReturnType<typeof world>>) {
+    const a = await proposed(w, routineEntry());
+    const b = await proposed(w, routineEntry({ memo: "Fuel", vendor: "Sample Fuel Stop", lines: [{ account: "51100", amount: "40.00" }, { account: "20000", amount: "-40.00" }] }));
+    const payloadHashes = { [a.id]: a.payloadHash, [b.id]: b.payloadHash };
+    const expiresAt = w.now().getTime() + 7 * DAY;
+    const token = await signLink({ reviewerId: REVIEWER.userId, firmId: FIRM_A, clientId: CLIENT_1, month: MONTH, target: { kind: "batch" }, payloadHash: await payloadHash(payloadHashes), expiresAt }, LINK_SECRET);
+    return { payloadHashes, token, expiresAt };
+  }
+  const states = async (w: Awaited<ReturnType<typeof world>>) => (await w.store.proposals()).map((p) => p.state);
+
+  it("DSOR-APR-01c: the reviewer rejects the batch by signed link; every entry reads rejected and none can be approved or posted after", async () => {
+    const w = await world();
+    const b = await batchWithLink(w);
+    const r = await w.door.rejectBatch(REVIEWER, { clientId: CLIENT_1, month: MONTH, payloadHashes: b.payloadHashes, channel: { kind: "signed_link", token: b.token } });
+    expect(r.ok).toBe(true);
+    expect(await states(w)).toEqual(["REJECTED", "REJECTED"]);
+    const late = await w.door.approveBatch(REVIEWER, { clientId: CLIENT_1, month: MONTH, payloadHashes: b.payloadHashes, channel: { kind: "signed_link", token: b.token } });
+    expect(late.ok && late.value.approved).toEqual([]);
+    for (const id of Object.keys(b.payloadHashes)) expect((await w.door.execute(AI, { proposalId: id })).ok).toBe(false);
+    expect(w.fake.posted()).toEqual([]);
+  });
+
+  it("DSOR-APR-05a and 05b: the AI cannot reject a batch, and a rejection typed into a chat does not count", async () => {
+    const w = await world();
+    const b = await batchWithLink(w);
+    const ai = await w.door.rejectBatch(AI, { clientId: CLIENT_1, month: MONTH, payloadHashes: b.payloadHashes, channel: { kind: "screen" } });
+    expect(!ai.ok && ai.code).toBe("AUTHORIZATION_DENIED");
+    const relayed = await w.door.rejectBatch(REVIEWER, { clientId: CLIENT_1, month: MONTH, payloadHashes: b.payloadHashes, channel: { kind: "relayed" } });
+    expect(!relayed.ok && relayed.code).toBe("AUTHORIZATION_DENIED");
+    expect(await states(w)).toEqual(["PENDING_APPROVAL", "PENDING_APPROVAL"]);
+  });
+
+  it("a batch cannot be expired before its link's own deadline, by anyone", async () => {
+    const w = await world();
+    const b = await batchWithLink(w);
+    const early = await w.door.expireBatch(AI, { clientId: CLIENT_1, month: MONTH, payloadHashes: b.payloadHashes, token: b.token });
+    expect(!early.ok && early.code).toBe("CONFLICT");
+    expect(await states(w)).toEqual(["PENDING_APPROVAL", "PENDING_APPROVAL"]);
+  });
+
+  it("after the deadline the batch reads expired, the link no longer approves, and the decision is recorded", async () => {
+    const w = await world();
+    const b = await batchWithLink(w);
+    w.setNow(new Date(b.expiresAt + 1));
+    const r = await w.door.expireBatch(AI, { clientId: CLIENT_1, month: MONTH, payloadHashes: b.payloadHashes, token: b.token });
+    expect(r.ok).toBe(true);
+    expect((await lastDecision(w)).operation).toBe("expire_batch");
+    expect(await states(w)).toEqual(["EXPIRED", "EXPIRED"]);
+    const late = await w.door.approveBatch(REVIEWER, { clientId: CLIENT_1, month: MONTH, payloadHashes: b.payloadHashes, channel: { kind: "signed_link", token: b.token } });
+    expect(!late.ok && late.code).toBe("APPROVAL_EXPIRED");
+  });
+
+  it("a link with a changed signature, or one for other entries, expires nothing", async () => {
+    const w = await world();
+    const b = await batchWithLink(w);
+    w.setNow(new Date(b.expiresAt + 1));
+    const forged = b.token.slice(0, -2) + (b.token.endsWith("aa") ? "bb" : "aa");
+    const one = await w.door.expireBatch(AI, { clientId: CLIENT_1, month: MONTH, payloadHashes: b.payloadHashes, token: forged });
+    expect(one.ok).toBe(false);
+    const [first] = Object.entries(b.payloadHashes) as [[string, string]];
+    const two = await w.door.expireBatch(AI, { clientId: CLIENT_1, month: MONTH, payloadHashes: { [first[0]]: first[1] }, token: b.token });
+    expect(two.ok).toBe(false);
+    expect(await states(w)).toEqual(["PENDING_APPROVAL", "PENDING_APPROVAL"]);
+  });
+});
+
+describe("DSOR-UNK-01b: a post that was cut off is unknown, not retried", () => {
+  /** Books whose post lands and then never answers, as when the process dies right after the post. */
+  async function cutOff() {
+    const w = await world();
+    const hung = createDoor({
+      store: w.store,
+      adapterFor: () => ({ ...w.fake, name: w.fake.name, canPost: true, postEntry: async (books, entry, key) => { await w.fake.postEntry(books, entry, key); return new Promise<never>(() => {}); } }),
+      rules: RULES,
+      linkSecret: LINK_SECRET,
+      now: w.now,
+    });
+    const p = await approved(w);
+    void hung.execute(AI, { proposalId: p.id, attemptId: "attempt-1" });
+    await new Promise((r) => setTimeout(r, 5));
+    return { w, p };
+  }
+  const stateOf = async (w: Awaited<ReturnType<typeof world>>) => (await w.store.proposals())[0]?.state;
+
+  it("the same attempt coming back after a restart is told OUTCOME_UNKNOWN, the proposal reads so, and nothing posts again", async () => {
+    const { w, p } = await cutOff();
+    expect(await stateOf(w)).toBe("EXECUTING");
+    const again = await w.door.execute(AI, { proposalId: p.id, attemptId: "attempt-1" });
+    expect(!again.ok && again.code).toBe("OUTCOME_UNKNOWN");
+    expect(await stateOf(w)).toBe("OUTCOME_UNKNOWN");
+    expect(w.fake.posted()).toHaveLength(1);
+    const settled = await w.door.reconcileUnknown(REVIEWER, { proposalId: p.id });
+    expect(settled.ok && settled.value.state).toBe("COMMITTED");
+    expect(w.fake.posted()).toHaveLength(1);
+  });
+
+  it("a different request arriving while the post is in flight is told OUTCOME_UNKNOWN and changes nothing", async () => {
+    const { w, p } = await cutOff();
+    const other = await w.door.execute(AI, { proposalId: p.id, attemptId: "attempt-2" });
+    expect(!other.ok && other.code).toBe("OUTCOME_UNKNOWN");
+    const none = await w.door.execute(AI, { proposalId: p.id });
+    expect(!none.ok && none.code).toBe("OUTCOME_UNKNOWN");
+    expect(await stateOf(w)).toBe("EXECUTING");
+    expect(w.fake.posted()).toHaveLength(1);
   });
 });

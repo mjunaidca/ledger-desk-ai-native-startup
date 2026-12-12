@@ -29,8 +29,8 @@ export interface FakeControls {
   posted(): PostedEntry[];
 }
 
-export function fakeAdapter(seeds: BooksSeed[]): LedgerPort & FakeControls {
-  return buildFakeAdapter(seeds);
+export function fakeAdapter(seeds: BooksSeed[], saved?: unknown): LedgerPort & FakeControls & { dump(): unknown } {
+  return buildFakeAdapter(seeds, saved);
 }
 
 /** A column mapping for one client's export, confirmed once by the reviewer and reused each month. */

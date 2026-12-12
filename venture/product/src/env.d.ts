@@ -1,4 +1,6 @@
 interface LedgerDeskEnv {
+  /** The close worker: one object per conversation. */
+  CLOSE_WORKER: DurableObjectNamespace;
   PI_WORKER: DurableObjectNamespace;
   SDK_WORKER: DurableObjectNamespace;
   MANAGED_WORKER: DurableObjectNamespace;

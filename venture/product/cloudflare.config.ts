@@ -15,6 +15,7 @@ export default defineConfig({
 		// The code reaches each class as env.<NAME>. cf suggests `exports.<Class>` from
 		// `cloudflare:workers` instead of bindings; kept as bindings so src/ and the tests are unchanged.
 		env: {
+			CLOSE_WORKER: bindings.durableObject({ worker: WORKER, exportName: "CloseWorker" }),
 			PI_WORKER: bindings.durableObject({ worker: WORKER, exportName: "PiWorker" }),
 			SDK_WORKER: bindings.durableObject({ worker: WORKER, exportName: "SdkWorker" }),
 			MANAGED_WORKER: bindings.durableObject({ worker: WORKER, exportName: "ManagedWorker" }),
@@ -23,6 +24,7 @@ export default defineConfig({
 		},
 		// Replaces the old `migrations` block (tags v1 and v2, all new_sqlite_classes).
 		exports: {
+			CloseWorker: exports.durableObject({ storage: "sqlite" }),
 			PiWorker: exports.durableObject({ storage: "sqlite" }),
 			SdkWorker: exports.durableObject({ storage: "sqlite" }),
 			ManagedWorker: exports.durableObject({ storage: "sqlite" }),

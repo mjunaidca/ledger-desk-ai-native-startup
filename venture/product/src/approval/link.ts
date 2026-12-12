@@ -32,18 +32,25 @@ export async function signLink(claims: LinkClaims, secret: string): Promise<stri
 
 export type LinkCheck = { ok: true; claims: LinkClaims } | { ok: false; reason: "bad_signature" | "expired" | "malformed" };
 
-export async function verifyLink(token: string, secret: string, nowMs: number): Promise<LinkCheck> {
+/** Reads a link's claims if we signed it, whether or not it has run out. Used to prove a deadline has passed. */
+export async function readLink(token: string, secret: string): Promise<{ ok: true; claims: LinkClaims } | { ok: false; reason: "bad_signature" | "malformed" }> {
   const [body, sig, extra] = token.split(".");
   if (!body || !sig || extra !== undefined) return { ok: false, reason: "malformed" };
   let good = false;
-  let claims: LinkClaims;
   try {
     good = await crypto.subtle.verify("HMAC", await hmacKey(secret), fromB64url(sig), enc.encode(body));
     if (!good) return { ok: false, reason: "bad_signature" };
-    claims = JSON.parse(new TextDecoder().decode(fromB64url(body))) as LinkClaims;
+    const claims = JSON.parse(new TextDecoder().decode(fromB64url(body))) as LinkClaims;
+    if (typeof claims.expiresAt !== "number") return { ok: false, reason: "malformed" };
+    return { ok: true, claims };
   } catch {
     return { ok: false, reason: good ? "malformed" : "bad_signature" };
   }
-  if (typeof claims.expiresAt !== "number" || nowMs >= claims.expiresAt) return { ok: false, reason: "expired" };
-  return { ok: true, claims };
+}
+
+export async function verifyLink(token: string, secret: string, nowMs: number): Promise<LinkCheck> {
+  const read = await readLink(token, secret);
+  if (!read.ok) return read;
+  if (nowMs >= read.claims.expiresAt) return { ok: false, reason: "expired" };
+  return read;
 }

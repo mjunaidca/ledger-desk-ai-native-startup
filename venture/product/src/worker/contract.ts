@@ -2,7 +2,25 @@
 // Step 18, stage 3 (tests first): the interface the hard tests are written against.
 // The worker itself is built at stage 5; if Pi's API forces a different shape there,
 // this file and test/hard.test.ts change together and the change is shown.
-import type { PostedEntry, ProposalState } from "../dsor/types";
+import type { BooksSeed } from "../dsor/adapters";
+import type { FirmSeed } from "../dsor/store";
+import type { AdmittedRules, Caller, EntryInput, PostedEntry, ProposalState } from "../dsor/types";
+import type { SourceDocument } from "../prove/types";
+
+/** Test-only: the made-up firm, client and month a conversation is loaded with, until sign-in and Neon exist. */
+export interface DevWorld {
+  firm: FirmSeed;
+  books: BooksSeed;
+  documents: SourceDocument[];
+  rules: AdmittedRules;
+  linkSecret: string;
+  /** Who the conversation acts as: the client's AI service identity. */
+  conversationCaller: Caller;
+  /** Who follows approval links and runs reconciliation: stands in for the signed-in reviewer. */
+  signedInReviewer: Caller;
+  /** Entries already prepared for the month. */
+  prepared: EntryInput[];
+}
 
 /** Recorded model answers for the close worker's tests: for each message, the steps the model takes. */
 export type CloseScript = Record<string, Array<{ toolCall: { name: string; args: Record<string, unknown> } } | { text: string }>>;
@@ -30,7 +48,7 @@ export interface CloseRecord {
 
 export interface CloseWorker {
   /** Test-only: loads the made-up firm and client, and the recorded model answers. */
-  setUp(script: CloseScript): Promise<void>;
+  setUp(script: CloseScript, world: DevWorld): Promise<void>;
   /** Test-only: the next post lands in the books, then the object stops before saving the outcome. */
   holdAfterPost(): Promise<void>;
   /** Test-only: moves the worker's clock. */

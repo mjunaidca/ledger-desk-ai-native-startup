@@ -13,22 +13,26 @@ interface Books {
 
 const keyOf = (b: BooksRef) => `${b.firmId}/${b.clientId}`;
 
-export function buildFakeAdapter(seeds: BooksSeed[]): LedgerPort & FakeControls {
-  const all = new Map<string, Books>();
-  for (const seed of seeds) {
-    all.set(keyOf(seed.books), {
-      seed,
-      balances: new Map(seed.accounts.map((a) => [a.account, toCents(a.balance)])),
-      lines: seed.lines.map((l) => ({ ...l })),
-      byKey: new Map(),
-      documents: 0,
-    });
+export function buildFakeAdapter(seeds: BooksSeed[], saved?: unknown): LedgerPort & FakeControls & { dump(): unknown } {
+  // `saved` is an earlier dump(): the development worker keeps the made-up books across a restart this way.
+  const from = saved ? (structuredClone(saved) as { all: Map<string, Books>; landed: PostedEntry[]; entrySeq: number }) : undefined;
+  const all = from?.all ?? new Map<string, Books>();
+  if (!from) {
+    for (const seed of seeds) {
+      all.set(keyOf(seed.books), {
+        seed,
+        balances: new Map(seed.accounts.map((a) => [a.account, toCents(a.balance)])),
+        lines: seed.lines.map((l) => ({ ...l })),
+        byKey: new Map(),
+        documents: 0,
+      });
+    }
   }
-  const landed: PostedEntry[] = [];
+  const landed: PostedEntry[] = from?.landed ?? [];
   let revoked = false;
   let failAfter = false;
   let failBefore = false;
-  let entrySeq = 0;
+  let entrySeq = from?.entrySeq ?? 0;
 
   function open(books: BooksRef): Books {
     if (revoked) throw new AdapterError("ACCESS_REVOKED", "Access to the books was revoked.");
@@ -41,6 +45,7 @@ export function buildFakeAdapter(seeds: BooksSeed[]): LedgerPort & FakeControls 
   }
 
   return {
+    dump: () => structuredClone({ all, landed, entrySeq }),
     name: "fake",
     canPost: true,
     async trialBalance(books) {

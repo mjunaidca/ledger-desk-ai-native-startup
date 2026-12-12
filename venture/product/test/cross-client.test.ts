@@ -4,7 +4,7 @@
 import { describe, expect, it } from "vitest";
 import { signLink } from "../src/approval/link";
 import { proveMonth } from "../src/prove/prove";
-import { agreeingDocuments, AI, CLIENT_1, CLIENT_2, CLIENT_B, FIRM_A, LINK_SECRET, MONTH, PREPARER, REVIEWER, REVIEWER_B, routineEntry, RULES, world } from "./kit";
+import { agreeingDocuments, AI, CLIENT_1, CLIENT_2, CLIENT_B, FIRM_A, LINK_SECRET, MONTH, PREPARER, proposed, REVIEWER, REVIEWER_2, REVIEWER_B, routineEntry, RULES, world } from "./kit";
 
 describe("the first wall: another firm", () => {
   it("firm B's reviewer cannot read firm A's client, and the adapter is never asked", async () => {
@@ -120,5 +120,35 @@ describe("the second wall: another client of the same firm", () => {
     const r = await w.door.read(PREPARER, { clientId: CLIENT_2, month: MONTH, what: "trial_balance" });
     expect(r.ok).toBe(false);
     if (!r.ok) expect(r.message).not.toContain(CLIENT_2);
+  });
+});
+
+// Added at stage 5: the view of a month that the worker's read tools use.
+describe("TENANT: the month's proposals and workpapers are read through the door, behind both walls", () => {
+  it("an assigned member sees the client's own proposals for the month, and the read is recorded", async () => {
+    const w = await world();
+    const p = await proposed(w);
+    const r = await w.door.month(PREPARER, { clientId: CLIENT_1, month: MONTH });
+    expect(r.ok && r.value.proposals.map((x) => x.id)).toEqual([p.id]);
+    expect((await w.store.decisions()).at(-1)?.operation).toBe("month");
+  });
+
+  it("a member not assigned to the client, and a member of another firm, are both told only Not found", async () => {
+    const w = await world();
+    await proposed(w);
+    const unassigned = await w.door.month(REVIEWER_2, { clientId: CLIENT_2, month: MONTH });
+    const otherFirm = await w.door.month(REVIEWER_B, { clientId: CLIENT_1, month: MONTH });
+    for (const r of [unassigned, otherFirm]) {
+      expect(!r.ok && r.code).toBe("RESOURCE_NOT_FOUND");
+      expect(!r.ok && r.message).toBe("Not found.");
+    }
+  });
+
+  it("the view of client two holds nothing of client one's", async () => {
+    const w = await world();
+    await proposed(w);
+    const r = await w.door.month(REVIEWER, { clientId: CLIENT_2, month: MONTH });
+    expect(r.ok && r.value.proposals).toEqual([]);
+    expect(r.ok && r.value.workpapers).toEqual([]);
   });
 });

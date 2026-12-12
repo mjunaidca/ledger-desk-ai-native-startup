@@ -1,0 +1,14 @@
+Tests written before the code, 12 December 2026 (door additions, then the month view):
+     × DSOR-APR-01c: the reviewer rejects the batch by signed link; every entry reads rejected and none can be approved or posted after 7ms
+     × DSOR-APR-05a and 05b: the AI cannot reject a batch, and a rejection typed into a chat does not count 0ms
+     × a batch cannot be expired before its link's own deadline, by anyone 1ms
+     × after the deadline the batch reads expired, the link no longer approves, and the decision is recorded 0ms
+     × a link with a changed signature, or one for other entries, expires nothing 0ms
+     × the same attempt coming back after a restart is told OUTCOME_UNKNOWN, the proposal reads so, and nothing posts again 9ms
+      Tests  6 failed | 33 passed (39)
+     × an assigned member sees the client's own proposals for the month, and the read is recorded 4ms
+     × a member not assigned to the client, and a member of another firm, are both told only Not found 0ms
+     × the view of client two holds nothing of client one's 0ms
+      Tests  3 failed | 10 passed (13)
+
+The nine hard tests failed from stage 3 until the worker was built (evidence/tests-first-2026-12-12/red-run.txt).

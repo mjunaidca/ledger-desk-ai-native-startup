@@ -3,7 +3,7 @@
 // which firm, which client they are assigned to, their role from our own records, the
 // idempotency claim, the rules, the matching approval; then the decision is recorded, then the
 // intent, and only then is an adapter asked to do anything. This does not claim full conformance.
-import { verifyLink } from "../approval/link";
+import { readLink, verifyLink } from "../approval/link";
 import { fingerprintOf, isDecimal, sumCents, toCents } from "./money";
 import { type DoorStore, StoreUnavailable, type StoredProposal } from "./store";
 import {
@@ -165,6 +165,18 @@ export function createDoor(deps: DoorDeps): Door {
   }
   const plain = ({ firmId: _f, entryId: _e, file: _x, ...p }: StoredProposal): Proposal => p;
 
+  /** The batch-lane proposals a batch decision names, each checked against its stored hash. */
+  async function batchOf(ctx: Ctx, req: { clientId: string; month: string; payloadHashes: Record<string, string> }): Promise<StoredProposal[]> {
+    const found: StoredProposal[] = [];
+    for (const [proposalId, hash] of Object.entries(req.payloadHashes)) {
+      const p = await store.proposal(ctx.caller.firmId, proposalId);
+      if (!p || p.clientId !== req.clientId || p.month !== req.month) throw new Refusal("RESOURCE_NOT_FOUND", NOT_FOUND);
+      if (p.payloadHash !== hash) throw new Refusal("APPROVAL_MISMATCH", "The decision does not match the stored entry. Nothing was changed.", { payloadHash: hash });
+      if (p.lane === "batch") found.push(p);
+    }
+    return found;
+  }
+
   /** An approval comes from a human reviewer, directly: on the approval screen or by their own signed link. */
   async function requireApprover(ctx: Ctx, channel: ApprovalChannel, expect: { clientId: string; month: string; target: { kind: "batch" } | { kind: "exception"; proposalId: string }; payloadHash: string }) {
     if (ctx.kind !== "human" || ctx.role !== "reviewer") throw new Refusal("AUTHORIZATION_DENIED", "Only the firm's reviewer can approve or reject.");
@@ -277,6 +289,63 @@ export function createDoor(deps: DoorDeps): Door {
         };
       }),
 
+    month: (caller, req) =>
+      run("month", caller, req.clientId, async (ctx) => {
+        // The reviewers who may decide this month: assigned to the client, and prepared nothing in it.
+        const reviewers: string[] = [];
+        for (const r of await store.reviewersFor(ctx.caller.firmId, req.clientId)) {
+          if (!(await store.preparedInMonth(ctx.caller.firmId, req.clientId, req.month, r))) reviewers.push(r);
+        }
+        return {
+        outcome: "READ",
+        value: {
+          proposals: await store.proposalsFor(ctx.caller.firmId, req.clientId, req.month),
+          workpapers: await store.workpapersFor(ctx.caller.firmId, req.clientId, req.month),
+          reviewers,
+        },
+        };
+      }),
+
+    rejectBatch: (caller, req) =>
+      run("reject_batch", caller, req.clientId, async (ctx) => {
+        await requireApprover(ctx, req.channel, { clientId: req.clientId, month: req.month, target: { kind: "batch" }, payloadHash: await payloadHash(req.payloadHashes) });
+        const found = await batchOf(ctx, req);
+        const rejected: string[] = [];
+        return {
+          outcome: "REJECTED",
+          value: { rejected },
+          after: async () => {
+            for (const p of found) {
+              if (p.state === "REJECTED" || (await store.moveProposal(p.id, ["PENDING_APPROVAL"], "REJECTED", ctx.caller.userId, "batch rejected"))) rejected.push(p.id);
+            }
+          },
+        };
+      }),
+
+    // Anyone assigned to the client may ask, the AI included, because nothing here is a judgement:
+    // the deadline is the one inside the link we signed, and the door's own clock must have passed it.
+    expireBatch: (caller, req) =>
+      run("expire_batch", caller, req.clientId, async (ctx) => {
+        const link = await readLink(req.token, deps.linkSecret);
+        if (!link.ok) throw new Refusal("AUTHORIZATION_DENIED", "This approval link is not valid.");
+        const c = link.claims;
+        if (c.firmId !== ctx.caller.firmId || c.clientId !== req.clientId || c.month !== req.month || c.target.kind !== "batch" || c.payloadHash !== (await payloadHash(req.payloadHashes))) {
+          throw new Refusal("AUTHORIZATION_DENIED", "This approval link is not for these entries.");
+        }
+        if (deps.now().getTime() < c.expiresAt) throw new Refusal("CONFLICT", "This approval link has not run out yet.");
+        const found = await batchOf(ctx, req);
+        const expired: string[] = [];
+        return {
+          outcome: "EXPIRED",
+          value: { expired },
+          after: async () => {
+            for (const p of found) {
+              if (p.state === "EXPIRED" || (await store.moveProposal(p.id, ["PENDING_APPROVAL"], "EXPIRED", "door", "nobody decided before the approval link ran out"))) expired.push(p.id);
+            }
+          },
+        };
+      }),
+
     decideException: (caller, req) =>
       run("decide_exception", caller, null, async (ctx) => {
         const p = await visibleProposal(ctx, req.proposalId);
@@ -313,6 +382,11 @@ export function createDoor(deps: DoorDeps): Door {
         const refuse = (code: DoorErrorCode, message: string) => new Refusal(code, message, evidence);
         if (p.state === "COMMITTED") return { outcome: "COMMITTED", value: { proposalId: p.id, entryId: p.entryId }, decision: evidence };
         if (p.state === "HANDED_OVER") return { outcome: "HANDED_OVER", value: { proposalId: p.id, file: p.file }, decision: evidence };
+        if (p.state === "EXECUTING" && req.attemptId !== undefined && p.attemptId === req.attemptId) {
+          // The same attempt is back while the entry still reads "being posted": the caller died
+          // mid-post. Whether the entry landed is not known, so it is recorded as unknown, not retried.
+          await store.moveProposal(p.id, ["EXECUTING"], "OUTCOME_UNKNOWN", "door", "the attempt that was posting this entry restarted");
+        }
         if (p.state === "OUTCOME_UNKNOWN" || p.state === "EXECUTING") throw refuse("OUTCOME_UNKNOWN", "It is not known whether this entry reached the books. A read of the books will settle it; nothing is posted again until then.");
         if (p.state === "PENDING_APPROVAL") throw refuse("APPROVAL_REQUIRED", "This entry has not been approved.");
         if (p.state !== "APPROVED") throw refuse("CONFLICT", `This proposal is ${p.state.toLowerCase().replace(/_/g, " ")} and cannot be posted.`);
@@ -345,7 +419,7 @@ export function createDoor(deps: DoorDeps): Door {
               return { ok: true, outcome: "HANDED_OVER", value: { proposalId: p.id, file }, decisionId, requestId: ctx.requestId };
             }
             // Only one caller gets to execute; a second one arriving now is told the outcome is not known yet.
-            if (!(await store.moveProposal(p.id, ["APPROVED"], "EXECUTING", ctx.caller.userId, "execute"))) {
+            if (!(await store.moveProposal(p.id, ["APPROVED"], "EXECUTING", ctx.caller.userId, "execute", req.attemptId ? { attemptId: req.attemptId } : undefined))) {
               return fail("OUTCOME_UNKNOWN", "This entry is being posted by another request.");
             }
             const key = `post:${p.id}`;

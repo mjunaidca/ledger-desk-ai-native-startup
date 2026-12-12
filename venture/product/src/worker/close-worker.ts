@@ -1,0 +1,370 @@
+// The close worker: one Durable Object per conversation, on Pi Durable. It gives the model the
+// ten tools of src/tools/ and nothing else. Every tool goes through the door.
+// Pi docs read first (12 December 2026): node_modules/agents/docs/harnesses/pi.md ("Work with
+// sessions", "Tools that wait", "How recovery works"), node_modules/agents/docs/lifecycle.md
+// ("The job queue") and node_modules/@earendil-works/pi-durable/README.md ("Tools that park").
+//
+// NOT PRODUCTION YET, and said so plainly: the door's records and the client's books are a
+// development stand-in kept in this object's own storage (src/worker/dev-world.ts). The real
+// ones are Neon tables and an adapter chosen from the client's settings. Sign-in is step 20:
+// until then the caller of a conversation is set by setUp(), which only tests call.
+import { DurableObject } from "cloudflare:workers";
+import { createModels } from "@earendil-works/pi-ai/models";
+import { fauxAssistantMessage, fauxProvider, fauxText, fauxToolCall, InMemoryCredentialStore } from "@earendil-works/pi-ai";
+import { createRegistry, Harness, type ToolRegistration } from "@earendil-works/pi-durable";
+import { PiHarness } from "agents/harness/pi";
+import { Lifecycle, LifecycleCapability } from "agents/lifecycle";
+import { z } from "zod";
+import { readLink, verifyLink } from "../approval/link";
+import { createDoor } from "../dsor/door";
+import type { Caller, Door } from "../dsor/types";
+import { type ApprovalRequest, type Fact, runTool, TOOLS, type ToolContext, type ToolResult } from "../tools/index";
+import type { CloseRecord, CloseReply, CloseScript, CloseWorker as CloseWorkerSurface, DevWorld } from "./contract";
+import { type DevState, openDevWorld } from "./dev-world";
+import { CLOSE_INSTRUCTIONS } from "./instructions";
+
+/** Arms the object's one alarm for an approval deadline, through Lifecycle's job queue. */
+class ApprovalDeadlines extends LifecycleCapability {
+  constructor(private readonly due: () => Promise<number | undefined>) {
+    super("approval-deadlines");
+  }
+  async arm(time: number): Promise<void> {
+    await this.lifecycle.jobs.push({ id: "next-deadline", fn: "expire", time });
+  }
+  async onJob(): Promise<{ rescheduleAt: number } | void> {
+    const next = await this.due();
+    if (next !== undefined) return { rescheduleAt: next };
+  }
+}
+
+type Row = Record<string, SqlStorageValue>;
+
+export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurface {
+  // One registry per object, never at module scope (Pi keeps a Harness subscribed to it).
+  private registry = this.createRegistry();
+  private faux = fauxProvider({ provider: "recorded", models: [{ id: "recorded-claude" }] });
+  /** Test-only: the next post lands in the books and then the object stops. */
+  private stopAfterNextPost = false;
+  private dev: DevState | undefined;
+
+  harness = new PiHarness({
+    harness: async ({ storage, context, instrument }) => {
+      const models = createModels({ credentials: new InMemoryCredentialStore() });
+      models.setProvider(this.faux.provider);
+      return Harness.open(storage, instrument({ models, registry: this.registry }), context);
+    },
+    defaults: { model: { provider: "recorded", id: "recorded-claude" }, maxTurns: 8 },
+  });
+  deadlines = new ApprovalDeadlines(() => this.expireDue());
+  lifecycle = Lifecycle.install(this).use(this.harness).use(this.deadlines);
+
+  constructor(ctx: DurableObjectState, env: Env) {
+    super(ctx, env);
+    const sql = ctx.storage.sql;
+    sql.exec("CREATE TABLE IF NOT EXISTS tool_calls (call_id TEXT PRIMARY KEY, seq INTEGER, name TEXT, runs INTEGER NOT NULL DEFAULT 0, finished INTEGER NOT NULL DEFAULT 0, facts TEXT NOT NULL DEFAULT '[]')");
+    sql.exec("CREATE TABLE IF NOT EXISTS approval_requests (token TEXT PRIMARY KEY, seq INTEGER, client_id TEXT, month TEXT, hashes TEXT, expires_at INTEGER, status TEXT)");
+    sql.exec("CREATE TABLE IF NOT EXISTS dev_state (k TEXT PRIMARY KEY, v BLOB)");
+    this.faux.appendResponses(Array.from({ length: 1000 }, () => (context) => this.recordedTurn(context)));
+  }
+
+  // ---------- the development stand-in for our records and the client's books ----------
+
+  private setting<T>(key: string): T | undefined {
+    return this.ctx.storage.kv.get<T>(key);
+  }
+  private now(): Date {
+    return new Date(this.setting<number>("clock") ?? Date.now());
+  }
+  private world(): DevState {
+    const saved = this.setting<DevWorld>("dev-world");
+    if (!saved) throw new Error("This conversation has no firm and client loaded. Until sign-in is built (step 20), only tests can load them.");
+    this.dev ??= openDevWorld(saved, {
+      load: (k) => this.setting(`dev:${k}`),
+      save: (k, v) => this.ctx.storage.kv.put(`dev:${k}`, v),
+      afterPost: async () => {
+        if (!this.stopAfterNextPost) return;
+        // The post has landed and is saved. Stop here, before the door can record the outcome.
+        await this.ctx.storage.sync();
+        this.ctx.abort("test: stopped after the post landed");
+        await new Promise<never>(() => {});
+      },
+    });
+    return this.dev;
+  }
+  private door(): Door {
+    const w = this.world();
+    return createDoor({ store: w.store, adapterFor: () => w.books, rules: w.world.rules, linkSecret: w.world.linkSecret, now: () => this.now() });
+  }
+
+  // ---------- tools ----------
+
+  private createRegistry() {
+    const registry = createRegistry();
+    const tools = TOOLS.map((def): ToolRegistration => ({
+      name: def.name,
+      description: def.description,
+      parameters: z.toJSONSchema(def.input) as object,
+      // Safe to run again after a crash: reads change nothing, and every write goes through the
+      // door with a key saved by api.memo() before the call, so a rerun cannot post twice.
+      replay: "safe",
+      execute: async (args, api, context) => {
+        const attemptId = await api.memo<string>("attempt", crypto.randomUUID(), context);
+        const sql = this.ctx.storage.sql;
+        const before = sql.exec<Row>("SELECT runs, finished FROM tool_calls WHERE call_id = ?", attemptId).toArray()[0];
+        if (before?.finished) {
+          // The call finished and its result was lost with the object: give the same result, run nothing.
+          return { output: [{ type: "text", text: String(this.setting<string>(`result:${attemptId}`) ?? "") }] };
+        }
+        sql.exec("INSERT INTO tool_calls (call_id, seq, name, runs) VALUES (?, (SELECT coalesce(max(seq), 0) + 1 FROM tool_calls), ?, 1) ON CONFLICT(call_id) DO UPDATE SET runs = runs + 1", attemptId, def.name);
+        const w = this.world();
+        const ctx: ToolContext = {
+          door: this.door(),
+          store: w.store,
+          caller: w.world.conversationCaller,
+          rulebookVersion: w.world.rules.version,
+          linkSecret: w.world.linkSecret,
+          now: () => this.now(),
+          documents: async (clientId, month) => w.world.documents.filter(() => clientId === w.world.books.books.clientId && month === w.world.books.month),
+          approvals: { open: (req) => this.openRequest(req), latest: async (clientId, month) => this.latestRequest(clientId, month) },
+          attempt: { id: attemptId, resumed: Boolean(before) },
+        };
+        const result: ToolResult = await runTool(def, ctx, args);
+        this.ctx.storage.kv.put(`result:${attemptId}`, result.text);
+        sql.exec("UPDATE tool_calls SET finished = 1, facts = ? WHERE call_id = ?", JSON.stringify(result.facts), attemptId);
+        return { output: [{ type: "text", text: result.text }], details: { callId: attemptId } };
+      },
+    }));
+    registry.install({ name: "ledger-desk-close", sections: [{ key: "role", render: () => CLOSE_INSTRUCTIONS, tag: false }], tools } as never);
+    return registry;
+  }
+
+  // ---------- approval links ----------
+
+  private async openRequest(req: Omit<ApprovalRequest, "status">): Promise<void> {
+    this.ctx.storage.sql.exec(
+      "INSERT INTO approval_requests (token, seq, client_id, month, hashes, expires_at, status) VALUES (?, (SELECT coalesce(max(seq), 0) + 1 FROM approval_requests), ?, ?, ?, ?, 'open') ON CONFLICT(token) DO NOTHING",
+      req.token, req.clientId, req.month, JSON.stringify(req.payloadHashes), req.expiresAt,
+    );
+    // The object's own alarm follows real time; the worker's clock can be moved in tests.
+    await this.deadlines.arm(Date.now() + Math.max(0, req.expiresAt - this.now().getTime()));
+  }
+  private toRequest(r: Row): ApprovalRequest {
+    return { token: String(r.token), clientId: String(r.client_id), month: String(r.month), payloadHashes: JSON.parse(String(r.hashes)) as Record<string, string>, expiresAt: Number(r.expires_at), status: r.status as ApprovalRequest["status"] };
+  }
+  private latestRequest(clientId: string, month: string): ApprovalRequest | null {
+    const r = this.ctx.storage.sql.exec<Row>("SELECT * FROM approval_requests WHERE client_id = ? AND month = ? ORDER BY seq DESC LIMIT 1", clientId, month).toArray()[0];
+    return r ? this.toRequest(r) : null;
+  }
+
+  /** Marks every request whose deadline has passed as expired, through the door. Returns the next deadline in real time. */
+  private async expireDue(): Promise<number | undefined> {
+    if (!this.setting("dev-world")) return undefined;
+    const sql = this.ctx.storage.sql;
+    const now = this.now().getTime();
+    let next: number | undefined;
+    for (const row of sql.exec<Row>("SELECT * FROM approval_requests WHERE status = 'open'").toArray()) {
+      const r = this.toRequest(row);
+      if (now < r.expiresAt) {
+        const at = Date.now() + (r.expiresAt - now);
+        next = next === undefined ? at : Math.min(next, at);
+        continue;
+      }
+      // The door checks the deadline again, from the link we signed and its own clock.
+      const done = await this.door().expireBatch(this.world().world.conversationCaller, { clientId: r.clientId, month: r.month, payloadHashes: r.payloadHashes, token: r.token });
+      if (done.ok) sql.exec("UPDATE approval_requests SET status = 'expired' WHERE token = ?", r.token);
+    }
+    return next;
+  }
+  /** Lifecycle runs this on every alarm, after its due jobs. */
+  async onAlarm(): Promise<void> {
+    await this.expireDue();
+  }
+
+  /**
+   * What the approval link's route does when the reviewer follows it. The reviewer is the
+   * signed-in person (step 20; set by setUp until then), never a name inside the link. The door
+   * checks that the link was signed for this very person, client, month and batch.
+   */
+  async followLink(token: string, decision: "approve" | "reject"): Promise<{ ok: boolean; reason?: string }> {
+    await this.harness.pending(); // waits for the object to start
+    await this.expireDue();
+    const check = await verifyLink(token, this.world().world.linkSecret, this.now().getTime());
+    if (!check.ok) return { ok: false, reason: check.reason };
+    const row = this.ctx.storage.sql.exec<Row>("SELECT * FROM approval_requests WHERE token = ?", token).toArray()[0];
+    if (!row) return { ok: false, reason: "unknown_link" };
+    const req = this.toRequest(row);
+    if (req.status !== "open") return { ok: false, reason: `already_${req.status}` };
+    const reviewer = this.world().world.signedInReviewer;
+    const body = { clientId: req.clientId, month: req.month, payloadHashes: req.payloadHashes, channel: { kind: "signed_link" as const, token } };
+    const r = decision === "approve" ? await this.door().approveBatch(reviewer, body) : await this.door().rejectBatch(reviewer, body);
+    if (!r.ok) return { ok: false, reason: r.code };
+    this.ctx.storage.sql.exec("UPDATE approval_requests SET status = ? WHERE token = ? AND status = 'open'", decision === "approve" ? "approved" : "rejected", token);
+    return { ok: true };
+  }
+
+  // ---------- the conversation ----------
+
+  async ask(input: { text: string; requestId: string }): Promise<CloseReply> {
+    // The request's ID is kept with its transcript entry, so its own tool calls can be found again
+    // after a restart. Pi reads the text as a user message either way.
+    await this.harness.submit(input.text, { operationId: input.requestId, entry: { kind: "app.request", data: { operationId: input.requestId } } });
+    const r = await this.harness.wait(input.requestId);
+    const facts = await this.factsOf(input.requestId);
+    const worst = (kind: Fact["kind"]) => facts.find((f) => f.kind === kind);
+    const status: CloseReply["status"] = worst("outcome_unknown") ? "outcome_unknown" : worst("waiting_approval") ? "waiting_approval" : facts.length ? "stopped" : "done";
+    // The facts come first and are written in code. The model's own words are kept only when no
+    // fact contradicts them: after a refusal, a rejection or an unknown outcome they are dropped.
+    const modelText = r.status === "done" ? (r.text ?? "") : "";
+    const keepModelText = facts.every((f) => f.kind === "waiting_approval");
+    const answer = [...new Set(facts.map((f) => f.say)), ...(keepModelText && modelText ? [modelText] : [])].join("\n") || "The worker could not answer.";
+    const link = facts.find((f) => f.link)?.link;
+    return { status, answer, ...(link ? { approvalLink: link } : {}) };
+  }
+
+  /** The facts of the tool calls that belong to one request, read from Pi's own transcript. */
+  private async factsOf(requestId: string): Promise<Fact[]> {
+    const calls = callIdsByOperation((await this.harness.messages()) as unknown[]).get(requestId) ?? [];
+    const facts: Fact[] = [];
+    for (const id of calls) {
+      const row = this.ctx.storage.sql.exec<Row>("SELECT facts FROM tool_calls WHERE call_id = ?", id).toArray()[0];
+      if (row) facts.push(...(JSON.parse(String(row.facts)) as Fact[]));
+    }
+    return facts;
+  }
+
+  private async recordedTurn(context: { messages: unknown[] }) {
+    const script = this.setting<CloseScript>("recorded-script") ?? {};
+    const turn = pickTurn(script, context.messages);
+    if ("toolCall" in turn) return fauxAssistantMessage(fauxToolCall(turn.toolCall.name, turn.toolCall.args as never), { stopReason: "toolUse" });
+    return fauxAssistantMessage(fauxText(turn.text));
+  }
+
+  /**
+   * What the reconciliation job does, for a signed-in reviewer: an entry whose post was cut off
+   * is marked unknown, then settled by reading the books. It never posts.
+   */
+  async reconcile(): Promise<void> {
+    // Let a run that was cut off finish first, so it cannot carry on posting behind the read.
+    for (const op of await this.harness.pending()) await this.harness.wait((op as { operationId: string }).operationId).catch(() => undefined);
+    const w = this.world();
+    const door = this.door();
+    const cutOff = this.ctx.storage.sql.exec<Row>("SELECT call_id FROM tool_calls WHERE finished = 0").toArray().map((r) => String(r.call_id));
+    for (const p of await w.store.proposals()) {
+      if (p.state === "EXECUTING") for (const call of cutOff) await door.execute(w.world.conversationCaller, { proposalId: p.id, attemptId: `${call}:${p.id}` });
+    }
+    for (const p of await w.store.proposals()) {
+      if (p.state === "OUTCOME_UNKNOWN") await door.reconcileUnknown(w.world.signedInReviewer, { proposalId: p.id });
+    }
+  }
+
+  async record(): Promise<CloseRecord> {
+    const pending = await this.harness.pending();
+    const w = this.world();
+    const toolRuns = this.ctx.storage.sql.exec<Row>("SELECT name FROM tool_calls ORDER BY seq").toArray().map((r) => String(r.name));
+    const answers = ((await this.harness.messages()) as unknown[]).filter(isFinalAnswer).length;
+    return {
+      posted: w.books.posted(),
+      proposals: (await w.store.proposals()).map((p) => ({ id: p.id, state: p.state })),
+      toolRuns,
+      answers,
+      running: pending.length > 0,
+      alarmAt: await this.settledAlarm(),
+    };
+  }
+
+  /**
+   * The object's alarm. Lifecycle re-arms it from its job queue just after a run ends, so while a
+   * deadline is open and no alarm is set yet, this waits a moment for that (at most a second).
+   */
+  private async settledAlarm(): Promise<number | null> {
+    const open = () => this.ctx.storage.sql.exec("SELECT 1 FROM approval_requests WHERE status = 'open' LIMIT 1").toArray().length > 0;
+    for (let i = 0; i < 50; i++) {
+      const at = await this.ctx.storage.getAlarm();
+      // An alarm a few seconds out is Lifecycle's own safety alarm while it works, not the deadline.
+      if (!open() || (at !== null && at > Date.now() + 60_000)) return at;
+      await scheduler.wait(20);
+    }
+    return this.ctx.storage.getAlarm();
+  }
+
+  // ---------- test-only controls ----------
+
+  async setUp(script: CloseScript, world: DevWorld): Promise<void> {
+    this.ctx.storage.kv.put("recorded-script", script);
+    if (this.setting("dev-world")) return;
+    this.ctx.storage.kv.put("dev-world", world);
+    const w = this.world();
+    await w.store.seed(world.firm);
+    const door = this.door();
+    // Entries already prepared for the month, proposed through the door as the AI preparer.
+    for (const [i, entry] of world.prepared.entries()) {
+      const r = await door.propose(world.conversationCaller, { entry, idempotencyKey: `prepared-${i}` });
+      if (!r.ok) throw new Error(`the made-up month could not be loaded: ${r.code} ${r.message}`);
+    }
+  }
+  async holdAfterPost(): Promise<void> {
+    this.stopAfterNextPost = true;
+  }
+  async setClock(epochMs: number): Promise<void> {
+    this.ctx.storage.kv.put("clock", epochMs);
+  }
+}
+
+// ---------- reading Pi's transcript ----------
+
+type Msg = { role?: string; content?: Array<{ type?: string; text?: string }>; details?: { callId?: string } };
+
+function findMessage(x: unknown, role: string, depth = 0): Msg | undefined {
+  if (!x || typeof x !== "object" || depth > 4) return undefined;
+  const o = x as Record<string, unknown>;
+  if (o.role === role && Array.isArray(o.content)) return o as Msg;
+  for (const v of Object.values(o)) {
+    const found = findMessage(v, role, depth + 1);
+    if (found) return found;
+  }
+  return undefined;
+}
+function findKey(x: unknown, key: string, depth = 0): unknown {
+  if (!x || typeof x !== "object" || depth > 4) return undefined;
+  const o = x as Record<string, unknown>;
+  if (typeof o[key] === "string") return o[key];
+  for (const v of Object.values(o)) {
+    const found = findKey(v, key, depth + 1);
+    if (found !== undefined) return found;
+  }
+  return undefined;
+}
+function isFinalAnswer(entry: unknown): boolean {
+  const msg = findMessage(entry, "assistant");
+  return Boolean(msg?.content?.some((c) => c.type === "text" && (c.text ?? "").length > 0) && !msg.content.some((c) => c.type === "toolCall"));
+}
+/** Each request's tool calls, in order: a user entry starts a request, and the tool results after it are its own. */
+function callIdsByOperation(entries: unknown[]): Map<string, string[]> {
+  const out = new Map<string, string[]>();
+  let current: string[] | undefined;
+  for (const e of entries) {
+    const entry = e as { kind?: string; data?: { operationId?: unknown } };
+    if (entry.kind === "app.request" || entry.kind === "pi.user") {
+      current = [];
+      if (typeof entry.data?.operationId === "string") out.set(entry.data.operationId, current);
+      continue;
+    }
+    const result = findMessage(e, "toolResult");
+    const callId = result?.details?.callId ?? (findKey(e, "callId") as string | undefined);
+    if (result && callId && current) current.push(callId);
+  }
+  return out;
+}
+function pickTurn(script: CloseScript, messages: readonly unknown[]) {
+  const msgs = messages as Array<{ role?: string; content?: unknown }>;
+  let lastUser = -1;
+  for (let i = msgs.length - 1; i >= 0; i--) if (msgs[i]?.role === "user") { lastUser = i; break; }
+  if (lastUser < 0) throw new Error("recorded model: no user message in the transcript");
+  const content = msgs[lastUser]?.content;
+  const question = (typeof content === "string" ? content : Array.isArray(content) ? content.map((c) => (c && typeof c === "object" && "text" in c ? String((c as { text: unknown }).text) : "")).join("") : "").trim();
+  const turns = script[question];
+  if (!turns) throw new Error(`recorded model: no script for "${question}"`);
+  const turn = turns[msgs.slice(lastUser + 1).filter((m) => m.role === "assistant").length];
+  if (!turn) throw new Error(`recorded model: the script for "${question}" has no more turns`);
+  return turn;
+}
