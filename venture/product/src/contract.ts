@@ -49,7 +49,7 @@ export interface FoundationWorker {
 
 export class NotBuiltYet extends Error {
   constructor(what: string) {
-    super(`${what} is not built yet (step 16: tests first, code after)`);
+    super(`${what} is not built yet (tests first, code after)`);
     this.name = "NotBuiltYet";
   }
 }

@@ -73,3 +73,23 @@ My decision: record every unknown here and test each when its stage comes; risks
 - What I learned:
 - What was hard and how I got past it:
 - What I will learn next:
+
+### Stage 3: tests first (12 December 2026)
+
+Claude wrote the tests before any product code. `npm test` in `venture/product`: **136 new tests, all failing; the 14 tests from step 16 still pass**. The type check is clean and `check:architecture` still passes. The run is saved in `evidence/tests-first-2026-12-12/red-run.txt`.
+
+| File | Tests | What it holds |
+|---|---|---|
+| `test/dsor/door.test.ts` | 32 | The door, each test named after the DSoR requirement it checks |
+| `test/contract/adapters.test.ts` | 50 | One contract run on `fake`, `spreadsheet-export` and `native-neon`, with the cross-client tests inside it; our own ledger's never-change tests |
+| `test/failure-cases.test.ts` | 35 | The spec's sixteen cases |
+| `test/hard.test.ts` | 9 | Crash after the post, two messages at once, rejection, deadline, at the worker |
+| `test/cross-client.test.ts` | 10 | The two walls at the door |
+
+Beside the tests are types and empty stubs in `src/dsor/`, `src/prove/`, `src/approval/`, `src/expense/` and `src/worker/`. Each stub only throws "not built yet", so each test fails on its own.
+
+Three things these tests do not settle, found while writing them:
+
+1. **A swapped debit and credit column is not caught by case 14's check.** The export's totals still tie when the two columns are swapped; every balance just changes sign. Only the reviewer's confirmation of the source catches it today. To decide at stage 4.
+2. **Where our own ledger's tests run.** They need Postgres, which the Workers test runner does not reach easily. To decide with the ledger design at stage 4.
+3. **The worker's test surface is Claude's guess** (`src/worker/contract.ts`). If Pi's API needs a different shape at stage 5, the file and the hard tests change together and the change is shown.

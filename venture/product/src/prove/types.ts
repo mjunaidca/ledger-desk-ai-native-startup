@@ -1,0 +1,76 @@
+// Proving a month: workpapers and breaks. Types only (step 18, stage 3, tests first).
+// What a workpaper shows follows the rulebook's D2.1.1; the reconciliation IDs are rows of D2.2.
+import type { Decimal, Origin, ReadMeta } from "../dsor/types";
+
+/** The twelve reconciliations of the slice (rulebook D2.2). */
+export const SLICE_RECONS = ["R01", "R03", "R04", "R05", "R06", "R07", "R08", "R09", "R10", "R11", "R18", "R27"] as const;
+export type ReconId = (typeof SLICE_RECONS)[number];
+
+/** The outside side of a reconciliation: a statement, a report or a list, with where it came from. */
+export interface SourceDocument {
+  id: string;
+  recon: ReconId;
+  account: string;
+  /** The date the document speaks for, as YYYY-MM-DD. */
+  asOf: string;
+  /** When it was pulled or supplied, as an ISO time. */
+  pulledAt: string;
+  balance: Decimal;
+  fingerprint: string;
+  /** Assigned by the server from how the document arrived. Never taken from the caller. */
+  origin: Origin;
+  /** Items the document shows that explain a difference, such as an uncleared cheque. */
+  items?: ReconcilingItem[];
+}
+
+export interface ReconcilingItem {
+  date: string;
+  amount: Decimal;
+  memo: string;
+  ageDays: number;
+}
+
+export interface Workpaper {
+  id: string;
+  clientId: string;
+  month: string;
+  recon: ReconId;
+  account: string;
+  /** The balance per the books at the month's last day, with the read it came from. */
+  bookBalance: Decimal;
+  bookRead: ReadMeta;
+  /** The document compared with. Absent when it is missing. */
+  document?: { id: string; asOf: string; pulledAt: string; balance: Decimal; fingerprint: string; origin: Origin };
+  reconcilingItems: ReconcilingItem[];
+  /** Books less document less reconciling items. "0.00" when the balance is proved. */
+  difference: Decimal;
+  status: "proved" | "break" | "missing_document";
+  /** True while any figure is only reported. A draft cannot be signed. */
+  draft: boolean;
+  /** True when a later read shows the books no longer match what this workpaper read. */
+  booksMoved: boolean;
+  ruleIds: string[];
+  rulebookVersion: string;
+  preparedBy: string;
+  signedBy?: string;
+  signedAt?: string;
+}
+
+export interface Break {
+  id: string;
+  workpaperId: string;
+  recon: ReconId;
+  account: string;
+  amount: Decimal;
+  /** Days since the month's last day. */
+  ageDays: number;
+}
+
+export interface ProveResult {
+  workpapers: Workpaper[];
+  breaks: Break[];
+  /** What the worker still needs from a person, in plain words. */
+  questions: string[];
+  /** Set when the month could not go on (access revoked, a mapping that does not tie). Nothing is guessed. */
+  stopped?: { code: string; reason: string };
+}

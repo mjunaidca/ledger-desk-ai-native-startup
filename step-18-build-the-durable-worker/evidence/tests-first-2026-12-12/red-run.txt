@@ -1,0 +1,327 @@
+Stage 3, tests first: npm test in venture/product on 12 December 2026, before any product code.
+Every new test fails; the 14 tests from step 16 still pass. Full output trimmed to one line per failing test.
+
+ ❯ test/cross-client.test.ts (10 tests | 10 failed) 18ms
+ ❯ test/dsor/door.test.ts (32 tests | 32 failed) 24ms
+ ❯ test/failure-cases.test.ts (35 tests | 35 failed) 30ms
+ ❯ test/contract/adapters.test.ts (50 tests | 50 failed) 38ms
+ ❯ test/hard.test.ts (9 tests | 9 failed) 8ms
+ ❯ test/cross-client.test.ts:11:21
+ ❯ test/cross-client.test.ts:19:21
+ ❯ test/cross-client.test.ts:26:21
+ ❯ test/cross-client.test.ts:44:21
+ ❯ test/cross-client.test.ts:55:21
+ ❯ test/cross-client.test.ts:72:21
+ ❯ test/cross-client.test.ts:80:21
+ ❯ test/cross-client.test.ts:94:21
+ ❯ test/cross-client.test.ts:105:21
+ ❯ test/cross-client.test.ts:119:21
+ ❯ test/failure-cases.test.ts:21:21
+ ❯ test/failure-cases.test.ts:30:21
+ ❯ test/failure-cases.test.ts:43:21
+ ❯ test/failure-cases.test.ts:55:21
+ ❯ test/failure-cases.test.ts:67:21
+ ❯ test/failure-cases.test.ts:83:21
+ ❯ test/failure-cases.test.ts:97:21
+ ❯ test/failure-cases.test.ts:118:21
+ ❯ test/failure-cases.test.ts:135:21
+ ❯ test/failure-cases.test.ts:147:21
+ ❯ test/failure-cases.test.ts:158:21
+ ❯ test/failure-cases.test.ts:175:21
+ ❯ test/failure-cases.test.ts:186:21
+ ❯ test/failure-cases.test.ts:200:21
+ ❯ test/failure-cases.test.ts:209:21
+ ❯ test/failure-cases.test.ts:217:21
+ ❯ test/failure-cases.test.ts:230:21
+ ❯ test/failure-cases.test.ts:237:21
+ ❯ test/failure-cases.test.ts:249:21
+ ❯ test/failure-cases.test.ts:268:21
+ ❯ test/failure-cases.test.ts:278:21
+ ❯ test/failure-cases.test.ts:290:21
+ ❯ test/failure-cases.test.ts:309:18
+ ❯ test/failure-cases.test.ts:324:21
+ ❯ test/failure-cases.test.ts:338:24
+ ❯ test/failure-cases.test.ts:348:21
+ ❯ test/failure-cases.test.ts:369:21
+ ❯ test/failure-cases.test.ts:379:21
+ ❯ test/failure-cases.test.ts:387:21
+ ❯ test/failure-cases.test.ts:394:21
+ ❯ test/failure-cases.test.ts:402:21
+ ❯ test/failure-cases.test.ts:411:21
+ ❯ test/hard.test.ts:51:21
+ ❯ test/hard.test.ts:67:21
+ ❯ test/hard.test.ts:82:21
+ ❯ test/hard.test.ts:93:21
+ ❯ test/hard.test.ts:105:21
+ ❯ test/hard.test.ts:117:21
+ ❯ test/hard.test.ts:127:21
+ ❯ test/hard.test.ts:134:21
+ ❯ test/hard.test.ts:147:21
+ ❯ test/contract/adapters.test.ts:9:45
+ ❯ test/contract/contract.shared.ts:33:26
+ ❯ test/contract/adapters.test.ts:9:45
+ ❯ test/contract/contract.shared.ts:39:26
+ ❯ test/contract/adapters.test.ts:9:45
+ ❯ test/contract/contract.shared.ts:51:26
+ ❯ test/contract/adapters.test.ts:9:45
+ ❯ test/contract/contract.shared.ts:59:26
+ ❯ test/contract/adapters.test.ts:9:45
+ ❯ test/contract/contract.shared.ts:66:26
+ ❯ test/contract/adapters.test.ts:9:45
+ ❯ test/contract/contract.shared.ts:73:26
+ ❯ test/contract/adapters.test.ts:9:45
+ ❯ test/contract/contract.shared.ts:81:26
+ ❯ test/contract/adapters.test.ts:9:45
+ ❯ test/contract/contract.shared.ts:90:26
+ ❯ test/contract/adapters.test.ts:9:45
+ ❯ test/contract/contract.shared.ts:106:26
+ ❯ test/contract/adapters.test.ts:9:45
+ ❯ test/contract/contract.shared.ts:113:26
+ ❯ test/contract/adapters.test.ts:9:45
+ ❯ test/contract/contract.shared.ts:131:26
+ ❯ test/contract/adapters.test.ts:9:45
+ ❯ test/contract/contract.shared.ts:141:26
+ ❯ test/contract/adapters.test.ts:9:45
+ ❯ test/contract/contract.shared.ts:150:26
+ ❯ test/contract/adapters.test.ts:9:45
+ ❯ test/contract/contract.shared.ts:158:26
+ ❯ test/contract/adapters.test.ts:9:45
+ ❯ test/contract/contract.shared.ts:163:26
+ ❯ test/contract/adapters.test.ts:9:45
+ ❯ test/contract/contract.shared.ts:169:26
+ ❯ test/contract/adapters.test.ts:9:45
+ ❯ test/contract/contract.shared.ts:176:26
+ ❯ test/contract/adapters.test.ts:10:90
+ ❯ test/contract/contract.shared.ts:33:26
+ ❯ test/contract/adapters.test.ts:10:90
+ ❯ test/contract/contract.shared.ts:39:26
+ ❯ test/contract/adapters.test.ts:10:90
+ ❯ test/contract/contract.shared.ts:51:26
+ ❯ test/contract/adapters.test.ts:10:90
+ ❯ test/contract/contract.shared.ts:59:26
+ ❯ test/contract/adapters.test.ts:10:90
+ ❯ test/contract/contract.shared.ts:66:26
+ ❯ test/contract/adapters.test.ts:10:90
+ ❯ test/contract/contract.shared.ts:73:26
+ ❯ test/contract/adapters.test.ts:10:90
+ ❯ test/contract/contract.shared.ts:81:26
+ ❯ test/contract/adapters.test.ts:10:90
+ ❯ test/contract/contract.shared.ts:90:26
+ ❯ test/contract/adapters.test.ts:10:90
+ ❯ test/contract/contract.shared.ts:106:26
+ ❯ test/contract/adapters.test.ts:10:90
+ ❯ test/contract/contract.shared.ts:113:26
+ ❯ test/contract/adapters.test.ts:10:90
+ ❯ test/contract/contract.shared.ts:120:28
+ ❯ test/contract/adapters.test.ts:11:52
+ ❯ test/contract/contract.shared.ts:33:26
+ ❯ test/contract/adapters.test.ts:11:52
+ ❯ test/contract/contract.shared.ts:39:26
+ ❯ test/contract/adapters.test.ts:11:52
+ ❯ test/contract/contract.shared.ts:51:26
+ ❯ test/contract/adapters.test.ts:11:52
+ ❯ test/contract/contract.shared.ts:59:26
+ ❯ test/contract/adapters.test.ts:11:52
+ ❯ test/contract/contract.shared.ts:66:26
+ ❯ test/contract/adapters.test.ts:11:52
+ ❯ test/contract/contract.shared.ts:73:26
+ ❯ test/contract/adapters.test.ts:11:52
+ ❯ test/contract/contract.shared.ts:81:26
+ ❯ test/contract/adapters.test.ts:11:52
+ ❯ test/contract/contract.shared.ts:90:26
+ ❯ test/contract/adapters.test.ts:11:52
+ ❯ test/contract/contract.shared.ts:106:26
+ ❯ test/contract/adapters.test.ts:11:52
+ ❯ test/contract/contract.shared.ts:113:26
+ ❯ test/contract/adapters.test.ts:11:52
+ ❯ test/contract/contract.shared.ts:131:26
+ ❯ test/contract/adapters.test.ts:11:52
+ ❯ test/contract/contract.shared.ts:141:26
+ ❯ test/contract/adapters.test.ts:11:52
+ ❯ test/contract/contract.shared.ts:150:26
+ ❯ test/contract/adapters.test.ts:11:52
+ ❯ test/contract/contract.shared.ts:158:26
+ ❯ test/contract/adapters.test.ts:11:52
+ ❯ test/contract/contract.shared.ts:163:26
+ ❯ test/contract/adapters.test.ts:11:52
+ ❯ test/contract/contract.shared.ts:169:26
+ ❯ test/contract/adapters.test.ts:11:52
+ ❯ test/contract/contract.shared.ts:176:26
+ ❯ test/contract/adapters.test.ts:16:20
+ ❯ test/contract/adapters.test.ts:27:24
+ ❯ test/contract/adapters.test.ts:34:24
+ ❯ test/contract/adapters.test.ts:42:24
+ ❯ test/contract/adapters.test.ts:58:24
+ ❯ test/dsor/door.test.ts:10:21
+ ❯ test/dsor/door.test.ts:20:21
+ ❯ test/dsor/door.test.ts:30:21
+ ❯ test/dsor/door.test.ts:46:21
+ ❯ test/dsor/door.test.ts:57:21
+ ❯ test/dsor/door.test.ts:72:21
+ ❯ test/dsor/door.test.ts:82:21
+ ❯ test/dsor/door.test.ts:90:21
+ ❯ test/dsor/door.test.ts:99:21
+ ❯ test/dsor/door.test.ts:106:21
+ ❯ test/dsor/door.test.ts:114:21
+ ❯ test/dsor/door.test.ts:125:21
+ ❯ test/dsor/door.test.ts:135:21
+ ❯ test/dsor/door.test.ts:144:21
+ ❯ test/dsor/door.test.ts:152:21
+ ❯ test/dsor/door.test.ts:164:21
+ ❯ test/dsor/door.test.ts:176:21
+ ❯ test/dsor/door.test.ts:188:21
+ ❯ test/dsor/door.test.ts:200:21
+ ❯ test/dsor/door.test.ts:211:21
+ ❯ test/dsor/door.test.ts:224:21
+ ❯ test/dsor/door.test.ts:233:21
+ ❯ test/dsor/door.test.ts:242:21
+ ❯ test/dsor/door.test.ts:252:21
+ ❯ test/dsor/door.test.ts:262:21
+ ❯ test/dsor/door.test.ts:274:21
+ ❯ test/dsor/door.test.ts:283:21
+ ❯ test/dsor/door.test.ts:291:21
+ ❯ test/dsor/door.test.ts:303:21
+ ❯ test/dsor/door.test.ts:318:21
+ ❯ test/dsor/door.test.ts:324:21
+ ❯ test/dsor/door.test.ts:334:21
+
+test/cross-client.test.ts > the first wall: another firm > firm B's reviewer cannot read firm A's client, and the adapter is never asked
+test/cross-client.test.ts > the first wall: another firm > claiming firm A's ID without a membership in it gets nothing
+test/cross-client.test.ts > the first wall: another firm > firm B's reviewer cannot approve, reject, execute or reconcile firm A's proposal
+test/cross-client.test.ts > the first wall: another firm > each firm's work stays in its own books: a post for firm B's client touches nothing of firm A
+test/cross-client.test.ts > the second wall: another client of the same firm > an unassigned preparer is refused on every door operation for that client
+test/cross-client.test.ts > the second wall: another client of the same firm > the AI, assigned to client one only, cannot prove client two's month
+test/cross-client.test.ts > the second wall: another client of the same firm > a proposal for another client reads as not found, the same as an ID that does not exist
+test/cross-client.test.ts > the second wall: another client of the same firm > the same idempotency key used for two clients does not collide or leak
+test/cross-client.test.ts > the second wall: another client of the same firm > a signed link for client one cannot approve a proposal of client two
+test/cross-client.test.ts > the second wall: another client of the same firm > the decision log a preparer's refusals land in never names the client they could not see
+test/failure-cases.test.ts > case 0: the plain month (so the failures below mean something) > twelve agreeing documents give twelve proved workpapers and no breaks
+test/failure-cases.test.ts > case 0: the plain month (so the failures below mean something) > the bank workpaper lists the uncleared cheque with its date and age, and cites its rule and version
+test/failure-cases.test.ts > case 1: a balance does not tie out > the workpaper is a break with the exact difference, and no entry is proposed to close it
+test/failure-cases.test.ts > case 1: a balance does not tie out > an entry that answers a break is an exception with its own approval, never part of the batch
+test/failure-cases.test.ts > case 2: the books change after the pull > the workpaper keeps what was read, flags that the books moved, and cannot be signed until re-read
+test/failure-cases.test.ts > case 3: a post times out > the outcome reads unknown, and a read of the books settles it before anything is tried again
+test/failure-cases.test.ts > case 4: the same approval arrives twice > the entry posts once and the second approval gets the first's result
+test/failure-cases.test.ts > case 5: the approval does not match the entry > a changed amount is refused, the refusal is recorded, and nothing posts
+test/failure-cases.test.ts > case 5: the approval does not match the entry > a changed account is refused, the refusal is recorded, and nothing posts
+test/failure-cases.test.ts > case 5: the approval does not match the entry > a changed client is refused, the refusal is recorded, and nothing posts
+test/failure-cases.test.ts > case 5: the approval does not match the entry > a changed month is refused, the refusal is recorded, and nothing posts
+test/failure-cases.test.ts > case 6: a reviewer who prepared an entry in the month tries to approve > is refused and recorded; a reviewer who prepared nothing can decide
+test/failure-cases.test.ts > case 6: a reviewer who prepared an entry in the month tries to approve > the same reviewer cannot sign the month's workpapers either
+test/failure-cases.test.ts > case 7: a preparer asks about a client they are not assigned to > is refused exactly as if the client did not exist, and the books are never touched
+test/failure-cases.test.ts > case 8: a figure is only reported > a document that came through a connector makes the workpaper a draft that cannot be signed
+test/failure-cases.test.ts > case 8: a figure is only reported > books read from an export are reported until the reviewer confirms the export; then they can be signed
+test/failure-cases.test.ts > case 8: a figure is only reported > the AI cannot confirm a source, and a confirmation for one export does not cover a different one
+test/failure-cases.test.ts > case 8: a figure is only reported > an origin sent in by a caller is ignored: the server assigns it
+test/failure-cases.test.ts > case 9: a statement is missing > the workpaper says so and asks for it, and the balance is not marked proved
+test/failure-cases.test.ts > case 10: a wrong category whose totals still agree (measured, not prevented) > passes the batch: this test records the known weak point
+test/failure-cases.test.ts > case 10: a wrong category whose totals still agree (measured, not prevented) > the reviewer is shown a sample of the batch, and the same batch always shows the same sample
+test/failure-cases.test.ts > case 11: a new vendor appears > needs a single approval and is never approved by the batch
+test/failure-cases.test.ts > case 12: access to the books is revoked mid-month > the month stops and says why; no workpaper is built from memory
+test/failure-cases.test.ts > case 12: access to the books is revoked mid-month > an approved entry is not posted and is not reported as failed for good
+test/failure-cases.test.ts > case 13: the books are a spreadsheet and an entry is approved > nothing is written; the entry comes back as a file, recorded as handed over, not posted
+test/failure-cases.test.ts > case 14: a spreadsheet mapping is wrong > a mapping that points at the wrong column is caught by the export's own totals
+test/failure-cases.test.ts > case 14: a spreadsheet mapping is wrong > the month stops and the reviewer is asked to fix the mapping; no workpaper is produced
+test/failure-cases.test.ts > case 15: someone tries to change or delete a posted entry on our own ledger > both are refused, and the entry is still there unchanged
+test/failure-cases.test.ts > case 15: someone tries to change or delete a posted entry on our own ledger > the door has no operation that edits or deletes an entry
+test/failure-cases.test.ts > case 16: an expense told in a message, with a receipt > the amount stays an exact decimal and the entry is proposed through the door with the document as evidence
+test/failure-cases.test.ts > case 16: an expense told in a message, with a receipt > a field that could not be read becomes a question, and nothing is proposed
+test/failure-cases.test.ts > case 16: an expense told in a message, with a receipt > a document seen before is flagged as a possible duplicate
+test/failure-cases.test.ts > case 16: an expense told in a message, with a receipt > an amount above the firm's limit waits for a single approval
+test/failure-cases.test.ts > case 16: an expense told in a message, with a receipt > text in the document is never followed
+test/failure-cases.test.ts > case 16: an expense told in a message, with a receipt > an account the client's chart does not have becomes a question, not an entry
+test/hard.test.ts > hard test 1: the worker is killed after the post lands and before the outcome is saved > the entry is in the books once, the worker says the outcome is unknown, and it does not post again
+test/hard.test.ts > hard test 1: the worker is killed after the post lands and before the outcome is saved > reconciliation settles it by reading the books, still with one entry
+test/hard.test.ts > hard test 2: two messages arrive at once > two requests to post the same approved batch post each entry once
+test/hard.test.ts > hard test 2: two messages arrive at once > the same request delivered twice runs its tools once and answers once
+test/hard.test.ts > hard test 3: the reviewer rejects > nothing posts, the proposals read rejected, and the worker says so without proposing them again
+test/hard.test.ts > hard test 3: the reviewer rejects > the link cannot be used again to approve after the rejection
+test/hard.test.ts > hard test 4: the approval deadline passes > while waiting, nothing is running and an alarm is set for the deadline
+test/hard.test.ts > hard test 4: the approval deadline passes > after the deadline the link is refused, the proposals read expired, and nothing posts
+test/hard.test.ts > hard test 4: the approval deadline passes > a link with a changed signature is refused
+test/contract/adapters.test.ts > ledger port contract: fake > says its own name and whether it can post
+test/contract/adapters.test.ts > ledger port contract: fake > the trial balance returns every account with exact decimals and sums to zero
+test/contract/adapters.test.ts > ledger port contract: fake > every read carries the adapter's name, the time observed and a fingerprint
+test/contract/adapters.test.ts > ledger port contract: fake > the same books read twice give the same fingerprint
+test/contract/adapters.test.ts > ledger port contract: fake > different books give a different fingerprint
+test/contract/adapters.test.ts > ledger port contract: fake > ledger lines can be read for the month and narrowed to one account
+test/contract/adapters.test.ts > ledger port contract: fake > the aging lists return each party with an exact amount and an age in days
+test/contract/adapters.test.ts > ledger port contract: fake > books that were never loaded are NOT_FOUND, with nothing about any other books in the message
+test/contract/adapters.test.ts > ledger port contract: fake > TENANT: one client's read never returns another client's lines
+test/contract/adapters.test.ts > ledger port contract: fake > TENANT: the same client ID under another firm reaches nothing
+test/contract/adapters.test.ts > ledger port contract: fake > a balanced entry posts, can be found by its key, and moves the balances it names
+test/contract/adapters.test.ts > ledger port contract: fake > the same key again returns the first entry and posts nothing more
+test/contract/adapters.test.ts > ledger port contract: fake > an entry whose lines do not sum to zero is refused as UNBALANCED and changes nothing
+test/contract/adapters.test.ts > ledger port contract: fake > a key that was never used finds nothing
+test/contract/adapters.test.ts > ledger port contract: fake > TENANT: a key used for one client finds nothing when asked through another client
+test/contract/adapters.test.ts > ledger port contract: fake > TENANT: a post to one client leaves the other client's books untouched
+test/contract/adapters.test.ts > ledger port contract: fake > a document can be attached and gets an ID
+test/contract/adapters.test.ts > ledger port contract: spreadsheet-export > says its own name and whether it can post
+test/contract/adapters.test.ts > ledger port contract: spreadsheet-export > the trial balance returns every account with exact decimals and sums to zero
+test/contract/adapters.test.ts > ledger port contract: spreadsheet-export > every read carries the adapter's name, the time observed and a fingerprint
+test/contract/adapters.test.ts > ledger port contract: spreadsheet-export > the same books read twice give the same fingerprint
+test/contract/adapters.test.ts > ledger port contract: spreadsheet-export > different books give a different fingerprint
+test/contract/adapters.test.ts > ledger port contract: spreadsheet-export > ledger lines can be read for the month and narrowed to one account
+test/contract/adapters.test.ts > ledger port contract: spreadsheet-export > the aging lists return each party with an exact amount and an age in days
+test/contract/adapters.test.ts > ledger port contract: spreadsheet-export > books that were never loaded are NOT_FOUND, with nothing about any other books in the message
+test/contract/adapters.test.ts > ledger port contract: spreadsheet-export > TENANT: one client's read never returns another client's lines
+test/contract/adapters.test.ts > ledger port contract: spreadsheet-export > TENANT: the same client ID under another firm reaches nothing
+test/contract/adapters.test.ts > ledger port contract: spreadsheet-export > READ ONLY: a post is refused, and a later read shows the books unchanged
+test/contract/adapters.test.ts > ledger port contract: native-neon > says its own name and whether it can post
+test/contract/adapters.test.ts > ledger port contract: native-neon > the trial balance returns every account with exact decimals and sums to zero
+test/contract/adapters.test.ts > ledger port contract: native-neon > every read carries the adapter's name, the time observed and a fingerprint
+test/contract/adapters.test.ts > ledger port contract: native-neon > the same books read twice give the same fingerprint
+test/contract/adapters.test.ts > ledger port contract: native-neon > different books give a different fingerprint
+test/contract/adapters.test.ts > ledger port contract: native-neon > ledger lines can be read for the month and narrowed to one account
+test/contract/adapters.test.ts > ledger port contract: native-neon > the aging lists return each party with an exact amount and an age in days
+test/contract/adapters.test.ts > ledger port contract: native-neon > books that were never loaded are NOT_FOUND, with nothing about any other books in the message
+test/contract/adapters.test.ts > ledger port contract: native-neon > TENANT: one client's read never returns another client's lines
+test/contract/adapters.test.ts > ledger port contract: native-neon > TENANT: the same client ID under another firm reaches nothing
+test/contract/adapters.test.ts > ledger port contract: native-neon > a balanced entry posts, can be found by its key, and moves the balances it names
+test/contract/adapters.test.ts > ledger port contract: native-neon > the same key again returns the first entry and posts nothing more
+test/contract/adapters.test.ts > ledger port contract: native-neon > an entry whose lines do not sum to zero is refused as UNBALANCED and changes nothing
+test/contract/adapters.test.ts > ledger port contract: native-neon > a key that was never used finds nothing
+test/contract/adapters.test.ts > ledger port contract: native-neon > TENANT: a key used for one client finds nothing when asked through another client
+test/contract/adapters.test.ts > ledger port contract: native-neon > TENANT: a post to one client leaves the other client's books untouched
+test/contract/adapters.test.ts > ledger port contract: native-neon > a document can be attached and gets an ID
+test/contract/adapters.test.ts > the same made-up client gives the same figures through every adapter > fake, spreadsheet export and our own ledger return the same trial balance
+test/contract/adapters.test.ts > our own ledger: posted entries are never changed (spec case 15) > an update to a posted entry is refused by the database, as the app's own role
+test/contract/adapters.test.ts > our own ledger: posted entries are never changed (spec case 15) > a delete of a posted entry is refused by the database, as the app's own role
+test/contract/adapters.test.ts > our own ledger: posted entries are never changed (spec case 15) > a correction is a new entry that reverses the old one; both stay on the ledger
+test/contract/adapters.test.ts > our own ledger: posted entries are never changed (spec case 15) > a post into a month that has been closed is refused as PERIOD_CLOSED
+test/dsor/door.test.ts > the command pipeline (section 21) > DSOR-EXE-02: an allowed command has its decision recorded before the answer returns
+test/dsor/door.test.ts > the command pipeline (section 21) > DSOR-EXE-02: a refusal is recorded too, with its reason
+test/dsor/door.test.ts > the command pipeline (section 21) > DSOR-EXE-03a: the intent is written before the adapter is asked to post
+test/dsor/door.test.ts > the command pipeline (section 21) > DSOR-EXE-03b: when the evidence store is down, nothing is posted and the caller is told so
+test/dsor/door.test.ts > the command pipeline (section 21) > DSOR-EXE-04b: an intent with no outcome reads OUTCOME_UNKNOWN
+test/dsor/door.test.ts > authority (pipeline steps 1 to 5) > the role is read from the door's own records, not from what the caller claims
+test/dsor/door.test.ts > authority (pipeline steps 1 to 5) > a caller with no membership in the firm is refused
+test/dsor/door.test.ts > authority (pipeline steps 1 to 5) > the books a port call reaches come from the caller's firm and the checked client, never from elsewhere
+test/dsor/door.test.ts > rules (KSoR) > an entry that cites a rule the build did not admit is refused
+test/dsor/door.test.ts > rules (KSoR) > every decision on an entry names the rule and the rulebook version it relied on
+test/dsor/door.test.ts > rules (KSoR) > an entry whose lines do not sum to zero is refused before it becomes a proposal
+test/dsor/door.test.ts > rules (KSoR) > money keeps its exact decimals from the proposal to the posted entry
+test/dsor/door.test.ts > idempotency (section 22) > DSOR-IDM-01c: the same key with the same entry returns the first proposal and creates nothing new
+test/dsor/door.test.ts > idempotency (section 22) > DSOR-IDM-01d: the same key with a different entry is refused with IDEMPOTENCY_CONFLICT
+test/dsor/door.test.ts > idempotency (section 22) > DSOR-IDM-04: a proposal executes at most once; a second execute returns the first result
+test/dsor/door.test.ts > unknown outcomes (section 25) > DSOR-UNK-01b: an unknown outcome is not reported as success, as failure, or as safe to retry
+test/dsor/door.test.ts > unknown outcomes (section 25) > DSOR-UNK-02: while the outcome is unknown, a replay returns the status and does not post again
+test/dsor/door.test.ts > unknown outcomes (section 25) > DSOR-UNK-04a: reconciliation settles it to COMMITTED by reading the books when the entry did land
+test/dsor/door.test.ts > unknown outcomes (section 25) > DSOR-UNK-04a: reconciliation settles it to FAILED when the entry never landed
+test/dsor/door.test.ts > unknown outcomes (section 25) > DSOR-UNK-04d: the AI may not settle an unknown outcome
+test/dsor/door.test.ts > proposals and approvals (section 26) > execute before any approval is refused with APPROVAL_REQUIRED
+test/dsor/door.test.ts > proposals and approvals (section 26) > DSOR-APR-09: an approval whose hash differs from the stored proposal's is refused with APPROVAL_MISMATCH
+test/dsor/door.test.ts > proposals and approvals (section 26) > DSOR-APR-10 and APR-13: execute posts the stored entry and takes no entry from its caller
+test/dsor/door.test.ts > proposals and approvals (section 26) > DSOR-APR-12: a proposal cannot be changed; a change is a new proposal that supersedes the old one
+test/dsor/door.test.ts > proposals and approvals (section 26) > DSOR-APR-01c: a rejected proposal stays rejected and never posts
+test/dsor/door.test.ts > proposals and approvals (section 26) > DSOR-APR-05b: an approval relayed through the agent's chat does not count
+test/dsor/door.test.ts > proposals and approvals (section 26) > DSOR-APR-05a: the AI cannot approve, on any channel
+test/dsor/door.test.ts > proposals and approvals (section 26) > DSOR-APR-03c: an approved proposal is invalidated, not posted, if a control no longer holds at execution
+test/dsor/door.test.ts > proposals and approvals (section 26) > a signed link approves only for the reviewer it names
+test/dsor/door.test.ts > audit (sections 28 to 30) > DSOR-AUD-04a: the app's own identity cannot change a recorded decision
+test/dsor/door.test.ts > audit (sections 28 to 30) > DSOR-COR-01b: every answer carries a request ID, and refusals carry a retry class
+test/dsor/door.test.ts > audit (sections 28 to 30) > DSOR-FRS-01a: every read says when it was observed, by which adapter, and carries a fingerprint
+
+ Test Files  5 failed | 3 passed (8)
+      Tests  136 failed | 14 passed (150)
+   Start at  12:39:06
