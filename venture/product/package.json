@@ -8,6 +8,7 @@
   "scripts": {
     "dev": "cf dev",
     "test": "vitest run",
+    "test:comparison": "vitest run --config vitest.comparison.config.ts",
     "typecheck": "tsc --noEmit",
     "check:architecture": "node scripts/check-architecture.mjs && node --test scripts/check-architecture-breaks.mjs",
     "eval": "cd evals && EVAL_MAX_USD=1 promptfoo eval --no-cache -o results/eval.json",

@@ -1,0 +1,75 @@
+# Step 18 notes
+
+**Done when**, by 19 December 2026 (worded by Claude at my request):
+
+1. the worker runs on Pi Durable, one Durable Object per conversation, with the spec's ten tools each defined once;
+2. every tool reaches the books only through the door, with three adapters (our own ledger, an export reader for a QuickBooks or spreadsheet file, and a fake) passing one contract suite; *(changed by me on 12 December 2026: it first named four adapters, with a QuickBooks test company; our own QuickBooks adapter moved to step 45)*
+3. all sixteen failure cases and the four hard tests pass, including a crash after a post that never posts twice;
+4. an approval waits through a signed, expiring link with nothing running;
+5. fifty made-up jobs are priced against my step 13 model.
+
+**How we work on this step:** Claude and I work on it together. I make the decisions; Claude builds, tests, breaks and argues against my picks. Sections marked "my words" are mine, with only spelling fixed.
+
+## Where the step stands (Claude, 12 December 2026)
+
+Started on 12 December 2026, after `step-17-done`. The plan below was proposed by Claude and finalized by me ("Now finalized").
+
+| Stage | State |
+| --- | --- |
+| 1. My Done when and three risks | Done: the Done when is Claude's wording that I chose, with my first version kept under it; the three risks are Claude's picks, which I accepted |
+| 2. Setup: Intuit sandbox, Neon dev branch, one made-up client loaded each way | Not started. The Intuit developer account is mine to create; keys go in my terminal, never in chat |
+| 3. Tests first: the thirteen failure cases and the hard tests, shown failing, committed before any code | Not started |
+| 4. The door, the fake, spreadsheet and native adapters, and the contract tests (no network needed). Starts with a wider search of open-source ledgers (U7) and a one-page ledger sketch for me to decide on | Not started |
+| 5. The worker: read, prepare, prove the twelve balances | Not started |
+| 6. Approval by exception through a signed link | Not started |
+| 7. ~~The QuickBooks sandbox adapter~~ Moved to step 45 by my decision on 12 December 2026. In its place: one made-up QuickBooks export run through the export reader | Not started |
+| 8. Fifty jobs priced, my five-mistakes review, the design argument, the close | Not started |
+
+**What exists from before the pivot** (10 December 2026, written for the shop product): `research-and-unknowns.md` (the Pi 1.8 mechanism and versions still apply; the rest does not), the approval experiment in `evidence/approval-spike/`, and the old notes and decision sheet, moved to `evidence/prep-2026-12-10/`.
+
+## Where this step departs from the README
+
+- **QuickBooks: first planned for this step, then moved back to step 45** (12 December 2026), which is where the README puts it. So this is no longer a departure. Until step 45 a client on QuickBooks comes in through Intuit's own connector in Claude or an export file, and the reviewer confirms the source.
+- **The native ledger is in my Done when.** On 12 December (step 17) the architecture left it out of the slice; my Done when puts it back, as the README's own default adapter.
+- **"An expense told in a message with a receipt"** is on the README's checklist. I chose to build it for a firm's preparer (12 December 2026): spec case 16 and the tool `record_expense`.
+
+## My three risks
+
+Claude's picks, accepted by me on 12 December 2026 ("Your three picks"), from a list of about twenty candidates Claude gave. Not my own wording.
+
+| # | What could go wrong | How we would notice |
+| --- | --- | --- |
+| 1 | An approval given for one entry is used to post a changed entry | The test where the entry changes after approval: the post must be refused |
+| 2 | A spreadsheet mapping is wrong, so every number is wrong but consistent, and the proofs still agree | The export's own totals don't tie to what we read; a made-up client with a deliberately wrong mapping |
+| 3 | For a client on the native ledger we hold the master copy, so an error has no outside system to check against | Nothing outside notices; the ledger has to refuse edits and deletes of posted entries, shown by a test |
+
+At the end of the step these are compared with what the tests and the independent review found.
+
+## Unknowns, tracked to a test (12 December 2026)
+
+My decision: record every unknown here and test each when its stage comes; risks and unknowns are checked against the results at the end of the step.
+
+| # | Unknown | Stage | How it gets settled | Result |
+| --- | --- | --- | --- | --- |
+| U1 | How the outside statements (bank, card, payroll) reach the worker for the proofs. My decision: on QuickBooks, use what is already connected there; for spreadsheets and our own ledger, importers are built later, as real sources turn up. Claude's caution: a bank line that came through QuickBooks is QuickBooks' copy of the bank's data, not the statement itself, and rule D2.1.1 asks for the source document | 5 and 7 | Check in the sandbox what QuickBooks holds from the bank and whether it can stand as the outside side of a proof; ask the expert when I next ask them anything | Open |
+| U2 | Whether Pi Durable's wait-for-a-person works for two kinds of approval (the batch, then each exception). The 10 December experiment tested one | 6 | The approval tests | Open |
+| U3 | Whether the two walls hold through Neon's driver from a Worker, not only in local Postgres | 4 | The 20 guard tests rerun on the Neon dev branch | Open |
+| U4 | What Intuit's sandbox does on a repeated create, a closed period and a revoked sign-in | 7 | Three sandbox runs, output kept as evidence | Open |
+| U5 | Whether a recorded model answer can stand in for reading a receipt image | 3 | The case 16 tests | Open |
+| U7 | Whether an open-source ledger, or an open-source AI-native ledger, exists that we should build on top of, or study and then build our own. Read so far, documentation only: pgledger (three SQL files, MIT licence, built around transfers between two accounts, no company column) | 4 | My instruction: at stage 4, search open-source projects more widely before any ledger design, read the code of the closest ones, then I choose: build on top, or study and build | Open |
+| U8 | Whether a firm can use Intuit's own connector inside Claude, so we need no QuickBooks adapter of ours yet | 2 | Searched on 12 December 2026 (search results only, pages not opened by me): Intuit's launch post says the QuickBooks connector is available in the US on all Claude plans, and the Intuit Accountant Suite plugin is in beta in the US; a secondary source says the accountant plugin needs an Accountant Suite plan. Its terms for passing figures to another tool are not read. Claude's caution: the accountant plugin is described as reconciling statements with the accountant's approval, which overlaps the proof we plan to sell | Partly: available in the US; terms open. The overlap was read in more depth the same day and is large: see `research-and-unknowns.md`, "Intuit's plugin and connectors" |
+| U9 | Whether our server may connect to Intuit's public MCP server as a client, so a QuickBooks adapter could be built on it (my idea) | Step 45 | Read Intuit's connector terms and try the sign-in from a server of ours in its sandbox | Open; not this step |
+| U6 | Time: the README says about 18 hours for two adapters and five tools; this slice has four adapters and ten tools | All | Hours noted per stage | Open |
+
+## What I did
+
+- **12 December 2026:** the two foundations step 16 did not choose were moved out of the product's test run (my decision, on Claude's suggestion). `npm test` now runs Pi Durable only: 14 of 14 pass. `npm run test:comparison` runs the other two: 9 of 10, the OpenAI Agents SDK failing its kill test as step 16 recorded. No test was removed or changed: 14 + 10 is the same 24.
+
+
+## The five mistakes of 33.8, checked by me
+
+## Reflection (mine to write)
+
+- What I learned:
+- What was hard and how I got past it:
+- What I will learn next:

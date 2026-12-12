@@ -1,0 +1,9 @@
+{
+  "name": "step18-approval-spike",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "durable_objects": { "bindings": [ { "name": "SPIKE", "class_name": "SpikeWorker" }, { "name": "OUTSIDE", "class_name": "OutsideBooks" } ] },
+  "migrations": [ { "tag": "v1", "new_sqlite_classes": ["SpikeWorker", "OutsideBooks"] } ],
+  "vars": { "LINK_SECRET": "test-only-not-a-secret" }
+}

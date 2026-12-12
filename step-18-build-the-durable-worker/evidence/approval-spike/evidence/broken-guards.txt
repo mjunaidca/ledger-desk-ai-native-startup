@@ -1,0 +1,43 @@
+Thu Dec 10 15:46:58 UTC 2026
+1
+=== BREAK 1: idempotency key made fresh on every run (not memoized) ===
+     × F. a crash right after the posting, before the reply: one posting in the books after restart 117ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  test/approval-spike.test.ts > never twice > F. a crash right after the posting, before the reply: one posting in the books after restart
+      Tests  1 failed | 5 passed (6)
+1
+=== BREAK 2: approval gate removed ===
+     × A. while waiting for the reviewer: nothing posted, no Pi work active, alarm only at the deadline 5004ms
+     × B. approve: posts once, then answers 5002ms
+     × C. reject: nothing posted, the conversation still answers 5002ms
+     × D. expiry: after the deadline the call is blocked and the old link is refused 5001ms
+     × E. a changed link, the wrong reviewer, or the same link twice changes nothing 5002ms
+     × F. a crash right after the posting, before the reply: one posting in the books after restart 5002ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  test/approval-spike.test.ts > approval through a signed link > A. while waiting for the reviewer: nothing posted, no Pi work active, alarm only at the deadline
+ FAIL  test/approval-spike.test.ts > approval through a signed link > B. approve: posts once, then answers
+ FAIL  test/approval-spike.test.ts > approval through a signed link > C. reject: nothing posted, the conversation still answers
+ FAIL  test/approval-spike.test.ts > approval through a signed link > D. expiry: after the deadline the call is blocked and the old link is refused
+ FAIL  test/approval-spike.test.ts > approval through a signed link > E. a changed link, the wrong reviewer, or the same link twice changes nothing
+1
+=== BREAK 3: link expiry not checked ===
+     × D. expiry: after the deadline the call is blocked and the old link is refused 513ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  test/approval-spike.test.ts > approval through a signed link > D. expiry: after the deadline the call is blocked and the old link is refused
+      Tests  1 failed | 5 passed (6)
+1
+=== BREAK 4: named reviewer not checked ===
+     × E. a changed link, the wrong reviewer, or the same link twice changes nothing 67ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  test/approval-spike.test.ts > approval through a signed link > E. a changed link, the wrong reviewer, or the same link twice changes nothing
+      Tests  1 failed | 5 passed (6)
+1
+=== BREAK 5: gate ignores an expired wait ===
+      Tests  6 passed (6)
+=== restored ===
+      Tests  6 passed (6)
+
+=== Thu Dec 10 15:48:36 UTC 2026 BREAK 5 again, after test D was made to check what the model was told ===
+Before: break 5 passed because readSignal's expired state has no .value, so the hook threw, and Pi treats a throw as a block: safe by accident, but the test could not tell.
+     × D. expiry ... (1 failed | 5 passed)
+Restored: 6 passed (6)

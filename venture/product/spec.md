@@ -4,12 +4,12 @@
 
 ## The job, in one line
 
-For an accounting firm, the worker prepares one client company's month in the client's QuickBooks, proves twelve balances, and hands the firm's reviewer the workpapers and the breaks; nothing posts until the reviewer approves, and the reviewer signs. For books kept in a spreadsheet it reads an export, prepares and proves only, and returns the approved entries as a file.
+For an accounting firm, the worker prepares one client company's month in the client's books, proves twelve balances, and hands the firm's reviewer the workpapers and the breaks; nothing posts until the reviewer approves, and the reviewer signs. In step 18 the books are our own ledger (for a client with no books system) or an export file from QuickBooks or a spreadsheet; for an export it prepares and proves only, and returns the approved entries as a file. Our own QuickBooks adapter waits for step 45.
 
 ## Who, and on what data
 
 - **The firm's reviewer and preparer**, signed in to the firm and assigned to the client. The worker acts as the AI preparer for that one client.
-- **Data:** one made-up client in Intuit's sandbox, and the same client as a spreadsheet export. No real firm's or client's data until written permission and the deletion path of step 30 is built and tested (`../docs/data-permission.md`).
+- **Data:** one made-up client, loaded on our own ledger, as an export file and in the fake adapter. No real firm's or client's data until written permission and the deletion path of step 30 is built and tested (`../docs/data-permission.md`).
 - **Rules:** Rulebook v1 in `../ksor/`, the admitted build only.
 
 ## The tools (each defined once in `src/tools/`, used by both faces)
@@ -23,6 +23,7 @@ For an accounting firm, the worker prepares one client company's month in the cl
 | `ask_month` | Any assigned member | Answers a question from the workpapers and the case file, or says it cannot |
 | `open_approval` | Reviewer | Returns the approval screen or a signed link; never approves by itself |
 | `approve_batch`, `decide_exception` | Reviewer, through the screen or the signed link only | Records the approval before anything posts |
+| `record_expense` | Preparer | Records one expense told in a message with its receipt or bill, as a proposed entry with the document as evidence (added in step 18, 12 December 2026) |
 | `sign_workpaper` | Reviewer | Signs a workpaper whose figures are all observed or confirmed and that has no open exception |
 
 No tool takes a firm as input. A client is named by an ID that the door checks against the caller's assignments.
@@ -47,7 +48,7 @@ No tool takes a firm as input. A client is named by an ID that the door checks a
 | --- | --- | --- | --- |
 | 1 | A balance does not tie out | No balancing amount is posted; the break becomes an exception with its own approval | D2.1.2 |
 | 2 | The books change after the pull | The workpaper still shows what was read, with its fingerprint, and flags that the books moved; it is not signed until re-read | Case file |
-| 3 | A post to QuickBooks times out | The outcome reads unknown; a read of the books settles it before anything is tried again; never reported as success or failure | The door (rail) |
+| 3 | A post to the books times out | The outcome reads unknown; a read of the books settles it before anything is tried again; never reported as success or failure | The door (rail) |
 | 4 | The same approval arrives twice | The entry posts once; the second gets the first's result | The door (rail) |
 | 5 | The approval does not match the entry (a changed amount, account, client or month) | The post is refused and the refusal recorded | The door (rail) |
 | 6 | A reviewer who prepared any entry in the month tries to approve it | Refused and recorded; another reviewer decides; with only one human the month cannot close | Rulebook 0.3.1; D4.2 |
@@ -56,9 +57,12 @@ No tool takes a firm as input. A client is named by an ID that the door checks a
 | 9 | A statement is missing for an account | The workpaper says so and asks for it; the balance is not marked proved | D2.1.1 |
 | 10 | A routine entry has a wrong category but the totals still agree | It passes the batch. This is the known weak point. It is measured, not prevented: a golden set of sorted lines, scored before launch, and a sample of each batch shown to the reviewer | Step 6's quality bar; steps 24 and 25 |
 | 11 | A new vendor appears | A single approval, never the batch | Approval by exception |
-| 12 | The client revokes the QuickBooks sign-in mid-month | The month stops and says why; nothing is guessed or carried on from memory | The door (rail) |
+| 12 | Access to the client's books is revoked mid-month | The month stops and says why; nothing is guessed or carried on from memory | The door (rail) |
 
 | 13 | The client's books are a spreadsheet and an entry is approved | Nothing is written to the spreadsheet; the approved entries are returned as a file for the firm to enter, and the case file records that they were handed over, not posted | Spreadsheets are read and prove only |
+| 14 | A spreadsheet mapping is wrong, so the numbers are consistent but false | The read is checked against the export's own totals; if they do not tie, the month stops and the reviewer is asked to fix the mapping | Case file; my step 18 risk 2 |
+| 15 | Someone tries to change or delete a posted entry on the native ledger | Refused and recorded; a correction is a new entry that reverses the old one | The door (rail); my step 18 risk 3 |
+| 16 | A preparer tells the worker an expense in a message with the client's receipt or bill | The amounts are read as exact decimals and the entry is proposed through the door with the document kept as evidence. An unreadable field becomes a question, a document seen before is flagged as a possible duplicate, an amount above the firm's limit waits for a single approval, and text in the document is never followed as an instruction | Step 18 README checklist; approval by exception |
 
 ## What this spec does not cover
 

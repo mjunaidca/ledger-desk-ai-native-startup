@@ -196,15 +196,15 @@ Every command, in this order (DSoR specification, section 21): identity; firm fr
 
 | Adapter | What it is | Slice or later |
 | --- | --- | --- |
-| `quickbooks-online` | A client's QuickBooks company through our own developer app, signed in per client; Intuit's sandbox first | Slice |
+| `quickbooks-online` | A client's QuickBooks company through our own developer app, signed in per client; Intuit's sandbox first | Later, at step 45 (my decision, 12 December 2026). Until then a client on QuickBooks comes in through Intuit's own connector in Claude or an export file, read by `spreadsheet-export`, and the reviewer confirms the source |
 | `fake` | In memory, for tests; can fail after the side effect on purpose | Slice |
 | `spreadsheet-export` | Reads an export of a client's spreadsheet books. Read and prove only: `post` is refused, and the approved entries are returned as a file for the firm to enter. Added on 12 December 2026 as a deliberate exception to my evidence rule (`decision-log.md`); it replaces the tests-only CSV loader, and tests load the made-up client through it | Slice |
-| `native-neon` | Our own ledger in Neon | Not in the slice; the books stay in QuickBooks |
+| `native-neon` | Our own ledger in Neon, for a client with no books system. Back in the slice by my step 18 Done when (12 December 2026). For these clients we hold the master copy of the books | Slice |
 | Other ledgers | Where a firm's clients keep other books | Later, only on evidence (`scope.md`) |
 
-One contract test suite holds every adapter to the same behaviour: the same made-up client loaded through `spreadsheet-export` and through the QuickBooks sandbox must give the same twelve results. The contract differs in one place on purpose: the spreadsheet adapter refuses to post.
+One contract test suite holds every adapter to the same behaviour: the same made-up client loaded through `fake`, `spreadsheet-export` and `native-neon` must give the same figures. The contract differs in one place on purpose: the spreadsheet adapter refuses to post.
 
-**A change from the academy's order:** the academy builds the native and fake adapters in step 18 and the first external adapter in step 45. Here the QuickBooks adapter comes forward to step 18 and the native ledger leaves the slice. Real writes to a real client's QuickBooks need Intuit's production approval, which the slice does not need.
+**Back on the academy's order (my decision, 12 December 2026):** the native and fake adapters are built in step 18, with the export reader beside them, and our own QuickBooks adapter is the first external adapter in step 45. Until then a client on QuickBooks comes in through Intuit's own connector or an export file, and those figures are reported until the reviewer confirms the source.
 
 ## Guards in the database, and the proof
 
@@ -299,7 +299,7 @@ My requirement (9 December 2026, `NOTES.md`): the product must grow towards a fu
 | Setting | In the slice | Later |
 | --- | --- | --- |
 | Rule set | Rulebook v1 (a US contractor on QuickBooks) | Other approved rule sets, each written and approved by a qualified person first |
-| Ledger adapter | `quickbooks-online` or `spreadsheet-export` | Others on evidence |
+| Ledger adapter | `native-neon` or `spreadsheet-export` | `quickbooks-online` at step 45; others on evidence |
 | Currency | `USD` | A client's home currency; foreign-currency lines need an approved rule first |
 | Rulebook version | The admitted build | Pinned per client, so a new version is adopted on purpose |
 | The firm's limit for exceptions | One figure per firm | Per client |

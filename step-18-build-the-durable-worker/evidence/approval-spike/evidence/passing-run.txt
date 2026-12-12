@@ -1,0 +1,33 @@
+
+ RUN  v4.1.12 /home/user/spike18
+
+stdout | test/approval-spike.test.ts > approval through a signed link > A. while waiting for the reviewer: nothing posted, no Pi work active, alarm only at the deadline
+[A] state while waiting: {"wake":{"active":false,"at":1797522520165},"alarm":1797522520165,"request":{"key":"approval-5PY5O7qTwnpw81PHxasl8-h3Txww3Gmz0lEq-GnjllY","task_id":"…","args_hash":"5PY5O7qTwnpw81PHxasl8-h3Txww3Gmz0lEq-GnjllY","until":1797522520165,"asked":1}}
+
+ ✓ test/approval-spike.test.ts > approval through a signed link > A. while waiting for the reviewer: nothing posted, no Pi work active, alarm only at the deadline 65ms
+stdout | test/approval-spike.test.ts > approval through a signed link > C. reject: nothing posted, the conversation still answers
+[C] what the model was told: ["<harness>\n[error] Tool call blocked: Rejected by reviewer@example.test; nothing was posted.\n</harness>"]
+
+ ✓ test/approval-spike.test.ts > approval through a signed link > B. approve: posts once, then answers 80ms
+ ✓ test/approval-spike.test.ts > approval through a signed link > C. reject: nothing posted, the conversation still answers 74ms
+stdout | test/approval-spike.test.ts > approval through a signed link > D. expiry: after the deadline the call is blocked and the old link is refused
+[D] what the model was told: ["<harness>\n[error] Tool call blocked: No approval before the link expired; nothing was posted.\n</harness>"]
+
+ ✓ test/approval-spike.test.ts > approval through a signed link > D. expiry: after the deadline the call is blocked and the old link is refused 505ms
+stdout | test/approval-spike.test.ts > approval through a signed link > E. a changed link, the wrong reviewer, or the same link twice changes nothing
+[E] second use of the same link: {"signal":"closed"}
+
+ ✓ test/approval-spike.test.ts > approval through a signed link > E. a changed link, the wrong reviewer, or the same link twice changes nothing 61ms
+stdout | test/approval-spike.test.ts > never twice > F. a crash right after the posting, before the reply: one posting in the books after restart
+[F] tool runs across the crash: ["posted","already_posted"]
+
+stdout | test/approval-spike.test.ts > never twice > F. a crash right after the posting, before the reply: one posting in the books after restart
+[F] books row for this key: {"idem":"…","entry_id":"E-1","amount_cents":41250,"calls":2}
+
+ ✓ test/approval-spike.test.ts > never twice > F. a crash right after the posting, before the reply: one posting in the books after restart 119ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  15:48:37
+   Duration  3.25s (transform 828ms, setup 0ms, import 1.71s, tests 907ms, environment 1ms)
+
