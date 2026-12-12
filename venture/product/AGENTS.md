@@ -61,7 +61,9 @@ For an accounting firm, one client company and one month: the worker prepares th
 
 ## Commands
 
-- `npm test`: Workers-runtime tests (recorded model answers, no key). Must pass before anything is called done.
+- `npm test`: both test runs, one after the other. Must pass before anything is called done.
+  - `npm run test:workers`: Workers-runtime tests (recorded model answers, no key).
+  - `npm run test:ledger`: our own ledger's tests, in Node, against a throwaway PostgreSQL 17 that the run starts and deletes. Needs PostgreSQL 17 on the computer; set `PG_BIN` if it is not found.
 - `npm run typecheck`: TypeScript, strict.
 - `npm run check:architecture`: the boundary check (B1 to B4 in `docs/architecture.md`) and its break-on-purpose tests.
 - `npm run eval`: Promptfoo golden set; spends money; ask me first.

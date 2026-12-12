@@ -51,6 +51,8 @@ export interface EntryInput {
   vendor?: string;
   /** Set when the entry corrects a balance that did not tie out. */
   breakId?: string;
+  /** Set on a correction: the ID of the posted entry this one reverses, line for line. */
+  reverses?: string;
   /** Documents kept as evidence for this entry (IDs from `attachDocument`). */
   evidenceIds?: string[];
 }

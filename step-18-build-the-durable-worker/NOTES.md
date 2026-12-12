@@ -120,3 +120,23 @@ Claude wrote six tests first (five failed, one already passed because it only sh
 
 - **One more committed test changed:** case 8's "export confirmed, then signed" test now ticks the mapping first, because the new rule requires it.
 - **Assumption by Claude:** the three accounts are 10100, 11000 and 20000 unless the client's settings say otherwise. The tick proves only that a person looked; it does not prove the balances are right.
+
+### Stage 4, second part: our own ledger (12 December 2026)
+
+Claude built the ledger I chose: tables and guards in `venture/product/src/dsor/adapters/native/schema.sql`, and the adapter in `native-neon.ts`, which only reads and inserts. It passes the same contract as the fake and the export reader.
+
+- **Tests:** the ledger's tests need a real Postgres, so they run in Node against a throwaway PostgreSQL 17 that the test run starts and deletes (`npm run test:ledger`): **32 of 32 pass**. The Workers-runtime run (`npm run test:workers`): **124 pass, 9 fail**; the 9 are the worker's hard tests, not built yet. `npm test` runs both, one after the other.
+- **Guards broken on purpose:** eight in the database, each caught (`evidence/own-ledger-2026-12-12/broken-guards.txt`). One break (a key used twice) failed no test at first, so a test was added that goes around the adapter with plain SQL.
+- **The sketch grew from four tables to six.** Added: open items by party (what the aging lists are read from) and documents. Receivables and payables cannot be aged from balances alone.
+- **Committed tests changed, each for a stated reason:**
+  1. The contract's ledger-lines tests now ask for the bank account's lines. A real ledger's lines come in balanced entries, so a month holds more lines than the three the made-up books name.
+  2. The ledger's tests moved out of the Workers run into `test/native/`, with more of them (23 became 32).
+- **A new development dependency:** `pg` 8.23, the Postgres driver, for the Node tests only. It was already installed as part of Promptfoo. The Worker does not use it.
+
+**Not done, and not claimed:**
+
+1. **Nothing has run on Neon.** The adapter takes its database connection from its caller. Wiring Neon's driver, and running these same tests on a Neon branch, waits for the Neon connection (unknown U3).
+2. **In the tests the tables' owner is a superuser**, who passes row-level security. So the tests prove the walls against the app's role, and prove the never-change rule against the owner, but not the walls against a non-superuser owner.
+3. **The two-posts-at-once test does not truly overlap** on this computer. The key's uniqueness is proved by the plain-SQL test instead.
+4. **Nobody but the test loader closes a month or sets up a chart.** Those operations for a person are not built.
+5. **Lines in one entry share the entry's date.**

@@ -1,6 +1,5 @@
 // The three adapters of the slice, behind the ledger port.
-// The fake and the export reader are built; our own ledger is still a stub.
-import { NotBuiltYet } from "../contract";
+// The three adapters of the slice.
 import { buildFakeAdapter } from "./adapters/fake";
 import { buildExportFile, buildSpreadsheetExportAdapter } from "./adapters/spreadsheet-export";
 import type { AccountBalance, AgingRow, BooksRef, LedgerLine, LedgerPort, PostedEntry } from "./types";
@@ -68,14 +67,6 @@ export function exportFileFrom(seed: BooksSeed): ExportFile {
   return buildExportFile(seed);
 }
 
-/** Our own ledger in Postgres, for a client with no books system. Posted entries are never changed. */
-export interface NativeControls {
-  /** Test-only: tries to edit or delete a posted entry as the app's own database role. Must be refused. */
-  tryToChange(entryId: string, how: "update" | "delete"): Promise<"refused" | "changed">;
-  close(): Promise<void>;
-}
-
-/** Test-only: a native adapter on a throwaway database, loaded with the seeds. */
-export async function nativeAdapterForTests(_seeds: BooksSeed[]): Promise<LedgerPort & NativeControls> {
-  throw new NotBuiltYet("nativeAdapterForTests");
-}
+// Our own ledger is `nativeLedgerAdapter` in adapters/native-neon.ts. Its tests need a real
+// Postgres, so they run in Node (test/native/), not in the Workers test runtime.
+export { nativeLedgerAdapter } from "./adapters/native-neon";

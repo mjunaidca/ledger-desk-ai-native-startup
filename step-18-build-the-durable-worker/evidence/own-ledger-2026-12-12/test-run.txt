@@ -1,0 +1,9 @@
+Our own ledger: npm run test:ledger in venture/product, against a throwaway PostgreSQL 17.7 (12 December 2026).
+
+ Test Files  1 passed (1)
+      Tests  32 passed (32)
+
+The Workers-runtime run the same day (npm run test:workers). The 9 failing are the worker's hard tests, not built yet.
+ ❯ test/hard.test.ts (9 tests | 9 failed) 7ms
+ Test Files  1 failed | 7 passed (8)
+      Tests  9 failed | 124 passed (133)

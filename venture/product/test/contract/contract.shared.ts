@@ -71,8 +71,10 @@ export function ledgerPortContract(name: AdapterName, make: (seeds: BooksSeed[])
 
     it("ledger lines can be read for the month and narrowed to one account", async () => {
       const port = await make(contractSeeds());
-      const all = await port.ledgerLines(BOOKS_1, MONTH);
-      expect(all.data.map((l) => l.id).sort()).toEqual(["L1", "L2", "L3"]);
+      // The bank account's lines. A real ledger's lines always come in balanced entries, so the
+      // month as a whole may hold more lines than the three the seed names.
+      const bank = await port.ledgerLines(BOOKS_1, MONTH, "10100");
+      expect(bank.data.map((l) => l.id).sort()).toEqual(["L1", "L2", "L3"]);
       const none = await port.ledgerLines(BOOKS_1, MONTH, "21100");
       expect(none.data).toEqual([]);
     });
@@ -104,8 +106,9 @@ export function ledgerPortContract(name: AdapterName, make: (seeds: BooksSeed[])
 
     it("TENANT: one client's read never returns another client's lines", async () => {
       const port = await make(contractSeeds());
-      const two = await port.ledgerLines(BOOKS_2, MONTH);
+      const two = await port.ledgerLines(BOOKS_2, MONTH, "10100");
       expect(two.data.map((l) => l.id)).toEqual(["M1"]);
+      expect(JSON.stringify((await port.ledgerLines(BOOKS_2, MONTH)).data)).not.toContain("Sample Supply Co");
       expect(JSON.stringify(two.data)).not.toContain("Sample Supply Co");
     });
 

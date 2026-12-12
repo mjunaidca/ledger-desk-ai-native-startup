@@ -4,7 +4,7 @@
 // versions of cases 3 and 4 are in test/hard.test.ts.
 import { describe, expect, it } from "vitest";
 import { batchSample } from "../src/approval/sample";
-import { exportFileFrom, nativeAdapterForTests, spreadsheetExportAdapter } from "../src/dsor/adapters";
+import { exportFileFrom, spreadsheetExportAdapter } from "../src/dsor/adapters";
 import { payloadHash } from "../src/dsor/door";
 import { AdapterError, type EntryInput } from "../src/dsor/types";
 import { recordExpense, type ReceiptReading } from "../src/expense/expense";
@@ -412,16 +412,7 @@ describe("case 14, the swapped columns: three known balances (my decision, 12 De
 });
 
 describe("case 15: someone tries to change or delete a posted entry on our own ledger", () => {
-  it("both are refused, and the entry is still there unchanged", async () => {
-    const port = await nativeAdapterForTests([booksSeed({ firmId: FIRM_A, clientId: CLIENT_1 })]);
-    const books = { firmId: FIRM_A, clientId: CLIENT_1 };
-    const posted = await port.postEntry(books, routineEntry(), "case-15");
-    expect(await port.tryToChange(posted.entryId, "update")).toBe("refused");
-    expect(await port.tryToChange(posted.entryId, "delete")).toBe("refused");
-    expect((await port.findByKey(books, "case-15"))?.lines).toEqual(routineEntry().lines);
-    await port.close();
-  });
-
+  // The database's own refusals are tested against a real Postgres in test/native/native-ledger.node.ts.
   it("the door has no operation that edits or deletes an entry", async () => {
     const w = await world();
     const names = Object.keys(w.door).join(" ").toLowerCase();

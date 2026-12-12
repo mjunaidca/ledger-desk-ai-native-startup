@@ -1,0 +1,27 @@
+Our own ledger: eight database guards broken on purpose, one at a time, 12 December 2026.
+Each break is extra SQL run after the schema in the throwaway database; the schema file itself was not changed.
+
+BREAK 1 the never-change rule is removed from entries and lines: 3 test(s) failed
+    spec case 15: a posted entry on our own ledger is never changed > a delete is refused by the database, and the entry is still there unchanged
+    spec case 15: a posted entry on our own ledger is never changed > an update is refused by the database, for the app's role and for the owner
+    spec case 15: a posted entry on our own ledger is never changed > the owner's refusal comes from the never-change rule itself, not from a missing permission
+BREAK 2 the closed-month check is removed: 1 test(s) failed
+    periods > a post into a month that does not exist or has been closed is refused as PERIOD_CLOSED
+BREAK 3 the balanced-entry check is removed: 1 test(s) failed
+    the guards hold when the adapter is bypassed with plain SQL > an entry with no lines, one line, or lines that do not sum to zero cannot be committed
+BREAK 4 the walls are opened (every row visible to the app's role): 17 test(s) failed
+    idempotency in the database > two posts with one key at the same moment make one entry, and both callers get it
+    ledger port contract: native-neon > TENANT: a key used for one client finds nothing when asked through another client
+    ledger port contract: native-neon > TENANT: a post to one client leaves the other client's books untouched
+BREAK 5 the app's role may update periods: 1 test(s) failed
+    periods > the app's role cannot reopen a closed month or close an open one
+BREAK 6 the reversal checks are removed: 1 test(s) failed
+    spec case 15: a posted entry on our own ledger is never changed > an entry can be reversed only once, and only by its exact opposite
+BREAK 7 one key may be used twice: 0 test(s) failed
+BREAK 8 row-level security is no longer forced on entries: 1 test(s) failed
+    the guards hold when the adapter is bypassed with plain SQL > the app's role owns no table and cannot switch the walls off
+
+Break 7 failed no test at first: the adapter checks the key itself before inserting, and the two-posts-at-once test did not truly overlap.
+A test was added that uses one key twice with plain SQL. With it, break 7 again:
+BREAK 7 one key may be used twice: 1 test(s) failed
+    the guards hold when the adapter is bypassed with plain SQL > one key cannot be used twice for a client, even when the adapter's own check is skipped
