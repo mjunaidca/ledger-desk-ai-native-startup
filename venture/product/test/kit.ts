@@ -231,3 +231,13 @@ export async function lastDecision(w: World) {
   if (!last) throw new Error("no decision was recorded");
   return last;
 }
+
+/** The reviewer looks at the three known balances for the spreadsheet client and ticks each one. */
+export async function tickMapping(w: World, door: Door = w.door, clientId = CLIENT_SHEET) {
+  const shown = await door.mappingCheck(REVIEWER, { clientId, month: MONTH });
+  if (!shown.ok) throw new Error(`mapping check was refused: ${shown.code} ${shown.message}`);
+  const ticked = Object.fromEntries(shown.value.balances.map((b) => [b.account, b.balance]));
+  const r = await door.confirmMapping(REVIEWER, { clientId, month: MONTH, mappingFingerprint: shown.value.mappingFingerprint, ticked });
+  if (!r.ok) throw new Error(`confirming the mapping was refused: ${r.code} ${r.message}`);
+  return shown.value;
+}

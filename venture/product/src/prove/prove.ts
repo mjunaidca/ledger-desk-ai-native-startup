@@ -1,8 +1,10 @@
-// Proving a month through the door. Step 18, stage 3 (tests first): stubs. Nothing here works yet.
-import { NotBuiltYet } from "../contract";
+// Proving a month: read the books through the door, compare each balance with its document,
+// and record a workpaper for each. Money is compared in whole cents, in code. No balancing
+// amount is ever proposed here (rulebook D2.1.2): a difference becomes a break for a person.
+import { fromCents, toCents } from "../dsor/money";
 import type { DoorStore } from "../dsor/store";
-import type { Caller, Door } from "../dsor/types";
-import type { ProveResult, ReconId, SourceDocument, Workpaper } from "./types";
+import type { AccountBalance, Caller, Door, ReadMeta } from "../dsor/types";
+import { type Break, type ProveResult, RECON_ACCOUNT, type ReconId, SLICE_RECONS, type SourceDocument, type Workpaper } from "./types";
 
 export interface ProveDeps {
   door: Door;
@@ -11,16 +13,67 @@ export interface ProveDeps {
   now(): Date;
 }
 
-/** Reads the books through the door, compares each account with its document, and records the workpapers. */
-export async function proveMonth(
-  _deps: ProveDeps,
-  _caller: Caller,
-  _req: { clientId: string; month: string; documents: SourceDocument[]; recons?: readonly ReconId[] },
-): Promise<ProveResult> {
-  throw new NotBuiltYet("proveMonth");
+function lastDay(month: string): string {
+  const [y, m] = month.split("-").map(Number) as [number, number];
+  return new Date(Date.UTC(y, m, 0)).toISOString().slice(0, 10);
 }
 
-/** Reads the books again and marks a workpaper whose books have moved since it was prepared. */
-export async function recheckWorkpaper(_deps: ProveDeps, _caller: Caller, _req: { workpaperId: string }): Promise<Workpaper> {
-  throw new NotBuiltYet("recheckWorkpaper");
+export async function proveMonth(
+  deps: ProveDeps,
+  caller: Caller,
+  req: { clientId: string; month: string; documents: SourceDocument[]; recons?: readonly ReconId[] },
+): Promise<ProveResult> {
+  const read = await deps.door.read(caller, { clientId: req.clientId, month: req.month, what: "trial_balance" });
+  if (!read.ok) {
+    // The month stops. Nothing is guessed and nothing is carried on from an earlier read.
+    const questions = read.code === "MAPPING_MISMATCH" ? ["The export's columns do not tie to its own totals. Please check and fix the column mapping."] : [];
+    return { workpapers: [], breaks: [], questions, stopped: { code: read.code, reason: read.message } };
+  }
+  const accounts = read.value.data as AccountBalance[];
+  const bookRead: ReadMeta = read.value.meta;
+  const reported = (o: string) => o === "reported" || o === "inferred";
+  const ageDays = Math.max(0, Math.floor((deps.now().getTime() - Date.parse(`${lastDay(req.month)}T00:00:00Z`)) / 86_400_000));
+
+  const workpapers: Workpaper[] = [];
+  const breaks: Break[] = [];
+  const questions: string[] = [];
+  for (const recon of req.recons ?? SLICE_RECONS) {
+    const doc = req.documents.find((d) => d.recon === recon);
+    const account = doc?.account ?? RECON_ACCOUNT[recon];
+    const onBooks = accounts.find((a) => a.account === account);
+    const bookBalance = onBooks?.balance ?? "0.00";
+    const base = { clientId: req.clientId, month: req.month, recon, account, bookBalance, bookRead, booksMoved: false, rulebookVersion: deps.rulebookVersion, preparedBy: caller.userId };
+    if (!onBooks && recon !== "R27") questions.push(`Account ${account} (${recon}) is not on the trial balance. Please check the chart of accounts.`);
+    if (!doc || (!onBooks && recon !== "R27")) {
+      if (!doc) questions.push(`The document for account ${account} (${recon}) is missing for ${req.month}. Please supply it.`);
+      workpapers.push(await deps.store.saveWorkpaper(caller.firmId, { ...base, reconcilingItems: [], difference: bookBalance, status: "missing_document", draft: reported(bookRead.origin), ruleIds: ["D2.1.1"] }));
+      continue;
+    }
+    const items = doc.items ?? [];
+    const difference = toCents(bookBalance) - toCents(doc.balance) - items.reduce((sum, i) => sum + toCents(i.amount), 0n);
+    const proved = difference === 0n;
+    const saved = await deps.store.saveWorkpaper(caller.firmId, {
+      ...base,
+      document: { id: doc.id, asOf: doc.asOf, pulledAt: doc.pulledAt, balance: doc.balance, fingerprint: doc.fingerprint, origin: doc.origin },
+      reconcilingItems: items.map((i) => ({ ...i })),
+      difference: fromCents(difference),
+      status: proved ? "proved" : "break",
+      draft: reported(bookRead.origin) || reported(doc.origin),
+      ruleIds: proved ? ["D2.1.1"] : ["D2.1.1", "D2.1.2"],
+    });
+    workpapers.push(saved);
+    if (!proved) breaks.push({ id: `brk-${saved.id}`, workpaperId: saved.id, recon, account, amount: fromCents(difference), ageDays });
+  }
+  return { workpapers, breaks, questions };
+}
+
+/** Reads the books again and marks a workpaper whose balance has moved since it was prepared. */
+export async function recheckWorkpaper(deps: ProveDeps, caller: Caller, req: { workpaperId: string }): Promise<Workpaper> {
+  const w = await deps.store.workpaper(caller.firmId, req.workpaperId);
+  if (!w) throw new Error("Not found.");
+  const read = await deps.door.read(caller, { clientId: w.clientId, month: w.month, what: "trial_balance" });
+  if (!read.ok) throw new Error(read.message);
+  const now = (read.value.data as AccountBalance[]).find((a) => a.account === w.account)?.balance ?? "0.00";
+  if (now !== w.bookBalance) await deps.store.markBooksMoved(w.id);
+  return (await deps.store.workpaper(caller.firmId, w.id)) ?? w;
 }

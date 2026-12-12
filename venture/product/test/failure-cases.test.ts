@@ -10,7 +10,7 @@ import { AdapterError, type EntryInput } from "../src/dsor/types";
 import { recordExpense, type ReceiptReading } from "../src/expense/expense";
 import { proveMonth, recheckWorkpaper } from "../src/prove/prove";
 import type { SourceDocument } from "../src/prove/types";
-import { agreeingDocuments, AI, approved, booksSeed, CLIENT_1, CLIENT_2, CLIENT_SHEET, FIRM_A, lastDecision, MONTH, PREPARER, proposed, REVIEWER, REVIEWER_2, routineEntry, RULES, type World, world } from "./kit";
+import { agreeingDocuments, AI, approved, booksSeed, CLIENT_1, CLIENT_2, CLIENT_SHEET, FIRM_A, lastDecision, MONTH, PREPARER, proposed, REVIEWER, REVIEWER_2, routineEntry, RULES, tickMapping, type World, world } from "./kit";
 
 const deps = (w: World) => ({ door: w.door, store: w.store, rulebookVersion: RULES.version, now: w.now });
 const prove = (w: World, documents: SourceDocument[], clientId = CLIENT_1) => proveMonth(deps(w), AI, { clientId, month: MONTH, documents });
@@ -187,6 +187,7 @@ describe("case 8: a figure is only reported", () => {
     const before = (await prove(w, agreeingDocuments(), CLIENT_SHEET)).workpapers.find((p) => p.recon === "R03");
     expect(before?.bookRead.origin).toBe("reported");
     expect(before?.draft).toBe(true);
+    await tickMapping(w);
     const ok = await w.door.confirmSource(REVIEWER, { clientId: CLIENT_SHEET, month: MONTH, fingerprint: before?.bookRead.fingerprint ?? "" });
     expect(ok.ok).toBe(true);
     const after = (await prove(w, agreeingDocuments(), CLIENT_SHEET)).workpapers.find((p) => p.recon === "R03");
@@ -236,8 +237,8 @@ describe("case 10: a wrong category whose totals still agree (measured, not prev
   it("the reviewer is shown a sample of the batch, and the same batch always shows the same sample", async () => {
     const w = await world();
     for (let i = 0; i < 8; i++) await proposed(w, routineEntry({ memo: `Routine entry ${i}` }), `k-${i}`);
-    const a = await batchSample(w.store, { clientId: CLIENT_1, month: MONTH, size: 3 });
-    const b = await batchSample(w.store, { clientId: CLIENT_1, month: MONTH, size: 3 });
+    const a = await batchSample(w.store, { firmId: FIRM_A, clientId: CLIENT_1, month: MONTH, size: 3 });
+    const b = await batchSample(w.store, { firmId: FIRM_A, clientId: CLIENT_1, month: MONTH, size: 3 });
     expect(a).toHaveLength(3);
     expect(b.map((p) => p.id)).toEqual(a.map((p) => p.id));
     expect(a.every((p) => p.lane === "batch")).toBe(true);
@@ -330,6 +331,83 @@ describe("case 14: a spreadsheet mapping is wrong", () => {
     expect(r.stopped?.code).toBe("MAPPING_MISMATCH");
     expect(r.questions.some((q) => q.toLowerCase().includes("mapping"))).toBe(true);
     expect(r.workpapers).toEqual([]);
+  });
+});
+
+describe("case 14, the swapped columns: three known balances (my decision, 12 December 2026)", () => {
+  const sheetBooks = { firmId: FIRM_A, clientId: CLIENT_SHEET };
+  async function doorWith(w: World, mapping: Partial<ReturnType<typeof exportFileFrom>["mapping"]>) {
+    const file = exportFileFrom(booksSeed(sheetBooks));
+    const port = spreadsheetExportAdapter([{ ...file, mapping: { ...file.mapping, ...mapping } }]);
+    const { createDoor } = await import("../src/dsor/door");
+    return { port, door: createDoor({ store: w.store, adapterFor: () => port, rules: RULES, linkSecret: "test-only-link-secret-not-a-real-key", now: w.now }) };
+  }
+  const swapped = { debit: "Credit", credit: "Debit" };
+
+  it("the gap itself: swapped debit and credit columns pass the totals check and flip every sign", async () => {
+    const w = await world();
+    const { port } = await doorWith(w, swapped);
+    const tb = await port.trialBalance(sheetBooks, MONTH);
+    expect(tb.data.find((a) => a.account === "10100")?.balance).toBe("-18250.40");
+  });
+
+  it("the reviewer is shown cash, receivables and payables as the mapping reads them, so the flipped signs are in front of them", async () => {
+    const w = await world();
+    const good = await w.door.mappingCheck(REVIEWER, { clientId: CLIENT_SHEET, month: MONTH });
+    expect(good.ok && good.value.balances.map((b) => `${b.account}=${b.balance}`)).toEqual(["10100=18250.40", "11000=6400.00", "20000=-2150.00"]);
+    const { door } = await doorWith(w, swapped);
+    const bad = await door.mappingCheck(REVIEWER, { clientId: CLIENT_SHEET, month: MONTH });
+    expect(bad.ok && bad.value.balances.map((b) => `${b.account}=${b.balance}`)).toEqual(["10100=-18250.40", "11000=-6400.00", "20000=2150.00"]);
+    if (good.ok && bad.ok) expect(bad.value.mappingFingerprint).not.toBe(good.value.mappingFingerprint);
+  });
+
+  it("an export cannot be confirmed as the client's books until the mapping has been ticked", async () => {
+    const w = await world();
+    const tb = await w.door.read(REVIEWER, { clientId: CLIENT_SHEET, month: MONTH, what: "trial_balance" });
+    if (!tb.ok) throw new Error("read refused");
+    const early = await w.door.confirmSource(REVIEWER, { clientId: CLIENT_SHEET, month: MONTH, fingerprint: tb.value.meta.fingerprint });
+    expect(early.ok).toBe(false);
+    if (!early.ok) expect(early.code).toBe("POLICY_DENIED");
+    await tickMapping(w);
+    const later = await w.door.confirmSource(REVIEWER, { clientId: CLIENT_SHEET, month: MONTH, fingerprint: tb.value.meta.fingerprint });
+    expect(later.ok).toBe(true);
+  });
+
+  it("all three balances must be ticked, each as it was shown, by a human reviewer", async () => {
+    const w = await world();
+    const shown = await w.door.mappingCheck(REVIEWER, { clientId: CLIENT_SHEET, month: MONTH });
+    if (!shown.ok) throw new Error("mapping check refused");
+    const all = Object.fromEntries(shown.value.balances.map((b) => [b.account, b.balance]));
+    const fp = shown.value.mappingFingerprint;
+    const two = await w.door.confirmMapping(REVIEWER, { clientId: CLIENT_SHEET, month: MONTH, mappingFingerprint: fp, ticked: { "10100": all["10100"] ?? "", "11000": all["11000"] ?? "" } });
+    expect(two.ok).toBe(false);
+    if (!two.ok) expect(two.code).toBe("VALIDATION_FAILED");
+    const altered = await w.door.confirmMapping(REVIEWER, { clientId: CLIENT_SHEET, month: MONTH, mappingFingerprint: fp, ticked: { ...all, "10100": "18250.41" } });
+    expect(altered.ok).toBe(false);
+    if (!altered.ok) expect(altered.code).toBe("STALE_STATE");
+    const byAi = await w.door.confirmMapping(AI, { clientId: CLIENT_SHEET, month: MONTH, mappingFingerprint: fp, ticked: all });
+    expect(byAi.ok).toBe(false);
+    if (!byAi.ok) expect(byAi.code).toBe("AUTHORIZATION_DENIED");
+    const byPreparer = await w.door.confirmMapping(PREPARER, { clientId: CLIENT_SHEET, month: MONTH, mappingFingerprint: fp, ticked: all });
+    expect(byPreparer.ok).toBe(false);
+  });
+
+  it("a changed mapping must be ticked again before its export can be confirmed", async () => {
+    const w = await world();
+    await tickMapping(w); // the right mapping is ticked
+    const { door } = await doorWith(w, swapped); // then the mapping changes
+    const tb = await door.read(REVIEWER, { clientId: CLIENT_SHEET, month: MONTH, what: "trial_balance" });
+    if (!tb.ok) throw new Error("read refused");
+    const r = await door.confirmSource(REVIEWER, { clientId: CLIENT_SHEET, month: MONTH, fingerprint: tb.value.meta.fingerprint });
+    expect(r.ok).toBe(false);
+    if (!r.ok) expect(r.code).toBe("POLICY_DENIED");
+  });
+
+  it("books we read directly need no mapping check", async () => {
+    const w = await world();
+    const r = await w.door.mappingCheck(REVIEWER, { clientId: CLIENT_1, month: MONTH });
+    expect(r.ok).toBe(false);
+    if (!r.ok) expect(r.code).toBe("UNSUPPORTED_CAPABILITY");
   });
 });
 

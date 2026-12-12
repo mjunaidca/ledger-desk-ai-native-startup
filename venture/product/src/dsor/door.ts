@@ -1,8 +1,31 @@
 // The governed door (DSoR): the only way to a client's books.
-// Step 18, stage 3 (tests first): a stub. Nothing here works yet.
-import { NotBuiltYet } from "../contract";
-import type { DoorStore } from "./store";
-import type { AdmittedRules, BooksRef, Door, LedgerPort } from "./types";
+// Every operation runs the same order (DSoR specification v1.4.0, section 21): who is calling,
+// which firm, which client they are assigned to, their role from our own records, the
+// idempotency claim, the rules, the matching approval; then the decision is recorded, then the
+// intent, and only then is an adapter asked to do anything. This does not claim full conformance.
+import { verifyLink } from "../approval/link";
+import { fingerprintOf, isDecimal, sumCents, toCents } from "./money";
+import { type DoorStore, StoreUnavailable, type StoredProposal } from "./store";
+import {
+  AdapterError,
+  type AdmittedRules,
+  type ApprovalChannel,
+  type BooksRef,
+  type Caller,
+  type DecisionRecord,
+  type Door,
+  type DoorErr,
+  type DoorErrorCode,
+  type DoorOk,
+  type DoorOutcome,
+  type EntryInput,
+  type ExceptionReason,
+  type LedgerPort,
+  type MappingCheck,
+  type Proposal,
+  type RetryClass,
+  type Role,
+} from "./types";
 
 export interface DoorDeps {
   store: DoorStore;
@@ -14,11 +37,428 @@ export interface DoorDeps {
   now(): Date;
 }
 
-export function createDoor(_deps: DoorDeps): Door {
-  throw new NotBuiltYet("createDoor");
+/** sha256 over the canonical JSON of a value, as "sha256:<hex>". */
+export async function payloadHash(value: unknown): Promise<string> {
+  return fingerprintOf(value);
 }
 
-/** sha256 over the canonical JSON (RFC 8785) of a value, as "sha256:<hex>". */
-export async function payloadHash(_value: unknown): Promise<string> {
-  throw new NotBuiltYet("payloadHash");
+/** How long an approval counts before the entry must be proposed again. */
+const APPROVAL_TTL_MS = 14 * 24 * 60 * 60 * 1000;
+
+const RETRY: Partial<Record<DoorErrorCode, RetryClass>> = {
+  APPROVAL_INVALIDATED: "after_state_refresh",
+  STALE_STATE: "after_state_refresh",
+  OUTCOME_UNKNOWN: "after_reconciliation",
+  CONNECTOR_UNAVAILABLE: "safe_same_key",
+  EVIDENCE_STORE_UNAVAILABLE: "safe_same_key",
+};
+
+/** One message for "it does not exist" and "you may not see it", so neither reveals the other (DSOR-ERR-01b). */
+const NOT_FOUND = "Not found.";
+
+interface Ctx {
+  op: string;
+  caller: Caller;
+  requestId: string;
+  role: Role;
+  kind: "human" | "ai";
+  clientId: string | null;
+}
+
+class Refusal extends Error {
+  constructor(
+    public readonly code: DoorErrorCode,
+    message: string,
+    public readonly extra: Partial<DecisionRecord> = {},
+  ) {
+    super(message);
+  }
+}
+
+export function createDoor(deps: DoorDeps): Door {
+  const { store, rules } = deps;
+  let requests = 0;
+  const at = () => deps.now().toISOString();
+
+  /** Runs one operation: authority first, the decision recorded before any answer, refusals included. */
+  async function run<T>(op: string, caller: Caller, clientId: string | null, body: (ctx: Ctx) => Promise<{ outcome: DoorOutcome; value: T; decision?: Partial<DecisionRecord>; after?: (decisionId: string) => Promise<DoorOk<T> | DoorErr | void> }>): Promise<DoorOk<T> | DoorErr> {
+    const requestId = `req_${++requests}_${crypto.randomUUID()}`;
+    const base = { at: at(), operation: op, callerId: caller.userId, firmId: caller.firmId, clientId: null as string | null, ruleIds: [] as string[] };
+    const refuse = async (code: DoorErrorCode, message: string, extra: Partial<DecisionRecord> = {}): Promise<DoorErr> => {
+      try {
+        const d = await store.recordDecision({ ...base, ...extra, outcome: "DENY", code, reason: extra.reason ?? message });
+        return { ok: false, code, retry: RETRY[code] ?? "never", message, decisionId: d.id, requestId };
+      } catch (e) {
+        if (!(e instanceof StoreUnavailable)) throw e;
+        return { ok: false, code: "EVIDENCE_STORE_UNAVAILABLE", retry: "safe_same_key", message: "The decision could not be recorded, so nothing was done.", decisionId: "", requestId };
+      }
+    };
+    try {
+      // 1 to 3: identity, firm, and the role from our own records, not from the caller's claim.
+      const member = await store.member(caller.firmId, caller.userId);
+      if (!member) return await refuse("AUTHORIZATION_DENIED", "You are not a member of this firm.");
+      // The second wall: the client must exist in this firm and this person must be assigned to it.
+      if (clientId !== null) {
+        const known = (await store.client(caller.firmId, clientId)) && (await store.assigned(caller.firmId, caller.userId, clientId));
+        if (!known) return await refuse("RESOURCE_NOT_FOUND", NOT_FOUND, { reason: "client not found in the firm, or the caller is not assigned to it" });
+        base.clientId = clientId;
+      }
+      const ctx: Ctx = { op, caller, requestId, role: member.role, kind: member.kind, clientId };
+      const done = await body(ctx);
+      if (done.decision?.clientId) base.clientId = done.decision.clientId;
+      // 11: the decision is recorded before anything else happens.
+      const d = await store.recordDecision({ ...base, outcome: "ALLOW", ...done.decision });
+      if (done.after) {
+        const later = await done.after(d.id);
+        if (later) return later;
+      }
+      return { ok: true, outcome: done.outcome, value: done.value, decisionId: d.id, requestId };
+    } catch (e) {
+      if (e instanceof Refusal) return await refuse(e.code, e.message, e.extra);
+      if (e instanceof StoreUnavailable) return { ok: false, code: "EVIDENCE_STORE_UNAVAILABLE", retry: "safe_same_key", message: "The record could not be written, so nothing was done.", decisionId: "", requestId };
+      if (e instanceof AdapterError) {
+        const [code, message] = adapterRefusal(e);
+        return await refuse(code, message);
+      }
+      throw e;
+    }
+  }
+
+  function adapterRefusal(e: AdapterError): [DoorErrorCode, string] {
+    switch (e.code) {
+      case "ACCESS_REVOKED":
+        return ["CONNECTOR_UNAVAILABLE", "Access to the client's books was revoked. Nothing was read or posted."];
+      case "MAPPING_MISMATCH":
+        return ["MAPPING_MISMATCH", e.message];
+      case "NOT_FOUND":
+        return ["RESOURCE_NOT_FOUND", NOT_FOUND];
+      case "READ_ONLY":
+        return ["UNSUPPORTED_CAPABILITY", "These books are read-only to us."];
+      case "TIMEOUT":
+        return ["CONNECTOR_UNAVAILABLE", "The client's books did not answer in time."];
+      default:
+        return ["CONFLICT", e.message];
+    }
+  }
+
+  /** Reads the three balances a reviewer checks for an export: cash, receivables, payables. */
+  async function readMappingCheck(ctx: Ctx, clientId: string, month: string): Promise<MappingCheck> {
+    const b: BooksRef = { firmId: ctx.caller.firmId, clientId };
+    const tb = await deps.adapterFor(b).trialBalance(b, month);
+    if (!tb.meta.mappingFingerprint) throw new Refusal("UNSUPPORTED_CAPABILITY", "These books are read directly, so there is no column mapping to check.");
+    const wanted = (await store.client(ctx.caller.firmId, clientId))?.mappingCheckAccounts ?? [];
+    const balances = wanted.map((account) => {
+      const found = tb.data.find((a) => a.account === account);
+      if (!found) throw new Refusal("MAPPING_MISMATCH", `Account ${account} is not in the export, so the mapping cannot be checked.`);
+      return { account, name: found.name, balance: found.balance };
+    });
+    return { mappingFingerprint: tb.meta.mappingFingerprint, balances };
+  }
+
+  const books = (ctx: Ctx, clientId: string): BooksRef => ({ firmId: ctx.caller.firmId, clientId });
+
+  /** Loads a proposal the caller may see. Another firm's or an unassigned client's reads as not found. */
+  async function visibleProposal(ctx: Ctx, proposalId: string): Promise<StoredProposal> {
+    const p = await store.proposal(ctx.caller.firmId, proposalId);
+    if (!p || !(await store.assigned(ctx.caller.firmId, ctx.caller.userId, p.clientId))) throw new Refusal("RESOURCE_NOT_FOUND", NOT_FOUND, { reason: "proposal not found, or for a client the caller is not assigned to" });
+    return p;
+  }
+  const plain = ({ firmId: _f, entryId: _e, file: _x, ...p }: StoredProposal): Proposal => p;
+
+  /** An approval comes from a human reviewer, directly: on the approval screen or by their own signed link. */
+  async function requireApprover(ctx: Ctx, channel: ApprovalChannel, expect: { clientId: string; month: string; target: { kind: "batch" } | { kind: "exception"; proposalId: string }; payloadHash: string }) {
+    if (ctx.kind !== "human" || ctx.role !== "reviewer") throw new Refusal("AUTHORIZATION_DENIED", "Only the firm's reviewer can approve or reject.");
+    if (channel.kind === "relayed") throw new Refusal("AUTHORIZATION_DENIED", "An approval typed into a chat does not count. Use the approval screen or the signed link.");
+    if (channel.kind === "signed_link") {
+      const check = await verifyLink(channel.token, deps.linkSecret, deps.now().getTime());
+      if (!check.ok) throw check.reason === "expired" ? new Refusal("APPROVAL_EXPIRED", "This approval link has expired.") : new Refusal("AUTHORIZATION_DENIED", "This approval link is not valid.");
+      const c = check.claims;
+      const sameTarget = c.target.kind === expect.target.kind && (c.target.kind === "batch" || (expect.target.kind === "exception" && c.target.proposalId === expect.target.proposalId));
+      if (c.reviewerId !== ctx.caller.userId || c.firmId !== ctx.caller.firmId || c.clientId !== expect.clientId || c.month !== expect.month || !sameTarget || c.payloadHash !== expect.payloadHash) {
+        throw new Refusal("AUTHORIZATION_DENIED", "This approval link is not for this reviewer and this item.");
+      }
+    }
+    // Rulebook 0.3.1: the reviewer of a month prepared no entry in that month.
+    if (await store.preparedInMonth(ctx.caller.firmId, expect.clientId, expect.month, ctx.caller.userId)) {
+      throw new Refusal("SOD_VIOLATION", "You prepared an entry in this month, so another reviewer must decide.");
+    }
+  }
+
+  function validate(entry: EntryInput, key: string) {
+    const bad = (why: string) => new Refusal("VALIDATION_FAILED", why);
+    if (!key) throw bad("An idempotency key is required.");
+    if (!/^\d{4}-\d{2}$/.test(entry.month) || !entry.date.startsWith(entry.month)) throw bad("The entry's date is not in its month.");
+    if (!Array.isArray(entry.lines) || entry.lines.length < 2) throw bad("An entry needs at least two lines.");
+    if (entry.lines.some((l) => !l.account || !isDecimal(l.amount))) throw bad("Every line needs an account and an exact decimal amount.");
+    if (sumCents(entry.lines.map((l) => l.amount)) !== 0n) throw bad("The entry's lines do not sum to zero.");
+    if (!entry.currency) throw bad("The entry needs a currency.");
+  }
+
+  const door: Door = {
+    read: (caller, req) =>
+      run("read", caller, req.clientId, async (ctx) => {
+        const b = books(ctx, req.clientId);
+        const port = deps.adapterFor(b);
+        const result =
+          req.what === "trial_balance"
+            ? await port.trialBalance(b, req.month)
+            : req.what === "ledger_lines"
+              ? await port.ledgerLines(b, req.month, req.account)
+              : await port.agingList(b, req.what === "aging_receivable" ? "receivable" : "payable", req.month);
+        // The origin is ours to assign. A read-only export is reported until the reviewer has
+        // confirmed that this exact export is the client's books.
+        let origin: "observed" | "reported" | "confirmed" = "observed";
+        if (!port.canPost) {
+          const tb = req.what === "trial_balance" ? result.meta.fingerprint : (await port.trialBalance(b, req.month)).meta.fingerprint;
+          origin = (await store.sourceConfirmed(ctx.caller.firmId, req.clientId, req.month, tb)) ? "confirmed" : "reported";
+        }
+        return { outcome: "READ", value: { data: result.data as unknown, meta: { ...result.meta, origin } } };
+      }),
+
+    propose: (caller, req) =>
+      run("propose", caller, req.entry?.clientId ?? null, async (ctx) => {
+        const entry = req.entry;
+        validate(entry, req.idempotencyKey);
+        const hash = await payloadHash(entry);
+        const evidence = { payloadHash: hash, ruleIds: [entry.ruleId], rulebookVersion: entry.rulebookVersion };
+        // Rules come only from the admitted build of the rulebook.
+        if (!rules.admitted.has(entry.ruleId) || entry.rulebookVersion !== rules.version) {
+          throw new Refusal("POLICY_DENIED", "The entry cites a rule that is not in the admitted rulebook.", evidence);
+        }
+        const [firm, client] = [await store.firm(ctx.caller.firmId), await store.client(ctx.caller.firmId, entry.clientId)];
+        const limit = toCents(firm?.exceptionLimit ?? "0.00");
+        const largest = entry.lines.map((l) => toCents(l.amount)).reduce((m, c) => ((c < 0n ? -c : c) > m ? (c < 0n ? -c : c) : m), 0n);
+        const reasons: ExceptionReason[] = [];
+        if (entry.breakId) reasons.push("break");
+        if (entry.vendor && !client?.knownVendors.includes(entry.vendor)) reasons.push("new_vendor");
+        if (largest > limit) reasons.push("over_limit");
+        if (!rules.batchEligible.has(entry.ruleId)) reasons.push("rule_not_batchable");
+        const claim = await store.claimProposal({ firmId: ctx.caller.firmId, clientId: entry.clientId, callerId: ctx.caller.userId, operation: "propose", key: req.idempotencyKey }, hash, (id) => ({
+          id,
+          clientId: entry.clientId,
+          month: entry.month,
+          entry: structuredClone(entry),
+          payloadHash: hash,
+          state: "PENDING_APPROVAL",
+          lane: reasons.length ? "exception" : "batch",
+          exceptionReasons: reasons,
+          preparedBy: ctx.caller.userId,
+        }));
+        if (claim.status === "conflict") throw new Refusal("IDEMPOTENCY_CONFLICT", "This key was already used for a different entry.", evidence);
+        return { outcome: "PENDING_APPROVAL", value: claim.proposal, decision: { outcome: "REQUIRE_APPROVAL", ...evidence } };
+      }),
+
+    approveBatch: (caller, req) =>
+      run("approve_batch", caller, req.clientId, async (ctx) => {
+        await requireApprover(ctx, req.channel, { clientId: req.clientId, month: req.month, target: { kind: "batch" }, payloadHash: await payloadHash(req.payloadHashes) });
+        const found: StoredProposal[] = [];
+        for (const [proposalId, hash] of Object.entries(req.payloadHashes)) {
+          const p = await store.proposal(ctx.caller.firmId, proposalId);
+          if (!p || p.clientId !== req.clientId || p.month !== req.month) throw new Refusal("RESOURCE_NOT_FOUND", NOT_FOUND);
+          if (p.payloadHash !== hash) throw new Refusal("APPROVAL_MISMATCH", "The approval does not match the stored entry. Nothing was approved.", { payloadHash: hash });
+          found.push(p);
+        }
+        const approved: string[] = [];
+        const now = deps.now().getTime();
+        return {
+          outcome: "APPROVED",
+          value: { approved },
+          after: async () => {
+            // Only batch-lane entries ride in the batch. Exceptions keep waiting for their own approval.
+            for (const p of found.filter((x) => x.lane === "batch")) {
+              if (p.state === "PENDING_APPROVAL") {
+                await store.recordApproval({ proposalId: p.id, approverId: ctx.caller.userId, payloadHash: p.payloadHash, at: at(), expiresAt: now + APPROVAL_TTL_MS });
+                if (await store.moveProposal(p.id, ["PENDING_APPROVAL"], "APPROVED", ctx.caller.userId, "batch approval")) approved.push(p.id);
+              } else if ((await store.approval(p.id))?.approverId === ctx.caller.userId) {
+                approved.push(p.id); // the same approval arriving twice gets the first's result
+              }
+            }
+          },
+        };
+      }),
+
+    decideException: (caller, req) =>
+      run("decide_exception", caller, null, async (ctx) => {
+        const p = await visibleProposal(ctx, req.proposalId);
+        const evidence = { clientId: p.clientId, payloadHash: p.payloadHash, ruleIds: [p.entry.ruleId], rulebookVersion: p.entry.rulebookVersion };
+        try {
+          await requireApprover(ctx, req.channel, { clientId: p.clientId, month: p.month, target: { kind: "exception", proposalId: p.id }, payloadHash: p.payloadHash });
+        } catch (e) {
+          if (e instanceof Refusal) throw new Refusal(e.code, e.message, { ...evidence, ...e.extra });
+          throw e;
+        }
+        if (req.payloadHash !== p.payloadHash) throw new Refusal("APPROVAL_MISMATCH", "The decision does not match the stored entry.", evidence);
+        const to = req.decision === "approve" ? "APPROVED" : "REJECTED";
+        if (p.state !== "PENDING_APPROVAL") {
+          const same = p.state === to && (to === "REJECTED" || (await store.approval(p.id))?.approverId === ctx.caller.userId);
+          if (!same) throw new Refusal("CONFLICT", `This proposal is already ${p.state.toLowerCase().replace(/_/g, " ")}.`, evidence);
+          return { outcome: to, value: plain(p), decision: evidence };
+        }
+        return {
+          outcome: to,
+          value: { ...plain(p), state: to },
+          decision: evidence,
+          after: async () => {
+            if (to === "APPROVED") await store.recordApproval({ proposalId: p.id, approverId: ctx.caller.userId, payloadHash: p.payloadHash, at: at(), expiresAt: deps.now().getTime() + APPROVAL_TTL_MS });
+            await store.moveProposal(p.id, ["PENDING_APPROVAL"], to, ctx.caller.userId, `single ${req.decision}`);
+          },
+        };
+      }),
+
+    // Takes a proposal ID and nothing else: the entry posted is the stored one (DSOR-APR-10, APR-13).
+    execute: (caller, req) =>
+      run("execute", caller, null, async (ctx) => {
+        const p = await visibleProposal(ctx, req.proposalId);
+        const evidence = { clientId: p.clientId, payloadHash: p.payloadHash, ruleIds: [p.entry.ruleId], rulebookVersion: p.entry.rulebookVersion };
+        const refuse = (code: DoorErrorCode, message: string) => new Refusal(code, message, evidence);
+        if (p.state === "COMMITTED") return { outcome: "COMMITTED", value: { proposalId: p.id, entryId: p.entryId }, decision: evidence };
+        if (p.state === "HANDED_OVER") return { outcome: "HANDED_OVER", value: { proposalId: p.id, file: p.file }, decision: evidence };
+        if (p.state === "OUTCOME_UNKNOWN" || p.state === "EXECUTING") throw refuse("OUTCOME_UNKNOWN", "It is not known whether this entry reached the books. A read of the books will settle it; nothing is posted again until then.");
+        if (p.state === "PENDING_APPROVAL") throw refuse("APPROVAL_REQUIRED", "This entry has not been approved.");
+        if (p.state !== "APPROVED") throw refuse("CONFLICT", `This proposal is ${p.state.toLowerCase().replace(/_/g, " ")} and cannot be posted.`);
+
+        // Re-evaluation at execution (DSOR-APR-03): the approval must still stand.
+        const approval = await store.approval(p.id);
+        if (!approval || approval.payloadHash !== p.payloadHash) throw refuse("APPROVAL_MISMATCH", "There is no approval matching this exact entry.");
+        if (deps.now().getTime() >= approval.expiresAt) {
+          await store.moveProposal(p.id, ["APPROVED"], "EXPIRED", "door", "approval expired");
+          throw refuse("APPROVAL_EXPIRED", "The approval has expired. Propose the entry again.");
+        }
+        const stillAdmitted = rules.admitted.has(p.entry.ruleId) && p.entry.rulebookVersion === rules.version;
+        if (!stillAdmitted || (await store.preparedInMonth(ctx.caller.firmId, p.clientId, p.month, approval.approverId))) {
+          await store.moveProposal(p.id, ["APPROVED"], "INVALIDATED", "door", stillAdmitted ? "the approver has since prepared an entry in the month" : "the rule is no longer admitted");
+          throw refuse("APPROVAL_INVALIDATED", "The approval no longer holds. Propose the entry again.");
+        }
+
+        const b = books(ctx, p.clientId);
+        const port = deps.adapterFor(b);
+        return {
+          outcome: "COMMITTED",
+          value: { proposalId: p.id } as { proposalId: string; entryId?: string; file?: { name: string; content: string } },
+          decision: evidence,
+          after: async (decisionId) => {
+            const fail = (code: DoorErrorCode, message: string): DoorErr => ({ ok: false, code, retry: RETRY[code] ?? "never", message, decisionId, requestId: ctx.requestId });
+            if (!port.canPost) {
+              // Read-only books: nothing is written. The approved entry goes back as a file.
+              const file = { name: `approved-entry-${p.id}.csv`, content: entryFile(p) };
+              await store.moveProposal(p.id, ["APPROVED"], "HANDED_OVER", ctx.caller.userId, "books are read-only; handed over as a file", { file });
+              return { ok: true, outcome: "HANDED_OVER", value: { proposalId: p.id, file }, decisionId, requestId: ctx.requestId };
+            }
+            // Only one caller gets to execute; a second one arriving now is told the outcome is not known yet.
+            if (!(await store.moveProposal(p.id, ["APPROVED"], "EXECUTING", ctx.caller.userId, "execute"))) {
+              return fail("OUTCOME_UNKNOWN", "This entry is being posted by another request.");
+            }
+            const key = `post:${p.id}`;
+            // 13: the intent is durable before the adapter is asked.
+            const intent = await store.writeIntent({ at: at(), proposalId: p.id, operation: "post_entry", payloadHash: p.payloadHash, idempotencyKey: key, adapter: port.name, callerId: ctx.caller.userId });
+            try {
+              const posted = await port.postEntry(b, p.entry, key);
+              await store.finishIntent(intent.id, "COMMITTED");
+              await store.moveProposal(p.id, ["EXECUTING"], "COMMITTED", "door", "posted", { entryId: posted.entryId });
+              return { ok: true, outcome: "COMMITTED", value: { proposalId: p.id, entryId: posted.entryId }, decisionId, requestId: ctx.requestId };
+            } catch (e) {
+              if (e instanceof AdapterError && e.code === "ACCESS_REVOKED") {
+                // Refused at the books' own door before anything ran: provably not posted.
+                await store.finishIntent(intent.id, "FAILED");
+                await store.moveProposal(p.id, ["EXECUTING"], "APPROVED", "door", "access revoked before the post");
+                return fail("CONNECTOR_UNAVAILABLE", "Access to the client's books was revoked. Nothing was posted.");
+              }
+              if (e instanceof AdapterError && e.code !== "TIMEOUT") {
+                await store.finishIntent(intent.id, "FAILED");
+                await store.moveProposal(p.id, ["EXECUTING"], "FAILED", "door", `the books refused the entry: ${e.code}`);
+                return fail("CONFLICT", `The books refused the entry: ${e.message}`);
+              }
+              // Anything else: we do not know. The intent keeps no outcome and reconciliation settles it.
+              await store.moveProposal(p.id, ["EXECUTING"], "OUTCOME_UNKNOWN", "door", "no answer from the books");
+              return fail("OUTCOME_UNKNOWN", "It is not known whether this entry reached the books. A read of the books will settle it.");
+            }
+          },
+        };
+      }),
+
+    reconcileUnknown: (caller, req) =>
+      run("reconcile_unknown", caller, null, async (ctx) => {
+        const p = await visibleProposal(ctx, req.proposalId);
+        const evidence = { clientId: p.clientId, payloadHash: p.payloadHash };
+        // DSOR-UNK-04d: an agent must not resolve an unknown outcome.
+        if (ctx.kind !== "human") throw new Refusal("AUTHORIZATION_DENIED", "The AI cannot settle an unknown outcome.", evidence);
+        if (p.state !== "OUTCOME_UNKNOWN") throw new Refusal("CONFLICT", "This proposal's outcome is not unknown.", evidence);
+        const b = books(ctx, p.clientId);
+        const found = await deps.adapterFor(b).findByKey(b, `post:${p.id}`);
+        const intent = await store.intentFor(p.id);
+        const to = found ? "COMMITTED" : "FAILED";
+        return {
+          outcome: "RECONCILED",
+          value: { ...plain(p), state: to },
+          decision: evidence,
+          after: async () => {
+            if (intent) await store.finishIntent(intent.id, to);
+            await store.moveProposal(p.id, ["OUTCOME_UNKNOWN"], to, ctx.caller.userId, "reconciliation read of the books", found ? { entryId: found.entryId } : undefined);
+          },
+        };
+      }),
+
+    confirmSource: (caller, req) =>
+      run("confirm_source", caller, req.clientId, async (ctx) => {
+        if (ctx.kind !== "human" || ctx.role !== "reviewer") throw new Refusal("AUTHORIZATION_DENIED", "Only the firm's reviewer can confirm a source.");
+        const b = books(ctx, req.clientId);
+        const now = await deps.adapterFor(b).trialBalance(b, req.month);
+        if (now.meta.fingerprint !== req.fingerprint) throw new Refusal("STALE_STATE", "That is not the export on file. Read it again and confirm what you see.");
+        if (now.meta.mappingFingerprint && !(await store.mappingConfirmed(ctx.caller.firmId, req.clientId, now.meta.mappingFingerprint))) {
+          throw new Refusal("POLICY_DENIED", "Check the column mapping first: tick the three known balances.");
+        }
+        return { outcome: "CONFIRMED", value: { fingerprint: req.fingerprint }, after: async () => store.confirmSource(ctx.caller.firmId, req.clientId, req.month, req.fingerprint, ctx.caller.userId) };
+      }),
+
+    mappingCheck: (caller, req) =>
+      run("mapping_check", caller, req.clientId, async (ctx) => {
+        const shown = await readMappingCheck(ctx, req.clientId, req.month);
+        return { outcome: "MAPPING_SHOWN", value: shown };
+      }),
+
+    // My decision of 12 December 2026: swapped debit and credit columns pass the export's own
+    // totals, so the reviewer ticks three balances they know before an export can be confirmed.
+    confirmMapping: (caller, req) =>
+      run("confirm_mapping", caller, req.clientId, async (ctx) => {
+        if (ctx.kind !== "human" || ctx.role !== "reviewer") throw new Refusal("AUTHORIZATION_DENIED", "Only the firm's reviewer can confirm a mapping.");
+        const now = await readMappingCheck(ctx, req.clientId, req.month);
+        if (now.balances.some((b) => !(b.account in (req.ticked ?? {})))) throw new Refusal("VALIDATION_FAILED", "Cash, receivables and payables must all three be ticked.");
+        if (now.mappingFingerprint !== req.mappingFingerprint || now.balances.some((b) => req.ticked[b.account] !== b.balance)) {
+          throw new Refusal("STALE_STATE", "The balances ticked are not what the mapping reads now. Look at them again.");
+        }
+        return { outcome: "MAPPING_CONFIRMED", value: { mappingFingerprint: now.mappingFingerprint }, after: async () => store.confirmMapping(ctx.caller.firmId, req.clientId, now.mappingFingerprint, ctx.caller.userId) };
+      }),
+
+    attachDocument: (caller, req) =>
+      run("attach_document", caller, req.clientId, async (ctx) => {
+        if (!/^[0-9a-f]{64}$/.test(req.doc.sha256)) throw new Refusal("VALIDATION_FAILED", "The document needs a sha256 fingerprint.");
+        // Evidence is kept in our own store; the client's books are not touched.
+        const saved = await store.saveDocument(ctx.caller.firmId, req.clientId, req.doc);
+        return { outcome: "ATTACHED", value: { documentId: saved.documentId } };
+      }),
+
+    signWorkpaper: (caller, req) =>
+      run("sign_workpaper", caller, null, async (ctx) => {
+        const w = await store.workpaper(ctx.caller.firmId, req.workpaperId);
+        if (!w || !(await store.assigned(ctx.caller.firmId, ctx.caller.userId, w.clientId))) throw new Refusal("RESOURCE_NOT_FOUND", NOT_FOUND);
+        const evidence = { clientId: w.clientId, ruleIds: w.ruleIds, rulebookVersion: w.rulebookVersion };
+        const refuse = (code: DoorErrorCode, message: string) => new Refusal(code, message, evidence);
+        if (ctx.kind !== "human" || ctx.role !== "reviewer") throw refuse("AUTHORIZATION_DENIED", "Only the firm's reviewer can sign.");
+        if (w.preparedBy === ctx.caller.userId || (await store.preparedInMonth(ctx.caller.firmId, w.clientId, w.month, ctx.caller.userId))) {
+          throw refuse("SOD_VIOLATION", "You prepared work in this month, so another reviewer must sign.");
+        }
+        if (w.booksMoved) throw refuse("STALE_STATE", "The books have changed since this workpaper was prepared. It must be re-read first.");
+        if (w.draft) throw refuse("POLICY_DENIED", "This workpaper rests on a reported figure. Confirm the source first.");
+        if (w.status !== "proved") throw refuse("POLICY_DENIED", w.status === "missing_document" ? "The document for this balance is missing." : "This balance does not tie out.");
+        return { outcome: "SIGNED", value: { workpaperId: w.id, signedBy: ctx.caller.userId }, decision: evidence, after: async () => store.signWorkpaper(w.id, ctx.caller.userId, at()) };
+      }),
+  };
+  return door;
+}
+
+/** The approved entry as a small CSV file, for a firm to enter into books we only read. */
+function entryFile(p: Proposal): string {
+  const q = (v: string) => (/[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v);
+  const rows = [["Date", "Account", "Amount", "Currency", "Memo", "Vendor", "Rule", "Rulebook version"], ...p.entry.lines.map((l) => [p.entry.date, l.account, l.amount, p.entry.currency, p.entry.memo, p.entry.vendor ?? "", p.entry.ruleId, p.entry.rulebookVersion])];
+  return rows.map((r) => r.map(q).join(",")).join("\n") + "\n";
 }

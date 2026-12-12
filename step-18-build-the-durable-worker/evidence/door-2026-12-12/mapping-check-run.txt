@@ -1,0 +1,63 @@
+The mapping-check tests, written first and shown failing before the code (12 December 2026):
+ FAIL  test/failure-cases.test.ts > case 8: a figure is only reported > books read from an export are reported until the reviewer confirms the export; then they can be signed
+ FAIL  test/failure-cases.test.ts > case 14, the swapped columns: three known balances (my decision, 12 December 2026) > the reviewer is shown cash, receivables and payables as the mapping reads them, so the flipped signs are in front of them
+ FAIL  test/failure-cases.test.ts > case 14, the swapped columns: three known balances (my decision, 12 December 2026) > an export cannot be confirmed as the client's books until the mapping has been ticked
+ FAIL  test/failure-cases.test.ts > case 14, the swapped columns: three known balances (my decision, 12 December 2026) > all three balances must be ticked, each as it was shown, by a human reviewer
+ FAIL  test/failure-cases.test.ts > case 14, the swapped columns: three known balances (my decision, 12 December 2026) > a changed mapping must be ticked again before its export can be confirmed
+      Tests  6 failed | 35 passed (41)
+
+After the code: npm test in venture/product.
+ ❯ test/failure-cases.test.ts (41 tests | 1 failed) 32ms
+ ❯ test/contract/adapters.test.ts (50 tests | 22 failed) 19ms
+ ❯ test/hard.test.ts (9 tests | 9 failed) 6ms
+ ❯ test/failure-cases.test.ts:416:24
+ ❯ test/hard.test.ts:51:21
+ ❯ test/hard.test.ts:67:21
+ ❯ test/hard.test.ts:82:21
+ ❯ test/hard.test.ts:93:21
+ ❯ test/hard.test.ts:105:21
+ ❯ test/hard.test.ts:117:21
+ ❯ test/hard.test.ts:127:21
+ ❯ test/hard.test.ts:134:21
+ ❯ test/hard.test.ts:147:21
+ ❯ test/contract/adapters.test.ts:11:52
+ ❯ test/contract/contract.shared.ts:33:26
+ ❯ test/contract/adapters.test.ts:11:52
+ ❯ test/contract/contract.shared.ts:39:26
+ ❯ test/contract/adapters.test.ts:11:52
+ ❯ test/contract/contract.shared.ts:51:26
+ ❯ test/contract/adapters.test.ts:11:52
+ ❯ test/contract/contract.shared.ts:59:26
+ ❯ test/contract/adapters.test.ts:11:52
+ ❯ test/contract/contract.shared.ts:66:26
+ ❯ test/contract/adapters.test.ts:11:52
+ ❯ test/contract/contract.shared.ts:73:26
+ ❯ test/contract/adapters.test.ts:11:52
+ ❯ test/contract/contract.shared.ts:81:26
+ ❯ test/contract/adapters.test.ts:11:52
+ ❯ test/contract/contract.shared.ts:90:26
+ ❯ test/contract/adapters.test.ts:11:52
+ ❯ test/contract/contract.shared.ts:106:26
+ ❯ test/contract/adapters.test.ts:11:52
+ ❯ test/contract/contract.shared.ts:113:26
+ ❯ test/contract/adapters.test.ts:11:52
+ ❯ test/contract/contract.shared.ts:131:26
+ ❯ test/contract/adapters.test.ts:11:52
+ ❯ test/contract/contract.shared.ts:141:26
+ ❯ test/contract/adapters.test.ts:11:52
+ ❯ test/contract/contract.shared.ts:150:26
+ ❯ test/contract/adapters.test.ts:11:52
+ ❯ test/contract/contract.shared.ts:158:26
+ ❯ test/contract/adapters.test.ts:11:52
+ ❯ test/contract/contract.shared.ts:163:26
+ ❯ test/contract/adapters.test.ts:11:52
+ ❯ test/contract/contract.shared.ts:169:26
+ ❯ test/contract/adapters.test.ts:11:52
+ ❯ test/contract/contract.shared.ts:176:26
+ ❯ test/contract/adapters.test.ts:16:99
+ ❯ test/contract/adapters.test.ts:27:24
+ ❯ test/contract/adapters.test.ts:34:24
+ ❯ test/contract/adapters.test.ts:42:24
+ ❯ test/contract/adapters.test.ts:58:24
+ Test Files  3 failed | 5 passed (8)
+      Tests  32 failed | 124 passed (156)

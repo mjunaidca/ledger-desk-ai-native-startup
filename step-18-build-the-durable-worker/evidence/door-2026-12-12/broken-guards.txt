@@ -1,0 +1,30 @@
+Stage 4, the door: eight guards broken on purpose, one at a time, 12 December 2026.
+Each line names the break and the tests that failed because of it. The door was restored after each.
+
+BREAK 1 approval need not match the entry: 1 test(s) failed
+    door.test.ts > proposals and approvals (section 26) > DSOR-APR-09: an approval whose hash differs from the stored proposal's is refused with APPROVAL_MISMATCH
+BREAK 2 a reviewer who prepared may approve: 1 test(s) failed
+    failure-cases.test.ts > case 6: a reviewer who prepared an entry in the month tries to approve > is refused and recorded; a reviewer who prepared nothing can decide
+BREAK 3 an approval typed in chat counts: 1 test(s) failed
+    door.test.ts > proposals and approvals (section 26) > DSOR-APR-05b: an approval relayed through the agent's chat does not count
+BREAK 4 the second wall is removed: 4 test(s) failed
+    cross-client.test.ts > the second wall: another client of the same firm > an unassigned preparer is refused on every door operation for that client
+    cross-client.test.ts > the second wall: another client of the same firm > the AI, assigned to client one only, cannot prove client two's month
+    cross-client.test.ts > the second wall: another client of the same firm > the decision log a preparer's refusals land in never names the client they could not see
+    failure-cases.test.ts > case 7: a preparer asks about a client they are not assigned to > is refused exactly as if the client did not exist, and the books are never touched
+BREAK 5 an unknown outcome is posted again: 0 test(s) failed
+BREAK 6 the AI may settle an unknown outcome: 1 test(s) failed
+    door.test.ts > unknown outcomes (section 25) > DSOR-UNK-04d: the AI may not settle an unknown outcome
+BREAK 7 the role is taken from the caller's claim: 1 test(s) failed
+    door.test.ts > authority (pipeline steps 1 to 5) > the role is read from the door's own records, not from what the caller claims
+BREAK 8 execute posts without an approval: 1 test(s) failed
+    door.test.ts > proposals and approvals (section 26) > execute before any approval is refused with APPROVAL_REQUIRED
+BREAK 5 again, with both the state check and the compare-and-set removed: 1 test(s) failed
+    unknown outcomes (section 25) > DSOR-UNK-02: while the outcome is unknown, a replay returns the status and does not post again
+
+Two more, for the mapping check added the same day:
+BREAK 9 an export can be confirmed without the mapping being ticked: 2 test(s) failed
+    case 14, the swapped columns: three known balances (my decision, 12 December 2026) > a changed mapping must be ticked again before its export can be confirmed
+    case 14, the swapped columns: three known balances (my decision, 12 December 2026) > an export cannot be confirmed as the client's books until the mapping has been ticked
+BREAK 10 two ticked balances are enough, and an altered one is accepted: 1 test(s) failed
+    case 14, the swapped columns: three known balances (my decision, 12 December 2026) > all three balances must be ticked, each as it was shown, by a human reviewer

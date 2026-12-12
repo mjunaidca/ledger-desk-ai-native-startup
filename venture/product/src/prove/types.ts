@@ -6,6 +6,16 @@ import type { Decimal, Origin, ReadMeta } from "../dsor/types";
 export const SLICE_RECONS = ["R01", "R03", "R04", "R05", "R06", "R07", "R08", "R09", "R10", "R11", "R18", "R27"] as const;
 export type ReconId = (typeof SLICE_RECONS)[number];
 
+/**
+ * The account each reconciliation proves when no document names one. In the slice there is one
+ * account for each; a client with two bank accounts needs this per client (not built yet).
+ * R27 checks the journal register, which is not an account on the trial balance.
+ */
+export const RECON_ACCOUNT: Record<ReconId, string> = {
+  R01: "10100", R03: "21100", R04: "26100", R05: "14100", R06: "14200", R07: "14000",
+  R08: "23100", R09: "24100", R10: "11000", R11: "20000", R18: "39000", R27: "journal-register",
+};
+
 /** The outside side of a reconciliation: a statement, a report or a list, with where it came from. */
 export interface SourceDocument {
   id: string;

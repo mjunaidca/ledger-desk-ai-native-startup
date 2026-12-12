@@ -93,3 +93,30 @@ Three things these tests do not settle, found while writing them:
 1. **A swapped debit and credit column is not caught by case 14's check.** The export's totals still tie when the two columns are swapped; every balance just changes sign. Only the reviewer's confirmation of the source catches it today. To decide at stage 4.
 2. **Where our own ledger's tests run.** They need Postgres, which the Workers test runner does not reach easily. To decide with the ledger design at stage 4.
 3. **The worker's test surface is Claude's guess** (`src/worker/contract.ts`). If Pi's API needs a different shape at stage 5, the file and the hard tests change together and the change is shown.
+
+### Stage 4, first part: the door, two adapters, proving and the expense tool (12 December 2026)
+
+**My decision:** our own ledger is built by us, as four tables, not on top of pgledger (decision log, 12 December). The search behind it is in `research-and-unknowns.md`.
+
+Claude then built, against the tests already committed: the door (`src/dsor/door.ts`), its records (`store.ts`, in memory for tests), the fake adapter, the export reader, the signed link, proving a month, the batch sample and the expense tool. `npm test`: **118 pass, 32 fail**. The 32 are our own ledger (23) and the worker's hard tests (9), neither built yet. The type check and `check:architecture` pass. Runs are in `evidence/door-2026-12-12/`.
+
+**Guards broken on purpose:** eight, one at a time; a test failed for each (`evidence/door-2026-12-12/broken-guards.txt`). The first try at break 5 failed no test, because a second guard (the compare-and-set on the proposal's state) still held; with both removed, the test failed.
+
+**One test changed after it was committed:** the batch sample now takes the firm as well as the client (`test/failure-cases.test.ts`, two calls), because a sample must be walled by firm too.
+
+**Assumptions by Claude that need a person:**
+
+1. A workpaper can be signed only when its balance is proved; one with a break cannot. This is an accounting choice for the expert.
+2. An expense from a bill is credited to accounts payable (20000) under rule C2.1. Both are placeholders for the expert.
+3. Each reconciliation proves one account. A client with two bank accounts needs this set per client; not built.
+4. An approval counts for 14 days. The number is Claude's.
+5. The in-memory records refuse changes to a decision only because they offer no way to make one. The real guard is the database rule, tested when the Neon tables are built.
+
+### The swapped-column gap: three known balances (12 December 2026)
+
+**My decision:** before an export's figures can be confirmed, the reviewer is shown cash, receivables and payables as the mapping reads them, and ticks that each reads correctly (decision log, 12 December).
+
+Claude wrote six tests first (five failed, one already passed because it only shows the gap), then the code: `mappingCheck` and `confirmMapping` on the door, and `confirmSource` now refuses until the mapping is ticked. A changed mapping must be ticked again. `npm test`: **124 pass, 32 fail** (our own ledger and the worker, not built yet). Two more guards broken on purpose, each caught. Runs are in `evidence/door-2026-12-12/`.
+
+- **One more committed test changed:** case 8's "export confirmed, then signed" test now ticks the mapping first, because the new rule requires it.
+- **Assumption by Claude:** the three accounts are 10100, 11000 and 20000 unless the client's settings say otherwise. The tick proves only that a person looked; it does not prove the balances are right.

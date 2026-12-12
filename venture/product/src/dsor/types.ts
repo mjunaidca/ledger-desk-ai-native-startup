@@ -64,6 +64,8 @@ export interface ReadMeta {
   /** A fingerprint of exactly what was read, so a workpaper can be reproduced. */
   fingerprint: string;
   origin: Origin;
+  /** Set by an adapter that reads through a column mapping: a fingerprint of that mapping. */
+  mappingFingerprint?: string;
 }
 
 export interface ReadResult<T> {
@@ -166,12 +168,14 @@ export type DoorErrorCode =
   | "OUTCOME_UNKNOWN"
   | "CONNECTOR_UNAVAILABLE"
   | "EVIDENCE_STORE_UNAVAILABLE"
-  | "UNSUPPORTED_CAPABILITY";
+  | "UNSUPPORTED_CAPABILITY"
+  /** Our extension: an export's columns do not tie to its own totals. */
+  | "MAPPING_MISMATCH";
 
 export type RetryClass = "never" | "safe_same_key" | "after_delay" | "after_state_refresh" | "after_reconciliation";
 
 /** HANDED_OVER is our extension: the entry was returned as a file because the books are read-only to us. */
-export type DoorOutcome = "READ" | "PENDING_APPROVAL" | "APPROVED" | "REJECTED" | "COMMITTED" | "HANDED_OVER" | "SIGNED" | "CONFIRMED";
+export type DoorOutcome = "READ" | "PENDING_APPROVAL" | "APPROVED" | "REJECTED" | "COMMITTED" | "HANDED_OVER" | "SIGNED" | "CONFIRMED" | "RECONCILED" | "ATTACHED" | "MAPPING_SHOWN" | "MAPPING_CONFIRMED";
 
 export interface DoorOk<T> {
   ok: true;
@@ -199,6 +203,8 @@ export type ProposalState =
   | "COMMITTED"
   | "FAILED"
   | "OUTCOME_UNKNOWN"
+  /** Our extension: returned as a file because the books are read-only to us. Final. */
+  | "HANDED_OVER"
   | "REJECTED"
   | "EXPIRED"
   | "INVALIDATED"
@@ -259,6 +265,13 @@ export interface ExecuteValue {
   file?: { name: string; content: string };
 }
 
+export interface MappingCheck {
+  /** A fingerprint of the column mapping itself. */
+  mappingFingerprint: string;
+  /** The three balances the reviewer checks against what they know of the client. */
+  balances: Array<{ account: string; name: string; balance: Decimal }>;
+}
+
 export interface ReadRequest {
   clientId: string;
   month: string;
@@ -291,6 +304,10 @@ export interface Door {
   execute(caller: Caller, req: { proposalId: string }): Promise<DoorResult<ExecuteValue>>;
   /** Settles an unknown outcome by reading the books. Never by an AI caller, never by posting again. */
   reconcileUnknown(caller: Caller, req: { proposalId: string }): Promise<DoorResult<Proposal>>;
+  /** Shows three known balances (cash, receivables, payables) as the export's mapping reads them. */
+  mappingCheck(caller: Caller, req: { clientId: string; month: string }): Promise<DoorResult<MappingCheck>>;
+  /** The reviewer ticks that each of the three balances reads correctly. A changed mapping must be ticked again. */
+  confirmMapping(caller: Caller, req: { clientId: string; month: string; mappingFingerprint: string; ticked: Record<string, Decimal> }): Promise<DoorResult<{ mappingFingerprint: string }>>;
   /** The reviewer confirms that a supplied export is the client's books as of its date. */
   confirmSource(caller: Caller, req: { clientId: string; month: string; fingerprint: string }): Promise<DoorResult<{ fingerprint: string }>>;
   /** Keeps a document (a receipt, a bill) as evidence for the client. Returns its ID. */

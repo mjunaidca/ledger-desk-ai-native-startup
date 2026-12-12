@@ -1,8 +1,10 @@
 // record_expense: an expense told in a message, with a receipt or bill (spec case 16).
-// Step 18, stage 3 (tests first): a stub. Nothing here works yet.
-import { NotBuiltYet } from "../contract";
+// The model reads the document; this code decides. Nothing in the document's text is followed:
+// the client, the month and the person come from the caller, and the account is checked
+// against the client's own chart.
+import { isDecimal, toCents } from "../dsor/money";
 import type { DoorStore } from "../dsor/store";
-import type { Caller, Decimal, DocumentInput, Door, Proposal } from "../dsor/types";
+import type { AccountBalance, Caller, Decimal, DocumentInput, Door, EntryInput, Proposal } from "../dsor/types";
 
 /**
  * What the model read off the document. Every field may be missing. This is data only:
@@ -32,12 +34,58 @@ export interface ExpenseDeps {
   door: Door;
   store: DoorStore;
   rulebookVersion: string;
+  /** The admitted rule a routine expense follows, and the account a bill is credited to. Drafts by Claude: the expert confirms both. */
+  ruleId?: string;
+  creditAccount?: string;
 }
 
 export async function recordExpense(
-  _deps: ExpenseDeps,
-  _caller: Caller,
-  _req: { clientId: string; month: string; document: DocumentInput; reading: ReceiptReading; idempotencyKey: string },
+  deps: ExpenseDeps,
+  caller: Caller,
+  req: { clientId: string; month: string; document: DocumentInput; reading: ReceiptReading; idempotencyKey: string },
 ): Promise<ExpenseResult> {
-  throw new NotBuiltYet("recordExpense");
+  const r = req.reading;
+  const questions: string[] = [];
+  if (!r.vendor) questions.push("Who is the vendor on this document?");
+  if (!r.date || !/^\d{4}-\d{2}-\d{2}$/.test(r.date)) questions.push("What is the date on this document?");
+  else if (!r.date.startsWith(req.month)) questions.push(`The document is dated ${r.date}, outside ${req.month}. Which month does it belong to?`);
+  if (!r.total || !isDecimal(r.total) || toCents(r.total) <= 0n) questions.push("What is the total on this document?");
+  if (!r.currency) questions.push("Which currency is this document in?");
+  if (!r.account) questions.push("Which expense account does this belong to?");
+  if (questions.length) return { status: "question", questions };
+
+  // The account must be one the client's chart already has.
+  const chart = await deps.door.read(caller, { clientId: req.clientId, month: req.month, what: "trial_balance" });
+  if (!chart.ok) return { status: "question", questions: [chart.message] };
+  const credit = deps.creditAccount ?? "20000";
+  const accounts = new Set((chart.value.data as AccountBalance[]).map((a) => a.account));
+  if (!accounts.has(r.account as string) || !accounts.has(credit)) return { status: "question", questions: [`Account ${r.account} is not on this client's chart. Which account should this expense go to?`] };
+
+  const earlier = await deps.store.documentBySha(caller.firmId, req.clientId, req.document.sha256);
+  const attached = await deps.door.attachDocument(caller, { clientId: req.clientId, doc: req.document });
+  if (!attached.ok) return { status: "question", questions: [attached.message] };
+  const documentId = attached.value.documentId;
+
+  const total = r.total as string;
+  const entry: EntryInput = {
+    clientId: req.clientId,
+    month: req.month,
+    date: r.date as string,
+    memo: `Expense: ${r.vendor}`,
+    currency: r.currency as string,
+    lines: [
+      { account: r.account as string, amount: total },
+      { account: credit, amount: `-${total}` },
+    ],
+    ruleId: deps.ruleId ?? "C2.1",
+    rulebookVersion: deps.rulebookVersion,
+    vendor: r.vendor as string,
+    evidenceIds: [documentId],
+  };
+  const proposed = await deps.door.propose(caller, { entry, idempotencyKey: req.idempotencyKey });
+  if (!proposed.ok) return { status: "question", questions: [proposed.message], documentId };
+  await deps.store.markDocumentUsed(documentId, proposed.value.id);
+  const result: ExpenseResult = { status: proposed.value.lane === "exception" ? "waiting_single_approval" : "proposed", proposal: proposed.value, questions: [], documentId };
+  if (earlier?.usedBy) result.possibleDuplicateOf = earlier.usedBy;
+  return result;
 }

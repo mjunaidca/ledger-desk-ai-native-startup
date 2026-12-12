@@ -173,3 +173,20 @@ Read in my Chrome by Claude, at my request. Pages opened: the repository `github
 
 **Screenshots 06 to 08** show a QuickBooks company by name, with its company ID and balance sheet. It is a mock company with made-up figures (my statement, 12 December 2026), so they are in the repo: 06 Claude's question with two choices, 07 the page asking for access, 08 the live report page.
 
+
+## Open-source ledgers, searched on 12 December 2026 (unknown U7)
+
+Read by Claude from each project's README and GitHub's repository facts that day. Nothing was installed or run. Star counts and dates are as GitHub showed them.
+
+| Project | What it is | Licence, stars, last push | What it has that we need | What it lacks for us |
+|---|---|---|---|---|
+| [pgledger](https://github.com/pgr0ss/pgledger) | A ledger written as Postgres tables and functions, one SQL file | MIT, 515, 11 Dec 2026 | Idempotency keys that refuse a replay with different contents; balance and version kept on every entry | A transfer is between two accounts, not a journal of many lines; no firm or client column; no periods |
+| [pg_ledger](https://github.com/slaurmagan/pg_ledger) | A Ruby on Rails gem on Postgres | MIT, 1, 10 Sep 2026 | Entries refuse UPDATE and DELETE in the database; reversals can never exceed the original; period close; separate ledgers in one database | Ruby; one star, so little outside use |
+| [ledger-pg](https://docs.rs/ledger-pg) | A Rust crate on Postgres | licence not read, stars not read | Every table keyed by tenant first; posting for one tenant queues on one row; period close; a second reversal of the same entry is refused | Rust |
+| [cala](https://github.com/GaloyMoney/cala) | A Rust ledger engine on Postgres | Apache 2.0, 47, 12 Dec 2026 | Multi-line journals | Rust; README says little about periods or tenants |
+| [DoubleEntryLedger](https://hexdocs.pm/double_entry_ledger/readme.html) | An Elixir library on Postgres | not read | Multi-tenant, event-sourced | Elixir |
+| [tillbooks](https://github.com/tillbooks/tillbooks) | An "agent-first" books system for Swiss small firms, run over MCP | MIT, 2, 9 Dec 2026 | The closest to an AI-native ledger: the agent drafts and a person approves; append-only entries; corrections are reversing entries; period locks | SQLite on one computer, not Postgres; Swiss rules; pre-alpha by its own listing |
+
+**What the search says.** No TypeScript library on Postgres covers a firm and client wall, many-line journals, periods and reversals together. Open-source ledgers built for AI agents exist, but the ones found are new and small (tillbooks; others appeared only in directory listings and were not read). The same four ideas appear in every serious one: entries are never changed, a correction is a reversing entry, a key makes a post safe to repeat, and a closed period refuses posts.
+
+Sources: the links in the table, and web searches run that day.

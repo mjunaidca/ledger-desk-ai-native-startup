@@ -1,6 +1,8 @@
 // The three adapters of the slice, behind the ledger port.
-// Step 18, stage 3 (tests first): stubs. Nothing here works yet.
+// The fake and the export reader are built; our own ledger is still a stub.
 import { NotBuiltYet } from "../contract";
+import { buildFakeAdapter } from "./adapters/fake";
+import { buildExportFile, buildSpreadsheetExportAdapter } from "./adapters/spreadsheet-export";
 import type { AccountBalance, AgingRow, BooksRef, LedgerLine, LedgerPort, PostedEntry } from "./types";
 
 /** One made-up client's books for one month: what every adapter is loaded with in tests. */
@@ -28,8 +30,8 @@ export interface FakeControls {
   posted(): PostedEntry[];
 }
 
-export function fakeAdapter(_seeds: BooksSeed[]): LedgerPort & FakeControls {
-  throw new NotBuiltYet("fakeAdapter");
+export function fakeAdapter(seeds: BooksSeed[]): LedgerPort & FakeControls {
+  return buildFakeAdapter(seeds);
 }
 
 /** A column mapping for one client's export, confirmed once by the reviewer and reused each month. */
@@ -50,17 +52,20 @@ export interface ExportFile {
   trialBalanceCsv: string;
   /** The month's lines as CSV text. */
   ledgerCsv: string;
+  /** The receivables and payables aging lists as CSV text. */
+  receivablesCsv: string;
+  payablesCsv: string;
   mapping: ExportMapping;
 }
 
 /** Reads an export of a client's books (a spreadsheet, or a report exported from QuickBooks). Never writes. */
-export function spreadsheetExportAdapter(_files: ExportFile[]): LedgerPort {
-  throw new NotBuiltYet("spreadsheetExportAdapter");
+export function spreadsheetExportAdapter(files: ExportFile[]): LedgerPort {
+  return buildSpreadsheetExportAdapter(files);
 }
 
 /** Turns a books seed into the export files a firm would upload. Test helper, so one client loads every way. */
-export function exportFileFrom(_seed: BooksSeed): ExportFile {
-  throw new NotBuiltYet("exportFileFrom");
+export function exportFileFrom(seed: BooksSeed): ExportFile {
+  return buildExportFile(seed);
 }
 
 /** Our own ledger in Postgres, for a client with no books system. Posted entries are never changed. */

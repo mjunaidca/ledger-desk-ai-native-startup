@@ -1,0 +1,57 @@
+npm test in venture/product after the door, the fake adapter, the export reader, proving and the expense tool were built (12 December 2026).
+The 32 still failing are our own ledger (23) and the worker's hard tests (9), which are not built yet.
+
+ ❯ test/failure-cases.test.ts (35 tests | 1 failed) 28ms
+ ❯ test/contract/adapters.test.ts (50 tests | 22 failed) 22ms
+ ❯ test/hard.test.ts (9 tests | 9 failed) 4ms
+ ❯ test/failure-cases.test.ts:338:24
+ ❯ test/hard.test.ts:51:21
+ ❯ test/hard.test.ts:67:21
+ ❯ test/hard.test.ts:82:21
+ ❯ test/hard.test.ts:93:21
+ ❯ test/hard.test.ts:105:21
+ ❯ test/hard.test.ts:117:21
+ ❯ test/hard.test.ts:127:21
+ ❯ test/hard.test.ts:134:21
+ ❯ test/hard.test.ts:147:21
+ ❯ test/contract/adapters.test.ts:11:52
+ ❯ test/contract/contract.shared.ts:33:26
+ ❯ test/contract/adapters.test.ts:11:52
+ ❯ test/contract/contract.shared.ts:39:26
+ ❯ test/contract/adapters.test.ts:11:52
+ ❯ test/contract/contract.shared.ts:51:26
+ ❯ test/contract/adapters.test.ts:11:52
+ ❯ test/contract/contract.shared.ts:59:26
+ ❯ test/contract/adapters.test.ts:11:52
+ ❯ test/contract/contract.shared.ts:66:26
+ ❯ test/contract/adapters.test.ts:11:52
+ ❯ test/contract/contract.shared.ts:73:26
+ ❯ test/contract/adapters.test.ts:11:52
+ ❯ test/contract/contract.shared.ts:81:26
+ ❯ test/contract/adapters.test.ts:11:52
+ ❯ test/contract/contract.shared.ts:90:26
+ ❯ test/contract/adapters.test.ts:11:52
+ ❯ test/contract/contract.shared.ts:106:26
+ ❯ test/contract/adapters.test.ts:11:52
+ ❯ test/contract/contract.shared.ts:113:26
+ ❯ test/contract/adapters.test.ts:11:52
+ ❯ test/contract/contract.shared.ts:131:26
+ ❯ test/contract/adapters.test.ts:11:52
+ ❯ test/contract/contract.shared.ts:141:26
+ ❯ test/contract/adapters.test.ts:11:52
+ ❯ test/contract/contract.shared.ts:150:26
+ ❯ test/contract/adapters.test.ts:11:52
+ ❯ test/contract/contract.shared.ts:158:26
+ ❯ test/contract/adapters.test.ts:11:52
+ ❯ test/contract/contract.shared.ts:163:26
+ ❯ test/contract/adapters.test.ts:11:52
+ ❯ test/contract/contract.shared.ts:169:26
+ ❯ test/contract/adapters.test.ts:11:52
+ ❯ test/contract/contract.shared.ts:176:26
+ ❯ test/contract/adapters.test.ts:16:99
+ ❯ test/contract/adapters.test.ts:27:24
+ ❯ test/contract/adapters.test.ts:34:24
+ ❯ test/contract/adapters.test.ts:42:24
+ ❯ test/contract/adapters.test.ts:58:24
+ Test Files  3 failed | 5 passed (8)
+      Tests  32 failed | 118 passed (150)
