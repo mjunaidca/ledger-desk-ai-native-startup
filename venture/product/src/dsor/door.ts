@@ -346,6 +346,26 @@ export function createDoor(deps: DoorDeps): Door {
         };
       }),
 
+    expireException: (caller, req) =>
+      run("expire_exception", caller, null, async (ctx) => {
+        const p = await visibleProposal(ctx, req.proposalId);
+        const evidence = { clientId: p.clientId, payloadHash: p.payloadHash };
+        const link = await readLink(req.token, deps.linkSecret);
+        if (!link.ok) throw new Refusal("AUTHORIZATION_DENIED", "This approval link is not valid.", evidence);
+        const c = link.claims;
+        if (c.firmId !== ctx.caller.firmId || c.clientId !== p.clientId || c.month !== p.month || c.target.kind !== "exception" || c.target.proposalId !== p.id || c.payloadHash !== p.payloadHash) {
+          throw new Refusal("AUTHORIZATION_DENIED", "This approval link is not for this entry.", evidence);
+        }
+        if (deps.now().getTime() < c.expiresAt) throw new Refusal("CONFLICT", "This approval link has not run out yet.", evidence);
+        if (p.state !== "PENDING_APPROVAL" && p.state !== "EXPIRED") throw new Refusal("CONFLICT", "This entry was already decided.", evidence);
+        return {
+          outcome: "EXPIRED",
+          value: { ...plain(p), state: "EXPIRED" },
+          decision: evidence,
+          after: async () => void (await store.moveProposal(p.id, ["PENDING_APPROVAL"], "EXPIRED", "door", "nobody decided before the approval link ran out")),
+        };
+      }),
+
     decideException: (caller, req) =>
       run("decide_exception", caller, null, async (ctx) => {
         const p = await visibleProposal(ctx, req.proposalId);

@@ -311,6 +311,8 @@ export interface Door {
   ): Promise<DoorResult<{ rejected: string[] }>>;
   /** Marks a batch nobody decided as expired. Only once the deadline inside our own signed link has passed. */
   expireBatch(caller: Caller, req: { clientId: string; month: string; payloadHashes: Record<string, string>; token: string }): Promise<DoorResult<{ expired: string[] }>>;
+  /** Marks one exception nobody decided as expired. Only once the deadline inside its own signed link has passed. */
+  expireException(caller: Caller, req: { proposalId: string; token: string }): Promise<DoorResult<Proposal>>;
   /**
    * Executes the stored payload of an approved proposal. Takes no payload from its caller.
    * `attemptId` names the caller's one attempt, saved before the call. The same attempt coming

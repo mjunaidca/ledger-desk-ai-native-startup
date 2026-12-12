@@ -1,0 +1,14 @@
+Stage 6, approval by exception: tests written first, 12 December 2026.
+     × before the deadline it cannot be expired; after it, it reads expired and the link no longer approves 4ms
+     × another exception's link, a batch link, or a forged link expires nothing 0ms
+     × approving the batch leaves the exception waiting, and posting the batch does not post it 30ms
+     × the exception's own link approves it alone, and then it posts once 30ms
+     × rejecting the exception leaves the batch untouched, and the exception never posts 31ms
+     × after the deadline the alarm marks the exception expired too, and its link is refused 34ms
+      Tests  6 failed | 51 passed (57)
+
+After the code (npm test in venture/product):
+ Test Files  9 passed (9)
+      Tests  163 passed (163)
+ Test Files  1 passed (1)
+      Tests  32 passed (32)

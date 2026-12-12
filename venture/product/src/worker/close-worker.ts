@@ -62,7 +62,7 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
     super(ctx, env);
     const sql = ctx.storage.sql;
     sql.exec("CREATE TABLE IF NOT EXISTS tool_calls (call_id TEXT PRIMARY KEY, seq INTEGER, name TEXT, runs INTEGER NOT NULL DEFAULT 0, finished INTEGER NOT NULL DEFAULT 0, facts TEXT NOT NULL DEFAULT '[]')");
-    sql.exec("CREATE TABLE IF NOT EXISTS approval_requests (token TEXT PRIMARY KEY, seq INTEGER, client_id TEXT, month TEXT, hashes TEXT, expires_at INTEGER, status TEXT)");
+    sql.exec("CREATE TABLE IF NOT EXISTS approval_requests (token TEXT PRIMARY KEY, seq INTEGER, client_id TEXT, month TEXT, proposal_id TEXT, hashes TEXT, expires_at INTEGER, status TEXT)");
     sql.exec("CREATE TABLE IF NOT EXISTS dev_state (k TEXT PRIMARY KEY, v BLOB)");
     this.faux.appendResponses(Array.from({ length: 1000 }, () => (context) => this.recordedTurn(context)));
   }
@@ -125,7 +125,7 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
           linkSecret: w.world.linkSecret,
           now: () => this.now(),
           documents: async (clientId, month) => w.world.documents.filter(() => clientId === w.world.books.books.clientId && month === w.world.books.month),
-          approvals: { open: (req) => this.openRequest(req), latest: async (clientId, month) => this.latestRequest(clientId, month) },
+          approvals: { open: (req) => this.openRequest(req), latest: async (clientId, month) => this.latestRequest(clientId, month), forProposal: async (id) => this.requestFor(id) },
           attempt: { id: attemptId, resumed: Boolean(before) },
         };
         const result: ToolResult = await runTool(def, ctx, args);
@@ -142,17 +142,21 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
 
   private async openRequest(req: Omit<ApprovalRequest, "status">): Promise<void> {
     this.ctx.storage.sql.exec(
-      "INSERT INTO approval_requests (token, seq, client_id, month, hashes, expires_at, status) VALUES (?, (SELECT coalesce(max(seq), 0) + 1 FROM approval_requests), ?, ?, ?, ?, 'open') ON CONFLICT(token) DO NOTHING",
-      req.token, req.clientId, req.month, JSON.stringify(req.payloadHashes), req.expiresAt,
+      "INSERT INTO approval_requests (token, seq, client_id, month, proposal_id, hashes, expires_at, status) VALUES (?, (SELECT coalesce(max(seq), 0) + 1 FROM approval_requests), ?, ?, ?, ?, ?, 'open') ON CONFLICT(token) DO NOTHING",
+      req.token, req.clientId, req.month, req.proposalId ?? null, JSON.stringify(req.payloadHashes), req.expiresAt,
     );
     // The object's own alarm follows real time; the worker's clock can be moved in tests.
     await this.deadlines.arm(Date.now() + Math.max(0, req.expiresAt - this.now().getTime()));
   }
   private toRequest(r: Row): ApprovalRequest {
-    return { token: String(r.token), clientId: String(r.client_id), month: String(r.month), payloadHashes: JSON.parse(String(r.hashes)) as Record<string, string>, expiresAt: Number(r.expires_at), status: r.status as ApprovalRequest["status"] };
+    return { token: String(r.token), clientId: String(r.client_id), month: String(r.month), ...(r.proposal_id ? { proposalId: String(r.proposal_id) } : {}), payloadHashes: JSON.parse(String(r.hashes)) as Record<string, string>, expiresAt: Number(r.expires_at), status: r.status as ApprovalRequest["status"] };
   }
   private latestRequest(clientId: string, month: string): ApprovalRequest | null {
-    const r = this.ctx.storage.sql.exec<Row>("SELECT * FROM approval_requests WHERE client_id = ? AND month = ? ORDER BY seq DESC LIMIT 1", clientId, month).toArray()[0];
+    const r = this.ctx.storage.sql.exec<Row>("SELECT * FROM approval_requests WHERE client_id = ? AND month = ? AND proposal_id IS NULL ORDER BY seq DESC LIMIT 1", clientId, month).toArray()[0];
+    return r ? this.toRequest(r) : null;
+  }
+  private requestFor(proposalId: string): ApprovalRequest | null {
+    const r = this.ctx.storage.sql.exec<Row>("SELECT * FROM approval_requests WHERE proposal_id = ? ORDER BY seq DESC LIMIT 1", proposalId).toArray()[0];
     return r ? this.toRequest(r) : null;
   }
 
@@ -170,7 +174,10 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
         continue;
       }
       // The door checks the deadline again, from the link we signed and its own clock.
-      const done = await this.door().expireBatch(this.world().world.conversationCaller, { clientId: r.clientId, month: r.month, payloadHashes: r.payloadHashes, token: r.token });
+      const caller = this.world().world.conversationCaller;
+      const done = r.proposalId
+        ? await this.door().expireException(caller, { proposalId: r.proposalId, token: r.token })
+        : await this.door().expireBatch(caller, { clientId: r.clientId, month: r.month, payloadHashes: r.payloadHashes, token: r.token });
       if (done.ok) sql.exec("UPDATE approval_requests SET status = 'expired' WHERE token = ?", r.token);
     }
     return next;
@@ -195,8 +202,13 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
     const req = this.toRequest(row);
     if (req.status !== "open") return { ok: false, reason: `already_${req.status}` };
     const reviewer = this.world().world.signedInReviewer;
-    const body = { clientId: req.clientId, month: req.month, payloadHashes: req.payloadHashes, channel: { kind: "signed_link" as const, token } };
-    const r = decision === "approve" ? await this.door().approveBatch(reviewer, body) : await this.door().rejectBatch(reviewer, body);
+    const channel = { kind: "signed_link" as const, token };
+    const body = { clientId: req.clientId, month: req.month, payloadHashes: req.payloadHashes, channel };
+    const r = req.proposalId
+      ? await this.door().decideException(reviewer, { proposalId: req.proposalId, payloadHash: req.payloadHashes[req.proposalId] ?? "", decision, channel })
+      : decision === "approve"
+        ? await this.door().approveBatch(reviewer, body)
+        : await this.door().rejectBatch(reviewer, body);
     if (!r.ok) return { ok: false, reason: r.code };
     this.ctx.storage.sql.exec("UPDATE approval_requests SET status = ? WHERE token = ? AND status = 'open'", decision === "approve" ? "approved" : "rejected", token);
     return { ok: true };
@@ -212,13 +224,14 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
     const facts = await this.factsOf(input.requestId);
     const worst = (kind: Fact["kind"]) => facts.find((f) => f.kind === kind);
     const status: CloseReply["status"] = worst("outcome_unknown") ? "outcome_unknown" : worst("waiting_approval") ? "waiting_approval" : facts.length ? "stopped" : "done";
-    // The facts come first and are written in code. The model's own words are kept only when no
-    // fact contradicts them: after a refusal, a rejection or an unknown outcome they are dropped.
+    // The facts are written in code. When a tool reported any, they are the whole answer and the
+    // model's own sentence is dropped: it cannot be checked, and it may say "sent" when nothing was.
     const modelText = r.status === "done" ? (r.text ?? "") : "";
-    const keepModelText = facts.every((f) => f.kind === "waiting_approval");
+    const keepModelText = facts.length === 0;
     const answer = [...new Set(facts.map((f) => f.say)), ...(keepModelText && modelText ? [modelText] : [])].join("\n") || "The worker could not answer.";
-    const link = facts.find((f) => f.link)?.link;
-    return { status, answer, ...(link ? { approvalLink: link } : {}) };
+    const link = facts.find((f) => f.link && !f.proposalId)?.link;
+    const single = new Map(facts.filter((f) => f.link && f.proposalId).map((f) => [f.proposalId as string, f.link as string]));
+    return { status, answer, ...(link ? { approvalLink: link } : {}), ...(single.size ? { exceptionLinks: [...single].map(([proposalId, l]) => ({ proposalId, link: l })) } : {}) };
   }
 
   /** The facts of the tool calls that belong to one request, read from Pi's own transcript. */

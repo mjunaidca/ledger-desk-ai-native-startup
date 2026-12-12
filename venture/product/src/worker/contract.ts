@@ -31,6 +31,8 @@ export interface CloseReply {
   answer: string;
   /** The signed link for the reviewer, when the worker is waiting. */
   approvalLink?: string;
+  /** One signed link for each exception waiting for its own decision. */
+  exceptionLinks?: Array<{ proposalId: string; link: string }>;
 }
 
 export interface CloseRecord {

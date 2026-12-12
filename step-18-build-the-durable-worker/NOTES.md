@@ -182,3 +182,15 @@ Claude built the close worker: one Durable Object per conversation on Pi Durable
 5. **No real model has run the worker**, and it is not deployed.
 6. **Reconciliation can be wrong if a post lands late:** a read that finds nothing marks the entry failed.
 7. Documents come from the test's made-up set. Receipts are not stored in R2.
+
+### Stage 6: approval by exception at the worker (12 December 2026)
+
+Each exception now gets its own signed link, beside the one link for the batch. Claude built it tests first (`evidence/exception-links-2026-12-12/`).
+
+- **Tests:** 163 in the Workers run and 32 on our own ledger, all passing. Six tests were written first and seen failing.
+- **What the links do:** the batch link decides only the batch; an exception's link decides only that entry; each is one-use; at the deadline the alarm marks what nobody decided as expired, through the door.
+- **Guards broken on purpose:** seven, all caught.
+- **A real catch on the way.** A reply still carried the recorded model's "sent to the books" beside a tool's "not approved". The rule is now stricter: when any tool reports a fact, the facts are the whole answer and the model's sentence is dropped.
+- **A test I corrected:** I had guessed the made-up exception's ID as `prop_2`; it is `prop_3`. Only the ID in the test changed.
+
+**Not built, and waiting on a decision of mine:** the page a reviewer's link opens. Until sign-in exists (step 20), a route cannot know who is following a link. Whether the link alone is enough, or the reviewer must also be signed in, is my choice to make.

@@ -1,0 +1,19 @@
+Seven guards broken on purpose, one at a time, each restored and compared byte for byte. 12 December 2026.
+
+BREAK 1 an exception can be expired before its deadline: 1 test(s) failed
+    test/dsor/door.test.ts > an exception nobody decided expires at its own link's deadline > before the deadline it cannot be expired; after it, it reads expired and the link no longer approves
+BREAK 2 any link we signed can expire any exception: 1 test(s) failed
+    test/dsor/door.test.ts > an exception nobody decided expires at its own link's deadline > another exception's link, a batch link, or a forged link expires nothing
+BREAK 3 the batch link also decides the exception (the worker sends an exception's link to the batch approval): 2 test(s) failed
+    test/hard.test.ts > approval by exception: each exception has its own signed link > rejecting the exception leaves the batch untouched, and the exception never posts
+    test/hard.test.ts > approval by exception: each exception has its own signed link > the exception's own link approves it alone, and then it posts once
+BREAK 4 the alarm expires batches only: 1 test(s) failed
+    test/hard.test.ts > approval by exception: each exception has its own signed link > after the deadline the alarm marks the exception expired too, and its link is refused
+BREAK 5 the model's sentence is kept beside a waiting fact: 1 test(s) failed
+    test/hard.test.ts > approval by exception: each exception has its own signed link > approving the batch leaves the exception waiting, and posting the batch does not post it
+BREAK 6 exceptions get no link of their own: 4 test(s) failed
+    test/hard.test.ts > approval by exception: each exception has its own signed link > after the deadline the alarm marks the exception expired too, and its link is refused
+    test/hard.test.ts > approval by exception: each exception has its own signed link > approving the batch leaves the exception waiting, and posting the batch does not post it
+BREAK 7 the batch approval also approves exceptions (door): 2 test(s) failed
+    test/failure-cases.test.ts > case 11: a new vendor appears > needs a single approval and is never approved by the batch
+    test/failure-cases.test.ts > case 1: a balance does not tie out > an entry that answers a break is an exception with its own approval, never part of the batch

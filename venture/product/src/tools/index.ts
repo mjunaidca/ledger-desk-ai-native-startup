@@ -25,6 +25,8 @@ export interface Fact {
   kind: "waiting_approval" | "outcome_unknown" | "rejected" | "expired" | "refused" | "stopped";
   say: string;
   link?: string;
+  /** Set when the link is for one exception, not for the batch. */
+  proposalId?: string;
 }
 export interface ToolResult {
   /** What the model reads. */
@@ -35,6 +37,8 @@ export interface ToolResult {
 export interface ApprovalRequest {
   clientId: string;
   month: string;
+  /** Set when the request is for one exception. Absent for the month's batch. */
+  proposalId?: string;
   payloadHashes: Record<string, string>;
   token: string;
   expiresAt: number;
@@ -43,7 +47,10 @@ export interface ApprovalRequest {
 /** Where the face keeps the approval links it has given out, so a link is one-use and has a deadline. */
 export interface ApprovalRequests {
   open(req: Omit<ApprovalRequest, "status">): Promise<void>;
+  /** The newest request for the month's batch. */
   latest(clientId: string, month: string): Promise<ApprovalRequest | null>;
+  /** The newest request for one exception. */
+  forProposal(proposalId: string): Promise<ApprovalRequest | null>;
 }
 
 export interface ToolContext {
@@ -189,32 +196,53 @@ export const askMonth = define({
 
 export const openApproval = define({
   name: "open_approval",
-  description: "Ask the firm's reviewer to decide the month's batch: returns a signed link for the reviewer, with a sample of the batch. It never approves anything itself.",
+  description: "Ask the firm's reviewer to decide the month: returns one signed link for the batch, with a sample of it, and one signed link for each exception. It never approves anything itself.",
   roles: ["reviewer", "preparer"],
   input: Month,
   readOnly: false,
   async run(ctx, args) {
     const view = await ctx.door.month(ctx.caller, args);
     if (!view.ok) return refused(view);
-    const batch = view.value.proposals.filter((p) => p.lane === "batch" && p.state === "PENDING_APPROVAL").sort((a, b) => a.id.localeCompare(b.id));
-    const exceptions = view.value.proposals.filter((p) => p.lane === "exception" && p.state === "PENDING_APPROVAL").length;
-    if (batch.length === 0) return { text: `No entry is waiting for a batch approval. ${plural(exceptions, "exception")} wait for their own decision.`, facts: [] };
-    const payloadHashes = Object.fromEntries(batch.map((p) => [p.id, p.payloadHash]));
-    const sample = await batchSample(ctx.store, { firmId: ctx.caller.firmId, clientId: args.clientId, month: args.month, size: BATCH_SAMPLE_SIZE });
-    const shown = [`${plural(batch.length, "entry", "entries")} in the batch. Sample:`, ...sample.map(line), `${plural(exceptions, "exception")} wait for their own decision.`];
-
-    // The same batch asked about twice gets the same link, not a second one.
-    const earlier = await ctx.approvals.latest(args.clientId, args.month);
-    if (earlier?.status === "open" && (await payloadHash(earlier.payloadHashes)) === (await payloadHash(payloadHashes))) {
-      return { text: shown.join("\n"), facts: [{ kind: "waiting_approval", say: "The batch is waiting for the reviewer's decision. Nothing has been posted.", link: earlier.token }] };
-    }
-    // The link names one reviewer: the first one assigned to the client who prepared nothing this month.
+    const pending = view.value.proposals.filter((p) => p.state === "PENDING_APPROVAL").sort((a, b) => a.id.localeCompare(b.id));
+    const batch = pending.filter((p) => p.lane === "batch");
+    const exceptions = pending.filter((p) => p.lane === "exception");
+    if (pending.length === 0) return { text: "No entry is waiting for a decision.", facts: [] };
+    // Every link names one reviewer: the first one assigned to the client who prepared nothing this month.
     const reviewerId = view.value.reviewers[0];
     if (!reviewerId) return { text: "No reviewer assigned to this client can decide this month: each one prepared an entry in it.", facts: [{ kind: "stopped", say: "No assigned reviewer can decide this month, because each one prepared an entry in it." }] };
     const expiresAt = ctx.now().getTime() + APPROVAL_REQUEST_TTL_MS;
-    const token = await signLink({ reviewerId, firmId: ctx.caller.firmId, clientId: args.clientId, month: args.month, target: { kind: "batch" }, payloadHash: await payloadHash(payloadHashes), expiresAt }, ctx.linkSecret);
-    await ctx.approvals.open({ clientId: args.clientId, month: args.month, payloadHashes, token, expiresAt });
-    return { text: shown.join("\n"), facts: [{ kind: "waiting_approval", say: `The batch is waiting for the reviewer's decision until ${new Date(expiresAt).toISOString()}. Nothing has been posted.`, link: token }] };
+    const until = (at: number) => new Date(at).toISOString();
+    const claims = { reviewerId, firmId: ctx.caller.firmId, clientId: args.clientId, month: args.month };
+    const facts: Fact[] = [];
+    const text: string[] = [];
+
+    if (batch.length) {
+      const payloadHashes = Object.fromEntries(batch.map((p) => [p.id, p.payloadHash]));
+      const hash = await payloadHash(payloadHashes);
+      const sample = await batchSample(ctx.store, { firmId: ctx.caller.firmId, clientId: args.clientId, month: args.month, size: BATCH_SAMPLE_SIZE });
+      text.push(`${plural(batch.length, "entry", "entries")} in the batch. Sample:`, ...sample.map(line));
+      // The same batch asked about twice gets the same link, not a second one.
+      let open = await ctx.approvals.latest(args.clientId, args.month);
+      if (!(open?.status === "open" && (await payloadHash(open.payloadHashes)) === hash)) {
+        const token = await signLink({ ...claims, target: { kind: "batch" }, payloadHash: hash, expiresAt }, ctx.linkSecret);
+        await ctx.approvals.open({ clientId: args.clientId, month: args.month, payloadHashes, token, expiresAt });
+        open = { clientId: args.clientId, month: args.month, payloadHashes, token, expiresAt, status: "open" };
+      }
+      facts.push({ kind: "waiting_approval", say: `The batch is waiting for the reviewer's decision until ${until(open.expiresAt)}. Nothing has been posted.`, link: open.token });
+    }
+    if (exceptions.length) text.push(`${plural(exceptions.length, "exception")}, each with its own link:`);
+    for (const p of exceptions) {
+      text.push(`${line(p)}. Why it needs its own decision: ${p.exceptionReasons.join(", ").replace(/_/g, " ")}.`);
+      let open = await ctx.approvals.forProposal(p.id);
+      if (!(open?.status === "open" && open.payloadHashes[p.id] === p.payloadHash)) {
+        const token = await signLink({ ...claims, target: { kind: "exception", proposalId: p.id }, payloadHash: p.payloadHash, expiresAt }, ctx.linkSecret);
+        const req = { clientId: args.clientId, month: args.month, proposalId: p.id, payloadHashes: { [p.id]: p.payloadHash }, token, expiresAt };
+        await ctx.approvals.open(req);
+        open = { ...req, status: "open" };
+      }
+      facts.push({ kind: "waiting_approval", say: `Entry ${p.id} is waiting for the reviewer's own decision until ${until(open.expiresAt)}.`, link: open.token, proposalId: p.id });
+    }
+    return { text: text.join("\n"), facts };
   },
 });
 
@@ -278,7 +306,10 @@ export const decideException = define({
   async run(ctx, args) {
     const r = await ctx.door.execute(ctx.caller, { proposalId: args.proposalId, attemptId: `${ctx.attempt.id}:${args.proposalId}` });
     if (!r.ok) {
-      if (r.code === "APPROVAL_REQUIRED") return { text: r.message, facts: [{ kind: "waiting_approval", say: "This exception has not been approved. Approval is given on the approval screen or by the reviewer's signed link, never in this chat." }] };
+      if (r.code === "APPROVAL_REQUIRED") {
+        const open = await ctx.approvals.forProposal(args.proposalId);
+        return { text: r.message, facts: [{ kind: "waiting_approval", say: "This exception has not been approved. Approval is given on the approval screen or by the reviewer's signed link, never in this chat.", ...(open?.status === "open" ? { link: open.token, proposalId: args.proposalId } : {}) }] };
+      }
       return refused(r);
     }
     return { text: r.outcome === "HANDED_OVER" ? "The books are read-only to us, so the approved entry was returned as a file." : "The approved entry was posted.", facts: [] };

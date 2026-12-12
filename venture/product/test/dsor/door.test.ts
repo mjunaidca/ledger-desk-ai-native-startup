@@ -452,3 +452,42 @@ describe("DSOR-UNK-01b: a post that was cut off is unknown, not retried", () => 
     expect(w.fake.posted()).toHaveLength(1);
   });
 });
+
+// Added at stage 6: an exception's own link runs out.
+describe("an exception nobody decided expires at its own link's deadline", () => {
+  const DAY = 24 * 60 * 60 * 1000;
+  async function exceptionWithLink(w: Awaited<ReturnType<typeof world>>) {
+    const p = await proposed(w, routineEntry({ vendor: "A Vendor Never Seen", memo: "New vendor" }));
+    const expiresAt = w.now().getTime() + 7 * DAY;
+    const token = await signLink({ reviewerId: REVIEWER.userId, firmId: FIRM_A, clientId: CLIENT_1, month: MONTH, target: { kind: "exception", proposalId: p.id }, payloadHash: p.payloadHash, expiresAt }, LINK_SECRET);
+    return { p, token, expiresAt };
+  }
+  const stateOf = async (w: Awaited<ReturnType<typeof world>>, id: string) => (await w.store.proposals()).find((p) => p.id === id)?.state;
+
+  it("before the deadline it cannot be expired; after it, it reads expired and the link no longer approves", async () => {
+    const w = await world();
+    const x = await exceptionWithLink(w);
+    const early = await w.door.expireException(AI, { proposalId: x.p.id, token: x.token });
+    expect(!early.ok && early.code).toBe("CONFLICT");
+    expect(await stateOf(w, x.p.id)).toBe("PENDING_APPROVAL");
+    w.setNow(new Date(x.expiresAt + 1));
+    const r = await w.door.expireException(AI, { proposalId: x.p.id, token: x.token });
+    expect(r.ok).toBe(true);
+    expect(await stateOf(w, x.p.id)).toBe("EXPIRED");
+    const late = await w.door.decideException(REVIEWER, { proposalId: x.p.id, payloadHash: x.p.payloadHash, decision: "approve", channel: { kind: "signed_link", token: x.token } });
+    expect(late.ok).toBe(false);
+  });
+
+  it("another exception's link, a batch link, or a forged link expires nothing", async () => {
+    const w = await world();
+    const x = await exceptionWithLink(w);
+    const other = await proposed(w, routineEntry({ vendor: "Another New Vendor", memo: "Second new vendor" }));
+    const batchToken = await signLink({ reviewerId: REVIEWER.userId, firmId: FIRM_A, clientId: CLIENT_1, month: MONTH, target: { kind: "batch" }, payloadHash: x.p.payloadHash, expiresAt: x.expiresAt }, LINK_SECRET);
+    w.setNow(new Date(x.expiresAt + 1));
+    expect((await w.door.expireException(AI, { proposalId: other.id, token: x.token })).ok).toBe(false);
+    expect((await w.door.expireException(AI, { proposalId: x.p.id, token: batchToken })).ok).toBe(false);
+    expect((await w.door.expireException(AI, { proposalId: x.p.id, token: x.token.slice(0, -2) + (x.token.endsWith("aa") ? "bb" : "aa") })).ok).toBe(false);
+    expect(await stateOf(w, x.p.id)).toBe("PENDING_APPROVAL");
+    expect(await stateOf(w, other.id)).toBe("PENDING_APPROVAL");
+  });
+});

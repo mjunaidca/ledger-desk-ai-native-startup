@@ -14,7 +14,7 @@ function ctxFor(w: W, caller: Caller, documents = agreeingDocuments()): ToolCont
   return {
     door: w.door, store: w.store, caller, rulebookVersion: RULES.version, linkSecret: LINK_SECRET, now: w.now,
     documents: async () => documents,
-    approvals: { open: async (r) => void requests.push({ ...r, status: "open" }), latest: async () => requests.at(-1) ?? null },
+    approvals: { open: async (r) => void requests.push({ ...r, status: "open" }), latest: async () => requests.filter((r) => !r.proposalId).at(-1) ?? null, forProposal: async (id) => requests.filter((r) => r.proposalId === id).at(-1) ?? null },
     attempt: { id: `call-${Math.random()}`, resumed: false },
   };
 }
