@@ -29,6 +29,8 @@ Built by Claude on 4 December 2026 from the NOTES.md of steps 00 to 07. Status a
 | 12 | "Next I will make phone calls in our lead gen list and start with 10 by 19th Dec" | 10 | 19 Dec 2026 | Not done yet | 10 what isn't said (calls or interviews); step 12's Done when asks for 10 interviews by 19 December. |
 | 12 | "Next I will make a habit to ask questions and get domain knowledge and understand business how to apply there. For this I will do practical rehearsals starting from 19th of Dec with Claude" | None given | From 19 Dec 2026 | Not started | My third reflection line (what I will learn next on my own), 11 December 2026, 10:11 UTC. Rehearsals with Claude are practice, not evidence. |
 | 14 | "I will learn to build more interactive and value-driven prototypes to show core value in under a day or 2, by 19th Dec" | None given | 19 Dec 2026 | Not started | My third reflection line, step 14. Done when a prototype in the fork shows its core value and was built in two days or less, with the dates in its README. |
+| 17 | "Whether the firms you can reach have clients on QuickBooks or on spreadsheets, from your three interviews by 31 December." | None given | 31 Dec 2026 | Not started | My third reflection line, step 17, first sentence. The same three interviews as the step 15 row below. |
+| 17 | "By 19 Dec test QuickBooks thoroughly and build slice 1 to test in real engagements" | None given | 19 Dec 2026 | Not started | My third reflection line, step 17, second sentence. The build is step 18's work; `data-permission.md` sets two gates before any real client's data. |
 | 15 | "By 31 December 2026 I'll run three CA interviews and ask each firm what it spends on sales tax matching today and what it last paid for help, so I can test whether the margin works." | None given | 31 Dec 2026 | Not started | My third reflection line, step 15. Done when three CA interviews are in `venture/evidence/interviews/` with the spend and last-paid answers, and logged in `tie-out-test-log.md`. |
 
 ## Other open items written in NOTES or the decision log
@@ -54,6 +56,7 @@ These are habits, not tasks, so most can only be checked in a later step. Status
 
 | Step | What I would do differently (my exact words) | Status |
 | --- | --- | --- |
+| 17 | "Write mine first" | Not done yet. Said of my three candidate slices, which I asked Claude to suggest before writing my own. |
 | 01 | "I will build a demo, as we now have the StockRoom MCP baseline, as I start reaching out for interviews, to get serious customers, not those who agree politely." | Replaced: in step 7 I paused the demo; research and discovery come first ([decision log](decision-log.md), 4 Dec 2026) |
 | 02 | "I will set up the workspace and make all choices before the build brief." | Not checked yet |
 | 03 | "From now on I will read code and steer agent choices more: in step 4, I will read every changed line of Claude's code before I run the tests." | Not shown in step 4's files; the line-reading questions on step 4 code stand at 0.5 of 2 |

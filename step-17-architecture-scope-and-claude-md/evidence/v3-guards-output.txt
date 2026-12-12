@@ -1,0 +1,23 @@
+Version 3 guards: tests with every guard in place
+Run on 12 December 2026 on PostgreSQL 17.7 (Homebrew) (a throwaway local Postgres; made-up data only)
+
+V1 firm wall: firm B reviewer reads firm A entries | HELD | 0 rows of firm A seen
+V2 client wall: preparer on c1 reads c2 in the same firm | HELD | 0 rows of c2 seen
+V2b the same preparer does not even see that c2 exists | HELD | 0 client rows seen
+V3 write to an unassigned client named in input | HELD | new row violates row-level security policy for table "proposals"
+V4 no firm set in the session | HELD | 0 rows seen
+V5 a person assigns themselves to a client | HELD | permission denied for table assignments
+V6 post with no approval | HELD | no approval for this entry
+V7 the AI approves | HELD | only a reviewer approves
+V8 reviewer who prepared an entry that month approves | HELD | reviewer prepared an entry in this month (0.3.1)
+V9 preparer records an approval in the reviewer's name | HELD | approver is not the signed-in person
+V10 post an entry that differs from what was approved | HELD | approval does not match the entry
+V11 one entry's approval used for another entry | HELD | no approval for this entry
+V12 the same post request twice | HELD | 1 post(s) for entry 1
+V13 the same entry posted again under a new key | HELD | duplicate key value violates unique constraint "posts_proposal_id_key"
+V14 a recorded post is edited | HELD | permission denied for table posts
+V15 post to spreadsheet books | HELD | spreadsheet books are read and prove only
+V16 sign a workpaper built on a reported figure | HELD | a reported or inferred figure cannot be signed
+V17 sign while an exception is open | HELD | an exception is still open
+V18 the AI signs a workpaper | HELD | only the signed-in reviewer signs
+V19 honest path: reviewer signs a clean workpaper | HELD | 1 workpaper signed

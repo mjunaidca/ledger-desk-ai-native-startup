@@ -1,25 +1,93 @@
 # venture/product: rules for every coding agent (Claude Code, Codex and others)
 
-The one codebase Ledger Desk will run. Step 16 builds one small read-only worker three times (Pi Durable, the OpenAI Agents SDK, Claude Managed Agents) to choose the foundation. Read `spec.md` first. Company rules: `../AGENTS.md`.
+The one codebase Ledger Desk runs: one Cloudflare Worker with two faces (the standalone AI Worker and the MCP server) over one core we own. Read `spec.md` first, then `docs/architecture.md`. Company rules: `../AGENTS.md`. Version 3 (12 December 2026), rewritten by Claude from the sketch I agreed line by line that day; the wording here is not confirmed by me yet.
+
+## The slice
+
+For an accounting firm, one client company and one month: the worker prepares the month in the client's QuickBooks, proves twelve balances and hands over the workpapers and the breaks. Nothing posts until the firm's reviewer approves, by exception. The reviewer signs. For books kept in a spreadsheet it reads an export, prepares and proves only, and returns the approved entries as a file. Chosen by me on 12 December 2026 (`../docs/decision-log.md`). Made-up data only: Intuit's sandbox and a made-up client.
 
 ## Pinned versions (checked 8 December 2026; move them only on a branch, with the tests passing)
 
-- `agents` 0.35.x with `@earendil-works/pi-durable` 1.8.x and `@earendil-works/pi-ai` 1.8.x. They move together: `agents` supports one Pi minor at a time.
-- `@openai/agents` and `@openai/agents-extensions` 0.23.x (the comparison worker only).
-- `vitest` 4.1.x with `@cloudflare/vitest-plugin` (the renamed `@cloudflare/vitest-pool-workers`), so tests run in the Workers runtime.
-- Node 24 or later. npm 11 (bundled with Node 24) does not run install scripts it hasn't been told to: `package.json` `allowScripts` lists the ones the tools need (esbuild, workerd).
+- `agents` 0.35.x with `@earendil-works/pi-durable` 1.8.x and `@earendil-works/pi-ai` 1.8.x. They move together.
+- `@openai/agents` and `@openai/agents-extensions` 0.23.x (step 16's comparison worker only).
+- `vitest` 4.1.x with `@cloudflare/vitest-plugin`, so tests run in the Workers runtime.
+- Node 24 or later. npm 11 runs only the install scripts `package.json` `allowScripts` lists.
 
-## Never guess an API
+## Never
 
-- Pi Durable is experimental and changes in minor releases. Before using any Pi API, read `node_modules/agents/docs/harnesses/pi.md` and `node_modules/@earendil-works/pi-durable/README.md`. Pi 1.8's storage migrates one way when it opens: never point an older Pi at a conversation a newer one stored.
-- Before using the Agents SDK or the Managed Agents API, read the installed package's docs or the official docs. Never write an API from memory.
+- Never let a tool read or write a client's books except through the door.
+- Never take a firm ID from input, a document, a message or the model; never trust a client ID the door has not checked against the person's assignments.
+- Never post to QuickBooks without a recorded approval that matches the exact entry; never post a balancing amount.
+- Never write to a client's spreadsheet.
+- Never let the AI approve or sign, or record an expert's approval.
+- Never let a workpaper built on a reported figure be signed. A spreadsheet export's figures are reported until the reviewer confirms the export is the client's books as of its date.
+- Never put a rule in a face, a prompt or memory; rules live in the KSoR.
+- Never report `OUTCOME_UNKNOWN` as success or failure, and never retry a side effect blindly.
+- Never connect to Neon as the owner role from the Worker; never give the Worker UPDATE or DELETE on the case file.
+- Never put a real firm's, person's or client's data in the repo, a test, a demo or a development database. A pilot's data goes only where `../docs/data-permission.md` says, after its gates are met. Never put a key in a test or any file except the git-ignored `.dev.vars`.
+- Never call a task done until `npm test` and `npm run check:architecture` pass (one known exception until step 18: step 16's Agents SDK kill test, which step 16 expected to fail and recorded). Show each new test failing first and break each guard once on purpose.
+- Never commit, tag or push: I do that myself.
 
-## Rules
+## Architecture (why, in one line each; details in `docs/architecture.md`)
 
-- One Durable Object per conversation. Create the Pi registry per object, never at module scope.
-- Tools never compute money in the model: totals are added up in code, in whole cents.
-- A tool with a side effect saves its idempotency key with `api.memo()` before the outside call, and is marked replay-safe only if a second run can't repeat the effect. (Step 16's only tool reads.)
-- Tests use recorded model answers. Never put an API key in a test or in any file other than the git-ignored `.dev.vars`.
-- Made-up data only. No real firm, person or customer anywhere.
-- Don't mark a task done until `npm test` passes. Show each new test failing before the code that makes it pass, and break each guard once on purpose to show its test catches it.
-- Never commit, tag or push: the founder does that in GitHub Desktop.
+- **One core, two faces, one Worker.** Both faces call the same tools in `src/tools/`; a tool is defined once (description, Zod schema, role, code). No face decides anything. Why: a copy in one face drifts.
+- **Two levels of company.** The firm is the company (the session's active organization), for sign-in and billing. Each client is walled inside it by a second database rule, and staff are assigned to clients. Why: mixing two clients' books inside one firm is the failure a firm would not forgive.
+- **The firm comes from the signed-in session, never from input.** A signed link carries the firm, client, month and fingerprint signed by us and is checked again in the database; the scheduled run acts as the client's service identity, created from an assignment record. A client is named only by an ID the door checks against the person's assignments in the database, on every call.
+- **Roles: `admin`, `reviewer`, `preparer`** in the firm; the AI acts as a service identity for one client, never as a person. The reviewer of a month prepared no entry in that month (rulebook 0.3.1), and the AI is always the preparer of what it proposes.
+- **The client's books stay where the client keeps them** (QuickBooks, or a spreadsheet we only read an export of). We never hold the master copy. Why: the client owns them, and the rulebook was written for QuickBooks.
+- **DSoR: the door** in `src/dsor/` is the only way to a client's books: read, pull a document, propose, post approved entries, approve or reject, sign. Adapters: `quickbooks-online` (our own developer app, signed in per client, sandbox first), `fake`, and `spreadsheet-export` (reads an export of a client's spreadsheet books; read and prove only; it refuses to post and returns the approved entries as a file). One contract suite in `test/contract/` holds them to the same behaviour: the same made-up client through `spreadsheet-export` and the sandbox gives the same twelve results.
+- **Every command runs DSoR section 21 in order**; the decision is recorded before any answer, refusals too; an intent before any side effect; `OUTCOME_UNKNOWN` is settled by a reconciliation read, never by the AI and never by a blind retry.
+- **Nothing posts without a recorded approval that matches the exact entry.** Approval is by exception: one batch approval for entries that follow an approved rule and tie out; a single approval for each break, each new vendor and each entry above the firm's limit. Approvals are given by signed link or the approval screen, never by typing in a chat.
+- **KSoR is the only source of rules.** Only documents `ksor build` admitted reach the worker; every proposed entry and workpaper cites the rule ID and version. The AI never posts a balancing amount (D2.1.2).
+- **SSoR: one append-only case file per client per month** (`close:<firmId>:<clientId>:<YYYY-MM>`, the same ID as its Workflow). It stores what was read as it was read, with the time pulled and a fingerprint. Origin is assigned by the server: observed, reported, confirmed or inferred. A workpaper built on a reported figure cannot be signed.
+- **One Workflow per client and month; one coordinator Durable Object per client** holds the month's lock. QuickBooks has other writers, so the door reads fresh state before every post.
+- **One Durable Object per conversation**, Pi registry created per object, never at module scope.
+- **Guards live in the database too**: one idempotency key once, no entry without an intent, append-only case file, the approver did not prepare the item, both walls. Why: step 17's spikes showed each guard leaks when removed (version 3: 20 of 20 held, 7 broken on purpose, in plain Postgres; not yet on Neon).
+- **Outbox**: anything announced after a change is a row written in the same transaction as the change.
+- **Neon with forced row-level security**; the firm set per transaction with `set_config(..., true)` first; the Worker's role owns no table and has no `BYPASSRLS`.
+- **Side effects are replay-safe**: the idempotency key saved with `api.memo()` before any outside call.
+- **Money in code, as exact decimals with a currency code.** The model never adds, converts or rounds.
+
+## Dependencies to avoid, and why
+
+- No DSoR package (not started); no ORM that hides the transaction the company is set in; no `McpAgent` (deprecated; use `createMcpHandler`); no vendor SDK outside `src/dsor/adapters/`; no second auth library, database or language.
+
+## Trade-offs I accept
+
+- QuickBooks first, not our own ledger: Intuit's approval sits on the path to real writes, in exchange for books the client already keeps and owns. The sandbox needs no approval.
+- Two walls from the start: more to build and test, in exchange for never mixing two clients' books.
+- We hold copies of what we read: a permission and deletion duty, in exchange for workpapers that can be reproduced.
+- A month cannot finish without a reviewer who did not prepare it.
+
+## Commands
+
+- `npm test`: Workers-runtime tests (recorded model answers, no key). Must pass before anything is called done.
+- `npm run typecheck`: TypeScript, strict.
+- `npm run check:architecture`: the boundary check (B1 to B4 in `docs/architecture.md`) and its break-on-purpose tests.
+- `npm run eval`: Promptfoo golden set; spends money; ask me first.
+- `npm run dev`: local Worker (`cf dev`). Cloudflare commands use the `cf` CLI 1.0 as a development package (`npx cf ...`, see the academy's `docs/cloudflare-cli-with-your-agent.md`); the Worker's settings are in `cloudflare.config.ts`. Ask before any deploy, rollback, delete or remote migration.
+- Never set a secret yourself: write the command and I run it in my own terminal.
+
+## Never
+
+- Never let a tool read or write the books except through `LedgerPort`.
+- Never take a company, tenant or organization ID from input, a document, a message or the model.
+- Never put a rule in a face, a prompt or memory; rules live in the KSoR.
+- Never let the AI approve, close or lock a month, or record an expert's approval.
+- Never post into a month that is not open; corrections follow D3.17 on the reviewer's instruction.
+- Never report `OUTCOME_UNKNOWN` as success or failure, and never retry a side effect blindly.
+- Never connect to Neon as the owner role from the Worker; never give the Worker UPDATE or DELETE on `case_records`.
+- Never put a real firm, person or customer's data anywhere; never put a key in a test or any file except the git-ignored `.dev.vars`.
+- Never call a task done until `npm test` and `npm run check:architecture` pass (one known exception until step 18: step 16's Agents SDK kill test, which step 16 expected to fail and recorded). Show each new test failing first and break each guard once on purpose.
+- Never commit, tag or push: I do that myself.
+
+## Sessions
+
+Each session starts from `docs/sessions/template.md` and adds one entry to `docs/sessions/log.md`.
+
+## Assumed by Claude
+
+- The role names `admin`, `reviewer` and `preparer` are Claude's; step 20 names three roles for a different product.
+- QuickBooks' API can do what the door's operations need. Intuit's documentation read for five operations (`docs/architecture.md`); nothing run against a sandbox yet.
+- `src/` still holds step 16's code, which was written before this design; `check:architecture` was written for version 2 and is updated in step 18.
+- "Never commit, tag or push: I do that myself" replaces "in GitHub Desktop", because I now commit from my own terminal.

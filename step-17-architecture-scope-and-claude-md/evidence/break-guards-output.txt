@@ -1,0 +1,34 @@
+== BREAK 1: FORCE removed -> table owner sees every company (expect 4)
+ owner_rows_seen 
+-----------------
+               4
+(1 row)
+
+== BREAK 2: setting made session-wide (is_local=false) -> next transaction still sees company A
+ set_config | set_config 
+------------+------------
+ u_owner_a  | co_a
+(1 row)
+
+ rows_seen_next_txn 
+--------------------
+                  2
+(1 row)
+
+== BREAK 3: policy checks company only, not authority -> staff 1 reads unassigned company C
+ set_config | set_config 
+------------+------------
+ u_staff_1  | co_c
+(1 row)
+
+ rows_seen 
+-----------
+         1
+(1 row)
+
+== BREAK 4: app connects as a BYPASSRLS role (like the Neon owner role) -> sees every company
+ rows_seen 
+-----------
+         4
+(1 row)
+

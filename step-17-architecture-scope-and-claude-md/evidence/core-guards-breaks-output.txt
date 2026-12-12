@@ -1,0 +1,13 @@
+# Each guard broken on purpose, run by Claude 10 December 2026 15:45 UTC
+== BREAK G2: balance trigger removed -> an unbalanced entry commits
+unbalanced entries now in the books: 1
+== BREAK G1: idempotency key no longer unique -> the same message twice makes two intents
+intents with key wa-msg-001: 2
+== BREAK G4: period check removed -> an expense lands in locked October
+COMMITTED
+== BREAK G6: append-only trigger removed -> a superuser rewrites case records
+superuser rewrote 2 case record(s)
+== BREAK G6b: UPDATE right and an UPDATE policy given to the app -> the app rewrites case records
+app rewrote 2 case record(s)
+== BREAK G9: approve_close without the "posted in the month" check -> the reviewer who posted approves
+reviewer who posted: ALLOW: locked

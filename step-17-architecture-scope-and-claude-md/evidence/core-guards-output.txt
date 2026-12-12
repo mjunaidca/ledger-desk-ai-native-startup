@@ -1,0 +1,40 @@
+# Core guards, run by Claude 10 December 2026 15:44 UTC, plain PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1), made-up data
+== G1 one expense posted through the door (expect COMMITTED), then the same call again (expect REPLAY: COMMITTED, still 1 entry)
+COMMITTED
+REPLAY: COMMITTED
+entries in A: 1
+== G2 an unbalanced entry is refused when the transaction commits
+psql:/tmp/core-guards-tests.sql:15: ERROR:  entry 2 does not balance
+== G3 an entry with no intent record is refused (intent before side effect is structural)
+psql:/tmp/core-guards-tests.sql:18: ERROR:  null value in column "intent_id" of relation "entries" violates not-null constraint
+== G4 posting into a locked month is refused (D5.7.4)
+psql:/tmp/core-guards-tests.sql:21: ERROR:  period co_a/2026-10 is locked, not open
+== G5 a viewer cannot post; firm accountant sees A then B, never both
+psql:/tmp/core-guards-tests.sql:24: ERROR:  new row violates row-level security policy for table "dsor_decisions"
+accountant in B sees entries: 0
+== G6 case records are append-only; a correction supersedes
+psql:/tmp/core-guards-tests.sql:32: ERROR:  permission denied for table case_records
+(the app role has no right to UPDATE or DELETE case records; even a database superuser, who bypasses RLS, is stopped by the trigger:)
+psql:/tmp/core-guards-tests.sql:35: ERROR:  case records are append-only: write a new record that supersedes this one
+case records: 2, superseding: 1
+== G7 a crash after the intent and before the outcome reads as OUTCOME_UNKNOWN, never success or failure
+qbo-call-7 -> OUTCOME_UNKNOWN
+REPLAY: OUTCOME_UNKNOWN
+== G8 the outbox row and the entry commit or roll back together
+COMMITTED
+after rollback: entries 1, outbox 1
+== G9 only a reviewer who posted nothing in the month can approve; every refusal is recorded
+COMMITTED
+owner: DENY: not the reviewer
+reviewer who posted: DENY: reviewer posted in this month
+(the app role cannot change a month status directly, only through the door function:)
+psql:/tmp/core-guards-tests.sql:62: ERROR:  permission denied for table periods
+other reviewer: ALLOW: locked
+decisions recorded for close.approve: DENY (not the reviewer), DENY (reviewer posted in this month), ALLOW
+== G10 once locked, the month refuses a late expense
+psql:/tmp/core-guards-tests.sql:68: ERROR:  period co_a/2026-11 is locked, not open
+== G11 two writers on one month at the same moment
+writer 1 (expense) posted at 15:44:57.676: COMMITTED
+writer 2 (close) asks to start review at 15:44:58.687
+writer 1 commits at 15:45:00.685
+writer 2 got the month at 15:45:00.691; entries already in it: 1

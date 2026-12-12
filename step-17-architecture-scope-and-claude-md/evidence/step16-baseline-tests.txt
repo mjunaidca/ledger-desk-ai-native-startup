@@ -1,0 +1,8 @@
+# Step 16 tests re-run as a baseline before step 17 (Claude, 10 December 2026 15:28 UTC)
+# Copy of venture/product (no node_modules, no .dev.vars) in Claude's cloud container, Node v24.22.3, npm ci from package-lock.json, with step 17's scripts/check-architecture*.mjs added
+     × 3. survives being killed after the tool answered and before the final reply 23ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  test/worker-contract.test.ts > OpenAI Agents SDK > 3. survives being killed after the tool answered and before the final reply
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 23 passed (24)
+# Expected: the Agents SDK kill test fails, as recorded in step 16 NOTES.md (it loses the run when killed)

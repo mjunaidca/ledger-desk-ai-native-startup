@@ -1,0 +1,24 @@
+== Break the checker on purpose: B2 pattern disabled -> its tests must fail
+Thu Dec 10 15:28:47 UTC 2026
+✔ a clean layout passes (46.621373ms)
+✔ B1: a tool that queries the database directly fails (42.56251ms)
+✔ B1: a tool that skips the door and imports an adapter fails (35.25451ms)
+✖ B2: a tool input that takes a company id fails (34.235536ms)
+✖ B2: a connector input that takes an organization id fails (36.018047ms)
+✔ B3: a face that opens the database fails (38.443603ms)
+✔ B3: calling QuickBooks outside an adapter fails (36.670703ms)
+✔ B4: a key in source fails (34.074406ms)
+✔ a comment that mentions companyId does not fail (33.660336ms)
+ℹ pass 7
+ℹ fail 2
+✖ failing tests:
+✖ B2: a tool input that takes a company id fails (34.235536ms)
+✖ B2: a connector input that takes an organization id fails (36.018047ms)
+== Exception removed -> today's step 16 code fails B1 (the door does not exist yet)
+BROKEN   B1 src/tools/get-spend.ts: a tool imports "../data/sample-books"; tools may reach records only through src/dsor/ (the door)
+architecture check FAILED: 1 finding(s)
+exit 1
+== Restored: check and its break tests
+architecture check passed (1 known exception(s))
+ℹ pass 9
+ℹ fail 0

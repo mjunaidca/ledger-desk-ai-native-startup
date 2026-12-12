@@ -336,3 +336,23 @@ Claude's view, from this step's files and messages. Written on 8 December 2026 a
 **In one line (Claude):** the founder's best move was insisting on building all three hands-on instead of pricing one from a page, which is what produced the live kill evidence; his weakest was a reason that leaned on GitHub stars rather than the kill that ran on his own Mac.
 
 **In my words:**
+
+## Step 17: Architecture, scope and the product's rules (8 to 12 December 2026)
+
+Claude's view, from this step's files and messages. Written on 12 December 2026.
+
+| | Before | After |
+| --- | --- | --- |
+| The slice | The README's placeholder: a month kept and closed for one shop, drafted by Claude on 8 to 10 December before the gate | For an accounting firm, one client and one month: prepare, prove twelve balances, hand over; the reviewer approves by exception and signs. I asked Claude for slices first and chose the full loop over its read-only suggestions |
+| The company in the design | Each set of books is a company | Two levels: the firm, with each client walled inside it |
+| The books | Our own ledger | The client's QuickBooks; a spreadsheet export read and proved only |
+| How features join | No rule | A rule accepted in the morning (two firms describe the problem) and replaced the same day (a real engagement needs it). Financial statements refused under both |
+| The guards | Tested for the old one-wall design | The new ones tested in plain Postgres: 20 of 20 held, 7 broken on purpose and each leaked |
+| What was challenged | Nothing | Three role-played challenges: one answered with a pasted note I kept, one conceded and turned into the spreadsheet change, one refused in four words |
+| Reviews | None | Codex 4 of 10 before fixes; Claude 8 of 10 after them |
+
+**Not changed yet:** no firm has asked for any of this; the five new failure cases have not been seen by the expert; the permission request is not sent; nothing has run against QuickBooks.
+
+**In one line (Claude):** the founder's best move was saying plainly that "build ledger" means maintain it, which turned a narrow read-only checker into the product the founder actually wants; the weakest was adding spreadsheets on a challenge Claude made up, on the day the rule against exactly that was set.
+
+**In my words:** Before this step I thought just get an idea and build. Now I know how to think of an idea, refine it and pick what to build from that full idea, because I have practice gone through...

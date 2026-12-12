@@ -1,0 +1,16 @@
+# Bootcamp feedback: step 17
+
+Claude logs what happened; "What I learned" is mine.
+
+| Date | What happened | What I learned | Suggestion for the bootcamp |
+| --- | --- | --- | --- |
+| 2026-12-08 | Before starting, I asked whether to start step 17 or wait, and to test the architecture against six possible pivots (owners, the expert's new method, US practices, IFRS firms, statements from bank statements, controller-lite). Claude's reading: the step has two halves. The architecture (one core, two faces, three records, tenant walls) held under all six; only the tenant shape changes if a firm with many clients is the buyer. The slice, scope, spec and permission depend on evidence I don't have yet (0 replies from 80 owners). I said "go" at 12:37 UTC to build while the gate is open, with no tags until step 15 is tagged. |  | The README could say which parts of this step can be done while a founder is still waiting on interviews (architecture, session template) and which can't (slice, scope, permission). |
+| 2026-12-10 | I committed steps 8 to 16 locally and asked Claude to finish step 17: research, plan, challenge everything and run the unknowns. Claude re-ran step 16's tests (23 of 24, the expected Agents SDK failure), read the DSoR, ksor, Better Auth and Neon pages that day, tested a firm assigned to many client companies under forced row-level security in plain Postgres (8 of 8 held; 4 guards broken on purpose, all leaked), wrote a boundary check with 9 break tests, and drafted the architecture, the grown AGENTS.md, the spec with 15 failure cases, the scope and the data permission. My slice, my sketch, "Done when" and the reflection stay mine. The biggest finding: 61 of the expert's 143 rule documents are written for QuickBooks, and the slice runs on our own ledger. |  | Step 17 asks for an architecture before step 18 says how the company is set per transaction on Neon's HTTP driver; one line in step 17 on `set_config(..., true)` in a non-interactive transaction, and on never connecting as the owner role, would save a founder a mistake. |
+| 2026-12-10 | At 15:34 UTC I asked Claude to review everything, challenge and redesign fully. Claude checked its first drafts against steps 18 to 24 and found 12 problems, among them roles and tool names that the later steps don't use, no answer to two writers on one month or to a reply lost after the save, and a reviewer rule (S08) that needs Ledger Desk to employ the reviewer. It moved the must-never-fail rules into the database, tested 11 guards in plain Postgres (all held) and broke 6 on purpose (all let the bad write through), and rewrote the drafts as version 2, keeping version 1 as evidence. |  | Step 17 could ask the founder to read steps 18 to 23's tool and role names before drafting the spec, so the step 17 design uses the names the later steps build. |
+
+## Assumed by Claude (updated 10 December 2026, 15:32 UTC)
+
+- That my "go" on 8 December 2026 meant building while the gate is open, with no tags until step 15 is tagged.
+- That the six pivots are the ones the coordinator listed to Claude on 8 December 2026; I did not list them myself in this thread.
+- The "Suggestion for the bootcamp" cell is Claude's wording of a suggestion I have not confirmed.
+- The 10 December "Suggestion for the bootcamp" cells are Claude's wording, not confirmed by me.

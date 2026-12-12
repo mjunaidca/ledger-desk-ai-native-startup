@@ -1,0 +1,24 @@
+Version 3 guards: each guard broken once on purpose (12 December 2026). Under each break, the tests that let the bad write through.
+
+== B1 the client clause removed from the row-level policy (firm wall only)
+   V2 client wall: preparer on c1 reads c2 in the same firm | LEAKED | 1 rows of c2 seen
+   V2b the same preparer does not even see that c2 exists | LEAKED | 1 client rows seen
+   V3 write to an unassigned client named in input | LEAKED | row written
+== B2 the post guard switched off
+   V10 post an entry that differs from what was approved | LEAKED | posted
+   V11 one entry's approval used for another entry | LEAKED | posted
+   V15 post to spreadsheet books | LEAKED | posted
+== B3 the approval guard switched off
+   V7 the AI approves | LEAKED | approved
+   V8 reviewer who prepared an entry that month approves | LEAKED | approved
+   V9 preparer records an approval in the reviewer's name | LEAKED | approved
+== B4 the signing guard switched off
+   V16 sign a workpaper built on a reported figure | LEAKED | signed
+   V17 sign while an exception is open | LEAKED | signed
+   V18 the AI signs a workpaper | LEAKED | signed
+== B5 one post per entry no longer enforced
+   V13 the same entry posted again under a new key | LEAKED | posted twice
+== B6 the app role allowed to write assignments
+   V5 a person assigns themselves to a client | LEAKED | assignment written
+== B7 the app role allowed to edit posts
+   V14 a recorded post is edited | LEAKED | edited

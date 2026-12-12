@@ -9,6 +9,7 @@
     "dev": "cf dev",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
+    "check:architecture": "node scripts/check-architecture.mjs && node --test scripts/check-architecture-breaks.mjs",
     "eval": "cd evals && EVAL_MAX_USD=1 promptfoo eval --no-cache -o results/eval.json",
     "eval:view": "cd evals && promptfoo view -n",
     "check:golden": "esbuild scripts/check-golden-asserts.ts --bundle --platform=node --format=esm --outfile=.wrangler/tmp/check-golden.mjs --log-level=warning && node .wrangler/tmp/check-golden.mjs"

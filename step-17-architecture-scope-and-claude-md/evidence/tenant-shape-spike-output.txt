@@ -1,0 +1,75 @@
+psql:tenant-shape-spike.sql:8: NOTICE:  schema "spike" does not exist, skipping
+psql:tenant-shape-spike.sql:8: NOTICE:  role "ledger_app" does not exist, skipping
+psql:tenant-shape-spike.sql:8: NOTICE:  role "ledger_owner" does not exist, skipping
+== T1 owner of A, company A: sees only A (expect 2 rows, all co_a)
+ set_config | set_config 
+------------+------------
+ u_owner_a  | co_a
+
+ company_id |        memo         
+------------+---------------------
+ co_a       | Supply house, parts
+ co_a       | Customer payment
+
+== T2 firm staff 1 assigned to A and B: company A, then company B, never both
+ set_config | set_config 
+------------+------------
+ u_staff_1  | co_a
+
+ company_id | count 
+------------+-------
+ co_a       |     2
+
+ set_config | set_config 
+------------+------------
+ u_staff_1  | co_b
+
+ company_id | count 
+------------+-------
+ co_b       |     1
+
+== T3 firm staff 1 names company C (not assigned): expect 0 rows, insert refused
+ set_config | set_config 
+------------+------------
+ u_staff_1  | co_c
+
+ rows_seen 
+-----------
+         0
+
+psql:tenant-shape-spike.sql:60: ERROR:  new row violates row-level security policy for table "bank_lines"
+== T4 no company set: expect 0 rows, insert refused
+ rows_seen 
+-----------
+         0
+
+psql:tenant-shape-spike.sql:64: ERROR:  new row violates row-level security policy for table "bank_lines"
+== T5 company A set, row claims company B: insert refused (WITH CHECK)
+ set_config | set_config 
+------------+------------
+ u_staff_1  | co_a
+
+psql:tenant-shape-spike.sql:68: ERROR:  new row violates row-level security policy for table "bank_lines"
+== T6 setting is local to the transaction: next transaction on the same connection sees nothing
+ set_config | set_config 
+------------+------------
+ u_owner_a  | co_a
+
+ rows_seen_next_txn 
+--------------------
+                  0
+
+== T7 assignment withdrawn: staff 1 loses company B on the next transaction
+ set_config | set_config 
+------------+------------
+ u_staff_1  | co_b
+
+ rows_seen 
+-----------
+         0
+
+== T8 the table owner is bound too (FORCE): owner role with no company sees 0
+ owner_rows_seen 
+-----------------
+               0
+
