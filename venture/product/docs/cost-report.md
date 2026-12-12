@@ -113,7 +113,7 @@ The step 13 model was built for the earlier product (an owner's monthly books), 
 
 **Not measured, because the slice does not do them:** categorizing every line with the model (the largest line in the step 13 model), matching by the model, and the weekly cash note.
 
-**The cost model's inputs were not changed.** Its guesses are for a different product, and replacing them is a decision about that model, so it is left for the founder. The three measured rows above are what would go in.
+**The cost model's inputs were not changed.** On 13 December 2026 the founder decided to show both: the three measured rows above now sit beside the guesses in `venture/toolkit/cost-model/SPEC.md`, and the guesses stay as the model's inputs until real client jobs replace both.
 
 ## What the gap showed, and what was fixed
 

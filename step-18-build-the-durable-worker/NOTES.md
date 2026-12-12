@@ -2,7 +2,7 @@
 
 **Done when**, by 19 December 2026 (worded by Claude at my request):
 
-1. the worker runs on Pi Durable, one Durable Object per conversation, with the spec's ten tools each defined once;
+1. the worker runs on Pi Durable, one Durable Object per conversation, with the spec's eleven tools each defined once; *(changed by me on 13 December 2026: it said ten; `reclassify_line` was added by my decision during the step)*
 2. every tool reaches the books only through the door, with three adapters (our own ledger, an export reader for a QuickBooks or spreadsheet file, and a fake) passing one contract suite; *(changed by me on 12 December 2026: it first named four adapters, with a QuickBooks test company; our own QuickBooks adapter moved to step 45)*
 3. all sixteen failure cases and the four hard tests pass, including a crash after a post that never posts twice;
 4. an approval waits through a signed, expiring link with nothing running;
@@ -423,16 +423,16 @@ I asked for the grade, a Gilsdorf round, the problems fixed and the leftovers re
 | 1 | The door's own records in Postgres under forced row-level security, with no UPDATE or DELETE for the app | **Done** (Stages 9 and 10): built, tested on plain Postgres and on Neon, and used by the Worker in the live runs |
 | 2 | The door's cross-client suite run on our own ledger as well as the fake | **Done** (Stage 9) |
 | 3 | The fifty jobs run on the dev branch, with the database cost added | **Done for the door's records** (Stage 10): 50 of 50 on both models. The database is counted in transactions and seconds, not priced; the client's books were still the stand-in |
-| 4 | Admitted rules loaded from `venture/ksor/build.lock.json` | **Built** (Stage 10). The three choices were made by Claude after I said to get on with it; they are mine to confirm or change |
+| 4 | Admitted rules loaded from `venture/ksor/build.lock.json` | **Built** (Stage 10). The three choices were made by Claude after I said to get on with it; **I kept all three** on 13 December 2026 |
 | 5 | A document and a person's answer that reach the tools outside the model (Codex finding 1) | Step 20, the customer door |
 | 6 | The worker's made-up set-up replaced by sign-in (Codex finding 3) | Step 20 |
 | 7 | Trajectories measured properly: arguments, a golden set of mine, several runs per case | Steps 24 and 25 |
-| 8 | The model opening an approval without being asked: allow it or require a request | Mine to decide |
-| 9 | Step 13's cost model: whether the three measured rows replace its guesses | Mine to decide |
+| 8 | The model opening an approval without being asked: allow it or require a request | **Decided** (13 December 2026): allowed |
+| 9 | Step 13's cost model: whether the three measured rows replace its guesses | **Decided** (13 December 2026): show both, in the cost model's `SPEC.md`; the model's inputs are unchanged |
 | 10 | Prices reopened and the provider's bill checked against the report | Before the next paid run |
 | 11 | The temporary key deleted and the Neon password changed | **Done**, by me (13 December 2026) |
 | 12 | My five-mistakes check, practice questions and reflection; the expert's view of failure cases 2, 8, 10, 11 and 13 | Practice questions and reflection **done** (13 December 2026). Still mine: my own finding on the five mistakes, and the expert's view. Step 18 has no Defence; the next is Defence 3 at step 24 |
-| 13 | My Done when still says ten tools; `open_approval`'s role differs between the spec and the code | Mine to settle |
+| 13 | My Done when still says ten tools; `open_approval`'s role differs between the spec and the code | **Settled** (13 December 2026): the Done when says eleven, and the spec now says Preparer or Reviewer |
 | 14 | The Worker connected to Postgres | **Built and run locally** (Stage 10), through a Hyperdrive binding, by my choice. Still to do: make the Hyperdrive configuration and the `ledger_worker` login for real, apply the schema to the dev branch for good, and deploy. Each needs my approval |
 | 16 | A job makes about 55 database transactions, one at a time; starting a month saves twelve workpapers in twelve | Before real use |
 | 17 | The pooled Hyperdrive service has not been used: whether a transaction's role and firm setting hold through it is untested | With the first deploy |
@@ -521,3 +521,4 @@ A second AI has not graded Stages 9 and 10. What is left for 9 or 10 is mine: th
 - **Found today:** leftovers 18 and 19 above. The adapter is not chosen from the client's settings in the worker, which the README asks for.
 - **Claude's grade stays 8 of 10, with two lines changed.** Builds what the step asks goes from 2 to 1, because of leftover 18. NOTES goes from 0 to 1: the practice score and reflection are written, though the five-mistakes check is Claude's and not mine. Safety stays 1 of 2: the key and password are dealt with, and Codex's findings 1 and 3 still wait for step 20.
 - **Not done:** my own five-mistakes finding, a second AI's review of Stages 9 and 10, and any deploy (the README does not ask for one).
+- **Five decisions of mine, made in chat on 13 December 2026 after the close:** leftovers 4, 8, 9 and 13 above, each with a row in `venture/docs/decision-log.md`.

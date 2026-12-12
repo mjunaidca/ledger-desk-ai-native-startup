@@ -21,7 +21,7 @@ For an accounting firm, the worker prepares one client company's month in the cl
 | `list_breaks` | Any assigned member | Every balance that does not agree, with date, amount and age |
 | `get_workpaper` | Any assigned member | One reconciliation as the rulebook's D2.1.1 requires, with each figure's label and the time it was read |
 | `ask_month` | Any assigned member | Answers a question from the workpapers and the case file, or says it cannot |
-| `open_approval` | Reviewer | Returns the approval screen or a signed link; never approves by itself |
+| `open_approval` | Preparer or Reviewer | Returns the approval screen or a signed link; never approves by itself. The worker may open one on its own in a preparer's conversation (decided 13 December 2026); only the reviewer the link was signed for can approve |
 | `approve_batch`, `decide_exception` | Reviewer, through the screen or the signed link only | Records the approval before anything posts |
 | `record_expense` | Preparer | Records one expense told in a message with its receipt or bill, as a proposed entry with the document as evidence (added in step 18, 12 December 2026) |
 | `reclassify_line` | Preparer | Proposes moving one ledger line to the account a person named, with the document that shows it, under rulebook D3.16. The worker never picks the account. Each one needs its own approval (the eleventh tool, added by my decision in step 18, 12 December 2026) |

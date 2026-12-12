@@ -20,6 +20,14 @@ For one customer for one month: what the work costs us, what we earn, and **Cont
 | Weekly cash note | 4 | Sonnet 5.5 | 8,000 / 1,000 | **guessed** |
 | Retries and extra turns | × 1.25 on all model tokens | | | **guessed** |
 
+**Measured in step 18, shown beside the guesses** (my decision, 13 December 2026: show both). Three of the guessed rows now have a measurement from the fifty live jobs on Sonnet 5.5 (`venture/product/docs/cost-report.md`). The guesses above stay as the model's inputs: no number or formula in `model.ts` changed. The measurements are from made-up jobs on made-up books, with a small month and the database counted but not priced, so they understate a real job. Both stay until real client jobs replace them.
+
+| Row above | Guess: tokens in / out | Guess: cost per item | Measured: tokens in / out | Measured: cost per item | Measured with no cache | Why they differ |
+| --- | --- | --- | --- | --- | --- | --- |
+| Read receipts the owner sends by chat | 1,800 / 200 | $0.0070 | 8,731 / 607 | $0.0086 | $0.0235 | A tool call takes two model calls, each carrying the instructions and eleven tool descriptions |
+| Owner questions instead of guessing | 2,000 / 300 | $0.0088 | 19,858 / 820 | $0.0138 | $0.0479 | The measured job also starts the month and reads two or three records; a question alone would cost less |
+| Month-end report pack | 20,000 / 3,000 | $0.0875 | 12,003 / 530 | $0.0088 | $0.0293 | The balances are proved in code, so the model only reports; the made-up month is far smaller than a real one |
+
 Other costs the customer causes:
 
 | Line | Default | Label |
