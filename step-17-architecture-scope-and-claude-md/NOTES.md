@@ -29,9 +29,23 @@ How we work on it (my words, 12 December 2026; spelling fixed only): "For each s
 | 4. Scope (`venture/docs/scope.md`) | Rewritten on 12 December 2026. The evidence rule was accepted, then replaced the same day by "a real engagement needs it"; financial statements refused under both and logged; spreadsheets added as read and prove only |
 | 5. Spec (`venture/product/spec.md`) and its failure cases, checked by the expert | Worked out together on 12 December 2026 and confirmed by me as ours ("it's made by us"); thirteen failure cases. `expert-check-failure-cases.md` has the cases and seven questions; not sent yet |
 | 6. Sessions and data permission (`venture/docs/data-permission.md`) | Done on 12 December 2026: the request rewritten for a firm, ready to send (retention while a customer, my choice); a session entry added to `venture/product/docs/sessions/log.md`. Wording not confirmed by me yet |
-| 7. Scope defence, Codex review, grades, close | Scope defence held on 12 December 2026 (three challenges, see below); practice questions 10 of 11. Codex graded it 4 of 10 before the fixes; Claude 8 of 10 after them and the version 3 guard tests (below). Open: my deviation paragraph |
+| 7. Scope defence, Codex review, grades, close | Scope defence held on 12 December 2026 (three challenges, see below); practice questions 10 of 11. Codex graded it 4 of 10 before the fixes; Claude 8 of 10 after them and the version 3 guard tests (below). Deviation paragraphs added on 12 December 2026 at 06:28 UTC, written by Claude at my request (see "Deviations from the README") |
 
 **What exists from before the pivot** (Claude's drafts of 8 to 10 December 2026, written for the README's placeholder slice, a month of books kept and closed for one shop; never confirmed by me): the architecture, spec (19 failure cases), scope, data permission, the boundary check (`npm run check:architecture`, 9 break-on-purpose tests), `research-and-unknowns.md`, `expert-check-failure-cases.md` (never sent) and the experiments in `evidence/` (tenant guards 8 of 8 held; core guards 11 of 11 held). Version 1 is in `evidence/drafts-v1/`. Each draft is kept until its stage is redone, then replaced; the experiments stay as evidence.
+
+## Deviations from the README
+
+*I picked the first two at 06:13 UTC on 12 December 2026 and asked for the other three at 06:28 UTC, after Claude suggested them. At my request ("place them"), Claude wrote these paragraphs from the facts listed below; they are not in my own words.*
+
+**The spec was worked out with Claude, not written by hand.** The README asks for `spec.md` in my own hand. On 12 December 2026 I chose the failure cases from a list Claude drew from the rulebook, so that each case traces to an approved rule or a rail, and confirmed the spec as ours. The effect: the thirteen cases are my choices but not my drafting, and five of them still need the expert's answer.
+
+**The architecture is in `AGENTS.md`, not `CLAUDE.md`.** The README puts the architecture decisions in `venture/product/CLAUDE.md`. By my rule of 8 December 2026 they go in `venture/product/AGENTS.md`, which Codex reads, and `CLAUDE.md` is the single line `@AGENTS.md`, which Claude Code follows; the academy's own `AGENTS.md` works the same way. The effect: both tools read the same decisions, and nothing is lost.
+
+**Five of the thirteen failure cases are not checked by the expert.** The README's testing target asks for failure cases checked by my expert. Eight cases rest on rules the expert approved on 10 December 2026 or on rails outside accounting; five (2, 8, 10, 11, 13) are new choices the expert has not seen. The sheet (`expert-check-failure-cases.md`, and a Word copy made on 12 December 2026) was ready but not sent before the tag. The effect: those five carry into step 18 as open questions, and no code should depend on them until the expert answers.
+
+**Spreadsheets joined the slice against my own evidence rule.** In the scope defence, the partner Claude played said most clients keep their books in Excel; I chose to add spreadsheets as read and prove only ("B feels more personalized and doable", then "C, read and prove"). That broke the evidence rule I had set the same morning: one firm, no data, and a role-play rather than a real firm. The effect: it is logged in the decision log as a deliberate exception, the worker never writes to a spreadsheet, and whether firms' clients really use spreadsheets is checked in my three interviews by 31 December 2026.
+
+**No permission request has been sent.** The README asks for pilot customers' written permission, or the pending requests. No firm has agreed to try Ledger Desk, so there is no one to send it to yet; the request is written and ready in `venture/docs/data-permission.md`. The effect: no real client's data is taken until there is written permission and the deletion path of step 30 is built and tested.
 
 ## Facts for my deviation paragraph (listed by Claude; the paragraph is mine to write)
 
@@ -154,7 +168,7 @@ My reflection says I build features during engagements. Claude pointed out that 
 - The boundary check's output is saved (`evidence/check-architecture-2026-12-12.txt`, 9 of 9).
 - Codex said only one rule document names QuickBooks. A recount found 61 of 143 name it, almost always as "QBO", so the figure stays.
 
-**Not fixable by Claude, still open:** the five failure cases that need the expert; a spec in my own hand; a sent permission request; tests against QuickBooks itself and on Neon, which belong to step 18; my deviation paragraph; the commit and tag.
+**Not fixable by Claude, still open:** the five failure cases that need the expert; a spec in my own hand; a sent permission request; tests against QuickBooks itself and on Neon, which belong to step 18; the commit and tag. (The deviation paragraphs were added later the same day, written by Claude at my request.)
 
 **Claude's grades (Gilsdorf round, SUBMITTING section 9), 8 of 10** (Codex has not regraded since its 4 of 10; one round only, by my time-box rule):
 
@@ -187,6 +201,8 @@ My reflection says I build features during engagements. Claude pointed out that 
 
 - That "redesign fully" meant redesigning Claude's drafts against the later steps and my requirements, not changing my slice or the academy's rails; the slice is still the README's placeholder.
 - That a firm's own accountant can be the S08 reviewer for its clients. Rule 0.3 and S08 say a named Ledger Desk person today; this is question A for the expert.
+- 12 December 2026, 06:28 UTC: that "place them" meant writing the deviation paragraphs for the two deviations I picked and the three Claude suggested; my rule from 3 December says I write that paragraph, so they are labelled as Claude's.
+- 12 December 2026, 06:14 UTC: that "do all changes" was my yes to changing "your" to "my" in two reflection lines, as Claude offered; at 06:23 UTC I asked for "you" to become "I" in the same two lines. The other departures in the facts list below (expert check, permission not sent, spreadsheets against my evidence rule, the known test failure) are still in my notes but not among my picks.
 
 ## What I would do differently (my words, 12 December 2026)
 
@@ -197,5 +213,5 @@ My reflection says I build features during engagements. Claude pointed out that 
 ## Reflection (my words, 12 December 2026; spelling fixed only)
 
 - **What I learned:** How to decide the slice, what to build first now. The slice went from read-only tie-outs to the full loop once I said "build ledger" means maintain it.
-- **What was hard and how I got past it:** Choosing between holding your evidence rule and adding spreadsheets on the day you set it. I decided to take a different approach by building features during engagements.
-- **What I will learn next:** Whether the firms you can reach have clients on QuickBooks or on spreadsheets, from your three interviews by 31 December. By 19 Dec test QuickBooks thoroughly and build slice 1 to test in real engagements.
+- **What was hard and how I got past it:** Choosing between holding my evidence rule and adding spreadsheets on the day I set it. I decided to take a different approach by building features during engagements.
+- **What I will learn next:** Whether the firms I can reach have clients on QuickBooks or on spreadsheets, from my three interviews by 31 December. By 19 Dec test QuickBooks thoroughly and build slice 1 to test in real engagements.
