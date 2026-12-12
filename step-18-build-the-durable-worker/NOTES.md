@@ -10,20 +10,20 @@
 
 **How we work on this step:** Claude and I work on it together. I make the decisions; Claude builds, tests, breaks and argues against my picks. Sections marked "my words" are mine, with only spelling fixed.
 
-## Where the step stands (Claude, 12 December 2026)
+## Where the step stands (Claude, 12 December 2026; states updated 13 December 2026)
 
 Started on 12 December 2026, after `step-17-done`. The plan below was proposed by Claude and finalized by me ("Now finalized").
 
 | Stage | State |
 | --- | --- |
 | 1. My Done when and three risks | Done: the Done when is Claude's wording that I chose, with my first version kept under it; the three risks are Claude's picks, which I accepted |
-| 2. Setup: Intuit sandbox, Neon dev branch, one made-up client loaded each way | Not started. The Intuit developer account is mine to create; keys go in my terminal, never in chat |
-| 3. Tests first: the thirteen failure cases and the hard tests, shown failing, committed before any code | Not started |
-| 4. The door, the fake, spreadsheet and native adapters, and the contract tests (no network needed). Starts with a wider search of open-source ledgers (U7) and a one-page ledger sketch for me to decide on | Not started |
-| 5. The worker: read, prepare, prove the twelve balances | Not started |
-| 6. Approval by exception through a signed link | Not started |
-| 7. ~~The QuickBooks sandbox adapter~~ Moved to step 45 by my decision on 12 December 2026. In its place: one made-up QuickBooks export run through the export reader | Not started |
-| 8. Fifty jobs priced, my five-mistakes review, the design argument, the close | Not started |
+| 2. Setup: Intuit sandbox, Neon dev branch, one made-up client loaded each way | Partly done: the Neon dev branch was used for the ledger, the door's records and the fifty jobs. The Intuit sandbox moved to step 45 with stage 7 |
+| 3. Tests first: the thirteen failure cases and the hard tests, shown failing, committed before any code | Done (Stage 3 below) |
+| 4. The door, the fake, spreadsheet and native adapters, and the contract tests (no network needed). Starts with a wider search of open-source ledgers (U7) and a one-page ledger sketch for me to decide on | Done (Stage 4 below) |
+| 5. The worker: read, prepare, prove the twelve balances | Done (Stage 5 below) |
+| 6. Approval by exception through a signed link | Done at the worker (Stage 6 below). No web route serves the link yet: leftover 19 |
+| 7. ~~The QuickBooks sandbox adapter~~ Moved to step 45 by my decision on 12 December 2026. In its place: one made-up QuickBooks export run through the export reader | Done (Stage 7 below) |
+| 8. Fifty jobs priced, my five-mistakes review, the design argument, the close | Fifty jobs priced (Stages 8 and 10). The five-mistakes check is Claude's, not mine. No design argument (the README's talk-it-through) is recorded in these notes. Closed on 13 December 2026 |
 
 **What exists from before the pivot** (10 December 2026, written for the shop product): `research-and-unknowns.md` (the Pi 1.8 mechanism and versions still apply; the rest does not), the approval experiment in `evidence/approval-spike/`, and the old notes and decision sheet, moved to `evidence/prep-2026-12-10/`.
 
@@ -367,7 +367,7 @@ Checked by Claude against the files, not graded. "Met" means a test or file show
 | Every failure case has a passing test | Met: sixteen cases and four hard tests | `test/failure-cases.test.ts`, `test/hard.test.ts` |
 | Fifty jobs priced and compared with step 13 | Met, with the five limits above | `venture/product/docs/cost-report.md` |
 | The five mistakes of 33.8, checked by me | Mine, not done | |
-| Practice questions, reflection, Defence | Mine, left for later by my choice | |
+| Practice questions, reflection | Mine, left for later by my choice (done on 13 December 2026). Step 18 has no Defence; an earlier version of this row listed one by mistake | |
 
 **Three gaps for me to decide, each a design choice of mine:** loading the admitted rules from the rulebook's build (which version name the door checks, where batch-eligible rules are recorded, how a sub-rule such as D2.1.1 relates to its document); the door's own records in Postgres; and running the fifty on the dev branch after that.
 
@@ -431,7 +431,7 @@ I asked for the grade, a Gilsdorf round, the problems fixed and the leftovers re
 | 9 | Step 13's cost model: whether the three measured rows replace its guesses | Mine to decide |
 | 10 | Prices reopened and the provider's bill checked against the report | Before the next paid run |
 | 11 | The temporary key deleted and the Neon password changed | **Done**, by me (13 December 2026) |
-| 12 | My five-mistakes check, practice questions, reflection and Defence; the expert's view of failure cases 2, 8, 10, 11 and 13 | Practice questions and reflection **done** (13 December 2026). Still mine: my own finding on the five mistakes, the Defence, and the expert's view |
+| 12 | My five-mistakes check, practice questions and reflection; the expert's view of failure cases 2, 8, 10, 11 and 13 | Practice questions and reflection **done** (13 December 2026). Still mine: my own finding on the five mistakes, and the expert's view. Step 18 has no Defence; the next is Defence 3 at step 24 |
 | 13 | My Done when still says ten tools; `open_approval`'s role differs between the spec and the code | Mine to settle |
 | 14 | The Worker connected to Postgres | **Built and run locally** (Stage 10), through a Hyperdrive binding, by my choice. Still to do: make the Hyperdrive configuration and the `ledger_worker` login for real, apply the schema to the dev branch for good, and deploy. Each needs my approval |
 | 16 | A job makes about 55 database transactions, one at a time; starting a month saves twelve workpapers in twelve | Before real use |
@@ -520,4 +520,4 @@ A second AI has not graded Stages 9 and 10. What is left for 9 or 10 is mine: th
 - **Done today:** practice questions (9 of 11), the reflection, and the key and password (by me).
 - **Found today:** leftovers 18 and 19 above. The adapter is not chosen from the client's settings in the worker, which the README asks for.
 - **Claude's grade stays 8 of 10, with two lines changed.** Builds what the step asks goes from 2 to 1, because of leftover 18. NOTES goes from 0 to 1: the practice score and reflection are written, though the five-mistakes check is Claude's and not mine. Safety stays 1 of 2: the key and password are dealt with, and Codex's findings 1 and 3 still wait for step 20.
-- **Not done:** my Defence, my own five-mistakes finding, a second AI's review of Stages 9 and 10, and any deploy (the README does not ask for one).
+- **Not done:** my own five-mistakes finding, a second AI's review of Stages 9 and 10, and any deploy (the README does not ask for one).
