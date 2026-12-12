@@ -22,7 +22,7 @@ function run(files) {
 const goodTool = `import { z } from "zod";\nimport { door } from "../dsor/port";\nexport const In = z.object({ month: z.string() });\n`;
 
 test("a clean layout passes", () => {
-  const r = run({ "src/tools/close-month.ts": goodTool, "src/dsor/adapters/native-neon.ts": `import { neon } from "@neondatabase/serverless";\n`, "src/db/tx.ts": `import { neon } from "@neondatabase/serverless";\n` });
+  const r = run({ "src/tools/close-month.ts": goodTool, "src/dsor/adapters/native-postgres.ts": `import { neon } from "@neondatabase/serverless";\n`, "src/db/tx.ts": `import { neon } from "@neondatabase/serverless";\n` });
   assert.equal(r.code, 0, r.out);
 });
 test("B1: a tool that queries the database directly fails", () => {
@@ -30,7 +30,7 @@ test("B1: a tool that queries the database directly fails", () => {
   assert.equal(r.code, 1); assert.match(r.out, /B1/);
 });
 test("B1: a tool that skips the door and imports an adapter fails", () => {
-  const r = run({ "src/tools/post-entries.ts": `import { nativeNeon } from "../dsor/adapters/native-neon";\n` });
+  const r = run({ "src/tools/post-entries.ts": `import { nativeNeon } from "../dsor/adapters/native-postgres";\n` });
   assert.equal(r.code, 1); assert.match(r.out, /B1/);
 });
 test("B2: a tool input that takes a company id fails", () => {

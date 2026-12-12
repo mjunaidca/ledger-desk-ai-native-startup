@@ -1,0 +1,128 @@
+// The door's own records in Postgres. The first two imports run the door's tests and the
+// cross-client suite again, unchanged, over the Postgres record store. The rest tests the guards
+// in the database itself, by going around the store with plain SQL.
+import { afterEach, describe, expect, it } from "vitest";
+import { postgresStore } from "../../src/dsor/records/postgres-store";
+import { AI, CLIENT_1, FIRM_A, FIRM_B, MONTH, proposed, REVIEWER, routineEntry, type TestBackends, world } from "../kit";
+import { freshLedger } from "./harness.mjs";
+
+type Db = Awaited<ReturnType<typeof freshLedger>>;
+const open: Db[] = [];
+let last: Db | undefined;
+(globalThis as { __ledgerTestBackends?: TestBackends }).__ledgerTestBackends = {
+  store: async () => {
+    last = await freshLedger();
+    open.push(last);
+    return postgresStore(last.records);
+  },
+};
+afterEach(async () => {
+  await Promise.all(open.splice(0).map((d) => d.close()));
+});
+
+await import("../dsor/door.test");
+await import("../cross-client.test");
+
+const RECORD_TABLES = ["door_decisions", "door_proposals", "door_keys", "door_transitions", "door_approvals", "door_intents", "door_intent_outcomes", "door_confirmations", "door_documents", "door_document_uses", "door_workpapers", "door_workpaper_marks"];
+
+async function withOneApprovedPost() {
+  const w = await world();
+  const db = last as Db;
+  const p = await proposed(w);
+  const ok = await w.door.decideException(REVIEWER, { proposalId: p.id, payloadHash: p.payloadHash, decision: "approve", channel: { kind: "screen" } }).then((r) => r.ok, () => false);
+  const batch = ok ? null : await w.door.approveBatch(REVIEWER, { clientId: CLIENT_1, month: MONTH, payloadHashes: { [p.id]: p.payloadHash }, channel: { kind: "screen" } });
+  if (!ok && !batch?.ok) throw new Error("the entry could not be approved");
+  const posted = await w.door.execute(AI, { proposalId: p.id });
+  if (!posted.ok) throw new Error(`the entry could not be posted: ${posted.code}`);
+  return { w, db, p };
+}
+
+describe("the door's records in Postgres: the guards are in the database", () => {
+  it("DSOR-AUD-04b: the app's role cannot update or delete any record, in any table", async () => {
+    const { db } = await withOneApprovedPost();
+    for (const t of RECORD_TABLES) {
+      const rows = await db.records.owner(`SELECT count(*)::int AS n FROM ${t}`);
+      const upd = await db.asAppOfFirm(`UPDATE ${t} SET firm_id = firm_id`, [], FIRM_A);
+      const del = await db.asAppOfFirm(`DELETE FROM ${t}`, [], FIRM_A);
+      expect([t, upd.ok, del.ok]).toEqual([t, false, false]);
+      expect([t, upd.error, del.error].join(" ")).toContain("permission denied");
+      expect((await db.records.owner(`SELECT count(*)::int AS n FROM ${t}`))[0]?.n).toBe(rows[0]?.n);
+    }
+  });
+
+  it("DSOR-AUD-04c: the owner's update, delete or truncate of a decision is refused by the never-change rule itself", async () => {
+    const { db } = await withOneApprovedPost();
+    for (const text of ["UPDATE door_decisions SET body = '{}'::jsonb", "DELETE FROM door_decisions", "TRUNCATE door_decisions", "UPDATE door_transitions SET to_state = 'COMMITTED'", "DELETE FROM door_approvals", "DELETE FROM door_intents"]) {
+      const err = await db.records.owner(text).then(() => "changed", (e) => String((e as Error).message));
+      expect([text, err.includes("IMMUTABLE")]).toEqual([text, true]);
+    }
+  });
+
+  it("the first wall: another firm's connection, or one with no firm set, sees none of these records", async () => {
+    const { db } = await withOneApprovedPost();
+    for (const t of RECORD_TABLES) {
+      const own = await db.asAppOfFirm(`SELECT count(*)::int AS n FROM ${t}`, [], FIRM_A);
+      const other = await db.asAppOfFirm(`SELECT count(*)::int AS n FROM ${t}`, [], FIRM_B);
+      const none = await db.asAppOfFirm(`SELECT count(*)::int AS n FROM ${t}`, []);
+      expect([t, other.rows?.[0]?.n, none.rows?.[0]?.n]).toEqual([t, 0, 0]);
+      if (["door_decisions", "door_proposals", "door_transitions", "door_approvals", "door_intents"].includes(t)) expect(Number(own.rows?.[0]?.n)).toBeGreaterThan(0);
+    }
+  });
+
+  it("the first wall: a connection set to one firm cannot write a record for another", async () => {
+    const { db } = await withOneApprovedPost();
+    const r = await db.asAppOfFirm("INSERT INTO door_decisions (decision_id, n, firm_id, body) VALUES ('dec_forged', 999999, $1, '{}'::jsonb)", [FIRM_A], FIRM_B);
+    expect(r.ok).toBe(false);
+    expect(r.error).toContain("row-level security");
+  });
+
+  it("the app's role cannot change who is a member, who is assigned or what a client's settings are", async () => {
+    const { db } = await withOneApprovedPost();
+    for (const text of ["UPDATE door_members SET role = 'reviewer'", "INSERT INTO door_assignments (firm_id, user_id, client_id) VALUES ('firm-a', 'svc-ai-client-1', 'client-2')", "DELETE FROM door_assignments", "UPDATE door_firms SET exception_limit = '999999.00'", "UPDATE door_clients SET settings = '{}'::jsonb"]) {
+      const r = await db.asAppOfFirm(text, [], FIRM_A);
+      expect([text, r.ok]).toEqual([text, false]);
+    }
+  });
+
+  it("the records are still there for a new store object over the same database (a restart)", async () => {
+    const { db, p } = await withOneApprovedPost();
+    const again = postgresStore(db.records);
+    const stored = await again.proposal(FIRM_A, p.id);
+    expect(stored?.state).toBe("COMMITTED");
+    expect(stored?.entryId).toBeTruthy();
+    expect((await again.intentFor(FIRM_A, p.id))?.outcome).toBe("COMMITTED");
+    expect((await again.approval(FIRM_A, p.id))?.approverId).toBe(REVIEWER.userId);
+    expect(await again.proposal(FIRM_B, p.id)).toBeNull();
+  });
+
+  it("two moves of one entry at the same moment: one wins, and the entry has one state", async () => {
+    const w = await world();
+    const db = last as Db;
+    const p = await proposed(w);
+    const store = postgresStore(db.records);
+    const tries = await Promise.all(Array.from({ length: 6 }, (_, i) => store.moveProposal(FIRM_A, p.id, ["PENDING_APPROVAL"], i % 2 ? "REJECTED" : "EXPIRED", `actor-${i}`, "race")));
+    expect(tries.filter(Boolean)).toHaveLength(1);
+    expect(Number((await db.records.owner("SELECT count(*)::int AS n FROM door_transitions WHERE proposal_id = $1", [p.id]))[0]?.n)).toBe(1);
+    // And the database itself refuses a second row for the same step, whatever the code does.
+    const forged = await db.asAppOfFirm("INSERT INTO door_transitions (proposal_id, step, firm_id, from_state, to_state, actor, cause) VALUES ($1, 1, $2, 'PENDING_APPROVAL', 'APPROVED', 'someone', 'a second writer')", [p.id, FIRM_A], FIRM_A);
+    expect(forged.ok).toBe(false);
+    expect(forged.error).toContain("duplicate key");
+  });
+
+  it("the same key claimed six times at the same moment makes one entry", async () => {
+    const w = await world();
+    const results = await Promise.all(Array.from({ length: 6 }, () => w.door.propose(AI, { entry: routineEntry(), idempotencyKey: "same-key" })));
+    expect(results.every((r) => r.ok)).toBe(true);
+    expect(new Set(results.map((r) => (r.ok ? r.value.id : "refused"))).size).toBe(1);
+    expect(await w.store.proposals()).toHaveLength(1);
+  });
+
+  it("an intent's outcome is written once: a second, different outcome does not replace the first", async () => {
+    const { db, p } = await withOneApprovedPost();
+    const store = postgresStore(db.records);
+    const intent = await store.intentFor(FIRM_A, p.id);
+    await store.finishIntent(FIRM_A, intent?.id as string, "FAILED");
+    expect((await store.intentFor(FIRM_A, p.id))?.outcome).toBe("COMMITTED");
+    expect(await db.records.owner("SELECT outcome FROM door_intent_outcomes WHERE intent_id = $1", [intent?.id])).toEqual([{ outcome: "COMMITTED" }]);
+  });
+});

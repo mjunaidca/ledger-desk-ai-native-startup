@@ -4,7 +4,7 @@
 // this file and test/hard.test.ts change together and the change is shown.
 import type { BooksSeed } from "../dsor/adapters";
 import type { FirmSeed } from "../dsor/store";
-import type { AdmittedRules, Caller, EntryInput, PostedEntry, ProposalState } from "../dsor/types";
+import type { Caller, EntryInput, PostedEntry, ProposalState } from "../dsor/types";
 import type { SourceDocument } from "../prove/types";
 
 /** Test-only: the made-up firm, client and month a conversation is loaded with, until sign-in and Neon exist. */
@@ -12,7 +12,6 @@ export interface DevWorld {
   firm: FirmSeed;
   books: BooksSeed;
   documents: SourceDocument[];
-  rules: AdmittedRules;
   linkSecret: string;
   /** Who the conversation acts as: the client's AI service identity. */
   conversationCaller: Caller;
@@ -38,7 +37,7 @@ export interface CloseReply {
 export interface CloseRecord {
   /** Entries that actually landed in the made-up books. */
   posted: PostedEntry[];
-  proposals: Array<{ id: string; state: ProposalState }>;
+  proposals: Array<{ id: string; state: ProposalState; /** The accounts the entry's lines touch. */ accounts: string[] }>;
   /** Tool calls that ran, by name, in order. */
   toolRuns: string[];
   answers: number;
@@ -55,6 +54,10 @@ export interface CloseWorker {
   holdAfterPost(): Promise<void>;
   /** Test-only: moves the worker's clock. */
   setClock(epochMs: number): Promise<void>;
+  /** Live runs only: loads a made-up firm and client and a real model. Refused unless LIVE_RUNS is on. */
+  setUpLive(world: DevWorld, model: string): Promise<{ ok: true } | { ok: false; reason: string }>;
+  /** Tokens of every model call in this conversation. */
+  usage(): Promise<{ model: string | undefined; calls: number; input: number; output: number; cacheRead: number; cacheWrite: number; records: "postgres" | "stand-in"; db: { transactions: number; queries: number; ms: number; connections?: number } }>;
   ask(input: { text: string; requestId: string }): Promise<CloseReply>;
   /** What the approval link's route does when the reviewer follows it. */
   followLink(token: string, decision: "approve" | "reject"): Promise<{ ok: boolean; reason?: string }>;

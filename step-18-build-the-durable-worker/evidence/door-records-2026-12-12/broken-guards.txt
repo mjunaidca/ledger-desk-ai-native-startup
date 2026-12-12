@@ -1,0 +1,27 @@
+Ten guards broken on purpose, numbers 67 to 76. Seven by SQL run after the schema, three by changing the store's code; each restored after.
+72 and 73 failed no test at first. Their tests were tightened to check the database directly, and both are now caught.
+
+BREAK 67 the app's role may update and delete decisions: 1 test(s) failed
+    test/native/door-records.node.ts > the door's records in Postgres: the guards are in the database > DSOR-AUD-04b: the app's role cannot update or delete any record, in any table
+BREAK 68 the never-change rule is taken off decisions: 1 test(s) failed
+    test/native/door-records.node.ts > the door's records in Postgres: the guards are in the database > DSOR-AUD-04c: the owner's update, delete or truncate of a decision is refused by the never
+BREAK 69 the firm wall is taken off entries: 1 test(s) failed
+    test/native/door-records.node.ts > the door's records in Postgres: the guards are in the database > the first wall: another firm's connection, or one with no firm set, sees none of these rec
+BREAK 70 row-level security is not forced on decisions, and the app owns the table: 2 test(s) failed
+    test/native/door-records.node.ts > the door's records in Postgres: the guards are in the database > the first wall: a connection set to one firm cannot write a record for another
+BREAK 71 the app's role may write assignments and members: 1 test(s) failed
+    test/native/door-records.node.ts > the door's records in Postgres: the guards are in the database > the app's role cannot change who is a member, who is assigned or what a client's settings 
+BREAK 72 two writers may take the same step of one entry: 0 test(s) failed
+BREAK 73 an intent may have two outcomes: 0 test(s) failed
+BREAK 74 a claim is not held to one at a time: 1 test(s) failed
+    test/native/door-records.node.ts > the door's records in Postgres: the guards are in the database > the same key claimed six times at the same moment makes one entry
+BREAK 75 a move does not check the state it moves from: 1 test(s) failed
+    test/native/door-records.node.ts > the door's records in Postgres: the guards are in the database > two moves of one entry at the same moment: one wins, and the entry has one state
+BREAK 76 a restart loses an entry's state: transitions are not read: 26 test(s) failed
+    test/native/cross-client-ledger.node.ts > both walls, end to end on Postgres > an approved entry posts once to the client's own ledger, and the other client's ledger has no line of it
+72 and 73 again: both failed no test at first; each test now also checks the database directly.
+BREAK 72 two writers may take the same step of one entry: 1 test(s) failed
+    test/native/door-records.node.ts > the door's records in Postgres: the guards are in the database > two moves of one entry at the same moment: one wins, and the entry has one state
+BREAK 73 an intent may have two outcomes: 1 test(s) failed
+    test/native/door-records.node.ts > the door's records in Postgres: the guards are in the database > an intent's outcome is written once: a second, different outcome does not replace the firs
+BREAK (no break): 0 test(s) failed

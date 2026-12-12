@@ -27,7 +27,7 @@ const s = (v: unknown) => String(v);
 
 export function nativeLedgerAdapter(sql: LedgerSql): LedgerPort {
   async function read<T>(data: T): Promise<ReadResult<T>> {
-    return { data, meta: { adapter: "native-neon", observedAt: new Date().toISOString(), fingerprint: await fingerprintOf(data), origin: "observed" } };
+    return { data, meta: { adapter: "native-postgres", observedAt: new Date().toISOString(), fingerprint: await fingerprintOf(data), origin: "observed" } };
   }
   async function chart(q: Query): Promise<Array<Record<string, unknown>>> {
     const rows = await q("SELECT code, name, currency, control_kind FROM ledger_accounts ORDER BY code");
@@ -55,7 +55,7 @@ export function nativeLedgerAdapter(sql: LedgerSql): LedgerPort {
   const strip = ({ payloadHash: _h, ...p }: PostedEntry & { payloadHash: string }): PostedEntry => p;
 
   return {
-    name: "native-neon",
+    name: "native-postgres",
     canPost: true,
 
     trialBalance: (books, month) =>

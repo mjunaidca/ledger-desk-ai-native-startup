@@ -8,7 +8,7 @@ import { describe, expect, it } from "vitest";
 import { type ExportFile, spreadsheetExportAdapter } from "../src/dsor/adapters";
 import { createDoor } from "../src/dsor/door";
 import { memoryStore } from "../src/dsor/store";
-import type { AccountBalance } from "../src/dsor/types";
+import type { AccountBalance, LedgerLine } from "../src/dsor/types";
 import type { SourceDocument } from "../src/prove/types";
 import { type ApprovalRequest, runTool, TOOLS, type ToolContext } from "../src/tools/index";
 import { AI, FIRM_A, firmSeed, LINK_SECRET, MONTH, MONTH_END, NOW, REVIEWER, RULES } from "./kit";
@@ -82,13 +82,84 @@ const AP_AGING = [
   "",
 ].join("\r\n");
 
-const file = (csv: string, aging: { ar?: string; ap?: string } = {}): ExportFile => ({
+
+// The General Ledger report and the chart of accounts export, in the layouts QuickBooks exports them.
+// A sub-account's group is named by its short name only; amounts are in each account's own sign.
+const GL = [
+  "Sample Trades Client LLC,,,,,,,,,",
+  "General Ledger,,,,,,,,,",
+  '"November 1-30, 2026",,,,,,,,,',
+  "",
+  ",Distribution account,Transaction date,Transaction type,Num,Name,Description,Split,Amount,Balance",
+  `${BANK},,,,,,,,,`,
+  ',Beginning Balance,,,,,,,,"17,000.40"',
+  `,${BANK},11/05/2026,Payment,1886,Sample Customer One,,${AR},"2,000.00","19,000.40"`,
+  `,${BANK},11/12/2026,Bill Payment (Check),11,Sample Supply Co,,${AP},-450.00,"18,550.40"`,
+  `,${BANK},11/28/2026,Check,1042,,Reserve top-up,Processor clearing:Reserves held,-300.00,"18,250.40"`,
+  `Total for ${BANK},,,,,,,,"$1,250.00",`,
+  `${AR},,,,,,,,,`,
+  ',Beginning Balance,,,,,,,,"8,400.00"',
+  `,${AR},11/05/2026,Payment,1886,Sample Customer One,,${BANK},"-2,000.00","6,400.00"`,
+  `Total for ${AR},,,,,,,,"-$2,000.00",`,
+  "Processor clearing,,,,,,,,,",
+  ",Beginning Balance,,,,,,,,310.25",
+  "Total for Processor clearing,,,,,,,,$0.00,",
+  "Reserves held,,,,,,,,,",
+  ",Beginning Balance,,,,,,,,200.00",
+  `,Reserves held,11/28/2026,Check,1042,,Reserve top-up,${BANK},300.00,500.00`,
+  "Total for Reserves held,,,,,,,,$300.00,",
+  "Total for Processor clearing with sub-accounts,,,,,,,,$300.00,",
+  `${AP},,,,,,,,,`,
+  ',Beginning Balance,,,,,,,,"2,600.00"',
+  `,${AP},11/12/2026,Bill Payment (Check),11,Sample Supply Co,,${BANK},-450.00,"2,150.00"`,
+  `Total for ${AP},,,,,,,,-$450.00,`,
+  "Company card,,,,,,,,,",
+  ",Beginning Balance,,,,,,,,940.10",
+  "Total for Company card,,,,,,,,$0.00,",
+  "Payroll Liabilities,,,,,,,,,",
+  ',Beginning Balance,,,,,,,,"1,200.00"',
+  "Total for Payroll Liabilities,,,,,,,,$0.00,",
+  "Sales tax payable,,,,,,,,,",
+  ",Beginning Balance,,,,,,,,388.15",
+  "Total for Sales tax payable,,,,,,,,$0.00,",
+  "Vehicle loan,,,,,,,,,",
+  ',Beginning Balance,,,,,,,,"9,000.00"',
+  "Total for Vehicle loan,,,,,,,,$0.00,",
+  "Owner's equity and results,,,,,,,,,",
+  ',Beginning Balance,,,,,,,,"11,782.40"',
+  "Total for Owner's equity and results,,,,,,,,$0.00,",
+  "",
+  "",
+  "",
+  '"Accrual Basis Saturday, December 5, 2026 09:16 AM GMTZ",,,,,,,,,',
+  "",
+].join("\r\n");
+const CHART = [
+  "﻿Account number,Account name,Account type,Detail type,Description,Currency,QuickBooks balance,Bank balance",
+  `,${BANK},Bank,Checking,,USD,18250.40,`,
+  `,${AR},Accounts receivable (A/R),Accounts Receivable (A/R),,USD,6400.00,`,
+  ",Undeposited Funds,Other Current Assets,Undeposited Funds,,USD,0.00,",
+  ",Processor clearing,Other Current Assets,Other Current Assets,,USD,310.25,",
+  ",Processor clearing:Reserves held,Other Current Assets,Other Current Assets,,USD,500.00,",
+  `,${AP},Accounts payable (A/P),Accounts Payable (A/P),,USD,2150.00,`,
+  ",Company card,Credit Card,Credit Card,,USD,940.10,",
+  ",Payroll Liabilities,Other Current Liabilities,Payroll Tax Payable,,USD,1200.00,",
+  ",Sales tax payable,Other Current Liabilities,Sales Tax Payable,,USD,388.15,",
+  ",Vehicle loan,Long Term Liabilities,Notes Payable,,USD,9000.00,",
+  ",Opening Balance Equity,Equity,Opening Balance Equity,,USD,0.00,",
+  ",Owner's equity and results,Equity,Owner's Equity,,USD,11782.40,",
+  "",
+].join("\r\n");
+
+type Files = { ar?: string; ap?: string; gl?: string; chart?: string | null };
+const file = (csv: string, aging: Files = {}): ExportFile => ({
   books: { firmId: FIRM_A, clientId: QB },
   month: MONTH,
   currency: "USD",
   format: "quickbooks-report",
   trialBalanceCsv: csv,
-  ledgerCsv: "",
+  ledgerCsv: aging.gl ?? GL,
+  ...(aging.chart === null ? {} : { chartOfAccountsCsv: aging.chart ?? CHART }),
   receivablesCsv: aging.ar ?? AR_AGING,
   payablesCsv: aging.ap ?? AP_AGING,
   mapping: { account: "Account Name", name: "Account Name", debit: "Debit", credit: "Credit", totalRowLabel: "TOTAL" },
@@ -115,10 +186,10 @@ function documents(): SourceDocument[] {
   ];
 }
 
-async function qbWorld(csv = EXPORT, docs = documents(), aging: { ar?: string; ap?: string } = {}) {
+async function qbWorld(csv = EXPORT, docs = documents(), aging: Files = {}, reconAccounts?: Record<string, string>) {
   const store = memoryStore();
   const seed = firmSeed(FIRM_A);
-  seed.clients.push({ clientId: QB, adapter: "spreadsheet-export", knownVendors: [], mappingCheckAccounts: [BANK, AR, AP] });
+  seed.clients.push({ clientId: QB, adapter: "spreadsheet-export", knownVendors: [], mappingCheckAccounts: [BANK, AR, AP], ...(reconAccounts ? { reconAccounts } : {}) });
   seed.assignments.push({ userId: AI.userId, clientId: QB }, { userId: REVIEWER.userId, clientId: QB });
   await store.seed(seed);
   const sheet = spreadsheetExportAdapter([file(csv, aging)]);
@@ -325,11 +396,176 @@ describe("the aging reports of a QuickBooks export", () => {
   });
 });
 
-describe("what this export does not hold", () => {
-  it("ledger lines are refused for a QuickBooks report export, and nothing is ever written", async () => {
+describe("the General Ledger report of a QuickBooks export", () => {
+  const read = async (files: Files = {}, csv = EXPORT) => {
+    const w = await qbWorld(csv, documents(), files);
+    return w.door.read(AI, { clientId: QB, month: MONTH, what: "ledger_lines" });
+  };
+  const gl = (from: string, to: string) => {
+    if (!GL.includes(from)) throw new Error(`the test ledger has no "${from}"`);
+    return GL.replace(from, to);
+  };
+  const refusal = async (files: Files, csv = EXPORT) => {
+    const r = await read(files, csv);
+    if (r.ok) throw new Error("the ledger was read, and it should have been refused");
+    return r.message;
+  };
+  const RESERVES = "Processor clearing:Reserves held";
+
+  it("every line of the month is read with its account, its date and its amount, a debit positive and a credit negative", async () => {
+    const r = await read();
+    if (!r.ok) throw new Error(r.message);
+    const lines = r.value.data as LedgerLine[];
+    expect(lines.map((l) => [l.account, l.date, l.amount])).toEqual([
+      [BANK, "2026-11-05", "2000.00"],
+      [BANK, "2026-11-12", "-450.00"],
+      [BANK, "2026-11-28", "-300.00"],
+      [AR, "2026-11-05", "-2000.00"],
+      [RESERVES, "2026-11-28", "300.00"],
+      [AP, "2026-11-12", "450.00"],
+    ]);
+    expect(r.value.meta.origin).toBe("reported");
+  });
+
+  it("a sub-account's lines carry its full name, the one the Trial Balance uses, not the short name the ledger prints", async () => {
+    const r = await read();
+    if (!r.ok) throw new Error(r.message);
+    const accounts = (r.value.data as LedgerLine[]).map((l) => l.account);
+    expect(accounts).toContain(RESERVES);
+    expect(accounts).not.toContain("Reserves held");
+  });
+
+  it("paying a bill is a debit to payables, though the ledger prints it as a minus in the payables account's own sign", async () => {
+    const r = await read();
+    if (!r.ok) throw new Error(r.message);
+    const line = (r.value.data as LedgerLine[]).find((l) => l.account === AP);
+    expect(line?.amount).toBe("450.00");
+    expect(line?.memo).toContain("Bill Payment (Check) 11");
+    expect(line?.memo).toContain("Sample Supply Co");
+  });
+
+  it("each line has an ID that stays the same when the same file is read again, and no two lines share one", async () => {
+    const [a, b] = [await read(), await read()];
+    if (!a.ok || !b.ok) throw new Error("not read");
+    const ids = (a.value.data as LedgerLine[]).map((l) => l.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    expect((b.value.data as LedgerLine[]).map((l) => l.id)).toEqual(ids);
+  });
+
+  it("asking for one account gives that account's lines only", async () => {
     const w = await qbWorld();
-    const r = await w.door.read(AI, { clientId: QB, month: MONTH, what: "ledger_lines" });
-    expect(r.ok).toBe(false);
+    const r = await w.door.read(AI, { clientId: QB, month: MONTH, what: "ledger_lines", account: BANK });
+    if (!r.ok) throw new Error(r.message);
+    expect((r.value.data as LedgerLine[]).map((l) => l.amount)).toEqual(["2000.00", "-450.00", "-300.00"]);
+  });
+
+  it("without the chart of accounts export the ledger is refused, and the reason asks for it", async () => {
+    expect(await refusal({ chart: null })).toContain("Export the chart of accounts from QuickBooks and add it");
+  });
+
+  it("a ledger for another month, or for part of the month, is refused", async () => {
+    expect(await refusal({ gl: gl("November 1-30, 2026", "October 1-31, 2026") })).toContain("2026-11-01 to 2026-11-30");
+    expect(await refusal({ gl: gl("November 1-30, 2026", "November 1-15, 2026") })).toContain("2026-11-01 to 2026-11-30");
+    expect(await refusal({ gl: gl('"November 1-30, 2026",,,,,,,,,\r\n', "") })).toContain("does not say which days it covers");
+  });
+
+  it("an account's lines that do not add up to its own total row are refused", async () => {
+    expect(await refusal({ gl: gl(`Total for ${AR},,,,,,,,"-$2,000.00",`, `Total for ${AR},,,,,,,,"-$1,900.00",`) })).toContain(`do not add up to "Total for ${AR}"`);
+  });
+
+  it("a running balance that does not follow from the line before it is refused", async () => {
+    expect(await refusal({ gl: gl('-450.00,"18,550.40"', '-450.00,"18,650.40"') })).toContain("running balance");
+  });
+
+  it("a parent's total with sub-accounts that its accounts do not add up to is refused", async () => {
+    expect(await refusal({ gl: gl("with sub-accounts,,,,,,,,$300.00,", "with sub-accounts,,,,,,,,$350.00,") })).toContain("with sub-accounts");
+  });
+
+  it("a month whose debits do not equal its credits is refused, even when every account ties to its own totals", async () => {
+    const lopsided = gl(`${BANK},"-2,000.00","6,400.00"`, `${BANK},"-2,100.00","6,300.00"`).replace(`Total for ${AR},,,,,,,,"-$2,000.00",`, `Total for ${AR},,,,,,,,"-$2,100.00",`);
+    expect(await refusal({ gl: lopsided })).toContain("debits do not equal credits");
+  });
+
+  it("an ending balance that disagrees with the Trial Balance is refused, and the reason names the account", async () => {
+    const m = await refusal({ gl: gl(",Beginning Balance,,,,,,,,940.10", ",Beginning Balance,,,,,,,,900.10") });
+    expect(m).toContain("Company card");
+    expect(m).toContain("Trial Balance");
+  });
+
+  it("an account the chart of accounts does not list is refused, never placed by guess", async () => {
+    const m = await refusal({ gl: gl("Company card,,,,,,,,,\r\n", "Mystery account,,,,,,,,,\r\n") });
+    expect(m).toContain("Mystery account");
+    expect(m).toContain("chart of accounts");
+  });
+
+  it("an account whose type we do not know is refused, because the type decides the sign", async () => {
+    const m = await refusal({ chart: CHART.replace("Company card,Credit Card,", "Company card,Suspense,") });
+    expect(m).toContain('"Suspense"');
+  });
+
+  it("a line filed under another account's group, a date outside the month, or an amount in an odd shape is refused", async () => {
+    expect(await refusal({ gl: gl(`,${AP},11/12/2026`, `,${AR},11/12/2026`) })).toContain("under the group");
+    expect(await refusal({ gl: gl(`,${AP},11/12/2026`, `,${AP},12/02/2026`) })).toContain("2026-12-02");
+    expect(await refusal({ gl: gl("Operating bank account,300.00,500.00", "Operating bank account,(300.00),500.00") })).toContain("(300.00)");
+  });
+
+  it("a line with no amount moves nothing and is left out; a line after the last total with no group is refused", async () => {
+    const blank = gl("Total for Company card", ",Company card,11/16/2026,Inventory Adjust,,,,,,940.10\r\nTotal for Company card");
+    const r = await read({ gl: blank });
+    if (!r.ok) throw new Error(r.message);
+    expect((r.value.data as LedgerLine[]).length).toBe(6);
+    expect(await refusal({ gl: gl('"Accrual Basis', `,Vehicle loan,11/30/2026,Journal Entry,,,,,5.00,5.00\r\n"Accrual Basis`) })).toContain("outside");
+  });
+});
+
+describe("each client's own list of which account each reconciliation proves", () => {
+  // The firm sets the list once for the client. A document cannot move a reconciliation to another account.
+  const LIST = { R01: BANK, R03: "Company card", R04: "Vehicle loan", R10: AR, R11: AP };
+  const paper = async (w: Awaited<ReturnType<typeof qbWorld>>, recon: string) => {
+    const view = await w.door.month(AI, { clientId: QB, month: MONTH });
+    if (!view.ok) throw new Error(view.message);
+    return view.value.workpapers.find((p) => p.recon === recon);
+  };
+
+  it("a document that names another account than the client's list is not used, and the reason names both accounts", async () => {
+    const docs = documents().map((d) => (d.recon === "R03" ? { ...d, account: "Payroll Liabilities", balance: "-1200.00" } : d));
+    const w = await qbWorld(EXPORT, docs, {}, LIST);
+    const reply = await w.start();
+    expect(reply.text).toContain("The document for R03 is for account Payroll Liabilities, and this client's list names Company card. It was not used.");
+    const p = await paper(w, "R03");
+    expect(p?.status).toBe("missing_document");
+    expect(p?.account).toBe("Company card");
+  });
+
+  it("when a document is missing, the question names the account from the client's list, not a default code", async () => {
+    const w = await qbWorld(EXPORT, documents().filter((d) => d.recon !== "R04"), {}, LIST);
+    const reply = await w.start();
+    expect(reply.text).toContain("The document for account Vehicle loan (R04) is missing");
+    expect((await paper(w, "R04"))?.account).toBe("Vehicle loan");
+  });
+
+  it("with the list and matching documents the month proves as before", async () => {
+    const w = await qbWorld(EXPORT, documents(), {}, LIST);
+    await w.start();
+    const view = await w.door.month(AI, { clientId: QB, month: MONTH });
+    if (!view.ok) throw new Error(view.message);
+    expect(view.value.workpapers.filter((p) => p.status === "proved").length).toBe(12);
+  });
+});
+
+describe("what this export does not hold", () => {
+  // Found by the Codex review of 12 December 2026: the reader answered for any month it was asked about.
+  it("an export for November is not handed back when December is asked for", async () => {
+    const w = await qbWorld();
+    for (const what of ["trial_balance", "ledger_lines", "aging_receivable"] as const) {
+      const r = await w.door.read(AI, { clientId: QB, month: "2026-12", what });
+      expect(r.ok).toBe(false);
+      if (!r.ok) expect(r.message).toContain("The export on file is for 2026-11, not 2026-12.");
+    }
+  });
+
+  it("nothing is ever written to an export", async () => {
+    const w = await qbWorld();
     expect(w.sheet.canPost).toBe(false);
   });
 });

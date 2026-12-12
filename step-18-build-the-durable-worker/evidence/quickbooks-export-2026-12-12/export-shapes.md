@@ -22,3 +22,13 @@ Seen in the sample and worth knowing:
 - **With account numbers turned on** (I turned them on in the sample company and numbered one account): the Trial Balance prints a numbered account as number, space, name in one cell, for example `10100 Checking`. An account with no number keeps its name alone, so one file can mix both.
 - **The chart of accounts export** (from the Chart of accounts page) is a plain table with no title rows: `Account number,Account name,Account type,Detail type,Description,Currency,QuickBooks balance,Bank balance`. Sub-accounts are `Parent:Child`. It is the one export that gives each account's type, which is what the General Ledger's signs need.
 - **The General Ledger nests sub-accounts**: a parent's group, its own lines and `Total for <parent>`, then each child's group named by the child's short name only, then `Total for <parent> with sub-accounts`. The same short name appears under different parents.
+
+## The General Ledger, as the reader now takes it
+
+- The title row gives the period as `November 1-30, 2026`. There is no TOTAL row for the whole report.
+- Each account is a group: a row with its name alone, an optional `Beginning Balance` row (balance only), its lines, then `Total for <name>` with the month's net and a `$`.
+- A parent with no lines of its own has no `Total for` row, only `Total for <parent> with sub-accounts` after its children.
+- Amounts are in each account's own sign: a bill paid shows as a minus in payables. The chart of accounts export gives the type that says which way is a debit.
+- A line can have no amount (seen on inventory adjustments). It moves nothing.
+- On Intuit's sample, the month's lines add to zero once signed, and every Trial Balance account equals its ledger ending balance, income and expense accounts included.
+- Not seen: a General Ledger exported with account numbers turned on.

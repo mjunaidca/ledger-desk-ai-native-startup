@@ -217,33 +217,185 @@ function readTrialBalance(file: ExportFile): AccountBalance[] {
   return out;
 }
 
+/** "November 1-30, 2026" as its first and last day. Anything else is not a period we know. */
+function periodOf(text: string): { from: string; to: string } | null {
+  const m = /^([A-Za-z]+)\.? (\d{1,2})-(\d{1,2}), (\d{4})$/.exec(text.trim());
+  if (!m) return null;
+  const month = MONTHS.indexOf((m[1] as string).slice(0, 3).toLowerCase());
+  if (month < 0) return null;
+  const day = (d: string) => `${m[4]}-${String(month + 1).padStart(2, "0")}-${d.padStart(2, "0")}`;
+  return { from: day(m[2] as string), to: day(m[3] as string) };
+}
+
+// The General Ledger writes each amount in its account's own sign: an increase is positive.
+// The account's type, from the chart of accounts, says whether an increase is a debit or a credit.
+const DEBIT_TYPES = new Set(["Bank", "Accounts receivable (A/R)", "Other Current Assets", "Fixed Assets", "Other Assets", "Expenses", "Cost of Goods Sold", "Other Expense"]);
+const CREDIT_TYPES = new Set(["Accounts payable (A/P)", "Credit Card", "Other Current Liabilities", "Long Term Liabilities", "Equity", "Income", "Other Income"]);
+
+/** The chart of accounts export: each account's full name ("Parent:Child") and its type. */
+function readChart(text: string): Map<string, string> {
+  const bad = (why: string) => new AdapterError("MAPPING_MISMATCH", `The chart of accounts export cannot be read: ${why}.`);
+  const [header, ...rows] = parseCsv(text.replace(/^﻿/, ""));
+  const [name, type] = [header?.indexOf("Account name") ?? -1, header?.indexOf("Account type") ?? -1];
+  if (name < 0 || type < 0) throw bad('there is no header row with "Account name" and "Account type"');
+  const chart = new Map<string, string>();
+  for (const row of rows) {
+    const full = (row[name] ?? "").trim();
+    if (!full) throw bad("a row names no account");
+    if (chart.has(full)) throw bad(`two rows are both named "${full}"`);
+    chart.set(full, (row[type] ?? "").trim());
+  }
+  return chart;
+}
+
+/**
+ * A QuickBooks General Ledger report for one whole month. Each account is a group: a row with its
+ * name, an optional "Beginning Balance" row, its lines with a running balance, and "Total for".
+ * A sub-account's group follows its parent's and is named by its short name only, and the parent
+ * closes with "Total for <parent> with sub-accounts". Nothing is used until every group ties to its
+ * own totals, the month's debits equal its credits, and each ending balance equals the Trial Balance.
+ */
+function readGeneralLedger(file: ExportFile, trialBalance: AccountBalance[]): LedgerLine[] {
+  const bad = (why: string) => new AdapterError("MAPPING_MISMATCH", `The General Ledger report does not tie: ${why}.`);
+  if (!file.chartOfAccountsCsv) throw wrongExport("The General Ledger report cannot be read without this client's chart of accounts export, which gives each account's full name and type. Export the chart of accounts from QuickBooks and add it.");
+  const chart = readChart(file.chartOfAccountsCsv);
+  const all = parseCsv(file.ledgerCsv);
+  const at = all.findIndex((r) => r.includes("Distribution account") && r.includes("Transaction date") && r.includes("Amount") && r.includes("Balance"));
+  const header = all[at];
+  if (!header) throw bad(all.length ? 'there is no header row with "Distribution account", "Transaction date", "Amount" and "Balance"' : "the file is empty");
+  const wanted = { from: `${file.month}-01`, to: lastDayOf(file.month) };
+  const period = all.slice(0, at).map((r) => periodOf(r[0] ?? "")).find((x) => x !== null);
+  const again = `Export the General Ledger again for ${wanted.from} to ${wanted.to}.`;
+  if (!period) throw wrongExport(`This General Ledger report does not say which days it covers. ${again}`);
+  if (period.from !== wanted.from || period.to !== wanted.to) throw wrongExport(`This General Ledger report covers ${period.from} to ${period.to}, not the whole month. ${again}`);
+  const col = (n: string) => header.indexOf(n);
+  const [acct, date, type, num, party, desc, amount, balance] = [col("Distribution account"), col("Transaction date"), col("Transaction type"), col("Num"), col("Name"), col("Description"), col("Amount"), col("Balance")];
+  const money = (text: string) => {
+    const cents = signedReportAmount(text.replace(/^-\$/, "-"));
+    if (cents === null) throw bad(`"${text}" is not an amount in a shape we read`);
+    return cents;
+  };
+
+  interface Group { full: string; leaf: string; sign: bigint; net: bigint; under: bigint; running?: bigint; rows: number; totalled: boolean; children: number }
+  const stack: Group[] = [];
+  const ending = new Map<string, bigint>();
+  const lines: LedgerLine[] = [];
+  let monthSum = 0n;
+  // A group leaves the stack only once it is finished: its own lines totalled, and its sub-accounts closed.
+  const leave = (g: Group, by: string) => {
+    if (g.rows > 0 && !g.totalled) throw bad(`"${g.full}" has lines and no "Total for ${g.leaf}" row before ${by}`);
+    if (g.children > 0) throw bad(`"${g.full}" has sub-accounts and no "Total for ${g.leaf} with sub-accounts" row before ${by}`);
+    stack.pop();
+    const parent = stack.at(-1);
+    if (parent) parent.under += g.net + g.under;
+  };
+  for (const row of all.slice(at + 1)) {
+    const label = (row[0] ?? "").trim();
+    const top = stack.at(-1);
+    if (/^(Accrual|Cash) Basis /.test(label)) continue; // the footer line
+    if (label.startsWith("Total for ")) {
+      const name = label.slice("Total for ".length);
+      const total = money((row[amount] ?? "").trim());
+      if (name.endsWith(" with sub-accounts")) {
+        const leaf = name.slice(0, -" with sub-accounts".length);
+        while (stack.length && stack.at(-1)?.leaf !== leaf) leave(stack.at(-1) as Group, `"${label}"`);
+        const g = stack.at(-1);
+        if (!g) throw bad(`"${label}" closes a group that is not open`);
+        if (g.rows > 0 && !g.totalled) throw bad(`"${g.full}" has lines and no "Total for ${g.leaf}" row before "${label}"`);
+        if (g.net + g.under !== total) throw bad(`"${g.full}" and its sub-accounts do not add up to "${label}"`);
+        g.children = 0;
+        leave(g, `"${label}"`);
+        continue;
+      }
+      if (!top || top.leaf !== name || top.totalled) throw bad(`"${label}" does not close the group it sits in`);
+      if (top.net !== total) throw bad(`the lines of "${top.full}" do not add up to "${label}"`);
+      top.totalled = true;
+      continue;
+    }
+    if (label !== "") {
+      // A new group. It is a sub-account of the open group if the chart of accounts lists it there.
+      while (stack.length && !chart.has(`${stack.at(-1)?.full}:${label}`)) leave(stack.at(-1) as Group, `the group "${label}"`);
+      const parent = stack.at(-1);
+      const full = parent ? `${parent.full}:${label}` : label;
+      const kind = chart.get(full);
+      if (kind === undefined) throw bad(`the account "${label}" is not in the chart of accounts export`);
+      if (!DEBIT_TYPES.has(kind) && !CREDIT_TYPES.has(kind)) throw bad(`the account "${full}" has the type "${kind}", and we do not know whether that type grows by a debit or a credit`);
+      if (ending.has(full)) throw bad(`the account "${full}" has two groups`);
+      ending.set(full, 0n);
+      if (parent) parent.children++;
+      stack.push({ full, leaf: label, sign: DEBIT_TYPES.has(kind) ? 1n : -1n, net: 0n, under: 0n, rows: 0, totalled: false, children: 0 });
+      continue;
+    }
+    const where = (row[acct] ?? "").trim();
+    const balanceText = (row[balance] ?? "").trim();
+    const amountText = (row[amount] ?? "").trim();
+    if (!where && !amountText && !balanceText) continue;
+    if (!top || top.totalled) throw bad(`a line for "${where}" sits outside any account's group`);
+    if (where === "Beginning Balance") {
+      if (top.rows > 0) throw bad(`"${top.full}" has a Beginning Balance row after its lines`);
+      top.running = money(balanceText);
+      top.rows++;
+      ending.set(top.full, top.sign * top.running);
+      continue;
+    }
+    if (where !== top.leaf) throw bad(`a line for "${where}" sits under the group "${top.full}"`);
+    top.rows++;
+    const cents = amountText === "" ? 0n : money(amountText);
+    const on = usDate(row[date] ?? "");
+    if (!on) throw bad(`"${row[date] ?? ""}" is not a date in a shape we read`);
+    if (on < wanted.from || on > wanted.to) throw bad(`a line dated ${on} is outside ${wanted.from} to ${wanted.to}`);
+    if (balanceText !== "") {
+      const after = money(balanceText);
+      if (after !== (top.running ?? 0n) + cents) throw bad(`the running balance of "${top.full}" on ${on} does not follow from the line before it`);
+      top.running = after;
+    } else if (cents !== 0n) throw bad(`a line of "${top.full}" on ${on} has an amount and no running balance`);
+    ending.set(top.full, top.sign * (top.running ?? 0n));
+    if (cents === 0n) continue; // a line that moves nothing
+    top.net += cents;
+    monthSum += top.sign * cents;
+    const said = [[row[type], row[num]].map((v) => (v ?? "").trim()).filter(Boolean).join(" "), (row[party] ?? "").trim(), (row[desc] ?? "").trim()].filter(Boolean);
+    lines.push({ id: `gl:${file.month}:${top.full}:${lines.filter((l) => l.account === top.full).length + 1}`, date: on, account: top.full, amount: fromCents(top.sign * cents), memo: said.join(" · ") });
+  }
+  while (stack.length) leave(stack.at(-1) as Group, "the end of the report");
+  if (monthSum !== 0n) throw bad("across all accounts the month's debits do not equal credits");
+  // The ledger and the Trial Balance are two reports of the same books. Each account must end where the Trial Balance says.
+  const onTb = new Map(trialBalance.map((a) => [a.account, toCents(a.balance)]));
+  for (const [account, cents] of onTb) {
+    if ((ending.get(account) ?? 0n) !== cents) throw bad(`"${account}" ends the month at ${fromCents(ending.get(account) ?? 0n)} in the ledger and ${fromCents(cents)} on the Trial Balance`);
+  }
+  for (const [account, cents] of ending) {
+    if (cents !== 0n && !onTb.has(account)) throw bad(`"${account}" ends the month at ${fromCents(cents)} in the ledger and is not on the Trial Balance`);
+  }
+  return lines;
+}
+
 export function buildSpreadsheetExportAdapter(files: ExportFile[]): LedgerPort {
   const byBooks = new Map(files.map((f) => [`${f.books.firmId}/${f.books.clientId}`, f]));
-  const open = (books: BooksRef) => {
+  const open = (books: BooksRef, month?: string) => {
     const f = byBooks.get(`${books.firmId}/${books.clientId}`);
     if (!f) throw new AdapterError("NOT_FOUND", "No such books.");
+    // An export is one month's figures. It never answers for another month.
+    if (month !== undefined && f.month !== month.slice(0, 7)) throw new AdapterError("WRONG_EXPORT", `The export on file is for ${f.month}, not ${month.slice(0, 7)}.`);
     return f;
   };
   async function read<T>(data: T, file: ExportFile): Promise<ReadResult<T>> {
     // An export is what someone handed us, so its figures are reported until the reviewer confirms the source.
-    return { data, meta: { adapter: "spreadsheet-export", observedAt: new Date().toISOString(), fingerprint: await fingerprintOf(data), origin: "reported", mappingFingerprint: await fingerprintOf(file.mapping) } };
+    return { data, meta: { adapter: "spreadsheet-export", observedAt: new Date().toISOString(), fingerprint: await fingerprintOf(data), origin: "reported", mappingFingerprint: await fingerprintOf(file.mapping), sourceFingerprint: await fingerprintOf([file.month, file.currency, file.format ?? "simple", file.trialBalanceCsv, file.ledgerCsv, file.chartOfAccountsCsv ?? "", file.receivablesCsv, file.payablesCsv, file.mapping]) } };
   }
-  // The General Ledger report has its own nested layout and is not read yet.
-  const notInAReport = (file: ExportFile, what: string) => {
-    if (file.format === "quickbooks-report") throw wrongExport(`This client's books came as a QuickBooks Trial Balance report. Its ${what} are not read yet.`);
-  };
   const readOnly = () => new AdapterError("READ_ONLY", "These books are an export. Nothing is written to them.");
   return {
     name: "spreadsheet-export",
     canPost: false,
-    async trialBalance(books) {
-      const file = open(books);
+    async trialBalance(books, month) {
+      const file = open(books, month);
       return read(readTrialBalance(file), file);
     },
-    async ledgerLines(books, _month, account) {
-      const file = open(books);
-      notInAReport(file, "ledger lines");
-      readTrialBalance(file); // a mapping that does not tie stops every read
+    async ledgerLines(books, month, account) {
+      const file = open(books, month);
+      const trialBalance = readTrialBalance(file); // a mapping that does not tie stops every read
+      if (file.format === "quickbooks-report") {
+        return read(readGeneralLedger(file, trialBalance).filter((l) => !account || l.account === account), file);
+      }
       const [, ...rows] = parseCsv(file.ledgerCsv);
       const lines: LedgerLine[] = rows.map((r) => {
         const line: LedgerLine = { id: r[0] ?? "", date: r[1] ?? "", account: r[2] ?? "", amount: r[3] ?? "", memo: r[4] ?? "" };
@@ -253,8 +405,8 @@ export function buildSpreadsheetExportAdapter(files: ExportFile[]): LedgerPort {
       });
       return read(lines.filter((l) => !account || l.account === account), file);
     },
-    async agingList(books, kind) {
-      const file = open(books);
+    async agingList(books, kind, asOf) {
+      const file = open(books, asOf);
       readTrialBalance(file);
       if (file.format === "quickbooks-report") {
         return kind === "receivable"

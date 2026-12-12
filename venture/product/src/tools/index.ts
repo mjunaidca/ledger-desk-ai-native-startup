@@ -3,6 +3,7 @@
 // call these same definitions. A tool never reads or writes a client's books, or our own records
 // of them, except through the door, and it decides nothing: authority is the door's.
 import { z } from "zod";
+import { findMisfiled, proposeReclassification } from "../prepare/reclassify";
 import { signLink } from "../approval/link";
 import { batchSample } from "../approval/sample";
 import { payloadHash } from "../dsor/door";
@@ -22,7 +23,12 @@ export const BATCH_SAMPLE_SIZE = 5;
  * these in its reply itself, so the model's own words cannot turn "unknown" into "posted".
  */
 export interface Fact {
-  kind: "waiting_approval" | "outcome_unknown" | "rejected" | "expired" | "refused" | "stopped";
+  /**
+   * "note" is something the reader must not miss (a balance that does not agree, a question for a
+   * person): it is always in the reply, beside whatever else is said, and changes no status.
+   * "posted" is what the door reported as posted or handed over.
+   */
+  kind: "waiting_approval" | "outcome_unknown" | "rejected" | "expired" | "refused" | "stopped" | "note" | "posted";
   say: string;
   link?: string;
   /** Set when the link is for one exception, not for the batch. */
@@ -93,6 +99,9 @@ const paper = (w: Workpaper) =>
   (w.document ? `, document ${w.document.balance} as of ${w.document.asOf} (${w.document.origin}, pulled ${w.document.pulledAt})` : ", no document on file") +
   `, difference ${w.difference}, ${w.status.replace(/_/g, " ")}${w.draft ? ", draft: built on a reported figure" : ""}${w.booksMoved ? ", the books have moved since" : ""}${w.signedBy ? `, signed by ${w.signedBy}` : ""}`;
 
+/** One note for each balance that does not agree or has no document, so the reply always carries it. */
+const breakNotes = (workpapers: Workpaper[]): Fact[] => workpapers.filter((w) => w.status !== "proved").map((w) => ({ kind: "note", say: `Not agreed: ${paper(w)}.` }));
+
 function stage(proposals: Proposal[], workpapers: Workpaper[]): string {
   const has = (...states: string[]) => proposals.some((p) => states.includes(p.state));
   if (workpapers.length === 0 && proposals.length === 0) return "not started";
@@ -109,7 +118,7 @@ function define<S extends z.ZodType>(def: ToolDef<S>): ToolDef<S> {
 
 export const startMonth = define({
   name: "start_month",
-  description: "Start one assigned client's month: read the books, prove the twelve balances against the documents on file, and report what is ready for approval. Posts nothing.",
+  description: "Start one assigned client's month: read the books, prove the twelve balances against the documents on file, and report what is ready for approval. Posts nothing. Its result already lists every break, every question and what is waiting, so there is no need to call month_status or list_breaks straight after it.",
   roles: ["preparer", "reviewer"],
   input: Month,
   readOnly: false,
@@ -119,14 +128,18 @@ export const startMonth = define({
     const view = await ctx.door.month(ctx.caller, args);
     if (!view.ok) return refused(view);
     const waiting = view.value.proposals.filter((p) => p.state === "PENDING_APPROVAL");
+    // Lines in a holding account are asked about. The worker proposes nothing for them by itself.
+    const misfiled = await findMisfiled({ door: ctx.door, store: ctx.store }, ctx.caller, args);
     return {
       text: [
         `${plural(proved.workpapers.length, "workpaper")} prepared; ${plural(proved.breaks.length, "balance does", "balances do")} not agree.`,
         ...proved.breaks.map((b) => `Break ${b.recon}, account ${b.account}: ${b.amount}, ${b.ageDays} days old.`),
         ...proved.questions,
+        ...misfiled.questions,
         `${plural(waiting.filter((p) => p.lane === "batch").length, "entry", "entries")} for the batch approval and ${plural(waiting.filter((p) => p.lane === "exception").length, "exception")} waiting.`,
       ].join("\n"),
-      facts: [],
+      // Breaks and questions for a person are notes: the reply carries them even if the model leaves them out.
+      facts: [...breakNotes(view.value.workpapers), ...[...proved.questions, ...misfiled.questions].map((say): Fact => ({ kind: "note", say }))],
     };
   },
 });
@@ -159,7 +172,7 @@ export const listBreaks = define({
     const view = await ctx.door.month(ctx.caller, args);
     if (!view.ok) return refused(view);
     const open = view.value.workpapers.filter((w) => w.status !== "proved");
-    return { text: open.length ? open.map(paper).join("\n") : view.value.workpapers.length ? "Every balance agrees." : "The month has not been proved yet.", facts: [] };
+    return { text: open.length ? open.map(paper).join("\n") : view.value.workpapers.length ? "Every balance agrees." : "The month has not been proved yet.", facts: breakNotes(view.value.workpapers) };
   },
 });
 
@@ -293,6 +306,9 @@ export const approveBatch = define({
     const done = facts.some((f) => f.kind === "outcome_unknown") ? { posted: 0, handedOver: 0 } : await post(ctx, of("APPROVED"));
     if ("fact" in done && done.fact) facts.push(done.fact);
     const already = of("COMMITTED").length;
+    // What the door reported, stated in code: the model's own sentence about a post is never the record of it.
+    if (done.posted) facts.push({ kind: "posted", say: `${plural(done.posted, "entry", "entries")} posted to the books.` });
+    if (done.handedOver) facts.push({ kind: "posted", say: `${plural(done.handedOver, "approved entry was", "approved entries were")} returned as a file, because the books are read-only to us. Nothing was posted.` });
     return { text: [`${plural(done.posted, "entry", "entries")} posted now, ${already} posted earlier, ${done.handedOver} handed over as a file.`, ...facts.map((f) => f.say)].join("\n"), facts };
   },
 });
@@ -312,7 +328,8 @@ export const decideException = define({
       }
       return refused(r);
     }
-    return { text: r.outcome === "HANDED_OVER" ? "The books are read-only to us, so the approved entry was returned as a file." : "The approved entry was posted.", facts: [] };
+    const say = r.outcome === "HANDED_OVER" ? `Entry ${args.proposalId} was returned as a file, because the books are read-only to us. Nothing was posted.` : `Entry ${args.proposalId} was posted to the books.`;
+    return { text: say, facts: [{ kind: "posted", say }] };
   },
 });
 
@@ -352,11 +369,34 @@ export const recordExpenseTool = define({
   },
 });
 
-export const TOOLS: ToolDef[] = [startMonth, monthStatus, listBreaks, getWorkpaper, askMonth, openApproval, approveBatch, decideException, recordExpenseTool, signWorkpaper] as ToolDef[];
+export const reclassifyLineTool = define({
+  name: "reclassify_line",
+  description: "Propose moving one ledger line to the account a person named, with the document or written answer that shows it (rulebook D3.16). Use it only after a person has answered; never choose the account yourself. Posts nothing.",
+  roles: ["preparer"],
+  input: Month.extend({
+    lineId: z.string().min(1).describe("The line's ID, exactly as start_month gave it"),
+    toAccount: z.string().min(1).describe("The account the person named, from the client's chart"),
+    reason: z.string().trim().min(1).describe("What the person said, in their words"),
+    document: z.object({ name: z.string().min(1), mediaType: z.string().min(1), sha256: z.string().regex(/^[0-9a-f]{64}$/) }),
+  }),
+  readOnly: false,
+  async run(ctx, args) {
+    const r = await proposeReclassification({ door: ctx.door, store: ctx.store, rulebookVersion: ctx.rulebookVersion }, ctx.caller, args);
+    return { text: [r.status === "proposed" ? `Proposed as ${r.proposal?.id}, waiting for the reviewer's own approval.` : "Not proposed.", ...r.questions].join("\n"), facts: [] };
+  },
+});
+
+export const TOOLS: ToolDef[] = [startMonth, monthStatus, listBreaks, getWorkpaper, askMonth, openApproval, approveBatch, decideException, recordExpenseTool, reclassifyLineTool, signWorkpaper] as ToolDef[];
 
 /** Runs one tool the same way for every face: the input is checked against the tool's schema first. */
 export async function runTool(def: ToolDef, ctx: ToolContext, rawArgs: unknown): Promise<ToolResult> {
   const parsed = def.input.safeParse(rawArgs);
   if (!parsed.success) return { text: `The input was not valid: ${parsed.error.issues.map((i) => `${i.path.join(".")}: ${i.message}`).join("; ")}`, facts: [] };
+  // A tool's role list is checked here, against the role in our own records, never the caller's claim.
+  const member = await ctx.store.member(ctx.caller.firmId, ctx.caller.userId);
+  if (!member || !def.roles.includes(member.role)) {
+    const say = "This tool is not open to your role.";
+    return { text: `Refused (AUTHORIZATION_DENIED): ${say}`, facts: [{ kind: "refused", say }] };
+  }
   return def.run(ctx, parsed.data);
 }

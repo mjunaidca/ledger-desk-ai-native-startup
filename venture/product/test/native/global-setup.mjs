@@ -17,7 +17,43 @@ function binDir() {
   throw new Error("The ledger's tests need PostgreSQL 17 on this computer. Set PG_BIN to the folder that holds initdb and pg_ctl.");
 }
 
+/** A connection string with another database name in it. */
+const withDatabase = (url, database) => { const u = new URL(url); u.pathname = `/${database}`; return u.toString(); };
+
+/**
+ * The same tests against a Postgres that is already running, such as a Neon branch. Set
+ * LEDGER_TEST_DATABASE_URL to the branch's direct connection string (not the pooled one) in your
+ * own terminal. It makes its own databases, named ledger_tpl_<run> and ledger_t_<run>_..., and
+ * drops them at the end. It touches no other database. Never point it at production.
+ */
+async function remote(url) {
+  // A connection string holds a password, so a string we cannot read is never printed back.
+  try { new URL(url); } catch { throw new Error("LEDGER_TEST_DATABASE_URL is not a connection string we can read. It should start with postgresql:// and name a database."); }
+  const run = `${Date.now().toString(36)}${Math.floor(Math.random() * 1e6).toString(36)}`;
+  const template = `ledger_tpl_${run}`;
+  const connect = async (database) => { const c = new pg.Client({ connectionString: withDatabase(url, database) }); await c.connect(); return c; };
+  const home = new URL(url).pathname.slice(1) || "postgres";
+  const admin = await connect(home);
+  const { rows } = await admin.query("SELECT current_setting('server_version') AS version, (SELECT rolsuper FROM pg_roles WHERE rolname = current_user) AS superuser");
+  await admin.query(`CREATE DATABASE ${template}`);
+  const t = await connect(template);
+  await t.query(readFileSync(new URL("../../src/dsor/adapters/native/schema.sql", import.meta.url), "utf8"));
+  await t.query(readFileSync(new URL("../../src/dsor/records/schema.sql", import.meta.url), "utf8"));
+  // Here the owner is not a superuser, so it must be allowed to act as the app's role, as the Worker's connection is.
+  await t.query("DO $$ BEGIN EXECUTE format('GRANT ledger_app TO %I WITH SET TRUE', current_user); END $$");
+  if (process.env.LEDGER_TEST_BREAK) await t.query(process.env.LEDGER_TEST_BREAK);
+  await t.end();
+  process.env.LEDGER_TEST_PG = JSON.stringify({ url, run, template });
+  console.log(`\nLedger tests on a running Postgres: host ${new URL(url).hostname.replace(/^[^.]+/, "…")}, server ${rows[0].version}, owner is ${rows[0].superuser ? "" : "not "}a superuser, run ${run}\n`);
+  return async () => {
+    const { rows: left } = await admin.query("SELECT datname FROM pg_database WHERE datname = $1 OR datname LIKE $2", [template, `ledger\\_t\\_${run}\\_%`]);
+    for (const d of left) await admin.query(`DROP DATABASE IF EXISTS ${d.datname} WITH (FORCE)`);
+    await admin.end();
+  };
+}
+
 export default async function setup() {
+  if (process.env.LEDGER_TEST_DATABASE_URL) return remote(process.env.LEDGER_TEST_DATABASE_URL);
   const bin = binDir();
   // A Unix socket path may be at most about 100 characters, and macOS's own temp folder is longer
   // than that, so the folder goes in /tmp where there is one.
@@ -35,6 +71,7 @@ export default async function setup() {
   const template = new pg.Client({ host: dir, port, user: "ledger_owner", database: "ledger_template" });
   await template.connect();
   await template.query(readFileSync(new URL("../../src/dsor/adapters/native/schema.sql", import.meta.url), "utf8"));
+  await template.query(readFileSync(new URL("../../src/dsor/records/schema.sql", import.meta.url), "utf8"));
   // For breaking a guard on purpose: extra SQL run after the schema, so its test can be shown failing.
   if (process.env.LEDGER_TEST_BREAK) await template.query(process.env.LEDGER_TEST_BREAK);
   await template.end();

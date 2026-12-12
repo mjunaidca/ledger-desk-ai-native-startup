@@ -38,3 +38,43 @@ BREAK 14 aging: a vendor credit loses its minus sign: 2 test(s) failed
     test/quickbooks-export.test.ts > the aging reports of a QuickBooks export > a vendor credit is read as a negative open item, and the list adds up to the report's own TOTAL
 BREAK 15 numbers: a leading number is split off the account's name: 1 test(s) failed
     test/quickbooks-export.test.ts > a client whose QuickBooks has account numbers turned on > the account is known by the whole label QuickBooks prints, number and name together, and is never split by gu
+
+Sixteen more, for the General Ledger reader. All caught at the first try. Before running them, one test was tightened: the missing-chart test now asks for the exact sentence, because a looser match would have passed on a different refusal.
+BREAK 16 ledger: read without the chart of accounts (an empty chart stands in): 1 test(s) failed
+    test/quickbooks-export.test.ts > the General Ledger report of a QuickBooks export > without the chart of accounts export the ledger is refused, and the reason asks for it
+BREAK 17 ledger: a report for another month or part of the month is accepted: 1 test(s) failed
+    test/quickbooks-export.test.ts > the General Ledger report of a QuickBooks export > a ledger for another month, or for part of the month, is refused
+BREAK 18 ledger: an account's lines need not add up to its Total for row: 1 test(s) failed
+    test/quickbooks-export.test.ts > the General Ledger report of a QuickBooks export > an account's lines that do not add up to its own total row are refused
+BREAK 19 ledger: the running balance is not checked: 1 test(s) failed
+    test/quickbooks-export.test.ts > the General Ledger report of a QuickBooks export > a running balance that does not follow from the line before it is refused
+BREAK 20 ledger: a parent's total with sub-accounts is not checked: 1 test(s) failed
+    test/quickbooks-export.test.ts > the General Ledger report of a QuickBooks export > a parent's total with sub-accounts that its accounts do not add up to is refused
+BREAK 21 ledger: the month's debits need not equal its credits: 1 test(s) failed
+    test/quickbooks-export.test.ts > the General Ledger report of a QuickBooks export > a month whose debits do not equal its credits is refused, even when every account ties to its own totals
+BREAK 22 ledger: ending balances are not held to the Trial Balance: 1 test(s) failed
+    test/quickbooks-export.test.ts > the General Ledger report of a QuickBooks export > an ending balance that disagrees with the Trial Balance is refused, and the reason names the account
+BREAK 23 ledger: an unknown account type is read as a debit type: 1 test(s) failed
+    test/quickbooks-export.test.ts > the General Ledger report of a QuickBooks export > an account whose type we do not know is refused, because the type decides the sign
+BREAK 24 ledger: every account is read in the debit sign: 7 test(s) failed
+    test/quickbooks-export.test.ts > the General Ledger report of a QuickBooks export > a line with no amount moves nothing and is left out; a line after the last total with no group is refused
+BREAK 25 ledger: a sub-account's lines carry its short name: 2 test(s) failed
+    test/quickbooks-export.test.ts > the General Ledger report of a QuickBooks export > a sub-account's lines carry its full name, the one the Trial Balance uses, not the short name the ledger p
+BREAK 26 ledger: a line dated outside the month is accepted: 1 test(s) failed
+    test/quickbooks-export.test.ts > the General Ledger report of a QuickBooks export > a line filed under another account's group, a date outside the month, or an amount in an odd shape is refu
+BREAK 27 ledger: a line under another account's group is accepted: 1 test(s) failed
+    test/quickbooks-export.test.ts > the General Ledger report of a QuickBooks export > a line filed under another account's group, a date outside the month, or an amount in an odd shape is refu
+BREAK 28 ledger: a line after a group's total is added to that group: 1 test(s) failed
+    test/quickbooks-export.test.ts > the General Ledger report of a QuickBooks export > a line with no amount moves nothing and is left out; a line after the last total with no group is refused
+BREAK 29 ledger: a line with no amount is given out as a line: 1 test(s) failed
+    test/quickbooks-export.test.ts > the General Ledger report of a QuickBooks export > a line with no amount moves nothing and is left out; a line after the last total with no group is refused
+BREAK 30 ledger: asking for one account returns every account's lines: 1 test(s) failed
+    test/quickbooks-export.test.ts > the General Ledger report of a QuickBooks export > asking for one account gives that account's lines only
+BREAK 31 ledger: an account missing from the chart is placed at the top level as a debit account: 1 test(s) failed
+    test/quickbooks-export.test.ts > the General Ledger report of a QuickBooks export > an account the chart of accounts does not list is refused, never placed by guess
+
+Two more, for the client's own account list. Both caught at the first try:
+BREAK 32 list: a document's own account wins over the client's list: 1 test(s) failed
+    test/quickbooks-export.test.ts > each client's own list of which account each reconciliation proves > a document that names another account than the client's list is not used, and the reason
+BREAK 33 list: a missing document is asked for by the default code: 2 test(s) failed
+    test/quickbooks-export.test.ts > each client's own list of which account each reconciliation proves > a document that names another account than the client's list is not used, and the reason

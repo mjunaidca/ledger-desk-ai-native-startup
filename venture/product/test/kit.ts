@@ -5,6 +5,7 @@ import { createDoor } from "../src/dsor/door";
 import { memoryStore, type DoorStore, type FirmSeed } from "../src/dsor/store";
 import type { AdmittedRules, BooksRef, Caller, Door, EntryInput, LedgerPort } from "../src/dsor/types";
 import type { SourceDocument } from "../src/prove/types";
+import { admittedRules } from "../src/rules/admitted";
 
 export const MONTH = "2026-11";
 export const MONTH_END = "2026-11-30";
@@ -31,11 +32,8 @@ export const REVIEWER: Caller = { userId: "u-reviewer", firmId: FIRM_A, role: "r
 export const REVIEWER_2: Caller = { userId: "u-reviewer-2", firmId: FIRM_A, role: "reviewer", kind: "human" };
 export const REVIEWER_B: Caller = { userId: "u-reviewer-b", firmId: FIRM_B, role: "reviewer", kind: "human" };
 
-export const RULES: AdmittedRules = {
-  version: "1.0.0",
-  admitted: new Set(["C2.1", "C2.4", "D2.1.1", "D2.1.2", "D3.17"]),
-  batchEligible: new Set(["C2.1", "C2.4"]),
-};
+/** The rules the rulebook's build admits (src/rules/admitted.ts). Tests no longer hand the door a list of their own. */
+export const RULES: AdmittedRules = admittedRules();
 /** A rule that exists only as a draft: never admitted, so the door must refuse it. */
 export const DRAFT_RULE = "C9.9-draft";
 
@@ -171,15 +169,22 @@ export interface World {
 }
 
 /** A door over both firms, with the fake adapter for most clients and the export reader for the spreadsheet client. */
+/**
+ * The Postgres test run sets this, so the same door tests run over the Postgres record store and
+ * over our own ledger. With nothing set, every test uses the memory store and the fake adapter.
+ */
+export interface TestBackends {
+  store?: () => Promise<DoorStore>;
+  port?: (seeds: BooksSeed[]) => Promise<LedgerPort & FakeControls>;
+}
+const backends = (): TestBackends => (globalThis as { __ledgerTestBackends?: TestBackends }).__ledgerTestBackends ?? {};
+
 export async function world(opts: { store?: DoorStore } = {}): Promise<World> {
-  const store = opts.store ?? memoryStore();
+  const store = opts.store ?? (await backends().store?.()) ?? memoryStore();
   await store.seed(firmSeed(FIRM_A));
   await store.seed(firmSeed(FIRM_B));
-  const fake = fakeAdapter([
-    booksSeed({ firmId: FIRM_A, clientId: CLIENT_1 }),
-    booksSeed({ firmId: FIRM_A, clientId: CLIENT_2 }),
-    booksSeed({ firmId: FIRM_B, clientId: CLIENT_B }),
-  ]);
+  const seeds = [booksSeed({ firmId: FIRM_A, clientId: CLIENT_1 }), booksSeed({ firmId: FIRM_A, clientId: CLIENT_2 }), booksSeed({ firmId: FIRM_B, clientId: CLIENT_B })];
+  const fake = (await backends().port?.(seeds)) ?? fakeAdapter(seeds);
   const sheet = spreadsheetExportAdapter([exportFileFrom(booksSeed({ firmId: FIRM_A, clientId: CLIENT_SHEET }))]);
   const portCalls: string[] = [];
   const spy = <T extends LedgerPort>(port: T): T =>

@@ -54,8 +54,14 @@ export interface ExportFile {
   format?: "simple" | "quickbooks-report";
   /** The trial balance as CSV text, exactly as the firm supplied it. */
   trialBalanceCsv: string;
-  /** The month's lines as CSV text. */
+  /** The month's lines as CSV text. For "quickbooks-report" this is the General Ledger report for the whole month. */
   ledgerCsv: string;
+  /**
+   * For "quickbooks-report": the chart of accounts export. The General Ledger names a sub-account
+   * by its short name and writes amounts in each account's own sign, so its lines cannot be read
+   * without each account's full name and type.
+   */
+  chartOfAccountsCsv?: string;
   /** The receivables and payables aging lists as CSV text. */
   receivablesCsv: string;
   payablesCsv: string;
@@ -72,6 +78,6 @@ export function exportFileFrom(seed: BooksSeed): ExportFile {
   return buildExportFile(seed);
 }
 
-// Our own ledger is `nativeLedgerAdapter` in adapters/native-neon.ts. Its tests need a real
+// Our own ledger is `nativeLedgerAdapter` in adapters/native-postgres.ts. Its tests need a real
 // Postgres, so they run in Node (test/native/), not in the Workers test runtime.
-export { nativeLedgerAdapter } from "./adapters/native-neon";
+export { nativeLedgerAdapter } from "./adapters/native-postgres";

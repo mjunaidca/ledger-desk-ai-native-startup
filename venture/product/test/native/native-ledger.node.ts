@@ -8,7 +8,7 @@ import { BOOKS_1, BOOKS_2, contractSeeds, ledgerPortContract } from "../contract
 import { MONTH, routineEntry } from "../kit";
 import { freshLedger } from "./harness.mjs";
 
-ledgerPortContract("native-neon", async (seeds) => nativeLedgerAdapter((await freshLedger(seeds)).sql));
+ledgerPortContract("native-postgres", async (seeds) => nativeLedgerAdapter((await freshLedger(seeds)).sql));
 
 async function ledger() {
   const db = await freshLedger(contractSeeds());

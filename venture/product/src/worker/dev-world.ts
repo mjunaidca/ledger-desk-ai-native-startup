@@ -3,6 +3,7 @@
 // The real ones are Neon tables with database guards, and an adapter chosen from the client's
 // settings; they replace this file when Neon is connected.
 import { fakeAdapter } from "../dsor/adapters";
+import { postgresStore, type RecordsSql } from "../dsor/records/postgres-store";
 import { type DoorStore, memoryStore } from "../dsor/store";
 import type { LedgerPort } from "../dsor/types";
 import type { DevWorld } from "./contract";
@@ -10,6 +11,8 @@ import type { DevWorld } from "./contract";
 export interface DevState {
   world: DevWorld;
   store: DoorStore;
+  /** True when the door's records are in Postgres, not in this conversation's own storage. */
+  recordsInDatabase: boolean;
   books: LedgerPort & { posted(): import("../dsor/types").PostedEntry[] };
 }
 
@@ -38,12 +41,14 @@ function saving<T extends object>(target: T, save: () => void, after?: (method: 
   });
 }
 
-export function openDevWorld(world: DevWorld, io: { load(key: string): unknown; save(key: string, value: unknown): void; afterPost(): Promise<void> }): DevState {
+export function openDevWorld(world: DevWorld, io: { load(key: string): unknown; save(key: string, value: unknown): void; afterPost(): Promise<void> }, records?: RecordsSql): DevState {
   const store = memoryStore(io.load("store"));
   const books = fakeAdapter([world.books], io.load("books"));
   return {
     world,
-    store: saving(store, () => io.save("store", store.dump())),
+    // With a database connection the records live there, under its guards; nothing of them is kept here.
+    store: records ? postgresStore(records) : saving(store, () => io.save("store", store.dump())),
+    recordsInDatabase: !!records,
     books: saving(books, () => io.save("books", books.dump()), async (method) => {
       if (method === "postEntry") await io.afterPost();
     }),

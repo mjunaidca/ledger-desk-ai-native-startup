@@ -84,7 +84,7 @@ export async function recordExpense(
   };
   const proposed = await deps.door.propose(caller, { entry, idempotencyKey: req.idempotencyKey });
   if (!proposed.ok) return { status: "question", questions: [proposed.message], documentId };
-  await deps.store.markDocumentUsed(documentId, proposed.value.id);
+  await deps.store.markDocumentUsed(caller.firmId, documentId, proposed.value.id);
   const result: ExpenseResult = { status: proposed.value.lane === "exception" ? "waiting_single_approval" : "proposed", proposal: proposed.value, questions: [], documentId };
   if (earlier?.usedBy) result.possibleDuplicateOf = earlier.usedBy;
   return result;

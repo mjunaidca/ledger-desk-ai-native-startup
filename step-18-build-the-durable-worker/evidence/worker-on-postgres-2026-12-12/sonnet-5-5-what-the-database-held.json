@@ -1,0 +1,44 @@
+{
+  "database": "ledger_live_mxki61b42b2b29",
+  "at": "2026-12-12T15:09:20.273Z",
+  "door_firms": 50,
+  "door_members": 200,
+  "door_assignments": 400,
+  "door_decisions": 268,
+  "door_proposals": 107,
+  "door_keys": 107,
+  "door_transitions": 17,
+  "door_approvals": 5,
+  "door_intents": 5,
+  "door_intent_outcomes": 5,
+  "door_documents": 5,
+  "door_document_uses": 5,
+  "door_workpapers": 504,
+  "door_workpaper_marks": 0,
+  "firmsWithDecisions": 50,
+  "decisionsByOutcome": {
+    "ALLOW": 157,
+    "DENY": 4,
+    "REQUIRE_APPROVAL": 107
+  },
+  "proposalsByLastState": {
+    "COMMITTED": 5,
+    "REJECTED": 2
+  },
+  "intentsWithoutOutcome": 0,
+  "loginRoles": [
+    {
+      "rolname": "ledger_app",
+      "rolsuper": false,
+      "rolbypassrls": false,
+      "rolinherit": true
+    },
+    {
+      "rolname": "ledger_worker_mxki61b42b2b29",
+      "rolsuper": false,
+      "rolbypassrls": false,
+      "rolinherit": false
+    }
+  ],
+  "tablesOwnedByTheWorker": 0
+}

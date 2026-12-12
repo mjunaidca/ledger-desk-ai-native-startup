@@ -1,0 +1,12 @@
+The door's records in Postgres (12 December 2026).
+
+Tests written first, before the schema or the store existed:
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: ENOENT: no such file or directory, open 'venture/product/src/dsor/records/schema.sql'
+Serialized Error: { errno: -2, code: 'ENOENT', syscall: 'open', path: 'venture/product/src/dsor/records/schema.sql' }
+
+After the build: npm test, both runs (the second is the Postgres run: 32 ledger tests, 64 in door-records, 14 in cross-client-ledger):
+ Test Files  12 passed (12)
+      Tests  233 passed (233)
+ Test Files  3 passed (3)
+      Tests  110 passed (110)

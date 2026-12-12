@@ -81,6 +81,9 @@ export function createDoor(deps: DoorDeps): Door {
   const at = () => deps.now().toISOString();
 
   /** Runs one operation: authority first, the decision recorded before any answer, refusals included. */
+  // A rule is admitted by its own number, or as a numbered sub-rule of an admitted document (D2.1.2 under D2.1).
+  const isAdmitted = (ruleId: string) => rules.admitted.has(ruleId) || (ruleId.split(".").length === 3 && rules.admitted.has(ruleId.split(".").slice(0, 2).join(".")));
+
   async function run<T>(op: string, caller: Caller, clientId: string | null, body: (ctx: Ctx) => Promise<{ outcome: DoorOutcome; value: T; decision?: Partial<DecisionRecord>; after?: (decisionId: string) => Promise<DoorOk<T> | DoorErr | void> }>): Promise<DoorOk<T> | DoorErr> {
     const requestId = `req_${++requests}_${crypto.randomUUID()}`;
     const base = { at: at(), operation: op, callerId: caller.userId, firmId: caller.firmId, clientId: null as string | null, ruleIds: [] as string[] };
@@ -223,8 +226,8 @@ export function createDoor(deps: DoorDeps): Door {
         // confirmed that this exact export is the client's books.
         let origin: "observed" | "reported" | "confirmed" = "observed";
         if (!port.canPost) {
-          const tb = req.what === "trial_balance" ? result.meta.fingerprint : (await port.trialBalance(b, req.month)).meta.fingerprint;
-          origin = (await store.sourceConfirmed(ctx.caller.firmId, req.clientId, req.month, tb)) ? "confirmed" : "reported";
+          // The confirmation is tied to the whole export, so a change in any of its files undoes it.
+          origin = (await store.sourceConfirmed(ctx.caller.firmId, req.clientId, req.month, result.meta.sourceFingerprint ?? result.meta.fingerprint)) ? "confirmed" : "reported";
         }
         return { outcome: "READ", value: { data: result.data as unknown, meta: { ...result.meta, origin } } };
       }),
@@ -236,7 +239,7 @@ export function createDoor(deps: DoorDeps): Door {
         const hash = await payloadHash(entry);
         const evidence = { payloadHash: hash, ruleIds: [entry.ruleId], rulebookVersion: entry.rulebookVersion };
         // Rules come only from the admitted build of the rulebook.
-        if (!rules.admitted.has(entry.ruleId) || entry.rulebookVersion !== rules.version) {
+        if (!isAdmitted(entry.ruleId) || entry.rulebookVersion !== rules.version) {
           throw new Refusal("POLICY_DENIED", "The entry cites a rule that is not in the admitted rulebook.", evidence);
         }
         const [firm, client] = [await store.firm(ctx.caller.firmId), await store.client(ctx.caller.firmId, entry.clientId)];
@@ -247,19 +250,29 @@ export function createDoor(deps: DoorDeps): Door {
         if (entry.vendor && !client?.knownVendors.includes(entry.vendor)) reasons.push("new_vendor");
         if (largest > limit) reasons.push("over_limit");
         if (!rules.batchEligible.has(entry.ruleId)) reasons.push("rule_not_batchable");
-        const claim = await store.claimProposal({ firmId: ctx.caller.firmId, clientId: entry.clientId, callerId: ctx.caller.userId, operation: "propose", key: req.idempotencyKey }, hash, (id) => ({
-          id,
-          clientId: entry.clientId,
-          month: entry.month,
-          entry: structuredClone(entry),
-          payloadHash: hash,
-          state: "PENDING_APPROVAL",
-          lane: reasons.length ? "exception" : "batch",
-          exceptionReasons: reasons,
-          preparedBy: ctx.caller.userId,
-        }));
-        if (claim.status === "conflict") throw new Refusal("IDEMPOTENCY_CONFLICT", "This key was already used for a different entry.", evidence);
-        return { outcome: "PENDING_APPROVAL", value: claim.proposal, decision: { outcome: "REQUIRE_APPROVAL", ...evidence } };
+        // The decision is recorded first; the entry is saved only after it. A refusal found while
+        // saving (the key or the item is already taken) is recorded as its own decision.
+        return {
+          outcome: "PENDING_APPROVAL",
+          value: undefined as unknown as Proposal,
+          decision: { outcome: "REQUIRE_APPROVAL", ...evidence },
+          after: async (decisionId) => {
+            const claim = await store.claimProposal({ firmId: ctx.caller.firmId, clientId: entry.clientId, callerId: ctx.caller.userId, operation: "propose", key: req.idempotencyKey, ...(entry.subject ? { subject: entry.subject } : {}) }, hash, (id) => ({
+              id,
+              clientId: entry.clientId,
+              month: entry.month,
+              entry: structuredClone(entry),
+              payloadHash: hash,
+              state: "PENDING_APPROVAL",
+              lane: reasons.length ? "exception" : "batch",
+              exceptionReasons: reasons,
+              preparedBy: ctx.caller.userId,
+            }));
+            if (claim.status === "conflict") throw new Refusal("IDEMPOTENCY_CONFLICT", "This key was already used for a different entry.", evidence);
+            if (claim.status === "taken") throw new Refusal("IDEMPOTENCY_CONFLICT", `A different entry for the same item is already waiting (${claim.proposal.id}). The reviewer must reject it before another is proposed.`, evidence);
+            return { ok: true, outcome: "PENDING_APPROVAL", value: claim.proposal, decisionId, requestId: ctx.requestId };
+          },
+        };
       }),
 
     approveBatch: (caller, req) =>
@@ -281,9 +294,9 @@ export function createDoor(deps: DoorDeps): Door {
             // Only batch-lane entries ride in the batch. Exceptions keep waiting for their own approval.
             for (const p of found.filter((x) => x.lane === "batch")) {
               if (p.state === "PENDING_APPROVAL") {
-                await store.recordApproval({ proposalId: p.id, approverId: ctx.caller.userId, payloadHash: p.payloadHash, at: at(), expiresAt: now + APPROVAL_TTL_MS });
-                if (await store.moveProposal(p.id, ["PENDING_APPROVAL"], "APPROVED", ctx.caller.userId, "batch approval")) approved.push(p.id);
-              } else if ((await store.approval(p.id))?.approverId === ctx.caller.userId) {
+                await store.recordApproval(ctx.caller.firmId, { proposalId: p.id, approverId: ctx.caller.userId, payloadHash: p.payloadHash, at: at(), expiresAt: now + APPROVAL_TTL_MS });
+                if (await store.moveProposal(ctx.caller.firmId, p.id, ["PENDING_APPROVAL"], "APPROVED", ctx.caller.userId, "batch approval")) approved.push(p.id);
+              } else if ((await store.approval(ctx.caller.firmId, p.id))?.approverId === ctx.caller.userId) {
                 approved.push(p.id); // the same approval arriving twice gets the first's result
               }
             }
@@ -318,7 +331,7 @@ export function createDoor(deps: DoorDeps): Door {
           value: { rejected },
           after: async () => {
             for (const p of found) {
-              if (p.state === "REJECTED" || (await store.moveProposal(p.id, ["PENDING_APPROVAL"], "REJECTED", ctx.caller.userId, "batch rejected"))) rejected.push(p.id);
+              if (p.state === "REJECTED" || (await store.moveProposal(ctx.caller.firmId, p.id, ["PENDING_APPROVAL"], "REJECTED", ctx.caller.userId, "batch rejected"))) rejected.push(p.id);
             }
           },
         };
@@ -342,7 +355,7 @@ export function createDoor(deps: DoorDeps): Door {
           value: { expired },
           after: async () => {
             for (const p of found) {
-              if (p.state === "EXPIRED" || (await store.moveProposal(p.id, ["PENDING_APPROVAL"], "EXPIRED", "door", "nobody decided before the approval link ran out"))) expired.push(p.id);
+              if (p.state === "EXPIRED" || (await store.moveProposal(ctx.caller.firmId, p.id, ["PENDING_APPROVAL"], "EXPIRED", "door", "nobody decided before the approval link ran out"))) expired.push(p.id);
             }
           },
         };
@@ -364,7 +377,7 @@ export function createDoor(deps: DoorDeps): Door {
           outcome: "EXPIRED",
           value: { ...plain(p), state: "EXPIRED" },
           decision: evidence,
-          after: async () => void (await store.moveProposal(p.id, ["PENDING_APPROVAL"], "EXPIRED", "door", "nobody decided before the approval link ran out")),
+          after: async () => void (await store.moveProposal(ctx.caller.firmId, p.id, ["PENDING_APPROVAL"], "EXPIRED", "door", "nobody decided before the approval link ran out")),
         };
       }),
 
@@ -381,7 +394,7 @@ export function createDoor(deps: DoorDeps): Door {
         if (req.payloadHash !== p.payloadHash) throw new Refusal("APPROVAL_MISMATCH", "The decision does not match the stored entry.", evidence);
         const to = req.decision === "approve" ? "APPROVED" : "REJECTED";
         if (p.state !== "PENDING_APPROVAL") {
-          const same = p.state === to && (to === "REJECTED" || (await store.approval(p.id))?.approverId === ctx.caller.userId);
+          const same = p.state === to && (to === "REJECTED" || (await store.approval(ctx.caller.firmId, p.id))?.approverId === ctx.caller.userId);
           if (!same) throw new Refusal("CONFLICT", `This proposal is already ${p.state.toLowerCase().replace(/_/g, " ")}.`, evidence);
           return { outcome: to, value: plain(p), decision: evidence };
         }
@@ -390,8 +403,8 @@ export function createDoor(deps: DoorDeps): Door {
           value: { ...plain(p), state: to },
           decision: evidence,
           after: async () => {
-            if (to === "APPROVED") await store.recordApproval({ proposalId: p.id, approverId: ctx.caller.userId, payloadHash: p.payloadHash, at: at(), expiresAt: deps.now().getTime() + APPROVAL_TTL_MS });
-            await store.moveProposal(p.id, ["PENDING_APPROVAL"], to, ctx.caller.userId, `single ${req.decision}`);
+            if (to === "APPROVED") await store.recordApproval(ctx.caller.firmId, { proposalId: p.id, approverId: ctx.caller.userId, payloadHash: p.payloadHash, at: at(), expiresAt: deps.now().getTime() + APPROVAL_TTL_MS });
+            await store.moveProposal(ctx.caller.firmId, p.id, ["PENDING_APPROVAL"], to, ctx.caller.userId, `single ${req.decision}`);
           },
         };
       }),
@@ -407,22 +420,22 @@ export function createDoor(deps: DoorDeps): Door {
         if (p.state === "EXECUTING" && req.attemptId !== undefined && p.attemptId === req.attemptId) {
           // The same attempt is back while the entry still reads "being posted": the caller died
           // mid-post. Whether the entry landed is not known, so it is recorded as unknown, not retried.
-          await store.moveProposal(p.id, ["EXECUTING"], "OUTCOME_UNKNOWN", "door", "the attempt that was posting this entry restarted");
+          await store.moveProposal(ctx.caller.firmId, p.id, ["EXECUTING"], "OUTCOME_UNKNOWN", "door", "the attempt that was posting this entry restarted");
         }
         if (p.state === "OUTCOME_UNKNOWN" || p.state === "EXECUTING") throw refuse("OUTCOME_UNKNOWN", "It is not known whether this entry reached the books. A read of the books will settle it; nothing is posted again until then.");
         if (p.state === "PENDING_APPROVAL") throw refuse("APPROVAL_REQUIRED", "This entry has not been approved.");
         if (p.state !== "APPROVED") throw refuse("CONFLICT", `This proposal is ${p.state.toLowerCase().replace(/_/g, " ")} and cannot be posted.`);
 
         // Re-evaluation at execution (DSOR-APR-03): the approval must still stand.
-        const approval = await store.approval(p.id);
+        const approval = await store.approval(ctx.caller.firmId, p.id);
         if (!approval || approval.payloadHash !== p.payloadHash) throw refuse("APPROVAL_MISMATCH", "There is no approval matching this exact entry.");
         if (deps.now().getTime() >= approval.expiresAt) {
-          await store.moveProposal(p.id, ["APPROVED"], "EXPIRED", "door", "approval expired");
+          await store.moveProposal(ctx.caller.firmId, p.id, ["APPROVED"], "EXPIRED", "door", "approval expired");
           throw refuse("APPROVAL_EXPIRED", "The approval has expired. Propose the entry again.");
         }
-        const stillAdmitted = rules.admitted.has(p.entry.ruleId) && p.entry.rulebookVersion === rules.version;
+        const stillAdmitted = isAdmitted(p.entry.ruleId) && p.entry.rulebookVersion === rules.version;
         if (!stillAdmitted || (await store.preparedInMonth(ctx.caller.firmId, p.clientId, p.month, approval.approverId))) {
-          await store.moveProposal(p.id, ["APPROVED"], "INVALIDATED", "door", stillAdmitted ? "the approver has since prepared an entry in the month" : "the rule is no longer admitted");
+          await store.moveProposal(ctx.caller.firmId, p.id, ["APPROVED"], "INVALIDATED", "door", stillAdmitted ? "the approver has since prepared an entry in the month" : "the rule is no longer admitted");
           throw refuse("APPROVAL_INVALIDATED", "The approval no longer holds. Propose the entry again.");
         }
 
@@ -437,35 +450,35 @@ export function createDoor(deps: DoorDeps): Door {
             if (!port.canPost) {
               // Read-only books: nothing is written. The approved entry goes back as a file.
               const file = { name: `approved-entry-${p.id}.csv`, content: entryFile(p) };
-              await store.moveProposal(p.id, ["APPROVED"], "HANDED_OVER", ctx.caller.userId, "books are read-only; handed over as a file", { file });
+              await store.moveProposal(ctx.caller.firmId, p.id, ["APPROVED"], "HANDED_OVER", ctx.caller.userId, "books are read-only; handed over as a file", { file });
               return { ok: true, outcome: "HANDED_OVER", value: { proposalId: p.id, file }, decisionId, requestId: ctx.requestId };
             }
             // Only one caller gets to execute; a second one arriving now is told the outcome is not known yet.
-            if (!(await store.moveProposal(p.id, ["APPROVED"], "EXECUTING", ctx.caller.userId, "execute", req.attemptId ? { attemptId: req.attemptId } : undefined))) {
+            if (!(await store.moveProposal(ctx.caller.firmId, p.id, ["APPROVED"], "EXECUTING", ctx.caller.userId, "execute", req.attemptId ? { attemptId: req.attemptId } : undefined))) {
               return fail("OUTCOME_UNKNOWN", "This entry is being posted by another request.");
             }
             const key = `post:${p.id}`;
             // 13: the intent is durable before the adapter is asked.
-            const intent = await store.writeIntent({ at: at(), proposalId: p.id, operation: "post_entry", payloadHash: p.payloadHash, idempotencyKey: key, adapter: port.name, callerId: ctx.caller.userId });
+            const intent = await store.writeIntent(ctx.caller.firmId, { at: at(), proposalId: p.id, operation: "post_entry", payloadHash: p.payloadHash, idempotencyKey: key, adapter: port.name, callerId: ctx.caller.userId });
             try {
               const posted = await port.postEntry(b, p.entry, key);
-              await store.finishIntent(intent.id, "COMMITTED");
-              await store.moveProposal(p.id, ["EXECUTING"], "COMMITTED", "door", "posted", { entryId: posted.entryId });
+              await store.finishIntent(ctx.caller.firmId, intent.id, "COMMITTED");
+              await store.moveProposal(ctx.caller.firmId, p.id, ["EXECUTING"], "COMMITTED", "door", "posted", { entryId: posted.entryId });
               return { ok: true, outcome: "COMMITTED", value: { proposalId: p.id, entryId: posted.entryId }, decisionId, requestId: ctx.requestId };
             } catch (e) {
               if (e instanceof AdapterError && e.code === "ACCESS_REVOKED") {
                 // Refused at the books' own door before anything ran: provably not posted.
-                await store.finishIntent(intent.id, "FAILED");
-                await store.moveProposal(p.id, ["EXECUTING"], "APPROVED", "door", "access revoked before the post");
+                await store.finishIntent(ctx.caller.firmId, intent.id, "FAILED");
+                await store.moveProposal(ctx.caller.firmId, p.id, ["EXECUTING"], "APPROVED", "door", "access revoked before the post");
                 return fail("CONNECTOR_UNAVAILABLE", "Access to the client's books was revoked. Nothing was posted.");
               }
               if (e instanceof AdapterError && e.code !== "TIMEOUT") {
-                await store.finishIntent(intent.id, "FAILED");
-                await store.moveProposal(p.id, ["EXECUTING"], "FAILED", "door", `the books refused the entry: ${e.code}`);
+                await store.finishIntent(ctx.caller.firmId, intent.id, "FAILED");
+                await store.moveProposal(ctx.caller.firmId, p.id, ["EXECUTING"], "FAILED", "door", `the books refused the entry: ${e.code}`);
                 return fail("CONFLICT", `The books refused the entry: ${e.message}`);
               }
               // Anything else: we do not know. The intent keeps no outcome and reconciliation settles it.
-              await store.moveProposal(p.id, ["EXECUTING"], "OUTCOME_UNKNOWN", "door", "no answer from the books");
+              await store.moveProposal(ctx.caller.firmId, p.id, ["EXECUTING"], "OUTCOME_UNKNOWN", "door", "no answer from the books");
               return fail("OUTCOME_UNKNOWN", "It is not known whether this entry reached the books. A read of the books will settle it.");
             }
           },
@@ -481,15 +494,15 @@ export function createDoor(deps: DoorDeps): Door {
         if (p.state !== "OUTCOME_UNKNOWN") throw new Refusal("CONFLICT", "This proposal's outcome is not unknown.", evidence);
         const b = books(ctx, p.clientId);
         const found = await deps.adapterFor(b).findByKey(b, `post:${p.id}`);
-        const intent = await store.intentFor(p.id);
+        const intent = await store.intentFor(ctx.caller.firmId, p.id);
         const to = found ? "COMMITTED" : "FAILED";
         return {
           outcome: "RECONCILED",
           value: { ...plain(p), state: to },
           decision: evidence,
           after: async () => {
-            if (intent) await store.finishIntent(intent.id, to);
-            await store.moveProposal(p.id, ["OUTCOME_UNKNOWN"], to, ctx.caller.userId, "reconciliation read of the books", found ? { entryId: found.entryId } : undefined);
+            if (intent) await store.finishIntent(ctx.caller.firmId, intent.id, to);
+            await store.moveProposal(ctx.caller.firmId, p.id, ["OUTCOME_UNKNOWN"], to, ctx.caller.userId, "reconciliation read of the books", found ? { entryId: found.entryId } : undefined);
           },
         };
       }),
@@ -503,7 +516,7 @@ export function createDoor(deps: DoorDeps): Door {
         if (now.meta.mappingFingerprint && !(await store.mappingConfirmed(ctx.caller.firmId, req.clientId, now.meta.mappingFingerprint))) {
           throw new Refusal("POLICY_DENIED", "Check the column mapping first: tick the three known balances.");
         }
-        return { outcome: "CONFIRMED", value: { fingerprint: req.fingerprint }, after: async () => store.confirmSource(ctx.caller.firmId, req.clientId, req.month, req.fingerprint, ctx.caller.userId) };
+        return { outcome: "CONFIRMED", value: { fingerprint: req.fingerprint }, after: async () => store.confirmSource(ctx.caller.firmId, req.clientId, req.month, now.meta.sourceFingerprint ?? req.fingerprint, ctx.caller.userId) };
       }),
 
     mappingCheck: (caller, req) =>
@@ -529,8 +542,15 @@ export function createDoor(deps: DoorDeps): Door {
       run("attach_document", caller, req.clientId, async (ctx) => {
         if (!/^[0-9a-f]{64}$/.test(req.doc.sha256)) throw new Refusal("VALIDATION_FAILED", "The document needs a sha256 fingerprint.");
         // Evidence is kept in our own store; the client's books are not touched.
-        const saved = await store.saveDocument(ctx.caller.firmId, req.clientId, req.doc);
-        return { outcome: "ATTACHED", value: { documentId: saved.documentId } };
+        // Saved only after the decision is recorded.
+        return {
+          outcome: "ATTACHED",
+          value: { documentId: "" },
+          after: async (decisionId) => {
+            const saved = await store.saveDocument(ctx.caller.firmId, req.clientId, req.doc);
+            return { ok: true, outcome: "ATTACHED", value: { documentId: saved.documentId }, decisionId, requestId: ctx.requestId };
+          },
+        };
       }),
 
     signWorkpaper: (caller, req) =>
@@ -546,7 +566,7 @@ export function createDoor(deps: DoorDeps): Door {
         if (w.booksMoved) throw refuse("STALE_STATE", "The books have changed since this workpaper was prepared. It must be re-read first.");
         if (w.draft) throw refuse("POLICY_DENIED", "This workpaper rests on a reported figure. Confirm the source first.");
         if (w.status !== "proved") throw refuse("POLICY_DENIED", w.status === "missing_document" ? "The document for this balance is missing." : "This balance does not tie out.");
-        return { outcome: "SIGNED", value: { workpaperId: w.id, signedBy: ctx.caller.userId }, decision: evidence, after: async () => store.signWorkpaper(w.id, ctx.caller.userId, at()) };
+        return { outcome: "SIGNED", value: { workpaperId: w.id, signedBy: ctx.caller.userId }, decision: evidence, after: async () => store.signWorkpaper(ctx.caller.firmId, w.id, ctx.caller.userId, at()) };
       }),
   };
   return door;

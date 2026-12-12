@@ -22,7 +22,7 @@ export interface Caller {
 /** Where a figure came from. Assigned by the server, never by the caller. */
 export type Origin = "observed" | "reported" | "confirmed" | "inferred";
 
-export type AdapterName = "fake" | "spreadsheet-export" | "native-neon";
+export type AdapterName = "fake" | "spreadsheet-export" | "native-postgres";
 
 /** The one set of books a port call is about. Built by the door from the caller, never from tool input. */
 export interface BooksRef {
@@ -37,6 +37,8 @@ export interface EntryLine {
 }
 
 export interface EntryInput {
+  /** What the entry is about, when only one entry about it may wait at a time, such as "reclassify:2026-11:L4". */
+  subject?: string;
   clientId: string;
   /** The month the entry belongs to, as YYYY-MM. */
   month: string;
@@ -68,6 +70,12 @@ export interface ReadMeta {
   origin: Origin;
   /** Set by an adapter that reads through a column mapping: a fingerprint of that mapping. */
   mappingFingerprint?: string;
+  /**
+   * Set by an adapter that reads a supplied file: a fingerprint of everything supplied, not only of
+   * what this read returned. The reviewer's confirmation is tied to it, so a change in any part of
+   * the export makes every figure from it reported again.
+   */
+  sourceFingerprint?: string;
 }
 
 export interface ReadResult<T> {

@@ -6,6 +6,8 @@ interface LedgerDeskEnv {
   MANAGED_WORKER: DurableObjectNamespace;
   /** Test double of Anthropic's Managed Agents servers (dev only). */
   FAKE_MANAGED_AGENTS: DurableObjectNamespace<import("./managed/fake-managed-agents").FakeManagedAgents>;
+  /** The door's records in Postgres, through Hyperdrive. Without it the Worker uses the stand-in in its own storage. */
+  RECORDS_DB?: { connectionString: string };
   /** Live runs only, from the git-ignored .dev.vars. */
   ANTHROPIC_API_KEY?: string;
   MANAGED_AGENT_ID?: string;

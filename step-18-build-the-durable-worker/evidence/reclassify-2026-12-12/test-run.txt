@@ -1,0 +1,84 @@
+Reclassifying a misfiled line (rulebook D3.16). 12 December 2026.
+
+Thirteen tests written first, all failing before any code:
+     × each line in an account the firm marked as a holding account is listed, with its ID, date and amount 17ms
+     × the worker asks a person about each one and proposes nothing by itself 42ms
+     × a client with no holding accounts marked is not searched, and its ledger is not read for it 0ms
+     × a preparer not assigned to the client learns nothing about its lines 1ms
+     × the entry takes the amount out of the wrong account and puts it in the right one, on the line's own date, citing D3.16, with the document as evidence 0ms
+     × it waits for the reviewer's own approval and nothing is posted 1ms
+     × a credit sitting in a holding account is moved the other way round 0ms
+     × without a document, or without a reason, nothing is proposed: the AI never reclassifies on its own reasoning 1ms
+     × a move into or out of receivables, payables or another form account is refused, because that is made through the form, not a journal 0ms
+     × an account that is not on the client's trial balance, the same account, or a line that does not exist is asked about, never guessed 0ms
+     × the same line asked for twice gives one entry, and a second, different home for it is refused 0ms
+     × when D3.16 is not in the admitted rulebook the door refuses, and nothing is proposed 0ms
+     × a line reads the same through the door after the proposal: the books are untouched until approval 0ms
+      Tests  13 failed (13)
+
+After the code (npm test in venture/product; type check clean; architecture check passed with its 1 known exception):
+ Test Files  11 passed (11)
+      Tests  214 passed (214)
+ Test Files  1 passed (1)
+      Tests  32 passed (32)
+
+The eleventh tool, reclassify_line. Five tests written first, all failing before the tool existed:
+     × is defined once, for the preparer only, and says it posts nothing 12ms
+     × on a preparer's answer and document it proposes the entry and says it waits for its own approval 1ms
+     × a reviewer cannot use it, so the person who approves a reclassification never prepared it 1ms
+     × a call with no document or an empty reason is turned away before anything is read 0ms
+     × a refusal comes back as a question, not as a proposal 0ms
+      Tests  5 failed | 13 passed (18)
+
+After the tool and the role check in runTool (npm test; type check clean; architecture check passed with its 1 known exception):
+ Test Files  11 passed (11)
+      Tests  220 passed (220)
+ Test Files  1 passed (1)
+      Tests  32 passed (32)
+
+After the live runs (12 December 2026): replies that always carry a break, a question and a post. Tests written first:
+     × when the model opens the approval in the same request, the reply still names the break and its amount 122ms
+     × the same holds when the breaks are listed in a later request 71ms
+     × with nothing else to report, the break is stated in code and the model's own summary is kept beside it 32ms
+     × after an approved batch posts, the reply gives the count the door reported and drops the model's sentence 61ms
+      Tests  4 failed | 1 passed (5)
+
+After the fix:
+      Tests  226 passed (226)
+
+After the Codex review (12 December 2026): one waiting entry per line, and an export answers only for its own month. Tests written first:
+     × two people asking for different homes for the same line at the same moment make one entry, not two 7ms
+     × two people asking for the same home at the same moment also make one entry 1ms
+     × an export for November is not handed back when December is asked for 6ms
+      Tests  3 failed | 58 passed (61)
+
+After the fix, both runs:
+ Test Files  12 passed (12)
+      Tests  231 passed (231)
+ Test Files  1 passed (1)
+      Tests  32 passed (32)
+
+Gilsdorf round after the Codex review (12 December 2026): the confirmation tied to the whole export, and the decision recorded before anything is saved. Tests written first:
+     × a confirmed export is reported again when its ledger lines change and its trial balance does not 7ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+--
+AssertionError: expected 'confirmed' to be 'reported' // Object.is equality
+
+Expected: "reported"
+--
+      Tests  1 failed | 40 passed (41)
+   Start at  17:20:07
+   Duration  1.03s (transform 101ms, setup 0ms, import 182ms, tests 45ms, environment 0ms)
+     × DSOR-EXE-02b: when the decision cannot be recorded, no entry and no document is saved 9ms
+
+--
+AssertionError: expected [ { id: 'prop_1', …(8) } ] to have a length of +0 but got 1
+
+--
+      Tests  1 failed | 41 passed (42)
+   Start at  17:21:06
+
+After the fix, both runs:
+      Tests  233 passed (233)
+      Tests  32 passed (32)

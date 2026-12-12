@@ -164,6 +164,8 @@ Every proposed entry and every workpaper names the rule ID and the rulebook vers
 | D2.2 (the reconciliation list), twelve of its 27 rows | Rung 3: R01, R03, R04, R05, R06, R08 and R09 against a third party's statement; R07, R10, R11, R18 and R27 against the books' own lists |
 | D4 (review) | What the reviewer checks |
 
+**How the rules reach the worker (built in step 18, 12 December 2026).** `npm run rules:sync` reads `venture/ksor/build.lock.json` and writes `src/rules/admitted.generated.ts`: every rule document the build marks stable and admitted, with its fingerprint (126 today), and the build's ID. A Worker cannot read a file at run time, so the list is generated into the source, and a test fails when the two differ. The door refuses an entry that cites a rule outside the list or another build. A numbered sub-rule (D2.1.2) is admitted when its document (D2.1) is. The list of rules whose entries may ride in the batch approval is still in code, from the spec, because the rulebook has no document on it. These three choices are Claude's and I have not confirmed them (decision log). The build file says `dirty: true`: the rulebook had uncommitted changes when it was built.
+
 Two additions I proposed on 12 December 2026 are **not rules yet**: a workpaper shows the open items carried from last month, and it has a preparer field and a reviewer field. They go to the expert as proposed changes to D2.1. Claude never records an approval.
 
 ### SSoR: what one case file holds
@@ -199,10 +201,10 @@ Every command, in this order (DSoR specification, section 21): identity; firm fr
 | `quickbooks-online` | A client's QuickBooks company through our own developer app, signed in per client; Intuit's sandbox first | Later, at step 45 (my decision, 12 December 2026). Until then a client on QuickBooks comes in through Intuit's own connector in Claude or an export file, read by `spreadsheet-export`, and the reviewer confirms the source |
 | `fake` | In memory, for tests; can fail after the side effect on purpose | Slice |
 | `spreadsheet-export` | Reads an export of a client's spreadsheet books. Read and prove only: `post` is refused, and the approved entries are returned as a file for the firm to enter. Added on 12 December 2026 as a deliberate exception to my evidence rule (`decision-log.md`); it replaces the tests-only CSV loader, and tests load the made-up client through it | Slice |
-| `native-neon` | Our own ledger in Neon, for a client with no books system. Back in the slice by my step 18 Done when (12 December 2026). For these clients we hold the master copy of the books | Slice |
+| `native-postgres` | Our own ledger in Postgres (Neon in production), for a client with no books system. Back in the slice by my step 18 Done when (12 December 2026). For these clients we hold the master copy of the books | Slice |
 | Other ledgers | Where a firm's clients keep other books | Later, only on evidence (`scope.md`) |
 
-One contract test suite holds every adapter to the same behaviour: the same made-up client loaded through `fake`, `spreadsheet-export` and `native-neon` must give the same figures. The contract differs in one place on purpose: the spreadsheet adapter refuses to post.
+One contract test suite holds every adapter to the same behaviour: the same made-up client loaded through `fake`, `spreadsheet-export` and `native-postgres` must give the same figures. The contract differs in one place on purpose: the spreadsheet adapter refuses to post.
 
 **Back on the academy's order (my decision, 12 December 2026):** the native and fake adapters are built in step 18, with the export reader beside them, and our own QuickBooks adapter is the first external adapter in step 45. Until then a client on QuickBooks comes in through Intuit's own connector or an export file, and those figures are reported until the reviewer confirms the source.
 
@@ -244,6 +246,17 @@ Plain PostgreSQL 17.7 on a throwaway local server, made-up data (two firms; one 
 | The honest path: a reviewer who prepared nothing approves, the entry posts once, a clean workpaper is signed | Yes: works | |
 
 **Not tested yet:** anything against QuickBooks itself (a timed-out post, a revoked sign-in, books changed by another writer); Neon's HTTP driver and pooler (step 18); Better Auth's real tables (step 20); speed with many rows (step 30). The spike binds one approval to one entry; a batch approval is many such rows in one transaction, which is not tested as a batch.
+
+### The door's records in Postgres (built in step 18, 12 December 2026)
+
+The door's own records (decisions, proposals, approvals, intents, documents, workpapers) have a Postgres store (`src/dsor/records/`) beside the stand-in kept in a conversation's own storage. The Worker uses Postgres when it has the `RECORDS_DB` binding and the stand-in when it does not.
+
+- **Insert-only.** No table is ever updated or deleted. An entry's state is its last transition row; an outcome, a document's use and a signature are rows written once. The app's role has SELECT and INSERT only, and a trigger refuses a change even by the owner.
+- **The first wall is a database rule:** forced row-level security on every table, the firm set for each transaction.
+- **The second wall for these records is in the door's code,** checked on every call against an assignments table the app's role cannot write. For the ledger's own tables it is a database rule. Not yet a database rule here.
+- **The Worker's login** (`src/db/records-connection.ts`) is `ledger_worker`: not the owner, owns no table, cannot pass row-level security, and can read nothing on its own. Each transaction steps into the app's role and sets one firm, for that transaction only. A firm's set-up (members, clients, assignments) can be written only by the owner, outside the Worker.
+- **Through Hyperdrive, by my choice.** So far only the local binding has run, which connects straight to the database. The pooled service is made in the Cloudflare account before the first deploy, and whether a transaction's role and firm setting hold through it is not tested yet.
+- **Tested:** the door's and the cross-client suites run unchanged over this store on plain Postgres 17, and the fifty live jobs ran with their records on a Neon dev branch (`step-18-build-the-durable-worker/evidence/worker-on-postgres-2026-12-12/`).
 
 ### What Intuit's documentation shows (read 12 December 2026, not run)
 
@@ -299,7 +312,7 @@ My requirement (9 December 2026, `NOTES.md`): the product must grow towards a fu
 | Setting | In the slice | Later |
 | --- | --- | --- |
 | Rule set | Rulebook v1 (a US contractor on QuickBooks) | Other approved rule sets, each written and approved by a qualified person first |
-| Ledger adapter | `native-neon` or `spreadsheet-export` | `quickbooks-online` at step 45; others on evidence |
+| Ledger adapter | `native-postgres` or `spreadsheet-export` | `quickbooks-online` at step 45; others on evidence |
 | Currency | `USD` | A client's home currency; foreign-currency lines need an approved rule first |
 | Rulebook version | The admitted build | Pinned per client, so a new version is adopted on purpose |
 | The firm's limit for exceptions | One figure per firm | Per client |

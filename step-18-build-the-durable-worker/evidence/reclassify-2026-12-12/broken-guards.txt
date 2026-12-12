@@ -1,0 +1,86 @@
+Fourteen guards broken on purpose, one at a time, each file restored and compared after.
+Thirteen were caught at the first try. Number 47 took three tries: the test first asserted too little, and then it turned out never to reach the door, because the second client had no holding accounts marked. Both faults were in the test and are fixed.
+
+BREAK 34 reclassify: no document is needed: 1 test(s) failed
+    test/reclassify.test.ts > reclassifying one line on a person's answer and a document > without a document, or without a reason, nothing is proposed: the AI never reclassifies on its own reas
+BREAK 35 reclassify: no answer from a person is needed: 1 test(s) failed
+    test/reclassify.test.ts > reclassifying one line on a person's answer and a document > without a document, or without a reason, nothing is proposed: the AI never reclassifies on its own reas
+BREAK 36 reclassify: receivables, payables and form accounts may be moved by journal: 1 test(s) failed
+    test/reclassify.test.ts > reclassifying one line on a person's answer and a document > a move into or out of receivables, payables or another form account is refused, because that is made th
+BREAK 37 reclassify: a line may be moved into another holding account: 1 test(s) failed
+    test/reclassify.test.ts > reclassifying one line on a person's answer and a document > an account that is not on the client's trial balance, the same account, or a line that does not exist i
+BREAK 38 reclassify: an account not on the trial balance is accepted: 1 test(s) failed
+    test/reclassify.test.ts > reclassifying one line on a person's answer and a document > an account that is not on the client's trial balance, the same account, or a line that does not exist i
+BREAK 39 reclassify: the wrong account is debited again instead of credited: 5 test(s) failed
+    test/reclassify.test.ts > reclassifying one line on a person's answer and a document > a credit sitting in a holding account is moved the other way round
+BREAK 40 reclassify: the entry is dated the month's first day, not the line's date: 1 test(s) failed
+    test/reclassify.test.ts > reclassifying one line on a person's answer and a document > the entry takes the amount out of the wrong account and puts it in the right one, on the line's own dat
+BREAK 41 reclassify: a second, different home for the same line is proposed too: 1 test(s) failed
+    test/reclassify.test.ts > reclassifying one line on a person's answer and a document > the same line asked for twice gives one entry, and a second, different home for it is refused
+BREAK 42 find: every line of the month is listed, not only holding accounts: 1 test(s) failed
+    test/reclassify.test.ts > finding lines that sit in a holding account > each line in an account the firm marked as a holding account is listed, with its ID, date and amount
+BREAK 43 start_month says nothing about lines in holding accounts: 1 test(s) failed
+    test/reclassify.test.ts > finding lines that sit in a holding account > the worker asks a person about each one and proposes nothing by itself
+BREAK 44 reclassify: the entry cites a batch rule and rides in the batch approval: 4 test(s) failed
+    test/reclassify.test.ts > reclassifying one line on a person's answer and a document > it waits for the reviewer's own approval and nothing is posted
+BREAK 45 reclassify: the document is not kept as evidence: 1 test(s) failed
+    test/reclassify.test.ts > reclassifying one line on a person's answer and a document > the entry takes the amount out of the wrong account and puts it in the right one, on the line's own dat
+BREAK 46 find: a client with no holding accounts has its ledger read anyway: 1 test(s) failed
+    test/reclassify.test.ts > finding lines that sit in a holding account > a client with no holding accounts marked is not searched, and its ledger is not read for it
+BREAK 47 find: a refusal for an unassigned caller is passed on with its details: 0 test(s) failed
+BREAK 47 again, after the test was tightened to expect no question at all: 0 test(s) failed
+BREAK 47 a third time, after finding the test never reached the door (the other client had no holding accounts marked): 1 test(s) failed
+    test/reclassify.test.ts > finding lines that sit in a holding account > a preparer not assigned to the client learns nothing about its lines
+
+Four more, for the tool and the role check:
+BREAK 48 tools: a tool's role list is not enforced: 1 test(s) failed
+    test/reclassify.test.ts > reclassify_line, the eleventh tool (added by my decision of 12 December 2026) > a reviewer cannot use it, so the person who approves a reclassification never prepar
+BREAK 49 tools: the role is taken from the caller's own claim, not our records: 0 test(s) failed
+BREAK 50 reclassify_line: a refusal is reported as proposed: 1 test(s) failed
+    test/reclassify.test.ts > reclassify_line, the eleventh tool (added by my decision of 12 December 2026) > a refusal comes back as a question, not as a proposal
+BREAK 51 reclassify_line: open to the reviewer as well: 2 test(s) failed
+    test/reclassify.test.ts > reclassify_line, the eleventh tool (added by my decision of 12 December 2026) > a reviewer cannot use it, so the person who approves a reclassification never prepar
+BREAK 49 again, after a test was added for a caller who claims another role: 1 test(s) failed
+    test/reclassify.test.ts > reclassify_line, the eleventh tool (added by my decision of 12 December 2026) > a reviewer who claims to be a preparer is still refused, because the role comes from
+
+Seven more, for the reply and the live set-up. Number 58 failed no test at first; a test was added and it is now caught:
+BREAK 52 reply: start_month reports no breaks as notes: 2 test(s) failed
+    test/reply-facts.test.ts > a break is always in the reply > when the model opens the approval in the same request, the reply still names the break and its amount
+BREAK 53 reply: list_breaks reports no breaks as notes: 1 test(s) failed
+    test/reply-facts.test.ts > a break is always in the reply > the same holds when the breaks are listed in a later request
+BREAK 54 reply: a note makes the worker drop the model's own summary: 1 test(s) failed
+    test/reply-facts.test.ts > a break is always in the reply > with nothing else to report, the break is stated in code and the model's own summary is kept beside it
+BREAK 55 reply: a note changes the status to stopped: 3 test(s) failed
+    test/hard.test.ts > approval by exception: each exception has its own signed link > the exception's own link approves it alone, and then it posts once
+BREAK 56 reply: a post is not reported in code: 1 test(s) failed
+    test/reply-facts.test.ts > what was posted is stated in code, not in the model's words > after an approved batch posts, the reply gives the count the door reported and drops the mo
+BREAK 57 live: set-up works with LIVE_RUNS off: 1 test(s) failed
+    test/live-guard.test.ts > the close worker's live set-up > refuses unless LIVE_RUNS is on, so a test or a deployed Worker can never spend
+BREAK 58 reply: a question about a holding-account line is not a note: 0 test(s) failed
+BREAK 58 again, after a test was added for a holding-account line: 1 test(s) failed
+    test/reply-facts.test.ts > a break is always in the reply > a line sitting in a holding account is asked about in the reply, even when the model only says it sent the month
+
+Five more, after the Codex review. All caught at once:
+BREAK 59 claim: two entries about one line may wait at once: 2 test(s) failed
+    test/reclassify.test.ts > reclassifying one line on a person's answer and a document > two people asking for different homes for the same line at the same moment make one entry, no
+BREAK 60 claim: a rejected entry still blocks the line for ever: 1 test(s) failed
+    test/reclassify.test.ts > reclassifying one line on a person's answer and a document > after the reviewer rejects a reclassification, the line can be proposed again
+BREAK 61 export: an export answers for any month: 1 test(s) failed
+    test/quickbooks-export.test.ts > what this export does not hold > an export for November is not handed back when December is asked for
+BREAK 62 reclassify: the same move asked by a second person at the same moment is turned away: 1 test(s) failed
+    test/reclassify.test.ts > reclassifying one line on a person's answer and a document > two people asking for the same home at the same moment also make one entry
+BREAK 63 live: set-up loads a real model with LIVE_RUNS off: 1 test(s) failed
+    test/live-guard.test.ts > the close worker's live set-up > refuses unless LIVE_RUNS is on, so a test or a deployed Worker can never spend
+
+Three more, for the Gilsdorf round:
+BREAK 64 export: the confirmation is tied to the trial balance file alone: 1 test(s) failed
+    test/failure-cases.test.ts > case 14, the swapped columns: three known balances (my decision, 12 December 2026) > a confirmed export is reported again when its ledger lin
+BREAK 65 door: an entry is saved before its decision is recorded: 4 test(s) failed
+    test/hard.test.ts > approval by exception: each exception has its own signed link > after the deadline the alarm marks the exception expired too, and its link is refused
+BREAK 66 door: a document is saved before its decision is recorded: 0 test(s) failed
+65 and 66 again: the first try at 65 did not break the guard itself, and 66 failed no test until its check was tightened.
+BREAK 65 door: an entry is saved before its decision is recorded: 5 test(s) failed
+    test/dsor/door.test.ts > the command pipeline (section 21) > DSOR-EXE-02b: when the decision cannot be recorded, no entry and no document is saved
+    test/hard.test.ts > approval by exception: each exception has its own signed link > after the deadline the alarm marks the exception expired too, and its link is refused
+BREAK 66 door: a document is saved before its decision is recorded: 1 test(s) failed
+    test/dsor/door.test.ts > the command pipeline (section 21) > DSOR-EXE-02b: when the decision cannot be recorded, no entry and no document is saved

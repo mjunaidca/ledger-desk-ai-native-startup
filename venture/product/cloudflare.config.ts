@@ -22,6 +22,10 @@ export default defineConfig({
 			// Test double of Anthropic's Managed Agents servers (recorded tests only).
 			FAKE_MANAGED_AGENTS: bindings.durableObject({ worker: WORKER, exportName: "FakeManagedAgents" }),
 		},
+		// Not bound here yet: RECORDS_DB, the Hyperdrive binding for the door's records in Postgres
+		// (src/db/records-connection.ts). A Hyperdrive configuration is made in the Cloudflare account with
+		// the ledger_worker login, by the founder, before the first deploy. Until then only the live test
+		// run binds it (vitest.live.config.ts), and without it the Worker uses the stand-in in its own storage.
 		// Replaces the old `migrations` block (tags v1 and v2, all new_sqlite_classes).
 		exports: {
 			CloseWorker: exports.durableObject({ storage: "sqlite" }),

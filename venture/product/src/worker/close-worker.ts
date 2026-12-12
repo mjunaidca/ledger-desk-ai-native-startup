@@ -1,5 +1,5 @@
 // The close worker: one Durable Object per conversation, on Pi Durable. It gives the model the
-// ten tools of src/tools/ and nothing else. Every tool goes through the door.
+// eleven tools of src/tools/ and nothing else. Every tool goes through the door.
 // Pi docs read first (12 December 2026): node_modules/agents/docs/harnesses/pi.md ("Work with
 // sessions", "Tools that wait", "How recovery works"), node_modules/agents/docs/lifecycle.md
 // ("The job queue") and node_modules/@earendil-works/pi-durable/README.md ("Tools that park").
@@ -11,11 +11,16 @@
 import { DurableObject } from "cloudflare:workers";
 import { createModels } from "@earendil-works/pi-ai/models";
 import { fauxAssistantMessage, fauxProvider, fauxText, fauxToolCall, InMemoryCredentialStore } from "@earendil-works/pi-ai";
+import { anthropicProvider } from "@earendil-works/pi-ai/providers/anthropic";
+import { checkLiveModel } from "../prices";
 import { createRegistry, Harness, type ToolRegistration } from "@earendil-works/pi-durable";
 import { PiHarness } from "agents/harness/pi";
 import { Lifecycle, LifecycleCapability } from "agents/lifecycle";
 import { z } from "zod";
 import { readLink, verifyLink } from "../approval/link";
+import { type Meter, recordsOver } from "../db/records-connection";
+import type { RecordsSql } from "../dsor/records/postgres-store";
+import { admittedRules } from "../rules/admitted";
 import { createDoor } from "../dsor/door";
 import type { Caller, Door } from "../dsor/types";
 import { type ApprovalRequest, type Fact, runTool, TOOLS, type ToolContext, type ToolResult } from "../tools/index";
@@ -46,11 +51,18 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
   /** Test-only: the next post lands in the books and then the object stops. */
   private stopAfterNextPost = false;
   private dev: DevState | undefined;
+  private recordsSql: (RecordsSql & { close(): Promise<void> }) | undefined;
+  private dbMeter: Meter = { transactions: 0, queries: 0, ms: 0, connections: 0 };
 
   harness = new PiHarness({
     harness: async ({ storage, context, instrument }) => {
-      const models = createModels({ credentials: new InMemoryCredentialStore() });
+      // Live runs: Claude through the key in the environment (never in code). Tests: the recorded provider only.
+      const credentials = new InMemoryCredentialStore();
+      const key = this.env.LIVE_RUNS === "on" ? this.env.ANTHROPIC_API_KEY : undefined;
+      if (key) await credentials.modify("anthropic", async () => ({ type: "api_key", key }));
+      const models = createModels({ credentials });
       models.setProvider(this.faux.provider);
+      if (key) models.setProvider(anthropicProvider());
       return Harness.open(storage, instrument({ models, registry: this.registry }), context);
     },
     defaults: { model: { provider: "recorded", id: "recorded-claude" }, maxTurns: 8 },
@@ -88,12 +100,32 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
         this.ctx.abort("test: stopped after the post landed");
         await new Promise<never>(() => {});
       },
-    });
+    }, this.records());
     return this.dev;
+  }
+  /** The door's records in Postgres, when this Worker has the database binding. Otherwise the stand-in. */
+  private records(): RecordsSql | undefined {
+    const url = this.env.RECORDS_DB?.connectionString;
+    if (!url) return undefined;
+    this.recordsSql ??= recordsOver(url, this.dbMeter);
+    return this.recordsSql;
+  }
+  /** Every entry proposed for this conversation's client and month. */
+  private async proposals() {
+    const w = this.world();
+    return w.store.proposalsFor(w.world.firm.firmId, w.world.books.books.clientId, w.world.books.month);
+  }
+  /** The firm's set-up: loaded here for the stand-in; in the database only its owner can write it. */
+  private async loadFirm(world: DevWorld): Promise<string | null> {
+    const w = this.world();
+    if (!w.recordsInDatabase) { await w.store.seed(world.firm); return null; }
+    const c = world.conversationCaller;
+    const known = (await w.store.member(c.firmId, c.userId)) && (await w.store.assigned(c.firmId, c.userId, world.books.books.clientId));
+    return known ? null : "This firm and client are not set up in the database. Only the database's owner can set them up; the Worker cannot.";
   }
   private door(): Door {
     const w = this.world();
-    return createDoor({ store: w.store, adapterFor: () => w.books, rules: w.world.rules, linkSecret: w.world.linkSecret, now: () => this.now() });
+    return createDoor({ store: w.store, adapterFor: () => w.books, rules: admittedRules(), linkSecret: w.world.linkSecret, now: () => this.now() });
   }
 
   // ---------- tools ----------
@@ -121,7 +153,7 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
           door: this.door(),
           store: w.store,
           caller: w.world.conversationCaller,
-          rulebookVersion: w.world.rules.version,
+          rulebookVersion: admittedRules().version,
           linkSecret: w.world.linkSecret,
           now: () => this.now(),
           documents: async (clientId, month) => w.world.documents.filter(() => clientId === w.world.books.books.clientId && month === w.world.books.month),
@@ -217,17 +249,21 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
   // ---------- the conversation ----------
 
   async ask(input: { text: string; requestId: string }): Promise<CloseReply> {
+    await this.useLiveModelOnce();
     // The request's ID is kept with its transcript entry, so its own tool calls can be found again
     // after a restart. Pi reads the text as a user message either way.
     await this.harness.submit(input.text, { operationId: input.requestId, entry: { kind: "app.request", data: { operationId: input.requestId } } });
     const r = await this.harness.wait(input.requestId);
     const facts = await this.factsOf(input.requestId);
     const worst = (kind: Fact["kind"]) => facts.find((f) => f.kind === kind);
-    const status: CloseReply["status"] = worst("outcome_unknown") ? "outcome_unknown" : worst("waiting_approval") ? "waiting_approval" : facts.length ? "stopped" : "done";
+    // A note (a break, a question for a person) and a post the door reported change no status.
+    const hard = facts.filter((f) => f.kind !== "note");
+    const status: CloseReply["status"] = worst("outcome_unknown") ? "outcome_unknown" : worst("waiting_approval") ? "waiting_approval" : hard.some((f) => f.kind !== "posted") ? "stopped" : "done";
     // The facts are written in code. When a tool reported any, they are the whole answer and the
     // model's own sentence is dropped: it cannot be checked, and it may say "sent" when nothing was.
     const modelText = r.status === "done" ? (r.text ?? "") : "";
-    const keepModelText = facts.length === 0;
+    // Notes are always in the answer, and the model's sentence stays beside them when nothing else was reported.
+    const keepModelText = hard.length === 0;
     const answer = [...new Set(facts.map((f) => f.say)), ...(keepModelText && modelText ? [modelText] : [])].join("\n") || "The worker could not answer.";
     const link = facts.find((f) => f.link && !f.proposalId)?.link;
     const single = new Map(facts.filter((f) => f.link && f.proposalId).map((f) => [f.proposalId as string, f.link as string]));
@@ -262,10 +298,10 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
     const w = this.world();
     const door = this.door();
     const cutOff = this.ctx.storage.sql.exec<Row>("SELECT call_id FROM tool_calls WHERE finished = 0").toArray().map((r) => String(r.call_id));
-    for (const p of await w.store.proposals()) {
+    for (const p of await this.proposals()) {
       if (p.state === "EXECUTING") for (const call of cutOff) await door.execute(w.world.conversationCaller, { proposalId: p.id, attemptId: `${call}:${p.id}` });
     }
-    for (const p of await w.store.proposals()) {
+    for (const p of await this.proposals()) {
       if (p.state === "OUTCOME_UNKNOWN") await door.reconcileUnknown(w.world.signedInReviewer, { proposalId: p.id });
     }
   }
@@ -277,7 +313,7 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
     const answers = ((await this.harness.messages()) as unknown[]).filter(isFinalAnswer).length;
     return {
       posted: w.books.posted(),
-      proposals: (await w.store.proposals()).map((p) => ({ id: p.id, state: p.state })),
+      proposals: (await this.proposals()).map((p) => ({ id: p.id, state: p.state, accounts: p.entry.lines.map((l) => l.account) })),
       toolRuns,
       answers,
       running: pending.length > 0,
@@ -307,7 +343,8 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
     if (this.setting("dev-world")) return;
     this.ctx.storage.kv.put("dev-world", world);
     const w = this.world();
-    await w.store.seed(world.firm);
+    const refused = await this.loadFirm(world);
+    if (refused) throw new Error(refused);
     const door = this.door();
     // Entries already prepared for the month, proposed through the door as the AI preparer.
     for (const [i, entry] of world.prepared.entries()) {
@@ -315,6 +352,42 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
       if (!r.ok) throw new Error(`the made-up month could not be loaded: ${r.code} ${r.message}`);
     }
   }
+  // ---------- live runs only (a real model; spends money) ----------
+
+  /** Loads a made-up firm and client and a real model. Refused unless LIVE_RUNS is on and a key is set. */
+  async setUpLive(world: DevWorld, model: string): Promise<{ ok: true } | { ok: false; reason: string }> {
+    if (this.env.LIVE_RUNS !== "on" || !this.env.ANTHROPIC_API_KEY) return { ok: false, reason: "Live runs are off: LIVE_RUNS is not on, or there is no key." };
+    if (this.setting("dev-world")) return { ok: false, reason: "This conversation is already loaded." };
+    this.ctx.storage.kv.put("live-model", checkLiveModel(model));
+    this.ctx.storage.kv.put("dev-world", world);
+    const w = this.world();
+    const refused = await this.loadFirm(world);
+    if (refused) { this.ctx.storage.kv.delete("dev-world"); this.dev = undefined; return { ok: false, reason: refused }; }
+    const door = this.door();
+    for (const [i, entry] of world.prepared.entries()) {
+      const r = await door.propose(world.conversationCaller, { entry, idempotencyKey: `prepared-${i}` });
+      if (!r.ok) throw new Error(`the made-up month could not be loaded: ${r.code} ${r.message}`);
+    }
+    return { ok: true };
+  }
+  private async useLiveModelOnce(): Promise<void> {
+    const id = this.setting<string>("live-model");
+    if (!id || this.setting("live-model-set")) return;
+    const root = await this.harness.root();
+    await root.session.setModel({ provider: "anthropic", id });
+    this.ctx.storage.kv.put("live-model-set", true);
+  }
+  /** Tokens of every model call in this conversation, as Pi stored them, and each call's stop reason. */
+  async usage(): Promise<{ model: string | undefined; calls: number; input: number; output: number; cacheRead: number; cacheWrite: number; records: "postgres" | "stand-in"; db: Meter }> {
+    const out = { model: this.setting<string>("live-model"), calls: 0, input: 0, output: 0, cacheRead: 0, cacheWrite: 0, records: this.world().recordsInDatabase ? ("postgres" as const) : ("stand-in" as const), db: { ...this.dbMeter } };
+    for (const e of (await this.harness.messages()) as unknown[]) {
+      const u = (findMessage(e, "assistant") as { usage?: { input: number; output: number; cacheRead?: number; cacheWrite?: number } } | undefined)?.usage;
+      if (!u) continue;
+      out.calls += 1; out.input += u.input; out.output += u.output; out.cacheRead += u.cacheRead ?? 0; out.cacheWrite += u.cacheWrite ?? 0;
+    }
+    return out;
+  }
+
   async holdAfterPost(): Promise<void> {
     this.stopAfterNextPost = true;
   }

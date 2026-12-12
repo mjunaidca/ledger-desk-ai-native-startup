@@ -14,3 +14,14 @@ describe("live endpoints", () => {
     expect(res.status).toBe(404);
   });
 });
+
+// The close worker can be loaded with a real model only where live runs are switched on.
+describe("the close worker's live set-up", () => {
+  it("refuses unless LIVE_RUNS is on, so a test or a deployed Worker can never spend", async () => {
+    const ns = (env as unknown as { CLOSE_WORKER: DurableObjectNamespace }).CLOSE_WORKER;
+    const stub = ns.get(ns.idFromName("live-guard")) as unknown as { setUpLive(world: unknown, model: string): Promise<{ ok: boolean; reason?: string }> };
+    const r = await stub.setUpLive({}, "claude-sonnet-5-5");
+    expect(r.ok).toBe(false);
+    expect(r.reason).toContain("Live runs are off");
+  });
+});

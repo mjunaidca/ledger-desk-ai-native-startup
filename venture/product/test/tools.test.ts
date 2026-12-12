@@ -1,4 +1,4 @@
-// The ten tools, run the way a face runs them, over the made-up firm. These were written after
+// The eleven tools (reclassify_line was added on 12 December 2026 and is tested in reclassify.test.ts), run the way a face runs them, over the made-up firm. These were written after
 // the tools (stage 5), unlike the door and worker tests, to cover the six tools the hard tests
 // do not reach. The core under each tool (proving, the expense tool, the door) has its own tests.
 import { describe, expect, it } from "vitest";
@@ -21,9 +21,9 @@ function ctxFor(w: W, caller: Caller, documents = agreeingDocuments()): ToolCont
 const M = { clientId: CLIENT_1, month: MONTH };
 const SHA = "a".repeat(64);
 
-describe("the ten tools are defined once", () => {
-  it("there are ten, each with a name, a description, a schema and a role list", () => {
-    expect(TOOLS.map((t) => t.name).sort()).toEqual(["approve_batch", "ask_month", "decide_exception", "get_workpaper", "list_breaks", "month_status", "open_approval", "record_expense", "sign_workpaper", "start_month"]);
+describe("the eleven tools are defined once", () => {
+  it("there are eleven, each with a name, a description, a schema and a role list", () => {
+    expect(TOOLS.map((t) => t.name).sort()).toEqual(["approve_batch", "ask_month", "decide_exception", "get_workpaper", "list_breaks", "month_status", "open_approval", "reclassify_line", "record_expense", "sign_workpaper", "start_month"]);
     for (const t of TOOLS) expect(t.description.length > 20 && t.roles.length > 0 && typeof t.input.safeParse === "function").toBe(true);
   });
 
@@ -95,8 +95,9 @@ describe("the tools that could move something", () => {
     const p = await approved(w, routineEntry({ vendor: "A Vendor Never Seen", memo: "New vendor" }));
     const first = await runTool(tool("decide_exception"), ctxFor(w, AI), { proposalId: p.id });
     const again = await runTool(tool("decide_exception"), ctxFor(w, AI), { proposalId: p.id });
-    expect(first.facts).toEqual([]);
-    expect(again.facts).toEqual([]);
+    // Changed on 12 December 2026: a post is now reported as a fact in code (it was no fact at all), after the live runs.
+    expect(first.facts).toEqual([{ kind: "posted", say: `Entry ${p.id} was posted to the books.` }]);
+    expect(again.facts).toEqual(first.facts);
     expect(w.fake.posted()).toHaveLength(1);
   });
 

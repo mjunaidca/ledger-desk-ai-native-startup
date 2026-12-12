@@ -1,0 +1,137 @@
+The full Postgres suite on the Neon dev branch (12 December 2026). Each test made its own database and dropped it when it ended.
+Result: 112 passed, 1 failed, 9 skipped. The 9 skipped are the Worker's connection tests, which log in with no password and so run on a local Postgres only; the live runs tried that role on Neon.
+The 1 failure was a test that waited a fixed 5 ms for a post to start. The test now waits for the post itself; its group was rerun on Neon and passed (end of this file).
+Two unhandled errors in the run: one network read timed out after its test had ended, and the cut-off post from the failing test used a closed pool.
+
+Ledger tests on a running Postgres: host ….c-12.us-east-1.aws.neon.tech, server 17.12 (8929cf4), owner is not a superuser, run mxkjwnoqepem
+✓ test/native/rules-build.node.ts > src/rules/admitted.generated.ts > is exactly what venture/ksor/build.lock.json gives 4ms
+✓ test/native/rules-build.node.ts > src/rules/admitted.generated.ts > leaves out a draft, a document not admitted and anything that is not a rule 0ms
+✓ test/native/rules-build.node.ts > src/rules/admitted.generated.ts > refuses a build in which two documents give the same rule number 1ms
+↓ test/native/records-connection.node.ts > the Worker's connection to Postgres > logs in as a role that is not the owner, owns nothing and cannot pass row-level security
+↓ test/native/records-connection.node.ts > the Worker's connection to Postgres > each transaction acts as the app's role with one firm set, and sees only that firm
+↓ test/native/records-connection.node.ts > the Worker's connection to Postgres > the firm set for one transaction is gone in the next
+↓ test/native/records-connection.node.ts > the Worker's connection to Postgres > a firm ID that is not plain letters, digits, dash or underscore is refused before any SQL runs
+↓ test/native/records-connection.node.ts > the Worker's connection to Postgres > outside a transaction's role the login can read and change nothing, and it cannot become the owner
+↓ test/native/records-connection.node.ts > the Worker's connection to Postgres > an error inside a transaction undoes all of it, and the next transaction works
+↓ test/native/records-connection.node.ts > the Worker's connection to Postgres > many calls at the same moment share one connection without mixing their firms
+↓ test/native/records-connection.node.ts > the Worker's connection to Postgres > with a connection, the conversation keeps none of the door's records in its own storage: they go to Postgres
+↓ test/native/records-connection.node.ts > the Worker's connection to Postgres > when the database cannot be reached, the store says so in the door's own words
+✓ test/native/door-records.node.ts > the command pipeline (section 21) > DSOR-EXE-02: an allowed command has its decision recorded before the answer returns 19168ms
+✓ test/native/native-ledger.node.ts > ledger port contract: native-postgres > says its own name and whether it can post 20013ms
+✓ test/native/door-records.node.ts > the command pipeline (section 21) > DSOR-EXE-02: a refusal is recorded too, with its reason 17906ms
+✓ test/native/native-ledger.node.ts > ledger port contract: native-postgres > the trial balance returns every account with exact decimals and sums to zero 20629ms
+✓ test/native/cross-client-ledger.node.ts > the first wall: another firm > firm B's reviewer cannot read firm A's client, and the adapter is never asked 42581ms
+✓ test/native/native-ledger.node.ts > ledger port contract: native-postgres > every read carries the adapter's name, the time observed and a fingerprint 22959ms
+✓ test/native/door-records.node.ts > the command pipeline (section 21) > DSOR-EXE-03a: the intent is written before the adapter is asked to post 40953ms
+✓ test/native/door-records.node.ts > the command pipeline (section 21) > DSOR-EXE-02b: when the decision cannot be recorded, no entry and no document is saved 10ms
+✓ test/native/cross-client-ledger.node.ts > the first wall: another firm > claiming firm A's ID without a membership in it gets nothing 37425ms
+✓ test/native/native-ledger.node.ts > ledger port contract: native-postgres > the same books read twice give the same fingerprint 23946ms
+✓ test/native/native-ledger.node.ts > ledger port contract: native-postgres > different books give a different fingerprint 22634ms
+✓ test/native/door-records.node.ts > the command pipeline (section 21) > DSOR-EXE-03b: when the evidence store is down, nothing is posted and the caller is told so 36251ms
+✓ test/native/native-ledger.node.ts > ledger port contract: native-postgres > ledger lines can be read for the month and narrowed to one account 22626ms
+✓ test/native/cross-client-ledger.node.ts > the first wall: another firm > firm B's reviewer cannot approve, reject, execute or reconcile firm A's proposal 60304ms
+✓ test/native/native-ledger.node.ts > ledger port contract: native-postgres > the aging lists return each party with an exact amount and an age in days 22615ms
+✓ test/native/door-records.node.ts > the command pipeline (section 21) > DSOR-EXE-04b: an intent with no outcome reads OUTCOME_UNKNOWN 43055ms
+✓ test/native/native-ledger.node.ts > ledger port contract: native-postgres > books that were never loaded are NOT_FOUND, with nothing about any other books in the message 21396ms
+✓ test/native/door-records.node.ts > authority (pipeline steps 1 to 5) > the role is read from the door's own records, not from what the caller claims 26641ms
+✓ test/native/cross-client-ledger.node.ts > the first wall: another firm > each firm's work stays in its own books: a post for firm B's client touches nothing of firm A 56443ms
+✓ test/native/door-records.node.ts > authority (pipeline steps 1 to 5) > a caller with no membership in the firm is refused 13327ms
+✓ test/native/native-ledger.node.ts > ledger port contract: native-postgres > TENANT: one client's read never returns another client's lines 23221ms
+✓ test/native/door-records.node.ts > authority (pipeline steps 1 to 5) > the books a port call reaches come from the caller's firm and the checked client, never from elsewhere 16234ms
+✓ test/native/native-ledger.node.ts > ledger port contract: native-postgres > TENANT: the same client ID under another firm reaches nothing 22836ms
+✓ test/native/door-records.node.ts > rules (KSoR) > an entry that cites a rule the build did not admit is refused 15369ms
+✓ test/native/native-ledger.node.ts > ledger port contract: native-postgres > a balanced entry posts, can be found by its key, and moves the balances it names 26447ms
+✓ test/native/door-records.node.ts > rules (KSoR) > every decision on an entry names the rule and the rulebook version it relied on 20441ms
+✓ test/native/cross-client-ledger.node.ts > the second wall: another client of the same firm > an unassigned preparer is refused on every door operation for that client 60573ms
+✓ test/native/door-records.node.ts > rules (KSoR) > an entry whose lines do not sum to zero is refused before it becomes a proposal 16330ms
+✓ test/native/native-ledger.node.ts > ledger port contract: native-postgres > the same key again returns the first entry and posts nothing more 25435ms
+✓ test/native/native-ledger.node.ts > ledger port contract: native-postgres > an entry whose lines do not sum to zero is refused as UNBALANCED and changes nothing 23270ms
+✓ test/native/cross-client-ledger.node.ts > the second wall: another client of the same firm > the AI, assigned to client one only, cannot prove client two's month 42301ms
+✓ test/native/door-records.node.ts > rules (KSoR) > money keeps its exact decimals from the proposal to the posted entry 43602ms
+✓ test/native/native-ledger.node.ts > ledger port contract: native-postgres > a key that was never used finds nothing 21796ms
+✓ test/native/door-records.node.ts > idempotency (section 22) > DSOR-IDM-01c: the same key with the same entry returns the first proposal and creates nothing new 28743ms
+✓ test/native/native-ledger.node.ts > ledger port contract: native-postgres > TENANT: a key used for one client finds nothing when asked through another client 23541ms
+✓ test/native/cross-client-ledger.node.ts > the second wall: another client of the same firm > a proposal for another client reads as not found, the same as an ID that does not exist 56165ms
+✓ test/native/door-records.node.ts > idempotency (section 22) > DSOR-IDM-01d: the same key with a different entry is refused with IDEMPOTENCY_CONFLICT 28131ms
+✓ test/native/native-ledger.node.ts > ledger port contract: native-postgres > TENANT: a post to one client leaves the other client's books untouched 25093ms
+✓ test/native/native-ledger.node.ts > ledger port contract: native-postgres > a document can be attached and gets an ID 22198ms
+✓ test/native/cross-client-ledger.node.ts > the second wall: another client of the same firm > the same idempotency key used for two clients does not collide or leak 56447ms
+✓ test/native/native-ledger.node.ts > the same made-up client gives the same figures through every adapter > fake, spreadsheet export and our own ledger return the same trial balance 25205ms
+✓ test/native/door-records.node.ts > idempotency (section 22) > DSOR-IDM-04: a proposal executes at most once; a second execute returns the first result 50866ms
+✓ test/native/native-ledger.node.ts > spec case 15: a posted entry on our own ledger is never changed > an update is refused by the database, for the app's role and for the owner 27746ms
+✓ test/native/door-records.node.ts > unknown outcomes (section 25) > DSOR-UNK-01b: an unknown outcome is not reported as success, as failure, or as safe to retry 42582ms
+✓ test/native/cross-client-ledger.node.ts > the second wall: another client of the same firm > a signed link for client one cannot approve a proposal of client two 51785ms
+✓ test/native/native-ledger.node.ts > spec case 15: a posted entry on our own ledger is never changed > a delete is refused by the database, and the entry is still there unchanged 29701ms
+✓ test/native/native-ledger.node.ts > spec case 15: a posted entry on our own ledger is never changed > the owner's refusal comes from the never-change rule itself, not from a missing permission 27419ms
+✓ test/native/cross-client-ledger.node.ts > the second wall: another client of the same firm > the decision log a preparer's refusals land in never names the client they could not see 41235ms
+✓ test/native/door-records.node.ts > unknown outcomes (section 25) > DSOR-UNK-02: while the outcome is unknown, a replay returns the status and does not post again 47803ms
+✓ test/native/native-ledger.node.ts > spec case 15: a posted entry on our own ledger is never changed > a correction is a new entry that reverses the old one; both stay on the ledger 30631ms
+✓ test/native/door-records.node.ts > unknown outcomes (section 25) > DSOR-UNK-04a: reconciliation settles it to COMMITTED by reading the books when the entry did land 49642ms
+✓ test/native/cross-client-ledger.node.ts > TENANT: the month's proposals and workpapers are read through the door, behind both walls > an assigned member sees the client's own proposals for the month, and the read is recorded 57111ms
+✓ test/native/native-ledger.node.ts > spec case 15: a posted entry on our own ledger is never changed > an entry can be reversed only once, and only by its exact opposite 32563ms
+✓ test/native/native-ledger.node.ts > periods > a post into a month that does not exist or has been closed is refused as PERIOD_CLOSED 28972ms
+✓ test/native/door-records.node.ts > unknown outcomes (section 25) > DSOR-UNK-04a: reconciliation settles it to FAILED when the entry never landed 49786ms
+✓ test/native/native-ledger.node.ts > periods > the app's role cannot reopen a closed month or close an open one 23221ms
+✓ test/native/cross-client-ledger.node.ts > TENANT: the month's proposals and workpapers are read through the door, behind both walls > a member not assigned to the client, and a member of another firm, are both told only Not found 54528ms
+✓ test/native/native-ledger.node.ts > idempotency in the database > the same key with a different entry is refused and nothing more is posted 25610ms
+✓ test/native/door-records.node.ts > unknown outcomes (section 25) > DSOR-UNK-04d: the AI may not settle an unknown outcome 47092ms
+✓ test/native/native-ledger.node.ts > idempotency in the database > two posts with one key at the same moment make one entry, and both callers get it 29430ms
+✓ test/native/cross-client-ledger.node.ts > TENANT: the month's proposals and workpapers are read through the door, behind both walls > the view of client two holds nothing of client one's 58083ms
+✓ test/native/door-records.node.ts > proposals and approvals (section 26) > execute before any approval is refused with APPROVAL_REQUIRED 24907ms
+✓ test/native/native-ledger.node.ts > the guards hold when the adapter is bypassed with plain SQL > an entry with no lines, one line, or lines that do not sum to zero cannot be committed 24811ms
+✓ test/native/door-records.node.ts > proposals and approvals (section 26) > DSOR-APR-09: an approval whose hash differs from the stored proposal's is refused with APPROVAL_MISMATCH 27174ms
+✓ test/native/native-ledger.node.ts > the guards hold when the adapter is bypassed with plain SQL > one key cannot be used twice for a client, even when the adapter's own check is skipped 26731ms
+✓ test/native/native-ledger.node.ts > the guards hold when the adapter is bypassed with plain SQL > with no firm and client set, the app's role sees nothing and can insert nothing 25022ms
+✓ test/native/door-records.node.ts > proposals and approvals (section 26) > DSOR-APR-10 and APR-13: execute posts the stored entry and takes no entry from its caller 46407ms
+✓ test/native/cross-client-ledger.node.ts > both walls, end to end on Postgres > an approved entry posts once to the client's own ledger, and the other client's ledger has no line of it 82353ms
+✓ test/native/native-ledger.node.ts > the guards hold when the adapter is bypassed with plain SQL > set to client one, the app's role cannot read or write client two's rows, even by naming them 26028ms
+✓ test/native/door-records.node.ts > proposals and approvals (section 26) > DSOR-APR-12: a proposal cannot be changed; a change is a new proposal that supersedes the old one 30419ms
+✓ test/native/native-ledger.node.ts > the guards hold when the adapter is bypassed with plain SQL > the app's role owns no table and cannot switch the walls off 23543ms
+✓ test/native/door-records.node.ts > proposals and approvals (section 26) > DSOR-APR-01c: a rejected proposal stays rejected and never posts 37987ms
+✓ test/native/door-records.node.ts > proposals and approvals (section 26) > DSOR-APR-05b: an approval relayed through the agent's chat does not count 24377ms
+✓ test/native/door-records.node.ts > proposals and approvals (section 26) > DSOR-APR-05a: the AI cannot approve, on any channel 23420ms
+✓ test/native/door-records.node.ts > proposals and approvals (section 26) > DSOR-APR-03c: an approved proposal is invalidated, not posted, if a control no longer holds at execution 45323ms
+✓ test/native/door-records.node.ts > proposals and approvals (section 26) > a signed link approves only for the reviewer it names 35267ms
+✓ test/native/door-records.node.ts > audit (sections 28 to 30) > DSOR-AUD-04a: the app's own identity cannot change a recorded decision 23878ms
+✓ test/native/door-records.node.ts > audit (sections 28 to 30) > DSOR-COR-01b: every answer carries a request ID, and refusals carry a retry class 20869ms
+✓ test/native/door-records.node.ts > audit (sections 28 to 30) > DSOR-FRS-01a: every read says when it was observed, by which adapter, and carries a fingerprint 16150ms
+✓ test/native/door-records.node.ts > a batch is rejected, or its approval link runs out > DSOR-APR-01c: the reviewer rejects the batch by signed link; every entry reads rejected and none can be approved or posted after 58890ms
+✓ test/native/door-records.node.ts > a batch is rejected, or its approval link runs out > DSOR-APR-05a and 05b: the AI cannot reject a batch, and a rejection typed into a chat does not count 39607ms
+✓ test/native/door-records.node.ts > a batch is rejected, or its approval link runs out > a batch cannot be expired before its link's own deadline, by anyone 33649ms
+✓ test/native/door-records.node.ts > a batch is rejected, or its approval link runs out > after the deadline the batch reads expired, the link no longer approves, and the decision is recorded 47393ms
+✓ test/native/door-records.node.ts > a batch is rejected, or its approval link runs out > a link with a changed signature, or one for other entries, expires nothing 37209ms
+× test/native/door-records.node.ts > DSOR-UNK-01b: a post that was cut off is unknown, not retried > the same attempt coming back after a restart is told OUTCOME_UNKNOWN, the proposal reads so, and nothing posts again 32171ms
+✓ test/native/door-records.node.ts > DSOR-UNK-01b: a post that was cut off is unknown, not retried > a different request arriving while the post is in flight is told OUTCOME_UNKNOWN and changes nothing 46453ms
+✓ test/native/door-records.node.ts > an exception nobody decided expires at its own link's deadline > before the deadline it cannot be expired; after it, it reads expired and the link no longer approves 40243ms
+✓ test/native/door-records.node.ts > an exception nobody decided expires at its own link's deadline > another exception's link, a batch link, or a forged link expires nothing 44553ms
+✓ test/native/door-records.node.ts > the first wall: another firm > firm B's reviewer cannot read firm A's client, and the adapter is never asked 15428ms
+✓ test/native/door-records.node.ts > the first wall: another firm > claiming firm A's ID without a membership in it gets nothing 13893ms
+✓ test/native/door-records.node.ts > the first wall: another firm > firm B's reviewer cannot approve, reject, execute or reconcile firm A's proposal 33205ms
+✓ test/native/door-records.node.ts > the first wall: another firm > each firm's work stays in its own books: a post for firm B's client touches nothing of firm A 30893ms
+✓ test/native/door-records.node.ts > the second wall: another client of the same firm > an unassigned preparer is refused on every door operation for that client 36276ms
+✓ test/native/door-records.node.ts > the second wall: another client of the same firm > the AI, assigned to client one only, cannot prove client two's month 15338ms
+✓ test/native/door-records.node.ts > the second wall: another client of the same firm > a proposal for another client reads as not found, the same as an ID that does not exist 27507ms
+✓ test/native/door-records.node.ts > the second wall: another client of the same firm > the same idempotency key used for two clients does not collide or leak 29018ms
+✓ test/native/door-records.node.ts > the second wall: another client of the same firm > a signed link for client one cannot approve a proposal of client two 25479ms
+✓ test/native/door-records.node.ts > the second wall: another client of the same firm > the decision log a preparer's refusals land in never names the client they could not see 14953ms
+✓ test/native/door-records.node.ts > TENANT: the month's proposals and workpapers are read through the door, behind both walls > an assigned member sees the client's own proposals for the month, and the read is recorded 30829ms
+✓ test/native/door-records.node.ts > TENANT: the month's proposals and workpapers are read through the door, behind both walls > a member not assigned to the client, and a member of another firm, are both told only Not found 28202ms
+✓ test/native/door-records.node.ts > TENANT: the month's proposals and workpapers are read through the door, behind both walls > the view of client two holds nothing of client one's 28944ms
+✓ test/native/door-records.node.ts > the door's records in Postgres: the guards are in the database > DSOR-AUD-04b: the app's role cannot update or delete any record, in any table 76638ms
+✓ test/native/door-records.node.ts > the door's records in Postgres: the guards are in the database > DSOR-AUD-04c: the owner's update, delete or truncate of a decision is refused by the never-change rule itself 50023ms
+✓ test/native/door-records.node.ts > the door's records in Postgres: the guards are in the database > the first wall: another firm's connection, or one with no firm set, sees none of these records 81205ms
+✓ test/native/door-records.node.ts > the door's records in Postgres: the guards are in the database > the first wall: a connection set to one firm cannot write a record for another 43213ms
+✓ test/native/door-records.node.ts > the door's records in Postgres: the guards are in the database > the app's role cannot change who is a member, who is assigned or what a client's settings are 45423ms
+✓ test/native/door-records.node.ts > the door's records in Postgres: the guards are in the database > the records are still there for a new store object over the same database (a restart) 46997ms
+✓ test/native/door-records.node.ts > the door's records in Postgres: the guards are in the database > two moves of one entry at the same moment: one wins, and the entry has one state 26086ms
+✓ test/native/door-records.node.ts > the door's records in Postgres: the guards are in the database > the same key claimed six times at the same moment makes one entry 29263ms
+✓ test/native/door-records.node.ts > the door's records in Postgres: the guards are in the database > an intent's outcome is written once: a second, different outcome does not replace the first 45060ms
+Test Files  1 failed | 3 passed | 1 skipped (5)
+Tests  1 failed | 112 passed | 9 skipped (122)
+Duration  2169.16s (transform 508ms, setup 0ms, import 838ms, tests 3718.84s, environment 0ms)
+
+Rerun of the group after the fix:
+✓ test/native/door-records.node.ts > unknown outcomes (section 25) > DSOR-UNK-01b: an unknown outcome is not reported as success, as failure, or as safe to retry 39626ms
+✓ test/native/door-records.node.ts > DSOR-UNK-01b: a post that was cut off is unknown, not retried > the same attempt coming back after a restart is told OUTCOME_UNKNOWN, the proposal reads so, and nothing posts again 56294ms
+✓ test/native/door-records.node.ts > DSOR-UNK-01b: a post that was cut off is unknown, not retried > a different request arriving while the post is in flight is told OUTCOME_UNKNOWN and changes nothing 48224ms
+Tests  3 passed | 61 skipped (64)

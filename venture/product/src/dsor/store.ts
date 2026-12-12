@@ -11,7 +11,18 @@ export interface FirmSeed {
   exceptionLimit: string;
   members: Array<{ userId: string; role: Role; kind: "human" | "ai" }>;
   /** `mappingCheckAccounts`: the cash, receivables and payables accounts a reviewer checks for an export. */
-  clients: Array<{ clientId: string; adapter: AdapterName; knownVendors: string[]; mappingCheckAccounts?: [string, string, string] }>;
+  clients: Array<{
+    clientId: string;
+    adapter: AdapterName;
+    knownVendors: string[];
+    mappingCheckAccounts?: [string, string, string];
+    /** Which of this client's accounts each reconciliation proves, by reconciliation ID. Set by the firm, never by a document. */
+    reconAccounts?: Record<string, string>;
+    /** The accounts that must be empty at the close (rulebook B3), as this client's books name them. */
+    holdingAccounts?: string[];
+    /** Accounts corrected through a form, never by a journal (rulebook D3.16), besides receivables and payables. */
+    formOnlyAccounts?: string[];
+  }>;
   assignments: Array<{ userId: string; clientId: string }>;
 }
 
@@ -37,9 +48,11 @@ export interface KeyScope {
   callerId: string;
   operation: string;
   key: string;
+  /** What the entry is about, when only one entry about it may wait at a time (one ledger line's reclassification). */
+  subject?: string;
 }
 
-export type ClaimResult = { status: "created"; proposal: Proposal } | { status: "replay"; proposal: Proposal } | { status: "conflict" };
+export type ClaimResult = { status: "created"; proposal: Proposal } | { status: "replay"; proposal: Proposal } | { status: "conflict" } | { status: "taken"; proposal: Proposal };
 
 export interface StoredDocument {
   documentId: string;
@@ -61,28 +74,29 @@ export interface DoorStore {
   proposals(): Promise<Proposal[]>;
   workpapers(): Promise<Workpaper[]>;
   /** Test-only: tries to change a stored decision, as the app's own identity. Must be refused. */
-  tamperWithDecision(decisionId: string): Promise<"refused" | "changed">;
+  tamperWithDecision(firmId: string, decisionId: string): Promise<"refused" | "changed">;
   /** Test-only: from now on every write is refused, as if the evidence database were down. Reads still work. */
   failWrites(on: boolean): void;
 
   // ----- what the door uses -----
+  // Every call names the firm, because in Postgres the firm is set for the transaction before anything is read.
   firm(firmId: string): Promise<{ exceptionLimit: string } | null>;
   member(firmId: string, userId: string): Promise<{ role: Role; kind: "human" | "ai" } | null>;
-  client(firmId: string, clientId: string): Promise<{ adapter: AdapterName; knownVendors: string[]; mappingCheckAccounts: [string, string, string] } | null>;
+  client(firmId: string, clientId: string): Promise<{ adapter: AdapterName; knownVendors: string[]; mappingCheckAccounts: [string, string, string]; reconAccounts: Record<string, string>; holdingAccounts: string[]; formOnlyAccounts: string[] } | null>;
   assigned(firmId: string, userId: string, clientId: string): Promise<boolean>;
   recordDecision(d: Omit<DecisionRecord, "id">): Promise<DecisionRecord>;
   /** Atomic: the first caller with this key creates the proposal; the same hash replays it; another hash conflicts. */
   claimProposal(scope: KeyScope, payloadHash: string, make: (id: string) => Proposal): Promise<ClaimResult>;
   proposal(firmId: string, proposalId: string): Promise<StoredProposal | null>;
   /** Atomic compare-and-set on a proposal's state. False when the state was not one of `from`. */
-  moveProposal(proposalId: string, from: ProposalState[], to: ProposalState, actor: string, cause: string, result?: { entryId?: string; file?: { name: string; content: string }; attemptId?: string }): Promise<boolean>;
-  recordApproval(a: Approval): Promise<void>;
-  approval(proposalId: string): Promise<Approval | null>;
+  moveProposal(firmId: string, proposalId: string, from: ProposalState[], to: ProposalState, actor: string, cause: string, result?: { entryId?: string; file?: { name: string; content: string }; attemptId?: string }): Promise<boolean>;
+  recordApproval(firmId: string, a: Approval): Promise<void>;
+  approval(firmId: string, proposalId: string): Promise<Approval | null>;
   /** True when this person prepared any entry for the client's month. */
   preparedInMonth(firmId: string, clientId: string, month: string, userId: string): Promise<boolean>;
-  writeIntent(i: Omit<IntentRecord, "id">): Promise<IntentRecord>;
-  finishIntent(intentId: string, outcome: "COMMITTED" | "FAILED"): Promise<void>;
-  intentFor(proposalId: string): Promise<IntentRecord | null>;
+  writeIntent(firmId: string, i: Omit<IntentRecord, "id">): Promise<IntentRecord>;
+  finishIntent(firmId: string, intentId: string, outcome: "COMMITTED" | "FAILED"): Promise<void>;
+  intentFor(firmId: string, proposalId: string): Promise<IntentRecord | null>;
   confirmSource(firmId: string, clientId: string, month: string, fingerprint: string, by: string): Promise<void>;
   sourceConfirmed(firmId: string, clientId: string, month: string, fingerprint: string): Promise<boolean>;
   confirmMapping(firmId: string, clientId: string, mappingFingerprint: string, by: string): Promise<void>;
@@ -90,12 +104,12 @@ export interface DoorStore {
   saveDocument(firmId: string, clientId: string, doc: DocumentInput): Promise<StoredDocument>;
   /** The earlier document with the same contents that was already used for an entry, if any. */
   documentBySha(firmId: string, clientId: string, sha256: string): Promise<StoredDocument | null>;
-  markDocumentUsed(documentId: string, proposalId: string): Promise<void>;
+  markDocumentUsed(firmId: string, documentId: string, proposalId: string): Promise<void>;
   saveWorkpaper(firmId: string, w: Omit<Workpaper, "id">): Promise<Workpaper>;
   workpaper(firmId: string, workpaperId: string): Promise<Workpaper | null>;
   /** The only two changes a workpaper allows: marking that the books moved, and the signature. */
-  markBooksMoved(workpaperId: string): Promise<void>;
-  signWorkpaper(workpaperId: string, by: string, at: string): Promise<void>;
+  markBooksMoved(firmId: string, workpaperId: string): Promise<void>;
+  signWorkpaper(firmId: string, workpaperId: string, by: string, at: string): Promise<void>;
   proposalsFor(firmId: string, clientId: string, month: string): Promise<Proposal[]>;
   workpapersFor(firmId: string, clientId: string, month: string): Promise<Workpaper[]>;
   /** The human reviewers assigned to the client, in the order the firm listed them. */
@@ -156,7 +170,7 @@ export function memoryStore(saved?: unknown): DoorStore & { dump(): unknown } {
     },
     async client(firmId, clientId) {
       const c = firms.get(firmId)?.clients.find((x) => x.clientId === clientId);
-      return c ? { adapter: c.adapter, knownVendors: [...c.knownVendors], mappingCheckAccounts: c.mappingCheckAccounts ?? ["10100", "11000", "20000"] } : null;
+      return c ? { adapter: c.adapter, knownVendors: [...c.knownVendors], mappingCheckAccounts: c.mappingCheckAccounts ?? ["10100", "11000", "20000"], reconAccounts: { ...(c.reconAccounts ?? {}) }, holdingAccounts: [...(c.holdingAccounts ?? [])], formOnlyAccounts: [...(c.formOnlyAccounts ?? [])] } : null;
     },
     async assigned(firmId, userId, clientId) {
       return Boolean(firms.get(firmId)?.assignments.some((a) => a.userId === userId && a.clientId === clientId));
@@ -175,6 +189,12 @@ export function memoryStore(saved?: unknown): DoorStore & { dump(): unknown } {
         if (earlier.hash !== payloadHash || !p) return { status: "conflict" };
         return { status: "replay", proposal: plain(p) };
       }
+      // One waiting entry per subject, whoever asks. This check and the save below run with no pause
+      // between them, so two callers at the same moment cannot both pass it. In Postgres it is a unique index.
+      if (scope.subject) {
+        const held = [...proposals.values()].find((p) => p.firmId === scope.firmId && p.clientId === scope.clientId && p.entry.subject === scope.subject && p.state !== "REJECTED" && p.state !== "EXPIRED");
+        if (held) return held.payloadHash === payloadHash ? { status: "replay", proposal: plain(held) } : { status: "taken", proposal: plain(held) };
+      }
       write();
       const proposal = make(id("prop"));
       proposals.set(proposal.id, { ...copy(proposal), firmId: scope.firmId });
@@ -185,9 +205,9 @@ export function memoryStore(saved?: unknown): DoorStore & { dump(): unknown } {
       const p = proposals.get(proposalId);
       return p && p.firmId === firmId ? copy(p) : null;
     },
-    async moveProposal(proposalId, from, to, actor, cause, result) {
+    async moveProposal(firmId, proposalId, from, to, actor, cause, result) {
       const p = proposals.get(proposalId);
-      if (!p || !from.includes(p.state)) return false;
+      if (!p || p.firmId !== firmId || !from.includes(p.state)) return false;
       write();
       transitions.push({ proposalId, from: p.state, to, actor, cause });
       p.state = to;
@@ -196,26 +216,26 @@ export function memoryStore(saved?: unknown): DoorStore & { dump(): unknown } {
       if (result?.attemptId) p.attemptId = result.attemptId;
       return true;
     },
-    async recordApproval(a) {
+    async recordApproval(_firmId, a) {
       write();
       approvals.set(a.proposalId, copy(a));
     },
-    approval: async (proposalId) => copy(approvals.get(proposalId) ?? null),
+    approval: async (_firmId, proposalId) => copy(approvals.get(proposalId) ?? null),
     async preparedInMonth(firmId, clientId, month, userId) {
       return [...proposals.values()].some((p) => p.firmId === firmId && p.clientId === clientId && p.month === month && p.preparedBy === userId);
     },
-    async writeIntent(i) {
+    async writeIntent(_firmId, i) {
       write();
       const rec = { ...copy(i), id: id("int") };
       intents.push(rec);
       return copy(rec);
     },
-    async finishIntent(intentId, outcome) {
+    async finishIntent(_firmId, intentId, outcome) {
       write();
       const i = intents.find((x) => x.id === intentId);
       if (i && !i.outcome) i.outcome = outcome;
     },
-    intentFor: async (proposalId) => copy(intents.findLast((x) => x.proposalId === proposalId) ?? null),
+    intentFor: async (_firmId, proposalId) => copy(intents.findLast((x) => x.proposalId === proposalId) ?? null),
     async confirmSource(firmId, clientId, month, fingerprint) {
       write();
       confirmed.add([firmId, clientId, month, fingerprint].join("|"));
@@ -233,7 +253,7 @@ export function memoryStore(saved?: unknown): DoorStore & { dump(): unknown } {
       return copy(rec);
     },
     documentBySha: async (firmId, clientId, sha256) => copy(documents.find((d) => d.firmId === firmId && d.clientId === clientId && d.sha256 === sha256 && d.usedBy) ?? null),
-    async markDocumentUsed(documentId, proposalId) {
+    async markDocumentUsed(_firmId, documentId, proposalId) {
       write();
       const d = documents.find((x) => x.documentId === documentId);
       if (d && !d.usedBy) d.usedBy = proposalId;
@@ -251,12 +271,12 @@ export function memoryStore(saved?: unknown): DoorStore & { dump(): unknown } {
       const { firmId: _f, ...out } = w;
       return copy(out);
     },
-    async markBooksMoved(workpaperId) {
+    async markBooksMoved(_firmId, workpaperId) {
       write();
       const w = workpapers.get(workpaperId);
       if (w) w.booksMoved = true;
     },
-    async signWorkpaper(workpaperId, by, at) {
+    async signWorkpaper(_firmId, workpaperId, by, at) {
       write();
       const w = workpapers.get(workpaperId);
       if (w && !w.signedBy) (w.signedBy = by), (w.signedAt = at);

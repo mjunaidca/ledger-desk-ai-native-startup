@@ -13,7 +13,6 @@ const WORLD: DevWorld = {
   firm: firmSeed(FIRM_A),
   books: booksSeed({ firmId: FIRM_A, clientId: CLIENT_1 }),
   documents: agreeingDocuments(),
-  rules: RULES,
   linkSecret: LINK_SECRET,
   conversationCaller: AI,
   signedInReviewer: REVIEWER,
@@ -208,13 +207,14 @@ describe("approval by exception: each exception has its own signed link", () => 
 
   async function waitingWithException() {
     const c = conversation();
-    await c.stub().setUp({ ...SCRIPT, [POST_ONE]: [{ toolCall: { name: "decide_exception", args: { proposalId: "prop_3" } } }, { text: "The new vendor's entry was sent to the books." }] }, WORLD_X);
+    // The entry numbers moved by one on 12 December 2026, when the door began recording its decision before saving the entry.
+    await c.stub().setUp({ ...SCRIPT, [POST_ONE]: [{ toolCall: { name: "decide_exception", args: { proposalId: "prop_4" } } }, { text: "The new vendor's entry was sent to the books." }] }, WORLD_X);
     await c.stub().setClock(NOW.getTime());
     const reply = await c.stub().ask({ text: START, requestId: "start" });
     const one = reply.exceptionLinks?.[0];
     if (!reply.approvalLink || !one) throw new Error("the worker gave no link for the batch or for the exception");
     expect(reply.exceptionLinks).toHaveLength(1);
-    expect(one.proposalId).toBe("prop_3");
+    expect(one.proposalId).toBe("prop_4");
     expect(one.link).not.toBe(reply.approvalLink);
     return { ...c, batchLink: reply.approvalLink, exceptionLink: one.link };
   }
@@ -223,19 +223,19 @@ describe("approval by exception: each exception has its own signed link", () => 
   it("approving the batch leaves the exception waiting, and posting the batch does not post it", async () => {
     const c = await waitingWithException();
     expect((await c.stub().followLink(c.batchLink, "approve")).ok).toBe(true);
-    expect(await states(c)).toEqual({ prop_1: "APPROVED", prop_3: "PENDING_APPROVAL" });
+    expect(await states(c)).toEqual({ prop_2: "APPROVED", prop_4: "PENDING_APPROVAL" });
     await c.stub().ask({ text: POST, requestId: "post" });
     const one = await c.stub().ask({ text: POST_ONE, requestId: "post-one" });
     expect(one.status).toBe("waiting_approval");
     expect(one.answer.toLowerCase()).not.toContain("sent to the books");
     expect((await c.stub().record()).posted).toHaveLength(1);
-    expect(await states(c)).toEqual({ prop_1: "COMMITTED", prop_3: "PENDING_APPROVAL" });
+    expect(await states(c)).toEqual({ prop_2: "COMMITTED", prop_4: "PENDING_APPROVAL" });
   });
 
   it("the exception's own link approves it alone, and then it posts once", async () => {
     const c = await waitingWithException();
     expect((await c.stub().followLink(c.exceptionLink, "approve")).ok).toBe(true);
-    expect(await states(c)).toEqual({ prop_1: "PENDING_APPROVAL", prop_3: "APPROVED" });
+    expect(await states(c)).toEqual({ prop_2: "PENDING_APPROVAL", prop_4: "APPROVED" });
     const one = await c.stub().ask({ text: POST_ONE, requestId: "post-one" });
     expect(one.status).toBe("done");
     const rec = await c.stub().record();
@@ -246,7 +246,7 @@ describe("approval by exception: each exception has its own signed link", () => 
   it("rejecting the exception leaves the batch untouched, and the exception never posts", async () => {
     const c = await waitingWithException();
     expect((await c.stub().followLink(c.exceptionLink, "reject")).ok).toBe(true);
-    expect(await states(c)).toEqual({ prop_1: "PENDING_APPROVAL", prop_3: "REJECTED" });
+    expect(await states(c)).toEqual({ prop_2: "PENDING_APPROVAL", prop_4: "REJECTED" });
     const one = await c.stub().ask({ text: POST_ONE, requestId: "post-one" });
     expect(one.answer.toLowerCase()).toContain("rejected");
     expect((await c.stub().record()).posted).toEqual([]);
@@ -257,7 +257,7 @@ describe("approval by exception: each exception has its own signed link", () => 
     const { alarmAt } = await c.stub().record();
     await c.stub().setClock((alarmAt ?? NOW.getTime()) + 1);
     expect(await runDurableObjectAlarm(c.stub())).toBe(true);
-    expect(await states(c)).toEqual({ prop_1: "EXPIRED", prop_3: "EXPIRED" });
+    expect(await states(c)).toEqual({ prop_2: "EXPIRED", prop_4: "EXPIRED" });
     const late = await c.stub().followLink(c.exceptionLink, "approve");
     expect(late.ok).toBe(false);
     expect(late.reason).toBe("expired");

@@ -1,5 +1,6 @@
 import type { BooksSeed } from "../../src/dsor/adapters";
-import type { LedgerSql } from "../../src/dsor/adapters/native-neon";
+import type { LedgerSql } from "../../src/dsor/adapters/native-postgres";
+import type { RecordsSql } from "../../src/dsor/records/postgres-store";
 import type { BooksRef } from "../../src/dsor/types";
 
 export interface AppResult {
@@ -10,6 +11,11 @@ export interface AppResult {
 }
 export interface TestLedger {
   sql: LedgerSql;
+  load(seeds: BooksSeed[]): Promise<void>;
+  connectionStringFor(user: string): string;
+  local: boolean;
+  records: RecordsSql & { owner: NonNullable<RecordsSql["owner"]> };
+  asAppOfFirm(text: string, params?: unknown[], firmId?: string): Promise<AppResult>;
   asOwner(text: string, params?: unknown[]): Promise<Array<Record<string, unknown>>>;
   asApp(text: string, params?: unknown[], books?: BooksRef): Promise<AppResult>;
   tryToChange(entryId: string, how: "update" | "delete", books: BooksRef): Promise<"refused" | "changed">;

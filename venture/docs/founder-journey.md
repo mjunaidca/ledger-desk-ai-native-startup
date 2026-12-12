@@ -356,3 +356,24 @@ Claude's view, from this step's files and messages. Written on 12 December 2026.
 **In one line (Claude):** the founder's best move was saying plainly that "build ledger" means maintain it, which turned a narrow read-only checker into the product the founder actually wants; the weakest was adding spreadsheets on a challenge Claude made up, on the day the rule against exactly that was set.
 
 **In my words:** Before this step I thought just get an idea and build. Now I know how to think of an idea, refine it and pick what to build from that full idea, because I have practice gone through...
+
+## Step 18: Build the durable worker (12 December 2026)
+
+Claude's view, from this step's files and messages. Written on 12 December 2026, before the founder's reflection.
+
+| | Before | After |
+| --- | --- | --- |
+| The worker | Step 16's one-tool comparison worker | The close worker on Pi Durable with eleven tools, every one through the door |
+| The door | A design in step 17 | Built, with three adapters held to one contract suite: a fake, an export reader and our own ledger |
+| QuickBooks | A planned adapter | Moved to step 45; five QuickBooks export layouts are read and tied to each other instead |
+| Our own ledger | Left out of the slice | Six tables with guards in the database, tested on plain Postgres and on Neon |
+| Approval | A sentence in the spec | By exception, through signed, one-use, expiring links, with nothing running while it waits |
+| A real model | Never run on this worker | Fifty made-up jobs on two models, seven full runs, about 2.18 US dollars, with coded checks; the last two with the door's records on the Neon dev branch |
+| The door's records | Planned as Neon tables | Sixteen insert-only tables under forced row-level security; the Worker logs in as a role that is not the owner, through a Hyperdrive binding (local so far) |
+| The rules | Planned to come from the rulebook's build | Read from `venture/ksor/build.lock.json`: 126 admitted rule documents and the build's ID |
+| Tests | 124 of 156 passing at the first commit | 241 in the Workers run and 122 on Postgres passing; more than ninety guards broken on purpose |
+
+**Not changed yet:** the Worker is not deployed and the pooled Hyperdrive has not been used; the client's books in the live runs were still a made-up stand-in; three choices about loading the rules were made by Claude and are not confirmed by the founder; the expert has not seen failure cases 2, 8, 10, 11 and 13; Codex graded the step 6 of 10 before these fixes and Claude 8 of 10 after them, with two of Codex's findings still open and no second review of the last two stages; no firm has seen any of it.
+
+**In one line (Claude):** the real model found in ten minutes what two hundred recorded tests had not, a break missing from the worker's own reply; the weakest moment was a key and a database password pasted into chat to get there.
+

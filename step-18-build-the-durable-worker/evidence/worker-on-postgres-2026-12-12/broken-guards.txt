@@ -1,0 +1,39 @@
+Fourteen guards broken on purpose, numbers 77 to 89 (83 in two parts). Each was one change to the code, restored after.
+83 failed no test at first. Its test was tightened to check the login role's own flags, and it is now caught.
+
+BREAK 77 the door admits any rule: 3 test(s) failed
+    test/dsor/door.test.ts > rules (KSoR) > an entry that cites a rule the build did not admit is refused
+    test/dsor/door.test.ts > the command pipeline (section 21) > DSOR-EXE-02: a refusal is recorded too, with its reason
+BREAK 78 the door ignores which build of the rulebook an entry cites: 1 test(s) failed
+    test/rules-build.test.ts > the admitted rules come from the rulebook's build > an entry citing another build of the rulebook is refused
+BREAK 79 any three-part number is admitted, whatever its document: 1 test(s) failed
+    test/rules-build.test.ts > the admitted rules come from the rulebook's build > an entry citing a rule that is not in the build is refused, and so is a sub-rule of one
+BREAK 80 the generator lets drafts and documents not admitted through: 1 test(s) failed
+    test/native/rules-build.node.ts > src/rules/admitted.generated.ts > leaves out a draft, a document not admitted and anything that is not a rule
+BREAK 81 the generated list is edited by hand (one rule added): 1 test(s) failed
+    test/native/rules-build.node.ts > src/rules/admitted.generated.ts > is exactly what venture/ksor/build.lock.json gives
+BREAK 82 a reclassification may ride in the batch: 2 test(s) failed
+    test/reclassify.test.ts > reclassifying one line on a person's answer and a document > it waits for the reviewer's own approval and nothing is posted
+    test/rules-build.test.ts > the admitted rules come from the rulebook's build > only admitted rules may ride in a batch, and a reclassification never does
+BREAK 83 the Worker's login inherits the app's rights outside a transaction: 0 test(s) failed
+BREAK 83b ... and the grant passes them on: 1 test(s) failed
+    test/native/records-connection.node.ts > the Worker's connection to Postgres > outside a transaction's role the login can read and change nothing, and it cannot become the owner
+BREAK 84 the Worker's login may pass row-level security: 1 test(s) failed
+    test/native/records-connection.node.ts > the Worker's connection to Postgres > logs in as a role that is not the owner, owns nothing and cannot pass row-level security
+BREAK 85 a transaction does not step into the app's role: 5 test(s) failed
+    test/native/records-connection.node.ts > the Worker's connection to Postgres > an error inside a transaction undoes all of it, and the next transaction works
+    test/native/records-connection.node.ts > the Worker's connection to Postgres > each transaction acts as the app's role with one firm set, and sees only that firm
+BREAK 86 the firm ID is not checked before it is put in the statement: 2 test(s) failed
+    test/native/records-connection.node.ts > the Worker's connection to Postgres > a firm ID that is not plain letters, digits, dash or underscore is refused before any SQL runs
+    test/native/records-connection.node.ts > the Worker's connection to Postgres > the firm set for one transaction is gone in the next
+BREAK 87 calls at the same moment are not taken one at a time: 2 test(s) failed
+    test/native/records-connection.node.ts > the Worker's connection to Postgres > each transaction acts as the app's role with one firm set, and sees only that firm
+    test/native/records-connection.node.ts > the Worker's connection to Postgres > many calls at the same moment share one connection without mixing their firms
+BREAK 88 a database that cannot be reached is reported as an ordinary error: 1 test(s) failed
+    test/native/records-connection.node.ts > the Worker's connection to Postgres > when the database cannot be reached, the store says so in the door's own words
+BREAK 89 with a database, the conversation still keeps its own copy of the records: 1 test(s) failed
+    test/native/records-connection.node.ts > the Worker's connection to Postgres > with a connection, the conversation keeps none of the door's records in its own storage: they go to Postgres
+83 again: it failed no test at first; the test now also checks the login role's own flags.
+BREAK 83 the Worker's login inherits the app's rights outside a transaction: 1 test(s) failed
+    test/native/records-connection.node.ts > the Worker's connection to Postgres > logs in as a role that is not the owner, owns nothing and cannot pass row-level security
+BREAK (no break): 0 test(s) failed

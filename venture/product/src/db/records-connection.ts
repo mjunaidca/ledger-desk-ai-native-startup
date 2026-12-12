@@ -1,0 +1,88 @@
+// The Worker's own connection to Postgres, for the door's records (src/dsor/records/).
+// - It logs in as `ledger_worker`: not the owner, owns no table, cannot pass row-level security,
+//   and on its own can read nothing. Every transaction steps into the app's role (`ledger_app`,
+//   SELECT and INSERT only) and sets one firm, both for that transaction only.
+// - The connection string comes from a binding (Hyperdrive), never from a file or from input.
+// - One connection, one transaction at a time, in the order the calls arrive.
+import pg from "pg";
+
+/** The part of the driver's client used here. */
+interface PgClient {
+  connect(): Promise<void>;
+  end(): Promise<void>;
+  on(event: "error", listener: (e: Error) => void): void;
+  query(text: string, params?: unknown[]): Promise<{ rows: Record<string, unknown>[] }>;
+}
+const Client = (pg as unknown as { Client: new (config: { connectionString: string; connectionTimeoutMillis?: number }) => PgClient }).Client;
+import type { RecordsSql } from "../dsor/records/postgres-store";
+import { StoreUnavailable } from "../dsor/store";
+
+/** Run once by the owner, outside the Worker. $PASSWORD is put in by whoever runs it, never kept in a file. */
+export const WORKER_ROLE_SQL = [
+  "CREATE ROLE ledger_worker LOGIN NOINHERIT NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS PASSWORD $PASSWORD",
+  "GRANT ledger_app TO ledger_worker WITH INHERIT FALSE, SET TRUE",
+] as const;
+
+export interface Meter { transactions: number; queries: number; ms: number; connections?: number }
+
+const FIRM_ID = /^[A-Za-z0-9_-]{1,64}$/;
+/** Errors that mean the database was not reached, as opposed to a statement it refused. */
+const notReached = (e: unknown) => {
+  const code = (e as { code?: string }).code ?? "";
+  return /^(ECONN|ENOTFOUND|ETIMEDOUT|EPIPE|EAI_|57P0|08)/.test(code) || /Connection terminated|not queryable|timeout|socket/i.test(String((e as Error)?.message));
+};
+
+export function recordsOver(connectionString: string, meter?: Meter): RecordsSql & { close(): Promise<void> } {
+  let client: PgClient | undefined;
+  let last: Promise<unknown> = Promise.resolve();
+
+  async function connected(): Promise<PgClient> {
+    if (client) return client;
+    const c = new Client({ connectionString, connectionTimeoutMillis: 15_000 });
+    c.on("error", () => { if (client === c) client = undefined; });
+    try {
+      await c.connect();
+    } catch {
+      throw new StoreUnavailable();
+    }
+    if (meter) meter.connections = (meter.connections ?? 0) + 1;
+    client = c;
+    return c;
+  }
+
+  async function one<T>(firmId: string, fn: Parameters<RecordsSql["tx"]>[1]): Promise<T> {
+    const started = Date.now();
+    const c = await connected();
+    if (meter) meter.transactions += 1;
+    const run = async (text: string, params?: unknown[]) => { if (meter) meter.queries += 1; return (await c.query(text, params)).rows; };
+    try {
+      // One round trip, not three. The firm ID was checked against FIRM_ID above, so it holds no quote.
+      await run(`BEGIN; SET LOCAL ROLE ledger_app; SELECT set_config('app.firm_id', '${firmId}', true)`);
+      const out = (await fn(run)) as T;
+      await run("COMMIT");
+      return out;
+    } catch (e) {
+      const lost = notReached(e);
+      if (lost) { client = undefined; void c.end().catch(() => undefined); } else await c.query("ROLLBACK").catch(() => { client = undefined; });
+      // Nothing is tried again here: whether a write landed is for the door's reconciliation to settle.
+      throw lost ? new StoreUnavailable() : e;
+    } finally {
+      if (meter) meter.ms += Date.now() - started;
+    }
+  }
+
+  return {
+    tx<T>(firmId: string, fn: Parameters<RecordsSql["tx"]>[1]): Promise<T> {
+      if (typeof firmId !== "string" || !FIRM_ID.test(firmId)) return Promise.reject(new Error("No transaction without a firm: the firm ID is missing or is not plain letters, digits, dash or underscore."));
+      const next = last.then(() => one<T>(firmId, fn), () => one<T>(firmId, fn));
+      last = next.catch(() => undefined);
+      return next;
+    },
+    async close() {
+      await last;
+      const c = client;
+      client = undefined;
+      await c?.end().catch(() => undefined);
+    },
+  };
+}

@@ -403,6 +403,27 @@ describe("case 14, the swapped columns: three known balances (my decision, 12 De
     if (!r.ok) expect(r.code).toBe("POLICY_DENIED");
   });
 
+  // Found by the Codex review of 12 December 2026: the confirmation was tied to the trial balance alone.
+  it("a confirmed export is reported again when its ledger lines change and its trial balance does not", async () => {
+    const w = await world();
+    await tickMapping(w);
+    const tb = await w.door.read(REVIEWER, { clientId: CLIENT_SHEET, month: MONTH, what: "trial_balance" });
+    if (!tb.ok) throw new Error("read refused");
+    const ok = await w.door.confirmSource(REVIEWER, { clientId: CLIENT_SHEET, month: MONTH, fingerprint: tb.value.meta.fingerprint });
+    expect(ok.ok).toBe(true);
+    const same = await w.door.read(AI, { clientId: CLIENT_SHEET, month: MONTH, what: "ledger_lines" });
+    expect(same.ok && same.value.meta.origin).toBe("confirmed");
+    // The same trial balance, with one more line in the ledger file.
+    const file = exportFileFrom(booksSeed(sheetBooks));
+    const changed = spreadsheetExportAdapter([{ ...file, ledgerCsv: `${file.ledgerCsv.trimEnd()}\nL99,2026-11-30,60100,0.00,added after the reviewer confirmed\n` }]);
+    const { createDoor } = await import("../src/dsor/door");
+    const door = createDoor({ store: w.store, adapterFor: () => changed, rules: RULES, linkSecret: "test-only-link-secret-not-a-real-key", now: w.now });
+    for (const what of ["trial_balance", "ledger_lines", "aging_receivable"] as const) {
+      const r = await door.read(AI, { clientId: CLIENT_SHEET, month: MONTH, what });
+      expect(r.ok && r.value.meta.origin).toBe("reported");
+    }
+  });
+
   it("books we read directly need no mapping check", async () => {
     const w = await world();
     const r = await w.door.mappingCheck(REVIEWER, { clientId: CLIENT_1, month: MONTH });

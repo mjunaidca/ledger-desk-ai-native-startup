@@ -1,5 +1,6 @@
 // Test helpers for our own ledger: a fresh database for each test, loaded with made-up books,
 // and the `tx` the adapter needs (one transaction, as the app's role, firm and client set).
+import { readFileSync } from "node:fs";
 import pg from "pg";
 
 let n = 0;
@@ -13,12 +14,28 @@ const daysBefore = (date, days) => new Date(Date.parse(`${date}T00:00:00Z`) - da
 /** A new, empty ledger database, copied from the template that holds the schema. */
 export async function freshLedger(seeds = []) {
   const base = settings();
-  const database = `ledger_t_${process.pid}_${++n}`;
-  const admin = new pg.Client({ ...base, database: "postgres" });
+  // On a running Postgres (a Neon branch) the databases carry the run's name, so the run can drop its own and no others.
+  const at = (database) => {
+    if (!base.url) return { ...base, database };
+    const u = new URL(base.url);
+    u.pathname = `/${database}`;
+    return { connectionString: u.toString() };
+  };
+  const database = base.url ? `ledger_t_${base.run}_${process.pid}_${++n}` : `ledger_t_${process.pid}_${++n}`;
+  const home = base.url ? new URL(base.url).pathname.slice(1) || "postgres" : "postgres";
+  const admin = new pg.Client(at(home));
   await admin.connect();
-  await admin.query(`CREATE DATABASE ${database} TEMPLATE ledger_template`);
+  // Neon keeps its own connections open to every database, and Postgres will not copy a template
+  // that anything is connected to (found on 12 December 2026: 29 of 32 tests stopped there). So on
+  // a running Postgres each database starts empty and gets the schema applied, the way a deploy would.
+  await admin.query(base.url ? `CREATE DATABASE ${database}` : `CREATE DATABASE ${database} TEMPLATE ${base.template ?? "ledger_template"}`);
   await admin.end();
-  const pool = new pg.Pool({ ...base, database, max: 4 });
+  const pool = new pg.Pool({ ...at(database), max: 4 });
+  if (base.url) {
+    await pool.query(readFileSync(new URL("../../src/dsor/adapters/native/schema.sql", import.meta.url), "utf8"));
+    await pool.query(readFileSync(new URL("../../src/dsor/records/schema.sql", import.meta.url), "utf8"));
+    if (process.env.LEDGER_TEST_BREAK) await pool.query(process.env.LEDGER_TEST_BREAK);
+  }
 
   /** Runs as the owner, who is a superuser here and so passes row-level security. Triggers still apply. */
   const asOwner = (text, params) => pool.query(text, params).then((r) => r.rows);
@@ -63,8 +80,57 @@ export async function freshLedger(seeds = []) {
 
   for (const seed of seeds) await load(pool, seed);
 
+  /** What the door's record store uses: one transaction, as the app's role, with only the firm set. */
+  const records = {
+    async tx(firmId, fn) {
+      const client = await pool.connect();
+      try {
+        await client.query("BEGIN");
+        await client.query("SET LOCAL ROLE ledger_app");
+        await client.query("SELECT set_config('app.firm_id', $1, true)", [firmId]);
+        const out = await fn((text, params) => client.query(text, params).then((r) => r.rows));
+        await client.query("COMMIT");
+        return out;
+      } catch (e) {
+        await client.query("ROLLBACK").catch(() => undefined);
+        throw e;
+      } finally {
+        client.release();
+      }
+    },
+    /** Set-up and the test-only views. The Worker has no such connection. */
+    owner: asOwner,
+  };
+  /** One statement as the app's role, with this firm set (or none). */
+  async function asAppOfFirm(text, params = [], firmId) {
+    const client = await pool.connect();
+    try {
+      await client.query("BEGIN");
+      await client.query("SET LOCAL ROLE ledger_app");
+      if (firmId) await client.query("SELECT set_config('app.firm_id', $1, true)", [firmId]);
+      const r = await client.query(text, params);
+      await client.query("COMMIT");
+      return { ok: true, rows: r.rows, rowCount: r.rowCount };
+    } catch (e) {
+      await client.query("ROLLBACK").catch(() => undefined);
+      return { ok: false, error: String(e.message) };
+    } finally {
+      client.release();
+    }
+  }
+
   return {
     sql,
+    /** How to reach this database as the given login role: what the Worker's own connection is given. */
+    connectionStringFor: (user) => {
+      if (base.url) { const u = new URL(at(database).connectionString); u.username = user; u.password = ""; return u.toString(); }
+      return `postgresql://${user}@localhost:${base.port}/${database}?host=${encodeURIComponent(base.host)}`;
+    },
+    local: !base.url,
+    /** Loads more made-up books into this database. */
+    load: async (more) => { for (const seed of more) await load(pool, seed); },
+    records,
+    asAppOfFirm,
     asOwner,
     asApp,
     /** Tries to change a posted entry, first as the app's role and then as the owner. Both must be refused. */
@@ -76,7 +142,16 @@ export async function freshLedger(seeds = []) {
       return app.ok || owner.ok || lines.ok ? "changed" : "refused";
     },
     closeMonth: (books, month) => pool.query("UPDATE ledger_periods SET status = 'closed' WHERE firm_id = $1 AND client_id = $2 AND month = $3", [books.firmId, books.clientId, month]),
-    close: () => pool.end(),
+    // On a running Postgres the test's database is dropped as soon as the test ends. Left to the end of
+    // the run, 116 of them filled a Neon project's 1 GB on 12 December 2026 and every later test failed.
+    close: async () => {
+      await pool.end();
+      if (!base.url) return;
+      const again = new pg.Client(at(home));
+      await again.connect();
+      await again.query(`DROP DATABASE IF EXISTS ${database} WITH (FORCE)`).catch(() => undefined);
+      await again.end();
+    },
   };
 }
 

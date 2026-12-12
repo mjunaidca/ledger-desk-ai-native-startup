@@ -24,6 +24,7 @@ For an accounting firm, the worker prepares one client company's month in the cl
 | `open_approval` | Reviewer | Returns the approval screen or a signed link; never approves by itself |
 | `approve_batch`, `decide_exception` | Reviewer, through the screen or the signed link only | Records the approval before anything posts |
 | `record_expense` | Preparer | Records one expense told in a message with its receipt or bill, as a proposed entry with the document as evidence (added in step 18, 12 December 2026) |
+| `reclassify_line` | Preparer | Proposes moving one ledger line to the account a person named, with the document that shows it, under rulebook D3.16. The worker never picks the account. Each one needs its own approval (the eleventh tool, added by my decision in step 18, 12 December 2026) |
 | `sign_workpaper` | Reviewer | Signs a workpaper whose figures are all observed or confirmed and that has no open exception |
 
 No tool takes a firm as input. A client is named by an ID that the door checks against the caller's assignments.

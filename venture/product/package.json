@@ -10,6 +10,7 @@
     "test": "vitest run && vitest run --config vitest.native.config.ts",
     "test:comparison": "vitest run --config vitest.comparison.config.ts",
     "typecheck": "tsc --noEmit",
+    "rules:sync": "node scripts/sync-rules.mjs",
     "check:architecture": "node scripts/check-architecture.mjs && node --test scripts/check-architecture-breaks.mjs",
     "eval": "cd evals && EVAL_MAX_USD=1 promptfoo eval --no-cache -o results/eval.json",
     "eval:view": "cd evals && promptfoo view -n",

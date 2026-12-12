@@ -1,0 +1,19 @@
+Rules from the rulebook's build, and the Worker's own connection to Postgres (12 December 2026).
+
+Tests written first, before the code existed (rules, then the connection):
+ FAIL  test/rules-build.test.ts [ test/rules-build.test.ts ]
+Error: Cannot find module '../src/rules/admitted.generated' imported from venture/product/test/rules-build.test.ts
+ Test Files  1 failed (1)
+      Tests  no tests
+ FAIL  test/native/records-connection.node.ts [ test/native/records-connection.node.ts ]
+Error: Cannot find module '../../src/db/records-connection' imported from venture/product/test/native/records-connection.node.ts
+ Test Files  1 failed (1)
+      Tests  no tests
+
+After the build: npm test, both runs (Workers run, then the Postgres run):
+ Test Files  13 passed (13)
+      Tests  241 passed (241)
+ Test Files  5 passed (5)
+      Tests  122 passed (122)
+
+npx tsc --noEmit: no errors. npm run check:architecture: passed, 1 known exception.

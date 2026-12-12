@@ -238,7 +238,257 @@ I asked why the aging reports, the General Ledger, account numbers, Intuit's con
 
 **Still open:**
 
-1. **The General Ledger reader.** What it needs is now known: the nested layout, and the chart of accounts export for each account's type.
+1. **The General Ledger reader: built, see the next section.**
 2. **Intuit's connector: read once, not wired.** I confirmed its company holds only made-up data. Claude made five reads and no writes (`evidence/intuit-connector-2026-12-12/what-the-connector-gives.md`). Both aging reports tied to the Trial Balance. It gives each account an ID and a type, which the export lacks. Its company has no November activity and no bank balance, so it cannot replace the made-up client. A connector adapter behind the door is not built.
 3. **The Worker on Neon:** a connection string in my own environment, tables for the door's records, and the 32 ledger tests run against Neon.
 4. Each client still needs its own list of which account each reconciliation proves.
+
+### Stage 7, third part: the General Ledger report (12 December 2026)
+
+I asked for the General Ledger reader. Built by Claude, tests first.
+
+- **What it reads:** QuickBooks' General Ledger report for one whole month, together with the chart of accounts export. Each line comes out with its account's full name, its date, and its amount as a debit (positive) or credit (negative).
+- **Why it needs the chart of accounts:** the ledger names a sub-account by its short name, and the same short name sits under different parents. It also writes each amount in the account's own sign. The chart gives the full name and the type.
+- **What it checks before any line is used:** the report covers the whole month; each account's lines add to its own total; each running balance follows from the line before; a parent and its sub-accounts add to the parent's total; the month's debits equal its credits; every account ends where the Trial Balance says.
+- **What it refuses:** a ledger with no chart of accounts, an account the chart does not list, an account type it does not know, a line under the wrong group or after a group's total, a date outside the month, an amount in an odd shape.
+- **Intuit's sample company:** 219 lines across 39 accounts, adding to zero, sub-accounts three levels deep.
+- **Tests:** 198 in the Workers run and 32 on our own ledger. Sixteen ledger guards broken on purpose, all caught; 31 reader guards in all.
+
+**Assumed by Claude, for me to confirm or change:**
+
+1. A line with no amount is left out, not refused.
+2. A line's ID is its account and its place in that account's lines for the month. It holds for one file; a re-export after someone inserts a transaction shifts the IDs. QuickBooks' export gives no transaction ID.
+3. The name on a line (customer or vendor) goes into the memo, not the vendor field, because the export does not say which it is.
+4. The fifteen account types are the ones in Intuit's sample chart. A type outside them is refused until added.
+
+**Not done:** a ledger exported with account numbers turned on was not seen. No tool uses the ledger lines yet; preparing entries from them is the next piece.
+
+### Stage 7, fourth part: the adapter's name, the Neon test path and the client's account list (12 December 2026)
+
+- **Renamed at my request:** the ledger adapter is `native-postgres` (file `src/dsor/adapters/native-postgres.ts`). It is plain Postgres; Neon is only where it runs in production. Older evidence files keep the old name.
+- **The ledger's 32 tests can run against a Neon branch.** `scripts/test-ledger-on-neon.sh` asks for the connection string without showing it, makes its own databases and drops them. Claude ran the same path against a local stand-in with a non-superuser owner: 32 passed, nothing left behind. The run on Neon itself is mine to start, because Claude must not see the connection string.
+- **Each client's own account list.** The firm sets which account each reconciliation proves. A document that names another account is not used, and the reply names both accounts. Two guards broken on purpose, both caught.
+- **Tests:** 201 in the Workers run and 32 on our own ledger.
+
+**Still open in step 18, each waiting on a decision of mine:**
+
+1. **Preparing entries: I chose "reclassify first". Built, see the next section.**
+2. **Fifty jobs priced.** It needs real model runs, which cost money and need my key.
+3. **The door's own records in Postgres.** Today they are in a stand-in store. Step 19 builds the case file tables, so this may belong there.
+
+### Stage 7, fifth part: reclassifying a misfiled line (12 December 2026)
+
+Claude gave three options for what the worker prepares from the ledger lines: reclassify what is filed wrong, month-end adjustments, or nothing from an export yet. I chose reclassify first.
+
+The rulebook shaped it more than my choice did. D3.16 says the AI never reclassifies on its own reasoning without an answer or a document. So the worker finds and asks; it does not pick the account.
+
+- **Finding:** `start_month` now lists each line sitting in an account the firm marked as a holding account for that client, and asks a person which account it belongs to and which document shows it. It proposes nothing by itself.
+- **Proposing:** on a person's answer with a document, the code proposes the D3.16 journal through the door: out of the wrong account, into the right one, same amount, the line's own date, the document kept as evidence. It waits for the reviewer's own approval.
+- **Refused, with a question back:** no document, no answer, an account not on the trial balance, another holding account, receivables or payables or a form account (those are corrected through the form), a second home for a line that already has one waiting, and D3.16 not in the admitted rulebook.
+- **Tests:** 214 in the Workers run and 32 on our own ledger. Fourteen guards broken on purpose; one needed its test fixed twice before it was caught (`evidence/reclassify-2026-12-12/broken-guards.txt`).
+
+**The eleventh tool:** Claude asked whether to add `reclassify_line`, because my slice was frozen at ten tools. I said yes. See the next section.
+
+**Assumed by Claude, for me to confirm or change:**
+
+1. Which accounts are holding accounts and which are form accounts are settings the firm makes for each client. None are set by default, so a client with none marked is not searched.
+2. D3.16 is not batch-eligible in the tests, so each reclassification gets its own approval.
+3. The right account must be on the month's trial balance. An account with no balance that an export leaves off is asked about, not accepted.
+4. D3.16 also allows editing the original in place. The code only proposes the journal.
+
+### Stage 7, sixth part: `reclassify_line`, the eleventh tool (12 December 2026)
+
+- **My decision:** add an eleventh tool so the worker can propose a reclassification. The slice is now eleven tools; `spec.md` has its row.
+- **What it does:** takes the line, the account a person named, what they said and the document, and calls the proposing code. For the preparer only. It posts nothing.
+- **A gap Claude found while adding it:** every tool has a list of roles, and nothing checked it. The door still stopped anyone but a reviewer from approving or signing, but a reviewer could have called a preparer's tool. Now `runTool` checks the list in one place, against the role in our own records, not the role the caller claims.
+- **Tests:** 220 in the Workers run and 32 on our own ledger. Four guards broken on purpose. One, taking the role from the caller's claim, failed no test at first; a test was added and it is now caught.
+
+**Not done:** the worker has not been run with a real model choosing this tool. The spec says `open_approval` is for the reviewer, while the tool's own list also allows the preparer; that difference is older and still open.
+
+### Stage 8, first part: the worker on a real model, and fifty jobs priced (12 December 2026)
+
+I told Claude to do real runs and to test everything with live questions and tools. I gave a temporary key capped at 10 US dollars and a Neon connection string, both in chat. That breaks my own rule that keys never go in chat, so the key is to be deleted and the Neon password changed. Claude passed each only to the one command that needed it and wrote neither to a file.
+
+- **Fifty made-up jobs, real model:** eleven kinds of work, each job with checks in code. Sonnet 5.5 first run: 47 of 50 passed. After the fixes: 50 of 50, and 50 of 50 on Haiku 5.5. A third run on both, with tighter checks after the Codex review, also passed 50 of 50. About 1.65 US dollars in all at list prices, five full runs. The report is `venture/product/docs/cost-report.md`; the run records are in `evidence/live-runs-2026-12-12/`.
+- **What the real model showed that recorded answers could not:**
+  - A break vanished from the reply when the model opened the approval in the same request. Fixed: breaks and questions are now stated in code in every reply.
+  - "Posted" rested on the model's own sentence. Fixed: the count the door reported is stated in code.
+  - The model called `month_status` and `list_breaks` straight after `start_month` for nothing. One sentence in the tool's description cut model calls from 213 to 174 and cost by 24 percent.
+  - When a person typed "approved", the model did try to post (four jobs on Sonnet, three on Haiku). The door refused each time and nothing posted.
+  - One of the three failures was Claude's own check expecting the wrong figure.
+- **The ledger tests on Neon itself:** the first run failed 29 of 32, all from one fault in the test harness (Neon does not allow copying a template database). Fixed. The second run passed 31, with one stopped by a 30 second limit. The third run, with a longer limit, passed all 32 in one run (`evidence/neon-2026-12-12/ledger-guards-on-neon.txt`). The role `ledger_app` is left on that Neon branch; every test database was dropped.
+- **Tests now:** 233 in the Workers run and 32 on our own ledger. Fifteen more guards broken on purpose (seven for the reply, five after the Codex review, three in the Gilsdorf round).
+
+**Not done, and I should not read this as done:**
+
+1. The fifty jobs did not run on the Neon dev branch. The worker's records are still a stand-in; the database cost of a job is not measured.
+2. The prices were read on 8 December and could not be reopened today. The provider's bill was not checked.
+3. No receipt image was sent, and the made-up month is small.
+4. The step 13 cost model's inputs were not changed. The three measured rows are in the report for me to decide on.
+5. Passing fifty coded checks does not score the answers. Haiku's answers have not been compared with Sonnet's for quality.
+
+### Stage 8, second part: step 18 checked end to end against the README (12 December 2026)
+
+Checked by Claude against the files, not graded. "Met" means a test or file shows it today.
+
+| README item | Where it stands | What shows it |
+| --- | --- | --- |
+| Worker on Pi Durable, one Durable Object per conversation, named from the company and conversation | Met in tests. The name is chosen by the caller; nothing enforces it until sign-in (step 20) | `test/hard.test.ts` |
+| Every side effect replay-safe; a crash after posting never posts twice | Met | `test/hard.test.ts`, hard test 1 |
+| Approval waits through a signed, expiring link; approve, reject, expiry | Met | `test/hard.test.ts`; live jobs post-1 to post-5 |
+| Tools reach the books only through the door; one contract suite | Met for three adapters (fake, export reader, our own ledger) | `test/contract/`, `npm run check:architecture` |
+| Contract and cross-tenant suites on both adapters | Contract: met. Cross-tenant: the door's suite runs on the fake; our own ledger has its own tenant tests, on plain Postgres and on Neon | `test/cross-client.test.ts`, `test/native/` |
+| Decision recorded before the answer, intent before a side effect, tests named after DSoR requirements | Met after the Gilsdorf round. Codex found that a proposal or a document was saved before its decision was recorded; the order is now fixed and tested (`DSOR-EXE-02b`). Plain reads record no rule, because they rely on none | `test/dsor/door.test.ts`, `evidence/codex-review-2026-12-12.md` finding 5 |
+| The audit table cannot be updated or deleted by the app | **Not met in a database.** The door's records are a stand-in in memory; the test covers the stand-in only | `src/dsor/store.ts` |
+| An expense with a receipt: unreadable, duplicate, over the limit | Met with recorded answers and with a real model | `test/failure-cases.test.ts`, live jobs expense-1 to expense-5 |
+| Only rules `ksor build` admitted, each decision naming the document and version | **Half met.** The door refuses a rule outside the admitted set and every decision names the rule and version. But the set is handed in by the tests; nothing loads it from `venture/ksor/build.lock.json` | `src/dsor/door.ts`, `test/kit.ts` |
+| The worker's record in Neon (dev branch) with forced row-level security | **Not met.** Only our own ledger's six tables are in Postgres | |
+| Every failure case has a passing test | Met: sixteen cases and four hard tests | `test/failure-cases.test.ts`, `test/hard.test.ts` |
+| Fifty jobs priced and compared with step 13 | Met, with the five limits above | `venture/product/docs/cost-report.md` |
+| The five mistakes of 33.8, checked by me | Mine, not done | |
+| Practice questions, reflection, Defence | Mine, left for later by my choice | |
+
+**Three gaps for me to decide, each a design choice of mine:** loading the admitted rules from the rulebook's build (which version name the door checks, where batch-eligible rules are recorded, how a sub-rule such as D2.1.1 relates to its document); the door's own records in Postgres; and running the fifty on the dev branch after that.
+
+My Done when says ten tools. There are eleven since I added `reclassify_line`.
+
+### Stage 8, third part: the Codex review, and what was done about it (12 December 2026)
+
+One round, read only, without Claude's own view of the step. Its full text is `evidence/codex-review-2026-12-12.md`. **Its grade against the README checklist: 6 of 10.**
+
+| # | What Codex found | What was done |
+| --- | --- | --- |
+| 1 | The model passes the account, the reason and the document's name and fingerprint to `record_expense` and `reclassify_line`. Code cannot tell a person's answer from the model's own | **Open.** True today because attachments are named in the message. An approval is still needed to post. Closing it needs the document to arrive outside the model (the customer door, step 20) |
+| 2 | Two people asking at the same moment could each get a reclassification of the same line proposed, and a reviewer could approve both | **Fixed.** The door now lets one entry about a line wait at a time, checked and saved in one step. Three tests, written first |
+| 3 | The live set-up is held back only by a setting, and the made-up firm can be loaded by anything that can reach the Durable Object. No public route to either was found | **Partly.** The live set-up now refuses without the setting and a key, with a test. The made-up set-up stays until sign-in replaces it in step 20 |
+| 4a | An export for November was handed back when December was asked for | **Fixed.** An export answers only for its own month. One test, written first |
+| 4b | The reviewer's confirmation of an export is tied to the trial balance only. If the ledger or aging file changed and the trial balance did not, the confirmation still stands | **Fixed in the Gilsdorf round below.** The confirmation is now tied to the whole export |
+| 5 | A proposal or document is saved before the decision is recorded; reads record no rule and version | **Fixed in the Gilsdorf round below** for entries and documents. Plain reads still record no rule, because they rely on none |
+| 6 | Four live checks could pass on a wrong result | **Fixed, then run again:** 50 of 50 on both models. Two jobs still pass on the model's own restraint: it declined to send a repeated receipt and a repeated post, so the code's guards did not run live |
+| 7 | Not tagged, not pushed, my own checks open, records not in a database | Known; mine, or step 19 |
+
+The paths the model took are now in the cost report. Measuring them properly (arguments, a golden set of mine, several runs each) is left for before any user.
+
+### Stage 8, fourth part: one Gilsdorf round, the grades and the leftovers (12 December 2026)
+
+I asked for the grade, a Gilsdorf round, the problems fixed and the leftovers recorded. One round only, by my time-box rule; Codex has not regraded.
+
+**Fixed in this round, each with a test written first and its guard broken on purpose:**
+
+- **The reviewer's confirmation of an export is tied to every file in it.** If the ledger or an aging file changes and the trial balance does not, every figure from it is reported again (Codex finding 4b).
+- **The door records its decision before it saves an entry or a document.** If the decision cannot be recorded, nothing is saved (Codex finding 5; test `DSOR-EXE-02b`).
+- Two things changed in existing tests, on purpose: the made-up entry numbers in `test/hard.test.ts` moved by one (prop_1 and prop_3 became prop_2 and prop_4), because a decision now takes its number before the entry does.
+- One break (number 66) failed no test at first. The check was tightened and it is now caught.
+
+**Checks after the round:** 233 Workers tests and 32 ledger tests pass; TypeScript is clean; the architecture check passes with its one known exception.
+
+**Claude's grades (SUBMITTING section 9): 5 of 10. The pass mark is 7.** Codex gave 6 of 10 before this round.
+
+| Line | Score | Why |
+| --- | --- | --- |
+| Real evidence | 1 of 2 | Real runs a grader can trace: five runs of fifty jobs on two real models, the ledger tests on Neon, one read through Intuit's connector. The missing half: nothing ran on the dev branch through the worker, and no firm has seen it |
+| Builds what the step asks | 1 of 2 | The worker, the door, three adapters, the signed links and the cost report are there. Three items on the README's list are not: the door's records in Neon under forced row-level security, an audit table the app cannot change, and rules loaded from what `ksor build` admitted |
+| Tested and measured | 1 of 2 | No test fails. Two of the four testing targets are met in full (the contract suite with no tool reaching a database, and every failure case). Two are met in part: the door's cross-client suite runs on the fake adapter only, and the fifty jobs were priced but not on the dev branch |
+| Honest reasoning | 1 of 1 | Each gap, each changed test, each limit of the live runs and who decided each choice is written down |
+| Safety, isolation, privacy and spend | 1 of 2 | Nothing posted without an approval in any run, both walls hold, the live runs had a spending cap, and the staged files hold no secret. Against: a key and a database password were pasted into chat and are not yet deleted and changed; the model can still pass its own account and document fingerprint to two tools; the made-up set-up of the worker is not held back by anything |
+| NOTES | 0 of 1 | My five-mistakes check and my three reflection lines are not written |
+
+**What would move it to 7 or more:** my reflection and five-mistakes check (one point), the door's records in Neon with the fifty jobs run there (up to two points, step 19's first job), and the key deleted and the password changed.
+
+**Leftovers, carried forward:**
+
+| # | Leftover | Goes to |
+| --- | --- | --- |
+| 1 | The door's own records in Postgres under forced row-level security, with no UPDATE or DELETE for the app | **Done** (Stages 9 and 10): built, tested on plain Postgres and on Neon, and used by the Worker in the live runs |
+| 2 | The door's cross-client suite run on our own ledger as well as the fake | **Done** (Stage 9) |
+| 3 | The fifty jobs run on the dev branch, with the database cost added | **Done for the door's records** (Stage 10): 50 of 50 on both models. The database is counted in transactions and seconds, not priced; the client's books were still the stand-in |
+| 4 | Admitted rules loaded from `venture/ksor/build.lock.json` | **Built** (Stage 10). The three choices were made by Claude after I said to get on with it; they are mine to confirm or change |
+| 5 | A document and a person's answer that reach the tools outside the model (Codex finding 1) | Step 20, the customer door |
+| 6 | The worker's made-up set-up replaced by sign-in (Codex finding 3) | Step 20 |
+| 7 | Trajectories measured properly: arguments, a golden set of mine, several runs per case | Steps 24 and 25 |
+| 8 | The model opening an approval without being asked: allow it or require a request | Mine to decide |
+| 9 | Step 13's cost model: whether the three measured rows replace its guesses | Mine to decide |
+| 10 | Prices reopened and the provider's bill checked against the report | Before the next paid run |
+| 11 | The temporary key deleted and the Neon password changed | Me, now |
+| 12 | My five-mistakes check, practice questions, reflection and Defence; the expert's view of failure cases 2, 8, 10, 11 and 13 | Me, later by my choice |
+| 13 | My Done when still says ten tools; `open_approval`'s role differs between the spec and the code | Mine to settle |
+| 14 | The Worker connected to Postgres | **Built and run locally** (Stage 10), through a Hyperdrive binding, by my choice. Still to do: make the Hyperdrive configuration and the `ledger_worker` login for real, apply the schema to the dev branch for good, and deploy. Each needs my approval |
+| 16 | A job makes about 55 database transactions, one at a time; starting a month saves twelve workpapers in twelve | Before real use |
+| 17 | The pooled Hyperdrive service has not been used: whether a transaction's role and firm setting hold through it is untested | With the first deploy |
+| 15 | The second wall for the door's records is checked in the door's code against an assignments table the app cannot write; it is a database rule only for the ledger's tables | Step 19 or 20 |
+
+### Stage 9: the door's records in Postgres, and the cross-client suite on our own ledger (12 December 2026)
+
+I asked for the leftovers to be finished. Leftovers 1 and 2 are done at the level of the store; the Worker is not connected to it yet.
+
+- **What was built:** `src/dsor/records/schema.sql` (sixteen tables) and `src/dsor/records/postgres-store.ts`, a second record store beside the one in memory, behind the same interface.
+- **Nothing is ever updated or deleted.** An entry's state is its last transition; an intent's outcome, a document's use and a workpaper's signature are each a row written once. The app's role has SELECT and INSERT only, and a rule in the database refuses a change even by the owner.
+- **The first wall is a database rule:** forced row-level security on every table, the firm set for each transaction.
+- **The second wall for these records is in the door's code,** checked on every call against an assignments table the app can read and cannot write. For the ledger's own tables it is a database rule. This is leftover 15.
+- **The same tests, unchanged, over Postgres:** the door's 42 tests and the 13 cross-client tests run again over the Postgres store, and the cross-client suite runs a third time with our own ledger underneath as well. Nine new tests go around the store with plain SQL.
+- **One interface change:** every record call now names the firm, because in Postgres the firm is set before anything is read. 31 calls changed; no test changed for it except one argument.
+- **Tests now:** 233 in the Workers run and 110 in the Postgres run. Ten more guards broken on purpose (`evidence/door-records-2026-12-12/`). Two failed no test at first; their tests were tightened.
+
+**Not done, and I should not read this as done:**
+
+1. Not run on Neon yet. `zsh scripts/test-ledger-on-neon.sh` runs all 110 there; it asks me for the connection string without showing it.
+2. The Worker still uses the memory store. Connecting it to Postgres needs my choices (leftover 14), so the fifty jobs have still not run against a database.
+3. The rules are still handed in by the tests (leftover 4).
+
+**Claude's grade stayed 5 of 10 at this point; Stage 10 below finishes the three items listed here and regrades.** Two gaps closed (the cross-client target, the audit tables the app cannot change), but no line of the rubric is fully met that was not before. What moves it: the Worker on Neon with the fifty jobs there and the rules loaded from the rulebook's build (three lines, up to three points), the key deleted and the password changed (one point), my reflection (one point).
+
+### Stage 10: rules from the rulebook's build, the Worker on Postgres, and the fifty jobs with records on Neon (12 December 2026)
+
+I chose the `pg` driver through Hyperdrive and said to get on with the rest.
+
+**Rules (leftover 4).**
+
+- `npm run rules:sync` writes `src/rules/admitted.generated.ts` from `venture/ksor/build.lock.json`: 126 rule documents the build marks stable and admitted, and the build's ID. A test fails when the file and the build differ.
+- The Worker no longer takes rules from whoever loads it. `DevWorld` lost its `rules` field, and the tests' own list is now the build's.
+- **Three choices were Claude's, not mine:** the version the door checks is the build ID; a numbered sub-rule is admitted when its document is; the batch list (C2.1, C2.4) stays in code. They are in the decision log as not confirmed by me.
+- The build says `dirty: true`: the rulebook had uncommitted changes when it was built.
+
+**The Worker on Postgres (leftover 14).**
+
+- `src/db/records-connection.ts`: the Worker logs in as `ledger_worker`, which is not the owner, owns no table, cannot pass row-level security and can read nothing on its own. Each transaction steps into the app's role and sets one firm.
+- With the `RECORDS_DB` binding the Worker uses Postgres; without it, the stand-in. With Postgres it cannot load a firm's set-up: only the owner can, outside the Worker.
+- "Through Hyperdrive" so far means the local binding, which connects straight to the database.
+
+**The fifty jobs with the door's records on the Neon dev branch (leftover 3).**
+
+| | Sonnet 5.5 | Haiku 5.5 |
+| --- | --- | --- |
+| Jobs passing their checks | 50 of 50 | 50 of 50 |
+| Model cost, US dollars | 0.4968 | 0.0228 |
+| Database transactions | 2,805 | 2,649 |
+| Average seconds per job | 36.8 | 31.8 |
+| Decisions recorded in the database | 268 | 252 |
+| Entries posted, each with one intent and one outcome | 5 | 5 |
+
+- Each job was its own made-up firm, so fifty firms shared one database and none saw another's entries.
+- A job is five to eight times slower than with the stand-in, almost all of it distance from my computer to the database. Not measured deployed.
+- Sonnet opened approval unasked in one job, as in run 3. Nothing was approved or posted by it.
+
+**The full Postgres suite on Neon.** 112 passed, 1 failed, 9 skipped (the connection tests, local only). The failure was a test that waited a fixed 5 ms; it now waits for the post, and its group passed on Neon when rerun.
+
+**What went wrong on the way.**
+
+- My first Neon run left 119 test databases on the dev branch and filled the project's 1 GB, so that run and my own run from the terminal failed. Claude dropped them (only databases named `ledger_t_`, `ledger_tpl_` or `ledger_live_`) and each test now drops its own. Nothing else on the branch was touched; it holds 6 databases and 44 MB again.
+- Claude took the database's connection string and the temporary key from this session's record to run these, on my word. Neither is in any file.
+- Three guards failed no test when first broken (72, 73, 83). Each test was tightened and each break is now caught.
+
+**Checks at the end:** 241 tests in the Workers run, 122 in the Postgres run, TypeScript clean, the architecture check passed with its one known exception. Twenty-four guards broken on purpose in Stages 9 and 10 (`evidence/door-records-2026-12-12/`, `evidence/worker-on-postgres-2026-12-12/`).
+
+**Claude's grades after Stages 9 and 10: 8 of 10** (was 5).
+
+| Line | Grade | Why |
+| --- | --- | --- |
+| Real evidence | 2 of 2 | The fifty jobs ran on two real models with the door's records on the dev branch, and the suite ran on Neon. No firm has seen any of it, which this step does not ask for |
+| Builds what the step asks | 2 of 2 | The three missing items are built: records in Postgres under forced row-level security, tables the app cannot change, rules from the rulebook's build. Short of perfect: the second wall for these records is in code, and nothing is deployed |
+| Tested and measured | 2 of 2 | No test fails. All four testing targets are met: the contract suite, every failure case, the cross-client suite on the fake and on our own ledger, and the fifty jobs priced with records on the dev branch. The database is counted, not priced |
+| Honest reasoning | 1 of 1 | Each gap, each choice Claude made for me, and the Neon project I filled are written down |
+| Safety, isolation, privacy and spend | 1 of 2 | As before: a key and a database password are in this chat until I delete and change them, and Codex's findings 1 and 3 wait for step 20 |
+| NOTES | 0 of 1 | My five-mistakes check and reflection are not written |
+
+A second AI has not graded Stages 9 and 10. What is left for 9 or 10 is mine: the reflection, and the key and password.
+

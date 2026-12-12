@@ -40,3 +40,31 @@ A/R Aging Detail: 20 open items, adding up to 528152 cents; the Trial Balance's 
 A/P Aging Detail: 5 open items, adding up to 160267 cents; the Trial Balance's Accounts Payable (A/P) is -1602.67
 oldest receivable: 53 days past due on 2026-11-30
 Trial Balance exported again with account numbers turned on: 46 accounts; the bank account reads as "10100 Checking"
+
+Later again the same day: the General Ledger report.
+Sixteen ledger tests written first, all failing before any reader code:
+      Tests  16 failed | 19 passed (35)
+
+After the code (npm test in venture/product; type check clean; architecture check passed with its 1 known exception):
+ Test Files  10 passed (10)
+      Tests  198 passed (198)
+ Test Files  1 passed (1)
+      Tests  32 passed (32)
+
+Intuit's sample company, read once from the Downloads folder (not in the repo):
+General Ledger for November 2026: 219 lines across 39 accounts
+all lines add up to 0 cents (debits equal credits)
+every one of the Trial Balance's accounts ends the month where the ledger says (the reader refuses otherwise)
+deepest sub-account rebuilt from short names: 3 levels
+bank account lines: 28
+
+The client's own account list. Two of three tests failed before the code (the third guards that nothing else changed):
+     × a document that names another account than the client's list is not used, and the reason names both accounts 6ms
+     × when a document is missing, the question names the account from the client's list, not a default code 1ms
+      Tests  2 failed | 36 passed (38)
+
+After the code, the adapter rename and the Neon test path (npm test in venture/product; type check clean; architecture check passed with its 1 known exception):
+ Test Files  10 passed (10)
+      Tests  201 passed (201)
+ Test Files  1 passed (1)
+      Tests  32 passed (32)

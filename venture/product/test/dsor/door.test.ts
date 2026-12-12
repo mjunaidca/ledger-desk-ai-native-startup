@@ -3,6 +3,7 @@
 import { describe, expect, it } from "vitest";
 import { signLink } from "../../src/approval/link";
 import { createDoor, payloadHash } from "../../src/dsor/door";
+import { type DoorStore, memoryStore, StoreUnavailable } from "../../src/dsor/store";
 import { AI, approved, CLIENT_1, DRAFT_RULE, FIRM_A, lastDecision, LINK_SECRET, MONTH, PREPARER, proposed, REVIEWER, REVIEWER_2, routineEntry, RULES, world } from "../kit";
 
 describe("the command pipeline (section 21)", () => {
@@ -40,6 +41,28 @@ describe("the command pipeline (section 21)", () => {
     expect(intent?.adapter).toBe("fake");
     expect(intent?.outcome).toBe("COMMITTED");
     expect(w.fake.posted()).toHaveLength(1);
+  });
+
+  // Found by the Codex review of 12 December 2026: the entry and the document were saved before the decision was recorded.
+  it("DSOR-EXE-02b: when the decision cannot be recorded, no entry and no document is saved", async () => {
+    const inner = memoryStore();
+    let decisionsDown = false;
+    const store: DoorStore = { ...inner, recordDecision: async (d) => { if (decisionsDown) throw new StoreUnavailable(); return inner.recordDecision(d); } };
+    const w = await world({ store });
+    decisionsDown = true;
+    const p = await w.door.propose(AI, { entry: routineEntry(), idempotencyKey: "k-order-1" });
+    expect(p.ok).toBe(false);
+    if (!p.ok) expect(p.code).toBe("EVIDENCE_STORE_UNAVAILABLE");
+    expect(await inner.proposals()).toHaveLength(0);
+    const sha = "c".repeat(64);
+    const d = await w.door.attachDocument(AI, { clientId: CLIENT_1, doc: { name: "receipt.pdf", mediaType: "application/pdf", sha256: sha } });
+    expect(d.ok).toBe(false);
+    expect((inner.dump() as { documents: unknown[] }).documents).toHaveLength(0);
+    // With the record working again the same request goes through, under the same key.
+    decisionsDown = false;
+    const again = await w.door.propose(AI, { entry: routineEntry(), idempotencyKey: "k-order-1" });
+    expect(again.ok).toBe(true);
+    expect(await inner.proposals()).toHaveLength(1);
   });
 
   it("DSOR-EXE-03b: when the evidence store is down, nothing is posted and the caller is told so", async () => {
@@ -107,7 +130,8 @@ describe("rules (KSoR)", () => {
     const p = await proposed(w);
     const d = (await w.store.decisions()).find((x) => x.payloadHash === p.payloadHash);
     expect(d?.ruleIds).toContain("C2.1");
-    expect(d?.rulebookVersion).toBe("1.0.0");
+    expect(d?.rulebookVersion).toBe(RULES.version);
+    expect(d?.rulebookVersion).toMatch(/^sha256:/);
   });
 
   it("an entry whose lines do not sum to zero is refused before it becomes a proposal", async () => {
@@ -317,7 +341,7 @@ describe("audit (sections 28 to 30)", () => {
   it("DSOR-AUD-04a: the app's own identity cannot change a recorded decision", async () => {
     const w = await world();
     const r = await w.door.propose(AI, { entry: routineEntry(), idempotencyKey: "k1" });
-    expect(await w.store.tamperWithDecision(r.decisionId)).toBe("refused");
+    expect(await w.store.tamperWithDecision(FIRM_A, r.decisionId)).toBe("refused");
   });
 
   it("DSOR-COR-01b: every answer carries a request ID, and refusals carry a retry class", async () => {
@@ -416,16 +440,19 @@ describe("DSOR-UNK-01b: a post that was cut off is unknown, not retried", () => 
   /** Books whose post lands and then never answers, as when the process dies right after the post. */
   async function cutOff() {
     const w = await world();
+    let landed = () => {};
+    const postLanded = new Promise<void>((r) => (landed = r));
     const hung = createDoor({
       store: w.store,
-      adapterFor: () => ({ ...w.fake, name: w.fake.name, canPost: true, postEntry: async (books, entry, key) => { await w.fake.postEntry(books, entry, key); return new Promise<never>(() => {}); } }),
+      adapterFor: () => ({ ...w.fake, name: w.fake.name, canPost: true, postEntry: async (books, entry, key) => { await w.fake.postEntry(books, entry, key); landed(); return new Promise<never>(() => {}); } }),
       rules: RULES,
       linkSecret: LINK_SECRET,
       now: w.now,
     });
     const p = await approved(w);
-    void hung.execute(AI, { proposalId: p.id, attemptId: "attempt-1" });
-    await new Promise((r) => setTimeout(r, 5));
+    void hung.execute(AI, { proposalId: p.id, attemptId: "attempt-1" }).catch(() => undefined);
+    // Wait for the post itself, not for a fixed time: 5 ms was too short on a far-away database (Neon, 12 December 2026).
+    await postLanded;
     return { w, p };
   }
   const stateOf = async (w: Awaited<ReturnType<typeof world>>) => (await w.store.proposals())[0]?.state;

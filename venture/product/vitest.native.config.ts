@@ -6,7 +6,8 @@ export default defineConfig({
   test: {
     include: ["test/native/**/*.node.ts"],
     globalSetup: ["test/native/global-setup.mjs"],
-    testTimeout: 30_000,
+    // On a running Postgres far away (a Neon branch) each test builds its own database, about 20 seconds.
+    testTimeout: process.env.LEDGER_TEST_DATABASE_URL ? 180_000 : 30_000,
     hookTimeout: 60_000,
   },
 });

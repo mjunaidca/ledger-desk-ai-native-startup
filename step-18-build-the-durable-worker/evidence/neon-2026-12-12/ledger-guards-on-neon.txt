@@ -23,3 +23,43 @@ What it reported, word for word:
 Line 12 is a finding, not a pass. On Neon the owner role has BYPASSRLS (checked: true), so forcing row-level security does not wall the owner in, although it did in plain Postgres. Both walls hold for ledger_app, the role the Worker uses. This is why the Worker must never connect as the owner.
 
 Not done: the 32 ledger tests have not run against Neon (they need a connection string in my own environment), the Worker does not connect to Neon yet, and the door's own records have no tables there yet.
+
+Later the same day: the ledger's 32 tests made runnable against a running Postgres.
+Not yet run on Neon: that needs my connection string, which I paste myself into scripts/test-ledger-on-neon.sh.
+Run by Claude against a local stand-in whose owner is not a superuser and bypasses row-level security, as Neon's owner does:
+Ledger tests on a running Postgres: host ….0.0.1, server 17.7 (Homebrew), owner is not a superuser, run mxk99vhc4lvn
+
+
+ Test Files  1 passed (1)
+      Tests  32 passed (32)
+   Start at  15:12:07
+   Duration  3.67s (transform 59ms, setup 0ms, import 89ms, tests 3.36s, environment 0ms)
+
+Databases left behind after the run: 0
+
+## The 32 ledger tests run on Neon itself (12 December 2026)
+
+Run from venture/product with LEDGER_TEST_DATABASE_URL set for the one command. Neon project's own database for step 18, server 17.12, owner not a superuser and with BYPASSRLS.
+
+First run: 29 of 32 failed, every one with the same error from Postgres:
+error: source database "ledger_tpl_mxka15d095s" is being accessed by other users
+Cause: the harness copied each test's database from a template, and Neon keeps its own connections open to every database, so the copy is refused. This was a fault in the test harness, not in a guard. Fixed in test/native/harness.mjs: on a running Postgres each database starts empty and gets the schema applied.
+
+Second run, all 32:
+      Tests  1 failed | 31 passed (32)
+     × an entry can be reversed only once, and only by its exact opposite 30012ms
+   Duration  760.81s (transform 108ms, setup 0ms, import 160ms, tests 756.63s, environment 0ms)
+ Test Files  1 failed (1)
+Error: Test timed out in 30000ms.
+Ledger tests on a running Postgres: host ….c-12.us-east-1.aws.neon.tech, server 17.12 (8929cf4), owner is not a superuser, run mxka7ehsagpa
+The one failure was a 30 second time limit (each test builds a database on Neon, about 20 seconds). That test run alone with a 180 second limit:
+      Tests  1 passed | 31 skipped (32)
+
+So: 31 passed in the full run and the 32nd passed on its own. Not yet seen: all 32 passing in one run on Neon.
+Left on that Neon branch: the role ledger_app (no login, no BYPASSRLS), which the schema creates. Every test database was dropped; the step 18 database has no tables.
+
+Third full run, with the time limit raised to 180 seconds for a running Postgres (vitest.native.config.ts): all 32 in one run.
+ Test Files  1 passed (1)
+      Tests  32 passed (32)
+   Duration  750.81s (transform 139ms, setup 0ms, import 200ms, tests 742.09s, environment 0ms)
+This replaces "not yet seen" above.
