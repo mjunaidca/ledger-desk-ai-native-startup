@@ -66,13 +66,34 @@ My decision: record every unknown here and test each when its stage comes; risks
 - **12 December 2026:** the two foundations step 16 did not choose were moved out of the product's test run (my decision, on Claude's suggestion). `npm test` now runs Pi Durable only: 14 of 14 pass. `npm run test:comparison` runs the other two: 9 of 10, the OpenAI Agents SDK failing its kill test as step 16 recorded. No test was removed or changed: 14 + 10 is the same 24.
 
 
-## The five mistakes of 33.8, checked by me
+## Practice questions (13 December 2026)
 
-## Reflection (mine to write)
+Answered by me in chat before the answers were opened; checked against the README's key by Claude.
 
-- What I learned:
-- What was hard and how I got past it:
-- What I will learn next:
+- **Score:** 9 of 11.
+- **Missed, question 4** (Domain 4, objective 4.4, durable workers): I chose the recorded-answer run as a hard test. The two hard tests are the crash right after a side effect, and a rejection and a missed deadline.
+- **Missed, question 7** (Domain 7, objective 7.2, unit economics): I chose to wait for 500 jobs. The key says to find the line that differs, update the cost model and revisit price or design.
+- **To re-read:** Key concepts in the step 18 README.
+
+## The five mistakes of 33.8
+
+The README asks me to check these by hand. I have not written my own finding. What follows is what Claude found by searching the code on 13 December 2026, so it is Claude's check, not mine.
+
+| # | Mistake | What the code shows (Claude) |
+| --- | --- | --- |
+| 1 | A Pi API that does not exist | Not checked line by line. The type check is clean and 241 tests run against the installed package |
+| 2 | A side effect in a tool marked safe | All eleven tools are marked `replay: "safe"`, the writing ones included. The attempt ID is saved with `api.memo()` before the call, and the post carries a key made from the proposal |
+| 3 | Code that keeps the object awake | One `await new Promise` that never ends, in `close-worker.ts`, reached only when a test asks the object to stop after a post. No timers and no polling loops |
+| 4 | Trusting a signal | The reviewer comes from the set-up, not from the link or a request body. The door checks the link was signed for that person, and a used link is refused |
+| 5 | Shared state between conversations | Module-scope values are constants and helper functions; no cache and no current-client variable was found |
+
+## Reflection
+
+Picked by me on 13 December 2026 from options Claude wrote from what happened in this step. The wording is Claude's; the choices are mine.
+
+- **What I learned:** a key saved before the outside call is what makes a crash harmless. One door in front of the books lets three adapters share one set of tests. Rules belong in the rulebook's build, and the worker only reads them.
+- **What was hard and how I got past it:** jobs were slow on Neon, until three statements were merged into one round trip. It was also hard to decide what belongs in step 18 and what waits for steps 19, 20 and 45.
+- **What I will learn next:** how to price the database per job.
 
 ### Stage 3: tests first (12 December 2026)
 
@@ -409,12 +430,14 @@ I asked for the grade, a Gilsdorf round, the problems fixed and the leftovers re
 | 8 | The model opening an approval without being asked: allow it or require a request | Mine to decide |
 | 9 | Step 13's cost model: whether the three measured rows replace its guesses | Mine to decide |
 | 10 | Prices reopened and the provider's bill checked against the report | Before the next paid run |
-| 11 | The temporary key deleted and the Neon password changed | Me, now |
-| 12 | My five-mistakes check, practice questions, reflection and Defence; the expert's view of failure cases 2, 8, 10, 11 and 13 | Me, later by my choice |
+| 11 | The temporary key deleted and the Neon password changed | **Done**, by me (13 December 2026) |
+| 12 | My five-mistakes check, practice questions, reflection and Defence; the expert's view of failure cases 2, 8, 10, 11 and 13 | Practice questions and reflection **done** (13 December 2026). Still mine: my own finding on the five mistakes, the Defence, and the expert's view |
 | 13 | My Done when still says ten tools; `open_approval`'s role differs between the spec and the code | Mine to settle |
 | 14 | The Worker connected to Postgres | **Built and run locally** (Stage 10), through a Hyperdrive binding, by my choice. Still to do: make the Hyperdrive configuration and the `ledger_worker` login for real, apply the schema to the dev branch for good, and deploy. Each needs my approval |
 | 16 | A job makes about 55 database transactions, one at a time; starting a month saves twelve workpapers in twelve | Before real use |
 | 17 | The pooled Hyperdrive service has not been used: whether a transaction's role and firm setting hold through it is untested | With the first deploy |
+| 18 | The worker always uses the fake adapter: `adapterFor` in `close-worker.ts` returns the made-up books and ignores the adapter name in the client's settings. `native-postgres` and `spreadsheet-export` pass the contract suite but are reached only by tests. The README asks for the adapter to be chosen per company from its settings. Found on 13 December 2026 | Step 19 or 20, before any real client |
+| 19 | No web route serves the approval link: the link, its checks and `followLink` exist, but the Worker's only routes are `/live/ask` and `/live/usage` | Step 20, with sign-in |
 | 15 | The second wall for the door's records is checked in the door's code against an assignments table the app cannot write; it is a database rule only for the ledger's tables | Step 19 or 20 |
 
 ### Stage 9: the door's records in Postgres, and the cross-client suite on our own ledger (12 December 2026)
@@ -492,3 +515,9 @@ I chose the `pg` driver through Hyperdrive and said to get on with the rest.
 
 A second AI has not graded Stages 9 and 10. What is left for 9 or 10 is mine: the reflection, and the key and password.
 
+### Closing step 18 (13 December 2026)
+
+- **Done today:** practice questions (9 of 11), the reflection, and the key and password (by me).
+- **Found today:** leftovers 18 and 19 above. The adapter is not chosen from the client's settings in the worker, which the README asks for.
+- **Claude's grade stays 8 of 10, with two lines changed.** Builds what the step asks goes from 2 to 1, because of leftover 18. NOTES goes from 0 to 1: the practice score and reflection are written, though the five-mistakes check is Claude's and not mine. Safety stays 1 of 2: the key and password are dealt with, and Codex's findings 1 and 3 still wait for step 20.
+- **Not done:** my Defence, my own five-mistakes finding, a second AI's review of Stages 9 and 10, and any deploy (the README does not ask for one).
