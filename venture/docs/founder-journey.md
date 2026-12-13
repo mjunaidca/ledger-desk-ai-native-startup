@@ -368,7 +368,7 @@ Claude's view, from this step's files and messages. Written on 12 December 2026,
 | QuickBooks | A planned adapter | Moved to step 45; five QuickBooks export layouts are read and tied to each other instead |
 | Our own ledger | Left out of the slice | Six tables with guards in the database, tested on plain Postgres and on Neon |
 | Approval | A sentence in the spec | By exception, through signed, one-use, expiring links, with nothing running while it waits |
-| A real model | Never run on this worker | Fifty made-up jobs on two models, seven full runs, about 2.18 US dollars, with coded checks; the last two with the door's records on the Neon dev branch |
+| A real model | Never run on this worker | Fifty made-up jobs on two models, seven full runs, about 2.18 US dollars, with coded checks; the last two with the door's records on Neon (the production branch by mistake, not dev) |
 | The door's records | Planned as Neon tables | Sixteen insert-only tables under forced row-level security; the Worker logs in as a role that is not the owner, through a Hyperdrive binding (local so far) |
 | The rules | Planned to come from the rulebook's build | Read from `venture/ksor/build.lock.json`: 126 admitted rule documents and the build's ID |
 | Tests | 124 of 156 passing at the first commit | 241 in the Workers run and 122 on Postgres passing; more than ninety guards broken on purpose |

@@ -38,6 +38,7 @@ Ledger tests on a running Postgres: host ….0.0.1, server 17.7 (Homebrew), owne
 Databases left behind after the run: 0
 
 ## The 32 ledger tests run on Neon itself (12 December 2026)
+Correction, 13 December 2026: from here on, the runs were on Neon's production branch, not dev.
 
 Run from venture/product with LEDGER_TEST_DATABASE_URL set for the one command. Neon project's own database for step 18, server 17.12, owner not a superuser and with BYPASSRLS.
 

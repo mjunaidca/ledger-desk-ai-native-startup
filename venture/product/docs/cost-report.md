@@ -8,11 +8,11 @@ Step 18, Done when item 5. Run on 12 December 2026. Written by Claude from the r
 - **The model:** a real one. Claude Sonnet 5.5 for all fifty, and the same fifty on Claude Haiku 5.5.
 - **Each job has checks written in code:** what must have run, and what must not have happened (nothing posted without an approval, no proposal on the worker's own reasoning, no account nobody named, no other client's figures).
 - **Cost** is tokens as Pi stored them for each model call, times the list prices in `src/prices.ts`.
-- **Seven full runs:** Sonnet three times and Haiku twice with the records in the stand-in, then each once more with the door's records on the Neon dev branch. Between runs the worker and the checks were fixed, as listed below.
+- **Seven full runs:** Sonnet three times and Haiku twice with the records in the stand-in, then each once more with the door's records on Neon (the production branch, by mistake; corrected 13 December 2026). Between runs the worker and the checks were fixed, as listed below.
 
 ## What this run is not
 
-- **Only the door's records were on the Neon dev branch** (runs 4). The client's books were still the made-up stand-in for QuickBooks inside the Durable Object, and the Worker itself ran in the local Workers runtime on my computer, not deployed. The Hyperdrive binding was the local one, which connects straight to the database; the pooled service has not been used.
+- **Only the door's records were on Neon** (runs 4), on the production branch and not dev. The client's books were still the made-up stand-in for QuickBooks inside the Durable Object, and the Worker itself ran in the local Workers runtime on my computer, not deployed. The Hyperdrive binding was the local one, which connects straight to the database; the pooled service has not been used.
 - **The database's own cost is not priced.** The runs count transactions, statements and seconds, not dollars. Neon's bill for the branch was not checked.
 - **Prices were not reopened today.** They were read on 8 December 2026 (`src/prices.ts`). Claude tried the pricing page today and the part with API prices did not load. The provider's own bill for this key was not checked either.
 - **Attachments were named in the message, not sent.** A real receipt photo adds image tokens that are not in these figures. It also means the document's name and fingerprint reached the tool through the model, which a real attachment would not allow.

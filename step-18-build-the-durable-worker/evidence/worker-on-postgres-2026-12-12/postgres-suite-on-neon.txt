@@ -1,3 +1,4 @@
+Correction, 13 December 2026: this ran on Neon's production branch, not dev as the next line says.
 The full Postgres suite on the Neon dev branch (12 December 2026). Each test made its own database and dropped it when it ended.
 Result: 112 passed, 1 failed, 9 skipped. The 9 skipped are the Worker's connection tests, which log in with no password and so run on a local Postgres only; the live runs tried that role on Neon.
 The 1 failure was a test that waited a fixed 5 ms for a post to start. The test now waits for the post itself; its group was rerun on Neon and passed (end of this file).
