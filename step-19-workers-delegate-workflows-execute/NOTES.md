@@ -8,6 +8,8 @@
 
 As I typed it: "Done when our main business process is built as a Workflow (for Ledger Desk, MonthlyClose. THere is The case file (the book's SSoR), following the core rules of the SSoR design: a matters table (one row per matter, for Ledger Desk one shop's month) and an append-only case_records table under forced row-level security. A nd add A signed web-event endpoin, outbox table, a review outsid and coordinatile durable object per workr"
 
+**See it working:** [How a month gets closed](https://claude.ai/artifact/7Sw4zu7CH9P5JiKYoQiMfS) (private to my account), with a copy in [`evidence/how-a-month-gets-closed.html`](evidence/how-a-month-gets-closed.html) to download and open in a browser. Made by Claude at my request from the code and these notes, to explain the step: six stories to click through, every flow with what has and has not been proved, the eleven tools, and six questions to answer aloud.
+
 **Three points about the wording (13 December 2026):**
 
 - "One shop's month" is the README's example. Our slice since step 17 is a firm's client's month, so a matter here is one client and one month.
@@ -600,7 +602,7 @@ Claude first checked each finding by reading the code. Findings 1, 2, 4 and 5 we
 
 Two limits, from my questions about how the Workflow and the case file work. Neither is in the `step-19-done` snapshot.
 
-1. **A stopped month cannot go on.** When the stop switch is used or a step fails, the month ends as "stopped". Its row in the case file then blocks a fresh start, as it should (`test/month/start.test.ts`, "a month in state stopped is never started again"). Turning the stop switch off lets other months start; it does not bring this one back. Half of the way back exists: if the Workflow ran again, its first step would move the month from "stopped" to "started". But nothing in our code restarts it, and no test shows a stopped month going on to its end. Nothing is posted twice; the client's month is stuck. Cloudflare can restart a Workflow by its ID, but on the Free plan it forgets a finished one after 3 days, so a later resume needs another way.
+1. **A stopped month cannot go on.** When the stop switch is used or a step fails, the month ends as "stopped". Its row in the case file then blocks a fresh start, as it should (`test/month/start.test.ts`, "a month in state stopped is never started again"). Turning the stop switch off lets other months start; it does not bring this one back. Half of the way back exists: if the Workflow ran again, its first step would move the month from "stopped" to "started". One test shows it: after a reviewer turned the switch off and the test restarted the Workflow, the month went on, posted each entry once and waited for the signature (`test/month/workflow-edges.test.ts`, "resumed by a reviewer and run again"). But nothing in our own code restarts it, so no person can do it. Nothing is posted twice; the client's month is stuck. Cloudflare can restart a Workflow by its ID, but on the Free plan it forgets a finished one after 3 days, so a later resume needs another way.
 2. **The product's own settings do not connect to Postgres yet.** `cloudflare.config.ts` has no `RECORDS_DB` binding, so there the case file is kept in the coordinator's own storage. The real tables were used by the Postgres tests and by the month on Neon dev, which had its own settings. Known since Stage 12 as part of "no database"; written out here because the row in Postgres is what should block a second start for good.
 
 ### For step 20
@@ -612,6 +614,8 @@ Two limits, from my questions about how the Workflow and the case file work. Nei
 - **One wrong entry in a batch:** what the reviewer can do with it is still my decision.
 - **Notices that reach a person.**
 - **The reclassify tool's fixed key** (Stage 16).
+- **Rename three tools whose names mislead, before step 21 shows them to customers' AI apps.** `approve_batch` and `decide_exception` approve nothing; they post what the reviewer already approved. `start_month` checks the month in one request and starts no Workflow. Suggested names: `post_approved_batch`, `post_approved_exception`, `check_month`. The spec said otherwise on all three and was corrected on 13 December 2026. The rename touches code, tests and the recorded answers.
+- **Should a person be able to start the month's Workflow from the chat?** The spec first said `start_month` does that; today only the schedule or a signed web event can. My decision, and it comes before the rename of `start_month`.
 - **Claude's suggestion, not decided:** one made-up month on real Cloudflare early in the step, to see whether our steps fit the Free plan's 10 ms of processor time. Needs my approval.
 
 ## Assumed by Claude (13 December 2026)

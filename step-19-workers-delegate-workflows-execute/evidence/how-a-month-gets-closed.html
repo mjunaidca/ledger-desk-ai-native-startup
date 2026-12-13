@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>How a month gets closed</title>
+<meta name="claude:search" content="An interactive explainer of how Ledger Desk closes one client's month: who starts it, what the Workflow does, when the AI is asked, and when a person decides. Step through a normal month or a crash on a labelled diagram, then read every flow, its proof, the eleven tools and self-check questions.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c1512);--pink:light-dark(#ffe3dc,#2b1f1a);--ink:light-dark(#1a1817,#f7ebe6);--soft:light-dark(#5b504b,#c9b6ae);--teal:light-dark(#0d7680,#5cc4cd);--on:light-dark(#fff,#10201f);--red:light-dark(#990f3d,#ff8fae);--line:light-dark(#d9c3bb,#54423a);--card:light-dark(#fff,#1c1512)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",Arial,sans-serif;overflow-x:clip}
+section,header{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+section>*,header>*{max-width:1160px;margin-inline:auto}
+header,.p{background:var(--pink)}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;font-weight:800;margin-block:0 12px}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;font-weight:800;margin-block:0 10px}
+h3{font-size:18px;margin:0 0 4px}
+p{margin-block:0 14px}.lead{font-size:18px}.lead,.in{max-width:1160px}.lead span,.in span{display:block;max-width:68ch}
+nav{display:flex;gap:18px;overflow-x:auto;margin-bottom:18px}nav a{flex:none;color:var(--teal);font-weight:600;padding-block:10px}
+a{color:var(--teal)}
+button{font:600 16px "Libre Franklin",Arial,sans-serif;min-height:44px;padding:8px 16px;border:2px solid var(--ink);background:none;color:var(--ink);border-radius:4px;cursor:pointer}
+button[aria-pressed=true],#next{background:var(--ink);color:var(--pink)}
+button:disabled{opacity:.35;cursor:default}:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.play{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:24px;margin-top:20px;align-items:start}
+.map{overflow-x:auto}svg{display:block;width:100%;min-width:640px;height:auto}
+svg text{font-family:"Libre Franklin",Arial,sans-serif;fill:var(--ink)}
+.n rect{fill:var(--card);stroke:var(--line);stroke-width:2}.n .t{font-size:17px;font-weight:800}.n .s{font-size:15px}
+.n.on rect{fill:var(--teal);stroke:var(--teal)}.n.on text{fill:var(--on)}
+.n.bad rect{fill:var(--red);stroke:var(--red)}.n.bad text{fill:var(--on)}
+.e{stroke:var(--soft);stroke-width:2;fill:none}svg .l{font-size:15px;fill:var(--soft)}
+#say{min-height:290px}#say b{color:var(--teal)}#say .k{font-weight:600;margin-bottom:2px}#say h3{font-size:24px;line-height:1.15;margin-bottom:10px}
+#count{align-self:center;margin-left:6px}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:11px 14px 11px 0;border-bottom:1px solid var(--line)}th{font-weight:600;color:var(--soft)}td:first-child{font-weight:600}
+code{font-size:.92em;overflow-wrap:anywhere}td:first-child code{white-space:nowrap}
+.flow{padding-block:18px;border-top:2px solid var(--ink)}.flow ol{list-style:none;display:flex;flex-wrap:wrap;gap:8px 26px;padding:0;margin:10px 0 12px}
+.flow li{background:var(--pink);padding:7px 12px;border-radius:4px;position:relative}.flow li+li::before{content:"→";position:absolute;left:-21px;color:var(--soft)}
+.proof{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0}.y{color:var(--teal);font-weight:600}.no{color:var(--red);font-weight:600}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 44px}
+details{border-top:1px solid var(--line);padding-block:4px}summary{cursor:pointer;font-weight:600;padding-block:12px}details p{max-width:70ch}
+@media(max-width:820px){.play,.two{grid-template-columns:minmax(0,1fr)}#say{min-height:0}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:left;width:7em;margin-inline-start:-7.5em;color:var(--soft);font-weight:400}}
+</style></head><body>
+<header>
+<nav aria-label="Sections"><a href="#who">Who is who</a><a href="#flows">Every flow</a><a href="#tools">The tools</a><a href="#ideas">Five ideas</a><a href="#back">Say it back</a></nav>
+<h1>How a month gets closed</h1>
+<p class="lead"><span>The Workflow runs the month. The AI is asked for one step. A person decides twice: once before anything is posted, and once to sign.</span></p>
+<div class="row" id="sc" role="group" aria-label="Choose a story"></div>
+<div class="play">
+<div class="map"><svg viewBox="0 0 900 474" role="img" aria-label="Diagram: a timer or a web event leads to the start check, which creates the Workflow. The Workflow asks the firm's coordinator for each step and the AI worker for one. Both reach the client's books only through the door. The coordinator writes the case file, and the reviewer's signed link wakes the Workflow.">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>
+<g id="edges"></g><g id="nodes"></g></svg></div>
+<div><div id="say" aria-live="polite"></div><div class="row"><button id="back1">Back</button><button id="next">Next</button><span id="count"></span></div></div>
+</div>
+</header>
+
+<section id="who"><h2>Who is who: think of an accounting office</h2>
+<p class="in"><span>Only one of these uses AI. The rest is ordinary code that follows rules, plus one person.</span></p>
+<table class="stack"><thead><tr><th>Part</th><th>In the office</th><th>What it does</th><th>Uses AI?</th></tr></thead><tbody id="cast"></tbody></table></section>
+
+<section class="p" id="flows"><h2>Every flow we have built</h2>
+<p class="in"><span>Nothing has run on real Cloudflare yet. “Neon run” means the one whole made-up month that ran on this computer with its records on the Neon dev database.</span></p>
+<div id="fl"></div></section>
+
+<section id="tools"><h2>The eleven tools: which names are honest</h2>
+<p class="in"><span>A tool is something the AI may call in a chat. No tool starts, runs or ends the Workflow. In a chat about a month the Workflow is running, only the six marked “yes” work.</span></p>
+<table class="stack"><thead><tr><th>Tool</th><th>In a running month?</th><th>Name and description</th></tr></thead><tbody id="tl"></tbody></table></section>
+
+<section class="p" id="ideas"><h2>Five ideas step 19 teaches</h2><div class="two" id="id"></div></section>
+
+<section id="back"><h2>Say it back</h2><p class="in"><span>Say your own answer out loud first, then open the question to compare. If you can do all six without opening them, you can defend this step.</span></p><div id="qa"></div></section>
+
+<script>{
+const $=i=>document.getElementById(i);
+const N={timer:[20,14,'Timer','twice a day'],event:[20,118,'Web event','signed by the firm'],start:[240,66,'Start check','one lock, one row'],flow:[460,66,'Workflow','the checklist'],person:[720,66,'Reviewer','a person'],co:[460,226,'Coordinator','one per firm, no AI'],file:[720,226,'Case file','what happened'],ai:[240,390,'AI worker','drafts entries'],door:[460,390,'The door','checks every request'],books:[720,390,'Client’s books','the real ledger']};
+const E=[['M180 46L238 84'],['M180 150L238 116','queue',196,104],['M400 98L458 98','creates',429,88,'middle'],['M532 130L532 224','do a step',525,184,'end'],['M582 224L582 132','wake up',589,160],['M745 130L622 240','signed link',704,194],['M620 264L718 264','writes',669,254,'middle'],['M460 124L345 388','once: prepare',388,262,'end'],['M540 290L540 388','reads and posts',548,344],['M400 422L458 422','drafts',429,412,'middle'],['M620 422L718 422','if approved',669,412,'middle']];
+$('edges').innerHTML=E.map(([d,t,x,y,a])=>`<path class="e" d="${d}" marker-end="url(#a)"/>`+(t?`<text class="l" x="${x}" y="${y}" text-anchor="${a||'start'}">${t}</text>`:'')).join('');
+$('nodes').innerHTML=Object.entries(N).map(([k,[x,y,t,s]])=>`<g class="n" id="n-${k}"><rect x="${x}" y="${y}" width="160" height="64" rx="5"/><text class="t" x="${x+80}" y="${y+28}" text-anchor="middle">${t}</text><text class="s" x="${x+80}" y="${y+48}" text-anchor="middle">${s}</text></g>`).join('');
+// each frame: title, parts at work, what happens, what is saved, part in trouble
+const S={
+'A normal month':[
+['The client’s day arrives','timer','A timer wakes twice a day. It finds each client whose closing day has come and puts one message in a queue.','A message in the queue'],
+['The start check','start co file','It takes the coordinator’s lock, opens one row for this client and month, then creates the Workflow. Nobody in a chat did this.','The month’s row, now “started”'],
+['Read the books','flow co door books','The Workflow asks the coordinator to do the step. The coordinator reads the books through the door.','The figures, marked “observed”'],
+['Prove twelve balances','flow co door','Each balance is compared with an outside document. This is arithmetic in code. No AI.','Twelve workpapers'],
+['Prepare the entries','flow ai door','The only step that asks the AI. It drafts entries through the door. Drafts are not in the books.','Drafts, waiting for approval'],
+['Ask, then pause','flow co person','The coordinator makes signed links for the reviewer. Then the Workflow waits, for up to a week. Nothing is running during the wait.','Finished steps, and what it is waiting for'],
+['The reviewer approves','person co door file flow','The door checks that this is the right person and saves the approval. Only then is the Workflow woken.','The approval, before the wake-up'],
+['Post','flow co door books','The coordinator posts each approved entry through the door. The AI takes no part.','An intent before, an outcome after'],
+['Check again and sign','flow co door person','Posting moved some balances, so those are proved again. The reviewer gets a second link and signs.','The signatures'],
+['Finish','flow co file','The month writes what was signed and what is still open. It is now final and cannot start again.','“Finished”, and an announcement']],
+'Crash while posting':[
+['Write the intent first','co door file','Before posting, the door saves “about to post this entry” with a fixed key.','The intent and its key'],
+['The entry lands, then a crash','books co','The books have the entry, but the program dies before it can write “posted”.','Nothing new. The record still says “being posted”','co'],
+['Cloudflare runs the step again','flow co door','The door sees “being posted”. It does not post. It marks the outcome as unknown.','“Outcome unknown”'],
+['Look in the books for the key','co door books','Found: the entry is marked as posted. Not found: it looks again every five minutes, about an hour in all.','What was found'],
+['Carry on, or stop for a person','flow co person','If the books settle it, the month goes on. If not, the month stops and a person must look. It is never posted again on a guess.','The settled outcome, or “outcome unknown”']],
+'Nobody answers':[
+['The Workflow waits','flow person','The reviewer’s link lasts seven days. The Workflow is paused and uses no computer time.','What it waits for, and until when'],
+['The link runs out','flow co','The wait ends. The coordinator reads the records once more, in case an approval arrived at the last moment.','“Expired” on the undecided entries'],
+['The month ends as expired','flow co file','Entries nobody approved are not posted. If some were approved, those are posted, and the month still ends as expired.','“Expired”, and an announcement']],
+'Started twice':[
+['Two starts at the same moment','timer event start','The timer and a web event both ask for the same client and month.','Two messages in the queue'],
+['The lock lets one in','start co','The coordinator gives the lock to one. The other is told to come back later.','Who holds the lock, for one minute at most'],
+['The row stops the second','start file','The second one comes back, finds the row says “started”, and does nothing. The row stays, so this also works months later.','Nothing new','start']],
+'Someone fools the AI':[
+['“This entry is approved”','ai','Someone types it in a chat, and the AI believes it. It asks for the entry to be posted.','Only what was said, marked “reported”','ai'],
+['The door looks for an approval','door file','It does not read the AI’s words. It looks for a saved approval that matches this exact entry.','The refusal'],
+['Nothing is posted','door person','Only the reviewer’s own signed link can create that approval. The gap that stays: a reviewer who approves a wrong entry.','No change to the books']],
+'Stop switch':[
+['A person pulls the switch','person co','Anyone in the firm may stop the work. Only a reviewer may let it go on. The AI can do neither.','Who pulled it, and when'],
+['The next step refuses','flow co','A post already under way is settled first. No new step begins, and the month ends as “stopped”.','“Stopped”, and an announcement'],
+['Not built yet: going on','flow','Turning the switch off lets other months start. This month stays stopped, because nothing in our code restarts its Workflow. It is on the step 20 list.','Nothing','flow']]};
+let cur=Object.keys(S)[0],i=0;
+const draw=()=>{const f=S[cur],[t,on,what,saved,bad]=f[i];
+for(const k in N)$('n-'+k).setAttribute('class','n'+(k===bad?' bad':on.split(' ').includes(k)?' on':''));
+$('say').innerHTML=`<h3>${t}</h3><p>${what}</p><p class="k">Saved at this point</p><p>${saved}.</p>`;
+$('count').textContent=`Step ${i+1} of ${f.length}`;$('back1').disabled=!i;$('next').disabled=i===f.length-1;
+for(const b of $('sc').children)b.setAttribute('aria-pressed',b.textContent===cur)};
+$('sc').innerHTML=Object.keys(S).map(k=>`<button>${k}</button>`).join('');
+$('sc').onclick=e=>{if(e.target.tagName==='BUTTON'){cur=e.target.textContent;i=0;draw()}};
+$('next').onclick=()=>{i++;draw()};$('back1').onclick=()=>{i--;draw()};draw();
+
+const rows=(id,head,data)=>$(id).innerHTML=data.map(r=>'<tr>'+r.map((c,j)=>`<td data-l="${head[j]}">${c}</td>`).join('')+'</tr>').join('');
+rows('cast',['Part','In the office','Job','Uses AI?'],[
+['Workflow','The month-end checklist','Holds the order of the steps and the waits. One for each client and month. It remembers which boxes are ticked.','No'],
+['Coordinator','The office manager’s rulebook','One for each firm. Holds the lock, the budget, the stop switch and the links, and carries out each step the Workflow asks for.','No'],
+['AI worker','The junior who drafts','Reads, explains and drafts entries. It cannot approve a draft or put one in the books by itself.','Yes'],
+['The door','The cashier','The only way into the client’s books. Checks who is asking, which client, and whether a matching approval is saved.','No'],
+['Case file','The client’s folder for that month','Where the month stands and everything seen, claimed and decided. Pages are added, never changed.','No'],
+['Queue and outbox','The in-tray and the out-tray','Messages wait here until they are handled. One that fails is tried again.','No'],
+['Reviewer','The accountant who signs','Approves the entries and signs the balances, by their own signed link.','A person']]);
+
+const Y='y',X='no',F=[
+['The timer starts a month','Starts it: the clock, at 12:00 and 18:00 UTC',['Find clients whose day has come','Queue','Start check','Workflow created'],[Y,Y,'',X]],
+['A web event starts a month','Starts it: “a new export arrived”, signed by the firm',['Check the signature','Accept its ID once','Queue','Note it in the case file','Start check','Workflow created'],[Y,X,'',X]],
+['The month itself','Starts it: the Workflow',['Read','Prove','AI drafts','Wait for approval','Post','Wait for signature','Finish'],[Y,Y,'Recorded answers only',X]],
+['The reviewer decides','Starts it: the reviewer’s signed link',['Coordinator','Door checks the person','Decision saved','Workflow woken'],[Y,Y,'',X]],
+['An expense told in a chat during the month','Starts it: the preparer, in a chat',['AI drafts it through the door','The month is told','The reviewer is asked','Posted if approved'],[Y,X,'Recorded answers only',X]],
+['An unknown post is settled','Starts it: the Workflow, after a crash or no reply',['Read the books for the key','Found: mark as posted','Not found: look again','Still unknown: stop for a person'],[Y,X,'',X]],
+['An announcement goes out','Starts it: any change worth telling',['Change and announcement saved together','Queue','Firm’s notice list','Marked as sent'],[Y,Y,'',X]],
+['The daily check','Starts it: the clock, at 03:00 UTC',['Compare each case file with its Workflow','Record a mismatch once','A person looks. It repairs nothing'],[Y,'Yes, and it found nothing wrong','',X]],
+['The older route: a whole month inside a chat','Starts it: a person asking the AI. Built in step 18, with no Workflow at all',['<code>start_month</code>','<code>open_approval</code>','Reviewer’s link','<code>approve_batch</code>'],[Y,X,'50 of 50 jobs, on two models',X]]];
+const L=['Tests','Neon run','Real AI model','Real Cloudflare'];
+$('fl').innerHTML=F.map(([t,by,st,p])=>`<div class="flow"><h3>${t}</h3><div>${by}</div><ol>${st.map(s=>`<li>${s}</li>`).join('')}</ol><p class="proof">${p.map((v,j)=>v===''?'':`<span>${L[j]}: <span class="${v===X?'no':'y'}">${v===Y?'yes':v===X?'not yet':v}</span></span>`).join('')}</p></div>`).join('');
+
+rows('tl',['Tool','Running month?','Verdict'],[
+['<code>month_status</code>','Yes','Clear.'],
+['<code>list_breaks</code>','Yes','Clear.'],
+['<code>get_workpaper</code>','Yes','Clear.'],
+['<code>ask_month</code>','Yes','Description clear. The name sounds like a question, but it hands the AI all the month’s records to answer from.'],
+['<code>record_expense</code>','Yes','Description clear: it posts nothing. The name sounds final, but it only makes a draft.'],
+['<code>reclassify_line</code>','Yes','Description clear: it only proposes a move. The name sounds final.'],
+['<code>open_approval</code>','No','It makes the links. The description says “ask the reviewer”, but nobody is told yet. Notices are step 20 work.'],
+['<code>start_month</code>','No','<span class="no">Misleading.</span> Checks the month inside one chat request. Starts no Workflow.'],
+['<code>approve_batch</code>','No','<span class="no">Misleading name,</span> honest description. Posts what a reviewer already approved.'],
+['<code>decide_exception</code>','No','<span class="no">Misleading name,</span> honest description. Posts one exception already approved.'],
+['<code>sign_workpaper</code>','No','<span class="no">A risk to close in step 20.</span> Today every chat acts as the AI, and the AI is refused. Once a reviewer can sign in to a chat, the AI could call this in the reviewer’s name. It should only hand back a signing link.']]);
+
+$('id').innerHTML=[
+['Fixed order belongs in code, judgment in the AI','A month has the same steps every time, so a Workflow runs them. An AI might skip one. The AI gets only the part that needs reading and judgment.'],
+['Waiting must cost nothing and lose nothing','A reviewer may take days. The Workflow saves its finished steps and stops running. On waking, it reads those saved results and goes on.'],
+['Everything may arrive twice','Timers, messages and steps can all repeat. So each thing gets a fixed name: one row for a month, one ID for an event, one key for a post. A repeat finds the name already used.'],
+['Save the decision before acting on it','An approval is saved before the Workflow is woken, and an intent before a post. If a message is lost or a crash comes, the record still tells the truth.'],
+['When unsure, say so and look','After a crash, “posted” and “not posted” are both guesses. The system says “unknown”, reads the books, and stops for a person if that does not settle it.'],
+['And the limit of all five','These ideas stop mistakes by machines. They do not stop a reviewer approving a wrong entry, so what the reviewer is shown matters most.']
+].map(([a,b])=>`<div><h3>${a}</h3><p>${b}</p></div>`).join('');
+
+$('qa').innerHTML=[
+['Who starts the Workflow, and who runs its steps?','A timer or a signed web event starts it, after the start check. The Workflow keeps the order and the waits. The firm’s coordinator carries out the steps, and the AI worker is asked for one of them: preparing the entries.'],
+['Is the coordinator an AI worker?','No. It is ordinary code with a small store of its own. It holds the lock, the budget, the stop switch and the links. It follows rules and makes no judgments.'],
+['The Workflow waits five days. What is running?','Nothing. Cloudflare keeps the results of the finished steps and what the month is waiting for. When the reviewer decides, the code runs again from the top, and finished steps return their saved results.'],
+['The system crashes right after posting. Why is there no second post?','An intent with a fixed key was saved before the post. After the crash the door sees an unfinished intent, marks the outcome as unknown and looks for that key in the books. It does not post again.'],
+['Why can’t the same month start again next year?','The database allows one row for each firm, client and month. The row stays after Cloudflare has forgotten the Workflow, and a finished month cannot move again.'],
+['What has not been proved?','Real Cloudflare, including its free plan’s limits. A real AI model inside the Workflow. The database connection in the product’s own settings. Going on after a stop. Any real firm.']
+].map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+}</script></body></html>
