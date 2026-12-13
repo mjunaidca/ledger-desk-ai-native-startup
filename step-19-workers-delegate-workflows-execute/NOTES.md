@@ -625,6 +625,7 @@ Two limits, from my questions about how the Workflow and the case file work.
 - Closing finding 1 for our own ledger is enough for this step. QuickBooks is not connected yet, and the same gap there is for step 45.
 - Cloudflare ends a wait early in the way the local test engine does. It has not been seen on real Cloudflare.
 - The choices listed under "Choices made while building, which I have not confirmed" in the stages above are still not confirmed.
+- The four numbered gaps under my concepts learn-next line are Claude's list from the 13 December 2026 walk-through; "2, 3" is my wording, left as I wrote it.
 
 ## Lessons from this step (worked out together, approved by me, 13 December 2026)
 
@@ -641,3 +642,8 @@ Two limits, from my questions about how the Workflow and the case file work.
 - **What I learned:** I learned that the AI worker should hand long work to a Workflow: the worker talks and drafts, the Workflow keeps the order, waits for days and carries on where it stopped.
 - **What was hard and how I got past it:** Deciding where each of the seventeen jobs runs, before any code. I got past it by making my choice first, then hearing the argument against it, and I kept one job where I had put it.
 - **What I will learn next:** How sign-in, companies and roles work in Better Auth, before step 20: I will write one page on how a person's firm and role reach the database.
+- **What I will learn next (concepts):** I will explain 2, 3 of these 4 out loud, without notes, by 20 December 2026.
+  1. Which tests prove each guard (`test/native/case-file.node.ts:144`, the six-starts race run 30 times, `test/dsor/door.test.ts:306`, `test/month/workflow-edges.test.ts:511`).
+  2. The database's one row per firm, client and month is what blocks a second start, and the second start stops rather than waits.
+  3. Anyone at the firm can press stop; only a reviewer can turn the switch off. That lets other months start; the stopped month itself stays stopped until step 20 builds a resume.
+  4. What is not proven yet: nothing has run on real Cloudflare, the Neon dev month ran before the later fixes, and no real model has run inside the Workflow (step 18's chat runs used real models).
