@@ -598,9 +598,9 @@ Claude first checked each finding by reading the code. Findings 1, 2, 4 and 5 we
 | 5 | Our own code can name the source of a case-file record | Yes. No outside route reaches it | Known limit |
 | 6 | The product's own settings cannot run a full month, and no notice reaches a person yet | Yes | Step 20 |
 
-### Found after the tag (13 December 2026)
+### Found at the end (13 December 2026)
 
-Two limits, from my questions about how the Workflow and the case file work. Neither is in the `step-19-done` snapshot.
+Two limits, from my questions about how the Workflow and the case file work.
 
 1. **A stopped month cannot go on.** When the stop switch is used or a step fails, the month ends as "stopped". Its row in the case file then blocks a fresh start, as it should (`test/month/start.test.ts`, "a month in state stopped is never started again"). Turning the stop switch off lets other months start; it does not bring this one back. Half of the way back exists: if the Workflow ran again, its first step would move the month from "stopped" to "started". One test shows it: after a reviewer turned the switch off and the test restarted the Workflow, the month went on, posted each entry once and waited for the signature (`test/month/workflow-edges.test.ts`, "resumed by a reviewer and run again"). But nothing in our own code restarts it, so no person can do it. Nothing is posted twice; the client's month is stuck. Cloudflare can restart a Workflow by its ID, but on the Free plan it forgets a finished one after 3 days, so a later resume needs another way.
 2. **The product's own settings do not connect to Postgres yet.** `cloudflare.config.ts` has no `RECORDS_DB` binding, so there the case file is kept in the coordinator's own storage. The real tables were used by the Postgres tests and by the month on Neon dev, which had its own settings. Known since Stage 12 as part of "no database"; written out here because the row in Postgres is what should block a second start for good.
