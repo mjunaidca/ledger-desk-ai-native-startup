@@ -596,6 +596,24 @@ Claude first checked each finding by reading the code. Findings 1, 2, 4 and 5 we
 | 5 | Our own code can name the source of a case-file record | Yes. No outside route reaches it | Known limit |
 | 6 | The product's own settings cannot run a full month, and no notice reaches a person yet | Yes | Step 20 |
 
+### Found after the tag (13 December 2026)
+
+Two limits, from my questions about how the Workflow and the case file work. Neither is in the `step-19-done` snapshot.
+
+1. **A stopped month cannot go on.** When the stop switch is used or a step fails, the month ends as "stopped". Its row in the case file then blocks a fresh start, as it should (`test/month/start.test.ts`, "a month in state stopped is never started again"). Turning the stop switch off lets other months start; it does not bring this one back. Half of the way back exists: if the Workflow ran again, its first step would move the month from "stopped" to "started". But nothing in our code restarts it, and no test shows a stopped month going on to its end. Nothing is posted twice; the client's month is stuck. Cloudflare can restart a Workflow by its ID, but on the Free plan it forgets a finished one after 3 days, so a later resume needs another way.
+2. **The product's own settings do not connect to Postgres yet.** `cloudflare.config.ts` has no `RECORDS_DB` binding, so there the case file is kept in the coordinator's own storage. The real tables were used by the Postgres tests and by the month on Neon dev, which had its own settings. Known since Stage 12 as part of "no database"; written out here because the row in Postgres is what should block a second start for good.
+
+### For step 20
+
+- **Resume a stopped month:** only a reviewer may do it, after the cause is fixed. Tests first: the month goes on to its end, nothing already posted is posted again, and it also works after Cloudflare has forgotten the Workflow.
+- **Connect the product to Postgres:** the Hyperdrive configuration and the `ledger_worker` login, with the password set by me. Check that the firm setting holds through the pooled service (step 18 notes, row 17).
+- **Sign-in and loading a firm:** until then only a test can load one.
+- **The real approval page and its route.** It should show uncleared items, say that a break will be left out, and show progress while signing (the month on Neon dev, points 2, 3 and 5).
+- **One wrong entry in a batch:** what the reviewer can do with it is still my decision.
+- **Notices that reach a person.**
+- **The reclassify tool's fixed key** (Stage 16).
+- **Claude's suggestion, not decided:** one made-up month on real Cloudflare early in the step, to see whether our steps fit the Free plan's 10 ms of processor time. Needs my approval.
+
 ## Assumed by Claude (13 December 2026)
 
 - My "Yes" to changing the seven older tests covered their clock only, not what they expect.
