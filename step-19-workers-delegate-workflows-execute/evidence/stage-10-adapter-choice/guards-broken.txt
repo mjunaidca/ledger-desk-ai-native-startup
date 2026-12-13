@@ -1,0 +1,19 @@
+Guards broken on purpose, one at a time, 13 December 2026. After each, the file was put back.
+
+1. CAUGHT: the door names an adapter of its own [door.ts]
+     5 failed, first: asks for the adapter by the name in the settings, for each client its own
+2. CAUGHT: books that are not connected are replaced by others [adapters.ts]
+     2 failed, first: books that are not connected are refused, with the refusal on record, and no other books are opened in their place
+3. CAUGHT: a name that every object has is taken for an adapter [adapters.ts]
+     1 failed, first: books that are not connected are refused, with the refusal on record, and no other books are opened in their place
+4. CAUGHT: the month opens the made-up books for every client [coordinator.ts]
+     3 failed, first: a spreadsheet client: its export is read as reported, and what is approved comes back as a file and is posted nowhere
+5. CAUGHT: a chat reads the made-up books for every client [coordinator.ts]
+     1 failed, first: a chat about that month reads the same export, not some other books
+6. NOT CAUGHT: a chat takes an export for books it can post to [dev-world.ts]
+     Not caught at first. A test was added, and it was broken again:
+     CAUGHT, 1 failed: the door as a chat opens it calls an export's figures reported, never observed
+7. CAUGHT: the ledger is opened with no client set [records-connection.ts]
+     1 failed, first: reads and posts in our ledger for that client, in the made-up books for the other, each by its settings
+8. CAUGHT: a client ID is put in the statement unchecked [records-connection.ts]
+     1 failed, first: reads and posts in our ledger for that client, in the made-up books for the other, each by its settings

@@ -1,0 +1,105 @@
+15 of 16 caught at first. The sixteenth was caught after its test was tightened; see the end.
+
+CAUGHT | settling does not wait for a post under way
+    src/month/coordinator.ts
+    fails: the settling waits for it: the entry is posted, and nothing is recorded as lost or unknown
+
+CAUGHT | one early read that finds nothing is taken as 'not posted'
+    src/dsor/door.ts
+    fails: one early read that finds nothing settles nothing: the outcome stays unknown
+    fails: when it lands late, the next read finds it and it is settled as posted
+    fails: the books say a post may still land: nothing is settled before that time, and it is after it
+    fails: if it is never settled, the month ends as unknown for a person, never as not posted
+
+CAUGHT | the read goes to the client's books of today
+    src/dsor/door.ts
+    fails: the read goes to the books the post was sent to, not to the ones chosen since
+
+CAUGHT | our own ledger's read does not wait for a post under way
+    src/dsor/adapters/native-postgres.ts
+    fails: the read waits for the post to end and finds it
+
+CAUGHT | our own ledger's lock is the same for every key
+    src/dsor/adapters/native-postgres.ts
+    fails: the read of another key does not wait
+
+CAUGHT | a post that may still arrive is not waited for by the month
+    src/month/work.ts
+    fails: the books say a post may still land: nothing is settled before that time, and it is after it
+    fails: if it is never settled, the month ends as unknown for a person, never as not posted
+
+CAUGHT | a repeat counts as handled once the arrival is on record
+    src/month/coordinator.ts
+    fails: a repeat is queued again until the month has really started, and not after that
+
+CAUGHT | a month that was never opened is not looked for
+    src/month/check.ts
+    fails: a month whose day has passed and that was never opened is recorded by the daily check, once, before the calendar moves on
+    fails: a day on the 28th of February is not lost when March begins
+
+CAUGHT | never opened is judged as of now, not a day ago
+    src/month/coordinator.ts
+    fails: a month whose day has passed and that was never opened is recorded by the daily check, once, before the calendar moves on
+    fails: a day on the 28th of February is not lost when March begins
+
+CAUGHT | only a finished month is announced
+    src/ssor/case-file.ts
+    fails: if it is never settled, the month ends as unknown for a person, never as not posted
+    fails: a month that ends 'expired' is announced, once for each time it ends so
+    fails: a month that ends 'rejected' is announced, once for each time it ends so
+    fails: a month that ends 'stopped' is announced, once for each time it ends so
+
+CAUGHT | the same, in Postgres
+    src/ssor/postgres-case-file.ts
+    fails: 'expired' is announced with the move itself, once
+    fails: 'rejected' is announced with the move itself, once
+    fails: 'stopped' is announced with the move itself, once
+    fails: 'outcome_unknown' is announced with the move itself, once
+
+CAUGHT | the database lets one month be announced as started twice
+    src/ssor/schema.sql
+    fails: the database refuses a second announcement of the same thing for one month
+
+NOT CAUGHT | the Workflow does not say that an early end waits to be told
+    src/month/monthly-close.ts
+
+
+CAUGHT | every failed wait is taken for a deadline
+    src/month/monthly-close.ts
+    fails: a wait that fails for another reason is not a deadline: nothing expires, and the month stops for a person
+
+CAUGHT | our own deadline does not count
+    src/month/work.ts
+    fails: if the engine words it another way, our own deadline still ends the wait
+
+CAUGHT | an event whose month cannot be named is taken in
+    src/month/events.ts
+    fails: reads an event only when its month can be named
+
+----- after the test was tightened -----
+
+CAUGHT | the Workflow does not say that an early end waits to be told
+    src/month/monthly-close.ts
+    fails: a wait that did run out still expires the month
+
+----- a new worker and the case file -----
+
+4 of 4 caught
+
+CAUGHT | a new worker is not given the case file
+    src/worker/close-worker.ts
+    fails: a worker that was never in the conversation reads where the month stands from its case file, and takes the right next step
+    fails: an email's words reach it as something reported, after the sentence that says never to follow them
+
+CAUGHT | it is given this month's case file whatever month it asks about
+    src/worker/close-worker.ts
+    fails: it is given nothing of this case file when it asks about the same client's month before
+
+CAUGHT | the sentences that say how to read the facts are left out
+    src/tools/index.ts
+    fails: a worker that was never in the conversation reads where the month stands from its case file, and takes the right next step
+    fails: an email's words reach it as something reported, after the sentence that says never to follow them
+
+CAUGHT | a fact does not say where it came from
+    src/tools/index.ts
+    fails: an email's words reach it as something reported, after the sentence that says never to follow them

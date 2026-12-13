@@ -1,0 +1,59 @@
+Guards broken on purpose, Stage 5, 13 December 2026.
+
+FIRST RUN
+
+1. CAUGHT: a signature is never checked [events.ts]
+     4 failed, first: a signature made with another secret: 401
+2. CAUGHT: an event with a bad signature is let in [coordinator.ts]
+     6 failed, first: no signature: 401, and nothing is recorded
+3. NOT CAUGHT: an event that names another firm's object is let in [coordinator.ts]
+4. CAUGHT: any shape is an event [events.ts]
+     2 failed, first: a body that is not the event's shape is refused with 400 before anything else happens
+5. CAUGHT: extra fields are let in [events.ts]
+     1 failed, first: an impossible month, an ID with a colon, an extra field and a very long body are refused
+6. CAUGHT: a month may be 13 [events.ts]
+     1 failed, first: an impossible month, an ID with a colon, an extra field and a very long body are refused
+7. CAUGHT: a long body is read [events.ts]
+     1 failed, first: an impossible month, an ID with a colon, an extra field and a very long body are refused
+8. CAUGHT: any method is answered [events.ts]
+     1 failed, first: only POST is answered on the event's path
+9. CAUGHT: the refusal says why [events.ts]
+     6 failed, first: no signature: 401, and nothing is recorded
+10. CAUGHT: the route takes a client the firm does not have [coordinator.ts]
+     1 failed, first: an event for a client the firm does not have is refused, and no month is opened for it
+11. CAUGHT: the consumer takes a client the firm does not have [coordinator.ts]
+     1 failed, first: a queue message that names another firm's client is dropped by the consumer, not acted on
+12. CAUGHT: a changed event under a used ID is a repeat [coordinator.ts]
+     1 failed, first: the same event ID with a different body is refused, not quietly counted as a repeat
+13. CAUGHT: a repeat is always taken as handled [coordinator.ts]
+     1 failed, first: the queue refuses it: the sender is told to send again, and the next try puts it on the queue
+14. CAUGHT: a repeat is always queued again [coordinator.ts]
+     1 failed, first: once the case file has it, a repeat is not queued again
+15. CAUGHT: a queue that refuses is not mentioned [events.ts]
+     1 failed, first: the queue refuses it: the sender is told to send again, and the next try puts it on the queue
+16. CAUGHT: an arrival is recorded each time it is delivered [coordinator.ts]
+     2 failed, first: the queue delivers the same message twice: the consumer records the export once and acknowledges both
+17. CAUGHT: an arrival is recorded as observed [coordinator.ts]
+     2 failed, first: the queue delivers the same message twice: the consumer records the export once and acknowledges both
+18. CAUGHT: a failed message is taken as done [events.ts]
+     2 failed, first: a start that fails is sent back for another try, and only that message
+19. CAUGHT: a message that is not ours is tried for ever [events.ts]
+     2 failed, first: a message that is not ours is dropped, and the good one beside it is handled
+20. CAUGHT: a month being started by someone else is forgotten [events.ts]
+     1 failed, first: a month that someone else is starting right now is come back to
+21. CAUGHT: an arrival starts nothing [events.ts]
+     4 failed, first: starts the client's month once, however many exports arrive
+22. NOT CAUGHT: one firm's event ID hides another's [case-file.ts]
+23. CAUGHT: in Postgres a changed event is a repeat [postgres-case-file.ts]
+     1 failed, first: the case file says new once, then the same, and says different for another body under that ID
+24. CAUGHT: in Postgres two copies at once give a database error [postgres-case-file.ts]
+     2 failed, first: the case file says new once, then the same, and says different for another body under that ID
+25. CAUGHT: in Postgres one client's events show under another [postgres-case-file.ts]
+     1 failed, first: another firm's event with the same ID is its own, and neither firm sees the other's
+
+SECOND RUN (the two not caught above, with new tests)
+
+3. CAUGHT: an event that names another firm's object is let in [coordinator.ts]
+     1 failed, first: a coordinator refuses an event that names another firm, even when the signature is good
+22. CAUGHT: one firm's event ID hides another's [case-file.ts]
+     1 failed, first: the stand-in keeps each firm's event IDs apart, as the database does

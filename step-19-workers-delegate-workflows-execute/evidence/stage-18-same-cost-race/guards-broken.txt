@@ -1,0 +1,41 @@
+CAUGHT our ledger: posts of one client do not wait for each other
+    Tests  1 failed | 5 passed (6)
+      × the whole door: a bookkeeper's entry is being written while ours goes out, and ours is held back
+CAUGHT our ledger: it does not look again when it writes
+    Tests  3 failed | 3 passed (6)
+      × the whole door: a bookkeeper's entry is being written while ours goes out, and ours is held back
+      × ten posts of one cost under ten keys at once: one is written
+      × an entry the reviewer knows of does not stop it, and the month before is looked at too
+CAUGHT our ledger: only the entry's own month is looked at
+    Tests  1 failed | 5 passed (6)
+      × an entry the reviewer knows of does not stop it, and the month before is looked at too
+CAUGHT our ledger: the client's turn is taken before the key's
+    Tests  1 failed | 5 passed (6)
+      × a read that settles a post still finds it while it waits for its turn
+CAUGHT our ledger: every client waits for every other
+    Tests  1 failed | 5 passed (6)
+      × another client of the firm does not wait
+CAUGHT what the reviewer was shown is not let through
+    Tests  2 failed | 2 passed (4)
+      × the reviewer is shown it, and if it is another cost it posts, once
+      × our own entry that the reviewer was shown, posted just before, does not stop it
+    Tests  1 failed | 5 passed (6)
+      × an entry the reviewer knows of does not stop it, and the month before is looked at too
+CAUGHT the stand-in books do not look again
+    Tests  2 failed | 2 passed (4)
+      × ours is not written, the approval counts no more, and the record says so
+      × the reviewer is shown it, and if it is another cost it posts, once
+CAUGHT the door does not tell the books to look
+    Tests  2 failed | 2 passed (4)
+      × ours is not written, the approval counts no more, and the record says so
+      × the reviewer is shown it, and if it is another cost it posts, once
+    Tests  1 failed | 5 passed (6)
+      × the whole door: a bookkeeper's entry is being written while ours goes out, and ours is held back
+CAUGHT the door treats the refusal as a failed entry
+    Tests  1 failed | 3 passed (4)
+      × ours is not written, the approval counts no more, and the record says so
+    Tests  1 failed | 5 passed (6)
+      × the whole door: a bookkeeper's entry is being written while ours goes out, and ours is held back
+9 of 9 caught. With the source restored:
+    (0, 'Tests  4 passed (4)')
+    (0, 'Tests  6 passed (6)')

@@ -41,6 +41,14 @@ test("B2: a connector input that takes an organization id fails", () => {
   const r = run({ "src/mcp/server.ts": `const schema = {\n  organization_id: z.string(),\n};\n` });
   assert.equal(r.code, 1); assert.match(r.out, /B2/);
 });
+test("B2: a tool input that takes a firm id fails (step 19, step 18 leftover 4)", () => {
+  const r = run({ "src/tools/ask-books.ts": `import { z } from "zod";\nexport const In = z.object({\n  firmId: z.string(),\n  question: z.string(),\n});\n` });
+  assert.equal(r.code, 1); assert.match(r.out, /B2/);
+});
+test("B2: a connector input that takes a firm_id fails (step 19, step 18 leftover 4)", () => {
+  const r = run({ "src/mcp/server.ts": `const schema = {\n  firm_id: z.string(),\n};\n` });
+  assert.equal(r.code, 1); assert.match(r.out, /B2/);
+});
 test("B3: a face that opens the database fails", () => {
   const r = run({ "src/worker/chat.ts": `import { Pool } from "@neondatabase/serverless";\n` });
   assert.equal(r.code, 1); assert.match(r.out, /B3/);
@@ -59,4 +67,5 @@ test("a comment that mentions companyId does not fail", () => {
   assert.equal(r.code, 0, r.out);
 });
 
-// Assumed by Claude: None.
+// Assumed by Claude:
+// - (13 December 2026, step 19) An input schema puts each key on its own line, as zod objects here do; the two firm-id tests rely on that.

@@ -32,6 +32,7 @@ Built by Claude on 4 December 2026 from the NOTES.md of steps 00 to 07. Status a
 | 17 | "Whether the firms you can reach have clients on QuickBooks or on spreadsheets, from your three interviews by 31 December." | None given | 31 Dec 2026 | Not started | My third reflection line, step 17, first sentence. The same three interviews as the step 15 row below. |
 | 17 | "By 19 Dec test QuickBooks thoroughly and build slice 1 to test in real engagements" | None given | 19 Dec 2026 | Partly done | My third reflection line, step 17, second sentence. Updated 12 December 2026: slice 1 is built on made-up data (step 18); QuickBooks was tested through five export layouts and one read through Intuit's connector, not through an adapter of our own; nothing has run in a real engagement. The build is step 18's work; `data-permission.md` sets two gates before any real client's data. |
 | 18 | "Evals for AI employees: trajectory measurement and reliability. I will understand and design evals, about 50, by 19th of Dec." | About 50 evals | 19 Dec 2026 | Not done yet | "Understand" is not countable; the count is the designed evals, in a file in the fork. |
+| 19 | "How sign-in, companies and roles work in Better Auth, before step 20: I will write one page on how a person's firm and role reach the database." | One page | Before step 20 | Not started | My third reflection line, step 19. Done when the page is in the fork, written by me. |
 | 15 | "By 31 December 2026 I'll run three CA interviews and ask each firm what it spends on sales tax matching today and what it last paid for help, so I can test whether the margin works." | None given | 31 Dec 2026 | Not started | My third reflection line, step 15. Done when three CA interviews are in `venture/evidence/interviews/` with the spend and last-paid answers, and logged in `tie-out-test-log.md`. |
 
 ## Other open items written in NOTES or the decision log
@@ -73,6 +74,7 @@ These are habits, not tasks, so most can only be checked in a later step. Status
 | 11 | "I will start the mock interviews earlier and do more rounds after finalizing the outreach and audience persona." | Not shown in step 12: no rehearsal is recorded in the fork (checked 11 December 2026) |
 | 12 | "Next time I will use warm intro more quickly and make phone calls and go more out of way to show the effort than how I did today" | Not checked yet |
 | 12 | "I'd write each talk up the same day, with the person's exact words and the date, and ask about the last time something happened, not how things usually go." (worked out together) | Not checked yet |
+| 19 | "I would run one full month much earlier, because it showed in one go what hundreds of tests had not." | Not checked yet |
 
 ## Tests carried forward to step 20 (from step 5's "Known gaps", 9 December 2026)
 

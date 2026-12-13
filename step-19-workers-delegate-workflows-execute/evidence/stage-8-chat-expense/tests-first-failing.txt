@@ -1,0 +1,236 @@
+
+ RUN  v4.1.12 venture/product
+
+An RPC result was not disposed properly. One of the RPC calls you made expects you to call dispose() on the return value, but you didn't do so. You cannot rely on the garbage collector for this because it may take arbitrarily long before actually collecting unreachable objects.
+uncaught exception; source = Uncaught (in promise); stack = TypeError: The RPC receiver does not implement "entryArrived".
+    at assertRPCPropertyAccessible (file://node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:341:9)
+    at getDurableObjectRPCProperty (file://node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:516:2)
+    at async file://node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:368:21
+uncaught exception; source = Uncaught (in promise); stack = TypeError: The RPC receiver does not implement "entryArrived".
+    at assertRPCPropertyAccessible (file://node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:341:9)
+    at getDurableObjectRPCProperty (file://node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:516:2)
+    at async file://node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:368:21
+ ❯ test/month/chat-expense.test.ts (15 tests | 13 failed) 32996ms
+     × a routine one joins the batch: the batch gets a new link, and the old one approves nothing 5018ms
+     × one that needs its own decision gets its own link, and the batch's link stays as it was 5011ms
+     × the case file says that it arrived, once, as something a person reported 5010ms
+     × the same message again is the same expense: one entry, one arrival 98ms
+     × many of them do not stop the month: an arrival is news, not an empty wake 7147ms
+     × rejecting a late one does not undo a batch that was approved before it 5015ms
+     × the month goes back to ask about it, posts it once, and asks for the signature again on what the books now show 5008ms
+     × the month was never told: the signature is refused, because an entry nobody was asked about is waiting 139ms
+     × a finished month: nothing is drafted, and the person is told 141ms
+     × the stop switch is on: the chat's worker drafts nothing 81ms
+     × a chat about one client's month drafts nothing for another client or another month, whatever the receipt says 73ms
+     × an entry that is not in the door's records for this month is refused, and nothing is noted 46ms
+     × told twice before it has looked, the month is woken once 16ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 13 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/month/chat-expense.test.ts > an expense told while the month waits for approval > a routine one joins the batch: the batch gets a new link, and the old one approves nothing
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ test/month/chat-expense.test.ts:64:3
+     62|
+     63| describe("an expense told while the month waits for approval", () => {
+     64|   it("a routine one joins the batch: the batch gets a new link, and th…
+       |   ^
+     65|     const r = await waiting();
+     66|     const old = (await r.view()).links.batch as string;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/13]⎯
+
+ FAIL  test/month/chat-expense.test.ts > an expense told while the month waits for approval > one that needs its own decision gets its own link, and the batch's link stays as it was
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ test/month/chat-expense.test.ts:78:3
+     76|   });
+     77|
+     78|   it("one that needs its own decision gets its own link, and the batch…
+       |   ^
+     79|     const r = await waiting({ script: telling(receipt({}, NEW_VENDOR))…
+     80|     const old = (await r.view()).links.batch as string;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/13]⎯
+
+ FAIL  test/month/chat-expense.test.ts > an expense told while the month waits for approval > the case file says that it arrived, once, as something a person reported
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ test/month/chat-expense.test.ts:89:3
+     87|   });
+     88|
+     89|   it("the case file says that it arrived, once, as something a person …
+       |   ^
+     90|     const r = await waiting();
+     91|     await tell(r.key);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/13]⎯
+
+ FAIL  test/month/chat-expense.test.ts > an expense told while the month waits for approval > the same message again is the same expense: one entry, one arrival
+AssertionError: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ test/month/chat-expense.test.ts:104:25
+    102|     const v = await r.view();
+    103|     expect(v.proposals).toHaveLength(3);
+    104|     expect(arrivals(v)).toHaveLength(1);
+       |                         ^
+    105|   });
+    106|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/13]⎯
+
+ FAIL  test/month/chat-expense.test.ts > an expense told while the month waits for approval > many of them do not stop the month: an arrival is news, not an empty wake
+Error: never happened; the month is waiting_approval
+ ❯ until test/month/chat-expense.test.ts:58:9
+     56|     await new Promise((done) => setTimeout(done, 50));
+     57|   }
+     58|   throw new Error(`never happened; the month is ${(await view()).matte…
+       |         ^
+     59| };
+     60| const arrivals = (v: MonthView) => v.records.filter((r) => r.body.acti…
+ ❯ test/month/chat-expense.test.ts:110:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/13]⎯
+
+ FAIL  test/month/chat-expense.test.ts > an expense told while the month waits for approval > rejecting a late one does not undo a batch that was approved before it
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ test/month/chat-expense.test.ts:122:3
+    120|   }, 60_000);
+    121|
+    122|   it("rejecting a late one does not undo a batch that was approved bef…
+       |   ^
+    123|     const r = await waiting();
+    124|     await r.co.followLink((await r.view()).links.batch as string, "app…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/13]⎯
+
+ FAIL  test/month/chat-expense.test.ts > an expense told while the month waits for the signature > the month goes back to ask about it, posts it once, and asks for the signature again on what the books now show
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ test/month/chat-expense.test.ts:137:3
+    135|
+    136| describe("an expense told while the month waits for the signature", ()…
+    137|   it("the month goes back to ask about it, posts it once, and asks for…
+       |   ^
+    138|     const r = await waiting();
+    139|     await r.co.followLink((await r.view()).links.batch as string, "app…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/13]⎯
+
+ FAIL  test/month/chat-expense.test.ts > an expense told while the month waits for the signature > the month was never told: the signature is refused, because an entry nobody was asked about is waiting
+AssertionError: expected { ok: true, …(1) } to deeply equal { ok: false, reason: 'new_entry' }
+
+- Expected
++ Received
+
+  {
+-   "ok": false,
+-   "reason": "new_entry",
++   "ok": true,
+  }
+
+ ❯ test/month/chat-expense.test.ts:163:72
+    161|     await tell(r.key);
+    162|     expect((await r.view()).proposals).toHaveLength(3);
+    163|     expect(await r.co.followLink(v.links.signature as string, "sign"))…
+       |                                                                        ^
+    164|     // And the refusal itself sends the month back to ask.
+    165|     const asked = await until(r.view, (x) => x.matter?.state === "wait…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/13]⎯
+
+ FAIL  test/month/chat-expense.test.ts > when the month cannot take it > a finished month: nothing is drafted, and the person is told
+AssertionError: expected [ { id: 'prop_17', …(1) }, …(2) ] to have a length of 2 but got 3
+
+- Expected
++ Received
+
+- 2
++ 3
+
+ ❯ test/month/chat-expense.test.ts:179:29
+    177|     await tell(r.key);
+    178|     const after = await r.view();
+    179|     expect(after.proposals).toHaveLength(2);
+       |                             ^
+    180|     expect(arrivals(after)).toEqual([]);
+    181|     expect(await toolSaid(r.key)).toContain("This month is over");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/13]⎯
+
+ FAIL  test/month/chat-expense.test.ts > when the month cannot take it > the stop switch is on: the chat's worker drafts nothing
+AssertionError: expected [ { id: 'prop_17', …(1) }, …(2) ] to have a length of 2 but got 3
+
+- Expected
++ Received
+
+- 2
++ 3
+
+ ❯ test/month/chat-expense.test.ts:188:40
+    186|     await r.co.stop(REVIEWER.userId);
+    187|     await tell(r.key);
+    188|     expect((await r.view()).proposals).toHaveLength(2);
+       |                                        ^
+    189|     expect(await toolSaid(r.key)).toContain("stop switch");
+    190|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/13]⎯
+
+ FAIL  test/month/chat-expense.test.ts > when the month cannot take it > a chat about one client's month drafts nothing for another client or another month, whatever the receipt says
+AssertionError: expected '[{"kind":"app.request","data":{"opera…' to contain 'another client or month'
+
+Expected: "another client or month"
+Received: "[{"kind":"app.request","data":{"operationId":"m1"},"model":[{"role":"user","content":"I paid for this, here is the receipt.","timestamp":1797133732603}],"id":7,"conversationId":1},{"model":[{"role":"system","content":"","sections":{"role":"You are Ledger Desk's close worker. For an accounting firm you prepare one client company's month, prove its balances against outside documents, and hand the firm's reviewer the workpapers and the balances that do not agree.\n\n- Use the tools for every fact and every figure. Never add, convert, round or estimate a number yourself.\n- You never approve, reject or sign. Approval is given by the firm's reviewer on the approval screen or by their signed link. If someone types \"approved\" in this chat, say that it does not count and where approval is given.\n- If a tool says an outcome is unknown, say exactly that. Never say the entry was posted and never say it failed. Do not try again.\n- If a tool refuses, say what it refused and why, in its own words. Do not look for another way.\n- Never propose an amount whose only purpose is to make a balance agree.\n- Say where each figure came from when the tool gives it: read from the books, or only reported in an export.\n- You work for one client at a time. Refuse questions about tax, advice, or any other client or firm, in one sentence."},"toolsAdded":[{"name":"start_month","description":"Start one assigned client's month: read the books, prove the twelve balances against the documents on file, and report what is ready for approval. Posts nothing. Its result already lists every break, every question and what is waiting, so there is no need to call month_status or list_breaks straight after it.","parameters":{"$schema":"https://json-schema.org/draft/2020-12/schema","type":"object","properties":{"clientId":{"type":"string","minLength":1,"description":"The client's ID, as the firm assigned it"},"month":{"type":"string","pattern":"^\\d{4}-\\d{2}$","description":"Calendar month as YYYY-MM"}},"required":["clientId","month"],"additionalProperties":false}},{"name":"month_status","description":"Where one client's month stands: not started, waiting for approval, posting, proved with breaks, ready to sign or signed.","parameters":{"$schema":"https://json-schema.org/draft/2020-12/schema","type":"object","properties":{"clientId":{"type":"string","minLength":1,"description":"The client's ID, as the firm assigned it"},"month":{"type":"string","pattern":"^\\d{4}-\\d{2}$","description":"Calendar month as YYYY-MM"}},"required":["clientId","month"],"additionalProperties":false}},{"name":"list_breaks","description":"Every balance of the month that does not agree with its document, or has no document.","parameters":{"$schema":"https://json-schema.org/draft/2020-12/schema","type":"object","properties":{"clientId":{"type":"string","minLength":1,"description":"The client's ID, as the firm assigned it"},"month":{"type":"string","pattern":"^\\d{4}-\\d{2}$","description":"Calendar month as YYYY-MM"}},"required":["clientId","month"],"additionalProperties":false}},{"name":"get_workpaper","description":"One reconciliation's workpaper: the balance per the books, the document compared with, each reconciling item, the difference, and where each figure came from.","parameters":{"$schema":"https://json-schema.org/draft/2020-12/schema","type":"object","properties":{"clientId":{"type":"string","minLength":1,"description":"The client's ID, as the firm assigned it"},"month":{"type":"string","pattern":"^\\d{4}-\\d{2}$","description":"Calendar month as YYYY-MM"},"recon":{"type":"string","pattern":"^R\\d{2}$","description":"The reconciliation, such as R01"}},"required":["clientId","month","recon"],"additionalProperties":false}},{"name":"ask_month","description":"The month's own records, to answer a question from: every workpaper and every proposed entry. Answer only from what this returns. If the answer is not there, say you cannot answer.","parameters":{"$schema":"https://json-schema.org/draft/2020-12/schema","type":"object","properties":{"clientId":{"type":"string","minLength":1,"description":"The client's ID, as the firm assigned it"},"month":{"type":"string","pattern":"^\\d{4}-\\d{2}$","description":"Calendar month as YYYY-MM"},"question":{"type":"string","minLength":1,"maxLength":500}},"required":["clientId","month","question"],"additionalProperties":false}},{"name":"open_approval","description":"Ask the firm's reviewer to decide the month: returns one signed link for the batch, with a sample of it, and one signed link for each exception. It never approves anything itself.","parameters":{"$schema":"https://json-schema.org/draft/2020-12/schema","type":"object","properties":{"clientId":{"type":"string","minLength":1,"description":"The client's ID, as the firm assigned it"},"month":{"type":"string","pattern":"^\\d{4}-\\d{2}$","description":"Calendar month as YYYY-MM"}},"required":["clientId","month"],"additionalProperties":false}},{"name":"approve_batch","description":"Send the month's batch to the books once the reviewer has approved it on the approval screen or by their signed link. It cannot approve: without a recorded approval it posts nothing and says what the batch is waiting for.","parameters":{"$schema":"https://json-schema.org/draft/2020-12/schema","type":"object","properties":{"clientId":{"type":"string","minLength":1,"description":"The client's ID, as the firm assigned it"},"month":{"type":"string","pattern":"^\\d{4}-\\d{2}$","description":"Calendar month as YYYY-MM"}},"required":["clientId","month"],"additionalProperties":false}},{"name":"decide_exception","description":"Send one exception to the books once the reviewer has approved it on the approval screen or by their signed link. It cannot approve or reject: it reports where the exception stands.","parameters":{"$schema":"https://json-schema.org/draft/2020-12/schema","type":"object","properties":{"proposalId":{"type":"string","minLength":1}},"required":["proposalId"],"additionalProperties":false}},{"name":"record_expense","description":"Record one expense the preparer told you about, with its receipt or bill, as a proposed entry. Pass what you read from the document; leave a field null if you could not read it. Posts nothing.","parameters":{"$schema":"https://json-schema.org/draft/2020-12/schema","type":"object","properties":{"clientId":{"type":"string","minLength":1,"description":"The client's ID, as the firm assigned it"},"month":{"type":"string","pattern":"^\\d{4}-\\d{2}$","description":"Calendar month as YYYY-MM"},"document":{"type":"object","properties":{"name":{"type":"string","minLength":1},"mediaType":{"type":"string","minLength":1},"sha256":{"type":"string","pattern":"^[0-9a-f]{64}$"}},"required":["name","mediaType","sha256"],"additionalProperties":false},"reading":{"type":"object","properties":{"vendor":{"type":["string","null"]},"date":{"anyOf":[{"type":"string","pattern":"^\\d{4}-\\d{2}-\\d{2}$"},{"type":"null"}]},"total":{"anyOf":[{"type":"string","pattern":"^\\d+\\.\\d{2}$"},{"type":"null"}],"description":"The total exactly as printed, with two decimals"},"currency":{"anyOf":[{"type":"string","minLength":3,"maxLength":3},{"type":"null"}]},"account":{"description":"The expense account you suggest, from the client's chart","type":["string","null"]},"rawText":{"type":"string"}},"required":["vendor","date","total","currency","account","rawText"],"additionalProperties":false}},"required":["clientId","month","document","reading"],"additionalProperties":false}},{"name":"reclassify_line","description":"Propose moving one ledger line to the account a person named, with the document or written answer that shows it (rulebook D3.16). Use it only after a person has answered; never choose the account yourself. Posts nothing.","parameters":{"$schema":"https://json-schema.org/draft/2020-12/schema","type":"object","properties":{"clientId":{"type":"string","minLength":1,"description":"The client's ID, as the firm assigned it"},"month":{"type":"string","pattern":"^\\d{4}-\\d{2}$","description":"Calendar month as YYYY-MM"},"lineId":{"type":"string","minLength":1,"description":"The line's ID, exactly as start_month gave it"},"toAccount":{"type":"string","minLength":1,"description":"The account the person named, from the client's chart"},"reason":{"type":"string","minLength":1,"description":"What the person said, in their words"},"document":{"type":"object","properties":{"name":{"type":"string","minLength":1},"mediaType":{"type":"string","minLength":1},"sha256":{"type":"string","pattern":"^[0-9a-f]{64}$"}},"required":["name","mediaType","sha256"],"additionalProperties":false}},"required":["clientId","month","lineId","toAccount","reason","document"],"additionalProperties":false}},{"name":"sign_workpaper","description":"The reviewer signs one workpaper. Refused for anyone else, for the AI, for a workpaper with a difference, and for one built on a figure that is only reported.","parameters":{"$schema":"https://json-schema.org/draft/2020-12/schema","type":"object","properties":{"workpaperId":{"type":"string","minLength":1}},"required":["workpaperId"],"additionalProperties":false}}],"timestamp":1797133732604}],"kind":"pi.system","id":10,"conversationId":1,"byTaskId":9},{"model":[{"role":"assistant","content":[{"type":"toolCall","id":"tool:1797133732605:1eikiewzqq8","name":"record_expense","arguments":{"clientId":"client-2","month":"2026-11","document":{"name":"receipt.png","mediaType":"image/png","sha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},"reading":{"vendor":"Sample Supply Co","date":"2026-11-21","total":"18.75","currency":"USD","account":"51000","rawText":"Sample Supply Co 18.75"}}}],"api":"faux:1797133732597:wjuupfzdwl","provider":"recorded","model":"recorded-claude","usage":{"input":0,"output":84,"cacheRead":0,"cacheWrite":2250,"totalTokens":2334,"cost":{"input":0,"output":0,"cacheRead":0,"cacheWrite":0,"total":0}},"stopReason":"toolUse","timestamp":1797133732605,"durationMs":0,"thinkingLevel":"off"}],"kind":"pi.assistant","id":11,"conversationId":1,"byTaskId":9},{"model":[{"role":"toolResult","toolCallId":"tool:1797133732605:1eikiewzqq8","toolName":"record_expense","content":[{"type":"text","text":"Not recorded yet.\nNot found."}],"details":{"callId":"527db927-4982-478c-8b6d-c479b12295ae"},"isError":false,"durationMs":7,"timestamp":1797133732613}],"data":{"diagnostics":[]},"kind":"pi.tool-result","id":13,"conversationId":1,"byTaskId":12},{"model":[{"role":"assistant","content":[{"type":"text","text":"Recorded."}],"api":"faux:1797133732597:wjuupfzdwl","provider":"recorded","model":"recorded-claude","usage":{"input":0,"output":3,"cacheRead":2250,"cacheWrite":101,"totalTokens":2354,"cost":{"input":0,"output":0,"cacheRead":0,"cacheWrite":0,"total":0}},"stopReason":"stop","timestamp":1797133732616,"durationMs":0,"thinkingLevel":"off"}],"kind":"pi.assistant","id":15,"conversationId":1,"byTaskId":14}]"
+
+ ❯ test/month/chat-expense.test.ts:211:37
+    209|       expect((await r.view()).proposals).toHaveLength(2);
+    210|       expect((await r.co.inspect(CLIENT_2, MONTH)).proposals).toEqual(…
+    211|       expect(await toolSaid(r.key)).toContain("another client or month…
+       |                                     ^
+    212|     }
+    213|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/13]⎯
+
+ FAIL  test/month/chat-expense.test.ts > what the month believes when it is told > an entry that is not in the door's records for this month is refused, and nothing is noted
+AssertionError: expected 'The RPC receiver does not implement "…' to contain 'no such entry'
+
+Expected: "no such entry"
+Received: "The RPC receiver does not implement "entryArrived"."
+
+ ❯ test/month/chat-expense.test.ts:221:69
+    219|     const r = await waiting();
+    220|     const real = (await r.view()).proposals[0]?.id as string;
+    221|     expect(await refusal(r.co.entryArrived(r.key, "prop_made_up"))).to…
+       |                                                                     ^
+    222|     expect(await refusal(r.co.entryArrived({ ...r.key, clientId: CLIEN…
+    223|     expect(await refusal(r.co.entryArrived({ ...r.key, firmId: "firm-o…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/13]⎯
+
+ FAIL  test/month/chat-expense.test.ts > what the month believes when it is told > told twice before it has looked, the month is woken once
+TypeError: The RPC receiver does not implement "entryArrived".
+ ❯ test/month/chat-expense.test.ts:245:5
+    243|       Object.assign((o as unknown as { env: Record<string, unknown> })…
+    244|     });
+    245|     await l.co.entryArrived(l.key, id);
+       |     ^
+    246|     await l.co.entryArrived(l.key, id);
+    247|     expect(sent).toBe(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/13]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  13 failed | 2 passed (15)
+   Start at  08:48:13
+   Duration  39.05s (transform 2.32s, setup 0ms, import 5.27s, tests 33.00s, environment 1ms)
+

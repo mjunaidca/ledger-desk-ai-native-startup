@@ -1,0 +1,86 @@
+14 of 14 caught
+
+CAUGHT | nothing is looked for when an entry is drafted
+    src/dsor/door.ts
+    fails: a cost the books already show is kept out of the batch, and the reviewer is told what it looks like
+    fails: a second photo of the same receipt is seen too, while the first entry still waits
+    fails: five days away
+    fails: the vendor's name typed another way
+
+CAUGHT | a match does not keep the entry out of the batch
+    src/dsor/door.ts
+    fails: a cost the books already show is kept out of the batch, and the reviewer is told what it looks like
+
+CAUGHT | the reviewer is not told what it looks like
+    src/dsor/door.ts
+    fails: a cost the books already show is kept out of the batch, and the reviewer is told what it looks like
+    fails: a second photo of the same receipt is seen too, while the first entry still waits
+    fails: five days away
+    fails: the vendor's name typed another way
+
+CAUGHT | nothing is looked for before the post
+    src/dsor/door.ts
+    fails: a cost that came into the books after the approval stops the post, and the approval counts no more
+    fails: but a second one that comes after that is news again
+
+CAUGHT | what the reviewer already saw stops the post again
+    src/dsor/door.ts
+    fails: one the reviewer saw and approved as another cost posts, once
+
+CAUGHT | our own approved twin stops the post
+    src/dsor/door.ts
+    fails: what the reviewer is shown is kept with the entry, and two that were approved knowing of each other both post
+
+CAUGHT | a match that came later is taken as seen
+    src/dsor/door.ts
+    fails: but a second one that comes after that is news again
+
+CAUGHT | only the entry's own month is looked in
+    src/dsor/duplicates.ts
+    fails: the window reaches into the month before, which the ledger keeps apart
+
+CAUGHT | rejected entries count as matches
+    src/dsor/duplicates.ts
+    fails: an entry the reviewer rejected is not a match
+
+CAUGHT | the party is not compared
+    src/dsor/duplicates.ts
+    fails: another vendor
+
+CAUGHT | the window is a day too wide
+    src/dsor/duplicates.ts
+    fails: six days away
+
+CAUGHT | the client's own window is ignored
+    src/dsor/records/postgres-store.ts
+    fails: the window is the client's own setting
+
+CAUGHT | the month stops for good when one entry is held back
+    src/month/work.ts
+    fails: the entry is held back, the others post, and the reviewer is asked about that one by its own link
+
+CAUGHT | an entry that was held back is lost
+    src/month/work.ts
+    fails: the entry is held back, the others post, and the reviewer is asked about that one by its own link
+
+----- what the two changed tests guard -----
+
+3 of 3 caught
+
+CAUGHT | the sample is another one each time
+    src/approval/sample.ts
+    fails: the reviewer is shown a sample of the batch, and the same batch always shows the same sample
+
+CAUGHT | the sample is smaller than was asked for
+    src/approval/sample.ts
+    fails: the reviewer is shown a sample of the batch, and the same batch always shows the same sample
+
+CAUGHT | a month gives up after a few new entries
+    src/month/monthly-close.ts
+    fails: many of them do not stop the month: an arrival is news, not an empty wake
+
+1 of 1 caught
+
+CAUGHT | a finished month that runs again does its work again
+    src/month/work.ts
+    fails: a finished month that runs again changes nothing

@@ -1,0 +1,487 @@
+
+ RUN  v4.1.12 ~/Documents/code/[name]/learn-ai-native-startup/venture/product
+
+ ❯ test/month/start.test.ts (0 test)
+ ❯ test/month/case-file.test.ts (0 test)
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents/dist/index.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/index.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/tracing/index.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/tracing/provider.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/tracing/context.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/shims/shims-workerd.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/shims/config-workerd.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/shims/config-node.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/shims/mcp-server/node.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/mcpShared.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/logger.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/config.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/errors.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/mcpToolCache.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/mcpLogging.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/utils/abortSignals.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/result.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/runner/items.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/tooling.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/types/protocol.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/utils/binary.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/utils/base64.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/utils/smartString.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/runner/toolResultCorrelation.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/utils/finalOutputError.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/utils/standardSchema.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/tracing/processor.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/tracing/utils.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/tracing/spans.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/tracing/traces.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/tracing/createSpans.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/agent.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/lifecycle.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/mcp.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/tool.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/utils/tools.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/utils/typeGuards.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/utils/zodCompat.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/utils/zodJsonSchemaCompat.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/utils/strictToolSchema.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/utils/functionToolApproval.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/toolInputError.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/toolOutputError.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/functionToolTracing.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/utils/mcpApproval.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/toolIdentity.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/toolGuardrail.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/utils/toolCallers.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/utils/customData.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/agentToolRunConfig.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/runner/modelSettingsMerge.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/tracing/config.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/defaultModel.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/runContext.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/usage.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/toolInvocation.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/handoff.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/run.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/runner/agentToolStream.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/events.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/guardrail.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/providers.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/runState.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/agentToolSourceRegistry.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/runStateIdentity.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/runner/toolSearchAttribution.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/runStateLegacyCompaction.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/items.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/runner/sessionItems.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/runner/toolOutputNormalization.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/utils/inlineData.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/runner/conversation.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/runner/currentTurnFunctionOutputs.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/runner/toolUseTracker.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/runner/steps.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/runner/types.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/runner/blockedOutputPersistence.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/runner/guardrails.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/runner/toolSearch.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/utils/serialize.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/utils/toolSearch.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/runner/outputGuardrailBlockedMessage.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/sandbox/session.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/utils/safeExecute.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/runner/modelPreparation.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/runner/tracing.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/runner/toolCaller.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/sandbox/runtime/toolRehydration.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/sandbox/runtime/agentKeys.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/sandbox/brand.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/sandbox/runtime/sessionState.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/sandbox/errors.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/sandbox/manifest.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/sandbox/entries/index.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/sandbox/entries/factories.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/sandbox/entries/guards.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/sandbox/pathGrants.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/sandbox/shared/posixPath.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/sandbox/permissions.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/sandbox/users.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/sandbox/shared/remoteMountCommandAllowlist.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/sandbox/shared/compare.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/sandbox/shared/stableJson.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/sandbox/shared/typeGuards.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/sandbox/shared/typedMountConfig.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/sandbox/shared/environment.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/sandbox/sandboxes/shared/manifestPersistence.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/sandbox/shared/manifestCollections.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/sandbox/mountSecurity.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/sandbox/shared/credentials.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/sandbox/internal/sessionStateTrust.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/utils/rawUsage.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/runner/constants.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/sandbox/runtime/agentPreparation.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/agentToolConfiguration.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/runner/modelSettings.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/sandbox/runtime/prompts.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/sandbox/workspacePaths.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/sandbox/runtime/runAsManifest.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/sandbox/runtime/manager.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/sandbox/capabilities/memory.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/sandbox/runtime/spans.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/sandbox/events.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/sandbox/shared/shell.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/sandbox/memory/prompts.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/sandbox/memory/storage.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/sandbox/capabilities/base.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/sandbox/memory/generation.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/sandbox/runtime/sessionLifecycle.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/sandbox/memory/rollouts.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/sandbox/runtime/livePreservedSessions.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/sandbox/runtime/providedSessionManifest.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/sandbox/runtime/sessionSerialization.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/runner/modelRetry.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/runner/usageTracking.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/runner/modelOutputs.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/utils/index.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/utils/applyDiff.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/runner/streaming.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/runner/sessionPersistence.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/memory/session.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/runner/turnResolution.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/utils/messages.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/runner/toolExecution.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/agentToolRunResults.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/helpers/message.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/utils/toolGuardrails.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/runner/approvalRejection.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/runner/invocationContext.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/runner/streamReconciliation.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/runner/siblingCancellation.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/runner/mcpApprovals.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/runner/errorHandlers.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/runner/turnPreparation.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/runner/pendingInput.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/runner/runLoop.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/runner/sandbox.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/runner/runConfig.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/agentToolInput.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/agentOutputTypeWarning.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/mcpServers.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/mcpUtil.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/memory/historyMutations.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/memory/memorySession.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-openai/dist/index.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-openai/dist/openaiProvider.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-openai/dist/defaults.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-openai/dist/metadata.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-openai/dist/openaiResponsesModel.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-openai/dist/utils/openaiEndpoint.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-openai/dist/logger.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-openai/dist/rawModelEvents.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-openai/dist/retryAdvice.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-openai/dist/responsesWebSocketConnection.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-openai/dist/responsesTransportUtils.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-openai/dist/utils/providerData.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-openai/dist/utils/modelSettings.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-openai/dist/responsesUtils.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/utils/internal.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-core/dist/utils/testingSnapshot.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-openai/dist/openaiResponsesConverter.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-openai/dist/openaiItemIds.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-openai/dist/openaiChatCompletionsModel.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-openai/dist/openaiChatCompletionsStreaming.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-openai/dist/openaiChatCompletionsContentFilter.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-openai/dist/openaiChatCompletionsTruncation.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-openai/dist/openaiChatCompletionsConverter.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-openai/dist/responsesWebSocketSession.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-openai/dist/openaiTracingExporter.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-openai/dist/tracingFieldProcessing.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-openai/dist/tools.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-openai/dist/memory/openaiConversationsSession.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-openai/dist/memory/openaiSessionApi.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-openai/dist/memory/openaiResponsesCompactionSession.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-realtime/dist/index.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-realtime/dist/utils.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-realtime/dist/metadata.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-realtime/dist/realtimeAgent.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-realtime/dist/realtimeSession.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-realtime/dist/clientMessages.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-realtime/dist/guardrail.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-realtime/dist/openaiRealtimeBase.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-realtime/dist/items.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-realtime/dist/logger.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-realtime/dist/openaiRealtimeEvents.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-realtime/dist/openaiRealtimeWebRtc.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-realtime/dist/responseCreateSequencer.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-realtime/dist/openaiRealtimeWebsocket.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-realtime/dist/shims/shims-workerd.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-realtime/dist/tool.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-realtime/dist/openaiRealtimeSip.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-extensions/dist/ai-sdk/index.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents/dist/utils/index.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-extensions/dist/ai-sdk/tracing.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-extensions/dist/ai-sdk/usage.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@openai/agents-extensions/dist/ai-sdk/messageConversion.mjs" points to missing source files
+Sourcemap for "~/Documents/code/[name]/learn-ai-native-startup/venture/product/node_modules/@workflow/serde/dist/index.js" points to missing source files
+ ❯ test/month/workflow.test.ts (0 test)
+ ❯ test/month/web-event.test.ts (16 tests | 15 failed) 16ms
+     × the route accepts the first and answers the repeats as already seen, without an error 6ms
+     × the queue delivers the same message twice: the consumer records the export once and acknowledges both 1ms
+     × two different events for the same month are two records 0ms
+     × the same event ID with a different body is refused, not quietly counted as a repeat 1ms
+     × no signature: 401, and nothing is recorded 0ms
+     × a signature made with another secret: 401 1ms
+     × a good signature over a body that was changed afterwards: 401 0ms
+     × a signature that is not hex, or is the wrong length, is refused without an exception 0ms
+     × the refusal does not say whether the firm exists or what was wrong with the signature 1ms
+     × a body that is not the event's shape is refused with 400 before anything else happens 0ms
+     × only POST is answered on the event's path 3ms
+     × firm A's secret cannot sign an event that names firm B 0ms
+     × an event for a client the firm does not have is refused, and no month is opened for it 1ms
+     × an event accepted for client one records nothing against client two of the same firm 0ms
+     × a queue message that names another firm's client is dropped by the consumer, not acted on 0ms
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/month/case-file.test.ts [ test/month/case-file.test.ts ]
+Error: Cannot find module '../../src/ssor/case-file' imported from ~/Documents/code/[name]/learn-ai-native-startup/venture/product/test/month/case-file.test.ts
+ ❯ maybeHandleRunRequest node_modules/@cloudflare/vitest-plugin/src/worker/durable-objects.ts:226:17
+ ❯ __VITEST_POOL_WORKERS_RUNNER_DURABLE_OBJECT__.fetch ../../../../../../../../bundle/index.mjs:1120:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/18]⎯
+
+ FAIL  test/month/start.test.ts [ test/month/start.test.ts ]
+Error: Cannot find module '../../src/month/start' imported from ~/Documents/code/[name]/learn-ai-native-startup/venture/product/test/month/start.test.ts
+ ❯ maybeHandleRunRequest node_modules/@cloudflare/vitest-plugin/src/worker/durable-objects.ts:226:17
+ ❯ __VITEST_POOL_WORKERS_RUNNER_DURABLE_OBJECT__.fetch ../../../../../../../../bundle/index.mjs:1120:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/18]⎯
+
+ FAIL  test/month/workflow.test.ts [ test/month/workflow.test.ts ]
+Error: Cannot find module '../../src/month/start' imported from ~/Documents/code/[name]/learn-ai-native-startup/venture/product/test/month/workflow.test.ts
+ ❯ maybeHandleRunRequest node_modules/@cloudflare/vitest-plugin/src/worker/durable-objects.ts:226:17
+ ❯ __VITEST_POOL_WORKERS_RUNNER_DURABLE_OBJECT__.fetch ../../../../../../../../bundle/index.mjs:1120:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/18]⎯
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 15 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/month/web-event.test.ts > failure test 4: the same web event delivered twice, or three times, is accepted once > the route accepts the first and answers the repeats as already seen, without an error
+Error: COORDINATOR is not bound yet: the coordinator is built in step 19, after these tests
+ ❯ coordinator test/month-kit.ts:45:18
+     43| export function coordinator(firmId: string) {
+     44|   const ns = (env as unknown as Record<string, DurableObjectNamespace …
+     45|   if (!ns) throw new Error("COORDINATOR is not bound yet: the coordina…
+       |                  ^
+     46|   return ns.get(ns.idFromName(`firm:${firmId}`)) as unknown as Durable…
+     47| }
+ ❯ loaded test/month-kit.ts:58:14
+ ❯ test/month/web-event.test.ts:37:38
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/18]⎯
+
+ FAIL  test/month/web-event.test.ts > failure test 4: the same web event delivered twice, or three times, is accepted once > the queue delivers the same message twice: the consumer records the export once and acknowledges both
+Error: COORDINATOR is not bound yet: the coordinator is built in step 19, after these tests
+ ❯ coordinator test/month-kit.ts:45:18
+     43| export function coordinator(firmId: string) {
+     44|   const ns = (env as unknown as Record<string, DurableObjectNamespace …
+     45|   if (!ns) throw new Error("COORDINATOR is not bound yet: the coordina…
+       |                  ^
+     46|   return ns.get(ns.idFromName(`firm:${firmId}`)) as unknown as Durable…
+     47| }
+ ❯ loaded test/month-kit.ts:58:14
+ ❯ test/month/web-event.test.ts:53:31
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/18]⎯
+
+ FAIL  test/month/web-event.test.ts > failure test 4: the same web event delivered twice, or three times, is accepted once > two different events for the same month are two records
+Error: COORDINATOR is not bound yet: the coordinator is built in step 19, after these tests
+ ❯ coordinator test/month-kit.ts:45:18
+     43| export function coordinator(firmId: string) {
+     44|   const ns = (env as unknown as Record<string, DurableObjectNamespace …
+     45|   if (!ns) throw new Error("COORDINATOR is not bound yet: the coordina…
+       |                  ^
+     46|   return ns.get(ns.idFromName(`firm:${firmId}`)) as unknown as Durable…
+     47| }
+ ❯ loaded test/month-kit.ts:58:14
+ ❯ test/month/web-event.test.ts:71:31
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/18]⎯
+
+ FAIL  test/month/web-event.test.ts > failure test 4: the same web event delivered twice, or three times, is accepted once > the same event ID with a different body is refused, not quietly counted as a repeat
+Error: COORDINATOR is not bound yet: the coordinator is built in step 19, after these tests
+ ❯ coordinator test/month-kit.ts:45:18
+     43| export function coordinator(firmId: string) {
+     44|   const ns = (env as unknown as Record<string, DurableObjectNamespace …
+     45|   if (!ns) throw new Error("COORDINATOR is not bound yet: the coordina…
+       |                  ^
+     46|   return ns.get(ns.idFromName(`firm:${firmId}`)) as unknown as Durable…
+     47| }
+ ❯ loaded test/month-kit.ts:58:14
+ ❯ test/month/web-event.test.ts:81:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/18]⎯
+
+ FAIL  test/month/web-event.test.ts > failure test 5: a web event with a bad or missing signature is refused > no signature: 401, and nothing is recorded
+Error: COORDINATOR is not bound yet: the coordinator is built in step 19, after these tests
+ ❯ coordinator test/month-kit.ts:45:18
+     43| export function coordinator(firmId: string) {
+     44|   const ns = (env as unknown as Record<string, DurableObjectNamespace …
+     45|   if (!ns) throw new Error("COORDINATOR is not bound yet: the coordina…
+       |                  ^
+     46|   return ns.get(ns.idFromName(`firm:${firmId}`)) as unknown as Durable…
+     47| }
+ ❯ loaded test/month-kit.ts:58:14
+ ❯ test/month/web-event.test.ts:91:38
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/18]⎯
+
+ FAIL  test/month/web-event.test.ts > failure test 5: a web event with a bad or missing signature is refused > a signature made with another secret: 401
+Error: COORDINATOR is not bound yet: the coordinator is built in step 19, after these tests
+ ❯ coordinator test/month-kit.ts:45:18
+     43| export function coordinator(firmId: string) {
+     44|   const ns = (env as unknown as Record<string, DurableObjectNamespace …
+     45|   if (!ns) throw new Error("COORDINATOR is not bound yet: the coordina…
+       |                  ^
+     46|   return ns.get(ns.idFromName(`firm:${firmId}`)) as unknown as Durable…
+     47| }
+ ❯ loaded test/month-kit.ts:58:14
+ ❯ test/month/web-event.test.ts:98:31
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/18]⎯
+
+ FAIL  test/month/web-event.test.ts > failure test 5: a web event with a bad or missing signature is refused > a good signature over a body that was changed afterwards: 401
+Error: COORDINATOR is not bound yet: the coordinator is built in step 19, after these tests
+ ❯ coordinator test/month-kit.ts:45:18
+     43| export function coordinator(firmId: string) {
+     44|   const ns = (env as unknown as Record<string, DurableObjectNamespace …
+     45|   if (!ns) throw new Error("COORDINATOR is not bound yet: the coordina…
+       |                  ^
+     46|   return ns.get(ns.idFromName(`firm:${firmId}`)) as unknown as Durable…
+     47| }
+ ❯ loaded test/month-kit.ts:58:14
+ ❯ test/month/web-event.test.ts:105:38
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/18]⎯
+
+ FAIL  test/month/web-event.test.ts > failure test 5: a web event with a bad or missing signature is refused > a signature that is not hex, or is the wrong length, is refused without an exception
+Error: COORDINATOR is not bound yet: the coordinator is built in step 19, after these tests
+ ❯ coordinator test/month-kit.ts:45:18
+     43| export function coordinator(firmId: string) {
+     44|   const ns = (env as unknown as Record<string, DurableObjectNamespace …
+     45|   if (!ns) throw new Error("COORDINATOR is not bound yet: the coordina…
+       |                  ^
+     46|   return ns.get(ns.idFromName(`firm:${firmId}`)) as unknown as Durable…
+     47| }
+ ❯ loaded test/month-kit.ts:58:14
+ ❯ test/month/web-event.test.ts:114:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/18]⎯
+
+ FAIL  test/month/web-event.test.ts > failure test 5: a web event with a bad or missing signature is refused > the refusal does not say whether the firm exists or what was wrong with the signature
+Error: COORDINATOR is not bound yet: the coordinator is built in step 19, after these tests
+ ❯ coordinator test/month-kit.ts:45:18
+     43| export function coordinator(firmId: string) {
+     44|   const ns = (env as unknown as Record<string, DurableObjectNamespace …
+     45|   if (!ns) throw new Error("COORDINATOR is not bound yet: the coordina…
+       |                  ^
+     46|   return ns.get(ns.idFromName(`firm:${firmId}`)) as unknown as Durable…
+     47| }
+ ❯ loaded test/month-kit.ts:58:14
+ ❯ test/month/web-event.test.ts:122:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/18]⎯
+
+ FAIL  test/month/web-event.test.ts > failure test 5: a web event with a bad or missing signature is refused > a body that is not the event's shape is refused with 400 before anything else happens
+Error: COORDINATOR is not bound yet: the coordinator is built in step 19, after these tests
+ ❯ coordinator test/month-kit.ts:45:18
+     43| export function coordinator(firmId: string) {
+     44|   const ns = (env as unknown as Record<string, DurableObjectNamespace …
+     45|   if (!ns) throw new Error("COORDINATOR is not bound yet: the coordina…
+       |                  ^
+     46|   return ns.get(ns.idFromName(`firm:${firmId}`)) as unknown as Durable…
+     47| }
+ ❯ loaded test/month-kit.ts:58:14
+ ❯ test/month/web-event.test.ts:130:29
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/18]⎯
+
+ FAIL  test/month/web-event.test.ts > failure test 5: a web event with a bad or missing signature is refused > only POST is answered on the event's path
+AssertionError: expected 404 to be 405 // Object.is equality
+
+- Expected
++ Received
+
+- 405
++ 404
+
+ ❯ test/month/web-event.test.ts:137:96
+    135|
+    136|   it("only POST is answered on the event's path", async () => {
+    137|     expect((await send(new Request("https://ledger-desk.test/events/ex…
+       |                                                                                                ^
+    138|   });
+    139| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/18]⎯
+
+ FAIL  test/month/web-event.test.ts > failure test 6: a web event for one firm or client cannot start or change another's month > firm A's secret cannot sign an event that names firm B
+Error: COORDINATOR is not bound yet: the coordinator is built in step 19, after these tests
+ ❯ coordinator test/month-kit.ts:45:18
+     43| export function coordinator(firmId: string) {
+     44|   const ns = (env as unknown as Record<string, DurableObjectNamespace …
+     45|   if (!ns) throw new Error("COORDINATOR is not bound yet: the coordina…
+       |                  ^
+     46|   return ns.get(ns.idFromName(`firm:${firmId}`)) as unknown as Durable…
+     47| }
+ ❯ loaded test/month-kit.ts:58:14
+ ❯ test/month/web-event.test.ts:143:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/18]⎯
+
+ FAIL  test/month/web-event.test.ts > failure test 6: a web event for one firm or client cannot start or change another's month > an event for a client the firm does not have is refused, and no month is opened for it
+Error: COORDINATOR is not bound yet: the coordinator is built in step 19, after these tests
+ ❯ coordinator test/month-kit.ts:45:18
+     43| export function coordinator(firmId: string) {
+     44|   const ns = (env as unknown as Record<string, DurableObjectNamespace …
+     45|   if (!ns) throw new Error("COORDINATOR is not bound yet: the coordina…
+       |                  ^
+     46|   return ns.get(ns.idFromName(`firm:${firmId}`)) as unknown as Durable…
+     47| }
+ ❯ loaded test/month-kit.ts:58:14
+ ❯ test/month/web-event.test.ts:154:38
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/18]⎯
+
+ FAIL  test/month/web-event.test.ts > failure test 6: a web event for one firm or client cannot start or change another's month > an event accepted for client one records nothing against client two of the same firm
+Error: COORDINATOR is not bound yet: the coordinator is built in step 19, after these tests
+ ❯ coordinator test/month-kit.ts:45:18
+     43| export function coordinator(firmId: string) {
+     44|   const ns = (env as unknown as Record<string, DurableObjectNamespace …
+     45|   if (!ns) throw new Error("COORDINATOR is not bound yet: the coordina…
+       |                  ^
+     46|   return ns.get(ns.idFromName(`firm:${firmId}`)) as unknown as Durable…
+     47| }
+ ❯ loaded test/month-kit.ts:58:14
+ ❯ test/month/web-event.test.ts:161:38
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/18]⎯
+
+ FAIL  test/month/web-event.test.ts > failure test 6: a web event for one firm or client cannot start or change another's month > a queue message that names another firm's client is dropped by the consumer, not acted on
+Error: COORDINATOR is not bound yet: the coordinator is built in step 19, after these tests
+ ❯ coordinator test/month-kit.ts:45:18
+     43| export function coordinator(firmId: string) {
+     44|   const ns = (env as unknown as Record<string, DurableObjectNamespace …
+     45|   if (!ns) throw new Error("COORDINATOR is not bound yet: the coordina…
+       |                  ^
+     46|   return ns.get(ns.idFromName(`firm:${firmId}`)) as unknown as Durable…
+     47| }
+ ❯ loaded test/month-kit.ts:58:14
+ ❯ test/month/web-event.test.ts:169:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/18]⎯
+
+
+ Test Files  4 failed (4)
+      Tests  15 failed | 1 passed (16)
+   Start at  04:17:11
+   Duration  8.18s (transform 7.18s, setup 0ms, import 6.92s, tests 16ms, environment 1ms)
+

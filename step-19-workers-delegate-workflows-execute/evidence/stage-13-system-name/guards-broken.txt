@@ -1,0 +1,37 @@
+9 of 9 caught
+
+CAUGHT | the system settles under the reviewer's name again (the month)
+    src/month/work.ts
+    fails: the reviewer's name is only on what the reviewer did: the settling is the system's, at the door and in the case file
+
+CAUGHT | the case file does not say who settled it
+    src/month/work.ts
+    fails: the reviewer's name is only on what the reviewer did: the settling is the system's, at the door and in the case file
+
+CAUGHT | the system may settle another client's entry
+    src/dsor/door.ts
+    fails: another client's or another firm's entry reads as not found, and the refusal is on record
+
+CAUGHT | the system settles an entry whose outcome is not unknown
+    src/dsor/door.ts
+    fails: it settles only an outcome that is unknown: it cannot touch an entry that waits for a person
+
+CAUGHT | the system concludes while the post may still land
+    src/dsor/door.ts
+    fails: it concludes nothing while the post may still land, as for a person
+
+CAUGHT | every caller skips the member check
+    src/dsor/door.ts
+    fails: nobody can use the name at the door itself, whatever they claim to be
+
+CAUGHT | a firm can list a member under a system name
+    src/dsor/store.ts
+    fails: no firm can list a member under such a name
+
+CAUGHT | the database lets a member have a system name
+    src/dsor/records/schema.sql
+    fails: the database refuses a member under such a name
+
+CAUGHT | the AI may settle at the door
+    src/dsor/door.ts
+    fails: the door that the AI's tools are given has no way to settle as the system

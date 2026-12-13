@@ -4,7 +4,8 @@
 //
 // Nothing is updated. An entry's state is its last transition; an intent's outcome, a document's
 // use and a workpaper's signature are each a row written once.
-import { type Approval, type ClaimResult, type DoorStore, type FirmSeed, type StoredDocument, type StoredProposal, StoreUnavailable } from "../store";
+import { DEFAULT_MATCH_WINDOW_DAYS, LIVE } from "../duplicates";
+import { type Approval, checkCloseDays, type ClaimResult, type DoorStore, type FirmSeed, type StoredDocument, type StoredProposal, StoreUnavailable } from "../store";
 import type { Workpaper } from "../../prove/types";
 import type { DecisionRecord, IntentRecord, Proposal, ProposalState, Role } from "../types";
 
@@ -81,6 +82,7 @@ export function postgresStore(sql: RecordsSql): DoorStore {
   return {
     // ----- set-up and views: the owner's connection -----
     async seed(firm: FirmSeed) {
+      checkCloseDays(firm);
       for (const t of ["door_assignments", "door_members"]) await owner(`DELETE FROM ${t} WHERE firm_id = $1`, [firm.firmId]);
       await owner("INSERT INTO door_firms (firm_id, exception_limit) VALUES ($1, $2) ON CONFLICT (firm_id) DO UPDATE SET exception_limit = EXCLUDED.exception_limit", [firm.firmId, firm.exceptionLimit]);
       let position = 0;
@@ -116,8 +118,12 @@ export function postgresStore(sql: RecordsSql): DoorStore {
         const [row] = await q("SELECT settings FROM door_clients WHERE firm_id = $1 AND client_id = $2", [firmId, clientId]);
         if (!row) return null;
         const c = row.settings as FirmSeed["clients"][number];
-        return { adapter: c.adapter, knownVendors: [...c.knownVendors], mappingCheckAccounts: c.mappingCheckAccounts ?? ["10100", "11000", "20000"], reconAccounts: { ...(c.reconAccounts ?? {}) }, holdingAccounts: [...(c.holdingAccounts ?? [])], formOnlyAccounts: [...(c.formOnlyAccounts ?? [])] };
+        return { adapter: c.adapter, knownVendors: [...c.knownVendors], mappingCheckAccounts: c.mappingCheckAccounts ?? ["10100", "11000", "20000"], reconAccounts: { ...(c.reconAccounts ?? {}) }, holdingAccounts: [...(c.holdingAccounts ?? [])], formOnlyAccounts: [...(c.formOnlyAccounts ?? [])], matchWindowDays: c.matchWindowDays ?? DEFAULT_MATCH_WINDOW_DAYS };
       }),
+    closeDays: (firmId) =>
+      sql.tx(firmId, async (q) =>
+        (await q("SELECT client_id, settings->'closeDay' AS close_day FROM door_clients WHERE firm_id = $1 AND settings ? 'closeDay' ORDER BY client_id", [firmId])).map((r) => ({ clientId: s(r.client_id), closeDay: Number(r.close_day) })),
+      ),
     assigned: (firmId, userId, clientId) => sql.tx(firmId, async (q) => (await q("SELECT 1 FROM door_assignments WHERE firm_id = $1 AND user_id = $2 AND client_id = $3", [firmId, userId, clientId])).length > 0),
     reviewersFor: (firmId, clientId) =>
       sql.tx(firmId, async (q) =>
@@ -147,7 +153,7 @@ export function postgresStore(sql: RecordsSql): DoorStore {
           return { status: "replay", proposal: plain(p) };
         }
         if (scope.subject) {
-          const held = (await loadProposals(q, "firm_id = $1 AND client_id = $2 AND subject = $3", [scope.firmId, scope.clientId, scope.subject])).find((p) => p.state !== "REJECTED" && p.state !== "EXPIRED");
+          const held = (await loadProposals(q, "firm_id = $1 AND client_id = $2 AND subject = $3", [scope.firmId, scope.clientId, scope.subject])).find((p) => LIVE.has(p.state));
           if (held) return held.payloadHash === payloadHash ? { status: "replay", proposal: plain(held) } : { status: "taken", proposal: plain(held) };
         }
         const n = await next(q);

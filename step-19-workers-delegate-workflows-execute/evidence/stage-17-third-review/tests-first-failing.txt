@@ -1,0 +1,70 @@
+ RUN  v4.1.12 venture/product
+    at Context.waitForEvent (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+    at Context.waitForEvent (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+    at Context.waitForEvent (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+    at Context.waitForEvent (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+    at Context.waitForEvent (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+    at Context.waitForEvent (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+    at Context.waitForEvent (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+    at Context.waitForEvent (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+    at Context.waitForEvent (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+    at Context.waitForEvent (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+    at Context.waitForEvent (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+    at Context.waitForEvent (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+    at Context.waitForEvent (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+    at Context.waitForEvent (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+    at Context.waitForEvent (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+    at Context.waitForEvent (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+    at Context.waitForEvent (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+    at Context.waitForEvent (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+    at Context.waitForEvent (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+    at Context.waitForEvent (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+    at Engine.getStatus (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+    at Engine.getStatus (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+    at WorkflowBinding.get (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+    at FirmCoordinator.die (venture/product/src/month/coordinator.ts:412:31)
+    at FirmCoordinator.dieNow (venture/product/src/month/coordinator.ts:361:10)
+    at Object.afterPost (venture/product/src/month/coordinator.ts:348:36)
+    at venture/product/src/worker/dev-world.ts:64:42
+    at venture/product/src/worker/dev-world.ts:47:19
+stderr | test/month/second-review.test.ts > the third review, finding 3: the firm is stopped while one entry's outcome is not known > what was already sent is settled by a read first, and only then does the month stop
+A month's Workflow could not be told that a link was followed. The decision is on record.
+ ❯ test/month/second-review.test.ts (13 tests | 2 failed | 11 skipped) 607ms
+     × the month stops for a person; it is not called expired, and the link still counts 521ms
+     × what was already sent is settled by a read first, and only then does the month stop 82ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  test/month/second-review.test.ts > the third review, finding 2: the engine ends the wait for the signature early, again and again > the month stops for a person; it is not called expired, and the link still counts
+AssertionError: expected 'expired' to be 'stopped' // Object.is equality
+Expected: "stopped"
+Received: "expired"
+ ❯ test/month/second-review.test.ts:184:31
+    182|       await instance.waitForStatus("complete");
+    183|       const v = await l.co.inspect(CLIENT_1, MONTH);
+    184|       expect(v.matter?.state).toBe("stopped");
+       |                               ^
+    185|       expect(v.records.some((r) => r.body.action === "expired")).toBe(…
+    186|       expect(v.links.signature).toBeTruthy();
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+ FAIL  test/month/second-review.test.ts > the third review, finding 3: the firm is stopped while one entry's outcome is not known > what was already sent is settled by a read first, and only then does the month stop
+AssertionError: expected { Object (halt) } to deeply equal { unknown: true }
+- Expected
++ Received
+  {
+-   "unknown": true,
++   "halt": {
++     "reason": "The firm's stop switch is on.",
++     "state": "stopped",
++   },
+  }
+ ❯ test/month/second-review.test.ts:200:42
+    198|     expect(states(await m.view())).toEqual(["APPROVED", "EXECUTING"]);
+    199|     await m.co.stop(m.world.reviewer.userId);
+    200|     expect(await m.work("post-entries")).toEqual({ unknown: true });
+       |                                          ^
+    201|     expect(await m.work("settle-unknown")).toEqual({ left: 1 });
+    202|     expect(states(await m.view())).toEqual(["APPROVED", "COMMITTED"]);
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+ Test Files  1 failed (1)
+      Tests  2 failed | 11 skipped (13)
+   Start at  20:34:37
+   Duration  12.00s (transform 4.48s, setup 0ms, import 10.07s, tests 607ms, environment 0ms)

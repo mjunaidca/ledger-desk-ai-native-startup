@@ -1,6 +1,12 @@
 interface LedgerDeskEnv {
   /** The close worker: one object per conversation. */
   CLOSE_WORKER: DurableObjectNamespace;
+  /** The coordinator: one object per firm, named `firm:<firmId>`. */
+  COORDINATOR: DurableObjectNamespace<import("./month/coordinator").FirmCoordinator>;
+  /** One client's month as a Workflow. Optional, so that code without it says so instead of failing oddly. */
+  MONTHLY_CLOSE?: Workflow<import("./month/contract").MonthKey>;
+  /** What arrived for a client's month, between the route that accepts it and the consumer that does the work. */
+  MONTH_EVENTS?: Queue<import("./month/events").MonthMessage>;
   PI_WORKER: DurableObjectNamespace;
   SDK_WORKER: DurableObjectNamespace;
   MANAGED_WORKER: DurableObjectNamespace;

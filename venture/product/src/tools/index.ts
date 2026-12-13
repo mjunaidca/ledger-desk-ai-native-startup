@@ -2,10 +2,13 @@
 // for its input, and its code. Both faces (the standalone worker now, the MCP server in step 21)
 // call these same definitions. A tool never reads or writes a client's books, or our own records
 // of them, except through the door, and it decides nothing: authority is the door's.
+import { describeChange } from "../dsor/category";
+import { describeDuplicates } from "../dsor/duplicates";
+import type { MonthBrief } from "../month/contract";
 import { z } from "zod";
 import { findMisfiled, proposeReclassification } from "../prepare/reclassify";
 import { signLink } from "../approval/link";
-import { batchSample } from "../approval/sample";
+import { reviewList } from "../approval/sample";
 import { payloadHash } from "../dsor/door";
 import type { DoorStore } from "../dsor/store";
 import type { Caller, Door, DoorErr, Proposal, Role } from "../dsor/types";
@@ -15,8 +18,6 @@ import type { SourceDocument, Workpaper } from "../prove/types";
 
 /** How long a reviewer has to follow an approval link. A draft number: the firm's own rule replaces it. */
 export const APPROVAL_REQUEST_TTL_MS = 7 * 24 * 60 * 60 * 1000;
-/** How many batch entries the reviewer is shown before a batch approval (spec case 10). A draft number. */
-export const BATCH_SAMPLE_SIZE = 5;
 
 /**
  * Something the person must be told, written in code from what the door said. The worker puts
@@ -73,6 +74,10 @@ export interface ToolContext {
   approvals: ApprovalRequests;
   /** This tool call's own identity, saved before the call ran. `resumed` is true when the call was cut off and is running again. */
   attempt: { id: string; resumed: boolean };
+  /** Tells the month under way that an entry was drafted. Returns a sentence for the person when there is something to say. */
+  drafted?(proposalId: string): Promise<string | undefined>;
+  /** What the case file says about the month this conversation is about. Null for any other, or when it has none. */
+  brief?(clientId: string, month: string): Promise<MonthBrief | null>;
 }
 
 export interface ToolDef<S extends z.ZodType = z.ZodType> {
@@ -154,9 +159,13 @@ export const monthStatus = define({
     const view = await ctx.door.month(ctx.caller, args);
     if (!view.ok) return refused(view);
     const { proposals, workpapers } = view.value;
+    // Asked only after the door has let this caller see the month.
+    const brief = await ctx.brief?.(args.clientId, args.month);
+    // Each fact is one line of data behind where it came from, below the sentences that say how to read it.
+    const file = brief ? `\nFrom the case file. ${brief.instructions.join(" ")}\n${brief.facts.map((f) => `- ${f.origin} ${f.kind}: ${JSON.stringify(f.body)}`).join("\n")}` : "";
     const count = (state: string) => proposals.filter((p) => p.state === state).length;
     return {
-      text: `${args.month}: ${stage(proposals, workpapers)}. Workpapers: ${workpapers.length}, of which ${workpapers.filter((w) => w.status === "proved").length} proved and ${workpapers.filter((w) => w.signedBy).length} signed. Entries: ${count("PENDING_APPROVAL")} waiting for approval, ${count("APPROVED")} approved, ${count("COMMITTED")} posted, ${count("HANDED_OVER")} handed over as a file, ${count("REJECTED")} rejected, ${count("EXPIRED")} expired, ${count("OUTCOME_UNKNOWN") + count("EXECUTING")} with an unknown outcome.`,
+      text: `${args.month}: ${stage(proposals, workpapers)}. Workpapers: ${workpapers.length}, of which ${workpapers.filter((w) => w.status === "proved").length} proved and ${workpapers.filter((w) => w.signedBy).length} signed. Entries: ${count("PENDING_APPROVAL")} waiting for approval, ${count("APPROVED")} approved, ${count("COMMITTED")} posted, ${count("HANDED_OVER")} handed over as a file, ${count("REJECTED")} rejected, ${count("EXPIRED")} expired, ${count("OUTCOME_UNKNOWN") + count("EXECUTING")} with an unknown outcome.${file}`,
       facts: [],
     };
   },
@@ -232,8 +241,10 @@ export const openApproval = define({
     if (batch.length) {
       const payloadHashes = Object.fromEntries(batch.map((p) => [p.id, p.payloadHash]));
       const hash = await payloadHash(payloadHashes);
-      const sample = await batchSample(ctx.store, { firmId: ctx.caller.firmId, clientId: args.clientId, month: args.month, size: BATCH_SAMPLE_SIZE });
-      text.push(`${plural(batch.length, "entry", "entries")} in the batch. Sample:`, ...sample.map(line));
+      const { changed, sample, rest } = reviewList(batch);
+      text.push(`${plural(batch.length, "entry", "entries")} in the batch.`);
+      if (changed.length) text.push(`${plural(changed.length, "entry", "entries")} to read first, because the vendor was under another category last time:`, ...changed.map((p) => `${line(p)}. ${p.categoryChange ? describeChange(p.categoryChange) : ""}`));
+      if (sample.length) text.push(`Sample to read, ${sample.length} of the ${changed.length ? "other " : ""}${sample.length + rest.length}:`, ...sample.map(line));
       // The same batch asked about twice gets the same link, not a second one.
       let open = await ctx.approvals.latest(args.clientId, args.month);
       if (!(open?.status === "open" && (await payloadHash(open.payloadHashes)) === hash)) {
@@ -245,7 +256,7 @@ export const openApproval = define({
     }
     if (exceptions.length) text.push(`${plural(exceptions.length, "exception")}, each with its own link:`);
     for (const p of exceptions) {
-      text.push(`${line(p)}. Why it needs its own decision: ${p.exceptionReasons.join(", ").replace(/_/g, " ")}.`);
+      text.push(`${line(p)}. Why it needs its own decision: ${p.exceptionReasons.join(", ").replace(/_/g, " ")}.${p.possibleDuplicates ? ` ${describeDuplicates(p.possibleDuplicates)}` : ""}${p.categoryChange ? ` ${describeChange(p.categoryChange)}` : ""}`);
       let open = await ctx.approvals.forProposal(p.id);
       if (!(open?.status === "open" && open.payloadHashes[p.id] === p.payloadHash)) {
         const token = await signLink({ ...claims, target: { kind: "exception", proposalId: p.id }, payloadHash: p.payloadHash, expiresAt }, ctx.linkSecret);
@@ -364,10 +375,14 @@ export const recordExpenseTool = define({
   async run(ctx, args) {
     const r = await recordExpense({ door: ctx.door, store: ctx.store, rulebookVersion: ctx.rulebookVersion }, ctx.caller, { clientId: args.clientId, month: args.month, document: args.document, reading: args.reading, idempotencyKey: `expense:${ctx.attempt.id}` });
     const parts = [r.status === "question" ? "Not recorded yet." : `Proposed as ${r.proposal?.id}${r.status === "waiting_single_approval" ? ", waiting for its own approval" : ", in the batch"}.`, ...r.questions];
+    if (r.proposal?.possibleDuplicates) parts.push(describeDuplicates(r.proposal.possibleDuplicates));
     if (r.possibleDuplicateOf) parts.push(`This document was already used for ${r.possibleDuplicateOf}.`);
-    return { text: parts.join("\n"), facts: [] };
+    parts.push(await toldMonth(ctx, r.proposal?.id));
+    return { text: parts.filter(Boolean).join("\n"), facts: [] };
   },
 });
+
+const toldMonth = async (ctx: ToolContext, proposalId: string | undefined) => (proposalId && (await ctx.drafted?.(proposalId))) || "";
 
 export const reclassifyLineTool = define({
   name: "reclassify_line",
@@ -382,7 +397,7 @@ export const reclassifyLineTool = define({
   readOnly: false,
   async run(ctx, args) {
     const r = await proposeReclassification({ door: ctx.door, store: ctx.store, rulebookVersion: ctx.rulebookVersion }, ctx.caller, args);
-    return { text: [r.status === "proposed" ? `Proposed as ${r.proposal?.id}, waiting for the reviewer's own approval.` : "Not proposed.", ...r.questions].join("\n"), facts: [] };
+    return { text: [r.status === "proposed" ? `Proposed as ${r.proposal?.id}, waiting for the reviewer's own approval.` : "Not proposed.", ...r.questions, await toldMonth(ctx, r.proposal?.id)].filter(Boolean).join("\n"), facts: [] };
   },
 });
 

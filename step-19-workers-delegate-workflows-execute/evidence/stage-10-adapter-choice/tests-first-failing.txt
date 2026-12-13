@@ -1,0 +1,126 @@
+
+ RUN  v4.1.12 venture/product
+
+uncaught exception; source = Uncaught (in promise); stack = Error: Instance dispose
+    at async WorkflowBinding.unsafeWaitForStepResult (file://node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:5078:12)
+uncaught exception; source = Uncaught (in promise); stack = Error: Instance dispose
+    at async WorkflowBinding.unsafeWaitForStepResult (file://node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:5078:12)
+uncaught exception; source = Uncaught (in promise); stack = Error: Instance dispose
+    at async WorkflowBinding.unsafeWaitForStatus (file://node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:5089:12)
+ ❯ test/month/adapter-choice.test.ts (6 tests | 6 failed) 15092ms
+     × asks for the adapter by the name in the settings, for each client its own 11ms
+     × books that are not connected are refused, with the refusal on record, and no other books are opened in their place 0ms
+     × the settings change after an approval to books that are not connected: nothing is sent, and the entry stays approved 2ms
+     × a spreadsheet client: its export is read as reported, and what is approved comes back as a file and is posted nowhere 5037ms
+     × a chat about that month reads the same export, not some other books 5015ms
+     × books that are not connected: the month stops at once and says why, and asks nobody to approve anything 5018ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/month/adapter-choice.test.ts > the door opens the books the client's settings name > asks for the adapter by the name in the settings, for each client its own
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/month/adapter-choice.test.ts:35:138
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  test/month/adapter-choice.test.ts > the door opens the books the client's settings name > books that are not connected are refused, with the refusal on record, and no other books are opened in their place
+TypeError: chooseAdapter is not a function
+ ❯ test/month/adapter-choice.test.ts:44:52
+     42|       await store.seed(using(adapter));
+     43|       let opened = 0;
+     44|       const door = createDoor({ store, adapterFor: chooseAdapter({ fak…
+       |                                                    ^
+     45|       const r = await door.read(AI, { clientId: CLIENT_1, month: MONTH…
+     46|       expect(r, adapter).toMatchObject({ ok: false, code: "UNSUPPORTED…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  test/month/adapter-choice.test.ts > the door opens the books the client's settings name > the settings change after an approval to books that are not connected: nothing is sent, and the entry stays approved
+TypeError: chooseAdapter is not a function
+ ❯ Object.adapterFor test/month/adapter-choice.test.ts:57:63
+     55|     const books = fake();
+     56|     let connected = true;
+     57|     const door = createDoor({ store, adapterFor: (b, name) => chooseAd…
+       |                                                               ^
+     58|     const p = await door.propose(AI, { entry: routineEntry(), idempote…
+     59|     if (!p.ok) throw new Error(p.message);
+ ❯ src/dsor/door.ts:443:27
+ ❯ run src/dsor/door.ts:110:20
+ ❯ test/month/adapter-choice.test.ts:62:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  test/month/adapter-choice.test.ts > a month takes its client's adapter > a spreadsheet client: its export is read as reported, and what is approved comes back as a file and is posted nowhere
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ test/month/adapter-choice.test.ts:92:3
+     90|
+     91| describe("a month takes its client's adapter", () => {
+     92|   it("a spreadsheet client: its export is read as reported, and what i…
+       |   ^
+     93|     const r = await started(sheetWorld(), CLIENT_SHEET);
+     94|     await r.instance.waitForStepResult({ name: "open-approval" });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  test/month/adapter-choice.test.ts > a month takes its client's adapter > a chat about that month reads the same export, not some other books
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ test/month/adapter-choice.test.ts:104:3
+    102|   });
+    103|
+    104|   it("a chat about that month reads the same export, not some other bo…
+       |   ^
+    105|     const r = await started(sheetWorld(), CLIENT_SHEET);
+    106|     await r.instance.waitForStepResult({ name: "open-approval" });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  test/month/adapter-choice.test.ts > a month takes its client's adapter > books that are not connected: the month stops at once and says why, and asks nobody to approve anything
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ test/month/adapter-choice.test.ts:112:3
+    110|   });
+    111|
+    112|   it("books that are not connected: the month stops at once and says w…
+       |   ^
+    113|     const w = monthWorld();
+    114|     const r = await started({ ...w, firm: { ...w.firm, clients: w.firm…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  6 failed (6)
+   Start at  08:56:45
+   Duration  21.45s (transform 2.49s, setup 0ms, import 5.56s, tests 15.09s, environment 0ms)
+
+
+ RUN  v4.1.12 venture/product
+
+ ❯ test/native/adapter-choice.node.ts (1 test | 1 failed) 112ms
+     × reads and posts in our ledger for that client, in the made-up books for the other, each by its settings 111ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/native/adapter-choice.node.ts > the Worker's own connection and a client on our own ledger > reads and posts in our ledger for that client, in the made-up books for the other, each by its settings
+TypeError: chooseAdapter is not a function
+ ❯ test/native/adapter-choice.node.ts:26:70
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  08:57:08
+   Duration  1.14s (transform 80ms, setup 0ms, import 115ms, tests 112ms, environment 0ms)
+

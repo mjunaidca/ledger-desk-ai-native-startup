@@ -1,5 +1,6 @@
 // The fake adapter: books in memory, with switches for the failures an outside system can produce.
 import type { BooksSeed, FakeControls } from "../adapters";
+import { refuseIfRecorded } from "../duplicates";
 import { fingerprintOf, fromCents, sumCents, toCents } from "../money";
 import { AdapterError, type BooksRef, type EntryInput, type LedgerLine, type LedgerPort, type PostedEntry, type ReadResult } from "../types";
 
@@ -48,6 +49,8 @@ export function buildFakeAdapter(seeds: BooksSeed[], saved?: unknown): LedgerPor
     dump: () => structuredClone({ all, landed, entrySeq }),
     name: "fake",
     canPost: true,
+    // In memory: the entry is there when the call ends, or it never will be.
+    landsWithinMs: 0,
     async trialBalance(books) {
       const b = open(books);
       return read(b.seed.accounts.map((a) => ({ ...a, balance: fromCents(b.balances.get(a.account) ?? 0n) })));
@@ -60,12 +63,14 @@ export function buildFakeAdapter(seeds: BooksSeed[], saved?: unknown): LedgerPor
       const b = open(books);
       return read((kind === "receivable" ? b.seed.receivables : b.seed.payables).map((r) => ({ ...r })));
     },
-    async postEntry(books, entry: EntryInput, idempotencyKey) {
+    async postEntry(books, entry: EntryInput, idempotencyKey, unless) {
       const b = open(books);
       const earlier = b.byKey.get(idempotencyKey);
       if (earlier) return earlier;
       if (entry.lines.length < 2 || sumCents(entry.lines.map((l) => l.amount)) !== 0n) throw new AdapterError("UNBALANCED", "The entry's lines do not sum to zero.");
       if (entry.lines.some((l) => !b.balances.has(l.account))) throw new AdapterError("NOT_FOUND", "The entry names an account the chart does not have.");
+      // No pause from here to the write, so nothing can come between the look and it.
+      if (unless) refuseIfRecorded(entry, b.lines, unless);
       if (failBefore) {
         failBefore = false;
         throw new AdapterError("TIMEOUT", "The books did not answer in time.");
@@ -73,7 +78,7 @@ export function buildFakeAdapter(seeds: BooksSeed[], saved?: unknown): LedgerPor
       const posted: PostedEntry = { entryId: `fake-entry-${++entrySeq}`, idempotencyKey, clientId: books.clientId, month: entry.month, date: entry.date, lines: entry.lines.map((l) => ({ ...l })) };
       for (const [i, l] of entry.lines.entries()) {
         b.balances.set(l.account, (b.balances.get(l.account) ?? 0n) + toCents(l.amount));
-        b.lines.push({ id: `${posted.entryId}-${i + 1}`, date: entry.date, account: l.account, amount: l.amount, memo: entry.memo, vendor: entry.vendor });
+        b.lines.push({ id: `${posted.entryId}-${i + 1}`, entryId: posted.entryId, date: entry.date, account: l.account, amount: l.amount, memo: entry.memo, vendor: entry.vendor });
       }
       b.byKey.set(idempotencyKey, posted);
       landed.push(posted);

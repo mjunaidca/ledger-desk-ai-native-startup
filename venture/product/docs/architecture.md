@@ -109,7 +109,7 @@ Everything below the ownership line is ours. "Slice" means its first version is 
 | 2. Core | SSoR (the case file) | One append-only case file per client per month | Slice | 19 |
 | 2. Core | DSoR (the door, `src/dsor/`) | The only way to a client's books: QuickBooks, or a spreadsheet export it only reads | Slice | 17 defines, 18 builds |
 | 2. Core | Role contract and approval by exception | Who may call which tool; which entries ride in the batch and which need their own approval | Slice | 18, 20 |
-| 2. Core | The monthly Workflow and a coordinator | One Workflow per client and month; one coordinator per client so two writers never change the same month at once | Slice | 19 |
+| 2. Core | The monthly Workflow and a coordinator | One Workflow per client and month; one coordinator per firm, with a lock for each client's month, so two starts never work on the same month at once | Slice | 19 |
 | 2. Core | Outbox | Anything that must be announced is written in the same transaction as the change and delivered after | Slice | 19 |
 | 2. Core | Memory | Preferences and past answers; never decides, never overrides a rule | Later | 29, 43 |
 | 2. Core | Search by meaning | Rule passages by meaning | Later | 32 |
@@ -130,7 +130,7 @@ Everything below the ownership line is ours. "Slice" means its first version is 
 | Book layer (verb) | Here | Slice? |
 | --- | --- | --- |
 | Channels connect | Claude and ChatGPT through the MCP server, signed links, schedules | Slice |
-| Runtime executes | Pi Durable; the monthly Workflow; a coordinator per client | Slice |
+| Runtime executes | Pi Durable; the monthly Workflow; a coordinator per firm | Slice |
 | Memory remembers | Preferences and past answers; never a source of rules or figures | Later (29, 43) |
 | KSoR knows | `venture/ksor/`, Rulebook v1; only admitted documents reach the worker | Slice |
 | SSoR tracks | One append-only case file per client per month, in Neon | Slice |
@@ -170,7 +170,7 @@ Two additions I proposed on 12 December 2026 are **not rules yet**: a workpaper 
 
 ### SSoR: what one case file holds
 
-One matter per client per month: `close:<firmId>:<clientId>:<YYYY-MM>`, the same ID as its Workflow. It holds:
+One matter per client per month: `close:<firmId>:<clientId>:<YYYY-MM>`. Its Workflow's ID is made from the same three parts, `close-<firmId>-<clientId>-<YYYY-MM>-<length of firmId>`, because Cloudflare refuses colons. It holds:
 
 - **What was read, as it was read.** The exact figures pulled from QuickBooks and each source document, with the time pulled and a fingerprint, so a workpaper can be reproduced after the books change. If the books change after the pull, the workpaper still shows what was read and the change is flagged.
 - **Every claim with its origin, assigned by the server, never the caller.** *Observed*: we read it ourselves through the door. *Reported*: someone relayed it, for example through Intuit's connector. *Confirmed*: the reviewer checked it. *Inferred*: the AI worked it out. A workpaper built on a reported figure cannot be signed.
@@ -203,6 +203,8 @@ Every command, in this order (DSoR specification, section 21): identity; firm fr
 | `spreadsheet-export` | Reads an export of a client's spreadsheet books. Read and prove only: `post` is refused, and the approved entries are returned as a file for the firm to enter. Added on 12 December 2026 as a deliberate exception to my evidence rule (`decision-log.md`); it replaces the tests-only CSV loader, and tests load the made-up client through it | Slice |
 | `native-postgres` | Our own ledger in Postgres (Neon in production), for a client with no books system. Back in the slice by my step 18 Done when (12 December 2026). For these clients we hold the master copy of the books | Slice |
 | Other ledgers | Where a firm's clients keep other books | Later, only on evidence (`scope.md`) |
+
+**Who chooses the adapter:** the door reads the name from the client's settings on every call and opens those books. No tool, message or model can name one. Books that are not connected are refused, and no others are opened in their place.
 
 One contract test suite holds every adapter to the same behaviour: the same made-up client loaded through `fake`, `spreadsheet-export` and `native-postgres` must give the same figures. The contract differs in one place on purpose: the spreadsheet adapter refuses to post.
 
@@ -256,7 +258,7 @@ The door's own records (decisions, proposals, approvals, intents, documents, wor
 - **The second wall for these records is in the door's code,** checked on every call against an assignments table the app's role cannot write. For the ledger's own tables it is a database rule. Not yet a database rule here.
 - **The Worker's login** (`src/db/records-connection.ts`) is `ledger_worker`: not the owner, owns no table, cannot pass row-level security, and can read nothing on its own. Each transaction steps into the app's role and sets one firm, for that transaction only. A firm's set-up (members, clients, assignments) can be written only by the owner, outside the Worker.
 - **Through Hyperdrive, by my choice.** So far only the local binding has run, which connects straight to the database. The pooled service is made in the Cloudflare account before the first deploy, and whether a transaction's role and firm setting hold through it is not tested yet.
-- **Tested:** the door's and the cross-client suites run unchanged over this store on plain Postgres 17, and the fifty live jobs ran with their records on a Neon dev branch (`step-18-build-the-durable-worker/evidence/worker-on-postgres-2026-12-12/`).
+- **Tested:** the door's and the cross-client suites run unchanged over this store on plain Postgres 17, and the fifty live jobs ran with their records on Neon, on the production branch by mistake (`step-18-build-the-durable-worker/evidence/worker-on-postgres-2026-12-12/`).
 
 ### What Intuit's documentation shows (read 12 December 2026, not run)
 
@@ -274,8 +276,14 @@ Intuit's own QuickBooks Online MCP server (open source, runs locally) lists 142 
 
 ## Two writers, and what happens after the save
 
-- **Who else can write this at the same moment?** The coordinator for the client holds a lock per month. But QuickBooks has other writers we do not control: the client and the firm's staff can change the books at any time. So the door reads fresh state before every post, and the fingerprint of what was read shows when the books moved under us.
-- **What if a post to QuickBooks fails halfway?** The intent is recorded first. If we do not know the outcome, it reads `OUTCOME_UNKNOWN`, and a reconciliation read settles it before anything is tried again. The door never blindly retries.
+- **Who else can write this at the same moment?** The firm's coordinator holds a lock on each client's month while it starts. But QuickBooks has other writers we do not control: the client and the firm's staff can change the books at any time. So the door looks in the books for the same cost (same amount and vendor within the client's window, rulebook A2.3) when an entry is drafted and again just before it posts; what came in since goes back to the reviewer. Between that last look and the post someone can still enter it. Our own ledger closes that: it takes one client's posts one at a time and looks again in the transaction that writes (`SAME_COST`). QuickBooks has no such lock, so its adapter (step 45) cannot promise this. An entry with no vendor is not checked. An entry also keeps the name of the books it was drafted for: if the client's settings name others by the time it goes out, nothing is sent and the reviewer decides again. The fingerprint of what was read shows when the books moved under us.
+- **What if a post to QuickBooks fails halfway?** The intent is recorded first. If we do not know the outcome, it reads `OUTCOME_UNKNOWN`, and a reconciliation read settles it before anything is tried again. The door never blindly retries. Turning a Workflow step's retries off is not enough by itself: Cloudflare may run a step again when its engine restarts in the middle of it (its Rules of Workflows page, read 13 December 2026). So each entry's post has one fixed attempt name, and an attempt that comes back is settled by reading the books, never posted again. "Not found" settles nothing while a post may still land: settling waits for a post under way, every adapter states how long after it was asked a post may land (`landsWithinMs`), and the read goes to the books named on the intent. When code settles one, the record names `system:reconciliation`, a name that can do nothing else and that no member can have. If it stays unknown for an hour the month ends as `outcome_unknown`, for a person. An entry that turns out not to have landed stops the month until a stop on record names it; it must be proposed and approved again, and the hand-over lists it.
+- **What if an answer from the reviewer is lost, or comes just as the wait ends?** The event that wakes the Workflow carries no decision. After every wake and every timeout the Workflow reads the decision from the door's own records. Only the link's own deadline ends a wait: if the engine ends one early, the month waits on, and after twenty wakes with no decision it stops for a person.
+- **What if a scheduled run is missed, or runs twice?** A run remembers nothing. It asks each firm which clients' day has come and whose month has not started, so the next run makes up for a missed one, and the month's row stops a second start. It also queues every month that was asked for and has not started, for example one whose event came while the firm was stopped. The list of firms comes from one database function that returns IDs only; every other read stays inside one firm.
+- **What if a web event is lost, repeated or forged?** The firm's own signature over the exact text is checked before anything is believed. The event's ID is claimed once, then the event goes on a queue. If the queue does not answer, the sender is told to send again; a repeat is queued again until its month has started. An event whose IDs could not name a month is refused.
+- **What if an announcement is lost?** It is a row written with the change itself. Every end of a month has one, not only a finished one. A queue message says only that a firm has something waiting; the consumer delivers each unsent row and then marks it. A crash between the two delivers it again, and the receiver knows the row's ID. A row left unsent is found by the next scheduled run. Marking is the one change the outbox allows, once, through one database function.
+- **What if an entry arrives from a chat while the month is under way?** The chat's worker drafts it through the door and tells the month. The month asks the reviewer about it before it goes on, also when it was already waiting for the signature. If the message is lost, the signature is refused while any entry waits that nobody was asked about. After the signature nothing more is taken in.
+- **What if the case file and the Workflows disagree?** Once a day a check compares them for every client. It also finds a month whose day has passed and that was never opened. Each mismatch is recorded once, for a person, and announced through the outbox. It repairs nothing. An engine that cannot be reached is a check that failed, never a mismatch.
 - **What if the same call arrives twice?** Each command carries an idempotency key; the second gets the first's result.
 - **Is each error message true?** The door returns `ALLOW`, `DENY` with the rule or control that refused, `REQUIRE_APPROVAL` naming who must approve, or `OUTCOME_UNKNOWN`. It never says "failed" for an outcome it does not know.
 
@@ -283,7 +291,7 @@ Intuit's own QuickBooks Online MCP server (open source, runs locally) lists 142 
 
 **The month.** On the scheduled day the Workflow for one client and month takes the month's lock, reads the books and pulls the statements through the door, and stores each as read with its fingerprint. The worker sorts the month's lines under the rulebook and records each as a proposal with its rule. It builds the twelve workpapers and lists the breaks. It sorts the proposals: those that follow an approved rule and tie out go in the batch; each break, new vendor and entry above the firm's limit becomes an exception. Then it stops and waits.
 
-**The approval.** The reviewer opens the approval screen in Claude or a signed link. They approve the batch once and decide each exception with its evidence. Each approval is recorded before anything posts. The door then posts exactly the approved entries to QuickBooks, checks each one landed, and the workpapers are rebuilt on the posted books. The reviewer signs.
+**The approval.** The reviewer opens the approval screen in Claude or a signed link. They approve the batch once and decide each exception with its evidence. Each approval is recorded before anything posts. The door then posts exactly the approved entries to QuickBooks, and settles any unknown outcome by reading the books. Every balance is read again, and one that the posts moved is proved again. The reviewer then gets a second link, for signing the workpapers that agree. What does not agree is handed over as open, with its difference. A reviewer who does not answer within the link's seven days ends the month as expired.
 
 **A question.** The preparer asks in Claude why a balance does not agree. The tool gets the firm from the session and checks the client against the preparer's assignments. It answers from the workpaper and the case file with the figures, their labels and the time they were read, or says it cannot answer.
 
@@ -334,7 +342,7 @@ The expensive part of growing is approved rules and golden cases, not code.
 
 - "Twelve balances" means the seven statement tie-outs and five own-list tie-outs named above; I agreed the number, and Claude chose which rows from D2.2.
 - The firm roles `admin`, `reviewer` and `preparer` are Claude's naming; step 20 names three roles for a different product.
-- The second wall can be built with row-level security on an assignments table. Tested in plain Postgres on 12 December 2026; not on Neon.
+- The second wall can be built with row-level security on an assignments table. Tested in plain Postgres on 12 December 2026. On 13 December 2026 one month ran under it on Neon's dev branch; the cross-client tests were not run there.
 - QuickBooks' API can do what the door's operations need. Intuit's documentation was read on 12 December 2026 for five of them (table above); nothing was run against a sandbox, and three operations are not checked.
 - The skill over Intuit's connector can run the method with what that connector exposes. Not tried.
 - Plain Postgres 16 behaves like Neon for the guards; Neon's driver was not tested.

@@ -1,0 +1,20 @@
+// For test/live/month-run/start.ts only. Never deploy this: the product's settings are in cloudflare.config.ts.
+{
+  "name": "ledger-desk-month-run",
+  "main": "./worker.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "durable_objects": { "bindings": [
+    { "name": "COORDINATOR", "class_name": "FirmCoordinator" },
+    { "name": "CLOSE_WORKER", "class_name": "CloseWorker" }
+  ] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["FirmCoordinator", "CloseWorker"] }],
+  "workflows": [{ "name": "monthly-close", "binding": "MONTHLY_CLOSE", "class_name": "MonthlyClose" }],
+  "queues": {
+    "producers": [{ "queue": "month-events", "binding": "MONTH_EVENTS" }],
+    "consumers": [{ "queue": "month-events", "dead_letter_queue": "month-events-failed", "max_retries": 10, "max_batch_timeout": 1 }]
+  },
+  "triggers": { "crons": ["0 12,18 * * *", "0 3 * * *"] },
+  // The address comes from the start script's environment, never from a file.
+  "hyperdrive": [{ "binding": "RECORDS_DB", "id": "00000000000000000000000000000000" }]
+}

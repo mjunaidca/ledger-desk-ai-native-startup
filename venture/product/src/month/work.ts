@@ -1,0 +1,493 @@
+// The pieces of one client's month, each safe to run again. The Workflow (monthly-close.ts) puts
+// them in order and waits between them; nothing here waits for a person.
+// - Every read, post and signature goes through the door. The case file is written beside it and
+//   never asked for permission.
+// - What was decided is read from the door's own records, never from the event that woke the month.
+// - No model is called here.
+import { type Settler, SETTLING } from "../dsor/door";
+import { signLink, verifyLink } from "../approval/link";
+import { fingerprintOf } from "../dsor/money";
+import type { DoorStore } from "../dsor/store";
+import type { Caller, Door, DoorErr, EntryInput, Proposal } from "../dsor/types";
+import { findMisfiled } from "../prepare/reclassify";
+import { proveMonth, recheckWorkpaper } from "../prove/prove";
+import type { SourceDocument, Workpaper } from "../prove/types";
+import { FINAL } from "../ssor/case-file";
+import { APPROVAL_REQUEST_TTL_MS, openApproval, type ToolContext } from "../tools/index";
+import type { CaseFile, Decision, Halt, MonthKey, NewCaseRecord, Told, WorkInput, WorkStep } from "./contract";
+import { matterIdFor, workflowIdFor } from "./ids";
+import { eventOf, type MonthLink, type MonthLinks } from "./links";
+
+export interface DeskDeps {
+  door: Door;
+  settler: Settler;
+  store: DoorStore;
+  caseFile: CaseFile;
+  links: MonthLinks;
+  /** The client's service identity: it reads, prepares and sends approved entries. */
+  ai: Caller;
+  /** The signed-in reviewer. Until sign-in exists (step 20) the loaded firm names them. */
+  reviewer: Caller;
+  rulebookVersion: string;
+  linkSecret: string;
+  now(): Date;
+  documents: SourceDocument[];
+  /** Entries already prepared for this client's month. */
+  prepared: EntryInput[];
+  /** Whether new work may begin: the stop switch, and for work that calls a model the budget too. */
+  mayWork(callsModel: boolean): { ok: true } | { ok: false; reason: "stopped" | "over_budget" };
+}
+
+/** New work, which the stop switch holds back. Settling, reading a decision and ending a month are not new work. */
+const NEW_WORK: ReadonlySet<WorkStep> = new Set(["read-books", "prove-balances", "prepare-entries", "open-approval", "post-entries", "open-signature", "hand-over", "announce-finished"]);
+/** The wait lasts a little longer than the links, so that when it ends the door agrees the deadline has passed. */
+const PAST_DEADLINE_MS = 60_000;
+
+const halt = (state: Halt["state"], reason: string, entries?: string[]): Told => ({ halt: { state, reason, ...(entries ? { entries } : {}) } });
+/** Entries that wait for a decision nobody has been asked for. */
+const unasked = (proposals: Proposal[], links: MonthLink[]) => {
+  const asked = new Set(links.filter((l) => l.status === "open").flatMap((l) => Object.keys(l.payloadHashes)));
+  return proposals.filter((p) => p.state === "PENDING_APPROVAL" && !asked.has(p.id));
+};
+const unsure = (p: Proposal) => p.state === "EXECUTING" || p.state === "OUTCOME_UNKNOWN";
+/** The newest workpaper of each reconciliation: a balance proved again replaces the earlier paper. */
+const newest = (papers: Workpaper[]) => [...new Map(papers.map((w) => [w.recon, w])).values()];
+const signable = (w: Workpaper) => w.status === "proved" && !w.draft && !w.booksMoved;
+
+export class MonthDesk {
+  private readonly matterId: string;
+  private readonly workflowId: string;
+  constructor(
+    private readonly key: MonthKey,
+    private readonly d: DeskDeps,
+  ) {
+    this.matterId = matterIdFor(key);
+    this.workflowId = workflowIdFor(key);
+  }
+
+  async run(step: WorkStep, input: WorkInput = {}): Promise<Told> {
+    if (NEW_WORK.has(step)) {
+      const may = this.d.mayWork(step === "prepare-entries");
+      // Finding out what became of an entry already sent is not new work. It comes before the stop.
+      if (!may.ok && step === "post-entries" && (await this.view()).proposals.some(unsure)) return { unknown: true };
+      if (!may.ok) return halt("stopped", may.reason === "stopped" ? "The firm's stop switch is on." : "The firm's budget for the month is used up.");
+    }
+    switch (step) {
+      case "record-started": return this.recordStarted();
+      case "read-books": return this.readBooks();
+      case "prove-balances": return this.proveBalances();
+      case "prepare-entries": return this.prepareEntries();
+      case "note-preparation": return this.notePreparation(input.said ?? "");
+      case "open-approval": return this.openApproval();
+      case "read-approval": return this.readApproval(input);
+      case "post-entries": return this.postEntries();
+      case "settle-unknown": return this.settleUnknown();
+      case "open-signature": return this.openSignature();
+      case "read-signature": return this.readSignature();
+      case "hand-over": return this.handOver();
+      case "announce-finished":
+        // The same write puts "month.finished" in the outbox.
+        await this.d.caseFile.setState(this.key, "finished", this.at());
+        return {};
+      case "end-month": return this.endMonth(input);
+    }
+  }
+
+  // ----- small helpers -----
+
+  private at() {
+    return this.d.now().toISOString();
+  }
+  private get scope() {
+    return { clientId: this.key.clientId, month: this.key.month };
+  }
+  private async note(key: string, r: Omit<NewCaseRecord, "matterId" | "occurredAt" | "idempotencyKey">) {
+    await this.d.caseFile.append(this.key.firmId, { ...r, matterId: this.matterId, occurredAt: this.at(), idempotencyKey: key });
+  }
+  private records() {
+    return this.d.caseFile.records(this.key.firmId, this.matterId);
+  }
+  private async noted(step: WorkStep) {
+    return (await this.records()).some((r) => r.body.step === step);
+  }
+  /** A refusal that may pass by itself is thrown, so the Workflow tries the step again. Any other ends the month. */
+  private refused(r: Pick<DoorErr, "code" | "message">): Told {
+    if (r.code === "CONNECTOR_UNAVAILABLE" || r.code === "EVIDENCE_STORE_UNAVAILABLE") throw new Error(r.message);
+    return halt("stopped", `The door refused (${r.code}): ${r.message}`);
+  }
+  /** The month's proposals and workpapers, with the ID of the door's decision that showed them. */
+  private async view() {
+    const r = await this.d.door.month(this.d.ai, this.scope);
+    if (!r.ok) throw new Error(r.message);
+    return { ...r.value, decisionId: r.decisionId, proposals: r.value.proposals.sort((a, b) => a.id.localeCompare(b.id)) };
+  }
+
+  // ----- starting, reading, proving, preparing -----
+
+  private async recordStarted(): Promise<Told> {
+    const matter = await this.d.caseFile.matter(this.key);
+    if (!matter) return halt("stopped", "There is no case file for this month.");
+    if (FINAL.includes(matter.state)) return { over: true };
+    // The start that created this Workflow may have died before it could write this.
+    if (matter.state === "starting" || matter.state === "stopped") await this.d.caseFile.setState(this.key, "started", this.at(), matter.state);
+    return { run: (await this.records()).filter((r) => r.body.action === "stopped" || r.body.action === "outcome_unknown").length };
+  }
+
+  private async readBooks(): Promise<Told> {
+    if (await this.noted("read-books")) return {};
+    const r = await this.d.door.read(this.d.ai, { ...this.scope, what: "trial_balance" });
+    if (!r.ok) return this.refused(r);
+    // A document says what it says: reported, whoever sent it.
+    for (const doc of this.d.documents) {
+      await this.note(`document:${doc.id}`, { kind: "claim", source: "document", body: { document: doc.id, recon: doc.recon, account: doc.account, balance: doc.balance, asOf: doc.asOf, pulledAt: doc.pulledAt, fingerprint: doc.fingerprint } });
+    }
+    const { meta, data } = r.value;
+    await this.note("read-books", { kind: "episode", source: "door", body: { step: "read-books", accounts: (data as unknown[]).length, adapter: meta.adapter, fingerprint: meta.fingerprint, readAt: meta.observedAt, figures: meta.origin }, evidence: [r.decisionId] });
+    return {};
+  }
+
+  private prove(recons?: Workpaper["recon"][]) {
+    return proveMonth({ door: this.d.door, store: this.d.store, rulebookVersion: this.d.rulebookVersion, now: this.d.now }, this.d.ai, { ...this.scope, documents: this.d.documents, ...(recons ? { recons } : {}) });
+  }
+  private async proveBalances(): Promise<Told> {
+    if (await this.noted("prove-balances")) return {};
+    const proved = await this.prove();
+    if (proved.stopped) return this.refused({ code: proved.stopped.code as DoorErr["code"], message: proved.stopped.reason });
+    const misfiled = await findMisfiled(this.d, this.d.ai, this.scope);
+    const view = await this.view();
+    await this.note("prove-balances", {
+      kind: "episode", source: "door", evidence: [view.decisionId],
+      body: { step: "prove-balances", proved: proved.workpapers.filter((w) => w.status === "proved").length, open: proved.workpapers.filter((w) => w.status !== "proved").map((w) => ({ recon: w.recon, account: w.account, difference: w.difference, status: w.status })), questions: [...proved.questions, ...misfiled.questions] },
+    });
+    return {};
+  }
+
+  /** Proposes what was prepared for the month. The month's worker is then asked by the Workflow, and its answer noted. */
+  private async prepareEntries(): Promise<Told> {
+    if (await this.noted("prepare-entries")) return { done: true };
+    for (const [i, entry] of this.d.prepared.entries()) {
+      const r = await this.d.door.propose(this.d.ai, { entry, idempotencyKey: `prepared-${i}` });
+      if (!r.ok) return this.refused(r);
+    }
+    return {};
+  }
+  private async notePreparation(said: string): Promise<Told> {
+    await this.note("prepare-entries", { kind: "claim", source: "worker", body: { step: "prepare-entries", said } });
+    return {};
+  }
+
+  // ----- the approval -----
+
+  private async openApproval(): Promise<Told> {
+    const { door, store, ai, rulebookVersion, linkSecret, now, links } = this.d;
+    const ctx: ToolContext = { door, store, caller: ai, rulebookVersion, linkSecret, now, documents: async () => this.d.documents, approvals: links.forTool(), attempt: { id: this.workflowId, resumed: false } };
+    const opened = await openApproval.run(ctx, this.scope);
+    const refusal = opened.facts.find((f) => f.kind === "stopped" || f.kind === "refused");
+    if (refusal) return halt("stopped", refusal.say);
+
+    // A batch that grew has a new link, and a figure nobody has signed yet may move: what was sent before counts no more.
+    const given = links.all(this.key.clientId, this.key.month).filter((l) => l.status === "open");
+    const newest = links.latest(this.key.clientId, this.key.month, "batch")?.token;
+    const open = given.filter((l) => l.kind === "exception" || (l.kind === "batch" && l.token === newest));
+    if (open.length === 0) return {};
+    for (const l of given) if (!open.includes(l)) links.mark(l.token, "closed");
+    // The batch is waited for first: if it is rejected, the month is over.
+    open.sort((a, b) => Number(b.kind === "batch") - Number(a.kind === "batch"));
+    const view = await this.view();
+    const waits = [];
+    for (const l of open) waits.push({ suffix: l.proposalId ?? "", event: eventOf(l), batch: l.kind === "batch", decision: await this.decisionOn(l, view) });
+    await this.note(`approval-requested:${await fingerprintOf(open.map((l) => l.payloadHashes))}`, {
+      kind: "episode", source: "door", evidence: [view.decisionId],
+      body: { action: "approval-requested", batch: view.proposals.filter((p) => p.state === "PENDING_APPROVAL" && p.lane === "batch").map((p) => p.id), exceptions: open.flatMap((l) => l.proposalId ?? []) },
+    });
+    if (waits.some((w) => !w.decision)) await this.d.caseFile.setState(this.key, "waiting_approval", this.at());
+    return { waits, waitMs: this.left(open) };
+  }
+  private left(links: MonthLink[]): number {
+    return Math.max(...links.map((l) => l.expiresAt)) - this.d.now().getTime() + PAST_DEADLINE_MS;
+  }
+
+  /** What the door's records say about one link, whatever anyone claims. Undefined while nobody has decided. */
+  private async decisionOn(l: MonthLink, view?: Awaited<ReturnType<MonthDesk["view"]>>): Promise<Decision | undefined> {
+    const v = view ?? (await this.view());
+    const ids = Object.keys(l.payloadHashes);
+    if (l.kind === "workpapers") {
+      if (!ids.every((id) => v.workpapers.find((w) => w.id === id)?.signedBy)) return undefined;
+      await this.noteDecision(l, "signed", v.decisionId);
+      return "signed";
+    }
+    const states = v.proposals.filter((p) => ids.includes(p.id)).map((p) => p.state);
+    const decided = states.filter((s) => s !== "PENDING_APPROVAL");
+    if (decided.length === 0) return l.status === "expired" ? "expired" : undefined;
+    const decision = decided.some((s) => s !== "REJECTED" && s !== "EXPIRED") ? "approved" : decided.includes("REJECTED") ? "rejected" : "expired";
+    if (decision !== "expired") await this.noteDecision(l, decision, v.decisionId);
+    return decision;
+  }
+  private async noteDecision(l: MonthLink, decision: "approved" | "rejected" | "signed", decisionId: string) {
+    await this.note(`decided:${await fingerprintOf(l.payloadHashes)}`, {
+      kind: "episode", source: "reviewer_link", evidence: [decisionId],
+      body: { action: decision, what: l.kind, items: Object.keys(l.payloadHashes), by: this.d.reviewer.userId },
+    });
+    this.d.links.mark(l.token, decision);
+  }
+
+  private async readApproval(input: WorkInput): Promise<Told> {
+    const link = input.suffix ? this.d.links.forProposal(input.suffix) : this.d.links.latest(this.key.clientId, this.key.month, "batch");
+    if (!link) throw new Error("This month has no such link.");
+    return this.readLink(link, async () => {
+      // The door marks the entries as expired only once the deadline inside our own link has passed.
+      if (link.proposalId) await this.d.door.expireException(this.d.ai, { proposalId: link.proposalId, token: link.token });
+      else await this.d.door.expireBatch(this.d.ai, { ...this.scope, payloadHashes: link.payloadHashes, token: link.token });
+    });
+  }
+  private async readSignature(): Promise<Told> {
+    const link = this.d.links.latest(this.key.clientId, this.key.month, "workpapers");
+    if (!link) throw new Error("This month has no link for signing.");
+    return this.readLink(link, async () => undefined);
+  }
+  private async readLink(link: MonthLink, expire: () => Promise<void>): Promise<Told> {
+    // Cleared before the look, so an entry that arrives during it sends its own message.
+    this.d.links.nudge(link.token, false);
+    const view = await this.view();
+    const decision = await this.decisionOn(link, view);
+    const news = this.unasked(view.proposals).length > 0 ? { again: true } : {};
+    if (decision) return { decision, ...news, waitMs: this.left([link]) };
+    // Only our own deadline ends the wait. The engine may end one early or say it in another way, and then the month waits on.
+    if (this.d.now().getTime() < link.expiresAt) return { ...news, waitMs: this.left([link]) };
+    await expire();
+    this.d.links.mark(link.token, "expired");
+    await this.note(`expired:${await fingerprintOf(link.payloadHashes)}`, { kind: "episode", source: "door", body: { action: "expired", what: link.kind, items: Object.keys(link.payloadHashes) } });
+    return { decision: "expired", ...news, waitMs: this.left([link]) };
+  }
+
+  // ----- posting and settling -----
+
+  /** One name for one entry's one attempt. A step that runs again uses it again, and the door then knows it was cut off. */
+  private attempt(proposalId: string) {
+    return `${this.workflowId}:post:${proposalId}`;
+  }
+  private async notePosted(proposalId: string, decisionId: string, handedOver: boolean) {
+    await this.note(`posted:${proposalId}`, { kind: "episode", source: "door", body: { action: handedOver ? "handed-over-as-file" : "posted", proposalId }, evidence: [decisionId] });
+  }
+
+  private async postEntries(): Promise<Told> {
+    const { door, ai, store } = this.d;
+    const view = await this.view();
+    // Nothing more is posted while one outcome is not known.
+    if (view.proposals.some(unsure)) return { unknown: true };
+    const untold = await this.untold();
+    if (untold) return untold;
+    for (const p of view.proposals.filter((x) => x.state === "APPROVED")) {
+      // The decision is on record before the act.
+      await this.note(`post:${p.id}`, { kind: "decision", source: "door", body: { action: "post", proposalId: p.id, payloadHash: p.payloadHash }, ruleIds: [p.entry.ruleId], rulebookVersion: p.entry.rulebookVersion, evidence: [view.decisionId] });
+      const r = await door.execute(ai, { proposalId: p.id, attemptId: this.attempt(p.id) });
+      if (r.ok) {
+        await this.notePosted(p.id, r.decisionId, r.outcome === "HANDED_OVER");
+        continue;
+      }
+      // The door's answer can be lost even when the post was not: its record of the entry says which.
+      const now = await store.proposal(this.key.firmId, p.id);
+      if (r.code === "OUTCOME_UNKNOWN" || !now || unsure(now)) return { unknown: true };
+      // The books changed under this one: it is held back for the reviewer, and the others go on.
+      if (r.code === "STALE_STATE" && now.state === "INVALIDATED") continue;
+      return halt("stopped", `Entry ${p.id} was approved but not posted (${r.code}): ${r.message}`, now.state === "FAILED" ? [p.id] : undefined);
+    }
+    return this.askAgain();
+  }
+  /**
+   * Proposes again every entry whose approval no longer holds, so the month asks the reviewer about it on its next
+   * round. Read from the door's records and proposed under a fixed key, so a step that was cut off here loses none.
+   */
+  private async askAgain(): Promise<Told> {
+    for (const p of (await this.view()).proposals.filter((x) => x.state === "INVALIDATED")) {
+      const r = await this.d.door.propose(this.d.ai, { entry: p.entry, idempotencyKey: `again:${p.id}` });
+      if (!r.ok) return this.refused(r);
+      await this.note(`held-back:${p.id}`, { kind: "episode", source: "door", body: { action: "held-back", proposalId: p.id, proposedAgainAs: r.value.id, looksLike: r.value.possibleDuplicates ?? [] }, evidence: [r.decisionId] });
+    }
+    return {};
+  }
+
+  /**
+   * The month stops for every approved entry that is not in the books, until a stop on record has named it. Read from
+   * the door's records, so a step whose answer was lost says the same again instead of going on without the entry.
+   */
+  private async untold(): Promise<Told | undefined> {
+    const failed = (await this.view()).proposals.filter((p) => p.state === "FAILED").map((p) => p.id);
+    if (failed.length === 0) return undefined;
+    const told = new Set((await this.records()).flatMap((r) => (r.body.action === "stopped" && Array.isArray(r.body.entries) ? r.body.entries : [])));
+    const left = failed.filter((id) => !told.has(id));
+    return left.length ? halt("stopped", `Approved, and not in the books: ${left.join(", ")}. Each must be proposed and approved again.`, left) : undefined;
+  }
+
+  /** Settles every unknown outcome by reading the books. It never posts. */
+  private async settleUnknown(): Promise<Told> {
+    const { door, settler, ai } = this.d;
+    const view = await this.view();
+    const records = await this.records();
+    const about = (action: string) => new Set(records.filter((r) => r.body.action === action).map((r) => r.body.proposalId));
+    const [unknown, done] = [about("outcome-unknown"), about("settled-by-reconciliation")];
+    let early = false;
+    for (const p of view.proposals.filter((x) => unsure(x) || (unknown.has(x.id) && !done.has(x.id)))) {
+      await this.note(`unknown:${p.id}`, { kind: "episode", source: "door", body: { action: "outcome-unknown", proposalId: p.id }, evidence: [view.decisionId] });
+      let [state, decisionId] = [p.state, view.decisionId];
+      if (unsure(p)) {
+        // The same attempt coming back is how the door learns that the post was cut off.
+        if (p.state === "EXECUTING") await door.execute(ai, { proposalId: p.id, attemptId: this.attempt(p.id) });
+        const r = await settler.settleUnknown({ firmId: this.key.firmId, clientId: this.key.clientId, proposalId: p.id });
+        if (!r.ok && r.code === "OUTCOME_UNKNOWN") {
+          early = true;
+          continue;
+        }
+        if (!r.ok) throw new Error(r.message);
+        [state, decisionId] = [r.value.state, r.decisionId];
+      }
+      const landed = state === "COMMITTED";
+      await this.note(`settled:${p.id}`, { kind: "episode", source: "door", body: { action: "settled-by-reconciliation", proposalId: p.id, landed, by: SETTLING }, evidence: [decisionId] });
+      if (landed) await this.notePosted(p.id, decisionId, false);
+    }
+    // Nothing was found, and it may still arrive. Nothing is concluded: the month looks again later.
+    if (early) return { unknown: true };
+    const untold = await this.untold();
+    if (untold) return untold;
+    return { left: (await this.view()).proposals.filter((p) => p.state === "APPROVED").length };
+  }
+
+  // ----- the signature and the hand-over -----
+
+  private async openSignature(): Promise<Told> {
+    const { door, store, ai, links, rulebookVersion, now } = this.d;
+    const { clientId, month } = this.key;
+    let view = await this.view();
+    if (this.unasked(view.proposals).length > 0) return { again: true };
+    for (const p of view.proposals) if (p.state === "COMMITTED" || p.state === "HANDED_OVER") await this.notePosted(p.id, view.decisionId, p.state === "HANDED_OVER");
+
+    // The posts changed the books. Every balance is read again, and one that moved is proved again,
+    // so nobody is asked to sign a figure the books no longer show.
+    const moved: Workpaper["recon"][] = [];
+    for (const w of newest(view.workpapers).filter((x) => !x.signedBy)) {
+      if ((await recheckWorkpaper({ door, store, rulebookVersion, now }, ai, { workpaperId: w.id })).booksMoved) moved.push(w.recon);
+    }
+    if (moved.length) {
+      const again = await this.prove(moved);
+      if (again.stopped) return this.refused({ code: again.stopped.code as DoorErr["code"], message: again.stopped.reason });
+      view = await this.view();
+    }
+    const papers = newest(view.workpapers);
+    const ready = papers.filter((w) => signable(w) && !w.signedBy);
+    if (ready.length === 0) return papers.some((w) => w.signedBy) ? {} : halt("stopped", "No balance can be signed: none agrees with a document that can be relied on.");
+    const reviewerId = view.reviewers[0];
+    if (!reviewerId) return halt("stopped", "No assigned reviewer can sign this month, because each one prepared an entry in it.");
+
+    const payloadHashes = Object.fromEntries(await Promise.all(ready.map(async (w) => [w.id, await fingerprintOf({ recon: w.recon, account: w.account, bookBalance: w.bookBalance, document: w.document?.fingerprint ?? "", difference: w.difference })] as const)));
+    const payloadHash = await fingerprintOf(payloadHashes);
+    let link = links.latest(clientId, month, "workpapers");
+    if (!(link?.status === "open" && (await fingerprintOf(link.payloadHashes)) === payloadHash)) {
+      // Always later than the one before it, so asking again never makes the same link twice: that one is used up.
+      const expiresAt = Math.max(now().getTime() + APPROVAL_REQUEST_TTL_MS, (link?.expiresAt ?? 0) + 1);
+      if (link) links.mark(link.token, "closed");
+      const token = await signLink({ reviewerId, firmId: this.key.firmId, clientId, month, target: { kind: "workpapers" }, payloadHash, expiresAt }, this.d.linkSecret);
+      links.add({ token, kind: "workpapers", clientId, month, payloadHashes, expiresAt });
+      link = links.byToken(token) as MonthLink;
+    }
+    await this.d.caseFile.setState(this.key, "waiting_signature", this.at());
+    return { waits: [{ suffix: "", event: eventOf(link), batch: false }], waitMs: this.left([link]) };
+  }
+
+  private async handOver(): Promise<Told> {
+    const view = await this.view();
+    const papers = newest(view.workpapers);
+    const of = (state: Proposal["state"]) => view.proposals.filter((p) => p.state === state).map((p) => p.id);
+    await this.note("hand-over", {
+      kind: "episode", source: "door", evidence: [view.decisionId],
+      body: {
+        step: "hand-over",
+        signed: papers.filter((w) => w.signedBy).map((w) => w.recon),
+        // What does not agree is handed over as it is. Nothing is posted to close a difference.
+        open: papers.filter((w) => !w.signedBy).map((w) => ({ recon: w.recon, account: w.account, difference: w.difference, status: w.status })),
+        posted: of("COMMITTED"), asFiles: of("HANDED_OVER"), rejected: of("REJECTED"),
+        // Approved, and the books do not have it.
+        notPosted: of("FAILED"),
+        // Arrived in the moment of signing. It was never asked about and is not in the books.
+        unanswered: of("PENDING_APPROVAL"),
+      },
+    });
+    return {};
+  }
+
+  private async endMonth({ halt: why, run = 0 }: WorkInput): Promise<Told> {
+    if (!why) throw new Error("A month ends early only for a reason.");
+    if (why.state === "stopped" || why.state === "outcome_unknown") {
+      await this.note(`end:${run}`, { kind: "episode", source: "door", body: { action: why.state, reason: why.reason, ...(why.entries ? { entries: why.entries } : {}) } });
+    }
+    await this.d.caseFile.setState(this.key, why.state, this.at());
+    // A month that is over takes no more answers. One that only stopped may go on, so its links stay.
+    if (FINAL.includes(why.state)) this.d.links.closeAll(this.key.clientId, this.key.month);
+    return {};
+  }
+
+  // ----- an entry drafted in a chat -----
+
+  private unasked(proposals: Proposal[]) {
+    return unasked(proposals, this.d.links.all(this.key.clientId, this.key.month));
+  }
+  /** Signing is the end of taking entries in, a little before the month is finished. */
+  private async over(): Promise<{ started: boolean; over: boolean }> {
+    const matter = await this.d.caseFile.matter(this.key);
+    const signed = this.d.links.latest(this.key.clientId, this.key.month, "workpapers")?.status === "signed";
+    return { started: !!matter, over: !!matter && (FINAL.includes(matter.state) || signed) };
+  }
+  async takesEntries(): Promise<{ ok: true } | { ok: false; say: string }> {
+    const may = this.d.mayWork(true);
+    if (!may.ok) return { ok: false, say: may.reason === "stopped" ? "Not recorded: the firm's stop switch is on." : "Not recorded: the firm's budget for the month is used up." };
+    if ((await this.over()).over) return { ok: false, say: "Not recorded: This month is over. The reviewer must say how a finished month is corrected." };
+    return { ok: true };
+  }
+  /** The caller gives only an ID. What the entry is, and whose, is read from the door's own records. */
+  async arrived(proposalId: string): Promise<"tell" | "waiting" | "too_late"> {
+    const p = await this.d.store.proposal(this.key.firmId, proposalId);
+    if (!p || p.clientId !== this.key.clientId || p.month !== this.key.month) throw new Error("There is no such entry in this month.");
+    const { started, over } = await this.over();
+    if (!started) return "waiting";
+    await this.note(`arrived:${p.id}`, { kind: "claim", source: "person_message", body: { action: "entry-arrived", proposalId: p.id, ...(over ? { tooLate: true } : {}) } });
+    return over ? "too_late" : "tell";
+  }
+
+  // ----- the reviewer follows a link -----
+
+  /** `wake` is set when the month's Workflow should be told, also when the link had been decided before. */
+  async follow(link: MonthLink, decision: "approve" | "reject" | "sign"): Promise<{ ok: boolean; reason?: string; wake?: boolean }> {
+    const { door, reviewer, linkSecret, now } = this.d;
+    const check = await verifyLink(link.token, linkSecret, now().getTime());
+    if (!check.ok) return { ok: false, reason: check.reason };
+    const signing = link.kind === "workpapers";
+    const state = (await this.d.caseFile.matter(this.key))?.state;
+    const waiting = state === (signing ? "waiting_signature" : "waiting_approval");
+    if (link.status !== "open") return { ok: false, reason: `already_${link.status}`, wake: waiting };
+    if (!waiting) return { ok: false, reason: "month_not_waiting" };
+    if ((decision === "sign") !== signing) return { ok: false, reason: "wrong_link" };
+    if (check.claims.reviewerId !== reviewer.userId) return { ok: false, reason: "not_this_reviewer" };
+
+    if (signing) {
+      // Nobody signs a month while an entry waits that could still change it.
+      if (this.unasked((await this.view()).proposals).length > 0) return { ok: false, reason: "new_entry", wake: true };
+      let last = "";
+      for (const workpaperId of Object.keys(link.payloadHashes)) {
+        const r = await door.signWorkpaper(reviewer, { workpaperId });
+        if (!r.ok) return { ok: false, reason: r.code };
+        last = r.decisionId;
+      }
+      await this.noteDecision(link, "signed", last);
+      return { ok: true, wake: true };
+    }
+    const channel = { kind: "signed_link" as const, token: link.token };
+    const batch = { ...this.scope, payloadHashes: link.payloadHashes, channel };
+    const r = link.proposalId
+      ? await door.decideException(reviewer, { proposalId: link.proposalId, payloadHash: link.payloadHashes[link.proposalId] ?? "", decision: decision === "approve" ? "approve" : "reject", channel })
+      : decision === "approve"
+        ? await door.approveBatch(reviewer, batch)
+        : await door.rejectBatch(reviewer, batch);
+    if (!r.ok) return { ok: false, reason: r.code };
+    await this.noteDecision(link, decision === "approve" ? "approved" : "rejected", r.decisionId);
+    return { ok: true, wake: true };
+  }
+}

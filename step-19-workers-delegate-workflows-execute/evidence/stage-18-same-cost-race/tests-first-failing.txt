@@ -1,0 +1,128 @@
+ RUN  v4.1.12 venture/product
+ ❯ test/dsor/same-cost-race.test.ts (4 tests | 2 failed) 29ms
+     × ours is not written, the approval counts no more, and the record says so 19ms
+     × the reviewer is shown it, and if it is another cost it posts, once 3ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  test/dsor/same-cost-race.test.ts > the same cost entered between the last look and the post > ours is not written, the approval counts no more, and the record says so
+AssertionError: expected { Object (ok, outcome, ...) } to match object { ok: false, code: 'STALE_STATE' }
+(6 matching properties omitted from actual)
+- Expected
++ Received
+  {
+-   "code": "STALE_STATE",
+-   "ok": false,
++   "ok": true,
+  }
+ ❯ test/dsor/same-cost-race.test.ts:30:15
+     28|     const p = await approved(w);
+     29|     const r = await doorWith(w, () => byHand(w)).execute(AI, { proposa…
+     30|     expect(r).toMatchObject({ ok: false, code: "STALE_STATE" });
+       |               ^
+     31|     expect(w.fake.posted().map((x) => x.idempotencyKey)).toEqual(["typ…
+     32|     expect(await stateOf(w, p.id)).toBe("INVALIDATED");
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+ FAIL  test/dsor/same-cost-race.test.ts > the same cost entered between the last look and the post > the reviewer is shown it, and if it is another cost it posts, once
+AssertionError: expected [ { where: 'waiting', …(4) }, …(1) ] to match object [ { where: 'books', …(1) } ]
+- Expected
++ Received
+  [
+    {
++     "amount": "125.50",
++     "date": "2026-11-20",
++     "memo": "Parts and materials",
++     "ref": "prop_2",
++     "where": "waiting",
++   },
++   {
++     "amount": "125.50",
++     "date": "2026-11-20",
+      "memo": "Typed in by the bookkeeper",
++     "ref": "fake-entry-1",
+      "where": "books",
+    },
+  ]
+ ❯ test/dsor/same-cost-race.test.ts:43:44
+     41|     const again = await w.door.propose(AI, { entry: p.entry, idempoten…
+     42|     if (!again.ok) throw new Error(again.message);
+     43|     expect(again.value.possibleDuplicates).toMatchObject([{ where: "bo…
+       |                                            ^
+     44|     await w.door.decideException(REVIEWER, { proposalId: again.value.i…
+     45|     expect(await w.door.execute(AI, { proposalId: again.value.id })).t…
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+ Test Files  1 failed (1)
+      Tests  2 failed | 2 passed (4)
+   Start at  21:04:13
+   Duration  1.33s (transform 115ms, setup 0ms, import 195ms, tests 29ms, environment 0ms)
+ RUN  v4.1.12 venture/product
+ ❯ test/native/same-cost-race.node.ts (6 tests | 3 failed) 1644ms
+     × the whole door: a bookkeeper's entry is being written while ours goes out, and ours is held back 482ms
+     × ten posts of one cost under ten keys at once: one is written 255ms
+     × an entry the reviewer knows of does not stop it, and the month before is looked at too 119ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  test/native/same-cost-race.node.ts > our own ledger: the same cost at the same moment > the whole door: a bookkeeper's entry is being written while ours goes out, and ours is held back
+AssertionError: expected { Object (ok, outcome, ...) } to match object { ok: false, code: 'STALE_STATE' }
+(6 matching properties omitted from actual)
+- Expected
++ Received
+  {
+-   "code": "STALE_STATE",
+-   "ok": false,
++   "ok": true,
+  }
+ ❯ test/native/same-cost-race.node.ts:53:24
+     51|     hand.commit();
+     52|     await typed;
+     53|     expect(await ours).toMatchObject({ ok: false, code: "STALE_STATE" …
+       |                        ^
+     54|     expect((await store.proposal(FIRM_A, p.value.id))?.state).toBe("IN…
+     55|     expect(await ledger.findByKey(books, `post:${p.value.id}`)).toBeNu…
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+ FAIL  test/native/same-cost-race.node.ts > our own ledger: the same cost at the same moment > ten posts of one cost under ten keys at once: one is written
+AssertionError: expected [ { status: 'fulfilled', …(1) }, …(9) ] to have a length of 1 but got 10
+- Expected
++ Received
+- 1
++ 10
+ ❯ test/native/same-cost-race.node.ts:61:57
+     59|     const { ledger } = await ready();
+     60|     const all = await Promise.allSettled(Array.from({ length: 10 }, (_…
+     61|     expect(all.filter((r) => r.status === "fulfilled")).toHaveLength(1…
+       |                                                         ^
+     62|     for (const r of all) if (r.status === "rejected") expect((r.reason…
+     63|     const lines = (await ledger.ledgerLines(books, MONTH)).data.filter…
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+ FAIL  test/native/same-cost-race.node.ts > our own ledger: the same cost at the same moment > an entry the reviewer knows of does not stop it, and the month before is looked at too
+AssertionError: promise resolved "{ …(6) }" instead of rejecting
+- Expected
++ Received
+- Error {
+-   "message": "rejected promise",
++ {
++   "clientId": "client-1",
++   "date": "2026-11-02",
++   "entryId": "78ca6bfa-f22a-4e4e-86a3-c009ddb53dc7",
++   "idempotencyKey": "new",
++   "lines": [
++     {
++       "account": "51000",
++       "amount": "125.50",
++     },
++     {
++       "account": "20000",
++       "amount": "-125.50",
++     },
++   ],
++   "month": "2026-11",
+  }
+ ❯ test/native/same-cost-race.node.ts:78:63
+     76|     const old = await ledger.postEntry(books, routineEntry({ month: "2…
+     77|     const ours = routineEntry({ date: "2026-11-02" });
+     78|     await expect(ledger.postEntry(books, ours, "new", unless)).rejects…
+       |                                                               ^
+     79|     await expect(ledger.postEntry(books, ours, "new", { windowDays: 5,…
+     80|   });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+ Test Files  1 failed (1)
+      Tests  3 failed | 3 passed (6)
+   Start at  21:04:15
+   Duration  3.31s (transform 114ms, setup 0ms, import 163ms, tests 1.64s, environment 0ms)

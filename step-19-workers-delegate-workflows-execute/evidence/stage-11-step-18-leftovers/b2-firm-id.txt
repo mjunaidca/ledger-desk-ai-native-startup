@@ -1,0 +1,38 @@
+Step 18 leftover 4 (B2 misses firmId/firm_id), 13 December 2026 06:06 UTC, run by Claude with Node v22.23.5 in the Linux shell on this Mac (not the Mac's own Node).
+
+1. Two break tests added first, check unchanged:
+ok 1 - a clean layout passes
+ok 2 - B1: a tool that queries the database directly fails
+ok 3 - B1: a tool that skips the door and imports an adapter fails
+ok 4 - B2: a tool input that takes a company id fails
+ok 5 - B2: a connector input that takes an organization id fails
+not ok 6 - B2: a tool input that takes a firm id fails (step 19, step 18 leftover 4)
+not ok 7 - B2: a connector input that takes a firm_id fails (step 19, step 18 leftover 4)
+ok 8 - B3: a face that opens the database fails
+ok 9 - B3: calling QuickBooks outside an adapter fails
+ok 10 - B4: a key in source fails
+ok 11 - a comment that mentions companyId does not fail
+# pass 9
+# fail 2
+
+2. After adding firmId|firm_id to COMPANY_KEY:
+ok 1 - a clean layout passes
+ok 2 - B1: a tool that queries the database directly fails
+ok 3 - B1: a tool that skips the door and imports an adapter fails
+ok 4 - B2: a tool input that takes a company id fails
+ok 5 - B2: a connector input that takes an organization id fails
+ok 6 - B2: a tool input that takes a firm id fails (step 19, step 18 leftover 4)
+ok 7 - B2: a connector input that takes a firm_id fails (step 19, step 18 leftover 4)
+ok 8 - B3: a face that opens the database fails
+ok 9 - B3: calling QuickBooks outside an adapter fails
+ok 10 - B4: a key in source fails
+ok 11 - a comment that mentions companyId does not fail
+# pass 11
+# fail 0
+
+3. The real tree:
+allowed  B1 src/tools/get-spend.ts: a tool imports "../data/sample-books"; tools may reach records only through src/dsor/ (the door) (allowed until step 18: step 16's read-only tool adds up made-up books kept in code; step 18 moves it behind the DSoR door)
+architecture check passed (1 known exception(s))
+exit 0
+
+Assumed by Claude: the Mac's own Node 24 gives the same result for this plain-Node script (not re-run there).

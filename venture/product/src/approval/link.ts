@@ -8,9 +8,9 @@ export interface LinkClaims {
   firmId: string;
   clientId: string;
   month: string;
-  /** What the link approves: one exception, or the month's batch. */
-  target: { kind: "exception"; proposalId: string } | { kind: "batch" };
-  /** The payload hash, or for a batch the hash over every proposal hash, that the link is bound to. */
+  /** What the link is for: approving one exception, approving the month's batch, or signing the month's workpapers. */
+  target: { kind: "exception"; proposalId: string } | { kind: "batch" } | { kind: "workpapers" };
+  /** The payload hash, or for a batch or the workpapers the hash over every hash in it, that the link is bound to. */
   payloadHash: string;
   /** When the link stops working, as epoch milliseconds. */
   expiresAt: number;

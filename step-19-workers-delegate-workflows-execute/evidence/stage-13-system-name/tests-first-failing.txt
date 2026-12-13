@@ -1,0 +1,150 @@
+
+ RUN  v4.1.12 venture/product
+
+ ❯ test/dsor/settle-as-system.test.ts (8 tests | 8 failed) 16ms
+     × landed true: settled by a read as COMMITTED, and the record names the system, not the reviewer 8ms
+     × landed false: settled by a read as FAILED, and the record names the system, not the reviewer 1ms
+     × it concludes nothing while the post may still land, as for a person 1ms
+     × it settles only an outcome that is unknown: it cannot touch an entry that waits for a person 0ms
+     × another client's or another firm's entry reads as not found, and the refusal is on record 1ms
+     × nobody can use the name at the door itself, whatever they claim to be 0ms
+     × no firm can list a member under such a name 3ms
+     × the door that the AI's tools are given has no way to settle as the system 1ms
+uncaught exception; source = Uncaught (in promise); stack = Error: test: the post's step died
+    at FirmCoordinator.die (venture/product/src/month/coordinator.ts:412:31)
+    at FirmCoordinator.dieNow (venture/product/src/month/coordinator.ts:361:10)
+    at Object.afterPost (venture/product/src/month/coordinator.ts:348:36)
+    at venture/product/src/worker/dev-world.ts:64:42
+    at venture/product/src/worker/dev-world.ts:47:19
+ ❯ test/month/settle-as-system.test.ts (1 test | 1 failed) 276ms
+   × the reviewer's name is only on what the reviewer did: the settling is the system's, at the door and in the case file 271ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/month/settle-as-system.test.ts > the reviewer's name is only on what the reviewer did: the settling is the system's, at the door and in the case file
+AssertionError: expected [ 'u-reviewer' ] to deeply equal [ undefined ]
+
+- Expected
++ Received
+
+  [
+-   undefined,
++   "u-reviewer",
+  ]
+
+ ❯ test/month/settle-as-system.test.ts:21:37
+     19|     const decisions = await runInDurableObject(l.co, async (o) => (awa…
+     20|     const by = (op: string) => [...new Set(decisions.filter((d) => d.o…
+     21|     expect(by("reconcile_unknown")).toEqual([SETTLING]);
+       |                                     ^
+     22|     expect(by("approve_batch")).toEqual([REVIEWER.userId]);
+     23|     const v = await l.co.inspect(CLIENT_1, MONTH);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯
+
+ FAIL  test/dsor/settle-as-system.test.ts > code settles an unknown post under the system's own name > landed true: settled by a read as COMMITTED, and the record names the system, not the reviewer
+ FAIL  test/dsor/settle-as-system.test.ts > code settles an unknown post under the system's own name > landed false: settled by a read as FAILED, and the record names the system, not the reviewer
+TypeError: createDoorAndSettler is not a function
+ ❯ cutOff test/dsor/settle-as-system.test.ts:11:29
+      9| async function cutOff(lands = true) {
+     10|   const w = await world();
+     11|   const { door, settler } = createDoorAndSettler({ store: w.store, ada…
+       |                             ^
+     12|   const p = await approved(w);
+     13|   if (lands) w.fake.failAfterNextPost();
+ ❯ test/dsor/settle-as-system.test.ts:22:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯
+
+ FAIL  test/dsor/settle-as-system.test.ts > code settles an unknown post under the system's own name > it concludes nothing while the post may still land, as for a person
+TypeError: createDoorAndSettler is not a function
+ ❯ cutOff test/dsor/settle-as-system.test.ts:11:29
+      9| async function cutOff(lands = true) {
+     10|   const w = await world();
+     11|   const { door, settler } = createDoorAndSettler({ store: w.store, ada…
+       |                             ^
+     12|   const p = await approved(w);
+     13|   if (lands) w.fake.failAfterNextPost();
+ ❯ test/dsor/settle-as-system.test.ts:31:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯
+
+ FAIL  test/dsor/settle-as-system.test.ts > code settles an unknown post under the system's own name > it settles only an outcome that is unknown: it cannot touch an entry that waits for a person
+TypeError: createDoorAndSettler is not a function
+ ❯ cutOff test/dsor/settle-as-system.test.ts:11:29
+      9| async function cutOff(lands = true) {
+     10|   const w = await world();
+     11|   const { door, settler } = createDoorAndSettler({ store: w.store, ada…
+       |                             ^
+     12|   const p = await approved(w);
+     13|   if (lands) w.fake.failAfterNextPost();
+ ❯ test/dsor/settle-as-system.test.ts:39:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯
+
+ FAIL  test/dsor/settle-as-system.test.ts > code settles an unknown post under the system's own name > another client's or another firm's entry reads as not found, and the refusal is on record
+TypeError: createDoorAndSettler is not a function
+ ❯ cutOff test/dsor/settle-as-system.test.ts:11:29
+      9| async function cutOff(lands = true) {
+     10|   const w = await world();
+     11|   const { door, settler } = createDoorAndSettler({ store: w.store, ada…
+       |                             ^
+     12|   const p = await approved(w);
+     13|   if (lands) w.fake.failAfterNextPost();
+ ❯ test/dsor/settle-as-system.test.ts:47:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/9]⎯
+
+ FAIL  test/dsor/settle-as-system.test.ts > code settles an unknown post under the system's own name > nobody can use the name at the door itself, whatever they claim to be
+TypeError: createDoorAndSettler is not a function
+ ❯ cutOff test/dsor/settle-as-system.test.ts:11:29
+      9| async function cutOff(lands = true) {
+     10|   const w = await world();
+     11|   const { door, settler } = createDoorAndSettler({ store: w.store, ada…
+       |                             ^
+     12|   const p = await approved(w);
+     13|   if (lands) w.fake.failAfterNextPost();
+ ❯ test/dsor/settle-as-system.test.ts:57:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/9]⎯
+
+ FAIL  test/dsor/settle-as-system.test.ts > code settles an unknown post under the system's own name > no firm can list a member under such a name
+AssertionError: promise resolved "undefined" instead of rejecting
+
+- Expected:
+Error {
+  "message": "rejected promise",
+}
+
++ Received:
+undefined
+
+ ❯ test/dsor/settle-as-system.test.ts:72:133
+     70|   it("no firm can list a member under such a name", async () => {
+     71|     const firm = firmSeed(FIRM_A);
+     72|     await expect(memoryStore().seed({ ...firm, members: [...firm.membe…
+       |                                                                                                                                     ^
+     73|   });
+     74|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/9]⎯
+
+ FAIL  test/dsor/settle-as-system.test.ts > code settles an unknown post under the system's own name > the door that the AI's tools are given has no way to settle as the system
+TypeError: createDoorAndSettler is not a function
+ ❯ cutOff test/dsor/settle-as-system.test.ts:11:29
+      9| async function cutOff(lands = true) {
+     10|   const w = await world();
+     11|   const { door, settler } = createDoorAndSettler({ store: w.store, ada…
+       |                             ^
+     12|   const p = await approved(w);
+     13|   if (lands) w.fake.failAfterNextPost();
+ ❯ test/dsor/settle-as-system.test.ts:76:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/9]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  9 failed (9)
+   Start at  12:04:29
+   Duration  8.87s (transform 4.06s, setup 0ms, import 7.43s, tests 292ms, environment 0ms)
+

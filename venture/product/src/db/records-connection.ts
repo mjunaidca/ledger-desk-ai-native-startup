@@ -14,8 +14,10 @@ interface PgClient {
   query(text: string, params?: unknown[]): Promise<{ rows: Record<string, unknown>[] }>;
 }
 const Client = (pg as unknown as { Client: new (config: { connectionString: string; connectionTimeoutMillis?: number }) => PgClient }).Client;
+import type { LedgerSql } from "../dsor/adapters/native-postgres";
 import type { RecordsSql } from "../dsor/records/postgres-store";
 import { StoreUnavailable } from "../dsor/store";
+import type { BooksRef } from "../dsor/types";
 
 /** Run once by the owner, outside the Worker. $PASSWORD is put in by whoever runs it, never kept in a file. */
 export const WORKER_ROLE_SQL = [
@@ -32,7 +34,15 @@ const notReached = (e: unknown) => {
   return /^(ECONN|ENOTFOUND|ETIMEDOUT|EPIPE|EAI_|57P0|08)/.test(code) || /Connection terminated|not queryable|timeout|socket/i.test(String((e as Error)?.message));
 };
 
-export function recordsOver(connectionString: string, meter?: Meter): RecordsSql & { close(): Promise<void> } {
+export interface RecordsConnection extends RecordsSql {
+  /** Every firm's ID and nothing else, for the schedule. The only read that is not inside one firm. */
+  firmIds(): Promise<string[]>;
+  /** Our own ledger, for a client kept there: the same role and turn, with the client set as well as the firm. */
+  ledger: LedgerSql;
+  close(): Promise<void>;
+}
+
+export function recordsOver(connectionString: string, meter?: Meter): RecordsConnection {
   let client: PgClient | undefined;
   let last: Promise<unknown> = Promise.resolve();
 
@@ -50,14 +60,15 @@ export function recordsOver(connectionString: string, meter?: Meter): RecordsSql
     return c;
   }
 
-  async function one<T>(firmId: string, fn: Parameters<RecordsSql["tx"]>[1]): Promise<T> {
+  /** With no firm, the wall shows the transaction no row of any firm. */
+  async function one<T>(firmId: string | null, fn: Parameters<RecordsSql["tx"]>[1], clientId = ""): Promise<T> {
     const started = Date.now();
     const c = await connected();
     if (meter) meter.transactions += 1;
     const run = async (text: string, params?: unknown[]) => { if (meter) meter.queries += 1; return (await c.query(text, params)).rows; };
     try {
-      // One round trip, not three. The firm ID was checked against FIRM_ID above, so it holds no quote.
-      await run(`BEGIN; SET LOCAL ROLE ledger_app; SELECT set_config('app.firm_id', '${firmId}', true)`);
+      // One round trip, not three. Both IDs were checked against FIRM_ID, so neither holds a quote.
+      await run(`BEGIN; SET LOCAL ROLE ledger_app; SELECT set_config('app.firm_id', '${firmId ?? ""}', true), set_config('app.client_id', '${clientId}', true)`);
       const out = (await fn(run)) as T;
       await run("COMMIT");
       return out;
@@ -71,12 +82,23 @@ export function recordsOver(connectionString: string, meter?: Meter): RecordsSql
     }
   }
 
+  function inTurn<T>(firmId: string | null, fn: Parameters<RecordsSql["tx"]>[1], clientId?: string): Promise<T> {
+    const next = last.then(() => one<T>(firmId, fn, clientId), () => one<T>(firmId, fn, clientId));
+    last = next.catch(() => undefined);
+    return next;
+  }
+
   return {
+    firmIds: () => inTurn<string[]>(null, async (q) => (await q("SELECT id FROM firms_for_schedule() AS id")).map((r) => String(r.id))),
     tx<T>(firmId: string, fn: Parameters<RecordsSql["tx"]>[1]): Promise<T> {
       if (typeof firmId !== "string" || !FIRM_ID.test(firmId)) return Promise.reject(new Error("No transaction without a firm: the firm ID is missing or is not plain letters, digits, dash or underscore."));
-      const next = last.then(() => one<T>(firmId, fn), () => one<T>(firmId, fn));
-      last = next.catch(() => undefined);
-      return next;
+      return inTurn<T>(firmId, fn);
+    },
+    ledger: {
+      tx<T>({ firmId, clientId }: BooksRef, fn: Parameters<RecordsSql["tx"]>[1]): Promise<T> {
+        if (![firmId, clientId].every((x) => typeof x === "string" && FIRM_ID.test(x))) return Promise.reject(new Error("No ledger transaction without a firm and a client: the firm or client ID is missing or is not plain letters, digits, dash or underscore."));
+        return inTurn<T>(firmId, fn, clientId);
+      },
     },
     async close() {
       await last;

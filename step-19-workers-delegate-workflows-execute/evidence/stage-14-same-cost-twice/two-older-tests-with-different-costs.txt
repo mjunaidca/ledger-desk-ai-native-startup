@@ -1,0 +1,23 @@
+
+ RUN  v4.1.12 venture/product
+
+An RPC result was not disposed properly. One of the RPC calls you made expects you to call dispose() on the return value, but you didn't do so. You cannot rely on the garbage collector for this because it may take arbitrarily long before actually collecting unreachable objects.
+uncaught exception; source = Uncaught (in promise); stack = TypeError: The RPC receiver does not implement the method "entryArrived".
+    at getDurableObjectRPCProperty (file://venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:517:42)
+    at async file://venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:368:21
+uncaught exception; source = Uncaught (in promise); stack = Error: There is no such entry in this month.
+    at MonthDesk.arrived (venture/product/src/month/work.ts:431:85)
+    at async FirmCoordinator.atDesk (venture/product/src/month/coordinator.ts:377:14)
+uncaught exception; source = Uncaught (in promise); stack = Error: There is no such entry in this month.
+    at MonthDesk.arrived (venture/product/src/month/work.ts:431:85)
+    at async FirmCoordinator.atDesk (venture/product/src/month/coordinator.ts:377:14)
+uncaught exception; source = Uncaught (in promise); stack = Error: This coordinator belongs to another firm.
+    at FirmCoordinator.own (venture/product/src/month/coordinator.ts:79:41)
+    at FirmCoordinator.atDesk (venture/product/src/month/coordinator.ts:367:10)
+    at venture/product/src/month/coordinator.ts:452:44
+
+ Test Files  2 passed (2)
+      Tests  56 passed (56)
+   Start at  14:48:22
+   Duration  21.58s (transform 7.84s, setup 0ms, import 13.55s, tests 6.17s, environment 0ms)
+

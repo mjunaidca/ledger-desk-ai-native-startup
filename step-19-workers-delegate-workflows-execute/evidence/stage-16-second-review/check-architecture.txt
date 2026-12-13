@@ -1,0 +1,23 @@
+> check:architecture
+> node scripts/check-architecture.mjs && node --test scripts/check-architecture-breaks.mjs
+allowed  B1 src/tools/get-spend.ts: a tool imports "../data/sample-books"; tools may reach records only through src/dsor/ (the door) (allowed until step 18: step 16's read-only tool adds up made-up books kept in code; step 18 moves it behind the DSoR door)
+architecture check passed (1 known exception(s))
+✔ a clean layout passes (117.872708ms)
+✔ B1: a tool that queries the database directly fails (115.294334ms)
+✔ B1: a tool that skips the door and imports an adapter fails (113.460958ms)
+✔ B2: a tool input that takes a company id fails (113.450083ms)
+✔ B2: a connector input that takes an organization id fails (111.729959ms)
+✔ B2: a tool input that takes a firm id fails (step 19, step 18 leftover 4) (113.298208ms)
+✔ B2: a connector input that takes a firm_id fails (step 19, step 18 leftover 4) (114.602292ms)
+✔ B3: a face that opens the database fails (110.727458ms)
+✔ B3: calling QuickBooks outside an adapter fails (113.027583ms)
+✔ B4: a key in source fails (111.71175ms)
+✔ a comment that mentions companyId does not fail (111.522416ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1394.883375

@@ -1,0 +1,27 @@
+     × the queue refuses it: the sender is told to send again, and the next try puts it on the queue
+     × once the case file has it, a repeat is not queued again
+     × the same event sent five times at once: one is accepted, four are told it is a repeat
+     × two firms may use the same event ID: neither hides the other's
+     × an impossible month, an ID with a colon, an extra field and a very long body are refused
+     × starts the client's month once, however many exports arrive
+     × while the firm is stopped the arrival is kept and nothing starts; after the resume the month can start
+     × an export that arrives after the month is over is recorded with where the month stood, and starts nothing
+     × a message that is not ours is dropped, and the good one beside it is handled
+     × a start that fails is sent back for another try, and only that message
+     × a month that someone else is starting right now is come back to
+     × the route accepts the first and answers the repeats as already seen, without an error
+     × the queue delivers the same message twice: the consumer records the export once and acknowledges both
+     × two different events for the same month are two records
+     × the same event ID with a different body is refused, not quietly counted as a repeat
+     × no signature: 401, and nothing is recorded
+     × a signature made with another secret: 401
+     × a good signature over a body that was changed afterwards: 401
+     × a signature that is not hex, or is the wrong length, is refused without an exception
+     × the refusal does not say whether the firm exists or what was wrong with the signature
+     × a body that is not the event's shape is refused with 400 before anything else happens
+     × only POST is answered on the event's path
+     × firm A's secret cannot sign an event that names firm B
+     × an event accepted for client one records nothing against client two of the same firm
+     × a queue message that names another firm's client is dropped by the consumer, not acted on
+⎯⎯⎯⎯⎯⎯ Failed Tests 25 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  25 failed | 2 passed (27)

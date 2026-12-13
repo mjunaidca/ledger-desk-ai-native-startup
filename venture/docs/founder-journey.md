@@ -377,3 +377,24 @@ Claude's view, from this step's files and messages. Written on 12 December 2026,
 
 **In one line (Claude):** the real model found in ten minutes what two hundred recorded tests had not, a break missing from the worker's own reply; the weakest moment was a key and a database password pasted into chat to get there.
 
+## Step 19: Workers delegate, Workflows execute (13 December 2026)
+
+Claude's view, from this step's files and messages. Written on 13 December 2026, before the founder's reflection.
+
+| | Before | After |
+| --- | --- | --- |
+| The month | `start_month` did everything inside one request | A Workflow with named steps that waits for the reviewer for days and carries on where it stopped |
+| The record of a month | The door's records only | A case file for each client and month that can only be added to, with the server setting where each fact came from |
+| Starting a month | By asking in a chat | By a schedule on the client's own day, or a signed event that an export arrived; never twice |
+| The coordinator | Planned per client | One per firm, by the founder's decision: the firm's budget, its stop switch and the locks |
+| Announcements | None | An outbox written with the change itself, delivered by a queue, with a daily check that the two sides agree |
+| Which books the worker opens | Always the stand-in | Chosen from the client's settings, with no fallback |
+| Neon dev branch | One guard check on empty tables | One whole made-up month, which the founder approved and signed |
+| Tests | 241 in the Workers run and 122 on Postgres | 595 and 212; 156 guards broken on purpose in stages 7 to 10 and 12 to 18 alone |
+| Independent review | Codex gave step 18 6 of 10 | Codex gave 6, then 6.5, then 6.75 of 10, below the pass mark of 7; its real faults were fixed after each review except the ones `NOTES.md` lists as known limits |
+
+**Not changed yet:** nothing is deployed; the books in the full month were the stand-in; no firm has seen any of it; a posted bill still leaves a false break in accounts payable.
+
+**In one line (Claude):** the founder made all seventeen placement decisions before any code and kept one against a direct argument; the weakest part is that most rest on the options we weighed, without a separate reason of the founder's own.
+
+**In my words:** "I learned that the AI worker should hand long work to a Workflow: the worker talks and drafts, the Workflow keeps the order, waits for days and carries on where it stopped." (from my step 19 reflection, 13 December 2026)

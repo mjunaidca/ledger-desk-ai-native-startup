@@ -1,0 +1,62 @@
+Guards broken on purpose, Stage 6, 13 December 2026.
+
+FIRST RUN
+
+S1. CAUGHT: the month due is this month, not the one before [schedule.ts]
+     7 failed, first: the month that is due is the one before, also across a new year
+S2. CAUGHT: one firm that fails stops the others [schedule.ts]
+     2 failed, first: one firm that cannot be read does not hold up the others, and the run is reported as failed
+S3. CAUGHT: a run that failed for a firm is reported as fine [schedule.ts]
+     2 failed, first: one firm that cannot be read does not hold up the others, and the run is reported as failed
+S4. CAUGHT: more than 100 messages go at once [schedule.ts]
+     1 failed, first: sends at most 100 messages at a time, the most the queue takes
+S5. CAUGHT: no database is passed over in silence [schedule.ts]
+     1 failed, first: with no database bound there is no list of firms: nothing is queued, and the run says so
+S6. CAUGHT: a client is due before its day [coordinator.ts]
+     2 failed, first: a client is due from its own day on, and not the day before
+S7. CAUGHT: a client is due on its day only, so a missed run is lost [coordinator.ts]
+     4 failed, first: a client is due from its own day on, and not the day before
+S8. CAUGHT: a month that has started is due again [coordinator.ts]
+     2 failed, first: a month that has started is not due again; one whose start never finished is
+S9. CAUGHT: a start that died is never due again [coordinator.ts]
+     1 failed, first: a month that has started is not due again; one whose start never finished is
+S10. CAUGHT: a client with no day is due [coordinator.ts]
+     6 failed, first: a client is due from its own day on, and not the day before
+S11. CAUGHT: any day may be set [store.ts]
+     1 failed, first: only the days every month has can be set: 1 to 28, whole
+S12. CAUGHT: half a day may be set [store.ts]
+     1 failed, first: only the days every month has can be set: 1 to 28, whole
+S13. CAUGHT: a client the firm does not have is tried again and again [events.ts]
+     1 failed, first: a client the firm does not have is dropped, not tried again
+S14. CAUGHT: a month being started by someone else is forgotten [events.ts]
+     1 failed, first: a month someone else is starting right now is come back to
+S15. CAUGHT: an extra field on a due message is let in [events.ts]
+     1 failed, first: a message with an impossible month or an extra field is dropped
+S16. CAUGHT: a due message starts nothing [events.ts]
+     3 failed, first: starts the client's month once, though the message comes twice
+S17. CAUGHT: the function runs as the owner of the tables [schema.sql]
+     1 failed, first: the role behind the function can read the ID column of one table and nothing else, and cannot log in or pass the wall
+S18. CAUGHT: anyone may call the function [schema.sql]
+     1 failed, first: the app's role cannot become that role, and no one else may call the function
+S19. CAUGHT: the function trusts the caller about where to look [schema.sql]
+     1 failed, first: the role behind the function can read the ID column of one table and nothing else, and cannot log in or pass the wall
+S20. CAUGHT: the role behind the function reads every column [schema.sql]
+     1 failed, first: the role behind the function can read the ID column of one table and nothing else, and cannot log in or pass the wall
+S21. CAUGHT: the list of firms is open to the app directly [schema.sql]
+     2 failed, first: and nothing more: without a firm set it still sees no firm, client or person directly
+S22. CAUGHT: the app may act as the role behind the function [schema.sql]
+     3 failed, first: and nothing more: without a firm set it still sees no firm, client or person directly
+S23. CAUGHT: the database takes any day [schema.sql]
+     1 failed, first: the database refuses a day that some months do not have, and one that is not a whole number
+S24. CAUGHT: the database takes half a day [schema.sql]
+     1 failed, first: the database refuses a day that some months do not have, and one that is not a whole number
+S25. NOT CAUGHT: the role behind the function keeps the right to create [schema.sql]
+S26. NOT CAUGHT: one firm's days are read without naming the firm [postgres-store.ts]
+S27. NOT CAUGHT: the list of firms leaves a firm set [records-connection.ts]
+
+SECOND RUN (S25, with a tighter test)
+
+S25. CAUGHT: the role behind the function keeps the right to create [schema.sql]
+     1 failed, first: the role behind the function can read the ID column of one table and nothing else, and cannot log in or pass the wall
+
+S26 and S27 stay uncaught: each is a second layer behind the database's wall between firms.

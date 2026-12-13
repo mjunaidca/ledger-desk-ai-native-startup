@@ -16,7 +16,7 @@ const EXCEPTIONS = [
 
 const DB_DRIVERS = /from\s+["'](@neondatabase\/serverless|pg|postgres|drizzle-orm[^"']*|kysely)["']/;
 const VENDOR_HOSTS = /(quickbooks\.api\.intuit\.com|sandbox-quickbooks\.api\.intuit\.com|api\.xero\.com|graph\.facebook\.com)/;
-const COMPANY_KEY = /^\s*["']?(companyId|company_id|tenantId|tenant_id|organizationId|organization_id|orgId|org_id)["']?\s*:/m;
+const COMPANY_KEY = /^\s*["']?(companyId|company_id|firmId|firm_id|tenantId|tenant_id|organizationId|organization_id|orgId|org_id)["']?\s*:/m;
 const SECRET = /(sk-ant-[A-Za-z0-9_-]{8,}|sk-[A-Za-z0-9]{20,}|postgres(ql)?:\/\/[^\s"'`:]+:[^\s"'`@]+@)/;
 
 function walk(dir) {
@@ -77,3 +77,4 @@ process.exitCode = findings.length === 0 ? 0 : 1;
 // Assumed by Claude:
 // - The folder names src/tools/, src/mcp/, src/db/ and src/dsor/adapters/ are the layout step 18 will build; if step 18 names them differently, this check moves with it.
 // - Matching imports and key names by pattern catches the common mistakes, not every one (a company ID passed under another name passes); the review rows B5 to B8 in docs/architecture.md cover the rest.
+// - (13 December 2026, step 19) A firm is the tenant since step 17, so firmId and firm_id are company keys too. A key that sits mid-line, such as `{ firmId: ctx.caller.firmId }` in a tool's code, is not flagged; only a key at the start of a line, as in an input schema, is.

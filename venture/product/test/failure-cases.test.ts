@@ -236,7 +236,7 @@ describe("case 10: a wrong category whose totals still agree (measured, not prev
 
   it("the reviewer is shown a sample of the batch, and the same batch always shows the same sample", async () => {
     const w = await world();
-    for (let i = 0; i < 8; i++) await proposed(w, routineEntry({ memo: `Routine entry ${i}` }), `k-${i}`);
+    for (let i = 0; i < 8; i++) await proposed(w, routineEntry({ memo: `Routine entry ${i}`, lines: [{ account: "51000", amount: `12${i}.50` }, { account: "20000", amount: `-12${i}.50` }] }), `k-${i}`);
     const a = await batchSample(w.store, { firmId: FIRM_A, clientId: CLIENT_1, month: MONTH, size: 3 });
     const b = await batchSample(w.store, { firmId: FIRM_A, clientId: CLIENT_1, month: MONTH, size: 3 });
     expect(a).toHaveLength(3);

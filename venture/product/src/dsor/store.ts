@@ -2,6 +2,7 @@
 // In tests they are in memory (below). In the product they are Neon tables under forced row-level
 // security, where the same guards are database rules. The door reads authority from here,
 // never from what the caller claims.
+import { DEFAULT_MATCH_WINDOW_DAYS, LIVE } from "./duplicates";
 import type { AdapterName, DecisionRecord, DocumentInput, IntentRecord, Proposal, ProposalState, Role } from "./types";
 import type { Workpaper } from "../prove/types";
 
@@ -22,8 +23,25 @@ export interface FirmSeed {
     holdingAccounts?: string[];
     /** Accounts corrected through a form, never by a journal (rulebook D3.16), besides receivables and payables. */
     formOnlyAccounts?: string[];
+    /** The day of the month on which this client's month before is started. Set by the firm. Without one, the schedule leaves the client alone. */
+    closeDay?: number;
+    /** Rulebook setting S22: how many days apart the same amount and party may be and still be one event. 5 unless set. */
+    matchWindowDays?: number;
   }>;
   assignments: Array<{ userId: string; clientId: string }>;
+}
+
+/** Names that start like this are the system's own, on records of what code did. Nobody can be a member under one. */
+export const SYSTEM_NAMES = "system:";
+export function checkMemberNames(firm: FirmSeed): void {
+  if (firm.members.some((m) => m.userId.startsWith(SYSTEM_NAMES))) throw new Error("A name that starts with system: is not a person's, and no firm can list it.");
+}
+
+/** Days 29 to 31 are missing from some months, so a client with one would be skipped. The database has the same rule. */
+export function checkCloseDays(firm: FirmSeed): void {
+  for (const { clientId, closeDay } of firm.clients) {
+    if (closeDay !== undefined && !(Number.isInteger(closeDay) && closeDay >= 1 && closeDay <= 28)) throw new Error(`The closing day of ${clientId} must be a whole number from 1 to 28.`);
+  }
 }
 
 export class StoreUnavailable extends Error {
@@ -40,6 +58,8 @@ export interface Approval {
   at: string;
   /** Epoch milliseconds after which the approval no longer counts. */
   expiresAt: number;
+  /** For a batch: was the entry on the list the reviewer was given? It does not prove that anyone read it. */
+  shown?: "category_changed" | "sample" | "not_in_sample";
 }
 
 export interface KeyScope {
@@ -82,7 +102,9 @@ export interface DoorStore {
   // Every call names the firm, because in Postgres the firm is set for the transaction before anything is read.
   firm(firmId: string): Promise<{ exceptionLimit: string } | null>;
   member(firmId: string, userId: string): Promise<{ role: Role; kind: "human" | "ai" } | null>;
-  client(firmId: string, clientId: string): Promise<{ adapter: AdapterName; knownVendors: string[]; mappingCheckAccounts: [string, string, string]; reconAccounts: Record<string, string>; holdingAccounts: string[]; formOnlyAccounts: string[] } | null>;
+  client(firmId: string, clientId: string): Promise<{ adapter: AdapterName; knownVendors: string[]; mappingCheckAccounts: [string, string, string]; reconAccounts: Record<string, string>; holdingAccounts: string[]; formOnlyAccounts: string[]; matchWindowDays: number } | null>;
+  /** The firm's clients that have a closing day, for the schedule. */
+  closeDays(firmId: string): Promise<Array<{ clientId: string; closeDay: number }>>;
   assigned(firmId: string, userId: string, clientId: string): Promise<boolean>;
   recordDecision(d: Omit<DecisionRecord, "id">): Promise<DecisionRecord>;
   /** Atomic: the first caller with this key creates the proposal; the same hash replays it; another hash conflicts. */
@@ -149,6 +171,8 @@ export function memoryStore(saved?: unknown): DoorStore & { dump(): unknown } {
     },
     dump: () => copy({ firms, decisions, intents, proposals, keys, approvals, transitions, confirmed, documents, workpapers, seq }),
     async seed(firm) {
+      checkCloseDays(firm);
+      checkMemberNames(firm);
       firms.set(firm.firmId, copy(firm));
     },
     decisions: async () => copy(decisions),
@@ -170,7 +194,10 @@ export function memoryStore(saved?: unknown): DoorStore & { dump(): unknown } {
     },
     async client(firmId, clientId) {
       const c = firms.get(firmId)?.clients.find((x) => x.clientId === clientId);
-      return c ? { adapter: c.adapter, knownVendors: [...c.knownVendors], mappingCheckAccounts: c.mappingCheckAccounts ?? ["10100", "11000", "20000"], reconAccounts: { ...(c.reconAccounts ?? {}) }, holdingAccounts: [...(c.holdingAccounts ?? [])], formOnlyAccounts: [...(c.formOnlyAccounts ?? [])] } : null;
+      return c ? { adapter: c.adapter, knownVendors: [...c.knownVendors], mappingCheckAccounts: c.mappingCheckAccounts ?? ["10100", "11000", "20000"], reconAccounts: { ...(c.reconAccounts ?? {}) }, holdingAccounts: [...(c.holdingAccounts ?? [])], formOnlyAccounts: [...(c.formOnlyAccounts ?? [])], matchWindowDays: c.matchWindowDays ?? DEFAULT_MATCH_WINDOW_DAYS } : null;
+    },
+    async closeDays(firmId) {
+      return (firms.get(firmId)?.clients ?? []).flatMap(({ clientId, closeDay }) => (closeDay === undefined ? [] : [{ clientId, closeDay }]));
     },
     async assigned(firmId, userId, clientId) {
       return Boolean(firms.get(firmId)?.assignments.some((a) => a.userId === userId && a.clientId === clientId));
@@ -192,7 +219,7 @@ export function memoryStore(saved?: unknown): DoorStore & { dump(): unknown } {
       // One waiting entry per subject, whoever asks. This check and the save below run with no pause
       // between them, so two callers at the same moment cannot both pass it. In Postgres it is a unique index.
       if (scope.subject) {
-        const held = [...proposals.values()].find((p) => p.firmId === scope.firmId && p.clientId === scope.clientId && p.entry.subject === scope.subject && p.state !== "REJECTED" && p.state !== "EXPIRED");
+        const held = [...proposals.values()].find((p) => p.firmId === scope.firmId && p.clientId === scope.clientId && p.entry.subject === scope.subject && LIVE.has(p.state));
         if (held) return held.payloadHash === payloadHash ? { status: "replay", proposal: plain(held) } : { status: "taken", proposal: plain(held) };
       }
       write();

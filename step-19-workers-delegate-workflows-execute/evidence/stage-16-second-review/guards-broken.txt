@@ -1,0 +1,106 @@
+Each guard was taken out on its own, the tests were run, and the guard was put back.
+
+CAUGHT: The door does not compare the books (src/dsor/door.ts)
+  Tests  7 failed | 12 passed (19)
+  × approved for an export, which would have come back as a file: it is not posted in a ledger the client moved to
+  × approved for a ledger: it is not handed over as a file when the client moved to an export
+  × moved between the draft and the approval: the approval still does not reach the other books
+  × proposed and approved again for the new books, it posts there once
+  × an entry on record that does not say which books it is for is not sent
+  × an entry about one ledger line can be proposed again once its first one no longer counts, and not before
+  × nothing is posted or handed over, and the month asks the reviewer again, for the new books
+
+CAUGHT: An entry that names no books is let through (src/dsor/door.ts)
+  Tests  1 failed | 18 passed (19)
+  × an entry on record that does not say which books it is for is not sent
+
+CAUGHT: The books are read again after the check (src/dsor/door.ts)
+  Tests  1 failed | 18 passed (19)
+  × moved while the entry is going out: it goes to the books that were checked, never to the new ones
+
+CAUGHT: The entry does not keep which books it is for (src/dsor/door.ts)
+  Tests  11 failed | 8 passed (19)
+  × proposed and approved again for the new books, it posts there once
+  × moved while the entry is going out: it goes to the books that were checked, never to the new ones
+  × the same for an entry the books refused
+  × nothing is posted or handed over, and the month asks the reviewer again, for the new books
+  × settling run again after its answer was lost stops the month again, with the same entry named
+  × an entry the books refused is told too, when the posting step's own answer was lost
+  × the posting step run again says the same and posts nothing more, until the stop is on record
+  × once the month has stopped and said so, a later run is not stopped by the same old entry
+  × the hand-over lists every entry that did not reach the books
+  × a real month goes on waiting, and the approval that comes after it still counts
+  × the same for the signature: the month is finished, not expired
+
+CAUGHT: The old approval stays approved (src/dsor/door.ts)
+  Tests  4 failed | 15 passed (19)
+  × approved for an export, which would have come back as a file: it is not posted in a ledger the client moved to
+  × approved for a ledger: it is not handed over as a file when the client moved to an export
+  × an entry about one ledger line can be proposed again once its first one no longer counts, and not before
+  × nothing is posted or handed over, and the month asks the reviewer again, for the new books
+
+CAUGHT: Memory records: an entry that no longer counts still blocks a new one (src/dsor/store.ts)
+  Tests  2 failed | 17 passed (19)
+  × an entry about one ledger line can be proposed again once its first one no longer counts, and not before
+  × the same for an entry the books refused
+
+CAUGHT: Postgres records: the same (src/dsor/records/postgres-store.ts)
+  Tests  1 failed | 1 passed (2)
+  × nothing is posted in the ledger; the same item can be proposed again, and posts once when it is approved for the ledger
+
+CAUGHT: Postgres: the door does not compare the books (src/dsor/door.ts)
+  Tests  1 failed | 1 passed (2)
+  × nothing is posted in the ledger; the same item can be proposed again, and posts once when it is approved for the ledger
+
+CAUGHT: Settling does not look for failed entries (src/month/work.ts)
+  Tests  3 failed | 16 passed (19)
+  × settling run again after its answer was lost stops the month again, with the same entry named
+  × an entry the books refused is told too, when the posting step's own answer was lost
+  × once the month has stopped and said so, a later run is not stopped by the same old entry
+
+CAUGHT: Posting does not look for failed entries (src/month/work.ts)
+  Tests  1 failed | 18 passed (19)
+  × the posting step run again says the same and posts nothing more, until the stop is on record
+
+CAUGHT: The stop on record does not name its entries (src/month/work.ts)
+  Tests  2 failed | 17 passed (19)
+  × the posting step run again says the same and posts nothing more, until the stop is on record
+  × once the month has stopped and said so, a later run is not stopped by the same old entry
+
+CAUGHT: The hand-over does not list them (src/month/work.ts)
+  Tests  1 failed | 18 passed (19)
+  × the hand-over lists every entry that did not reach the books
+
+CAUGHT: The schedule does not ask for months waiting to start (src/month/schedule.ts)
+  Tests  2 failed | 17 passed (19)
+  × the schedule queues it again at every run, and it starts after the firm resumes
+  × a month that is due by its day as well is queued once, and one firm's failure does not hold up another
+
+CAUGHT: The same month is queued twice (src/month/schedule.ts)
+  Tests  1 failed | 18 passed (19)
+  × a month that is due by its day as well is queued once, and one firm's failure does not hold up another
+
+CAUGHT: Months waiting are asked for first, so a failure there holds up the rest (src/month/schedule.ts)
+  Tests  1 failed | 18 passed (19)
+  × a month that is due by its day as well is queued once, and one firm's failure does not hold up another
+
+CAUGHT: The real schedule queues months that already started (src/month/schedule.ts)
+  Tests  1 failed | 1 passed (2)
+  × the real schedule finds it by its state, however old it is, and leaves one that started alone
+
+CAUGHT: The engine's word ends the wait (src/month/work.ts)
+  Tests  2 failed | 9 passed (11)
+  × the word of the engine expires nothing: the month is told how long to wait, up to the deadline itself
+  × a real month goes on waiting, and the approval that comes after it still counts
+
+CAUGHT: The link's deadline never ends the wait (src/month/work.ts)
+  Tests  1 failed | 10 passed (11)
+  × the word of the engine expires nothing: the month is told how long to wait, up to the deadline itself
+
+CAUGHT: A month that waits on is not told for how long (src/month/work.ts)
+  Tests  1 failed | 10 passed (11)
+  × the word of the engine expires nothing: the month is told how long to wait, up to the deadline itself
+
+All guards back: Tests  19 passed (19)
+
+All guards back: Tests  2 passed (2)

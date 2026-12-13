@@ -1,0 +1,37 @@
+Five runs of the Workers tests in a row, 13 December 2026. The normal limit is 5 seconds a test.
+
+== normal limit
+     × after the month has ended, an exception's unused link approves nothing 6687ms
+     × an entry the worker drafted waits for the reviewer with the rest, and is posted once approved 5346ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+Error: Test timed out in 5000ms.
+Error: Test timed out in 5000ms.
+      Tests  2 failed | 540 passed (542)
+   Duration  69.75s (transform 37.37s, setup 0ms, import 262.02s, tests 149.58s, environment 1ms)
+
+== normal limit
+     × a client is due from its own day on, and not the day before 5097ms
+     × a spreadsheet client: its export is read as reported, and what is approved comes back as a file and is posted nowhere 6380ms
+   × a worker that was never in the conversation reads where the month stands from its case file, and takes the right next step 6365ms
+     × a crash after the delivery and before the mark delivers again, and the firm's list still shows it once 6319ms
+     × the read that should settle it keeps failing: the month says the outcome is unknown, and posts nothing more 8302ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+Error: Test timed out in 5000ms.
+Error: Test timed out in 5000ms.
+Error: Test timed out in 5000ms.
+Error: Test timed out in 5000ms.
+Error: Test timed out in 5000ms.
+      Tests  5 failed | 537 passed (542)
+   Duration  42.96s (transform 50.28s, setup 0ms, import 151.38s, tests 107.95s, environment 2ms)
+
+== normal limit
+      Tests  542 passed (542)
+   Duration  23.80s (transform 30.52s, setup 0ms, import 105.62s, tests 30.62s, environment 1ms)
+
+== 30 second limit, the Mac kept busy on purpose
+      Tests  542 passed (542)
+   Duration  46.83s (transform 50.97s, setup 0ms, import 208.71s, tests 52.49s, environment 2ms)
+
+== 30 second limit, the Mac kept busy on purpose
+      Tests  542 passed (542)
+   Duration  79.23s (transform 52.11s, setup 0ms, import 387.25s, tests 74.38s, environment 5ms)

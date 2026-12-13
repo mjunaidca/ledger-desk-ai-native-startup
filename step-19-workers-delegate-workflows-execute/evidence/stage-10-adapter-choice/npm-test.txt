@@ -1,0 +1,24 @@
+One run of: npm run typecheck && npm test && npm run check:architecture. It ended with exit code 0, 13 December 2026, on my computer, with recorded answers.
+
+> typecheck
+> tsc --noEmit
+> test
+> vitest run && vitest run --config vitest.native.config.ts
+ Test Files  25 passed (25)
+      Tests  490 passed (490)
+ Test Files  10 passed (10)
+      Tests  187 passed (187)
+> check:architecture
+> node scripts/check-architecture.mjs && node --test scripts/check-architecture-breaks.mjs
+✔ a clean layout passes (68.937417ms)
+✔ B1: a tool that queries the database directly fails (65.981125ms)
+✔ B1: a tool that skips the door and imports an adapter fails (66.670166ms)
+✔ B2: a tool input that takes a company id fails (67.918958ms)
+✔ B2: a connector input that takes an organization id fails (67.402542ms)
+✔ B3: a face that opens the database fails (69.698417ms)
+✔ B3: calling QuickBooks outside an adapter fails (67.07775ms)
+✔ B4: a key in source fails (65.108709ms)
+✔ a comment that mentions companyId does not fail (65.632917ms)
+ℹ tests 9
+ℹ pass 9
+ℹ fail 0

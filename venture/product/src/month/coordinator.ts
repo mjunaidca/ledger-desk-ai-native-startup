@@ -1,0 +1,571 @@
+// The coordinator: one Durable Object per firm, named `firm:<firmId>`. It holds the three things
+// that must be decided in one place: the lock on a month while it is being started, the firm's
+// budget for the calendar month, and the stop switch. Each is one step in this object's own SQLite,
+// with nothing awaited between the check and the write, so two callers cannot both pass.
+//
+// The lock is short. What stops a month from ever starting twice is the month's row in the case
+// file; the lock only keeps two starts from working on it at the same moment.
+//
+// It also does each month's work when that month's Workflow asks (work.ts), because the made-up books
+// and the stand-in records live here. Each client's books are opened by the adapter its settings name.
+// Until sign-in exists (step 20), only tests load a firm.
+import { DurableObject } from "cloudflare:workers";
+import { recordsOver } from "../db/records-connection";
+import { postgresStore } from "../dsor/records/postgres-store";
+import { nativeLedgerAdapter } from "../dsor/adapters";
+import { createDoorAndSettler } from "../dsor/door";
+import type { BooksRef, LedgerPort } from "../dsor/types";
+import { fingerprintOf } from "../dsor/money";
+import type { DoorStore } from "../dsor/store";
+import { admittedRules } from "../rules/admitted";
+import { briefFor, memoryCaseFile } from "../ssor/case-file";
+import { postgresCaseFile } from "../ssor/postgres-case-file";
+import type { DevWorld } from "../worker/contract";
+import { openStandIn, type StandIn } from "../worker/dev-world";
+import { DEFAULT_BUDGET_USD, fromMicros, toMicros } from "./budget";
+import { checkFirm, LOOK_BACK_MS, SETTLED_MS, statusOf, type WaitingEntry } from "./check";
+import type { Announcement, CaseFile, Coordinator, EventAnswer, ExportArrived, MatterState, MonthBrief, MonthKey, MonthView, MonthWorld, Notice, SharedAnswer, Told, WorkInput, WorkStep } from "./contract";
+import { matterIdFor, workflowIdFor } from "./ids";
+import { eventFrom, signedBy } from "./events";
+import { monthBefore } from "./schedule";
+import { eventOf, type MonthLink, MonthLinks } from "./links";
+import { MonthDesk } from "./work";
+
+/** Longer than a start takes; short enough that a start that died does not hold the month up. */
+const LOCK_MS = 60_000;
+
+type Row = Record<string, SqlStorageValue>;
+/** What the month's worker may ask of the made-up books. Posting is not on the list. */
+const WORKER_MAY: ReadonlySet<string> = new Set(["trialBalance", "ledgerLines", "agingList", "attachDocument"]);
+
+/** Steps that give out, read or close a link. None may run beside a link being followed. */
+const A_DAY_MS = 24 * 60 * 60 * 1000;
+const ONE_AT_A_TIME: ReadonlySet<WorkStep> = new Set(["open-approval", "read-approval", "open-signature", "read-signature", "end-month"]);
+
+export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
+  private standInFile: ReturnType<typeof memoryCaseFile> | undefined;
+  private standInWorld: StandIn | undefined;
+  private links: MonthLinks;
+  /** Posts under way, by month: a second request for the same month joins the first instead of racing it. */
+  private posting = new Map<string, Promise<Told>>();
+  private queue: Promise<unknown> = Promise.resolve();
+  /** Test-only: how the next post's step dies, and the call that makes it die. */
+  private crash: "step" | "object" | "before-landing" | undefined;
+  private die: (() => void) | undefined;
+
+  constructor(ctx: DurableObjectState, env: Env) {
+    super(ctx, env);
+    const sql = ctx.storage.sql;
+    sql.exec("CREATE TABLE IF NOT EXISTS locks (client_id TEXT, month TEXT, holder TEXT NOT NULL, until INTEGER NOT NULL, PRIMARY KEY (client_id, month))");
+    // Every pull of the switch is kept, with who pulled it. The last row is where it stands.
+    sql.exec("CREATE TABLE IF NOT EXISTS switch (n INTEGER PRIMARY KEY AUTOINCREMENT, stopped INTEGER NOT NULL, by TEXT NOT NULL, at INTEGER NOT NULL)");
+    // Millionths of a dollar, as text: larger than JavaScript's safe whole numbers would allow in time.
+    sql.exec("CREATE TABLE IF NOT EXISTS spending (month TEXT PRIMARY KEY, micros TEXT NOT NULL, refused INTEGER NOT NULL DEFAULT 0)");
+    // What the firm has been told, by the announcement's own ID, so one that is delivered twice is listed once.
+    sql.exec("CREATE TABLE IF NOT EXISTS notices (n INTEGER PRIMARY KEY AUTOINCREMENT, id TEXT NOT NULL UNIQUE, topic TEXT NOT NULL, client_id TEXT NOT NULL, month TEXT NOT NULL, at INTEGER NOT NULL, about TEXT)");
+    // Entries a check saw waiting with nobody asked, and when it first did. Gone again once they are asked about.
+    sql.exec("CREATE TABLE IF NOT EXISTS seen_waiting (entry_id TEXT PRIMARY KEY, since INTEGER NOT NULL)");
+    this.links = new MonthLinks(sql);
+  }
+
+  // ----- who this object is -----
+
+  private firmId(): string {
+    const name = this.ctx.id.name ?? "";
+    if (!name.startsWith("firm:")) throw new Error("This coordinator was not opened by a firm's name.");
+    return name.slice("firm:".length);
+  }
+  private own(firmId: string): void {
+    if (firmId !== this.firmId()) throw new Error("This coordinator belongs to another firm.");
+  }
+  private world(): MonthWorld | undefined {
+    return this.ctx.storage.kv.get<MonthWorld>("world");
+  }
+  private now(): number {
+    return this.ctx.storage.kv.get<number>("clock") ?? Date.now();
+  }
+
+  /** The firm's people and clients, from the database when it is bound and from the loaded set-up otherwise. */
+  private async firm<T>(read: (s: Pick<DoorStore, "member" | "client" | "closeDays">, firmId: string) => Promise<T>): Promise<T> {
+    const url = this.env.RECORDS_DB?.connectionString;
+    if (url) {
+      const sql = recordsOver(url);
+      try {
+        return await read(postgresStore(sql), this.firmId());
+      } finally {
+        await sql.close();
+      }
+    }
+    const seed = this.world()?.firm;
+    return read(
+      {
+        member: async (_f, userId) => seed?.members.find((m) => m.userId === userId) ?? null,
+        client: async (_f, clientId) => (seed?.clients.find((c) => c.clientId === clientId) ?? null) as Awaited<ReturnType<DoorStore["client"]>>,
+        closeDays: async () => (seed?.clients ?? []).flatMap(({ clientId, closeDay }) => (closeDay === undefined ? [] : [{ clientId, closeDay }])),
+      },
+      this.firmId(),
+    );
+  }
+
+  // ----- the lock -----
+
+  async acquire(clientId: string, month: string, holder: string) {
+    if (!(await this.firm((s, f) => s.client(f, clientId)))) throw new Error("This firm has no such client.");
+    const now = this.now();
+    const sql = this.ctx.storage.sql;
+    const held = sql.exec<Row>("SELECT holder FROM locks WHERE client_id = ? AND month = ? AND until > ?", clientId, month, now).toArray()[0];
+    if (held && held.holder !== holder) return { granted: false, holder: String(held.holder) };
+    sql.exec("INSERT INTO locks (client_id, month, holder, until) VALUES (?, ?, ?, ?) ON CONFLICT (client_id, month) DO UPDATE SET holder = excluded.holder, until = excluded.until", clientId, month, holder, now + LOCK_MS);
+    return { granted: true, holder };
+  }
+  async release(clientId: string, month: string, holder: string) {
+    this.ctx.storage.sql.exec("DELETE FROM locks WHERE client_id = ? AND month = ? AND holder = ?", clientId, month, holder);
+  }
+
+  // ----- the stop switch -----
+
+  private stopped(): boolean {
+    return Boolean(this.ctx.storage.sql.exec<Row>("SELECT stopped FROM switch ORDER BY n DESC LIMIT 1").toArray()[0]?.stopped);
+  }
+  /** The role is read from the firm's records, never taken from the caller. */
+  private async person(userId: string) {
+    const m = await this.firm((s, f) => s.member(f, userId));
+    if (m?.kind !== "human") throw new Error("Only a person of this firm can use the stop switch.");
+    return m;
+  }
+  private pull(stopped: boolean, by: string) {
+    this.ctx.storage.sql.exec("INSERT INTO switch (stopped, by, at) VALUES (?, ?, ?)", stopped ? 1 : 0, by, this.now());
+  }
+  async stop(by: string) {
+    await this.person(by);
+    this.pull(true, by);
+  }
+  async resume(by: string) {
+    if ((await this.person(by)).role !== "reviewer") throw new Error("Only a reviewer can let the firm's work go on.");
+    this.pull(false, by);
+  }
+
+  // ----- the budget -----
+
+  private budget(): string {
+    return this.world()?.budgetUsd ?? DEFAULT_BUDGET_USD;
+  }
+  /** The calendar month in UTC: the same for every firm, wherever it is. */
+  private spending() {
+    const month = new Date(this.now()).toISOString().slice(0, 7);
+    const r = this.ctx.storage.sql.exec<Row>("SELECT micros, refused FROM spending WHERE month = ?", month).toArray()[0];
+    return { month, micros: BigInt(String(r?.micros ?? "0")), refused: Boolean(r?.refused) };
+  }
+  async charge(usd: string) {
+    const cost = toMicros(usd);
+    if (cost === 0n) throw new Error("A charge needs an amount above zero.");
+    const s = this.spending();
+    const allowed = s.micros + cost <= toMicros(this.budget());
+    // A refused charge closes the month to new work, even when a little of the budget is left.
+    this.ctx.storage.sql.exec(
+      "INSERT INTO spending (month, micros, refused) VALUES (?, ?, ?) ON CONFLICT (month) DO UPDATE SET micros = excluded.micros, refused = max(refused, excluded.refused)",
+      s.month, String(allowed ? s.micros + cost : s.micros), allowed ? 0 : 1,
+    );
+    return { allowed };
+  }
+  async mayStart(): Promise<{ ok: true } | { ok: false; reason: "stopped" | "over_budget" }> {
+    return this.stopped() ? { ok: false, reason: "stopped" } : this.canSpend();
+  }
+  private canSpend(): { ok: true } | { ok: false; reason: "over_budget" } {
+    const s = this.spending();
+    return s.refused || s.micros >= toMicros(this.budget()) ? { ok: false, reason: "over_budget" } : { ok: true };
+  }
+  async status() {
+    const locks = this.ctx.storage.sql.exec<Row>("SELECT client_id, month, holder FROM locks WHERE until > ? ORDER BY client_id, month", this.now()).toArray();
+    return {
+      stopped: this.stopped(),
+      spentUsd: fromMicros(this.spending().micros),
+      budgetUsd: this.budget(),
+      locks: locks.map((l) => ({ clientId: String(l.client_id), month: String(l.month), holder: String(l.holder) })),
+    };
+  }
+
+  // ----- the stand-in case file -----
+
+  async standIn<K extends keyof CaseFile>(op: K, args: Parameters<CaseFile[K]>): Promise<Awaited<ReturnType<CaseFile[K]>>> {
+    // Two copies of a case file would disagree sooner or later, so there is only ever one.
+    if (this.env.RECORDS_DB) throw new Error("The case file is in the database; the stand-in is closed.");
+    const first = args[0] as string | { firmId: string };
+    this.own(typeof first === "string" ? first : first.firmId);
+    this.standInFile ??= memoryCaseFile(() => new Date(this.now()), this.ctx.storage.kv.get("case-file"));
+    const run = this.standInFile[op] as (...a: unknown[]) => Promise<Awaited<ReturnType<CaseFile[K]>>>;
+    const out = await run(...args);
+    this.ctx.storage.kv.put("case-file", this.standInFile.dump());
+    return out;
+  }
+
+  /** The firm's case file: in the database when it is bound, and the stand-in otherwise. */
+  private async withCaseFile<T>(use: (c: CaseFile) => Promise<T>): Promise<T> {
+    const url = this.env.RECORDS_DB?.connectionString;
+    if (!url) return use(this.standInCaseFile());
+    const sql = recordsOver(url);
+    try {
+      return await use(postgresCaseFile(sql));
+    } finally {
+      await sql.close();
+    }
+  }
+  private standInCaseFile(): CaseFile {
+    const op = <K extends keyof CaseFile>(name: K) => ((...a: Parameters<CaseFile[K]>) => this.standIn(name, a)) as CaseFile[K];
+    return { openMatter: op("openMatter"), matter: op("matter"), setState: op("setState"), append: op("append"), records: op("records"), standing: op("standing"), outbox: op("outbox"), waitingToSend: op("waitingToSend"), markSent: op("markSent"), claimEvent: op("claimEvent"), events: op("events"), monthsToCheck: op("monthsToCheck"), lostEvents: op("lostEvents"), recordMismatch: op("recordMismatch"), mismatches: op("mismatches") };
+  }
+
+  // ----- web events -----
+
+  async receiveEvent(raw: string, signature: string | null): Promise<EventAnswer> {
+    const event = eventFrom(raw);
+    const world = this.world();
+    // An unknown firm is checked against a secret nobody has, so it takes the same path to the same words.
+    const proved = await signedBy(world?.webhookSecret ?? crypto.randomUUID(), raw, signature);
+    if (!proved || !world || event?.firmId !== this.firmId()) return { answer: "refused" };
+    if (!(await this.firm((s, f) => s.client(f, event.clientId)))) return { answer: "no_client" };
+    const hash = await fingerprintOf({ ...event });
+    return this.withCaseFile(async (c) => {
+      const claim = await c.claimEvent(event, hash);
+      if (claim === "different") return { answer: "conflict" };
+      if (claim === "new") return { answer: "new", handled: false };
+      const [records, matter] = [await c.records(event.firmId, matterIdFor(event)), await c.matter(event)];
+      // On record is not enough: the start it asked for may have been lost after that.
+      const started = !!matter && matter.state !== "starting";
+      return { answer: "repeat", handled: started && records.some((r) => r.body.eventId === event.eventId) };
+    });
+  }
+
+  async noteArrival(event: ExportArrived): Promise<{ noted: boolean }> {
+    this.own(event.firmId);
+    if (!(await this.firm((s, f) => s.client(f, event.clientId)))) return { noted: false };
+    const key = { firmId: event.firmId, clientId: event.clientId, month: event.month };
+    const at = new Date(this.now()).toISOString();
+    await this.withCaseFile(async (c) => {
+      const { matter } = await c.openMatter(key, at);
+      // Reported: someone told us so. What the export says is read and judged elsewhere.
+      await c.append(event.firmId, {
+        matterId: matter.id, kind: "claim", source: "document", occurredAt: at, idempotencyKey: `event:${event.eventId}`,
+        body: { action: "export-arrived", eventId: event.eventId, exportRef: event.exportRef, monthWas: matter.state },
+      });
+    });
+    return { noted: true };
+  }
+
+  // ----- the firm's notice list -----
+
+  async notify(firmId: string, row: Announcement): Promise<void> {
+    this.own(firmId);
+    this.ctx.storage.sql.exec("INSERT INTO notices (id, topic, client_id, month, at, about) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT (id) DO NOTHING", row.id, row.topic, row.clientId, row.month, this.now(), row.about ? JSON.stringify(row.about) : null);
+  }
+  async notices(): Promise<Notice[]> {
+    return this.ctx.storage.sql.exec<Row>("SELECT id, topic, client_id, month, at, about FROM notices ORDER BY n").toArray()
+      .map((r) => ({ id: String(r.id), topic: r.topic as Notice["topic"], clientId: String(r.client_id), month: String(r.month), at: new Date(Number(r.at)).toISOString(), ...(r.about ? { about: JSON.parse(String(r.about)) as NonNullable<Notice["about"]> } : {}) }));
+  }
+
+  // ----- the schedule -----
+
+  async hasClient(clientId: string): Promise<boolean> {
+    return Boolean(await this.firm((s, f) => s.client(f, clientId)));
+  }
+
+  async dueClients(atMs: number): Promise<string[]> {
+    const at = new Date(atMs);
+    const month = monthBefore(at);
+    const reached = (await this.firm((s, f) => s.closeDays(f))).filter((c) => c.closeDay <= at.getUTCDate());
+    if (reached.length === 0) return [];
+    return this.withCaseFile(async (c) => {
+      const due: string[] = [];
+      for (const { clientId } of reached) {
+        const matter = await c.matter({ firmId: this.firmId(), clientId, month });
+        // "starting": a start died before its Workflow was confirmed. It may be started again.
+        if (!matter || matter.state === "starting") due.push(clientId);
+      }
+      return due;
+    });
+  }
+
+  // ----- the check that both sides agree -----
+
+  async checkMonths(): Promise<{ recorded: number }> {
+    const firmId = this.firmId();
+    const url = this.env.RECORDS_DB?.connectionString;
+    const sql = url ? recordsOver(url) : undefined;
+    const caseFile = sql ? postgresCaseFile(sql) : this.standInCaseFile();
+    const store = sql ? postgresStore(sql) : this.standInFor(this.loaded()).store;
+    const before = (ms: number) => new Date(this.now() - ms).toISOString();
+    try {
+      return await checkFirm({
+        now: () => new Date(this.now()),
+        months: () => caseFile.monthsToCheck(firmId, before(LOOK_BACK_MS)),
+        current: (m) => caseFile.matter(m),
+        workflow: (id) => statusOf(this.env.MONTHLY_CLOSE, id),
+        waitingEntries: async (m) => this.waitingEntries(m, (await store.proposalsFor(firmId, m.clientId, m.month)).filter((p) => p.state === "PENDING_APPROVAL").map((p) => p.id)),
+        neverOpened: async () => {
+          // As of a day ago, so every client's day has had all of its runs. The calendar has not moved on by then.
+          const at = this.now() - A_DAY_MS;
+          const month = monthBefore(new Date(at));
+          const due: string[] = [];
+          for (const clientId of await this.dueClients(at)) if (!(await caseFile.matter({ firmId, clientId, month }))) due.push(clientId);
+          return due.map((clientId) => ({ clientId, month }));
+        },
+        lostEvents: () => caseFile.lostEvents(firmId, before(SETTLED_MS)),
+        record: (m) => caseFile.recordMismatch(firmId, m),
+      });
+    } finally {
+      await sql?.close();
+    }
+  }
+  /** An entry carries no time of its own, so the first check to see it unasked starts its hour. */
+  private waitingEntries(m: MonthKey, ids: string[]): WaitingEntry[] {
+    const asked = new Set(this.links.all(m.clientId, m.month).filter((l) => l.status === "open").flatMap((l) => Object.keys(l.payloadHashes)));
+    const db = this.ctx.storage.sql;
+    return ids.map((id) => {
+      if (asked.has(id)) {
+        db.exec("DELETE FROM seen_waiting WHERE entry_id = ?", id);
+        return { id, asked: true, seenSince: this.now() };
+      }
+      db.exec("INSERT INTO seen_waiting (entry_id, since) VALUES (?, ?) ON CONFLICT (entry_id) DO NOTHING", id, this.now());
+      return { id, asked: false, seenSince: Number(db.exec<Row>("SELECT since FROM seen_waiting WHERE entry_id = ?", id).one().since) };
+    });
+  }
+
+  // ----- one month's work -----
+
+  private loaded(): MonthWorld {
+    const world = this.world();
+    if (!world) throw new Error("This firm is not loaded. Until sign-in is built (step 20), only tests can load one.");
+    return world;
+  }
+  private standInFor(world: MonthWorld): StandIn {
+    this.standInWorld ??= openStandIn(world.books, {
+      load: (k) => this.ctx.storage.kv.get(`dev:${k}`),
+      save: (k, v) => this.ctx.storage.kv.put(`dev:${k}`, v),
+      beforePost: async () => {
+        if (this.crash === "before-landing") await this.dieNow();
+      },
+      afterPost: async () => {
+        if (this.crash) await this.dieNow();
+      },
+    }, undefined, world.exports);
+    return this.standInWorld;
+  }
+  /** Test-only: from here on the post's step never answers, and nothing after this line runs. */
+  private async dieNow(): Promise<never> {
+    const how = this.crash;
+    this.crash = undefined;
+    if (how === "object") {
+      await this.ctx.storage.sync();
+      this.ctx.abort("test: the object was killed during a post");
+    }
+    this.die?.();
+    return new Promise<never>(() => {});
+  }
+
+  /** Opens one month's desk, with its records in the database when it is bound and in the stand-in otherwise. */
+  private async atDesk<T>(key: MonthKey, use: (desk: MonthDesk) => Promise<T>): Promise<T> {
+    this.own(key.firmId);
+    const world = this.loaded();
+    const url = this.env.RECORDS_DB?.connectionString;
+    const sql = url ? recordsOver(url) : undefined;
+    const standIn = this.standInFor(world);
+    const store = sql ? postgresStore(sql) : standIn.store;
+    const caseFile = sql ? postgresCaseFile(sql) : this.standInCaseFile();
+    const now = () => new Date(this.now());
+    const rules = admittedRules();
+    try {
+      return await use(
+        new MonthDesk(key, {
+          ...createDoorAndSettler({ store, adapterFor: (b, name) => (sql && name === "native-postgres" ? nativeLedgerAdapter(sql.ledger) : standIn.adapterFor(b, name)), rules, linkSecret: world.linkSecret, now }),
+          store, caseFile, links: this.links, ai: world.ai, reviewer: world.reviewer, rulebookVersion: rules.version, linkSecret: world.linkSecret, now,
+          documents: world.documents[key.clientId] ?? [],
+          prepared: world.prepared[key.clientId] ?? [],
+          mayWork: (callsModel) => {
+            if (this.stopped()) return { ok: false, reason: "stopped" };
+            return callsModel ? this.canSpend() : { ok: true };
+          },
+        }),
+      );
+    } finally {
+      await sql?.close();
+    }
+  }
+
+  /** One at a time: a link being followed and a wait running out must not both decide. */
+  private inTurn<T>(fn: () => Promise<T>): Promise<T> {
+    const next = this.queue.then(fn, fn);
+    this.queue = next.catch(() => undefined);
+    return next;
+  }
+
+  async work(key: MonthKey, step: WorkStep, input?: WorkInput): Promise<Told> {
+    const run = () => this.atDesk(key, (desk) => desk.run(step, input));
+    if (ONE_AT_A_TIME.has(step)) return this.inTurn(run);
+    const id = matterIdFor(key);
+    const before = this.posting.get(id);
+    // A post that is still under way has no outcome to settle. Its step may have given up on it; the post has not ended.
+    if (step === "settle-unknown") await before?.catch(() => undefined);
+    if (step !== "post-entries") return run();
+    // The step's engine may restart and ask again while the first post is still under way.
+    if (before) return before;
+    const dead = new Promise<never>((_, reject) => {
+      this.die = () => reject(new Error("test: the post's step died"));
+    });
+    const post = Promise.race([run(), dead]).finally(() => this.posting.delete(id));
+    this.posting.set(id, post);
+    return post;
+  }
+
+  async followLink(token: string, decision: "approve" | "reject" | "sign"): Promise<{ ok: boolean; reason?: string }> {
+    const known = this.links.byToken(token);
+    if (!known) return { ok: false, reason: "unknown_link" };
+    const key = { firmId: this.firmId(), clientId: known.clientId, month: known.month };
+    const r = await this.inTurn(() => this.atDesk(key, (desk) => desk.follow(this.links.byToken(token) ?? known, decision)));
+    if (r.wake) await this.wake(key, known);
+    return r.ok ? { ok: true } : { ok: false, ...(r.reason ? { reason: r.reason } : {}) };
+  }
+  /**
+   * Tells the month's Workflow to look. The decision is on record already, so a message that is lost
+   * loses no decision: following the link again sends it again, and the end of the wait reads it too.
+   */
+  private async wake(key: MonthKey, link: MonthLink): Promise<void> {
+    try {
+      const instance = await this.env.MONTHLY_CLOSE?.get(workflowIdFor(key));
+      if (!instance) return;
+      await instance.sendEvent({ type: eventOf(link), payload: {} });
+      this.links.woke(link.token);
+    } catch {
+      console.warn("A month's Workflow could not be told that a link was followed. The decision is on record.");
+    }
+  }
+
+  // ----- an entry drafted in a chat -----
+
+  async brief(key: MonthKey): Promise<MonthBrief | null> {
+    this.own(key.firmId);
+    return this.withCaseFile(async (c) => ((await c.matter(key)) ? briefFor(c, key) : null));
+  }
+  async takesEntries(key: MonthKey) {
+    return this.atDesk(key, (desk) => desk.takesEntries());
+  }
+  async entryArrived(key: MonthKey, proposalId: string): Promise<"told" | "waiting" | "too_late"> {
+    const r = await this.inTurn(() => this.atDesk(key, (desk) => desk.arrived(proposalId)));
+    if (r !== "tell") return r;
+    const open = this.links.all(key.clientId, key.month).filter((l) => l.status === "open");
+    // Nobody is being waited for: the month asks about the entry when it next gets to the approval or the signature.
+    if (open.length === 0) return "waiting";
+    try {
+      const instance = await this.env.MONTHLY_CLOSE?.get(workflowIdFor(key));
+      if (!instance) return "waiting";
+      // The month waits for one link at a time and does not say which, so each is told, once until it has looked.
+      for (const l of open.filter((x) => !x.nudged)) {
+        await instance.sendEvent({ type: eventOf(l), payload: {} });
+        this.links.nudge(l.token, true);
+      }
+      return "told";
+    } catch {
+      console.warn("A month's Workflow could not be told of a new entry. The month finds it before anyone can sign.");
+      return "waiting";
+    }
+  }
+
+  // ----- the month's worker -----
+
+  async devWorld(key: MonthKey) {
+    this.own(key.firmId);
+    const world = this.loaded();
+    if (!(await this.firm((s, f) => s.client(f, key.clientId)))) throw new Error("This firm has no such client.");
+    // A client whose books are not the made-up ones has no seed. The worker reads them through `shared` either way.
+    const books = world.books.find((b) => b.books.clientId === key.clientId) ?? { books: { firmId: key.firmId, clientId: key.clientId }, month: key.month, currency: "", accounts: [], lines: [], receivables: [], payables: [] };
+    const dev: DevWorld = { firm: world.firm, books, ...(world.exports ? { exports: world.exports.filter((e) => e.books.clientId === key.clientId) } : {}), documents: world.documents[key.clientId] ?? [], linkSecret: world.linkSecret, conversationCaller: world.ai, signedInReviewer: world.reviewer, prepared: [] };
+    return { world: dev, script: world.script };
+  }
+  async shared(key: MonthKey, part: "store" | "books", op: string, args: unknown[]): Promise<SharedAnswer> {
+    this.own(key.firmId);
+    if (part === "store" && this.env.RECORDS_DB) throw new Error("The records are in the database; the stand-in is closed.");
+    if (part === "books" && !WORKER_MAY.has(op)) throw new Error("The month's worker cannot do this to the books.");
+    const standIn = this.standInFor(this.loaded());
+    const target = (part === "store" ? standIn.store : await this.booksFor(standIn, args[0])) as unknown as Record<string, (...a: unknown[]) => Promise<unknown>>;
+    const sent = op === "claimProposal" ? [args[0], args[1], (id: string) => ({ ...(args[2] as object), id })] : args;
+    try {
+      return { ok: true, value: await target[op]?.(...sent) };
+    } catch (e) {
+      const { name, message, code } = e as Error & { code?: string };
+      return { ok: false, name, message, ...(code ? { code } : {}) };
+    }
+  }
+
+  /** Whose books, from the firm's own settings: the caller names a client and never an adapter. */
+  private async booksFor(standIn: StandIn, ref: unknown): Promise<LedgerPort> {
+    const { firmId, clientId } = ref as BooksRef;
+    this.own(firmId);
+    const client = await this.firm((s, f) => s.client(f, clientId));
+    if (!client) throw new Error("This firm has no such client.");
+    return standIn.adapterFor({ firmId, clientId }, client.adapter);
+  }
+
+  // ----- test-only -----
+
+  async setUp(world: MonthWorld) {
+    this.own(world.firm.firmId);
+    this.ctx.storage.kv.put("world", world);
+    this.ctx.storage.kv.put("clock", world.nowMs);
+    if (!this.env.RECORDS_DB) await this.standInFor(world).store.seed(world.firm);
+  }
+  async crashAfterNextPost(how: "step" | "object" | "before-landing" = "step") {
+    this.crash = how;
+  }
+  async setClock(ms: number) {
+    this.ctx.storage.kv.put("clock", ms);
+  }
+  /**
+   * A link was followed and the month's Workflow has been told, but has not moved on yet. Waits for
+   * that, for at most ten seconds, so a test reads the month at rest and not halfway through a step.
+   */
+  private async atRest(key: MonthKey, state: () => Promise<MatterState | undefined>): Promise<void> {
+    for (let i = 0; i < 500; i++) {
+      const s = await state();
+      const links = this.links.all(key.clientId, key.month).filter((l) => (l.kind === "workpapers") === (s === "waiting_signature"));
+      if (!s?.startsWith("waiting_") || links.some((l) => l.status === "open") || !links.some((l) => l.woken)) return;
+      await scheduler.wait(20);
+    }
+  }
+  async inspect(clientId: string, month: string): Promise<MonthView> {
+    const firmId = this.firmId();
+    const key = { firmId, clientId, month };
+    const url = this.env.RECORDS_DB?.connectionString;
+    const sql = url ? recordsOver(url) : undefined;
+    const db = sql && postgresCaseFile(sql);
+    try {
+      const id = matterIdFor(key);
+      const matter = () => (db ? db.matter(key) : this.standIn("matter", [key]));
+      await this.atRest(key, async () => (await matter())?.state);
+      const world = this.world();
+      const standIn = world && this.standInFor(world);
+      const store = sql ? postgresStore(sql) : standIn?.store;
+      const books = standIn?.books;
+      const proposals = (await store?.proposalsFor(firmId, clientId, month)) ?? [];
+      const linkOf = (kind: MonthLink["kind"]) => this.links.all(clientId, month).findLast((l) => l.kind === kind)?.token;
+      const [batch, signature] = [linkOf("batch"), linkOf("workpapers")];
+      const outbox = await (db ? db.outbox(firmId) : this.standIn("outbox", [firmId]));
+      return {
+        matter: await matter(),
+        records: await (db ? db.records(firmId, id) : this.standIn("records", [firmId, id])),
+        outbox: outbox.filter((o) => o.matterId === id),
+        posted: (books?.posted() ?? []).filter((p) => p.clientId === clientId && p.month === month),
+        proposals: proposals.map((p) => ({ id: p.id, state: p.state })),
+        doorDecisions: ((await store?.decisions()) ?? []).filter((d) => d.firmId === firmId && d.clientId === clientId).map((d) => ({ id: d.id, at: d.at, operation: d.operation, outcome: d.outcome })),
+        doorIntents: ((await store?.intents()) ?? []).filter((i) => proposals.some((p) => p.id === i.proposalId)).map((i) => ({ id: i.id, at: i.at, proposalId: i.proposalId })),
+        links: {
+          ...(batch ? { batch } : {}),
+          ...(signature ? { signature } : {}),
+          exceptions: this.links.all(clientId, month).flatMap((l) => (l.proposalId ? [{ proposalId: l.proposalId, link: l.token }] : [])),
+        },
+        workpapers: ((await store?.workpapersFor(firmId, clientId, month)) ?? []).map((w) => ({ id: w.id, recon: w.recon, status: w.status, booksMoved: w.booksMoved, ...(w.signedBy ? { signedBy: w.signedBy } : {}) })),
+        webEvents: await (db ? db.events(firmId, clientId, month) : this.standIn("events", [firmId, clientId, month])),
+      };
+    } finally {
+      await sql?.close();
+    }
+  }
+}

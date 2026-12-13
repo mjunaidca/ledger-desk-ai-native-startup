@@ -1,0 +1,287 @@
+
+ RUN  v4.1.12 venture/product
+
+ ❯ test/dsor/batch-review.test.ts (28 tests | 17 failed) 51ms
+     × of 0 ordinary entries the reviewer reads 0 5ms
+     × of 19 ordinary entries the reviewer reads 19 1ms
+     × of 20 ordinary entries the reviewer reads 20 0ms
+     × of 21 ordinary entries the reviewer reads 20 0ms
+     × of 200 ordinary entries the reviewer reads 20 0ms
+     × of 201 ordinary entries the reviewer reads 21 0ms
+     × of 300 ordinary entries the reviewer reads 30 0ms
+     × an entry with a changed category is read beside the sample, and takes no place in it 1ms
+     × a van repair filed under fuel stays in the batch, and says what the vendor was under before 11ms
+     × last time: another category, and since then a payment of that bill 1ms
+     × last time: this category once, and another one since 0ms
+     × last time: another category, the name typed another way 1ms
+     × last time: this category and one more, on one bill 0ms
+     × our own entry that still waits counts as last time, and a rejected one does not 1ms
+     × the text names every changed category with what it was before, and the sample beside it 21ms
+     × entries approved before are not in the next batch's sample 4ms
+     × each approval says whether its entry was on the reviewer's list 3ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 17 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/dsor/batch-review.test.ts > the review contract's sample > of 0 ordinary entries the reviewer reads 0
+AssertionError: expected 5 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 5
+
+ ❯ test/dsor/batch-review.test.ts:35:27
+     33| describe("the review contract's sample", () => {
+     34|   it.each([[0, 0], [5, 5], [19, 19], [20, 20], [21, 20], [200, 20], [2…
+     35|     expect(sampleSize(n)).toBe(size);
+       |                           ^
+     36|   });
+     37|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/17]⎯
+
+ FAIL  test/dsor/batch-review.test.ts > the review contract's sample > of 19 ordinary entries the reviewer reads 19
+AssertionError: expected 5 to be 19 // Object.is equality
+
+- Expected
++ Received
+
+- 19
++ 5
+
+ ❯ test/dsor/batch-review.test.ts:35:27
+     33| describe("the review contract's sample", () => {
+     34|   it.each([[0, 0], [5, 5], [19, 19], [20, 20], [21, 20], [200, 20], [2…
+     35|     expect(sampleSize(n)).toBe(size);
+       |                           ^
+     36|   });
+     37|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/17]⎯
+
+ FAIL  test/dsor/batch-review.test.ts > the review contract's sample > of 20 ordinary entries the reviewer reads 20
+ FAIL  test/dsor/batch-review.test.ts > the review contract's sample > of 21 ordinary entries the reviewer reads 20
+ FAIL  test/dsor/batch-review.test.ts > the review contract's sample > of 200 ordinary entries the reviewer reads 20
+AssertionError: expected 5 to be 20 // Object.is equality
+
+- Expected
++ Received
+
+- 20
++ 5
+
+ ❯ test/dsor/batch-review.test.ts:35:27
+     33| describe("the review contract's sample", () => {
+     34|   it.each([[0, 0], [5, 5], [19, 19], [20, 20], [21, 20], [200, 20], [2…
+     35|     expect(sampleSize(n)).toBe(size);
+       |                           ^
+     36|   });
+     37|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/17]⎯
+
+ FAIL  test/dsor/batch-review.test.ts > the review contract's sample > of 201 ordinary entries the reviewer reads 21
+AssertionError: expected 5 to be 21 // Object.is equality
+
+- Expected
++ Received
+
+- 21
++ 5
+
+ ❯ test/dsor/batch-review.test.ts:35:27
+     33| describe("the review contract's sample", () => {
+     34|   it.each([[0, 0], [5, 5], [19, 19], [20, 20], [21, 20], [200, 20], [2…
+     35|     expect(sampleSize(n)).toBe(size);
+       |                           ^
+     36|   });
+     37|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/17]⎯
+
+ FAIL  test/dsor/batch-review.test.ts > the review contract's sample > of 300 ordinary entries the reviewer reads 30
+AssertionError: expected 5 to be 30 // Object.is equality
+
+- Expected
++ Received
+
+- 30
++ 5
+
+ ❯ test/dsor/batch-review.test.ts:35:27
+     33| describe("the review contract's sample", () => {
+     34|   it.each([[0, 0], [5, 5], [19, 19], [20, 20], [21, 20], [200, 20], [2…
+     35|     expect(sampleSize(n)).toBe(size);
+       |                           ^
+     36|   });
+     37|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/17]⎯
+
+ FAIL  test/dsor/batch-review.test.ts > the review contract's sample > an entry with a changed category is read beside the sample, and takes no place in it
+AssertionError: expected [] to deeply equal [ 'p100', 'p101' ]
+
+- Expected
++ Received
+
+- [
+-   "p100",
+-   "p101",
+- ]
++ []
+
+ ❯ test/dsor/batch-review.test.ts:41:43
+     39|     const p = (i: number, changed: boolean) => ({ id: `p${i}`, payload…
+     40|     const list = reviewList([...Array.from({ length: 30 }, (_, i) => p…
+     41|     expect(list.changed.map((x) => x.id)).toEqual(["p100", "p101"]);
+       |                                           ^
+     42|     expect(list.sample).toHaveLength(20);
+     43|     expect(list.sample.some((x) => x.categoryChange)).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/17]⎯
+
+ FAIL  test/dsor/batch-review.test.ts > the category the vendor had last time > a van repair filed under fuel stays in the batch, and says what the vendor was under before
+AssertionError: expected undefined to match object { from: [ '51000' ], …(4) }
+
+- Expected:
+{
+  "date": "2026-11-05",
+  "from": [
+    "51000",
+  ],
+  "memo": "Brakes",
+  "to": [
+    "51100",
+  ],
+  "where": "books",
+}
+
++ Received:
+undefined
+
+ ❯ test/dsor/batch-review.test.ts:54:30
+     52|     const p = await proposed(w, routineEntry({ lines: cost("51100", "9…
+     53|     expect(p.lane).toBe("batch");
+     54|     expect(p.categoryChange).toMatchObject({ from: ["51000"], to: ["51…
+       |                              ^
+     55|   });
+     56|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/17]⎯
+
+ FAIL  test/dsor/batch-review.test.ts > the category the vendor had last time > last time: another category, and since then a payment of that bill
+ FAIL  test/dsor/batch-review.test.ts > the category the vendor had last time > last time: this category once, and another one since
+ FAIL  test/dsor/batch-review.test.ts > the category the vendor had last time > last time: another category, the name typed another way
+ FAIL  test/dsor/batch-review.test.ts > the category the vendor had last time > last time: this category and one more, on one bill
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/dsor/batch-review.test.ts:72:57
+     70|     const w = await world();
+     71|     for (const b of before) await inBooks(w, b);
+     72|     expect(Boolean((await proposed(w)).categoryChange)).toBe(changed);
+       |                                                         ^
+     73|   });
+     74|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/17]⎯
+
+ FAIL  test/dsor/batch-review.test.ts > the category the vendor had last time > our own entry that still waits counts as last time, and a rejected one does not
+AssertionError: expected undefined to match object { where: 'waiting', …(2) }
+
+- Expected:
+{
+  "from": [
+    "51100",
+  ],
+  "ref": "prop_2",
+  "where": "waiting",
+}
+
++ Received:
+undefined
+
+ ❯ test/dsor/batch-review.test.ts:78:48
+     76|     const w = await world();
+     77|     const first = await proposed(w, routineEntry({ lines: cost("51100"…
+     78|     expect((await proposed(w)).categoryChange).toMatchObject({ where: …
+       |                                                ^
+     79|     const v = await world();
+     80|     const gone = await proposed(v, routineEntry({ lines: cost("51100",…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/17]⎯
+
+ FAIL  test/dsor/batch-review.test.ts > what the reviewer is shown, and what the approval says of it > the text names every changed category with what it was before, and the sample beside it
+AssertionError: expected '26 entries in the batch. Sample:\npro…' to contain 'prop_52'
+
+- Expected
++ Received
+
+- prop_52
++ 26 entries in the batch. Sample:
++ prop_38: 2026-11-20 Ordinary 18, 51000 218.10 / 20000 -218.10 USD, rule C2.1 (sha256:4ed64f6bd034c9797716d8a9ca83bd11b2ea2492758720af36859f6b82f00d4a), pending approval
++ prop_6: 2026-11-20 Ordinary 2, 51000 202.10 / 20000 -202.10 USD, rule C2.1 (sha256:4ed64f6bd034c9797716d8a9ca83bd11b2ea2492758720af36859f6b82f00d4a), pending approval
++ prop_44: 2026-11-20 Ordinary 21, 51000 221.10 / 20000 -221.10 USD, rule C2.1 (sha256:4ed64f6bd034c9797716d8a9ca83bd11b2ea2492758720af36859f6b82f00d4a), pending approval
++ prop_8: 2026-11-20 Ordinary 3, 51000 203.10 / 20000 -203.10 USD, rule C2.1 (sha256:4ed64f6bd034c9797716d8a9ca83bd11b2ea2492758720af36859f6b82f00d4a), pending approval
++ prop_34: 2026-11-20 Ordinary 16, 51000 216.10 / 20000 -216.10 USD, rule C2.1 (sha256:4ed64f6bd034c9797716d8a9ca83bd11b2ea2492758720af36859f6b82f00d4a), pending approval
+
+ ❯ test/dsor/batch-review.test.ts:105:18
+    103|     const odd = await proposed(w, routineEntry({ memo: "Van repair", l…
+    104|     const text = await asked(w);
+    105|     expect(text).toContain(odd.id);
+       |                  ^
+    106|     expect(text).toMatch(/Van repair.*last time.*51000/i);
+    107|     expect(text.match(/Ordinary \d+,/g)).toHaveLength(20);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/17]⎯
+
+ FAIL  test/dsor/batch-review.test.ts > what the reviewer is shown, and what the approval says of it > entries approved before are not in the next batch's sample
+AssertionError: expected [ Array(5) ] to have a length of 3 but got 5
+
+- Expected
++ Received
+
+- 3
++ 5
+
+ ❯ test/dsor/batch-review.test.ts:116:42
+    114|     const later = await ordinary(w, 3, 50);
+    115|     const text = await asked(w);
+    116|     expect(text.match(/Ordinary \d+,/g)).toHaveLength(3);
+       |                                          ^
+    117|     for (const p of later) expect(text).toContain(p.id);
+    118|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/17]⎯
+
+ FAIL  test/dsor/batch-review.test.ts > what the reviewer is shown, and what the approval says of it > each approval says whether its entry was on the reviewer's list
+AssertionError: expected undefined to be 'category_changed' // Object.is equality
+
+- Expected:
+"category_changed"
+
++ Received:
+undefined
+
+ ❯ test/dsor/batch-review.test.ts:126:26
+    124|     await approve(w, [...many, odd]);
+    125|     const shown = await Promise.all([...many, odd].map(async (p) => (a…
+    126|     expect(shown.at(-1)).toBe("category_changed");
+       |                          ^
+    127|     expect(shown.filter((s) => s === "sample")).toHaveLength(20);
+    128|     expect(shown.filter((s) => s === "not_in_sample")).toHaveLength(2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/17]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  17 failed | 11 passed (28)
+   Start at  17:21:48
+   Duration  1.82s (transform 319ms, setup 0ms, import 817ms, tests 51ms, environment 0ms)
+

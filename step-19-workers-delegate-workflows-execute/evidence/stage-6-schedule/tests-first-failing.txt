@@ -1,0 +1,12 @@
+   1       Tests  6 failed | 2 passed (8)
+   1       Tests  no tests
+   1      × is read for one firm only, and a client with none is left out 85ms
+   1      × the Worker's own connection reads the list, and goes on as one firm at a time 133ms
+   1      × the app's role cannot become that role, and no one else may call the function 69ms
+   1      × the app's role gets every firm's ID from one function, with no firm set 75ms
+   1      × the database refuses a day that some months do not have, and one that is not a whole number 61ms
+   1      × the role behind the function can read the ID column of one table and nothing else, and cannot log in or pass the wall 67ms
+   2  Test Files  1 failed (1)
+   1 Error {
+   1 Error: Cannot find module '../../src/month/schedule' imported from venture/product/test/month/schedule.test.ts
+   1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯

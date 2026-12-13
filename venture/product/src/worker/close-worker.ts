@@ -4,9 +4,9 @@
 // sessions", "Tools that wait", "How recovery works"), node_modules/agents/docs/lifecycle.md
 // ("The job queue") and node_modules/@earendil-works/pi-durable/README.md ("Tools that park").
 //
-// NOT PRODUCTION YET, and said so plainly: the door's records and the client's books are a
-// development stand-in kept in this object's own storage (src/worker/dev-world.ts). The real
-// ones are Neon tables and an adapter chosen from the client's settings. Sign-in is step 20:
+// NOT PRODUCTION YET, and said so plainly: without a database bound, the door's records and the
+// made-up books are a development stand-in kept in this object's own storage (src/worker/dev-world.ts).
+// Each client's books are opened by the adapter its settings name. Sign-in is step 20:
 // until then the caller of a conversation is set by setUp(), which only tests call.
 import { DurableObject } from "cloudflare:workers";
 import { createModels } from "@earendil-works/pi-ai/models";
@@ -18,14 +18,14 @@ import { PiHarness } from "agents/harness/pi";
 import { Lifecycle, LifecycleCapability } from "agents/lifecycle";
 import { z } from "zod";
 import { readLink, verifyLink } from "../approval/link";
-import { type Meter, recordsOver } from "../db/records-connection";
-import type { RecordsSql } from "../dsor/records/postgres-store";
+import { type Meter, type RecordsConnection, recordsOver } from "../db/records-connection";
 import { admittedRules } from "../rules/admitted";
-import { createDoor } from "../dsor/door";
+import { createDoorAndSettler } from "../dsor/door";
 import type { Caller, Door } from "../dsor/types";
 import { type ApprovalRequest, type Fact, runTool, TOOLS, type ToolContext, type ToolResult } from "../tools/index";
 import type { CloseRecord, CloseReply, CloseScript, CloseWorker as CloseWorkerSurface, DevWorld } from "./contract";
-import { type DevState, openDevWorld } from "./dev-world";
+import { type DevState, openDevWorld, sharedDevWorld } from "./dev-world";
+import type { MonthKey, SharedAnswer } from "../month/contract";
 import { CLOSE_INSTRUCTIONS } from "./instructions";
 
 /** Arms the object's one alarm for an approval deadline, through Lifecycle's job queue. */
@@ -44,6 +44,9 @@ class ApprovalDeadlines extends LifecycleCapability {
 
 type Row = Record<string, SqlStorageValue>;
 
+/** Inside a month, the worker reads and drafts. The month's Workflow does the rest, with no model on the way. */
+const DRAFTING: ReadonlySet<string> = new Set(["month_status", "list_breaks", "get_workpaper", "ask_month", "record_expense", "reclassify_line"]);
+
 export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurface {
   // One registry per object, never at module scope (Pi keeps a Harness subscribed to it).
   private registry = this.createRegistry();
@@ -51,7 +54,7 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
   /** Test-only: the next post lands in the books and then the object stops. */
   private stopAfterNextPost = false;
   private dev: DevState | undefined;
-  private recordsSql: (RecordsSql & { close(): Promise<void> }) | undefined;
+  private recordsSql: RecordsConnection | undefined;
   private dbMeter: Meter = { transactions: 0, queries: 0, ms: 0, connections: 0 };
 
   harness = new PiHarness({
@@ -90,6 +93,12 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
   private world(): DevState {
     const saved = this.setting<DevWorld>("dev-world");
     if (!saved) throw new Error("This conversation has no firm and client loaded. Until sign-in is built (step 20), only tests can load them.");
+    const month = this.setting<MonthKey>("month");
+    if (month) {
+      const co = this.coordinatorOf(month);
+      this.dev ??= sharedDevWorld(saved, month, async (...a) => (await co.shared(...a)) as SharedAnswer, this.records());
+      return this.dev;
+    }
     this.dev ??= openDevWorld(saved, {
       load: (k) => this.setting(`dev:${k}`),
       save: (k, v) => this.ctx.storage.kv.put(`dev:${k}`, v),
@@ -104,7 +113,7 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
     return this.dev;
   }
   /** The door's records in Postgres, when this Worker has the database binding. Otherwise the stand-in. */
-  private records(): RecordsSql | undefined {
+  private records(): RecordsConnection | undefined {
     const url = this.env.RECORDS_DB?.connectionString;
     if (!url) return undefined;
     this.recordsSql ??= recordsOver(url, this.dbMeter);
@@ -124,8 +133,11 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
     return known ? null : "This firm and client are not set up in the database. Only the database's owner can set them up; the Worker cannot.";
   }
   private door(): Door {
+    return this.doorAndSettler().door;
+  }
+  private doorAndSettler() {
     const w = this.world();
-    return createDoor({ store: w.store, adapterFor: () => w.books, rules: admittedRules(), linkSecret: w.world.linkSecret, now: () => this.now() });
+    return createDoorAndSettler({ store: w.store, adapterFor: w.adapterFor, rules: admittedRules(), linkSecret: w.world.linkSecret, now: () => this.now() });
   }
 
   // ---------- tools ----------
@@ -140,6 +152,8 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
       // door with a key saved by api.memo() before the call, so a rerun cannot post twice.
       replay: "safe",
       execute: async (args, api, context) => {
+        const month = this.setting<MonthKey>("month");
+        if (month && !DRAFTING.has(def.name)) return { output: [{ type: "text", text: "Not available here: the month itself proves, asks for approval and posts. Read and draft only." }] };
         const attemptId = await api.memo<string>("attempt", crypto.randomUUID(), context);
         const sql = this.ctx.storage.sql;
         const before = sql.exec<Row>("SELECT runs, finished FROM tool_calls WHERE call_id = ?", attemptId).toArray()[0];
@@ -147,6 +161,9 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
           // The call finished and its result was lost with the object: give the same result, run nothing.
           return { output: [{ type: "text", text: String(this.setting<string>(`result:${attemptId}`) ?? "") }] };
         }
+        // A call that was cut off had passed this already, and its entry may be recorded: it carries on.
+        const no = month && !def.readOnly && !before ? await this.refusedByMonth(month, args) : undefined;
+        if (no) return { output: [{ type: "text", text: no }] };
         sql.exec("INSERT INTO tool_calls (call_id, seq, name, runs) VALUES (?, (SELECT coalesce(max(seq), 0) + 1 FROM tool_calls), ?, 1) ON CONFLICT(call_id) DO UPDATE SET runs = runs + 1", attemptId, def.name);
         const w = this.world();
         const ctx: ToolContext = {
@@ -159,6 +176,8 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
           documents: async (clientId, month) => w.world.documents.filter(() => clientId === w.world.books.books.clientId && month === w.world.books.month),
           approvals: { open: (req) => this.openRequest(req), latest: async (clientId, month) => this.latestRequest(clientId, month), forProposal: async (id) => this.requestFor(id) },
           attempt: { id: attemptId, resumed: Boolean(before) },
+          ...(month ? { brief: async (clientId: string, m: string) => (clientId === month.clientId && m === month.month ? this.coordinatorOf(month).brief(month) : null) } : {}),
+          ...(month && !this.isMonthsOwn() ? { drafted: (id: string) => this.tellMonth(month, id) } : {}),
         };
         const result: ToolResult = await runTool(def, ctx, args);
         this.ctx.storage.kv.put(`result:${attemptId}`, result.text);
@@ -168,6 +187,31 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
     }));
     registry.install({ name: "ledger-desk-close", sections: [{ key: "role", render: () => CLOSE_INSTRUCTIONS, tag: false }], tools } as never);
     return registry;
+  }
+
+  // ---------- a chat about a month that is under way ----------
+
+  /** The worker the month's Workflow asks. What it drafts is the month's own work, so nobody needs telling. */
+  private isMonthsOwn(): boolean {
+    return (this.ctx.id.name ?? "").startsWith("month:");
+  }
+  /** Why this month takes no entry from here, if it does not. */
+  private async refusedByMonth(month: MonthKey, args: unknown): Promise<string | undefined> {
+    const a = args as { clientId?: unknown; month?: unknown };
+    if (a.clientId !== month.clientId || a.month !== month.month) return "Not recorded: that is another client or month than the one this conversation is about.";
+    if (this.isMonthsOwn()) return undefined;
+    const r = await this.coordinatorOf(month).takesEntries(month);
+    return r.ok ? undefined : r.say;
+  }
+  private async tellMonth(month: MonthKey, proposalId: string): Promise<string | undefined> {
+    try {
+      const r = await this.coordinatorOf(month).entryArrived(month, proposalId);
+      return r === "too_late" ? "The month was signed before this entry reached it, so it will not be posted. The reviewer must say what to do with it." : undefined;
+    } catch {
+      // The entry is on record at the door, and the month looks there before it lets anyone sign.
+      console.warn("A month could not be told of a new entry. The entry is on record.");
+      return undefined;
+    }
   }
 
   // ---------- approval links ----------
@@ -248,6 +292,19 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
 
   // ---------- the conversation ----------
 
+  async askForMonth(key: MonthKey, input: { text: string; requestId: string }): Promise<string> {
+    if (!this.setting("dev-world")) {
+      const { world, script } = await this.coordinatorOf(key).devWorld(key);
+      this.ctx.storage.kv.put("recorded-script", script);
+      this.ctx.storage.kv.put("month", key);
+      this.ctx.storage.kv.put("dev-world", world);
+    }
+    return (await this.ask(input)).answer;
+  }
+  private coordinatorOf(key: MonthKey) {
+    return this.env.COORDINATOR.get(this.env.COORDINATOR.idFromName(`firm:${key.firmId}`));
+  }
+
   async ask(input: { text: string; requestId: string }): Promise<CloseReply> {
     await this.useLiveModelOnce();
     // The request's ID is kept with its transcript entry, so its own tool calls can be found again
@@ -289,20 +346,20 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
   }
 
   /**
-   * What the reconciliation job does, for a signed-in reviewer: an entry whose post was cut off
+   * What the reconciliation job does, under the system's own name: an entry whose post was cut off
    * is marked unknown, then settled by reading the books. It never posts.
    */
   async reconcile(): Promise<void> {
     // Let a run that was cut off finish first, so it cannot carry on posting behind the read.
     for (const op of await this.harness.pending()) await this.harness.wait((op as { operationId: string }).operationId).catch(() => undefined);
     const w = this.world();
-    const door = this.door();
+    const { door, settler } = this.doorAndSettler();
     const cutOff = this.ctx.storage.sql.exec<Row>("SELECT call_id FROM tool_calls WHERE finished = 0").toArray().map((r) => String(r.call_id));
     for (const p of await this.proposals()) {
       if (p.state === "EXECUTING") for (const call of cutOff) await door.execute(w.world.conversationCaller, { proposalId: p.id, attemptId: `${call}:${p.id}` });
     }
     for (const p of await this.proposals()) {
-      if (p.state === "OUTCOME_UNKNOWN") await door.reconcileUnknown(w.world.signedInReviewer, { proposalId: p.id });
+      if (p.state === "OUTCOME_UNKNOWN") await settler.settleUnknown({ firmId: w.world.books.books.firmId, clientId: p.clientId, proposalId: p.id });
     }
   }
 

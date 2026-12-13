@@ -1,0 +1,79 @@
+// Starting one client's month, so that it starts once. Four things can go wrong on the way: two
+// starts at the same moment, a crash between any two steps, a second start long afterwards, and an
+// engine that cannot be reached. The lock answers the first, the case file's row the rest.
+import { recordsOver } from "../db/records-connection";
+import { postgresCaseFile } from "../ssor/postgres-case-file";
+import type { CaseFile, MonthKey, StartDeps, StartResult } from "./contract";
+import { workflowIdFor } from "./ids";
+import { nudgeOutbox } from "./outbox";
+
+export { workflowIdFor };
+
+/**
+ * Creates the Workflow, or finds that this ID has one. Cloudflare says so only in the error's text
+ * (developers.cloudflare.com/workflows/build/workers-api/, read 13 December 2026): anything else is
+ * a real failure and goes to the caller.
+ */
+export async function createOnce(workflow: Pick<Workflow<MonthKey>, "create">, id: string, params: MonthKey): Promise<{ created: boolean }> {
+  try {
+    await workflow.create({ id, params });
+    return { created: true };
+  } catch (e) {
+    if (e instanceof Error && e.message.includes("(instance.already_exists)")) return { created: false };
+    throw e;
+  }
+}
+
+export async function startMonth(deps: StartDeps, key: MonthKey): Promise<StartResult> {
+  const workflowId = workflowIdFor(key);
+  const may = await deps.mayStart();
+  if (!may.ok) return { started: false, reason: may.reason };
+
+  // A new holder for every call: two starts from the same person are still two starts.
+  const holder = crypto.randomUUID();
+  if (!(await deps.lock(key, holder)).granted) return { started: false, reason: "locked" };
+  try {
+    const { matter } = await deps.caseFile.openMatter(key, deps.now().toISOString());
+    // Only a month whose Workflow was never confirmed may be started again, whatever the engine remembers.
+    if (matter.state !== "starting") return { started: false, reason: "already_started", workflowId };
+    // Here the Workflow may exist already: an earlier start died before the next line. Its ID finds it.
+    await deps.createWorkflow(workflowId, key);
+    await deps.caseFile.setState(key, "started", deps.now().toISOString(), "starting");
+    return { started: true, workflowId };
+  } finally {
+    // The month is decided by now. A lock that cannot be given back runs out by itself.
+    await deps.unlock?.(key, holder).catch(() => undefined);
+  }
+}
+
+/** The same start with this Worker's own bindings: the firm's coordinator, its case file and the Workflow. */
+export async function startMonthIn(env: Pick<Env, "COORDINATOR" | "MONTHLY_CLOSE" | "RECORDS_DB" | "MONTH_EVENTS">, key: MonthKey): Promise<StartResult> {
+  const workflow = env.MONTHLY_CLOSE;
+  if (!workflow) throw new Error("MONTHLY_CLOSE is not bound, so no month can be started.");
+  const co = env.COORDINATOR.get(env.COORDINATOR.idFromName(`firm:${key.firmId}`));
+  const sql = env.RECORDS_DB ? recordsOver(env.RECORDS_DB.connectionString) : undefined;
+  const caseFile: StartDeps["caseFile"] = sql
+    ? postgresCaseFile(sql)
+    : {
+        openMatter: (...a) => co.standIn("openMatter", a) as ReturnType<CaseFile["openMatter"]>,
+        matter: (...a) => co.standIn("matter", a) as ReturnType<CaseFile["matter"]>,
+        setState: async (...a) => void (await co.standIn("setState", a)),
+      };
+  try {
+    const result = await startMonth(
+      {
+        mayStart: () => co.mayStart(),
+        lock: (k, holder) => co.acquire(k.clientId, k.month, holder),
+        unlock: (k, holder) => co.release(k.clientId, k.month, holder),
+        caseFile,
+        createWorkflow: (id, k) => createOnce(workflow, id, k),
+        now: () => new Date(),
+      },
+      key,
+    );
+    if (result.started) await nudgeOutbox(env, key.firmId);
+    return result;
+  } finally {
+    await sql?.close();
+  }
+}

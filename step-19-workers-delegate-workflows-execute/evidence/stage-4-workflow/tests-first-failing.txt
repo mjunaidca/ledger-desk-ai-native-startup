@@ -1,0 +1,61 @@
+  44 Error: MONTHLY_CLOSE is not bound yet: the Workflow is built in step 19, after these tests
+  44      51|   if (!wf) throw new Error("MONTHLY_CLOSE is not bound yet: the Workfl…
+   1 ⎯⎯⎯⎯⎯⎯ Failed Tests 55 ⎯⎯⎯⎯⎯⎯⎯
+   1 Error: MONTHLY_CLOSE is not bound, so no month can be started.
+   1      × with no balance that can be signed, the month stops and says so; it does not wait for a signature on nothing
+   1      × the worker cannot open an approval or post from inside the month: those belong to the Workflow
+   1      × the whole object is killed after the post lands: the entry is in the books once, and the rest are posted
+   1      × the wait runs out: the Workflow finishes without an error, the month is 'expired', nothing is posted
+   1      × the unknown outcome is settled by a read of the books, and the case file says so; it is never reported as posted on trust
+   1      × the switch is the firm's own: another firm's months carry on
+   1      × the step died and the entry never landed: the read says so, nothing is posted in its place, and the month stops for a person
+   1      × the same post asked for twice at once is one post, and neither is told the outcome is unknown
+   1      × the reviewer's approval reaches the case file as confirmed, and the worker's own reading as inferred
+   1      × the rerun posts nothing new: each entry is in the books exactly once
+   1      × the read that should settle it keeps failing: the month says the outcome is unknown, and posts nothing more
+   1      × the prepare step runs again after a failure: the worker is not asked twice and drafts nothing twice
+   1      × the post step is never retried by the Workflow: an error from the door runs it once, not three times
+   1      × the post step before any approval posts nothing
+   1      × the hand-over fails once after the posts: it is tried again, and nothing is posted or recorded twice
+   1      × the case file points to the door's evidence by ID and holds no copy of an approval of its own
+   1      × the batch rejected: the month ends, and an exception approved earlier is not posted
+   1      × the batch approved and the exception rejected: the batch posts, the exception does not, and the month goes on
+   1      × resuming lets a new month start again
+   1      × resumed by a reviewer and run again, the month carries on from where it stopped and posts once
+   1      × restarting the whole instance afterwards still posts nothing twice
+   1      × reading the books fails once before anything is saved: the month still runs to the approval, with each record once
+   1      × pulled while a month waits: the approval is still taken, and the post that would follow never starts
+   1      × posts each approved entry once, waits for the signature, then finishes and announces it
+   1      × parks while it waits for the reviewer: nothing is posted and the month says so
+   1      × once the firm's budget for the month is spent, no new month starts
+   1      × no link ever reaches the case file
+   1      × failure test 14: every post has a decision in the case file, recorded before it, naming the rules and the rulebook build
+   1      × another firm's coordinator does not know the link
+   1      × an exception nobody answered: what was approved is posted, and the month ends as expired, not finished
+   1      × an exception approved by its own link is posted with the batch
+   1      × an event with no approval behind it posts nothing, and the month goes on waiting
+   1      × an event that could not be delivered does not lose the approval, and following the link again wakes the month
+   1      × an entry the worker drafted waits for the reviewer with the rest, and is posted once approved
+   1      × an approval that lands just as the wait runs out counts: the month is not called expired
+   1      × an approval link cannot sign, and a signing link cannot approve
+   1      × an approval and the end of the wait at the same moment: one of them wins, and the other agrees with it
+   1      × after the wait has run out, the old link approves nothing
+   1      × after the month has ended, an exception's unused link approves nothing
+   1      × a stopped firm's month does no new work at any step, but may still settle and read what was decided
+   1      × a stopped firm starts no month: nothing is created or recorded
+   1      × a start that died right after creating the Workflow: the month records 'started' itself, and no second start is possible
+   1      × a signature that never comes leaves the posts in place and the month 'expired', never 'finished'
+   1      × a rejection ends the month cleanly with nothing posted
+   1      × a month with nothing to approve goes straight to the signature
+   1      × a month over the firm's budget asks no worker for anything new
+   1      × a link that was already used is refused the second time
+   1      × a link past its own deadline is refused even while the month still waits
+   1      × a link made for one reviewer does nothing for another person, for the approval and for the signature
+   1      × a finished month that runs again changes nothing
+   1      × a coordinator refuses another firm's month
+   1      × a client the service identity is not assigned to: the door refuses, and the month stops with nothing read
+   1      × a balance the posts moved is proved again: the old workpaper is never signed, and the break is handed over as open
+   1      × a Workflow whose ID is not its month's does nothing
+   1      × a Workflow for a month with no case file does nothing
+   1      51|   if (!workflow) throw new Error("MONTHLY_CLOSE is not bound, so no mo…
+   1       Tests  55 failed (55)

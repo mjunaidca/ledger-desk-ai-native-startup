@@ -2,7 +2,7 @@
 // The three adapters of the slice.
 import { buildFakeAdapter } from "./adapters/fake";
 import { buildExportFile, buildSpreadsheetExportAdapter } from "./adapters/spreadsheet-export";
-import type { AccountBalance, AgingRow, BooksRef, LedgerLine, LedgerPort, PostedEntry } from "./types";
+import { AdapterError, type AccountBalance, type AdapterName, type AgingRow, type BooksRef, type LedgerLine, type LedgerPort, type PostedEntry } from "./types";
 
 /** One made-up client's books for one month: what every adapter is loaded with in tests. */
 export interface BooksSeed {
@@ -76,6 +76,18 @@ export function spreadsheetExportAdapter(files: ExportFile[]): LedgerPort {
 /** Turns a books seed into the export files a firm would upload. Test helper, so one client loads every way. */
 export function exportFileFrom(seed: BooksSeed): ExportFile {
   return buildExportFile(seed);
+}
+
+/**
+ * Opens the books a client's settings name, out of those this Worker is connected to. There is no
+ * fallback: books that are not connected are refused, never replaced by others.
+ */
+export function chooseAdapter(connected: Partial<Record<AdapterName, (books: BooksRef) => LedgerPort>>): (books: BooksRef, adapter: AdapterName) => LedgerPort {
+  return (books, adapter) => {
+    const open = Object.hasOwn(connected, adapter) ? connected[adapter] : undefined;
+    if (!open) throw new AdapterError("NOT_CONNECTED", "This client's books are not connected here. Nothing was read or posted.");
+    return open(books);
+  };
 }
 
 // Our own ledger is `nativeLedgerAdapter` in adapters/native-postgres.ts. Its tests need a real

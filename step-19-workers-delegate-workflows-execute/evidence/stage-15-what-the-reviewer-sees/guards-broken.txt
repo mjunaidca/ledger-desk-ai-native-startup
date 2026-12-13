@@ -1,0 +1,84 @@
+17 of 17 caught
+
+CAUGHT | the sample is 5 again
+    src/approval/sample.ts
+    fails: of 19 ordinary entries the reviewer reads 19
+    fails: of 20 ordinary entries the reviewer reads 20
+    fails: of 21 ordinary entries the reviewer reads 20
+    fails: of 200 ordinary entries the reviewer reads 20
+
+CAUGHT | the sample never grows past 20
+    src/approval/sample.ts
+    fails: of 201 ordinary entries the reviewer reads 21
+    fails: of 300 ordinary entries the reviewer reads 30
+
+CAUGHT | a changed category takes a place in the sample
+    src/approval/sample.ts
+    fails: an entry with a changed category is read beside the sample, and takes no place in it
+    fails: the text names every changed category with what it was before, and the sample beside it
+    fails: each approval says whether its entry was on the reviewer's list
+
+CAUGHT | nothing is looked for when an entry is drafted
+    src/dsor/door.ts
+    fails: a van repair filed under fuel stays in the batch, and says what the vendor was under before
+    fails: last time: another category, and since then a payment of that bill
+    fails: last time: this category once, and another one since
+    fails: last time: another category, the name typed another way
+
+CAUGHT | a payment of a bill counts as a category
+    src/dsor/category.ts
+    fails: a van repair filed under fuel stays in the batch, and says what the vendor was under before
+    fails: last time: the same category
+    fails: last time: the same category, paid by card and not on account
+    fails: last time: only a payment of the vendor's bill, which has no category
+
+CAUGHT | the vendor is not compared
+    src/dsor/category.ts
+    fails: last time: another category, for another vendor
+
+CAUGHT | any earlier entry is taken, not the latest
+    src/dsor/category.ts
+    fails: last time: another category once, and this one since
+
+CAUGHT | a rejected entry counts as last time
+    src/dsor/category.ts
+    fails: our own entry that still waits counts as last time, and a rejected one does not
+
+CAUGHT | our own waiting entries are not looked at
+    src/dsor/category.ts
+    fails: our own entry that still waits counts as last time, and a rejected one does not
+    fails: the text names every changed category with what it was before, and the sample beside it
+    fails: each approval says whether its entry was on the reviewer's list
+
+CAUGHT | only the entry's own month is looked in
+    src/dsor/category.ts
+    fails: is found a year back, and not thirteen months back
+    fails: the change is kept with the entry, and the approval keeps that the reviewer was given it
+
+CAUGHT | it looks back without an end
+    src/dsor/category.ts
+    fails: is found a year back, and not thirteen months back
+
+CAUGHT | a month an export does not hold stops the entry
+    src/dsor/door.ts
+    fails: an export holds one month: the months before it are not on file, and the entry is still drafted
+
+CAUGHT | the reviewer is not told what the category was
+    src/tools/index.ts
+    fails: the text names every changed category with what it was before, and the sample beside it
+
+CAUGHT | the changed entries are left out of the text
+    src/tools/index.ts
+    fails: the text names every changed category with what it was before, and the sample beside it
+
+CAUGHT | entries approved before come back in the sample
+    src/tools/index.ts
+    fails: entries approved before are not in the next batch's sample
+
+CAUGHT | the approval does not say what was shown
+    src/dsor/door.ts
+    fails: each approval says whether its entry was on the reviewer's list
+
+CAUGHT | every entry is said to have been shown
+    src/dsor/door.ts
+    fails: each approval says whether its entry was on the reviewer's list

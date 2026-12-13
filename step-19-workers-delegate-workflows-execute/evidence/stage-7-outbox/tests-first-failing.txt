@@ -1,0 +1,14 @@
+Error: Cannot find module '../../src/month/outbox' imported from venture/product/test/month/outbox.test.ts
+ Test Files  1 failed (1)
+      Tests  no tests
+     × a month that was opened but not started is held back; once started it waits with its client and month 92ms
+     × is marked once, by the database's own clock, and then no longer waits; two at once mark it once 138ms
+     × another firm neither sees the row nor can mark it 64ms
+     × with no firm set, the function marks nothing 71ms
+     × the app's role has no UPDATE or DELETE on it, only the function 122ms
+     × even the owner cannot unsend a row, change what it says or delete it 73ms
+     × the role behind the function can set that one column and nothing else, cannot log in, and the app cannot become it 61ms
+     × nudges the firm that has a row waiting, and not the other 65ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  8 failed (8)

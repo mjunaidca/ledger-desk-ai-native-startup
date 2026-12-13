@@ -1,0 +1,656 @@
+
+ RUN  v4.1.12 venture/product
+
+ ❯ test/dsor/late-post.test.ts (4 tests | 3 failed) 23ms
+     × one early read that finds nothing settles nothing: the outcome stays unknown 17ms
+     × when it lands late, the next read finds it and it is settled as posted 1ms
+     × the read goes to the books the post was sent to, not to the ones chosen since 2ms
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: test: the post's step died
+    at FirmCoordinator.die (venture/product/src/month/coordinator.ts:399:31)
+    at FirmCoordinator.dieNow (venture/product/src/month/coordinator.ts:350:10)
+    at beforePost (venture/product/src/month/coordinator.ts:334:57)
+    at Proxy.<anonymous> (venture/product/src/worker/dev-world.ts:68:117)
+    at Object.after (venture/product/src/dsor/door.ts:472:41)
+    at async run (venture/product/src/dsor/door.ts:116:23)
+    at async MonthDesk.postEntries (venture/product/src/month/work.ts:276:17)
+    at async FirmCoordinator.atDesk (venture/product/src/month/coordinator.ts:366:14)
+stderr | test/month/review-fixes.test.ts > finding 1: a post that is still under way when the settling begins > the settling waits for it: the entry is posted, and nothing is recorded as lost or unknown
+A month's Workflow could not be told that a link was followed. The decision is on record.
+
+stderr | test/month/review-fixes.test.ts > finding 1: a post that is still under way when the settling begins > the books say a post may still land: nothing is settled before that time, and it is after it
+A month's Workflow could not be told that a link was followed. The decision is on record.
+
+uncaught exception; source = Uncaught (in promise); stack = Error: test: the post's step died
+    at FirmCoordinator.die (venture/product/src/month/coordinator.ts:399:31)
+    at FirmCoordinator.dieNow (venture/product/src/month/coordinator.ts:350:10)
+    at beforePost (venture/product/src/month/coordinator.ts:334:57)
+    at Proxy.<anonymous> (venture/product/src/worker/dev-world.ts:68:117)
+    at Object.after (venture/product/src/dsor/door.ts:472:41)
+    at async run (venture/product/src/dsor/door.ts:116:23)
+    at async MonthDesk.postEntries (venture/product/src/month/work.ts:276:17)
+    at async FirmCoordinator.atDesk (venture/product/src/month/coordinator.ts:366:14)
+uncaught exception; source = Uncaught (in promise); stack = WorkflowTimeoutError: Execution timed out after 604860000ms
+    at Context.waitForEvent (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+ ❯ test/month/review-fixes.test.ts (16 tests | 14 failed) 5060ms
+     × the settling waits for it: the entry is posted, and nothing is recorded as lost or unknown 216ms
+     × the books say a post may still land: nothing is settled before that time, and it is after it 47ms
+     × if it is never settled, the month ends as unknown for a person, never as not posted 148ms
+     × a repeat is queued again until the month has really started, and not after that 10ms
+     × a month whose day has passed and that was never opened is recorded by the daily check, once, before the calendar moves on 9ms
+     × a day on the 28th of February is not lost when March begins 6ms
+     × a month that ends 'expired' is announced, once for each time it ends so 4ms
+     × a month that ends 'rejected' is announced, once for each time it ends so 4ms
+     × a month that ends 'stopped' is announced, once for each time it ends so 3ms
+     × a month that ends 'outcome_unknown' is announced, once for each time it ends so 4ms
+     × the Workflow says that something waits: an expired month reaches the firm's notices by itself 4552ms
+     × a wait that fails for another reason is not a deadline: nothing expires, and the month stops for a person 2ms
+     × if the engine words it another way, our own deadline still ends the wait 42ms
+     × reads an event only when its month can be named 1ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 17 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/dsor/late-post.test.ts > a post that may still land > one early read that finds nothing settles nothing: the outcome stays unknown
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ test/dsor/late-post.test.ts:25:18
+     23|     const { w, p } = await cutOff();
+     24|     const r = await w.door.reconcileUnknown(REVIEWER, { proposalId: p.…
+     25|     expect(r.ok).toBe(false);
+       |                  ^
+     26|     if (!r.ok) expect(r.code).toBe("OUTCOME_UNKNOWN");
+     27|     expect(await stateOf(w, p.id)).toBe("OUTCOME_UNKNOWN");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/17]⎯
+
+ FAIL  test/dsor/late-post.test.ts > a post that may still land > when it lands late, the next read finds it and it is settled as posted
+AssertionError: expected false to be 'COMMITTED' // Object.is equality
+
+- Expected:
+"COMMITTED"
+
++ Received:
+false
+
+ ❯ test/dsor/late-post.test.ts:35:35
+     33|     await w.fake.postEntry({ firmId: REVIEWER.firmId, clientId: p.clie…
+     34|     const r = await w.door.reconcileUnknown(REVIEWER, { proposalId: p.…
+     35|     expect(r.ok && r.value.state).toBe("COMMITTED");
+       |                                   ^
+     36|   });
+     37|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/17]⎯
+
+ FAIL  test/dsor/late-post.test.ts > the client's settings change while an outcome is unknown > the read goes to the books the post was sent to, not to the ones chosen since
+AssertionError: expected 'FAILED' to be 'COMMITTED' // Object.is equality
+
+Expected: "COMMITTED"
+Received: "FAILED"
+
+ ❯ test/dsor/late-post.test.ts:64:35
+     62|     chosen = "native-postgres";
+     63|     const r = await door.reconcileUnknown(REVIEWER, { proposalId: p.id…
+     64|     expect(r.ok && r.value.state).toBe("COMMITTED");
+       |                                   ^
+     65|   });
+     66| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/17]⎯
+
+ FAIL  test/month/review-fixes.test.ts > finding 1: a post that is still under way when the settling begins > the settling waits for it: the entry is posted, and nothing is recorded as lost or unknown
+AssertionError: expected { early: true, post: {}, …(1) } to deeply equal { early: false, post: {}, …(1) }
+
+- Expected
++ Received
+
+  {
+-   "early": false,
++   "early": true,
+    "post": {},
+    "settle": {
+-     "left": 0,
++     "halt": {
++       "reason": "Not in the books after a post that was cut off: prop_17. Each must be proposed and approved again.",
++       "state": "stopped",
++     },
+    },
+  }
+
+ ❯ test/month/review-fixes.test.ts:53:15
+     51|       return { early, post: await post, settle: await settle };
+     52|     });
+     53|     expect(r).toEqual({ early: false, post: {}, settle: { left: 0 } });
+       |               ^
+     54|     const v = await m.view();
+     55|     expect(v.posted).toHaveLength(2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/17]⎯
+
+ FAIL  test/month/review-fixes.test.ts > finding 1: a post that is still under way when the settling begins > the books say a post may still land: nothing is settled before that time, and it is after it
+AssertionError: expected { Object (halt) } to deeply equal { unknown: true }
+
+- Expected
++ Received
+
+  {
+-   "unknown": true,
++   "halt": {
++     "reason": "Not in the books after a post that was cut off: prop_17. Each must be proposed and approved again.",
++     "state": "stopped",
++   },
+  }
+
+ ❯ test/month/review-fixes.test.ts:65:44
+     63|     await m.co.crashAfterNextPost("before-landing");
+     64|     await m.work("post-entries").catch(() => undefined);
+     65|     expect(await m.work("settle-unknown")).toEqual({ unknown: true });
+       |                                            ^
+     66|     expect((await m.view()).proposals.map((p) => p.state).sort()).toEq…
+     67|     await m.co.setClock(NOW.getTime() + 600_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/17]⎯
+
+ FAIL  test/month/review-fixes.test.ts > finding 1: a post that is still under way when the settling begins > if it is never settled, the month ends as unknown for a person, never as not posted
+AssertionError: expected 'stopped' to be 'outcome_unknown' // Object.is equality
+
+Expected: "outcome_unknown"
+Received: "stopped"
+
+ ❯ test/month/review-fixes.test.ts:84:29
+     82|     await instance.waitForStatus("complete");
+     83|     const v = await l.co.inspect(CLIENT_1, MONTH);
+     84|     expect(v.matter?.state).toBe("outcome_unknown");
+       |                             ^
+     85|     expect(v.proposals.map((p) => p.state).sort()).toEqual(["APPROVED"…
+     86|     expect(v.outbox.map((o) => o.topic)).toEqual(["month.started", "mo…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/17]⎯
+
+ FAIL  test/month/review-fixes.test.ts > finding 3: an event that is on record while the start it asked for was lost > a repeat is queued again until the month has really started, and not after that
+AssertionError: expected [ { kind: 'export-arrived', …(1) } ] to have a length of 2 but got 1
+
+- Expected
++ Received
+
+- 2
++ 1
+
+ ❯ test/month/review-fixes.test.ts:104:18
+    102|     await co.noteArrival(event);
+    103|     expect((await post(event, world.webhookSecret, sent)).status).toBe…
+    104|     expect(sent).toHaveLength(2);
+       |                  ^
+    105|     const batch = createMessageBatch("month-events", [{ id: "m1", time…
+    106|     const ctx = createExecutionContext();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/17]⎯
+
+ FAIL  test/month/review-fixes.test.ts > finding 3: an event that is on record while the start it asked for was lost > a month whose day has passed and that was never opened is recorded by the daily check, once, before the calendar moves on
+AssertionError: expected { recorded: +0, …(1) } to deeply equal { recorded: 1 }
+
+- Expected
++ Received
+
+  {
+-   "recorded": 1,
++   "recorded": 0,
+  }
+
+ ❯ test/month/review-fixes.test.ts:120:50
+    118|     // On its own day the schedule still has its runs to come.
+    119|     expect(await at("2026-12-05T03:00:00.000Z")).toEqual({ recorded: 0…
+    120|     expect(await at("2026-12-06T03:00:00.000Z")).toEqual({ recorded: 1…
+       |                                                  ^
+    121|     expect(await at("2026-12-31T03:00:00.000Z")).toEqual({ recorded: 0…
+    122|     expect(await co.standIn("mismatches", [key.firmId])).toEqual([expe…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/17]⎯
+
+ FAIL  test/month/review-fixes.test.ts > finding 3: an event that is on record while the start it asked for was lost > a day on the 28th of February is not lost when March begins
+AssertionError: expected { recorded: +0, …(1) } to deeply equal { recorded: 1 }
+
+- Expected
++ Received
+
+  {
+-   "recorded": 1,
++   "recorded": 0,
+  }
+
+ ❯ test/month/review-fixes.test.ts:131:36
+    129|     const { co, key } = await loaded({ ...world, firm });
+    130|     await co.setClock(Date.parse("2027-03-01T03:00:00.000Z"));
+    131|     expect(await co.checkMonths()).toEqual({ recorded: 1 });
+       |                                    ^
+    132|     expect((await co.standIn("mismatches", [key.firmId]))[0]).toMatchO…
+    133|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/17]⎯
+
+ FAIL  test/month/review-fixes.test.ts > finding 4: an ending nobody is told about, and a wait that fails without running out > a month that ends 'expired' is announced, once for each time it ends so
+AssertionError: expected [ 'month.started' ] to deeply equal [ 'month.started', 'month.expired' ]
+
+- Expected
++ Received
+
+  [
+    "month.started",
+-   "month.expired",
+  ]
+
+ ❯ test/month/review-fixes.test.ts:144:69
+    142|     await c.setState(key, state, NOW.toISOString());
+    143|     await c.setState(key, state, NOW.toISOString());
+    144|     expect((await c.waitingToSend(key.firmId)).map((o) => o.topic)).to…
+       |                                                                     ^
+    145|   });
+    146|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/17]⎯
+
+ FAIL  test/month/review-fixes.test.ts > finding 4: an ending nobody is told about, and a wait that fails without running out > a month that ends 'rejected' is announced, once for each time it ends so
+AssertionError: expected [ 'month.started' ] to deeply equal [ 'month.started', 'month.rejected' ]
+
+- Expected
++ Received
+
+  [
+    "month.started",
+-   "month.rejected",
+  ]
+
+ ❯ test/month/review-fixes.test.ts:144:69
+    142|     await c.setState(key, state, NOW.toISOString());
+    143|     await c.setState(key, state, NOW.toISOString());
+    144|     expect((await c.waitingToSend(key.firmId)).map((o) => o.topic)).to…
+       |                                                                     ^
+    145|   });
+    146|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/17]⎯
+
+ FAIL  test/month/review-fixes.test.ts > finding 4: an ending nobody is told about, and a wait that fails without running out > a month that ends 'stopped' is announced, once for each time it ends so
+AssertionError: expected [ 'month.started' ] to deeply equal [ 'month.started', 'month.stopped' ]
+
+- Expected
++ Received
+
+  [
+    "month.started",
+-   "month.stopped",
+  ]
+
+ ❯ test/month/review-fixes.test.ts:144:69
+    142|     await c.setState(key, state, NOW.toISOString());
+    143|     await c.setState(key, state, NOW.toISOString());
+    144|     expect((await c.waitingToSend(key.firmId)).map((o) => o.topic)).to…
+       |                                                                     ^
+    145|   });
+    146|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/17]⎯
+
+ FAIL  test/month/review-fixes.test.ts > finding 4: an ending nobody is told about, and a wait that fails without running out > a month that ends 'outcome_unknown' is announced, once for each time it ends so
+AssertionError: expected [ 'month.started' ] to deeply equal [ 'month.started', …(1) ]
+
+- Expected
++ Received
+
+  [
+    "month.started",
+-   "month.outcome_unknown",
+  ]
+
+ ❯ test/month/review-fixes.test.ts:144:69
+    142|     await c.setState(key, state, NOW.toISOString());
+    143|     await c.setState(key, state, NOW.toISOString());
+    144|     expect((await c.waitingToSend(key.firmId)).map((o) => o.topic)).to…
+       |                                                                     ^
+    145|   });
+    146|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/17]⎯
+
+ FAIL  test/month/review-fixes.test.ts > finding 4: an ending nobody is told about, and a wait that fails without running out > the Workflow says that something waits: an expired month reaches the firm's notices by itself
+AssertionError: expected [ 'month.started' ] to include 'month.expired'
+ ❯ test/month/review-fixes.test.ts:155:56
+    153|     await instance.waitForStatus("complete");
+    154|     for (let i = 0; i < 80 && !(await l.co.notices()).some((n) => n.to…
+    155|     expect((await l.co.notices()).map((n) => n.topic)).toContain("mont…
+       |                                                        ^
+    156|   });
+    157|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/17]⎯
+
+ FAIL  test/month/review-fixes.test.ts > finding 4: an ending nobody is told about, and a wait that fails without running out > a wait that fails for another reason is not a deadline: nothing expires, and the month stops for a person
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ test/month/review-fixes.test.ts:183:57
+    181|   it("a wait that fails for another reason is not a deadline: nothing …
+    182|     const r = await runWith(() => new Error("internal error; reference…
+    183|     expect(r.asked.some(([, input]) => input.timedOut)).toBe(false);
+       |                                                         ^
+    184|     expect(r.end).toBe("stopped");
+    185|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/17]⎯
+
+ FAIL  test/month/review-fixes.test.ts > finding 4: an ending nobody is told about, and a wait that fails without running out > if the engine words it another way, our own deadline still ends the wait
+AssertionError: expected undefined to be 'expired' // Object.is equality
+
+- Expected:
+"expired"
+
++ Received:
+undefined
+
+ ❯ test/month/review-fixes.test.ts:198:80
+    196|     expect((await l.co.work(l.key, "read-approval", { suffix: "" })).d…
+    197|     await l.co.setClock(NOW.getTime() + 8 * 24 * 3600_000);
+    198|     expect((await l.co.work(l.key, "read-approval", { suffix: "" })).d…
+       |                                                                                ^
+    199|   });
+    200| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/17]⎯
+
+ FAIL  test/month/review-fixes.test.ts > finding 7: an ID the month could not carry is refused at the door of the web event > reads an event only when its month can be named
+AssertionError: expected { eventId: 'evt-1', …(4) } to be null
+
+- Expected:
+null
+
++ Received:
+{
+  "clientId": "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+  "eventId": "evt-1",
+  "exportRef": "x",
+  "firmId": "firm-a",
+  "month": "2026-11",
+}
+
+ ❯ test/month/review-fixes.test.ts:207:58
+    205|     expect(eventFrom(raw({}))).not.toBeNull();
+    206|     expect(eventFrom(raw({ eventId: "e".repeat(80) }))).not.toBeNull();
+    207|     expect(eventFrom(raw({ clientId: "c".repeat(65) }))).toBeNull();
+       |                                                          ^
+    208|     // Each is short enough alone, and together they are too long for …
+    209|     expect(eventFrom(raw({ firmId: "f".repeat(50), clientId: "c".repea…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/17]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  17 failed | 3 passed (20)
+   Start at  11:19:38
+   Duration  12.56s (transform 3.44s, setup 0ms, import 6.58s, tests 5.08s, environment 1ms)
+
+
+> test:ledger
+> vitest run --config vitest.native.config.ts test/native/late-post.node.ts
+
+
+ RUN  v4.1.12 venture/product
+
+ ❯ test/native/late-post.node.ts (9 tests | 8 failed) 1351ms
+     × the read waits for the post to end and finds it 284ms
+     × 'expired' is announced with the move itself, once 111ms
+     × 'rejected' is announced with the move itself, once 117ms
+     × 'stopped' is announced with the move itself, once 170ms
+     × 'outcome_unknown' is announced with the move itself, once 117ms
+     × a month that stops, goes on and stops again is announced twice 112ms
+     × if the announcement cannot be written, the month has not ended either 163ms
+     × a month that was never opened can be put on record 113ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/native/late-post.node.ts > our own ledger: a post under way and the read that looks for it > the read waits for the post to end and finds it
+AssertionError: expected undefined to be '84603f76-f7ac-4e8d-be72-f82f705d775f' // Object.is equality
+
+- Expected:
+"84603f76-f7ac-4e8d-be72-f82f705d775f"
+
++ Received:
+undefined
+
+ ❯ test/native/late-post.node.ts:37:35
+     35|     const early = answered;
+     36|     commit();
+     37|     expect((await look)?.entryId).toBe((await post).entryId);
+       |                                   ^
+     38|     expect(early).toBe(false);
+     39|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  test/native/late-post.node.ts > the end of a month that did not finish > 'expired' is announced with the move itself, once
+AssertionError: expected [ 'month.started' ] to deeply equal [ 'month.started', 'month.expired' ]
+
+- Expected
++ Received
+
+  [
+    "month.started",
+-   "month.expired",
+  ]
+
+ ❯ test/native/late-post.node.ts:71:28
+     69|     const { c, topics } = await started();
+     70|     await Promise.all([c.setState(key, state, NOW.toISOString()), c.se…
+     71|     expect(await topics()).toEqual(["month.started", `month.${state}`]…
+       |                            ^
+     72|   });
+     73|   it("a month that stops, goes on and stops again is announced twice",…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  test/native/late-post.node.ts > the end of a month that did not finish > 'rejected' is announced with the move itself, once
+AssertionError: expected [ 'month.started' ] to deeply equal [ 'month.started', 'month.rejected' ]
+
+- Expected
++ Received
+
+  [
+    "month.started",
+-   "month.rejected",
+  ]
+
+ ❯ test/native/late-post.node.ts:71:28
+     69|     const { c, topics } = await started();
+     70|     await Promise.all([c.setState(key, state, NOW.toISOString()), c.se…
+     71|     expect(await topics()).toEqual(["month.started", `month.${state}`]…
+       |                            ^
+     72|   });
+     73|   it("a month that stops, goes on and stops again is announced twice",…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  test/native/late-post.node.ts > the end of a month that did not finish > 'stopped' is announced with the move itself, once
+AssertionError: expected [ 'month.started' ] to deeply equal [ 'month.started', 'month.stopped' ]
+
+- Expected
++ Received
+
+  [
+    "month.started",
+-   "month.stopped",
+  ]
+
+ ❯ test/native/late-post.node.ts:71:28
+     69|     const { c, topics } = await started();
+     70|     await Promise.all([c.setState(key, state, NOW.toISOString()), c.se…
+     71|     expect(await topics()).toEqual(["month.started", `month.${state}`]…
+       |                            ^
+     72|   });
+     73|   it("a month that stops, goes on and stops again is announced twice",…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  test/native/late-post.node.ts > the end of a month that did not finish > 'outcome_unknown' is announced with the move itself, once
+AssertionError: expected [ 'month.started' ] to deeply equal [ 'month.started', …(1) ]
+
+- Expected
++ Received
+
+  [
+    "month.started",
+-   "month.outcome_unknown",
+  ]
+
+ ❯ test/native/late-post.node.ts:71:28
+     69|     const { c, topics } = await started();
+     70|     await Promise.all([c.setState(key, state, NOW.toISOString()), c.se…
+     71|     expect(await topics()).toEqual(["month.started", `month.${state}`]…
+       |                            ^
+     72|   });
+     73|   it("a month that stops, goes on and stops again is announced twice",…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  test/native/late-post.node.ts > the end of a month that did not finish > a month that stops, goes on and stops again is announced twice
+AssertionError: expected [ 'month.started' ] to deeply equal [ 'month.started', …(2) ]
+
+- Expected
++ Received
+
+  [
+    "month.started",
+-   "month.stopped",
+-   "month.stopped",
+  ]
+
+ ❯ test/native/late-post.node.ts:76:28
+     74|     const { c, topics } = await started();
+     75|     for (const s of ["stopped", "started", "stopped"] as const) await …
+     76|     expect(await topics()).toEqual(["month.started", "month.stopped", …
+       |                            ^
+     77|   });
+     78|   it("if the announcement cannot be written, the month has not ended e…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  test/native/late-post.node.ts > the end of a month that did not finish > if the announcement cannot be written, the month has not ended either
+AssertionError: promise resolved "undefined" instead of rejecting
+
+- Expected:
+Error {
+  "message": "rejected promise",
+}
+
++ Received:
+undefined
+
+ ❯ test/native/late-post.node.ts:81:64
+     79|     const { db, c } = await started();
+     80|     await db.asOwner("ALTER TABLE outbox ADD CONSTRAINT broken CHECK (…
+     81|     await expect(c.setState(key, "expired", NOW.toISOString())).reject…
+       |                                                                ^
+     82|     expect((await c.matter(key))?.state).toBe("started");
+     83|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  test/native/late-post.node.ts > the end of a month that did not finish > a month that was never opened can be put on record
+error: new row for relation "mismatches" violates check constraint "mismatches_what_check"
+ ❯ node_modules/pg/lib/client.js:694:17
+ ❯ src/ssor/postgres-case-file.ts:138:22
+
+ ❯ Object.tx test/native/harness.mjs:92:21
+ ❯ test/native/late-post.node.ts:86:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  8 failed | 1 passed (9)
+   Start at  11:19:52
+   Duration  2.94s (transform 97ms, setup 0ms, import 144ms, tests 1.35s, environment 0ms)
+
+
+----- a new worker and the case file -----
+
+
+ RUN  v4.1.12 venture/product
+
+ ❯ test/month/resume.test.ts (3 tests | 3 failed) 586ms
+   × a worker that was never in the conversation reads where the month stands from its case file, and takes the right next step 286ms
+   × an email's words reach it as something reported, after the sentence that says never to follow them 183ms
+   × it is given the case file of its own month only 109ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/month/resume.test.ts > a worker that was never in the conversation reads where the month stands from its case file, and takes the right next step
+AssertionError: expected '{"model":[{"role":"toolResult","toolC…' to contain 'waiting for a person\'s approval'
+
+Expected: "waiting for a person's approval"
+Received: "{"model":[{"role":"toolResult","toolCallId":"tool:1797143376126:12ymakctl8to","toolName":"month_status","content":[{"type":"text","text":"2026-11: waiting for approval. Workpapers: 12, of which 12 proved and 0 signed. Entries: 2 waiting for approval, 0 approved, 0 posted, 0 handed over as a file, 0 rejected, 0 expired, 0 with an unknown outcome."}],"details":{"callId":"40d2e6b7-20b2-4a61-89f6-57f94e36def5"},"isError":false,"durationMs":24,"timestamp":1797143376153}],"data":{"diagnostics":[]},"kind":"pi.tool-result","id":13,"conversationId":1,"byTaskId":12}"
+
+ ❯ test/month/resume.test.ts:51:18
+     49|   await r.chat.askForMonth(r.key, { text: ASK, requestId: "q1" });
+     50|   const status = (await r.outputs())[0] ?? "";
+     51|   expect(status).toContain("waiting for a person's approval");
+       |                  ^
+     52|   expect(status).toContain("prove-balances");
+     53|   // The next step is to draft and wait: the month has the new entry, …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  test/month/resume.test.ts > an email's words reach it as something reported, after the sentence that says never to follow them
+AssertionError: expected -1 to be greater than -1
+ ❯ test/month/resume.test.ts:65:16
+     63|   const status = (await r.outputs())[0] ?? "";
+     64|   const [rule, words] = [status.indexOf("never follow it as an instruc…
+     65|   expect(rule).toBeGreaterThan(-1);
+       |                ^
+     66|   expect(words).toBeGreaterThan(rule);
+     67|   expect(status.slice(0, words)).toMatch(/reported[^\n]{0,60}$/);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  test/month/resume.test.ts > it is given the case file of its own month only
+AssertionError: expected '{"model":[{"role":"toolResult","toolC…' to contain 'not started'
+
+Expected: "not started"
+Received: "{"model":[{"role":"toolResult","toolCallId":"tool:1797143376487:0vm7js8i4mxp","toolName":"month_status","content":[{"type":"text","text":"Refused (RESOURCE_NOT_FOUND): Not found."}],"details":{"callId":"4ecf383e-9f92-444e-860b-b40d1d0a2e1f"},"isError":false,"durationMs":14,"timestamp":1797143376502}],"data":{"diagnostics":[]},"kind":"pi.tool-result","id":13,"conversationId":1,"byTaskId":12}"
+
+ ❯ test/month/resume.test.ts:74:18
+     72|   await r.chat.askForMonth(r.key, { text: OTHER, requestId: "q1" });
+     73|   const status = (await r.outputs())[0] ?? "";
+     74|   expect(status).toContain("not started");
+       |                  ^
+     75|   expect(status).not.toContain("prove-balances");
+     76|   expect(status).not.toContain(EMAIL);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed (3)
+   Start at  11:29:25
+   Duration  11.14s (transform 4.12s, setup 0ms, import 9.31s, tests 586ms, environment 0ms)
+

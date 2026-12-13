@@ -386,6 +386,7 @@ export function buildSpreadsheetExportAdapter(files: ExportFile[]): LedgerPort {
   return {
     name: "spreadsheet-export",
     canPost: false,
+    landsWithinMs: 0,
     async trialBalance(books, month) {
       const file = open(books, month);
       return read(readTrialBalance(file), file);

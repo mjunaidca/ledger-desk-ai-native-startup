@@ -1,0 +1,36 @@
+Guards broken on purpose, one at a time, 13 December 2026. After each, the file was put back.
+
+1. CAUGHT: a row is marked as sent before it is delivered [outbox.ts]
+     3 failed, first: delivers each row and only then marks it
+2. CAUGHT: one row that fails stops the next [outbox.ts]
+     1 failed, first: a row that cannot be delivered is not marked, the next one still goes, and the failure is reported
+3. CAUGHT: a delivery that failed is reported as fine [outbox.ts]
+     2 failed, first: a row that cannot be delivered is not marked, the next one still goes, and the failure is reported
+4. CAUGHT: a lost message fails the work before it [outbox.ts]
+     1 failed, first: a queue that is down does not fail the work that was done: the row waits for the next scheduled run
+5. CAUGHT: a firm with nothing waiting is nudged [outbox.ts]
+     1 failed, first: the scheduled run asks every firm and nudges only those with something waiting; one that cannot be read holds up nobody
+6. CAUGHT: a start says nothing to the outbox [start.ts]
+     1 failed, first: is announced once when it starts and once when it finishes, and every row ends up marked as sent
+7. CAUGHT: a finished month says nothing to the outbox [monthly-close.ts]
+     1 failed, first: is announced once when it starts and once when it finishes, and every row ends up marked as sent
+8. CAUGHT: an announcement delivered twice is listed twice [coordinator.ts]
+     1 failed, first: a crash after the delivery and before the mark delivers again, and the firm's list still shows it once
+9. CAUGHT: another firm may put a notice on the list [coordinator.ts]
+     1 failed, first: a coordinator takes no notice that names another firm
+10. CAUGHT: a start that never happened is announced [case-file.ts]
+     2 failed, first: a month that was opened but has not really started is not announced yet
+11. CAUGHT: the schedule does not look at the outbox [schedule.ts]
+     1 failed, first: nudges the firm that has a row waiting, and not the other
+12. CAUGHT: a start that never happened is announced, from Postgres [postgres-case-file.ts]
+     1 failed, first: a month that was opened but not started is held back; once started it waits with its client and month
+13. CAUGHT: a row may be marked as sent again [schema.sql]
+     1 failed, first: is marked once, by the database's own clock, and then no longer waits; two at once mark it once
+14. CAUGHT: the owner may change or remove a row [schema.sql]
+     1 failed, first: even the owner cannot unsend a row, change what it says or delete it
+15. CAUGHT: the marking function runs as the owner of the tables [schema.sql]
+     3 failed, first: another firm neither sees the row nor can mark it
+16. CAUGHT: anyone may call the marking function [schema.sql]
+     1 failed, first: the role behind the function can set that one column and nothing else, cannot log in, and the app cannot become it
+17. CAUGHT: the marking role may change every column [schema.sql]
+     1 failed, first: the role behind the function can set that one column and nothing else, cannot log in, and the app cannot become it

@@ -5,6 +5,7 @@
 // The worker never picks the right account itself (A4.4.4), and this file holds no rule: which
 // accounts are holding accounts and which are corrected through a form are the firm's settings
 // for the client, and D3.16 must be in the admitted rulebook or the door refuses.
+import { LIVE } from "../dsor/duplicates";
 import { fromCents, toCents } from "../dsor/money";
 import type { DoorStore } from "../dsor/store";
 import type { AccountBalance, Caller, DocumentInput, Door, EntryInput, LedgerLine, Proposal } from "../dsor/types";
@@ -85,7 +86,7 @@ export async function proposeReclassification(
   if (!month.ok) return question(month.message);
   const cents = toCents(line.amount);
   const lines = [{ account: line.account, amount: fromCents(-cents) }, { account: req.toAccount, amount: fromCents(cents) }];
-  const earlier = month.value.proposals.find((p) => p.entry.ruleId === RECLASSIFICATION_RULE && p.entry.memo.startsWith(memoStart(req.lineId)) && p.state !== "REJECTED" && p.state !== "EXPIRED");
+  const earlier = month.value.proposals.find((p) => p.entry.ruleId === RECLASSIFICATION_RULE && p.entry.memo.startsWith(memoStart(req.lineId)) && LIVE.has(p.state));
   if (earlier) {
     if (JSON.stringify(earlier.entry.lines) === JSON.stringify(lines)) return { status: "proposed", proposal: earlier, questions: [] };
     return question(`Line ${req.lineId} already has a reclassification waiting, to account ${earlier.entry.lines[1]?.account}. The reviewer must reject that one before another is proposed.`);
@@ -112,7 +113,7 @@ export async function proposeReclassification(
     if (proposed.code !== "IDEMPOTENCY_CONFLICT") return { status: "question", questions: [proposed.message], documentId };
     // Someone else's entry for this line got there first. The same move is that entry; a different one must wait.
     const now = await deps.door.month(caller, { clientId: req.clientId, month: req.month });
-    const held = now.ok ? now.value.proposals.find((p) => p.entry.subject === entry.subject && p.state !== "REJECTED" && p.state !== "EXPIRED") : undefined;
+    const held = now.ok ? now.value.proposals.find((p) => p.entry.subject === entry.subject && LIVE.has(p.state)) : undefined;
     if (held && JSON.stringify(held.entry.lines) === JSON.stringify(lines)) return { status: "proposed", proposal: held, questions: [] };
     return { status: "question", questions: [`Line ${req.lineId} already has a reclassification waiting. The reviewer must reject that one before another is proposed.`], documentId };
   }

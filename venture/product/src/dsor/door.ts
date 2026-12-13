@@ -4,23 +4,31 @@
 // idempotency claim, the rules, the matching approval; then the decision is recorded, then the
 // intent, and only then is an adapter asked to do anything. This does not claim full conformance.
 import { readLink, verifyLink } from "../approval/link";
+import { reviewList } from "../approval/sample";
+import { changeSince, earlierOf, monthsBack } from "./category";
+import { matchesInBooks, matchesWaiting, MATCH_TEST, monthsToRead } from "./duplicates";
 import { fingerprintOf, isDecimal, sumCents, toCents } from "./money";
-import { type DoorStore, StoreUnavailable, type StoredProposal } from "./store";
+import { type DoorStore, StoreUnavailable, type StoredProposal, SYSTEM_NAMES } from "./store";
 import {
+  type AdapterName,
   AdapterError,
   type AdmittedRules,
   type ApprovalChannel,
   type BooksRef,
   type Caller,
+  type CategoryChange,
   type DecisionRecord,
   type Door,
   type DoorErr,
   type DoorErrorCode,
   type DoorOk,
   type DoorOutcome,
+  type DoorResult,
   type EntryInput,
   type ExceptionReason,
+  type LedgerLine,
   type LedgerPort,
+  type PossibleDuplicate,
   type MappingCheck,
   type Proposal,
   type RetryClass,
@@ -29,8 +37,8 @@ import {
 
 export interface DoorDeps {
   store: DoorStore;
-  /** Picks the adapter from the client's settings in the store. Never from tool input. */
-  adapterFor(books: BooksRef): LedgerPort;
+  /** Opens the client's books. `adapter` is the name in the client's settings, read by the door itself; never from tool input. */
+  adapterFor(books: BooksRef, adapter: AdapterName): LedgerPort;
   rules: AdmittedRules;
   /** The secret that signs approval links. A Worker secret in the product; a public test value in tests. */
   linkSecret: string;
@@ -55,6 +63,8 @@ const RETRY: Partial<Record<DoorErrorCode, RetryClass>> = {
 
 /** One message for "it does not exist" and "you may not see it", so neither reveals the other (DSOR-ERR-01b). */
 const NOT_FOUND = "Not found.";
+const SAME_COST_CAUSE = "the books now show what looks like the same cost";
+const SAME_COST_SINCE = "The books now show what looks like the same cost, entered after this was drafted. Nothing was posted. The reviewer must decide on it again.";
 
 interface Ctx {
   op: string;
@@ -75,7 +85,25 @@ class Refusal extends Error {
   }
 }
 
+/**
+ * The name on record when code settles an unknown post by reading the books (the founder's decision, 13 December
+ * 2026). It is nobody's account: no firm can list a member whose name starts with "system:", so the door refuses it.
+ */
+export const SETTLING = `${SYSTEM_NAMES}reconciliation`;
+
+/**
+ * The one thing code may do under the system's name. It is kept apart from the door, which the AI's tools are given.
+ * The firm and the client come from the caller's own code, never from input.
+ */
+export interface Settler {
+  settleUnknown(on: { firmId: string; clientId: string; proposalId: string }): Promise<DoorResult<Proposal>>;
+}
+
 export function createDoor(deps: DoorDeps): Door {
+  return createDoorAndSettler(deps).door;
+}
+
+export function createDoorAndSettler(deps: DoorDeps): { door: Door; settler: Settler } {
   const { store, rules } = deps;
   let requests = 0;
   const at = () => deps.now().toISOString();
@@ -84,7 +112,7 @@ export function createDoor(deps: DoorDeps): Door {
   // A rule is admitted by its own number, or as a numbered sub-rule of an admitted document (D2.1.2 under D2.1).
   const isAdmitted = (ruleId: string) => rules.admitted.has(ruleId) || (ruleId.split(".").length === 3 && rules.admitted.has(ruleId.split(".").slice(0, 2).join(".")));
 
-  async function run<T>(op: string, caller: Caller, clientId: string | null, body: (ctx: Ctx) => Promise<{ outcome: DoorOutcome; value: T; decision?: Partial<DecisionRecord>; after?: (decisionId: string) => Promise<DoorOk<T> | DoorErr | void> }>): Promise<DoorOk<T> | DoorErr> {
+  async function run<T>(op: string, caller: Caller, clientId: string | null, body: (ctx: Ctx) => Promise<{ outcome: DoorOutcome; value: T; decision?: Partial<DecisionRecord>; after?: (decisionId: string) => Promise<DoorOk<T> | DoorErr | void> }>, bySystem = false): Promise<DoorOk<T> | DoorErr> {
     const requestId = `req_${++requests}_${crypto.randomUUID()}`;
     const base = { at: at(), operation: op, callerId: caller.userId, firmId: caller.firmId, clientId: null as string | null, ruleIds: [] as string[] };
     const refuse = async (code: DoorErrorCode, message: string, extra: Partial<DecisionRecord> = {}): Promise<DoorErr> => {
@@ -98,11 +126,12 @@ export function createDoor(deps: DoorDeps): Door {
     };
     try {
       // 1 to 3: identity, firm, and the role from our own records, not from the caller's claim.
-      const member = await store.member(caller.firmId, caller.userId);
+      // Only the settler below runs as the system, which is no member and has no assignments.
+      const member = bySystem ? { role: caller.role, kind: caller.kind } : await store.member(caller.firmId, caller.userId);
       if (!member) return await refuse("AUTHORIZATION_DENIED", "You are not a member of this firm.");
       // The second wall: the client must exist in this firm and this person must be assigned to it.
       if (clientId !== null) {
-        const known = (await store.client(caller.firmId, clientId)) && (await store.assigned(caller.firmId, caller.userId, clientId));
+        const known = (await store.client(caller.firmId, clientId)) && (bySystem || (await store.assigned(caller.firmId, caller.userId, clientId)));
         if (!known) return await refuse("RESOURCE_NOT_FOUND", NOT_FOUND, { reason: "client not found in the firm, or the caller is not assigned to it" });
         base.clientId = clientId;
       }
@@ -137,6 +166,8 @@ export function createDoor(deps: DoorDeps): Door {
         return ["VALIDATION_FAILED", e.message];
       case "NOT_FOUND":
         return ["RESOURCE_NOT_FOUND", NOT_FOUND];
+      case "NOT_CONNECTED":
+        return ["UNSUPPORTED_CAPABILITY", e.message];
       case "READ_ONLY":
         return ["UNSUPPORTED_CAPABILITY", "These books are read-only to us."];
       case "TIMEOUT":
@@ -149,7 +180,7 @@ export function createDoor(deps: DoorDeps): Door {
   /** Reads the three balances a reviewer checks for an export: cash, receivables, payables. */
   async function readMappingCheck(ctx: Ctx, clientId: string, month: string): Promise<MappingCheck> {
     const b: BooksRef = { firmId: ctx.caller.firmId, clientId };
-    const tb = await deps.adapterFor(b).trialBalance(b, month);
+    const tb = await (await openBooks(b)).trialBalance(b, month);
     if (!tb.meta.mappingFingerprint) throw new Refusal("UNSUPPORTED_CAPABILITY", "These books are read directly, so there is no column mapping to check.");
     const wanted = (await store.client(ctx.caller.firmId, clientId))?.mappingCheckAccounts ?? [];
     const balances = wanted.map((account) => {
@@ -160,7 +191,53 @@ export function createDoor(deps: DoorDeps): Door {
     return { mappingFingerprint: tb.meta.mappingFingerprint, balances };
   }
 
+  async function openBooks(b: BooksRef): Promise<LedgerPort> {
+    const client = await store.client(b.firmId, b.clientId);
+    if (!client) throw new Refusal("RESOURCE_NOT_FOUND", NOT_FOUND);
+    return deps.adapterFor(b, client.adapter);
+  }
   const books = (ctx: Ctx, clientId: string): BooksRef => ({ firmId: ctx.caller.firmId, clientId });
+
+  /** One month's lines. An export holds one month: the others are not on file, so only the entry's own must be there. */
+  async function linesOf(b: BooksRef, port: LedgerPort, entry: EntryInput, month: string): Promise<LedgerLine[]> {
+    try {
+      return (await port.ledgerLines(b, month)).data;
+    } catch (e) {
+      if (month !== entry.month && e instanceof AdapterError && e.code === "WRONG_EXPORT") return [];
+      throw e;
+    }
+  }
+
+  /** Was the vendor under another category last time? Reads back a month at a time, and stops at the first that has the vendor. */
+  async function categoryChange(b: BooksRef, port: LedgerPort, entry: EntryInput): Promise<CategoryChange | undefined> {
+    if (!entry.vendor) return undefined;
+    for (const month of monthsBack(entry.month)) {
+      const earlier = earlierOf(entry, await linesOf(b, port, entry, month), await store.proposalsFor(b.firmId, b.clientId, month));
+      if (earlier.length) return changeSince(entry, earlier);
+    }
+    return undefined;
+  }
+
+  /**
+   * The rulebook's match test, against the books as they are now. `known` holds our own entries already accounted
+   * for: their lines in the books are not told a second time. Books that cannot be read are an error, never "none".
+   */
+  async function seenInBooks(b: BooksRef, port: LedgerPort, entry: EntryInput, known: string[]): Promise<PossibleDuplicate[]> {
+    if (!entry.vendor) return [];
+    const windowDays = (await store.client(b.firmId, b.clientId))?.matchWindowDays ?? 0;
+    const lines: LedgerLine[] = [];
+    for (const month of monthsToRead(entry, windowDays)) lines.push(...(await linesOf(b, port, entry, month)));
+    const ours = new Set<string>();
+    for (const id of known) ours.add((await store.proposal(b.firmId, id))?.entryId ?? "");
+    return matchesInBooks(entry, lines, windowDays).filter((d) => !ours.has(d.ref));
+  }
+  async function possibleDuplicates(b: BooksRef, port: LedgerPort, entry: EntryInput): Promise<PossibleDuplicate[]> {
+    if (!entry.vendor) return [];
+    const windowDays = (await store.client(b.firmId, b.clientId))?.matchWindowDays ?? 0;
+    const proposals = (await Promise.all(monthsToRead(entry, windowDays).map((m) => store.proposalsFor(b.firmId, b.clientId, m)))).flat();
+    const waiting = matchesWaiting(entry, proposals, windowDays);
+    return [...waiting, ...(await seenInBooks(b, port, entry, waiting.map((d) => d.ref)))];
+  }
 
   /** Loads a proposal the caller may see. Another firm's or an unassigned client's reads as not found. */
   async function visibleProposal(ctx: Ctx, proposalId: string): Promise<StoredProposal> {
@@ -169,6 +246,30 @@ export function createDoor(deps: DoorDeps): Door {
     return p;
   }
   const plain = ({ firmId: _f, entryId: _e, file: _x, ...p }: StoredProposal): Proposal => p;
+
+  /** Settles an unknown outcome by reading the books, and never by posting. Who may ask is checked before this. */
+  async function settle(ctx: Ctx, p: StoredProposal) {
+    const evidence = { clientId: p.clientId, payloadHash: p.payloadHash };
+    if (p.state !== "OUTCOME_UNKNOWN") throw new Refusal("CONFLICT", "This proposal's outcome is not unknown.", evidence);
+    const b = books(ctx, p.clientId);
+    // The books it was sent to, which the client's settings may no longer name.
+    const intent = await store.intentFor(ctx.caller.firmId, p.id);
+    const port = intent ? deps.adapterFor(b, intent.adapter) : await openBooks(b);
+    // Asked before the read: a time that runs out during the read proves nothing about it.
+    const mayStillLand = !!intent && deps.now().getTime() < Date.parse(intent.at) + port.landsWithinMs;
+    const found = await port.findByKey(b, `post:${p.id}`);
+    if (!found && mayStillLand) throw new Refusal("OUTCOME_UNKNOWN", "This entry is not in the books yet, and it may still arrive. Read them again later; nothing is posted until then.", evidence);
+    const to: "COMMITTED" | "FAILED" = found ? "COMMITTED" : "FAILED";
+    return {
+      outcome: "RECONCILED" as const,
+      value: { ...plain(p), state: to },
+      decision: evidence,
+      after: async () => {
+        if (intent) await store.finishIntent(ctx.caller.firmId, intent.id, to);
+        await store.moveProposal(ctx.caller.firmId, p.id, ["OUTCOME_UNKNOWN"], to, ctx.caller.userId, "reconciliation read of the books", found ? { entryId: found.entryId } : undefined);
+      },
+    };
+  }
 
   /** The batch-lane proposals a batch decision names, each checked against its stored hash. */
   async function batchOf(ctx: Ctx, req: { clientId: string; month: string; payloadHashes: Record<string, string> }): Promise<StoredProposal[]> {
@@ -190,7 +291,7 @@ export function createDoor(deps: DoorDeps): Door {
       const check = await verifyLink(channel.token, deps.linkSecret, deps.now().getTime());
       if (!check.ok) throw check.reason === "expired" ? new Refusal("APPROVAL_EXPIRED", "This approval link has expired.") : new Refusal("AUTHORIZATION_DENIED", "This approval link is not valid.");
       const c = check.claims;
-      const sameTarget = c.target.kind === expect.target.kind && (c.target.kind === "batch" || (expect.target.kind === "exception" && c.target.proposalId === expect.target.proposalId));
+      const sameTarget = c.target.kind === expect.target.kind && (c.target.kind === "batch" || (c.target.kind === "exception" && expect.target.kind === "exception" && c.target.proposalId === expect.target.proposalId));
       if (c.reviewerId !== ctx.caller.userId || c.firmId !== ctx.caller.firmId || c.clientId !== expect.clientId || c.month !== expect.month || !sameTarget || c.payloadHash !== expect.payloadHash) {
         throw new Refusal("AUTHORIZATION_DENIED", "This approval link is not for this reviewer and this item.");
       }
@@ -215,7 +316,7 @@ export function createDoor(deps: DoorDeps): Door {
     read: (caller, req) =>
       run("read", caller, req.clientId, async (ctx) => {
         const b = books(ctx, req.clientId);
-        const port = deps.adapterFor(b);
+        const port = await openBooks(b);
         const result =
           req.what === "trial_balance"
             ? await port.trialBalance(b, req.month)
@@ -243,13 +344,19 @@ export function createDoor(deps: DoorDeps): Door {
           throw new Refusal("POLICY_DENIED", "The entry cites a rule that is not in the admitted rulebook.", evidence);
         }
         const [firm, client] = [await store.firm(ctx.caller.firmId), await store.client(ctx.caller.firmId, entry.clientId)];
+        if (!client) throw new Refusal("RESOURCE_NOT_FOUND", NOT_FOUND, evidence);
         const limit = toCents(firm?.exceptionLimit ?? "0.00");
         const largest = entry.lines.map((l) => toCents(l.amount)).reduce((m, c) => ((c < 0n ? -c : c) > m ? (c < 0n ? -c : c) : m), 0n);
         const reasons: ExceptionReason[] = [];
         if (entry.breakId) reasons.push("break");
-        if (entry.vendor && !client?.knownVendors.includes(entry.vendor)) reasons.push("new_vendor");
+        if (entry.vendor && !client.knownVendors.includes(entry.vendor)) reasons.push("new_vendor");
         if (largest > limit) reasons.push("over_limit");
         if (!rules.batchEligible.has(entry.ruleId)) reasons.push("rule_not_batchable");
+        const b = books(ctx, entry.clientId);
+        const port = deps.adapterFor(b, client.adapter);
+        const duplicates = await possibleDuplicates(b, port, entry);
+        const changed = await categoryChange(b, port, entry);
+        if (duplicates.length) reasons.push("possible_duplicate");
         // The decision is recorded first; the entry is saved only after it. A refusal found while
         // saving (the key or the item is already taken) is recorded as its own decision.
         return {
@@ -266,7 +373,10 @@ export function createDoor(deps: DoorDeps): Door {
               state: "PENDING_APPROVAL",
               lane: reasons.length ? "exception" : "batch",
               exceptionReasons: reasons,
+              ...(duplicates.length ? { possibleDuplicates: duplicates } : {}),
+              ...(changed ? { categoryChange: changed } : {}),
               preparedBy: ctx.caller.userId,
+              books: client.adapter,
             }));
             if (claim.status === "conflict") throw new Refusal("IDEMPOTENCY_CONFLICT", "This key was already used for a different entry.", evidence);
             if (claim.status === "taken") throw new Refusal("IDEMPOTENCY_CONFLICT", `A different entry for the same item is already waiting (${claim.proposal.id}). The reviewer must reject it before another is proposed.`, evidence);
@@ -292,9 +402,12 @@ export function createDoor(deps: DoorDeps): Door {
           value: { approved },
           after: async () => {
             // Only batch-lane entries ride in the batch. Exceptions keep waiting for their own approval.
-            for (const p of found.filter((x) => x.lane === "batch")) {
+            const batch = found.filter((x) => x.lane === "batch");
+            const list = reviewList(batch);
+            for (const p of batch) {
               if (p.state === "PENDING_APPROVAL") {
-                await store.recordApproval(ctx.caller.firmId, { proposalId: p.id, approverId: ctx.caller.userId, payloadHash: p.payloadHash, at: at(), expiresAt: now + APPROVAL_TTL_MS });
+                const shown = p.categoryChange ? "category_changed" : list.sample.includes(p) ? "sample" : "not_in_sample";
+                await store.recordApproval(ctx.caller.firmId, { proposalId: p.id, approverId: ctx.caller.userId, payloadHash: p.payloadHash, at: at(), expiresAt: now + APPROVAL_TTL_MS, shown });
                 if (await store.moveProposal(ctx.caller.firmId, p.id, ["PENDING_APPROVAL"], "APPROVED", ctx.caller.userId, "batch approval")) approved.push(p.id);
               } else if ((await store.approval(ctx.caller.firmId, p.id))?.approverId === ctx.caller.userId) {
                 approved.push(p.id); // the same approval arriving twice gets the first's result
@@ -440,7 +553,23 @@ export function createDoor(deps: DoorDeps): Door {
         }
 
         const b = books(ctx, p.clientId);
-        const port = deps.adapterFor(b);
+        // Read once: the books that are checked here are the ones that are opened.
+        const client = await store.client(b.firmId, b.clientId);
+        if (!client) throw refuse("RESOURCE_NOT_FOUND", NOT_FOUND);
+        if (client.adapter !== p.books) {
+          await store.moveProposal(ctx.caller.firmId, p.id, ["APPROVED"], "INVALIDATED", "door", "the client's books are not the ones this was drafted for");
+          throw refuse("STALE_STATE", "The client's books are not the ones this entry was drafted for. Nothing was posted. The reviewer must decide on it again.");
+        }
+        const port = deps.adapterFor(b, client.adapter);
+        // Others write in these books too. What the reviewer was shown is decided; anything that came since is not.
+        const shown = p.possibleDuplicates ?? [];
+        const ours = await Promise.all(shown.filter((d) => d.where === "waiting").map(async (d) => (await store.proposal(b.firmId, d.ref))?.entryId ?? ""));
+        const known = [...shown.filter((d) => d.where === "books").map((d) => d.ref), ...ours.filter((id) => id !== "")];
+        const since = (await seenInBooks(b, port, p.entry, [])).filter((d) => !known.includes(d.ref));
+        if (since.length) {
+          await store.moveProposal(ctx.caller.firmId, p.id, ["APPROVED"], "INVALIDATED", "door", SAME_COST_CAUSE);
+          throw new Refusal("STALE_STATE", SAME_COST_SINCE, { ...evidence, ruleIds: [p.entry.ruleId, MATCH_TEST] });
+        }
         return {
           outcome: "COMMITTED",
           value: { proposalId: p.id } as { proposalId: string; entryId?: string; file?: { name: string; content: string } },
@@ -461,7 +590,8 @@ export function createDoor(deps: DoorDeps): Door {
             // 13: the intent is durable before the adapter is asked.
             const intent = await store.writeIntent(ctx.caller.firmId, { at: at(), proposalId: p.id, operation: "post_entry", payloadHash: p.payloadHash, idempotencyKey: key, adapter: port.name, callerId: ctx.caller.userId });
             try {
-              const posted = await port.postEntry(b, p.entry, key);
+              // The look above can be out of date by now, so the books look once more in the step that writes.
+              const posted = await port.postEntry(b, p.entry, key, { windowDays: client.matchWindowDays, known });
               await store.finishIntent(ctx.caller.firmId, intent.id, "COMMITTED");
               await store.moveProposal(ctx.caller.firmId, p.id, ["EXECUTING"], "COMMITTED", "door", "posted", { entryId: posted.entryId });
               return { ok: true, outcome: "COMMITTED", value: { proposalId: p.id, entryId: posted.entryId }, decisionId, requestId: ctx.requestId };
@@ -471,6 +601,12 @@ export function createDoor(deps: DoorDeps): Door {
                 await store.finishIntent(ctx.caller.firmId, intent.id, "FAILED");
                 await store.moveProposal(ctx.caller.firmId, p.id, ["EXECUTING"], "APPROVED", "door", "access revoked before the post");
                 return fail("CONNECTOR_UNAVAILABLE", "Access to the client's books was revoked. Nothing was posted.");
+              }
+              if (e instanceof AdapterError && e.code === "SAME_COST") {
+                // Someone entered it since the look above. The books refused ours before writing anything.
+                await store.finishIntent(ctx.caller.firmId, intent.id, "FAILED");
+                await store.moveProposal(ctx.caller.firmId, p.id, ["EXECUTING"], "INVALIDATED", "door", SAME_COST_CAUSE);
+                return fail("STALE_STATE", SAME_COST_SINCE);
               }
               if (e instanceof AdapterError && e.code !== "TIMEOUT") {
                 await store.finishIntent(ctx.caller.firmId, intent.id, "FAILED");
@@ -488,30 +624,16 @@ export function createDoor(deps: DoorDeps): Door {
     reconcileUnknown: (caller, req) =>
       run("reconcile_unknown", caller, null, async (ctx) => {
         const p = await visibleProposal(ctx, req.proposalId);
-        const evidence = { clientId: p.clientId, payloadHash: p.payloadHash };
         // DSOR-UNK-04d: an agent must not resolve an unknown outcome.
-        if (ctx.kind !== "human") throw new Refusal("AUTHORIZATION_DENIED", "The AI cannot settle an unknown outcome.", evidence);
-        if (p.state !== "OUTCOME_UNKNOWN") throw new Refusal("CONFLICT", "This proposal's outcome is not unknown.", evidence);
-        const b = books(ctx, p.clientId);
-        const found = await deps.adapterFor(b).findByKey(b, `post:${p.id}`);
-        const intent = await store.intentFor(ctx.caller.firmId, p.id);
-        const to = found ? "COMMITTED" : "FAILED";
-        return {
-          outcome: "RECONCILED",
-          value: { ...plain(p), state: to },
-          decision: evidence,
-          after: async () => {
-            if (intent) await store.finishIntent(ctx.caller.firmId, intent.id, to);
-            await store.moveProposal(ctx.caller.firmId, p.id, ["OUTCOME_UNKNOWN"], to, ctx.caller.userId, "reconciliation read of the books", found ? { entryId: found.entryId } : undefined);
-          },
-        };
+        if (ctx.kind !== "human") throw new Refusal("AUTHORIZATION_DENIED", "The AI cannot settle an unknown outcome.", { clientId: p.clientId, payloadHash: p.payloadHash });
+        return settle(ctx, p);
       }),
 
     confirmSource: (caller, req) =>
       run("confirm_source", caller, req.clientId, async (ctx) => {
         if (ctx.kind !== "human" || ctx.role !== "reviewer") throw new Refusal("AUTHORIZATION_DENIED", "Only the firm's reviewer can confirm a source.");
         const b = books(ctx, req.clientId);
-        const now = await deps.adapterFor(b).trialBalance(b, req.month);
+        const now = await (await openBooks(b)).trialBalance(b, req.month);
         if (now.meta.fingerprint !== req.fingerprint) throw new Refusal("STALE_STATE", "That is not the export on file. Read it again and confirm what you see.");
         if (now.meta.mappingFingerprint && !(await store.mappingConfirmed(ctx.caller.firmId, req.clientId, now.meta.mappingFingerprint))) {
           throw new Refusal("POLICY_DENIED", "Check the column mapping first: tick the three known balances.");
@@ -569,7 +691,15 @@ export function createDoor(deps: DoorDeps): Door {
         return { outcome: "SIGNED", value: { workpaperId: w.id, signedBy: ctx.caller.userId }, decision: evidence, after: async () => store.signWorkpaper(ctx.caller.firmId, w.id, ctx.caller.userId, at()) };
       }),
   };
-  return door;
+  const settler: Settler = {
+    settleUnknown: ({ firmId, clientId, proposalId }) =>
+      run("reconcile_unknown", { userId: SETTLING, firmId, role: "preparer", kind: "ai" }, clientId, async (ctx) => {
+        const p = await store.proposal(firmId, proposalId);
+        if (!p || p.clientId !== clientId) throw new Refusal("RESOURCE_NOT_FOUND", NOT_FOUND, { reason: "proposal not found, or for another client" });
+        return settle(ctx, p);
+      }, true),
+  };
+  return { door, settler };
 }
 
 /** The approved entry as a small CSV file, for a firm to enter into books we only read. */

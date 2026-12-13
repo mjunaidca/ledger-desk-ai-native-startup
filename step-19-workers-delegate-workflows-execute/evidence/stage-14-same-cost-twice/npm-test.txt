@@ -1,0 +1,436 @@
+
+> test
+> vitest run && vitest run --config vitest.native.config.ts
+
+
+ RUN  v4.1.12 venture/product
+
+uncaught exception; source = Uncaught (in promise); stack = Error: This coordinator belongs to another firm.
+    at FirmCoordinator.own (venture/product/src/month/coordinator.ts:79:41)
+    at FirmCoordinator.notify (venture/product/src/month/coordinator.ts:258:10)
+    at file://venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: This firm has no such client.
+    at FirmCoordinator.acquire (venture/product/src/month/coordinator.ts:113:68)
+uncaught exception; source = Uncaught (in promise); stack = NonRetryableError: This Workflow's ID is not its month's.
+    at MonthlyClose.run (venture/product/src/month/monthly-close.ts:32:56)
+    at file://venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:595:100
+    at patchAndRunWithHandlerContext (file://venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:264:29)
+    at Wrapper.run (file://venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:595:46)
+uncaught exception; source = Uncaught (in promise); stack = Error: This is not an amount in US dollars with at most six decimal places.
+    at toMicros (venture/product/src/month/budget.ts:9:17)
+    at FirmCoordinator.charge (venture/product/src/month/coordinator.ts:160:18)
+    at file://venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: A charge needs an amount above zero.
+    at FirmCoordinator.charge (venture/product/src/month/coordinator.ts:161:28)
+    at file://venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: A charge needs an amount above zero.
+    at FirmCoordinator.charge (venture/product/src/month/coordinator.ts:161:28)
+    at file://venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: This is not an amount in US dollars with at most six decimal places.
+    at toMicros (venture/product/src/month/budget.ts:9:17)
+    at FirmCoordinator.charge (venture/product/src/month/coordinator.ts:160:18)
+    at file://venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: This is not an amount in US dollars with at most six decimal places.
+    at toMicros (venture/product/src/month/budget.ts:9:17)
+    at FirmCoordinator.charge (venture/product/src/month/coordinator.ts:160:18)
+    at file://venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: This is not an amount in US dollars with at most six decimal places.
+    at toMicros (venture/product/src/month/budget.ts:9:17)
+    at FirmCoordinator.charge (venture/product/src/month/coordinator.ts:160:18)
+    at file://venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = NonRetryableError: There is no case file for this month.
+    at MonthlyClose.run (venture/product/src/month/monthly-close.ts:39:27)
+uncaught exception; source = Uncaught (in promise); stack = Error: This is not an amount in US dollars with at most six decimal places.
+    at toMicros (venture/product/src/month/budget.ts:9:17)
+    at FirmCoordinator.charge (venture/product/src/month/coordinator.ts:160:18)
+    at file://venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: Only a reviewer can let the firm's work go on.
+    at FirmCoordinator.resume (venture/product/src/month/coordinator.ts:144:60)
+uncaught exception; source = Uncaught (in promise); stack = Error: Only a person of this firm can use the stop switch.
+    at FirmCoordinator.person (venture/product/src/month/coordinator.ts:133:36)
+    at async FirmCoordinator.stop (venture/product/src/month/coordinator.ts:140:5)
+uncaught exception; source = Uncaught (in promise); stack = Error: Only a person of this firm can use the stop switch.
+    at FirmCoordinator.person (venture/product/src/month/coordinator.ts:133:36)
+    at async FirmCoordinator.resume (venture/product/src/month/coordinator.ts:144:10)
+uncaught exception; source = Uncaught (in promise); stack = Error: This coordinator belongs to another firm.
+    at FirmCoordinator.own (venture/product/src/month/coordinator.ts:79:41)
+    at FirmCoordinator.atDesk (venture/product/src/month/coordinator.ts:367:10)
+    at run (venture/product/src/month/coordinator.ts:402:28)
+    at FirmCoordinator.work (venture/product/src/month/coordinator.ts:408:41)
+    at file://venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: Only a person of this firm can use the stop switch.
+    at FirmCoordinator.person (venture/product/src/month/coordinator.ts:133:36)
+    at async FirmCoordinator.stop (venture/product/src/month/coordinator.ts:140:5)
+uncaught exception; source = Uncaught (in promise); stack = Error: This coordinator belongs to another firm.
+    at FirmCoordinator.own (venture/product/src/month/coordinator.ts:79:41)
+    at FirmCoordinator.devWorld (venture/product/src/month/coordinator.ts:475:10)
+    at file://venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: Only a person of this firm can use the stop switch.
+    at FirmCoordinator.person (venture/product/src/month/coordinator.ts:133:36)
+    at async FirmCoordinator.resume (venture/product/src/month/coordinator.ts:144:10)
+uncaught exception; source = Uncaught (in promise); stack = Error: This coordinator belongs to another firm.
+    at FirmCoordinator.own (venture/product/src/month/coordinator.ts:79:41)
+    at FirmCoordinator.atDesk (venture/product/src/month/coordinator.ts:367:10)
+    at run (venture/product/src/month/coordinator.ts:402:28)
+    at FirmCoordinator.work (venture/product/src/month/coordinator.ts:408:41)
+    at file://venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: This coordinator belongs to another firm.
+    at FirmCoordinator.own (venture/product/src/month/coordinator.ts:79:41)
+    at FirmCoordinator.setUp (venture/product/src/month/coordinator.ts:510:10)
+    at file://venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: This coordinator belongs to another firm.
+    at FirmCoordinator.own (venture/product/src/month/coordinator.ts:79:41)
+    at FirmCoordinator.standIn (venture/product/src/month/coordinator.ts:194:10)
+    at file://venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: This coordinator belongs to another firm.
+    at FirmCoordinator.own (venture/product/src/month/coordinator.ts:79:41)
+    at FirmCoordinator.standIn (venture/product/src/month/coordinator.ts:194:10)
+    at file://venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = WorkflowTimeoutError: Execution timed out after 604860000ms
+    at Context.waitForEvent (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = WorkflowTimeoutError: Execution timed out after 604860000ms
+    at Context.waitForEvent (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+uncaught exception; source = Uncaught (in promise); stack = WorkflowTimeoutError: Execution timed out after 604860000ms
+    at Context.waitForEvent (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: test: the post's step died
+    at FirmCoordinator.die (venture/product/src/month/coordinator.ts:412:31)
+    at FirmCoordinator.dieNow (venture/product/src/month/coordinator.ts:361:10)
+    at Object.afterPost (venture/product/src/month/coordinator.ts:348:36)
+    at venture/product/src/worker/dev-world.ts:64:42
+    at venture/product/src/worker/dev-world.ts:47:19
+uncaught exception; source = Uncaught (in promise); stack = Error: test: the post's step died
+    at FirmCoordinator.die (venture/product/src/month/coordinator.ts:412:31)
+    at FirmCoordinator.dieNow (venture/product/src/month/coordinator.ts:361:10)
+    at Object.afterPost (venture/product/src/month/coordinator.ts:348:36)
+    at venture/product/src/worker/dev-world.ts:64:42
+    at venture/product/src/worker/dev-world.ts:47:19
+uncaught exception; source = Uncaught (in promise); stack = Error: test: the post's step died
+    at FirmCoordinator.die (venture/product/src/month/coordinator.ts:412:31)
+    at FirmCoordinator.dieNow (venture/product/src/month/coordinator.ts:361:10)
+    at Object.afterPost (venture/product/src/month/coordinator.ts:348:36)
+    at venture/product/src/worker/dev-world.ts:64:42
+    at venture/product/src/worker/dev-world.ts:47:19
+An RPC result was not disposed properly. One of the RPC calls you made expects you to call dispose() on the return value, but you didn't do so. You cannot rely on the garbage collector for this because it may take arbitrarily long before actually collecting unreachable objects.
+uncaught exception; source = Uncaught (in promise); stack = WorkflowTimeoutError: Execution timed out after 604860000ms
+    at Context.waitForEvent (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+uncaught exception; exception = workerd/api/actor-state.c++:1268: failed: broken.outputGateBroken; jsg.Error: Aborting engine: User called restart
+stack: 1059f40ff
+uncaught exception; exception = workerd/api/actor-state.c++:1268: failed: broken.outputGateBroken; jsg.Error: Aborting engine: User called restart
+stack: 1059f40ff
+uncaught exception; exception = workerd/api/actor-state.c++:1268: failed: broken.outputGateBroken; jsg.Error: Aborting engine: User called restart
+stack: 1059f40ff
+uncaught exception; source = Uncaught (in promise); stack = Error: the door could not be reached
+    at doWrapper (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2439:30)
+    at async Context.do (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2763:17)
+An RPC result was not disposed properly. One of the RPC calls you made expects you to call dispose() on the return value, but you didn't do so. You cannot rely on the garbage collector for this because it may take arbitrarily long before actually collecting unreachable objects.
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; exception = workerd/api/actor-state.c++:1268: failed: broken.outputGateBroken; jsg.Error: Aborting engine: User called restart
+stack: 1018340ff
+uncaught exception; exception = workerd/api/actor-state.c++:1268: failed: broken.outputGateBroken; jsg.Error: Aborting engine: User called restart
+stack: 1018340ff
+uncaught exception; exception = workerd/api/actor-state.c++:1268: failed: broken.outputGateBroken; jsg.Error: Aborting engine: User called restart
+stack: 1018340ff
+uncaught exception; source = Uncaught (in promise); stack = Error: The month's worker cannot do this to the books.
+    at FirmCoordinator.shared (venture/product/src/month/coordinator.ts:486:56)
+    at file://venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: This coordinator belongs to another firm.
+    at FirmCoordinator.own (venture/product/src/month/coordinator.ts:79:41)
+    at FirmCoordinator.shared (venture/product/src/month/coordinator.ts:484:10)
+    at file://venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; exception = workerd/api/actor-state.c++:1268: failed: broken.outputGateBroken; jsg.Error: test: the object was killed during a post
+stack: 1018340ff
+uncaught exception; exception = workerd/api/actor-state.c++:1268: failed: broken.outputGateBroken; jsg.Error: test: the object was killed during a post
+stack: 1018340ff
+uncaught exception; source = Uncaught (in promise); stack = Error: test: the post's step died
+    at FirmCoordinator.die (venture/product/src/month/coordinator.ts:412:31)
+    at FirmCoordinator.dieNow (venture/product/src/month/coordinator.ts:361:10)
+    at beforePost (venture/product/src/month/coordinator.ts:345:57)
+    at Proxy.<anonymous> (venture/product/src/worker/dev-world.ts:68:117)
+    at Object.after (venture/product/src/dsor/door.ts:558:41)
+    at async run (venture/product/src/dsor/door.ts:139:23)
+    at async MonthDesk.postEntries (venture/product/src/month/work.ts:279:17)
+    at async FirmCoordinator.atDesk (venture/product/src/month/coordinator.ts:377:14)
+uncaught exception; source = Uncaught (in promise); stack = Error: test: the post's step died
+    at FirmCoordinator.die (venture/product/src/month/coordinator.ts:412:31)
+    at FirmCoordinator.dieNow (venture/product/src/month/coordinator.ts:361:10)
+    at Object.afterPost (venture/product/src/month/coordinator.ts:348:36)
+    at venture/product/src/worker/dev-world.ts:64:42
+    at venture/product/src/worker/dev-world.ts:47:19
+uncaught exception; source = Uncaught (in promise); stack = Error: the books do not answer
+    at doWrapper (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2439:30)
+    at async Context.do (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2763:17)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: the door could not be reached
+    at doWrapper (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2439:30)
+    at async Context.do (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2763:17)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: test: the post's step died
+    at FirmCoordinator.die (venture/product/src/month/coordinator.ts:412:31)
+    at FirmCoordinator.dieNow (venture/product/src/month/coordinator.ts:361:10)
+    at Object.afterPost (venture/product/src/month/coordinator.ts:348:36)
+    at venture/product/src/worker/dev-world.ts:64:42
+    at venture/product/src/worker/dev-world.ts:47:19
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; exception = workerd/api/actor-state.c++:1268: failed: broken.outputGateBroken; jsg.Error: Aborting engine: User called restart
+stack: 1018340ff
+uncaught exception; exception = workerd/api/actor-state.c++:1268: failed: broken.outputGateBroken; jsg.Error: Aborting engine: User called restart
+stack: 1018340ff
+uncaught exception; exception = workerd/api/actor-state.c++:1268: failed: broken.outputGateBroken; jsg.Error: Aborting engine: User called restart
+stack: 1018340ff
+uncaught exception; exception = workerd/api/actor-state.c++:1268: failed: broken.outputGateBroken; jsg.Error: Aborting engine: User called restart
+stack: 1018340ff
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = TypeError: The RPC receiver does not implement the method "entryArrived".
+    at getDurableObjectRPCProperty (file://venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:517:42)
+    at async file://venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:368:21
+uncaught exception; source = Uncaught (in promise); stack = Error: There is no such entry in this month.
+    at MonthDesk.arrived (venture/product/src/month/work.ts:431:85)
+    at async FirmCoordinator.atDesk (venture/product/src/month/coordinator.ts:377:14)
+uncaught exception; source = Uncaught (in promise); stack = Error: There is no such entry in this month.
+    at MonthDesk.arrived (venture/product/src/month/work.ts:431:85)
+    at async FirmCoordinator.atDesk (venture/product/src/month/coordinator.ts:377:14)
+uncaught exception; source = Uncaught (in promise); stack = Error: This coordinator belongs to another firm.
+    at FirmCoordinator.own (venture/product/src/month/coordinator.ts:79:41)
+    at FirmCoordinator.atDesk (venture/product/src/month/coordinator.ts:367:10)
+    at venture/product/src/month/coordinator.ts:452:44
+uncaught exception; exception = workerd/api/actor-state.c++:1268: failed: broken.outputGateBroken; jsg.Error: test: stopped after the post landed
+stack: 1057bc0ff
+uncaught exception; exception = workerd/api/actor-state.c++:1268: failed: broken.outputGateBroken; jsg.Error: test: stopped after the post landed
+stack: 1057bc0ff
+NOSENTRY SQLite alarm overdue, running despite AlarmManager mismatch; scheduledTime = 1797158399.918s; localAlarmTime = 1797158399.93s; currentTime = 1797158399.930699s; actorId = ef402a02cef365d8ff63026c4965c102219dd3e4397b3aa92cfabb182cf955c3
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: test: the post's step died
+    at FirmCoordinator.die (venture/product/src/month/coordinator.ts:412:31)
+    at FirmCoordinator.dieNow (venture/product/src/month/coordinator.ts:361:10)
+    at beforePost (venture/product/src/month/coordinator.ts:345:57)
+    at Proxy.<anonymous> (venture/product/src/worker/dev-world.ts:68:117)
+    at Object.after (venture/product/src/dsor/door.ts:558:41)
+    at async run (venture/product/src/dsor/door.ts:139:23)
+    at async MonthDesk.postEntries (venture/product/src/month/work.ts:279:17)
+    at async FirmCoordinator.atDesk (venture/product/src/month/coordinator.ts:377:14)
+uncaught exception; source = Uncaught (in promise); stack = Error: test: the post's step died
+    at FirmCoordinator.die (venture/product/src/month/coordinator.ts:412:31)
+    at FirmCoordinator.dieNow (venture/product/src/month/coordinator.ts:361:10)
+    at beforePost (venture/product/src/month/coordinator.ts:345:57)
+    at Proxy.<anonymous> (venture/product/src/worker/dev-world.ts:68:117)
+    at Object.after (venture/product/src/dsor/door.ts:558:41)
+    at async run (venture/product/src/dsor/door.ts:139:23)
+    at async MonthDesk.postEntries (venture/product/src/month/work.ts:279:17)
+    at async FirmCoordinator.atDesk (venture/product/src/month/coordinator.ts:377:14)
+uncaught exception; source = Uncaught (in promise); stack = Error: The check could not finish 1 of 1 months. Nothing is recorded about them.
+    at checkFirm (venture/product/src/month/check.ts:96:25)
+    at async FirmCoordinator.checkMonths (venture/product/src/month/coordinator.ts:298:14)
+uncaught exception; source = Uncaught (in promise); stack = WorkflowTimeoutError: Execution timed out after 604860000ms
+    at Context.waitForEvent (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+uncaught exception; source = Uncaught (in promise); stack = Error: (instance.already_exists) Workflow instance with id "close-createonce-1797158402986" already exists
+    at createBindingError (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:1386:10)
+    at duplicateInstanceError (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:1438:10)
+    at WorkflowBinding.create (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4759:13)
+uncaught exception; source = Uncaught (in promise); stack = NonRetryableError: This Workflow's ID is not its month's.
+    at MonthlyClose.run (venture/product/src/month/monthly-close.ts:32:56)
+    at file://venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:595:100
+    at patchAndRunWithHandlerContext (file://venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:264:29)
+    at Wrapper.run (file://venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:595:46)
+uncaught exception; source = Uncaught (in promise); stack = Error: This firm has no such client.
+    at FirmCoordinator.acquire (venture/product/src/month/coordinator.ts:113:68)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: test: the post's step died
+    at FirmCoordinator.die (venture/product/src/month/coordinator.ts:412:31)
+    at FirmCoordinator.dieNow (venture/product/src/month/coordinator.ts:361:10)
+    at Object.afterPost (venture/product/src/month/coordinator.ts:348:36)
+    at venture/product/src/worker/dev-world.ts:64:42
+    at venture/product/src/worker/dev-world.ts:47:19
+
+ Test Files  32 passed (32)
+      Tests  542 passed (542)
+   Start at  15:39:45
+   Duration  20.32s (transform 18.37s, setup 0ms, import 87.98s, tests 26.23s, environment 2ms)
+
+
+ RUN  v4.1.12 venture/product
+
+
+ Test Files  13 passed (13)
+      Tests  202 passed (202)
+   Start at  15:40:06
+   Duration  37.96s (transform 553ms, setup 0ms, import 1.12s, tests 154.73s, environment 1ms)
+

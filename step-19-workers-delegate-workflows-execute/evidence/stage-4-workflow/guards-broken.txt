@@ -1,0 +1,112 @@
+Guards broken on purpose, Stage 4, 13 December 2026. One guard is taken out, the Workflow tests run, the guard goes back.
+
+FIRST RUN (cut off during guard 26, which was left broken and then put back)
+
+1. CAUGHT: the stop switch does not hold back posting [work.ts]
+     2 failed, first: a stopped firm's month does no new work at any step, but may still settle and read what was decided
+2. CAUGHT: the budget is not asked before the worker is [work.ts]
+     1 failed, first: a month over the firm's budget asks no worker for anything new
+3. CAUGHT: a month that is over runs again [work.ts]
+     1 failed, first: a finished month that runs again changes nothing
+4. CAUGHT: the Workflow does not record "started" itself [work.ts]
+     1 failed, first: a start that died right after creating the Workflow: the month records 'started' itself, and no second start is possible
+5. CAUGHT: no decision in the case file before a post [work.ts]
+     2 failed, first: failure test 14: every post has a decision in the case file, recorded before it, naming the rules and the rulebook build
+6. NOT CAUGHT: posting goes on while one outcome is unknown [work.ts]
+7. CAUGHT: a new attempt name each time [work.ts]
+     4 failed, first: the whole object is killed after the post lands: the entry is in the books once, and the rest are posted
+8. CAUGHT: every settled entry is called landed [work.ts]
+     1 failed, first: the step died and the entry never landed: the read says so, nothing is posted in its place, and the month stops for a person
+9. CAUGHT: an entry that never landed does not stop the month [work.ts]
+     1 failed, first: the step died and the entry never landed: the read says so, nothing is posted in its place, and the month stops for a person
+10. CAUGHT: balances are not read again after the posts [work.ts]
+     5 failed, first: posts each approved entry once, waits for the signature, then finishes and announces it
+11. CAUGHT: old workpapers are handed over beside the new [work.ts]
+     1 failed, first: a balance the posts moved is proved again: the old workpaper is never signed, and the break is handed over as open
+12. CAUGHT: a month waits for a signature on nothing [work.ts]
+     1 failed, first: with no balance that can be signed, the month stops and says so; it does not wait for a signature on nothing
+13. CAUGHT: anyone may use a signing link [work.ts]
+     1 failed, first: a link made for one reviewer does nothing for another person, for the approval and for the signature
+14. CAUGHT: any link does anything [work.ts]
+     1 failed, first: an approval link cannot sign, and a signing link cannot approve
+15. NOT CAUGHT: a link works when the month is not waiting [work.ts]
+16. NOT CAUGHT: links stay open after the month has ended [work.ts]
+17. CAUGHT: a used link is not marked [work.ts]
+     10 failed, first: an event that could not be delivered does not lose the approval, and following the link again wakes the month
+18. CAUGHT: the end of the wait is believed before the door [work.ts]
+     2 failed, first: an approval that lands just as the wait runs out counts: the month is not called expired
+19. CAUGHT: an event is believed without a decision [work.ts]
+     1 failed, first: an event with no approval behind it posts nothing, and the month goes on waiting
+20. CAUGHT: the door is not told that entries expired [work.ts]
+     1 failed, first: a link past its own deadline is refused even while the month still waits
+21. CAUGHT: an expiry is not recorded [work.ts]
+     2 failed, first: an exception nobody answered: what was approved is posted, and the month ends as expired, not finished
+22. CAUGHT: the wait ends before the link does [work.ts]
+     1 failed, first: the month waits a little longer than the link lives, so a timely answer is never cut off
+23. CAUGHT: "finished" is never recorded [work.ts]
+     5 failed, first: a finished month that runs again changes nothing
+24. NOT CAUGHT: a document is recorded as observed [work.ts]
+25. CAUGHT: the worker's words are recorded as fact [work.ts]
+     1 failed, first: the worker cannot open an approval or post from inside the month: those belong to the Workflow
+
+SECOND RUN (the four not caught above, with new tests, and guards 26 to 46)
+
+6. CAUGHT: posting goes on while one outcome is unknown [work.ts]
+     1 failed, first: while one entry's outcome is unknown, asking to post again sends nothing more
+15. CAUGHT: a link works when the month is not waiting [work.ts]
+     1 failed, first: a month that has stopped takes no answer, though its link is still open
+16. CAUGHT: links stay open after the month has ended [work.ts]
+     1 failed, first: after the month has ended, an exception's unused link approves nothing
+24. CAUGHT: a document is recorded as observed [work.ts]
+     1 failed, first: a document is recorded as reported and the books as observed
+26. CAUGHT: a stop leaves no record [work.ts]
+     1 failed, first: pulled while a month waits: the approval is still taken, and the post that would follow never starts
+27. NOT CAUGHT: the link is put in the case file [work.ts]
+28. CAUGHT: any Workflow ID is accepted [monthly-close.ts]
+     1 failed, first: a Workflow whose ID is not its month's does nothing
+29. CAUGHT: a missing case file is ignored [monthly-close.ts]
+     1 failed, first: a Workflow for a month with no case file does nothing
+30. NOT CAUGHT: the post step may be tried again [monthly-close.ts]
+31. CAUGHT: a cut-off post is taken as done [monthly-close.ts]
+     7 failed, first: the rerun posts nothing new: each entry is in the books exactly once
+32. CAUGHT: an unanswered exception is forgotten [monthly-close.ts]
+     3 failed, first: an exception nobody answered: what was approved is posted, and the month ends as expired, not finished
+33. CAUGHT: a rejected batch carries on [monthly-close.ts]
+     3 failed, first: a rejection ends the month cleanly with nothing posted
+34. CAUGHT: a failed settling is called stopped [monthly-close.ts]
+     1 failed, first: the read that should settle it keeps failing: the month says the outcome is unknown, and posts nothing more
+35. CAUGHT: a failed post step carries on posting [monthly-close.ts]
+     1 failed, first: the post step is never retried by the Workflow: an error from the door runs it once, not three times
+36. CAUGHT: one connection is kept for the whole month [monthly-close.ts]
+     1 failed, first: the whole object is killed after the post lands: the entry is in the books once, and the rest are posted
+37. CAUGHT: the end of a wait is not caught as one [monthly-close.ts]
+     3 failed, first: the wait runs out: the Workflow finishes without an error, the month is 'expired', nothing is posted
+38. CAUGHT: an unsigned month is finished [monthly-close.ts]
+     1 failed, first: a signature that never comes leaves the posts in place and the month 'expired', never 'finished'
+39. NOT CAUGHT: a link and the end of the wait are not taken in turn [coordinator.ts]
+40. NOT CAUGHT: two post requests race [coordinator.ts]
+41. NOT CAUGHT: another firm's month is worked on [coordinator.ts]
+42. CAUGHT: another firm's world is given out [coordinator.ts]
+     1 failed, first: a coordinator refuses another firm's month
+43. CAUGHT: a lost message loses the answer [coordinator.ts]
+     7 failed, first: an approval that lands just as the wait runs out counts: the month is not called expired
+44. CAUGHT: following a link again wakes nobody [coordinator.ts]
+     1 failed, first: an event that could not be delivered does not lose the approval, and following the link again wakes the month
+45. CAUGHT: the month's worker may post [coordinator.ts]
+     1 failed, first: the coordinator lets it read the books, and refuses a post outright
+46. NOT CAUGHT: the month's worker has every tool [close-worker.ts]
+
+THIRD RUN (the six not caught in the second run, with new tests)
+
+27. CAUGHT: the link is put in the case file [work.ts]
+     1 failed, first: no link ever reaches the case file
+30. CAUGHT: the post step may be tried again [monthly-close.ts]
+     1 failed, first: the post step fails once: the Workflow does not try it again, posts nothing, and stops for a person
+39. CAUGHT: a link and the end of the wait are not taken in turn [coordinator.ts]
+     1 failed, first: the same, begun in the same instant inside the coordinator, in both orders
+40. CAUGHT: two post requests race [coordinator.ts]
+     1 failed, first: two requests to post that begin in the same instant: the second joins the first
+41. CAUGHT: another firm's month is worked on [coordinator.ts]
+     1 failed, first: a coordinator refuses another firm's month
+46. CAUGHT: the month's worker has every tool [close-worker.ts]
+     1 failed, first: the worker cannot open an approval or post from inside the month: those belong to the Workflow

@@ -1,0 +1,35 @@
+Guards broken on purpose, one at a time, 13 December 2026. After each, the file was put back.
+
+1. CAUGHT: the arrival wakes nobody [coordinator.ts]
+     5 failed, first: a routine one joins the batch: the batch gets a new link, and the old one approves nothing
+2. CAUGHT: every arrival sends its own message [coordinator.ts]
+     1 failed, first: told twice before it has looked, the month is woken once
+3. CAUGHT: the mark is never cleared, so the month is woken once and never again [work.ts]
+     1 failed, first: told twice before it has looked, the month is woken once
+4. CAUGHT: the month does not say that an entry waits [work.ts]
+     6 failed, first: a routine one joins the batch: the batch gets a new link, and the old one approves nothing
+5. CAUGHT: the link of a batch that has grown still counts [work.ts]
+     2 failed, first: a routine one joins the batch: the batch gets a new link, and the old one approves nothing
+6. CAUGHT: a month is signed while an entry waits [work.ts]
+     1 failed, first: the month was never told: the signature is refused, because an entry nobody was asked about is waiting
+7. CAUGHT: an entry of another client is taken as this month's [work.ts]
+     1 failed, first: an entry that is not in the door's records for this month is refused, and nothing is noted
+8. CAUGHT: a finished month takes entries [work.ts]
+     1 failed, first: a finished month: nothing is drafted, and the person is told
+9. CAUGHT: a stopped firm takes entries [work.ts]
+     1 failed, first: the stop switch is on: the chat's worker drafts nothing
+10. NOT CAUGHT: the same arrival is noted twice [work.ts]
+     Not caught at first. A count of arrivals was added to "told twice before it has looked", and it was broken again:
+     CAUGHT, 1 failed: told twice before it has looked, the month is woken once
+11. CAUGHT: a second request to sign gets the first one's link [work.ts]
+     2 failed, first: rejecting a late one does not undo a batch that was approved before it
+12. CAUGHT: rejecting a late batch ends the month [monthly-close.ts]
+     1 failed, first: rejecting a late one does not undo a batch that was approved before it
+13. CAUGHT: an arrival during the wait for a signature ends the month [monthly-close.ts]
+     3 failed, first: rejecting a late one does not undo a batch that was approved before it
+14. CAUGHT: a chat drafts for another client or month [close-worker.ts]
+     1 failed, first: a chat about one client's month drafts nothing for another client or another month, whatever the receipt says
+15. CAUGHT: the month's own worker is recorded as a person in a chat [close-worker.ts]
+     1 failed, first: the month's own worker is not a person in a chat: what it drafts is not recorded as an arrival
+16. CAUGHT: another firm's month may be told [coordinator.ts]
+     1 failed, first: an entry that is not in the door's records for this month is refused, and nothing is noted

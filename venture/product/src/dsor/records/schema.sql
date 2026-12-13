@@ -36,14 +36,22 @@ CREATE TABLE door_members (
   position int  NOT NULL,
   PRIMARY KEY (firm_id, user_id),
   -- The AI is always a preparer, never a reviewer or an admin.
-  CHECK (kind = 'human' OR role = 'preparer')
+  CHECK (kind = 'human' OR role = 'preparer'),
+  -- The system's own names stand on records of what code did. They are nobody's account.
+  CONSTRAINT not_a_system_name CHECK (user_id NOT LIKE 'system:%')
 );
 
 CREATE TABLE door_clients (
   firm_id   text NOT NULL REFERENCES door_firms (firm_id),
   client_id text NOT NULL,
   settings  jsonb NOT NULL,
-  PRIMARY KEY (firm_id, client_id)
+  PRIMARY KEY (firm_id, client_id),
+  -- The day of the month the schedule starts this client's month: 1 to 28, the days every month has.
+  CONSTRAINT close_day CHECK (CASE
+    WHEN NOT settings ? 'closeDay' THEN true
+    WHEN jsonb_typeof(settings->'closeDay') <> 'number' THEN false
+    ELSE (settings->>'closeDay')::numeric BETWEEN 1 AND 28 AND (settings->>'closeDay')::numeric % 1 = 0
+  END)
 );
 
 CREATE TABLE door_assignments (
@@ -212,3 +220,28 @@ END $$;
 GRANT USAGE ON SEQUENCE door_seq TO ledger_app;
 GRANT SELECT ON door_firms, door_members, door_clients, door_assignments TO ledger_app;
 GRANT SELECT, INSERT ON door_decisions, door_proposals, door_keys, door_transitions, door_approvals, door_intents, door_intent_outcomes, door_confirmations, door_documents, door_document_uses, door_workpapers, door_workpaper_marks TO ledger_app;
+
+-- ----- the schedule's one look across firms -----
+
+-- The schedule must know which firms there are before it can open any of them, and the wall above
+-- shows the app no firm until one is set. So one function returns the firms' IDs and nothing else.
+-- It runs as a role that can read that one column, cannot log in and cannot pass the wall anywhere else.
+DO $$ BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'firm_lister') THEN
+    CREATE ROLE firm_lister NOLOGIN NOBYPASSRLS;
+  END IF;
+  -- An owner who is not a superuser (as on Neon) may hand the function over only to a role it can act as.
+  EXECUTE format('GRANT firm_lister TO %I WITH SET TRUE', current_user);
+END $$;
+GRANT SELECT (firm_id) ON door_firms TO firm_lister;
+CREATE POLICY schedule_lists_firms ON door_firms FOR SELECT TO firm_lister USING (true);
+
+CREATE FUNCTION firms_for_schedule() RETURNS SETOF text
+  LANGUAGE sql STABLE SECURITY DEFINER SET search_path = pg_catalog, pg_temp
+  AS 'SELECT firm_id FROM public.door_firms ORDER BY firm_id';
+REVOKE ALL ON FUNCTION firms_for_schedule() FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION firms_for_schedule() TO ledger_app;
+-- Taking a function over needs the right to create in the schema, for that moment only.
+GRANT CREATE ON SCHEMA public TO firm_lister;
+ALTER FUNCTION firms_for_schedule() OWNER TO firm_lister;
+REVOKE CREATE ON SCHEMA public FROM firm_lister;

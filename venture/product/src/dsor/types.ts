@@ -98,6 +98,8 @@ export interface LedgerLine {
   memo: string;
   vendor?: string;
   cleared?: boolean;
+  /** The entry the line belongs to, where the books say so. */
+  entryId?: string;
 }
 
 export interface AgingRow {
@@ -128,6 +130,10 @@ export type AdapterErrorCode =
   | "MAPPING_MISMATCH"
   /** The export is for another day, or holds only part of what was asked for. The message says which. */
   | "WRONG_EXPORT"
+  /** The client's settings name books that this Worker has no connection to. */
+  | "NOT_CONNECTED"
+  /** The books already show what looks like the same cost, and the post was told to look. Nothing was written. */
+  | "SAME_COST"
   | "NOT_FOUND";
 
 export class AdapterError extends Error {
@@ -146,6 +152,13 @@ export interface DocumentInput {
   sha256: string;
 }
 
+/** What a post must not repeat: a cost of the same party and amount within the window, unless its entry is known. */
+export interface UnlessRecorded {
+  windowDays: number;
+  /** Entry IDs the reviewer was shown and approved as other costs. */
+  known: string[];
+}
+
 /** The port every adapter implements. Tools never call it; only the door does. */
 export interface LedgerPort {
   readonly name: AdapterName;
@@ -154,8 +167,17 @@ export interface LedgerPort {
   trialBalance(books: BooksRef, month: string): Promise<ReadResult<AccountBalance[]>>;
   ledgerLines(books: BooksRef, month: string, account?: string): Promise<ReadResult<LedgerLine[]>>;
   agingList(books: BooksRef, kind: "receivable" | "payable", asOf: string): Promise<ReadResult<AgingRow[]>>;
-  /** Posts one balanced entry. The same key again returns the first entry and posts nothing. */
-  postEntry(books: BooksRef, entry: EntryInput, idempotencyKey: string): Promise<PostedEntry>;
+  /**
+   * Posts one balanced entry. The same key again returns the first entry and posts nothing. With `unless`, the books
+   * look for the same cost and write in one step that no other post of this client can come between, or refuse with
+   * SAME_COST. Books that others write in directly cannot promise that: such an adapter must say so in its notes.
+   */
+  postEntry(books: BooksRef, entry: EntryInput, idempotencyKey: string, unless?: UnlessRecorded): Promise<PostedEntry>;
+  /**
+   * How long after it was asked a post may still land, when nobody waits for its answer any more. Within
+   * that time, "not found" proves nothing. Zero only where a read cannot miss a post that is under way.
+   */
+  readonly landsWithinMs: number;
   /** Looks an entry up by its key: how an unknown outcome is settled without posting again. */
   findByKey(books: BooksRef, idempotencyKey: string): Promise<PostedEntry | null>;
   attachDocument(books: BooksRef, doc: DocumentInput): Promise<{ documentId: string }>;
@@ -222,7 +244,29 @@ export type ProposalState =
   | "INVALIDATED"
   | "CANCELLED";
 
-export type ExceptionReason = "break" | "new_vendor" | "over_limit" | "rule_not_batchable";
+export type ExceptionReason = "break" | "new_vendor" | "over_limit" | "rule_not_batchable" | "possible_duplicate";
+
+/** Something that looks like the same event: same amount and same party, a few days apart at most. */
+export interface PossibleDuplicate {
+  /** "books": a line already in the client's books. "waiting": another entry of ours. */
+  where: "books" | "waiting";
+  ref: string;
+  date: string;
+  amount: Decimal;
+  memo: string;
+}
+
+/** The vendor's latest other entry was under another category. */
+export interface CategoryChange {
+  where: "books" | "waiting";
+  /** The earlier entry: its ID in the books, or our own proposal's. */
+  ref: string;
+  date: string;
+  memo: string;
+  /** Account numbers that say what the cost was for, then and now. */
+  from: string[];
+  to: string[];
+}
 
 export interface Proposal {
   id: string;
@@ -235,7 +279,13 @@ export interface Proposal {
   /** "batch": covered by the one batch approval. "exception": needs its own approval. */
   lane: "batch" | "exception";
   exceptionReasons: ExceptionReason[];
+  /** What the entry looked like when it was drafted. The reviewer sees it, so an approval says: this is another cost. */
+  possibleDuplicates?: PossibleDuplicate[];
+  /** Set when the vendor was under another category last time. The entry stays in the batch, and the reviewer always reads it. */
+  categoryChange?: CategoryChange;
   preparedBy: string;
+  /** The books this was drafted for, by the client's settings that day. An approval reaches no others. Missing: it is not sent. */
+  books?: AdapterName;
   supersedes?: string;
 }
 

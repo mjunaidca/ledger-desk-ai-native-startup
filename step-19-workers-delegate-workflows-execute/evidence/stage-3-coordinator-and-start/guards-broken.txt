@@ -1,0 +1,69 @@
+Guards of the safe start and the coordinator broken on purpose, one at a time, 13 December 2026. The source was put back after each.
+
+already failing before any break: 2 ['Tests  2 failed | 79 passed (81)', 'Tests  37 passed (37)']
+    the engine has forgotten the finished month; the row in the case file still stops a second one
+    createOnce turns only a real 'already exists' from the binding into created: false
+1. the lock is given to anyone who asks
+   CAUGHT by 7: the firm's coordinator grants the lock to exactly one of them
+2. the lock never runs out
+   CAUGHT by 2: a late release from a start whose minute ran out does not free the next one's lock
+3. the holder asking again is refused
+   CAUGHT by 2: the same holder asking again is told yes: a retry of the winner is not locked out by itself
+4. anyone can give a lock back
+   CAUGHT by 2: a late release from a start whose minute ran out does not free the next one's lock
+5. a client the firm does not have can be locked
+   CAUGHT by 2: a client the firm does not have cannot be locked
+6. the status lists locks that ran out
+   CAUGHT by 1: the status lists only locks that still hold
+7. someone outside the firm, or the AI, can use the switch
+   CAUGHT by 2: someone who is not of this firm can do neither
+8. the AI counts as a person
+   CAUGHT by 1: the AI can neither stop nor resume
+9. a preparer can resume
+   CAUGHT by 1: any person of the firm can stop new work; only a reviewer can let it go on
+10. the switch does not stop a start
+   CAUGHT by 2: a stopped firm starts no month; after a reviewer resumes, it does
+11. the budget is not checked on a charge
+   CAUGHT by 2: counts parts of a cent exactly: a model call costs less than one
+12. a refused charge does not close the month
+   NOT CAUGHT ['Tests  2 failed | 79 passed (81)', 'Tests  37 passed (37)']
+13. a spent budget does not stop a start
+   CAUGHT by 1: a new calendar month starts from nothing
+14. a charge of nothing is taken
+   CAUGHT by 2: a charge of "0" is an error, and changes nothing
+15. the budget never starts again
+   CAUGHT by 1: a new calendar month starts from nothing
+16. the default budget is gone
+   CAUGHT by 1: is 5 US dollars when the firm has set none
+17. parts of a cent are dropped
+   CAUGHT by 1: counts parts of a cent exactly: a model call costs less than one
+18. a coordinator takes another firm's data
+   CAUGHT by 2: one firm's coordinator cannot be loaded with another firm
+19. the stand-in is not saved
+   CAUGHT by 1: a restart loses nothing: the lock, the spending, the switch and the stand-in case file are all still there
+20. the start does not ask whether it may
+   CAUGHT by 3: a firm that is over_budget starts nothing and writes nothing
+21. the start goes on without the lock
+   CAUGHT by 3: the loser is told 'locked' and nothing is created or recorded for it
+22. every start uses the same holder
+   CAUGHT by 2: gives the lock back when it is done, and when it fails
+23. a month in any state may be started again
+   CAUGHT by 8: a month in state expired is never started again
+24. the start may pull a faster Workflow back
+   CAUGHT by 1: a Workflow that has already moved the month on is not pulled back by its own start
+25. the lock is not given back
+   CAUGHT by 3: gives the lock back when it is done, and when it fails
+26. a failed unlock fails the start
+   CAUGHT by 1: a lock that could not be given back does not turn a good start into a failure
+27. any error from create counts as already there
+   CAUGHT by 1: createOnce rethrows any other failure with its own message
+28. an existing Workflow is an error
+   NOT CAUGHT ['Tests  2 failed | 79 passed (81)', 'Tests  37 passed (37)']
+29. the stand-in ignores the state a move must start from
+   CAUGHT by 3: a Workflow faster than its start is not pulled back: 'started' is written only over 'starting'
+30. Postgres ignores the state a move must start from
+   CAUGHT by 1: the start and a faster Workflow race thirty times: the month never ends up back at 'started'
+
+Afterwards: a test was added for breaks 12 and 28, the two marked NOT CAUGHT, and both were broken again.
+12 CAUGHT by: once a charge is refused no new month starts, even with a little of the budget left
+28 CAUGHT by: a Workflow created by a start that then died is found, not treated as an error

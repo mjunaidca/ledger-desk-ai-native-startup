@@ -2,6 +2,7 @@
 // this file only reads and inserts. It does not know which Postgres driver runs it: the caller
 // supplies `tx`, which must run its function inside one transaction, as the app's role, with the
 // firm and the client set for that transaction.
+import { monthsToRead, refuseIfRecorded } from "../duplicates";
 import { canonical, fingerprintOf, sha256Hex, sumCents } from "../money";
 import { AdapterError, type AccountBalance, type AgingRow, type BooksRef, type EntryInput, type LedgerLine, type LedgerPort, type PostedEntry, type ReadResult } from "../types";
 
@@ -52,11 +53,37 @@ export function nativeLedgerAdapter(sql: LedgerSql): LedgerPort {
     if (e.reverses) posted.reverses = s(e.reverses);
     return posted;
   }
+  /** One at a time for one key, until the transaction ends. A post whose caller died holds this until the database has ended it. */
+  const alone = (q: Query, books: BooksRef, idempotencyKey: string) => q("SELECT pg_advisory_xact_lock(hashtextextended($1, 0))", [`post|${books.firmId}|${books.clientId}|${idempotencyKey}`]);
+  /**
+   * One post at a time for one client, until the transaction ends, so that a look for the same cost and the write are
+   * one step. Always taken after `alone`: a post that waits here is already seen by a read of its own key.
+   */
+  const oneForClient = (q: Query, books: BooksRef) => q("SELECT pg_advisory_xact_lock(hashtextextended($1, 0))", [`posts|${books.firmId}|${books.clientId}`]);
+
+  async function linesOf(q: Query, months: string[], account?: string): Promise<LedgerLine[]> {
+    const rows = await q(
+      `SELECT coalesce(l.line_ref, l.entry_id::text || '-' || l.line_no) AS id, e.entry_date::text AS date, l.account, l.amount::text,
+              coalesce(l.memo, e.memo) AS memo, e.vendor, l.cleared, l.entry_id::text AS entry_id
+         FROM ledger_lines l JOIN ledger_entries e ON e.entry_id = l.entry_id
+        WHERE e.month = ANY($1::text[]) AND ($2::text IS NULL OR l.account = $2)
+        ORDER BY e.entry_date, e.posted_at, l.line_no`,
+      [months, account ?? null],
+    );
+    return rows.map((r) => {
+      const line: LedgerLine = { id: s(r.id), date: s(r.date), account: s(r.account), amount: s(r.amount), memo: s(r.memo), entryId: s(r.entry_id) };
+      if (r.vendor) line.vendor = s(r.vendor);
+      if (r.cleared !== null && r.cleared !== undefined) line.cleared = Boolean(r.cleared);
+      return line;
+    });
+  }
   const strip = ({ payloadHash: _h, ...p }: PostedEntry & { payloadHash: string }): PostedEntry => p;
 
   return {
     name: "native-postgres",
     canPost: true,
+    // A read of the same key waits for a post that is under way (`alone` below), so it cannot miss one.
+    landsWithinMs: 0,
 
     trialBalance: (books, month) =>
       sql.tx(books, async (q) => {
@@ -75,22 +102,7 @@ export function nativeLedgerAdapter(sql: LedgerSql): LedgerPort {
     ledgerLines: (books, month, account) =>
       sql.tx(books, async (q) => {
         await chart(q);
-        const rows = await q(
-          `SELECT coalesce(l.line_ref, l.entry_id::text || '-' || l.line_no) AS id, e.entry_date::text AS date, l.account, l.amount::text,
-                  coalesce(l.memo, e.memo) AS memo, e.vendor, l.cleared
-             FROM ledger_lines l JOIN ledger_entries e ON e.entry_id = l.entry_id
-            WHERE e.month = $1 AND ($2::text IS NULL OR l.account = $2)
-            ORDER BY e.entry_date, e.posted_at, l.line_no`,
-          [month, account ?? null],
-        );
-        return read(
-          rows.map((r) => {
-            const line: LedgerLine = { id: s(r.id), date: s(r.date), account: s(r.account), amount: s(r.amount), memo: s(r.memo) };
-            if (r.vendor) line.vendor = s(r.vendor);
-            if (r.cleared !== null && r.cleared !== undefined) line.cleared = Boolean(r.cleared);
-            return line;
-          }),
-        );
+        return read(await linesOf(q, [month], account));
       }),
 
     agingList: (books, kind, asOf) =>
@@ -105,7 +117,7 @@ export function nativeLedgerAdapter(sql: LedgerSql): LedgerPort {
         return read(rows.map((r): AgingRow => ({ party: s(r.party), amount: s(r.amount), ageDays: Number(r.age_days) })));
       }),
 
-    async postEntry(books, entry, idempotencyKey) {
+    async postEntry(books, entry, idempotencyKey, unless) {
       const hash = await hashOf(entry);
       const again = async (q: Query) => {
         const earlier = await load(q, "idempotency_key = $1", idempotencyKey);
@@ -114,12 +126,15 @@ export function nativeLedgerAdapter(sql: LedgerSql): LedgerPort {
       };
       try {
         return await sql.tx(books, async (q) => {
+          await alone(q, books, idempotencyKey);
+          await oneForClient(q, books);
           const accounts = await chart(q);
           const earlier = await again(q);
           if (earlier) return earlier;
           if (entry.lines.length < 2 || sumCents(entry.lines.map((l) => l.amount)) !== 0n) throw new AdapterError("UNBALANCED", "UNBALANCED: the entry's lines do not sum to zero.");
           const kinds = new Map(accounts.map((a) => [s(a.code), a.control_kind as string | null]));
           if (entry.lines.some((l) => !kinds.has(l.account))) throw new AdapterError("NOT_FOUND", "The entry names an account the chart does not have.");
+          if (unless) refuseIfRecorded(entry, await linesOf(q, monthsToRead(entry, unless.windowDays)), unless);
           const [row] = await q(
             `INSERT INTO ledger_entries (firm_id, client_id, month, entry_date, memo, currency, vendor, idempotency_key, payload_hash, rule_id, rulebook_version, reverses)
              VALUES ($1, $2, $3, $4::date, $5, $6, $7, $8, $9, $10, $11, $12::uuid) RETURNING entry_id::text`,
@@ -150,6 +165,7 @@ export function nativeLedgerAdapter(sql: LedgerSql): LedgerPort {
 
     findByKey: (books, idempotencyKey) =>
       sql.tx(books, async (q) => {
+        await alone(q, books, idempotencyKey);
         const found = await load(q, "idempotency_key = $1", idempotencyKey);
         return found ? strip(found) : null;
       }),

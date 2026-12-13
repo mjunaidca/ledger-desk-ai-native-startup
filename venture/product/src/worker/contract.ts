@@ -2,15 +2,18 @@
 // Step 18, stage 3 (tests first): the interface the hard tests are written against.
 // The worker itself is built at stage 5; if Pi's API forces a different shape there,
 // this file and test/hard.test.ts change together and the change is shown.
-import type { BooksSeed } from "../dsor/adapters";
+import type { BooksSeed, ExportFile } from "../dsor/adapters";
 import type { FirmSeed } from "../dsor/store";
 import type { Caller, EntryInput, PostedEntry, ProposalState } from "../dsor/types";
+import type { MonthKey } from "../month/contract";
 import type { SourceDocument } from "../prove/types";
 
 /** Test-only: the made-up firm, client and month a conversation is loaded with, until sign-in and Neon exist. */
 export interface DevWorld {
   firm: FirmSeed;
   books: BooksSeed;
+  /** The export files of a client whose books are a spreadsheet. Until files are kept in storage, they are loaded here. */
+  exports?: ExportFile[];
   documents: SourceDocument[];
   linkSecret: string;
   /** Who the conversation acts as: the client's AI service identity. */
@@ -59,6 +62,12 @@ export interface CloseWorker {
   /** Tokens of every model call in this conversation. */
   usage(): Promise<{ model: string | undefined; calls: number; input: number; output: number; cacheRead: number; cacheWrite: number; records: "postgres" | "stand-in"; db: { transactions: number; queries: number; ms: number; connections?: number } }>;
   ask(input: { text: string; requestId: string }): Promise<CloseReply>;
+  /**
+   * Asked by a month's Workflow: the same worker, over the records and books the firm's coordinator
+   * keeps, with only the tools that read and draft. Returns what it said. The same request ID again
+   * returns the same answer.
+   */
+  askForMonth(key: MonthKey, input: { text: string; requestId: string }): Promise<string>;
   /** What the approval link's route does when the reviewer follows it. */
   followLink(token: string, decision: "approve" | "reject"): Promise<{ ok: boolean; reason?: string }>;
   /** What the reconciliation job does: reads the books to settle an unknown outcome. */

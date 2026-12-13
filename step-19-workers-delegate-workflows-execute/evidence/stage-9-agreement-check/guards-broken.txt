@@ -1,0 +1,42 @@
+Guards broken on purpose, one at a time, 13 December 2026. After each, the file was put back.
+
+1. CAUGHT: a month between two steps is called a mismatch [check.ts]
+     1 failed, first: nothing is called a mismatch within the hour, because the month may be between two steps
+2. CAUGHT: a month that moved during the look is recorded [check.ts]
+     1 failed, first: a month that moved while it was being looked at is left for the next check
+3. CAUGHT: a Workflow that ended is not noticed [check.ts]
+     4 failed, first: a month under way whose Workflow is gone, or has ended
+4. CAUGHT: a Workflow that still runs is not noticed [check.ts]
+     1 failed, first: a month that is over or stopped whose Workflow still runs
+5. CAUGHT: an engine that says nothing is believed [check.ts]
+     1 failed, first: an engine that does not say is not a mismatch: it is a check that could not be made
+6. CAUGHT: an engine that cannot be reached means a missing Workflow [check.ts]
+     1 failed, first: the engine cannot be reached: nothing is recorded, and the check says it failed
+7. CAUGHT: one month that cannot be read stops the check [check.ts]
+     2 failed, first: one month that cannot be read does not hide the others, and the check is reported as incomplete
+8. CAUGHT: a check that failed for a month is reported as complete [check.ts]
+     2 failed, first: one month that cannot be read does not hide the others, and the check is reported as incomplete
+9. CAUGHT: an entry is reported the moment it is seen [check.ts]
+     2 failed, first: an entry nobody was asked about for an hour, and one left behind in a finished month
+10. CAUGHT: a lost web event is not noticed [check.ts]
+     2 failed, first: a web event that was accepted and never reached the case file
+11. CAUGHT: one lost batch stops the others [check.ts]
+     1 failed, first: queues one message for each firm, a hundred at a time, and one lost batch does not stop the rest
+12. CAUGHT: the same mismatch is recorded every day [case-file.ts]
+     2 failed, first: is written once with its announcement, and never for a second look at the same thing
+13. CAUGHT: what was found is announced to nobody [events.ts]
+     1 failed, first: a person finds it in the firm's notices
+14. CAUGHT: the check's hour starts months instead [index.ts]
+     1 failed, first: its own time runs the check and not the month's start; every other time runs the start
+15. CAUGHT: two checks at once record it twice [schema.sql]
+     1 failed, first: is written with its announcement in one transaction, once, also when two checks meet
+16. CAUGHT: a mismatch may be changed or removed [schema.sql]
+     1 failed, first: is never changed or removed, by the app or by the owner
+17. CAUGHT: mismatches stand outside the firm wall [schema.sql]
+     1 failed, first: belongs to its firm: another firm neither sees it nor can write one into it
+18. CAUGHT: an announcement may be about nothing, or about two things [schema.sql]
+     1 failed, first: an announcement is about a month or about a mismatch, never neither and never both
+19. CAUGHT: an ended month is looked at for ever [postgres-case-file.ts]
+     1 failed, first: every month that is not over, and those that ended lately, each with when it last moved
+20. CAUGHT: an event with a record is called lost [postgres-case-file.ts]
+     1 failed, first: an accepted web event with no record is found, and one with a record is not

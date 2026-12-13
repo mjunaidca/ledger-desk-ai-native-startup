@@ -1,0 +1,94 @@
+Guards of the case file broken on purpose, one at a time, 13 December 2026. The source was put back after each.
+
+90. the never-change rule on case_records removed
+   CAUGHT by 1: the owner's update, delete or truncate of a case record is refused by the never-change rule itself
+91. the never-truncate rule on case_records removed
+   CAUGHT by 1: the owner's update, delete or truncate of a case record is refused by the never-change rule itself
+92. the app's role given UPDATE and DELETE on case_records
+   CAUGHT by 1: an update, a delete or a truncate of case_records by the app's role is refused, and the rows are unchanged
+93. the app's role given UPDATE and DELETE on matters
+   NOT CAUGHT ['Tests  35 passed (35)']
+94. the never-change rule on matter_transitions removed
+   CAUGHT by 1: each move is a new row: the app's role cannot rewrite or remove one, and neither can the owner
+95. the app's role given DELETE on web_events, and its never-change rule removed
+   CAUGHT by 1: the app's role cannot remove a claimed event ID to make room for a replay
+96. row-level security not forced on case_records
+   CAUGHT by 1: row-level security is on and forced on every table of the case file
+97. the firm wall on matters lets every firm in
+   CAUGHT by 2: a connection set to one firm cannot write a matter or a record for another
+98. the firm wall on matter_transitions lets every firm in
+   CAUGHT by 1: another firm's connection, or one with no firm set, sees no row in any table
+99. the firm wall on case_records lets every firm in
+   CAUGHT by 3: a connection set to one firm cannot write a matter or a record for another
+100. the firm wall on outbox lets every firm in
+   CAUGHT by 1: another firm's connection, or one with no firm set, sees no row in any table
+101. the firm wall on web_events lets every firm in
+   CAUGHT by 1: another firm's connection, or one with no firm set, sees no row in any table
+102. the one-month-once key on matters checks the Workflow's ID only
+   CAUGHT by 2: the database itself refuses a second matter for the same firm, client and month, whatever the code does
+103. origin no longer has to follow the source
+   CAUGHT by 1: a row whose origin does not match its source is refused
+104. a decision no longer has to name its rules
+   CAUGHT by 1: a decision row with no rule IDs or no rulebook version is refused
+105. a correction may name any record or none
+   CAUGHT by 1: the database refuses a correction that points at another matter's record or at nothing
+106. a record may be corrected twice
+   CAUGHT by 1: a record that already has a correction cannot be given a second one
+107. moves no longer checked for order or final states
+   CAUGHT by 4: a expired month cannot be moved again, by the code or by plain SQL
+108. a month may go back to starting
+   CAUGHT by 1: no month goes back to 'starting', the one state that may be started again
+109. the app may set when a record was written
+   CAUGHT by 1: the time a record was written, and whether an outbox row was sent, are not the app's to set
+110. the app may insert an outbox row as already sent
+   CAUGHT by 1: the time a record was written, and whether an outbox row was sent, are not the app's to set
+111. an outbox row needs no matter
+   CAUGHT by 1: an outbox row with no matter behind it is refused
+112. one announcement per topic no longer enforced
+   CAUGHT by 1: the database refuses a second announcement of the same thing for one month
+113. a web event's ID may be claimed twice
+   CAUGHT by 1: the same event ID inserted twice for a firm is refused the second time
+114. a record may bring its own origin
+   CAUGHT by 1: a record that arrives with an origin of its own is refused
+115. a document counts as confirmed
+   CAUGHT by 3: an instruction inside a document is kept word for word as a reported fact, and is not among the brief's instructions
+116. a decision with no rules is admitted by the code
+   CAUGHT by 1: a decision with no rule IDs, or no rulebook version, is refused
+117. a decision with no rulebook version is admitted by the code
+   CAUGHT by 1: a decision with no rule IDs, or no rulebook version, is refused
+118. the code lets a final month move
+   CAUGHT by 3: a expired month cannot be moved again; saying the same state twice changes nothing
+119. the code lets a month go back to starting
+   CAUGHT by 1: no month goes back to 'starting', and a month that was never opened has no state to set
+120. reported text is copied into the brief's instructions
+   CAUGHT by 1: an instruction inside a document is kept word for word as a reported fact, and is not among the brief's instructions
+121. the brief includes superseded records
+   CAUGHT by 2: a superseded record is not in the brief
+122. the stand-in lets another firm write
+   CAUGHT by 1: is not visible to another firm
+123. the stand-in lets another firm read
+   CAUGHT by 1: is not visible to another firm
+124. the stand-in repeats a record on the same key
+   CAUGHT by 1: the same idempotency key twice is one record: a step that runs again adds nothing
+125. the stand-in lets a correction name anything
+   CAUGHT by 1: a correction cannot name a record from another matter, or one that does not exist
+126. the stand-in lets a record be corrected twice
+   CAUGHT by 1: a record that already has a correction cannot be given a second one
+127. the stand-in hands out its own objects
+   CAUGHT by 1: what a caller does to a returned record does not reach the case file
+128. Postgres: two movers are not made to wait for each other
+   CAUGHT by 1: six moves at the same moment leave one unbroken history
+129. Postgres: opening a month announces nothing
+   CAUGHT by 6: six starts of the same month at the same moment open it once, with one outbox row
+130. Postgres: finishing announces nothing
+   CAUGHT by 1: finishing a month writes 'month.finished' once, however many times the step runs
+131. Postgres: superseded records still stand
+   CAUGHT by 2: the superseded row is byte for byte what it was
+132. the Workflow's ID does not say where the firm stops
+   CAUGHT by 1: has a Workflow ID no other firm's month can share, even when the IDs differ only around a dash
+133. Postgres: the start names one key after ON CONFLICT again
+   CAUGHT by 1: six starts of the same month at the same moment open it once, with one outbox row
+134. Postgres: the append names one key after ON CONFLICT again
+   CAUGHT by 1: the same correction sent four times at once is one record, thirty times over
+
+Afterwards: the break marked NOT CAUGHT (app's role given UPDATE and DELETE on matters) was rerun with a tighter test and was caught by 1: the app's role cannot delete a matter, or move it to another firm or client.

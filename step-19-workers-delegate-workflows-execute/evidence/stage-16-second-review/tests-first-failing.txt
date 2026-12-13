@@ -1,0 +1,708 @@
+ RUN  v4.1.12 venture/product
+ ❯ test/dsor/approval-books.test.ts (8 tests | 7 failed) 47ms
+     × approved for an export, which would have come back as a file: it is not posted in a ledger the client moved to 30ms
+     × approved for a ledger: it is not handed over as a file when the client moved to an export 3ms
+     × moved between the draft and the approval: the approval still does not reach the other books 2ms
+     × proposed and approved again for the new books, it posts there once 4ms
+     × an entry on record that does not say which books it is for is not sent 1ms
+     × an entry about one ledger line can be proposed again once its first one no longer counts, and not before 2ms
+     × the same for an entry the books refused 2ms
+Sourcemap for "venture/product/node_modules/@openai/agents/dist/index.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/index.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/tracing/index.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/tracing/provider.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/tracing/context.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/shims/shims-workerd.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/shims/config-workerd.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/shims/config-node.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/shims/mcp-server/node.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/mcpShared.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/logger.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/config.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/errors.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/mcpToolCache.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/mcpLogging.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/utils/abortSignals.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/result.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/runner/items.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/tooling.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/types/protocol.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/utils/binary.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/utils/base64.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/utils/smartString.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/runner/toolResultCorrelation.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/utils/finalOutputError.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/utils/standardSchema.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/tracing/processor.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/tracing/utils.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/tracing/spans.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/tracing/traces.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/tracing/createSpans.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/agent.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/lifecycle.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/mcp.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/tool.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/utils/tools.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/utils/typeGuards.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/utils/zodCompat.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/utils/zodJsonSchemaCompat.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/utils/strictToolSchema.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/utils/functionToolApproval.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/toolInputError.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/toolOutputError.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/functionToolTracing.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/utils/mcpApproval.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/toolIdentity.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/toolGuardrail.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/utils/toolCallers.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/utils/customData.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/agentToolRunConfig.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/runner/modelSettingsMerge.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/tracing/config.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/defaultModel.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/runContext.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/usage.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/toolInvocation.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/handoff.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/run.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/runner/agentToolStream.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/events.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/guardrail.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/providers.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/runState.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/agentToolSourceRegistry.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/runStateIdentity.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/runner/toolSearchAttribution.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/runStateLegacyCompaction.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/items.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/runner/sessionItems.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/runner/toolOutputNormalization.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/utils/inlineData.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/runner/conversation.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/runner/currentTurnFunctionOutputs.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/runner/toolUseTracker.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/runner/steps.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/runner/types.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/runner/blockedOutputPersistence.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/runner/guardrails.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/runner/toolSearch.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/utils/serialize.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/utils/toolSearch.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/runner/outputGuardrailBlockedMessage.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/sandbox/session.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/utils/safeExecute.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/runner/modelPreparation.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/runner/tracing.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/runner/toolCaller.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/sandbox/runtime/toolRehydration.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/sandbox/runtime/agentKeys.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/sandbox/brand.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/sandbox/runtime/sessionState.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/sandbox/errors.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/sandbox/manifest.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/sandbox/entries/index.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/sandbox/entries/factories.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/sandbox/entries/guards.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/sandbox/pathGrants.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/sandbox/shared/posixPath.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/sandbox/permissions.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/sandbox/users.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/sandbox/shared/remoteMountCommandAllowlist.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/sandbox/shared/compare.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/sandbox/shared/stableJson.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/sandbox/shared/typeGuards.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/sandbox/shared/typedMountConfig.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/sandbox/shared/environment.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/sandbox/sandboxes/shared/manifestPersistence.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/sandbox/shared/manifestCollections.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/sandbox/mountSecurity.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/sandbox/shared/credentials.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/sandbox/internal/sessionStateTrust.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/utils/rawUsage.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/runner/constants.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/sandbox/runtime/agentPreparation.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/agentToolConfiguration.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/runner/modelSettings.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/sandbox/runtime/prompts.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/sandbox/workspacePaths.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/sandbox/runtime/runAsManifest.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/sandbox/runtime/manager.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/sandbox/capabilities/memory.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/sandbox/runtime/spans.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/sandbox/events.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/sandbox/shared/shell.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/sandbox/memory/prompts.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/sandbox/memory/storage.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/sandbox/capabilities/base.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/sandbox/memory/generation.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/sandbox/runtime/sessionLifecycle.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/sandbox/memory/rollouts.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/sandbox/runtime/livePreservedSessions.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/sandbox/runtime/providedSessionManifest.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/sandbox/runtime/sessionSerialization.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/runner/modelRetry.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/runner/usageTracking.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/runner/modelOutputs.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/utils/index.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/utils/applyDiff.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/runner/streaming.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/runner/sessionPersistence.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/memory/session.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/runner/turnResolution.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/utils/messages.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/runner/toolExecution.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/agentToolRunResults.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/helpers/message.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/utils/toolGuardrails.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/runner/approvalRejection.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/runner/invocationContext.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/runner/streamReconciliation.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/runner/siblingCancellation.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/runner/mcpApprovals.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/runner/errorHandlers.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/runner/turnPreparation.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/runner/pendingInput.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/runner/runLoop.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/runner/sandbox.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/runner/runConfig.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/agentToolInput.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/agentOutputTypeWarning.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/mcpServers.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/mcpUtil.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/memory/historyMutations.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/memory/memorySession.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-openai/dist/index.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-openai/dist/openaiProvider.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-openai/dist/defaults.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-openai/dist/metadata.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-openai/dist/openaiResponsesModel.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-openai/dist/utils/openaiEndpoint.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-openai/dist/logger.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-openai/dist/rawModelEvents.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-openai/dist/retryAdvice.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-openai/dist/responsesWebSocketConnection.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-openai/dist/responsesTransportUtils.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-openai/dist/utils/providerData.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-openai/dist/utils/modelSettings.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-openai/dist/responsesUtils.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/utils/internal.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-core/dist/utils/testingSnapshot.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-openai/dist/openaiResponsesConverter.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-openai/dist/openaiItemIds.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-openai/dist/openaiChatCompletionsModel.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-openai/dist/openaiChatCompletionsStreaming.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-openai/dist/openaiChatCompletionsContentFilter.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-openai/dist/openaiChatCompletionsTruncation.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-openai/dist/openaiChatCompletionsConverter.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-openai/dist/responsesWebSocketSession.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-openai/dist/openaiTracingExporter.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-openai/dist/tracingFieldProcessing.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-openai/dist/tools.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-openai/dist/memory/openaiConversationsSession.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-openai/dist/memory/openaiSessionApi.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-openai/dist/memory/openaiResponsesCompactionSession.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-realtime/dist/index.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-realtime/dist/utils.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-realtime/dist/metadata.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-realtime/dist/realtimeAgent.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-realtime/dist/realtimeSession.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-realtime/dist/clientMessages.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-realtime/dist/guardrail.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-realtime/dist/openaiRealtimeBase.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-realtime/dist/items.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-realtime/dist/logger.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-realtime/dist/openaiRealtimeEvents.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-realtime/dist/openaiRealtimeWebRtc.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-realtime/dist/responseCreateSequencer.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-realtime/dist/openaiRealtimeWebsocket.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-realtime/dist/shims/shims-workerd.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-realtime/dist/tool.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-realtime/dist/openaiRealtimeSip.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-extensions/dist/ai-sdk/index.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents/dist/utils/index.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-extensions/dist/ai-sdk/tracing.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-extensions/dist/ai-sdk/usage.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@openai/agents-extensions/dist/ai-sdk/messageConversion.mjs" points to missing source files
+Sourcemap for "venture/product/node_modules/@workflow/serde/dist/index.js" points to missing source files
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: test: the post's step died
+    at FirmCoordinator.die (venture/product/src/month/coordinator.ts:412:31)
+    at FirmCoordinator.dieNow (venture/product/src/month/coordinator.ts:361:10)
+    at beforePost (venture/product/src/month/coordinator.ts:345:57)
+    at Proxy.<anonymous> (venture/product/src/worker/dev-world.ts:68:117)
+    at Object.after (venture/product/src/dsor/door.ts:580:41)
+    at async run (venture/product/src/dsor/door.ts:142:23)
+    at async MonthDesk.postEntries (venture/product/src/month/work.ts:279:17)
+    at async FirmCoordinator.atDesk (venture/product/src/month/coordinator.ts:377:14)
+stderr | test/month/second-review.test.ts > finding 1: the client moves to other books after the approval > nothing is posted or handed over, and the month asks the reviewer again, for the new books
+A month's Workflow could not be told that a link was followed. The decision is on record.
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+stderr | test/month/second-review.test.ts > finding 2: a post that did not land never drops out of sight > settling run again after its answer was lost stops the month again, with the same entry named
+A month's Workflow could not be told that a link was followed. The decision is on record.
+stderr | test/month/second-review.test.ts > finding 2: a post that did not land never drops out of sight > an entry the books refused is told too, when the posting step's own answer was lost
+A month's Workflow could not be told that a link was followed. The decision is on record.
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: test: the post's step died
+    at FirmCoordinator.die (venture/product/src/month/coordinator.ts:412:31)
+    at FirmCoordinator.dieNow (venture/product/src/month/coordinator.ts:361:10)
+    at beforePost (venture/product/src/month/coordinator.ts:345:57)
+    at Proxy.<anonymous> (venture/product/src/worker/dev-world.ts:68:117)
+    at Object.after (venture/product/src/dsor/door.ts:580:41)
+    at async run (venture/product/src/dsor/door.ts:142:23)
+    at async MonthDesk.postEntries (venture/product/src/month/work.ts:279:17)
+    at async FirmCoordinator.atDesk (venture/product/src/month/coordinator.ts:377:14)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: test: the post's step died
+    at FirmCoordinator.die (venture/product/src/month/coordinator.ts:412:31)
+    at FirmCoordinator.dieNow (venture/product/src/month/coordinator.ts:361:10)
+    at beforePost (venture/product/src/month/coordinator.ts:345:57)
+    at Proxy.<anonymous> (venture/product/src/worker/dev-world.ts:68:117)
+    at Object.after (venture/product/src/dsor/door.ts:580:41)
+    at async run (venture/product/src/dsor/door.ts:142:23)
+    at async MonthDesk.postEntries (venture/product/src/month/work.ts:279:17)
+    at async FirmCoordinator.atDesk (venture/product/src/month/coordinator.ts:377:14)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+stderr | test/month/second-review.test.ts > finding 2: a post that did not land never drops out of sight > the hand-over lists every entry that did not reach the books
+A month's Workflow could not be told that a link was followed. The decision is on record.
+ ❯ test/month/second-review.test.ts (7 tests | 6 failed) 517ms
+     × nothing is posted or handed over, and the month asks the reviewer again, for the new books 172ms
+     × settling run again after its answer was lost stops the month again, with the same entry named 86ms
+     × an entry the books refused is told too, when the posting step's own answer was lost 85ms
+     × the hand-over lists every entry that did not reach the books 75ms
+     × the schedule queues it again at every run, and it starts after the firm resumes 19ms
+     × a month that is due by its day as well is queued once, and one firm's failure does not hold up another 1ms
+⎯⎯⎯⎯⎯⎯ Failed Tests 13 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  test/dsor/approval-books.test.ts > an approval is for the books the entry was drafted for > approved for an export, which would have come back as a file: it is not posted in a ledger the client moved to
+AssertionError: expected { Object (ok, outcome, ...) } to match object { ok: false, code: 'STALE_STATE' }
+(6 matching properties omitted from actual)
+- Expected
++ Received
+  {
+-   "code": "STALE_STATE",
+-   "ok": false,
++   "ok": true,
+  }
+ ❯ test/dsor/approval-books.test.ts:46:60
+     44|     await d.approve(p);
+     45|     await d.moveTo("fake");
+     46|     expect(await d.door.execute(AI, { proposalId: p.id })).toMatchObje…
+       |                                                            ^
+     47|     expect(await d.stateOf(p)).toBe("INVALIDATED");
+     48|     expect(d.ledger.posted()).toEqual([]);
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/13]⎯
+ FAIL  test/dsor/approval-books.test.ts > an approval is for the books the entry was drafted for > approved for a ledger: it is not handed over as a file when the client moved to an export
+AssertionError: expected { ok: true, …(4) } to match object { ok: false, code: 'STALE_STATE' }
+(6 matching properties omitted from actual)
+- Expected
++ Received
+  {
+-   "code": "STALE_STATE",
+-   "ok": false,
++   "ok": true,
+  }
+ ❯ test/dsor/approval-books.test.ts:58:60
+     56|     await d.approve(p);
+     57|     await d.moveTo("spreadsheet-export");
+     58|     expect(await d.door.execute(AI, { proposalId: p.id })).toMatchObje…
+       |                                                            ^
+     59|     expect(await d.stateOf(p)).toBe("INVALIDATED");
+     60|   });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/13]⎯
+ FAIL  test/dsor/approval-books.test.ts > an approval is for the books the entry was drafted for > moved between the draft and the approval: the approval still does not reach the other books
+AssertionError: expected { Object (ok, outcome, ...) } to match object { ok: false, code: 'STALE_STATE' }
+(6 matching properties omitted from actual)
+- Expected
++ Received
+  {
+-   "code": "STALE_STATE",
+-   "ok": false,
++   "ok": true,
+  }
+ ❯ test/dsor/approval-books.test.ts:67:60
+     65|     await d.moveTo("fake");
+     66|     await d.approve(p);
+     67|     expect(await d.door.execute(AI, { proposalId: p.id })).toMatchObje…
+       |                                                            ^
+     68|     expect(d.ledger.posted()).toEqual([]);
+     69|   });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/13]⎯
+ FAIL  test/dsor/approval-books.test.ts > an approval is for the books the entry was drafted for > proposed and approved again for the new books, it posts there once
+AssertionError: expected [ …(2) ] to have a length of 1 but got 2
+- Expected
++ Received
+- 1
++ 2
+ ❯ test/dsor/approval-books.test.ts:81:31
+     79|     await d.approve(again);
+     80|     expect(await d.door.execute(AI, { proposalId: again.id })).toMatch…
+     81|     expect(d.ledger.posted()).toHaveLength(1);
+       |                               ^
+     82|   });
+     83|
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/13]⎯
+ FAIL  test/dsor/approval-books.test.ts > an approval is for the books the entry was drafted for > an entry on record that does not say which books it is for is not sent
+AssertionError: expected { Object (ok, outcome, ...) } to match object { ok: false, code: 'STALE_STATE' }
+(6 matching properties omitted from actual)
+- Expected
++ Received
+  {
+-   "code": "STALE_STATE",
+-   "ok": false,
++   "ok": true,
+  }
+ ❯ test/dsor/approval-books.test.ts:113:60
+    111|     const p = await d.propose("k");
+    112|     await d.approve(p);
+    113|     expect(await d.door.execute(AI, { proposalId: p.id })).toMatchObje…
+       |                                                            ^
+    114|     expect(d.ledger.posted()).toEqual([]);
+    115|   });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/13]⎯
+ FAIL  test/dsor/approval-books.test.ts > an approval is for the books the entry was drafted for > an entry about one ledger line can be proposed again once its first one no longer counts, and not before
+AssertionError: expected 'prop_2' not to be 'prop_2' // Object.is equality
+ ❯ test/dsor/approval-books.test.ts:126:26
+    124|     await d.door.execute(AI, { proposalId: p.id });
+    125|     const again = await d.propose("again", about);
+    126|     expect(again.id).not.toBe(p.id);
+       |                          ^
+    127|     expect(again.state).toBe("PENDING_APPROVAL");
+    128|   });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/13]⎯
+ FAIL  test/dsor/approval-books.test.ts > an approval is for the books the entry was drafted for > the same for an entry the books refused
+AssertionError: expected 'prop_2' not to be 'prop_2' // Object.is equality
+ ❯ test/dsor/approval-books.test.ts:140:54
+    138|     await d.door.reconcileUnknown(REVIEWER, { proposalId: p.id });
+    139|     expect(await d.stateOf(p)).toBe("FAILED");
+    140|     expect((await d.propose("again", about)).id).not.toBe(p.id);
+       |                                                      ^
+    141|   });
+    142| });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/13]⎯
+ FAIL  test/month/second-review.test.ts > finding 1: the client moves to other books after the approval > nothing is posted or handed over, and the month asks the reviewer again, for the new books
+AssertionError: expected [ 'COMMITTED', 'COMMITTED' ] to deeply equal [ 'INVALIDATED', 'INVALIDATED', …(2) ]
+- Expected
++ Received
+  [
+-   "INVALIDATED",
+-   "INVALIDATED",
+-   "PENDING_APPROVAL",
+-   "PENDING_APPROVAL",
++   "COMMITTED",
++   "COMMITTED",
+  ]
+ ❯ test/month/second-review.test.ts:36:26
+     34|     expect((await m.work("post-entries")).halt).toBeUndefined();
+     35|     const held = await m.view();
+     36|     expect(states(held)).toEqual(["INVALIDATED", "INVALIDATED", "PENDI…
+       |                          ^
+     37|     expect(held.posted).toEqual([]);
+     38|     const asked = await m.work("open-approval");
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/13]⎯
+ FAIL  test/month/second-review.test.ts > finding 2: a post that did not land never drops out of sight > settling run again after its answer was lost stops the month again, with the same entry named
+AssertionError: expected { left: 1, …(1) } to deeply equal { Object (halt) }
+- Expected
++ Received
+  {
+-   "halt": {
+-     "reason": "Not in the books after a post that was cut off: prop_17. Each must be proposed and approved again.",
+-     "state": "stopped",
+-   },
++   "left": 1,
+  }
+ ❯ test/month/second-review.test.ts:55:44
+     53|     expect(first.halt?.state).toBe("stopped");
+     54|     // The engine never heard that answer, so it runs the step again.
+     55|     expect(await m.work("settle-unknown")).toEqual(first);
+       |                                            ^
+     56|     expect(states(await m.view())).toEqual(["APPROVED", "FAILED"]);
+     57|   });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/13]⎯
+ FAIL  test/month/second-review.test.ts > finding 2: a post that did not land never drops out of sight > an entry the books refused is told too, when the posting step's own answer was lost
+AssertionError: expected undefined to be 'stopped' // Object.is equality
+- Expected:
+"stopped"
++ Received:
+undefined
+ ❯ test/month/second-review.test.ts:68:33
+     66|     const failed = (await m.view()).proposals.find((p) => p.state === …
+     67|     const settled = await m.work("settle-unknown");
+     68|     expect(settled.halt?.state).toBe("stopped");
+       |                                 ^
+     69|     expect(settled.halt?.reason).toContain(failed?.id);
+     70|   });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/13]⎯
+ FAIL  test/month/second-review.test.ts > finding 2: a post that did not land never drops out of sight > the hand-over lists every entry that did not reach the books
+AssertionError: expected { step: 'hand-over', signed: [], …(5) } to match object { notPosted: [ 'prop_17' ] }
+(7 matching properties omitted from actual)
+- Expected
++ Received
+  {
+-   "notPosted": [
+-     "prop_17",
++   "asFiles": [],
++   "open": [
++     {
++       "account": "10100",
++       "difference": "0.00",
++       "recon": "R01",
++       "status": "proved",
++     },
++     {
++       "account": "21100",
++       "difference": "0.00",
++       "recon": "R03",
++       "status": "proved",
++     },
++     {
++       "account": "26100",
++       "difference": "0.00",
++       "recon": "R04",
++       "status": "proved",
++     },
++     {
++       "account": "14100",
++       "difference": "0.00",
++       "recon": "R05",
++       "status": "proved",
++     },
++     {
++       "account": "14200",
++       "difference": "0.00",
++       "recon": "R06",
++       "status": "proved",
++     },
++     {
++       "account": "14000",
++       "difference": "0.00",
++       "recon": "R07",
++       "status": "proved",
++     },
++     {
++       "account": "23100",
++       "difference": "0.00",
++       "recon": "R08",
++       "status": "proved",
++     },
++     {
++       "account": "24100",
++       "difference": "0.00",
++       "recon": "R09",
++       "status": "proved",
++     },
++     {
++       "account": "11000",
++       "difference": "0.00",
++       "recon": "R10",
++       "status": "proved",
++     },
++     {
++       "account": "20000",
++       "difference": "0.00",
++       "recon": "R11",
++       "status": "proved",
++     },
++     {
++       "account": "39000",
++       "difference": "0.00",
++       "recon": "R18",
++       "status": "proved",
++     },
++     {
++       "account": "journal-register",
++       "difference": "0.00",
++       "recon": "R27",
++       "status": "proved",
++     },
+    ],
++   "posted": [
++     "prop_19",
++   ],
++   "rejected": [],
++   "signed": [],
++   "step": "hand-over",
++   "unanswered": [],
+  }
+ ❯ test/month/second-review.test.ts:92:70
+     90|     const failed = v.proposals.filter((p) => p.state === "FAILED").map…
+     91|     expect(failed).toHaveLength(1);
+     92|     expect(v.records.find((r) => r.body.step === "hand-over")?.body).t…
+       |                                                                      ^
+     93|   });
+     94| });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/13]⎯
+ FAIL  test/month/second-review.test.ts > finding 4: an event for an older month, while the firm is stopped > the schedule queues it again at every run, and it starts after the firm resumes
+AssertionError: expected [] to deeply equal [ { kind: 'month-due', …(3) } ]
+- Expected
++ Received
+- [
+-   {
+-     "clientId": "client-1",
+-     "firmId": "firm-tmxlz1cw26",
+-     "kind": "month-due",
+-     "month": "2026-11",
+-   },
+- ]
++ []
+ ❯ test/month/second-review.test.ts:123:25
+    121|     };
+    122|     const message = { kind: "month-due", firmId: key.firmId, clientId:…
+    123|     expect(await run()).toEqual([message]);
+       |                         ^
+    124|     await deliver(message);
+    125|     expect((await co.inspect(CLIENT_1, MONTH)).matter?.state).toBe("st…
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/13]⎯
+ FAIL  test/month/second-review.test.ts > finding 4: an event for an older month, while the firm is stopped > a month that is due by its day as well is queued once, and one firm's failure does not hold up another
+AssertionError: expected { queued: 1 } to deeply equal { queued: 2 }
+- Expected
++ Received
+  {
+-   "queued": 2,
++   "queued": 1,
+  }
+ ❯ test/month/second-review.test.ts:137:188
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/13]⎯
+ Test Files  2 failed (2)
+      Tests  13 failed | 2 passed (15)
+   Start at  20:00:57
+   Duration  9.31s (transform 4.20s, setup 0ms, import 7.68s, tests 564ms, environment 0ms)
+ RUN  v4.1.12 venture/product
+ ❯ test/native/second-review.node.ts (2 tests | 2 failed) 564ms
+     × nothing is posted in the ledger; the same item can be proposed again, and posts once when it is approved for the ledger 196ms
+     × the real schedule finds it by its state, however old it is, and leaves one that started alone 367ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  test/native/second-review.node.ts > an approval for an export, and the client then moves to our own ledger > nothing is posted in the ledger; the same item can be proposed again, and posts once when it is approved for the ledger
+AssertionError: expected { Object (ok, outcome, ...) } to match object { ok: false, code: 'STALE_STATE' }
+(6 matching properties omitted from actual)
+- Expected
++ Received
+  {
+-   "code": "STALE_STATE",
+-   "ok": false,
++   "ok": true,
+  }
+ ❯ test/native/second-review.node.ts:45:58
+     43|     expect((await store.client(FIRM_A, CLIENT_1))?.adapter).toBe("nati…
+     44|
+     45|     expect(await door.execute(AI, { proposalId: p.id })).toMatchObject…
+       |                                                          ^
+     46|     expect((await store.proposal(FIRM_A, p.id))?.state).toBe("INVALIDA…
+     47|     expect(await ledger.findByKey(books, `post:${p.id}`)).toBeNull();
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+ FAIL  test/native/second-review.node.ts > a month that was asked for and could not start > the real schedule finds it by its state, however old it is, and leaves one that started alone
+AssertionError: expected [] to deeply equal [ { kind: 'month-due', …(3) } ]
+- Expected
++ Received
+- [
+-   {
+-     "clientId": "client-1",
+-     "firmId": "firm-a",
+-     "kind": "month-due",
+-     "month": "2026-08",
+-   },
+- ]
++ []
+ ❯ test/native/second-review.node.ts:76:18
+     74|     };
+     75|     await runSchedule(bindings as unknown as Env, new Date("2027-01-05…
+     76|     expect(sent).toEqual([{ kind: "month-due", firmId: FIRM_A, clientI…
+       |                  ^
+     77|   });
+     78| });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  20:01:15
+   Duration  2.51s (transform 145ms, setup 0ms, import 202ms, tests 564ms, environment 0ms)
+
+The early expiry, added after the founder's permission of 13 December 2026:
+ RUN  v4.1.12 venture/product
+    at Context.waitForEvent (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+    at Context.waitForEvent (file://venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+ ❯ test/month/second-review.test.ts (11 tests | 3 failed | 8 skipped) 388ms
+     × the word of the engine expires nothing: the month is told how long to wait, up to the deadline itself 86ms
+     × a real month goes on waiting, and the approval that comes after it still counts 158ms
+     × the same for the signature: the month is finished, not expired 140ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  test/month/second-review.test.ts > finding 5: a wait that ends before the link's own deadline > the word of the engine expires nothing: the month is told how long to wait, up to the deadline itself
+AssertionError: expected 'expired' to be undefined
+- Expected:
+undefined
++ Received:
+"expired"
+ ❯ test/month/second-review.test.ts:142:28
+    140|     const read = () => l.co.work(l.key, "read-approval", { suffix: "",…
+    141|     const early = await read();
+    142|     expect(early.decision).toBeUndefined();
+       |                            ^
+    143|     expect(early.waitMs).toBeGreaterThan(week);
+    144|     await l.co.setClock(NOW.getTime() + week - 1);
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+ FAIL  test/month/second-review.test.ts > finding 5: a wait that ends before the link's own deadline > a real month goes on waiting, and the approval that comes after it still counts
+AssertionError: expected { Object (ok, reason) } to deeply equal { ok: true }
+- Expected
++ Received
+  {
+-   "ok": true,
++   "ok": false,
++   "reason": "already_expired",
+  }
+ ❯ test/month/second-review.test.ts:155:86
+    153|     await r.instance.waitForStepResult({ name: "read-approval" });
+    154|     expect((await r.view()).matter?.state).toBe("waiting_approval");
+    155|     expect(await r.co.followLink((await r.view()).links.batch as strin…
+       |                                                                                      ^
+    156|     await r.instance.waitForStepResult({ name: "post-entries" });
+    157|     expect((await r.view()).posted).toHaveLength(2);
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+ FAIL  test/month/second-review.test.ts > finding 5: a wait that ends before the link's own deadline > the same for the signature: the month is finished, not expired
+AssertionError: expected { Object (ok, reason) } to deeply equal { ok: true }
+- Expected
++ Received
+  {
+-   "ok": true,
++   "ok": false,
++   "reason": "already_expired",
+  }
+ ❯ test/month/second-review.test.ts:165:87
+    163|     await r.instance.waitForStepResult({ name: "read-signature" });
+    164|     expect((await r.view()).matter?.state).toBe("waiting_signature");
+    165|     expect(await r.co.followLink((await r.view()).links.signature as s…
+       |                                                                                       ^
+    166|     await r.instance.waitForStatus("complete");
+    167|     expect((await r.view()).matter?.state).toBe("finished");
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+ Test Files  1 failed (1)
+      Tests  3 failed | 8 skipped (11)
+   Start at  20:23:16
+   Duration  9.53s (transform 3.32s, setup 0ms, import 8.17s, tests 388ms, environment 1ms)

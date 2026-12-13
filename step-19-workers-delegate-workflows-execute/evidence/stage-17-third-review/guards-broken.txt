@@ -1,0 +1,15 @@
+Each guard was taken out on its own, the tests were run, and the guard was put back.
+
+CAUGHT: Twenty early wakes for the signature count as expired (src/month/monthly-close.ts)
+  Tests  1 failed | 33 passed (34)
+  × the month stops for a person; it is not called expired, and the link still counts
+
+CAUGHT: The stop comes before the entry already sent is looked at (src/month/work.ts)
+  Tests  1 failed | 33 passed (34)
+  × what was already sent is settled by a read first, and only then does the month stop
+
+CAUGHT: A stopped firm's month looks for an unknown entry when there is none (src/month/work.ts)
+  Tests  1 failed | 33 passed (34)
+  × what was already sent is settled by a read first, and only then does the month stop
+
+All guards back: Tests  34 passed (34)
