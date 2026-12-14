@@ -198,6 +198,14 @@ The 31 classes take you through the README's milestones, so you can show somethi
 
 # Part 1: The academy and how classes work
 
+## The big idea: outcome as a service
+
+Clients don't pay for software. They pay for work that is done, and done right. In a [short keynote](https://www.facebook.com/share/v/1FLUJtzSXp/) in December 2026, the innovation strategist Shawn Kanungo put it this way: "SaaS is dead," and "long live outcome as a service." It is one speaker's view, not proof, but it is the economic theme of *The AI Agent Factory* and of this academy. The book's [outcome as a service](https://agentfactory.panaversity.org/from-skills-to-income/sell-the-work-not-the-software/#outcome-as-a-service-the-theme-of-this-book) section makes the full case.
+
+> **AI Workers are the means. Trusted outcomes are the value. Human accountability is the foundation.**
+
+In this academy you turn it into a company. You choose one vertical and decide whether to sell finished work or software (step 7), price one accepted result before you build (step 13), and charge per accepted result (step 37). Before you price an outcome, pin down what counts as one: the defined result, how it is accepted, the evidence, who answers for mistakes, and the margin.
+
 ## What a venture-building academy is
 
 A bootcamp teaches a skill by doing real work, step by step, instead of listening to lectures. This academy goes one further: it makes you **build a company**, one venture carried from an idea to a business that runs without you, with a gate at every stage that you pass only with real evidence. Here is how it works:
@@ -207,6 +215,16 @@ A bootcamp teaches a skill by doing real work, step by step, instead of listenin
 - **Your own copy.** You make your own copy of the academy on GitHub, called a *fork*, and commit your work to it. There is no starter or solution code: you write everything with Claude Code or Codex. The fork becomes the portfolio of your company.
 - **A book and a playbook beside it.** The playbook is the strategy: its four stages are your four stages, and its exit tests are your gates. Part IV of [The AI Agent Factory](https://agentfactory.panaversity.org/) is the technology, and its Part III chapters 12 to 20 teach MCP and skills. They explain; the academy is where you build.
 - **Proof, not attendance.** Each step is graded on the work you commit and its evidence: real people, a real run or real numbers. You record a short defence at seven milestones, pass four stage gates, present at Demo Day, and prepare for **PCSF-F**.
+
+## How you learn: Read, Build, Defend
+
+This academy is taught with the **Panaversity AI Learning Framework (PALF): Read, Build, Defend**:
+
+- **Read** the book at home, before class, for understanding.
+- **Build** the step in class and at home, in your own fork, for skill.
+- **Defend** your work, through stage gates passed on evidence, project defences, AI-free challenges and grading against a public rubric, for proof.
+
+That is why the classes follow the steps, not the book's chapters. The reading moves home, and class time goes to building, where the instructor helps most. Come to class having read, or you will spend it catching up instead of building. [The Panaversity AI Learning Framework](ai-learning-framework.md) explains each stage for this academy.
 
 ## Our philosophy: learn by doing
 
@@ -321,14 +339,14 @@ Your work stays in your own fork. A founding pair opens pull requests only insid
 - **In class, you build.** You plan the step with your AI, read the plan, build or draft, and run the step's tests. The instructor shows how to check, never the answer.
 - **Peer check: a classmate checks your work as a skeptic.** You swap seats and look for a claim without its evidence file, a request made as another company, a side effect that could run twice, a real name in a note. Tell each other what you found before you commit.
 - **The class works through a few practice questions together.** The instructor picks homework questions that students find hard, and you argue them out in pairs before the answer is shown.
-- **Every class ends with a progress commit.** Nobody leaves until the work done in class is checked, committed and pushed in GitHub Desktop. That commit shows where you are; it doesn't finish the step. You tag `step-NN-done` later, when the step's checklist, tests and evidence are complete, often at home.
+- **Every class ends with a check and a progress commit.** Before the class ends, check, commit and push the work done in class in GitHub Desktop where you can. If you need more time, agree a completion plan with your instructor. That commit shows where you are; it doesn't finish the step. You tag `step-NN-done` later, when the step's checklist, tests and evidence are complete, often at home.
 - **The rest is done at home:** what the class didn't finish, the real-world work (interviews, sessions, the pilot, the channel), the step's practice questions without AI, the reflection in `NOTES.md`, and the reading for the next class.
 - **Help fades as your skill grows.** In classes 1 to 4 the instructor runs the first prompt of each step and reviews the plan with you. In classes 5 to 15 you run the prompts and the instructor reviews your plans and your evidence. From class 16 you adapt the prompts to your own venture, and in classes 30 and 31 you work on your own, from a brief.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/class-rhythm-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="../assets/class-rhythm-light.png">
-  <img src="../assets/class-rhythm-light.png" alt="One class: read the Learn first lessons at home; in class, write the main decision with every AI app closed, plan and build with your AI, check the evidence, and let a classmate check it as a skeptic; nobody leaves until the work is committed and pushed; after class, finish the step and the work with real people, answer the practice questions without AI and write the reflection. Four stage gates pass on honest evidence: Idea at step 15, MVP at step 27, Launch at step 42 and Scale at step 51." width="100%">
+  <img src="../assets/class-rhythm-light.png" alt="One class: read the Learn first lessons at home; in class, write the main decision with every AI app closed, plan and build with your AI, check the evidence, and let a classmate check it as a skeptic; the class ends with a check, a commit and a push, or an agreed completion plan; after class, finish the step and the work with real people, answer the practice questions without AI and write the reflection. Four stage gates pass on honest evidence: Idea at step 15, MVP at step 27, Launch at step 42 and Scale at step 51." width="100%">
 </picture>
 
 **Work in each class.** The class length is left open, but the total work is not. These are the academy's own estimates, including the reading, in class and at home together, plus the time real people take. Nobody has measured them in class yet, so record your own hours in `NOTES.md`.
@@ -377,7 +395,7 @@ The classes that stall are the ones that wait on people: an expert's hour, ten i
 
 | In class | Start this | Ready for |
 | --- | --- | --- |
-| 1 | Find your domain expert (Step 00's fourth check) and ask them for an hour | class 3 (step 4) |
+| 1 | Find your domain expert (Step 00's fourth check) and ask them for an hour; if you can't find one by class 3, interview your AI as the expert and verify it ([the four rules](one-person-unicorn.md#no-human-expert-yet-interview-ai-as-your-domain-expert)) | class 3 (step 4) |
 | 5 | List about twenty people who fit your target profile and how you will reach each one, kept outside the repo | class 7 (step 12's interviews) |
 | 7 | Ask the interviewees who cared most whether they would try a prototype later | class 8 (step 14's five sessions) |
 | 12 | Approach two or three companies for the pilot, and agree dates and who signs off | class 16 (step 26) |
@@ -419,7 +437,7 @@ If two checkpoints in a row show the same gap, your instructor may suggest repea
 
 Most classes take the **normal track**: the 31 classes in this guide. If you arrive with a startup or a product behind you, or as an experienced engineer, your instructor may put you on the **fast track**, which covers the same 55 steps (Step 00 to step 54) in **17 fast classes**. It saves meetings, not work: every step, main decision, test, gate, defence, role-play and AI-free challenge stays, and so do the 511 hours and the weeks real people take. Plan on 15 to 20 hours a week.
 
-**Who it is for.** Before class 1, you pass all seven of Step 00's toolkit tests at the first try, you have finished its four founder checks, and you have a domain expert who has agreed to an hour in step 4. If you have an idea already tested with real people, you may start at F3 (step 7), as the academy allows. Your instructor decides, before class 1 or at the start of a milestone.
+**Who it is for.** Before class 1, you pass all seven of Step 00's toolkit tests at the first try, you have finished its four founder checks, and you have a domain expert who has agreed to an hour in step 4 (or, if you can't find one, you will interview your AI as the expert and verify it against primary sources). If you have an idea already tested with real people, you may start at F3 (step 7), as the academy allows. Your instructor decides, before class 1 or at the start of a milestone.
 
 | Fast class | Normal classes | Steps | Ends with |
 | --- | --- | --- | --- |
@@ -629,7 +647,7 @@ Every class uses Claude Code or Codex (or the free route). A defence mark means 
 
 **At home:** The toolkit tests you want to try, and Step 00's `NOTES.md`, tagged `step-00-done`; finish step 01: improve the bio in Dr. Gilsdorf rounds, read the whole diff and commit it, tag `step-01-done` and push; the eleven practice questions without AI, with your score in `NOTES.md`; the three reflection lines; the reading for class 2.
 
-**Start now for later:** Find your domain expert (Step 00's fourth check) and ask them for an hour, ready for class 3 (step 4). Real people need weeks of notice; see [Real people take time](#real-people-take-time-start-early).
+**Start now for later:** Find your domain expert (Step 00's fourth check) and ask them for an hour, ready for class 3 (step 4). If you can't find one, you can still go ahead: interview your AI as the expert and verify it against primary sources ([the four rules](one-person-unicorn.md#no-human-expert-yet-interview-ai-as-your-domain-expert)), and keep looking for a person to sign before customers rely on your rules. Real people need weeks of notice; see [Real people take time](#real-people-take-time-start-early).
 
 **AI plan:** Claude Pro or higher (Claude Code in the **Code** tab of Claude Desktop) or ChatGPT Plus or higher (Codex). No model key is needed yet. **Free route:** Codex on ChatGPT's free plan, as the Quratulain Zero-Cost AI Workflow describes, with the same never-commit rule.
 
