@@ -724,3 +724,6 @@ Mon Dec 14 15:23:32 UTC 2026
 ◆  Deploy complete
 
 exit 0
+Redeployed: 2026-12-14 16:32 UTC (date -u)
+Current Version ID: 2960b8a1-33c8-4e4e-b3bf-6f742cafdfd2
+deployed from bc2ae9d, desk-enforce fix live; no code changed
