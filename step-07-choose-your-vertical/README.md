@@ -16,6 +16,8 @@ The Idea stage starts with a choice most founders make too fast: what, exactly, 
 
 Every later step is aimed at the vertical you choose here: your interviews, your price, your worker's tools, your moat. A vertical that is too broad gives you interviews that don't agree and a product that fits nobody. One that fails a test you didn't check (no budget holder, no data, no expert) fails months later, after you have built. Checking eight things now is cheap.
 
+This choice is where [outcome as a service](https://agentfactory.panaversity.org/from-skills-to-income/sell-the-work-not-the-software/#outcome-as-a-service-the-theme-of-this-book) starts. Customers, as Shawn Kanungo put it in a December 2026 keynote, want to pay for "outcomes," and the people "that have deep vertical context around what your clients actually do will be more valuable." Narrow, deep knowledge of one body of work is what lets you define the outcome, price it and check it.
+
 ## The trap to avoid
 
 Choosing the idea you are most excited about instead of the one the evidence supports. Excitement is useful fuel, and a poor judge. Here Claude argues against your vertical before you score it, so you meet the strongest objection while it is still cheap to change course.
@@ -41,7 +43,7 @@ Choosing the idea you are most excited about instead of the one the evidence sup
    5. You can reach at least twenty buyers in a month.
    6. A person can check the output, so the work can be reviewed and signed.
    7. You can get the data the work needs, with the rights to use it.
-   8. A committed domain expert is on the team (required: a 0 here stops the vertical).
+   8. A committed domain expert is on the team, or, if you can't find one yet, you use AI as the expert with its rules verified against primary sources and a named route to a qualified person's signature before customers rely on the work ([how](../docs/one-person-unicorn.md#no-human-expert-yet-interview-ai-as-your-domain-expert)); score that a 1 (required: a 0 here stops the vertical).
 3. **The beachhead**: the narrowest first group, and why you can reach and win it.
 4. **Work or software**: sell finished work (a service, priced per result, done by AI Workers with your expert reviewing), or sell software (a tool the customer runs). The reasons, and what would change your mind.
 5. **Claude's case against**, and your answer to its strongest objection.
@@ -124,7 +126,7 @@ Be a sceptical co-founder. For each vertical on my shortlist, make the strongest
 ## Testing targets
 
 - Every score in the eight tests has evidence or a named open question
-- Test 8 (a committed expert) is scored with the expert's agreement
+- Test 8 (a committed expert) is scored with the expert's agreement, or scored 1 with the AI-expert route and the named route to a signature written down
 
 ## Practice questions
 

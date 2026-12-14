@@ -17,6 +17,8 @@ Most founders set a price after they build, and find out too late that each job 
 
 A price is a hypothesis too, and the cheapest time to test it is before you build. A cost model with honest labels (measured, quoted by an interviewee, or guessed) shows which guess your business depends on, so you can check it in the next conversation instead of discovering it in your first month's bill.
 
+Selling [outcomes](https://agentfactory.panaversity.org/from-skills-to-income/sell-the-work-not-the-software/#outcome-as-a-service-the-theme-of-this-book) starts with this arithmetic. A price per result works only if you know what one accepted result costs you, including the minutes of the person who checks it. The book's [outcome contract](https://agentfactory.panaversity.org/from-skills-to-income/sell-the-work-not-the-software/#the-outcome-contract) lists what to pin down first: the defined result, how it is accepted, the evidence, who answers for mistakes, and the margin.
+
 ## Why this technology for a startup: a cost model as code
 
 - **What it is.** A small TypeScript module that computes the cost of one job from its parts (tokens per kind of work, model prices, runtime, review minutes) and the contribution at a given price, with tests.
