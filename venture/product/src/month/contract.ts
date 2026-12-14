@@ -213,6 +213,8 @@ export interface MonthView {
   webEvents: string[];
 }
 
+export type ResumeAnswer = { ok: true } | { ok: false; reason: "not_allowed" | "firm_stopped" | "no_month" | "not_stopped" | "already_resumed" | "not_restarted" };
+
 /** Why a month ends before it is finished. "stopped" and "outcome_unknown" can be carried on by a person. */
 export interface Halt {
   state: "expired" | "rejected" | "stopped" | "outcome_unknown";
@@ -290,6 +292,12 @@ export interface Coordinator {
   /** Any person of the firm may stop new work; only a reviewer may let it go on. Never the AI. */
   stop(by: string): Promise<void>;
   resume(by: string): Promise<void>;
+  /**
+   * Carries on one month that ended "stopped", by running its Workflow again (step 20). Only a reviewer
+   * assigned to the client; never while the firm's stop switch is on. The approval page asks for the
+   * reviewer's passkey touch before it calls this.
+   */
+  resumeMonth(key: MonthKey, by: string): Promise<ResumeAnswer>;
   /** Whether a new month may start now: the switch is off and the month's budget is not used up. */
   mayStart(): Promise<{ ok: true } | { ok: false; reason: "stopped" | "over_budget" }>;
   status(): Promise<{ stopped: boolean; spentUsd: string; budgetUsd: string; locks: Array<{ clientId: string; month: string; holder: string }> }>;

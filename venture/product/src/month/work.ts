@@ -4,7 +4,7 @@
 //   never asked for permission.
 // - What was decided is read from the door's own records, never from the event that woke the month.
 // - No model is called here.
-import { type Settler, SETTLING } from "../dsor/door";
+import { type Settler, SETTLING, workpaperHash } from "../dsor/door";
 import { signLink, verifyLink } from "../approval/link";
 import { fingerprintOf } from "../dsor/money";
 import type { DoorStore } from "../dsor/store";
@@ -17,6 +17,8 @@ import { APPROVAL_REQUEST_TTL_MS, openApproval, type ToolContext } from "../tool
 import type { CaseFile, Decision, Halt, MonthKey, NewCaseRecord, Told, WorkInput, WorkStep } from "./contract";
 import { matterIdFor, workflowIdFor } from "./ids";
 import { eventOf, type MonthLink, type MonthLinks } from "./links";
+import { askedInstead } from "./prepare";
+import { newest, signable } from "../approval/describe";
 
 export interface DeskDeps {
   door: Door;
@@ -51,8 +53,7 @@ const unasked = (proposals: Proposal[], links: MonthLink[]) => {
 };
 const unsure = (p: Proposal) => p.state === "EXECUTING" || p.state === "OUTCOME_UNKNOWN";
 /** The newest workpaper of each reconciliation: a balance proved again replaces the earlier paper. */
-const newest = (papers: Workpaper[]) => [...new Map(papers.map((w) => [w.recon, w])).values()];
-const signable = (w: Workpaper) => w.status === "proved" && !w.draft && !w.booksMoved;
+// The same rules the approval page shows (src/approval/describe.ts), so the page and the link never differ.
 
 export class MonthDesk {
   private readonly matterId: string;
@@ -173,6 +174,8 @@ export class MonthDesk {
   }
   private async notePreparation(said: string): Promise<Told> {
     await this.note("prepare-entries", { kind: "claim", source: "worker", body: { step: "prepare-entries", said } });
+    // A question is not work done: the month stops for a person and shows it, before any approval or signature.
+    if (askedInstead(said)) return halt("stopped", `The month's worker asked a question instead of preparing the month: "${said.trim().slice(0, 500)}"`);
     return {};
   }
 
@@ -378,7 +381,7 @@ export class MonthDesk {
     const reviewerId = view.reviewers[0];
     if (!reviewerId) return halt("stopped", "No assigned reviewer can sign this month, because each one prepared an entry in it.");
 
-    const payloadHashes = Object.fromEntries(await Promise.all(ready.map(async (w) => [w.id, await fingerprintOf({ recon: w.recon, account: w.account, bookBalance: w.bookBalance, document: w.document?.fingerprint ?? "", difference: w.difference })] as const)));
+    const payloadHashes = Object.fromEntries(await Promise.all(ready.map(async (w) => [w.id, await workpaperHash(w)] as const)));
     const payloadHash = await fingerprintOf(payloadHashes);
     let link = links.latest(clientId, month, "workpapers");
     if (!(link?.status === "open" && (await fingerprintOf(link.payloadHashes)) === payloadHash)) {
@@ -472,7 +475,7 @@ export class MonthDesk {
       if (this.unasked((await this.view()).proposals).length > 0) return { ok: false, reason: "new_entry", wake: true };
       let last = "";
       for (const workpaperId of Object.keys(link.payloadHashes)) {
-        const r = await door.signWorkpaper(reviewer, { workpaperId });
+        const r = await door.signWorkpaper(reviewer, { workpaperId, channel: { kind: "signed_link", token: link.token }, payloadHashes: link.payloadHashes });
         if (!r.ok) return { ok: false, reason: r.code };
         last = r.decisionId;
       }

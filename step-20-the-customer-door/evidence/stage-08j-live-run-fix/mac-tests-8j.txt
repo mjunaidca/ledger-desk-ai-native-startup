@@ -1,0 +1,62 @@
+Stage 8j on the Mac, Node v24.24.0, finished 2026-12-14 09:07 UTC. Summary lines only.
+
+===== npm test
+ Test Files  52 passed (52)
+      Tests  772 passed (772)
+ Test Files  21 passed (21)
+      Tests  281 passed (281)
+[vitest-pool]: Timeout terminating forks worker for test files ~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/test/native/door-records.node.ts.
+exit 0
+
+===== npm run typecheck
+exit 0
+
+===== npm run check:architecture
+architecture check passed (1 known exception(s))
+ℹ tests 11
+ℹ pass 11
+ℹ fail 0
+exit 0
+
+===== npm --prefix web run build
+✓ built in 132ms
+exit 0
+
+===== node scripts/home-panel-check.mjs (failed the same way 3 times out of 3)
+PASS while the list loads, the heading is there
+PASS while the list loads, it says so
+PASS then the client appears
+PASS an unstarted month has a start button
+PASS the page started nothing by itself
+FAIL a person with no client is told so
+PASS and still sees the heading
+PASS a refusal is shown under the heading
+exit 1
+
+===== Why: the screen now says 'You are not assigned to any client yet. An owner or admin assigns you.' (web/src/components/months.tsx:39); the check looks for the old sentence, exactly.
+A scratch copy of the check with only that sentence updated (the repo's check is unchanged):
+PASS while the list loads, the heading is there
+PASS while the list loads, it says so
+PASS then the client appears
+PASS an unstarted month has a start button
+PASS the page started nothing by itself
+PASS a person with no client is told so
+PASS and still sees the heading
+PASS a refusal is shown under the heading
+exit 0
+
+Not deployed, and madeup-hvac-2 not added: the stage stops on any failure.
+
+Assumed by Claude:
+- The longer sentence on the screen is the intended one, and the check was not updated with it.
+
+===== 2026-12-14 09:07 UTC: the check's sentence updated to match the screen, then node scripts/home-panel-check.mjs
+PASS while the list loads, the heading is there
+PASS while the list loads, it says so
+PASS then the client appears
+PASS an unstarted month has a start button
+PASS the page started nothing by itself
+PASS a person with no client is told so
+PASS and still sees the heading
+PASS a refusal is shown under the heading
+exit 0

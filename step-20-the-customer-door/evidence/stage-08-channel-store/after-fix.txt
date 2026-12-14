@@ -1,0 +1,9 @@
+Stage 8 part 1, 2026-12-14T02:49:04Z, cloud copy (Node 24, PostgreSQL 16):
+- Workers tests: 49 files, 730 passed (includes the 15 adapter tests that wait for pick E; 715 without them)
+- Native tests: 18 files, 257 passed (246 + 11 channel store over Postgres)
+- npx tsc --noEmit: clean
+- npm run check:architecture: FAILS on the cloud copy only, 1 finding: B3, src/channels/adapters.ts (pick E). Without that file: passed (1 known exception, the old B1 one).
+You still need npm test on your Mac.
+
+Assumed by Claude:
+- None beyond the README's.

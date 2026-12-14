@@ -1,0 +1,5 @@
+     × a chat is about one client's month; the conversation is named after the signed-in person, firm, client and month 439ms
+     × a chat about a client the person is not assigned to is refused before the worker is asked 365ms
+     × a chat must name a client and a month as YYYY-MM 437ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  3 failed | 16 passed (19)

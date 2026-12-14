@@ -7,7 +7,6 @@ import { FUEL_Q, PARTS_Q, SCRIPT, TAX_Q } from "./recordings/scripts";
 
 const FOUNDATIONS = [
   { name: "Pi Durable", binding: "PI_WORKER" },
-  { name: "OpenAI Agents SDK", binding: "SDK_WORKER" },
   { name: "Claude Managed Agents", binding: "MANAGED_WORKER" },
 ] as const;
 

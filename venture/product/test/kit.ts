@@ -1,10 +1,12 @@
 // Shared fixtures for the step 18 tests. Everything here is made up: no real firm, client or person.
 // One firm (Sample Firm A) with three clients, and a second firm (Sample Firm B) to test the first wall.
 import { type BooksSeed, exportFileFrom, fakeAdapter, type FakeControls, spreadsheetExportAdapter } from "../src/dsor/adapters";
-import { createDoor } from "../src/dsor/door";
+import { signLink } from "../src/approval/link";
+import { createDoor, workpaperHash } from "../src/dsor/door";
+import { fingerprintOf } from "../src/dsor/money";
 import { memoryStore, type DoorStore, type FirmSeed } from "../src/dsor/store";
 import type { AdmittedRules, BooksRef, Caller, Door, EntryInput, LedgerPort } from "../src/dsor/types";
-import type { SourceDocument } from "../src/prove/types";
+import type { SourceDocument, Workpaper } from "../src/prove/types";
 import { admittedRules } from "../src/rules/admitted";
 
 export const MONTH = "2026-11";
@@ -245,4 +247,16 @@ export async function tickMapping(w: World, door: Door = w.door, clientId = CLIE
   const r = await door.confirmMapping(REVIEWER, { clientId, month: MONTH, mappingFingerprint: shown.value.mappingFingerprint, ticked });
   if (!r.ok) throw new Error(`confirming the mapping was refused: ${r.code} ${r.message}`);
   return shown.value;
+}
+
+/**
+ * The reviewer's own signing link for one workpaper, as the month's Workflow makes it (step 20: the
+ * door signs only by such a link). Added on 13 December 2026 so the older signing tests keep what
+ * they expect; only how they ask to sign changed.
+ */
+export async function signingLink(caller: Caller, wp: Workpaper | null | undefined, now: Date = NOW) {
+  if (!wp) return { workpaperId: "", channel: { kind: "relayed" as const }, payloadHashes: {} };
+  const payloadHashes = { [wp.id]: await workpaperHash(wp) };
+  const token = await signLink({ reviewerId: caller.userId, firmId: caller.firmId, clientId: wp.clientId, month: wp.month, target: { kind: "workpapers" }, payloadHash: await fingerprintOf(payloadHashes), expiresAt: now.getTime() + 60_000 }, LINK_SECRET);
+  return { workpaperId: wp.id, channel: { kind: "signed_link" as const, token }, payloadHashes };
 }

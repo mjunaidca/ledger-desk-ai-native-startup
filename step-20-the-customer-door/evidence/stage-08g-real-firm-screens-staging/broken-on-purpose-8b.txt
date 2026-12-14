@@ -1,0 +1,47 @@
+BREAK 1 no budget check before asking
+  file src/worker/close-worker.ts; test test/month/desk-and-budget.test.ts
+  CAUGHT
+    × each answer charges only what it added, and once the cap would be passed the next question is refused unasked 137ms
+         × a stopped firm's chat is refused before the model is asked 54ms
+    ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+          Tests  2 failed | 3 passed (5)
+
+BREAK 2 charge the whole total each time, not what was added
+  file src/worker/close-worker.ts; test test/month/desk-and-budget.test.ts
+  CAUGHT
+    × each answer charges only what it added, and once the cap would be passed the next question is refused unasked 85ms
+    ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+          Tests  1 failed | 4 passed (5)
+
+BREAK 3 a conversation can switch to another client's month
+  file src/worker/close-worker.ts; test test/month/desk-and-budget.test.ts
+  CAUGHT
+    × the first question binds the conversation; the same conversation asked about another client is refused 107ms
+    ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+          Tests  1 failed | 4 passed (5)
+
+BREAK 4 askAsIn loads the firm before checking the person's firm
+  file src/worker/close-worker.ts; test test/month/desk-and-budget.test.ts
+  NOT CAUGHT
+    Tests  5 passed (5)
+
+BREAK 5 a message from a member with several clients still reaches the worker
+  file src/channels/handle.ts; test test/channels/channels.test.ts
+  CAUGHT
+    × a member who works on several clients is asked to use the web chat, and nothing reaches the worker 6ms
+    ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+          Tests  1 failed | 19 passed (20)
+
+BREAK 6 the web chat does not check the client is assigned
+  file src/api/v1.ts; test test/api/v1.test.ts
+  CAUGHT
+    × a chat about a client the person is not assigned to is refused before the worker is asked 364ms
+    ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+          Tests  1 failed | 18 passed (19)
+
+BREAK 7 the channel conversation name leaves out the client and month
+  file src/channels/handle.ts; test test/channels/channels.test.ts
+  CAUGHT
+    × a member signed in enters the code: from then on the number acts as that member, in that member's firm and role 8ms
+    ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+          Tests  1 failed | 19 passed (20)

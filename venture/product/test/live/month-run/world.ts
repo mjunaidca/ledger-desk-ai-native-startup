@@ -1,6 +1,7 @@
 // The made-up firm of step 19's one real run. No real firm, client or person.
 import type { MonthWorld } from "../../../src/month/contract";
-import { agreeingDocuments, AI, booksSeed, CLIENT_1, FIRM_A, firmSeed, REVIEWER, routineEntry } from "../../kit";
+import { prepareFor } from "../../../src/month/prepare";
+import { agreeingDocuments, AI, booksSeed, CLIENT_1, FIRM_A, firmSeed, MONTH, REVIEWER, routineEntry } from "../../kit";
 
 export const FIRM = "sample-firm";
 export const CLIENT = CLIENT_1;
@@ -22,7 +23,7 @@ export function theWorld(): Omit<MonthWorld, "linkSecret" | "webhookSecret" | "n
     },
     ai: AI,
     reviewer: REVIEWER,
-    script: { "Prepare this month's entries.": [{ text: "Three entries are prepared for the reviewer." }] },
+    script: { [prepareFor({ clientId: CLIENT, month: MONTH })]: [{ text: "Three entries are prepared for the reviewer." }] },
     budgetUsd: "5.00",
   };
   return JSON.parse(JSON.stringify(world).replaceAll(`"${FIRM_A}"`, `"${FIRM}"`)) as typeof world;

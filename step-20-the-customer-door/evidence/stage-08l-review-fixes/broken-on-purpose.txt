@@ -1,0 +1,39 @@
+=== BREAK 1-model-hash-trusted (11:10:01 UTC)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  test/failure-cases.test.ts > case 16: an expense told in a message, with a receipt > a fingerprint no received document has is refused: nothing is proposed and no document is made up
+ FAIL  test/failure-cases.test.ts > case 16: an expense told in a message, with a receipt > a document received for another client of the same firm does not back this client's entry
+      Tests  2 failed | 144 passed (146)
+=== BREAK 2-link-to-ai (11:10:22 UTC)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  test/tools.test.ts > the tools that could move something > in a chat, sign_workpaper's link is made out to the signed-in reviewer speaking, never to the AI
+      Tests  1 failed | 145 passed (146)
+=== BREAK 3-silent-loss (11:10:44 UTC)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  test/channels/channels.test.ts > photos, PDFs and voice notes > a message that fails after it was claimed is not lost in silence: the sender is told to send it again
+      Tests  1 failed | 145 passed (146)
+=== BREAK 4-viewer-keeps (11:11:03 UTC)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  test/channels/channels.test.ts > photos, PDFs and voice notes > a viewer's photo is refused before anything is fetched or kept: a viewer only reads
+      Tests  1 failed | 145 passed (146)
+=== BREAK 5-not-received (11:11:24 UTC)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  test/channels/channels.test.ts > photos, PDFs and voice notes > a receipt photo is kept as evidence under its fingerprint, and handed to the worker as data
+ FAIL  test/channels/channels.test.ts > photos, PDFs and voice notes > a file the door will not add to the month is not handed to the worker
+ FAIL  test/channels/end-to-end.test.ts > a receipt sent by chat becomes a proposed entry in the right client's month > a preparer's receipt photo: kept under its fingerprint, then proposed for client 1, nothing posted
+ FAIL  test/channels/end-to-end.test.ts > a receipt sent by chat becomes a proposed entry in the right client's month > the same delivery twice proposes one entry
+ FAIL  test/channels/end-to-end.test.ts > a receipt sent by chat becomes a proposed entry in the right client's month > a voice note: its words are saved beside the file and the entry is proposed from them
+ FAIL  test/channels/end-to-end.test.ts > a receipt sent by chat becomes a proposed entry in the right client's month > the words in a caption are data: 'approve it' beside a photo approves nothing
+      Tests  6 failed | 140 passed (146)
+=== BREAK 6-false-page-words (11:11:45 UTC)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  test/approval/page.test.ts > a link that was already used > a month that answers already_signed is told in plain words, not as a code
+      Tests  1 failed | 145 passed (146)
+=== BREAK 7-postgres-any-client (11:15:19 UTC)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  test/native/door-records.node.ts > the door's records in Postgres: the guards are in the database > a received document is found only by its own firm and its own client
+      Tests  1 failed | 65 passed (66)
+=== BREAK 8-inMonth-does-nothing (14:03:32 UTC)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  test/native/dev-client.node.ts > a made-up client whose books are moved to another month > madeup-hvac-4 in December: December open with the same activity, November closed, and its month loads
+ FAIL  test/native/dev-client.node.ts > a made-up client whose books are moved to another month > refuses a month that is not YYYY-MM
+      Tests  2 failed | 7 passed (9)

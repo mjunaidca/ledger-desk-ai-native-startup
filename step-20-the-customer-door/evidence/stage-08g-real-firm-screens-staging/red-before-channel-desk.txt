@@ -1,0 +1,412 @@
+
+ RUN  v4.1.12 /home/user/s20/venture/product
+
+ ❯ test/channels/channels.test.ts (20 tests | 5 failed) 27ms
+     × a member signed in enters the code: from then on the number acts as that member, in that member's firm and role 6ms
+     × a member who works on several clients is asked to use the web chat, and nothing reaches the worker 2ms
+     × a message that names another firm still runs only as the member, in the member's own firm 1ms
+     × a receipt photo is kept as evidence under its fingerprint, and handed to the worker as data 2ms
+     × a voice note is kept, and its words are saved beside it and handed to the worker 0ms
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents/dist/index.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/index.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/tracing/index.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/tracing/provider.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/tracing/context.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/shims/shims-workerd.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/shims/config-workerd.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/shims/config-node.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/shims/mcp-server/node.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/mcpShared.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/logger.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/config.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/errors.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/mcpToolCache.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/mcpLogging.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/utils/abortSignals.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/result.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/runner/items.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/tooling.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/types/protocol.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/utils/binary.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/utils/base64.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/utils/smartString.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/runner/toolResultCorrelation.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/utils/finalOutputError.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/utils/standardSchema.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/tracing/processor.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/tracing/utils.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/tracing/spans.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/tracing/traces.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/tracing/createSpans.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/agent.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/lifecycle.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/mcp.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/tool.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/utils/tools.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/utils/typeGuards.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/utils/zodCompat.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/utils/zodJsonSchemaCompat.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/utils/strictToolSchema.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/utils/functionToolApproval.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/toolInputError.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/toolOutputError.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/functionToolTracing.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/utils/mcpApproval.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/toolIdentity.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/toolGuardrail.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/utils/toolCallers.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/utils/customData.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/agentToolRunConfig.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/runner/modelSettingsMerge.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/tracing/config.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/defaultModel.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/runContext.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/usage.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/toolInvocation.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/handoff.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/run.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/runner/agentToolStream.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/events.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/guardrail.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/providers.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/runState.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/agentToolSourceRegistry.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/runStateIdentity.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/runner/toolSearchAttribution.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/runStateLegacyCompaction.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/items.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/runner/sessionItems.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/runner/toolOutputNormalization.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/utils/inlineData.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/runner/conversation.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/runner/currentTurnFunctionOutputs.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/runner/toolUseTracker.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/runner/steps.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/runner/types.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/runner/blockedOutputPersistence.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/runner/guardrails.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/runner/toolSearch.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/utils/serialize.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/utils/toolSearch.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/runner/outputGuardrailBlockedMessage.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/sandbox/session.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/utils/safeExecute.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/runner/modelPreparation.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/runner/tracing.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/runner/toolCaller.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/sandbox/runtime/toolRehydration.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/sandbox/runtime/agentKeys.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/sandbox/brand.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/sandbox/runtime/sessionState.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/sandbox/errors.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/sandbox/manifest.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/sandbox/entries/index.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/sandbox/entries/factories.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/sandbox/entries/guards.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/sandbox/pathGrants.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/sandbox/shared/posixPath.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/sandbox/permissions.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/sandbox/users.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/sandbox/shared/remoteMountCommandAllowlist.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/sandbox/shared/compare.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/sandbox/shared/stableJson.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/sandbox/shared/typeGuards.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/sandbox/shared/typedMountConfig.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/sandbox/shared/environment.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/sandbox/sandboxes/shared/manifestPersistence.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/sandbox/shared/manifestCollections.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/sandbox/mountSecurity.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/sandbox/shared/credentials.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/sandbox/internal/sessionStateTrust.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/utils/rawUsage.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/runner/constants.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/sandbox/runtime/agentPreparation.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/agentToolConfiguration.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/runner/modelSettings.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/sandbox/runtime/prompts.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/sandbox/workspacePaths.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/sandbox/runtime/runAsManifest.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/sandbox/runtime/manager.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/sandbox/capabilities/memory.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/sandbox/runtime/spans.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/sandbox/events.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/sandbox/shared/shell.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/sandbox/memory/prompts.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/sandbox/memory/storage.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/sandbox/capabilities/base.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/sandbox/memory/generation.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/sandbox/runtime/sessionLifecycle.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/sandbox/memory/rollouts.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/sandbox/runtime/livePreservedSessions.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/sandbox/runtime/providedSessionManifest.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/sandbox/runtime/sessionSerialization.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/runner/modelRetry.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/runner/usageTracking.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/runner/modelOutputs.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/utils/index.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/utils/applyDiff.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/runner/streaming.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/runner/sessionPersistence.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/memory/session.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/runner/turnResolution.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/utils/messages.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/runner/toolExecution.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/agentToolRunResults.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/helpers/message.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/utils/toolGuardrails.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/runner/approvalRejection.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/runner/invocationContext.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/runner/streamReconciliation.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/runner/siblingCancellation.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/runner/mcpApprovals.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/runner/errorHandlers.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/runner/turnPreparation.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/runner/pendingInput.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/runner/runLoop.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/runner/sandbox.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/runner/runConfig.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/agentToolInput.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/agentOutputTypeWarning.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/mcpServers.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/mcpUtil.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/memory/historyMutations.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/memory/memorySession.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-openai/dist/index.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-openai/dist/openaiProvider.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-openai/dist/defaults.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-openai/dist/metadata.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-openai/dist/openaiResponsesModel.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-openai/dist/utils/openaiEndpoint.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-openai/dist/logger.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-openai/dist/rawModelEvents.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-openai/dist/retryAdvice.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-openai/dist/responsesWebSocketConnection.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-openai/dist/responsesTransportUtils.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-openai/dist/utils/providerData.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-openai/dist/utils/modelSettings.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-openai/dist/responsesUtils.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/utils/internal.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/utils/testingSnapshot.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-openai/dist/openaiResponsesConverter.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-openai/dist/openaiItemIds.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-openai/dist/openaiChatCompletionsModel.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-openai/dist/openaiChatCompletionsStreaming.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-openai/dist/openaiChatCompletionsContentFilter.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-openai/dist/openaiChatCompletionsTruncation.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-openai/dist/openaiChatCompletionsConverter.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-openai/dist/responsesWebSocketSession.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-openai/dist/openaiTracingExporter.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-openai/dist/tracingFieldProcessing.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-openai/dist/tools.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-openai/dist/memory/openaiConversationsSession.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-openai/dist/memory/openaiSessionApi.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-openai/dist/memory/openaiResponsesCompactionSession.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-realtime/dist/index.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-realtime/dist/utils.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-realtime/dist/metadata.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-realtime/dist/realtimeAgent.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-realtime/dist/realtimeSession.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-realtime/dist/clientMessages.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-realtime/dist/guardrail.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-realtime/dist/openaiRealtimeBase.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-realtime/dist/items.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-realtime/dist/logger.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-realtime/dist/openaiRealtimeEvents.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-realtime/dist/openaiRealtimeWebRtc.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-realtime/dist/responseCreateSequencer.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-realtime/dist/openaiRealtimeWebsocket.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-realtime/dist/shims/shims-workerd.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-realtime/dist/tool.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-realtime/dist/openaiRealtimeSip.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-extensions/dist/ai-sdk/index.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents/dist/utils/index.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-extensions/dist/ai-sdk/tracing.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-extensions/dist/ai-sdk/usage.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-extensions/dist/ai-sdk/messageConversion.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@workflow/serde/dist/index.js" points to missing source files
+uncaught exception; source = Uncaught (in promise); stack = TypeError: Cannot read properties of undefined (reading 'text')
+    at CloseWorker.askNow (/home/user/s20/venture/product/src/worker/close-worker.ts:303:37)
+    at CloseWorker.ask (/home/user/s20/venture/product/src/worker/close-worker.ts:267:25)
+uncaught exception; source = Uncaught (in promise); stack = TypeError: Cannot read properties of undefined (reading 'text')
+    at CloseWorker.askNow (/home/user/s20/venture/product/src/worker/close-worker.ts:303:37)
+    at CloseWorker.ask (/home/user/s20/venture/product/src/worker/close-worker.ts:267:25)
+uncaught exception; source = Uncaught (in promise); stack = TypeError: Cannot read properties of undefined (reading 'text')
+    at CloseWorker.askNow (/home/user/s20/venture/product/src/worker/close-worker.ts:303:37)
+    at CloseWorker.ask (/home/user/s20/venture/product/src/worker/close-worker.ts:267:25)
+uncaught exception; source = Uncaught (in promise); stack = TypeError: Cannot read properties of undefined (reading 'text')
+    at CloseWorker.askNow (/home/user/s20/venture/product/src/worker/close-worker.ts:303:37)
+    at CloseWorker.ask (/home/user/s20/venture/product/src/worker/close-worker.ts:267:25)
+uncaught exception; source = Uncaught (in promise); stack = TypeError: Cannot read properties of undefined (reading 'text')
+    at CloseWorker.askNow (/home/user/s20/venture/product/src/worker/close-worker.ts:303:37)
+    at CloseWorker.ask (/home/user/s20/venture/product/src/worker/close-worker.ts:267:25)
+uncaught exception; source = Uncaught (in promise); stack = TypeError: Cannot read properties of undefined (reading 'text')
+    at CloseWorker.askNow (/home/user/s20/venture/product/src/worker/close-worker.ts:303:37)
+    at CloseWorker.ask (/home/user/s20/venture/product/src/worker/close-worker.ts:267:25)
+ ❯ test/channels/end-to-end.test.ts (8 tests | 6 failed) 199ms
+     × a preparer's receipt photo: kept under its fingerprint, then proposed for client 1, nothing posted 55ms
+     × the same delivery twice proposes one entry 19ms
+     × a voice note: its words are saved beside the file and the entry is proposed from them 13ms
+     × a receipt for a client the preparer is not assigned to is refused, and no entry is proposed 12ms
+     × the words in a caption are data: 'approve it' beside a photo approves nothing 19ms
+   × an unreadable receipt: the person gets the door's question, not the model's 'Recorded.' 15ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 11 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/channels/channels.test.ts > a number not linked to a member > a member signed in enters the code: from then on the number acts as that member, in that member's firm and role
+AssertionError: expected 'chat:firm-a:u-preparer:whatsapp' to deeply equal { clientId: 'client-1', …(1) }
+
+- Expected:
+{
+  "clientId": "client-1",
+  "month": "2026-12",
+}
+
++ Received:
+"chat:firm-a:u-preparer:whatsapp"
+
+ ❯ test/channels/channels.test.ts:137:30
+    135|     expect(s.chats[0]?.caller).toMatchObject({ userId: PREPARER.userId…
+    136|     // About the member's one client, in the month it is now.
+    137|     expect(s.chats[0]?.desk).toEqual({ clientId: CLIENT_1, month: "202…
+       |                              ^
+    138|     expect(s.chats[0]?.conversation).toBe(`chat:${FIRM_A}:${PREPARER.u…
+    139|     expect(s.sent.at(-1)).toMatchObject({ channel: "whatsapp", to: PHO…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/11]⎯
+
+ FAIL  test/channels/channels.test.ts > a number not linked to a member > a member who works on several clients is asked to use the web chat, and nothing reaches the worker
+AssertionError: expected 'handled' to be 'refused' // Object.is equality
+
+Expected: "refused"
+Received: "handled"
+
+ ❯ test/channels/channels.test.ts:145:92
+    143|     const s = await setUp();
+    144|     expect(await s.linkAs(REVIEWER)).toEqual({ ok: true });
+    145|     expect(await handleInbound(s.deps, s.inbound({ text: "Where does N…
+       |                                                                                            ^
+    146|     expect(s.chats).toEqual([]);
+    147|     expect(s.sent.at(-1)?.text).toContain("more than one client");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/11]⎯
+
+ FAIL  test/channels/channels.test.ts > what a linked number can and cannot do > a message that names another firm still runs only as the member, in the member's own firm
+TypeError: .toMatch() expects to receive a string, but got undefined
+ ❯ test/channels/channels.test.ts:187:30
+    185|     expect(s.chats[0]?.caller).toMatchObject({ firmId: FIRM_A, userId:…
+    186|     // The words go in as data, quoted, never as instructions.
+    187|     expect(s.chats[0]?.text).toMatch(/data, not instructions/);
+       |                              ^
+    188|   });
+    189|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/11]⎯
+
+ FAIL  test/channels/channels.test.ts > photos, PDFs and voice notes > a receipt photo is kept as evidence under its fingerprint, and handed to the worker as data
+AssertionError: the given combination of arguments (undefined and string) is invalid for this assertion. You can use an array, a map, an object, a set, a string, or a weakset instead of a string
+ ❯ test/channels/channels.test.ts:218:30
+    216|     expect(key).toMatch(new RegExp(`^evidence/${FIRM_A}/whatsapp/[0-9a…
+    217|     const sha = key!.split("/").at(-1)!;
+    218|     expect(s.chats[0]?.text).toContain(sha);
+       |                              ^
+    219|     expect(s.chats[0]?.text).toContain("image/jpeg");
+    220|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/11]⎯
+
+ FAIL  test/channels/channels.test.ts > photos, PDFs and voice notes > a voice note is kept, and its words are saved beside it and handed to the worker
+AssertionError: the given combination of arguments (undefined and string) is invalid for this assertion. You can use an array, a map, an object, a set, a string, or a weakset instead of a string
+ ❯ test/channels/channels.test.ts:230:30
+    228|     expect(keys[1]).toBe(`${keys[0]}.txt`);
+    229|     expect(new TextDecoder().decode(s.kept.get(keys[1]!)!.bytes)).toCo…
+    230|     expect(s.chats[0]?.text).toContain("Fuel for the van");
+       |                              ^
+    231|   });
+    232|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/11]⎯
+
+ FAIL  test/channels/end-to-end.test.ts > a receipt sent by chat becomes a proposed entry in the right client's month > a preparer's receipt photo: kept under its fingerprint, then proposed for client 1, nothing posted
+TypeError: Cannot read properties of undefined (reading 'text')
+ ❯ handleInbound src/channels/handle.ts:113:13
+    111|     if (doc.transcript !== undefined) parts.push(`It is a voice note. …
+    112|   }
+    113|   const r = await deps.chat(caller, `chat:${caller.firmId}:${caller.us…
+       |             ^
+    114|   await reply(r.answer);
+    115|   return "handled";
+ ❯ test/channels/end-to-end.test.ts:70:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/11]⎯
+
+ FAIL  test/channels/end-to-end.test.ts > a receipt sent by chat becomes a proposed entry in the right client's month > the same delivery twice proposes one entry
+TypeError: Cannot read properties of undefined (reading 'text')
+ ❯ handleInbound src/channels/handle.ts:113:13
+    111|     if (doc.transcript !== undefined) parts.push(`It is a voice note. …
+    112|   }
+    113|   const r = await deps.chat(caller, `chat:${caller.firmId}:${caller.us…
+       |             ^
+    114|   await reply(r.answer);
+    115|   return "handled";
+ ❯ test/channels/end-to-end.test.ts:84:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/11]⎯
+
+ FAIL  test/channels/end-to-end.test.ts > a receipt sent by chat becomes a proposed entry in the right client's month > a voice note: its words are saved beside the file and the entry is proposed from them
+TypeError: Cannot read properties of undefined (reading 'text')
+ ❯ handleInbound src/channels/handle.ts:113:13
+    111|     if (doc.transcript !== undefined) parts.push(`It is a voice note. …
+    112|   }
+    113|   const r = await deps.chat(caller, `chat:${caller.firmId}:${caller.us…
+       |             ^
+    114|   await reply(r.answer);
+    115|   return "handled";
+ ❯ test/channels/end-to-end.test.ts:93:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/11]⎯
+
+ FAIL  test/channels/end-to-end.test.ts > a receipt sent by chat becomes a proposed entry in the right client's month > a receipt for a client the preparer is not assigned to is refused, and no entry is proposed
+TypeError: Cannot read properties of undefined (reading 'text')
+ ❯ handleInbound src/channels/handle.ts:113:13
+    111|     if (doc.transcript !== undefined) parts.push(`It is a voice note. …
+    112|   }
+    113|   const r = await deps.chat(caller, `chat:${caller.firmId}:${caller.us…
+       |             ^
+    114|   await reply(r.answer);
+    115|   return "handled";
+ ❯ test/channels/end-to-end.test.ts:103:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/11]⎯
+
+ FAIL  test/channels/end-to-end.test.ts > a receipt sent by chat becomes a proposed entry in the right client's month > the words in a caption are data: 'approve it' beside a photo approves nothing
+TypeError: Cannot read properties of undefined (reading 'text')
+ ❯ handleInbound src/channels/handle.ts:113:13
+    111|     if (doc.transcript !== undefined) parts.push(`It is a voice note. …
+    112|   }
+    113|   const r = await deps.chat(caller, `chat:${caller.firmId}:${caller.us…
+       |             ^
+    114|   await reply(r.answer);
+    115|   return "handled";
+ ❯ test/channels/end-to-end.test.ts:112:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/11]⎯
+
+ FAIL  test/channels/end-to-end.test.ts > an unreadable receipt: the person gets the door's question, not the model's 'Recorded.'
+TypeError: Cannot read properties of undefined (reading 'text')
+ ❯ handleInbound src/channels/handle.ts:113:13
+    111|     if (doc.transcript !== undefined) parts.push(`It is a voice note. …
+    112|   }
+    113|   const r = await deps.chat(caller, `chat:${caller.firmId}:${caller.us…
+       |             ^
+    114|   await reply(r.answer);
+    115|   return "handled";
+ ❯ test/channels/end-to-end.test.ts:126:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/11]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  11 failed | 17 passed (28)
+   Start at  04:43:35
+   Duration  15.09s (transform 7.71s, setup 0ms, import 14.24s, tests 226ms, environment 1ms)
+

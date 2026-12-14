@@ -1,0 +1,21 @@
+=== BREAK: used link not checked at begin
+     × is refused before any challenge, in plain words, when the month says it is no longer open 403ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 32 passed (33)
+=== BREAK: month's code shown as is
+     × a month that answers already_signed is told in plain words, not as a code 469ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 32 passed (33)
+=== BREAK: page asks again after a final refusal
+     × the page stops on a refusal from the month instead of asking for the passkey again 480ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 32 passed (33)
+=== BREAK: a break offered for signing
+     × lists each balance that will be signed, with books, document, items and difference 6ms
+     × names each break that is left out of the signature, with its amount 1ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  2 failed | 31 passed (33)
+=== BREAK: no words, nothing said
+     × with no word from the AI preparer, says so rather than showing nothing 3ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 32 passed (33)

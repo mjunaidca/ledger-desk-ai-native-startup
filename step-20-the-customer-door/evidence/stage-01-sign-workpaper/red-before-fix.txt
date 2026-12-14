@@ -1,0 +1,134 @@
+
+ RUN  v4.1.12 venture/product
+
+ ❯ test/dsor/sign-by-link.test.ts (6 tests | 5 failed) 22ms
+     × the reviewer's identity alone, as a chat would send it, signs nothing 13ms
+     × a signature typed into a chat and relayed signs nothing 1ms
+     × a link signed for another reviewer signs nothing 2ms
+     × a link for other workpapers does not sign this one 2ms
+     × a link whose list of fingerprints was changed after signing signs nothing 1ms
+ ❯ test/tools.test.ts (11 tests | 1 failed) 41ms
+     × sign_workpaper is refused for the AI and for a preparer, and for the reviewer it signs nothing and returns their signing link 7ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/tools.test.ts > the tools that could move something > sign_workpaper is refused for the AI and for a preparer, and for the reviewer it signs nothing and returns their signing link
+AssertionError: expected 'u-reviewer' to be undefined
+
+- Expected:
+undefined
+
++ Received:
+"u-reviewer"
+
+ ❯ test/tools.test.ts:115:70
+    113|     expect((await runTool(tool("sign_workpaper"), ctxFor(w, PREPARER),…
+    114|     const r = await runTool(tool("sign_workpaper"), ctxFor(w, REVIEWER…
+    115|     expect((await w.store.workpaper(REVIEWER.firmId, id))?.signedBy).t…
+       |                                                                      ^
+    116|     expect(r.text).not.toContain("signed by");
+    117|     const link = r.facts.find((f) => f.link)?.link ?? "";
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  test/dsor/sign-by-link.test.ts > a signature is the reviewer's own act, by their signed link > the reviewer's identity alone, as a chat would send it, signs nothing
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ test/dsor/sign-by-link.test.ts:36:18
+     34|     const [first] = await proved(w);
+     35|     const r = await sign(w, REVIEWER, { workpaperId: first!.id });
+     36|     expect(r.ok).toBe(false);
+       |                  ^
+     37|     if (!r.ok) expect(r.code).toBe("AUTHORIZATION_DENIED");
+     38|     expect(await signedBy(w, first!.id)).toBeUndefined();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  test/dsor/sign-by-link.test.ts > a signature is the reviewer's own act, by their signed link > a signature typed into a chat and relayed signs nothing
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ test/dsor/sign-by-link.test.ts:45:18
+     43|     const [first] = await proved(w);
+     44|     const r = await sign(w, REVIEWER, { workpaperId: first!.id, channe…
+     45|     expect(r.ok).toBe(false);
+       |                  ^
+     46|     expect(await signedBy(w, first!.id)).toBeUndefined();
+     47|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  test/dsor/sign-by-link.test.ts > a signature is the reviewer's own act, by their signed link > a link signed for another reviewer signs nothing
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ test/dsor/sign-by-link.test.ts:54:18
+     52|     const link = await linkFor(w, REVIEWER_2.userId, papers);
+     53|     const r = await sign(w, REVIEWER, { workpaperId: papers[0]!.id, ch…
+     54|     expect(r.ok).toBe(false);
+       |                  ^
+     55|     expect(await signedBy(w, papers[0]!.id)).toBeUndefined();
+     56|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  test/dsor/sign-by-link.test.ts > a signature is the reviewer's own act, by their signed link > a link for other workpapers does not sign this one
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ test/dsor/sign-by-link.test.ts:63:18
+     61|     const link = await linkFor(w, REVIEWER.userId, others);
+     62|     const r = await sign(w, REVIEWER, { workpaperId: first!.id, channe…
+     63|     expect(r.ok).toBe(false);
+       |                  ^
+     64|     expect(await signedBy(w, first!.id)).toBeUndefined();
+     65|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  test/dsor/sign-by-link.test.ts > a signature is the reviewer's own act, by their signed link > a link whose list of fingerprints was changed after signing signs nothing
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ test/dsor/sign-by-link.test.ts:73:18
+     71|     const forged = { ...link.payloadHashes, [papers[0]!.id]: await has…
+     72|     const r = await sign(w, REVIEWER, { workpaperId: papers[0]!.id, ch…
+     73|     expect(r.ok).toBe(false);
+       |                  ^
+     74|     expect(await signedBy(w, papers[0]!.id)).toBeUndefined();
+     75|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  6 failed | 11 passed (17)
+   Start at  19:44:26
+   Duration  2.43s (transform 813ms, setup 0ms, import 1.66s, tests 63ms, environment 1ms)
+

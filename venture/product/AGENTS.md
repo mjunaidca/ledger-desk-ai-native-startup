@@ -9,7 +9,7 @@ For an accounting firm, one client company and one month: the worker prepares th
 ## Pinned versions (checked 8 December 2026; move them only on a branch, with the tests passing)
 
 - `agents` 0.35.x with `@earendil-works/pi-durable` 1.8.x and `@earendil-works/pi-ai` 1.8.x. They move together.
-- `@openai/agents` and `@openai/agents-extensions` 0.23.x (step 16's comparison worker only).
+- `@openai/agents` and `@openai/agents-extensions`: removed on 14 December 2026. Step 16's comparison worker that used them is kept in the tag `step-16-done`.
 - `vitest` 4.1.x with `@cloudflare/vitest-plugin`, so tests run in the Workers runtime.
 - Node 24 or later. npm 11 runs only the install scripts `package.json` `allowScripts` lists.
 

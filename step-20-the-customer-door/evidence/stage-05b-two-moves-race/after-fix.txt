@@ -1,0 +1,2 @@
+2026-12-14T02:07:56Z
+After the fix: door-records.node.ts 65/65 three times in a row; full native run 17 files, 246 tests, twice; Workers 43 files, 653 tests.

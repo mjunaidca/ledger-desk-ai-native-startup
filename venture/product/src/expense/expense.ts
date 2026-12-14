@@ -58,13 +58,19 @@ export async function recordExpense(
   const chart = await deps.door.read(caller, { clientId: req.clientId, month: req.month, what: "trial_balance" });
   if (!chart.ok) return { status: "question", questions: [chart.message] };
   const credit = deps.creditAccount ?? "20000";
-  const accounts = new Set((chart.value.data as AccountBalance[]).map((a) => a.account));
-  if (!accounts.has(r.account as string) || !accounts.has(credit)) return { status: "question", questions: [`Account ${r.account} is not on this client's chart. Which account should this expense go to?`] };
+  const rows = chart.value.data as AccountBalance[];
+  if (!rows.some((a) => a.account === credit)) return { status: "question", questions: [`This client's chart has no account ${credit} to credit the bill to, so nothing was recorded. Ask the firm's reviewer to add it.`] };
+  // The model picks the account from the chart (list_accounts); this code only checks the chart has it.
+  const account = r.account as string;
+  if (!rows.some((a) => a.account === account)) return { status: "question", questions: [`Account ${account} is not on this client's chart, so nothing was recorded. Read the chart with list_accounts and use one of its account codes.`] };
 
   const earlier = await deps.store.documentBySha(caller.firmId, req.clientId, req.document.sha256);
-  const attached = await deps.door.attachDocument(caller, { clientId: req.clientId, doc: req.document });
-  if (!attached.ok) return { status: "question", questions: [attached.message] };
-  const documentId = attached.value.documentId;
+  // Step 20 (independent review, 14 December 2026): the fingerprint comes from the model, so it proves
+  // nothing by itself. Only a document we received and kept for this client (by WhatsApp or Telegram,
+  // attached through the door when it arrived) can back an entry. A made-up fingerprint is refused.
+  const received = await deps.store.receivedDocument(caller.firmId, req.clientId, req.document.sha256);
+  if (!received) return { status: "question", questions: ["No document with that fingerprint was received for this client, so nothing was recorded. Send the receipt or bill by WhatsApp or Telegram first."] };
+  const documentId = received.documentId;
 
   const total = r.total as string;
   const entry: EntryInput = {
@@ -74,7 +80,7 @@ export async function recordExpense(
     memo: `Expense: ${r.vendor}`,
     currency: r.currency as string,
     lines: [
-      { account: r.account as string, amount: total },
+      { account, amount: total },
       { account: credit, amount: `-${total}` },
     ],
     ruleId: deps.ruleId ?? "C2.1",

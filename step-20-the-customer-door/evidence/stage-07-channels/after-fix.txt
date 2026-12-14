@@ -1,0 +1,10 @@
+Stage 7 after the fix, 2026-12-14T02:34:34Z, cloud copy (Node 24, PostgreSQL 16):
+- Workers tests: 47 files, 707 passed (678 before stage 7: +19 channels, +2 confirm route, +8 end to end)
+- Our own ledger in Node (native): 17 files, 246 passed
+- npx tsc --noEmit: clean
+- npm run check:architecture: 11 pass, 0 fail
+- Secret scan of the changed files: clean
+You still need npm test on your Mac.
+
+Assumed by Claude:
+- PostgreSQL 16 in the cloud copy behaves like 17 on your Mac for these tests (as in stages 2 to 6).

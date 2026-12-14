@@ -1,0 +1,10 @@
+Stage 8 part 2, 2026-12-14T03:34:18Z, cloud copy (Node 24, PostgreSQL 16):
+- Workers tests: 49 files, 730 passed
+- Native tests: 19 files, 264 passed
+- npx tsc --noEmit: clean
+- npm run check:architecture: passed (1 known exception, the old B1 one), 11 break tests pass. B3 unchanged.
+- zsh -n scripts/dev-setup.sh: no syntax errors
+You still need npm install (no new package) and npm test on your Mac.
+
+Assumed by Claude:
+- None beyond the README's.

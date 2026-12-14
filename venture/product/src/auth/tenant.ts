@@ -1,0 +1,51 @@
+// The tenant module (step 20): the one place that works out who is calling, for which firm and in
+// which role. Every route, tool, page and channel asks it first, once per request:
+// 1. The session, verified by Better Auth from its own database (no cookie cache).
+// 2. The firm: the session's active firm. Better Auth lets a person choose only a firm they belong to.
+// 3. The membership and role, read again from the firm's members on this request, so a removed
+//    person or a changed role counts at once.
+// 4. The door's own copy of the members must agree. If it does not, the request is refused, not guessed.
+// Nothing in the request's body, headers, query or any document can name the firm.
+import type { DoorStore } from "../dsor/store";
+import type { Caller } from "../dsor/types";
+import type { LedgerAuth } from "./auth";
+import { isFirmRole } from "./roles";
+
+export type Resolved = { ok: true; caller: Caller } | { ok: false; status: 401 | 403; reason: string };
+
+const no = (status: 401 | 403, reason: string): Resolved => ({ ok: false, status, reason });
+
+export async function resolveCaller(auth: LedgerAuth, headers: Headers, store: DoorStore): Promise<Resolved> {
+  // Only the cookie (or, later, the bearer token) is passed on: nothing else in the request reaches sign-in.
+  const forAuth = new Headers();
+  for (const name of ["cookie", "authorization"]) {
+    const v = headers.get(name);
+    if (v) forAuth.set(name, v);
+  }
+  let session: Awaited<ReturnType<LedgerAuth["api"]["getSession"]>>;
+  try {
+    session = await auth.api.getSession({ headers: forAuth, query: { disableCookieCache: true } });
+  } catch {
+    return no(401, "Not signed in.");
+  }
+  if (!session) return no(401, "Not signed in.");
+  const userId = session.user.id;
+  const firmId = (session.session as { activeOrganizationId?: string | null }).activeOrganizationId;
+  if (!firmId) return no(403, "Choose a firm first.");
+
+  // Read again from the firm's members, on this request.
+  let member: Awaited<ReturnType<LedgerAuth["api"]["getActiveMember"]>> | null;
+  try {
+    member = await auth.api.getActiveMember({ headers: forAuth });
+  } catch {
+    member = null;
+  }
+  if (!member || member.userId !== userId || member.organizationId !== firmId) return no(403, "You are not a member of this firm.");
+  if (!isFirmRole(member.role)) return no(403, "Your role in this firm is not one this product knows.");
+
+  // The door's own records must say the same, or nothing runs.
+  const door = await store.member(firmId, userId);
+  if (!door || door.kind !== "human" || door.role !== member.role) return no(403, "Your membership is being updated. Try again in a moment.");
+
+  return { ok: true, caller: { userId, firmId, role: member.role, kind: "human" } };
+}

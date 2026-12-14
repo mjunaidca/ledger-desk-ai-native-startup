@@ -1,0 +1,9 @@
+     × adds only what is missing, each part in one transaction, and says what it did 50ms
+     × run twice, the second run changes nothing and keeps the passwords 53ms
+     × a part that fails leaves nothing of itself behind, and stops the rest 43ms
+     × without a password, a login is not made and the report says so 41ms
+     × a password with a quote in it cannot run SQL 46ms
+     × sign-in's login reads sign-in's tables, and cannot read the records, the links or become the app 36ms
+     × the records' login reads nothing on its own and cannot read sign-in's tables even as the app 36ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  7 failed (7)

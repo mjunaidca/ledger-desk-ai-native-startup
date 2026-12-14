@@ -1,0 +1,44 @@
+Carrying on one month: guards broken on purpose, 2026-12-14T01:46:14Z. Each break is undone before the next.
+
+== BREAK 1: role not checked
+     × a preparer cannot carry a month on, and nothing runs 149ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 6 passed (7)
+
+== BREAK 2: assignment not checked
+     × a reviewer not assigned to the client cannot, even though a reviewer 144ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 6 passed (7)
+
+== BREAK 3: firm stop switch not checked
+     × while the firm's stop switch is on, no month carries on 154ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 6 passed (7)
+
+== BREAK 4: month state not checked
+     × a month that has not stopped is not run again 99ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 6 passed (7)
+
+== BREAK 5: second press not caught
+     × two presses at the same moment carry the month on once 166ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 6 passed (7)
+
+== BREAK 6: not one at a time (inTurn removed)
+     × a reviewer assigned to the client carries it on: the month runs again from where it stopped and posts once 218ms
+     × a preparer cannot carry a month on, and nothing runs 143ms
+     × a reviewer not assigned to the client cannot, even though a reviewer 139ms
+     × while the firm's stop switch is on, no month carries on 114ms
+     × a month that has not stopped is not run again 85ms
+     × two presses at the same moment carry the month on once 128ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  6 failed | 1 passed (7)
+
+Restored:       Tests  7 passed (7)
+
+BREAK 6 above was not a real break (the code no longer ran the function at all). Redone:
+== BREAK 6 (redo): presses not taken one at a time
+     × two presses at the same moment carry the month on once 146ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 6 passed (7)

@@ -1,6 +1,5 @@
-// The ledger-desk-dev Worker: three Durable Object classes, one per foundation.
+// The ledger-desk-dev Worker: one Durable Object class per foundation (the OpenAI one was removed on 14 December 2026).
 export { PiWorker } from "./pi-worker";
-export { SdkWorker } from "./sdk-worker";
 export { ManagedWorker } from "./managed-worker";
 // The close worker (step 18): one object per conversation, the ten tools, every one through the door.
 export { CloseWorker } from "./worker/close-worker";
@@ -14,8 +13,9 @@ export { FakeManagedAgents } from "./managed/fake-managed-agents";
 import { CHECK_CRON, runCheck } from "./month/check";
 import { consumeMonthEvents, EVENT_PATH, receiveExportArrived } from "./month/events";
 import { runSchedule } from "./month/schedule";
+import { appFromEnv } from "./app";
 
-const BINDINGS = { pi: "PI_WORKER", sdk: "SDK_WORKER", managed: "MANAGED_WORKER" } as const;
+const BINDINGS = { pi: "PI_WORKER", managed: "MANAGED_WORKER" } as const;
 type Live = {
   ask(i: { text: string; requestId: string }): Promise<unknown>;
   usage(): Promise<unknown>;
@@ -27,17 +27,21 @@ export default {
   queue: (batch: MessageBatch<unknown>, env: Env): Promise<void> => consumeMonthEvents(batch, env),
   scheduled: (controller: ScheduledController, env: Env): Promise<void> => (controller.cron === CHECK_CRON ? runCheck(env) : runSchedule(env, new Date(controller.scheduledTime))),
 
-  // The signed web event is open to anyone and believes only a firm's own signature.
+  // The signed web event is open to anyone and believes only a firm's own signature. The customer door
+  // (src/app.ts) answers its own paths when it is set up.
   // Everything else is for live runs, from `cf dev` on the founder's own computer. Off unless LIVE_RUNS=on is in
   // the git-ignored .dev.vars, so a deployed Worker never answers (and never spends) for a stranger.
-  async fetch(request: Request, env: Env): Promise<Response> {
+  async fetch(request: Request, env: Env, ctx?: ExecutionContext): Promise<Response> {
     if (new URL(request.url).pathname === EVENT_PATH) return receiveExportArrived(request, env);
+    // Step 20: sign-in, the approval page, /api/v1 and the channels, only when their settings are all there.
+    const door = await appFromEnv(env, ctx ?? { waitUntil: (p) => void p })?.handle(request);
+    if (door) return door;
     if (env.LIVE_RUNS !== "on") return new Response("not found", { status: 404 });
     const url = new URL(request.url);
     const foundation = url.searchParams.get("foundation") as keyof typeof BINDINGS | null;
     const conversation = url.searchParams.get("conversation");
     if (!foundation || !(foundation in BINDINGS) || !conversation) {
-      return Response.json({ error: "foundation (pi, sdk or managed) and conversation are required" }, { status: 400 });
+      return Response.json({ error: "foundation (pi or managed) and conversation are required" }, { status: 400 });
     }
     const ns = env[BINDINGS[foundation]] as DurableObjectNamespace;
     const worker = ns.get(ns.idFromName(conversation)) as unknown as Live;

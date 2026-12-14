@@ -1,0 +1,4 @@
+     × a month waiting for its signature shows the signing page, with decision=sign 406ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  test/api/v1.test.ts > a month: read, start, see what waits, stop > a month waiting for its signature shows the signing page, with decision=sign
+      Tests  1 failed | 19 passed (20)

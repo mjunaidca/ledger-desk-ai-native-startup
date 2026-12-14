@@ -1,0 +1,14 @@
+=== Broken on purpose: the door's copy of the members is not checked
+     × if the door's own records disagree with the firm's members, the request is refused, not guessed 276ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 16 passed (17)
+=== Broken on purpose: the firm is taken from an x-firm-id header when one is sent
+     × a firm named in a header or the query string is ignored 295ms
+     × if the door's own records disagree with the firm's members, the request is refused, not guessed 256ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  2 failed | 15 passed (17)
+=== Broken on purpose: the role is not re-read: a removed member keeps going on their old session
+     × a removed member is refused on the very next request, with the same session 252ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 16 passed (17)
+=== Restored:       Tests  17 passed (17)

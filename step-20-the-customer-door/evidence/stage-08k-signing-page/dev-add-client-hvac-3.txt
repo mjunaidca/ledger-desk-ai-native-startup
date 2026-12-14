@@ -1,0 +1,29 @@
+Mon, 14 Dec 2026 10:19:59 GMT
+$ zsh scripts/dev-add-client.sh [firm ID] [email] --client madeup-hvac-3 --card-break
+(node:11388) Warning: SECURITY WARNING: The SSL modes 'prefer', 'require', and 'verify-ca' are treated as aliases for 'verify-full'.
+In the next major version (pg-connection-string v3.0.0 and pg v9.0.0), these modes will adopt standard libpq semantics, which have weaker security guarantees.
+
+To prepare for this change:
+- If you want the current behavior, explicitly use 'sslmode=verify-full'
+- If you want libpq compatibility now, use 'uselibpqcompat=true&sslmode=require'
+
+See https://www.postgresql.org/docs/current/libpq-ssl.html for libpq SSL mode definitions.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Dev branch br-steep-glitter-aw94ew1n: confirmed.
+- client madeup-hvac-3: added, on our own ledger, with 12 made-up statements
+- AI preparer ai-madeup-hvac-3: added
+- assigned: the AI preparer, the reviewer
+- books for 2026-11: 14 accounts, 2026-10 closed, 2026-11 open with 3 made-up lines
+
+exit 0
+
+Read back from the dev database:
+- madeup-hvac-1: 2 assigned
+- madeup-hvac-2: 2 assigned
+- madeup-hvac-3: 2 assigned
+- madeup-hvac-3 2026-10: closed
+- madeup-hvac-3 2026-11: open
+Mon, 14 Dec 2026 10:20:11 GMT
+
+Assumed by Claude:
+- The firm's one member with the role reviewer is the founder's own second account.

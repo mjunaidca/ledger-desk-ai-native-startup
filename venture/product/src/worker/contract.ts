@@ -18,10 +18,15 @@ export interface DevWorld {
   linkSecret: string;
   /** Who the conversation acts as: the client's AI service identity. */
   conversationCaller: Caller;
-  /** Who follows approval links and runs reconciliation: stands in for the signed-in reviewer. */
+  /** Stands in for the signed-in reviewer. Since step 20 (C+) the chat follows no link; kept for the month's own tests. */
   signedInReviewer: Caller;
   /** Entries already prepared for the month. */
   prepared: EntryInput[];
+  /**
+   * Test-only: the month is proved when the conversation is loaded, as the month's Workflow would
+   * have done it (step 20, C+: the chat no longer proves). Absent: nothing is proved.
+   */
+  proved?: boolean;
 }
 
 /** Recorded model answers for the close worker's tests: for each message, the steps the model takes. */
@@ -53,8 +58,6 @@ export interface CloseRecord {
 export interface CloseWorker {
   /** Test-only: loads the made-up firm and client, and the recorded model answers. */
   setUp(script: CloseScript, world: DevWorld): Promise<void>;
-  /** Test-only: the next post lands in the books, then the object stops before saving the outcome. */
-  holdAfterPost(): Promise<void>;
   /** Test-only: moves the worker's clock. */
   setClock(epochMs: number): Promise<void>;
   /** Live runs only: loads a made-up firm and client and a real model. Refused unless LIVE_RUNS is on. */
@@ -63,14 +66,19 @@ export interface CloseWorker {
   usage(): Promise<{ model: string | undefined; calls: number; input: number; output: number; cacheRead: number; cacheWrite: number; records: "postgres" | "stand-in"; db: { transactions: number; queries: number; ms: number; connections?: number } }>;
   ask(input: { text: string; requestId: string }): Promise<CloseReply>;
   /**
+   * The chat as a signed-in person (step 20): the person comes from the tenant module. The first
+   * person to speak owns the conversation; anyone else is refused and nothing runs.
+   */
+  askAs(person: Caller, input: { text: string; requestId: string }): Promise<CloseReply>;
+  /** Adds a kept file to the client's documents through the door, as the member (step 20 review fix). */
+  receiveDocument(person: Caller, clientId: string, doc: { name: string; mediaType: string; sha256: string }): Promise<{ ok: true } | { ok: false; message: string }>;
+  /**
    * Asked by a month's Workflow: the same worker, over the records and books the firm's coordinator
    * keeps, with only the tools that read and draft. Returns what it said. The same request ID again
    * returns the same answer.
    */
   askForMonth(key: MonthKey, input: { text: string; requestId: string }): Promise<string>;
-  /** What the approval link's route does when the reviewer follows it. */
-  followLink(token: string, decision: "approve" | "reject"): Promise<{ ok: boolean; reason?: string }>;
-  /** What the reconciliation job does: reads the books to settle an unknown outcome. */
-  reconcile(): Promise<void>;
+  // followLink, reconcile and holdAfterPost left on 14 December 2026 (step 20, C+): links, posts and
+  // their reconciliation are the month's Workflow's, through the firm's coordinator.
   record(): Promise<CloseRecord>;
 }

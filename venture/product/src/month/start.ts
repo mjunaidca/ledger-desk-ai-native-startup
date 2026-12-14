@@ -6,6 +6,9 @@ import { postgresCaseFile } from "../ssor/postgres-case-file";
 import type { CaseFile, MonthKey, StartDeps, StartResult } from "./contract";
 import { workflowIdFor } from "./ids";
 import { nudgeOutbox } from "./outbox";
+import { may } from "../auth/roles";
+import type { DoorStore } from "../dsor/store";
+import type { Caller } from "../dsor/types";
 
 export { workflowIdFor };
 
@@ -44,6 +47,26 @@ export async function startMonth(deps: StartDeps, key: MonthKey): Promise<StartR
     // The month is decided by now. A lock that cannot be given back runs out by itself.
     await deps.unlock?.(key, holder).catch(() => undefined);
   }
+}
+
+/**
+ * Every start of a month by a person (the chat, a button, /api/v1) goes through here (step 20, C+).
+ * The role table and the person's assignment are read from our own records on this call; the firm is
+ * the caller's own, which the tenant module took from the session. A scheduled start is the system's
+ * and does not come this way.
+ */
+export async function startMonthAs(
+  deps: { store: Pick<DoorStore, "member" | "assigned">; start: (key: MonthKey) => Promise<StartResult> },
+  caller: Caller,
+  clientId: string,
+  month: string,
+): Promise<StartResult | { started: false; reason: "not_allowed" }> {
+  const no = { started: false as const, reason: "not_allowed" as const };
+  if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(month)) return no;
+  const member = await deps.store.member(caller.firmId, caller.userId);
+  if (!member || !may(member.role, "workflow_start")) return no;
+  if (!(await deps.store.assigned(caller.firmId, caller.userId, clientId))) return no;
+  return deps.start({ firmId: caller.firmId, clientId, month });
 }
 
 /** The same start with this Worker's own bindings: the firm's coordinator, its case file and the Workflow. */

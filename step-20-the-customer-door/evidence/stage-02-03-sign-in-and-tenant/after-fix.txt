@@ -1,0 +1,12 @@
+Stage 2 and 3 after the fix, 2026-12-14 01:23 UTC, cloud copy (Node 24, PostgreSQL 16). Run npm install, then npm test, on your Mac too
+
+npx vitest run                                    -> Test Files 38 passed (38), Tests 618 passed (618)   [01:22 UTC]
+npx vitest run --config vitest.native.config.ts   -> Test Files 17 passed (17), Tests 234 passed (234)   [01:21 UTC]
+  of which test/native/auth-postgres.node.ts      -> 22 passed (the 17 tenant tests over real Postgres + 5 table tests)
+npx tsc --noEmit                                  -> no errors
+npm run check:architecture                        -> pass 11, fail 0
+
+Before step 20: 601 Workers + 212 native. New: 17 tenant tests in Workers, 22 in Postgres.
+
+Assumed by Claude
+- PostgreSQL 16 here behaves like Neon's 17 for these grants and triggers; the Mac run checks that.

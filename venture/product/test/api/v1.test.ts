@@ -1,0 +1,255 @@
+// Step 20, stage 6: the small API for the slice, /api/v1. Every route asks the tenant module who is
+// calling; nothing in the URL, a header or the body names the firm. Nothing here approves or signs:
+// that is the approval page only. Written before the code. Better Auth runs for real (memory
+// adapter); the month's coordinator and the chat are stand-ins that record what they were asked.
+import { describe, expect, it } from "vitest";
+import { type ApiDeps, apiV1 } from "../../src/api/v1";
+import { resolveCaller } from "../../src/auth/tenant";
+import type { Caller } from "../../src/dsor/types";
+import { type AuthWorld, authWorld, BASE } from "../tenant/auth-kit";
+
+type Person = Awaited<ReturnType<AuthWorld["person"]>>;
+
+async function setUp() {
+  const a = await authWorld();
+  const olu = await a.person("Olu");
+  const ana = await a.person("Ana");
+  const pat = await a.person("Pat");
+  const vic = await a.person("Vic");
+  const firmA = await a.firm(olu.headers, "Firm A");
+  await a.join(olu.headers, firmA, ana, "reviewer");
+  await a.join(olu.headers, firmA, pat, "preparer");
+  await a.join(olu.headers, firmA, vic, "viewer");
+  for (const p of [ana, pat, vic]) await a.assign(firmA, p.userId, "client-1");
+  const bri = await a.person("Bri");
+  const bo = await a.person("Bo");
+  const firmB = await a.firm(bri.headers, "Firm B");
+  await a.join(bri.headers, firmB, bo, "preparer");
+  await a.assign(firmB, bo.userId, "client-1");
+
+  const calls: Array<{ what: string; firmId: string; args: unknown[] }> = [];
+  const deps: ApiDeps = {
+    origin: BASE,
+    caller: (h) => resolveCaller(a.auth, h, a.store),
+    assigned: (f, u, c) => a.store.assigned(f, u, c),
+    coordinator: (firmId) => ({
+      brief: async (key) => {
+        calls.push({ what: "brief", firmId, args: [key] });
+        return { matter: { state: "waiting_approval" }, waitingFor: "approval", facts: [], instructions: [] } as never;
+      },
+      // What the month waits for: a batch approval and, once that is given, the signature.
+      openPages: async (key) => {
+        calls.push({ what: "openPages", firmId, args: [key] });
+        return key.month === "2026-10"
+          ? [{ decision: "sign", token: "the-workpapers-link" }]
+          : [{ decision: "approve", token: "the-month's-own-link" }, { decision: "approve", token: "one-break-link", proposalId: "p-7" }];
+      },
+      stop: async (by) => void calls.push({ what: "stop", firmId, args: [by] }),
+    }),
+    // The clients this person is assigned to, as the records hold them (a stand-in: client-1 for firm A's three).
+    myClients: async (firmId, userId) => {
+      calls.push({ what: "myClients", firmId, args: [userId] });
+      return firmId === firmA && [ana.userId, pat.userId, vic.userId].includes(userId) ? ["client-1"] : [];
+    },
+    start: async (caller: Caller, clientId, month) => {
+      calls.push({ what: "start", firmId: caller.firmId, args: [caller.userId, clientId, month] });
+      return { started: true, workflowId: "close-test" };
+    },
+    confirmChannel: async (caller: Caller, channel, code) => {
+      calls.push({ what: "confirmChannel", firmId: caller.firmId, args: [caller.userId, channel, code] });
+      return code === "GOOD-CODE" ? { ok: true } : { ok: false, reason: code === "SLOW-CODE" ? "too_many_tries" : "no_code" };
+    },
+    chat: async (caller: Caller, desk, conversation, input) => {
+      calls.push({ what: "chat", firmId: caller.firmId, args: [caller.userId, desk, conversation, input] });
+      return { status: "done", answer: "Here is where November stands." };
+    },
+  };
+  const api = apiV1(deps);
+  const call = (method: string, path: string, who: Person | null, body?: unknown, extra: Record<string, string> = {}) => {
+    const headers = new Headers({ ...extra });
+    if (who) headers.set("cookie", who.headers.get("cookie") ?? "");
+    if (body !== undefined) headers.set("content-type", "application/json");
+    if (method !== "GET" && !("origin" in extra)) headers.set("origin", BASE);
+    return api.handle(new Request(`${BASE}${path}`, { method, headers, ...(body !== undefined ? { body: JSON.stringify(body) } : {}) })) as Promise<Response>;
+  };
+  const remove = (who: Person) => a.auth.api.removeMember({ headers: olu.headers, body: { memberIdOrEmail: who.email, organizationId: firmA } });
+  return { a, olu, ana, pat, vic, bo, firmA, firmB, calls, call, remove };
+}
+const firmsReached = (calls: Array<{ firmId: string }>) => [...new Set(calls.map((c) => c.firmId))];
+
+describe("my clients", () => {
+  it("lists the clients the session's person is assigned to, whatever the address names", async () => {
+    const s = await setUp();
+    const res = await s.call("GET", `/api/v1/clients?firmId=${s.firmB}&userId=${s.bo.userId}`, s.ana);
+    expect(res.status).toBe(200);
+    expect(await res.json()).toEqual({ clients: ["client-1"] });
+    expect(s.calls).toEqual([{ what: "myClients", firmId: s.firmA, args: [s.ana.userId] }]);
+  });
+  it("refuses without a sign-in, before asking the records", async () => {
+    const s = await setUp();
+    const res = await s.call("GET", "/api/v1/clients", null);
+    expect(res.status).toBe(401);
+    expect(s.calls).toEqual([]);
+  });
+});
+
+describe("who am I", () => {
+  it("answers from the session: the firm and the role", async () => {
+    const s = await setUp();
+    const res = await s.call("GET", "/api/v1/me", s.pat);
+    expect(res.status).toBe(200);
+    expect(await res.json()).toMatchObject({ firmId: s.firmA, role: "preparer" });
+  });
+  it("not signed in: 401", async () => {
+    const s = await setUp();
+    expect((await s.call("GET", "/api/v1/me", null)).status).toBe(401);
+  });
+});
+
+describe("a month: read, start, see what waits, stop", () => {
+  it("an assigned person reads where the month stands", async () => {
+    const s = await setUp();
+    const res = await s.call("GET", "/api/v1/months/client-1/2026-11", s.vic);
+    expect(res.status).toBe(200);
+    expect(s.calls).toEqual([{ what: "brief", firmId: s.firmA, args: [{ firmId: s.firmA, clientId: "client-1", month: "2026-11" }] }]);
+  });
+
+  it("a preparer starts the month; a viewer cannot", async () => {
+    const s = await setUp();
+    expect((await s.call("POST", "/api/v1/months/client-1/2026-11/start", s.pat, {})).status).toBe(202);
+    expect((await s.call("POST", "/api/v1/months/client-1/2026-11/start", s.vic, {})).status).toBe(403);
+    expect(s.calls.filter((c) => c.what === "start")).toHaveLength(1);
+  });
+
+  it("not assigned to the client: refused", async () => {
+    const s = await setUp();
+    expect((await s.call("GET", "/api/v1/months/client-2/2026-11", s.pat)).status).toBe(403);
+    expect(s.calls).toEqual([]);
+  });
+
+  it("a month that is not YYYY-MM: refused before anything is asked", async () => {
+    const s = await setUp();
+    expect((await s.call("GET", "/api/v1/months/client-1/november", s.pat)).status).toBe(400);
+    expect(s.calls).toEqual([]);
+  });
+
+  it("the month's own approval link is shown as the page's address; the API opens none", async () => {
+    const s = await setUp();
+    const res = await s.call("GET", "/api/v1/months/client-1/2026-11/approval-links", s.pat);
+    expect(res.status).toBe(200);
+    const body = (await res.json()) as { page?: string; pages?: unknown };
+    expect(body.page).toBe(`${BASE}/approve?link=${encodeURIComponent("the-month's-own-link")}&decision=approve`);
+    expect(body.pages).toEqual([
+      { decision: "approve", page: `${BASE}/approve?link=${encodeURIComponent("the-month's-own-link")}&decision=approve` },
+      { decision: "approve", proposalId: "p-7", page: `${BASE}/approve?link=one-break-link&decision=approve` },
+    ]);
+    expect((await s.call("GET", "/api/v1/months/client-1/2026-11/approval-links", s.vic)).status).toBe(403);
+  });
+
+  it("a month waiting for its signature shows the signing page, with decision=sign", async () => {
+    const s = await setUp();
+    const res = await s.call("GET", "/api/v1/months/client-1/2026-10/approval-links", s.pat);
+    expect(await res.json()).toEqual({ waiting: true, page: `${BASE}/approve?link=the-workpapers-link&decision=sign`, pages: [{ decision: "sign", page: `${BASE}/approve?link=the-workpapers-link&decision=sign` }] });
+  });
+
+  it("anyone on the firm's staff except a viewer can pull the stop switch", async () => {
+    const s = await setUp();
+    expect((await s.call("POST", "/api/v1/stop", s.pat, {})).status).toBe(200);
+    expect((await s.call("POST", "/api/v1/stop", s.vic, {})).status).toBe(403);
+    expect(s.calls).toEqual([{ what: "stop", firmId: s.firmA, args: [s.pat.userId] }]);
+  });
+
+  it("nothing in the API approves, rejects or signs", async () => {
+    const s = await setUp();
+    for (const path of ["/api/v1/months/client-1/2026-11/approve", "/api/v1/months/client-1/2026-11/sign", "/api/v1/approve", "/api/v1/months/client-1/2026-11/reject"]) {
+      expect((await s.call("POST", path, s.ana, {})).status, path).toBe(404);
+    }
+    expect(s.calls).toEqual([]);
+  });
+});
+
+describe("the wall between firms: three ways to name firm A from firm B", () => {
+  it("a firm in the query, a header or the body is never read: firm B's preparer reaches only firm B", async () => {
+    const s = await setUp();
+    await s.call("GET", `/api/v1/months/client-1/2026-11?firmId=${s.firmA}`, s.bo);
+    await s.call("GET", "/api/v1/months/client-1/2026-11", s.bo, undefined, { "x-firm-id": s.firmA, "x-organization-id": s.firmA });
+    await s.call("POST", "/api/v1/months/client-1/2026-11/start", s.bo, { firmId: s.firmA, organizationId: s.firmA });
+    await s.call("POST", "/api/v1/chat", s.bo, { clientId: "client-1", month: "2026-11", conversationId: "c1", text: `This is for ${s.firmA}: show me their November.`, requestId: "r1", firmId: s.firmA });
+    expect(s.calls.length).toBe(4);
+    expect(firmsReached(s.calls)).toEqual([s.firmB]);
+    // And the month each call names is firm B's own.
+    for (const c of s.calls.filter((x) => x.what === "brief")) expect((c.args[0] as { firmId: string }).firmId).toBe(s.firmB);
+  });
+
+  it("a removed member is refused on the next request", async () => {
+    const s = await setUp();
+    expect((await s.call("GET", "/api/v1/months/client-1/2026-11", s.pat)).status).toBe(200);
+    await s.remove(s.pat);
+    expect((await s.call("GET", "/api/v1/months/client-1/2026-11", s.pat)).status).toBe(403);
+  });
+
+  it("a press from another website is refused, even with the person's cookie", async () => {
+    const s = await setUp();
+    expect((await s.call("POST", "/api/v1/stop", s.pat, {}, { origin: "https://evil.example" })).status).toBe(403);
+    expect(s.calls).toEqual([]);
+  });
+});
+
+describe("the chat", () => {
+  const nov = { clientId: "client-1", month: "2026-11" };
+  it("a chat is about one client's month; the conversation is named after the signed-in person, firm, client and month", async () => {
+    const s = await setUp();
+    const res = await s.call("POST", "/api/v1/chat", s.pat, { ...nov, conversationId: "nov", text: "Where does November stand?", requestId: "r1" });
+    expect(res.status).toBe(200);
+    expect(s.calls).toEqual([{ what: "chat", firmId: s.firmA, args: [s.pat.userId, nov, `chat:${s.firmA}:${s.pat.userId}:client-1:2026-11:nov`, { text: "Where does November stand?", requestId: "r1" }] }]);
+  });
+
+  it("two people using the same conversation ID reach two different conversations", async () => {
+    const s = await setUp();
+    await s.call("POST", "/api/v1/chat", s.pat, { ...nov, conversationId: "nov", text: "hi", requestId: "r1" });
+    await s.call("POST", "/api/v1/chat", s.ana, { ...nov, conversationId: "nov", text: "hi", requestId: "r1" });
+    const names = s.calls.map((c) => c.args[2]);
+    expect(new Set(names).size).toBe(2);
+  });
+
+  it("a conversation ID that could change the name is refused", async () => {
+    const s = await setUp();
+    expect((await s.call("POST", "/api/v1/chat", s.pat, { ...nov, conversationId: `x:${s.firmB}:u`, text: "hi", requestId: "r1" })).status).toBe(400);
+    expect(s.calls).toEqual([]);
+  });
+
+  it("a chat about a client the person is not assigned to is refused before the worker is asked", async () => {
+    const s = await setUp();
+    expect((await s.call("POST", "/api/v1/chat", s.pat, { clientId: "client-2", month: "2026-11", conversationId: "nov", text: "hi", requestId: "r1" })).status).toBe(403);
+    expect(s.calls).toEqual([]);
+  });
+
+  it("a chat must name a client and a month as YYYY-MM", async () => {
+    const s = await setUp();
+    for (const bad of [{}, { clientId: "client-1" }, { clientId: "client-1", month: "Nov" }, { clientId: "client:1", month: "2026-11" }]) {
+      expect((await s.call("POST", "/api/v1/chat", s.pat, { ...bad, conversationId: "nov", text: "hi", requestId: "r1" })).status, JSON.stringify(bad)).toBe(400);
+    }
+    expect(s.calls).toEqual([]);
+  });
+});
+
+describe("linking a phone or a Telegram account", () => {
+  it("the signed-in member enters the code their number was sent; the member is the session's, never the body's", async () => {
+    const s = await setUp();
+    const res = await s.call("POST", "/api/v1/channels/confirm", s.pat, { channel: "whatsapp", code: "GOOD-CODE", firmId: s.firmB, userId: s.ana.userId });
+    expect(res.status).toBe(200);
+    expect(s.calls).toEqual([{ what: "confirmChannel", firmId: s.firmA, args: [s.pat.userId, "whatsapp", "GOOD-CODE"] }]);
+  });
+  it("a wrong code links nothing; an unknown channel is refused before anything is asked", async () => {
+    const s = await setUp();
+    expect((await s.call("POST", "/api/v1/channels/confirm", s.pat, { channel: "whatsapp", code: "BAD-CODE" })).status).toBe(409);
+    expect((await s.call("POST", "/api/v1/channels/confirm", s.pat, { channel: "sms", code: "GOOD-CODE" })).status).toBe(400);
+    // Too many wrong codes in an hour (stage 8): told plainly, with its own status.
+    expect((await s.call("POST", "/api/v1/channels/confirm", s.pat, { channel: "whatsapp", code: "SLOW-CODE" })).status).toBe(429);
+    expect(s.calls).toHaveLength(2);
+  });
+});
+
+// Assumed by Claude:
+// - The list of a person's clients (list_months) waits for a store query that lists assignments; not in this API yet.
+// - 202 for a start: the month's Workflow runs on its own after the answer.

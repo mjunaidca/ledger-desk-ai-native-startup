@@ -1,0 +1,105 @@
+// Sign-in over Postgres (step 20). Better Auth's own tables, made by Better Auth itself, plus
+// src/auth/postgres.sql: the walls between sign-in and the records, and the trigger that copies a
+// firm's members into the door's records. The tenant tests then run again, unchanged, over it.
+import { readFileSync, writeFileSync } from "node:fs";
+import pg from "pg";
+import { afterEach, describe, expect, it } from "vitest";
+import { createAuth } from "../../src/auth/auth";
+import { getMigrations } from "better-auth/db/migration";
+import { postgresStore } from "../../src/dsor/records/postgres-store";
+import type { AuthBackend } from "../tenant/auth-kit";
+import { BASE, SECRET } from "../tenant/auth-kit";
+import { freshLedger } from "./harness.mjs";
+
+type Db = Awaited<ReturnType<typeof freshLedger>>;
+type Pool = { query(text: string, params?: unknown[]): Promise<{ rows: Record<string, unknown>[] }>; end(): Promise<void> };
+const open: Array<{ db: Db; pools: Pool[] }> = [];
+afterEach(async () => {
+  for (const o of open.splice(0)) {
+    for (const p of o.pools) await p.end();
+    await o.db.close();
+  }
+});
+
+const AUTH_SQL = readFileSync(decodeURIComponent(new URL("../../src/auth/postgres.sql", import.meta.url).pathname), "utf8");
+const GENERATED = decodeURIComponent(new URL("../../src/auth/schema.generated.sql", import.meta.url).pathname);
+
+/** A fresh database with sign-in's tables, as a deploy would make it. */
+async function withSignIn() {
+  const db = await freshLedger();
+  const owner = db.ownerPool;
+  // Better Auth's own tables, from Better Auth's own migration plan.
+  const plan = await getMigrations(createAuth({ database: owner, secret: SECRET, baseURL: BASE }).options);
+  const sql = await plan.compileMigrations();
+  await owner.query(sql);
+  await owner.query(AUTH_SQL);
+  // Sign-in's own login: a role that acts as ledger_auth, as the Worker's second connection does.
+  await owner.query("DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'ledger_auth_login') THEN CREATE ROLE ledger_auth_login LOGIN NOINHERIT; END IF; END $$");
+  await owner.query("GRANT ledger_auth TO ledger_auth_login WITH INHERIT FALSE, SET TRUE");
+  const authPool: Pool = new pg.Pool({ connectionString: db.connectionStringFor("ledger_auth_login"), max: 4, options: "-c role=ledger_auth" });
+  open.push({ db, pools: [authPool] });
+  return { db, authPool, sql };
+}
+
+(globalThis as { __authTestBackend?: () => Promise<AuthBackend> }).__authTestBackend = async () => {
+  const { db, authPool } = await withSignIn();
+  const store = Object.assign(postgresStore(db.records), { dump: () => null });
+  return {
+    database: authPool,
+    store,
+    async assign(firmId, userId, clientId) {
+      await db.asOwner("INSERT INTO door_clients (firm_id, client_id, settings) VALUES ($1, $2, '{\"adapter\":\"fake\",\"knownVendors\":[]}'::jsonb) ON CONFLICT DO NOTHING", [firmId, clientId]);
+      await db.asOwner("INSERT INTO door_assignments (firm_id, user_id, client_id) VALUES ($1, $2, $3)", [firmId, userId, clientId]);
+    },
+    members: async () => (await authPool.query('SELECT * FROM "member"')).rows,
+  };
+};
+
+await import("../tenant/tenant.test");
+// The passkey touch over the same database: the single-use challenge depends on the delete count Postgres reports.
+await import("../tenant/step-up.test");
+
+describe("sign-in's tables in Postgres", () => {
+  it("the committed schema file is what Better Auth itself makes", async () => {
+    const { sql } = await withSignIn();
+    const made = `-- Made by Better Auth's own migration plan (better-auth 1.7.30). Never edit by hand: test/native/auth-postgres.node.ts checks it.\n${sql}`.trim() + "\n";
+    // After a Better Auth upgrade: WRITE_AUTH_SCHEMA=1 npm run test:ledger rewrites the file, and the diff shows what changed.
+    if (process.env.WRITE_AUTH_SCHEMA === "1") writeFileSync(GENERATED, made);
+    const committed = (() => { try { return readFileSync(GENERATED, "utf8"); } catch { return ""; } })();
+    expect(committed).toBe(made);
+  });
+
+  it("the door's role cannot read a password hash, a session token or a passkey", async () => {
+    const { db } = await withSignIn();
+    for (const t of ["user", "session", "account", "verification", "passkey", "member", "organization", "invitation"]) {
+      const r = await db.asAppOfFirm(`SELECT * FROM "${t}"`, [], "any-firm");
+      expect(r.ok, t).toBe(false);
+    }
+  });
+
+  it("sign-in's role cannot read or write the door's records", async () => {
+    const { authPool } = await withSignIn();
+    for (const t of ["door_proposals", "door_decisions", "door_members", "door_assignments"]) {
+      await expect(authPool.query(`SELECT * FROM ${t}`), t).rejects.toThrow(/permission denied/);
+    }
+  });
+
+  it("a firm made in sign-in appears in the door's records in the same transaction; deleting it is refused", async () => {
+    const { db, authPool } = await withSignIn();
+    const now = new Date();
+    await authPool.query('INSERT INTO "organization" (id, name, slug, "createdAt") VALUES ($1, $2, $3, $4)', ["firm-x", "Sample Firm X", "sample-firm-x", now]);
+    expect(await db.asOwner("SELECT firm_id FROM door_firms WHERE firm_id = 'firm-x'")).toHaveLength(1);
+    await expect(authPool.query("DELETE FROM \"organization\" WHERE id = 'firm-x'")).rejects.toThrow(/not deleted here/);
+  });
+
+  it("the copy runs inside the same transaction: if it fails, the member is not added either", async () => {
+    const { db, authPool } = await withSignIn();
+    const now = new Date();
+    await authPool.query('INSERT INTO "organization" (id, name, slug, "createdAt") VALUES ($1, $2, $3, $4)', ["firm-y", "Sample Firm Y", "sample-firm-y", now]);
+    await authPool.query('INSERT INTO "user" (id, name, email, "emailVerified", "createdAt", "updatedAt") VALUES ($1, $2, $3, false, $4, $4)', ["u-1", "Sample Person", "sample@example.test", now]);
+    // A role the door does not know: the door's check refuses it, so the whole insert is undone.
+    await expect(authPool.query('INSERT INTO "member" (id, "organizationId", "userId", role, "createdAt") VALUES ($1, $2, $3, $4, $5)', ["m-1", "firm-y", "u-1", "superuser", now])).rejects.toThrow();
+    expect((await authPool.query('SELECT * FROM "member" WHERE id = $1', ["m-1"])).rows).toEqual([]);
+    expect(await db.asOwner("SELECT * FROM door_members WHERE firm_id = 'firm-y'")).toEqual([]);
+  });
+});

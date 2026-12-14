@@ -1,0 +1,30 @@
+Stage 3 Postgres guards broken on purpose, 2026-12-14 01:21 UTC, cloud copy, PostgreSQL 16
+
+## Break 1: the door's role can read sign-in's tables (GRANT SELECT ON session TO ledger_app added after the REVOKE)
+      Tests  1 failed | 21 passed (22)
+     × the door's role cannot read a password hash, a session token or a passkey 57ms
+ FAIL  test/native/auth-postgres.node.ts > sign-in's tables in Postgres > the door's role cannot read a password hash, a session token or a passkey
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+## Break 2: a firm can be deleted (auth_keep_firm trigger not created)
+      Tests  1 failed | 21 passed (22)
+     × a firm made in sign-in appears in the door's records in the same transaction; deleting it is refused 69ms
+ FAIL  test/native/auth-postgres.node.ts > sign-in's tables in Postgres > a firm made in sign-in appears in the door's records in the same transaction; deleting it is refused
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+## Break 3: membership not copied to the door (auth_copy_member trigger not created)
+      Tests  8 failed | 14 passed (22)
+     × a changed role counts on the very next request 490ms
+     × a firm named in a header is ignored (the module is never given the body or the query) 492ms
+     × a member of firm A cannot make firm B their active firm; they are left in no firm, never in firm B 480ms
+     × a removed member is refused on the very next request, with the same session 471ms
+     × a session is always a person: the caller is never the AI 446ms
+     × a signed-in member gets their own firm and their role from the database 487ms
+     × an accepted invitation puts the person in the door's records with their role 424ms
+     × the copy runs inside the same transaction: if it fails, the member is not added either 60ms
+ FAIL  test/native/auth-postgres.node.ts > sign-in's tables in Postgres > the copy runs inside the same transaction: if it fails, the member is not added either
+ FAIL  test/native/auth-postgres.node.ts > the membership copy > an accepted invitation puts the person in the door's records with their role
+ FAIL  test/native/auth-postgres.node.ts > who is calling comes from the session > a changed role counts on the very next request
+
+## Restored
+      Tests  22 passed (22)

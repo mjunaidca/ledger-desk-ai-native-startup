@@ -3,7 +3,7 @@
 // in the database itself, by going around the store with plain SQL.
 import { afterEach, describe, expect, it } from "vitest";
 import { postgresStore } from "../../src/dsor/records/postgres-store";
-import { AI, CLIENT_1, FIRM_A, FIRM_B, MONTH, proposed, REVIEWER, routineEntry, type TestBackends, world } from "../kit";
+import { AI, CLIENT_1, CLIENT_2, FIRM_A, FIRM_B, MONTH, proposed, REVIEWER, routineEntry, type TestBackends, world } from "../kit";
 import { freshLedger } from "./harness.mjs";
 
 type Db = Awaited<ReturnType<typeof freshLedger>>;
@@ -69,6 +69,17 @@ describe("the door's records in Postgres: the guards are in the database", () =>
     }
   });
 
+  // Step 20 review fix: only a document we received backs an expense. The lookup is behind the same walls.
+  it("a received document is found only by its own firm and its own client", async () => {
+    const w = await world();
+    const sha = "d".repeat(64);
+    const kept = await w.store.saveDocument(FIRM_A, CLIENT_1, { name: "receipt.png", mediaType: "image/png", sha256: sha });
+    expect((await w.store.receivedDocument(FIRM_A, CLIENT_1, sha))?.documentId).toBe(kept.documentId);
+    expect(await w.store.receivedDocument(FIRM_A, CLIENT_2, sha)).toBeNull();
+    expect(await w.store.receivedDocument(FIRM_B, CLIENT_1, sha)).toBeNull();
+    expect(await w.store.receivedDocument(FIRM_A, CLIENT_1, "e".repeat(64))).toBeNull();
+  });
+
   it("the first wall: a connection set to one firm cannot write a record for another", async () => {
     const { db } = await withOneApprovedPost();
     const r = await db.asAppOfFirm("INSERT INTO door_decisions (decision_id, n, firm_id, body) VALUES ('dec_forged', 999999, $1, '{}'::jsonb)", [FIRM_A], FIRM_B);
@@ -93,6 +104,17 @@ describe("the door's records in Postgres: the guards are in the database", () =>
     expect((await again.intentFor(FIRM_A, p.id))?.outcome).toBe("COMMITTED");
     expect((await again.approval(FIRM_A, p.id))?.approverId).toBe(REVIEWER.userId);
     expect(await again.proposal(FIRM_B, p.id)).toBeNull();
+  });
+
+  it("many moves of one entry at the same moment, again and again: one wins each time (step 20 found a flaky failure)", async () => {
+    const w = await world();
+    const db = last as Db;
+    const store = postgresStore(db.records);
+    for (let round = 0; round < 15; round++) {
+      const p = await proposed(w, routineEntry({ memo: `race ${round}` }));
+      const tries = await Promise.all(Array.from({ length: 12 }, (_, i) => store.moveProposal(FIRM_A, p.id, ["PENDING_APPROVAL"], i % 2 ? "REJECTED" : "EXPIRED", `actor-${i}`, "race")));
+      expect(tries.filter(Boolean), `round ${round}`).toHaveLength(1);
+    }
   });
 
   it("two moves of one entry at the same moment: one wins, and the entry has one state", async () => {

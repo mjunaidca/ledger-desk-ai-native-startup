@@ -1,0 +1,68 @@
+
+ RUN  v4.1.12 /home/user/s20/venture/product
+
+ ❯ test/native/dev-client.node.ts (7 tests | 3 failed) 588ms
+     × adds madeup-hvac-2 beside madeup-hvac-1, with its own AI preparer and its own books 101ms
+     × refuses a client ID that is not madeup-hvac-<number>, and changes nothing 105ms
+     × the card statement says 990.10 where the books say 940.10; every other statement is unchanged 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/native/dev-client.node.ts > a second made-up client, with one break on the card statement > adds madeup-hvac-2 beside madeup-hvac-1, with its own AI preparer and its own books
+TypeError: oneCardBreak is not a function
+ ❯ test/native/dev-client.node.ts:108:66
+    106|     const { d, q, add } = await signedUpFirm();
+    107|     expect((await add()).ok).toBe(true);
+    108|     const r = await add({ clientId: "madeup-hvac-2", statements: oneCa…
+       |                                                                  ^
+    109|     expect(r.ok && r.out[0]).toBe("client madeup-hvac-2: added, on our…
+    110|     expect(r.ok && r.out[1]).toBe("AI preparer ai-madeup-hvac-2: added…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  test/native/dev-client.node.ts > a second made-up client, with one break on the card statement > refuses a client ID that is not madeup-hvac-<number>, and changes nothing
+AssertionError: expected { ok: true, out: [ …(4) ] } to deeply equal { ok: false, …(1) }
+
+- Expected
++ Received
+
+  {
+-   "error": "client-1 is not a made-up client ID (madeup-hvac-1 to madeup-hvac-999). Nothing was changed.",
+-   "ok": false,
++   "ok": true,
++   "out": [
++     "client madeup-hvac-1: added, on our own ledger, with 12 made-up statements",
++     "AI preparer ai-madeup-hvac-1: added",
++     "assigned: the AI preparer, the reviewer, the preparer",
++     "books for 2026-11: 14 accounts, 2026-10 closed, 2026-11 open with 3 made-up lines",
++   ],
+  }
+
+ ❯ test/native/dev-client.node.ts:125:39
+    123|     const { q, add } = await signedUpFirm();
+    124|     for (const clientId of ["client-1", "madeup-hvac-", "madeup-hvac-2…
+    125|       expect(await add({ clientId })).toEqual({ ok: false, error: `${c…
+       |                                       ^
+    126|     }
+    127|     expect(await q("SELECT count(*)::int AS n FROM door_clients WHERE …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  test/native/dev-client.node.ts > a second made-up client, with one break on the card statement > the card statement says 990.10 where the books say 940.10; every other statement is unchanged
+TypeError: oneCardBreak is not a function
+ ❯ test/native/dev-client.node.ts:132:19
+    130|   it("the card statement says 990.10 where the books say 940.10; every…
+    131|     const before = agreeingDocuments();
+    132|     const after = oneCardBreak(before);
+       |                   ^
+    133|     expect(after.find((x) => x.recon === "R03")).toEqual({ ...before.f…
+    134|     expect(after.filter((x) => x.recon !== "R03")).toEqual(before.filt…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 4 passed (7)
+   Start at  08:54:01
+   Duration  1.75s (transform 232ms, setup 0ms, import 304ms, tests 588ms, environment 0ms)
+

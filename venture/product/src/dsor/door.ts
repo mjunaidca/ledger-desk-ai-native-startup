@@ -50,6 +50,11 @@ export async function payloadHash(value: unknown): Promise<string> {
   return fingerprintOf(value);
 }
 
+/** What a signing link binds each workpaper to: the figures the reviewer is shown. */
+export async function workpaperHash(w: Pick<import("../prove/types").Workpaper, "recon" | "account" | "bookBalance" | "document" | "difference">): Promise<string> {
+  return fingerprintOf({ recon: w.recon, account: w.account, bookBalance: w.bookBalance, document: w.document?.fingerprint ?? "", difference: w.difference });
+}
+
 /** How long an approval counts before the entry must be proposed again. */
 const APPROVAL_TTL_MS = 14 * 24 * 60 * 60 * 1000;
 
@@ -682,6 +687,18 @@ export function createDoorAndSettler(deps: DoorDeps): { door: Door; settler: Set
         const evidence = { clientId: w.clientId, ruleIds: w.ruleIds, rulebookVersion: w.rulebookVersion };
         const refuse = (code: DoorErrorCode, message: string) => new Refusal(code, message, evidence);
         if (ctx.kind !== "human" || ctx.role !== "reviewer") throw refuse("AUTHORIZATION_DENIED", "Only the firm's reviewer can sign.");
+        // Step 20 (his ask, 13 December 2026): a signature is the reviewer's own act, by their own
+        // signed link for this workpaper as it is now. A chat, even the reviewer's own, cannot sign.
+        const channel = req.channel;
+        if (channel?.kind !== "signed_link") throw refuse("AUTHORIZATION_DENIED", "A workpaper is signed only by the reviewer's own signing link, never in a chat.");
+        const check = await verifyLink(channel.token, deps.linkSecret, deps.now().getTime());
+        if (!check.ok) throw check.reason === "expired" ? refuse("APPROVAL_EXPIRED", "This signing link has expired.") : refuse("AUTHORIZATION_DENIED", "This signing link is not valid.");
+        const c = check.claims;
+        const hashes = req.payloadHashes ?? {};
+        const forThis = c.reviewerId === ctx.caller.userId && c.firmId === ctx.caller.firmId && c.clientId === w.clientId && c.month === w.month && c.target.kind === "workpapers";
+        if (!forThis || c.payloadHash !== (await fingerprintOf(hashes)) || hashes[w.id] !== (await workpaperHash(w))) {
+          throw refuse("AUTHORIZATION_DENIED", "This signing link is not for this reviewer and this workpaper as it is now.");
+        }
         if (w.preparedBy === ctx.caller.userId || (await store.preparedInMonth(ctx.caller.firmId, w.clientId, w.month, ctx.caller.userId))) {
           throw refuse("SOD_VIOLATION", "You prepared work in this month, so another reviewer must sign.");
         }

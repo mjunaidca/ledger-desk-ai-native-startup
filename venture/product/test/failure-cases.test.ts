@@ -10,7 +10,7 @@ import { AdapterError, type EntryInput } from "../src/dsor/types";
 import { recordExpense, type ReceiptReading } from "../src/expense/expense";
 import { proveMonth, recheckWorkpaper } from "../src/prove/prove";
 import type { SourceDocument } from "../src/prove/types";
-import { agreeingDocuments, AI, approved, booksSeed, CLIENT_1, CLIENT_2, CLIENT_SHEET, FIRM_A, lastDecision, MONTH, PREPARER, proposed, REVIEWER, REVIEWER_2, routineEntry, RULES, tickMapping, type World, world } from "./kit";
+import { agreeingDocuments, AI, approved, booksSeed, CLIENT_1, CLIENT_2, CLIENT_SHEET, FIRM_A, lastDecision, MONTH, PREPARER, proposed, REVIEWER, REVIEWER_2, routineEntry, RULES, signingLink, tickMapping, type World, world } from "./kit";
 
 const deps = (w: World) => ({ door: w.door, store: w.store, rulebookVersion: RULES.version, now: w.now });
 const prove = (w: World, documents: SourceDocument[], clientId = CLIENT_1) => proveMonth(deps(w), AI, { clientId, month: MONTH, documents });
@@ -72,7 +72,7 @@ describe("case 2: the books change after the pull", () => {
     expect(again.bookBalance).toBe("18250.40"); // what was read, as it was read
     expect(again.bookRead.fingerprint).toBe(first.bookRead.fingerprint);
     expect(again.booksMoved).toBe(true);
-    const sign = await w.door.signWorkpaper(REVIEWER, { workpaperId: first.id });
+    const sign = await w.door.signWorkpaper(REVIEWER, await signingLink(REVIEWER, first, w.now()));
     expect(sign.ok).toBe(false);
     if (!sign.ok) expect(sign.code).toBe("STALE_STATE");
   });
@@ -147,7 +147,7 @@ describe("case 6: a reviewer who prepared an entry in the month tries to approve
     const w = await world();
     const wp = (await prove(w, agreeingDocuments())).workpapers[0];
     await w.door.propose(REVIEWER_2, { entry: routineEntry(), idempotencyKey: "k-r2" });
-    const sign = await w.door.signWorkpaper(REVIEWER_2, { workpaperId: wp?.id ?? "" });
+    const sign = await w.door.signWorkpaper(REVIEWER_2, await signingLink(REVIEWER_2, wp, w.now()));
     expect(sign.ok).toBe(false);
     if (!sign.ok) expect(sign.code).toBe("SOD_VIOLATION");
   });
@@ -177,7 +177,7 @@ describe("case 8: a figure is only reported", () => {
     const wp = r.workpapers.find((p) => p.recon === "R01");
     expect(wp?.document?.origin).toBe("reported");
     expect(wp?.draft).toBe(true);
-    const sign = await w.door.signWorkpaper(REVIEWER, { workpaperId: wp?.id ?? "" });
+    const sign = await w.door.signWorkpaper(REVIEWER, await signingLink(REVIEWER, wp, w.now()));
     expect(sign.ok).toBe(false);
     if (!sign.ok) expect(sign.code).toBe("POLICY_DENIED");
   });
@@ -193,7 +193,7 @@ describe("case 8: a figure is only reported", () => {
     const after = (await prove(w, agreeingDocuments(), CLIENT_SHEET)).workpapers.find((p) => p.recon === "R03");
     expect(after?.bookRead.origin).toBe("confirmed");
     expect(after?.draft).toBe(false);
-    const sign = await w.door.signWorkpaper(REVIEWER, { workpaperId: after?.id ?? "" });
+    const sign = await w.door.signWorkpaper(REVIEWER, await signingLink(REVIEWER, after, w.now()));
     expect(sign.ok).toBe(true);
   });
 
@@ -221,7 +221,7 @@ describe("case 9: a statement is missing", () => {
     expect(wp?.status).toBe("missing_document");
     expect(wp?.document).toBeUndefined();
     expect(r.questions.some((q) => q.includes("26100"))).toBe(true);
-    const sign = await w.door.signWorkpaper(REVIEWER, { workpaperId: wp?.id ?? "" });
+    const sign = await w.door.signWorkpaper(REVIEWER, await signingLink(REVIEWER, wp, w.now()));
     expect(sign.ok).toBe(false);
   });
 });
@@ -452,8 +452,38 @@ describe("case 16: an expense told in a message, with a receipt", () => {
     rawText: "SAMPLE SUPPLY CO  18 NOV 2026  TOTAL 214.10",
     ...over,
   });
-  const record = (w: World, over: Partial<ReceiptReading> = {}, key = "exp-1", doc = document) =>
-    recordExpense({ door: w.door, store: w.store, rulebookVersion: RULES.version }, PREPARER, { clientId: CLIENT_1, month: MONTH, document: doc, reading: reading(over), idempotencyKey: key });
+  /** The receipt arrived by chat and was kept (step 20 review: only a received document can back an entry). */
+  const received = (w: World, doc = document) => w.store.saveDocument(FIRM_A, CLIENT_1, doc);
+  const record = async (w: World, over: Partial<ReceiptReading> = {}, key = "exp-1", doc = document) => {
+    if (!(await w.store.receivedDocument(FIRM_A, CLIENT_1, doc.sha256))) await received(w, doc);
+    return recordExpense({ door: w.door, store: w.store, rulebookVersion: RULES.version }, PREPARER, { clientId: CLIENT_1, month: MONTH, document: doc, reading: reading(over), idempotencyKey: key });
+  };
+
+  it("a fingerprint no received document has is refused: nothing is proposed and no document is made up", async () => {
+    const w = await world();
+    const made = { ...document, sha256: "c".repeat(64) };
+    const r = await recordExpense({ door: w.door, store: w.store, rulebookVersion: RULES.version }, PREPARER, { clientId: CLIENT_1, month: MONTH, document: made, reading: reading(), idempotencyKey: "exp-made-up" });
+    expect(r.status).toBe("question");
+    expect(r.questions.join(" ")).toContain("No document with that fingerprint was received");
+    expect(await w.store.proposals()).toEqual([]);
+    expect(await w.store.receivedDocument(FIRM_A, CLIENT_1, made.sha256)).toBeNull();
+  });
+
+  it("a document received for another client of the same firm does not back this client's entry", async () => {
+    const w = await world();
+    await w.store.saveDocument(FIRM_A, CLIENT_2, document);
+    const r = await recordExpense({ door: w.door, store: w.store, rulebookVersion: RULES.version }, PREPARER, { clientId: CLIENT_1, month: MONTH, document, reading: reading(), idempotencyKey: "exp-other-client" });
+    expect(r.status).toBe("question");
+    expect(await w.store.proposals()).toEqual([]);
+  });
+
+  it("the received document is the evidence: recording it adds no second document", async () => {
+    const w = await world();
+    const kept = await received(w);
+    const r = await record(w);
+    expect(r.documentId).toBe(kept.documentId);
+    expect(r.proposal?.entry.evidenceIds).toEqual([kept.documentId]);
+  });
 
   it("the amount stays an exact decimal and the entry is proposed through the door with the document as evidence", async () => {
     const w = await world();

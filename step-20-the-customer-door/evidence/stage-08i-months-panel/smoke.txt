@@ -1,0 +1,29 @@
+Read-only checks against https://ledger-desk-staging.mr-junaid-ca.workers.dev, Mon Dec 14 07:52:15 UTC 2026, version e77f61dc-4cf0-4742-a783-04a4f8fdd94b
+
+===== 07:52:15 UTC  GET /, no sign-in
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ledger Desk</title>
+    <script type="module" crossorigin src="/assets/index-BHSER1Ml.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-D6qQggN6.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
+
+[status 200] [type text/html] [0.050627s]
+
+===== 07:52:15 UTC  GET /api/v1/clients, no sign-in
+{"error":"Not signed in."}
+[status 401] [type application/json] [0.496696s]
+
+===== 07:52:16 UTC  GET /api/v1/me, no sign-in
+{"error":"Not signed in."}
+[status 401] [type application/json] [0.486706s]
+
+===== the new screens are live: /assets/index-BHSER1Ml.js
+"Your clients" in that file: 1

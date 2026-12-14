@@ -10,7 +10,8 @@ import { createDoor } from "../src/dsor/door";
 import { memoryStore } from "../src/dsor/store";
 import type { AdmittedRules, DocumentInput, LedgerLine } from "../src/dsor/types";
 import { findMisfiled, proposeReclassification } from "../src/prepare/reclassify";
-import { type ApprovalRequest, runTool, TOOLS, type ToolContext } from "../src/tools/index";
+import { type ApprovalRequest, proveAndReport, runTool, TOOLS, type ToolContext } from "../src/tools/index";
+import { may } from "../src/auth/roles";
 import { agreeingDocuments, AI, booksSeed, CLIENT_1, CLIENT_2, FIRM_A, firmSeed, LINK_SECRET, MONTH, NOW, PREPARER, REVIEWER, RULES } from "./kit";
 
 const HOLD_EXPENSE = "69999";
@@ -66,7 +67,8 @@ describe("finding lines that sit in a holding account", () => {
 
   it("the worker asks a person about each one and proposes nothing by itself", async () => {
     const w = await reclassWorld();
-    const reply = await runTool(w.tool("start_month"), w.ctx(), { clientId: CLIENT_1, month: MONTH });
+    // Since step 20 (C+) proving is the Workflow's, through proveAndReport; the chat's start_month only starts it.
+    const reply = await proveAndReport(w.ctx(), { clientId: CLIENT_1, month: MONTH });
     expect(reply.text).toContain(`Line L4 of 2026-11-14 for 87.50 ("Card charge, no category") sits in holding account ${HOLD_EXPENSE}, which must be empty before the month can close. Which account does it belong to, and which document shows it?`);
     expect(reply.text).toContain("Line L5 of 2026-11-21");
     expect(await w.proposals()).toEqual([]);
@@ -209,7 +211,8 @@ describe("reclassify_line, the eleventh tool (added by my decision of 12 Decembe
   it("is defined once, for the preparer only, and says it posts nothing", () => {
     const t = TOOLS.filter((x) => x.name === "reclassify_line");
     expect(t.length).toBe(1);
-    expect(t[0]?.roles).toEqual(["preparer"]);
+    // Since step 20 the role table says who may use it (src/auth/roles.ts).
+    expect(["owner", "admin", "reviewer", "preparer", "viewer", "client"].filter((r) => may(r, "reclassify_line"))).toEqual(["preparer"]);
     expect(t[0]?.description).toContain("Posts nothing");
   });
 

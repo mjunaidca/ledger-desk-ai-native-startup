@@ -126,6 +126,8 @@ export interface DoorStore {
   saveDocument(firmId: string, clientId: string, doc: DocumentInput): Promise<StoredDocument>;
   /** The earlier document with the same contents that was already used for an entry, if any. */
   documentBySha(firmId: string, clientId: string, sha256: string): Promise<StoredDocument | null>;
+  /** The first document with this fingerprint received for this client (used or not); null when none was ever kept. Step 20. */
+  receivedDocument(firmId: string, clientId: string, sha256: string): Promise<StoredDocument | null>;
   markDocumentUsed(firmId: string, documentId: string, proposalId: string): Promise<void>;
   saveWorkpaper(firmId: string, w: Omit<Workpaper, "id">): Promise<Workpaper>;
   workpaper(firmId: string, workpaperId: string): Promise<Workpaper | null>;
@@ -280,6 +282,7 @@ export function memoryStore(saved?: unknown): DoorStore & { dump(): unknown } {
       return copy(rec);
     },
     documentBySha: async (firmId, clientId, sha256) => copy(documents.find((d) => d.firmId === firmId && d.clientId === clientId && d.sha256 === sha256 && d.usedBy) ?? null),
+    receivedDocument: async (firmId, clientId, sha256) => copy(documents.find((d) => d.firmId === firmId && d.clientId === clientId && d.sha256 === sha256) ?? null),
     async markDocumentUsed(_firmId, documentId, proposalId) {
       write();
       const d = documents.find((x) => x.documentId === documentId);

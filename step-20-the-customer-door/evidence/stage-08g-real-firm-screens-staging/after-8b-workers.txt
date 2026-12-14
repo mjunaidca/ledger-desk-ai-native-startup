@@ -1,0 +1,729 @@
+
+ RUN  v4.1.12 /home/user/s20/venture/product
+
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents/dist/index.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/index.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/tracing/index.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/tracing/provider.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/tracing/context.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/shims/shims-workerd.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/shims/config-workerd.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/shims/config-node.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/shims/mcp-server/node.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/mcpShared.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/logger.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/config.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/errors.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/mcpToolCache.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/mcpLogging.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/utils/abortSignals.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/result.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/runner/items.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/tooling.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/types/protocol.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/utils/binary.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/utils/base64.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/utils/smartString.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/runner/toolResultCorrelation.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/utils/finalOutputError.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/utils/standardSchema.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/tracing/processor.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/tracing/utils.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/tracing/spans.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/tracing/traces.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/tracing/createSpans.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/agent.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/lifecycle.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/mcp.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/tool.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/utils/tools.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/utils/typeGuards.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/utils/zodCompat.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/utils/zodJsonSchemaCompat.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/utils/strictToolSchema.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/utils/functionToolApproval.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/toolInputError.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/toolOutputError.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/functionToolTracing.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/utils/mcpApproval.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/toolIdentity.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/toolGuardrail.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/utils/toolCallers.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/utils/customData.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/agentToolRunConfig.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/runner/modelSettingsMerge.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/tracing/config.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/defaultModel.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/runContext.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/usage.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/toolInvocation.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/handoff.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/run.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/runner/agentToolStream.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/events.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/guardrail.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/providers.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/runState.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/agentToolSourceRegistry.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/runStateIdentity.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/runner/toolSearchAttribution.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/runStateLegacyCompaction.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/items.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/runner/sessionItems.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/runner/toolOutputNormalization.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/utils/inlineData.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/runner/conversation.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/runner/currentTurnFunctionOutputs.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/runner/toolUseTracker.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/runner/steps.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/runner/types.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/runner/blockedOutputPersistence.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/runner/guardrails.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/runner/toolSearch.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/utils/serialize.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/utils/toolSearch.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/runner/outputGuardrailBlockedMessage.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/sandbox/session.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/utils/safeExecute.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/runner/modelPreparation.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/runner/tracing.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/runner/toolCaller.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/sandbox/runtime/toolRehydration.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/sandbox/runtime/agentKeys.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/sandbox/brand.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/sandbox/runtime/sessionState.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/sandbox/errors.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/sandbox/manifest.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/sandbox/entries/index.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/sandbox/entries/factories.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/sandbox/entries/guards.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/sandbox/pathGrants.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/sandbox/shared/posixPath.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/sandbox/permissions.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/sandbox/users.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/sandbox/shared/remoteMountCommandAllowlist.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/sandbox/shared/compare.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/sandbox/shared/stableJson.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/sandbox/shared/typeGuards.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/sandbox/shared/typedMountConfig.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/sandbox/shared/environment.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/sandbox/sandboxes/shared/manifestPersistence.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/sandbox/shared/manifestCollections.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/sandbox/mountSecurity.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/sandbox/shared/credentials.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/sandbox/internal/sessionStateTrust.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/utils/rawUsage.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/runner/constants.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/sandbox/runtime/agentPreparation.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/agentToolConfiguration.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/runner/modelSettings.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/sandbox/runtime/prompts.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/sandbox/workspacePaths.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/sandbox/runtime/runAsManifest.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/sandbox/runtime/manager.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/sandbox/capabilities/memory.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/sandbox/runtime/spans.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/sandbox/events.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/sandbox/shared/shell.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/sandbox/memory/prompts.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/sandbox/memory/storage.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/sandbox/capabilities/base.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/sandbox/memory/generation.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/sandbox/runtime/sessionLifecycle.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/sandbox/memory/rollouts.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/sandbox/runtime/livePreservedSessions.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/sandbox/runtime/providedSessionManifest.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/sandbox/runtime/sessionSerialization.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/runner/modelRetry.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/runner/usageTracking.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/runner/modelOutputs.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/utils/index.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/utils/applyDiff.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/runner/streaming.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/runner/sessionPersistence.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/memory/session.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/runner/turnResolution.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/utils/messages.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/runner/toolExecution.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/agentToolRunResults.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/helpers/message.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/utils/toolGuardrails.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/runner/approvalRejection.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/runner/invocationContext.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/runner/streamReconciliation.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/runner/siblingCancellation.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/runner/mcpApprovals.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/runner/errorHandlers.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/runner/turnPreparation.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/runner/pendingInput.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/runner/runLoop.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/runner/sandbox.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/runner/runConfig.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/agentToolInput.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/agentOutputTypeWarning.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/mcpServers.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/mcpUtil.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/memory/historyMutations.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/memory/memorySession.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-openai/dist/index.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-openai/dist/openaiProvider.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-openai/dist/defaults.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-openai/dist/metadata.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-openai/dist/openaiResponsesModel.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-openai/dist/utils/openaiEndpoint.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-openai/dist/logger.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-openai/dist/rawModelEvents.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-openai/dist/retryAdvice.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-openai/dist/responsesWebSocketConnection.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-openai/dist/responsesTransportUtils.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-openai/dist/utils/providerData.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-openai/dist/utils/modelSettings.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-openai/dist/responsesUtils.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/utils/internal.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-core/dist/utils/testingSnapshot.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-openai/dist/openaiResponsesConverter.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-openai/dist/openaiItemIds.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-openai/dist/openaiChatCompletionsModel.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-openai/dist/openaiChatCompletionsStreaming.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-openai/dist/openaiChatCompletionsContentFilter.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-openai/dist/openaiChatCompletionsTruncation.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-openai/dist/openaiChatCompletionsConverter.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-openai/dist/responsesWebSocketSession.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-openai/dist/openaiTracingExporter.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-openai/dist/tracingFieldProcessing.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-openai/dist/tools.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-openai/dist/memory/openaiConversationsSession.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-openai/dist/memory/openaiSessionApi.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-openai/dist/memory/openaiResponsesCompactionSession.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-realtime/dist/index.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-realtime/dist/utils.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-realtime/dist/metadata.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-realtime/dist/realtimeAgent.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-realtime/dist/realtimeSession.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-realtime/dist/clientMessages.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-realtime/dist/guardrail.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-realtime/dist/openaiRealtimeBase.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-realtime/dist/items.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-realtime/dist/logger.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-realtime/dist/openaiRealtimeEvents.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-realtime/dist/openaiRealtimeWebRtc.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-realtime/dist/responseCreateSequencer.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-realtime/dist/openaiRealtimeWebsocket.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-realtime/dist/shims/shims-workerd.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-realtime/dist/tool.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-realtime/dist/openaiRealtimeSip.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-extensions/dist/ai-sdk/index.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents/dist/utils/index.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-extensions/dist/ai-sdk/tracing.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-extensions/dist/ai-sdk/usage.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@openai/agents-extensions/dist/ai-sdk/messageConversion.mjs" points to missing source files
+Sourcemap for "/home/user/s20/venture/product/node_modules/@workflow/serde/dist/index.js" points to missing source files
+An RPC result was not disposed properly. One of the RPC calls you made expects you to call dispose() on the return value, but you didn't do so. You cannot rely on the garbage collector for this because it may take arbitrarily long before actually collecting unreachable objects.
+uncaught exception; source = Uncaught (in promise); stack = NonRetryableError: This Workflow's ID is not its month's.
+    at MonthlyClose.run (/home/user/s20/venture/product/src/month/monthly-close.ts:32:56)
+    at file:///home/user/s20/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:595:100
+    at patchAndRunWithHandlerContext (file:///home/user/s20/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:264:29)
+    at Wrapper.run (file:///home/user/s20/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:595:46)
+uncaught exception; source = Uncaught (in promise); stack = NonRetryableError: There is no case file for this month.
+    at MonthlyClose.run (/home/user/s20/venture/product/src/month/monthly-close.ts:39:27)
+uncaught exception; source = Uncaught (in promise); stack = Error: This coordinator belongs to another firm.
+    at FirmCoordinator.own (/home/user/s20/venture/product/src/month/coordinator.ts:90:41)
+    at FirmCoordinator.atDesk (/home/user/s20/venture/product/src/month/coordinator.ts:437:10)
+    at run (/home/user/s20/venture/product/src/month/coordinator.ts:472:28)
+    at FirmCoordinator.work (/home/user/s20/venture/product/src/month/coordinator.ts:478:41)
+    at file:///home/user/s20/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: This coordinator belongs to another firm.
+    at FirmCoordinator.own (/home/user/s20/venture/product/src/month/coordinator.ts:90:41)
+    at FirmCoordinator.devWorld (/home/user/s20/venture/product/src/month/coordinator.ts:556:10)
+    at file:///home/user/s20/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: This coordinator belongs to another firm.
+    at FirmCoordinator.own (/home/user/s20/venture/product/src/month/coordinator.ts:90:41)
+    at FirmCoordinator.atDesk (/home/user/s20/venture/product/src/month/coordinator.ts:437:10)
+    at run (/home/user/s20/venture/product/src/month/coordinator.ts:472:28)
+    at FirmCoordinator.work (/home/user/s20/venture/product/src/month/coordinator.ts:478:41)
+    at file:///home/user/s20/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+An RPC result was not disposed properly. One of the RPC calls you made expects you to call dispose() on the return value, but you didn't do so. You cannot rely on the garbage collector for this because it may take arbitrarily long before actually collecting unreachable objects.
+uncaught exception; source = Uncaught (in promise); stack = TypeError: The RPC receiver does not implement the method "entryArrived".
+    at getDurableObjectRPCProperty (file:///home/user/s20/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:517:42)
+    at async file:///home/user/s20/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:368:21
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: There is no such entry in this month.
+    at MonthDesk.arrived (/home/user/s20/venture/product/src/month/work.ts:448:85)
+    at async FirmCoordinator.atDesk (/home/user/s20/venture/product/src/month/coordinator.ts:447:14)
+uncaught exception; source = Uncaught (in promise); stack = Error: There is no such entry in this month.
+    at MonthDesk.arrived (/home/user/s20/venture/product/src/month/work.ts:448:85)
+    at async FirmCoordinator.atDesk (/home/user/s20/venture/product/src/month/coordinator.ts:447:14)
+uncaught exception; source = Uncaught (in promise); stack = Error: This coordinator belongs to another firm.
+    at FirmCoordinator.own (/home/user/s20/venture/product/src/month/coordinator.ts:90:41)
+    at FirmCoordinator.atDesk (/home/user/s20/venture/product/src/month/coordinator.ts:437:10)
+    at /home/user/s20/venture/product/src/month/coordinator.ts:533:44
+uncaught exception; source = Uncaught (in promise); stack = WorkflowTimeoutError: Execution timed out after 604860000ms
+    at Context.waitForEvent (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+uncaught exception; exception = workerd/api/actor-state.c++:1268: failed: broken.outputGateBroken; jsg.Error: Aborting engine: User called restart
+stack: /home/user/s20/venture/product/node_modules/@cloudflare/workerd-linux-64/bin/workerd@58f17b6
+uncaught exception; exception = workerd/api/actor-state.c++:1268: failed: broken.outputGateBroken; jsg.Error: Aborting engine: User called restart
+stack: /home/user/s20/venture/product/node_modules/@cloudflare/workerd-linux-64/bin/workerd@58f17b6
+uncaught exception; exception = workerd/api/actor-state.c++:1268: failed: broken.outputGateBroken; jsg.Error: Aborting engine: User called restart
+stack: /home/user/s20/venture/product/node_modules/@cloudflare/workerd-linux-64/bin/workerd@58f17b6
+uncaught exception; source = Uncaught (in promise); stack = Error: The month's worker cannot do this to the books.
+    at FirmCoordinator.shared (/home/user/s20/venture/product/src/month/coordinator.ts:567:56)
+    at file:///home/user/s20/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: This coordinator belongs to another firm.
+    at FirmCoordinator.own (/home/user/s20/venture/product/src/month/coordinator.ts:90:41)
+    at FirmCoordinator.shared (/home/user/s20/venture/product/src/month/coordinator.ts:565:10)
+    at file:///home/user/s20/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; exception = workerd/api/actor-state.c++:1268: failed: broken.outputGateBroken; jsg.Error: test: the object was killed during a post
+stack: /home/user/s20/venture/product/node_modules/@cloudflare/workerd-linux-64/bin/workerd@58f17b6
+uncaught exception; source = Uncaught (in promise); stack = Error: test: the post's step died
+    at FirmCoordinator.die (/home/user/s20/venture/product/src/month/coordinator.ts:482:31)
+    at FirmCoordinator.dieNow (/home/user/s20/venture/product/src/month/coordinator.ts:431:10)
+    at beforePost (/home/user/s20/venture/product/src/month/coordinator.ts:415:57)
+    at Proxy.<anonymous> (/home/user/s20/venture/product/src/worker/dev-world.ts:68:117)
+    at Object.after (/home/user/s20/venture/product/src/dsor/door.ts:599:41)
+    at async run (/home/user/s20/venture/product/src/dsor/door.ts:149:23)
+    at async MonthDesk.postEntries (/home/user/s20/venture/product/src/month/work.ts:283:17)
+    at async FirmCoordinator.atDesk (/home/user/s20/venture/product/src/month/coordinator.ts:447:14)
+uncaught exception; source = Uncaught (in promise); stack = Error: test: the post's step died
+    at FirmCoordinator.die (/home/user/s20/venture/product/src/month/coordinator.ts:482:31)
+    at FirmCoordinator.dieNow (/home/user/s20/venture/product/src/month/coordinator.ts:431:10)
+    at Object.afterPost (/home/user/s20/venture/product/src/month/coordinator.ts:418:36)
+    at /home/user/s20/venture/product/src/worker/dev-world.ts:64:42
+    at /home/user/s20/venture/product/src/worker/dev-world.ts:47:19
+uncaught exception; source = Uncaught (in promise); stack = Error: the books do not answer
+    at doWrapper (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2439:30)
+    at async Context.do (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2763:17)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: the door could not be reached
+    at doWrapper (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2439:30)
+    at async Context.do (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2763:17)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: test: the post's step died
+    at FirmCoordinator.die (/home/user/s20/venture/product/src/month/coordinator.ts:482:31)
+    at FirmCoordinator.dieNow (/home/user/s20/venture/product/src/month/coordinator.ts:431:10)
+    at Object.afterPost (/home/user/s20/venture/product/src/month/coordinator.ts:418:36)
+    at /home/user/s20/venture/product/src/worker/dev-world.ts:64:42
+    at /home/user/s20/venture/product/src/worker/dev-world.ts:47:19
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; exception = workerd/api/actor-state.c++:1268: failed: broken.outputGateBroken; jsg.Error: Aborting engine: User called restart
+stack: /home/user/s20/venture/product/node_modules/@cloudflare/workerd-linux-64/bin/workerd@58f17b6
+uncaught exception; exception = workerd/api/actor-state.c++:1268: failed: broken.outputGateBroken; jsg.Error: Aborting engine: User called restart
+stack: /home/user/s20/venture/product/node_modules/@cloudflare/workerd-linux-64/bin/workerd@58f17b6
+uncaught exception; exception = workerd/api/actor-state.c++:1268: failed: broken.outputGateBroken; jsg.Error: Aborting engine: User called restart
+stack: /home/user/s20/venture/product/node_modules/@cloudflare/workerd-linux-64/bin/workerd@58f17b6
+uncaught exception; exception = workerd/api/actor-state.c++:1268: failed: broken.outputGateBroken; jsg.Error: Aborting engine: User called restart
+stack: /home/user/s20/venture/product/node_modules/@cloudflare/workerd-linux-64/bin/workerd@58f17b6
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = WorkflowTimeoutError: Execution timed out after 604860000ms
+    at Context.waitForEvent (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+uncaught exception; source = Uncaught (in promise); stack = WorkflowTimeoutError: Execution timed out after 604860000ms
+    at Context.waitForEvent (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+uncaught exception; source = Uncaught (in promise); stack = WorkflowTimeoutError: Execution timed out after 604860000ms
+    at Context.waitForEvent (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+uncaught exception; source = Uncaught (in promise); stack = Error: test: the post's step died
+    at FirmCoordinator.die (/home/user/s20/venture/product/src/month/coordinator.ts:482:31)
+    at FirmCoordinator.dieNow (/home/user/s20/venture/product/src/month/coordinator.ts:431:10)
+    at Object.afterPost (/home/user/s20/venture/product/src/month/coordinator.ts:418:36)
+    at /home/user/s20/venture/product/src/worker/dev-world.ts:64:42
+    at /home/user/s20/venture/product/src/worker/dev-world.ts:47:19
+uncaught exception; source = Uncaught (in promise); stack = Error: test: the post's step died
+    at FirmCoordinator.die (/home/user/s20/venture/product/src/month/coordinator.ts:482:31)
+    at FirmCoordinator.dieNow (/home/user/s20/venture/product/src/month/coordinator.ts:431:10)
+    at Object.afterPost (/home/user/s20/venture/product/src/month/coordinator.ts:418:36)
+    at /home/user/s20/venture/product/src/worker/dev-world.ts:64:42
+    at /home/user/s20/venture/product/src/worker/dev-world.ts:47:19
+uncaught exception; source = Uncaught (in promise); stack = Error: test: the post's step died
+    at FirmCoordinator.die (/home/user/s20/venture/product/src/month/coordinator.ts:482:31)
+    at FirmCoordinator.dieNow (/home/user/s20/venture/product/src/month/coordinator.ts:431:10)
+    at Object.afterPost (/home/user/s20/venture/product/src/month/coordinator.ts:418:36)
+    at /home/user/s20/venture/product/src/worker/dev-world.ts:64:42
+    at /home/user/s20/venture/product/src/worker/dev-world.ts:47:19
+uncaught exception; exception = workerd/api/actor-state.c++:1268: failed: broken.outputGateBroken; jsg.Error: Aborting engine: User called restart
+stack: /home/user/s20/venture/product/node_modules/@cloudflare/workerd-linux-64/bin/workerd@58f17b6
+uncaught exception; exception = workerd/api/actor-state.c++:1268: failed: broken.outputGateBroken; jsg.Error: Aborting engine: User called restart
+stack: /home/user/s20/venture/product/node_modules/@cloudflare/workerd-linux-64/bin/workerd@58f17b6
+uncaught exception; exception = workerd/api/actor-state.c++:1268: failed: broken.outputGateBroken; jsg.Error: Aborting engine: User called restart
+stack: /home/user/s20/venture/product/node_modules/@cloudflare/workerd-linux-64/bin/workerd@58f17b6
+uncaught exception; source = Uncaught (in promise); stack = Error: the door could not be reached
+    at doWrapper (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2439:30)
+    at async Context.do (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2763:17)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: This coordinator belongs to another firm.
+    at FirmCoordinator.own (/home/user/s20/venture/product/src/month/coordinator.ts:90:41)
+    at FirmCoordinator.notify (/home/user/s20/venture/product/src/month/coordinator.ts:308:10)
+    at file:///home/user/s20/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: test: the post's step died
+    at FirmCoordinator.die (/home/user/s20/venture/product/src/month/coordinator.ts:482:31)
+    at FirmCoordinator.dieNow (/home/user/s20/venture/product/src/month/coordinator.ts:431:10)
+    at beforePost (/home/user/s20/venture/product/src/month/coordinator.ts:415:57)
+    at Proxy.<anonymous> (/home/user/s20/venture/product/src/worker/dev-world.ts:68:117)
+    at Object.after (/home/user/s20/venture/product/src/dsor/door.ts:599:41)
+    at async run (/home/user/s20/venture/product/src/dsor/door.ts:149:23)
+    at async MonthDesk.postEntries (/home/user/s20/venture/product/src/month/work.ts:283:17)
+    at async FirmCoordinator.atDesk (/home/user/s20/venture/product/src/month/coordinator.ts:447:14)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: test: the post's step died
+    at FirmCoordinator.die (/home/user/s20/venture/product/src/month/coordinator.ts:482:31)
+    at FirmCoordinator.dieNow (/home/user/s20/venture/product/src/month/coordinator.ts:431:10)
+    at beforePost (/home/user/s20/venture/product/src/month/coordinator.ts:415:57)
+    at Proxy.<anonymous> (/home/user/s20/venture/product/src/worker/dev-world.ts:68:117)
+    at Object.after (/home/user/s20/venture/product/src/dsor/door.ts:599:41)
+    at async run (/home/user/s20/venture/product/src/dsor/door.ts:149:23)
+    at async MonthDesk.postEntries (/home/user/s20/venture/product/src/month/work.ts:283:17)
+    at async FirmCoordinator.atDesk (/home/user/s20/venture/product/src/month/coordinator.ts:447:14)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: test: the post's step died
+    at FirmCoordinator.die (/home/user/s20/venture/product/src/month/coordinator.ts:482:31)
+    at FirmCoordinator.dieNow (/home/user/s20/venture/product/src/month/coordinator.ts:431:10)
+    at beforePost (/home/user/s20/venture/product/src/month/coordinator.ts:415:57)
+    at Proxy.<anonymous> (/home/user/s20/venture/product/src/worker/dev-world.ts:68:117)
+    at Object.after (/home/user/s20/venture/product/src/dsor/door.ts:599:41)
+    at async run (/home/user/s20/venture/product/src/dsor/door.ts:149:23)
+    at async MonthDesk.postEntries (/home/user/s20/venture/product/src/month/work.ts:283:17)
+    at async FirmCoordinator.atDesk (/home/user/s20/venture/product/src/month/coordinator.ts:447:14)
+uncaught exception; source = Uncaught (in promise); stack = WorkflowTimeoutError: Execution timed out after 604860000ms
+    at Context.waitForEvent (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+uncaught exception; source = Uncaught (in promise); stack = WorkflowTimeoutError: Execution timed out after 604860000ms
+    at Context.waitForEvent (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+uncaught exception; source = Uncaught (in promise); stack = WorkflowTimeoutError: Execution timed out after 604860000ms
+    at Context.waitForEvent (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+uncaught exception; source = Uncaught (in promise); stack = WorkflowTimeoutError: Execution timed out after 604860000ms
+    at Context.waitForEvent (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+uncaught exception; source = Uncaught (in promise); stack = WorkflowTimeoutError: Execution timed out after 604860000ms
+    at Context.waitForEvent (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+uncaught exception; source = Uncaught (in promise); stack = WorkflowTimeoutError: Execution timed out after 604860000ms
+    at Context.waitForEvent (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+uncaught exception; source = Uncaught (in promise); stack = WorkflowTimeoutError: Execution timed out after 604860000ms
+    at Context.waitForEvent (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+uncaught exception; source = Uncaught (in promise); stack = WorkflowTimeoutError: Execution timed out after 604860000ms
+    at Context.waitForEvent (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+uncaught exception; source = Uncaught (in promise); stack = WorkflowTimeoutError: Execution timed out after 604860000ms
+    at Context.waitForEvent (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+uncaught exception; source = Uncaught (in promise); stack = WorkflowTimeoutError: Execution timed out after 604860000ms
+    at Context.waitForEvent (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+uncaught exception; source = Uncaught (in promise); stack = WorkflowTimeoutError: Execution timed out after 604860000ms
+    at Context.waitForEvent (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+uncaught exception; source = Uncaught (in promise); stack = WorkflowTimeoutError: Execution timed out after 604860000ms
+    at Context.waitForEvent (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+uncaught exception; source = Uncaught (in promise); stack = WorkflowTimeoutError: Execution timed out after 604860000ms
+    at Context.waitForEvent (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+uncaught exception; source = Uncaught (in promise); stack = WorkflowTimeoutError: Execution timed out after 604860000ms
+    at Context.waitForEvent (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+uncaught exception; source = Uncaught (in promise); stack = WorkflowTimeoutError: Execution timed out after 604860000ms
+    at Context.waitForEvent (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+uncaught exception; source = Uncaught (in promise); stack = WorkflowTimeoutError: Execution timed out after 604860000ms
+    at Context.waitForEvent (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+uncaught exception; source = Uncaught (in promise); stack = WorkflowTimeoutError: Execution timed out after 604860000ms
+    at Context.waitForEvent (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+uncaught exception; source = Uncaught (in promise); stack = WorkflowTimeoutError: Execution timed out after 604860000ms
+    at Context.waitForEvent (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+uncaught exception; source = Uncaught (in promise); stack = WorkflowTimeoutError: Execution timed out after 604860000ms
+    at Context.waitForEvent (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+uncaught exception; source = Uncaught (in promise); stack = WorkflowTimeoutError: Execution timed out after 604860000ms
+    at Context.waitForEvent (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+uncaught exception; source = Uncaught (in promise); stack = WorkflowTimeoutError: Execution timed out after 604860000ms
+    at Context.waitForEvent (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+uncaught exception; source = Uncaught (in promise); stack = WorkflowTimeoutError: Execution timed out after 604860000ms
+    at Context.waitForEvent (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: test: the post's step died
+    at FirmCoordinator.die (/home/user/s20/venture/product/src/month/coordinator.ts:482:31)
+    at FirmCoordinator.dieNow (/home/user/s20/venture/product/src/month/coordinator.ts:431:10)
+    at Object.afterPost (/home/user/s20/venture/product/src/month/coordinator.ts:418:36)
+    at /home/user/s20/venture/product/src/worker/dev-world.ts:64:42
+    at /home/user/s20/venture/product/src/worker/dev-world.ts:47:19
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; exception = workerd/api/actor-state.c++:1268: failed: broken.outputGateBroken; jsg.Error: Aborting engine: User called restart
+stack: /home/user/s20/venture/product/node_modules/@cloudflare/workerd-linux-64/bin/workerd@58f17b6
+uncaught exception; exception = workerd/api/actor-state.c++:1268: failed: broken.outputGateBroken; jsg.Error: Aborting engine: User called restart
+stack: /home/user/s20/venture/product/node_modules/@cloudflare/workerd-linux-64/bin/workerd@58f17b6
+uncaught exception; exception = workerd/api/actor-state.c++:1268: failed: broken.outputGateBroken; jsg.Error: Aborting engine: User called restart
+stack: /home/user/s20/venture/product/node_modules/@cloudflare/workerd-linux-64/bin/workerd@58f17b6
+uncaught exception; exception = workerd/api/actor-state.c++:1268: failed: broken.outputGateBroken; jsg.Error: Aborting engine: User called restart
+stack: /home/user/s20/venture/product/node_modules/@cloudflare/workerd-linux-64/bin/workerd@58f17b6
+uncaught exception; source = Uncaught (in promise); stack = Error: This coordinator belongs to another firm.
+    at FirmCoordinator.own (/home/user/s20/venture/product/src/month/coordinator.ts:90:41)
+    at FirmCoordinator.resumeMonth (/home/user/s20/venture/product/src/month/coordinator.ts:161:10)
+    at file:///home/user/s20/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: test: the post's step died
+    at FirmCoordinator.die (/home/user/s20/venture/product/src/month/coordinator.ts:482:31)
+    at FirmCoordinator.dieNow (/home/user/s20/venture/product/src/month/coordinator.ts:431:10)
+    at beforePost (/home/user/s20/venture/product/src/month/coordinator.ts:415:57)
+    at Proxy.<anonymous> (/home/user/s20/venture/product/src/worker/dev-world.ts:68:117)
+    at Object.after (/home/user/s20/venture/product/src/dsor/door.ts:599:41)
+    at async run (/home/user/s20/venture/product/src/dsor/door.ts:149:23)
+    at async MonthDesk.postEntries (/home/user/s20/venture/product/src/month/work.ts:283:17)
+    at async FirmCoordinator.atDesk (/home/user/s20/venture/product/src/month/coordinator.ts:447:14)
+uncaught exception; source = Uncaught (in promise); stack = Error: test: the post's step died
+    at FirmCoordinator.die (/home/user/s20/venture/product/src/month/coordinator.ts:482:31)
+    at FirmCoordinator.dieNow (/home/user/s20/venture/product/src/month/coordinator.ts:431:10)
+    at beforePost (/home/user/s20/venture/product/src/month/coordinator.ts:415:57)
+    at Proxy.<anonymous> (/home/user/s20/venture/product/src/worker/dev-world.ts:68:117)
+    at Object.after (/home/user/s20/venture/product/src/dsor/door.ts:599:41)
+    at async run (/home/user/s20/venture/product/src/dsor/door.ts:149:23)
+    at async MonthDesk.postEntries (/home/user/s20/venture/product/src/month/work.ts:283:17)
+    at async FirmCoordinator.atDesk (/home/user/s20/venture/product/src/month/coordinator.ts:447:14)
+uncaught exception; source = Uncaught (in promise); stack = WorkflowTimeoutError: Execution timed out after 604860000ms
+    at Context.waitForEvent (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+An RPC result was not disposed properly. One of the RPC calls you made expects you to call dispose() on the return value, but you didn't do so. You cannot rely on the garbage collector for this because it may take arbitrarily long before actually collecting unreachable objects.
+uncaught exception; source = Uncaught (in promise); stack = Error: The check could not finish 1 of 1 months. Nothing is recorded about them.
+    at checkFirm (/home/user/s20/venture/product/src/month/check.ts:96:25)
+    at async FirmCoordinator.checkMonths (/home/user/s20/venture/product/src/month/coordinator.ts:348:14)
+uncaught exception; source = Uncaught (in promise); stack = Error: This firm has no such client.
+    at FirmCoordinator.acquire (/home/user/s20/venture/product/src/month/coordinator.ts:125:68)
+uncaught exception; source = Uncaught (in promise); stack = Error: This is not an amount in US dollars with at most six decimal places.
+    at toMicros (/home/user/s20/venture/product/src/month/budget.ts:9:17)
+    at FirmCoordinator.charge (/home/user/s20/venture/product/src/month/coordinator.ts:210:18)
+    at file:///home/user/s20/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: A charge needs an amount above zero.
+    at FirmCoordinator.charge (/home/user/s20/venture/product/src/month/coordinator.ts:211:28)
+    at file:///home/user/s20/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: A charge needs an amount above zero.
+    at FirmCoordinator.charge (/home/user/s20/venture/product/src/month/coordinator.ts:211:28)
+    at file:///home/user/s20/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: This is not an amount in US dollars with at most six decimal places.
+    at toMicros (/home/user/s20/venture/product/src/month/budget.ts:9:17)
+    at FirmCoordinator.charge (/home/user/s20/venture/product/src/month/coordinator.ts:210:18)
+    at file:///home/user/s20/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: This is not an amount in US dollars with at most six decimal places.
+    at toMicros (/home/user/s20/venture/product/src/month/budget.ts:9:17)
+    at FirmCoordinator.charge (/home/user/s20/venture/product/src/month/coordinator.ts:210:18)
+    at file:///home/user/s20/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: This is not an amount in US dollars with at most six decimal places.
+    at toMicros (/home/user/s20/venture/product/src/month/budget.ts:9:17)
+    at FirmCoordinator.charge (/home/user/s20/venture/product/src/month/coordinator.ts:210:18)
+    at file:///home/user/s20/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: This is not an amount in US dollars with at most six decimal places.
+    at toMicros (/home/user/s20/venture/product/src/month/budget.ts:9:17)
+    at FirmCoordinator.charge (/home/user/s20/venture/product/src/month/coordinator.ts:210:18)
+    at file:///home/user/s20/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: Only a reviewer can let the firm's work go on.
+    at FirmCoordinator.resume (/home/user/s20/venture/product/src/month/coordinator.ts:156:60)
+uncaught exception; source = Uncaught (in promise); stack = Error: Only a person of this firm can use the stop switch.
+    at FirmCoordinator.person (/home/user/s20/venture/product/src/month/coordinator.ts:145:36)
+    at async FirmCoordinator.stop (/home/user/s20/venture/product/src/month/coordinator.ts:152:5)
+uncaught exception; source = Uncaught (in promise); stack = Error: Only a person of this firm can use the stop switch.
+    at FirmCoordinator.person (/home/user/s20/venture/product/src/month/coordinator.ts:145:36)
+    at async FirmCoordinator.resume (/home/user/s20/venture/product/src/month/coordinator.ts:156:10)
+uncaught exception; source = Uncaught (in promise); stack = Error: Only a person of this firm can use the stop switch.
+    at FirmCoordinator.person (/home/user/s20/venture/product/src/month/coordinator.ts:145:36)
+    at async FirmCoordinator.stop (/home/user/s20/venture/product/src/month/coordinator.ts:152:5)
+uncaught exception; source = Uncaught (in promise); stack = Error: Only a person of this firm can use the stop switch.
+    at FirmCoordinator.person (/home/user/s20/venture/product/src/month/coordinator.ts:145:36)
+    at async FirmCoordinator.resume (/home/user/s20/venture/product/src/month/coordinator.ts:156:10)
+uncaught exception; source = Uncaught (in promise); stack = Error: This coordinator belongs to another firm.
+    at FirmCoordinator.own (/home/user/s20/venture/product/src/month/coordinator.ts:90:41)
+    at FirmCoordinator.setUp (/home/user/s20/venture/product/src/month/coordinator.ts:591:10)
+    at file:///home/user/s20/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: This coordinator belongs to another firm.
+    at FirmCoordinator.own (/home/user/s20/venture/product/src/month/coordinator.ts:90:41)
+    at FirmCoordinator.standIn (/home/user/s20/venture/product/src/month/coordinator.ts:244:10)
+    at file:///home/user/s20/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: This coordinator belongs to another firm.
+    at FirmCoordinator.own (/home/user/s20/venture/product/src/month/coordinator.ts:90:41)
+    at FirmCoordinator.standIn (/home/user/s20/venture/product/src/month/coordinator.ts:244:10)
+    at file:///home/user/s20/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: test: the post's step died
+    at FirmCoordinator.die (/home/user/s20/venture/product/src/month/coordinator.ts:482:31)
+    at FirmCoordinator.dieNow (/home/user/s20/venture/product/src/month/coordinator.ts:431:10)
+    at Object.afterPost (/home/user/s20/venture/product/src/month/coordinator.ts:418:36)
+    at /home/user/s20/venture/product/src/worker/dev-world.ts:64:42
+    at /home/user/s20/venture/product/src/worker/dev-world.ts:47:19
+uncaught exception; source = Uncaught (in promise); stack = Error: (instance.already_exists) Workflow instance with id "close-createonce-1797223972379" already exists
+    at createBindingError (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:1386:10)
+    at duplicateInstanceError (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:1438:10)
+    at WorkflowBinding.create (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4759:13)
+uncaught exception; source = Uncaught (in promise); stack = NonRetryableError: This Workflow's ID is not its month's.
+    at MonthlyClose.run (/home/user/s20/venture/product/src/month/monthly-close.ts:32:56)
+    at file:///home/user/s20/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:595:100
+    at patchAndRunWithHandlerContext (file:///home/user/s20/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:264:29)
+    at Wrapper.run (file:///home/user/s20/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:595:46)
+uncaught exception; source = Uncaught (in promise); stack = Error: This firm has no such client.
+    at FirmCoordinator.acquire (/home/user/s20/venture/product/src/month/coordinator.ts:125:68)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file:///home/user/s20/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+
+ Test Files  51 passed (51)
+      Tests  766 passed (766)
+   Start at  04:51:25
+   Duration  104.96s (transform 14.41s, setup 0ms, import 210.82s, tests 61.80s, environment 5ms)
+

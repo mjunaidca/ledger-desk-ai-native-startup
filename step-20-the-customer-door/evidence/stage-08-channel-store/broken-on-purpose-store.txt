@@ -1,0 +1,34 @@
+Stage 8 channel store breaks, 2026-12-14T02:40:52Z. Each guard broken alone, tests run, file restored.
+== 1 a code can be read without being removed (not single use)
+     × a code is taken once, then is gone; a newer code for the same number replaces it 81ms
+     × two people typing one code at the same moment: one gets it 64ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  2 failed | 9 passed (11)
+== 2 the firm wall on links lets every firm through
+     × the app sees only its own firm's links, and no code or message ID at all 83ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 10 passed (11)
+== 3 a new code does not replace the old one
+     × a code is taken once, then is gone; a newer code for the same number replaces it 60ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 10 passed (11)
+== 4 every delivery counts as the first
+     × a message ID is claimed once per channel; the other channel has its own IDs 74ms
+     × twelve deliveries of one message at the same moment: exactly one is claimed 80ms
+     × over the Worker's own login: it works, and that login cannot become the router or touch codes 67ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  3 failed | 8 passed (11)
+== 5 a number already linked to someone else is reported linked
+     × one number, one member: a second member, in this firm or another, is refused 57ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 10 passed (11)
+== 6 wrong tries counted by user ID only, across firms
+      Tests  11 passed (11)
+== 7 the wrong-try limit is checked after the code is used up
+     × too many wrong codes in an hour: the member is refused, even with the right code, until the hour passes 7ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 7 passed (8)
+== 8 no wrong-try limit
+     × too many wrong codes in an hour: the member is refused, even with the right code, until the hour passes 7ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 7 passed (8)

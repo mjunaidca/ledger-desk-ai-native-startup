@@ -1,0 +1,8 @@
+PASS home lists the reviewer's one assigned client
+PASS 2026-11 shows waiting for signature
+PASS a signing-page button is shown
+PASS its address takes decision=sign
+PASS no start button on a started month
+PASS 2026-10 shows not started, with a start button
+PASS a bad month is refused in the page
+PASS the button opens the Worker's signing page

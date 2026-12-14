@@ -1,0 +1,13 @@
+     × a message ID is claimed once per channel; the other channel has its own IDs 62ms
+     × twelve deliveries of one message at the same moment: exactly one is claimed 57ms
+     × a code is taken once, then is gone; a newer code for the same number replaces it 58ms
+     × a code for WhatsApp does not link a Telegram account 47ms
+     × two people typing one code at the same moment: one gets it 53ms
+     × one number, one member: a second member, in this firm or another, is refused 42ms
+     × too many wrong codes in an hour: the member is refused, even with the right code, until the hour passes 41ms
+     × one member's wrong tries are not counted against another firm's member with the same user ID 60ms
+     × the app sees only its own firm's links, and no code or message ID at all 44ms
+     × the app cannot link a number into another firm, or move a link 49ms
+     × the app cannot call the router's role or read its tables by itself 51ms
+⎯⎯⎯⎯⎯⎯ Failed Tests 11 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  11 failed (11)

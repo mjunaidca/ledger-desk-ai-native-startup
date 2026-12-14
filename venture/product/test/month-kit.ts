@@ -4,6 +4,7 @@ import { env, runInDurableObject } from "cloudflare:test";
 import { afterAll } from "vitest";
 import type { Coordinator, ExportArrived, MonthKey, MonthWorld, WorkInput, WorkStep } from "../src/month/contract";
 import { workflowIdFor } from "../src/month/ids";
+import { prepareFor } from "../src/month/prepare";
 import type { CloseScript } from "../src/worker/contract";
 import { agreeingDocuments, AI, booksSeed, CLIENT_1, CLIENT_2, FIRM_A, firmSeed, LINK_SECRET, MONTH, NOW, REVIEWER, routineEntry } from "./kit";
 
@@ -13,7 +14,7 @@ export const EVENT_PATH = "/events/export-arrived";
 
 /** Recorded answers for the month's worker: it is asked to prepare, and it reports. No model call. */
 export const SCRIPT: CloseScript = {
-  "Prepare this month's entries.": [{ text: "Two routine entries are prepared for the reviewer." }],
+  [prepareFor({ clientId: CLIENT_1, month: MONTH })]: [{ text: "Two routine entries are prepared for the reviewer." }],
 };
 
 let n = 0;
@@ -92,6 +93,9 @@ export async function loaded(over: Partial<MonthWorld> = {}) {
   const co = coordinator(world.firm.firmId);
   await co.setUp(world);
   firms.push(world);
+  // Since the step 20 review, an expense needs a document we really received. These made-up receipts
+  // stand for files that arrived by WhatsApp or Telegram for each client (fingerprints a..a and b..b).
+  for (const c of world.firm.clients) for (const ch of ["a", "b"]) await co.shared(keyOf(world), "store", "saveDocument", [world.firm.firmId, c.clientId, { name: "receipt.png", mediaType: "image/png", sha256: ch.repeat(64) }]);
   return { world, co, key: keyOf(world) };
 }
 

@@ -1,0 +1,27 @@
+Stage 8 dev-setup breaks, 2026-12-14T03:29:10Z. Each guard broken alone, tests run, file restored.
+== 1 every part applied again, even when there
+     × adds only what is missing, each part in one transaction, and says what it did 55ms
+     × run twice, the second run changes nothing and keeps the passwords 40ms
+     × a part that fails leaves nothing of itself behind, and stops the rest 36ms
+     × without a password, a login is not made and the report says so 35ms
+     × a password with a quote in it cannot run SQL 39ms
+     × sign-in's login reads sign-in's tables, and cannot read the records, the links or become the app 34ms
+     × the records' login reads nothing on its own and cannot read sign-in's tables even as the app 35ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  7 failed (7)
+== 2 the password pasted into the statement
+     × a password with a quote in it cannot run SQL 73ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 6 passed (7)
+== 3 a failed part does not stop the rest
+     × a part that fails leaves nothing of itself behind, and stops the rest 79ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 6 passed (7)
+== 4 sign-in's login may also act as the app
+     × sign-in's login reads sign-in's tables, and cannot read the records, the links or become the app 83ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 6 passed (7)
+== 5 an existing login's password is changed
+     × run twice, the second run changes nothing and keeps the passwords 98ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 6 passed (7)

@@ -1,0 +1,153 @@
+
+ RUN  v4.1.12 venture/product
+
+ ❯ test/tenant/tenant.test.ts (17 tests | 10 failed) 3378ms
+     × no session: refused as not signed in 346ms
+     × a made-up session cookie is refused 265ms
+     × a signed-in member gets their own firm and their role from the database 278ms
+     × a firm named in a header or the query string is ignored 268ms
+     × a member of firm A cannot make firm B their active firm, and stays in firm A 259ms
+     × a person signed in but in no firm is refused 352ms
+     × a removed member is refused on the very next request, with the same session 290ms
+     × a changed role counts on the very next request 281ms
+     × if the door's own records disagree with the firm's members, the request is refused, not guessed 259ms
+     × a session is always a person: the caller is never the AI 256ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/tenant/tenant.test.ts > who is calling comes from the session > no session: refused as not signed in
+Error: The tenant module is not built yet (step 20, stage 3).
+ ❯ resolveCaller src/auth/tenant.ts:11:9
+      9|
+     10| export async function resolveCaller(_auth: LedgerAuth, _headers: Heade…
+     11|   throw new Error("The tenant module is not built yet (step 20, stage …
+       |         ^
+     12| }
+     13|
+ ❯ test/tenant/tenant.test.ts:25:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+ FAIL  test/tenant/tenant.test.ts > who is calling comes from the session > a made-up session cookie is refused
+Error: The tenant module is not built yet (step 20, stage 3).
+ ❯ resolveCaller src/auth/tenant.ts:11:9
+      9|
+     10| export async function resolveCaller(_auth: LedgerAuth, _headers: Heade…
+     11|   throw new Error("The tenant module is not built yet (step 20, stage …
+       |         ^
+     12| }
+     13|
+ ❯ test/tenant/tenant.test.ts:31:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+ FAIL  test/tenant/tenant.test.ts > who is calling comes from the session > a signed-in member gets their own firm and their role from the database
+Error: The tenant module is not built yet (step 20, stage 3).
+ ❯ resolveCaller src/auth/tenant.ts:11:9
+      9|
+     10| export async function resolveCaller(_auth: LedgerAuth, _headers: Heade…
+     11|   throw new Error("The tenant module is not built yet (step 20, stage …
+       |         ^
+     12| }
+     13|
+ ❯ test/tenant/tenant.test.ts:37:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯
+
+ FAIL  test/tenant/tenant.test.ts > who is calling comes from the session > a firm named in a header or the query string is ignored
+Error: The tenant module is not built yet (step 20, stage 3).
+ ❯ resolveCaller src/auth/tenant.ts:11:9
+      9|
+     10| export async function resolveCaller(_auth: LedgerAuth, _headers: Heade…
+     11|   throw new Error("The tenant module is not built yet (step 20, stage …
+       |         ^
+     12| }
+     13|
+ ❯ test/tenant/tenant.test.ts:46:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯
+
+ FAIL  test/tenant/tenant.test.ts > who is calling comes from the session > a member of firm A cannot make firm B their active firm, and stays in firm A
+Error: The tenant module is not built yet (step 20, stage 3).
+ ❯ resolveCaller src/auth/tenant.ts:11:9
+      9|
+     10| export async function resolveCaller(_auth: LedgerAuth, _headers: Heade…
+     11|   throw new Error("The tenant module is not built yet (step 20, stage …
+       |         ^
+     12| }
+     13|
+ ❯ test/tenant/tenant.test.ts:53:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯
+
+ FAIL  test/tenant/tenant.test.ts > who is calling comes from the session > a person signed in but in no firm is refused
+Error: The tenant module is not built yet (step 20, stage 3).
+ ❯ resolveCaller src/auth/tenant.ts:11:9
+      9|
+     10| export async function resolveCaller(_auth: LedgerAuth, _headers: Heade…
+     11|   throw new Error("The tenant module is not built yet (step 20, stage …
+       |         ^
+     12| }
+     13|
+ ❯ test/tenant/tenant.test.ts:60:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/10]⎯
+
+ FAIL  test/tenant/tenant.test.ts > who is calling comes from the session > a removed member is refused on the very next request, with the same session
+Error: The tenant module is not built yet (step 20, stage 3).
+ ❯ resolveCaller src/auth/tenant.ts:11:9
+      9|
+     10| export async function resolveCaller(_auth: LedgerAuth, _headers: Heade…
+     11|   throw new Error("The tenant module is not built yet (step 20, stage …
+       |         ^
+     12| }
+     13|
+ ❯ test/tenant/tenant.test.ts:66:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/10]⎯
+
+ FAIL  test/tenant/tenant.test.ts > who is calling comes from the session > a changed role counts on the very next request
+Error: The tenant module is not built yet (step 20, stage 3).
+ ❯ resolveCaller src/auth/tenant.ts:11:9
+      9|
+     10| export async function resolveCaller(_auth: LedgerAuth, _headers: Heade…
+     11|   throw new Error("The tenant module is not built yet (step 20, stage …
+       |         ^
+     12| }
+     13|
+ ❯ test/tenant/tenant.test.ts:78:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/10]⎯
+
+ FAIL  test/tenant/tenant.test.ts > who is calling comes from the session > if the door's own records disagree with the firm's members, the request is refused, not guessed
+Error: The tenant module is not built yet (step 20, stage 3).
+ ❯ resolveCaller src/auth/tenant.ts:11:9
+      9|
+     10| export async function resolveCaller(_auth: LedgerAuth, _headers: Heade…
+     11|   throw new Error("The tenant module is not built yet (step 20, stage …
+       |         ^
+     12| }
+     13|
+ ❯ test/tenant/tenant.test.ts:86:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/10]⎯
+
+ FAIL  test/tenant/tenant.test.ts > who is calling comes from the session > a session is always a person: the caller is never the AI
+Error: The tenant module is not built yet (step 20, stage 3).
+ ❯ resolveCaller src/auth/tenant.ts:11:9
+      9|
+     10| export async function resolveCaller(_auth: LedgerAuth, _headers: Heade…
+     11|   throw new Error("The tenant module is not built yet (step 20, stage …
+       |         ^
+     12| }
+     13|
+ ❯ test/tenant/tenant.test.ts:92:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/10]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  10 failed | 7 passed (17)
+   Start at  01:13:27
+   Duration  11.93s (transform 3.63s, setup 0ms, import 7.63s, tests 3.38s, environment 0ms)
+

@@ -1,0 +1,83 @@
+Live month: madeup-hvac-2, November 2026, staging version 0a193f85-e116-4502-aeb1-0894b3a03558. Read-only, dev branch, 2026-12-14 09:20 UTC.
+Result: finished. 11 of 12 balances proved and signed by the reviewer; R03 (card, 50.00) left open and unsigned; 0 proposals; nothing posted; the period 2026-11 stays open in the books.
+Note: matters.state is the first state only ('starting'). The current state is the last row of matter_transitions ('finished').
+Cost: not in these tables (the firm's coordinator holds it), so not recorded here.
+
+Found in this run, not fixed:
+- src/app.ts:140: the signing page lists no balances and no break. It says "The month's own record shows each entry and break before you decide.", but the home screen (web/src/components/months.tsx:92) shows only the state and a count of facts.
+- src/tools/index.ts:217 says the Workflow "asks once every balance is proved". It asked for the signature with R03 still open, which is what src/month/work.ts does on purpose (only proved balances are signed).
+
+Screenshots from the founder, sent 09:18:23 UTC, before the signature at 09:18:52 UTC:
+- 1-signing-page-shows-no-break.png: the whole signing page. No balances, no 50.00, no word that R03 is left out.
+- 2-passkey-prompt-before-signing.png: the Touch ID passkey prompt on the signing page (the link in the address bar is cut short, and it is used up).
+- 3-already-signed-shown-as-an-error.png (sent 09:19:54 UTC): after a refresh and a second press, the page says "The month did not take it: already_signed. Asking again...".
+
+Why it looked stuck, and the error (not fixed):
+- The 11 balances were signed one after another, about 2 seconds each: the first decision at 09:18:31, the last at 09:18:51, the signature on record at 09:18:53. Meanwhile src/approval/page.ts only says "Sending your decision...".
+- After a refresh the page does not say the month is signed: opening it runs only "begin", which does not look at the link's status.
+- The second press was refused as already_signed (src/month/work.ts, follow) and src/approval/page.ts:107 shows that as a failure. Nothing was signed twice: there are exactly 11 sign_workpaper decisions.
+
+===== Workflow steps (Cloudflare)
+status complete
+record-started-1 2026-12-14T09:13:01.205Z -> 2026-12-14T09:13:02.417Z attempts 1
+read-books-1 2026-12-14T09:13:02.430Z -> 2026-12-14T09:13:08.855Z attempts 1
+prove-balances-1 2026-12-14T09:13:08.868Z -> 2026-12-14T09:13:19.385Z attempts 1
+prepare-entries-1 2026-12-14T09:13:19.398Z -> 2026-12-14T09:13:55.757Z attempts 1
+open-approval-1 2026-12-14T09:13:55.770Z -> 2026-12-14T09:13:58.978Z attempts 1
+post-entries-1 2026-12-14T09:13:58.991Z -> 2026-12-14T09:14:06.819Z attempts 1
+open-signature-1 2026-12-14T09:14:06.831Z -> 2026-12-14T09:14:41.542Z attempts 1
+wait-for-signature-1 2026-12-14T09:14:41.556Z -> 2026-12-14T09:18:53.555Z attempts 0
+read-signature-1 2026-12-14T09:18:53.570Z -> 2026-12-14T09:18:57.167Z attempts 1
+hand-over-1 2026-12-14T09:18:57.181Z -> 2026-12-14T09:19:00.686Z attempts 1
+announce-finished-1 2026-12-14T09:19:00.698Z -> 2026-12-14T09:19:02.187Z attempts 1
+
+===== Case file and records (Neon dev)
+## case_records: 17
+{"seq":18,"body":{"asOf":"2026-11-30","recon":"R01","account":"10100","balance":"18550.40","document":"doc-R01","pulledAt":"2026-12-02T10:00:00.000Z","fingerprint":"sha256:doc-R01"},"kind":"claim","origin":"reported","source":"document","evidence":[],"rule_ids":[],"record_id":"rec_1af522d6-67f9-41f4-871a-3879388c316b","supersedes":null,"occurred_at":"2026-12-14T09:13:05.205+00:00","recorded_at":"2026-12-14T09:13:05.357925+00:00","idempotency_key":"document:doc-R01","rulebook_version":null}
+{"seq":19,"body":{"asOf":"2026-11-30","recon":"R03","account":"21100","balance":"-990.10","document":"doc-R03","pulledAt":"2026-12-02T10:00:00.000Z","fingerprint":"sha256:doc-R03-one-break"},"kind":"claim","origin":"reported","source":"document","evidence":[],"rule_ids":[],"record_id":"rec_570fca61-9804-4429-abb6-c78fd7e172c3","supersedes":null,"occurred_at":"2026-12-14T09:13:05.489+00:00","recorded_at":"2026-12-14T09:13:05.643395+00:00","idempotency_key":"document:doc-R03","rulebook_version":null}
+{"seq":20,"body":{"asOf":"2026-11-30","recon":"R04","account":"26100","balance":"-9000.00","document":"doc-R04","pulledAt":"2026-12-02T10:00:00.000Z","fingerprint":"sha256:doc-R04"},"kind":"claim","origin":"reported","source":"document","evidence":[],"rule_ids":[],"record_id":"rec_f7d22a49-8721-4249-8040-b1790a8cdc2c","supersedes":null,"occurred_at":"2026-12-14T09:13:05.768+00:00","recorded_at":"2026-12-14T09:13:05.922339+00:00","idempotency_key":"document:doc-R04","rulebook_version":null}
+{"seq":21,"body":{"asOf":"2026-11-30","recon":"R05","account":"14100","balance":"310.25","document":"doc-R05","pulledAt":"2026-12-02T10:00:00.000Z","fingerprint":"sha256:doc-R05"},"kind":"claim","origin":"reported","source":"document","evidence":[],"rule_ids":[],"record_id":"rec_da862a0c-c6fd-48c5-b2e1-e482f45edc86","supersedes":null,"occurred_at":"2026-12-14T09:13:06.045+00:00","recorded_at":"2026-12-14T09:13:06.20018+00:00","idempotency_key":"document:doc-R05","rulebook_version":null}
+{"seq":22,"body":{"asOf":"2026-11-30","recon":"R06","account":"14200","balance":"500.00","document":"doc-R06","pulledAt":"2026-12-02T10:00:00.000Z","fingerprint":"sha256:doc-R06"},"kind":"claim","origin":"reported","source":"document","evidence":[],"rule_ids":[],"record_id":"rec_e0abd31e-8ea6-434e-8561-cf8067e9895b","supersedes":null,"occurred_at":"2026-12-14T09:13:06.325+00:00","recorded_at":"2026-12-14T09:13:06.478179+00:00","idempotency_key":"document:doc-R06","rulebook_version":null}
+{"seq":23,"body":{"asOf":"2026-11-30","recon":"R07","account":"14000","balance":"0.00","document":"doc-R07","pulledAt":"2026-12-02T10:00:00.000Z","fingerprint":"sha256:doc-R07"},"kind":"claim","origin":"reported","source":"document","evidence":[],"rule_ids":[],"record_id":"rec_56c3aeae-ed2f-432c-a012-ca28cbadf97c","supersedes":null,"occurred_at":"2026-12-14T09:13:06.606+00:00","recorded_at":"2026-12-14T09:13:06.757183+00:00","idempotency_key":"document:doc-R07","rulebook_version":null}
+{"seq":24,"body":{"asOf":"2026-11-30","recon":"R08","account":"23100","balance":"-1200.00","document":"doc-R08","pulledAt":"2026-12-02T10:00:00.000Z","fingerprint":"sha256:doc-R08"},"kind":"claim","origin":"reported","source":"document","evidence":[],"rule_ids":[],"record_id":"rec_62b10633-eae8-4c8e-80eb-4010ee960521","supersedes":null,"occurred_at":"2026-12-14T09:13:06.886+00:00","recorded_at":"2026-12-14T09:13:07.036447+00:00","idempotency_key":"document:doc-R08","rulebook_version":null}
+{"seq":25,"body":{"asOf":"2026-11-30","recon":"R09","account":"24100","balance":"-388.15","document":"doc-R09","pulledAt":"2026-12-02T10:00:00.000Z","fingerprint":"sha256:doc-R09"},"kind":"claim","origin":"reported","source":"document","evidence":[],"rule_ids":[],"record_id":"rec_41c1802f-b215-4ed1-9cd0-03ba2ef48e91","supersedes":null,"occurred_at":"2026-12-14T09:13:07.166+00:00","recorded_at":"2026-12-14T09:13:07.315269+00:00","idempotency_key":"document:doc-R09","rulebook_version":null}
+{"seq":26,"body":{"asOf":"2026-11-30","recon":"R10","account":"11000","balance":"6400.00","document":"doc-R10","pulledAt":"2026-12-02T10:00:00.000Z","fingerprint":"sha256:doc-R10"},"kind":"claim","origin":"reported","source":"document","evidence":[],"rule_ids":[],"record_id":"rec_b4ee659e-3ec0-4b5a-adbc-60fc36087347","supersedes":null,"occurred_at":"2026-12-14T09:13:07.445+00:00","recorded_at":"2026-12-14T09:13:07.593933+00:00","idempotency_key":"document:doc-R10","rulebook_version":null}
+{"seq":27,"body":{"asOf":"2026-11-30","recon":"R11","account":"20000","balance":"-2150.00","document":"doc-R11","pulledAt":"2026-12-02T10:00:00.000Z","fingerprint":"sha256:doc-R11"},"kind":"claim","origin":"reported","source":"document","evidence":[],"rule_ids":[],"record_id":"rec_11516532-de29-42d5-beae-df52d11a5502","supersedes":null,"occurred_at":"2026-12-14T09:13:07.726+00:00","recorded_at":"2026-12-14T09:13:07.873234+00:00","idempotency_key":"document:doc-R11","rulebook_version":null}
+{"seq":28,"body":{"asOf":"2026-11-30","recon":"R18","account":"39000","balance":"0.00","document":"doc-R18","pulledAt":"2026-12-02T10:00:00.000Z","fingerprint":"sha256:doc-R18"},"kind":"claim","origin":"reported","source":"document","evidence":[],"rule_ids":[],"record_id":"rec_f5f01208-3fb1-4156-b6ab-f7bd7a803086","supersedes":null,"occurred_at":"2026-12-14T09:13:08.003+00:00","recorded_at":"2026-12-14T09:13:08.152771+00:00","idempotency_key":"document:doc-R18","rulebook_version":null}
+{"seq":29,"body":{"asOf":"2026-11-30","recon":"R27","account":"journal-register","balance":"0.00","document":"doc-R27","pulledAt":"2026-12-02T10:00:00.000Z","fingerprint":"sha256:doc-R27"},"kind":"claim","origin":"reported","source":"document","evidence":[],"rule_ids":[],"record_id":"rec_f4497344-d8c6-4c0c-a659-3bd0cc4f2a2f","supersedes":null,"occurred_at":"2026-12-14T09:13:08.283+00:00","recorded_at":"2026-12-14T09:13:08.430258+00:00","idempotency_key":"document:doc-R27","rulebook_version":null}
+{"seq":30,"body":{"step":"read-books","readAt":"2026-12-14T09:13:04.731Z","adapter":"native-postgres","figures":"observed","accounts":14,"fingerprint":"sha256:52b56d588ed58ac3c6db0a26c9c6db992bf71cf15910c6947a3cf0acfdd4dd69"},"kind":"episode","origin":"observed","source":"door","evidence":["dec_33"],"rule_ids":[],"record_id":"rec_ada6a654-b643-41e7-b5b6-fb9c30ae56a7","supersedes":null,"occurred_at":"2026-12-14T09:13:08.563+00:00","recorded_at":"2026-12-14T09:13:08.711327+00:00","idempotency_key":"read-books","rulebook_version":null}
+{"seq":31,"body":{"open":[{"recon":"R03","status":"break","account":"21100","difference":"50.00"}],"step":"prove-balances","proved":11,"questions":[]},"kind":"episode","origin":"observed","source":"door","evidence":["dec_47"],"rule_ids":[],"record_id":"rec_737e587a-2034-4515-8638-e0beb10d77af","supersedes":null,"occurred_at":"2026-12-14T09:13:19.095+00:00","recorded_at":"2026-12-14T09:13:19.241901+00:00","idempotency_key":"prove-balances","rulebook_version":null}
+{"seq":32,"body":{"said":"Not agreed: R03 account 21100: books -940.10 (observed, read 2026-12-14T09:13:11.184Z), document -990.10 as of 2026-11-30 (observed, pulled 2026-12-02T10:00:00.000Z), difference 50.00, break.\nNothing is waiting for the reviewer: the month has not asked for approval yet, or nothing needs a decision. Its Workflow asks once every balance is proved.\nI drafted no entries for madeup-hvac-2 for 2026-11. The month has one break, and nothing I can read supports an entry for it.\n\n**Status:** The month is proved with breaks. 11 of 12 workpapers are proved and none are signed. There are no entries waiting, approved, posted or rejected. `start_month` was refused here (\"the month itself proves, asks for approval and posts. Read and draft only\"). Its state was already started, so I went on to read the books.\n\n**The break: R03, account 21100 (workpaper wp_36)**\n- The books show -940.10, read from the books on 2026-12-14.\n- The document shows -990.10 as of 2026-11-30, pulled 2026-12-02.\n- The difference is 50.00.\n- The workpaper has no reconciling items. I asked the month's records what explains the 50.00, and they hold no receipt, bill, proposed entry or written answer that does.\n- I did not draft anything to close the 50.00. An amount whose only purpose is to make the balance agree isn't allowed. Someone needs to identify what the 50.00 is, for example a missing bill or a payment recorded wrongly. If a person tells me which account it belongs in, I can draft a reclassification. If you give me the receipt or bill, I can record it as an expense.\n\n**Proved workpapers:** R01, R04, R05, R06, R07, R08, R09, R10, R11, R18 and R27 all show a difference of 0.00. All figures are read from the books or the documents. None is only reported. R01 shows books of 18250.40 against a document of 18550.40. The workpaper explains the gap with one reconciling item: cheque 1042 for -300.00, dated 2026-11-28 and not yet cleared.\n\n**Approval:** No approval links are open, because the month has not asked for approval while R03 is a break. Approval is given only by the firm's reviewer on the approval screen or through their signed link. Nothing typed in this chat counts as approval. I have not signed anything.","step":"prepare-entries"},"kind":"claim","origin":"inferred","source":"worker","evidence":[],"rule_ids":[],"record_id":"rec_a58fa186-cfcd-4b43-83ac-b722a56f049b","supersedes":null,"occurred_at":"2026-12-14T09:13:55.44+00:00","recorded_at":"2026-12-14T09:13:55.601607+00:00","idempotency_key":"prepare-entries","rulebook_version":null}
+{"seq":33,"body":{"by":"[user ID]","what":"workpapers","items":["wp_35","wp_37","wp_38","wp_39","wp_40","wp_41","wp_42","wp_43","wp_44","wp_45","wp_46"],"action":"signed"},"kind":"episode","origin":"confirmed","source":"reviewer_link","evidence":["dec_82"],"rule_ids":[],"record_id":"rec_6b2a54e7-a201-479d-bc24-445679ceac00","supersedes":null,"occurred_at":"2026-12-14T09:18:52.974+00:00","recorded_at":"2026-12-14T09:18:53.129154+00:00","idempotency_key":"decided:sha256:c261c54ae040694991e6016f919ccbedb20c09db67f9375cbae14629f3f67ea7","rulebook_version":null}
+{"seq":35,"body":{"open":[{"recon":"R03","status":"break","account":"21100","difference":"50.00"}],"step":"hand-over","posted":[],"signed":["R01","R04","R05","R06","R07","R08","R09","R10","R11","R18","R27"],"asFiles":[],"rejected":[],"notPosted":[],"unanswered":[]},"kind":"episode","origin":"observed","source":"door","evidence":["dec_84"],"rule_ids":[],"record_id":"rec_b6ef70e9-7808-4758-8deb-8cc9baea4376","supersedes":null,"occurred_at":"2026-12-14T09:19:00.377+00:00","recorded_at":"2026-12-14T09:19:00.53207+00:00","idempotency_key":"hand-over","rulebook_version":null}
+## matter_transitions: 3
+{"at":"2026-12-14T09:13:00.381+00:00","step":1,"to_state":"started","from_state":"starting","written_at":"2026-12-14T09:13:00.472348+00:00"}
+{"at":"2026-12-14T09:14:41.051+00:00","step":2,"to_state":"waiting_signature","from_state":"started","written_at":"2026-12-14T09:14:41.119823+00:00"}
+{"at":"2026-12-14T09:19:01.289+00:00","step":3,"to_state":"finished","from_state":"waiting_signature","written_at":"2026-12-14T09:19:01.358995+00:00"}
+## matters: 1
+{"month":"2026-11","state":"starting","client_id":"madeup-hvac-2","started_at":"2026-12-14T09:12:58.562+00:00","workflow_id":"close-[firm ID]-madeup-hvac-2-2026-11-32"}
+## outbox: 2
+{"n":17,"topic":"month.started","sent_at":"2026-12-14T09:13:04.946562+00:00","outbox_id":"out_7b2d0295-8b0d-4f34-baee-28440abbae1b","created_at":"2026-12-14T09:12:58.660554+00:00","mismatch_id":null}
+{"n":36,"topic":"month.finished","sent_at":"2026-12-14T09:19:04.777249+00:00","outbox_id":"out_b5d11ccf-59f7-4318-b96b-c856d7ee7936","created_at":"2026-12-14T09:19:01.358995+00:00","mismatch_id":null}
+{"recon":"R01","status":"proved","diff":"0.00","sig":null,"draft":"false"}
+{"recon":"R03","status":"break","diff":"50.00","sig":null,"draft":"false"}
+{"recon":"R04","status":"proved","diff":"0.00","sig":null,"draft":"false"}
+{"recon":"R05","status":"proved","diff":"0.00","sig":null,"draft":"false"}
+{"recon":"R06","status":"proved","diff":"0.00","sig":null,"draft":"false"}
+{"recon":"R07","status":"proved","diff":"0.00","sig":null,"draft":"false"}
+{"recon":"R08","status":"proved","diff":"0.00","sig":null,"draft":"false"}
+{"recon":"R09","status":"proved","diff":"0.00","sig":null,"draft":"false"}
+{"recon":"R10","status":"proved","diff":"0.00","sig":null,"draft":"false"}
+{"recon":"R11","status":"proved","diff":"0.00","sig":null,"draft":"false"}
+{"recon":"R18","status":"proved","diff":"0.00","sig":null,"draft":"false"}
+{"recon":"R27","status":"proved","diff":"0.00","sig":null,"draft":"false"}
+{"op":"read","o":"ALLOW","n":14,"last":"2026-12-14T09:14:40.361Z"}
+{"op":"month","o":"ALLOW","n":15,"last":"2026-12-14T09:19:00.041Z"}
+{"op":"sign_workpaper","o":"ALLOW","n":11,"last":"2026-12-14T09:18:52.338Z"}
+{"proposals":0}
+{"month":"2026-10","status":"closed"}
+{"month":"2026-11","status":"open"}
+{"entries":2}
+
+Assumed by Claude:
+- The signature at 09:18:52 UTC is the founder's: the records hold the reviewer's ID, which is not shown here.

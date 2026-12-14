@@ -1,0 +1,18 @@
+26c26,32
+<     void api<{ clients: string[] }>("/api/v1/clients").then((r) => (r.ok ? setClients(r.data.clients) : setError(r.error)));
+---
+>     // A list that never arrives is shown as a failure, not as an empty space.
+>     const slow = setTimeout(() => setError((e) => e ?? "Your clients did not load in 15 seconds. Reload the page; if it happens again, tell us."), 15_000);
+>     void api<{ clients: string[] }>("/api/v1/clients")
+>       .then((r) => (r.ok ? setClients(r.data.clients) : setError(r.error)))
+>       .catch(() => setError("Your clients could not be loaded. Check your connection and reload."))
+>       .finally(() => clearTimeout(slow));
+>     return () => clearTimeout(slow);
+28d33
+<   // The heading is always here: the list can take a few seconds, and an empty space looks like a missing panel.
+33,34c38,39
+<         : !clients ? <p className="text-sm text-muted-foreground" role="status">Loading your clients…</p>
+<         : clients.length === 0 ? <p className="text-sm text-muted-foreground">You are not assigned to any client yet.</p>
+---
+>         : !clients ? <p className="text-sm text-muted-foreground">Loading your clients…</p>
+>         : clients.length === 0 ? <p className="text-sm text-muted-foreground">You are not assigned to any client yet. An owner or admin assigns you.</p>

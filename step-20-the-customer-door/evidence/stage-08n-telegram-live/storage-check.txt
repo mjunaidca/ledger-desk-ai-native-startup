@@ -1,0 +1,74 @@
+Storage check for the live Telegram test (read-only)
+date -u: Mon Dec 14 15:43:03 UTC 2026
+Database: DATABASE_URL from .dev.vars, inside BEGIN READ ONLY. Bucket: ledger-desk-staging-evidence (wrangler r2 object get --remote).
+Client madeup-hvac-4, month 2026-12. The firm ID is written as <firm>.
+
+DOCUMENTS (door_documents, door_document_uses) AND THEIR R2 OBJECTS
+
+doc_138  photo-c6d2781a80c4.jpg
+  used by: prop_144
+  key: evidence/<firm>/madeup-hvac-4/c6d2781a80c4e334e7f82c24e723cf049ac62e79e8f2695579363dd66df80157
+  bytes in R2: 83883
+  SHA-256 of the R2 bytes equals the recorded one: yes
+
+doc_146  voice-83ad7fbb0f11.ogg
+  used by: no proposal
+  key: evidence/<firm>/madeup-hvac-4/83ad7fbb0f1108c6a97c9d9b8bdc24dac7cbdb540e36d55b988bdae1c7a91755
+  bytes in R2: 38061
+  SHA-256 of the R2 bytes equals the recorded one: yes
+  transcript (<key>.txt): Pay $30 in cash for a sample supply of parts bill on 11th of December.
+
+doc_148  voice-3f6268d089ed.ogg
+  used by: prop_151
+  key: evidence/<firm>/madeup-hvac-4/3f6268d089ed656c6c4c53d97682c2445e846df6c4c62868965562bce58cedef
+  bytes in R2: 47299
+  SHA-256 of the R2 bytes equals the recorded one: yes
+  transcript (<key>.txt): I have paid $30 in cash for random parts like sample supply on 11th of December 2026.
+
+doc_154  photo-ae0d615f87a1.jpg
+  used by: prop_157
+  key: evidence/<firm>/madeup-hvac-4/ae0d615f87a1ec33115a490db41cc08cd48c6372504d3ffb55985ef8a79f8520
+  bytes in R2: 62987
+  SHA-256 of the R2 bytes equals the recorded one: yes
+
+doc_159  sell-like-crazy.pdf
+  used by: prop_162
+  key: evidence/<firm>/madeup-hvac-4/826ddfe34a0ac9fcd64605ebea05ee95a8c5ff3fc2c0a3b26544df4c2442bfc8
+  bytes in R2: 543409
+  SHA-256 of the R2 bytes equals the recorded one: yes
+
+PROPOSALS (door_proposals)
+
+prop_144
+  state: PENDING_APPROVAL (as first saved; no row in door_transitions)
+  lane: batch; reasons: none
+  vendor: Sample Fuel Stop; date: 2026-12-10; currency: USD
+  lines: 51100 45.20 | 20000 -45.20
+  evidence: doc_138
+
+prop_151
+  state: PENDING_APPROVAL (as first saved; no row in door_transitions)
+  lane: exception; reasons: new_vendor
+  vendor: Sample Supply; date: 2026-12-11; currency: USD
+  lines: 51000 30.00 | 20000 -30.00
+  evidence: doc_148
+
+prop_157
+  state: PENDING_APPROVAL (as first saved; no row in door_transitions)
+  lane: exception; reasons: new_vendor
+  vendor: Sample Supply; date: 2026-12-11; currency: USD
+  lines: 51000 120.00 | 20000 -120.00
+  evidence: doc_154
+
+prop_162
+  state: PENDING_APPROVAL (as first saved; no row in door_transitions)
+  lane: exception; reasons: new_vendor, possible_duplicate
+  vendor: Sample Supply; date: 2026-12-11; currency: USD
+  lines: 51000 120.00 | 20000 -120.00
+  evidence: doc_159
+  possible duplicate of: prop_157
+
+ASSUMED BY CLAUDE
+- The staging Worker writes to the database that DATABASE_URL in .dev.vars names. The document fingerprints in it match the staging bucket's objects.
+- A proposal with no transition row is still in the state saved in its body.
+- The photos and the PDF were not opened; only their size and SHA-256 were checked.

@@ -1,7 +1,9 @@
-// The ten tools of the slice, each defined once: name, description, who may use it, a Zod schema
-// for its input, and its code. Both faces (the standalone worker now, the MCP server in step 21)
-// call these same definitions. A tool never reads or writes a client's books, or our own records
-// of them, except through the door, and it decides nothing: authority is the door's.
+// The chat's tools, each defined once: name, description, a Zod schema for its input, and its code.
+// Both faces (the standalone worker now, the MCP server in step 21) call these same definitions. A
+// tool never reads or writes a client's books, or our own records of them, except through the door,
+// and it decides nothing: authority is the door's. Who may use a tool is one table, src/auth/roles.ts.
+// Step 20 (main decision C+, 14 December 2026): the chat drives the month and only the month's
+// Workflow writes to the books, so no tool here posts, approves, signs or signs a link for a batch.
 import { describeChange } from "../dsor/category";
 import { describeDuplicates } from "../dsor/duplicates";
 import type { MonthBrief } from "../month/contract";
@@ -9,10 +11,11 @@ import { z } from "zod";
 import { findMisfiled, proposeReclassification } from "../prepare/reclassify";
 import { signLink } from "../approval/link";
 import { reviewList } from "../approval/sample";
-import { payloadHash } from "../dsor/door";
+import { payloadHash, workpaperHash } from "../dsor/door";
 import type { DoorStore } from "../dsor/store";
-import type { Caller, Door, DoorErr, Proposal, Role } from "../dsor/types";
+import type { Caller, Door, DoorErr, Proposal } from "../dsor/types";
 import { recordExpense } from "../expense/expense";
+import { type Action, may } from "../auth/roles";
 import { proveMonth } from "../prove/prove";
 import type { SourceDocument, Workpaper } from "../prove/types";
 
@@ -28,8 +31,12 @@ export interface Fact {
    * "note" is something the reader must not miss (a balance that does not agree, a question for a
    * person): it is always in the reply, beside whatever else is said, and changes no status.
    * "posted" is what the door reported as posted or handed over.
+   * "drafted" is an entry the door recorded as proposed (step 20): the reply says so in code, so a
+   * chat on WhatsApp or Telegram never carries the model's own "recorded" or "posted".
+   * "question" is a drafting tool's question for the person (nothing was proposed); like "drafted" it
+   * replaces the model's own sentence and changes no status.
    */
-  kind: "waiting_approval" | "outcome_unknown" | "rejected" | "expired" | "refused" | "stopped" | "note" | "posted";
+  kind: "waiting_approval" | "outcome_unknown" | "rejected" | "expired" | "refused" | "stopped" | "note" | "posted" | "drafted" | "question";
   say: string;
   link?: string;
   /** Set when the link is for one exception, not for the batch. */
@@ -66,6 +73,12 @@ export interface ToolContext {
   store: DoorStore;
   /** The signed-in person or the client's service identity. Never taken from the model. */
   caller: Caller;
+  /**
+   * The signed-in person speaking in the chat (step 20), from the tenant module, never from a message.
+   * When set, each tool checks this person's role, read again from our records, and their assignment
+   * to the client named; the door still acts as `caller`.
+   */
+  speaker?: Caller;
   rulebookVersion: string;
   linkSecret: string;
   now(): Date;
@@ -78,13 +91,17 @@ export interface ToolContext {
   drafted?(proposalId: string): Promise<string | undefined>;
   /** What the case file says about the month this conversation is about. Null for any other, or when it has none. */
   brief?(clientId: string, month: string): Promise<MonthBrief | null>;
+  /**
+   * Starts the month's Workflow (step 20, C+). The face checks the person's role and assignment again
+   * before it starts anything. Absent where no Workflow can be started: then no month starts here.
+   */
+  startMonth?(clientId: string, month: string): Promise<{ started: true; workflowId: string } | { started: false; reason: string; workflowId?: string }>;
 }
 
 export interface ToolDef<S extends z.ZodType = z.ZodType> {
-  name: string;
+  /** Also the tool's line in the role table, src/auth/roles.ts. */
+  name: Action;
   description: string;
-  /** Who the tool is for. The door checks authority from our own records; this list is for the faces. */
-  roles: Role[];
   input: S;
   /** True when running it twice changes nothing. */
   readOnly: boolean;
@@ -121,38 +138,92 @@ function define<S extends z.ZodType>(def: ToolDef<S>): ToolDef<S> {
   return def;
 }
 
+/**
+ * Proves one month and reports it: the month's Workflow's own work (step 19), and what the tests of
+ * proving call. Until step 20 the chat's start_month ran this itself; under C+ only the Workflow does.
+ */
+export async function proveAndReport(ctx: ToolContext, args: { clientId: string; month: string }): Promise<ToolResult> {
+  const proved = await proveMonth({ door: ctx.door, store: ctx.store, rulebookVersion: ctx.rulebookVersion, now: ctx.now }, ctx.caller, { ...args, documents: await ctx.documents(args.clientId, args.month) });
+  if (proved.stopped) return { text: `The month stopped (${proved.stopped.code}): ${proved.stopped.reason}`, facts: [{ kind: "stopped", say: `The month stopped: ${proved.stopped.reason}` }] };
+  const view = await ctx.door.month(ctx.caller, args);
+  if (!view.ok) return refused(view);
+  const waiting = view.value.proposals.filter((p) => p.state === "PENDING_APPROVAL");
+  // Lines in a holding account are asked about. The worker proposes nothing for them by itself.
+  const misfiled = await findMisfiled({ door: ctx.door, store: ctx.store }, ctx.caller, args);
+  return {
+    text: [
+      `${plural(proved.workpapers.length, "workpaper")} prepared; ${plural(proved.breaks.length, "balance does", "balances do")} not agree.`,
+      ...proved.breaks.map((b) => `Break ${b.recon}, account ${b.account}: ${b.amount}, ${b.ageDays} days old.`),
+      ...proved.questions,
+      ...misfiled.questions,
+      `${plural(waiting.filter((p) => p.lane === "batch").length, "entry", "entries")} for the batch approval and ${plural(waiting.filter((p) => p.lane === "exception").length, "exception")} waiting.`,
+    ].join("\n"),
+    // Breaks and questions for a person are notes: the reply carries them even if the model leaves them out.
+    facts: [...breakNotes(view.value.workpapers), ...[...proved.questions, ...misfiled.questions].map((say): Fact => ({ kind: "note", say }))],
+  };
+}
+
+const STOPPED_BECAUSE: Record<string, string> = {
+  stopped: "The firm's stop switch is on, so no month starts until a reviewer resumes it.",
+  over_budget: "The firm's budget for the month is spent, so no new month starts.",
+  locked: "Someone is starting this month at this very moment. Ask again in a minute.",
+};
+
 export const startMonth = define({
   name: "start_month",
-  description: "Start one assigned client's month: read the books, prove the twelve balances against the documents on file, and report what is ready for approval. Posts nothing. Its result already lists every break, every question and what is waiting, so there is no need to call month_status or list_breaks straight after it.",
-  roles: ["preparer", "reviewer"],
+  description: "Start one assigned client's month. Its Workflow then reads the books, proves the twelve balances, and asks the firm's reviewer for approval by signed link. Starting posts nothing, and the chat never posts. Use month_status later to see how it stands.",
   input: Month,
   readOnly: false,
   async run(ctx, args) {
-    const proved = await proveMonth({ door: ctx.door, store: ctx.store, rulebookVersion: ctx.rulebookVersion, now: ctx.now }, ctx.caller, { ...args, documents: await ctx.documents(args.clientId, args.month) });
-    if (proved.stopped) return { text: `The month stopped (${proved.stopped.code}): ${proved.stopped.reason}`, facts: [{ kind: "stopped", say: `The month stopped: ${proved.stopped.reason}` }] };
+    // The door checks the client against the person's assignments first, as for any read.
     const view = await ctx.door.month(ctx.caller, args);
     if (!view.ok) return refused(view);
-    const waiting = view.value.proposals.filter((p) => p.state === "PENDING_APPROVAL");
-    // Lines in a holding account are asked about. The worker proposes nothing for them by itself.
-    const misfiled = await findMisfiled({ door: ctx.door, store: ctx.store }, ctx.caller, args);
-    return {
-      text: [
-        `${plural(proved.workpapers.length, "workpaper")} prepared; ${plural(proved.breaks.length, "balance does", "balances do")} not agree.`,
-        ...proved.breaks.map((b) => `Break ${b.recon}, account ${b.account}: ${b.amount}, ${b.ageDays} days old.`),
-        ...proved.questions,
-        ...misfiled.questions,
-        `${plural(waiting.filter((p) => p.lane === "batch").length, "entry", "entries")} for the batch approval and ${plural(waiting.filter((p) => p.lane === "exception").length, "exception")} waiting.`,
-      ].join("\n"),
-      // Breaks and questions for a person are notes: the reply carries them even if the model leaves them out.
-      facts: [...breakNotes(view.value.workpapers), ...[...proved.questions, ...misfiled.questions].map((say): Fact => ({ kind: "note", say }))],
-    };
+    if (!ctx.startMonth) {
+      const say = "A month starts only through its Workflow, and none can be started from here.";
+      return { text: say, facts: [{ kind: "stopped", say }] };
+    }
+    const r = await ctx.startMonth(args.clientId, args.month);
+    if (r.started) {
+      const say = `${args.month} for ${args.clientId} has started. Its Workflow reads the books, proves the balances and asks the reviewer for approval by signed link. Nothing is posted until the reviewer approves.`;
+      return { text: say, facts: [{ kind: "note", say }] };
+    }
+    if (r.reason === "already_started") {
+      const say = `${args.month} for ${args.clientId} has already started; it is not started a second time. Ask how it stands to see where it is.`;
+      return { text: say, facts: [{ kind: "note", say }] };
+    }
+    const say = STOPPED_BECAUSE[r.reason] ?? `The month did not start (${r.reason}).`;
+    return { text: say, facts: [{ kind: "stopped", say }] };
+  },
+});
+
+export const approvalLinks = define({
+  name: "approval_links",
+  description: "The approval links the month's Workflow has already opened for the reviewer, if any. It opens none and signs none: the Workflow asks for approval of the drafted entries, then for a signature on the balances that agree; a balance that does not agree is left out and handed over as it is.",
+  input: Month,
+  readOnly: true,
+  async run(ctx, args) {
+    const view = await ctx.door.month(ctx.caller, args);
+    if (!view.ok) return refused(view);
+    const facts: Fact[] = [];
+    const until = (at: number) => new Date(at).toISOString();
+    const batch = await ctx.approvals.latest(args.clientId, args.month);
+    if (batch?.status === "open") facts.push({ kind: "waiting_approval", say: `The batch is waiting for the reviewer's decision until ${until(batch.expiresAt)}. Nothing has been posted.`, link: batch.token });
+    for (const p of view.value.proposals.filter((x) => x.state === "PENDING_APPROVAL" && x.lane === "exception")) {
+      const one = await ctx.approvals.forProposal(p.id);
+      if (one?.status === "open") facts.push({ kind: "waiting_approval", say: `Entry ${p.id} is waiting for the reviewer's own decision until ${until(one.expiresAt)}.`, link: one.token, proposalId: p.id });
+    }
+    if (facts.length === 0) {
+      // A note, so the reply carries it even when the model says it "sent" something.
+      const say = "Nothing is waiting for the reviewer: the month has not asked for approval yet, or nothing needs a decision. Its Workflow asks once the balances are proved; a balance that does not agree is left out of the signature and handed over as it is.";
+      return { text: say, facts: [{ kind: "note", say }] };
+    }
+    return { text: facts.map((f) => f.say).join("\n"), facts };
   },
 });
 
 export const monthStatus = define({
   name: "month_status",
   description: "Where one client's month stands: not started, waiting for approval, posting, proved with breaks, ready to sign or signed.",
-  roles: ["reviewer", "preparer"],
   input: Month,
   readOnly: true,
   async run(ctx, args) {
@@ -174,7 +245,6 @@ export const monthStatus = define({
 export const listBreaks = define({
   name: "list_breaks",
   description: "Every balance of the month that does not agree with its document, or has no document.",
-  roles: ["reviewer", "preparer"],
   input: Month,
   readOnly: true,
   async run(ctx, args) {
@@ -185,10 +255,25 @@ export const listBreaks = define({
   },
 });
 
+// Found live on staging, 14 December 2026: the founder named the account in words ("Fuel") and the worker
+// had no way to see the chart, so it asked him for a code. Now it reads the chart and picks the code itself;
+// record_expense still refuses any code the chart does not have.
+export const listAccounts = define({
+  name: "list_accounts",
+  description: "The client's chart of accounts for the month: each account's code, name and balance. Use it to pick the account code for an expense from what the person said or what the document shows; never ask the person for a code.",
+  input: Month,
+  readOnly: true,
+  async run(ctx, args) {
+    const r = await ctx.door.read(ctx.caller, { clientId: args.clientId, month: args.month, what: "trial_balance" });
+    if (!r.ok) return refused(r);
+    const rows = r.value.data as Array<{ account: string; name: string; balance: string; currency: string }>;
+    return { text: rows.map((a) => `${a.account} ${a.name}: ${a.balance} ${a.currency}`).join("\n") || "This client's chart has no accounts.", facts: [] };
+  },
+});
+
 export const getWorkpaper = define({
   name: "get_workpaper",
   description: "One reconciliation's workpaper: the balance per the books, the document compared with, each reconciling item, the difference, and where each figure came from.",
-  roles: ["reviewer", "preparer"],
   input: Month.extend({ recon: z.string().regex(/^R\d{2}$/).describe("The reconciliation, such as R01") }),
   readOnly: true,
   async run(ctx, args) {
@@ -204,7 +289,6 @@ export const getWorkpaper = define({
 export const askMonth = define({
   name: "ask_month",
   description: "The month's own records, to answer a question from: every workpaper and every proposed entry. Answer only from what this returns. If the answer is not there, say you cannot answer.",
-  roles: ["reviewer", "preparer"],
   input: Month.extend({ question: z.string().min(1).max(500) }),
   readOnly: true,
   async run(ctx, args) {
@@ -216,10 +300,10 @@ export const askMonth = define({
   },
 });
 
+/** The Workflow's own step that asks for approval (work.ts). Not one of the chat's tools under C+. */
 export const openApproval = define({
   name: "open_approval",
   description: "Ask the firm's reviewer to decide the month: returns one signed link for the batch, with a sample of it, and one signed link for each exception. It never approves anything itself.",
-  roles: ["reviewer", "preparer"],
   input: Month,
   readOnly: false,
   async run(ctx, args) {
@@ -270,96 +354,35 @@ export const openApproval = define({
   },
 });
 
-/** Posts approved entries one at a time, and stops at the first one that does not post cleanly. */
-async function post(ctx: ToolContext, approved: Proposal[]): Promise<{ posted: number; handedOver: number; fact?: Fact }> {
-  let posted = 0;
-  let handedOver = 0;
-  for (const p of approved) {
-    const r = await ctx.door.execute(ctx.caller, { proposalId: p.id, attemptId: `${ctx.attempt.id}:${p.id}` });
-    if (!r.ok) return { posted, handedOver, fact: { kind: r.code === "OUTCOME_UNKNOWN" ? "outcome_unknown" : "refused", say: `Entry ${p.id}: ${r.message}` } };
-    if (r.outcome === "HANDED_OVER") handedOver += 1;
-    else posted += 1;
-  }
-  return { posted, handedOver };
-}
-
-/** What a cut-off call does when it runs again: it marks what it was posting as unknown, and posts nothing. */
-async function afterACutOff(ctx: ToolContext, proposals: Proposal[]): Promise<ToolResult> {
-  const facts: Fact[] = [];
-  for (const p of proposals.filter((x) => x.state === "EXECUTING" || x.state === "OUTCOME_UNKNOWN")) {
-    const r = await ctx.door.execute(ctx.caller, { proposalId: p.id, attemptId: `${ctx.attempt.id}:${p.id}` });
-    if (!r.ok && r.code === "OUTCOME_UNKNOWN") facts.push({ kind: "outcome_unknown", say: `Entry ${p.id}: ${r.message}` });
-  }
-  if (facts.length === 0) facts.push({ kind: "stopped", say: "This request was cut off part-way and was not carried on. Ask again to post the entries that are still approved." });
-  return { text: facts.map((f) => f.say).join("\n"), facts };
-}
-
-export const approveBatch = define({
-  name: "approve_batch",
-  description: "Send the month's batch to the books once the reviewer has approved it on the approval screen or by their signed link. It cannot approve: without a recorded approval it posts nothing and says what the batch is waiting for.",
-  roles: ["reviewer", "preparer"],
-  input: Month,
-  readOnly: false,
-  async run(ctx, args) {
-    const view = await ctx.door.month(ctx.caller, args);
-    if (!view.ok) return refused(view);
-    const batch = view.value.proposals.filter((p) => p.lane === "batch").sort((a, b) => a.id.localeCompare(b.id));
-    if (ctx.attempt.resumed) return afterACutOff(ctx, batch);
-    const of = (state: string) => batch.filter((p) => p.state === state);
-    const facts: Fact[] = [];
-    if (of("OUTCOME_UNKNOWN").length || of("EXECUTING").length) facts.push({ kind: "outcome_unknown", say: "It is not known whether an entry reached the books. A read of the books will settle it; nothing is posted again until then." });
-    if (of("REJECTED").length) facts.push({ kind: "rejected", say: `The reviewer rejected ${plural(of("REJECTED").length, "entry", "entries")}. Rejected entries are not posted and are not proposed again.` });
-    if (of("EXPIRED").length) facts.push({ kind: "expired", say: `${plural(of("EXPIRED").length, "entry", "entries")} expired before anyone decided. Nothing was posted.` });
-    if (of("PENDING_APPROVAL").length) {
-      const open = await ctx.approvals.latest(args.clientId, args.month);
-      facts.push({ kind: "waiting_approval", say: "The batch has not been approved. Approval is given on the approval screen or by the reviewer's signed link, never in this chat.", ...(open?.status === "open" ? { link: open.token } : {}) });
-    }
-    const done = facts.some((f) => f.kind === "outcome_unknown") ? { posted: 0, handedOver: 0 } : await post(ctx, of("APPROVED"));
-    if ("fact" in done && done.fact) facts.push(done.fact);
-    const already = of("COMMITTED").length;
-    // What the door reported, stated in code: the model's own sentence about a post is never the record of it.
-    if (done.posted) facts.push({ kind: "posted", say: `${plural(done.posted, "entry", "entries")} posted to the books.` });
-    if (done.handedOver) facts.push({ kind: "posted", say: `${plural(done.handedOver, "approved entry was", "approved entries were")} returned as a file, because the books are read-only to us. Nothing was posted.` });
-    return { text: [`${plural(done.posted, "entry", "entries")} posted now, ${already} posted earlier, ${done.handedOver} handed over as a file.`, ...facts.map((f) => f.say)].join("\n"), facts };
-  },
-});
-
-export const decideException = define({
-  name: "decide_exception",
-  description: "Send one exception to the books once the reviewer has approved it on the approval screen or by their signed link. It cannot approve or reject: it reports where the exception stands.",
-  roles: ["reviewer", "preparer"],
-  input: z.object({ proposalId: z.string().min(1) }),
-  readOnly: false,
-  async run(ctx, args) {
-    const r = await ctx.door.execute(ctx.caller, { proposalId: args.proposalId, attemptId: `${ctx.attempt.id}:${args.proposalId}` });
-    if (!r.ok) {
-      if (r.code === "APPROVAL_REQUIRED") {
-        const open = await ctx.approvals.forProposal(args.proposalId);
-        return { text: r.message, facts: [{ kind: "waiting_approval", say: "This exception has not been approved. Approval is given on the approval screen or by the reviewer's signed link, never in this chat.", ...(open?.status === "open" ? { link: open.token, proposalId: args.proposalId } : {}) }] };
-      }
-      return refused(r);
-    }
-    const say = r.outcome === "HANDED_OVER" ? `Entry ${args.proposalId} was returned as a file, because the books are read-only to us. Nothing was posted.` : `Entry ${args.proposalId} was posted to the books.`;
-    return { text: say, facts: [{ kind: "posted", say }] };
-  },
-});
-
 export const signWorkpaper = define({
   name: "sign_workpaper",
-  description: "The reviewer signs one workpaper. Refused for anyone else, for the AI, for a workpaper with a difference, and for one built on a figure that is only reported.",
-  roles: ["reviewer"],
-  input: z.object({ workpaperId: z.string().min(1) }),
+  description: "Gives the reviewer their own signing link for one workpaper. It never signs: only the reviewer, by following the link, can sign. Refused for anyone else, for the AI, for a workpaper with a difference, and for one built on a figure that is only reported.",
+  input: Month.extend({ workpaperId: z.string().min(1) }),
   readOnly: false,
   async run(ctx, args) {
-    const r = await ctx.door.signWorkpaper(ctx.caller, args);
-    return r.ok ? { text: `Workpaper ${r.value.workpaperId} signed by ${r.value.signedBy}.`, facts: [] } : refused(r);
+    // Changed in step 20 (his ask, 13 December 2026): this tool used to sign. Once a reviewer signs
+    // in to a chat, the model could then sign in their name. A signature is the reviewer's own act.
+    const view = await ctx.door.month(ctx.caller, args);
+    if (!view.ok) return refused(view);
+    const w = view.value.workpapers.find((x) => x.id === args.workpaperId);
+    if (!w) return { text: `There is no workpaper ${args.workpaperId} in ${args.month}.`, facts: [] };
+    if (w.signedBy) return { text: `Workpaper ${w.id} was already signed by ${w.signedBy}.`, facts: [] };
+    const why = w.draft ? "It rests on a reported figure. Confirm the source first." : w.booksMoved ? "The books have changed since it was prepared. It must be re-read first." : w.status !== "proved" ? (w.status === "missing_document" ? "The document for this balance is missing." : "This balance does not tie out.") : null;
+    if (why) return { text: `Workpaper ${w.id} cannot be signed yet. ${why}`, facts: [{ kind: "note", say: `Workpaper ${w.id} cannot be signed yet. ${why}` }] };
+    const payloadHashes = { [w.id]: await workpaperHash(w) };
+    const expiresAt = ctx.now().getTime() + APPROVAL_REQUEST_TTL_MS;
+    // Step 20 review fix: the link is made out to the signed-in person speaking, not the chat's AI identity.
+    const token = await signLink({ reviewerId: (ctx.speaker ?? ctx.caller).userId, firmId: ctx.caller.firmId, clientId: args.clientId, month: args.month, target: { kind: "workpapers" }, payloadHash: await payloadHash(payloadHashes), expiresAt }, ctx.linkSecret);
+    const say = `Workpaper ${w.id} is ready for your signature on your own signing link, until ${new Date(expiresAt).toISOString()}. Nothing was signed in this chat.`;
+    return { text: say, facts: [{ kind: "waiting_approval", say, link: token }] };
   },
 });
 
+// Found live on staging, 14 December 2026: the worker refused a voice note as "not a receipt", though the
+// voice note is the kept file and its words are saved beside it (the step's Done when). The description says so now.
 export const recordExpenseTool = define({
   name: "record_expense",
-  description: "Record one expense the preparer told you about, with its receipt or bill, as a proposed entry. Pass what you read from the document; leave a field null if you could not read it. Posts nothing.",
-  roles: ["preparer"],
+  description: "Record one expense the preparer told you about as a proposed entry. Its evidence is the file they sent by WhatsApp or Telegram and we kept: a photo, a PDF or a voice note (for a voice note, its saved words are the evidence; a cash purchase often has no other). Pass what you read from it, pick the account with list_accounts, and leave a field null only if it is really missing; then ask for that field alone. Posts nothing and pays nothing.",
   input: Month.extend({
     document: z.object({ name: z.string().min(1), mediaType: z.string().min(1), sha256: z.string().regex(/^[0-9a-f]{64}$/) }),
     reading: z.object({
@@ -378,7 +401,8 @@ export const recordExpenseTool = define({
     if (r.proposal?.possibleDuplicates) parts.push(describeDuplicates(r.proposal.possibleDuplicates));
     if (r.possibleDuplicateOf) parts.push(`This document was already used for ${r.possibleDuplicateOf}.`);
     parts.push(await toldMonth(ctx, r.proposal?.id));
-    return { text: parts.filter(Boolean).join("\n"), facts: [] };
+    const text = parts.filter(Boolean).join("\n");
+    return { text, facts: [{ kind: r.proposal ? "drafted" : "question", say: text }] };
   },
 });
 
@@ -387,7 +411,6 @@ const toldMonth = async (ctx: ToolContext, proposalId: string | undefined) => (p
 export const reclassifyLineTool = define({
   name: "reclassify_line",
   description: "Propose moving one ledger line to the account a person named, with the document or written answer that shows it (rulebook D3.16). Use it only after a person has answered; never choose the account yourself. Posts nothing.",
-  roles: ["preparer"],
   input: Month.extend({
     lineId: z.string().min(1).describe("The line's ID, exactly as start_month gave it"),
     toAccount: z.string().min(1).describe("The account the person named, from the client's chart"),
@@ -397,21 +420,34 @@ export const reclassifyLineTool = define({
   readOnly: false,
   async run(ctx, args) {
     const r = await proposeReclassification({ door: ctx.door, store: ctx.store, rulebookVersion: ctx.rulebookVersion }, ctx.caller, args);
-    return { text: [r.status === "proposed" ? `Proposed as ${r.proposal?.id}, waiting for the reviewer's own approval.` : "Not proposed.", ...r.questions, await toldMonth(ctx, r.proposal?.id)].filter(Boolean).join("\n"), facts: [] };
+    const text = [r.status === "proposed" ? `Proposed as ${r.proposal?.id}, waiting for the reviewer's own approval.` : "Not proposed.", ...r.questions, await toldMonth(ctx, r.proposal?.id)].filter(Boolean).join("\n");
+    return { text, facts: [{ kind: r.proposal ? "drafted" : "question", say: text }] };
   },
 });
 
-export const TOOLS: ToolDef[] = [startMonth, monthStatus, listBreaks, getWorkpaper, askMonth, openApproval, approveBatch, decideException, recordExpenseTool, reclassifyLineTool, signWorkpaper] as ToolDef[];
+/** The chat's tools (both faces). Under C+ none of them posts: approve_batch and decide_exception left on 14 December 2026. */
+export const TOOLS: ToolDef[] = [startMonth, monthStatus, listBreaks, listAccounts, getWorkpaper, askMonth, approvalLinks, recordExpenseTool, reclassifyLineTool, signWorkpaper] as ToolDef[];
 
-/** Runs one tool the same way for every face: the input is checked against the tool's schema first. */
+/**
+ * Runs one tool the same way for every face. Who may use it is checked first (step 20: a person
+ * without the role learns nothing about the tool's input), then the input against its schema.
+ */
 export async function runTool(def: ToolDef, ctx: ToolContext, rawArgs: unknown): Promise<ToolResult> {
+  const no = (say: string): ToolResult => ({ text: `Refused (AUTHORIZATION_DENIED): ${say}`, facts: [{ kind: "refused", say }] });
+  // In a chat, the person speaking is who the role table asks about; the door still acts as the caller.
+  const who = ctx.speaker ?? ctx.caller;
+  if (ctx.speaker && ctx.speaker.firmId !== ctx.caller.firmId) return no("You are not a member of this firm.");
+  // The one role table (src/auth/roles.ts), against the role in our own records, never the caller's claim.
+  const member = await ctx.store.member(who.firmId, who.userId);
+  if (!member || (ctx.speaker && member.kind !== "human") || !may(member.role, def.name)) return no("This tool is not open to your role.");
+  // The speaker must be assigned to the client named, read again on this call. (The door checks the AI's own assignment.)
+  const named = (rawArgs as { clientId?: unknown } | null)?.clientId;
+  if (ctx.speaker && typeof named === "string" && !(await ctx.store.assigned(who.firmId, who.userId, named))) return no("You are not assigned to this client.");
   const parsed = def.input.safeParse(rawArgs);
   if (!parsed.success) return { text: `The input was not valid: ${parsed.error.issues.map((i) => `${i.path.join(".")}: ${i.message}`).join("; ")}`, facts: [] };
-  // A tool's role list is checked here, against the role in our own records, never the caller's claim.
-  const member = await ctx.store.member(ctx.caller.firmId, ctx.caller.userId);
-  if (!member || !def.roles.includes(member.role)) {
-    const say = "This tool is not open to your role.";
-    return { text: `Refused (AUTHORIZATION_DENIED): ${say}`, facts: [{ kind: "refused", say }] };
-  }
   return def.run(ctx, parsed.data);
 }
+
+// Assumed by Claude (step 20, stage 4):
+// - Proving and its report stay in this file as proveAndReport, because the tests of proving and its questions read that report; the chat no longer calls it.
+// - "Already started" is told as a note, not a stop: the month is running, which is what the person asked for.

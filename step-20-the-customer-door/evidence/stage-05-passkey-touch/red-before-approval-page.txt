@@ -1,0 +1,4 @@
+     17 Error: The approval page is not built yet (step 20, stage 5).
+      1 ⎯⎯⎯⎯⎯⎯ Failed Tests 17 ⎯⎯⎯⎯⎯⎯⎯
+      1      × what the reviewer is approving is shown before the touch, breaks left out included 428ms
+(17 of 17 failed against the stub at 2026-12-14T01:50:02Z; all with the stub's error)

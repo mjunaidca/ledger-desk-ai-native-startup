@@ -1,0 +1,21 @@
+     × WhatsApp: only HMAC-SHA256 of the raw body with the app secret, as sha256=<hex> 12ms
+     × Telegram: the secret token header must match exactly 1ms
+     × WhatsApp: text, a photo, a document and a voice note; delivery receipts are not messages 1ms
+     × Telegram: text, the largest photo, a document and a voice note 1ms
+     × gets only an invitation with a one-time code; nothing runs 5ms
+     × a member signed in enters the code: from then on the number acts as that member, in that member's firm and role 1ms
+     × a code works once, runs out after ten minutes, and a wrong code links nothing 0ms
+     × a number already linked to one member cannot be linked to another 1ms
+     × the same message delivered twice is handled once 0ms
+     × a message that names another firm still runs only as the member, in the member's own firm 2ms
+     × a chat reply can never give an approval or a signature 1ms
+     × a member removed from the firm is refused on the next message 0ms
+     × a receipt photo is kept as evidence under its fingerprint, and handed to the worker as data 1ms
+     × a voice note is kept, and its words are saved beside it and handed to the worker 0ms
+     × the client's own owner sends a bill: it goes to their one client, as a document; their words reach no tool 1ms
+     × WhatsApp's subscription check answers the challenge only with the right verify token 0ms
+     × an unsigned WhatsApp call is refused and nothing is handled 1ms
+     × a signed WhatsApp call is handled 0ms
+     × a Telegram call without the secret token is refused 1ms
+⎯⎯⎯⎯⎯⎯ Failed Tests 19 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  19 failed (19)

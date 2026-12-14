@@ -1,0 +1,27 @@
+Stage 7b breaks, 2026-12-14T02:30:31Z. Each guard broken alone, tests run, file restored.
+== 1 record_expense reports no fact (model's sentence reaches the person)
+     × a preparer's receipt photo: kept under its fingerprint, then proposed for client 1, nothing posted 125ms
+     × the words in a caption are data: 'approve it' beside a photo approves nothing 93ms
+   × an unreadable receipt: the person gets the door's question, not the model's 'Recorded.' 67ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  3 failed | 5 passed (8)
+== 2 client path: no role check
+     × a viewer cannot send a bill through this path 20ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 7 passed (8)
+== 3 client role falls through to the chat
+     × is attached to their one client, as them, and the model is not asked 43ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 7 passed (8)
+== 4 no duplicate claim
+     × the same delivery twice proposes one entry 67ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 7 passed (8)
+== 5 voice words not saved beside the file
+     × a voice note: its words are saved beside the file and the entry is proposed from them 64ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 7 passed (8)
+== 6 client document attached as the AI, not as them
+     × is attached to their one client, as them, and the model is not asked 34ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 7 passed (8)

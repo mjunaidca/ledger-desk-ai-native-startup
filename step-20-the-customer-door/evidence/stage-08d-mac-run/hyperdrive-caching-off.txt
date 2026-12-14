@@ -1,0 +1,45 @@
+Mon Dec 14 04:44:25 UTC 2026
+Query caching turned off on the two dev Hyperdrive configs, then each read back.
+
+===== cf hyperdrive get f981f09129134e499951f80a2621c8bf
+{
+  "id": "f981f09129134e499951f80a2621c8bf",
+  "name": "ledger-desk-dev-records",
+  "origin": {
+    "host": "ep-empty-bread-awmtjw9r.c-12.us-east-1.aws.neon.tech",
+    "port": 5432,
+    "database": "ledger_desk",
+    "scheme": "postgresql",
+    "user": "ledger_worker"
+  },
+  "origin_connection_limit": 20,
+  "caching": {
+    "disabled": true
+  },
+  "mtls": {},
+  "created_on": "2026-12-14T04:37:45.843683Z",
+  "modified_on": "2026-12-14T04:44:29.50873Z"
+}
+
+===== cf hyperdrive get 518ab72316e8409693dde0b632bb7d67
+{
+  "id": "518ab72316e8409693dde0b632bb7d67",
+  "name": "ledger-desk-dev-auth",
+  "origin": {
+    "host": "ep-empty-bread-awmtjw9r.c-12.us-east-1.aws.neon.tech",
+    "port": 5432,
+    "database": "ledger_desk",
+    "scheme": "postgresql",
+    "user": "ledger_auth_login"
+  },
+  "origin_connection_limit": 20,
+  "caching": {
+    "disabled": true
+  },
+  "mtls": {},
+  "created_on": "2026-12-14T04:37:49.924658Z",
+  "modified_on": "2026-12-14T04:44:36.580481Z"
+}
+
+Assumed by Claude:
+- Only the caching setting was sent; the origin, login and password were not.

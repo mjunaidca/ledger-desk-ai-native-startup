@@ -1,0 +1,7 @@
+ FAIL  test/month/prepare.test.ts [ test/month/prepare.test.ts ]
+Error: Cannot find module '../../src/month/prepare' imported from /home/user/s20/venture/product/test/month/prepare.test.ts
+      Tests  no tests
+     × names the client and the month 8ms
+     × stops the month with its question, before anything is sent for approval or signing 4379ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  2 failed | 1 passed (3)

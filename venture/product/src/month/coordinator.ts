@@ -9,6 +9,7 @@
 // It also does each month's work when that month's Workflow asks (work.ts), because the made-up books
 // and the stand-in records live here. Each client's books are opened by the adapter its settings name.
 // Until sign-in exists (step 20), only tests load a firm.
+import type { ApprovalRequest } from "../tools/index";
 import { DurableObject } from "cloudflare:workers";
 import { recordsOver } from "../db/records-connection";
 import { postgresStore } from "../dsor/records/postgres-store";
@@ -24,12 +25,22 @@ import type { DevWorld } from "../worker/contract";
 import { openStandIn, type StandIn } from "../worker/dev-world";
 import { DEFAULT_BUDGET_USD, fromMicros, toMicros } from "./budget";
 import { checkFirm, LOOK_BACK_MS, SETTLED_MS, statusOf, type WaitingEntry } from "./check";
-import type { Announcement, CaseFile, Coordinator, EventAnswer, ExportArrived, MatterState, MonthBrief, MonthKey, MonthView, MonthWorld, Notice, SharedAnswer, Told, WorkInput, WorkStep } from "./contract";
+import type { Announcement, CaseFile, Coordinator, EventAnswer, ExportArrived, MatterState, MonthBrief, MonthKey, MonthView, MonthWorld, Notice, ResumeAnswer, SharedAnswer, Told, WorkInput, WorkStep } from "./contract";
 import { matterIdFor, workflowIdFor } from "./ids";
+import { may } from "../auth/roles";
 import { eventFrom, signedBy } from "./events";
 import { monthBefore } from "./schedule";
 import { eventOf, type MonthLink, MonthLinks } from "./links";
 import { MonthDesk } from "./work";
+import { realFirmWorld } from "./real-firm";
+
+/** What the month says when a real client is not set up to run (stage 8b). */
+const NOT_READY = {
+  no_firm: "This firm has no records yet.",
+  no_client: "This firm has no such client.",
+  no_reviewer: "This client has no reviewer assigned, so nobody could approve or sign its month.",
+  no_ai_preparer: "This client needs exactly one AI preparer assigned before its month can run.",
+} as const;
 
 /** Longer than a start takes; short enough that a start that died does not hold the month up. */
 const LOCK_MS = 60_000;
@@ -86,7 +97,7 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
   }
 
   /** The firm's people and clients, from the database when it is bound and from the loaded set-up otherwise. */
-  private async firm<T>(read: (s: Pick<DoorStore, "member" | "client" | "closeDays">, firmId: string) => Promise<T>): Promise<T> {
+  private async firm<T>(read: (s: Pick<DoorStore, "member" | "client" | "closeDays" | "assigned">, firmId: string) => Promise<T>): Promise<T> {
     const url = this.env.RECORDS_DB?.connectionString;
     if (url) {
       const sql = recordsOver(url);
@@ -102,6 +113,7 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
         member: async (_f, userId) => seed?.members.find((m) => m.userId === userId) ?? null,
         client: async (_f, clientId) => (seed?.clients.find((c) => c.clientId === clientId) ?? null) as Awaited<ReturnType<DoorStore["client"]>>,
         closeDays: async () => (seed?.clients ?? []).flatMap(({ clientId, closeDay }) => (closeDay === undefined ? [] : [{ clientId, closeDay }])),
+        assigned: async (_f, userId, clientId) => Boolean(seed?.assignments.some((x) => x.userId === userId && x.clientId === clientId)),
       },
       this.firmId(),
     );
@@ -145,10 +157,48 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
     this.pull(false, by);
   }
 
+  async resumeMonth(key: MonthKey, by: string): Promise<ResumeAnswer> {
+    this.own(key.firmId);
+    return this.inTurn(async () => {
+      // Who may: read from the firm's records on this call, never taken from the caller.
+      const person = await this.firm((s, f) => s.member(f, by));
+      if (person?.kind !== "human" || !may(person.role, "resume_month")) return { ok: false, reason: "not_allowed" };
+      if (!(await this.firm((s, f) => s.assigned(f, by, key.clientId)))) return { ok: false, reason: "not_allowed" };
+      if (this.stopped()) return { ok: false, reason: "firm_stopped" };
+      return this.withCaseFile(async (c): Promise<ResumeAnswer> => {
+        const matter = await c.matter(key);
+        if (!matter) return { ok: false, reason: "no_month" };
+        // "outcome_unknown" waits for its post to be settled first; this button does not carry it on (yet).
+        if (matter.state !== "stopped") return { ok: false, reason: "not_stopped" };
+        const records = await c.records(key.firmId, matter.id);
+        // One press per stop: the number of stops so far is in the key, so a later stop can be carried on again.
+        const stops = records.filter((r) => r.body.action === "stopped").length;
+        const pressKey = `resumed:${stops}`;
+        const instance = await this.env.MONTHLY_CLOSE?.get(workflowIdFor(key)).catch(() => undefined);
+        if (!instance) return { ok: false, reason: "not_restarted" };
+        if (records.some((r) => r.body.action === "resumed" && r.body.stop === stops)) {
+          // Pressed already. If the Workflow did not take the first restart, run it again; otherwise leave it.
+          const { status } = await instance.status();
+          if (["queued", "running", "waiting"].includes(status)) return { ok: false, reason: "already_resumed" };
+        }
+        // On record before the Workflow runs again: the reviewer's own act, through the approval page.
+        await c.append(key.firmId, { matterId: matter.id, kind: "episode", source: "reviewer_link", occurredAt: new Date(this.now()).toISOString(), idempotencyKey: pressKey, body: { action: "resumed", by, stop: stops } });
+        try {
+          await instance.restart();
+        } catch {
+          return { ok: false, reason: "not_restarted" };
+        }
+        return { ok: true };
+      });
+    });
+  }
+
   // ----- the budget -----
 
   private budget(): string {
-    return this.world()?.budgetUsd ?? DEFAULT_BUDGET_USD;
+    // A test's made-up firm sets its own; a real firm has the Worker's setting (MONTH_BUDGET_USD), or the default.
+    const set = this.env.MONTH_BUDGET_USD;
+    return this.world()?.budgetUsd ?? (set && /^\d+\.\d{2}$/.test(set) ? set : DEFAULT_BUDGET_USD);
   }
   /** The calendar month in UTC: the same for every firm, wherever it is. */
   private spending() {
@@ -332,6 +382,26 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
 
   // ----- one month's work -----
 
+  /**
+   * The month's set-up (step 20, stage 8b): a test's made-up firm when one is loaded, otherwise the real firm,
+   * read from its own records with this Worker's link secret. Read again for each piece of work, so a changed
+   * assignment counts at once. Never kept, so a real firm can never be taken for a test's.
+   */
+  private async worldFor(key: MonthKey): Promise<MonthWorld> {
+    const test = this.world();
+    if (test) return test;
+    const url = this.env.RECORDS_DB?.connectionString;
+    const secret = this.env.LINK_SECRET;
+    if (!url || !secret || secret.length < 32) throw new Error("This firm is not loaded: the Worker needs its records database and link secret to run a real firm's month.");
+    const sql = recordsOver(url);
+    try {
+      const r = await realFirmWorld(sql, key, { linkSecret: secret, budgetUsd: this.budget(), nowMs: this.now() });
+      if (!r.ok) throw new Error(NOT_READY[r.reason]);
+      return r.world;
+    } finally {
+      await sql.close();
+    }
+  }
   private loaded(): MonthWorld {
     const world = this.world();
     if (!world) throw new Error("This firm is not loaded. Until sign-in is built (step 20), only tests can load one.");
@@ -365,7 +435,7 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
   /** Opens one month's desk, with its records in the database when it is bound and in the stand-in otherwise. */
   private async atDesk<T>(key: MonthKey, use: (desk: MonthDesk) => Promise<T>): Promise<T> {
     this.own(key.firmId);
-    const world = this.loaded();
+    const world = await this.worldFor(key);
     const url = this.env.RECORDS_DB?.connectionString;
     const sql = url ? recordsOver(url) : undefined;
     const standIn = this.standInFor(world);
@@ -439,6 +509,27 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
     }
   }
 
+  /**
+   * The month's own open approval link, for the chat to show (step 20, C+): the batch's, or one
+   * exception's. The chat signs none of its own; these are the Workflow's.
+   */
+  async openLink(key: MonthKey, proposalId?: string): Promise<ApprovalRequest | null> {
+    this.own(key.firmId);
+    const links = this.links.forTool();
+    const l = proposalId ? await links.forProposal(proposalId) : await links.latest(key.clientId, key.month);
+    return l && l.clientId === key.clientId && l.month === key.month ? l : null;
+  }
+
+  /** Every link this month still waits on, newest last, with the decision its page takes. Read-only. */
+  async openPages(key: MonthKey): Promise<Array<{ decision: "approve" | "sign"; token: string; proposalId?: string }>> {
+    this.own(key.firmId);
+    const now = this.now();
+    return this.links
+      .all(key.clientId, key.month)
+      .filter((l) => l.status === "open" && l.expiresAt > now)
+      .map((l) => ({ decision: l.kind === "workpapers" ? ("sign" as const) : ("approve" as const), token: l.token, ...(l.proposalId ? { proposalId: l.proposalId } : {}) }));
+  }
+
   // ----- an entry drafted in a chat -----
 
   async brief(key: MonthKey): Promise<MonthBrief | null> {
@@ -473,7 +564,7 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
 
   async devWorld(key: MonthKey) {
     this.own(key.firmId);
-    const world = this.loaded();
+    const world = await this.worldFor(key);
     if (!(await this.firm((s, f) => s.client(f, key.clientId)))) throw new Error("This firm has no such client.");
     // A client whose books are not the made-up ones has no seed. The worker reads them through `shared` either way.
     const books = world.books.find((b) => b.books.clientId === key.clientId) ?? { books: { firmId: key.firmId, clientId: key.clientId }, month: key.month, currency: "", accounts: [], lines: [], receivables: [], payables: [] };

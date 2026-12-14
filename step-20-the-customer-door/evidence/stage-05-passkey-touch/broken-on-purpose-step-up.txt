@@ -1,0 +1,70 @@
+Step-up guards broken on purpose, 2026-12-14T01:41:33Z. Each break is undone before the next.
+
+== BREAK 1: challenge not deleted when taken (a touch could be used twice)
+      Tests  10 passed (10)
+
+== BREAK 2: challenge kept per person, not per act (purpose ignored)
+     × a touch for one act does not count for another 134ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 9 passed (10)
+
+== BREAK 3: any registered passkey accepted, not only the person's own
+     × the person's own passkey, touched with a fingerprint or PIN for this very act, passes 209ms
+     × the same touch cannot be used twice 141ms
+     × another person's passkey does not count, even answering this person's challenge 117ms
+     × a touch with no fingerprint or PIN does not count 124ms
+     × a touch made for another website does not count 129ms
+     × a device whose counter goes backwards (a copied key) is refused 127ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  6 failed | 4 passed (10)
+
+== BREAK 4: fingerprint or PIN not required
+     × a touch with no fingerprint or PIN does not count 142ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 9 passed (10)
+
+== BREAK 5: expiry not checked
+     × a challenge left too long runs out 144ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 9 passed (10)
+
+Restored:       Tests  10 passed (10)
+
+FINDING (break 1 passed): the "used twice" test still passed with the single-use guard removed, because the
+device counter went up between touches and caught the replay instead. Synced passkeys report counter 0, so
+the counter is not a guard we can rely on. Test changed to counter 0, and a new test sends two answers at
+the same moment. Break 3 above used a name that does not exist (the code threw), so it proved nothing; redone
+below with a real "any passkey" lookup.
+
+== BREAK 1 (redo): challenge not deleted when taken
+     × the same touch cannot be used twice 145ms
+     × two answers sent at the same moment: only one counts 139ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  2 failed | 9 passed (11)
+
+== BREAK 1b (redo): challenge deleted, but the delete count not checked (race)
+     × two answers sent at the same moment: only one counts 120ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 10 passed (11)
+
+== BREAK 3 (redo): any registered passkey accepted, not only the person's own
+     × another person's passkey does not count, even answering this person's challenge 144ms
+     × a person with no passkey gets no challenge, and is told to add one 187ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  2 failed | 9 passed (11)
+
+Restored:       Tests  11 passed (11)
+
+== BREAK 1 over Postgres (native run)
+     × the same touch cannot be used twice 253ms
+     × two answers sent at the same moment: only one counts 244ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  2 failed | 31 passed (33)
+
+== BREAK 1b over Postgres (native run)
+      Tests  33 passed (33)
+
+FINDING (break 1b over Postgres passed): in the Postgres run the two answers did not interleave (the second read
+came after the first delete), so the delete-count check was not exercised there. The memory run does interleave
+and catches it (break 1b above). Postgres reports the delete count correctly: with the check in place all 33
+pass, which they could not if the count were missing. Forcing the interleaving in Postgres is left open.

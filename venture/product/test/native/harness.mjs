@@ -128,6 +128,8 @@ export async function freshLedger(seeds = []) {
       return `postgresql://${user}@localhost:${base.port}/${database}?host=${encodeURIComponent(base.host)}`;
     },
     local: !base.url,
+    /** The owner's own pool (a superuser locally), for set-up a test does as the owner, such as sign-in's tables. */
+    ownerPool: pool,
     /** Loads more made-up books into this database. */
     load: async (more) => { for (const seed of more) await load(pool, seed); },
     records,

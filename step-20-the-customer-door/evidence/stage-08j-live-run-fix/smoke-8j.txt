@@ -1,0 +1,32 @@
+Read-only checks against https://ledger-desk-staging.mr-junaid-ca.workers.dev, Mon Dec 14 09:09:09 UTC 2026, Current Version ID: 0a193f85-e116-4502-aeb1-0894b3a03558
+
+===== GET /, no sign-in
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ledger Desk</title>
+    <script type="module" crossorigin src="/assets/index-Bp6cMYCL.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-D6qQggN6.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
+
+[status 200] [type text/html] [0.335759s]
+
+===== GET /api/v1/me, no sign-in
+{"error":"Not signed in."}
+[status 401] [type application/json] [1.568090s]
+
+===== GET /api/v1/clients, no sign-in
+{"error":"Not signed in."}
+[status 401] [type application/json] [0.599777s]
+
+===== the new screens are live: /assets/index-Bp6cMYCL.js
+"An owner or admin assigns you" in that file: 1
+
+Assumed by Claude:
+- None.

@@ -1,0 +1,14 @@
+Stage 5 step-up tests, written before the step-up existed (a stub that throws stood in its place), 2026-12-14 01:39 UTC, cloud copy
+     10 Error: The step-up is not built yet (step 20, stage 5).
+      1 ⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+      1      × the same touch cannot be used twice 151ms
+      1      × the person's own passkey, touched with a fingerprint or PIN for this very act, passes 211ms
+      1      × another person's passkey does not count, even answering this person's challenge 148ms
+      1      × a touch with no fingerprint or PIN does not count 151ms
+      1      × a touch made for another website does not count 151ms
+      1      × a touch for one act does not count for another 153ms
+      1      × a person with no passkey gets no challenge, and is told to add one 160ms
+      1      × a made-up answer with no challenge behind it is refused 148ms
+      1      × a device whose counter goes backwards (a copied key) is refused 150ms
+      1      × a challenge left too long runs out 145ms
+      1       Tests  10 failed (10)

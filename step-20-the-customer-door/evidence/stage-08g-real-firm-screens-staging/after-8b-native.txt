@@ -1,0 +1,9 @@
+
+ RUN  v4.1.12 /home/user/s20/venture/product
+
+
+ Test Files  20 passed (20)
+      Tests  273 passed (273)
+   Start at  04:53:14
+   Duration  13.98s (transform 1.33s, setup 0ms, import 2.97s, tests 34.14s, environment 2ms)
+

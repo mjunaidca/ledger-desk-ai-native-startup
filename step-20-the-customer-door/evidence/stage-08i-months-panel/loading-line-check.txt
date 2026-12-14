@@ -1,0 +1,10 @@
+New screen, Mon Dec 14 08:35:49 UTC 2026
+PASS while the list loads, the heading is there
+PASS while the list loads, it says so
+PASS then the client appears
+PASS an unstarted month has a start button
+PASS the page started nothing by itself
+PASS a person with no client is told so
+PASS and still sees the heading
+PASS a refusal is shown under the heading
+exit 0

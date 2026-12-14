@@ -1,0 +1,52 @@
+Mon Dec 14 06:40:39 UTC 2026
+$ npx cf deploy --dry-run --mode staging
+●  Dry run: no traffic changes. A real deploy would replace any active traffic split with a 100% rollout to the new version.
+├  Build
+│  Delegating to Wrangler
+[custom build] Running: npm --prefix web run build
+[custom build] 
+[custom build] > build
+[custom build] > vite build
+[custom build] 
+[custom build] 
+[custom build] vite v8.4.2 building client environment for production...
+[custom build] 
+[custom build] transforming...
+[custom build] 
+[custom build] ✓ 240 modules transformed.
+[custom build] 
+[custom build] rendering chunks...
+[custom build] 
+[custom build] computing gzip size...
+[custom build] 
+[custom build] dist/index.html                   0.39 kB │ gzip:   0.26 kB
+[custom build] dist/assets/index-D2IDRGrg.css   22.28 kB │ gzip:   4.87 kB
+[custom build] dist/assets/index-4ehzFcOX.js   324.44 kB │ gzip: 102.44 kB
+[custom build] 
+[custom build] 
+[custom build] ✓ built in 206ms
+[custom build] 
+◆  Build complete
+│
+├  Deploy
+│  ✨ Read 4 files from the assets directory ~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/.cloudflare/output/v1/workers/default/assets
+│  Total Upload: 7181.34 KiB / gzip: 1314.18 KiB
+│  Your Worker has access to the following bindings:
+│  Binding                                                                          Resource                  
+│  env.CLOSE_WORKER (CloseWorker, defined in ledger-desk-staging)                   Durable Object            
+│  env.COORDINATOR (FirmCoordinator, defined in ledger-desk-staging)                Durable Object            
+│  env.PI_WORKER (PiWorker, defined in ledger-desk-staging)                         Durable Object            
+│  env.MANAGED_WORKER (ManagedWorker, defined in ledger-desk-staging)               Durable Object            
+│  env.FAKE_MANAGED_AGENTS (FakeManagedAgents, defined in ledger-desk-staging)      Durable Object            
+│  env.MONTHLY_CLOSE (MonthlyClose (defined in ledger-desk-staging))                Workflow                  
+│  env.MONTH_EVENTS (month-events-staging)                                          Queue                     
+│  env.RECORDS_DB (f981f09129134e499951f80a2621c8bf)                                Hyperdrive Config         
+│  env.AUTH_DB (518ab72316e8409693dde0b632bb7d67)                                   Hyperdrive Config         
+│  env.APP_ORIGIN ("https://ledger-desk-staging.mr-junaid...")                      Environment Variable      
+│  env.MONTH_MODEL ("live")                                                         Environment Variable      
+│  env.MONTH_BUDGET_USD ("1.00")                                                    Environment Variable      
+│  env.LIVE_MODEL ("claude-sonnet-5-5")                                             Environment Variable      
+│
+│  --dry-run: exiting now.
+exit 0
+Mon Dec 14 06:40:44 UTC 2026

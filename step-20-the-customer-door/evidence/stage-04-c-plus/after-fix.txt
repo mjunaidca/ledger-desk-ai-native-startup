@@ -1,0 +1,16 @@
+Stage 4 after the change, 2026-12-14 01:35 UTC, cloud copy (Node 24, PostgreSQL 16)
+
+npx vitest run                                    -> Test Files 40 passed (40), Tests 616 passed (616)
+npx vitest run --config vitest.native.config.ts   -> Test Files 17 passed (17), Tests 234 passed (234)
+npx tsc --noEmit                                  -> no errors
+npm run check:architecture                        -> pass 11, fail 0
+
+Why 616 and not 618 + 15: 15 new tests (11 in test/tenant/c-plus.test.ts, 4 in test/month/start-as.test.ts);
+the chat-posting tests left with the posting (hard.test.ts went from 19 tests to 3, see its header table;
+tools.test.ts lost 2 posting tests; reply-facts.test.ts went from 6 to 4). Each removed case is mapped
+to the Workflow test that covers it, in test/hard.test.ts and test/reply-facts.test.ts.
+
+Run npm install, then npm test, on your Mac.
+
+Assumed by Claude
+- The Workflow tests named in hard.test.ts's table cover the same cases the chat-route tests did; I read their names and bodies, not every assertion side by side.

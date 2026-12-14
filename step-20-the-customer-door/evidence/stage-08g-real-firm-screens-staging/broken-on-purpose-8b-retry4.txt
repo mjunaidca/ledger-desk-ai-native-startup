@@ -1,0 +1,6 @@
+BREAK 4 askAsIn loads the firm before checking the person's firm
+  file src/worker/close-worker.ts; test test/month/desk-and-budget.test.ts
+  CAUGHT
+    × a person of another firm is refused before the firm is loaded 30ms
+    ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+          Tests  1 failed | 4 passed (5)

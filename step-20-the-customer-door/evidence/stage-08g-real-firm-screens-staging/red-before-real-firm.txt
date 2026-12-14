@@ -1,0 +1,10 @@
+     × names the client's one AI preparer and its first-listed assigned reviewer 74ms
+     × refuses a client the firm does not have 58ms
+     × cannot reach another firm's client: the wall hides it 54ms
+     × refuses a client with no reviewer assigned 53ms
+     × refuses a client with no AI preparer assigned 44ms
+     × refuses a client with two AI preparers, rather than pick one 52ms
+     × firm B's month sees only firm B 49ms
+     × a web event can never be proved with the real firm's set-up: its secret is nobody's 61ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  8 failed | 1 passed (9)

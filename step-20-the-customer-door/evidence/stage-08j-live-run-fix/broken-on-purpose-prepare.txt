@@ -1,0 +1,9 @@
+BREAK 1: the month left out of what the worker is asked
+     × names the client and the month 7ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 2 passed (3)
+BREAK 2: a question counts as work done
+1
+     × stops the month with its question, before anything is sent for approval or signing 4338ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 2 passed (3)

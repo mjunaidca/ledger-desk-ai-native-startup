@@ -1,0 +1,18 @@
+     × names the five core settings 9ms
+     × is on with all of them 1ms
+     × both on with everything 1ms
+     × WhatsApp off without WHATSAPP_TOKEN, Telegram still on 0ms
+     × WhatsApp off without WHATSAPP_PHONE_NUMBER_ID, Telegram still on 1ms
+     × WhatsApp off without WHATSAPP_APP_SECRET, Telegram still on 0ms
+     × WhatsApp off without WHATSAPP_VERIFY_TOKEN, Telegram still on 1ms
+     × Telegram off without TELEGRAM_BOT_TOKEN, WhatsApp still on 0ms
+     × Telegram off without TELEGRAM_SECRET, WhatsApp still on 1ms
+     × an unknown /api/v1 route is a 404 before anyone is asked who they are 0ms
+     × a path the app does not own is left to the rest of the Worker 0ms
+     × Meta's verify call gets the challenge back only with the right token 1ms
+     × a Telegram call without the bot's secret is a 401 0ms
+     × a channel that is off is not there at all, even with its secret 0ms
+     × sign-in's own routes go to Better Auth and nowhere else 0ms
+     × the API, the page and the channels each get their own paths 1ms
+⎯⎯⎯⎯⎯⎯ Failed Tests 16 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  16 failed | 12 passed (28)

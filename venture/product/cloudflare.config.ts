@@ -1,54 +1,110 @@
 import { bindings, defineConfig, exports, triggers } from "cf/config";
 
-// Ledger Desk product Worker (step 16: three foundations side by side, dev only).
-// Ported from wrangler.jsonc with `cf migrate` on 10 December 2026.
-// Secrets are not in this file: keys stay in the git-ignored .dev.vars.
-const WORKER = "ledger-desk-dev";
+// Ledger Desk product Worker. Ported from wrangler.jsonc with `cf migrate` on 10 December 2026.
+// Secrets are not in this file: keys stay in the git-ignored .dev.vars, and on Cloudflare they are set
+// with `cf workers secrets update` by the founder.
+//
+// Two shapes, chosen with the `--mode` flag:
+// - no mode (local dev) and "test" (the Vitest run): the Worker `ledger-desk-dev`, with no database bound,
+//   so the tests use their stand-ins. This is also the name of step 16's Worker, live since 10 December
+//   2026, which step 20 leaves untouched (the founder's pick, 14 December 2026, 04:50 UTC).
+// - "staging": the step 20 Worker `ledger-desk-staging`, on Neon's dev branch through two Hyperdrive
+//   configurations made by scripts/dev-setup.sh (14 December 2026, 04:37 UTC; caching off, 04:44 UTC).
+//   Deploy with `npx cf deploy --mode staging`, only with the founder's go-ahead.
+const STAGING = {
+  worker: "ledger-desk-staging",
+  // Hyperdrive configurations are named ledger-desk-dev-records and ledger-desk-dev-auth: each holds one login.
+  records: "f981f09129134e499951f80a2621c8bf", // ledger_worker: the door, case file and channel tables, walled by firm
+  auth: "518ab72316e8409693dde0b632bb7d67", // ledger_auth_login: Better Auth's tables only
+  origin: "https://ledger-desk-staging.mr-junaid-ca.workers.dev",
+};
 
-export default defineConfig({
-	worker: {
-		name: WORKER,
-		compatibilityDate: "2026-12-01",
-		compatibilityFlags: ["nodejs_compat"],
-		entrypoint: "src/index.ts",
-		observability: { enabled: true },
-		// The code reaches each class as env.<NAME>. cf suggests `exports.<Class>` from
-		// `cloudflare:workers` instead of bindings; kept as bindings so src/ and the tests are unchanged.
-		env: {
-			CLOSE_WORKER: bindings.durableObject({ worker: WORKER, exportName: "CloseWorker" }),
-			COORDINATOR: bindings.durableObject({ worker: WORKER, exportName: "FirmCoordinator" }),
-			MONTHLY_CLOSE: bindings.workflow({ name: "monthly-close", worker: WORKER, exportName: "MonthlyClose" }),
-			MONTH_EVENTS: bindings.queue({ name: "month-events" }),
-			PI_WORKER: bindings.durableObject({ worker: WORKER, exportName: "PiWorker" }),
-			SDK_WORKER: bindings.durableObject({ worker: WORKER, exportName: "SdkWorker" }),
-			MANAGED_WORKER: bindings.durableObject({ worker: WORKER, exportName: "ManagedWorker" }),
-			// Test double of Anthropic's Managed Agents servers (recorded tests only).
-			FAKE_MANAGED_AGENTS: bindings.durableObject({ worker: WORKER, exportName: "FakeManagedAgents" }),
-		},
-		// On Cloudflare's Free plan a message is kept for 24 hours and 10,000 operations a day are included, about
-		// three for each message (developers.cloudflare.com/queues/platform/, checked 13 December 2026). A message
-		// that fails every try goes to the second queue, where it also lasts 24 hours.
-		triggers: [
-			triggers.queue({ name: "month-events", deadLetterQueue: "month-events-failed", maxRetries: 10, maxBatchTimeout: 1 }),
-			// Twice a day, in UTC: each client's month starts on its own day, and the second run makes up for a first
-			// that failed, also on the last day of a month. Free allows 5 cron triggers an account (checked 13 December 2026).
-			triggers.scheduled({ schedule: "0 12,18 * * *" }),
-			// Once a day: the check that the case file and the Workflows agree (src/month/check.ts, CHECK_CRON).
-			triggers.scheduled({ schedule: "0 3 * * *" }),
-		],
-		// Not bound here yet: RECORDS_DB, the Hyperdrive binding for the door's records in Postgres
-		// (src/db/records-connection.ts). A Hyperdrive configuration is made in the Cloudflare account with
-		// the ledger_worker login, by the founder, before the first deploy. Until then only the live test
-		// run binds it (vitest.live.config.ts), and without it the Worker uses the stand-in in its own storage.
-		// Replaces the old `migrations` block (tags v1 and v2, all new_sqlite_classes).
-		exports: {
-			CloseWorker: exports.durableObject({ storage: "sqlite" }),
-			FirmCoordinator: exports.durableObject({ storage: "sqlite" }),
-			MonthlyClose: exports.workflow({ name: "monthly-close" }),
-			PiWorker: exports.durableObject({ storage: "sqlite" }),
-			SdkWorker: exports.durableObject({ storage: "sqlite" }),
-			ManagedWorker: exports.durableObject({ storage: "sqlite" }),
-			FakeManagedAgents: exports.durableObject({ storage: "sqlite" }),
-		},
-	},
+export default defineConfig(({ mode }) => {
+  const staging = mode === "staging";
+  const WORKER = staging ? STAGING.worker : "ledger-desk-dev";
+  // Queue and Workflow names are the account's, not the Worker's: staging gets its own.
+  const suffix = staging ? "-staging" : "";
+  const queue = `month-events${suffix}`;
+  const workflow = `monthly-close${suffix}`;
+  return {
+    worker: {
+      name: WORKER,
+      compatibilityDate: "2026-12-01",
+      compatibilityFlags: ["nodejs_compat"],
+      entrypoint: "src/index.ts",
+      observability: { enabled: true },
+      // Staging serves the sign-in screens (web/dist, built by wrangler.config.ts). The Worker answers first on every
+      // path it owns, and any other path gets the screens' index.html, which picks the screen by its address.
+      ...(staging
+        ? {
+            assets: {
+              notFoundHandling: "single-page-application" as const,
+              runWorkerFirst: ["/api/*", "/approve", "/approve/*", "/resume", "/resume/*", "/channels/*", "/events/*", "/live/*"],
+            },
+            // Run near a US region: Telegram looks unreachable from Cloudflare's Karachi location (connect hung there, 14 December 2026).
+            placement: { region: "aws:us-east-1" },
+          }
+        : {}),
+      // The code reaches each class as env.<NAME>. cf suggests `exports.<Class>` from
+      // `cloudflare:workers` instead of bindings; kept as bindings so src/ and the tests are unchanged.
+      env: {
+        CLOSE_WORKER: bindings.durableObject({ worker: WORKER, exportName: "CloseWorker" }),
+        COORDINATOR: bindings.durableObject({ worker: WORKER, exportName: "FirmCoordinator" }),
+        MONTHLY_CLOSE: bindings.workflow({ name: workflow, worker: WORKER, exportName: "MonthlyClose" }),
+        MONTH_EVENTS: bindings.queue({ name: queue }),
+        PI_WORKER: bindings.durableObject({ worker: WORKER, exportName: "PiWorker" }),
+        MANAGED_WORKER: bindings.durableObject({ worker: WORKER, exportName: "ManagedWorker" }),
+        // Test double of Anthropic's Managed Agents servers (recorded tests only).
+        FAKE_MANAGED_AGENTS: bindings.durableObject({ worker: WORKER, exportName: "FakeManagedAgents" }),
+        ...(staging
+          ? {
+              RECORDS_DB: bindings.hyperdrive({ id: STAGING.records }),
+              AUTH_DB: bindings.hyperdrive({ id: STAGING.auth }),
+              APP_ORIGIN: bindings.text(STAGING.origin),
+              // A real firm's month and chat use Claude, capped at $1.00 a firm a month (the founder's pick F, 04:34 UTC).
+              // Nothing is spent until the founder sets ANTHROPIC_API_KEY as a secret.
+              MONTH_MODEL: bindings.text("live"),
+              MONTH_BUDGET_USD: bindings.text("1.00"),
+              LIVE_MODEL: bindings.text("claude-sonnet-5-5"),
+              // Telegram on staging (14 December 2026, after the founder saved the bot token): files people send
+              // are kept here as evidence, under evidence/<firm>/<client>/<sha256>; a voice note's words go through
+              // Workers AI (Whisper). The bucket is private: nothing in it has a public address.
+              EVIDENCE: bindings.r2({ name: "ledger-desk-staging-evidence" }),
+              AI: bindings.ai(),
+            }
+          : {}),
+      },
+      // On Cloudflare's Free plan a message is kept for 24 hours and 10,000 operations a day are included, about
+      // three for each message (developers.cloudflare.com/queues/platform/, checked 13 December 2026). A message
+      // that fails every try goes to the second queue, where it also lasts 24 hours.
+      triggers: [
+        triggers.queue({ name: queue, deadLetterQueue: `${queue}-failed`, maxRetries: 10, maxBatchTimeout: 1 }),
+        // Twice a day, in UTC: each client's month starts on its own day, and the second run makes up for a first
+        // that failed, also on the last day of a month. Free allows 5 cron triggers an account (checked 13 December 2026).
+        triggers.scheduled({ schedule: "0 12,18 * * *" }),
+        // Once a day: the check that the case file and the Workflows agree (src/month/check.ts, CHECK_CRON).
+        triggers.scheduled({ schedule: "0 3 * * *" }),
+      ],
+      // Replaces the old `migrations` block (tags v1 and v2, all new_sqlite_classes).
+      exports: {
+        CloseWorker: exports.durableObject({ storage: "sqlite" }),
+        FirmCoordinator: exports.durableObject({ storage: "sqlite" }),
+        MonthlyClose: exports.workflow({ name: workflow }),
+        PiWorker: exports.durableObject({ storage: "sqlite" }),
+        // Step 16's OpenAI comparison worker, removed on 14 December 2026 (code in the tag step-16-done). The live
+        // ledger-desk-dev Worker of 10 December still has the class, so its next deploy needs this line to retire it.
+        // The new staging Worker never had it.
+        ...(staging ? {} : { SdkWorker: exports.durableObject({ state: "deleted" as const }) }),
+        ManagedWorker: exports.durableObject({ storage: "sqlite" }),
+        FakeManagedAgents: exports.durableObject({ storage: "sqlite" }),
+      },
+    },
+  };
 });
+
+// Assumed by Claude:
+// - Workers AI's free daily allowance covers a few test voice notes; the price was not checked today.
+// - The workers.dev subdomain is mr-junaid-ca, as the step 16 Worker's address shows; the first staging deploy prints the real address, and APP_ORIGIN is corrected before anyone adds a passkey if it differs.
+// - The two queues and the Workflow for staging are created by the first deploy or by one `cf` command each before it; checked at deploy time.
+// - Staging still ships step 16's comparison classes (Pi, Managed, the test double); they answer only behind LIVE_RUNS, which staging does not set.
+// - Karachi is why connect hung: from aws:us-east-1 it answered in 1.6 seconds (14:50 UTC, 14 December 2026); only the region changed between the two.

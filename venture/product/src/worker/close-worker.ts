@@ -6,53 +6,45 @@
 //
 // NOT PRODUCTION YET, and said so plainly: without a database bound, the door's records and the
 // made-up books are a development stand-in kept in this object's own storage (src/worker/dev-world.ts).
-// Each client's books are opened by the adapter its settings name. Sign-in is step 20:
-// until then the caller of a conversation is set by setUp(), which only tests call.
+// Each client's books are opened by the adapter its settings name. Sign-in exists from step 20
+// (src/auth/tenant.ts); until /api/v1 (step 20, stage 6) hands a signed-in caller to this object,
+// the caller of a conversation is set by setUp(), which only tests call.
+//
+// Step 20, main decision C+ (14 December 2026): the chat drives the month and never writes to the
+// books. Its approve_batch and decide_exception tools, its own approval links, their deadlines and
+// its own reconciliation are gone: the month's Workflow does all of that (src/month/).
 import { DurableObject } from "cloudflare:workers";
 import { createModels } from "@earendil-works/pi-ai/models";
 import { fauxAssistantMessage, fauxProvider, fauxText, fauxToolCall, InMemoryCredentialStore } from "@earendil-works/pi-ai";
 import { anthropicProvider } from "@earendil-works/pi-ai/providers/anthropic";
-import { checkLiveModel } from "../prices";
+import { checkLiveModel, costUsd } from "../prices";
 import { createRegistry, Harness, type ToolRegistration } from "@earendil-works/pi-durable";
 import { PiHarness } from "agents/harness/pi";
-import { Lifecycle, LifecycleCapability } from "agents/lifecycle";
+import { Lifecycle } from "agents/lifecycle";
 import { z } from "zod";
-import { readLink, verifyLink } from "../approval/link";
 import { type Meter, type RecordsConnection, recordsOver } from "../db/records-connection";
 import { admittedRules } from "../rules/admitted";
 import { createDoorAndSettler } from "../dsor/door";
 import type { Caller, Door } from "../dsor/types";
-import { type ApprovalRequest, type Fact, runTool, TOOLS, type ToolContext, type ToolResult } from "../tools/index";
+import { type Fact, runTool, TOOLS, type ToolContext, type ToolResult } from "../tools/index";
+import { startMonthAs, startMonthIn } from "../month/start";
+import { proveMonth } from "../prove/prove";
 import type { CloseRecord, CloseReply, CloseScript, CloseWorker as CloseWorkerSurface, DevWorld } from "./contract";
 import { type DevState, openDevWorld, sharedDevWorld } from "./dev-world";
 import type { MonthKey, SharedAnswer } from "../month/contract";
 import { CLOSE_INSTRUCTIONS } from "./instructions";
 
-/** Arms the object's one alarm for an approval deadline, through Lifecycle's job queue. */
-class ApprovalDeadlines extends LifecycleCapability {
-  constructor(private readonly due: () => Promise<number | undefined>) {
-    super("approval-deadlines");
-  }
-  async arm(time: number): Promise<void> {
-    await this.lifecycle.jobs.push({ id: "next-deadline", fn: "expire", time });
-  }
-  async onJob(): Promise<{ rescheduleAt: number } | void> {
-    const next = await this.due();
-    if (next !== undefined) return { rescheduleAt: next };
-  }
-}
-
 type Row = Record<string, SqlStorageValue>;
+/** Facts that replace the model's own sentence but change no status: what the door reported posted or proposed, and a drafting tool's question. */
+const QUIET: ReadonlySet<Fact["kind"]> = new Set(["posted", "drafted", "question"]);
 
 /** Inside a month, the worker reads and drafts. The month's Workflow does the rest, with no model on the way. */
-const DRAFTING: ReadonlySet<string> = new Set(["month_status", "list_breaks", "get_workpaper", "ask_month", "record_expense", "reclassify_line"]);
+const DRAFTING: ReadonlySet<string> = new Set(["month_status", "list_breaks", "list_accounts", "get_workpaper", "ask_month", "approval_links", "record_expense", "reclassify_line"]);
 
 export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurface {
   // One registry per object, never at module scope (Pi keeps a Harness subscribed to it).
   private registry = this.createRegistry();
   private faux = fauxProvider({ provider: "recorded", models: [{ id: "recorded-claude" }] });
-  /** Test-only: the next post lands in the books and then the object stops. */
-  private stopAfterNextPost = false;
   private dev: DevState | undefined;
   private recordsSql: RecordsConnection | undefined;
   private dbMeter: Meter = { transactions: 0, queries: 0, ms: 0, connections: 0 };
@@ -61,7 +53,8 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
     harness: async ({ storage, context, instrument }) => {
       // Live runs: Claude through the key in the environment (never in code). Tests: the recorded provider only.
       const credentials = new InMemoryCredentialStore();
-      const key = this.env.LIVE_RUNS === "on" ? this.env.ANTHROPIC_API_KEY : undefined;
+      // A real firm's month and chat (MONTH_MODEL=live) use the same key; LIVE_RUNS stays for the founder's own computer.
+      const key = this.env.LIVE_RUNS === "on" || this.env.MONTH_MODEL === "live" ? this.env.ANTHROPIC_API_KEY : undefined;
       if (key) await credentials.modify("anthropic", async () => ({ type: "api_key", key }));
       const models = createModels({ credentials });
       models.setProvider(this.faux.provider);
@@ -70,14 +63,12 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
     },
     defaults: { model: { provider: "recorded", id: "recorded-claude" }, maxTurns: 8 },
   });
-  deadlines = new ApprovalDeadlines(() => this.expireDue());
-  lifecycle = Lifecycle.install(this).use(this.harness).use(this.deadlines);
+  lifecycle = Lifecycle.install(this).use(this.harness);
 
   constructor(ctx: DurableObjectState, env: Env) {
     super(ctx, env);
     const sql = ctx.storage.sql;
     sql.exec("CREATE TABLE IF NOT EXISTS tool_calls (call_id TEXT PRIMARY KEY, seq INTEGER, name TEXT, runs INTEGER NOT NULL DEFAULT 0, finished INTEGER NOT NULL DEFAULT 0, facts TEXT NOT NULL DEFAULT '[]')");
-    sql.exec("CREATE TABLE IF NOT EXISTS approval_requests (token TEXT PRIMARY KEY, seq INTEGER, client_id TEXT, month TEXT, proposal_id TEXT, hashes TEXT, expires_at INTEGER, status TEXT)");
     sql.exec("CREATE TABLE IF NOT EXISTS dev_state (k TEXT PRIMARY KEY, v BLOB)");
     this.faux.appendResponses(Array.from({ length: 1000 }, () => (context) => this.recordedTurn(context)));
   }
@@ -102,13 +93,8 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
     this.dev ??= openDevWorld(saved, {
       load: (k) => this.setting(`dev:${k}`),
       save: (k, v) => this.ctx.storage.kv.put(`dev:${k}`, v),
-      afterPost: async () => {
-        if (!this.stopAfterNextPost) return;
-        // The post has landed and is saved. Stop here, before the door can record the outcome.
-        await this.ctx.storage.sync();
-        this.ctx.abort("test: stopped after the post landed");
-        await new Promise<never>(() => {});
-      },
+      // The chat posts nothing (C+), so nothing waits on a post here.
+      afterPost: async () => undefined,
     }, this.records());
     return this.dev;
   }
@@ -154,6 +140,13 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
       execute: async (args, api, context) => {
         const month = this.setting<MonthKey>("month");
         if (month && !DRAFTING.has(def.name)) return { output: [{ type: "text", text: "Not available here: the month itself proves, asks for approval and posts. Read and draft only." }] };
+        // A conversation bound to one client's month (askAsIn) acts on that desk only, whatever the model names.
+        // Found by the independent review, 14 December 2026: the desk was told to the model but not enforced.
+        const desk = this.setting<MonthKey>("desk");
+        const named = args as { clientId?: unknown; month?: unknown };
+        if (desk && ((named.clientId !== undefined && named.clientId !== desk.clientId) || (named.month !== undefined && named.month !== desk.month))) {
+          return { output: [{ type: "text", text: `Not done: this conversation is about ${desk.clientId}, ${desk.month} only. Nothing was read or recorded for another client or month.` }] };
+        }
         const attemptId = await api.memo<string>("attempt", crypto.randomUUID(), context);
         const sql = this.ctx.storage.sql;
         const before = sql.exec<Row>("SELECT runs, finished FROM tool_calls WHERE call_id = ?", attemptId).toArray()[0];
@@ -170,14 +163,22 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
           door: this.door(),
           store: w.store,
           caller: w.world.conversationCaller,
+          ...(this.speaker() ? { speaker: this.speaker() } : {}),
           rulebookVersion: admittedRules().version,
           linkSecret: w.world.linkSecret,
           now: () => this.now(),
           documents: async (clientId, month) => w.world.documents.filter(() => clientId === w.world.books.books.clientId && month === w.world.books.month),
-          approvals: { open: (req) => this.openRequest(req), latest: async (clientId, month) => this.latestRequest(clientId, month), forProposal: async (id) => this.requestFor(id) },
+          // C+: the chat shows the month's own links and opens none.
+          approvals: {
+            open: async () => { throw new Error("The chat opens no approval link: the month's Workflow does."); },
+            latest: async (clientId, m) => (month && clientId === month.clientId && m === month.month ? this.coordinatorOf(month).openLink(month) : null),
+            forProposal: async (id) => (month ? this.coordinatorOf(month).openLink(month, id) : null),
+          },
           attempt: { id: attemptId, resumed: Boolean(before) },
           ...(month ? { brief: async (clientId: string, m: string) => (clientId === month.clientId && m === month.month ? this.coordinatorOf(month).brief(month) : null) } : {}),
           ...(month && !this.isMonthsOwn() ? { drafted: (id: string) => this.tellMonth(month, id) } : {}),
+          // C+: a person starts the month's Workflow from the chat; the role and assignment are read again first.
+          ...(!month && this.env.MONTHLY_CLOSE ? { startMonth: (clientId: string, m: string) => startMonthAs({ store: w.store, start: (key) => startMonthIn(this.env, key) }, this.speaker() ?? w.world.conversationCaller, clientId, m) } : {}),
         };
         const result: ToolResult = await runTool(def, ctx, args);
         this.ctx.storage.kv.put(`result:${attemptId}`, result.text);
@@ -214,82 +215,6 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
     }
   }
 
-  // ---------- approval links ----------
-
-  private async openRequest(req: Omit<ApprovalRequest, "status">): Promise<void> {
-    this.ctx.storage.sql.exec(
-      "INSERT INTO approval_requests (token, seq, client_id, month, proposal_id, hashes, expires_at, status) VALUES (?, (SELECT coalesce(max(seq), 0) + 1 FROM approval_requests), ?, ?, ?, ?, ?, 'open') ON CONFLICT(token) DO NOTHING",
-      req.token, req.clientId, req.month, req.proposalId ?? null, JSON.stringify(req.payloadHashes), req.expiresAt,
-    );
-    // The object's own alarm follows real time; the worker's clock can be moved in tests.
-    await this.deadlines.arm(Date.now() + Math.max(0, req.expiresAt - this.now().getTime()));
-  }
-  private toRequest(r: Row): ApprovalRequest {
-    return { token: String(r.token), clientId: String(r.client_id), month: String(r.month), ...(r.proposal_id ? { proposalId: String(r.proposal_id) } : {}), payloadHashes: JSON.parse(String(r.hashes)) as Record<string, string>, expiresAt: Number(r.expires_at), status: r.status as ApprovalRequest["status"] };
-  }
-  private latestRequest(clientId: string, month: string): ApprovalRequest | null {
-    const r = this.ctx.storage.sql.exec<Row>("SELECT * FROM approval_requests WHERE client_id = ? AND month = ? AND proposal_id IS NULL ORDER BY seq DESC LIMIT 1", clientId, month).toArray()[0];
-    return r ? this.toRequest(r) : null;
-  }
-  private requestFor(proposalId: string): ApprovalRequest | null {
-    const r = this.ctx.storage.sql.exec<Row>("SELECT * FROM approval_requests WHERE proposal_id = ? ORDER BY seq DESC LIMIT 1", proposalId).toArray()[0];
-    return r ? this.toRequest(r) : null;
-  }
-
-  /** Marks every request whose deadline has passed as expired, through the door. Returns the next deadline in real time. */
-  private async expireDue(): Promise<number | undefined> {
-    if (!this.setting("dev-world")) return undefined;
-    const sql = this.ctx.storage.sql;
-    const now = this.now().getTime();
-    let next: number | undefined;
-    for (const row of sql.exec<Row>("SELECT * FROM approval_requests WHERE status = 'open'").toArray()) {
-      const r = this.toRequest(row);
-      if (now < r.expiresAt) {
-        const at = Date.now() + (r.expiresAt - now);
-        next = next === undefined ? at : Math.min(next, at);
-        continue;
-      }
-      // The door checks the deadline again, from the link we signed and its own clock.
-      const caller = this.world().world.conversationCaller;
-      const done = r.proposalId
-        ? await this.door().expireException(caller, { proposalId: r.proposalId, token: r.token })
-        : await this.door().expireBatch(caller, { clientId: r.clientId, month: r.month, payloadHashes: r.payloadHashes, token: r.token });
-      if (done.ok) sql.exec("UPDATE approval_requests SET status = 'expired' WHERE token = ?", r.token);
-    }
-    return next;
-  }
-  /** Lifecycle runs this on every alarm, after its due jobs. */
-  async onAlarm(): Promise<void> {
-    await this.expireDue();
-  }
-
-  /**
-   * What the approval link's route does when the reviewer follows it. The reviewer is the
-   * signed-in person (step 20; set by setUp until then), never a name inside the link. The door
-   * checks that the link was signed for this very person, client, month and batch.
-   */
-  async followLink(token: string, decision: "approve" | "reject"): Promise<{ ok: boolean; reason?: string }> {
-    await this.harness.pending(); // waits for the object to start
-    await this.expireDue();
-    const check = await verifyLink(token, this.world().world.linkSecret, this.now().getTime());
-    if (!check.ok) return { ok: false, reason: check.reason };
-    const row = this.ctx.storage.sql.exec<Row>("SELECT * FROM approval_requests WHERE token = ?", token).toArray()[0];
-    if (!row) return { ok: false, reason: "unknown_link" };
-    const req = this.toRequest(row);
-    if (req.status !== "open") return { ok: false, reason: `already_${req.status}` };
-    const reviewer = this.world().world.signedInReviewer;
-    const channel = { kind: "signed_link" as const, token };
-    const body = { clientId: req.clientId, month: req.month, payloadHashes: req.payloadHashes, channel };
-    const r = req.proposalId
-      ? await this.door().decideException(reviewer, { proposalId: req.proposalId, payloadHash: req.payloadHashes[req.proposalId] ?? "", decision, channel })
-      : decision === "approve"
-        ? await this.door().approveBatch(reviewer, body)
-        : await this.door().rejectBatch(reviewer, body);
-    if (!r.ok) return { ok: false, reason: r.code };
-    this.ctx.storage.sql.exec("UPDATE approval_requests SET status = ? WHERE token = ? AND status = 'open'", decision === "approve" ? "approved" : "rejected", token);
-    return { ok: true };
-  }
-
   // ---------- the conversation ----------
 
   async askForMonth(key: MonthKey, input: { text: string; requestId: string }): Promise<string> {
@@ -297,16 +222,90 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
       const { world, script } = await this.coordinatorOf(key).devWorld(key);
       this.ctx.storage.kv.put("recorded-script", script);
       this.ctx.storage.kv.put("month", key);
+      this.useLiveModelIfSet();
       this.ctx.storage.kv.put("dev-world", world);
     }
     return (await this.ask(input)).answer;
+  }
+
+  /**
+   * A signed-in person's chat about one client's month (step 20, stage 8b). The conversation is bound to that
+   * client's month and to the first person who opens it. The firm's set-up comes from the coordinator: a test's
+   * made-up firm, or the real firm from its records. The caller (the API or a channel) has already checked that
+   * the person is assigned to the client; every tool checks it again.
+   */
+  async askAsIn(person: Caller, key: MonthKey, input: { text: string; requestId: string }): Promise<CloseReply> {
+    const no = (answer: string): CloseReply => ({ status: "stopped", answer });
+    if (person.kind !== "human" || person.firmId !== key.firmId) return no("This conversation is not in your firm.");
+    const desk = this.setting<MonthKey>("desk");
+    if (desk && (desk.firmId !== key.firmId || desk.clientId !== key.clientId || desk.month !== key.month)) return no("This conversation is about another client's month.");
+    if (!this.setting("dev-world")) {
+      const { world, script } = await this.coordinatorOf(key).devWorld(key);
+      this.ctx.storage.kv.put("desk", key);
+      // The firm's recorded answers: a test firm's script; a real firm has none, so without a live model
+      // the worker can only say it cannot answer.
+      this.ctx.storage.kv.put("recorded-script", script ?? {});
+      this.useLiveModelIfSet();
+      this.ctx.storage.kv.put("dev-world", world);
+      const refused = await this.loadFirm(world);
+      if (refused) {
+        this.ctx.storage.kv.delete("dev-world");
+        this.ctx.storage.kv.delete("desk");
+        this.dev = undefined;
+        return no(refused);
+      }
+    }
+    return this.askAs(person, input);
+  }
+  /** With MONTH_MODEL=live and a key, a conversation a real firm opens uses Claude (LIVE_MODEL, a priced model). */
+  private useLiveModelIfSet(): void {
+    if (this.env.MONTH_MODEL !== "live" || !this.env.ANTHROPIC_API_KEY || this.setting("live-model")) return;
+    this.ctx.storage.kv.put("live-model", checkLiveModel(this.env.LIVE_MODEL ?? "claude-sonnet-5-5"));
   }
   private coordinatorOf(key: MonthKey) {
     return this.env.COORDINATOR.get(this.env.COORDINATOR.idFromName(`firm:${key.firmId}`));
   }
 
   async ask(input: { text: string; requestId: string }): Promise<CloseReply> {
+    // A live model spends the firm's money: asked first, counted after (the founder's cap, step 20).
+    const closed = await this.spendingClosed();
+    if (closed) return { status: "stopped", answer: closed };
     await this.useLiveModelOnce();
+    try {
+      return await this.askNow(input);
+    } finally {
+      await this.chargeSpending();
+    }
+  }
+  /** The firm whose budget a live model call is charged to: the conversation's own firm. */
+  private spenderOf(): ReturnType<CloseWorker["coordinatorOf"]> | undefined {
+    if (!this.setting("live-model")) return undefined;
+    const firmId = this.setting<DevWorld>("dev-world")?.firm.firmId;
+    return firmId ? this.coordinatorOf({ firmId, clientId: "", month: "" }) : undefined;
+  }
+  private async spendingClosed(): Promise<string | undefined> {
+    const co = this.spenderOf();
+    if (!co) return undefined;
+    const r = await co.mayStart();
+    if (r.ok) return undefined;
+    return r.reason === "over_budget" ? "This firm's model budget for the month is used up, so nothing was done. A reviewer can raise it." : "The firm's work is stopped, so nothing was done.";
+  }
+  /** Charges what this conversation's model calls cost since the last charge, in millionths of a dollar, rounded up. */
+  private async chargeSpending(): Promise<void> {
+    const co = this.spenderOf();
+    const model = this.setting<string>("live-model");
+    if (!co || !model) return;
+    const u = await this.usage();
+    const total = BigInt(Math.ceil(costUsd(model, u) * 1_000_000));
+    const before = BigInt(this.setting<string>("charged-micros") ?? "0");
+    if (total <= before) return;
+    const delta = total - before;
+    await co.charge(`${delta / 1_000_000n}.${(delta % 1_000_000n).toString().padStart(6, "0")}`);
+    // Counted even when the charge was refused: the money is spent, and the refusal closes the month to new work.
+    this.ctx.storage.kv.put("charged-micros", total.toString());
+  }
+
+  private async askNow(input: { text: string; requestId: string }): Promise<CloseReply> {
     // The request's ID is kept with its transcript entry, so its own tool calls can be found again
     // after a restart. Pi reads the text as a user message either way.
     await this.harness.submit(input.text, { operationId: input.requestId, entry: { kind: "app.request", data: { operationId: input.requestId } } });
@@ -315,7 +314,7 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
     const worst = (kind: Fact["kind"]) => facts.find((f) => f.kind === kind);
     // A note (a break, a question for a person) and a post the door reported change no status.
     const hard = facts.filter((f) => f.kind !== "note");
-    const status: CloseReply["status"] = worst("outcome_unknown") ? "outcome_unknown" : worst("waiting_approval") ? "waiting_approval" : hard.some((f) => f.kind !== "posted") ? "stopped" : "done";
+    const status: CloseReply["status"] = worst("outcome_unknown") ? "outcome_unknown" : worst("waiting_approval") ? "waiting_approval" : hard.some((f) => !QUIET.has(f.kind)) ? "stopped" : "done";
     // The facts are written in code. When a tool reported any, they are the whole answer and the
     // model's own sentence is dropped: it cannot be checked, and it may say "sent" when nothing was.
     const modelText = r.status === "done" ? (r.text ?? "") : "";
@@ -325,6 +324,33 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
     const link = facts.find((f) => f.link && !f.proposalId)?.link;
     const single = new Map(facts.filter((f) => f.link && f.proposalId).map((f) => [f.proposalId as string, f.link as string]));
     return { status, answer, ...(link ? { approvalLink: link } : {}), ...(single.size ? { exceptionLinks: [...single].map(([proposalId, l]) => ({ proposalId, link: l })) } : {}) };
+  }
+
+  async askAs(person: Caller, input: { text: string; requestId: string }): Promise<CloseReply> {
+    const no = (answer: string): CloseReply => ({ status: "stopped", answer });
+    const w = this.world();
+    if (person.kind !== "human" || person.firmId !== w.world.firm.firmId) return no("This conversation is not in your firm.");
+    const owner = this.setting<{ firmId: string; userId: string }>("speaker");
+    if (owner && (owner.firmId !== person.firmId || owner.userId !== person.userId)) return no("This conversation belongs to another person.");
+    if (!owner) this.ctx.storage.kv.put("speaker", { firmId: person.firmId, userId: person.userId });
+    return this.ask(input);
+  }
+  /**
+   * A file a member sent and we kept, added to their client's documents through this conversation's door,
+   * as them (step 20 review fix). The door checks their membership and assignment again. Only a document
+   * received this way can back an expense the model records.
+   */
+  async receiveDocument(person: Caller, clientId: string, doc: { name: string; mediaType: string; sha256: string }): Promise<{ ok: true } | { ok: false; message: string }> {
+    const w = this.world();
+    if (person.kind !== "human" || person.firmId !== w.world.firm.firmId) return { ok: false, message: "This conversation is not in your firm." };
+    const r = await this.door().attachDocument(person, { clientId, doc });
+    return r.ok ? { ok: true } : { ok: false, message: r.message };
+  }
+  /** The person who owns this conversation, if a signed-in person opened it. Their role is read again by each tool. */
+  private speaker(): Caller | undefined {
+    const s = this.setting<{ firmId: string; userId: string }>("speaker");
+    // The role here is a placeholder: runTool reads the real one from our records on every call.
+    return s ? { ...s, role: "viewer", kind: "human" } : undefined;
   }
 
   /** The facts of the tool calls that belong to one request, read from Pi's own transcript. */
@@ -345,24 +371,6 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
     return fauxAssistantMessage(fauxText(turn.text));
   }
 
-  /**
-   * What the reconciliation job does, under the system's own name: an entry whose post was cut off
-   * is marked unknown, then settled by reading the books. It never posts.
-   */
-  async reconcile(): Promise<void> {
-    // Let a run that was cut off finish first, so it cannot carry on posting behind the read.
-    for (const op of await this.harness.pending()) await this.harness.wait((op as { operationId: string }).operationId).catch(() => undefined);
-    const w = this.world();
-    const { door, settler } = this.doorAndSettler();
-    const cutOff = this.ctx.storage.sql.exec<Row>("SELECT call_id FROM tool_calls WHERE finished = 0").toArray().map((r) => String(r.call_id));
-    for (const p of await this.proposals()) {
-      if (p.state === "EXECUTING") for (const call of cutOff) await door.execute(w.world.conversationCaller, { proposalId: p.id, attemptId: `${call}:${p.id}` });
-    }
-    for (const p of await this.proposals()) {
-      if (p.state === "OUTCOME_UNKNOWN") await settler.settleUnknown({ firmId: w.world.books.books.firmId, clientId: p.clientId, proposalId: p.id });
-    }
-  }
-
   async record(): Promise<CloseRecord> {
     const pending = await this.harness.pending();
     const w = this.world();
@@ -374,23 +382,8 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
       toolRuns,
       answers,
       running: pending.length > 0,
-      alarmAt: await this.settledAlarm(),
+      alarmAt: await this.ctx.storage.getAlarm(),
     };
-  }
-
-  /**
-   * The object's alarm. Lifecycle re-arms it from its job queue just after a run ends, so while a
-   * deadline is open and no alarm is set yet, this waits a moment for that (at most a second).
-   */
-  private async settledAlarm(): Promise<number | null> {
-    const open = () => this.ctx.storage.sql.exec("SELECT 1 FROM approval_requests WHERE status = 'open' LIMIT 1").toArray().length > 0;
-    for (let i = 0; i < 50; i++) {
-      const at = await this.ctx.storage.getAlarm();
-      // An alarm a few seconds out is Lifecycle's own safety alarm while it works, not the deadline.
-      if (!open() || (at !== null && at > Date.now() + 60_000)) return at;
-      await scheduler.wait(20);
-    }
-    return this.ctx.storage.getAlarm();
   }
 
   // ---------- test-only controls ----------
@@ -407,6 +400,10 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
     for (const [i, entry] of world.prepared.entries()) {
       const r = await door.propose(world.conversationCaller, { entry, idempotencyKey: `prepared-${i}` });
       if (!r.ok) throw new Error(`the made-up month could not be loaded: ${r.code} ${r.message}`);
+    }    // Standing in for the month's Workflow, which proves the month (C+): the chat does not.
+    if (world.proved) {
+      const proved = await proveMonth({ door, store: w.store, rulebookVersion: admittedRules().version, now: () => this.now() }, world.conversationCaller, { clientId: world.books.books.clientId, month: world.books.month, documents: world.documents });
+      if (proved.stopped) throw new Error(`the made-up month could not be proved: ${proved.stopped.reason}`);
     }
   }
   // ---------- live runs only (a real model; spends money) ----------
@@ -445,9 +442,6 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
     return out;
   }
 
-  async holdAfterPost(): Promise<void> {
-    this.stopAfterNextPost = true;
-  }
   async setClock(epochMs: number): Promise<void> {
     this.ctx.storage.kv.put("clock", epochMs);
   }

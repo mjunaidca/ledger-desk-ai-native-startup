@@ -10,8 +10,8 @@ import { createDoor } from "../src/dsor/door";
 import { memoryStore } from "../src/dsor/store";
 import type { AccountBalance, LedgerLine } from "../src/dsor/types";
 import type { SourceDocument } from "../src/prove/types";
-import { type ApprovalRequest, runTool, TOOLS, type ToolContext } from "../src/tools/index";
-import { AI, FIRM_A, firmSeed, LINK_SECRET, MONTH, MONTH_END, NOW, REVIEWER, RULES } from "./kit";
+import { type ApprovalRequest, proveAndReport, TOOLS, type ToolContext } from "../src/tools/index";
+import { AI, FIRM_A, firmSeed, LINK_SECRET, MONTH, MONTH_END, NOW, REVIEWER, RULES, signingLink } from "./kit";
 
 const QB = "client-qb";
 const BANK = "Operating bank account";
@@ -202,7 +202,8 @@ async function qbWorld(csv = EXPORT, docs = documents(), aging: Files = {}, reco
     attempt: { id: `call-${Math.random()}`, resumed: false },
   });
   const tool = (name: string) => TOOLS.find((t) => t.name === name) ?? (() => { throw new Error(`no tool ${name}`); })();
-  const start = () => runTool(tool("start_month"), ctx(), { clientId: QB, month: MONTH });
+  // Since step 20 (C+) proving is the Workflow's, through proveAndReport; the chat's start_month only starts it.
+  const start = () => proveAndReport(ctx(), { clientId: QB, month: MONTH });
   return { door, store, sheet, ctx, tool, start };
 }
 const swap = (from: string, to: string) => {
@@ -224,14 +225,14 @@ describe("a QuickBooks Trial Balance export is read as it is", () => {
     expect(r.value.meta.origin).toBe("reported");
   });
 
-  it("the month is proved through start_month: twelve workpapers, none in disagreement, all drafts until the export is confirmed", async () => {
+  it("the month is proved (the Workflow's proveAndReport, start_month until step 20): twelve workpapers, none in disagreement, all drafts until the export is confirmed", async () => {
     const w = await qbWorld();
     const reply = await w.start();
     expect(reply.text).toContain("12 workpapers prepared; 0 balances do not agree.");
     const papers = (await w.door.month(AI, { clientId: QB, month: MONTH }));
     if (!papers.ok) throw new Error(papers.message);
     expect(papers.value.workpapers.every((p) => p.status === "proved" && p.draft)).toBe(true);
-    const early = await w.door.signWorkpaper(REVIEWER, { workpaperId: papers.value.workpapers[0]?.id ?? "" });
+    const early = await w.door.signWorkpaper(REVIEWER, await signingLink(REVIEWER, papers.value.workpapers[0], NOW));
     expect(early.ok).toBe(false);
   });
 
@@ -250,7 +251,7 @@ describe("a QuickBooks Trial Balance export is read as it is", () => {
     if (!view.ok) throw new Error(view.message);
     const paper = view.value.workpapers.filter((p) => p.recon === "R01").at(-1);
     expect(paper?.draft).toBe(false);
-    expect((await w.door.signWorkpaper(REVIEWER, { workpaperId: paper?.id ?? "" })).ok).toBe(true);
+    expect((await w.door.signWorkpaper(REVIEWER, await signingLink(REVIEWER, paper, NOW))).ok).toBe(true);
   });
 
   it("a balance that disagrees with its document becomes a break, and nothing is proposed to close it", async () => {

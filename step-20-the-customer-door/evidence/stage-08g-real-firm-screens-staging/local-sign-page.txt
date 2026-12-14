@@ -1,0 +1,4 @@
+state: {"matter":{"id":"close:PWPBtWanKFt38zrbGpUZCZOVxViPp5dh:madeup-hvac-1:2026-11","workflowId":"close-PWPBtWanKFt38zrbGpUZCZOVxViPp5dh-madeup-hvac-1-2026-11-32","firmId":"PWPBtWanKFt38zrbGpUZCZOVxViPp5dh
+links: {"status":200,"body":{"waiting":true,"page":"https://localhost:8787/approve?link=<token>&decision=sign","pages":[{"decision":"sign","page":"https://localhost:8787/approve?link=<token>&decision=sign"}]}}
+page: Loading what you are asked to decide… Confirm with your passkey
+page: Loading what you are asked to decide… Add a passkey to your account first: approving needs your fingerprint or PIN. Confirm with your passkey

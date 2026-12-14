@@ -1,0 +1,112 @@
+// Step 20, stage 5: carrying on one stopped month. Written before the code.
+// The firm's stop switch (coordinator.resume) lets the firm's work go on; this carries on ONE month that
+// ended "stopped", by running its Workflow again. Only a reviewer assigned to the client may do it; the
+// approval page adds the passkey touch in front of it (test/approval/page.test.ts).
+// Model answers are recorded: no key and no model call. Everything is made up.
+import { env, introspectWorkflowInstance, runInDurableObject } from "cloudflare:test";
+import { afterEach, describe, expect, it } from "vitest";
+import type { Coordinator, MonthView } from "../../src/month/contract";
+import { startMonthIn, workflowIdFor } from "../../src/month/start";
+import { CLIENT_1, CLIENT_2, MONTH, PREPARER, REVIEWER, REVIEWER_2 } from "../kit";
+import { coordinator, loaded, monthlyClose } from "../month-kit";
+
+type Introspector = Awaited<ReturnType<typeof introspectWorkflowInstance>>;
+const open: Introspector[] = [];
+afterEach(async () => {
+  await Promise.all(open.splice(0).map((i) => i.dispose()));
+});
+
+const until = async (ok: () => Promise<boolean>) => {
+  for (let i = 0; i < 80; i++) {
+    if (await ok()) return true;
+    await new Promise((done) => setTimeout(done, 50));
+  }
+  return false;
+};
+const batch = (v: MonthView) => {
+  if (!v.links.batch) throw new Error("no approval link");
+  return v.links.batch;
+};
+const resumed = (v: MonthView) => v.records.filter((r) => r.body.action === "resumed");
+
+/** A month that the firm's stop switch stopped while it waited for approval; the switch is then let go. */
+async function stoppedMonth() {
+  const l = await loaded();
+  const id = workflowIdFor(l.key);
+  const instance = await introspectWorkflowInstance(monthlyClose(), id);
+  open.push(instance);
+  expect((await startMonthIn(env, l.key)).started).toBe(true);
+  await instance.waitForStepResult({ name: "open-approval" });
+  const view = () => coordinator(l.key.firmId).inspect(CLIENT_1, MONTH);
+  await l.co.stop(REVIEWER.userId);
+  await l.co.followLink(batch(await view()), "approve");
+  await instance.waitForStatus("complete");
+  expect((await view()).matter?.state).toBe("stopped");
+  await l.co.resume(REVIEWER.userId);
+  return { ...l, id, instance, view };
+}
+
+describe("carrying on one stopped month", () => {
+  it("a reviewer assigned to the client carries it on: the month runs again from where it stopped and posts once", async () => {
+    const m = await stoppedMonth();
+    expect(await m.co.resumeMonth(m.key, REVIEWER.userId)).toEqual({ ok: true });
+    expect(await until(async () => (await m.view()).matter?.state === "waiting_signature")).toBe(true);
+    const v = await m.view();
+    expect(v.posted).toHaveLength(2);
+    // On record before the Workflow ran again, as the reviewer's own act.
+    expect(resumed(v)).toMatchObject([{ kind: "episode", source: "reviewer_link", origin: "confirmed", body: { action: "resumed", by: REVIEWER.userId } }]);
+  });
+
+  it("a preparer cannot carry a month on, and nothing runs", async () => {
+    const m = await stoppedMonth();
+    expect(await m.co.resumeMonth(m.key, PREPARER.userId)).toEqual({ ok: false, reason: "not_allowed" });
+    const v = await m.view();
+    expect(v.matter?.state).toBe("stopped");
+    expect(resumed(v)).toEqual([]);
+  });
+
+  it("a reviewer not assigned to the client cannot, even though a reviewer", async () => {
+    const m = await stoppedMonth();
+    // REVIEWER_2 is assigned to client 1 only.
+    expect(await m.co.resumeMonth({ ...m.key, clientId: CLIENT_2 }, REVIEWER_2.userId)).toEqual({ ok: false, reason: "not_allowed" });
+  });
+
+  it("while the firm's stop switch is on, no month carries on", async () => {
+    const m = await stoppedMonth();
+    await m.co.stop(PREPARER.userId);
+    expect(await m.co.resumeMonth(m.key, REVIEWER.userId)).toEqual({ ok: false, reason: "firm_stopped" });
+    expect((await m.view()).matter?.state).toBe("stopped");
+  });
+
+  it("a month that has not stopped is not run again", async () => {
+    const l = await loaded();
+    const instance = await introspectWorkflowInstance(monthlyClose(), workflowIdFor(l.key));
+    open.push(instance);
+    await startMonthIn(env, l.key);
+    await instance.waitForStepResult({ name: "open-approval" });
+    expect(await l.co.resumeMonth(l.key, REVIEWER.userId)).toEqual({ ok: false, reason: "not_stopped" });
+    expect(resumed(await l.co.inspect(CLIENT_1, MONTH))).toEqual([]);
+  });
+
+  it("two presses at the same moment carry the month on once", async () => {
+    const m = await stoppedMonth();
+    const both = await runInDurableObject(m.co as unknown as DurableObjectStub, (o) => {
+      const co = o as unknown as Coordinator;
+      return Promise.all([co.resumeMonth(m.key, REVIEWER.userId), co.resumeMonth(m.key, REVIEWER.userId)]);
+    });
+    expect(both.filter((r) => r.ok)).toHaveLength(1);
+    expect(both.find((r) => !r.ok)).toEqual({ ok: false, reason: "already_resumed" });
+    expect(await until(async () => (await m.view()).matter?.state === "waiting_signature")).toBe(true);
+    expect(resumed(await m.view())).toHaveLength(1);
+    expect((await m.view()).posted).toHaveLength(2);
+  });
+
+  it("another firm's month cannot be named through this firm's coordinator", async () => {
+    const m = await stoppedMonth();
+    const err = await m.co.resumeMonth({ ...m.key, firmId: "firm-somebody-else" }, REVIEWER.userId).then(() => "no error", (e) => String((e as Error).message));
+    expect(err).toMatch(/another firm/);
+  });
+});
+
+// Assumed by Claude:
+// - A month that ended "outcome_unknown" is not carried on by this button yet: its unknown post must be settled first, and the Workflow's first step does not move that state. It is refused as "not_stopped" (a leftover for step 20's close).

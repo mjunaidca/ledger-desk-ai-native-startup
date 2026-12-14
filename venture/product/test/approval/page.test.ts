@@ -1,0 +1,278 @@
+// Step 20, stage 5: the approval page. A reviewer approves, rejects or signs only here, signed in, with
+// their own passkey touched for that very act; and carries on a stopped month the same way. Written
+// before the code. Better Auth runs for real (memory adapter); the passkeys are software keys made in
+// the test (test/tenant/soft-passkey.ts); the month's coordinator is a stand-in that records calls.
+import { describe, expect, it } from "vitest";
+import { type LinkClaims, signLink } from "../../src/approval/link";
+import { type ApprovalPageDeps, approvalPage } from "../../src/approval/page";
+import { betterAuthChallenges, betterAuthPasskeys, createStepUp } from "../../src/auth/step-up";
+import { resolveCaller } from "../../src/auth/tenant";
+import { type AuthWorld, authWorld, BASE } from "../tenant/auth-kit";
+import { softPasskey } from "../tenant/soft-passkey";
+
+const LINK_SECRET = "test-only-link-secret-not-a-real-one";
+const NOW = Date.parse("2026-12-14T02:00:00.000Z");
+const DAY = 24 * 3600_000;
+type Person = Awaited<ReturnType<AuthWorld["person"]>>;
+
+async function setUp(over: Partial<ApprovalPageDeps> = {}) {
+  const a = await authWorld();
+  const ctx = await a.auth.$context;
+  const olu = await a.person("Olu");
+  const ana = await a.person("Ana");
+  const cy = await a.person("Cy");
+  const pat = await a.person("Pat");
+  const bo = await a.person("Bo");
+  const firmA = await a.firm(olu.headers, "Firm A");
+  await a.join(olu.headers, firmA, ana, "reviewer");
+  await a.join(olu.headers, firmA, cy, "reviewer");
+  await a.join(olu.headers, firmA, pat, "preparer");
+  await a.assign(firmA, ana.userId, "client-1");
+  await a.assign(firmA, cy.userId, "client-1");
+  await a.assign(firmA, pat.userId, "client-1");
+  const bri = await a.person("Bri");
+  const firmB = await a.firm(bri.headers, "Firm B");
+  await a.join(bri.headers, firmB, bo, "reviewer");
+  await a.assign(firmB, bo.userId, "client-1");
+  const keys = new Map<string, Awaited<ReturnType<typeof softPasskey>>>();
+  for (const p of [ana, cy, pat, bo]) {
+    const k = await softPasskey();
+    keys.set(p.userId, k);
+    await ctx.adapter.create({ model: "passkey", data: k.row(p.userId) });
+  }
+  const calls: Array<{ what: string; args: unknown[] }> = [];
+  let now = NOW;
+  const deps: ApprovalPageDeps = {
+    origin: BASE,
+    caller: (h) => resolveCaller(a.auth, h, a.store),
+    stepUp: createStepUp({ rpID: new URL(BASE).hostname, origin: BASE, passkeys: betterAuthPasskeys(a.auth), challenges: betterAuthChallenges(a.auth), now: () => new Date(now) }),
+    linkSecret: LINK_SECRET,
+    now: () => now,
+    assigned: (firmId, userId, clientId) => a.store.assigned(firmId, userId, clientId),
+    follow: async (...args) => {
+      calls.push({ what: "follow", args });
+      return { ok: true };
+    },
+    resume: async (...args) => {
+      calls.push({ what: "resume", args });
+      return { ok: true };
+    },
+    describe: async () => ({ title: "November 2026, client 1: approve 2 entries", lines: ["Break left out: R11 payables, -165.50", "Reconciling item: deposit in transit, 1,200.00"] }),
+    ...over,
+  };
+  const page = approvalPage(deps);
+  const link = (over: Partial<LinkClaims> = {}) =>
+    signLink({ reviewerId: ana.userId, firmId: firmA, clientId: "client-1", month: "2026-11", target: { kind: "batch" }, payloadHash: "hash-of-the-batch", expiresAt: NOW + 7 * DAY, ...over }, LINK_SECRET);
+  const post = (path: string, who: Person | null, body: unknown, origin = BASE) => {
+    const headers = new Headers({ "content-type": "application/json", origin });
+    if (who) headers.set("cookie", who.headers.get("cookie") ?? "");
+    return page.handle(new Request(`${BASE}${path}`, { method: "POST", headers, body: JSON.stringify(body) })) as Promise<Response>;
+  };
+  /** Asks for a challenge, touches the person's own key, and sends the touch: the whole act. */
+  const act = async (who: Person, path: "/approve" | "/resume", body: Record<string, unknown>, key = keys.get(who.userId)!) => {
+    const begun = await post(`${path}/begin`, who, body);
+    if (begun.status !== 200) return begun;
+    const { options } = (await begun.json()) as { options: { challenge: string } };
+    return post(`${path}/finish`, who, { ...body, touch: await key.answer(options.challenge) });
+  };
+  const demote = async (who: Person, role: string) => {
+    const m = (await a.members()).find((x) => x.userId === who.userId && x.organizationId === firmA);
+    await a.auth.api.updateMemberRole({ headers: olu.headers, body: { memberId: String(m?.id), role: role as never, organizationId: firmA } });
+  };
+  return { a, olu, ana, cy, pat, bo, firmA, firmB, keys, calls, page, link, post, act, demote, later: (ms: number) => void (now += ms) };
+}
+
+describe("approving, rejecting and signing on the page", () => {
+  it("the reviewer the link names, signed in, with their own passkey touched: the decision goes to the month once", async () => {
+    const s = await setUp();
+    const token = await s.link();
+    const res = await s.act(s.ana, "/approve", { link: token, decision: "approve" });
+    expect(res.status).toBe(200);
+    expect(s.calls).toEqual([{ what: "follow", args: [s.firmA, token, "approve"] }]);
+  });
+
+  it("what the reviewer is approving is shown before the touch, breaks left out included", async () => {
+    const s = await setUp();
+    const res = await s.post("/approve/begin", s.ana, { link: await s.link(), decision: "approve" });
+    const body = (await res.json()) as { what: { title: string; lines: string[] } };
+    expect(body.what.lines).toContain("Break left out: R11 payables, -165.50");
+  });
+
+  it("no touch, or a touch the key did not make, decides nothing", async () => {
+    const s = await setUp();
+    const token = await s.link();
+    await s.post("/approve/begin", s.ana, { link: token, decision: "approve" });
+    expect((await s.post("/approve/finish", s.ana, { link: token, decision: "approve" })).status).toBe(403);
+    const begun = (await (await s.post("/approve/begin", s.ana, { link: token, decision: "approve" })).json()) as { options: { challenge: string } };
+    // Cy's key answers Ana's challenge.
+    const res = await s.post("/approve/finish", s.ana, { link: token, decision: "approve", touch: await s.keys.get(s.cy.userId)!.answer(begun.options.challenge) });
+    expect(res.status).toBe(403);
+    expect(s.calls).toEqual([]);
+  });
+
+  it("not signed in: refused before any challenge", async () => {
+    const s = await setUp();
+    expect((await s.post("/approve/begin", null, { link: await s.link(), decision: "approve" })).status).toBe(401);
+  });
+
+  it("a reviewer of another firm, holding firm A's link, is refused", async () => {
+    const s = await setUp();
+    const res = await s.act(s.bo, "/approve", { link: await s.link(), decision: "approve" });
+    expect(res.status).toBe(403);
+    expect(s.calls).toEqual([]);
+  });
+
+  it("a link signed for firm A but naming a reviewer of firm B is refused in firm B's session", async () => {
+    const s = await setUp();
+    const res = await s.act(s.bo, "/approve", { link: await s.link({ reviewerId: s.bo.userId }), decision: "approve" });
+    expect(res.status).toBe(403);
+    expect(s.calls).toEqual([]);
+  });
+
+  it("the reviewer the link names, but no longer assigned to its client, is refused", async () => {
+    const s = await setUp();
+    // Ana is assigned to client 1 only.
+    expect((await s.act(s.ana, "/approve", { link: await s.link({ clientId: "client-2" }), decision: "approve" })).status).toBe(403);
+    expect(s.calls).toEqual([]);
+  });
+
+  it("another reviewer of the same firm cannot use a link made for Ana", async () => {
+    const s = await setUp();
+    expect((await s.act(s.cy, "/approve", { link: await s.link(), decision: "approve" })).status).toBe(403);
+    expect(s.calls).toEqual([]);
+  });
+
+  it("a reviewer whose role changed since the link was made is refused", async () => {
+    const s = await setUp();
+    const token = await s.link();
+    await s.demote(s.ana, "viewer");
+    expect((await s.act(s.ana, "/approve", { link: token, decision: "approve" })).status).toBe(403);
+    expect(s.calls).toEqual([]);
+  });
+
+  it("a role that changes between the challenge and the touch is caught at the touch", async () => {
+    const s = await setUp();
+    const token = await s.link();
+    const begun = (await (await s.post("/approve/begin", s.ana, { link: token, decision: "approve" })).json()) as { options: { challenge: string } };
+    await s.demote(s.ana, "preparer");
+    const res = await s.post("/approve/finish", s.ana, { link: token, decision: "approve", touch: await s.keys.get(s.ana.userId)!.answer(begun.options.challenge) });
+    expect(res.status).toBe(403);
+    expect(s.calls).toEqual([]);
+  });
+
+  it("an expired link, or one changed by hand, is refused", async () => {
+    const s = await setUp();
+    expect((await s.act(s.ana, "/approve", { link: await s.link({ expiresAt: NOW - 1 }), decision: "approve" })).status).toBe(403);
+    const token = await s.link();
+    const forged = `${token.slice(0, -2)}${token.endsWith("AA") ? "BB" : "AA"}`;
+    expect((await s.act(s.ana, "/approve", { link: forged, decision: "approve" })).status).toBe(403);
+    expect(s.calls).toEqual([]);
+  });
+
+  it("a touch made to approve does not sign, and a touch for one link does not count for another", async () => {
+    const s = await setUp();
+    const batch = await s.link();
+    const work = await s.link({ target: { kind: "workpapers" }, payloadHash: "hash-of-the-workpapers" });
+    const begun = (await (await s.post("/approve/begin", s.ana, { link: batch, decision: "approve" })).json()) as { options: { challenge: string } };
+    const touch = await s.keys.get(s.ana.userId)!.answer(begun.options.challenge, { counter: 0 });
+    expect((await s.post("/approve/finish", s.ana, { link: work, decision: "sign", touch })).status).toBe(403);
+    expect((await s.post("/approve/finish", s.ana, { link: batch, decision: "reject", touch })).status).toBe(403);
+    expect(s.calls).toEqual([]);
+  });
+
+  it("the decision must fit the link: a batch is approved or rejected, workpapers are signed", async () => {
+    const s = await setUp();
+    expect((await s.post("/approve/begin", s.ana, { link: await s.link(), decision: "sign" })).status).toBe(400);
+    expect((await s.post("/approve/begin", s.ana, { link: await s.link({ target: { kind: "workpapers" } }), decision: "approve" })).status).toBe(400);
+  });
+
+  it("a press sent from another website is refused, even with the reviewer's cookie", async () => {
+    const s = await setUp();
+    expect((await s.post("/approve/begin", s.ana, { link: await s.link(), decision: "approve" }, "https://evil.example")).status).toBe(403);
+  });
+});
+
+describe("carrying on a stopped month on the page", () => {
+  it("a reviewer assigned to the client, with a touch: the month is carried on, as that reviewer, in their own firm", async () => {
+    const s = await setUp();
+    // A firm named in the body is not read.
+    const res = await s.act(s.ana, "/resume", { clientId: "client-1", month: "2026-11", firmId: s.firmB });
+    expect(res.status).toBe(200);
+    expect(s.calls).toEqual([{ what: "resume", args: [s.firmA, { clientId: "client-1", month: "2026-11" }, s.ana.userId] }]);
+  });
+
+  it("a preparer cannot; nor a reviewer not assigned to the client", async () => {
+    const s = await setUp();
+    expect((await s.act(s.pat, "/resume", { clientId: "client-1", month: "2026-11" })).status).toBe(403);
+    expect((await s.act(s.ana, "/resume", { clientId: "client-2", month: "2026-11" })).status).toBe(403);
+    expect(s.calls).toEqual([]);
+  });
+
+  it("a touch made to approve does not carry a month on", async () => {
+    const s = await setUp();
+    const begun = (await (await s.post("/approve/begin", s.ana, { link: await s.link(), decision: "approve" })).json()) as { options: { challenge: string } };
+    const touch = await s.keys.get(s.ana.userId)!.answer(begun.options.challenge, { counter: 0 });
+    expect((await s.post("/resume/finish", s.ana, { clientId: "client-1", month: "2026-11", touch })).status).toBe(403);
+    expect(s.calls).toEqual([]);
+  });
+});
+
+describe("the page itself", () => {
+  it("is served, shows progress and cannot be pressed twice while working", async () => {
+    const s = await setUp();
+    const res = (await s.page.handle(new Request(`${BASE}/approve?link=x&decision=approve`)))!;
+    expect(res.status).toBe(200);
+    expect(res.headers.get("content-type")).toMatch(/text\/html/);
+    const html = await res.text();
+    expect(html).toContain("navigator.credentials.get");
+    expect(html).toMatch(/button\.disabled = true/);
+    expect(html).toContain('id="progress"');
+    // Shown as text, never as HTML: nothing in a description can run on the page.
+    expect(html).not.toContain("innerHTML");
+    expect(res.headers.get("content-security-policy")).toMatch(/default-src 'none'/);
+  });
+
+  it("a path that is not the page's is left to the rest of the Worker", async () => {
+    const s = await setUp();
+    expect(await s.page.handle(new Request(`${BASE}/somewhere-else`))).toBeNull();
+  });
+});
+
+// Assumed by Claude:
+// - The page and the Worker share one origin (BASE); the passkey's website (rpID) is that origin's host name.
+// - A press is refused with 403 whatever the reason, and 401 only when nobody is signed in; the body says why in plain words.
+
+// Step 20, stage 8k (14 December 2026): found signing the first live month on staging. The first touch was
+// taken but the answer was slow, so the page looked stuck; after a reload the same link was offered again,
+// the month answered "already_signed", and the page said "Asking again…" and offered the passkey once more.
+describe("a link that was already used", () => {
+  it("is refused before any challenge, in plain words, when the month says it is no longer open", async () => {
+    const seen: unknown[] = [];
+    const s = await setUp({ stillOpen: async (...args) => (seen.push(args), false) });
+    const token = await s.link();
+    const res = await s.post("/approve/begin", s.ana, { link: token, decision: "approve" });
+    expect(res.status).toBe(409);
+    expect(((await res.json()) as { error: string }).error).toBe("This link was already used, or the month has moved on. There is nothing more to do here; the home page shows the month's state.");
+    expect(seen).toEqual([[s.firmA, { clientId: "client-1", month: "2026-11" }, token]]);
+    expect(s.calls).toEqual([]);
+  });
+
+  it("an open link is offered as before", async () => {
+    const s = await setUp({ stillOpen: async () => true });
+    expect((await s.act(s.ana, "/approve", { link: await s.link(), decision: "approve" })).status).toBe(200);
+  });
+
+  it("a month that answers already_signed is told in plain words, not as a code", async () => {
+    const s = await setUp({ follow: async () => ({ ok: false, reason: "already_signed" }) });
+    const res = await s.act(s.ana, "/approve", { link: await s.link({ target: { kind: "workpapers" } }), decision: "sign" });
+    expect(res.status).toBe(409);
+    expect(((await res.json()) as { error: string }).error).toBe("This month is already signed. Nothing more is needed here.");
+  });
+
+  it("the page stops on a refusal from the month instead of asking for the passkey again", async () => {
+    const s = await setUp();
+    const html = await (await s.page.handle(new Request(`${BASE}/approve?link=x&decision=approve`)))!.text();
+    expect(html).toContain("if (e.status === 409) { say(e.message); return; }");
+    expect(html).toContain("This can take up to half a minute.");
+  });
+});

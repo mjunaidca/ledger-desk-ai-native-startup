@@ -1,0 +1,7 @@
+Run 2026-12-14T03:46:45Z in the cloud copy (Node 24, Workers runtime)
+      Tests  28 passed (28)
+
+Full Workers run, same copy: 50 files, 758 tests passed
+npx tsc --noEmit: clean
+npm run check:architecture: passed (1 known exception, B1 get-spend), break tests pass
+Native (Postgres) run not repeated: no file it imports changed since 264 passed in stage 8 part 2

@@ -19,14 +19,13 @@
     "test:ledger": "vitest run --config vitest.native.config.ts"
   },
   "dependencies": {
-    "@ai-sdk/anthropic": "~4.0.115",
     "@anthropic-ai/sdk": "^1.18.0",
+    "@better-auth/passkey": "~1.7.30",
     "@earendil-works/pi-ai": "~1.8.0",
     "@earendil-works/pi-durable": "~1.8.0",
-    "@openai/agents": "~0.23.1",
-    "@openai/agents-extensions": "~0.23.1",
+    "@simplewebauthn/server": "~13.3.3",
     "agents": "~0.35.0",
-    "ai": "~7.1.1",
+    "better-auth": "~1.7.30",
     "zod": "^4.6.7"
   },
   "devDependencies": {

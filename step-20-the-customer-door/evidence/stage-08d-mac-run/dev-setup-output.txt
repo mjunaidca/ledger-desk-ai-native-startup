@@ -1,0 +1,68 @@
+Mon Dec 14 04:37:35 UTC 2026
+Branch read from the database just before: br-steep-glitter-aw94ew1n (dev)
+
+
+Host: ep-empty-bread-awmtjw9r.c-12.us-east-1.aws.neon.tech
+Database: ledger_desk
+(node:6012) Warning: SECURITY WARNING: The SSL modes 'prefer', 'require', and 'verify-ca' are treated as aliases for 'verify-full'.
+In the next major version (pg-connection-string v3.0.0 and pg v9.0.0), these modes will adopt standard libpq semantics, which have weaker security guarantees.
+
+To prepare for this change:
+- If you want the current behavior, explicitly use 'sslmode=verify-full'
+- If you want libpq compatibility now, use 'uselibpqcompat=true&sslmode=require'
+
+See https://www.postgresql.org/docs/current/libpq-ssl.html for libpq SSL mode definitions.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Database ledger_desk, as ledger_desk_owner (PostgreSQL 17.12)
+- our own ledger: already there
+- the door's records: added
+- the case file: added
+- sign-in's tables (Better Auth): added
+- the walls between sign-in and the records: added
+- WhatsApp and Telegram links: added
+- login ledger_worker: added
+- login ledger_auth_login: added
+Hyperdrive for the door's records (ledger_worker):
+{
+  "id": "f981f09129134e499951f80a2621c8bf",
+  "name": "ledger-desk-dev-records",
+  "origin": {
+    "host": "ep-empty-bread-awmtjw9r.c-12.us-east-1.aws.neon.tech",
+    "port": 5432,
+    "database": "ledger_desk",
+    "scheme": "postgresql",
+    "user": "ledger_worker"
+  },
+  "origin_connection_limit": 20,
+  "caching": {
+    "disabled": false
+  },
+  "mtls": {},
+  "created_on": "2026-12-14T04:37:45.843683Z",
+  "modified_on": "2026-12-14T04:37:45.843683Z"
+}
+Hyperdrive for sign-in (ledger_auth_login):
+{
+  "id": "518ab72316e8409693dde0b632bb7d67",
+  "name": "ledger-desk-dev-auth",
+  "origin": {
+    "host": "ep-empty-bread-awmtjw9r.c-12.us-east-1.aws.neon.tech",
+    "port": 5432,
+    "database": "ledger_desk",
+    "scheme": "postgresql",
+    "user": "ledger_auth_login"
+  },
+  "origin_connection_limit": 20,
+  "caching": {
+    "disabled": false
+  },
+  "mtls": {},
+  "created_on": "2026-12-14T04:37:49.924658Z",
+  "modified_on": "2026-12-14T04:37:49.924658Z"
+}
+Done. Paste the two IDs above to Claude (they are not secret).
+exit: 0
+
+Assumed by Claude:
+- The direct address is the pooled one from .dev.vars without "-pooler", so it is the same endpoint and the same branch.
+- Emails, passwords, connection strings and any value of 36 or more characters were removed before this file was written.

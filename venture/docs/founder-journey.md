@@ -398,3 +398,25 @@ Claude's view, from this step's files and messages. Written on 13 December 2026,
 **In one line (Claude):** the founder made all seventeen placement decisions before any code and kept one against a direct argument; the weakest part is that most rest on the options we weighed, without a separate reason of the founder's own.
 
 **In my words:** "I learned that the AI worker should hand long work to a Workflow: the worker talks and drafts, the Workflow keeps the order, waits for days and carries on where it stopped." (from my step 19 reflection, 13 December 2026)
+
+## Step 20: The customer door (13 to 14 December 2026)
+
+Claude's view, from this step's files and messages. Written on 14 December 2026, after the founder's reflection.
+
+| | Before | After |
+| --- | --- | --- |
+| Who is speaking | A made-up firm loaded by tests; every chat ran as the AI preparer | Real sign-in (Better Auth) with firms, five roles and a limited client role; each tool checks the person speaking, their firm and their assignment |
+| How the books change | Chat and Workflow could both post (his first pick, D) | C+, his final pick: chat and buttons start the month's Workflow; only the Workflow posts |
+| Approving and signing | A reviewer's chat could make the model sign | Only on the signing page, signed in, with the reviewer's own passkey touch, showing what is signed |
+| Another firm | Tested in code only | Three live break-in tries from a made-up Firm B on staging, all refused, and an unknown client gets the same answer |
+| Messages | None | Telegram live: a photo, a PDF and a voice note became proposals 144, 151, 157 and 162, with each file kept and the voice words saved beside it; WhatsApp built and tested with stand-ins |
+| Where it runs | Nothing deployed | A staging Worker on the Neon dev branch, near a US region, so Telegram can be reached |
+| Tests | 595 Workers and 212 database | 799 and 284, all passing on his Mac at 16:03 UTC; dozens of guards broken on purpose |
+| Independent review | Codex 6.75 for step 19 | A separate Claude reviewer: 7 of 10 before the fixes, 8 after the live test; its top finding fixed the same hour |
+
+**Not changed yet:** WhatsApp has never carried a real message; the cash voice note credits accounts payable, not cash; the worker cannot see inside an image or PDF; the made-up client is the only one on staging; the review was by Claude, not Codex; most stage sections are Claude's drafts; no firm has used it.
+
+**In one line (Claude):** live use found six bugs that 798 tests had not, and the founder's own push ("we constrained the AI worker too much") turned a string-matching patch into a tool that lets the worker choose while code still checks.
+
+**In my words:** "Before step 20 I thought the AI worker's most common interface would always be Claude or ChatGPT with an MCP app, even though I have used OpenClaw and made custom AI agents with social apps as the interface; after watching my own Telegram messages become entries, I have a different perspective, and it drives the Universal AI Application to a cleaner implementation." (14 December 2026, 16:15 UTC; typo fixes only)
+

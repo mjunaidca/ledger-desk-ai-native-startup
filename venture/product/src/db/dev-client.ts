@@ -1,0 +1,145 @@
+// Adds one made-up client to a firm that signed up on the DEV branch, so a month can run end to end before a
+// screen for clients exists (step 20, stage 8b; a leftover). Run by the database's owner only
+// (scripts/dev-add-client.sh), because the Worker's login cannot write clients, members or assignments.
+// It adds, in one transaction:
+// - the client "madeup-hvac-1" on our own ledger (native-postgres), with made-up books for one month;
+// - the client's AI preparer, a member of kind "ai" (never a person, never a reviewer);
+// - the made-up statements the month proves against (document intake is not built yet);
+// - assignments for the named reviewer (and preparer, if named), who must already be members with that role.
+// Nothing is changed if any check fails, or if the firm already has the client.
+import type { BooksSeed } from "../dsor/adapters";
+import type { SourceDocument } from "../prove/types";
+
+export type Q = (text: string, params?: unknown[]) => Promise<Array<Record<string, unknown>>>;
+
+export const DEV_CLIENT_ID = "madeup-hvac-1";
+export const DEV_AI_ID = `ai-${DEV_CLIENT_ID}`;
+
+const cents = (t: string) => {
+  const neg = t.startsWith("-");
+  const [w, f = ""] = (neg ? t.slice(1) : t).split(".");
+  const c = BigInt(w!) * 100n + BigInt(f.padEnd(2, "0"));
+  return neg ? -c : c;
+};
+const money = (c: bigint) => `${c < 0n ? "-" : ""}${(c < 0n ? -c : c) / 100n}.${((c < 0n ? -c : c) % 100n).toString().padStart(2, "0")}`;
+const previous = (month: string) => {
+  const [y, m] = month.split("-").map(Number) as [number, number];
+  return m === 1 ? `${y - 1}-12` : `${y}-${String(m - 1).padStart(2, "0")}`;
+};
+const lastDay = (month: string) => {
+  const [y, m] = month.split("-").map(Number) as [number, number];
+  return new Date(Date.UTC(y, m, 0)).toISOString().slice(0, 10);
+};
+const daysBefore = (date: string, days: number) => new Date(Date.parse(`${date}T00:00:00Z`) - days * 86_400_000).toISOString().slice(0, 10);
+
+/** Only made-up clients can be added this way: madeup-hvac-1 to madeup-hvac-999. */
+const MADE_UP_CLIENT = /^madeup-hvac-[1-9]\d{0,2}$/;
+
+/**
+ * The card statement says 990.10 where the books say 940.10: one break of 50.00 on R03 that no reconciling item
+ * explains, so the month has something for the AI preparer and the reviewer to find. Every other statement is unchanged.
+ */
+export const oneCardBreak = (statements: SourceDocument[]): SourceDocument[] =>
+  statements.map((d) => (d.recon === "R03" ? { ...d, balance: "-990.10", fingerprint: `${d.fingerprint}-one-break` } : { ...d }));
+
+/**
+ * The same made-up books and statements moved to another month (step 20, Telegram on staging): a chat message is
+ * about the current month, and the made-up books are November's. Every date and month in them is moved; nothing else.
+ */
+export function inMonth<T>(x: T, from: string, to: string): T {
+  if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(to)) throw new Error(`${to} is not a month (YYYY-MM). Nothing was changed.`);
+  return JSON.parse(JSON.stringify(x).replaceAll(from, to)) as T;
+}
+
+export interface DevClient {
+  firmId: string;
+  /** madeup-hvac-<1 to 999>; DEV_CLIENT_ID when left out. Its AI preparer is ai-<client ID>. */
+  clientId?: string;
+  reviewerEmail: string;
+  preparerEmail?: string;
+  /** Made-up books for the month; their firm and client are replaced with this firm and DEV_CLIENT_ID. */
+  books: BooksSeed;
+  statements: SourceDocument[];
+  knownVendors: string[];
+}
+
+/** Runs inside one transaction the caller opens (BEGIN) and closes (COMMIT, or ROLLBACK on a throw). */
+export async function addMadeUpClient(q: Q, c: DevClient): Promise<string[]> {
+  const report: string[] = [];
+  const firmId = c.firmId;
+  const clientId = c.clientId ?? DEV_CLIENT_ID;
+  if (!MADE_UP_CLIENT.test(clientId)) throw new Error(`${clientId} is not a made-up client ID (madeup-hvac-1 to madeup-hvac-999). Nothing was changed.`);
+  const aiId = `ai-${clientId}`;
+  if (!(await q("SELECT 1 FROM door_firms WHERE firm_id = $1", [firmId])).length) throw new Error(`No firm ${firmId} in the records. Create the firm on the sign-in screen first.`);
+  if ((await q("SELECT 1 FROM door_clients WHERE firm_id = $1 AND client_id = $2", [firmId, clientId])).length) throw new Error(`The firm already has ${clientId}. Nothing was changed.`);
+
+  const memberWith = async (email: string, role: "reviewer" | "preparer") => {
+    const rows = await q(`SELECT u.id AS user_id, m.role FROM "user" u JOIN door_members m ON m.user_id = u.id AND m.firm_id = $1 WHERE lower(u.email) = lower($2)`, [firmId, email]);
+    const row = rows[0];
+    if (!row) throw new Error(`${email} is not a member of this firm. Invite them as ${role} and have them accept first.`);
+    if (row.role !== role) throw new Error(`${email} is a ${String(row.role)} in this firm, not a ${role}. Change their role first.`);
+    return String(row.user_id);
+  };
+  const reviewer = await memberWith(c.reviewerEmail, "reviewer");
+  const preparer = c.preparerEmail ? await memberWith(c.preparerEmail, "preparer") : undefined;
+
+  const statements = c.statements.map((d) => ({ ...d }));
+  const settings = { adapter: "native-postgres", knownVendors: c.knownVendors, madeUpStatements: statements };
+  await q("INSERT INTO door_clients (firm_id, client_id, settings) VALUES ($1, $2, $3::jsonb)", [firmId, clientId, JSON.stringify(settings)]);
+  report.push(`client ${clientId}: added, on our own ledger, with ${statements.length} made-up statements`);
+  await q(
+    "INSERT INTO door_members (firm_id, user_id, role, kind, position) VALUES ($1, $2, 'preparer', 'ai', (SELECT coalesce(max(position), 0) + 1 FROM door_members WHERE firm_id = $1))",
+    [firmId, aiId],
+  );
+  report.push(`AI preparer ${aiId}: added`);
+  for (const userId of [aiId, reviewer, ...(preparer ? [preparer] : [])]) {
+    await q("INSERT INTO door_assignments (firm_id, user_id, client_id) VALUES ($1, $2, $3)", [firmId, userId, clientId]);
+  }
+  report.push(`assigned: the AI preparer, the reviewer${preparer ? ", the preparer" : ""}`);
+
+  // The books: last month closed with opening balances, this month open with the made-up activity.
+  const seed = c.books;
+  const prev = previous(seed.month);
+  const control: Record<string, string> = { 11000: "receivable", 20000: "payable" };
+  for (const a of seed.accounts) {
+    await q("INSERT INTO ledger_accounts (firm_id, client_id, code, name, currency, control_kind) VALUES ($1, $2, $3, $4, $5, $6)", [firmId, clientId, a.account, a.name, a.currency, control[a.account] ?? null]);
+  }
+  await q("INSERT INTO ledger_periods (firm_id, client_id, month) VALUES ($1, $2, $3), ($1, $2, $4)", [firmId, clientId, prev, seed.month]);
+  const activity = new Map<string, bigint>();
+  for (const l of seed.lines) activity.set(l.account, (activity.get(l.account) ?? 0n) + cents(l.amount));
+  const total = [...activity.values()].reduce((s, x) => s + x, 0n);
+  const equity = "30000";
+  if (total !== 0n) activity.set(equity, (activity.get(equity) ?? 0n) - total);
+  const entry = async (month: string, date: string, memo: string, key: string, lines: Array<{ account: string; amount: string; id?: string; memo?: string; cleared?: boolean }>) => {
+    const [row] = await q(
+      "INSERT INTO ledger_entries (firm_id, client_id, month, entry_date, memo, currency, idempotency_key, payload_hash, rule_id, rulebook_version) VALUES ($1, $2, $3, $4::date, $5, $6, $7, 'made-up', 'made-up', 'made-up') RETURNING entry_id",
+      [firmId, clientId, month, date, memo, seed.currency, key],
+    );
+    let no = 0;
+    for (const l of lines) {
+      await q("INSERT INTO ledger_lines (entry_id, line_no, firm_id, client_id, account, amount, line_ref, memo, cleared) VALUES ($1, $2, $3, $4, $5, $6::numeric, $7, $8, $9)", [row!.entry_id, ++no, firmId, clientId, l.account, l.amount, l.id ?? null, l.memo ?? null, l.cleared ?? null]);
+    }
+  };
+  const opening = seed.accounts.map((a) => ({ account: a.account, amount: money(cents(a.balance) - (activity.get(a.account) ?? 0n)) })).filter((l) => cents(l.amount) !== 0n);
+  await entry(prev, lastDay(prev), "Opening balances (made up)", "made-up-opening", opening);
+  await q("UPDATE ledger_periods SET status = 'closed' WHERE firm_id = $1 AND client_id = $2 AND month = $3", [firmId, clientId, prev]);
+  if (seed.lines.length) {
+    const lines = seed.lines.map((l) => ({ ...l }));
+    if (total !== 0n) lines.push({ id: "", date: seed.lines[0]!.date, account: equity, amount: money(-total), memo: "Balancing line for the made-up month", cleared: undefined } as (typeof lines)[number]);
+    await entry(seed.month, seed.lines[0]!.date, "Made-up activity for the month", "made-up-activity", lines);
+  }
+  const end = lastDay(seed.month);
+  for (const [kind, rows] of [["receivable", seed.receivables], ["payable", seed.payables]] as const) {
+    for (const r of rows) {
+      await q("INSERT INTO ledger_open_items (firm_id, client_id, kind, party, amount, doc_date) VALUES ($1, $2, $3, $4, $5::numeric, $6::date)", [firmId, clientId, kind, r.party, r.amount, daysBefore(end, r.ageDays)]);
+    }
+  }
+  report.push(`books for ${seed.month}: ${seed.accounts.length} accounts, ${prev} closed, ${seed.month} open with ${seed.lines.length} made-up lines`);
+  return report;
+}
+
+// Assumed by Claude:
+// - The made-up books and statements are the tests' own (test/kit.ts booksSeed and agreeingDocuments), so a month run on the dev branch can be compared with the tests.
+// - A second made-up client (stage 8j) gets its own AI preparer, ai-<client ID>, as the first one does; one AI member per client.
+// - The 50.00 card break has no receipt in the records, so the AI preparer cannot draft an entry for it (record_expense needs a document); it can only report it or ask.
+// - No close day is set, so the twice-daily schedule leaves the client alone; a person starts the month.

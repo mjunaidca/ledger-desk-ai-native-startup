@@ -1,0 +1,4 @@
+Mon Dec 14 07:52:17 UTC 2026
+Dev branch br-steep-glitter-aw94ew1n: confirmed. Read-only transaction.
+sign-in members: [{"role":"owner","people":1,"passkeys":1},{"role":"reviewer","people":1,"passkeys":1}]
+door members: [{"role":"owner","kind":"human","members":1,"passkeys":1},{"role":"preparer","kind":"ai","members":1,"passkeys":0},{"role":"reviewer","kind":"human","members":1,"passkeys":1}]

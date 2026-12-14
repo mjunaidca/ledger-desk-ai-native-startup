@@ -1,0 +1,240 @@
+// The customer door, wired into the Worker (step 20, stage 8): sign-in (Better Auth at /api/auth/*),
+// the approval page (/approve, /resume), the small API (/api/v1/*) and the two channels (/channels/*).
+//
+// It is on only when every core setting is there: both databases (Hyperdrive), the two secrets and the
+// product's own https origin. Without them the Worker answers 404 on these paths, as it did before step 20,
+// so a half-set-up Worker never signs anyone in with a placeholder secret. Each channel is on only with
+// all of its own settings, the evidence bucket and speech to text: a file is kept, and a voice note's
+// words saved, before anything else happens to a message.
+//
+// Each request gets its own connections, closed when it is answered. Nothing here decides who may do
+// what: the tenant module, the role table, the door and the coordinator do, as tested in their own files.
+import { apiV1 } from "./api/v1";
+import { describeLink } from "./approval/describe";
+import { approvalPage } from "./approval/page";
+import { createAuth, type LedgerAuth } from "./auth/auth";
+import { betterAuthChallenges, betterAuthPasskeys, createStepUp } from "./auth/step-up";
+import { resolveCaller } from "./auth/tenant";
+import { clientDocumentVia, receiveVia } from "./channels/client-document";
+import { handleInbound } from "./channels/handle";
+import type { Channel } from "./channels/inbound";
+import { confirmLink } from "./channels/links";
+import { postgresChannelStore } from "./channels/postgres-store";
+import { channelRoutes } from "./channels/routes";
+import { authPoolOver } from "./db/auth-connection";
+import { recordsOver } from "./db/records-connection";
+import { nativeLedgerAdapter } from "./dsor/adapters/native-postgres";
+import { r2Keep, telegramConnect, telegramMedia, telegramSend, whatsappMedia, whatsappSend, whisperTranscribe } from "./dsor/adapters/channels/messaging";
+import { createDoor } from "./dsor/door";
+import { postgresStore } from "./dsor/records/postgres-store";
+import type { Caller } from "./dsor/types";
+import type { MonthKey } from "./month/contract";
+import { matterIdFor } from "./month/ids";
+import { startMonthAs, startMonthIn } from "./month/start";
+import { postgresCaseFile } from "./ssor/postgres-case-file";
+import { admittedRules } from "./rules/admitted";
+import type { CloseReply } from "./worker/contract";
+
+// The Worker's own fetch, called as a plain function. Cloudflare refuses fetch called as a method of
+// another object ("Illegal invocation"), which is how the channel adapters call it (c.fetch(...)).
+// Found live on staging, 14 December 2026: connecting Telegram answered 502 with that error.
+export const outboundFetch: typeof fetch = (input, init) => fetch(input, init);
+
+type Handler = { handle(request: Request): Promise<Response | null> };
+
+/** The five settings without which none of the door is served. */
+export const CORE_SETTINGS = ["AUTH_DB", "RECORDS_DB", "BETTER_AUTH_SECRET", "LINK_SECRET", "APP_ORIGIN"] as const;
+/** A secret shorter than this is a placeholder, not a secret. */
+const MIN_SECRET = 32;
+/** The WhatsApp Graph API version, a setting (the founder's pick D, 14 December 2026). */
+const DEFAULT_GRAPH_VERSION = "v27.0";
+
+/** Sign-in's own routes go to Better Auth; every other path to the one part that owns it, or to nobody. */
+export function composeApp(p: { auth: { handler(request: Request): Promise<Response> }; api: Handler; page: Handler; channels?: Handler }): Handler {
+  return {
+    async handle(request) {
+      if (new URL(request.url).pathname.startsWith("/api/auth/")) return p.auth.handler(request);
+      for (const part of [p.api, p.page, p.channels]) {
+        const res = part ? await part.handle(request) : null;
+        if (res) return res;
+      }
+      return null;
+    },
+  };
+}
+
+const set = (v: unknown): v is string => typeof v === "string" && v.length > 0;
+
+/** Which channels have every setting they need. Both also need the evidence bucket and speech to text. */
+export function channelsOn(env: Env): Record<Channel, boolean> {
+  const common = Boolean(env.EVIDENCE) && Boolean(env.AI);
+  return {
+    whatsapp: common && [env.WHATSAPP_TOKEN, env.WHATSAPP_PHONE_NUMBER_ID, env.WHATSAPP_APP_SECRET, env.WHATSAPP_VERIFY_TOKEN].every(set),
+    telegram: common && [env.TELEGRAM_BOT_TOKEN, env.TELEGRAM_SECRET].every(set),
+  };
+}
+
+/** The product's own origin, only as plain https with no path or user; a passkey is bound to it. */
+function originOf(v: unknown): string | null {
+  if (!set(v)) return null;
+  try {
+    const u = new URL(v);
+    if (u.protocol !== "https:" || u.username || u.password || (u.pathname !== "/" && u.pathname !== "") || u.search || u.hash || v.replace(/\/$/, "") !== u.origin) return null;
+    return u.origin;
+  } catch {
+    return null;
+  }
+}
+
+type Coordinator = ReturnType<Env["COORDINATOR"]["get"]>;
+type Chat = { askAsIn(person: Caller, key: MonthKey, input: { text: string; requestId: string }): Promise<CloseReply> };
+
+export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void }): Handler | null {
+  const origin = originOf(env.APP_ORIGIN);
+  if (!env.AUTH_DB || !env.RECORDS_DB || !origin) return null;
+  if (!set(env.BETTER_AUTH_SECRET) || env.BETTER_AUTH_SECRET.length < MIN_SECRET) return null;
+  if (!set(env.LINK_SECRET) || env.LINK_SECRET.length < MIN_SECRET) return null;
+  const authUrl = env.AUTH_DB.connectionString;
+  const recordsUrl = env.RECORDS_DB.connectionString;
+  const authSecret = env.BETTER_AUTH_SECRET;
+  const linkSecret = env.LINK_SECRET;
+  const on = channelsOn(env);
+
+  return {
+    async handle(request) {
+      // Opened for this request only, and closed once it is answered (or after, for work the channels finish later).
+      const authDb = authPoolOver(authUrl);
+      const records = recordsOver(recordsUrl);
+      let later: Promise<unknown> | undefined;
+      try {
+        const auth: LedgerAuth = createAuth({ database: authDb as never, secret: authSecret, baseURL: origin });
+        const store = postgresStore(records);
+        const caller = (headers: Headers) => resolveCaller(auth, headers, store);
+        const assigned = (firmId: string, userId: string, clientId: string) => store.assigned(firmId, userId, clientId);
+        const coordinator = (firmId: string): Coordinator => env.COORDINATOR.get(env.COORDINATOR.idFromName(`firm:${firmId}`));
+        // A conversation is about one client's month; the worker binds it to that desk on first use (askAsIn).
+        const chat = (person: Caller, desk: { clientId: string; month: string }, conversation: string, input: { text: string; requestId: string }) =>
+          (env.CLOSE_WORKER.get(env.CLOSE_WORKER.idFromName(conversation)) as unknown as Chat).askAsIn(person, { firmId: person.firmId, ...desk }, input);
+        const channels = postgresChannelStore(records);
+
+        const api = apiV1({
+          origin,
+          caller,
+          assigned,
+          myClients: async (firmId, userId) => {
+            const rows = await records.tx(firmId, (q) => q("SELECT client_id FROM door_assignments WHERE firm_id = $1 AND user_id = $2 ORDER BY client_id", [firmId, userId]));
+            return rows.map((r) => String(r.client_id));
+          },
+          coordinator: (firmId) => {
+            const co = coordinator(firmId);
+            return { brief: (key: MonthKey) => co.brief(key), openPages: (key: MonthKey) => co.openPages(key), stop: (by: string) => co.stop(by) };
+          },
+          start: (person, clientId, month) => startMonthAs({ store, start: (key) => startMonthIn(env, key) }, person, clientId, month),
+          confirmChannel: (person, channel, code) => confirmLink(channels, person, channel, code, Date.now()),
+          chat,
+        });
+
+        const page = approvalPage({
+          origin,
+          caller,
+          stepUp: createStepUp({ rpID: new URL(origin).hostname, origin, passkeys: betterAuthPasskeys(auth), challenges: betterAuthChallenges(auth), now: () => new Date() }),
+          linkSecret,
+          now: () => Date.now(),
+          assigned,
+          follow: (firmId, token, decision) => coordinator(firmId).followLink(token, decision),
+          resume: (firmId, month, by) => coordinator(firmId).resumeMonth({ firmId, ...month }, by),
+          stillOpen: async (firmId, month, token) => (await coordinator(firmId).openPages({ firmId, ...month })).some((p) => p.token === token),
+          // What the reviewer decides, read from the month's own records (stage 8k): balances, breaks left out, entries and the AI preparer's words.
+          describe: async (firmId, c) => {
+            const key = { firmId, clientId: c.clientId, month: c.month };
+            const [workpapers, proposals, caseRecords] = [
+              await store.workpapersFor(firmId, c.clientId, c.month),
+              await store.proposalsFor(firmId, c.clientId, c.month),
+              await postgresCaseFile(records).records(firmId, matterIdFor(key)),
+            ];
+            const said = caseRecords.map((r) => r.body as { step?: string; said?: unknown }).findLast((b) => b?.step === "prepare-entries" && typeof b.said === "string")?.said as string | undefined;
+            return describeLink(c, { workpapers, proposals, ...(said !== undefined ? { said } : {}) });
+          },
+        });
+
+        let routes: Handler | undefined;
+        if (on.whatsapp || on.telegram) {
+          const wa = on.whatsapp ? { token: env.WHATSAPP_TOKEN!, phoneNumberId: env.WHATSAPP_PHONE_NUMBER_ID!, version: env.WHATSAPP_GRAPH_VERSION || DEFAULT_GRAPH_VERSION, fetch: outboundFetch } : null;
+          const tg = on.telegram ? { token: env.TELEGRAM_BOT_TOKEN!, fetch: outboundFetch } : null;
+          const door = createDoor({
+            store,
+            adapterFor: (_books, name) => {
+              if (name === "native-postgres") return nativeLedgerAdapter(records.ledger);
+              throw new Error("A message cannot open this client's books.");
+            },
+            rules: admittedRules(),
+            linkSecret,
+            now: () => new Date(),
+          });
+          const off = (channel: Channel) => new Error(`${channel} is not set up on this Worker.`);
+          const inner = channelRoutes({
+            whatsappAppSecret: on.whatsapp ? env.WHATSAPP_APP_SECRET! : "",
+            whatsappVerifyToken: on.whatsapp ? env.WHATSAPP_VERIFY_TOKEN! : "",
+            telegramSecret: on.telegram ? env.TELEGRAM_SECRET! : "",
+            ...(tg ? { connectTelegram: () => telegramConnect(tg)(`${origin}/channels/telegram`, env.TELEGRAM_SECRET!) } : {}),
+            waitUntil: (p) => {
+              later = later ? Promise.all([later, p]) : p;
+            },
+            handle: (m) =>
+              handleInbound(
+                {
+                  store: channels,
+                  members: store,
+                  clientOf: async (firmId, userId) => {
+                    const rows = await records.tx(firmId, (q) => q("SELECT client_id FROM door_assignments WHERE firm_id = $1 AND user_id = $2 ORDER BY client_id LIMIT 2", [firmId, userId]));
+                    // A client's owner is assigned to exactly one client; anything else is not guessed.
+                    return rows.length === 1 ? String(rows[0]!.client_id) : null;
+                  },
+                  fetchMedia: (channel, ref) => {
+                    if (channel === "whatsapp" && wa) return whatsappMedia(wa)(ref);
+                    if (channel === "telegram" && tg) return telegramMedia(tg)(ref);
+                    throw off(channel);
+                  },
+                  keep: r2Keep(env.EVIDENCE!),
+                  transcribe: whisperTranscribe(env.AI!),
+                  chat,
+                  receive: receiveVia(door),
+                  clientDocument: clientDocumentVia(door),
+                  send: (channel, to, text) => {
+                    if (channel === "whatsapp" && wa) return whatsappSend(wa)(to, text);
+                    if (channel === "telegram" && tg) return telegramSend(tg)(to, text);
+                    throw off(channel);
+                  },
+                  appOrigin: origin,
+                  now: () => Date.now(),
+                },
+                m,
+              ),
+          });
+          // A channel that is off is not there at all.
+          routes = {
+            handle: async (request) => {
+              const path = new URL(request.url).pathname;
+              if ((path === "/channels/whatsapp" && !on.whatsapp) || (path === "/channels/telegram" && !on.telegram)) return null;
+              return inner.handle(request);
+            },
+          };
+        }
+
+        return await composeApp({ auth, api, page, ...(routes ? { channels: routes } : {}) }).handle(request);
+      } finally {
+        const close = async () => {
+          await later?.catch(() => undefined);
+          await Promise.allSettled([records.close(), authDb.end()]);
+        };
+        ctx.waitUntil(close());
+      }
+    },
+  };
+}
+
+// Assumed by Claude
+// - A short secret (under 32 characters) is a placeholder; the set-up commands make 40-character ones.
+// - describe() reads the month's workpapers, proposals and the AI preparer's words from the records for each page load (stage 8k); a page is opened rarely, so three reads are fine.
+// - A client's owner is assigned to exactly one client; with two or none, their documents are refused rather than guessed.
+// - The Worker's own fetch is used for WhatsApp and Telegram; Cloudflare's outbound limits were not checked here.

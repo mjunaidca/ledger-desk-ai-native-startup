@@ -1,0 +1,75 @@
+ledger-desk-staging, Workers Logs (cf o11y telemetry query), 08:25 UTC to 2026-12-14T08:45:08.442Z. Read-only. Only time, path, status, outcome and duration are kept.
+Events: 72. With an error or exception outcome: 0.
+
+08:25:41.527  fetch  GET  /api/auth/get-session  200  ok  1566ms
+08:29:08.100  fetch  GET  /api/auth/get-session  200  ok  920ms
+08:29:12.010  fetch  GET  /api/auth/get-session  200  ok  944ms
+08:29:34.869  fetch  GET  /api/auth/get-session  200  ok  929ms
+08:29:35.004  fetch  GET  /api/auth/organization/list  200  ok  1307ms
+08:29:36.199  fetch  GET  /api/v1/clients  401  ok  186ms  (Claude, curl)
+08:29:37.339  fetch  GET  /api/v1/me  200  ok  2422ms
+08:29:40.419  fetch  GET  /api/v1/clients  200  ok  3065ms
+08:29:44.161  jsrpc  FirmCoordinator  openPages  ok  140ms
+08:29:44.216  fetch  GET  /api/v1/months/madeup-hvac-1/2026-11/approval-links  200  ok  3771ms
+08:29:44.479  jsrpc  FirmCoordinator  openPages+brief  ok  484ms
+08:29:44.562  fetch  GET  /api/v1/months/madeup-hvac-1/2026-11  404  ok  4107ms
+08:31:15.183  fetch  GET  /api/v1/clients  401  ok  471ms  (Claude, curl)
+08:31:32.187  fetch  GET  /api/auth/get-session  canceled  526ms
+08:31:33.149  fetch  GET  /api/auth/get-session  200  ok  868ms
+08:31:33.799  fetch  GET  /api/auth/organization/list  200  ok  1315ms
+08:31:35.560  fetch  GET  /api/v1/me  200  ok  2396ms
+08:31:38.643  fetch  GET  /api/v1/clients  200  ok  3065ms
+08:31:41.840  fetch  GET  /api/v1/months/madeup-hvac-1/2026-11/approval-links  200  ok  3168ms
+08:31:42.057  jsrpc  FirmCoordinator  brief  ok  459ms
+08:31:42.057  jsrpc  FirmCoordinator  openPages  ok  412ms
+08:31:42.133  fetch  GET  /api/v1/months/madeup-hvac-1/2026-11  404  ok  3475ms
+08:31:46.403  fetch  GET  /api/auth/get-session  200  ok  907ms
+08:32:09.265  fetch  GET  /api/auth/get-session  200  ok  856ms
+08:32:28.698  fetch  GET  /api/auth/get-session  200  ok  876ms
+08:33:16.018  fetch  GET  /api/auth/get-session  200  ok  886ms
+08:35:09.659  fetch  GET  /api/v1/clients  200  ok  2941ms
+08:35:20.992  fetch  GET  /api/auth/get-session  200  ok  1105ms
+08:35:21.178  fetch  GET  /api/auth/organization/list  200  ok  1288ms
+08:35:23.380  fetch  GET  /api/v1/me  200  ok  2363ms
+08:35:26.416  fetch  GET  /api/v1/clients  200  ok  2949ms
+08:35:27.615  fetch  GET  /api/auth/get-session  200  ok  870ms
+08:35:29.544  fetch  GET  /api/v1/months/madeup-hvac-1/2026-11/approval-links  200  ok  3091ms
+08:35:29.746  jsrpc  FirmCoordinator  brief  ok  449ms
+08:35:29.746  jsrpc  FirmCoordinator  openPages  ok  394ms
+08:35:29.822  fetch  GET  /api/v1/months/madeup-hvac-1/2026-11  404  ok  3379ms
+08:35:34.069  fetch  GET  /api/auth/get-session  200  ok  905ms
+08:35:42.615  fetch  GET  /api/auth/get-session  200  ok  877ms
+08:35:47.594  jsrpc  FirmCoordinator  openPages  ok  117ms
+08:35:47.663  fetch  GET  /api/v1/months/madeup-hvac-1/2026-11/approval-links  200  ok  3041ms
+08:35:48.148  jsrpc  FirmCoordinator  brief  ok  413ms
+08:35:48.221  fetch  GET  /api/v1/months/madeup-hvac-1/2026-11  404  ok  3396ms
+08:35:51.728  jsrpc  FirmCoordinator  mayStart  ok  118ms
+08:35:52.158  jsrpc  FirmCoordinator  acquire  ok  450ms
+08:35:55.475  jsrpc  FirmCoordinator  release  ok  135ms
+08:35:56.524  fetch  POST  /api/v1/months/madeup-hvac-1/2026-11/start  202  ok  8997ms
+08:35:58.776  jsrpc  FirmCoordinator  work  ok  1230ms
+08:35:59.339  queue  ok  624ms
+08:35:59.513  jsrpc  FirmCoordinator  notify  ok  421ms
+08:35:59.631  fetch  GET  /api/v1/months/madeup-hvac-1/2026-11/approval-links  200  ok  3079ms
+08:36:00.503  jsrpc  FirmCoordinator  brief  ok  1049ms
+08:36:00.534  fetch  GET  /api/v1/months/madeup-hvac-1/2026-11  200  ok  3984ms
+08:36:05.299  jsrpc  FirmCoordinator  work  ok  6480ms
+08:36:05.299  jsrpc  FirmCoordinator  openPages  ok  5753ms
+08:36:15.781  jsrpc  FirmCoordinator  work  ok  10433ms
+08:36:16.818  jsrpc  FirmCoordinator  work  ok  989ms
+08:36:18.333  jsrpc  FirmCoordinator  devWorld  ok  897ms
+08:36:18.357  jsrpc  FirmCoordinator  mayStart  ok  36ms
+08:36:20.660  alarm  CloseWorker  ok  2195ms
+08:36:20.701  jsrpc  CloseWorker  devWorld+mayStart+charge+askForMonth  ok  3428ms
+08:36:20.701  alarm  CloseWorker  ok  75ms
+08:36:20.708  jsrpc  FirmCoordinator  charge  ok  40ms
+08:36:21.631  jsrpc  FirmCoordinator  work  ok  881ms
+08:36:24.855  jsrpc  FirmCoordinator  work  ok  3173ms
+08:36:32.735  jsrpc  FirmCoordinator  work  ok  7833ms
+08:37:09.388  jsrpc  FirmCoordinator  work  ok  36612ms
+08:39:48.276  fetch  GET  /api/auth/get-session  200  ok  938ms
+08:40:14.265  fetch  GET  /api/auth/get-session  200  ok  932ms
+08:40:22.532  fetch  GET  /api/auth/get-session  200  ok  914ms
+08:41:14.697  fetch  GET  /api/auth/get-session  200  ok  877ms
+08:41:22.815  fetch  GET  /api/auth/get-session  200  ok  884ms
+08:42:09.609  workflow  MonthlyClose  work+(this)+do+work+(this)+do+work+(this)+do+work+askForMonth+work+(this)+do+work+(this)+do+work+(this)+do+work+(this)+do+waitForEvent+run+do  canceled  372185ms

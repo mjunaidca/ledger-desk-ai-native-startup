@@ -1,5 +1,6 @@
 // Step 19, the Workflow's edges: what the first set of tests (workflow.test.ts) did not ask.
 // Model answers are recorded: no key and no model call. Everything is made up.
+import { prepareFor } from "../../src/month/prepare";
 import { env, introspectWorkflowInstance, runInDurableObject } from "cloudflare:test";
 import { afterEach, describe, expect, it } from "vitest";
 import type { Coordinator, MonthView, MonthWorld, WorkInput, WorkStep } from "../../src/month/contract";
@@ -347,7 +348,7 @@ describe("exceptions: each has its own link and its own answer", () => {
 });
 
 describe("the month's worker (job 5): it drafts, the Workflow carries on", () => {
-  const ask = "Prepare this month's entries.";
+  const ask = prepareFor({ clientId: CLIENT_1, month: MONTH });
   const expense = {
     toolCall: {
       name: "record_expense",
@@ -393,10 +394,11 @@ describe("the month's worker (job 5): it drafts, the Workflow carries on", () =>
     expect(v.doorDecisions.filter((d) => d.operation === "execute")).toEqual([]);
     const said = v.records.find((rec) => rec.body.step === "prepare-entries");
     expect(String(said?.body.said)).not.toContain(batch(v));
-    // The worker made no link of its own: the month's one link is the Workflow's.
+    // The worker made no link of its own: the month's one link is the Workflow's. Since step 20 (C+)
+    // the chat has no table of links at all, and neither tool exists in it.
     const ns = (env as Env).CLOSE_WORKER;
-    const requests = await runInDurableObject(ns.get(ns.idFromName(`month:${r.id}`)), (_o, state) => state.storage.sql.exec("SELECT count(*) AS n FROM approval_requests").one().n);
-    expect(requests).toBe(0);
+    const tables = await runInDurableObject(ns.get(ns.idFromName(`month:${r.id}`)), (_o, state) => state.storage.sql.exec("SELECT count(*) AS n FROM sqlite_master WHERE name = 'approval_requests'").one().n);
+    expect(tables).toBe(0);
     expect(said?.origin).toBe("inferred");
   });
 });

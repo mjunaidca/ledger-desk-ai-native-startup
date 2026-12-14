@@ -1,0 +1,69 @@
+Stage 6 guards broken on purpose, 2026-12-14T02:13:19Z. Each break is undone before the next.
+
+== BREAK 1: speaker's role not checked (AI's role used) (src/tools/index.ts)
+     × a viewer can still read where the month stands 6ms
+     × a speaker not assigned to the client named is refused 1ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  2 failed | 8 passed (10)
+
+== BREAK 2: speaker's assignment not checked (src/tools/index.ts)
+     × a speaker not assigned to the client named is refused 6ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 9 passed (10)
+
+== BREAK 3: speaker's firm not compared (src/tools/index.ts)
+      Tests  10 passed (10)
+
+== BREAK 4: conversation not bound to one person (src/worker/close-worker.ts)
+     × another person of the same firm cannot speak in it, and nothing runs 94ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 9 passed (10)
+
+== BREAK 5: conversation does not pass the speaker to tools (src/worker/close-worker.ts)
+     × a viewer's chat runs the tool, but the tool refuses the viewer: no month starts 71ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 9 passed (10)
+
+== BREAK 6: API role table skipped (src/api/v1.ts)
+     × a preparer starts the month; a viewer cannot 473ms
+     × the month's own approval link is shown as the page's address; the API opens none 457ms
+     × anyone on the firm's staff except a viewer can pull the stop switch 473ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  3 failed | 12 passed (15)
+
+== BREAK 7: API assignment skipped (src/api/v1.ts)
+     × not assigned to the client: refused 535ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 14 passed (15)
+
+== BREAK 8: API takes the firm from the query (src/api/v1.ts)
+      Tests  15 passed (15)
+
+== BREAK 9: API origin not checked (src/api/v1.ts)
+     × a press from another website is refused, even with the person's cookie 488ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 14 passed (15)
+
+== BREAK 10: chat conversation named by the body's ID only (src/api/v1.ts)
+     × the conversation is named after the signed-in person and firm; the text goes in as data 493ms
+     × two people using the same conversation ID reach two different conversations 484ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  2 failed | 13 passed (15)
+
+Restored:       Tests  25 passed (25)
+
+FINDINGS: breaks 3 and 8 went unnoticed.
+- Break 3: a firm B speaker was refused anyway, by the assignment check, so the firm check itself was untested. The test now names firm B's own client and expects the firm refusal.
+- Break 8: the test looked only at which firm's coordinator was called, not at the firm inside the month it named. It now checks both.
+
+== BREAK 3 (redo): speaker's firm not compared
+     × a speaker from another firm is refused, whatever the AI's firm 5ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 9 passed (10)
+
+== BREAK 8 (redo): API takes the firm from the query
+     × a firm in the query, a header or the body is never read: firm B's preparer reaches only firm B 512ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 14 passed (15)
+
+Restored:       Tests  25 passed (25)

@@ -1,0 +1,4 @@
+     × the month's own approval link is shown as the page's address; the API opens none 426ms
+     × a month waiting for its signature shows the signing page, with decision=sign 424ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  2 failed | 18 passed (20)

@@ -1,0 +1,8 @@
+TSC-OK
+allowed  B1 src/tools/get-spend.ts: a tool imports "../data/sample-books"; tools may reach records only through src/dsor/ (the door) (allowed until step 18: step 16's read-only tool adds up made-up books kept in code; step 18 moves it behind the DSoR door)
+architecture check passed (1 known exception(s))
+ Test Files  21 passed (21)
+      Tests  282 passed (282)
+Mon Dec 14 11:15:58 UTC 2026
+ Test Files  53 passed (53)
+      Tests  793 passed (793)

@@ -11,9 +11,8 @@ import type { CloseWorker } from "../worker/contract";
 import type { Halt, MonthKey, Told, Wait, WorkInput, WorkStep } from "./contract";
 import { workflowIdFor } from "./ids";
 import { nudgeOutbox } from "./outbox";
+import { prepareFor } from "./prepare";
 
-/** What the month's worker is asked. Fixed words: nothing from a document or a person is put in here. */
-export const PREPARE = "Prepare this month's entries.";
 const NO_RETRY = { retries: { limit: 0, delay: 0 } };
 /** How often, and how many times, the books are read for a post that may still land. No adapter may need longer than this in all. */
 const SETTLE_AGAIN = "5 minutes";
@@ -75,7 +74,7 @@ export class MonthlyClose extends WorkflowEntrypoint<Env, MonthKey> {
       const id = workflowIdFor(key);
       const worker = this.env.CLOSE_WORKER.get(this.env.CLOSE_WORKER.idFromName(`month:${id}`)) as unknown as CloseWorker;
       // The same request ID again returns the same answer, so a retry asks the model nothing twice.
-      return work("note-preparation", { said: await worker.askForMonth(key, { text: PREPARE, requestId: `${id}:prepare` }) });
+      return work("note-preparation", { said: await worker.askForMonth(key, { text: prepareFor(key), requestId: `${id}:prepare` }) });
     });
     if (prepared.halt) return prepared.halt;
 

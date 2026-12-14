@@ -1,0 +1,4 @@
+     × a dev client's made-up statements, set by the database's owner, are its month's documents; other clients get none 64ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected {} to deeply equal { c1: [ { id: 'doc-R01', …(7) } ] }
+      Tests  1 failed | 9 passed (10)

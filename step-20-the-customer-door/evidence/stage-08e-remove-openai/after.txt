@@ -1,0 +1,598 @@
+Mon Dec 14 04:41:43 UTC 2026
+Node v24.18.0. @openai/agents, @openai/agents-extensions, @ai-sdk/anthropic and ai uninstalled; src/sdk-worker.ts deleted.
+
+===== npm run test:workers
+
+> test:workers
+> vitest run
+
+
+ RUN  v4.1.12 ~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product
+
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = NonRetryableError: This Workflow's ID is not its month's.
+    at MonthlyClose.run (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/monthly-close.ts:32:56)
+    at file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:595:100
+    at patchAndRunWithHandlerContext (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:264:29)
+    at Wrapper.run (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:595:46)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = NonRetryableError: There is no case file for this month.
+    at MonthlyClose.run (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/monthly-close.ts:39:27)
+uncaught exception; source = Uncaught (in promise); stack = Error: This coordinator belongs to another firm.
+    at FirmCoordinator.own (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:81:41)
+    at FirmCoordinator.atDesk (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:406:10)
+    at run (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:441:28)
+    at FirmCoordinator.work (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:447:41)
+    at file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: This coordinator belongs to another firm.
+    at FirmCoordinator.own (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:81:41)
+    at FirmCoordinator.devWorld (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:525:10)
+    at file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: This coordinator belongs to another firm.
+    at FirmCoordinator.own (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:81:41)
+    at FirmCoordinator.atDesk (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:406:10)
+    at run (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:441:28)
+    at FirmCoordinator.work (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:447:41)
+    at file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: test: the post's step died
+    at FirmCoordinator.die (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:451:31)
+    at FirmCoordinator.dieNow (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:400:10)
+    at beforePost (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:384:57)
+    at Proxy.<anonymous> (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/worker/dev-world.ts:68:117)
+    at Object.after (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/dsor/door.ts:599:41)
+    at async run (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/dsor/door.ts:149:23)
+    at async MonthDesk.postEntries (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/work.ts:283:17)
+    at async FirmCoordinator.atDesk (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:416:14)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: test: the post's step died
+    at FirmCoordinator.die (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:451:31)
+    at FirmCoordinator.dieNow (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:400:10)
+    at beforePost (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:384:57)
+    at Proxy.<anonymous> (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/worker/dev-world.ts:68:117)
+    at Object.after (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/dsor/door.ts:599:41)
+    at async run (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/dsor/door.ts:149:23)
+    at async MonthDesk.postEntries (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/work.ts:283:17)
+    at async FirmCoordinator.atDesk (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:416:14)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: test: the post's step died
+    at FirmCoordinator.die (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:451:31)
+    at FirmCoordinator.dieNow (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:400:10)
+    at beforePost (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:384:57)
+    at Proxy.<anonymous> (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/worker/dev-world.ts:68:117)
+    at Object.after (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/dsor/door.ts:599:41)
+    at async run (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/dsor/door.ts:149:23)
+    at async MonthDesk.postEntries (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/work.ts:283:17)
+    at async FirmCoordinator.atDesk (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:416:14)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = WorkflowTimeoutError: Execution timed out after 604860000ms
+    at Context.waitForEvent (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = WorkflowTimeoutError: Execution timed out after 604860000ms
+    at Context.waitForEvent (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+uncaught exception; source = Uncaught (in promise); stack = WorkflowTimeoutError: Execution timed out after 604860000ms
+    at Context.waitForEvent (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+uncaught exception; source = Uncaught (in promise); stack = WorkflowTimeoutError: Execution timed out after 604860000ms
+    at Context.waitForEvent (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+uncaught exception; source = Uncaught (in promise); stack = WorkflowTimeoutError: Execution timed out after 604860000ms
+    at Context.waitForEvent (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+uncaught exception; source = Uncaught (in promise); stack = WorkflowTimeoutError: Execution timed out after 604860000ms
+    at Context.waitForEvent (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+uncaught exception; source = Uncaught (in promise); stack = WorkflowTimeoutError: Execution timed out after 604860000ms
+    at Context.waitForEvent (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+uncaught exception; source = Uncaught (in promise); stack = WorkflowTimeoutError: Execution timed out after 604860000ms
+    at Context.waitForEvent (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+uncaught exception; source = Uncaught (in promise); stack = WorkflowTimeoutError: Execution timed out after 604860000ms
+    at Context.waitForEvent (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+uncaught exception; source = Uncaught (in promise); stack = WorkflowTimeoutError: Execution timed out after 604860000ms
+    at Context.waitForEvent (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+uncaught exception; source = Uncaught (in promise); stack = WorkflowTimeoutError: Execution timed out after 604860000ms
+    at Context.waitForEvent (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+uncaught exception; source = Uncaught (in promise); stack = WorkflowTimeoutError: Execution timed out after 604860000ms
+    at Context.waitForEvent (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+uncaught exception; source = Uncaught (in promise); stack = WorkflowTimeoutError: Execution timed out after 604860000ms
+    at Context.waitForEvent (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+uncaught exception; source = Uncaught (in promise); stack = WorkflowTimeoutError: Execution timed out after 604860000ms
+    at Context.waitForEvent (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+uncaught exception; source = Uncaught (in promise); stack = WorkflowTimeoutError: Execution timed out after 604860000ms
+    at Context.waitForEvent (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+uncaught exception; source = Uncaught (in promise); stack = WorkflowTimeoutError: Execution timed out after 604860000ms
+    at Context.waitForEvent (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+uncaught exception; source = Uncaught (in promise); stack = WorkflowTimeoutError: Execution timed out after 604860000ms
+    at Context.waitForEvent (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+uncaught exception; source = Uncaught (in promise); stack = WorkflowTimeoutError: Execution timed out after 604860000ms
+    at Context.waitForEvent (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+uncaught exception; source = Uncaught (in promise); stack = WorkflowTimeoutError: Execution timed out after 604860000ms
+    at Context.waitForEvent (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+uncaught exception; source = Uncaught (in promise); stack = WorkflowTimeoutError: Execution timed out after 604860000ms
+    at Context.waitForEvent (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+uncaught exception; source = Uncaught (in promise); stack = WorkflowTimeoutError: Execution timed out after 604860000ms
+    at Context.waitForEvent (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+uncaught exception; source = Uncaught (in promise); stack = WorkflowTimeoutError: Execution timed out after 604860000ms
+    at Context.waitForEvent (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+uncaught exception; source = Uncaught (in promise); stack = WorkflowTimeoutError: Execution timed out after 604860000ms
+    at Context.waitForEvent (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+uncaught exception; source = Uncaught (in promise); stack = WorkflowTimeoutError: Execution timed out after 604860000ms
+    at Context.waitForEvent (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: test: the post's step died
+    at FirmCoordinator.die (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:451:31)
+    at FirmCoordinator.dieNow (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:400:10)
+    at Object.afterPost (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:387:36)
+    at ~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/worker/dev-world.ts:64:42
+    at ~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/worker/dev-world.ts:47:19
+uncaught exception; source = Uncaught (in promise); stack = WorkflowTimeoutError: Execution timed out after 604860000ms
+    at Context.waitForEvent (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: test: the post's step died
+    at FirmCoordinator.die (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:451:31)
+    at FirmCoordinator.dieNow (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:400:10)
+    at Object.afterPost (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:387:36)
+    at ~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/worker/dev-world.ts:64:42
+    at ~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/worker/dev-world.ts:47:19
+uncaught exception; source = Uncaught (in promise); stack = Error: test: the post's step died
+    at FirmCoordinator.die (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:451:31)
+    at FirmCoordinator.dieNow (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:400:10)
+    at Object.afterPost (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:387:36)
+    at ~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/worker/dev-world.ts:64:42
+    at ~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/worker/dev-world.ts:47:19
+uncaught exception; source = Uncaught (in promise); stack = WorkflowTimeoutError: Execution timed out after 604860000ms
+    at Context.waitForEvent (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+uncaught exception; source = Uncaught (in promise); stack = Error: test: the post's step died
+    at FirmCoordinator.die (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:451:31)
+    at FirmCoordinator.dieNow (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:400:10)
+    at Object.afterPost (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:387:36)
+    at ~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/worker/dev-world.ts:64:42
+    at ~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/worker/dev-world.ts:47:19
+uncaught exception; exception = workerd/api/actor-state.c++:1268: failed: broken.outputGateBroken; jsg.Error: Aborting engine: User called restart
+stack: 1044540ff
+uncaught exception; exception = workerd/api/actor-state.c++:1268: failed: broken.outputGateBroken; jsg.Error: Aborting engine: User called restart
+stack: 1044540ff
+uncaught exception; exception = workerd/api/actor-state.c++:1268: failed: broken.outputGateBroken; jsg.Error: Aborting engine: User called restart
+stack: 1044540ff
+uncaught exception; source = Uncaught (in promise); stack = Error: the door could not be reached
+    at doWrapper (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2439:30)
+    at async Context.do (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2763:17)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; exception = workerd/api/actor-state.c++:1268: failed: broken.outputGateBroken; jsg.Error: Aborting engine: User called restart
+stack: 1061600ff
+uncaught exception; exception = workerd/api/actor-state.c++:1268: failed: broken.outputGateBroken; jsg.Error: Aborting engine: User called restart
+stack: 1061600ff
+uncaught exception; exception = workerd/api/actor-state.c++:1268: failed: broken.outputGateBroken; jsg.Error: Aborting engine: User called restart
+stack: 1061600ff
+An RPC result was not disposed properly. One of the RPC calls you made expects you to call dispose() on the return value, but you didn't do so. You cannot rely on the garbage collector for this because it may take arbitrarily long before actually collecting unreachable objects.
+uncaught exception; source = Uncaught (in promise); stack = Error: The month's worker cannot do this to the books.
+    at FirmCoordinator.shared (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:536:56)
+    at file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: This coordinator belongs to another firm.
+    at FirmCoordinator.own (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:81:41)
+    at FirmCoordinator.shared (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:534:10)
+    at file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; exception = workerd/api/actor-state.c++:1268: failed: broken.outputGateBroken; jsg.Error: test: the object was killed during a post
+stack: 1061600ff
+uncaught exception; source = Uncaught (in promise); stack = Error: test: the post's step died
+    at FirmCoordinator.die (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:451:31)
+    at FirmCoordinator.dieNow (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:400:10)
+    at beforePost (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:384:57)
+    at Proxy.<anonymous> (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/worker/dev-world.ts:68:117)
+    at Object.after (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/dsor/door.ts:599:41)
+    at async run (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/dsor/door.ts:149:23)
+    at async MonthDesk.postEntries (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/work.ts:283:17)
+    at async FirmCoordinator.atDesk (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:416:14)
+uncaught exception; source = Uncaught (in promise); stack = Error: test: the post's step died
+    at FirmCoordinator.die (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:451:31)
+    at FirmCoordinator.dieNow (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:400:10)
+    at Object.afterPost (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:387:36)
+    at ~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/worker/dev-world.ts:64:42
+    at ~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/worker/dev-world.ts:47:19
+uncaught exception; source = Uncaught (in promise); stack = Error: the books do not answer
+    at doWrapper (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2439:30)
+    at async Context.do (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2763:17)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: the door could not be reached
+    at doWrapper (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2439:30)
+    at async Context.do (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2763:17)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: test: the post's step died
+    at FirmCoordinator.die (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:451:31)
+    at FirmCoordinator.dieNow (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:400:10)
+    at Object.afterPost (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:387:36)
+    at ~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/worker/dev-world.ts:64:42
+    at ~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/worker/dev-world.ts:47:19
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; exception = workerd/api/actor-state.c++:1268: failed: broken.outputGateBroken; jsg.Error: Aborting engine: User called restart
+stack: 1061600ff
+uncaught exception; exception = workerd/api/actor-state.c++:1268: failed: broken.outputGateBroken; jsg.Error: Aborting engine: User called restart
+stack: 1061600ff
+An RPC result was not disposed properly. One of the RPC calls you made expects you to call dispose() on the return value, but you didn't do so. You cannot rely on the garbage collector for this because it may take arbitrarily long before actually collecting unreachable objects.
+uncaught exception; exception = workerd/api/actor-state.c++:1268: failed: broken.outputGateBroken; jsg.Error: Aborting engine: User called restart
+stack: 1061600ff
+uncaught exception; exception = workerd/api/actor-state.c++:1268: failed: broken.outputGateBroken; jsg.Error: Aborting engine: User called restart
+stack: 1061600ff
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = TypeError: The RPC receiver does not implement the method "entryArrived".
+    at getDurableObjectRPCProperty (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:517:42)
+    at async file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:368:21
+uncaught exception; source = Uncaught (in promise); stack = Error: There is no such entry in this month.
+    at MonthDesk.arrived (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/work.ts:448:85)
+    at async FirmCoordinator.atDesk (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:416:14)
+uncaught exception; source = Uncaught (in promise); stack = Error: There is no such entry in this month.
+    at MonthDesk.arrived (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/work.ts:448:85)
+    at async FirmCoordinator.atDesk (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:416:14)
+uncaught exception; source = Uncaught (in promise); stack = Error: This coordinator belongs to another firm.
+    at FirmCoordinator.own (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:81:41)
+    at FirmCoordinator.atDesk (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:406:10)
+    at ~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:502:44
+uncaught exception; source = Uncaught (in promise); stack = Error: This coordinator belongs to another firm.
+    at FirmCoordinator.own (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:81:41)
+    at FirmCoordinator.notify (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:297:10)
+    at file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: test: the post's step died
+    at FirmCoordinator.die (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:451:31)
+    at FirmCoordinator.dieNow (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:400:10)
+    at beforePost (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:384:57)
+    at Proxy.<anonymous> (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/worker/dev-world.ts:68:117)
+    at Object.after (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/dsor/door.ts:599:41)
+    at async run (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/dsor/door.ts:149:23)
+    at async MonthDesk.postEntries (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/work.ts:283:17)
+    at async FirmCoordinator.atDesk (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:416:14)
+uncaught exception; source = Uncaught (in promise); stack = Error: test: the post's step died
+    at FirmCoordinator.die (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:451:31)
+    at FirmCoordinator.dieNow (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:400:10)
+    at beforePost (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:384:57)
+    at Proxy.<anonymous> (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/worker/dev-world.ts:68:117)
+    at Object.after (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/dsor/door.ts:599:41)
+    at async run (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/dsor/door.ts:149:23)
+    at async MonthDesk.postEntries (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/work.ts:283:17)
+    at async FirmCoordinator.atDesk (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:416:14)
+uncaught exception; source = Uncaught (in promise); stack = WorkflowTimeoutError: Execution timed out after 604860000ms
+    at Context.waitForEvent (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+An RPC result was not disposed properly. One of the RPC calls you made expects you to call dispose() on the return value, but you didn't do so. You cannot rely on the garbage collector for this because it may take arbitrarily long before actually collecting unreachable objects.
+uncaught exception; source = Uncaught (in promise); stack = Error: The check could not finish 1 of 1 months. Nothing is recorded about them.
+    at checkFirm (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/check.ts:96:25)
+    at async FirmCoordinator.checkMonths (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:337:14)
+uncaught exception; source = Uncaught (in promise); stack = Error: This firm has no such client.
+    at FirmCoordinator.acquire (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:116:68)
+uncaught exception; source = Uncaught (in promise); stack = Error: This is not an amount in US dollars with at most six decimal places.
+    at toMicros (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/budget.ts:9:17)
+    at FirmCoordinator.charge (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:199:18)
+    at file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: A charge needs an amount above zero.
+    at FirmCoordinator.charge (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:200:28)
+    at file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: A charge needs an amount above zero.
+    at FirmCoordinator.charge (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:200:28)
+    at file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: This is not an amount in US dollars with at most six decimal places.
+    at toMicros (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/budget.ts:9:17)
+    at FirmCoordinator.charge (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:199:18)
+    at file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: This is not an amount in US dollars with at most six decimal places.
+    at toMicros (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/budget.ts:9:17)
+    at FirmCoordinator.charge (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:199:18)
+    at file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: This is not an amount in US dollars with at most six decimal places.
+    at toMicros (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/budget.ts:9:17)
+    at FirmCoordinator.charge (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:199:18)
+    at file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: This is not an amount in US dollars with at most six decimal places.
+    at toMicros (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/budget.ts:9:17)
+    at FirmCoordinator.charge (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:199:18)
+    at file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: Only a reviewer can let the firm's work go on.
+    at FirmCoordinator.resume (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:147:60)
+uncaught exception; source = Uncaught (in promise); stack = Error: Only a person of this firm can use the stop switch.
+    at FirmCoordinator.person (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:136:36)
+    at async FirmCoordinator.stop (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:143:5)
+uncaught exception; source = Uncaught (in promise); stack = Error: Only a person of this firm can use the stop switch.
+    at FirmCoordinator.person (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:136:36)
+    at async FirmCoordinator.resume (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:147:10)
+uncaught exception; source = Uncaught (in promise); stack = Error: Only a person of this firm can use the stop switch.
+    at FirmCoordinator.person (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:136:36)
+    at async FirmCoordinator.stop (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:143:5)
+uncaught exception; source = Uncaught (in promise); stack = Error: Only a person of this firm can use the stop switch.
+    at FirmCoordinator.person (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:136:36)
+    at async FirmCoordinator.resume (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:147:10)
+uncaught exception; source = Uncaught (in promise); stack = Error: This coordinator belongs to another firm.
+    at FirmCoordinator.own (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:81:41)
+    at FirmCoordinator.setUp (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:560:10)
+    at file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+An RPC result was not disposed properly. One of the RPC calls you made expects you to call dispose() on the return value, but you didn't do so. You cannot rely on the garbage collector for this because it may take arbitrarily long before actually collecting unreachable objects.
+uncaught exception; source = Uncaught (in promise); stack = Error: This coordinator belongs to another firm.
+    at FirmCoordinator.own (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:81:41)
+    at FirmCoordinator.standIn (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:233:10)
+    at file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: This coordinator belongs to another firm.
+    at FirmCoordinator.own (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:81:41)
+    at FirmCoordinator.standIn (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:233:10)
+    at file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; exception = workerd/api/actor-state.c++:1268: failed: broken.outputGateBroken; jsg.Error: Aborting engine: User called restart
+stack: 105aec0ff
+uncaught exception; exception = workerd/api/actor-state.c++:1268: failed: broken.outputGateBroken; jsg.Error: Aborting engine: User called restart
+stack: 105aec0ff
+An RPC result was not disposed properly. One of the RPC calls you made expects you to call dispose() on the return value, but you didn't do so. You cannot rely on the garbage collector for this because it may take arbitrarily long before actually collecting unreachable objects.
+uncaught exception; exception = workerd/api/actor-state.c++:1268: failed: broken.outputGateBroken; jsg.Error: Aborting engine: User called restart
+stack: 105aec0ff
+uncaught exception; exception = workerd/api/actor-state.c++:1268: failed: broken.outputGateBroken; jsg.Error: Aborting engine: User called restart
+stack: 105aec0ff
+uncaught exception; source = Uncaught (in promise); stack = Error: This coordinator belongs to another firm.
+    at FirmCoordinator.own (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:81:41)
+    at FirmCoordinator.resumeMonth (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:152:10)
+    at file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: test: the post's step died
+    at FirmCoordinator.die (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:451:31)
+    at FirmCoordinator.dieNow (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:400:10)
+    at Object.afterPost (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:387:36)
+    at ~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/worker/dev-world.ts:64:42
+    at ~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/worker/dev-world.ts:47:19
+uncaught exception; source = Uncaught (in promise); stack = Error: (instance.already_exists) Workflow instance with id "close-createonce-1797223363766" already exists
+    at createBindingError (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:1386:10)
+    at duplicateInstanceError (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:1438:10)
+    at WorkflowBinding.create (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4759:13)
+uncaught exception; source = Uncaught (in promise); stack = NonRetryableError: This Workflow's ID is not its month's.
+    at MonthlyClose.run (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/monthly-close.ts:32:56)
+    at file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:595:100
+    at patchAndRunWithHandlerContext (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:264:29)
+    at Wrapper.run (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:595:46)
+uncaught exception; source = Uncaught (in promise); stack = Error: This firm has no such client.
+    at FirmCoordinator.acquire (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/src/month/coordinator.ts:116:68)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+
+ Test Files  50 passed (50)
+      Tests  758 passed (758)
+   Start at  09:41:45
+   Duration  63.48s (transform 31.12s, setup 0ms, import 261.82s, tests 103.02s, environment 9ms)
+
+exit code: 0
+
+===== npm run test:ledger
+
+> test:ledger
+> vitest run --config vitest.native.config.ts
+
+
+ RUN  v4.1.12 ~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product
+
+
+ Test Files  19 passed (19)
+      Tests  264 passed (264)
+   Start at  09:42:49
+   Duration  38.52s (transform 1.24s, setup 0ms, import 4.09s, tests 201.86s, environment 4ms)
+
+exit code: 0
+
+===== npm run test:comparison
+
+> test:comparison
+> vitest run --config vitest.comparison.config.ts
+
+
+ RUN  v4.1.12 ~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product
+
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  09:43:39
+   Duration  9.26s (transform 3.18s, setup 0ms, import 8.02s, tests 170ms, environment 0ms)
+
+exit code: 0
+
+===== npm run typecheck
+
+> typecheck
+> tsc --noEmit
+
+exit code: 0
+
+===== npm run check:architecture
+
+> check:architecture
+> node scripts/check-architecture.mjs && node --test scripts/check-architecture-breaks.mjs
+
+allowed  B1 src/tools/get-spend.ts: a tool imports "../data/sample-books"; tools may reach records only through src/dsor/ (the door) (allowed until step 18: step 16's read-only tool adds up made-up books kept in code; step 18 moves it behind the DSoR door)
+architecture check passed (1 known exception(s))
+✔ a clean layout passes (121.567917ms)
+✔ B1: a tool that queries the database directly fails (113.884292ms)
+✔ B1: a tool that skips the door and imports an adapter fails (115.842584ms)
+✔ B2: a tool input that takes a company id fails (117.006292ms)
+✔ B2: a connector input that takes an organization id fails (113.228917ms)
+✔ B2: a tool input that takes a firm id fails (step 19, step 18 leftover 4) (115.918083ms)
+✔ B2: a connector input that takes a firm_id fails (step 19, step 18 leftover 4) (115.134417ms)
+✔ B3: a face that opens the database fails (113.492458ms)
+✔ B3: calling QuickBooks outside an adapter fails (112.075166ms)
+✔ B4: a key in source fails (116.275459ms)
+✔ a comment that mentions companyId does not fail (115.932209ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1421.75375
+exit code: 0
+
+===== npm audit (counts)
+all packages: 5 vulnerabilities (2 high, 3 critical)
+product packages only: found 0 vulnerabilities
+
+Assumed by Claude:
+- `npm test` was run as its two halves, so each has its own exit code.
+- The live Worker of 10 December still holds the old class until the next deploy; nothing was deployed here.

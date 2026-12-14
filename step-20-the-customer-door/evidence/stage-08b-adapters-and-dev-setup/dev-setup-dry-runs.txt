@@ -1,0 +1,58 @@
+Stage 8 part 2: the dev set-up runner (scripts/dev-setup-run.ts, bundled as the shell script does) run against a
+throwaway local PostgreSQL 16, 2026-12-14T03:31:01Z. No Neon, no Hyperdrive: those are the founder's run.
+
+Run 1, empty database, owner = a superuser: all six parts "added", both logins "added".
+Run 2, same database: everything "already there", logins "already there; password not changed", MADE= (empty),
+so the shell script would make no Hyperdrive config.
+
+Run 3, a fresh cluster, the database owned by a NON-superuser with CREATEROLE (as Neon's owner role is):
+- our own ledger: added
+- the door's records: added
+- the case file: added
+- sign-in's tables (Better Auth): added
+- the walls between sign-in and the records: added
+- WhatsApp and Telegram links: added
+- login ledger_worker: added
+- login ledger_auth_login: added
+
+What each login could then do (psql as that login):
+auth: SELECT count(*) FROM "user" => 0
+auth: SELECT count(*) FROM door_decisions => ERROR: permission denied for table door_decisions
+auth: SET ROLE ledger_app => ERROR: permission denied to set role "ledger_app"
+worker: SELECT count(*) FROM door_decisions => ERROR: permission denied for table door_decisions
+worker: SET ROLE ledger_app; SELECT count(*) FROM door_decisions => 0
+worker: SET ROLE ledger_app; SELECT count(*) FROM "user" => ERROR: permission denied for table user
+worker: SET ROLE ledger_app; SELECT channel_claim_message('telegram','x') => t
+worker: SET ROLE channel_router => ERROR: permission denied to set role "channel_router"
+
+Found on the way: in a cluster where firm_lister had been made by a superuser earlier, the non-superuser owner
+could not grant it ("permission denied to grant role firm_lister") and the run stopped at "the door's records"
+with nothing of that part kept. On Neon this happens only if those roles were made by another role than the
+owner you connect as.
+
+Assumed by Claude:
+- Neon's owner role behaves like a non-superuser with CREATEROLE that made the roles itself; not run on Neon yet.
+- zsh is not installed in Claude's cloud copy, so scripts/dev-setup.sh itself (the prompts and the cf calls) has not been run; only the Node part has.
+
+Run 4, the whole zsh script (scripts/dev-setup.sh) against that kind of database, with Cloudflare's cf replaced by a stand-in that prints its arguments with the password replaced by its length:
+
+Host: localhost
+Database: ledger_ns
+Database ledger_ns, as nonsuper (PostgreSQL 16.15)
+- our own ledger: added
+- the door's records: added
+- the case file: added
+- sign-in's tables (Better Auth): added
+- the walls between sign-in and the records: added
+- WhatsApp and Telegram links: added
+- login ledger_worker: added
+- login ledger_auth_login: added
+Hyperdrive for the door's records (ledger_worker):
+FAKE npx cf hyperdrive create --name ledger-desk-dev-records --origin-scheme postgresql --origin-host localhost --origin-port 5432 --origin-database ledger_ns --origin-user ledger_worker --origin-password [password, 40 characters]
+{"id":"fake-hyperdrive-id"}
+Hyperdrive for sign-in (ledger_auth_login):
+FAKE npx cf hyperdrive create --name ledger-desk-dev-auth --origin-scheme postgresql --origin-host localhost --origin-port 5432 --origin-database ledger_ns --origin-user ledger_auth_login --origin-password [password, 40 characters]
+{"id":"fake-hyperdrive-id"}
+Done. Paste the two IDs above to Claude (they are not secret).
+
+The script also refused a pooled address (host with -pooler) and stopped when the answer to 'Type dev' was 'prod'; nothing was run either time.

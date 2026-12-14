@@ -1,0 +1,120 @@
+Read-only checks against https://ledger-desk-staging.mr-junaid-ca.workers.dev, Mon Dec 14 06:46:48 UTC 2026
+
+===== 06:46:48 UTC  GET / (expect 200 HTML with Ledger Desk)
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ledger Desk</title>
+    <script type="module" crossorigin src="/assets/index-4ehzFcOX.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-D2IDRGrg.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
+
+[status 200] [type text/html] [0.360627s]
+
+
+===== 06:46:48 UTC  GET /sign-in (expect 200)
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ledger Desk</title>
+    <script type="module" crossorigin src="/assets/index-4ehzFcOX.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-D2IDRGrg.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
+
+[status 200] [type text/html] [0.057441s]
+
+
+===== 06:46:48 UTC  GET /api/v1/me (expect 401)
+{"error":"Not signed in."}
+[status 401] [type application/json] [1.970235s]
+
+
+===== 06:46:51 UTC  POST /api/v1/months/x/2026-11/start, Origin https://evil.example (expect 403 or 401)
+{"error":"This press did not come from our page."}
+[status 403] [type application/json] [0.047164s]
+
+
+===== 06:46:51 UTC  GET /approve, no link (expect 4xx, the Worker's own page)
+HTTP/2 200 
+date: Mon, 14 Dec 2026 06:46:51 GMT
+content-type: text/html; charset=utf-8
+content-length: 3458
+cache-control: no-store
+content-security-policy: default-src 'none'; script-src 'nonce-F8MoeOg1Gc6Ga+cCeAXU4Q=='; style-src 'nonce-F8MoeOg1Gc6Ga+cCeAXU4Q=='; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+referrer-policy: no-referrer
+x-content-type-options: nosniff
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=%2FyUY6sV8hG4En7Sw3%2FrvmWZkwmdh%2BBw%2BKP9uYoGIQEpHTxw4Jou5JsHArPer1UhZe%2F2gj2vak%2Fa9laBWqRTrlzyZi7n%2FntqZOO%2BiY%2BxXZyLHtCVtao9IPfc23XneMLEbp1Ju%2BL5wMIyKUthcPDOUVCDjDKJCPRDtM1R1jJktyQ%3D%3D"}]}
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+server: cloudflare
+cf-ray: a69b40fa99b27395-LHE
+alt-svc: h3=":443"; ma=86400
+
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ledger Desk: approve or sign</title>
+<style nonce="F8MoeOg1Gc6Ga+cCeAXU4Q==">body{font:16px/1.5 system-ui,sans-serif;max-width:40rem;margin:2rem auto;padding:0 1rem}button{font:inherit;padding:.6rem 1.2rem}button[disabled]{opacity:.5}#progress{min-height:1.5em;color:#444}li{margin:.2rem 0}</style>
+</head><body>
+<h1 id="title">Loading what you are asked to decide…</h1>
+<ul id="lines"></ul>
+<p id="progress" role="status" aria-live="polite"></p>
+<button id="go" disabled>Confirm with your passkey</button>
+<script nonce="F8MoeOg1Gc6Ga+cCeAXU4Q==">
+(() => {
+  const mode = "approve";
+  const q = new URLSearchParams(location.search);
+  const body = mode === "approve" ? { link: q.get("link"), decision: q.get("decision") } : { clientId: q.get("client"), month: q.get("month") };
+  const title = document.getElementById("title"), lines = document.getElementById("lines"), progress = document.getElementById("progress"), button = document.getElementById("go");
+  const say = (t) => { progress.textContent = t; };
+  const toBytes = (s) => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((s.length + 3) % 4)), (c) => c.charCodeAt(0));
+  const toText = (b) => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  const send = async (step, extra) => {
+    const res = await fetch("/" + mode + "/" + step, { method: "POST", headers: { "content-type": "application/json" }, credentials: "same-origin", body: JS
+
+===== 06:46:51 UTC  extra: GET /api/auth/get-session (sign-in is switched on; with no cookie this does not prove the database was read)
+null
+[status 200] [type application/json] [0.500224s]
+
+
+===== 06:46:51 UTC  extra: GET /live/usage (step 16 live routes must be off: 404)
+not found
+[status 404] [type text/plain;charset=UTF-8] [0.052933s]
+
+
+===== 06:46:51 UTC  extra: GET /channels/telegram (no channel set up: 404)
+not found
+[status 404] [type text/plain;charset=UTF-8] [0.044502s]
+
+
+NOTE: GET /approve gave 200, not the 4xx the plan expected. The code (src/approval/page.ts) serves the same empty page to everyone; the link is checked by the page's own call, POST /approve/begin. The three calls below check that refusal. Nobody is signed in, so they change nothing.
+
+===== 06:48:08 UTC  POST /approve/begin, our Origin, no link, not signed in (expect 401)
+{"error":"Not signed in."}
+[status 401] [type application/json]
+
+
+===== 06:48:09 UTC  POST /approve/begin, Origin https://evil.example (expect 403)
+{"error":"This press did not come from our page."}
+[status 403] [type application/json]
+
+
+===== 06:48:09 UTC  POST /resume/begin, our Origin, not signed in (expect 401)
+{"error":"Not signed in."}
+[status 401] [type application/json]
+
+
+===== After the key deploy, Mon Dec 14 07:38:15 UTC 2026
+GET /: 200 <title>Ledger Desk
+GET /sign-in: 200 <title>Ledger Desk
+GET /api/v1/me: 401 {"error":"Not signed in."}

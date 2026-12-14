@@ -1,0 +1,43 @@
+1 BREAK: if (!set(env.BETTER_AUTH_SECRET) || env.BETTER_AUTH_SECRET.length < MIN_SECRET) return nul -> if (!set(env.BETTER_AUTH_SECRET)) return null;
+     × is off with a short secret, so a placeholder is never used to sign 7ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 27 passed (28)
+
+2 BREAK: if (u.protocol !== "https:" || -> if (!u.protocol.startsWith("http") ||
+     × is off when the origin is not plain https (a passkey is bound to it) 6ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 27 passed (28)
+
+3 BREAK: const common = Boolean(env.EVIDENCE) && Boolean(env.AI); -> const common = Boolean(env.AI);
+     × both off without the evidence bucket (a file must be kept before anything else) 6ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 27 passed (28)
+
+4 BREAK: env.WHATSAPP_APP_SECRET, env.WHATSAPP_VERIFY_TOKEN].every(set) -> env.WHATSAPP_APP_SECRET].every(set)
+     × WhatsApp off without WHATSAPP_VERIFY_TOKEN, Telegram still on 5ms
+     × a channel that is off is not there at all, even with its secret 2ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  2 failed | 26 passed (28)
+
+5 BREAK: if ((path === "/channels/whatsapp" && !on.whatsapp) || (path === "/channels/telegram" && ! -> 
+     × a channel that is off is not there at all, even with its secret 6ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 27 passed (28)
+
+6 BREAK: pathname.startsWith("/api/auth/") -> pathname.startsWith("/api/auth")
+     × /api/authx is not sign-in 4ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 27 passed (28)
+
+7 BREAK: if (!env.AUTH_DB || !env.RECORDS_DB || !origin) return null; -> if (!env.AUTH_DB || !origin) return null;
+     × is off without RECORDS_DB 4ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 27 passed (28)
+
+8 BREAK: if (!set(env.LINK_SECRET) || env.LINK_SECRET.length < MIN_SECRET) return null; -> 
+     × is off without LINK_SECRET 5ms
+     × is off with an empty secret 1ms
+     × is off with a short secret, so a placeholder is never used to sign 1ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  3 failed | 25 passed (28)
+

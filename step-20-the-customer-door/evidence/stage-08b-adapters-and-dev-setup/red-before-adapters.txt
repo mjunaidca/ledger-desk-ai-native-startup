@@ -1,0 +1,17 @@
+     × sends a text reply to the number, with the token in the header only 7ms
+     × a refused send is an error that does not carry the token 3ms
+     × downloads media in two steps, and checks the file against Meta's own fingerprint 0ms
+     × a file that does not match Meta's fingerprint is refused 2ms
+     × the token is never sent to a download address outside Meta's, or over plain http 1ms
+     × a file over 20 MB is refused before it is downloaded 1ms
+     × a media ID with anything but letters, digits and . _ - is refused without a call 0ms
+     × sends a text reply to the chat 0ms
+     × an answer of ok:false is an error that does not carry the token 1ms
+     × downloads a file through getFile 0ms
+     × a file path that climbs out of the file area is refused 1ms
+     × a file over 20 MB is refused before it is downloaded 0ms
+     × a download bigger than it said is cut off at 20 MB and refused 11ms
+     × R2 keeps a file once: a second put under the same key changes nothing 0ms
+     × Whisper is given the audio as base64 and its text is returned 1ms
+⎯⎯⎯⎯⎯⎯ Failed Tests 15 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  15 failed (15)

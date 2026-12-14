@@ -1,0 +1,73 @@
+// Sets up a database for step 20 (his picks A and B, 14 December 2026): the parts that are missing,
+// each in one transaction, then the two logins Hyperdrive uses. Run by the founder against the Neon
+// DEV branch with scripts/dev-setup.sh, which asks for the connection string and passwords without
+// showing them. Never against production (step 26 sets that up). Running it twice changes nothing.
+import { WORKER_ROLE_SQL } from "./records-connection";
+
+type Q = (text: string, params?: unknown[]) => Promise<Array<Record<string, unknown>>>;
+
+/** In order: each needs the ones before it. A part counts as there when its first object exists. */
+export const PARTS = [
+  { name: "our own ledger", file: "src/dsor/adapters/native/schema.sql", marker: "SELECT to_regclass('public.ledger_entries') IS NOT NULL AS there" },
+  { name: "the door's records", file: "src/dsor/records/schema.sql", marker: "SELECT to_regclass('public.door_firms') IS NOT NULL AS there" },
+  { name: "the case file", file: "src/ssor/schema.sql", marker: "SELECT to_regclass('public.matters') IS NOT NULL AS there" },
+  { name: "sign-in's tables (Better Auth)", file: "src/auth/schema.generated.sql", marker: `SELECT to_regclass('public."user"') IS NOT NULL AS there` },
+  { name: "the walls between sign-in and the records", file: "src/auth/postgres.sql", marker: "SELECT EXISTS (SELECT 1 FROM pg_proc WHERE proname = 'auth_copy_firm') AS there" },
+  { name: "WhatsApp and Telegram links", file: "src/channels/schema.sql", marker: "SELECT to_regclass('public.channel_links') IS NOT NULL AS there" },
+] as const;
+
+/**
+ * Sign-in's login. Hyperdrive cannot pass a startup role, so this login has sign-in's grants directly
+ * (INHERIT) and may not step into any other role (SET FALSE). It reaches sign-in's tables only.
+ */
+export const AUTH_ROLE_SQL = [
+  "CREATE ROLE ledger_auth_login LOGIN INHERIT NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS PASSWORD $PASSWORD",
+  "GRANT ledger_auth TO ledger_auth_login WITH INHERIT TRUE, SET FALSE",
+] as const;
+
+const LOGINS = [
+  { role: "ledger_worker", sql: WORKER_ROLE_SQL, key: "worker" },
+  { role: "ledger_auth_login", sql: AUTH_ROLE_SQL, key: "auth" },
+] as const;
+
+/** `names` is for tests only: logins are shared by every database in a Postgres cluster, so each test makes its own. */
+export async function setUpDatabase(q: Q, read: (path: string) => string, passwords: { worker?: string; auth?: string }, names: { worker: string; auth: string } = { worker: "ledger_worker", auth: "ledger_auth_login" }): Promise<string[]> {
+  const report: string[] = [];
+  for (const part of PARTS) {
+    if ((await q(part.marker))[0]?.there === true) {
+      report.push(`${part.name}: already there`);
+      continue;
+    }
+    // One query with no parameters runs as one transaction: if any statement fails, none of the part stays.
+    try {
+      await q(read(part.file));
+    } catch (e) {
+      throw new Error(`Stopped at "${part.name}": ${(e as Error).message}. Nothing of that part was kept, and nothing after it was tried.`);
+    }
+    report.push(`${part.name}: added`);
+  }
+  for (const login of LOGINS) {
+    const role = names[login.key];
+    if (!/^[a-z_][a-z0-9_]{0,62}$/.test(role)) throw new Error("A login name must be plain lowercase letters, digits and underscores.");
+    const exists = (await q("SELECT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = $1) AS there", [role]))[0]?.there === true;
+    if (exists) {
+      report.push(`login ${role}: already there; password not changed`);
+      continue;
+    }
+    const password = passwords[login.key];
+    if (!password) {
+      report.push(`login ${role}: not made (no password given)`);
+      continue;
+    }
+    // The password is quoted by Postgres itself (format %L), never pasted into the statement by us.
+    const [create, grant] = login.sql.map((x) => x.replace(login.role, role));
+    const stmt = (await q("SELECT format(replace($1, '$PASSWORD', '%L'), $2::text) AS s", [create, password]))[0]?.s;
+    await q(`${String(stmt)}; ${grant}`);
+    report.push(`login ${role}: added`);
+  }
+  return report;
+}
+
+// Assumed by Claude:
+// - A part whose first table or function exists is complete, because each part is applied in one transaction.
+// - The founder's owner login on Neon may create roles (Neon's owner role has CREATEROLE through neon_superuser).

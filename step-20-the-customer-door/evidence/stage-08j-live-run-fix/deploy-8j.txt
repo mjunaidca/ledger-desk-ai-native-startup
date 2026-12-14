@@ -1,0 +1,76 @@
+Mon Dec 14 09:08:41 UTC 2026
+$ npx cf deploy --mode staging --secrets-file .staging-secrets.env
+├  Build
+│  Delegating to Wrangler
+[custom build] Running: npm --prefix web run build
+[custom build] 
+[custom build] > build
+[custom build] > vite build
+[custom build] 
+[custom build] 
+[custom build] vite v8.4.2 building client environment for production...
+[custom build] 
+[custom build] transforming...
+[custom build] 
+[custom build] ✓ 241 modules transformed.
+[custom build] 
+[custom build] rendering chunks...
+[custom build] 
+[custom build] computing gzip size...
+[custom build] 
+[custom build] dist/index.html                   0.39 kB │ gzip:   0.26 kB
+[custom build] dist/assets/index-D6qQggN6.css   22.55 kB │ gzip:   4.89 kB
+[custom build] dist/assets/index-Bp6cMYCL.js   327.61 kB │ gzip: 103.42 kB
+[custom build] 
+[custom build] 
+[custom build] ✓ built in 146ms
+[custom build] 
+◆  Build complete
+│
+├  Deploy
+│  🌀 Building list of assets...
+│  ✨ Read 4 files from the assets directory ~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/.cloudflare/output/v1/workers/default/assets
+│  🌀 Starting asset upload...
+│  🌀 Found 2 new or modified static assets to upload. Proceeding with upload...
+│  + /index.html
+│  + /assets/index-Bp6cMYCL.js
+│  Uploaded 1 of 2 assets
+│  Uploaded 2 of 2 assets
+│  ✨ Success! Uploaded 2 files (1 already uploaded) (1.97 sec)
+│
+│  Total Upload: 7182.32 KiB / gzip: 1314.39 KiB
+│  Worker Startup Time: 267 ms
+│  Your Worker has access to the following bindings:
+│  Binding                                                                          Resource                  
+│  env.CLOSE_WORKER (CloseWorker, defined in ledger-desk-staging)                   Durable Object            
+│  env.COORDINATOR (FirmCoordinator, defined in ledger-desk-staging)                Durable Object            
+│  env.PI_WORKER (PiWorker, defined in ledger-desk-staging)                         Durable Object            
+│  env.MANAGED_WORKER (ManagedWorker, defined in ledger-desk-staging)               Durable Object            
+│  env.FAKE_MANAGED_AGENTS (FakeManagedAgents, defined in ledger-desk-staging)      Durable Object            
+│  env.MONTHLY_CLOSE (MonthlyClose (defined in ledger-desk-staging))                Workflow                  
+│  env.MONTH_EVENTS (inherited)                                                     Queue                     
+│  env.RECORDS_DB (f981f09129134e499951f80a2621c8bf)                                Hyperdrive Config         
+│  env.AUTH_DB (518ab72316e8409693dde0b632bb7d67)                                   Hyperdrive Config         
+│  env.APP_ORIGIN ("https://ledger-desk-staging.mr-junaid...")                      Environment Variable      
+│  env.MONTH_MODEL ("live")                                                         Environment Variable      
+│  env.MONTH_BUDGET_USD ("1.00")                                                    Environment Variable      
+│  env.LIVE_MODEL ("claude-sonnet-5-5")                                             Environment Variable      
+│  env.BETTER_AUTH_SECRET ("(hidden)")                                              Secret                    
+│  env.LINK_SECRET ("(hidden)")                                                     Secret                    
+│  env.ANTHROPIC_API_KEY ("(hidden)")                                               Secret                    
+│
+│  Uploaded ledger-desk-staging (13.75 sec)
+│  Deployed ledger-desk-staging triggers (5.39 sec)
+│    https://ledger-desk-staging.mr-junaid-ca.workers.dev
+│    schedule: 0 12,18 * * *
+│    schedule: 0 3 * * *
+│    Producer for month-events-staging
+│    Consumer for month-events-staging
+│    workflow: monthly-close-staging
+│  Current Version ID: 0a193f85-e116-4502-aeb1-0894b3a03558
+◆  Deploy complete
+exit 0
+Mon Dec 14 09:09:08 UTC 2026
+
+Assumed by Claude:
+- None.

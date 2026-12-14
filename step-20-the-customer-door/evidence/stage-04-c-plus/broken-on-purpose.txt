@@ -1,0 +1,29 @@
+Stage 4 guards broken on purpose, one at a time, 2026-12-14 01:35 UTC, cloud copy
+
+## Break 1: runTool ignores the role table (any member may use any tool)
+     × a viewer reads its assigned client, and every tool that starts, drafts or hands out a link is refused 8ms
+     × the firm's owner runs the firm but cannot start a month or sign: those are a reviewer's or preparer's 1ms
+     × the client's own owner may ask how the month stands, and nothing else of the chat's 1ms
+     × the role is read from our records on every call, never from the caller's own claim 1ms
+     × sign_workpaper is refused for the AI and for a preparer, and for the reviewer it signs nothing and returns their signing link 6ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  5 failed | 19 passed (24)
+
+## Break 2: startMonthAs does not check the person's assignment to the client
+     × a viewer, a person not assigned to the client, and a member of another firm start nothing 6ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 23 passed (24)
+
+## Break 3: open_approval is put back among the chat's tools
+     × the chat's tools are the ones that read, draft, start a month or hand out a link: no approve_batch, decide_exception or open_approval 7ms
+     × there are nine, each with a name, a description and a schema; who may use each is the role table's 7ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  2 failed | 22 passed (24)
+
+## Break 4: with no Workflow to start, start_month proves the month in the chat (the step 18 route)
+     × start_month with no Workflow to start refuses, and proves nothing in the chat instead 8ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 23 passed (24)
+
+## Restored
+      Tests  24 passed (24)

@@ -1,7 +1,7 @@
 // The contract every foundation's worker meets, so one test suite runs on all three.
 // Step 16 spec: venture/product/spec.md.
 
-export type Foundation = "pi" | "sdk" | "managed";
+export type Foundation = "pi" | "managed";
 
 export interface AskInput {
   text: string;

@@ -1,0 +1,7 @@
+Full runs after the fix, 13 December 2026 (in a copy of venture/ on Claude's cloud computer, Node 24, not on the Mac):
+Workers runtime:  Test Files  37 passed (37)
+Workers runtime:       Tests  601 passed (601)
+Our own ledger (PostgreSQL 16, not 17):  Test Files  16 passed (16)
+Our own ledger (PostgreSQL 16, not 17):       Tests  212 passed (212)
+Architecture check: passed (exit 0)
+Typecheck: passed (exit 0)

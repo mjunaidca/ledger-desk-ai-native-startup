@@ -29,8 +29,9 @@ CREATE TABLE door_firms (
 CREATE TABLE door_members (
   firm_id  text NOT NULL REFERENCES door_firms (firm_id),
   user_id  text NOT NULL,
-  -- The firm's admin is added with sign-in (step 20); the door knows two roles today.
-  role     text NOT NULL CHECK (role IN ('reviewer', 'preparer')),
+  -- The firm's roles from sign-in (step 20, src/auth/roles.ts). Copied here from the firm's members by
+  -- a trigger (src/auth/postgres.sql); the door itself checks only "reviewer" for approving and signing.
+  role     text NOT NULL CONSTRAINT door_members_role CHECK (role IN ('owner', 'admin', 'reviewer', 'preparer', 'viewer', 'client')),
   kind     text NOT NULL CHECK (kind IN ('human', 'ai')),
   -- The order the firm listed its people in.
   position int  NOT NULL,

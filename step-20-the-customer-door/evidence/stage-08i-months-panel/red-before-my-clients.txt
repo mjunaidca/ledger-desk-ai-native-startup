@@ -1,0 +1,4 @@
+     × lists the clients the session's person is assigned to, whatever the address names 536ms
+     × refuses without a sign-in, before asking the records 456ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  2 failed | 20 passed (22)

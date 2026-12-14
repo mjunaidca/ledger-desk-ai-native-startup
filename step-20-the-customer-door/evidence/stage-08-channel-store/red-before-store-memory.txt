@@ -1,0 +1,6 @@
+     × one number, one member: a second member, in this firm or another, is refused 12ms
+     × too many wrong codes in an hour: the member is refused, even with the right code, until the hour passes 6ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected { firmId: 'firm-a', …(3) } to deeply equal { firmId: 'firm-a', userId: 'u-pat' }
+AssertionError: expected { ok: true } to deeply equal { ok: false, reason: 'too_many_tries' }
+      Tests  2 failed | 6 passed (8)

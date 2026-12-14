@@ -170,10 +170,17 @@ export function postgresStore(sql: RecordsSql): DoorStore {
       try {
         return await sql.tx(firmId, async (q) => {
           const [p] = await loadProposals(q, "firm_id = $1 AND proposal_id = $2", [firmId, proposalId]);
-          if (!p || !from.includes(p.state)) return false;
+          if (!p) return false;
+          // The state and the step number come from ONE read (step 20 found the race): read apart, a move
+          // committed between them let a second mover see the old state and the new step, and both won.
+          // Now the next step is the one after the state we judged; if another mover took it, the
+          // database's unique (proposal, step) refuses this insert.
+          const [t] = await q("SELECT count(*)::int AS n, (array_agg(to_state ORDER BY step DESC))[1] AS last FROM door_transitions WHERE proposal_id = $1", [proposalId]);
+          const steps = Number(t?.n ?? 0);
+          const state = steps === 0 ? p.state : (s(t?.last) as ProposalState);
+          if (!from.includes(state)) return false;
           write();
-          const [last] = await q("SELECT coalesce(max(step), 0)::int AS step FROM door_transitions WHERE proposal_id = $1", [proposalId]);
-          await q("INSERT INTO door_transitions (proposal_id, step, firm_id, from_state, to_state, actor, cause, result) VALUES ($1, $2, $3, $4, $5, $6, $7, $8::jsonb)", [proposalId, Number(last?.step) + 1, firmId, p.state, to, actor, cause, result ? json(result) : null]);
+          await q("INSERT INTO door_transitions (proposal_id, step, firm_id, from_state, to_state, actor, cause, result) VALUES ($1, $2, $3, $4, $5, $6, $7, $8::jsonb)", [proposalId, steps + 1, firmId, state, to, actor, cause, result ? json(result) : null]);
           return true;
         });
       } catch (e) {
@@ -233,6 +240,11 @@ export function postgresStore(sql: RecordsSql): DoorStore {
       sql.tx(firmId, async (q) => {
         const [d] = await q("SELECT d.document_id, d.name, u.proposal_id FROM door_documents d JOIN door_document_uses u USING (document_id) WHERE d.firm_id = $1 AND d.client_id = $2 AND d.sha256 = $3 ORDER BY d.n LIMIT 1", [firmId, clientId, sha256]);
         return d ? { documentId: s(d.document_id), firmId, clientId, sha256, name: s(d.name), usedBy: s(d.proposal_id) } : null;
+      }),
+    receivedDocument: (firmId, clientId, sha256) =>
+      sql.tx(firmId, async (q) => {
+        const [d] = await q("SELECT document_id, name FROM door_documents WHERE firm_id = $1 AND client_id = $2 AND sha256 = $3 ORDER BY n LIMIT 1", [firmId, clientId, sha256]);
+        return d ? { documentId: s(d.document_id), firmId, clientId, sha256, name: s(d.name) } : null;
       }),
     async markDocumentUsed(firmId, documentId, proposalId) {
       write();

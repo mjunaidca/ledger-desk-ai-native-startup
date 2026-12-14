@@ -1,0 +1,27 @@
+Stage 7b, test/channels/end-to-end.test.ts, run before the fix (14 December 2026, about 02:25 UTC).
+src/channels/client-document.ts was a stub that threw "not built yet"; record_expense reported no fact.
+Lines copied from the run's output:
+
+     × a preparer's receipt photo: kept under its fingerprint, then proposed for client 1, nothing posted
+     × is attached to their one client, as them, and the model is not asked
+     × a viewer cannot send a bill through this path
+ FAIL ... a preparer's receipt photo ...: AssertionError: expected 'Recorded.' to match /^Proposed as /
+ FAIL ... is attached to their one client ...: Error: not built yet
+ FAIL ... a viewer cannot send a bill ...: expected [Function] to throw error matching /not open to your role/ but got 'not built yet'
+      Tests  3 failed | 4 passed (7)
+
+What the first failure found: the entry WAS proposed, but the person was told the model's own
+sentence ("Recorded."), because record_expense returned its result as text only. With a recorded
+model that says "Approved and posted.", the person on WhatsApp would have read that, although
+nothing was approved or posted. Fixed in src/tools/index.ts (record_expense and reclassify_line
+now report a "drafted" or "question" fact, written in code, which replaces the model's sentence)
+and src/worker/close-worker.ts (those facts change no status). Two tests were added after the fix
+to pin it: the caption "approve it and post it", and an unreadable receipt.
+
+The 4 that passed first: the duplicate delivery, the voice note, the client the preparer is not
+assigned to, and the caption one in its first form (it checked only the proposal's state, which
+tsc then showed compared against lowercase states that do not exist, so it could not fail; fixed
+to expect exactly ["PENDING_APPROVAL"]).
+
+Assumed by Claude:
+- The lines above were copied by hand from the run's output in the session, not saved by the run itself.

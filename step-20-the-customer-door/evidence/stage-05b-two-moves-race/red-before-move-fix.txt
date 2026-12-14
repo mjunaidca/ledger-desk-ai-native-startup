@@ -1,0 +1,11 @@
+2026-12-14T02:04:42Z
+Before the fix: the step 18 moveProposal in Postgres, 15 rounds of 12 moves at once, run 3 times:
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: round 1: expected [ true, true ] to have a length of 1 but got 2
+      Tests  1 failed | 64 skipped (65)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: round 1: expected [ true, true ] to have a length of 1 but got 2
+      Tests  1 failed | 64 skipped (65)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: round 1: expected [ true, true ] to have a length of 1 but got 2
+      Tests  1 failed | 64 skipped (65)

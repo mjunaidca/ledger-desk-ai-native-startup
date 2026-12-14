@@ -1,0 +1,78 @@
+Approval page: guards broken on purpose, 2026-12-14T01:51:27Z. Each break is undone before the next.
+
+== BREAK 1: no passkey touch checked at finish
+     × no touch, or a touch the key did not make, decides nothing 436ms
+     × a touch made to approve does not sign, and a touch for one link does not count for another 434ms
+     × a touch made to approve does not carry a month on 430ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  3 failed | 14 passed (17)
+
+== BREAK 2: link's firm not compared with the session's
+      Tests  17 passed (17)
+
+== BREAK 3: link's reviewer not compared with the person
+     × another reviewer of the same firm cannot use a link made for Ana 394ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 16 passed (17)
+
+== BREAK 4: role not checked
+     × a reviewer whose role changed since the link was made is refused 411ms
+     × a role that changes between the challenge and the touch is caught at the touch 412ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  2 failed | 15 passed (17)
+
+== BREAK 5: touch not bound to the decision
+     × a touch made to approve does not sign, and a touch for one link does not count for another 393ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 16 passed (17)
+
+== BREAK 6: origin not checked
+     × a press sent from another website is refused, even with the reviewer's cookie 370ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 16 passed (17)
+
+== BREAK 7: decision not fitted to the link
+     × the decision must fit the link: a batch is approved or rejected, workpapers are signed 429ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 16 passed (17)
+
+== BREAK 8: resume: role not checked
+     × a preparer cannot; nor a reviewer not assigned to the client 419ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 16 passed (17)
+
+== BREAK 9: resume: firm taken from the body
+     × a reviewer assigned to the client, with a touch: the month is carried on, as that reviewer, in their own firm 439ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 16 passed (17)
+
+== BREAK 10: resume: touch shared with approving (same purpose for every act)
+      Tests  17 passed (17)
+
+== BREAK 11: link: assignment not checked
+      Tests  17 passed (17)
+
+Restored:       Tests  17 passed (17)
+
+FINDINGS: breaks 2, 10 and 11 went unnoticed.
+- Break 2: the only cross-firm test used a link naming Ana, so the reviewer check refused it first. New test: a link signed for firm A that names a firm B reviewer.
+- Break 11: no test had the named reviewer unassigned from the link's client. New test added.
+- Break 10 was a weak break (the two purposes still differed). Redone below: one purpose for every act.
+
+== BREAK 2 (redo): link's firm not compared with the session's
+     × a link signed for firm A but naming a reviewer of firm B is refused in firm B's session 448ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 18 passed (19)
+
+== BREAK 10 (redo): one purpose for every act (touch for approving carries a month on)
+     × a touch made to approve does not sign, and a touch for one link does not count for another 388ms
+     × a touch made to approve does not carry a month on 346ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  2 failed | 17 passed (19)
+
+== BREAK 11 (redo): link: assignment not checked
+     × the reviewer the link names, but no longer assigned to its client, is refused 431ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 18 passed (19)
+
+Restored:       Tests  19 passed (19)

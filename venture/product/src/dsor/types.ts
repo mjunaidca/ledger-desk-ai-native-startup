@@ -6,7 +6,8 @@
 /** An exact decimal as text, such as "1250.00". Money is never a JavaScript number. */
 export type Decimal = string;
 
-export type Role = "preparer" | "reviewer";
+/** A role in the firm (step 20: one table, src/auth/roles.ts). The door itself checks only "reviewer" for approving and signing. */
+export type Role = "owner" | "admin" | "reviewer" | "preparer" | "viewer" | "client";
 
 /**
  * Who is calling, from the verified sign-in (a fixed test firm until step 20).
@@ -390,5 +391,9 @@ export interface Door {
   confirmSource(caller: Caller, req: { clientId: string; month: string; fingerprint: string }): Promise<DoorResult<{ fingerprint: string }>>;
   /** Keeps a document (a receipt, a bill) as evidence for the client. Returns its ID. */
   attachDocument(caller: Caller, req: { clientId: string; doc: DocumentInput }): Promise<DoorResult<{ documentId: string }>>;
-  signWorkpaper(caller: Caller, req: { workpaperId: string }): Promise<DoorResult<{ workpaperId: string; signedBy: string }>>;
+  /**
+   * Signs one workpaper. Only the named reviewer, by their own signed link: `payloadHashes` is the
+   * link's list of workpaper fingerprints, and this workpaper must be in it as it is now.
+   */
+  signWorkpaper(caller: Caller, req: { workpaperId: string; channel: ApprovalChannel; payloadHashes: Record<string, string> }): Promise<DoorResult<{ workpaperId: string; signedBy: string }>>;
 }

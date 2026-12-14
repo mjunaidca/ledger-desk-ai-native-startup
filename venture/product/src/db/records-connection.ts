@@ -37,6 +37,11 @@ const notReached = (e: unknown) => {
 export interface RecordsConnection extends RecordsSql {
   /** Every firm's ID and nothing else, for the schedule. The only read that is not inside one firm. */
   firmIds(): Promise<string[]>;
+  /**
+   * One transaction as the app's role with no firm set: the wall shows no firm's rows. For the
+   * channel lookups that must run before a message's firm is known (src/channels/postgres-store.ts).
+   */
+  noFirm<T>(fn: Parameters<RecordsSql["tx"]>[1]): Promise<T>;
   /** Our own ledger, for a client kept there: the same role and turn, with the client set as well as the firm. */
   ledger: LedgerSql;
   close(): Promise<void>;
@@ -90,6 +95,7 @@ export function recordsOver(connectionString: string, meter?: Meter): RecordsCon
 
   return {
     firmIds: () => inTurn<string[]>(null, async (q) => (await q("SELECT id FROM firms_for_schedule() AS id")).map((r) => String(r.id))),
+    noFirm: <T>(fn: Parameters<RecordsSql["tx"]>[1]) => inTurn<T>(null, fn),
     tx<T>(firmId: string, fn: Parameters<RecordsSql["tx"]>[1]): Promise<T> {
       if (typeof firmId !== "string" || !FIRM_ID.test(firmId)) return Promise.reject(new Error("No transaction without a firm: the firm ID is missing or is not plain letters, digits, dash or underscore."));
       return inTurn<T>(firmId, fn);

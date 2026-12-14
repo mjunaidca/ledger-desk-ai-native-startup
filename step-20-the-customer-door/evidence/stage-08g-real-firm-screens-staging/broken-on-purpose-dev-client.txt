@@ -1,0 +1,18 @@
+BREAK 1 the role is not checked: CAUGHT
+     × refuses a reviewer who is not a reviewer in the firm, and changes nothing 76ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 3 passed (4)
+
+BREAK 2 the AI preparer is not assigned: CAUGHT
+     × adds the client, its AI preparer, the assignments and the books; the month then loads as a real firm 106ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 3 passed (4)
+
+BREAK 3 an existing client is not checked first: CAUGHT
+     × run twice, the second run changes nothing 88ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 3 passed (4)
+
+BREAK 4 the person's firm is not checked: NOT CAUGHT
+      Tests  4 passed (4)
+

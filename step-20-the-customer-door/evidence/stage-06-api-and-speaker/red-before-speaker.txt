@@ -1,0 +1,11 @@
+     × a viewer chatting cannot start a month, though the AI preparer could 15ms
+     × a speaker not assigned to the client named is refused 2ms
+     × a speaker from another firm is refused, whatever the AI's firm 0ms
+     × a speaker removed from the firm is refused on the next call 2ms
+     × the role the speaker claims is not believed: it is read from our records 2ms
+     × the person who opened it is answered 34ms
+     × another person of the same firm cannot speak in it, and nothing runs 21ms
+     × a person of another firm cannot open a conversation over this firm's client 16ms
+     × a viewer's chat runs the tool, but the tool refuses the viewer: no month starts 21ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  9 failed | 1 passed (10)

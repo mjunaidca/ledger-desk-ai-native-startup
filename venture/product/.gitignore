@@ -3,3 +3,4 @@ node_modules/
 .cloudflare/
 .dev.vars
 *.log
+.staging-secrets.env

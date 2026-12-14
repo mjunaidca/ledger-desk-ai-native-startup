@@ -14,6 +14,7 @@ export interface TestLedger {
   load(seeds: BooksSeed[]): Promise<void>;
   connectionStringFor(user: string): string;
   local: boolean;
+  ownerPool: import("pg").Pool;
   records: RecordsSql & { owner: NonNullable<RecordsSql["owner"]> };
   asAppOfFirm(text: string, params?: unknown[], firmId?: string): Promise<AppResult>;
   asOwner(text: string, params?: unknown[]): Promise<Array<Record<string, unknown>>>;

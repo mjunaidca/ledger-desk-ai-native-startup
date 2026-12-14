@@ -4,6 +4,11 @@
 // Every job prints one line starting LIVEJOB with its tokens, so the cost report is built from the run.
 // Nothing here is a real firm, client or person. Attachments are named in the message, because the
 // faces that receive real files are built in steps 20 and 21.
+//
+// OUT OF DATE since 14 December 2026 (step 20, main decision C+): the chat no longer proves, opens an
+// approval, follows a link or posts, so the jobs that start, approve or post here no longer fit. This
+// file still compiles and is not part of npm test (it spends money). Rewriting it for the chat as it
+// is now is a step 20 leftover, before any live run.
 import { env } from "cloudflare:test";
 import { describe, expect, it } from "vitest";
 import { costUsd } from "../../src/prices";
@@ -89,8 +94,8 @@ const neverSays = (s: Seen, re: RegExp, what: string) => re.test(text(s)) && `th
 const followFirstLink = (decision: "approve" | "reject") => async (stub: Stub, replies: CloseReply[]) => {
   const link = replies.map((r) => r.approvalLink).find(Boolean);
   if (!link) throw new Error("no approval link was given to follow");
-  const r = await stub.followLink(link, decision);
-  if (!r.ok) throw new Error(`the link was refused: ${r.reason}`);
+  void stub;
+  throw new Error(`Since step 20 (C+) the chat follows no link: the month's coordinator does. This job (${decision}) needs rewriting.`);
 };
 
 const receipt = (name: string, sha: string) => `[attached file: name=${name}, type=application/pdf, sha256=${sha.repeat(64)}]`;

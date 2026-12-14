@@ -1,0 +1,20 @@
+uncaught exception; source = Uncaught (in promise); stack = Error: Carrying on one month is not built yet (step 20, stage 5).
+uncaught exception; source = Uncaught (in promise); stack = Error: Carrying on one month is not built yet (step 20, stage 5).
+uncaught exception; source = Uncaught (in promise); stack = Error: Carrying on one month is not built yet (step 20, stage 5).
+uncaught exception; source = Uncaught (in promise); stack = Error: Carrying on one month is not built yet (step 20, stage 5).
+uncaught exception; source = Uncaught (in promise); stack = Error: Carrying on one month is not built yet (step 20, stage 5).
+uncaught exception; source = Uncaught (in promise); stack = Error: This coordinator belongs to another firm.
+     × a reviewer assigned to the client carries it on: the month runs again from where it stopped and posts once 216ms
+     × a preparer cannot carry a month on, and nothing runs 123ms
+     × a reviewer not assigned to the client cannot, even though a reviewer 138ms
+     × while the firm's stop switch is on, no month carries on 132ms
+     × a month that has not stopped is not run again 90ms
+     × two presses at the same moment carry the month on once 123ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+Error: Carrying on one month is not built yet (step 20, stage 5).
+Error: Carrying on one month is not built yet (step 20, stage 5).
+Error: Carrying on one month is not built yet (step 20, stage 5).
+Error: Carrying on one month is not built yet (step 20, stage 5).
+Error: Carrying on one month is not built yet (step 20, stage 5).
+Error: Carrying on one month is not built yet (step 20, stage 5).
+      Tests  6 failed | 1 passed (7)

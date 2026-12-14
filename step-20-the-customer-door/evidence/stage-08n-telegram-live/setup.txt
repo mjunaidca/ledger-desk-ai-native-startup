@@ -1,0 +1,726 @@
+Mon, 14 Dec 2026 14:06:10 GMT
+$ npx cf r2 buckets list
+{
+  "buckets": [
+    {
+      "name": "chat-agent-data",
+      "creation_date": "2026-05-19T21:27:21.594Z"
+    },
+    {
+      "name": "test-bucket",
+      "creation_date": "2023-09-13T19:48:58.241Z"
+    }
+  ]
+}
+result_info: {"total_count":2}
+
+exit 0
+
+Mon, 14 Dec 2026 14:06:30 GMT
+$ npx cf r2 buckets create --name ledger-desk-staging-evidence
+{
+  "name": "ledger-desk-staging-evidence",
+  "creation_date": "2026-12-14T14:06:30.407Z",
+  "location": "APAC",
+  "storage_class": "Standard",
+  "jurisdiction": "default"
+}
+
+exit 0
+
+Mon, 14 Dec 2026 14:06:35 GMT
+$ npx cf r2 buckets get ledger-desk-staging-evidence
+{
+  "name": "ledger-desk-staging-evidence",
+  "creation_date": "2026-12-14T14:06:30.407Z",
+  "location": "APAC",
+  "storage_class": "Standard",
+  "jurisdiction": "default"
+}
+
+exit 0
+
+Mon, 14 Dec 2026 14:06:36 GMT
+$ add TELEGRAM_SECRET to .staging-secrets.env if missing (openssl rand -hex 32, not shown)
+TELEGRAM_SECRET: made (64 hex characters), not shown.
+Names in the file:
+BETTER_AUTH_SECRET
+LINK_SECRET
+ANTHROPIC_API_KEY
+TELEGRAM_BOT_TOKEN
+TELEGRAM_SECRET
+-rw-------
+
+exit 0
+
+Mon, 14 Dec 2026 14:06:51 GMT
+$ zsh scripts/dev-add-client.sh <firm> [reviewer email] mjs-preparer-test@example.test --client madeup-hvac-4 --month 2026-12
+(node:36916) Warning: SECURITY WARNING: The SSL modes 'prefer', 'require', and 'verify-ca' are treated as aliases for 'verify-full'.
+In the next major version (pg-connection-string v3.0.0 and pg v9.0.0), these modes will adopt standard libpq semantics, which have weaker security guarantees.
+
+To prepare for this change:
+- If you want the current behavior, explicitly use 'sslmode=verify-full'
+- If you want libpq compatibility now, use 'uselibpqcompat=true&sslmode=require'
+
+See https://www.postgresql.org/docs/current/libpq-ssl.html for libpq SSL mode definitions.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Dev branch br-steep-glitter-aw94ew1n: confirmed.
+- client madeup-hvac-4: added, on our own ledger, with 12 made-up statements
+- AI preparer ai-madeup-hvac-4: added
+- assigned: the AI preparer, the reviewer, the preparer
+- books for 2026-12: 14 accounts, 2026-11 closed, 2026-12 open with 3 made-up lines
+
+exit 0
+
+Mon, 14 Dec 2026 14:07:41 GMT
+$ npx cf deploy --mode staging --secrets-file .staging-secrets.env
+├  Build
+│  Delegating to Wrangler
+[custom build] Running: npm --prefix web run build
+[custom build] 
+[custom build] > build
+[custom build] > vite build
+[custom build] 
+[custom build] 
+[custom build] vite v8.4.2 building client environment for production...
+[custom build] 
+[custom build] transforming...
+[custom build] 
+[custom build] ✓ 241 modules transformed.
+[custom build] 
+[custom build] rendering chunks...
+[custom build] 
+[custom build] computing gzip size...
+[custom build] 
+[custom build] dist/index.html                   0.39 kB │ gzip:   0.26 kB
+[custom build] dist/assets/index-D6qQggN6.css   22.55 kB │ gzip:   4.89 kB
+[custom build] dist/assets/index-Bp6cMYCL.js   327.61 kB │ gzip: 103.42 kB
+[custom build] 
+[custom build] 
+[custom build] ✓ built in 214ms
+[custom build] 
+◆  Build complete
+│
+├  Deploy
+│  🌀 Building list of assets...
+│  ✨ Read 4 files from the assets directory ~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/.cloudflare/output/v1/workers/default/assets
+│  🌀 Starting asset upload...
+│  No updated asset files to upload. Proceeding with deployment...
+│  Total Upload: 7189.58 KiB / gzip: 1316.63 KiB
+│  Worker Startup Time: 178 ms
+│  Your Worker has access to the following bindings:
+│  Binding                                                                          Resource                  
+│  env.CLOSE_WORKER (CloseWorker, defined in ledger-desk-staging)                   Durable Object            
+│  env.COORDINATOR (FirmCoordinator, defined in ledger-desk-staging)                Durable Object            
+│  env.PI_WORKER (PiWorker, defined in ledger-desk-staging)                         Durable Object            
+│  env.MANAGED_WORKER (ManagedWorker, defined in ledger-desk-staging)               Durable Object            
+│  env.FAKE_MANAGED_AGENTS (FakeManagedAgents, defined in ledger-desk-staging)      Durable Object            
+│  env.MONTHLY_CLOSE (MonthlyClose (defined in ledger-desk-staging))                Workflow                  
+│  env.MONTH_EVENTS (inherited)                                                     Queue                     
+│  env.RECORDS_DB (f981f09129134e499951f80a2621c8bf)                                Hyperdrive Config         
+│  env.AUTH_DB (518ab72316e8409693dde0b632bb7d67)                                   Hyperdrive Config         
+│  env.EVIDENCE (ledger-desk-staging-evidence)                                      R2 Bucket                 
+│  env.AI                                                                           AI                        
+│  env.APP_ORIGIN ("https://ledger-desk-staging.mr-junaid...")                      Environment Variable      
+│  env.MONTH_MODEL ("live")                                                         Environment Variable      
+│  env.MONTH_BUDGET_USD ("1.00")                                                    Environment Variable      
+│  env.LIVE_MODEL ("claude-sonnet-5-5")                                             Environment Variable      
+│  env.BETTER_AUTH_SECRET ("(hidden)")                                              Secret                    
+│  env.LINK_SECRET ("(hidden)")                                                     Secret                    
+│  env.ANTHROPIC_API_KEY ("(hidden)")                                               Secret                    
+│  env.TELEGRAM_BOT_TOKEN ("(hidden)")                                              Secret                    
+│  env.TELEGRAM_SECRET ("(hidden)")                                                 Secret                    
+│
+│  Uploaded ledger-desk-staging (24.09 sec)
+│  Deployed ledger-desk-staging triggers (6.23 sec)
+│    https://ledger-desk-staging.mr-junaid-ca.workers.dev
+│    schedule: 0 12,18 * * *
+│    schedule: 0 3 * * *
+│    Producer for month-events-staging
+│    Consumer for month-events-staging
+│    workflow: monthly-close-staging
+│  Current Version ID: 4f41d007-9233-4794-bd45-9f562d165f36
+◆  Deploy complete
+
+exit 0
+
+Mon, 14 Dec 2026 14:07:54 GMT
+$ npx cf r2 buckets domains managed get ledger-desk-staging-evidence (public address off?)
+{
+  "enabled": false,
+  "bucketId": "72ef7ec96892414699e5df05dfb65a13",
+  "domain": "pub-72ef7ec96892414699e5df05dfb65a13.r2.dev"
+}
+
+exit 0
+
+Mon, 14 Dec 2026 14:08:26 GMT
+$ Telegram getMe, setWebhook (url https://ledger-desk-staging.mr-junaid-ca.workers.dev/channels/telegram, secret_token [TELEGRAM_SECRET], allowed_updates [message], drop_pending_updates true), getWebhookInfo
+getMe failed: TypeError UND_ERR_CONNECT_TIMEOUT
+setWebhook failed: TypeError UND_ERR_CONNECT_TIMEOUT
+getWebhookInfo failed: TypeError UND_ERR_CONNECT_TIMEOUT
+
+exit 1
+
+Mon, 14 Dec 2026 14:08:26 GMT
+$ curl -s -o /dev/null -w '%{http_code}' -X POST https://ledger-desk-staging.mr-junaid-ca.workers.dev/channels/telegram -H 'content-type: application/json' -d '{}'
+401
+exit 0
+
+Mon, 14 Dec 2026 14:08:27 GMT
+$ the same with a wrong secret header
+401
+exit 0
+
+Mon, 14 Dec 2026 14:09:15 GMT
+$ reachability of api.telegram.org, no token used (DNS, IPv4, IPv6; cloudflare.com as the control)
+system DNS: 149.154.166.110  | AAAA: 2001:67c:4e8:f004::9 
+IPv4 http 000 ip 149.154.166.110 connect 0.000000s
+curl exit 28
+IPv6 http 000 ip ::ffff:149.154.166.110 connect 0.000000s
+curl exit 28
+control cloudflare.com http 200
+telegram.org http 000
+curl exit 28
+
+exit 0
+
+Mon, 14 Dec 2026 14:09:46 GMT
+$ node ../../step-20-the-customer-door/evidence/stage-08n-telegram-live/telegram-webhook.mjs (second try)
+getMe failed: TypeError UND_ERR_CONNECT_TIMEOUT
+
+exit 1
+
+Mon, 14 Dec 2026 14:09:49 GMT
+$ read-only: which members are assigned to which clients (dev branch)
+preparer: madeup-hvac-4
+reviewer: madeup-hvac-1, madeup-hvac-2, madeup-hvac-3, madeup-hvac-4
+
+exit 0
+
+Status, 14 December 2026, 14:10 UTC:
+- Done: private bucket, TELEGRAM_SECRET, December test client madeup-hvac-4 (dev branch), staging deploy 4f41d007-9233-4794-bd45-9f562d165f36.
+- Not done yet: getMe, setWebhook and getWebhookInfo. This Mac's network does not reach api.telegram.org or telegram.org (two tries; the control site loaded). The bot is not connected to staging.
+- The 401 smoke answers prove only that the Telegram path is on and refuses a call with no secret or a wrong one. They do not prove that a real message works.
+
+Assumed by Claude:
+- The block is on the network this Mac uses, not at Telegram; not tested from another network.
+- `cf r2 buckets create --name` is this cf version's form of the brief's `cf r2 bucket create`.
+- The first three Telegram calls used a throwaway script with the same requests; telegram-webhook.mjs in this folder replaces it.
+- The label of the second bucket command was corrected by hand after it ran: it first named a different command. Its output is unchanged.
+Mon, 14 Dec 2026 14:12:34 GMT
+$ node ../../step-20-the-customer-door/evidence/stage-08n-telegram-live/telegram-webhook.mjs (third try)
+getMe failed: TypeError UND_ERR_CONNECT_TIMEOUT
+
+exit 1
+
+Mon, 14 Dec 2026 14:13:03 GMT
+$ node ../../step-20-the-customer-door/evidence/stage-08n-telegram-live/telegram-webhook.mjs (fourth try)
+getMe failed: TypeError UND_ERR_CONNECT_TIMEOUT
+
+exit 1
+
+Mon, 14 Dec 2026 14:13:42 GMT
+$ node ../../step-20-the-customer-door/evidence/stage-08n-telegram-live/telegram-webhook.mjs (fifth try)
+getMe failed: TypeError UND_ERR_CONNECT_TIMEOUT
+
+exit 1
+
+Mon, 14 Dec 2026 14:14:30 GMT
+$ node ../../step-20-the-customer-door/evidence/stage-08n-telegram-live/telegram-webhook.mjs (sixth try)
+getMe failed: TypeError UND_ERR_CONNECT_TIMEOUT
+
+exit 1
+
+
+Mon, 14 Dec 2026 14:23:50 GMT
+$ npx cf deploy --mode staging --secrets-file .staging-secrets.env
+├  Build
+│  Delegating to Wrangler
+[custom build] Running: npm --prefix web run build
+[custom build] 
+[custom build] > build
+[custom build] > vite build
+[custom build] 
+[custom build] 
+[custom build] vite v8.4.2 building client environment for production...
+[custom build] 
+[custom build] transforming...
+[custom build] 
+[custom build] ✓ 241 modules transformed.
+[custom build] 
+[custom build] rendering chunks...
+[custom build] 
+[custom build] computing gzip size...
+[custom build] 
+[custom build] dist/index.html                   0.39 kB │ gzip:   0.26 kB
+[custom build] dist/assets/index-D6qQggN6.css   22.55 kB │ gzip:   4.89 kB
+[custom build] dist/assets/index-Bp6cMYCL.js   327.61 kB │ gzip: 103.42 kB
+[custom build] 
+[custom build] 
+[custom build] ✓ built in 227ms
+[custom build] 
+◆  Build complete
+│
+├  Deploy
+│  🌀 Building list of assets...
+│  ✨ Read 4 files from the assets directory ~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/.cloudflare/output/v1/workers/default/assets
+│  🌀 Starting asset upload...
+│  No updated asset files to upload. Proceeding with deployment...
+│  Total Upload: 7190.81 KiB / gzip: 1316.91 KiB
+│  Worker Startup Time: 161 ms
+│  Your Worker has access to the following bindings:
+│  Binding                                                                          Resource                  
+│  env.CLOSE_WORKER (CloseWorker, defined in ledger-desk-staging)                   Durable Object            
+│  env.COORDINATOR (FirmCoordinator, defined in ledger-desk-staging)                Durable Object            
+│  env.PI_WORKER (PiWorker, defined in ledger-desk-staging)                         Durable Object            
+│  env.MANAGED_WORKER (ManagedWorker, defined in ledger-desk-staging)               Durable Object            
+│  env.FAKE_MANAGED_AGENTS (FakeManagedAgents, defined in ledger-desk-staging)      Durable Object            
+│  env.MONTHLY_CLOSE (MonthlyClose (defined in ledger-desk-staging))                Workflow                  
+│  env.MONTH_EVENTS (inherited)                                                     Queue                     
+│  env.RECORDS_DB (f981f09129134e499951f80a2621c8bf)                                Hyperdrive Config         
+│  env.AUTH_DB (518ab72316e8409693dde0b632bb7d67)                                   Hyperdrive Config         
+│  env.EVIDENCE (ledger-desk-staging-evidence)                                      R2 Bucket                 
+│  env.AI                                                                           AI                        
+│  env.APP_ORIGIN ("https://ledger-desk-staging.mr-junaid...")                      Environment Variable      
+│  env.MONTH_MODEL ("live")                                                         Environment Variable      
+│  env.MONTH_BUDGET_USD ("1.00")                                                    Environment Variable      
+│  env.LIVE_MODEL ("claude-sonnet-5-5")                                             Environment Variable      
+│  env.BETTER_AUTH_SECRET ("(hidden)")                                              Secret                    
+│  env.LINK_SECRET ("(hidden)")                                                     Secret                    
+│  env.ANTHROPIC_API_KEY ("(hidden)")                                               Secret                    
+│  env.TELEGRAM_BOT_TOKEN ("(hidden)")                                              Secret                    
+│  env.TELEGRAM_SECRET ("(hidden)")                                                 Secret                    
+│
+│  Uploaded ledger-desk-staging (24.28 sec)
+│  Deployed ledger-desk-staging triggers (5.72 sec)
+│    https://ledger-desk-staging.mr-junaid-ca.workers.dev
+│    schedule: 0 12,18 * * *
+│    schedule: 0 3 * * *
+│    Producer for month-events-staging
+│    Consumer for month-events-staging
+│    workflow: monthly-close-staging
+│  Current Version ID: 2a80c8be-4a51-4ef3-90ef-1cb313ec4cdf
+◆  Deploy complete
+
+exit 0
+
+Mon, 14 Dec 2026 14:24:36 GMT
+$ curl -s -w '\n%{http_code}' -X POST https://ledger-desk-staging.mr-junaid-ca.workers.dev/channels/telegram/connect   (no secret header)
+unauthorized
+401
+
+Mon, 14 Dec 2026 14:24:37 GMT
+$ curl -s -w '\n%{http_code}' -X POST https://ledger-desk-staging.mr-junaid-ca.workers.dev/channels/telegram/connect -H 'x-telegram-bot-api-secret-token: [TELEGRAM_SECRET]'
+{"error":"Illegal invocation: function called with incorrect `this` reference. See https://developers.cloudflare.com/workers/observability/errors/#illegal-invocation-errors for details."}
+502
+
+Status, 14 December 2026, after the 14:24 UTC calls:
+- Done: staging deploy 2a80c8be-4a51-4ef3-90ef-1cb313ec4cdf; the connect call without the secret header answers 401.
+- Not done yet: the bot is not connected. With the right secret the connect call answered 502, "Illegal invocation".
+- Cause, read from the code: src/app.ts lines 157 and 158 put the bare `fetch` in an object, and src/dsor/adapters/channels/messaging.ts calls it as `c.fetch(...)`. Cloudflare refuses fetch called that way. Replies and file downloads use the same call, so they would fail too.
+- The 795 Worker tests passed just before this deploy and did not catch it.
+- Fix not made in this run: pass `fetch: (input, init) => fetch(input, init)` on both lines, add a test that fails on the old form, deploy, and call connect again.
+
+Assumed by Claude:
+- The failure came before anything reached Telegram, because setWebhook is the first call and uses the same fetch.
+- The fix is read from the code and Cloudflare's error; it has not been run.
+
+Mon, 14 Dec 2026 14:28:31 GMT
+Fix: src/dsor/adapters/channels/messaging.ts takes fetch out of the settings object before calling it (all 5 calls).
+The test's stand-in for fetch now refuses a method call, as Cloudflare does: 13 of 16 adapter tests failed on the old code, 16 of 16 pass now; all 795 Worker tests pass.
+
+Mon, 14 Dec 2026 14:28:31 GMT
+$ npx cf deploy --mode staging --secrets-file .staging-secrets.env
+
+(The 14:28:31 deploy above has no result logged: that run stopped before it finished.)
+
+Mon Dec 14 14:36:21 UTC 2026
+$ npx cf deploy --mode staging --secrets-file .staging-secrets.env
+├  Build
+│  Delegating to Wrangler
+[custom build] Running: npm --prefix web run build
+[custom build] 
+[custom build] > build
+[custom build] > vite build
+[custom build] 
+[custom build] 
+[custom build] vite v8.4.2 building client environment for production...
+[custom build] 
+[custom build] transforming...
+[custom build] 
+[custom build] ✓ 241 modules transformed.
+[custom build] 
+[custom build] rendering chunks...
+[custom build] 
+[custom build] computing gzip size...
+[custom build] 
+[custom build] dist/index.html                   0.39 kB │ gzip:   0.26 kB
+[custom build] dist/assets/index-D6qQggN6.css   22.55 kB │ gzip:   4.89 kB
+[custom build] dist/assets/index-Bp6cMYCL.js   327.61 kB │ gzip: 103.42 kB
+[custom build] 
+[custom build] 
+[custom build] ✓ built in 216ms
+[custom build] 
+◆  Build complete
+│
+├  Deploy
+│  🌀 Building list of assets...
+│  ✨ Read 4 files from the assets directory /Users/mjs/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/.cloudflare/output/v1/workers/default/assets
+│  🌀 Starting asset upload...
+│  No updated asset files to upload. Proceeding with deployment...
+│  Total Upload: 7191.08 KiB / gzip: 1316.97 KiB
+│  Worker Startup Time: 277 ms
+│  Your Worker has access to the following bindings:
+│  Binding                                                                          Resource                  
+│  env.CLOSE_WORKER (CloseWorker, defined in ledger-desk-staging)                   Durable Object            
+│  env.COORDINATOR (FirmCoordinator, defined in ledger-desk-staging)                Durable Object            
+│  env.PI_WORKER (PiWorker, defined in ledger-desk-staging)                         Durable Object            
+│  env.MANAGED_WORKER (ManagedWorker, defined in ledger-desk-staging)               Durable Object            
+│  env.FAKE_MANAGED_AGENTS (FakeManagedAgents, defined in ledger-desk-staging)      Durable Object            
+│  env.MONTHLY_CLOSE (MonthlyClose (defined in ledger-desk-staging))                Workflow                  
+│  env.MONTH_EVENTS (inherited)                                                     Queue                     
+│  env.RECORDS_DB (f981f09129134e499951f80a2621c8bf)                                Hyperdrive Config         
+│  env.AUTH_DB (518ab72316e8409693dde0b632bb7d67)                                   Hyperdrive Config         
+│  env.EVIDENCE (ledger-desk-staging-evidence)                                      R2 Bucket                 
+│  env.AI                                                                           AI                        
+│  env.APP_ORIGIN ("https://ledger-desk-staging.mr-junaid...")                      Environment Variable      
+│  env.MONTH_MODEL ("live")                                                         Environment Variable      
+│  env.MONTH_BUDGET_USD ("1.00")                                                    Environment Variable      
+│  env.LIVE_MODEL ("claude-sonnet-5-5")                                             Environment Variable      
+│  env.BETTER_AUTH_SECRET ("(hidden)")                                              Secret                    
+│  env.LINK_SECRET ("(hidden)")                                                     Secret                    
+│  env.ANTHROPIC_API_KEY ("(hidden)")                                               Secret                    
+│  env.TELEGRAM_BOT_TOKEN ("(hidden)")                                              Secret                    
+│  env.TELEGRAM_SECRET ("(hidden)")                                                 Secret                    
+│
+│  Uploaded ledger-desk-staging (23.43 sec)
+│  Deployed ledger-desk-staging triggers (6.40 sec)
+│    https://ledger-desk-staging.mr-junaid-ca.workers.dev
+│    schedule: 0 12,18 * * *
+│    schedule: 0 3 * * *
+│    Producer for month-events-staging
+│    Consumer for month-events-staging
+│    workflow: monthly-close-staging
+│  Current Version ID: fa5dd4e3-30de-46ba-a198-70e1e7ff441f
+◆  Deploy complete
+
+exit 0
+
+Mon Dec 14 14:38:07 UTC 2026
+$ curl -s -w '
+%{http_code}' -X POST https://ledger-desk-staging.mr-junaid-ca.workers.dev/channels/telegram/connect -H 'x-telegram-bot-api-secret-token: [TELEGRAM_SECRET]'
+
+000
+
+(000 above: no answer within 60 seconds. Called again:)
+Mon Dec 14 14:43:25 UTC 2026
+$ curl -sS -X POST https://ledger-desk-staging.mr-junaid-ca.workers.dev/channels/telegram/connect -H 'x-telegram-bot-api-secret-token: [TELEGRAM_SECRET]'
+curl: (28) Operation timed out after 100006 milliseconds with 0 bytes received
+
+000 total=100.009674
+
+Status, 14 December 2026, after the 14:43 UTC call:
+- Done: fetch fix in src/app.ts with its test (30 of 30 in test/app.test.ts); staging deploy fa5dd4e3-30de-46ba-a198-70e1e7ff441f. "Illegal invocation" was not seen again.
+- Not done yet: the bot is not confirmed connected. With the right secret, connect gave no answer in 60 seconds, then none in 100 seconds. Without the secret it answers 401 at once.
+- Seen: calls from this Mac are served by Cloudflare's Karachi location (colo=KHI), and api.telegram.org also times out from this Mac directly. No placement is set in cloudflare.config.ts.
+
+Assumed by Claude:
+- The Worker's call to Telegram hangs because it leaves from Karachi. This fits what was seen but is not proven.
+- Whether either call set the webhook before hanging is unknown.
+
+Founder said "go" (14:46:49 UTC) to: region outside Pakistan, redeploy staging, connect. cloudflare.config.ts now has placement aws:us-east-1, staging only.
+
+Mon Dec 14 14:47:45 UTC 2026
+$ npx cf deploy --mode staging --secrets-file .staging-secrets.env
+├  Build
+│  Delegating to Wrangler
+[custom build] Running: npm --prefix web run build
+[custom build] 
+[custom build] > build
+[custom build] > vite build
+[custom build] 
+[custom build] 
+[custom build] vite v8.4.2 building client environment for production...
+[custom build] 
+[custom build] transforming...
+[custom build] 
+[custom build] ✓ 241 modules transformed.
+[custom build] 
+[custom build] rendering chunks...
+[custom build] 
+[custom build] computing gzip size...
+[custom build] 
+[custom build] dist/index.html                   0.39 kB │ gzip:   0.26 kB
+[custom build] dist/assets/index-D6qQggN6.css   22.55 kB │ gzip:   4.89 kB
+[custom build] dist/assets/index-Bp6cMYCL.js   327.61 kB │ gzip: 103.42 kB
+[custom build] 
+[custom build] 
+[custom build] ✓ built in 226ms
+[custom build] 
+◆  Build complete
+│
+├  Deploy
+│  🌀 Building list of assets...
+│  ✨ Read 4 files from the assets directory /Users/mjs/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/.cloudflare/output/v1/workers/default/assets
+│  🌀 Starting asset upload...
+│  No updated asset files to upload. Proceeding with deployment...
+│  Total Upload: 7191.08 KiB / gzip: 1316.97 KiB
+│  Worker Startup Time: 191 ms
+│  Your Worker has access to the following bindings:
+│  Binding                                                                          Resource                  
+│  env.CLOSE_WORKER (CloseWorker, defined in ledger-desk-staging)                   Durable Object            
+│  env.COORDINATOR (FirmCoordinator, defined in ledger-desk-staging)                Durable Object            
+│  env.PI_WORKER (PiWorker, defined in ledger-desk-staging)                         Durable Object            
+│  env.MANAGED_WORKER (ManagedWorker, defined in ledger-desk-staging)               Durable Object            
+│  env.FAKE_MANAGED_AGENTS (FakeManagedAgents, defined in ledger-desk-staging)      Durable Object            
+│  env.MONTHLY_CLOSE (MonthlyClose (defined in ledger-desk-staging))                Workflow                  
+│  env.MONTH_EVENTS (month-events-staging)                                          Queue                     
+│  env.RECORDS_DB (f981f09129134e499951f80a2621c8bf)                                Hyperdrive Config         
+│  env.AUTH_DB (518ab72316e8409693dde0b632bb7d67)                                   Hyperdrive Config         
+│  env.EVIDENCE (ledger-desk-staging-evidence)                                      R2 Bucket                 
+│  env.AI                                                                           AI                        
+│  env.APP_ORIGIN ("https://ledger-desk-staging.mr-junaid...")                      Environment Variable      
+│  env.MONTH_MODEL ("live")                                                         Environment Variable      
+│  env.MONTH_BUDGET_USD ("1.00")                                                    Environment Variable      
+│  env.LIVE_MODEL ("claude-sonnet-5-5")                                             Environment Variable      
+│  env.BETTER_AUTH_SECRET ("(hidden)")                                              Secret                    
+│  env.LINK_SECRET ("(hidden)")                                                     Secret                    
+│  env.ANTHROPIC_API_KEY ("(hidden)")                                               Secret                    
+│  env.TELEGRAM_BOT_TOKEN ("(hidden)")                                              Secret                    
+│  env.TELEGRAM_SECRET ("(hidden)")                                                 Secret                    
+│
+│  Uploaded ledger-desk-staging (100.44 sec)
+│  Deployed ledger-desk-staging triggers (5.86 sec)
+│    https://ledger-desk-staging.mr-junaid-ca.workers.dev
+│    schedule: 0 12,18 * * *
+│    schedule: 0 3 * * *
+│    Producer for month-events-staging
+│    Consumer for month-events-staging
+│    workflow: monthly-close-staging
+│  Current Version ID: 4194a6ee-0c8c-4fae-be01-9060c9fe737b
+◆  Deploy complete
+
+exit 0
+
+Mon Dec 14 14:50:00 UTC 2026
+$ curl -sS -X POST https://ledger-desk-staging.mr-junaid-ca.workers.dev/channels/telegram/connect -H 'x-telegram-bot-api-secret-token: [TELEGRAM_SECRET]'
+{"bot":"axaia_bot","url":"https://ledger-desk-staging.mr-junaid-ca.workers.dev/channels/telegram","pending":0,"lastError":null}
+200 total=1.612100
+
+Mon Dec 14 14:58:16 UTC 2026
+$ npx cf deploy --mode staging --secrets-file .staging-secrets.env
+├  Build
+│  Delegating to Wrangler
+[custom build] Running: npm --prefix web run build
+[custom build] 
+[custom build] > build
+[custom build] > vite build
+[custom build] 
+[custom build] 
+[custom build] vite v8.4.2 building client environment for production...
+[custom build] 
+[custom build] transforming...
+[custom build] 
+[custom build] ✓ 241 modules transformed.
+[custom build] 
+[custom build] rendering chunks...
+[custom build] 
+[custom build] computing gzip size...
+[custom build] 
+[custom build] dist/index.html                   0.39 kB │ gzip:   0.26 kB
+[custom build] dist/assets/index-D6qQggN6.css   22.55 kB │ gzip:   4.89 kB
+[custom build] dist/assets/index-Bp6cMYCL.js   327.61 kB │ gzip: 103.42 kB
+[custom build] 
+[custom build] 
+[custom build] ✓ built in 207ms
+[custom build] 
+◆  Build complete
+│
+├  Deploy
+│  🌀 Building list of assets...
+│  ✨ Read 4 files from the assets directory /Users/mjs/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/.cloudflare/output/v1/workers/default/assets
+│  🌀 Starting asset upload...
+│  No updated asset files to upload. Proceeding with deployment...
+│  Total Upload: 7191.18 KiB / gzip: 1317.01 KiB
+│  Worker Startup Time: 163 ms
+│  Your Worker has access to the following bindings:
+│  Binding                                                                          Resource                  
+│  env.CLOSE_WORKER (CloseWorker, defined in ledger-desk-staging)                   Durable Object            
+│  env.COORDINATOR (FirmCoordinator, defined in ledger-desk-staging)                Durable Object            
+│  env.PI_WORKER (PiWorker, defined in ledger-desk-staging)                         Durable Object            
+│  env.MANAGED_WORKER (ManagedWorker, defined in ledger-desk-staging)               Durable Object            
+│  env.FAKE_MANAGED_AGENTS (FakeManagedAgents, defined in ledger-desk-staging)      Durable Object            
+│  env.MONTHLY_CLOSE (MonthlyClose (defined in ledger-desk-staging))                Workflow                  
+│  env.MONTH_EVENTS (inherited)                                                     Queue                     
+│  env.RECORDS_DB (f981f09129134e499951f80a2621c8bf)                                Hyperdrive Config         
+│  env.AUTH_DB (518ab72316e8409693dde0b632bb7d67)                                   Hyperdrive Config         
+│  env.EVIDENCE (ledger-desk-staging-evidence)                                      R2 Bucket                 
+│  env.AI                                                                           AI                        
+│  env.APP_ORIGIN ("https://ledger-desk-staging.mr-junaid...")                      Environment Variable      
+│  env.MONTH_MODEL ("live")                                                         Environment Variable      
+│  env.MONTH_BUDGET_USD ("1.00")                                                    Environment Variable      
+│  env.LIVE_MODEL ("claude-sonnet-5-5")                                             Environment Variable      
+│  env.BETTER_AUTH_SECRET ("(hidden)")                                              Secret                    
+│  env.LINK_SECRET ("(hidden)")                                                     Secret                    
+│  env.ANTHROPIC_API_KEY ("(hidden)")                                               Secret                    
+│  env.TELEGRAM_BOT_TOKEN ("(hidden)")                                              Secret                    
+│  env.TELEGRAM_SECRET ("(hidden)")                                                 Secret                    
+│
+│  Uploaded ledger-desk-staging (26.01 sec)
+│  Deployed ledger-desk-staging triggers (6.04 sec)
+│    https://ledger-desk-staging.mr-junaid-ca.workers.dev
+│    schedule: 0 12,18 * * *
+│    schedule: 0 3 * * *
+│    Producer for month-events-staging
+│    Consumer for month-events-staging
+│    workflow: monthly-close-staging
+│  Current Version ID: 19980f5e-7185-4fd3-9c16-6df555ce2aa5
+◆  Deploy complete
+
+exit 0
+
+=== staging redeploy: chart tool (list_accounts) ===
+Mon Dec 14 15:14:59 UTC 2026
+$ npx cf deploy --mode staging --secrets-file .staging-secrets.env
+├  Build
+│  Delegating to Wrangler
+[custom build] Running: npm --prefix web run build
+[custom build] 
+[custom build] > build
+[custom build] > vite build
+[custom build] 
+[custom build] 
+[custom build] vite v8.4.2 building client environment for production...
+[custom build] 
+[custom build] transforming...
+[custom build] 
+[custom build] ✓ 241 modules transformed.
+[custom build] 
+[custom build] rendering chunks...
+[custom build] 
+[custom build] computing gzip size...
+[custom build] 
+[custom build] dist/index.html                   0.39 kB │ gzip:   0.26 kB
+[custom build] dist/assets/index-D6qQggN6.css   22.55 kB │ gzip:   4.89 kB
+[custom build] dist/assets/index-Bp6cMYCL.js   327.61 kB │ gzip: 103.42 kB
+[custom build] 
+[custom build] 
+[custom build] ✓ built in 215ms
+[custom build] 
+◆  Build complete
+│
+├  Deploy
+│  🌀 Building list of assets...
+│  ✨ Read 4 files from the assets directory /Users/mjs/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/.cloudflare/output/v1/workers/default/assets
+│  🌀 Starting asset upload...
+│  No updated asset files to upload. Proceeding with deployment...
+│  Total Upload: 7192.16 KiB / gzip: 1317.22 KiB
+│  Worker Startup Time: 185 ms
+│  Your Worker has access to the following bindings:
+│  Binding                                                                          Resource                  
+│  env.CLOSE_WORKER (CloseWorker, defined in ledger-desk-staging)                   Durable Object            
+│  env.COORDINATOR (FirmCoordinator, defined in ledger-desk-staging)                Durable Object            
+│  env.PI_WORKER (PiWorker, defined in ledger-desk-staging)                         Durable Object            
+│  env.MANAGED_WORKER (ManagedWorker, defined in ledger-desk-staging)               Durable Object            
+│  env.FAKE_MANAGED_AGENTS (FakeManagedAgents, defined in ledger-desk-staging)      Durable Object            
+│  env.MONTHLY_CLOSE (MonthlyClose (defined in ledger-desk-staging))                Workflow                  
+│  env.MONTH_EVENTS (inherited)                                                     Queue                     
+│  env.RECORDS_DB (f981f09129134e499951f80a2621c8bf)                                Hyperdrive Config         
+│  env.AUTH_DB (518ab72316e8409693dde0b632bb7d67)                                   Hyperdrive Config         
+│  env.EVIDENCE (ledger-desk-staging-evidence)                                      R2 Bucket                 
+│  env.AI                                                                           AI                        
+│  env.APP_ORIGIN ("https://ledger-desk-staging.mr-junaid...")                      Environment Variable      
+│  env.MONTH_MODEL ("live")                                                         Environment Variable      
+│  env.MONTH_BUDGET_USD ("1.00")                                                    Environment Variable      
+│  env.LIVE_MODEL ("claude-sonnet-5-5")                                             Environment Variable      
+│  env.BETTER_AUTH_SECRET ("(hidden)")                                              Secret                    
+│  env.LINK_SECRET ("(hidden)")                                                     Secret                    
+│  env.ANTHROPIC_API_KEY ("(hidden)")                                               Secret                    
+│  env.TELEGRAM_BOT_TOKEN ("(hidden)")                                              Secret                    
+│  env.TELEGRAM_SECRET ("(hidden)")                                                 Secret                    
+│
+│  Uploaded ledger-desk-staging (23.47 sec)
+│  Deployed ledger-desk-staging triggers (5.58 sec)
+│    https://ledger-desk-staging.mr-junaid-ca.workers.dev
+│    schedule: 0 12,18 * * *
+│    schedule: 0 3 * * *
+│    Producer for month-events-staging
+│    Consumer for month-events-staging
+│    workflow: monthly-close-staging
+│  Current Version ID: 0541bb1c-599f-44d8-a0b0-a0aafb35607e
+◆  Deploy complete
+
+exit 0
+
+=== staging redeploy: voice note counts as evidence (record_expense) ===
+Mon Dec 14 15:23:32 UTC 2026
+├  Build
+│  Delegating to Wrangler
+[custom build] Running: npm --prefix web run build
+[custom build] 
+[custom build] > build
+[custom build] > vite build
+[custom build] 
+[custom build] 
+[custom build] vite v8.4.2 building client environment for production...
+[custom build] 
+[custom build] transforming...
+[custom build] 
+[custom build] ✓ 241 modules transformed.
+[custom build] 
+[custom build] rendering chunks...
+[custom build] 
+[custom build] computing gzip size...
+[custom build] 
+[custom build] dist/index.html                   0.39 kB │ gzip:   0.26 kB
+[custom build] dist/assets/index-D6qQggN6.css   22.55 kB │ gzip:   4.89 kB
+[custom build] dist/assets/index-Bp6cMYCL.js   327.61 kB │ gzip: 103.42 kB
+[custom build] 
+[custom build] 
+[custom build] ✓ built in 269ms
+[custom build] 
+◆  Build complete
+│
+├  Deploy
+│  🌀 Building list of assets...
+│  ✨ Read 4 files from the assets directory /Users/mjs/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/.cloudflare/output/v1/workers/default/assets
+│  🌀 Starting asset upload...
+│  No updated asset files to upload. Proceeding with deployment...
+│  Total Upload: 7192.40 KiB / gzip: 1317.33 KiB
+│  Worker Startup Time: 233 ms
+│  Your Worker has access to the following bindings:
+│  Binding                                                                          Resource                  
+│  env.CLOSE_WORKER (CloseWorker, defined in ledger-desk-staging)                   Durable Object            
+│  env.COORDINATOR (FirmCoordinator, defined in ledger-desk-staging)                Durable Object            
+│  env.PI_WORKER (PiWorker, defined in ledger-desk-staging)                         Durable Object            
+│  env.MANAGED_WORKER (ManagedWorker, defined in ledger-desk-staging)               Durable Object            
+│  env.FAKE_MANAGED_AGENTS (FakeManagedAgents, defined in ledger-desk-staging)      Durable Object            
+│  env.MONTHLY_CLOSE (MonthlyClose (defined in ledger-desk-staging))                Workflow                  
+│  env.MONTH_EVENTS (inherited)                                                     Queue                     
+│  env.RECORDS_DB (f981f09129134e499951f80a2621c8bf)                                Hyperdrive Config         
+│  env.AUTH_DB (518ab72316e8409693dde0b632bb7d67)                                   Hyperdrive Config         
+│  env.EVIDENCE (ledger-desk-staging-evidence)                                      R2 Bucket                 
+│  env.AI                                                                           AI                        
+│  env.APP_ORIGIN ("https://ledger-desk-staging.mr-junaid...")                      Environment Variable      
+│  env.MONTH_MODEL ("live")                                                         Environment Variable      
+│  env.MONTH_BUDGET_USD ("1.00")                                                    Environment Variable      
+│  env.LIVE_MODEL ("claude-sonnet-5-5")                                             Environment Variable      
+│  env.BETTER_AUTH_SECRET ("(hidden)")                                              Secret                    
+│  env.LINK_SECRET ("(hidden)")                                                     Secret                    
+│  env.ANTHROPIC_API_KEY ("(hidden)")                                               Secret                    
+│  env.TELEGRAM_BOT_TOKEN ("(hidden)")                                              Secret                    
+│  env.TELEGRAM_SECRET ("(hidden)")                                                 Secret                    
+│
+│  Uploaded ledger-desk-staging (23.11 sec)
+│  Deployed ledger-desk-staging triggers (5.60 sec)
+│    https://ledger-desk-staging.mr-junaid-ca.workers.dev
+│    schedule: 0 12,18 * * *
+│    schedule: 0 3 * * *
+│    Producer for month-events-staging
+│    Consumer for month-events-staging
+│    workflow: monthly-close-staging
+│  Current Version ID: 30c4f160-9823-4a9c-87cd-047e6aa02058
+◆  Deploy complete
+
+exit 0

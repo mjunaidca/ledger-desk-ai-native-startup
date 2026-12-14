@@ -1,0 +1,19 @@
+PASS signed out, / sends you to sign in (/sign-in?next=/)
+PASS a password under 12 characters is stopped
+PASS account created, asked to create a firm (/)
+PASS session cookie is HttpOnly, Secure and not readable by scripts (__Secure-better-auth.session_token, sameSite Lax)
+PASS page scripts cannot read the session
+PASS the API reads the firm and role from the session (role owner)
+PASS a passkey is added on this device
+PASS after signing out the API refuses (401)
+PASS signed in again with the passkey alone
+PASS a code nobody was sent is refused, with a true message
+PASS a signed-in POST from another site is refused, the same POST from here is not (403 vs 409)
+PASS after sign-in, a next address on another site is ignored
+PASS the owner invites a reviewer and gets a link on this site
+PASS the reviewer signs up, accepts, and works in the firm as reviewer
+PASS the reviewer is in the owner's firm
+PASS a reviewer is not offered the invite form
+PASS /approve is the Worker's own page, not the screens
+PASS an unknown address goes to the home screen
+18 of 18 checks passed; made-up account e2e-mxmtpv3x@example.test.

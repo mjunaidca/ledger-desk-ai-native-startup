@@ -1,0 +1,33 @@
+Stage 4 tests written first, run before any stage 4 code, 2026-12-14 01:28 UTC, cloud copy
+     × the chat's tools are the ones that read, draft, start a month or hand out a link: no approve_batch, decide_exception or open_approval 8ms
+     × start_month in a chat proves nothing itself: it asks the month's Workflow to start, once, and says so 7ms
+     × start_month with no Workflow to start refuses, and proves nothing in the chat instead 2ms
+     × start_month says plainly when the month is already running, or the firm's stop switch is on 2ms
+     × approval_links shows the month's own open link and never signs one 3ms
+     × every tool is in the table, and the table is what the tool checks 1ms
+     × a viewer reads its assigned client, and every tool that starts, drafts or hands out a link is refused 2ms
+     × the firm's owner runs the firm but cannot start a month or sign: those are a reviewer's or preparer's 0ms
+     × the client's own owner may ask how the month stands, and nothing else of the chat's 0ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ 'approve_batch', 'ask_month', …(9) ] to deeply equal [ 'approval_links', 'ask_month', …(7) ]
+AssertionError: expected [] to deeply equal [ { clientId: 'client-1', …(1) } ]
+AssertionError: expected [] to deeply equal [ 'stopped' ]
+AssertionError: expected '12 workpapers prepared; 0 balances do…' to contain 'already'
+TypeError: Cannot read properties of undefined (reading 'input')
+AssertionError: approve_batch: expected [ Array(22) ] to include 'approve_batch'
+AssertionError: month_status: expected true to be false // Object.is equality
+AssertionError: expected true to be false // Object.is equality
+AssertionError: expected true to be false // Object.is equality
+      Tests  9 failed | 2 passed (11)
+
+test/month/start-as.test.ts, written before startMonthAs existed, 01:29 UTC:
+     × a reviewer and a preparer assigned to the client start it, in their own firm 5ms
+     × a viewer, a person not assigned to the client, and a member of another firm start nothing 0ms
+     × a caller who claims a role our records do not give them starts nothing 1ms
+     × a month that is not a calendar month starts nothing 0ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+TypeError: startMonthAs is not a function
+TypeError: startMonthAs is not a function
+TypeError: startMonthAs is not a function
+TypeError: startMonthAs is not a function
+      Tests  4 failed (4)

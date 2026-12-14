@@ -1,0 +1,13 @@
+=== BREAK: client ID check removed (08:54:24 UTC)
+     × refuses a client ID that is not madeup-hvac-<number>, and changes nothing 88ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 6 passed (7)
+=== BREAK: card break left out (08:54:27 UTC)
+     × adds madeup-hvac-2 beside madeup-hvac-1, with its own AI preparer and its own books 109ms
+     × the card statement says 990.10 where the books say 940.10; every other statement is unchanged 4ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  2 failed | 5 passed (7)
+=== BREAK: every client shares the first AI preparer (08:54:30 UTC)
+     × adds madeup-hvac-2 beside madeup-hvac-1, with its own AI preparer and its own books 103ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 6 passed (7)
