@@ -66,6 +66,9 @@ export interface Workpaper {
   signedAt?: string;
 }
 
+/** The date of the workpaper's document when it is of another month: such a document proves nothing about this one. */
+export const otherMonth = (w: Pick<Workpaper, "month" | "document">): string | null => (w.document && w.document.asOf.slice(0, 7) !== w.month ? w.document.asOf : null);
+
 export interface Break {
   id: string;
   workpaperId: string;

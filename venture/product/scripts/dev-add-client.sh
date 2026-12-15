@@ -3,6 +3,7 @@
 # books for November 2026 and made-up statements, and assigns the reviewer (and preparer) you name.
 #   zsh scripts/dev-add-client.sh <firm ID from the home screen> <reviewer's email> [preparer's email]
 # Another made-up client (stage 8j): add --client madeup-hvac-2; add --card-break for one 50.00 break on the card statement.
+# Step 21: add --cost-twice and the books hold one 420.00 parts payment twice, so the bank does not agree.
 # The reviewer must already be in the firm as a reviewer (invite them on the home screen and accept).
 # It reads the dev branch's owner connection from .dev.vars (DATABASE_URL) without showing it, and refuses to
 # run unless the database says it is the dev branch. Nothing is changed if any check fails.

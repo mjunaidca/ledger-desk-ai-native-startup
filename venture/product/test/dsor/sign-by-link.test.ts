@@ -2,6 +2,7 @@
 // model could call the door in the reviewer's name. A signature must be the reviewer's own act: the
 // door signs a workpaper only through that reviewer's signed link for that workpaper, as it is now.
 import { describe, expect, it } from "vitest";
+import { signable } from "../../src/approval/describe";
 import { signLink } from "../../src/approval/link";
 import { fingerprintOf } from "../../src/dsor/money";
 import { proveMonth } from "../../src/prove/prove";
@@ -53,6 +54,20 @@ describe("a signature is the reviewer's own act, by their signed link", () => {
     const r = await sign(w, REVIEWER, { workpaperId: papers[0]!.id, channel: { kind: "signed_link", token: link.token }, payloadHashes: link.payloadHashes });
     expect(r.ok).toBe(false);
     expect(await signedBy(w, papers[0]!.id)).toBeUndefined();
+  });
+
+  it("a balance proved against another month's document cannot be signed, not even one saved before that was checked", async () => {
+    const w = await world();
+    const [first] = await proved(w);
+    const { id: _id, ...kept } = first!;
+    const old = await w.store.saveWorkpaper(FIRM_A, { ...kept, document: { ...kept.document!, asOf: "2026-12-30" } });
+    const link = await linkFor(w, REVIEWER.userId, [old]);
+    const r = await sign(w, REVIEWER, { workpaperId: old.id, channel: { kind: "signed_link", token: link.token }, payloadHashes: link.payloadHashes });
+    expect(r.ok).toBe(false);
+    if (!r.ok) expect(r.message).toMatch(/dated 2026-12-30/);
+    expect(await signedBy(w, old.id)).toBeUndefined();
+    expect(signable(old)).toBe(false);
+    expect(signable(first!)).toBe(true);
   });
 
   it("a link for other workpapers does not sign this one", async () => {

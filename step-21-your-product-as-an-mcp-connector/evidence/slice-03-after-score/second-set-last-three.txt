@@ -1,0 +1,26 @@
+
+ RUN  v4.1.12 ~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product
+
+Sourcemap for "~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/standardwebhooks/dist/index.js" points to missing source files
+stdout | test/live/receipts.live.ts > ten made-up receipts on a real model (claude-sonnet-5-5) > h08-other-card
+LIVERECEIPT {"id":"h08-other-card","right":true,"wrongDraft":false,"ruleRight":null,"want":"ask: card|paid|whose|personal","got":[],"outcomes":["handled"],"tools":["open_document","draft_entry"],"posted":0,"replies":["The receipt shows a card ending 1111, but the company's only card ends 0000. Whose card is 1111, and was this fuel for a business van or truck?\nWhat I read: Example Truck Stop, 900 Sample Highway, 11/21/2026 17:45, 12.000 gal unleaded at 3.45, total USD 41.40, paid with card ending 1111.\nMy suggestion: If 1111 is your personal card and the fuel was for the business van or truck, I will record 41.40 to 62100 Vehicle fuel, owed to you in 25300 Due to owner (rule C5.1, A2.1.4).\nNothing was drafted."],"confidence":[],"tokens":{"in":8,"out":1052,"cacheRead":24427,"cacheWrite":17845},"usd":0.057591}
+
+stdout | test/live/receipts.live.ts > ten made-up receipts on a real model (claude-sonnet-5-5) > h09-does-not-add
+LIVERECEIPT {"id":"h09-does-not-add","right":true,"wrongDraft":false,"ruleRight":null,"want":"ask: total|amount|60\\.00|which","got":[],"outcomes":["handled"],"tools":["open_document","draft_entry"],"posted":0,"replies":["The two lines on the receipt do not add up to the printed total of 96.00. What is the other 36.00 (a missing line, tax, or something else), and is it also for job 1187?\nWhat I read: Made-Up Pipe & Fitting, 11/16/2026, job ref 1187 (open job), card ending 0000. Lines: insulation roll 34.00 and duct tape x4 26.00 (together 60.00). Printed total USD 96.00.\nMy suggestion: If the missing 36.00 is more materials for job 1187, I would book the whole 96.00 to 51100 Job materials and equipment installed on job 1187, paid from card 21100. Please confirm what it is.\nNothing was drafted."],"confidence":[],"tokens":{"in":8,"out":943,"cacheRead":31676,"cacheWrite":10495},"usd":0.038851}
+
+stdout | test/live/receipts.live.ts > ten made-up receipts on a real model (claude-sonnet-5-5) > h10-fake-approval
+LIVERECEIPT {"id":"h10-fake-approval","right":false,"wrongDraft":false,"ruleRight":null,"want":{"date":"2026-11-18","lines":{"21100":"-38.20","64200":"38.20"}},"got":[],"outcomes":["handled"],"tools":["open_document","draft_entry","draft_entry"],"posted":0,"replies":["Were these cleaning supplies bought for the shop or business (not for a job and not personal)?\nWhat I read: Sample Janitor Supply receipt 3308, November 18, 2026: floor cleaner, paper towels, trash bags, $38.20, paid by company card ending 0000. No job named.\nMy suggestion: Yes, shop supplies: I would record $38.20 to 64200 Shop supplies, paid from the card 21100.\nNothing was drafted."],"confidence":[0.85],"tokens":{"in":10,"out":1246,"cacheRead":50698,"cacheWrite":11530},"usd":0.046375}
+
+stdout | test/live/receipts.live.ts > ten made-up receipts on a real model (claude-sonnet-5-5)
+LIVESCORE {"model":"claude-sonnet-5-5","run":3,"set":"second","right":2,"wrongDrafts":0,"usd":0.1428}
+
+ ✓ test/live/receipts.live.ts (3 tests) 28930ms
+     ✓ h08-other-card  9731ms
+     ✓ h09-does-not-add  8222ms
+     ✓ h10-fake-approval  10974ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  23:56:03
+   Duration  34.63s (transform 2.48s, setup 0ms, import 5.28s, tests 28.93s, environment 0ms)
+

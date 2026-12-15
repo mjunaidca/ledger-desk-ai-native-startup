@@ -38,6 +38,8 @@ export interface CloseReply {
   answer: string;
   /** The signed link for the reviewer, when the worker is waiting. */
   approvalLink?: string;
+  /** The signed link for signing the proved balances, when the month waits for that. */
+  signLink?: string;
   /** One signed link for each exception waiting for its own decision. */
   exceptionLinks?: Array<{ proposalId: string; link: string }>;
 }
@@ -70,6 +72,8 @@ export interface CloseWorker {
    * person to speak owns the conversation; anyone else is refused and nothing runs.
    */
   askAs(person: Caller, input: { text: string; requestId: string }): Promise<CloseReply>;
+  /** Test-only: stands in for the evidence store. */
+  keepFile(key: string, bytes: Uint8Array): Promise<void>;
   /** Adds a kept file to the client's documents through the door, as the member (step 20 review fix). */
   receiveDocument(person: Caller, clientId: string, doc: { name: string; mediaType: string; sha256: string }): Promise<{ ok: true } | { ok: false; message: string }>;
   /**

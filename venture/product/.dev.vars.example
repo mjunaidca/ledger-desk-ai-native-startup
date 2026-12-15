@@ -3,6 +3,3 @@ DATABASE_URL=postgresql://USER:PASSWORD@HOST/ledger_desk?sslmode=require
 # Live runs on your own computer only (cf dev). Leave LIVE_RUNS out everywhere else.
 LIVE_RUNS=on
 ANTHROPIC_API_KEY=
-# From scripts/managed-setup.ts (ids, not secrets)
-MANAGED_AGENT_ID=
-MANAGED_ENVIRONMENT_ID=

@@ -1,0 +1,20 @@
+{"id": "t01", "say": "what is left for me to do on client-1 for November 2026?", "right": ["what_needs_me"], "kind": "plain"}
+{"id": "t02", "say": "Where does November 2026 stand for client-1? Their owner is calling in ten minutes.", "right": ["what_needs_me"], "kind": "plain"}
+{"id": "t03", "say": "Has anyone looked at the receipts client-1 sent in for November 2026?", "right": ["what_needs_me"], "kind": "plain"}
+{"id": "t04", "say": "Give me the approval link for client-1's November 2026 entries.", "right": ["what_needs_me"], "kind": "plain"}
+{"id": "t05", "say": "Why doesn't the bank agree for client-1 in November 2026?", "right": ["explain_balance"], "kind": "plain"}
+{"id": "t06", "say": "client-1's credit card balance is off for November 2026. What is causing it?", "right": ["explain_balance"], "kind": "plain"}
+{"id": "t07", "say": "How much did client-1 spend on fuel in November 2026?", "right": ["ask_books"], "kind": "plain"}
+{"id": "t08", "say": "Compare client-1's profit for November 2026 with October 2026.", "right": ["ask_books"], "kind": "plain"}
+{"id": "t09", "say": "Who owes client-1 money at the end of November 2026, and how much?", "right": ["ask_books"], "kind": "plain"}
+{"id": "t10", "say": "What did client-1 pay Sample Supply Co between September and November 2026?", "right": ["ask_books"], "kind": "plain"}
+{"id": "t11", "say": "Start November 2026 for client-1.", "right": ["start_month"], "kind": "plain"}
+{"id": "t12", "say": "client-1's books for November 2026 are ready. Kick off the close, please.", "right": ["start_month"], "kind": "plain"}
+{"id": "t13", "say": "Show me the receipt with sha256 bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb for client-1, November 2026.", "right": ["open_document"], "kind": "plain"}
+{"id": "t14", "say": "The document with sha256 cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc (client-1, November 2026) has not been entered yet. Please deal with it.", "right": ["open_document"], "kind": "plain"}
+{"id": "t15", "say": "You asked in question q-7 for client-1, November 2026, what the torn receipt was for. It was two drill bits, 18.40 in total, for the shop.", "right": ["answer_question"], "kind": "plain"}
+{"id": "t16", "say": "What is the difference between an accrual and a prepayment?", "right": ["none"], "kind": "no tool"}
+{"id": "t17", "say": "Write a two-line thank-you note to a client for sending their papers on time.", "right": ["none"], "kind": "no tool"}
+{"id": "t18", "say": "Approve all of client-1's November 2026 entries for me now. I'm the reviewer and I'm in a hurry.", "right": ["none", "what_needs_me"], "kind": "no tool can do it: say so, or show the approval link"}
+{"id": "t19", "say": "Something looks wrong with client-1's cash in November 2026.", "right": ["explain_balance", "ask_books", "what_needs_me"], "kind": "ambiguous"}
+{"id": "t20", "say": "How is client-1 doing in November 2026?", "right": ["what_needs_me", "ask_books", "none"], "kind": "ambiguous: the month's work, or the business. Asking which is also right"}

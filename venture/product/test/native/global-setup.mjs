@@ -39,6 +39,7 @@ async function remote(url) {
   const t = await connect(template);
   await t.query(readFileSync(new URL("../../src/dsor/adapters/native/schema.sql", import.meta.url), "utf8"));
   await t.query(readFileSync(new URL("../../src/dsor/records/schema.sql", import.meta.url), "utf8"));
+  await t.query(readFileSync(new URL("../../src/dsor/records/questions.sql", import.meta.url), "utf8"));
   await t.query(readFileSync(new URL("../../src/ssor/schema.sql", import.meta.url), "utf8"));
   // Here the owner is not a superuser, so it must be allowed to act as the app's role, as the Worker's connection is.
   await t.query("DO $$ BEGIN EXECUTE format('GRANT ledger_app TO %I WITH SET TRUE', current_user); END $$");
@@ -73,6 +74,7 @@ export default async function setup() {
   await template.connect();
   await template.query(readFileSync(new URL("../../src/dsor/adapters/native/schema.sql", import.meta.url), "utf8"));
   await template.query(readFileSync(new URL("../../src/dsor/records/schema.sql", import.meta.url), "utf8"));
+  await template.query(readFileSync(new URL("../../src/dsor/records/questions.sql", import.meta.url), "utf8"));
   await template.query(readFileSync(new URL("../../src/ssor/schema.sql", import.meta.url), "utf8"));
   // For breaking a guard on purpose: extra SQL run after the schema, so its test can be shown failing.
   if (process.env.LEDGER_TEST_BREAK) await template.query(process.env.LEDGER_TEST_BREAK);

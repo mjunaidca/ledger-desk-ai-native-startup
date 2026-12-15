@@ -13,11 +13,16 @@ import { signLink } from "../approval/link";
 import { reviewList } from "../approval/sample";
 import { payloadHash, workpaperHash } from "../dsor/door";
 import type { DoorStore } from "../dsor/store";
-import type { Caller, Door, DoorErr, Proposal } from "../dsor/types";
-import { recordExpense } from "../expense/expense";
+import type { AccountBalance, Caller, Door, DoorErr, Proposal } from "../dsor/types";
+import { draftEntry } from "../draft/entry";
+import { openDocument } from "../draft/open";
 import { type Action, may } from "../auth/roles";
+import { askBooks, QUESTIONS } from "../books/ask";
+import { totalsOnly, withoutPay } from "../books/pay";
+import { whatNeedsMe } from "../needs/needs";
+import { explainBalance } from "../prove/explain";
 import { proveMonth } from "../prove/prove";
-import type { SourceDocument, Workpaper } from "../prove/types";
+import { otherMonth, SLICE_RECONS, type SourceDocument, type Workpaper } from "../prove/types";
 
 /** How long a reviewer has to follow an approval link. A draft number: the firm's own rule replaces it. */
 export const APPROVAL_REQUEST_TTL_MS = 7 * 24 * 60 * 60 * 1000;
@@ -41,11 +46,19 @@ export interface Fact {
   link?: string;
   /** Set when the link is for one exception, not for the batch. */
   proposalId?: string;
+  /** What the link's page takes. Absent means a decision on entries. */
+  decision?: "approve" | "sign";
+  /** Set on a refusal the AI may still put right: the person hears it only when no draft and no question came after it. */
+  unlessLater?: boolean;
 }
 export interface ToolResult {
   /** What the model reads. */
   text: string;
   facts: Fact[];
+  /** The product's own next step for the model. Kept apart from text that may hold a stranger's words. */
+  next?: string;
+  /** A picture or a PDF the model sees beside the text. */
+  file?: { data: string; mimeType: string };
 }
 
 export interface ApprovalRequest {
@@ -84,9 +97,15 @@ export interface ToolContext {
   now(): Date;
   /** The outside documents on file for the month. */
   documents(clientId: string, month: string): Promise<SourceDocument[]>;
+  /** A kept file's bytes, for the caller's own firm. Absent where no files are kept. */
+  file?(clientId: string, sha256: string): Promise<Uint8Array | null>;
   approvals: ApprovalRequests;
+  /** The month's open link for signing its balances, when the month waits for that. */
+  signLink?(clientId: string, month: string): Promise<string | null>;
   /** This tool call's own identity, saved before the call ran. `resumed` is true when the call was cut off and is running again. */
   attempt: { id: string; resumed: boolean };
+  /** True when the call came through another company's AI app: what it says a person said is its own writing. */
+  viaApp?: boolean;
   /** Tells the month under way that an entry was drafted. Returns a sentence for the person when there is something to say. */
   drafted?(proposalId: string): Promise<string | undefined>;
   /** What the case file says about the month this conversation is about. Null for any other, or when it has none. */
@@ -121,16 +140,19 @@ const paper = (w: Workpaper) =>
   (w.document ? `, document ${w.document.balance} as of ${w.document.asOf} (${w.document.origin}, pulled ${w.document.pulledAt})` : ", no document on file") +
   `, difference ${w.difference}, ${w.status.replace(/_/g, " ")}${w.draft ? ", draft: built on a reported figure" : ""}${w.booksMoved ? ", the books have moved since" : ""}${w.signedBy ? `, signed by ${w.signedBy}` : ""}`;
 
+/** True when the person being answered may see totals only. Read from our own records; the month's own worker, with nobody to answer, sees all. */
+const seesTotalsOnly = async (ctx: ToolContext) => Boolean(ctx.speaker) && totalsOnly((await ctx.store.member(ctx.speaker!.firmId, ctx.speaker!.userId))?.role);
+
 /** One note for each balance that does not agree or has no document, so the reply always carries it. */
 const breakNotes = (workpapers: Workpaper[]): Fact[] => workpapers.filter((w) => w.status !== "proved").map((w) => ({ kind: "note", say: `Not agreed: ${paper(w)}.` }));
 
-function stage(proposals: Proposal[], workpapers: Workpaper[]): string {
+function stage(proposals: Proposal[], workpapers: Workpaper[], begun = false): string {
   const has = (...states: string[]) => proposals.some((p) => states.includes(p.state));
-  if (workpapers.length === 0 && proposals.length === 0) return "not started";
+  if (workpapers.length === 0 && proposals.length === 0) return begun ? "under way, and the balances are not proved yet" : "not started";
   if (has("OUTCOME_UNKNOWN", "EXECUTING")) return "posting: it is not known whether an entry reached the books";
   if (has("PENDING_APPROVAL")) return "waiting for approval";
   if (has("APPROVED")) return "approved, not yet posted";
-  if (workpapers.some((w) => w.status !== "proved")) return "proved with breaks";
+  if (workpapers.some((w) => w.status !== "proved" || otherMonth(w))) return "proved with breaks";
   return workpapers.every((w) => w.signedBy) && workpapers.length > 0 ? "signed" : "ready to sign";
 }
 
@@ -171,7 +193,7 @@ const STOPPED_BECAUSE: Record<string, string> = {
 
 export const startMonth = define({
   name: "start_month",
-  description: "Start one assigned client's month. Its Workflow then reads the books, proves the twelve balances, and asks the firm's reviewer for approval by signed link. Starting posts nothing, and the chat never posts. Use month_status later to see how it stands.",
+  description: "Start one assigned client's month. Its Workflow then reads the books, proves the twelve balances, and asks the firm's reviewer for approval by signed link. Starting posts nothing, and the chat never posts. Use what_needs_me later to see how it stands.",
   input: Month,
   readOnly: false,
   async run(ctx, args) {
@@ -196,6 +218,21 @@ export const startMonth = define({
   },
 });
 
+/** The month's own open links, for a reader who may have them. Reads only: the chat opens no link. */
+async function openLinks(ctx: ToolContext, on: { clientId: string; month: string }, proposals: Proposal[]): Promise<Fact[]> {
+  const facts: Fact[] = [];
+  const until = (at: number) => new Date(at).toISOString();
+  const batch = await ctx.approvals.latest(on.clientId, on.month);
+  if (batch?.status === "open") facts.push({ kind: "waiting_approval", say: `The batch is waiting for the reviewer's decision until ${until(batch.expiresAt)}. Nothing has been posted.`, link: batch.token });
+  for (const p of proposals.filter((x) => x.state === "PENDING_APPROVAL" && x.lane === "exception")) {
+    const one = await ctx.approvals.forProposal(p.id);
+    if (one?.status === "open") facts.push({ kind: "waiting_approval", say: `Entry ${p.id} is waiting for the reviewer's own decision until ${until(one.expiresAt)}.`, link: one.token, proposalId: p.id });
+  }
+  return facts;
+}
+/** The case file's facts, each one line of data behind where it came from, below the sentences that say how to read it. */
+const caseFileText = (brief: MonthBrief | null | undefined) => (brief ? `\nFrom the case file. ${brief.instructions.join(" ")}\n${brief.facts.map((f) => `- ${f.origin} ${f.kind}: ${JSON.stringify(f.body)}`).join("\n")}` : "");
+
 export const approvalLinks = define({
   name: "approval_links",
   description: "The approval links the month's Workflow has already opened for the reviewer, if any. It opens none and signs none: the Workflow asks for approval of the drafted entries, then for a signature on the balances that agree; a balance that does not agree is left out and handed over as it is.",
@@ -204,14 +241,7 @@ export const approvalLinks = define({
   async run(ctx, args) {
     const view = await ctx.door.month(ctx.caller, args);
     if (!view.ok) return refused(view);
-    const facts: Fact[] = [];
-    const until = (at: number) => new Date(at).toISOString();
-    const batch = await ctx.approvals.latest(args.clientId, args.month);
-    if (batch?.status === "open") facts.push({ kind: "waiting_approval", say: `The batch is waiting for the reviewer's decision until ${until(batch.expiresAt)}. Nothing has been posted.`, link: batch.token });
-    for (const p of view.value.proposals.filter((x) => x.state === "PENDING_APPROVAL" && x.lane === "exception")) {
-      const one = await ctx.approvals.forProposal(p.id);
-      if (one?.status === "open") facts.push({ kind: "waiting_approval", say: `Entry ${p.id} is waiting for the reviewer's own decision until ${until(one.expiresAt)}.`, link: one.token, proposalId: p.id });
-    }
+    const facts = await openLinks(ctx, args, view.value.proposals);
     if (facts.length === 0) {
       // A note, so the reply carries it even when the model says it "sent" something.
       const say = "Nothing is waiting for the reviewer: the month has not asked for approval yet, or nothing needs a decision. Its Workflow asks once the balances are proved; a balance that does not agree is left out of the signature and handed over as it is.";
@@ -232,11 +262,10 @@ export const monthStatus = define({
     const { proposals, workpapers } = view.value;
     // Asked only after the door has let this caller see the month.
     const brief = await ctx.brief?.(args.clientId, args.month);
-    // Each fact is one line of data behind where it came from, below the sentences that say how to read it.
-    const file = brief ? `\nFrom the case file. ${brief.instructions.join(" ")}\n${brief.facts.map((f) => `- ${f.origin} ${f.kind}: ${JSON.stringify(f.body)}`).join("\n")}` : "";
+    const file = caseFileText(brief);
     const count = (state: string) => proposals.filter((p) => p.state === state).length;
     return {
-      text: `${args.month}: ${stage(proposals, workpapers)}. Workpapers: ${workpapers.length}, of which ${workpapers.filter((w) => w.status === "proved").length} proved and ${workpapers.filter((w) => w.signedBy).length} signed. Entries: ${count("PENDING_APPROVAL")} waiting for approval, ${count("APPROVED")} approved, ${count("COMMITTED")} posted, ${count("HANDED_OVER")} handed over as a file, ${count("REJECTED")} rejected, ${count("EXPIRED")} expired, ${count("OUTCOME_UNKNOWN") + count("EXECUTING")} with an unknown outcome.${file}`,
+      text: `${args.month}: ${stage(proposals, workpapers, Boolean(brief))}. Workpapers: ${workpapers.length}, of which ${workpapers.filter((w) => w.status === "proved").length} proved and ${workpapers.filter((w) => w.signedBy).length} signed. Entries: ${count("PENDING_APPROVAL")} waiting for approval, ${count("APPROVED")} approved, ${count("COMMITTED")} posted, ${count("HANDED_OVER")} handed over as a file, ${count("REJECTED")} rejected, ${count("EXPIRED")} expired, ${count("OUTCOME_UNKNOWN") + count("EXECUTING")} with an unknown outcome.${file}`,
       facts: [],
     };
   },
@@ -257,7 +286,7 @@ export const listBreaks = define({
 
 // Found live on staging, 14 December 2026: the founder named the account in words ("Fuel") and the worker
 // had no way to see the chart, so it asked him for a code. Now it reads the chart and picks the code itself;
-// record_expense still refuses any code the chart does not have.
+// draft_entry still refuses any code the chart does not have.
 export const listAccounts = define({
   name: "list_accounts",
   description: "The client's chart of accounts for the month: each account's code, name and balance. Use it to pick the account code for an expense from what the person said or what the document shows; never ask the person for a code.",
@@ -266,7 +295,8 @@ export const listAccounts = define({
   async run(ctx, args) {
     const r = await ctx.door.read(ctx.caller, { clientId: args.clientId, month: args.month, what: "trial_balance" });
     if (!r.ok) return refused(r);
-    const rows = r.value.data as Array<{ account: string; name: string; balance: string; currency: string }>;
+    const all = r.value.data as AccountBalance[];
+    const rows = (await seesTotalsOnly(ctx)) ? withoutPay(all) : all;
     return { text: rows.map((a) => `${a.account} ${a.name}: ${a.balance} ${a.currency}`).join("\n") || "This client's chart has no accounts.", facts: [] };
   },
 });
@@ -283,6 +313,125 @@ export const getWorkpaper = define({
     if (!w) return { text: `There is no workpaper for ${args.recon} in ${args.month}.`, facts: [] };
     const items = w.reconcilingItems.map((i) => `  ${i.date} ${i.amount} ${i.memo}, ${i.ageDays} days old`);
     return { text: [`Workpaper ${w.id}. ${paper(w)}`, `Rules: ${w.ruleIds.join(", ")} (${w.rulebookVersion}). Prepared by ${w.preparedBy}.`, items.length ? "Reconciling items:" : "No reconciling items.", ...items].join("\n"), facts: [] };
+  },
+});
+
+export const whatNeedsMeTool = define({
+  name: "what_needs_me",
+  description: "Everything in one client's month that waits for a person: questions to answer, entries to approve, balances that do not agree, documents nobody looked at, balances to sign. Use it for \"what needs me?\", \"what is left?\" and \"where does the month stand?\".",
+  input: Month,
+  readOnly: true,
+  async run(ctx, args) {
+    const view = await ctx.door.month(ctx.caller, args);
+    if (!view.ok) return refused(view);
+    const { proposals, workpapers } = view.value;
+    const who = ctx.speaker ?? ctx.caller;
+    const role = (await ctx.store.member(who.firmId, who.userId))?.role;
+    const brief = await ctx.brief?.(args.clientId, args.month);
+    const stands = `${args.month}: ${stage(proposals, workpapers, Boolean(brief))}.`;
+    // The client's own contact hears where the month stands, and no figure or question of the firm's.
+    if (role === "client") return { text: stands, facts: [{ kind: "note", say: stands }] };
+    const counts = await seesTotalsOnly(ctx);
+    const r = await whatNeedsMe({ door: ctx.door, store: ctx.store }, ctx.caller, args, counts);
+    if (!r.ok) return refused(r);
+    if (counts) return { text: `${stands}\n${r.say}`, facts: [{ kind: "note", say: `${stands}\n${r.say}` }] };
+    const links = may(role, "approval_links") ? await openLinks(ctx, args, proposals) : [];
+    const sign = may(role, "sign") ? await ctx.signLink?.(args.clientId, args.month) : null;
+    if (sign) links.push({ kind: "note", say: "The proved balances wait for the reviewer's signature on the approval page.", link: sign, decision: "sign" });
+    // Said in code, so the model cannot turn "drafted" into "sent for approval".
+    const unsent = may(role, "approval_links") && !links.some((l) => l.kind === "waiting_approval") && proposals.some((p) => p.state === "PENDING_APPROVAL");
+    const say = `${stands}\n${r.say}${unsent ? "\n\nNo approval link is open here: the reviewer has not been asked yet, or was asked in another conversation." : ""}`;
+    return { text: `${say}${ctx.viaApp ? "" : caseFileText(brief)}`, facts: [{ kind: "note", say }, ...links] };
+  },
+});
+
+export const answerQuestionTool = define({
+  name: "answer_question",
+  description: "Keep a person's answer to one of the worker's questions, in their own words, then finish that document. Only when the person speaking has just answered it; never answer it yourself. Get the question's ID from what_needs_me. It approves and posts nothing.",
+  input: Month.extend({
+    questionId: z.string().min(1).describe("The question's ID, such as q_12"),
+    answer: z.string().trim().min(1).max(1000).describe("What the person said, in their words"),
+    moveTo: z
+      .object({ account: z.string().min(1).describe("The account the person named, as a code from the client's chart"), sha256: z.string().regex(/^[0-9a-f]{64}$/).describe("The received document that shows it") })
+      .nullable()
+      .describe("Only for a question about a ledger line (its ID starts with line:). Otherwise null. Never choose the account yourself"),
+    nothingToBook: z.boolean().describe("True only when the person said there is nothing to record for this document, such as a file sent by mistake"),
+  }),
+  readOnly: false,
+  async run(ctx, args) {
+    const person = ctx.speaker ?? ctx.caller;
+    const say = (text: string): ToolResult => ({ text, facts: [{ kind: "note", say: text }] });
+    if (person.kind !== "human") return say("Only a person can answer a question. Nothing was kept.");
+    const view = await ctx.door.month(ctx.caller, { clientId: args.clientId, month: args.month });
+    if (!view.ok) return refused(view);
+    if (args.questionId.startsWith("line:")) return moveLine(ctx, person, args);
+    const find = async () => (await ctx.store.questionsFor(ctx.caller.firmId, args.clientId, args.month)).find((q) => q.id === args.questionId);
+    const q = await find();
+    if (!q) return say(`There is no question ${args.questionId} for this client in ${args.month}.`);
+    const saved = await ctx.store.answerQuestion(ctx.caller.firmId, q.id, { text: args.answer, by: person.userId, at: ctx.now().toISOString(), nothingToBook: args.nothingToBook, ...(ctx.viaApp ? { viaApp: true } : {}) });
+    if (!saved) {
+      const first = (await find())?.answer;
+      return say(`Question ${q.id} was already answered by ${first?.by}: "${first?.text}". That answer stays.`);
+    }
+    if (args.nothingToBook) return say(`Question ${q.id} is closed: nothing to book.`);
+    // The person hears the second sentence only when no draft and no new question followed.
+    return {
+      text: `The answer to ${q.id} is kept. Now finish the document: call open_document with sha256 ${q.sha256}, then draft_entry. The question was "${q.ask}" and the person's answer is "${args.answer}".`,
+      next: `Finish the document: call open_document with sha256 ${q.sha256}, then draft_entry.`,
+      facts: [{ kind: "note", say: `Your answer to ${q.id} is kept. No entry is drafted from it yet.`, unlessLater: true }],
+    };
+  },
+});
+
+/** A person's answer about a line in a holding account drafts the move itself (D3.16). The reviewer still decides it. */
+async function moveLine(ctx: ToolContext, person: Caller, args: { clientId: string; month: string; questionId: string; answer: string; moveTo: { account: string; sha256: string } | null }): Promise<ToolResult> {
+  const say = (text: string, drafted = false): ToolResult => ({ text, facts: [{ kind: drafted ? "drafted" : "note", say: text }] });
+  const role = (await ctx.store.member(person.firmId, person.userId))?.role;
+  if (!may(role, "reclassify_line")) return say("Moving a line is a preparer's work, so the reviewer who decides it did not prepare it. Ask a preparer to answer this one. Nothing was drafted.");
+  if (!args.moveTo) return say("Which account does this line belong to, and which document shows it? Nothing was drafted.");
+  const doc = await ctx.store.receivedDocument(ctx.caller.firmId, args.clientId, args.moveTo.sha256);
+  if (!doc) return say("No document with that fingerprint was received for this client. Send the document first. Nothing was drafted.");
+  const r = await proposeReclassification({ door: ctx.door, store: ctx.store, rulebookVersion: ctx.rulebookVersion }, ctx.caller, {
+    clientId: args.clientId, month: args.month, lineId: args.questionId.slice("line:".length), toAccount: args.moveTo.account, reason: args.answer,
+    document: { name: doc.name, mediaType: "application/octet-stream", sha256: doc.sha256 },
+  });
+  return say([r.proposal ? `Proposed as ${r.proposal.id}, waiting for the reviewer's own approval. Nothing is posted until then.` : "Not proposed.", ...r.questions, await toldMonth(ctx, r.proposal?.id)].filter(Boolean).join("\n"), Boolean(r.proposal));
+}
+
+const YearMonth = z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/);
+export const askBooksTool = define({
+  name: "ask_books",
+  description: "A money question answered from the client's books: spending (all, by account or by supplier), profit, cash, what customers owe, what is owed to suppliers, each for a period and, if asked, compared with another. It does every sum itself and names its sources. Give its figures as they are and never work one out. If none of its questions fits what the person asked, say you can't answer that.",
+  input: z.object({
+    clientId: z.string().min(1).describe("The client's ID, as the firm assigned it"),
+    ask: z.enum(QUESTIONS).describe("spend: costs in a period. profit: income less costs in a period. cash: bank and petty cash at the end of the last month. customers_owe and suppliers_owed: open invoices and bills at the end of the last month"),
+    from: YearMonth.describe("The first month, YYYY-MM"),
+    to: YearMonth.describe("The last month, YYYY-MM. The same as from for one month"),
+    account: z.string().max(20).nullable().describe("For spend: one account code from the client's chart, or null for all"),
+    supplier: z.string().trim().min(2).max(100).nullable().describe("For spend: a supplier's name or part of it, or null for all"),
+    compareWith: z.object({ from: YearMonth, to: YearMonth }).nullable().describe("For spend and profit: a second period to compare with, or null"),
+  }),
+  readOnly: true,
+  async run(ctx, args) {
+    // What is shown depends on the role in our own records, never on what the caller claims.
+    const who = ctx.speaker ?? ctx.caller;
+    const role = (await ctx.store.member(who.firmId, who.userId))?.role;
+    if (!role) return { text: "This person is not a member of the firm.", facts: [{ kind: "refused", say: "This person is not a member of the firm." }] };
+    const r = await askBooks({ door: ctx.door, store: ctx.store }, ctx.caller, args, role);
+    return { text: r.say, facts: [{ kind: "note", say: r.say }] };
+  },
+});
+
+export const explainBalanceTool = define({
+  name: "explain_balance",
+  description: "Why a balance does not agree with its document: the real line, waiting entry or open item that fits the difference, or that nobody knows yet. Use it for \"why doesn't the bank agree?\" and for what does not agree this month. Pass on its answer as it is: when it says it does not know, so do you. It never closes a difference.",
+  input: Month.extend({
+    recon: z.enum(SLICE_RECONS).nullable().describe("Which balance: R01 bank, R03 card, R04 loan, R05 card processor clearing, R06 processor reserves, R07 undeposited funds, R08 payroll liabilities, R09 sales tax, R10 customers owe, R11 suppliers are owed, R18 opening balance and control checks, R27 journal register. Null for every balance that does not agree"),
+  }),
+  readOnly: true,
+  async run(ctx, args) {
+    const r = await explainBalance({ door: ctx.door, store: ctx.store }, ctx.caller, args, await seesTotalsOnly(ctx));
+    return { text: r.say, facts: [{ kind: r.ok ? "note" : "refused", say: r.say }] };
   },
 });
 
@@ -367,7 +516,7 @@ export const signWorkpaper = define({
     const w = view.value.workpapers.find((x) => x.id === args.workpaperId);
     if (!w) return { text: `There is no workpaper ${args.workpaperId} in ${args.month}.`, facts: [] };
     if (w.signedBy) return { text: `Workpaper ${w.id} was already signed by ${w.signedBy}.`, facts: [] };
-    const why = w.draft ? "It rests on a reported figure. Confirm the source first." : w.booksMoved ? "The books have changed since it was prepared. It must be re-read first." : w.status !== "proved" ? (w.status === "missing_document" ? "The document for this balance is missing." : "This balance does not tie out.") : null;
+    const why = otherMonth(w) ? `Its document is dated ${otherMonth(w)}, which is not in ${w.month}.` : w.draft ? "It rests on a reported figure. Confirm the source first." : w.booksMoved ? "The books have changed since it was prepared. It must be re-read first." : w.status !== "proved" ? (w.status === "missing_document" ? "The document for this balance is missing." : "This balance does not tie out.") : null;
     if (why) return { text: `Workpaper ${w.id} cannot be signed yet. ${why}`, facts: [{ kind: "note", say: `Workpaper ${w.id} cannot be signed yet. ${why}` }] };
     const payloadHashes = { [w.id]: await workpaperHash(w) };
     const expiresAt = ctx.now().getTime() + APPROVAL_REQUEST_TTL_MS;
@@ -378,31 +527,76 @@ export const signWorkpaper = define({
   },
 });
 
-// Found live on staging, 14 December 2026: the worker refused a voice note as "not a receipt", though the
-// voice note is the kept file and its words are saved beside it (the step's Done when). The description says so now.
-export const recordExpenseTool = define({
-  name: "record_expense",
-  description: "Record one expense the preparer told you about as a proposed entry. Its evidence is the file they sent by WhatsApp or Telegram and we kept: a photo, a PDF or a voice note (for a voice note, its saved words are the evidence; a cash purchase often has no other). Pass what you read from it, pick the account with list_accounts, and leave a field null only if it is really missing; then ask for that field alone. Posts nothing and pays nothing.",
+export const openDocumentTool = define({
+  name: "open_document",
+  description: "See a receipt, bill or other file someone sent: the picture or PDF itself, with the client's accounts and settings and the approved rules for a purchase. Call it first for every photo or PDF in a message. A voice note has no picture: it gives the words.",
+  input: Month.extend({ sha256: z.string().regex(/^[0-9a-f]{64}$/).describe("The file's sha256, exactly as the message gives it") }),
+  readOnly: true,
+  async run(ctx, args) {
+    const r = await openDocument({ door: ctx.door, store: ctx.store, file: async (clientId, sha256) => (await ctx.file?.(clientId, sha256)) ?? null }, ctx.caller, args);
+    return r.ok ? { text: r.text, facts: [], ...(r.file ? { file: r.file } : {}) } : { text: `Not opened: ${r.say}`, facts: [] };
+  },
+});
+
+const Amount = z.string().regex(/^\d+\.\d{2}$/);
+export const draftEntryTool = define({
+  name: "draft_entry",
+  description: "Finish a document: give either a whole entry or a question, never both. Give an entry when the document and the rules settle what was bought, when, how much and how it was paid. Give a question when something is missing, torn, outside the month, possibly personal, or not a purchase at all. Never ask what the document, the sender, the client's settings or what the firm told us already answers, and never ask whether it is a duplicate: every draft is checked against the books and the other drafts, and the reviewer is told. Drafting posts nothing and pays nothing: the reviewer decides.",
   input: Month.extend({
-    document: z.object({ name: z.string().min(1), mediaType: z.string().min(1), sha256: z.string().regex(/^[0-9a-f]{64}$/) }),
-    reading: z.object({
-      vendor: z.string().nullable(),
-      date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable(),
-      total: z.string().regex(/^\d+\.\d{2}$/).nullable().describe("The total exactly as printed, with two decimals"),
-      currency: z.string().length(3).nullable(),
-      account: z.string().nullable().describe("The expense account you suggest, from the client's chart"),
-      rawText: z.string(),
-    }),
+    sha256: z.string().regex(/^[0-9a-f]{64}$/).describe("The file's sha256, exactly as the message gives it"),
+    entry: z
+      .object({
+        vendor: z.string().min(1),
+        date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+        total: Amount.describe("The total exactly as printed"),
+        currency: z.string().length(3),
+        costs: z.array(z.object({ account: z.string().min(1), amount: Amount })).min(1).max(20).describe("One line for each account. A document with two kinds of cost has two lines. They add up to the total"),
+        paidFrom: z.string().min(1).describe("The account the money came from: the card, the bank or petty cash, or accounts payable when the document is a bill not yet paid"),
+        ruleId: z.string().min(1).describe("The rule you followed, such as C5.1"),
+        reason: z.string().trim().min(1).max(200).describe("Why these accounts, in one short sentence the reviewer can check against the document"),
+        openQuestion: z.string().trim().max(200).nullable().describe("Only when the rule says to record the entry AND open a question that does not block the close, such as a level needed before a filing. Otherwise null"),
+        confidence: z.number().min(0).max(1).describe("How sure you are that the whole entry is right (rulebook A2.6)"),
+      })
+      .nullable(),
+    question: z
+      .object({
+        seen: z.string().trim().min(1).max(300).describe("What you could read: the shop, the date, the amount, or what the file is"),
+        ask: z.string().trim().min(1).max(300).describe("The one thing a person must answer"),
+        suggestion: z.string().trim().max(300).nullable().describe("The answer you think is right, and why"),
+      })
+      .nullable(),
   }),
   readOnly: false,
   async run(ctx, args) {
-    const r = await recordExpense({ door: ctx.door, store: ctx.store, rulebookVersion: ctx.rulebookVersion }, ctx.caller, { clientId: args.clientId, month: args.month, document: args.document, reading: args.reading, idempotencyKey: `expense:${ctx.attempt.id}` });
-    const parts = [r.status === "question" ? "Not recorded yet." : `Proposed as ${r.proposal?.id}${r.status === "waiting_single_approval" ? ", waiting for its own approval" : ", in the batch"}.`, ...r.questions];
-    if (r.proposal?.possibleDuplicates) parts.push(describeDuplicates(r.proposal.possibleDuplicates));
-    if (r.possibleDuplicateOf) parts.push(`This document was already used for ${r.possibleDuplicateOf}.`);
-    parts.push(await toldMonth(ctx, r.proposal?.id));
-    const text = parts.filter(Boolean).join("\n");
-    return { text, facts: [{ kind: r.proposal ? "drafted" : "question", say: text }] };
+    const notDrafted = (why: string): ToolResult => ({ text: `Not drafted: ${why}`, facts: [{ kind: "question", say: `Not drafted: ${why}`, unlessLater: true }] });
+    const { entry, question } = args;
+    if ((entry === null) === (question === null)) return notDrafted("give either an entry or a question, and leave the other null.");
+    if (question) {
+      const say = [question.ask, `What I read: ${question.seen}`, ...(question.suggestion ? [`My suggestion: ${question.suggestion}`] : []), "Nothing was drafted."].join("\n");
+      // Kept, so it can be listed and answered later. The door and the document are checked first, as for an entry.
+      const view = await ctx.door.month(ctx.caller, { clientId: args.clientId, month: args.month });
+      if (!view.ok) return notDrafted(view.message);
+      if (!(await ctx.store.receivedDocument(ctx.caller.firmId, args.clientId, args.sha256))) return notDrafted("No document with that fingerprint was received for this client.");
+      const kept = await ctx.store.saveQuestion(ctx.caller.firmId, { clientId: args.clientId, month: args.month, sha256: args.sha256, ...question, askedBy: ctx.caller.userId, at: ctx.now().toISOString() });
+      return { text: `${say}\nKept as question ${kept.id}.`, facts: [{ kind: "question", say }] };
+    }
+    const e = entry as NonNullable<typeof entry>;
+    const r = await draftEntry({ door: ctx.door, store: ctx.store, rulebookVersion: ctx.rulebookVersion }, ctx.caller, { clientId: args.clientId, month: args.month, sha256: args.sha256, ...e, idempotencyKey: `draft:${ctx.attempt.id}` });
+    if (!r.ok) return notDrafted(r.say);
+    const p = r.proposal;
+    const name = (account: string) => `${account} ${r.chart.find((a) => a.account === account)?.name ?? ""}`.trim();
+    const say = [
+      r.already ? `This document was already drafted as ${p.id}; it was not drafted again.` : `Proposed as ${p.id}${p.lane === "exception" ? ", waiting for its own approval" : ", in the batch"}. Nothing is posted until the reviewer approves.`,
+      `${e.vendor}, ${e.date}, ${e.total} ${e.currency}`,
+      ...e.costs.map((c) => `${c.amount} to ${name(c.account)}`),
+      `From ${name(e.paidFrom)}`,
+      `Why: ${e.reason} (rule ${e.ruleId})`,
+      ...(e.openQuestion ? [`Open question, not holding the entry: ${e.openQuestion}`] : []),
+      ...(p.possibleDuplicates ? [describeDuplicates(p.possibleDuplicates)] : []),
+      ...(r.alreadyUsedFor ? [`This document was already used for ${r.alreadyUsedFor}.`] : []),
+      await toldMonth(ctx, p.id),
+    ].filter(Boolean).join("\n");
+    return { text: say, facts: [{ kind: "drafted", say }] };
   },
 });
 
@@ -425,8 +619,12 @@ export const reclassifyLineTool = define({
   },
 });
 
-/** The chat's tools (both faces). Under C+ none of them posts: approve_batch and decide_exception left on 14 December 2026. */
-export const TOOLS: ToolDef[] = [startMonth, monthStatus, listBreaks, listAccounts, getWorkpaper, askMonth, approvalLinks, recordExpenseTool, reclassifyLineTool, signWorkpaper] as ToolDef[];
+/** What a person's assistant is given, in our chat and through the connector (the founder's seven, 14 December 2026). None posts, approves or signs. */
+export const PERSON_TOOLS: ToolDef[] = [whatNeedsMeTool, openDocumentTool, draftEntryTool, answerQuestionTool, explainBalanceTool, askBooksTool, startMonth] as ToolDef[];
+/** What the month's own worker is given: reading and drafting, with nobody to ask. */
+export const MONTH_TOOLS: ToolDef[] = [monthStatus, listBreaks, listAccounts, getWorkpaper, explainBalanceTool, openDocumentTool, draftEntryTool, reclassifyLineTool] as ToolDef[];
+/** Every tool there is, for the role table's tests. ask_month, approval_links and sign_workpaper are given to no AI since step 21. */
+export const TOOLS: ToolDef[] = [...new Set([...PERSON_TOOLS, ...MONTH_TOOLS, askMonth, approvalLinks, signWorkpaper] as ToolDef[])];
 
 /**
  * Runs one tool the same way for every face. Who may use it is checked first (step 20: a person

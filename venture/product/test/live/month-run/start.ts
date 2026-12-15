@@ -36,7 +36,7 @@ const db = new pg.Client({ connectionString: owner.toString() });
 await db.connect();
 if (fresh) {
   try {
-    for (const f of ["../../../src/dsor/adapters/native/schema.sql", "../../../src/dsor/records/schema.sql", "../../../src/ssor/schema.sql"]) {
+    for (const f of ["../../../src/dsor/adapters/native/schema.sql", "../../../src/dsor/records/schema.sql", "../../../src/dsor/records/questions.sql", "../../../src/ssor/schema.sql"]) {
       await db.query(readFileSync(here(f), "utf8"));
       console.log(`Applied ${f.replace("../../../", "")}`);
     }

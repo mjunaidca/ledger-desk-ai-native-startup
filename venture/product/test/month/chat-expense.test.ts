@@ -1,6 +1,7 @@
 // Step 19, job 13: an expense told in a chat while the client's month is under way. The chat's worker
 // drafts it through the door and tells the month; the month asks the reviewer about it.
 // Model answers are recorded: no key and no model call. Everything is made up.
+import { draftArgs, type Reading } from "../draft-kit";
 import { env, introspectWorkflowInstance, runInDurableObject } from "cloudflare:test";
 import { afterEach, describe, expect, it } from "vitest";
 import type { MonthKey, MonthView, MonthWorld } from "../../src/month/contract";
@@ -16,16 +17,8 @@ afterEach(async () => {
 });
 
 const TELL = "I paid for this, here is the receipt.";
-const receipt = (over: Record<string, unknown> = {}, reading: Record<string, unknown> = {}, sha = "a") => ({
-  toolCall: {
-    name: "record_expense",
-    args: {
-      clientId: CLIENT_1, month: MONTH,
-      document: { name: "receipt.png", mediaType: "image/png", sha256: sha.repeat(64) },
-      reading: { vendor: "Sample Supply Co", date: "2026-11-21", total: "18.75", currency: "USD", account: "51000", rawText: "Sample Supply Co 18.75" , ...reading },
-      ...over,
-    },
-  },
+const receipt = (over: { clientId?: string; month?: string } = {}, reading: Partial<Reading> = {}, sha = "a") => ({
+  toolCall: { name: "draft_entry", args: draftArgs({ clientId: CLIENT_1, month: MONTH, ...over }, sha.repeat(64 / sha.length), { vendor: "Sample Supply Co", date: "2026-11-21", total: "18.75", currency: "USD", account: "51000", ...reading }) },
 });
 const telling = (call: ReturnType<typeof receipt>): CloseScript => ({ ...SCRIPT, [TELL]: [call, { text: "Recorded." }] });
 /** A vendor this client has never paid needs its own decision. */
@@ -107,8 +100,11 @@ describe("an expense told while the month waits for approval", () => {
   it("many of them do not stop the month: an arrival is news, not an empty wake", async () => {
     // Each is another cost: the same cost told again goes to the reviewer by its own link (duplicates.test.ts).
     const script: CloseScript = { ...SCRIPT };
-    for (let i = 0; i < 23; i++) script[`${TELL} ${i}`] = [receipt({}, { total: `${100 + i}.75` }), { text: "Recorded." }];
+    // Each has its own receipt: since step 21 one document makes one entry.
+    const sha = (i: number) => `${10 + i}`.repeat(32);
+    for (let i = 0; i < 23; i++) script[`${TELL} ${i}`] = [receipt({}, { total: `${100 + i}.75` }, sha(i)), { text: "Recorded." }];
     const r = await waiting({ script });
+    for (let i = 0; i < 23; i++) await r.co.shared(r.key, "store", "saveDocument", [r.key.firmId, CLIENT_1, { name: `receipt-${i}.png`, mediaType: "image/png", sha256: sha(i) }]);
     for (let i = 0; i < 23; i++) await chatOf(r.key, `chat-${i}`).askForMonth(r.key, { text: `${TELL} ${i}`, requestId: "m1" });
     const v = await until(r.view, (x) => x.proposals.length === 25 && x.matter?.state === "waiting_approval" && Object.keys(x.links).length > 0 && arrivals(x).length === 23);
     expect(v.matter?.state).toBe("waiting_approval");

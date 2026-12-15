@@ -136,6 +136,12 @@ describe("composeApp sends each path to its one part", () => {
     expect(await (await app.handle(get("/api/auth/sign-in/email")))!.text()).toBe("auth");
     expect(calls).toEqual(["auth"]);
   });
+  it("where an AI app reads how to sign in goes to Better Auth, and other well-known paths do not (step 21)", async () => {
+    calls.length = 0;
+    for (const p of ["oauth-protected-resource/mcp", "oauth-authorization-server/api/auth", "openid-configuration/api/auth"]) await app.handle(get(`/.well-known/${p}`));
+    expect(calls).toEqual(["auth", "auth", "auth"]);
+    expect(await app.handle(get("/.well-known/security.txt"))).toBeNull();
+  });
   it("/api/authx is not sign-in", async () => {
     calls.length = 0;
     expect(await app.handle(get("/api/authx"))).toBeNull();
@@ -152,7 +158,7 @@ describe("composeApp sends each path to its one part", () => {
 
 describe("the Worker without the settings keeps today's behaviour", () => {
   it("sign-in, the API, the page and the channels are 404 when the app is off", async () => {
-    for (const path of ["/api/auth/get-session", "/api/v1/me", "/approve", "/channels/telegram"]) {
+    for (const path of ["/api/auth/get-session", "/api/v1/me", "/approve", "/channels/telegram", "/mcp", "/.well-known/oauth-protected-resource/mcp"]) {
       const res = await worker.fetch(get(path), env, ctx as unknown as ExecutionContext);
       expect(res.status, path).toBe(404);
     }

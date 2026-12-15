@@ -22,8 +22,12 @@ afterEach(async () => {
 
 await import("../dsor/door.test");
 await import("../cross-client.test");
+// Step 21: the worker's questions and "what needs me?", over the same Postgres records.
+await import("../needs.test");
+// Step 21: the connector's tools, resources and walls, over the same Postgres records.
+await import("../mcp/server.test");
 
-const RECORD_TABLES = ["door_decisions", "door_proposals", "door_keys", "door_transitions", "door_approvals", "door_intents", "door_intent_outcomes", "door_confirmations", "door_documents", "door_document_uses", "door_workpapers", "door_workpaper_marks"];
+const RECORD_TABLES = ["door_decisions", "door_proposals", "door_keys", "door_transitions", "door_approvals", "door_intents", "door_intent_outcomes", "door_confirmations", "door_documents", "door_document_uses", "door_workpapers", "door_workpaper_marks", "door_questions", "door_question_answers"];
 
 async function withOneApprovedPost() {
   const w = await world();
@@ -78,6 +82,20 @@ describe("the door's records in Postgres: the guards are in the database", () =>
     expect(await w.store.receivedDocument(FIRM_A, CLIENT_2, sha)).toBeNull();
     expect(await w.store.receivedDocument(FIRM_B, CLIENT_1, sha)).toBeNull();
     expect(await w.store.receivedDocument(FIRM_A, CLIENT_1, "e".repeat(64))).toBeNull();
+  });
+
+  it("a question is kept once, its first answer stays, and only its own firm and client find it", async () => {
+    const w = await world();
+    const q = { clientId: CLIENT_1, month: "2026-11", sha256: "d".repeat(64), ask: "What is the total?", seen: "a torn receipt", suggestion: null, askedBy: "svc-ai-client-1", at: "2026-12-05T09:00:00.000Z" };
+    const [one, two] = await Promise.all([w.store.saveQuestion(FIRM_A, q), w.store.saveQuestion(FIRM_A, q)]);
+    expect(two.id).toBe(one.id);
+    const say = (text: string, by: string) => w.store.answerQuestion(FIRM_A, one.id, { text, by, at: "2026-12-05T09:01:00.000Z", nothingToBook: false });
+    const won = await Promise.all([say("64.20", "u-reviewer"), say("640.20", "u-preparer")]);
+    expect(won.filter(Boolean)).toHaveLength(1);
+    const [kept] = await w.store.questionsFor(FIRM_A, CLIENT_1, "2026-11");
+    expect(kept).toMatchObject({ ...q, id: one.id, answer: { text: won[0] ? "64.20" : "640.20" } });
+    expect(await w.store.answerQuestion(FIRM_B, one.id, { text: "x", by: "u-reviewer-b", at: q.at, nothingToBook: true })).toBe(false);
+    for (const [firm, client] of [[FIRM_B, CLIENT_1], [FIRM_A, CLIENT_2]] as const) expect(await w.store.questionsFor(firm, client, "2026-11")).toEqual([]);
   });
 
   it("the first wall: a connection set to one firm cannot write a record for another", async () => {

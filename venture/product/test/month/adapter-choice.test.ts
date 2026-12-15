@@ -1,5 +1,6 @@
 // Step 19, left over from step 18: each client's books are opened by the adapter its own settings
 // name, never by one the code has fixed. Everything is made up.
+import { draftArgs } from "../draft-kit";
 import { env, introspectWorkflowInstance } from "cloudflare:test";
 import { afterEach, describe, expect, it } from "vitest";
 import { chooseAdapter, exportFileFrom, fakeAdapter, spreadsheetExportAdapter } from "../../src/dsor/adapters";
@@ -71,7 +72,7 @@ const TELL = "I paid for this, here is the receipt.";
 const sheetWorld = (): Partial<MonthWorld> => {
   const w = monthWorld();
   const own = <T>(v: T): T => JSON.parse(JSON.stringify(v).replaceAll(`"${FIRM_A}"`, `"${w.firm.firmId}"`)) as T;
-  const receipt = { name: "record_expense", args: { clientId: CLIENT_SHEET, month: MONTH, document: { name: "r.png", mediaType: "image/png", sha256: "a".repeat(64) }, reading: { vendor: "Sample Supply Co", date: "2026-11-21", total: "18.75", currency: "USD", account: "51000", rawText: "" } } };
+  const receipt = { name: "draft_entry", args: draftArgs({ clientId: CLIENT_SHEET, month: MONTH }, "a".repeat(64), { vendor: "Sample Supply Co", date: "2026-11-21", total: "18.75", currency: "USD", account: "51000" }) };
   return {
     ...w,
     exports: [own(exportFileFrom(booksSeed({ firmId: FIRM_A, clientId: CLIENT_SHEET })))],

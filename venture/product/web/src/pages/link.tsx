@@ -8,6 +8,7 @@ import { api, auth } from "@/lib/auth-client";
 /** Links the WhatsApp number or Telegram account that was sent a code to the person signed in here. */
 export function Link() {
   const session = auth.useSession();
+  const firms = auth.useListOrganizations();
   const [channel, setChannel] = useState<"whatsapp" | "telegram">("whatsapp");
   const [note, setNote] = useState<{ text: string; tone: "info" | "error" } | null>(null);
   const [busy, setBusy] = useState(false);
@@ -15,6 +16,15 @@ export function Link() {
   useEffect(() => {
     if (!session.isPending && !session.data) location.replace(`/sign-in?next=${encodeURIComponent("/link")}`);
   }, [session.isPending, session.data]);
+
+  // The link is kept in one firm, so the session must be in one. With several, the person picks on the first page.
+  const active = (session.data?.session as { activeOrganizationId?: string | null } | undefined)?.activeOrganizationId;
+  useEffect(() => {
+    if (!session.data || active || !firms.data) return;
+    const only = firms.data.length === 1 ? firms.data[0] : undefined;
+    if (only) void auth.organization.setActive({ organizationId: only.id });
+    else setNote({ text: "Choose your firm on the first page, then come back here.", tone: "error" });
+  }, [session.data, active, firms.data]);
 
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();

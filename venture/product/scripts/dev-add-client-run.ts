@@ -1,6 +1,6 @@
 // Run by scripts/dev-add-client.sh, never by hand. Adds one made-up client to a firm on the Neon DEV branch only.
 import pg from "pg";
-import { addMadeUpClient, DEV_CLIENT_ID, inMonth, oneCardBreak } from "../src/db/dev-client";
+import { addMadeUpClient, costTwice, DEV_CLIENT_ID, inMonth, oneCardBreak } from "../src/db/dev-client";
 import { agreeingDocuments, booksSeed, MONTH } from "../test/kit";
 
 const DEV_BRANCH = "br-steep-glitter-aw94ew1n"; // project ledger-desk, branch dev (step 16, 8 December 2026)
@@ -13,6 +13,8 @@ const flag = (name: string) => {
   return value ?? "";
 };
 const clientId = flag("--client") ?? DEV_CLIENT_ID;
+// --cost-twice (step 21): the books hold one parts payment twice, so the bank does not agree.
+const twice = flag("--cost-twice") !== undefined;
 const cardBreak = flag("--card-break") !== undefined;
 // --month YYYY-MM (step 20, Telegram): the same made-up books, moved to that month.
 const month = flag("--month");
@@ -20,7 +22,7 @@ const moved = <T,>(x: T): T => (month ? inMonth(x, MONTH, month) : x);
 if (args.some((a) => a.startsWith("--"))) throw new Error(`Unknown option ${args.find((a) => a.startsWith("--"))}. Nothing was run.`);
 const [firmId, reviewerEmail, preparerEmail] = args;
 const url = process.env.SETUP_URL;
-if (!url || !firmId || !reviewerEmail) throw new Error("Usage: zsh scripts/dev-add-client.sh <firm ID> <reviewer email> [preparer email] [--client madeup-hvac-<n>] [--card-break] [--month YYYY-MM]. Nothing was run.");
+if (!url || !firmId || !reviewerEmail) throw new Error("Usage: zsh scripts/dev-add-client.sh <firm ID> <reviewer email> [preparer email] [--client madeup-hvac-<n>] [--card-break] [--cost-twice] [--month YYYY-MM]. Nothing was run.");
 const client = new pg.Client({ connectionString: url });
 await client.connect();
 try {
@@ -34,7 +36,7 @@ try {
       clientId,
       reviewerEmail,
       ...(preparerEmail ? { preparerEmail } : {}),
-      books: moved(booksSeed({ firmId, clientId })),
+      books: moved(twice ? costTwice(booksSeed({ firmId, clientId })) : booksSeed({ firmId, clientId })),
       statements: moved(cardBreak ? oneCardBreak(agreeingDocuments()) : agreeingDocuments()),
       knownVendors: ["Sample Supply Co", "Sample Fuel Stop"],
     });

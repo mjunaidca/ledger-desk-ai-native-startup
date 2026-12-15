@@ -1,3 +1,5 @@
+> Step 16's record. The code that ran these cases (`get_spend`, the Pi and Managed workers, `provider.ts`, `assert.ts`) was removed on 15 December 2026 by the founder's decision and is at the tag `step-16-done`. The cases and `../results/` stay here as evidence.
+
 # Golden questions for step 16 (economy model)
 
 `cases.jsonl`: 10 questions over Example Air's made-up books. Drafted by Claude, confirmed by me ("10 checks look ok", 8 December 2026, 04:36 UTC). After the Codex review (09:51 UTC) Claude made three checks stricter: g07 must say the books are missing, g09 must say it can't record and must not claim a save (`forbid`), and g10's calls must all be for November 2026 with no category twice (`each_month`). `npm run check:golden` tries every check on good and bad hand-written answers (`../../evidence/golden-asserts-check-2.txt`).

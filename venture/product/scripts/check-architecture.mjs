@@ -10,8 +10,6 @@ const src = join(root, "src");
 
 // Known exceptions, each with the step that removes it. Keep this list short.
 const EXCEPTIONS = [
-  { rule: "B1", file: "src/tools/get-spend.ts", until: "step 18",
-    why: "step 16's read-only tool adds up made-up books kept in code; step 18 moves it behind the DSoR door" },
 ];
 
 const DB_DRIVERS = /from\s+["'](@neondatabase\/serverless|pg|postgres|drizzle-orm[^"']*|kysely)["']/;

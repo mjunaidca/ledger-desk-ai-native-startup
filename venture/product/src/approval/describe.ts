@@ -2,7 +2,7 @@
 // Found in the first live month on staging: the signing page asked a reviewer to sign without showing the
 // balances, the break left out or what the AI preparer said. Pure: the app reads the month, this words it.
 import type { Proposal } from "../dsor/types";
-import type { Workpaper } from "../prove/types";
+import { otherMonth, type Workpaper } from "../prove/types";
 import type { LinkClaims } from "./link";
 
 export interface MonthRead {
@@ -16,7 +16,7 @@ export interface MonthRead {
 /** The newest workpaper for each balance. */
 export const newest = (papers: Workpaper[]) => [...new Map(papers.map((w) => [w.recon, w])).values()];
 /** A balance a reviewer may sign: it agrees with a document that can be relied on, and the books have not moved since. */
-export const signable = (w: Workpaper) => w.status === "proved" && !w.draft && !w.booksMoved;
+export const signable = (w: Workpaper) => w.status === "proved" && !w.draft && !w.booksMoved && !otherMonth(w);
 
 const MAX_SAID = 1000;
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
@@ -24,7 +24,7 @@ const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one :
 function paperLine(w: Workpaper): string {
   const items = w.reconcilingItems.length ? `, reconciling items ${w.reconcilingItems.map((i) => `${i.amount} (${i.memo})`).join(", ")}` : "";
   const doc = w.document ? `document ${w.document.balance}` : "no document";
-  const why = w.status === "break" ? " (break)" : w.status === "missing_document" ? " (no document)" : w.draft ? " (a draft: a figure is only reported)" : w.booksMoved ? " (the books moved since it was proved)" : "";
+  const why = otherMonth(w) ? ` (the document is dated ${otherMonth(w)}, not in ${w.month})` : w.status === "break" ? " (break)" : w.status === "missing_document" ? " (no document)" : w.draft ? " (a draft: a figure is only reported)" : w.booksMoved ? " (the books moved since it was proved)" : "";
   return `${w.recon}, account ${w.account}: books ${w.bookBalance}, ${doc}${items}. Difference ${w.difference}${why}.`;
 }
 

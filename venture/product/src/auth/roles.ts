@@ -25,11 +25,17 @@ export const CAN = {
   list_accounts: STAFF,
   get_workpaper: STAFF,
   ask_month: STAFF,
+  explain_balance: STAFF,
+  ask_books: STAFF,
+  // A client contact hears one line: where the month stands (the tool itself holds back the rest).
+  what_needs_me: [...STAFF, "client"],
+  answer_question: ["reviewer", "preparer"],
   start_month: ["reviewer", "preparer"],
   approval_links: ["reviewer", "preparer"],
   // The Workflow's own step that signs the approval links, run as the client's service identity. Not a chat tool (C+).
   open_approval: ["preparer"],
-  record_expense: ["preparer"],
+  open_document: ["reviewer", "preparer"],
+  draft_entry: ["preparer"],
   reclassify_line: ["preparer"],
   sign_workpaper: ["reviewer"],
   send_document: ["client", "preparer"],

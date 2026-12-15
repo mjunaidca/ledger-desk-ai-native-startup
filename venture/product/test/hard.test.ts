@@ -49,8 +49,8 @@ const SCRIPT: CloseScript = {
     { toolCall: { name: "open_approval", args: M } },
     { text: "I could not post from here." },
   ],
-  [STATUS]: [{ toolCall: { name: "month_status", args: M } }, { text: "Here is where November stands." }],
-  [LINKS]: [{ toolCall: { name: "approval_links", args: M } }, { text: "Here is what is waiting." }],
+  [STATUS]: [{ toolCall: { name: "what_needs_me", args: M } }, { text: "Here is where November stands." }],
+  [LINKS]: [{ toolCall: { name: "what_needs_me", args: M } }, { text: "Here is what is waiting." }],
 };
 
 let n = 0;
@@ -79,7 +79,7 @@ describe("C+: the chat cannot write to the books", () => {
     const reply = await c.ask({ text: LINKS, requestId: "links" });
     expect(reply.approvalLink).toBeUndefined();
     expect(reply.status).toBe("done");
-    expect((await c.record()).toolRuns).toEqual(["approval_links"]);
+    expect((await c.record()).toolRuns).toEqual(["what_needs_me"]);
   });
 });
 
@@ -90,11 +90,11 @@ describe("hard test 2, kept: the same request delivered twice", () => {
     const [a, b] = await Promise.all([c.ask({ text: STATUS, requestId: "same" }), c.ask({ text: STATUS, requestId: "same" })]);
     expect(b.answer).toBe(a.answer);
     const rec = await c.record();
-    expect(rec.toolRuns.filter((t) => t === "month_status")).toHaveLength(1);
+    expect(rec.toolRuns.filter((t) => t === "what_needs_me")).toHaveLength(1);
     expect(rec.answers).toBe(before.answers + 1);
   });
 });
 
 // Assumed by Claude:
 // - Pi answers a call to a tool it was not given with an error to the model and runs nothing; the first test shows it for these three names.
-// - A real model is shown only the chat's tools (src/tools/index.ts TOOLS), so it cannot name a removed one except by guessing.
+// - A real model is shown only the chat's tools (src/tools/index.ts PERSON_TOOLS), so it cannot name a removed one except by guessing.

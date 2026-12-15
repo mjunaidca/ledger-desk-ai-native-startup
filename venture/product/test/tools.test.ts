@@ -5,6 +5,7 @@
 // The tools (reclassify_line was added on 12 December 2026 and is tested in reclassify.test.ts), run the way a face runs them, over the made-up firm. These were written after
 // the tools (stage 5), unlike the door and worker tests, to cover the six tools the hard tests
 // do not reach. The core under each tool (proving, the expense tool, the door) has its own tests.
+import { draftArgs } from "./draft-kit";
 import { describe, expect, it } from "vitest";
 import type { Caller } from "../src/dsor/types";
 import { verifyLink } from "../src/approval/link";
@@ -27,8 +28,8 @@ const M = { clientId: CLIENT_1, month: MONTH };
 const SHA = "a".repeat(64);
 
 describe("the chat's tools are defined once", () => {
-  it("there are ten, each with a name, a description and a schema; who may use each is the role table's", () => {
-    expect(TOOLS.map((t) => t.name).sort()).toEqual(["approval_links", "ask_month", "get_workpaper", "list_accounts", "list_breaks", "month_status", "reclassify_line", "record_expense", "sign_workpaper", "start_month"]);
+  it("there are fifteen, each with a name, a description and a schema; who may use each is the role table's", () => {
+    expect(TOOLS.map((t) => t.name).sort()).toEqual(["answer_question", "approval_links", "ask_books", "ask_month", "draft_entry", "explain_balance", "get_workpaper", "list_accounts", "list_breaks", "month_status", "open_document", "reclassify_line", "sign_workpaper", "start_month", "what_needs_me"]);
     for (const t of TOOLS) expect(t.description.length > 20 && typeof t.input.safeParse === "function").toBe(true);
   });
 
@@ -118,16 +119,17 @@ describe("the tools that could move something", () => {
     expect(check.ok && check.claims.reviewerId).toBe(REVIEWER.userId);
   });
 
-  it("record_expense proposes one entry with the receipt as evidence, asks when a field is unreadable, and posts nothing", async () => {
+  it("draft_entry proposes one entry with the receipt as evidence, asks when a field is unreadable, and posts nothing", async () => {
     const w = await world();
     const doc = { name: "receipt.jpg", mediaType: "image/jpeg", sha256: SHA };
-    const reading = { vendor: "Sample Supply Co", date: "2026-11-21", total: "64.20", currency: "USD", account: "51000", rawText: "Sample Supply Co 64.20" };
+    const reading = { vendor: "Sample Supply Co", date: "2026-11-21", total: "64.20", currency: "USD", account: "51000" };
     // The receipt arrived by chat and was kept (step 20 review: a fingerprint alone backs nothing).
     await w.store.saveDocument(AI.firmId, CLIENT_1, doc);
-    const ok = await runTool(tool("record_expense"), ctxFor(w, PREPARER), { ...M, document: doc, reading });
+    const ok = await runTool(tool("draft_entry"), ctxFor(w, PREPARER), draftArgs(M, SHA, reading));
     expect(ok.text).toContain("Proposed as");
-    const unreadable = await runTool(tool("record_expense"), ctxFor(w, PREPARER), { ...M, document: { ...doc, sha256: "b".repeat(64) }, reading: { ...reading, total: null } });
-    expect(unreadable.text).toContain("Not recorded yet.");
+    await w.store.saveDocument(AI.firmId, CLIENT_1, { ...doc, sha256: "b".repeat(64) });
+    const unreadable = await runTool(tool("draft_entry"), ctxFor(w, PREPARER), draftArgs(M, "b".repeat(64), { ...reading, total: null }));
+    expect(unreadable.text).toContain("Nothing was drafted.");
     expect(await w.store.proposals()).toHaveLength(1);
     expect(w.fake.posted()).toEqual([]);
   });

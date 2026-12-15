@@ -1,0 +1,63 @@
+├  Build
+│  Delegating to Wrangler
+[custom build] Running: npm --prefix web run build
+[custom build] 
+[custom build] > build
+[custom build] > vite build
+[custom build] 
+[custom build] 
+[custom build] vite v8.4.2 building client environment for production...
+[custom build] 
+[custom build] transforming...
+[custom build] 
+[custom build] ✓ 243 modules transformed.
+[custom build] 
+[custom build] rendering chunks...
+[custom build] 
+[custom build] computing gzip size...
+[custom build] 
+[custom build] dist/index.html                   0.39 kB │ gzip:   0.26 kB
+[custom build] dist/assets/index-C-_5hfE-.css   22.71 kB │ gzip:   4.95 kB
+[custom build] dist/assets/index-Db6tOCjP.js   332.13 kB │ gzip: 104.66 kB
+[custom build] 
+[custom build] 
+[custom build] ✓ built in 209ms
+[custom build] 
+◆  Build complete
+│
+├  Deploy
+│  🌀 Building list of assets...
+│  ✨ Read 5 files from the assets directory ~/learn-ai-native-startup/venture/product/.cloudflare/output/v1/workers/default/assets
+│  🌀 Starting asset upload...
+│  No updated asset files to upload. Proceeding with deployment...
+│  Total Upload: 7008.19 KiB / gzip: 1336.56 KiB
+│
+│  Durable Object exports reconciliation:
+│    Deleted: FakeManagedAgents, ManagedWorker, PiWorker
+│
+│  Worker Startup Time: 485 ms
+│  Your Worker has access to the following bindings:
+│  Binding                                                                     Resource                  
+│  env.CLOSE_WORKER (CloseWorker, defined in ledger-desk-staging)              Durable Object            
+│  env.COORDINATOR (FirmCoordinator, defined in ledger-desk-staging)           Durable Object            
+│  env.MONTHLY_CLOSE (MonthlyClose (defined in ledger-desk-staging))           Workflow                  
+│  env.MONTH_EVENTS (inherited)                                                Queue                     
+│  env.RECORDS_DB (f981f09129134e499951f80a2621c8bf)                           Hyperdrive Config         
+│  env.AUTH_DB (518ab72316e8409693dde0b632bb7d67)                              Hyperdrive Config         
+│  env.EVIDENCE (ledger-desk-staging-evidence)                                 R2 Bucket                 
+│  env.AI                                                                      AI                        
+│  env.APP_ORIGIN ("https://ledger-desk-staging.mr-junaid...")                 Environment Variable      
+│  env.MONTH_MODEL ("live")                                                    Environment Variable      
+│  env.MONTH_BUDGET_USD ("1.00")                                               Environment Variable      
+│  env.LIVE_MODEL ("claude-sonnet-5-5")                                        Environment Variable      
+│
+│  Uploaded ledger-desk-staging (15.20 sec)
+│  Deployed ledger-desk-staging triggers (6.25 sec)
+│    https://ledger-desk-staging.mr-junaid-ca.workers.dev
+│    schedule: 0 12,18 * * *
+│    schedule: 0 3 * * *
+│    Producer for month-events-staging
+│    Consumer for month-events-staging
+│    workflow: monthly-close-staging
+│  Current Version ID: 98729f4f-b154-4ef6-a9a5-72c1c84c57d2
+◆  Deploy complete

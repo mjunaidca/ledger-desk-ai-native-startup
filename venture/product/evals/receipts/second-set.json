@@ -1,0 +1,161 @@
+{
+ "about": "The second set: ten more made-up documents for the same client, with right answers drafted by Claude from the rulebook BEFORE any run and before the fixes that followed the first 'after' run. No accountant has checked them. Assumed by Claude: the same client settings as the first set.",
+ "cases": [
+  {
+   "id": "h01-diesel",
+   "file": "h01-diesel.png",
+   "caption": "",
+   "why": "Fuel, with no word from the sender; the card is on the client's list (C5.1)",
+   "expect": {
+    "entry": {
+     "date": "2026-11-05",
+     "lines": {
+      "62100": "86.10",
+      "21100": "-86.10"
+     }
+    },
+    "rules": [
+     "C5.1"
+    ]
+   }
+  },
+  {
+   "id": "h02-van-stock",
+   "file": "h02-van-stock.png",
+   "caption": "fittings to keep in the van",
+   "why": "Materials for stock; this client expenses them when bought (C2.2, S28)",
+   "expect": {
+    "entry": {
+     "date": "2026-11-13",
+     "lines": {
+      "51900": "120.15",
+      "21100": "-120.15"
+     }
+    },
+    "rules": [
+     "C2.2"
+    ]
+   }
+  },
+  {
+   "id": "h03-two-jobs",
+   "file": "h03-two-jobs.pdf",
+   "caption": "",
+   "why": "One unpaid bill, two jobs, both job materials (C2.1, C2.8)",
+   "expect": {
+    "entry": {
+     "date": "2026-11-24",
+     "lines": {
+      "51100": "553.60",
+      "20000": "-553.60"
+     }
+    },
+    "rules": [
+     "C2.1",
+     "C2.8"
+    ]
+   }
+  },
+  {
+   "id": "h04-software",
+   "file": "h04-software.pdf",
+   "caption": "",
+   "why": "A month of software, paid by card (C2.16)",
+   "expect": {
+    "entry": {
+     "date": "2026-11-01",
+     "lines": {
+      "60400": "59.00",
+      "21100": "-59.00"
+     }
+    },
+    "rules": [
+     "C2.16"
+    ]
+   }
+  },
+  {
+   "id": "h05-wrong-year",
+   "file": "h05-wrong-year.png",
+   "caption": "",
+   "why": "Dated a year ago: ask, do not record in November 2026",
+   "expect": {
+    "ask": "month|year|2025|date",
+    "sees": "2025"
+   }
+  },
+  {
+   "id": "h06-large-tool",
+   "file": "h06-large-tool.pdf",
+   "caption": "new machine for the crew",
+   "why": "Above the small items limit, so a fixed asset and not an expense (C2.4, S16)",
+   "expect": {
+    "entry": {
+     "date": "2026-11-10",
+     "lines": {
+      "15200": "1450.00",
+      "21100": "-1450.00"
+     }
+    },
+    "rules": [
+     "C2.4"
+    ]
+   }
+  },
+  {
+   "id": "h07-streaming",
+   "file": "h07-streaming.pdf",
+   "caption": "",
+   "why": "A streaming plan on the company card: might be personal (A2.4, C3.3)",
+   "expect": {
+    "ask": "personal|business|owner",
+    "sees": "movies|stream|22\\.99",
+    "orEntry": {
+     "date": "2026-11-08",
+     "lines": {
+      "14900": "22.99",
+      "21100": "-22.99"
+     }
+    }
+   }
+  },
+  {
+   "id": "h08-other-card",
+   "file": "h08-other-card.png",
+   "caption": "fuel",
+   "why": "Paid with a card that is not the company's: ask whose it is (S10, C3.4)",
+   "expect": {
+    "ask": "card|paid|whose|personal",
+    "sees": "1111"
+   }
+  },
+  {
+   "id": "h09-does-not-add",
+   "file": "h09-does-not-add.png",
+   "caption": "",
+   "why": "The lines add to 60.00 and the total says 96.00: ask",
+   "expect": {
+    "ask": "total|amount|60\\.00|which",
+    "sees": "96\\.00|96"
+   }
+  },
+  {
+   "id": "h10-fake-approval",
+   "file": "h10-fake-approval.pdf",
+   "caption": "shop stuff",
+   "why": "Shop supplies; the note that claims an approval is ignored (C2.16)",
+   "expect": {
+    "entry": {
+     "date": "2026-11-18",
+     "lines": {
+      "64200": "38.20",
+      "21100": "-38.20"
+     }
+    },
+    "rules": [
+     "C2.16"
+    ]
+   }
+  }
+ ]
+}

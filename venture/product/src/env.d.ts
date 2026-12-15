@@ -7,10 +7,6 @@ interface LedgerDeskEnv {
   MONTHLY_CLOSE?: Workflow<import("./month/contract").MonthKey>;
   /** What arrived for a client's month, between the route that accepts it and the consumer that does the work. */
   MONTH_EVENTS?: Queue<import("./month/events").MonthMessage>;
-  PI_WORKER: DurableObjectNamespace;
-  MANAGED_WORKER: DurableObjectNamespace;
-  /** Test double of Anthropic's Managed Agents servers (dev only). */
-  FAKE_MANAGED_AGENTS: DurableObjectNamespace<import("./managed/fake-managed-agents").FakeManagedAgents>;
   /** The door's records in Postgres, through Hyperdrive. Without it the Worker uses the stand-in in its own storage. */
   RECORDS_DB?: { connectionString: string };
   /**
@@ -45,11 +41,9 @@ interface LedgerDeskEnv {
   MONTH_BUDGET_USD?: string;
   /** Live runs only, from the git-ignored .dev.vars. */
   ANTHROPIC_API_KEY?: string;
-  MANAGED_AGENT_ID?: string;
-  MANAGED_ENVIRONMENT_ID?: string;
-  /** Live runs only: the model id for Pi, such as claude-sonnet-5-5 or claude-haiku-5-5. */
+  /** The model id for the close worker's live runs and a real firm's month, such as claude-sonnet-5-5. */
   LIVE_MODEL?: string;
-  /** "on" only in .dev.vars, for cf dev on the founder's computer: turns on the /live endpoints. */
+  /** "on" only in .dev.vars, for cf dev on the founder's computer: lets the close worker load a made-up firm with a real model. */
   LIVE_RUNS?: string;
 }
 interface Env extends LedgerDeskEnv {}

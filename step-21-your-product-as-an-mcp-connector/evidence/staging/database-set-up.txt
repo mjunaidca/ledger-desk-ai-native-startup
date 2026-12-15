@@ -1,0 +1,18 @@
+The database script, run by the founder on Neon's dev branch, 14 December 2026, about 20:03 UTC. Copied from the founder's message; the host and the SSL warning are left out.
+
+Database ledger_desk, as ledger_desk_owner (PostgreSQL 17.12)
+- our own ledger: already there
+- the door's records: already there
+- the worker's questions: added
+- the case file: already there
+- sign-in's tables (Better Auth): already there
+- the walls between sign-in and the records: already there
+- the AI apps' sign-in tables (Better Auth): added
+- the wall around the AI apps' sign-in tables: added
+- WhatsApp and Telegram links: already there
+- login ledger_worker: already there; password not changed
+- login ledger_auth_login: already there; password not changed
+
+An earlier run the same evening was given another database of the founder's (dev_mcp_app_20) and stopped at its first part with "permission denied for schema public"; nothing was kept. The script now refuses any database but ledger_desk.
+
+Assumed by Claude: none.

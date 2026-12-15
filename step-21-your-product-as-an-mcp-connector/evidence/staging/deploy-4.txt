@@ -1,0 +1,15 @@
+│  env.APP_ORIGIN ("https://ledger-desk-staging.mr-junaid...")                      Environment Variable      
+│  env.MONTH_MODEL ("live")                                                         Environment Variable      
+│  env.MONTH_BUDGET_USD ("1.00")                                                    Environment Variable      
+│  env.LIVE_MODEL ("claude-sonnet-5-5")                                             Environment Variable      
+│
+│  Uploaded ledger-desk-staging (16.18 sec)
+│  Deployed ledger-desk-staging triggers (5.55 sec)
+│    https://ledger-desk-staging.mr-junaid-ca.workers.dev
+│    schedule: 0 12,18 * * *
+│    schedule: 0 3 * * *
+│    Producer for month-events-staging
+│    Consumer for month-events-staging
+│    workflow: monthly-close-staging
+│  Current Version ID: 2eba5279-f3f8-4bbd-9286-e01a16ee25c8
+◆  Deploy complete

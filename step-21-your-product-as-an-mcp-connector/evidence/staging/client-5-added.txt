@@ -1,0 +1,8 @@
+To prepare for this change:
+Dev branch br-steep-glitter-aw94ew1n: confirmed.
+- client madeup-hvac-5: added, on our own ledger, with 12 made-up statements
+- AI preparer ai-madeup-hvac-5: added
+- assigned: the AI preparer, the reviewer, the preparer
+- books for 2026-11: 14 accounts, 2026-10 closed, 2026-11 open with 4 made-up lines
+exit 0
+15 Dec 2026 00:43 UTC: removed the made-up preparer's assignment to madeup-hvac-5 (added at about 23:00 UTC for the ChatGPT and Claude test), so the preparer has one client again and Telegram messages are no longer refused as ambiguous. The reviewer keeps madeup-hvac-5.

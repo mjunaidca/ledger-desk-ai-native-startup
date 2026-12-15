@@ -39,7 +39,7 @@ export default defineConfig(({ mode }) => {
         ? {
             assets: {
               notFoundHandling: "single-page-application" as const,
-              runWorkerFirst: ["/api/*", "/approve", "/approve/*", "/resume", "/resume/*", "/channels/*", "/events/*", "/live/*"],
+              runWorkerFirst: ["/api/*", "/mcp", "/.well-known/*", "/approve", "/approve/*", "/resume", "/resume/*", "/channels/*", "/events/*", "/live/*"],
             },
             // Run near a US region: Telegram looks unreachable from Cloudflare's Karachi location (connect hung there, 14 December 2026).
             placement: { region: "aws:us-east-1" },
@@ -52,10 +52,6 @@ export default defineConfig(({ mode }) => {
         COORDINATOR: bindings.durableObject({ worker: WORKER, exportName: "FirmCoordinator" }),
         MONTHLY_CLOSE: bindings.workflow({ name: workflow, worker: WORKER, exportName: "MonthlyClose" }),
         MONTH_EVENTS: bindings.queue({ name: queue }),
-        PI_WORKER: bindings.durableObject({ worker: WORKER, exportName: "PiWorker" }),
-        MANAGED_WORKER: bindings.durableObject({ worker: WORKER, exportName: "ManagedWorker" }),
-        // Test double of Anthropic's Managed Agents servers (recorded tests only).
-        FAKE_MANAGED_AGENTS: bindings.durableObject({ worker: WORKER, exportName: "FakeManagedAgents" }),
         ...(staging
           ? {
               RECORDS_DB: bindings.hyperdrive({ id: STAGING.records }),
@@ -90,13 +86,17 @@ export default defineConfig(({ mode }) => {
         CloseWorker: exports.durableObject({ storage: "sqlite" }),
         FirmCoordinator: exports.durableObject({ storage: "sqlite" }),
         MonthlyClose: exports.workflow({ name: workflow }),
-        PiWorker: exports.durableObject({ storage: "sqlite" }),
         // Step 16's OpenAI comparison worker, removed on 14 December 2026 (code in the tag step-16-done). The live
         // ledger-desk-dev Worker of 10 December still has the class, so its next deploy needs this line to retire it.
         // The new staging Worker never had it.
         ...(staging ? {} : { SdkWorker: exports.durableObject({ state: "deleted" as const }) }),
-        ManagedWorker: exports.durableObject({ storage: "sqlite" }),
-        FakeManagedAgents: exports.durableObject({ storage: "sqlite" }),
+        // Step 16's spend workers (Pi, Managed and its test double), removed on 15 December 2026 by the founder's
+        // decision (code in the tag step-16-done). Staging had the classes but never answered on them (LIVE_RUNS is not
+        // set there), so retiring them there loses nothing. The old ledger-desk-dev Worker of 10 December also has them:
+        // its next deploy retires them too, so that deploy needs the founder's go-ahead.
+        PiWorker: exports.durableObject({ state: "deleted" as const }),
+        ManagedWorker: exports.durableObject({ state: "deleted" as const }),
+        FakeManagedAgents: exports.durableObject({ state: "deleted" as const }),
       },
     },
   };
@@ -106,5 +106,5 @@ export default defineConfig(({ mode }) => {
 // - Workers AI's free daily allowance covers a few test voice notes; the price was not checked today.
 // - The workers.dev subdomain is mr-junaid-ca, as the step 16 Worker's address shows; the first staging deploy prints the real address, and APP_ORIGIN is corrected before anyone adds a passkey if it differs.
 // - The two queues and the Workflow for staging are created by the first deploy or by one `cf` command each before it; checked at deploy time.
-// - Staging still ships step 16's comparison classes (Pi, Managed, the test double); they answer only behind LIVE_RUNS, which staging does not set.
+// - Staging's step 16 classes held nothing: their only route answered 404 without LIVE_RUNS, which staging never set (checked 15 December 2026, 02:20 UTC).
 // - Karachi is why connect hung: from aws:us-east-1 it answered in 1.6 seconds (14:50 UTC, 14 December 2026); only the region changed between the two.

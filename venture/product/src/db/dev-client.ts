@@ -43,6 +43,18 @@ export const oneCardBreak = (statements: SourceDocument[]): SourceDocument[] =>
   statements.map((d) => (d.recon === "R03" ? { ...d, balance: "-990.10", fingerprint: `${d.fingerprint}-one-break` } : { ...d }));
 
 /**
+ * The books hold the first bank payment twice, a day apart, so the bank account is lower than its statement by that
+ * amount and "why doesn't the bank agree?" has a real line to name (step 21). The cost sits in owner's equity and
+ * results, as the made-up books keep all their costs; every other account is unchanged.
+ */
+export function costTwice(books: BooksSeed): BooksSeed {
+  const line = books.lines.find((l) => l.account === "10100");
+  if (!line) throw new Error("The made-up books have no line in the bank account.");
+  const again = { ...line, id: `${line.id}-again`, date: new Date(Date.parse(`${line.date}T00:00:00Z`) + 86_400_000).toISOString().slice(0, 10) };
+  return { ...books, accounts: books.accounts.map((a) => (a.account === "10100" ? { ...a, balance: money(cents(a.balance) + cents(line.amount)) } : a.account === "30000" ? { ...a, balance: money(cents(a.balance) - cents(line.amount)) } : a)), lines: [...books.lines, again] };
+}
+
+/**
  * The same made-up books and statements moved to another month (step 20, Telegram on staging): a chat message is
  * about the current month, and the made-up books are November's. Every date and month in them is moved; nothing else.
  */
@@ -141,5 +153,5 @@ export async function addMadeUpClient(q: Q, c: DevClient): Promise<string[]> {
 // Assumed by Claude:
 // - The made-up books and statements are the tests' own (test/kit.ts booksSeed and agreeingDocuments), so a month run on the dev branch can be compared with the tests.
 // - A second made-up client (stage 8j) gets its own AI preparer, ai-<client ID>, as the first one does; one AI member per client.
-// - The 50.00 card break has no receipt in the records, so the AI preparer cannot draft an entry for it (record_expense needs a document); it can only report it or ask.
+// - The 50.00 card break has no receipt in the records, so the AI preparer cannot draft an entry for it (draft_entry needs a document); it can only report it or ask.
 // - No close day is set, so the twice-daily schedule leaves the client alone; a person starts the month.

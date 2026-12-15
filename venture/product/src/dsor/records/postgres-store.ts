@@ -5,7 +5,7 @@
 // Nothing is updated. An entry's state is its last transition; an intent's outcome, a document's
 // use and a workpaper's signature are each a row written once.
 import { DEFAULT_MATCH_WINDOW_DAYS, LIVE } from "../duplicates";
-import { type Approval, checkCloseDays, type ClaimResult, type DoorStore, type FirmSeed, type StoredDocument, type StoredProposal, StoreUnavailable } from "../store";
+import { type Approval, checkCloseDays, type ClaimResult, type DoorStore, type FirmSeed, type SavedQuestion, type StoredDocument, type StoredProposal, StoreUnavailable } from "../store";
 import type { Workpaper } from "../../prove/types";
 import type { DecisionRecord, IntentRecord, Proposal, ProposalState, Role } from "../types";
 
@@ -70,6 +70,14 @@ export function postgresStore(sql: RecordsSql): DoorStore {
     const marks = await q("SELECT workpaper_id, kind, by, at FROM door_workpaper_marks WHERE workpaper_id = ANY($1::text[])", [rows.map((r) => r.workpaper_id)]);
     return rows.map((r) => withMarks(r, marks.filter((m) => m.workpaper_id === r.workpaper_id)));
   }
+  async function loadQuestions(q: Query, where: string, params: unknown[]): Promise<SavedQuestion[]> {
+    const rows = await q(`SELECT q.question_id, q.client_id, q.month, q.sha256, q.ask, q.seen, q.suggestion, q.asked_by, q.at, a.answer, a.nothing_to_book, a.via_app, a.by, a.at AS answered_at FROM door_questions q LEFT JOIN door_question_answers a USING (question_id) WHERE ${where} ORDER BY q.n`, params);
+    const time = (v: unknown) => new Date(v as string | Date).toISOString();
+    return rows.map((r) => ({
+      id: s(r.question_id), clientId: s(r.client_id), month: s(r.month), sha256: s(r.sha256), ask: s(r.ask), seen: s(r.seen), suggestion: r.suggestion === null ? null : s(r.suggestion), askedBy: s(r.asked_by), at: time(r.at),
+      ...(r.answer === null ? {} : { answer: { text: s(r.answer), by: s(r.by), at: time(r.answered_at), nothingToBook: r.nothing_to_book === true, ...(r.via_app === true ? { viaApp: true as const } : {}) } }),
+    }));
+  }
   const intentOf = (r: Row): IntentRecord => {
     const out = { ...(r.body as IntentRecord), id: s(r.intent_id) };
     if (r.outcome) out.outcome = s(r.outcome) as "COMMITTED" | "FAILED";
@@ -118,13 +126,19 @@ export function postgresStore(sql: RecordsSql): DoorStore {
         const [row] = await q("SELECT settings FROM door_clients WHERE firm_id = $1 AND client_id = $2", [firmId, clientId]);
         if (!row) return null;
         const c = row.settings as FirmSeed["clients"][number];
-        return { adapter: c.adapter, knownVendors: [...c.knownVendors], mappingCheckAccounts: c.mappingCheckAccounts ?? ["10100", "11000", "20000"], reconAccounts: { ...(c.reconAccounts ?? {}) }, holdingAccounts: [...(c.holdingAccounts ?? [])], formOnlyAccounts: [...(c.formOnlyAccounts ?? [])], matchWindowDays: c.matchWindowDays ?? DEFAULT_MATCH_WINDOW_DAYS };
+        return { adapter: c.adapter, knownVendors: [...c.knownVendors], mappingCheckAccounts: c.mappingCheckAccounts ?? ["10100", "11000", "20000"], reconAccounts: { ...(c.reconAccounts ?? {}) }, holdingAccounts: [...(c.holdingAccounts ?? [])], formOnlyAccounts: [...(c.formOnlyAccounts ?? [])], matchWindowDays: c.matchWindowDays ?? DEFAULT_MATCH_WINDOW_DAYS, rulebookSettings: { ...(c.rulebookSettings ?? {}) }, knownFacts: [...(c.knownFacts ?? [])] };
       }),
     closeDays: (firmId) =>
       sql.tx(firmId, async (q) =>
         (await q("SELECT client_id, settings->'closeDay' AS close_day FROM door_clients WHERE firm_id = $1 AND settings ? 'closeDay' ORDER BY client_id", [firmId])).map((r) => ({ clientId: s(r.client_id), closeDay: Number(r.close_day) })),
       ),
     assigned: (firmId, userId, clientId) => sql.tx(firmId, async (q) => (await q("SELECT 1 FROM door_assignments WHERE firm_id = $1 AND user_id = $2 AND client_id = $3", [firmId, userId, clientId])).length > 0),
+    assistantsFor: (firmId, clientId) =>
+      sql.tx(firmId, async (q) =>
+        (await q("SELECT m.user_id FROM door_members m JOIN door_assignments a USING (firm_id, user_id) WHERE m.firm_id = $1 AND a.client_id = $2 AND m.kind = 'ai' ORDER BY m.position", [firmId, clientId])).map((r) => s(r.user_id)),
+      ),
+    clientsOf: (firmId, userId) =>
+      sql.tx(firmId, async (q) => (await q("SELECT client_id FROM door_assignments WHERE firm_id = $1 AND user_id = $2 ORDER BY client_id", [firmId, userId])).map((r) => s(r.client_id))),
     reviewersFor: (firmId, clientId) =>
       sql.tx(firmId, async (q) =>
         (await q("SELECT m.user_id FROM door_members m JOIN door_assignments a USING (firm_id, user_id) WHERE m.firm_id = $1 AND a.client_id = $2 AND m.role = 'reviewer' AND m.kind = 'human' ORDER BY m.position", [firmId, clientId])).map((r) => s(r.user_id)),
@@ -249,6 +263,30 @@ export function postgresStore(sql: RecordsSql): DoorStore {
     async markDocumentUsed(firmId, documentId, proposalId) {
       write();
       await sql.tx(firmId, (q) => once(q, "INSERT INTO door_document_uses (document_id, firm_id, proposal_id) VALUES ($1, $2, $3)", [documentId, firmId, proposalId]));
+    },
+
+    documentsFor: (firmId, clientId) =>
+      sql.tx(firmId, async (q) => {
+        const rows = await q("SELECT d.document_id, d.sha256, d.name, u.proposal_id FROM door_documents d LEFT JOIN door_document_uses u USING (document_id) WHERE d.firm_id = $1 AND d.client_id = $2 ORDER BY d.n", [firmId, clientId]);
+        return rows.map((d) => ({ documentId: s(d.document_id), firmId, clientId, sha256: s(d.sha256), name: s(d.name), ...(d.proposal_id ? { usedBy: s(d.proposal_id) } : {}) }));
+      }),
+    async saveQuestion(firmId, x) {
+      write();
+      return sql.tx(firmId, async (q) => {
+        const n = await next(q);
+        await q("INSERT INTO door_questions (question_id, n, firm_id, client_id, month, sha256, ask, seen, suggestion, asked_by, at) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11) ON CONFLICT (firm_id, client_id, month, sha256, ask) DO NOTHING", [`q_${n}`, n, firmId, x.clientId, x.month, x.sha256, x.ask, x.seen, x.suggestion, x.askedBy, x.at]);
+        const [kept] = await loadQuestions(q, "q.firm_id = $1 AND q.client_id = $2 AND q.month = $3 AND q.sha256 = $4 AND q.ask = $5", [firmId, x.clientId, x.month, x.sha256, x.ask]);
+        if (!kept) throw new Error("The question was not kept.");
+        return kept;
+      });
+    },
+    questionsFor: (firmId, clientId, month) => sql.tx(firmId, (q) => loadQuestions(q, "q.firm_id = $1 AND q.client_id = $2 AND q.month = $3", [firmId, clientId, month])),
+    async answerQuestion(firmId, questionId, a) {
+      write();
+      return sql.tx(firmId, async (q) => {
+        const rows = await q("INSERT INTO door_question_answers (question_id, firm_id, answer, nothing_to_book, by, at, via_app) SELECT question_id, firm_id, $3, $4, $5, $6, $7 FROM door_questions WHERE firm_id = $1 AND question_id = $2 ON CONFLICT (question_id) DO NOTHING RETURNING question_id", [firmId, questionId, a.text, a.nothingToBook, a.by, a.at, a.viaApp === true]);
+        return rows.length === 1;
+      });
     },
 
     async saveWorkpaper(firmId, w) {

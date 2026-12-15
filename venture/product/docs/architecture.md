@@ -297,13 +297,24 @@ Intuit's own QuickBooks Online MCP server (open source, runs locally) lists 142 
 
 **The front door.** A firm that has not signed up runs the skill in its own Claude with Intuit's connector. The skill follows the same method, but every figure is reported, so the output is marked a draft and cannot be signed.
 
+## The connector, as built in step 21 (15 December 2026, used on staging from Claude and ChatGPT)
+
+- **One set of seven tools** for our own chat and for an AI app: `what_needs_me`, `open_document`, `draft_entry`, `answer_question`, `explain_balance`, `ask_books`, `start_month`. They are defined once in `src/tools/`. None approves, posts or signs.
+- **Signing in.** The AI app names itself with a public document; nobody can register one with us. The person signs in on our own page and allows one app for one firm. Sign-in refuses the answer when the firm on the screen is not the firm of the session.
+- **On every call** the token gives the person and the firm; the membership, the role and the client assignment are read again from our records. Nothing is kept between calls.
+- **What comes back is data.** Words from documents and people sit inside a fence with a random name. Links go only to our own approval page.
+- **Totals only for a viewer.** One rule in `src/books/pay.ts` is used by every tool, so pay cannot be read through another one.
+- **One document, one entry.** The entry carries its document's fingerprint as its subject, and the door lets only one live entry hold it.
+- **Renewal.** A token lasts 15 minutes; a connection renews with a refresh token until it is removed or left unused for 30 days (the founder's decision, 15 December 2026). Our sign-in adds `offline_access` itself when an app asks for `ledger`, because ChatGPT asks only for what our resource metadata lists, and `offline_access` is kept out of that metadata as the MCP guidance says.
+- **Known limits.** A client kept as a spreadsheet export is not read from an AI app. A photo attached inside Claude or ChatGPT does not reach us. The "recorded twice" check needs a supplier on both lines; two lines without one are reported as "two lines fit", not as a duplicate. An answer given through an AI app is that app's record of what the person said, and is marked so.
+
 ## Boundaries the code must keep
 
 Checked by `npm run check:architecture`; each checked boundary has a test that breaks it on purpose (`scripts/check-architecture-breaks.mjs`). The script was written for version 2 and is updated in step 18 for B2's two levels.
 
 | ID | Boundary | Checked by |
 | --- | --- | --- |
-| B1 | Tools reach a client's books only through the door, never a database, an adapter or a vendor API directly | The script (one known exception: step 16's `get_spend`, until step 18) |
+| B1 | Tools reach a client's books only through the door, never a database, an adapter or a vendor API directly | The script (no exceptions: step 16's spend tool and its two comparison workers were removed on 15 December 2026, code at the tag step-16-done) |
 | B2 | No tool or connector input names a firm. A client is named only by an ID that the door checks against the person's assignments | The script, and the door's tests (18) |
 | B3 | Only `src/db/` and `src/dsor/adapters/` open a database; only adapters call a vendor's API | The script |
 | B4 | No key or password in source | The script |

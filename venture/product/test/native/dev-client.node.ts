@@ -3,7 +3,7 @@
 // Everything is made up; the people are rows in Better Auth's own tables, as sign-up and an invitation leave them.
 import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it } from "vitest";
-import { addMadeUpClient, DEV_AI_ID, DEV_CLIENT_ID, inMonth, oneCardBreak } from "../../src/db/dev-client";
+import { addMadeUpClient, costTwice, DEV_AI_ID, DEV_CLIENT_ID, inMonth, oneCardBreak } from "../../src/db/dev-client";
 import { setUpDatabase } from "../../src/db/dev-setup";
 import { realFirmWorld } from "../../src/month/real-firm";
 import { agreeingDocuments, booksSeed, MONTH } from "../kit";
@@ -137,6 +137,15 @@ describe("a second made-up client, with one break on the card statement", () => 
     expect(w.ok && w.world.ai.userId).toBe("ai-madeup-hvac-2");
     expect(w.ok && w.world.documents["madeup-hvac-2"]?.find((x) => x.recon === "R03")?.balance).toBe("-990.10");
     expect(w.ok && w.world.documents["madeup-hvac-2"]?.find((x) => x.recon === "R01")?.balance).toBe("18550.40");
+  });
+
+  it("a client whose books hold one cost twice (step 21): the bank account is 420.00 lower, the statements are unchanged", async () => {
+    const { q, add } = await signedUpFirm();
+    const r = await add({ clientId: "madeup-hvac-5", books: costTwice(booksSeed({ firmId: FIRM, clientId: "madeup-hvac-5" })) });
+    if (!r.ok) throw new Error(r.error);
+    expect(r.ok).toBe(true);
+    expect(await q("SELECT sum(amount)::text AS balance FROM ledger_lines WHERE firm_id = $1 AND client_id = 'madeup-hvac-5' AND account = '10100'", [FIRM])).toEqual([{ balance: "17830.40" }]);
+    expect(await q("SELECT line_ref FROM ledger_lines WHERE firm_id = $1 AND client_id = 'madeup-hvac-5' AND account = '10100' AND amount = -420.00 ORDER BY line_ref", [FIRM])).toEqual([{ line_ref: "L1" }, { line_ref: "L1-again" }]);
   });
 
   it("refuses a client ID that is not madeup-hvac-<number>, and changes nothing", async () => {

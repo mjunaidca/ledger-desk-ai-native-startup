@@ -31,6 +31,19 @@ afterEach(async () => {
 
 await import("../cross-client.test");
 
+describe("what customers owe and what is owed, on our own ledger", () => {
+  it("is read as of the month's last day, through the door", async () => {
+    const w = await world();
+    const total = async (what: "aging_receivable" | "aging_payable") => {
+      const r = await w.door.read(AI, { clientId: CLIENT_1, month: MONTH, what });
+      if (!r.ok) throw new Error(`${r.code} ${r.message}`);
+      return (r.value.data as Array<{ amount: string; ageDays: number }>).map((x) => `${x.amount}/${x.ageDays}`);
+    };
+    expect(await total("aging_receivable")).toEqual(["4400.00/12", "2000.00/41"]);
+    expect(await total("aging_payable")).toEqual(["2150.00/9"]);
+  });
+});
+
 describe("both walls, end to end on Postgres", () => {
   it("an approved entry posts once to the client's own ledger, and the other client's ledger has no line of it", async () => {
     const w = await world();

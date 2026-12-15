@@ -1,6 +1,7 @@
 import { cloudflareTest } from "@cloudflare/vitest-plugin";
 import { defineConfig } from "vitest/config";
 import { randomBytes } from "node:crypto";
+import { readdirSync, readFileSync } from "node:fs";
 
 // Live runs of the close worker with a real model. They spend money, so `npm test` never runs them.
 // The key comes from the environment of the one command that starts the run, never from a file:
@@ -27,11 +28,15 @@ if (ownerUrl) {
   db.bindings = { SETUP_DESK: `http://127.0.0.1:${plan.port}`, LIVE_RUN: run };
 }
 
+// The ten made-up receipts (step 21), read here in Node because a test inside the Workers runtime cannot open files.
+const dir = new URL("./evals/receipts/files/", import.meta.url);
+const RECEIPT_FILES = JSON.stringify(Object.fromEntries(readdirSync(dir).filter((f) => /\.(png|pdf)$/.test(f)).map((f) => [f, readFileSync(new URL(f, dir)).toString("base64")])));
+
 export default defineConfig({
   plugins: [
     cloudflareTest({
       config: true,
-      miniflare: { ...(db.hyperdrives ? { hyperdrives: db.hyperdrives } : {}), bindings: { LIVE_RUNS: "on", ANTHROPIC_API_KEY: key, LIVE_MODEL: process.env.LEDGER_LIVE_MODEL ?? "claude-sonnet-5-5", LIVE_MAX_USD: process.env.LEDGER_LIVE_MAX_USD ?? "3", ...db.bindings } },
+      miniflare: { ...(db.hyperdrives ? { hyperdrives: db.hyperdrives } : {}), bindings: { LIVE_RUNS: "on", ANTHROPIC_API_KEY: key, LIVE_MODEL: process.env.LEDGER_LIVE_MODEL ?? "claude-sonnet-5-5", LIVE_MAX_USD: process.env.LEDGER_LIVE_MAX_USD ?? "3", TOOL_REQUESTS: readFileSync(new URL("./evals/tool-selection.jsonl", import.meta.url), "utf8"), RECEIPT_FILES, RECEIPT_SET: process.env.LEDGER_LIVE_SET ?? "first", RECEIPT_ONLY: process.env.LEDGER_LIVE_ONLY ?? "", ...db.bindings } },
     }),
   ],
   test: {

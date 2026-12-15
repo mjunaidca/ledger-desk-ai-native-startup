@@ -2,13 +2,14 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "./index.css";
 import { AcceptInvitation } from "./pages/accept-invitation";
+import { ConnectAllow, ConnectFirm } from "./pages/connect";
 import { Home } from "./pages/home";
 import { Link } from "./pages/link";
 import { Passkey } from "./pages/passkey";
 import { SignIn } from "./pages/sign-in";
 
-// Five screens, chosen by the address. The approval and signing pages are served by the Worker itself (/approve, /resume).
-const pages: Record<string, () => React.JSX.Element> = { "/": Home, "/sign-in": SignIn, "/passkey": Passkey, "/link": Link, "/accept-invitation": AcceptInvitation };
+// Seven screens, chosen by the address. The approval and signing pages are served by the Worker itself (/approve, /resume).
+const pages: Record<string, () => React.JSX.Element> = { "/": Home, "/sign-in": SignIn, "/passkey": Passkey, "/link": Link, "/accept-invitation": AcceptInvitation, "/connect/firm": ConnectFirm, "/connect/allow": ConnectAllow };
 const Page = pages[location.pathname.replace(/\/$/, "") || "/"] ?? (() => { location.replace("/"); return <></>; });
 
 createRoot(document.getElementById("root")!).render(

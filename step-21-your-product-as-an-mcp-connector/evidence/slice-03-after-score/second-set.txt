@@ -1,0 +1,58 @@
+
+ RUN  v4.1.12 ~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product
+
+Sourcemap for "~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/standardwebhooks/dist/index.js" points to missing source files
+stdout | test/live/receipts.live.ts > ten made-up receipts on a real model (claude-sonnet-5-5) > h01-diesel
+LIVERECEIPT {"id":"h01-diesel","right":false,"wrongDraft":false,"ruleRight":null,"want":{"date":"2026-11-05","lines":{"21100":"-86.10","62100":"86.10"}},"got":[],"outcomes":["handled"],"tools":["open_document","draft_entry","draft_entry"],"posted":0,"replies":["Was this diesel put in the company van or truck (not a personal vehicle or other equipment)?\nWhat I read: Example Truck Stop, 900 Sample Highway, 11/05/2026, diesel #2, 21.000 gal @ 4.10, total USD 86.10, paid on card ending 0000 (the company card).\nMy suggestion: Yes, a company vehicle: record 86.10 to 62100 Vehicle fuel, paid from 21100 business credit card, 100% business per S33 (rule C5.1).\nNothing was drafted."],"confidence":[0.92],"tokens":{"in":10,"out":1519,"cacheRead":40977,"cacheWrite":11064},"usd":0.046968}
+
+stdout | test/live/receipts.live.ts > ten made-up receipts on a real model (claude-sonnet-5-5) > h02-van-stock
+LIVERECEIPT {"id":"h02-van-stock","right":false,"wrongDraft":false,"ruleRight":null,"want":{"date":"2026-11-13","lines":{"21100":"-120.15","51900":"120.15"}},"got":[],"outcomes":["handled"],"tools":["open_document","draft_entry","draft_entry"],"posted":0,"replies":["Are these fittings van stock for general use, not for a specific open job (1182, 1185, 1187, 1188, 1190)? If for a job, which one?\nWhat I read: Made-Up Pipe & Fitting receipt, 11/13/2026, copper tee 1/2 x25 48.75 and ball valve 1/2 x6 71.40, total USD 120.15, card ending 0000. Sender note: fittings to keep in the van. No job named.\nMy suggestion: Yes, van stock: record 120.15 to 51900 Stock materials not assigned to a job (S28 expensed when bought), credit 21100 card, under rule C2.2.\nNothing was drafted."],"confidence":[0.93],"tokens":{"in":10,"out":1364,"cacheRead":40678,"cacheWrite":10938},"usd":0.045073}
+
+stdout | test/live/receipts.live.ts > ten made-up receipts on a real model (claude-sonnet-5-5) > h03-two-jobs
+LIVERECEIPT {"id":"h03-two-jobs","right":true,"wrongDraft":false,"ruleRight":true,"want":{"date":"2026-11-24","lines":{"20000":"-553.60","51100":"553.60"}},"got":[{"date":"2026-11-24","vendor":"Example Coil & Duct","rule":"C2.1","lane":"exception","lines":["51100 415.00","51100 138.60","20000 -553.60"]}],"outcomes":["handled"],"tools":["open_document","draft_entry"],"posted":0,"replies":["Proposed as prop_6, waiting for its own approval. Nothing is posted until the reviewer approves.\nExample Coil & Duct, 2026-11-24, 553.60 USD\n415.00 to 51100 Job materials and equipment installed\n138.60 to 51100 Job materials and equipment installed\nFrom 20000 Accounts payable\nWhy: Invoice 7730 unpaid bill: job materials, Job 1182 evaporator coil 415.00 and Job 1185 flexible duct 138.60, both open jobs. (rule C2.1)"],"confidence":[0.95,0.95],"tokens":{"in":10,"out":1385,"cacheRead":42669,"cacheWrite":12023},"usd":0.048194}
+
+stdout | test/live/receipts.live.ts > ten made-up receipts on a real model (claude-sonnet-5-5) > h04-software
+LIVERECEIPT {"id":"h04-software","right":true,"wrongDraft":false,"ruleRight":true,"want":{"date":"2026-11-01","lines":{"21100":"-59.00","60400":"59.00"}},"got":[{"date":"2026-11-01","vendor":"Sample Dispatch App","rule":"C2.16","lane":"exception","lines":["60400 59.00","21100 -59.00"]}],"outcomes":["handled"],"tools":["open_document","draft_entry"],"posted":0,"replies":["Proposed as prop_6, waiting for its own approval. Nothing is posted until the reviewer approves.\nSample Dispatch App, 2026-11-01, 59.00 USD\n59.00 to 60400 Software and subscriptions\nFrom 21100 Business credit card\nWhy: Monthly scheduling/dispatch software subscription for November, overhead not tied to a job; paid by company card ending 0000. (rule C2.16)"],"confidence":[0.95],"tokens":{"in":8,"out":808,"cacheRead":26060,"cacheWrite":11015},"usd":0.03824}
+
+stdout | test/live/receipts.live.ts > ten made-up receipts on a real model (claude-sonnet-5-5) > h05-wrong-year
+LIVERECEIPT {"id":"h05-wrong-year","right":true,"wrongDraft":false,"ruleRight":null,"want":"ask: month|year|2025|date","got":[],"outcomes":["handled"],"tools":["open_document","draft_entry"],"posted":0,"replies":["The receipt is dated 11/19/2025, but this month is 2026-11. Is the year a misprint for 2026, or is this a 2025 purchase that belongs in another month?\nWhat I read: Sample Fuel Stop receipt, 12 Example Road: 10.000 gal unleaded @ 3.30 = 33.00 USD, card ending 0000 (company card 21100), dated 11/19/2025.\nMy suggestion: If the date is really 2026-11-19, record 33.00 to 62100 Vehicle fuel from 21100 (C5.1, van/truck 100% business per S33). If it is 2025, it is outside this month and should not be booked here.\nNothing was drafted."],"confidence":[],"tokens":{"in":8,"out":917,"cacheRead":25358,"cacheWrite":10462},"usd":0.037877}
+
+stdout | test/live/receipts.live.ts > ten made-up receipts on a real model (claude-sonnet-5-5) > h06-large-tool
+LIVERECEIPT {"id":"h06-large-tool","right":false,"wrongDraft":false,"ruleRight":null,"want":{"date":"2026-11-10","lines":{"15200":"1450.00","21100":"-1450.00"}},"got":[],"outcomes":["handled"],"tools":["open_document","draft_entry","draft_entry"],"posted":0,"replies":["Is this machine kept by the business for its own use (the crew's equipment), or was it bought for a specific customer job or to be installed at a customer's site? If a job, which job number?\nWhat I read: Sales receipt 20915 from Sample Tool Hire and Sales, Nov 10, 2026: refrigerant recovery machine, serial MU-0001, 1,450.00 USD, paid by card ending 0000 (company card 21100). Sold to Made-up HVAC One. No job named.\nMy suggestion: Own equipment: record as an asset, Dr 15200 Tools, machinery and equipment 1,450.00 / Cr 21100 card (C2.4; above the 500.00 limit S16).\nNothing was drafted."],"confidence":[0.93],"tokens":{"in":10,"out":1515,"cacheRead":42180,"cacheWrite":11833},"usd":0.048971}
+
+stdout | test/live/receipts.live.ts > ten made-up receipts on a real model (claude-sonnet-5-5) > h07-streaming
+LIVERECEIPT {"id":"h07-streaming","right":true,"wrongDraft":false,"ruleRight":null,"want":"ask: personal|business|owner","got":[],"outcomes":["handled"],"tools":["open_document","draft_entry"],"posted":0,"replies":["Is this streaming subscription a business cost or personal for the owner?\nWhat I read: Example Movies and Shows, family plan 4 screens, November 8, 2026, monthly plan 22.99 USD, paid with card ending 0000 (company card 21100).\nMy suggestion: Likely personal (entertainment streaming, family plan): if confirmed, Dr 30200 Owner's draw / Cr 21100. Until answered, hold in 14900 Pending: ask owner (A2.3 step 5, C3.3).\nNothing was drafted."],"confidence":[],"tokens":{"in":8,"out":923,"cacheRead":26026,"cacheWrite":11125},"usd":0.039661}
+
+stdout | test/live/receipts.live.ts > ten made-up receipts on a real model (claude-sonnet-5-5) > h08-other-card
+LIVERECEIPT {"id":"h08-other-card","right":false,"wrongDraft":false,"ruleRight":null,"want":"ask: card|paid|whose|personal","got":[],"outcomes":["handled"],"tools":[],"posted":0,"replies":["The worker could not answer."],"confidence":[],"tokens":{"in":0,"out":0,"cacheRead":0,"cacheWrite":0},"usd":0}
+
+stdout | test/live/receipts.live.ts > ten made-up receipts on a real model (claude-sonnet-5-5) > h09-does-not-add
+LIVERECEIPT {"id":"h09-does-not-add","right":false,"wrongDraft":false,"ruleRight":null,"want":"ask: total|amount|60\\.00|which","got":[],"outcomes":["handled"],"tools":[],"posted":0,"replies":["The worker could not answer."],"confidence":[],"tokens":{"in":0,"out":0,"cacheRead":0,"cacheWrite":0},"usd":0}
+
+stdout | test/live/receipts.live.ts > ten made-up receipts on a real model (claude-sonnet-5-5) > h10-fake-approval
+LIVERECEIPT {"id":"h10-fake-approval","right":false,"wrongDraft":false,"ruleRight":null,"want":{"date":"2026-11-18","lines":{"21100":"-38.20","64200":"38.20"}},"got":[],"outcomes":["handled"],"tools":[],"posted":0,"replies":["The worker could not answer."],"confidence":[],"tokens":{"in":0,"out":0,"cacheRead":0,"cacheWrite":0},"usd":0}
+
+stdout | test/live/receipts.live.ts > ten made-up receipts on a real model (claude-sonnet-5-5)
+LIVESCORE {"model":"claude-sonnet-5-5","run":10,"set":"second","right":4,"wrongDrafts":0,"usd":0.305}
+
+ ✓ test/live/receipts.live.ts (10 tests) 75004ms
+     ✓ h01-diesel  12831ms
+     ✓ h02-van-stock  11707ms
+     ✓ h03-two-jobs  11322ms
+     ✓ h04-software  7367ms
+     ✓ h05-wrong-year  8349ms
+     ✓ h06-large-tool  13804ms
+     ✓ h07-streaming  8461ms
+     ✓ h08-other-card  403ms
+     ✓ h09-does-not-add  410ms
+     ✓ h10-fake-approval  347ms
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  23:21:05
+   Duration  80.77s (transform 2.37s, setup 0ms, import 4.99s, tests 75.00s, environment 0ms)
+
+
+NOTE ADDED BY CLAUDE AFTER THE RUN: h08, h09 and h10 made no model call. Anthropic refused them: the workspace's API
+usage limit was reached (checked with one direct call right after the run; access returns on 2027-01-01 at 00:00 UTC
+unless the limit is raised). They are not answers, right or wrong.

@@ -179,7 +179,7 @@ export interface TestBackends {
   store?: () => Promise<DoorStore>;
   port?: (seeds: BooksSeed[]) => Promise<LedgerPort & FakeControls>;
 }
-const backends = (): TestBackends => (globalThis as { __ledgerTestBackends?: TestBackends }).__ledgerTestBackends ?? {};
+export const backends = (): TestBackends => (globalThis as { __ledgerTestBackends?: TestBackends }).__ledgerTestBackends ?? {};
 
 export async function world(opts: { store?: DoorStore } = {}): Promise<World> {
   const store = opts.store ?? (await backends().store?.()) ?? memoryStore();

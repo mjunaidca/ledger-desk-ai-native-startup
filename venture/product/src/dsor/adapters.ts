@@ -85,7 +85,8 @@ export function exportFileFrom(seed: BooksSeed): ExportFile {
 export function chooseAdapter(connected: Partial<Record<AdapterName, (books: BooksRef) => LedgerPort>>): (books: BooksRef, adapter: AdapterName) => LedgerPort {
   return (books, adapter) => {
     const open = Object.hasOwn(connected, adapter) ? connected[adapter] : undefined;
-    if (!open) throw new AdapterError("NOT_CONNECTED", "This client's books are not connected here. Nothing was read or posted.");
+    // An export lives with its month, so only that month's own chat can open it.
+    if (!open) throw new AdapterError("NOT_CONNECTED", `This client's books are not connected here. Nothing was read or posted.${adapter === "spreadsheet-export" ? " They are a spreadsheet export, which opens only inside its month: ask in Ledger Desk's own chat about that month." : ""}`);
     return open(books);
   };
 }

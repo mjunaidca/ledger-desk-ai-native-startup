@@ -18,7 +18,7 @@ import { createModels } from "@earendil-works/pi-ai/models";
 import { fauxAssistantMessage, fauxProvider, fauxText, fauxToolCall, InMemoryCredentialStore } from "@earendil-works/pi-ai";
 import { anthropicProvider } from "@earendil-works/pi-ai/providers/anthropic";
 import { checkLiveModel, costUsd } from "../prices";
-import { createRegistry, Harness, type ToolRegistration } from "@earendil-works/pi-durable";
+import { createRegistry, defineExtension, GenerationTask, Harness, hook, type ToolRegistration } from "@earendil-works/pi-durable";
 import { PiHarness } from "agents/harness/pi";
 import { Lifecycle } from "agents/lifecycle";
 import { z } from "zod";
@@ -26,20 +26,19 @@ import { type Meter, type RecordsConnection, recordsOver } from "../db/records-c
 import { admittedRules } from "../rules/admitted";
 import { createDoorAndSettler } from "../dsor/door";
 import type { Caller, Door } from "../dsor/types";
-import { type Fact, runTool, TOOLS, type ToolContext, type ToolResult } from "../tools/index";
+import { type Fact, MONTH_TOOLS, PERSON_TOOLS, runTool, type ToolContext, type ToolResult } from "../tools/index";
 import { startMonthAs, startMonthIn } from "../month/start";
 import { proveMonth } from "../prove/prove";
 import type { CloseRecord, CloseReply, CloseScript, CloseWorker as CloseWorkerSurface, DevWorld } from "./contract";
 import { type DevState, openDevWorld, sharedDevWorld } from "./dev-world";
 import type { MonthKey, SharedAnswer } from "../month/contract";
+import { aboutMonth } from "../month/for-person";
+import { documentBlocks } from "./document-blocks";
 import { CLOSE_INSTRUCTIONS } from "./instructions";
 
 type Row = Record<string, SqlStorageValue>;
 /** Facts that replace the model's own sentence but change no status: what the door reported posted or proposed, and a drafting tool's question. */
 const QUIET: ReadonlySet<Fact["kind"]> = new Set(["posted", "drafted", "question"]);
-
-/** Inside a month, the worker reads and drafts. The month's Workflow does the rest, with no model on the way. */
-const DRAFTING: ReadonlySet<string> = new Set(["month_status", "list_breaks", "list_accounts", "get_workpaper", "ask_month", "approval_links", "record_expense", "reclassify_line"]);
 
 export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurface {
   // One registry per object, never at module scope (Pi keeps a Harness subscribed to it).
@@ -130,7 +129,8 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
 
   private createRegistry() {
     const registry = createRegistry();
-    const tools = TOOLS.map((def): ToolRegistration => ({
+    // The month's own worker has nobody to talk to, so it gets its own small set; every person gets the same seven.
+    const tools = (this.isMonthsOwn() ? MONTH_TOOLS : PERSON_TOOLS).map((def): ToolRegistration => ({
       name: def.name,
       description: def.description,
       parameters: z.toJSONSchema(def.input) as object,
@@ -139,7 +139,7 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
       replay: "safe",
       execute: async (args, api, context) => {
         const month = this.setting<MonthKey>("month");
-        if (month && !DRAFTING.has(def.name)) return { output: [{ type: "text", text: "Not available here: the month itself proves, asks for approval and posts. Read and draft only." }] };
+        if (month && def.name === "start_month") return { output: [{ type: "text", text: "This month has already started. It proves, asks for approval and posts by itself; ask what needs you to see where it is." }] };
         // A conversation bound to one client's month (askAsIn) acts on that desk only, whatever the model names.
         // Found by the independent review, 14 December 2026: the desk was told to the model but not enforced.
         const desk = this.setting<MonthKey>("desk");
@@ -150,12 +150,16 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
         const attemptId = await api.memo<string>("attempt", crypto.randomUUID(), context);
         const sql = this.ctx.storage.sql;
         const before = sql.exec<Row>("SELECT runs, finished FROM tool_calls WHERE call_id = ?", attemptId).toArray()[0];
-        if (before?.finished) {
+        if (before?.finished && def.name !== "open_document") {
           // The call finished and its result was lost with the object: give the same result, run nothing.
+          // A document is opened again instead: its picture is not kept with the text.
           return { output: [{ type: "text", text: String(this.setting<string>(`result:${attemptId}`) ?? "") }] };
         }
         // A call that was cut off had passed this already, and its entry may be recorded: it carries on.
-        const no = month && !def.readOnly && !before ? await this.refusedByMonth(month, args) : undefined;
+        // The month this conversation is about: the month's own worker, or the desk a signed-in person opened.
+        const about = month ?? desk;
+        const no = about && !def.readOnly && def.name !== "start_month" && !before ? await this.refusedByMonth(about, args) : undefined;
+        const running = about ? aboutMonth(this.coordinatorOf(about), about) : undefined;
         if (no) return { output: [{ type: "text", text: no }] };
         sql.exec("INSERT INTO tool_calls (call_id, seq, name, runs) VALUES (?, (SELECT coalesce(max(seq), 0) + 1 FROM tool_calls), ?, 1) ON CONFLICT(call_id) DO UPDATE SET runs = runs + 1", attemptId, def.name);
         const w = this.world();
@@ -168,25 +172,28 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
           linkSecret: w.world.linkSecret,
           now: () => this.now(),
           documents: async (clientId, month) => w.world.documents.filter(() => clientId === w.world.books.books.clientId && month === w.world.books.month),
+          file: (clientId, sha256) => this.keptFile(clientId, sha256),
           // C+: the chat shows the month's own links and opens none.
-          approvals: {
+          approvals: running?.approvals ?? {
             open: async () => { throw new Error("The chat opens no approval link: the month's Workflow does."); },
-            latest: async (clientId, m) => (month && clientId === month.clientId && m === month.month ? this.coordinatorOf(month).openLink(month) : null),
-            forProposal: async (id) => (month ? this.coordinatorOf(month).openLink(month, id) : null),
+            latest: async () => null,
+            forProposal: async () => null,
           },
           attempt: { id: attemptId, resumed: Boolean(before) },
-          ...(month ? { brief: async (clientId: string, m: string) => (clientId === month.clientId && m === month.month ? this.coordinatorOf(month).brief(month) : null) } : {}),
-          ...(month && !this.isMonthsOwn() ? { drafted: (id: string) => this.tellMonth(month, id) } : {}),
+          ...(running ? { brief: running.brief, signLink: running.signLink } : {}),
+          // What the month's own worker drafts is the month's own work, so nobody needs telling.
+          ...(running && !this.isMonthsOwn() ? { drafted: running.drafted } : {}),
           // C+: a person starts the month's Workflow from the chat; the role and assignment are read again first.
           ...(!month && this.env.MONTHLY_CLOSE ? { startMonth: (clientId: string, m: string) => startMonthAs({ store: w.store, start: (key) => startMonthIn(this.env, key) }, this.speaker() ?? w.world.conversationCaller, clientId, m) } : {}),
         };
         const result: ToolResult = await runTool(def, ctx, args);
         this.ctx.storage.kv.put(`result:${attemptId}`, result.text);
         sql.exec("UPDATE tool_calls SET finished = 1, facts = ? WHERE call_id = ?", JSON.stringify(result.facts), attemptId);
-        return { output: [{ type: "text", text: result.text }], details: { callId: attemptId } };
+        return { output: [{ type: "text", text: result.text }, ...(result.file ? [{ type: "image" as const, ...result.file }] : [])], details: { callId: attemptId } };
       },
     }));
     registry.install({ name: "ledger-desk-close", sections: [{ key: "role", render: () => CLOSE_INSTRUCTIONS, tag: false }], tools } as never);
+    registry.install(defineExtension({ name: "ledger-desk-pdf", hooks: [hook(GenerationTask, { beforeProviderRequest: ({ model, payload }) => (model.api === "anthropic-messages" ? { payload: documentBlocks(payload) } : undefined) })] }));
     return registry;
   }
 
@@ -201,18 +208,7 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
     const a = args as { clientId?: unknown; month?: unknown };
     if (a.clientId !== month.clientId || a.month !== month.month) return "Not recorded: that is another client or month than the one this conversation is about.";
     if (this.isMonthsOwn()) return undefined;
-    const r = await this.coordinatorOf(month).takesEntries(month);
-    return r.ok ? undefined : r.say;
-  }
-  private async tellMonth(month: MonthKey, proposalId: string): Promise<string | undefined> {
-    try {
-      const r = await this.coordinatorOf(month).entryArrived(month, proposalId);
-      return r === "too_late" ? "The month was signed before this entry reached it, so it will not be posted. The reviewer must say what to do with it." : undefined;
-    } catch {
-      // The entry is on record at the door, and the month looks there before it lets anyone sign.
-      console.warn("A month could not be told of a new entry. The entry is on record.");
-      return undefined;
-    }
+    return aboutMonth(this.coordinatorOf(month), month).refused();
   }
 
   // ---------- the conversation ----------
@@ -321,9 +317,10 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
     // Notes are always in the answer, and the model's sentence stays beside them when nothing else was reported.
     const keepModelText = hard.length === 0;
     const answer = [...new Set(facts.map((f) => f.say)), ...(keepModelText && modelText ? [modelText] : [])].join("\n") || "The worker could not answer.";
-    const link = facts.find((f) => f.link && !f.proposalId)?.link;
+    const link = facts.find((f) => f.link && !f.proposalId && f.decision !== "sign")?.link;
+    const sign = facts.find((f) => f.link && f.decision === "sign")?.link;
     const single = new Map(facts.filter((f) => f.link && f.proposalId).map((f) => [f.proposalId as string, f.link as string]));
-    return { status, answer, ...(link ? { approvalLink: link } : {}), ...(single.size ? { exceptionLinks: [...single].map(([proposalId, l]) => ({ proposalId, link: l })) } : {}) };
+    return { status, answer, ...(link ? { approvalLink: link } : {}), ...(sign ? { signLink: sign } : {}), ...(single.size ? { exceptionLinks: [...single].map(([proposalId, l]) => ({ proposalId, link: l })) } : {}) };
   }
 
   async askAs(person: Caller, input: { text: string; requestId: string }): Promise<CloseReply> {
@@ -346,6 +343,16 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
     const r = await this.door().attachDocument(person, { clientId, doc });
     return r.ok ? { ok: true } : { ok: false, message: r.message };
   }
+  /** A kept file of this conversation's firm: from the evidence store, or put here by a test. */
+  private async keptFile(clientId: string, sha256: string): Promise<Uint8Array | null> {
+    const key = `evidence/${this.world().world.firm.firmId}/${clientId}/${sha256}`;
+    const kept = await this.env.EVIDENCE?.get(key);
+    return kept ? new Uint8Array(await kept.arrayBuffer()) : (this.setting<Uint8Array>(`file:${key}`) ?? null);
+  }
+  /** Test-only: stands in for the evidence store. */
+  async keepFile(key: string, bytes: Uint8Array): Promise<void> {
+    this.ctx.storage.kv.put(`file:${key}`, bytes);
+  }
   /** The person who owns this conversation, if a signed-in person opened it. Their role is read again by each tool. */
   private speaker(): Caller | undefined {
     const s = this.setting<{ firmId: string; userId: string }>("speaker");
@@ -361,7 +368,7 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
       const row = this.ctx.storage.sql.exec<Row>("SELECT facts FROM tool_calls WHERE call_id = ?", id).toArray()[0];
       if (row) facts.push(...(JSON.parse(String(row.facts)) as Fact[]));
     }
-    return facts;
+    return facts.filter((f, i) => !f.unlessLater || !facts.slice(i + 1).some((x) => x.kind === "drafted" || x.kind === "question"));
   }
 
   private async recordedTurn(context: { messages: unknown[] }) {

@@ -18,6 +18,8 @@ function lastDay(month: string): string {
   return new Date(Date.UTC(y, m, 0)).toISOString().slice(0, 10);
 }
 
+const cited = (d: SourceDocument) => ({ id: d.id, asOf: d.asOf, pulledAt: d.pulledAt, balance: d.balance, fingerprint: d.fingerprint, origin: d.origin });
+
 export async function proveMonth(
   deps: ProveDeps,
   caller: Caller,
@@ -41,18 +43,23 @@ export async function proveMonth(
   // an account, a document cannot move the reconciliation to another one.
   const listed = (await deps.store.client(caller.firmId, req.clientId))?.reconAccounts ?? {};
   for (const recon of req.recons ?? SLICE_RECONS) {
-    const supplied = req.documents.find((d) => d.recon === recon);
+    // A document speaks for the month it is dated in. One from another month proves nothing about this one, even when its amount fits.
+    const ofMonth = (d: SourceDocument) => d.asOf.slice(0, 7) === req.month;
+    const held = req.documents.filter((d) => d.recon === recon);
+    const supplied = held.find(ofMonth) ?? held[0];
+    const wrongMonth = supplied !== undefined && !ofMonth(supplied);
     const wrongAccount = supplied !== undefined && listed[recon] !== undefined && supplied.account !== listed[recon];
     if (wrongAccount) questions.push(`The document for ${recon} is for account ${supplied.account}, and this client's list names ${listed[recon]}. It was not used.`);
-    const doc = wrongAccount ? undefined : supplied;
-    const account = listed[recon] ?? doc?.account ?? RECON_ACCOUNT[recon];
+    else if (wrongMonth) questions.push(`The document for ${recon} is dated ${supplied.asOf}, which is not in ${req.month}. It was not used. Please send the one for ${req.month}.`);
+    const doc = wrongAccount || wrongMonth ? undefined : supplied;
+    const account = listed[recon] ?? (wrongMonth ? supplied.account : doc?.account) ?? RECON_ACCOUNT[recon];
     const onBooks = accounts.find((a) => a.account === account);
     const bookBalance = onBooks?.balance ?? "0.00";
     const base = { clientId: req.clientId, month: req.month, recon, account, bookBalance, bookRead, booksMoved: false, rulebookVersion: deps.rulebookVersion, preparedBy: caller.userId };
     if (!onBooks && recon !== "R27") questions.push(`Account ${account} (${recon}) is not on the trial balance. Please check the chart of accounts.`);
     if (!doc || (!onBooks && recon !== "R27")) {
-      if (!doc && !wrongAccount) questions.push(`The document for account ${account} (${recon}) is missing for ${req.month}. Please supply it.`);
-      workpapers.push(await deps.store.saveWorkpaper(caller.firmId, { ...base, reconcilingItems: [], difference: bookBalance, status: "missing_document", draft: reported(bookRead.origin), ruleIds: ["D2.1.1"] }));
+      if (!doc && !wrongAccount && !wrongMonth) questions.push(`The document for account ${account} (${recon}) is missing for ${req.month}. Please supply it.`);
+      workpapers.push(await deps.store.saveWorkpaper(caller.firmId, { ...base, ...(wrongMonth && !wrongAccount ? { document: cited(supplied) } : {}), reconcilingItems: [], difference: bookBalance, status: "missing_document", draft: reported(bookRead.origin), ruleIds: ["D2.1.1"] }));
       continue;
     }
     const items = doc.items ?? [];
@@ -60,7 +67,7 @@ export async function proveMonth(
     const proved = difference === 0n;
     const saved = await deps.store.saveWorkpaper(caller.firmId, {
       ...base,
-      document: { id: doc.id, asOf: doc.asOf, pulledAt: doc.pulledAt, balance: doc.balance, fingerprint: doc.fingerprint, origin: doc.origin },
+      document: cited(doc),
       reconcilingItems: items.map((i) => ({ ...i })),
       difference: fromCents(difference),
       status: proved ? "proved" : "break",
@@ -83,3 +90,6 @@ export async function recheckWorkpaper(deps: ProveDeps, caller: Caller, req: { w
   if (now !== w.bookBalance) await deps.store.markBooksMoved(caller.firmId, w.id);
   return (await deps.store.workpaper(caller.firmId, w.id)) ?? w;
 }
+
+// Assumed by Claude:
+// - A document must be dated inside the month. The rulebook lets a lender's statement be "at or nearest the month end" (D2.2, R04) and gives no number of days, so one dated a few days into the next month is asked about, not used. The expert can set a tolerance.

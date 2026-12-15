@@ -5,6 +5,7 @@
 // intent, and only then is an adapter asked to do anything. This does not claim full conformance.
 import { readLink, verifyLink } from "../approval/link";
 import { reviewList } from "../approval/sample";
+import { otherMonth } from "../prove/types";
 import { changeSince, earlierOf, monthsBack } from "./category";
 import { matchesInBooks, matchesWaiting, MATCH_TEST, monthsToRead } from "./duplicates";
 import { fingerprintOf, isDecimal, sumCents, toCents } from "./money";
@@ -65,6 +66,12 @@ const RETRY: Partial<Record<DoorErrorCode, RetryClass>> = {
   CONNECTOR_UNAVAILABLE: "safe_same_key",
   EVIDENCE_STORE_UNAVAILABLE: "safe_same_key",
 };
+
+/** A port reads what is owed as of a day, and the door is asked for a month. */
+function lastDayOf(month: string): string {
+  const [y, m] = month.split("-").map(Number) as [number, number];
+  return new Date(Date.UTC(y, m, 0)).toISOString().slice(0, 10);
+}
 
 /** One message for "it does not exist" and "you may not see it", so neither reveals the other (DSOR-ERR-01b). */
 const NOT_FOUND = "Not found.";
@@ -327,7 +334,7 @@ export function createDoorAndSettler(deps: DoorDeps): { door: Door; settler: Set
             ? await port.trialBalance(b, req.month)
             : req.what === "ledger_lines"
               ? await port.ledgerLines(b, req.month, req.account)
-              : await port.agingList(b, req.what === "aging_receivable" ? "receivable" : "payable", req.month);
+              : await port.agingList(b, req.what === "aging_receivable" ? "receivable" : "payable", lastDayOf(req.month));
         // The origin is ours to assign. A read-only export is reported until the reviewer has
         // confirmed that this exact export is the client's books.
         let origin: "observed" | "reported" | "confirmed" = "observed";
@@ -704,6 +711,8 @@ export function createDoorAndSettler(deps: DoorDeps): { door: Door; settler: Set
         }
         if (w.booksMoved) throw refuse("STALE_STATE", "The books have changed since this workpaper was prepared. It must be re-read first.");
         if (w.draft) throw refuse("POLICY_DENIED", "This workpaper rests on a reported figure. Confirm the source first.");
+        const dated = otherMonth(w);
+        if (dated) throw refuse("POLICY_DENIED", `The document for this balance is dated ${dated}, which is not in ${w.month}. Please send the one for ${w.month}.`);
         if (w.status !== "proved") throw refuse("POLICY_DENIED", w.status === "missing_document" ? "The document for this balance is missing." : "This balance does not tie out.");
         return { outcome: "SIGNED", value: { workpaperId: w.id, signedBy: ctx.caller.userId }, decision: evidence, after: async () => store.signWorkpaper(ctx.caller.firmId, w.id, ctx.caller.userId, at()) };
       }),

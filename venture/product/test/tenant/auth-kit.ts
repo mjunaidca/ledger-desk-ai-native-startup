@@ -6,6 +6,7 @@ import { memoryAdapter } from "better-auth/adapters/memory";
 import { type AuthOptions, createAuth, type LedgerAuth } from "../../src/auth/auth";
 import { type DoorStore, type FirmSeed, memoryStore } from "../../src/dsor/store";
 import type { Role } from "../../src/dsor/types";
+import { clientDocument } from "../mcp/connect";
 
 export const SECRET = "test-only-auth-secret-not-a-real-one-0123456789";
 export const BASE = "https://ledger.test";
@@ -50,7 +51,7 @@ const backend = (): (() => Promise<AuthBackend>) | undefined => (globalThis as {
 export async function authWorld(): Promise<AuthWorld> {
   const make = backend();
   if (make) return overBackend(await make());
-  const db: Record<string, Row[]> = { user: [], session: [], account: [], verification: [], organization: [], member: [], invitation: [], passkey: [] };
+  const db: Record<string, Row[]> = { user: [], session: [], account: [], verification: [], organization: [], member: [], invitation: [], passkey: [], jwks: [], oauthClient: [], oauthAccessToken: [], oauthRefreshToken: [], oauthConsent: [], oauthResource: [], oauthClientResource: [], oauthClientAssertion: [] };
   const store = memoryStore();
   const invitations: AuthWorld["invitations"] = [];
   const extra = new Map<string, Pick<FirmSeed, "clients" | "assignments">>();
@@ -67,6 +68,7 @@ export async function authWorld(): Promise<AuthWorld> {
     secret: SECRET,
     baseURL: BASE,
     membership: { changed: copy },
+    clientDocument,
     sendInvitation: async (i) => void invitations.push({ email: i.email, invitationId: i.invitationId, role: i.role }),
   });
   let n = 0;
@@ -110,7 +112,7 @@ const cookie = (res: Response) => (res.headers.get("set-cookie") ?? "").split(";
 
 async function overBackend(b: AuthBackend): Promise<AuthWorld> {
   const invitations: AuthWorld["invitations"] = [];
-  const auth = createAuth({ database: b.database, secret: SECRET, baseURL: BASE, sendInvitation: async (i) => void invitations.push({ email: i.email, invitationId: i.invitationId, role: i.role }) });
+  const auth = createAuth({ database: b.database, secret: SECRET, baseURL: BASE, clientDocument, sendInvitation: async (i) => void invitations.push({ email: i.email, invitationId: i.invitationId, role: i.role }) });
   let n = 0;
   const signIn = async (email: string) => {
     const res = await auth.api.signInEmail({ body: { email, password: PASSWORD }, asResponse: true });

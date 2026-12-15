@@ -10,9 +10,12 @@ type Q = (text: string, params?: unknown[]) => Promise<Array<Record<string, unkn
 export const PARTS = [
   { name: "our own ledger", file: "src/dsor/adapters/native/schema.sql", marker: "SELECT to_regclass('public.ledger_entries') IS NOT NULL AS there" },
   { name: "the door's records", file: "src/dsor/records/schema.sql", marker: "SELECT to_regclass('public.door_firms') IS NOT NULL AS there" },
+  { name: "the worker's questions", file: "src/dsor/records/questions.sql", marker: "SELECT to_regclass('public.door_questions') IS NOT NULL AS there" },
   { name: "the case file", file: "src/ssor/schema.sql", marker: "SELECT to_regclass('public.matters') IS NOT NULL AS there" },
   { name: "sign-in's tables (Better Auth)", file: "src/auth/schema.generated.sql", marker: `SELECT to_regclass('public."user"') IS NOT NULL AS there` },
   { name: "the walls between sign-in and the records", file: "src/auth/postgres.sql", marker: "SELECT EXISTS (SELECT 1 FROM pg_proc WHERE proname = 'auth_copy_firm') AS there" },
+  { name: "the AI apps' sign-in tables (Better Auth)", file: "src/auth/connector-schema.generated.sql", marker: `SELECT to_regclass('public."oauthClient"') IS NOT NULL AS there` },
+  { name: "the wall around the AI apps' sign-in tables", file: "src/auth/connector.sql", marker: `SELECT has_table_privilege('ledger_auth', '"oauthClient"', 'SELECT') AS there` },
   { name: "WhatsApp and Telegram links", file: "src/channels/schema.sql", marker: "SELECT to_regclass('public.channel_links') IS NOT NULL AS there" },
 ] as const;
 

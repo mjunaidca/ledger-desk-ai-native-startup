@@ -1,0 +1,16 @@
+Full run on Muhammad's Mac, 15 December 2026 01:31 UTC, run by Claude
+ Test Files  62 passed (62)
+      Tests  963 passed (963)
+ Test Files  21 passed (21)
+      Tests  359 passed (359)
+exit 0
+typecheck:
+exit 0
+check:architecture:
+ℹ pass 11
+ℹ fail 0
+exit 0
+
+An earlier full run at about 01:25 UTC, while other work ran on the Mac, had 5 tests time out at 5 seconds (958 of 963); those 5 files passed alone (107 of 107) and the whole suite passed on this run.
+
+After the renewal change (15 December 2026, about 01:50 UTC): 964 Workers tests and 360 database tests passed, typecheck exit 0, check:architecture 11 pass 0 fail.

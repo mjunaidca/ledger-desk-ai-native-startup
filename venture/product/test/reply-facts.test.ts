@@ -22,9 +22,9 @@ const world = (over: Partial<DevWorld> = {}): DevWorld => ({
 /** The card statement says 990.10 where the books say 940.10: one break of 50.00. */
 const withBreak = () => world({ documents: agreeingDocuments().map((d) => (d.recon === "R03" ? { ...d, balance: "-990.10" } : d)) });
 const SCRIPT: CloseScript = {
-  "breaks": [{ toolCall: { name: "list_breaks", args: M } }, { text: "The month looks fine." }],
-  "breaks and links": [{ toolCall: { name: "list_breaks", args: M } }, { toolCall: { name: "approval_links", args: M } }, { text: "Sent for approval." }],
-  "status then breaks": [{ toolCall: { name: "month_status", args: M } }, { toolCall: { name: "list_breaks", args: M } }, { text: "All good." }],
+  "breaks": [{ toolCall: { name: "what_needs_me", args: M } }, { text: "The month looks fine." }],
+  "breaks and links": [{ toolCall: { name: "what_needs_me", args: M } }, { toolCall: { name: "explain_balance", args: M } }, { text: "Sent for approval." }],
+  "status then breaks": [{ toolCall: { name: "explain_balance", args: M } }, { toolCall: { name: "what_needs_me", args: M } }, { text: "All good." }],
 };
 let n = 0;
 async function worker(w: DevWorld) {
@@ -43,7 +43,7 @@ describe("a break is always in the reply", () => {
     expect(r.answer).toContain("50.00");
     // The model's own "Sent for approval." stays beside it (notes keep the model's words), but the
     // reply also says, in code, that nothing is waiting: the chat sent nothing (found 14 December 2026).
-    expect(r.answer).toContain("Nothing is waiting for the reviewer");
+    expect(r.answer).toContain("the reviewer has not been asked yet");
   });
 
   it("the same holds when the breaks come after another tool in the same request", async () => {
@@ -62,9 +62,10 @@ describe("a break is always in the reply", () => {
     expect(r.answer).toContain("The month looks fine.");
   });
 
-  it("a month with no break adds nothing", async () => {
+  it("a month with no break names none, and the list of what waits stays beside the model's own words", async () => {
     const w = await worker(world());
     const r = await w.ask({ text: "breaks", requestId: "r1" });
-    expect(r.answer).toBe("The month looks fine.");
+    expect(r.answer).not.toContain("do not agree");
+    expect(r.answer).toContain("The month looks fine.");
   });
 });

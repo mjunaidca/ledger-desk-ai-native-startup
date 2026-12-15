@@ -4,13 +4,14 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { auth, nextPath } from "@/lib/auth-client";
+import { isConnecting, requestAgain } from "@/lib/connect";
 
 /** Sign in with email and password or a passkey, or create an account (a firm is created after). */
 export function SignIn() {
   const [mode, setMode] = useState<"in" | "up">("in");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const done = () => location.assign(nextPath());
+  const done = () => location.assign(isConnecting(location.search) ? requestAgain(location.search) : nextPath());
 
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();

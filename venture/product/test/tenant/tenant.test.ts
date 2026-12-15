@@ -117,11 +117,11 @@ describe("the role table", () => {
   });
   it("a viewer and a client can start, post or approve nothing", () => {
     for (const role of ["viewer", "client"] as const) {
-      for (const action of ["start_month", "workflow_start", "approve", "sign", "record_expense", "reclassify_line", "open_approval", "invite_member"] as const) expect(may(role, action)).toBe(false);
+      for (const action of ["start_month", "workflow_start", "approve", "sign", "open_document", "draft_entry", "reclassify_line", "open_approval", "invite_member"] as const) expect(may(role, action)).toBe(false);
     }
   });
   it("a client sends documents and asks how the month stands, and reads nothing else", () => {
-    expect(Object.keys(CAN).filter((a) => may("client", a as keyof typeof CAN)).sort()).toEqual(["link_channel", "list_months", "month_status", "send_document"]);
+    expect(Object.keys(CAN).filter((a) => may("client", a as keyof typeof CAN)).sort()).toEqual(["link_channel", "list_months", "month_status", "send_document", "what_needs_me"]);
   });
   it("no tool in the table lets anyone approve or post from a chat", () => {
     expect(Object.keys(CAN)).not.toContain("approve_batch");

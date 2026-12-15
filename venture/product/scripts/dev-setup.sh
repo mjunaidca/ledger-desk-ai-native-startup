@@ -18,6 +18,8 @@ if [[ -z "$URL" ]]; then echo "Nothing pasted. Nothing was run."; exit 1; fi
 HOST=$(node -e 'const u=new URL(process.argv[1]);console.log(u.hostname)' "$URL")
 DB=$(node -e 'const u=new URL(process.argv[1]);console.log(u.pathname.slice(1))' "$URL")
 if [[ "$HOST" == *-pooler* ]]; then echo "That is the pooled address. Hyperdrive needs the direct one (no -pooler in the host). Nothing was run."; unset URL; exit 1; fi
+# One Neon branch holds many databases, and the console shows whichever was opened last.
+if [[ "$DB" != "ledger_desk" ]]; then echo "That is the database \"$DB\". Ledger Desk's staging uses \"ledger_desk\". Choose that database in Neon's Connect box and copy again. Nothing was run."; unset URL; exit 1; fi
 echo "Host: $HOST"
 echo "Database: $DB"
 read -r "OK?Is this the DEV branch? Type dev to go on: "

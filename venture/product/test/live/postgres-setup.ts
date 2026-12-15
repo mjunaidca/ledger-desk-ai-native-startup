@@ -19,7 +19,7 @@ export default async function setup() {
   await admin.connect();
   await admin.query(`CREATE DATABASE ${plan.database}`);
   const pool = new pg.Pool({ connectionString: at(plan.database), max: 3 });
-  for (const f of ["../../src/dsor/adapters/native/schema.sql", "../../src/dsor/records/schema.sql", "../../src/ssor/schema.sql"]) await pool.query(readFileSync(decodeURIComponent(new URL(f, import.meta.url).pathname), "utf8"));
+  for (const f of ["../../src/dsor/adapters/native/schema.sql", "../../src/dsor/records/schema.sql", "../../src/dsor/records/questions.sql", "../../src/ssor/schema.sql"]) await pool.query(readFileSync(decodeURIComponent(new URL(f, import.meta.url).pathname), "utf8"));
   if (process.env.LEDGER_TEST_BREAK) await pool.query(process.env.LEDGER_TEST_BREAK);
   // The login role carries the run's name, so two runs at once cannot change each other's password.
   for (const statement of WORKER_ROLE_SQL) await admin.query(statement.replaceAll("ledger_worker", plan.role).replace("$PASSWORD", `'${plan.password}'`));

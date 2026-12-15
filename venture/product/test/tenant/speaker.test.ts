@@ -81,7 +81,7 @@ describe("each tool checks the person speaking, not only the AI it runs as", () 
 const STATUS = "Where does the month stand?";
 const START = "Start November.";
 const SCRIPT: CloseScript = {
-  [STATUS]: [{ toolCall: { name: "month_status", args: M } }, { text: "Here is where November stands." }],
+  [STATUS]: [{ toolCall: { name: "what_needs_me", args: M } }, { text: "Here is where November stands." }],
   [START]: [{ toolCall: { name: "start_month", args: M } }, { text: "Started." }],
 };
 const WORLD: DevWorld = {
@@ -107,7 +107,7 @@ describe("one conversation, one signed-in person", () => {
     const c = await conversation();
     const r = await c.askAs(PREPARER, { text: STATUS, requestId: "s1" });
     expect(r.answer).not.toMatch(/belongs to another person/);
-    expect((await c.record()).toolRuns).toEqual(["month_status"]);
+    expect((await c.record()).toolRuns).toEqual(["what_needs_me"]);
   });
 
   it("another person of the same firm cannot speak in it, and nothing runs", async () => {
@@ -116,7 +116,7 @@ describe("one conversation, one signed-in person", () => {
     const r = await c.askAs(REVIEWER, { text: STATUS, requestId: "s2" });
     expect(r.status).toBe("stopped");
     expect(r.answer).toMatch(/belongs to another person/);
-    expect((await c.record()).toolRuns).toEqual(["month_status"]);
+    expect((await c.record()).toolRuns).toEqual(["what_needs_me"]);
   });
 
   it("a person of another firm cannot open a conversation over this firm's client", async () => {

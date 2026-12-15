@@ -245,10 +245,23 @@ describe("photos, PDFs and voice notes", () => {
     await s.linkAs(PREPARER);
     const m = s.inbound({ text: "receipt", media: { kind: "photo", ref: "no-such-media", mimeType: "image/jpeg" } });
     expect(await handleInbound(s.deps, m)).toBe("failed");
-    expect(s.sent.at(-1)?.text).toBe("Something went wrong and your message was not recorded. Please send it again.");
+    expect(s.sent.at(-1)?.text).toMatch(/Please send it again/);
     expect(s.chats).toEqual([]);
     // The platform's own redelivery of the same message is still handled once.
     expect(await handleInbound(s.deps, m)).toBe("duplicate");
+  });
+
+  it("when only the answer could not be sent, the sender is not told that nothing was recorded", async () => {
+    const s = await setUp();
+    await s.linkAs(PREPARER);
+    const send = s.deps.send;
+    let broken = true;
+    s.deps.send = async (...a) => { if (broken) { broken = false; throw new Error("the platform said no"); } return send(...a); };
+    expect(await handleInbound(s.deps, s.inbound({ text: "fuel", media: { kind: "photo", ref: "media-photo", mimeType: "image/jpeg" } }))).toBe("failed");
+    expect(s.chats).toHaveLength(1);
+    expect(s.sent).toHaveLength(1);
+    expect(s.sent[0]!.text).toMatch(/was handled/);
+    expect(s.sent[0]!.text).not.toMatch(/send it again|not recorded/i);
   });
 
   it("a file the door will not add to the month is not handed to the worker", async () => {

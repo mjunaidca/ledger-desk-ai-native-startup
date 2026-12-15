@@ -47,9 +47,12 @@ describe("setting up a database for step 20", () => {
     expect(report).toEqual([
       "our own ledger: already there",
       "the door's records: already there",
+      "the worker's questions: already there",
       "the case file: already there",
       "sign-in's tables (Better Auth): added",
       "the walls between sign-in and the records: added",
+      "the AI apps' sign-in tables (Better Auth): added",
+      "the wall around the AI apps' sign-in tables: added",
       "WhatsApp and Telegram links: added",
       made(d, NAMES.worker),
       made(d, NAMES.auth),

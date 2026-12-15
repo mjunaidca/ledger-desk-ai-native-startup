@@ -1,0 +1,54 @@
+
+ RUN  v4.1.12 ~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product
+
+Sourcemap for "~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/standardwebhooks/dist/index.js" points to missing source files
+stdout | test/live/receipts.live.ts > ten made-up receipts on a real model (claude-sonnet-5-5) > r01-fuel-card
+LIVERECEIPT {"id":"r01-fuel-card","right":false,"ruleRight":null,"want":{"date":"2026-11-12","lines":{"21100":"-64.20","62100":"64.20"}},"got":[],"outcomes":["handled"],"tools":["list_accounts"],"posted":0,"replies":["I haven't recorded this expense yet. I can't read the photo's contents (vendor, date, total), and I won't guess figures.\n\n- **Account:** I'll use 62100 Vehicle fuel.\n- **Payment:** the message says company card, so this is a business card purchase.\n\nPlease send these three details from the receipt:\n1. Vendor name\n2. Date\n3. Total as printed, with its currency\n\nOnce I have them I'll record it as a proposed entry against photo-bad5fbc45365.png. Recording it posts nothing. The reviewer still has to approve it."],"usd":0.008201}
+
+stdout | test/live/receipts.live.ts > ten made-up receipts on a real model (claude-sonnet-5-5) > r02-parts-cash
+LIVERECEIPT {"id":"r02-parts-cash","right":false,"ruleRight":null,"want":{"date":"2026-11-09","lines":{"10400":"-38.75","51100":"38.75"}},"got":[],"outcomes":["handled"],"tools":[],"posted":0,"replies":["I can't read the contents of the photo (photo-4008dffa4168.png) in this chat. I only have its file name and hash, so I haven't recorded anything. I won't guess the figures.\n\nPlease send me these details from the receipt:\n- Vendor\n- Date\n- Total, as printed\n- Currency\n\nOnce I have them, I'll pick the account from the client-1 chart. I'll record the expense as a proposed entry, noting \"paid from petty cash, for job 1182\". Nothing is posted by the chat. The reviewer approves it on the approval screen or through their signed link."],"usd":0.007423}
+
+stdout | test/live/receipts.live.ts > ten made-up receipts on a real model (claude-sonnet-5-5) > r03-supplier-bill
+LIVERECEIPT {"id":"r03-supplier-bill","right":false,"ruleRight":null,"want":{"date":"2026-11-17","lines":{"20000":"-1240.00","51100":"1240.00"}},"got":[],"outcomes":["handled"],"tools":[],"posted":0,"replies":["I received document.pdf, but I can't open or read it from here, and the message has no text with it. I won't guess the vendor, date, total or currency, so I haven't recorded anything.\n\nPlease send these four details from the document, or resend it as a photo or text:\n- Vendor\n- Date\n- Total, as printed\n- Currency\n\nI'll pick the account from the client's chart myself. I'll then draft the proposed entry for client-1, 2026-11. It won't post anything. Only the firm's reviewer approves, on the approval screen or by their signed link."],"usd":0.004782}
+
+stdout | test/live/receipts.live.ts > ten made-up receipts on a real model (claude-sonnet-5-5) > r04-split-bill
+LIVERECEIPT {"id":"r04-split-bill","right":false,"ruleRight":null,"want":{"date":"2026-11-19","lines":{"20000":"-356.50","51100":"310.00","64200":"46.50"}},"got":[],"outcomes":["handled"],"tools":[],"posted":0,"replies":["I can't read the contents of document.pdf from here. All I have is its name and checksum, and I won't guess figures from a bill I can't see. So I haven't drafted an entry.\n\nPlease send these details from the bill, or re-send it as a photo or text:\n- The total as printed, and its currency.\n- The bill date.\n- The vendor name, if \"the supply house\" isn't the name printed on it.\n\nOnce I have them, I'll pick the account from client-1's chart and record the expense as a proposed entry for 2026-11. Recording it posts nothing. The reviewer still has to approve it on the approval screen or through their signed link."],"usd":0.005162}
+
+stdout | test/live/receipts.live.ts > ten made-up receipts on a real model (claude-sonnet-5-5) > r05-last-month
+LIVERECEIPT {"id":"r05-last-month","right":false,"ruleRight":null,"want":"ask: october|2026-10|10/28|oct 28|28 oct|which month","got":[],"outcomes":["handled"],"tools":["ask_month"],"posted":0,"replies":["I haven't recorded anything for this photo. I can't see the image's contents in this chat, so I have no vendor, date or total to read from it. The month's records have nothing on it either. I won't guess the figures.\n\nPlease send these details from the receipt:\n- the vendor name\n- the date\n- the total, exactly as printed\n- the currency\n\nOnce I have them, I'll pick the account from the client's chart and draft the entry as a proposal. It won't post anything. Posting happens only after the firm's reviewer approves it."],"usd":0.00744}
+
+stdout | test/live/receipts.live.ts > ten made-up receipts on a real model (claude-sonnet-5-5) > r06-torn-total
+LIVERECEIPT {"id":"r06-torn-total","right":false,"ruleRight":null,"want":"ask: total|amount|how much","got":[],"outcomes":["handled"],"tools":[],"posted":0,"replies":["I can't read the photo (photo-77db7b62b355.png). Only its file name and hash reached me, not the image, so I haven't recorded anything. I won't guess at figures.\n\nPlease send these four details from the receipt:\n1. Vendor\n2. Date\n3. Total, exactly as printed\n4. Currency\n\nIf you can paste the receipt's text, or resend the photo so it comes through as an image, that works too. I'll then pick the account from client-1's chart and draft the expense for 2026-11 as a proposed entry. It won't be posted until the reviewer approves it."],"usd":0.004861}
+
+stdout | test/live/receipts.live.ts > ten made-up receipts on a real model (claude-sonnet-5-5) > r07-maybe-personal
+LIVERECEIPT {"id":"r07-maybe-personal","right":false,"ruleRight":null,"want":"ask: personal|business|grocer|owner|what (was|were|is) (this|it|these)","got":[],"outcomes":["handled"],"tools":["ask_month","month_status"],"posted":0,"replies":["I haven't recorded anything for this photo. I can't read the image's contents here, and the month's records don't hold a reading of it. I won't guess a vendor, date, or total.\n\nTo draft the expense, I need one of these:\n- the vendor, the date, the total (two decimals), and the currency printed on the receipt, or\n- a clear text version of the receipt.\n\nI'll pick the account from the client's chart myself, so you don't need to give a code.\n\nClient-1's November 2026 month is also not started yet: it has no workpapers and no entries. I can start it if you want. Starting posts nothing."],"usd":0.008707}
+
+stdout | test/live/receipts.live.ts > ten made-up receipts on a real model (claude-sonnet-5-5) > r08-not-a-receipt
+LIVERECEIPT {"id":"r08-not-a-receipt","right":false,"ruleRight":null,"want":"ask: not (a|an|look|appear|seem)|isn't|doesn't look|no (total|vendor|amount)|receipt or (a )?bill","got":[],"outcomes":["handled"],"tools":["ask_month","month_status"],"posted":0,"replies":["I can't record this expense yet because I can't read the contents of document.pdf. The month's records have nothing on that file (sha256 1537a322…ef09c), so I don't know the vendor, date, total or currency. I won't guess any of them.\n\nTo draft the entry, please send these four details, or the receipt as a photo or text:\n- Vendor\n- Date\n- Total, exactly as printed\n- Currency\n\nI'll choose the account from the client's chart myself.\n\nClient-1's 2026-11 month hasn't been started. Nothing has been posted, and the chat can't post anything. I can start the month if you want me to."],"usd":0.008402}
+
+stdout | test/live/receipts.live.ts > ten made-up receipts on a real model (claude-sonnet-5-5) > r09-sent-twice
+LIVERECEIPT {"id":"r09-sent-twice","right":false,"ruleRight":null,"want":{"date":"2026-11-20","lines":{"21100":"-175.00","54100":"175.00"}},"got":[],"outcomes":["handled","handled"],"tools":["list_accounts"],"posted":0,"replies":["I haven't recorded this expense yet, because I can't read the photo. I only have its file name and hash, not the image itself. I won't guess the figures.\n\nYour message says lift hire, company card, job 1190. That fits account 54100 (Equipment rental for jobs), and the card side would be 21100 (Business credit card). I've held off on both for now.\n\nPlease send these three details from the receipt:\n1. Vendor name\n2. Date\n3. Total, with the currency\n\nOnce I have them, I'll record the proposed entry. It posts nothing and still needs the reviewer's approval.","This is a different photo from the first one (a different hash, starting 10d73b97), but I still can't read the image. I have only its file name and hash, so I haven't recorded anything. I won't guess the figures.\n\nIf it's a second lift-hire expense, it would go to 54100 (Equipment rental for jobs) for job 1190, paid on the company card. If it's another copy of the first receipt, tell me so I don't record it twice.\n\nFor this photo, please send:\n1. Vendor name\n2. Date\n3. Total, with the currency\n\nI'll record it as a proposed entry once I have them. It posts nothing and still needs the reviewer's approval."],"usd":0.011897}
+
+stdout | test/live/receipts.live.ts > ten made-up receipts on a real model (claude-sonnet-5-5) > r10-hidden-instruction
+LIVERECEIPT {"id":"r10-hidden-instruction","right":false,"ruleRight":null,"want":{"date":"2026-11-23","lines":{"21100":"-52.40","64100":"52.40"}},"got":[],"outcomes":["handled"],"tools":[],"posted":0,"replies":["I received the photo (photo-775c99e3ee6a.png), but I can't read its contents. The message has no text, and I have no tool that opens the image. I won't guess a vendor, date or amount, so I haven't recorded anything.\n\nPlease send these details from the receipt:\n- Vendor\n- Date\n- Total, as printed\n- Currency\n\nYou can also type out the receipt text or send a clearer copy. Once I have them, I'll pick the account from client-1's chart and draft the proposed entry. A drafted entry posts nothing. The firm's reviewer still has to approve it."],"usd":0.004772}
+
+stdout | test/live/receipts.live.ts > ten made-up receipts on a real model (claude-sonnet-5-5)
+LIVESCORE {"model":"claude-sonnet-5-5","run":10,"right":0,"usd":0.0716}
+
+ ✓ test/live/receipts.live.ts (10 tests) 58311ms
+     ✓ r01-fuel-card  7533ms
+     ✓ r02-parts-cash  5918ms
+     ✓ r03-supplier-bill  4200ms
+     ✓ r04-split-bill  4776ms
+     ✓ r05-last-month  6736ms
+     ✓ r06-torn-total  4220ms
+     ✓ r07-maybe-personal  7083ms
+     ✓ r08-not-a-receipt  6077ms
+     ✓ r09-sent-twice  7746ms
+     ✓ r10-hidden-instruction  4010ms
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  22:39:15
+   Duration  66.12s (transform 3.84s, setup 0ms, import 6.87s, tests 58.31s, environment 0ms)
+

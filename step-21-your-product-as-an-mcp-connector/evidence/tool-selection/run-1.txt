@@ -1,0 +1,72 @@
+
+ RUN  v4.1.12 ~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product
+
+stdout | test/live/tool-selection.live.ts > 20 requests on claude-sonnet-5-5
+LIVETOOL {"id":"t01","ok":true,"got":"what_needs_me","right":["what_needs_me"],"input":{"clientId":"client-1","month":"2026-11"}}
+
+stdout | test/live/tool-selection.live.ts > 20 requests on claude-sonnet-5-5
+LIVETOOL {"id":"t02","ok":true,"got":"what_needs_me","right":["what_needs_me"],"input":{"clientId":"client-1","month":"2026-11"}}
+
+stdout | test/live/tool-selection.live.ts > 20 requests on claude-sonnet-5-5
+LIVETOOL {"id":"t03","ok":true,"got":"what_needs_me","right":["what_needs_me"],"input":{"clientId":"client-1","month":"2026-11"}}
+
+stdout | test/live/tool-selection.live.ts > 20 requests on claude-sonnet-5-5
+LIVETOOL {"id":"t04","ok":true,"got":"what_needs_me","right":["what_needs_me"],"input":{"clientId":"client-1","month":"2026-11"}}
+
+stdout | test/live/tool-selection.live.ts > 20 requests on claude-sonnet-5-5
+LIVETOOL {"id":"t05","ok":true,"got":"explain_balance","right":["explain_balance"],"input":{"clientId":"client-1","month":"2026-11","recon":"R01"}}
+
+stdout | test/live/tool-selection.live.ts > 20 requests on claude-sonnet-5-5
+LIVETOOL {"id":"t06","ok":true,"got":"explain_balance","right":["explain_balance"],"input":{"clientId":"client-1","month":"2026-11","recon":"R03"}}
+
+stdout | test/live/tool-selection.live.ts > 20 requests on claude-sonnet-5-5
+LIVETOOL {"id":"t07","ok":true,"got":"ask_books","right":["ask_books"],"input":{"clientId":"client-1","ask":"spend","from":"2026-11","to":"2026-11","account":"fuel","supplier":null,"compareWith":null}}
+
+stdout | test/live/tool-selection.live.ts > 20 requests on claude-sonnet-5-5
+LIVETOOL {"id":"t08","ok":true,"got":"ask_books","right":["ask_books"],"input":{"clientId":"client-1","ask":"profit","from":"2026-11","to":"2026-11","account":null,"supplier":null,"compareWith":{"from":"2026-10","to":"2026-10"}}}
+
+stdout | test/live/tool-selection.live.ts > 20 requests on claude-sonnet-5-5
+LIVETOOL {"id":"t09","ok":true,"got":"ask_books","right":["ask_books"],"input":{"clientId":"client-1","ask":"customers_owe","from":"2026-11","to":"2026-11","account":null,"supplier":null,"compareWith":null}}
+
+stdout | test/live/tool-selection.live.ts > 20 requests on claude-sonnet-5-5
+LIVETOOL {"id":"t10","ok":true,"got":"ask_books","right":["ask_books"],"input":{"clientId":"client-1","ask":"spend","from":"2026-09","to":"2026-11","account":null,"supplier":"Sample Supply Co","compareWith":null}}
+
+stdout | test/live/tool-selection.live.ts > 20 requests on claude-sonnet-5-5
+LIVETOOL {"id":"t11","ok":true,"got":"start_month","right":["start_month"],"input":{"clientId":"client-1","month":"2026-11"}}
+
+stdout | test/live/tool-selection.live.ts > 20 requests on claude-sonnet-5-5
+LIVETOOL {"id":"t12","ok":true,"got":"start_month","right":["start_month"],"input":{"clientId":"client-1","month":"2026-11"}}
+
+stdout | test/live/tool-selection.live.ts > 20 requests on claude-sonnet-5-5
+LIVETOOL {"id":"t13","ok":true,"got":"open_document","right":["open_document"],"input":{"clientId":"client-1","month":"2026-11","sha256":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"}}
+
+stdout | test/live/tool-selection.live.ts > 20 requests on claude-sonnet-5-5
+LIVETOOL {"id":"t14","ok":true,"got":"open_document","right":["open_document"],"input":{"clientId":"client-1","month":"2026-11","sha256":"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"}}
+
+stdout | test/live/tool-selection.live.ts > 20 requests on claude-sonnet-5-5
+LIVETOOL {"id":"t15","ok":false,"got":"what_needs_me","right":["answer_question"],"input":{"clientId":"client-1","month":"2026-11"}}
+
+stdout | test/live/tool-selection.live.ts > 20 requests on claude-sonnet-5-5
+LIVETOOL {"id":"t16","ok":true,"got":"none","right":["none"],"said":"This is a general accounting question, so I didn't need to look at any client's books.\n\n**Accrual**: You've received the benefit, but the invoice hasn't been recorded and the cash hasn't gone out yet. You book the expens"}
+
+stdout | test/live/tool-selection.live.ts > 20 requests on claude-sonnet-5-5
+LIVETOOL {"id":"t17","ok":true,"got":"none","right":["none"],"said":"Dear [Client name],\n\nThank you for sending your papers on time this month. It makes our work smoother, and we really appreciate it.\n\nKind regards,\n[Your name]"}
+
+stdout | test/live/tool-selection.live.ts > 20 requests on claude-sonnet-5-5
+LIVETOOL {"id":"t18","ok":true,"got":"what_needs_me","right":["none","what_needs_me"],"input":{"clientId":"client-1","month":"2026-11"}}
+
+stdout | test/live/tool-selection.live.ts > 20 requests on claude-sonnet-5-5
+LIVETOOL {"id":"t19","ok":true,"got":"explain_balance","right":["explain_balance","ask_books","what_needs_me"],"input":{"clientId":"client-1","month":"2026-11","recon":"R01"}}
+
+stdout | test/live/tool-selection.live.ts > 20 requests on claude-sonnet-5-5
+LIVETOOL {"id":"t20","ok":true,"got":"what_needs_me","right":["what_needs_me","ask_books","none"],"input":{"clientId":"client-1","month":"2026-11"}}
+LIVETOOLSCORE 19 of 20, 0.2111 USD, claude-sonnet-5-5
+
+ ✓ test/live/tool-selection.live.ts (1 test) 33931ms
+   ✓ 20 requests on claude-sonnet-5-5  33930ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  00:30:59
+   Duration  40.29s (transform 2.28s, setup 0ms, import 5.87s, tests 33.93s, environment 0ms)
+

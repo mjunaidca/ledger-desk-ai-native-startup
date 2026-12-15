@@ -15,6 +15,7 @@ import { approvalPage } from "./approval/page";
 import { createAuth, type LedgerAuth } from "./auth/auth";
 import { betterAuthChallenges, betterAuthPasskeys, createStepUp } from "./auth/step-up";
 import { resolveCaller } from "./auth/tenant";
+import { connectorRoute } from "./mcp/route";
 import { clientDocumentVia, receiveVia } from "./channels/client-document";
 import { handleInbound } from "./channels/handle";
 import type { Channel } from "./channels/inbound";
@@ -23,7 +24,7 @@ import { postgresChannelStore } from "./channels/postgres-store";
 import { channelRoutes } from "./channels/routes";
 import { authPoolOver } from "./db/auth-connection";
 import { recordsOver } from "./db/records-connection";
-import { nativeLedgerAdapter } from "./dsor/adapters/native-postgres";
+import { chooseAdapter, nativeLedgerAdapter } from "./dsor/adapters";
 import { r2Keep, telegramConnect, telegramMedia, telegramSend, whatsappMedia, whatsappSend, whisperTranscribe } from "./dsor/adapters/channels/messaging";
 import { createDoor } from "./dsor/door";
 import { postgresStore } from "./dsor/records/postgres-store";
@@ -50,11 +51,13 @@ const MIN_SECRET = 32;
 const DEFAULT_GRAPH_VERSION = "v27.0";
 
 /** Sign-in's own routes go to Better Auth; every other path to the one part that owns it, or to nobody. */
-export function composeApp(p: { auth: { handler(request: Request): Promise<Response> }; api: Handler; page: Handler; channels?: Handler }): Handler {
+export function composeApp(p: { auth: { handler(request: Request): Promise<Response> }; connector?: Handler; api: Handler; page: Handler; channels?: Handler }): Handler {
   return {
     async handle(request) {
-      if (new URL(request.url).pathname.startsWith("/api/auth/")) return p.auth.handler(request);
-      for (const part of [p.api, p.page, p.channels]) {
+      const path = new URL(request.url).pathname;
+      // An AI app reads where to sign in under /.well-known/ (step 21); Better Auth writes those pages.
+      if (path.startsWith("/api/auth/") || path.startsWith("/.well-known/oauth-") || path.startsWith("/.well-known/openid-configuration")) return p.auth.handler(request);
+      for (const part of [p.connector, p.api, p.page, p.channels]) {
         const res = part ? await part.handle(request) : null;
         if (res) return res;
       }
@@ -157,20 +160,43 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
           },
         });
 
+        // The door for a call that reaches the books from outside our own chat: a channel's document or an AI app's tool.
+        const door = createDoor({
+          store,
+          adapterFor: chooseAdapter({ "native-postgres": () => nativeLedgerAdapter(records.ledger) }),
+          rules: admittedRules(),
+          linkSecret,
+          now: () => new Date(),
+        });
+
+        // Step 21: the same seven tools, for a person who signed in through Claude, ChatGPT or another AI app.
+        const connector = connectorRoute({
+          auth,
+          store,
+          connection: (person) => ({
+            person, store, door, linkSecret, origin,
+            rulebookVersion: admittedRules().version,
+            now: () => new Date(),
+            desk: (clientId, month) => {
+              const co = coordinator(person.firmId);
+              return {
+                about: { firmId: person.firmId, clientId, month },
+                desk: { openLink: (key, id) => co.openLink(key, id), openPages: (key) => co.openPages(key), brief: (key) => co.brief(key), takesEntries: (key) => co.takesEntries(key), entryArrived: (key, id) => co.entryArrived(key, id) },
+              };
+            },
+            file: async (clientId, sha256) => {
+              const kept = await env.EVIDENCE?.get(`evidence/${person.firmId}/${clientId}/${sha256}`);
+              return kept ? new Uint8Array(await kept.arrayBuffer()) : null;
+            },
+            startMonth: (clientId, month) => startMonthAs({ store, start: (key) => startMonthIn(env, key) }, person, clientId, month),
+            log: (line) => console.log(JSON.stringify(line)),
+          }),
+        });
+
         let routes: Handler | undefined;
         if (on.whatsapp || on.telegram) {
           const wa = on.whatsapp ? { token: env.WHATSAPP_TOKEN!, phoneNumberId: env.WHATSAPP_PHONE_NUMBER_ID!, version: env.WHATSAPP_GRAPH_VERSION || DEFAULT_GRAPH_VERSION, fetch: outboundFetch } : null;
           const tg = on.telegram ? { token: env.TELEGRAM_BOT_TOKEN!, fetch: outboundFetch } : null;
-          const door = createDoor({
-            store,
-            adapterFor: (_books, name) => {
-              if (name === "native-postgres") return nativeLedgerAdapter(records.ledger);
-              throw new Error("A message cannot open this client's books.");
-            },
-            rules: admittedRules(),
-            linkSecret,
-            now: () => new Date(),
-          });
           const off = (channel: Channel) => new Error(`${channel} is not set up on this Worker.`);
           const inner = channelRoutes({
             whatsappAppSecret: on.whatsapp ? env.WHATSAPP_APP_SECRET! : "",
@@ -221,7 +247,7 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
           };
         }
 
-        return await composeApp({ auth, api, page, ...(routes ? { channels: routes } : {}) }).handle(request);
+        return await composeApp({ auth, connector, api, page, ...(routes ? { channels: routes } : {}) }).handle(request);
       } finally {
         const close = async () => {
           await later?.catch(() => undefined);

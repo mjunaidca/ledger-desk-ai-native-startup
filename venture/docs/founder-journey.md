@@ -420,3 +420,24 @@ Claude's view, from this step's files and messages. Written on 14 December 2026,
 
 **In my words:** "Before step 20 I thought the AI worker's most common interface would always be Claude or ChatGPT with an MCP app, even though I have used OpenClaw and made custom AI agents with social apps as the interface; after watching my own Telegram messages become entries, I have a different perspective, and it drives the Universal AI Application to a cleaner implementation." (14 December 2026, 16:15 UTC; typo fixes only)
 
+
+## Step 21: Your product as an MCP connector (14 to 15 December 2026)
+
+Claude's view, from this step's files and messages. Written on 15 December 2026, before the founder's reflection.
+
+| | Before | After |
+| --- | --- | --- |
+| What the tools were for | Many tools that each looked right and together did little on a real month (the founder's own words) | Seven tools built around three jobs: a receipt becomes a right draft, "what needs me?", "why doesn't the bank agree?"; none approves, posts or signs |
+| How a score counts | Any answer counted | Only finished work counts (the founder's rule) |
+| Receipts | 0 of 10 drafted right | 8 of 10 right and none wrong; 6 of 10 on ten new documents, none wrong |
+| Tool choice | Not measured | 19 of 20, one model, one run |
+| Where it runs | Our own chat and Telegram on staging | Also inside Claude and ChatGPT on staging, signed in on our own page for one firm at a time |
+| "Why doesn't the bank agree?" | No answer | The two real lines named in both apps, with "can't tell which one" when two fit |
+| Staying connected | (none) | A connection renews until removed or unused for 30 days, whatever the AI app asks for (the founder's call: "ours") |
+| Tests | 799 Workers and 284 database | 951 and 360 (after step 16's spend stack was removed), all passing on the founder's Mac on 15 December 2026 |
+
+**Not changed yet:** a receipt has not become a draft live inside an AI app; a photo attached inside Claude or ChatGPT doesn't reach us; the Inspector's screen was not shown, only its command line; `get_spend` still skips the door; no firm has used it.
+
+**In one line (Claude):** the founder's complaint that the tools proved no value reset the step around three jobs and a score that counts only finished work, and live use in Claude and ChatGPT then found three faults the tests had not.
+
+**In my words:**

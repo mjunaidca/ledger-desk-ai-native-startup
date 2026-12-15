@@ -8,18 +8,17 @@
   "scripts": {
     "dev": "cf dev",
     "test": "vitest run && vitest run --config vitest.native.config.ts",
-    "test:comparison": "vitest run --config vitest.comparison.config.ts",
     "typecheck": "tsc --noEmit",
     "rules:sync": "node scripts/sync-rules.mjs",
     "check:architecture": "node scripts/check-architecture.mjs && node --test scripts/check-architecture-breaks.mjs",
-    "eval": "cd evals && EVAL_MAX_USD=1 promptfoo eval --no-cache -o results/eval.json",
-    "eval:view": "cd evals && promptfoo view -n",
-    "check:golden": "esbuild scripts/check-golden-asserts.ts --bundle --platform=node --format=esm --outfile=.wrangler/tmp/check-golden.mjs --log-level=warning && node .wrangler/tmp/check-golden.mjs",
     "test:workers": "vitest run",
     "test:ledger": "vitest run --config vitest.native.config.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.18.0",
+    "@better-auth/cimd": "~1.7.30",
+    "@better-auth/core": "~1.7.30",
+    "@better-auth/mcp": "~1.7.30",
     "@better-auth/passkey": "~1.7.30",
     "@earendil-works/pi-ai": "~1.8.0",
     "@earendil-works/pi-durable": "~1.8.0",

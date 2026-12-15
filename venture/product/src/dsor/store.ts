@@ -27,6 +27,10 @@ export interface FirmSeed {
     closeDay?: number;
     /** Rulebook setting S22: how many days apart the same amount and party may be and still be one event. 5 unless set. */
     matchWindowDays?: number;
+    /** The client's other rulebook settings (section 0.5), by ID, such as { S16: "500.00" }. The AI reads them beside the rules. */
+    rulebookSettings?: Record<string, string>;
+    /** What the firm knows of this client that no setting holds, such as its open jobs or how it writes dates. Written by the firm, never from a document. */
+    knownFacts?: string[];
   }>;
   assignments: Array<{ userId: string; clientId: string }>;
 }
@@ -84,6 +88,21 @@ export interface StoredDocument {
   usedBy?: string;
 }
 
+/** The worker's question about a received document, and the one answer a person gave it (step 21). */
+export interface SavedQuestion {
+  id: string;
+  clientId: string;
+  month: string;
+  sha256: string;
+  ask: string;
+  /** What the worker read on the document. */
+  seen: string;
+  suggestion: string | null;
+  askedBy: string;
+  at: string;
+  answer?: { text: string; by: string; at: string; /** The person said this document is nothing to book. */ nothingToBook: boolean; /** The words came through another company's AI app, which wrote them down. */ viaApp?: true };
+}
+
 export type StoredProposal = Proposal & { firmId: string; entryId?: string; file?: { name: string; content: string }; /** The one attempt that is posting it, while EXECUTING. */ attemptId?: string };
 
 export interface DoorStore {
@@ -102,7 +121,7 @@ export interface DoorStore {
   // Every call names the firm, because in Postgres the firm is set for the transaction before anything is read.
   firm(firmId: string): Promise<{ exceptionLimit: string } | null>;
   member(firmId: string, userId: string): Promise<{ role: Role; kind: "human" | "ai" } | null>;
-  client(firmId: string, clientId: string): Promise<{ adapter: AdapterName; knownVendors: string[]; mappingCheckAccounts: [string, string, string]; reconAccounts: Record<string, string>; holdingAccounts: string[]; formOnlyAccounts: string[]; matchWindowDays: number } | null>;
+  client(firmId: string, clientId: string): Promise<{ adapter: AdapterName; knownVendors: string[]; mappingCheckAccounts: [string, string, string]; reconAccounts: Record<string, string>; holdingAccounts: string[]; formOnlyAccounts: string[]; matchWindowDays: number; rulebookSettings: Record<string, string>; knownFacts: string[] } | null>;
   /** The firm's clients that have a closing day, for the schedule. */
   closeDays(firmId: string): Promise<Array<{ clientId: string; closeDay: number }>>;
   assigned(firmId: string, userId: string, clientId: string): Promise<boolean>;
@@ -129,6 +148,13 @@ export interface DoorStore {
   /** The first document with this fingerprint received for this client (used or not); null when none was ever kept. Step 20. */
   receivedDocument(firmId: string, clientId: string, sha256: string): Promise<StoredDocument | null>;
   markDocumentUsed(firmId: string, documentId: string, proposalId: string): Promise<void>;
+  /** Every document received for the client, oldest first. */
+  documentsFor(firmId: string, clientId: string): Promise<StoredDocument[]>;
+  /** The same question about the same document gives back the one already kept. */
+  saveQuestion(firmId: string, q: Omit<SavedQuestion, "id" | "answer">): Promise<SavedQuestion>;
+  questionsFor(firmId: string, clientId: string, month: string): Promise<SavedQuestion[]>;
+  /** The first answer stays. False when there was one already. */
+  answerQuestion(firmId: string, questionId: string, answer: NonNullable<SavedQuestion["answer"]>): Promise<boolean>;
   saveWorkpaper(firmId: string, w: Omit<Workpaper, "id">): Promise<Workpaper>;
   workpaper(firmId: string, workpaperId: string): Promise<Workpaper | null>;
   /** The only two changes a workpaper allows: marking that the books moved, and the signature. */
@@ -138,6 +164,10 @@ export interface DoorStore {
   workpapersFor(firmId: string, clientId: string, month: string): Promise<Workpaper[]>;
   /** The human reviewers assigned to the client, in the order the firm listed them. */
   reviewersFor(firmId: string, clientId: string): Promise<string[]>;
+  /** The AI identities assigned to the client. The product expects exactly one. */
+  assistantsFor(firmId: string, clientId: string): Promise<string[]>;
+  /** The clients this member is assigned to. */
+  clientsOf(firmId: string, userId: string): Promise<string[]>;
 }
 
 const copy = <T>(v: T): T => structuredClone(v);
@@ -146,7 +176,7 @@ const plain = ({ firmId: _f, entryId: _e, file: _x, attemptId: _a, ...p }: Store
 /** An in-memory store for tests. Records are copied in and out, so a caller cannot change what is stored. */
 export function memoryStore(saved?: unknown): DoorStore & { dump(): unknown } {
   // `saved` is an earlier dump(): the development worker keeps the store across a restart this way.
-  const from = (saved ? copy(saved) : {}) as Partial<{ firms: Map<string, FirmSeed>; decisions: DecisionRecord[]; intents: IntentRecord[]; proposals: Map<string, StoredProposal>; keys: Map<string, { hash: string; proposalId: string }>; approvals: Map<string, Approval>; transitions: Array<{ proposalId: string; from: ProposalState; to: ProposalState; actor: string; cause: string }>; confirmed: Set<string>; documents: StoredDocument[]; workpapers: Map<string, Workpaper & { firmId: string }>; seq: number }>;
+  const from = (saved ? copy(saved) : {}) as Partial<{ firms: Map<string, FirmSeed>; decisions: DecisionRecord[]; intents: IntentRecord[]; proposals: Map<string, StoredProposal>; keys: Map<string, { hash: string; proposalId: string }>; approvals: Map<string, Approval>; transitions: Array<{ proposalId: string; from: ProposalState; to: ProposalState; actor: string; cause: string }>; confirmed: Set<string>; documents: StoredDocument[]; questions: Array<SavedQuestion & { firmId: string }>; workpapers: Map<string, Workpaper & { firmId: string }>; seq: number }>;
   const firms = from.firms ?? new Map<string, FirmSeed>();
   const decisions: DecisionRecord[] = from.decisions ?? [];
   const intents: IntentRecord[] = from.intents ?? [];
@@ -156,6 +186,7 @@ export function memoryStore(saved?: unknown): DoorStore & { dump(): unknown } {
   const transitions: Array<{ proposalId: string; from: ProposalState; to: ProposalState; actor: string; cause: string }> = from.transitions ?? [];
   const confirmed = from.confirmed ?? new Set<string>();
   const documents: StoredDocument[] = from.documents ?? [];
+  const questions = from.questions ?? [];
   const workpapers = from.workpapers ?? new Map<string, Workpaper & { firmId: string }>();
   let down = false;
   let seq = from.seq ?? 0;
@@ -166,12 +197,19 @@ export function memoryStore(saved?: unknown): DoorStore & { dump(): unknown } {
 
   return {
     workpapersFor: async (firmId, clientId, month) => [...workpapers.values()].filter((w) => w.firmId === firmId && w.clientId === clientId && w.month === month).map(({ firmId: _f, ...w }) => copy(w)),
+    async assistantsFor(firmId, clientId) {
+      const f = firms.get(firmId);
+      return f ? f.members.filter((m) => m.kind === "ai" && f.assignments.some((a) => a.userId === m.userId && a.clientId === clientId)).map((m) => m.userId) : [];
+    },
+    async clientsOf(firmId, userId) {
+      return (firms.get(firmId)?.assignments ?? []).filter((a) => a.userId === userId).map((a) => a.clientId).sort();
+    },
     async reviewersFor(firmId, clientId) {
       const f = firms.get(firmId);
       if (!f) return [];
       return f.members.filter((m) => m.role === "reviewer" && m.kind === "human" && f.assignments.some((a) => a.userId === m.userId && a.clientId === clientId)).map((m) => m.userId);
     },
-    dump: () => copy({ firms, decisions, intents, proposals, keys, approvals, transitions, confirmed, documents, workpapers, seq }),
+    dump: () => copy({ firms, decisions, intents, proposals, keys, approvals, transitions, confirmed, documents, questions, workpapers, seq }),
     async seed(firm) {
       checkCloseDays(firm);
       checkMemberNames(firm);
@@ -196,7 +234,7 @@ export function memoryStore(saved?: unknown): DoorStore & { dump(): unknown } {
     },
     async client(firmId, clientId) {
       const c = firms.get(firmId)?.clients.find((x) => x.clientId === clientId);
-      return c ? { adapter: c.adapter, knownVendors: [...c.knownVendors], mappingCheckAccounts: c.mappingCheckAccounts ?? ["10100", "11000", "20000"], reconAccounts: { ...(c.reconAccounts ?? {}) }, holdingAccounts: [...(c.holdingAccounts ?? [])], formOnlyAccounts: [...(c.formOnlyAccounts ?? [])], matchWindowDays: c.matchWindowDays ?? DEFAULT_MATCH_WINDOW_DAYS } : null;
+      return c ? { adapter: c.adapter, knownVendors: [...c.knownVendors], mappingCheckAccounts: c.mappingCheckAccounts ?? ["10100", "11000", "20000"], reconAccounts: { ...(c.reconAccounts ?? {}) }, holdingAccounts: [...(c.holdingAccounts ?? [])], formOnlyAccounts: [...(c.formOnlyAccounts ?? [])], matchWindowDays: c.matchWindowDays ?? DEFAULT_MATCH_WINDOW_DAYS, rulebookSettings: { ...(c.rulebookSettings ?? {}) }, knownFacts: [...(c.knownFacts ?? [])] } : null;
     },
     async closeDays(firmId) {
       return (firms.get(firmId)?.clients ?? []).flatMap(({ clientId, closeDay }) => (closeDay === undefined ? [] : [{ clientId, closeDay }]));
@@ -287,6 +325,22 @@ export function memoryStore(saved?: unknown): DoorStore & { dump(): unknown } {
       write();
       const d = documents.find((x) => x.documentId === documentId);
       if (d && !d.usedBy) d.usedBy = proposalId;
+    },
+    documentsFor: async (firmId, clientId) => copy(documents.filter((d) => d.firmId === firmId && d.clientId === clientId)),
+    async saveQuestion(firmId, q) {
+      write();
+      let kept = questions.find((x) => x.firmId === firmId && x.clientId === q.clientId && x.month === q.month && x.sha256 === q.sha256 && x.ask === q.ask);
+      if (!kept) questions.push((kept = { ...copy(q), id: id("q"), firmId }));
+      const { firmId: _f, ...out } = kept;
+      return copy(out);
+    },
+    questionsFor: async (firmId, clientId, month) => questions.filter((q) => q.firmId === firmId && q.clientId === clientId && q.month === month).map(({ firmId: _f, ...q }) => copy(q)),
+    async answerQuestion(firmId, questionId, answer) {
+      write();
+      const q = questions.find((x) => x.firmId === firmId && x.id === questionId);
+      if (!q || q.answer) return false;
+      q.answer = copy(answer);
+      return true;
     },
     async saveWorkpaper(firmId, w) {
       write();

@@ -66,23 +66,23 @@ describe("a chat is about one client's month", () => {
     const stub = chatFor(key, person);
     const chat = stub as unknown as CloseWorkerClass;
     await chat.askAsIn(person, key, { text: ASK, requestId: "q1" });
-    const OTHER_CLIENT = "Show me another client's chart.";
-    const OTHER_MONTH = "Show me last month's chart.";
-    const SAME = "Show me this client's chart.";
+    const OTHER_CLIENT = "Show me another client's open items.";
+    const OTHER_MONTH = "Show me last month's open items.";
+    const SAME = "Show me this client's open items.";
     await runInDurableObject(stub, async (_o, state) => {
       const script = (state.storage.kv.get("recorded-script") ?? {}) as Record<string, unknown>;
       state.storage.kv.put("recorded-script", {
         ...script,
-        [OTHER_CLIENT]: [{ toolCall: { name: "list_accounts", args: { clientId: CLIENT_2, month: key.month } } }, { text: "Done." }],
-        [OTHER_MONTH]: [{ toolCall: { name: "list_accounts", args: { clientId: key.clientId, month: "2026-10" } } }, { text: "Done." }],
-        [SAME]: [{ toolCall: { name: "list_accounts", args: { clientId: key.clientId, month: key.month } } }, { text: "Done." }],
+        [OTHER_CLIENT]: [{ toolCall: { name: "what_needs_me", args: { clientId: CLIENT_2, month: key.month } } }, { text: "Done." }],
+        [OTHER_MONTH]: [{ toolCall: { name: "what_needs_me", args: { clientId: key.clientId, month: "2026-10" } } }, { text: "Done." }],
+        [SAME]: [{ toolCall: { name: "what_needs_me", args: { clientId: key.clientId, month: key.month } } }, { text: "Done." }],
       });
     });
     await chat.askAsIn(person, key, { text: OTHER_CLIENT, requestId: "q2" });
     await chat.askAsIn(person, key, { text: OTHER_MONTH, requestId: "q3" });
-    expect((await chat.record()).toolRuns).not.toContain("list_accounts");
+    expect((await chat.record()).toolRuns).not.toContain("what_needs_me");
     await chat.askAsIn(person, key, { text: SAME, requestId: "q4" });
-    expect((await chat.record()).toolRuns.filter((t) => t === "list_accounts")).toHaveLength(1);
+    expect((await chat.record()).toolRuns.filter((t) => t === "what_needs_me")).toHaveLength(1);
   });
 
   it("a person of another firm is refused before the firm is loaded", async () => {

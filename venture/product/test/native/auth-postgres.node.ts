@@ -22,17 +22,22 @@ afterEach(async () => {
 });
 
 const AUTH_SQL = readFileSync(decodeURIComponent(new URL("../../src/auth/postgres.sql", import.meta.url).pathname), "utf8");
+const path = (p: string) => decodeURIComponent(new URL(p, import.meta.url).pathname);
+const CONNECTOR = path("../../src/auth/connector-schema.generated.sql");
+const CONNECTOR_WALLS = readFileSync(path("../../src/auth/connector.sql"), "utf8");
 const GENERATED = decodeURIComponent(new URL("../../src/auth/schema.generated.sql", import.meta.url).pathname);
 
 /** A fresh database with sign-in's tables, as a deploy would make it. */
 async function withSignIn() {
   const db = await freshLedger();
   const owner = db.ownerPool;
-  // Better Auth's own tables, from Better Auth's own migration plan.
+  // Step 20's tables as staging has them, then what Better Auth's own migration plan says is still missing.
+  await owner.query(readFileSync(GENERATED, "utf8"));
+  await owner.query(AUTH_SQL);
   const plan = await getMigrations(createAuth({ database: owner, secret: SECRET, baseURL: BASE }).options);
   const sql = await plan.compileMigrations();
   await owner.query(sql);
-  await owner.query(AUTH_SQL);
+  await owner.query(CONNECTOR_WALLS);
   // Sign-in's own login: a role that acts as ledger_auth, as the Worker's second connection does.
   await owner.query("DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'ledger_auth_login') THEN CREATE ROLE ledger_auth_login LOGIN NOINHERIT; END IF; END $$");
   await owner.query("GRANT ledger_auth TO ledger_auth_login WITH INHERIT FALSE, SET TRUE");
@@ -58,15 +63,26 @@ async function withSignIn() {
 await import("../tenant/tenant.test");
 // The passkey touch over the same database: the single-use challenge depends on the delete count Postgres reports.
 await import("../tenant/step-up.test");
+// Connecting an AI app, over the same database and the same roles as on Cloudflare.
+await import("../mcp/sign-in.test");
 
 describe("sign-in's tables in Postgres", () => {
-  it("the committed schema file is what Better Auth itself makes", async () => {
-    const { sql } = await withSignIn();
-    const made = `-- Made by Better Auth's own migration plan (better-auth 1.7.30). Never edit by hand: test/native/auth-postgres.node.ts checks it.\n${sql}`.trim() + "\n";
+  it("the committed files are what Better Auth itself makes, and nothing is missing after them", async () => {
+    const { sql, db } = await withSignIn();
+    const made = `-- Made by Better Auth's own migration plan (better-auth, mcp and cimd 1.7.30) over step 20's tables. Never edit by hand: test/native/auth-postgres.node.ts checks it.\n${sql}`.trim() + "\n";
     // After a Better Auth upgrade: WRITE_AUTH_SCHEMA=1 npm run test:ledger rewrites the file, and the diff shows what changed.
-    if (process.env.WRITE_AUTH_SCHEMA === "1") writeFileSync(GENERATED, made);
-    const committed = (() => { try { return readFileSync(GENERATED, "utf8"); } catch { return ""; } })();
+    if (process.env.WRITE_AUTH_SCHEMA === "1") writeFileSync(CONNECTOR, made);
+    const committed = (() => { try { return readFileSync(CONNECTOR, "utf8"); } catch { return ""; } })();
     expect(committed).toBe(made);
+    const left = await getMigrations(createAuth({ database: db.ownerPool, secret: SECRET, baseURL: BASE }).options);
+    expect([left.toBeCreated, left.toBeAdded]).toEqual([[], []]);
+  });
+
+  it("the AI apps' tables are sign-in's alone: the door's role reads none of them", async () => {
+    const { db } = await withSignIn();
+    const tables = ((await db.ownerPool.query("SELECT table_name FROM information_schema.tables WHERE table_schema = 'public' AND (table_name LIKE 'oauth%' OR table_name = 'jwks')")).rows as Array<{ table_name: string }>).map((r) => r.table_name);
+    expect(tables.length).toBeGreaterThanOrEqual(7);
+    for (const t of tables) expect((await db.asAppOfFirm(`SELECT * FROM "${t}"`, [], "any-firm")).ok, t).toBe(false);
   });
 
   it("the door's role cannot read a password hash, a session token or a passkey", async () => {
