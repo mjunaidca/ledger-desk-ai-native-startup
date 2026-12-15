@@ -111,43 +111,61 @@ export async function addMadeUpClient(q: Q, c: DevClient): Promise<string[]> {
 
   // The books: last month closed with opening balances, this month open with the made-up activity.
   const seed = c.books;
+  const rows = ledgerRows(seed);
+  for (const a of rows.accounts) {
+    await q("INSERT INTO ledger_accounts (firm_id, client_id, code, name, currency, control_kind) VALUES ($1, $2, $3, $4, $5, $6)", [firmId, clientId, a.code, a.name, a.currency, a.control]);
+  }
+  await q("INSERT INTO ledger_periods (firm_id, client_id, month) VALUES ($1, $2, $3), ($1, $2, $4)", [firmId, clientId, rows.closed, rows.open]);
+  for (const e of rows.entries) {
+    const [row] = await q(
+      "INSERT INTO ledger_entries (firm_id, client_id, month, entry_date, memo, currency, idempotency_key, payload_hash, rule_id, rulebook_version) VALUES ($1, $2, $3, $4::date, $5, $6, $7, 'made-up', 'made-up', 'made-up') RETURNING entry_id",
+      [firmId, clientId, e.month, e.date, e.memo, rows.currency, e.key],
+    );
+    let no = 0;
+    for (const l of e.lines) {
+      await q("INSERT INTO ledger_lines (entry_id, line_no, firm_id, client_id, account, amount, line_ref, memo, cleared) VALUES ($1, $2, $3, $4, $5, $6::numeric, $7, $8, $9)", [row!.entry_id, ++no, firmId, clientId, l.account, l.amount, l.ref, l.memo, l.cleared]);
+    }
+    if (e.month === rows.closed) await q("UPDATE ledger_periods SET status = 'closed' WHERE firm_id = $1 AND client_id = $2 AND month = $3", [firmId, clientId, rows.closed]);
+  }
+  for (const o of rows.openItems) {
+    await q("INSERT INTO ledger_open_items (firm_id, client_id, kind, party, amount, doc_date) VALUES ($1, $2, $3, $4, $5::numeric, $6::date)", [firmId, clientId, o.kind, o.party, o.amount, o.date]);
+  }
+  report.push(`books for ${seed.month}: ${seed.accounts.length} accounts, ${rows.closed} closed, ${seed.month} open with ${seed.lines.length} made-up lines`);
+  return report;
+}
+
+/** The rows a made-up month becomes on our own ledger: last month closed with opening balances, this month open. Pure, so the sample client (step 22) and the dev script share one copy. */
+export interface LedgerRows {
+  currency: string;
+  closed: string;
+  open: string;
+  accounts: Array<{ code: string; name: string; currency: string; control: string | null }>;
+  entries: Array<{ month: string; date: string; memo: string; key: string; lines: Array<{ account: string; amount: string; ref: string | null; memo: string | null; cleared: boolean | null }> }>;
+  openItems: Array<{ kind: "receivable" | "payable"; party: string; amount: string; date: string }>;
+}
+
+export function ledgerRows(seed: BooksSeed): LedgerRows {
   const prev = previous(seed.month);
   const control: Record<string, string> = { 11000: "receivable", 20000: "payable" };
-  for (const a of seed.accounts) {
-    await q("INSERT INTO ledger_accounts (firm_id, client_id, code, name, currency, control_kind) VALUES ($1, $2, $3, $4, $5, $6)", [firmId, clientId, a.account, a.name, a.currency, control[a.account] ?? null]);
-  }
-  await q("INSERT INTO ledger_periods (firm_id, client_id, month) VALUES ($1, $2, $3), ($1, $2, $4)", [firmId, clientId, prev, seed.month]);
   const activity = new Map<string, bigint>();
   for (const l of seed.lines) activity.set(l.account, (activity.get(l.account) ?? 0n) + cents(l.amount));
   const total = [...activity.values()].reduce((s, x) => s + x, 0n);
   const equity = "30000";
   if (total !== 0n) activity.set(equity, (activity.get(equity) ?? 0n) - total);
-  const entry = async (month: string, date: string, memo: string, key: string, lines: Array<{ account: string; amount: string; id?: string; memo?: string; cleared?: boolean }>) => {
-    const [row] = await q(
-      "INSERT INTO ledger_entries (firm_id, client_id, month, entry_date, memo, currency, idempotency_key, payload_hash, rule_id, rulebook_version) VALUES ($1, $2, $3, $4::date, $5, $6, $7, 'made-up', 'made-up', 'made-up') RETURNING entry_id",
-      [firmId, clientId, month, date, memo, seed.currency, key],
-    );
-    let no = 0;
-    for (const l of lines) {
-      await q("INSERT INTO ledger_lines (entry_id, line_no, firm_id, client_id, account, amount, line_ref, memo, cleared) VALUES ($1, $2, $3, $4, $5, $6::numeric, $7, $8, $9)", [row!.entry_id, ++no, firmId, clientId, l.account, l.amount, l.id ?? null, l.memo ?? null, l.cleared ?? null]);
-    }
-  };
+  const line = (l: { account: string; amount: string; id?: string; memo?: string; cleared?: boolean }) => ({ account: l.account, amount: l.amount, ref: l.id ?? null, memo: l.memo ?? null, cleared: l.cleared ?? null });
   const opening = seed.accounts.map((a) => ({ account: a.account, amount: money(cents(a.balance) - (activity.get(a.account) ?? 0n)) })).filter((l) => cents(l.amount) !== 0n);
-  await entry(prev, lastDay(prev), "Opening balances (made up)", "made-up-opening", opening);
-  await q("UPDATE ledger_periods SET status = 'closed' WHERE firm_id = $1 AND client_id = $2 AND month = $3", [firmId, clientId, prev]);
+  const entries: LedgerRows["entries"] = [{ month: prev, date: lastDay(prev), memo: "Opening balances (made up)", key: "made-up-opening", lines: opening.map(line) }];
   if (seed.lines.length) {
-    const lines = seed.lines.map((l) => ({ ...l }));
-    if (total !== 0n) lines.push({ id: "", date: seed.lines[0]!.date, account: equity, amount: money(-total), memo: "Balancing line for the made-up month", cleared: undefined } as (typeof lines)[number]);
-    await entry(seed.month, seed.lines[0]!.date, "Made-up activity for the month", "made-up-activity", lines);
+    const lines = seed.lines.map(line);
+    if (total !== 0n) lines.push({ account: equity, amount: money(-total), ref: "", memo: "Balancing line for the made-up month", cleared: null });
+    entries.push({ month: seed.month, date: seed.lines[0]!.date, memo: "Made-up activity for the month", key: "made-up-activity", lines });
   }
   const end = lastDay(seed.month);
-  for (const [kind, rows] of [["receivable", seed.receivables], ["payable", seed.payables]] as const) {
-    for (const r of rows) {
-      await q("INSERT INTO ledger_open_items (firm_id, client_id, kind, party, amount, doc_date) VALUES ($1, $2, $3, $4, $5::numeric, $6::date)", [firmId, clientId, kind, r.party, r.amount, daysBefore(end, r.ageDays)]);
-    }
-  }
-  report.push(`books for ${seed.month}: ${seed.accounts.length} accounts, ${prev} closed, ${seed.month} open with ${seed.lines.length} made-up lines`);
-  return report;
+  const openItems: LedgerRows["openItems"] = [
+    ...seed.receivables.map((r) => ({ kind: "receivable" as const, party: r.party, amount: r.amount, date: daysBefore(end, r.ageDays) })),
+    ...seed.payables.map((r) => ({ kind: "payable" as const, party: r.party, amount: r.amount, date: daysBefore(end, r.ageDays) })),
+  ];
+  return { currency: seed.currency, closed: prev, open: seed.month, accounts: seed.accounts.map((a) => ({ code: a.account, name: a.name, currency: a.currency, control: control[a.account] ?? null })), entries, openItems };
 }
 
 // Assumed by Claude:

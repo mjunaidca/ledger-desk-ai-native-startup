@@ -51,6 +51,11 @@ export const CAN = {
   remove_member: ["owner", "admin"],
   assign_client: ["owner", "admin"],
   change_settings: ["owner", "admin"],
+  // The firm's front page in an AI app (step 22): which clients are mine, and a made-up one to try.
+  my_clients: STAFF,
+  try_sample_client: ["owner", "admin"],
+  // Step 22: the month screen keeps a reviewer's marks; the screen only, never the model.
+  save_review_marks: ["reviewer"],
   // Linking a phone or a Telegram account to oneself.
   link_channel: [...STAFF, "client"],
 } as const satisfies Record<string, readonly FirmRole[]>;

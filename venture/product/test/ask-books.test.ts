@@ -138,6 +138,26 @@ describe("it says what it is not sure of, and abstains rather than guess", () =>
       expect(r.say).not.toContain("0.00");
     }
   });
+  // Step 22, from a live Claude check in step 21: the person meant the fuel account, and the model sent supplier "Fuel",
+  // which fits "Sample Fuel Stop" only (64.20) while the account holds 99.35. A word that names an account and a supplier
+  // is asked back, never answered as one of them.
+  it("a word that fits an account's name as well as a supplier's is asked back, with no figure", async () => {
+    const r = await askBooks({ door, store }, AI, { clientId: CLIENT_1, ...NOV, ask: "spend", account: null, supplier: "Fuel", compareWith: null }, "reviewer");
+    expect(r.ok).toBe(false);
+    for (const words of ["62100 Vehicle fuel", "Sample Fuel Stop"]) expect(r.say).toContain(words);
+    expect(r.say).not.toMatch(/\d+\.\d\d/);
+  });
+  it("a supplier's own name that fits no account is still answered", async () => {
+    expect((await ask({ ask: "spend", supplier: "Sample Fuel Stop" })).total).toBe("64.20");
+  });
+  it("with the account already named, a supplier word that also fits the account is not asked back", async () => {
+    expect((await ask({ ask: "spend", account: "62100", supplier: "Fuel" })).total).toBe("64.20");
+  });
+  it("the tool tells the model that an account's name goes in account, not supplier", () => {
+    const input = TOOLS.find((t) => t.name === "ask_books")!.input as unknown as { shape: { supplier: { description?: string } } };
+    const supplier = input.shape.supplier.description ?? "";
+    expect(supplier).toMatch(/not an account/i);
+  });
   it("a chart that is not numbered like the rulebook's is refused, not guessed", async () => {
     store = memoryStore();
     await store.seed(firmSeed(FIRM_A));

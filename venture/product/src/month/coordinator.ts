@@ -9,6 +9,7 @@
 // It also does each month's work when that month's Workflow asks (work.ts), because the made-up books
 // and the stand-in records live here. Each client's books are opened by the adapter its settings name.
 // Until sign-in exists (step 20), only tests load a firm.
+import { applyChange, draftKey, type Mark, type Marks } from "../needs/drafts";
 import type { ApprovalRequest } from "../tools/index";
 import { DurableObject } from "cloudflare:workers";
 import { recordsOver } from "../db/records-connection";
@@ -88,6 +89,19 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
   }
   private own(firmId: string): void {
     if (firmId !== this.firmId()) throw new Error("This coordinator belongs to another firm.");
+  }
+  /** Step 22: a reviewer's marks on the month screen, kept here under the person's key. The firm is this object's own. */
+  async draftGet(firmId: string, userId: string, clientId: string, month: string): Promise<Marks> {
+    this.own(firmId);
+    return this.ctx.storage.kv.get<Marks>(draftKey(userId, clientId, month)) ?? {};
+  }
+  /** Read, change and write with no await between: one step in this object, so two screens never erase each other's marks. */
+  async draftChange(firmId: string, userId: string, clientId: string, month: string, change: Record<string, Mark | null>, waiting: string[]): Promise<Marks> {
+    this.own(firmId);
+    const key = draftKey(userId, clientId, month);
+    const next = applyChange(this.ctx.storage.kv.get<Marks>(key) ?? {}, change, waiting);
+    this.ctx.storage.kv.put(key, next);
+    return next;
   }
   private world(): MonthWorld | undefined {
     return this.ctx.storage.kv.get<MonthWorld>("world");

@@ -441,3 +441,25 @@ Claude's view, from this step's files and messages. Written on 15 December 2026,
 **In one line (Claude):** the founder's complaint that the tools proved no value reset the step around three jobs and a score that counts only finished work, and live use in Claude and ChatGPT then found three faults the tests had not.
 
 **In my words:**
+
+## Step 22: Your first MCP App (15 December 2026)
+
+Claude's view, from this step's files and messages. Written on 15 December 2026, before the founder's reflection.
+
+| | Before | After |
+| --- | --- | --- |
+| What a person sees in Claude | Text only: a list of what needs them | A month screen that opens on the person's next decision (the founder's pick B), with a strip counting every open item |
+| A new firm's first minute | An empty list | A front page with the person's clients, and for an owner or admin "Try Ledger Desk with a sample client" (last month's made-up books, one click, nothing real touched) |
+| Approving | A plain page reached by a signed link | The same page, now drawn with the same entry card as the chat screen; still only there, with the reviewer's passkey |
+| A review left halfway | Lost when the chat closed | A reviewer's marks kept for their firm and their person, never for anything typed |
+| What Claude says under a screen | Repeated the whole list | One line (seen live after the note moved to the top) |
+| Where the screens run | (none) | Claude and ChatGPT on staging |
+| Tests | 961 Workers and 375 database | 998 and 407, all passing on 15 December 2026, with 25 written scenarios |
+
+**Not changed yet:** the sample card not seen live (the connector signs in as a made-up preparer); nobody has pressed "Use the suggestion" live; the approval page with real entries not seen live (no link was open); no firm has used any of it.
+
+**In one line (Claude):** the founder's three risks set the order (agree the journey on a prototype, test live early), and live use in Claude then changed two things no test had shown: the host asks before a screen speaks, and where a note sits decides whether the model repeats the screen.
+
+**In my words:**
+
+Assumed by Claude: the "Before" column is the state at the step-21 commit (59d7be7); the test counts are from runs on the founder's Mac on 15 December 2026.

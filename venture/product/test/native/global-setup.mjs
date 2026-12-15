@@ -76,6 +76,8 @@ export default async function setup() {
   await template.query(readFileSync(new URL("../../src/dsor/records/schema.sql", import.meta.url), "utf8"));
   await template.query(readFileSync(new URL("../../src/dsor/records/questions.sql", import.meta.url), "utf8"));
   await template.query(readFileSync(new URL("../../src/ssor/schema.sql", import.meta.url), "utf8"));
+  // The sample client's role is shared by every test database on this server; made once here so parallel set-ups find it (step 22).
+  await template.query("DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'sample_maker') THEN CREATE ROLE sample_maker NOLOGIN NOBYPASSRLS; END IF; END $$");
   // For breaking a guard on purpose: extra SQL run after the schema, so its test can be shown failing.
   if (process.env.LEDGER_TEST_BREAK) await template.query(process.env.LEDGER_TEST_BREAK);
   await template.end();

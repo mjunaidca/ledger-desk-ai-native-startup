@@ -33,6 +33,9 @@ Built by Claude on 4 December 2026 from the NOTES.md of steps 00 to 07. Status a
 | 17 | "By 19 Dec test QuickBooks thoroughly and build slice 1 to test in real engagements" | None given | 19 Dec 2026 | Partly done | My third reflection line, step 17, second sentence. Updated 12 December 2026: slice 1 is built on made-up data (step 18); QuickBooks was tested through five export layouts and one read through Intuit's connector, not through an adapter of our own; nothing has run in a real engagement. The build is step 18's work; `data-permission.md` sets two gates before any real client's data. |
 | 18 | "Evals for AI employees: trajectory measurement and reliability. I will understand and design evals, about 50, by 19th of Dec." | About 50 evals | 19 Dec 2026 | Not done yet | "Understand" is not countable; the count is the designed evals, in a file in the fork. |
 | 19 | "How sign-in, companies and roles work in Better Auth, before step 20: I will write one page on how a person's firm and role reach the database." | One page | Before step 20 | Not started | My third reflection line, step 19. Done when the page is in the fork, written by me. |
+| 20 | "I will set up WhatsApp and use it to work as well by 20th Dec." | None given | 20 Dec 2026 | Not started | My third reflection line, step 20 (added to this tracker at step 22's close, 15 December 2026). |
+| 21 | "I will test them on Telegram by 18 December 2026." | None given | 18 Dec 2026 | Not started | My third reflection line, step 21 (added at step 22's close). |
+| 22 | "By 19th of Dec we will revisit UIs as get to gen UI step. 1 gen UI screen." | 1 gen UI screen | 19 Dec 2026 | Not started | My third reflection line, step 22. Done when one generative UI screen is in the fork. |
 | 15 | "By 31 December 2026 I'll run three CA interviews and ask each firm what it spends on sales tax matching today and what it last paid for help, so I can test whether the margin works." | None given | 31 Dec 2026 | Not started | My third reflection line, step 15. Done when three CA interviews are in `venture/evidence/interviews/` with the spend and last-paid answers, and logged in `tie-out-test-log.md`. |
 
 ## Other open items written in NOTES or the decision log
@@ -53,6 +56,8 @@ Built by Claude on 4 December 2026 from the NOTES.md of steps 00 to 07. Status a
 | 16 | No `step-16-done` tag until `step-15-done` exists (my guard) | [Decision log](decision-log.md), step 12 section | 19 Dec 2026 (step 15 exit) | Cleared: `step-15-done` was tagged on 11 December 2026 ([step 15 NOTES](../../step-15-the-idea-gate/NOTES.md)) |
 | 18 | Fifteen leftovers from step 18. Done on 12 December 2026: records in Postgres, the cross-client suite on our own ledger, rules from the rulebook's build, fifty jobs with records on Neon (on the production branch, not dev). Open: a key and a password to delete and change, and ten more | [Step 18 NOTES](../../step-18-build-the-durable-worker/NOTES.md), "Leftovers, carried forward" | Each has its own step in the table there | Partly done |
 | 18 | My five-mistakes check, practice questions and reflection for step 18 (the step has no Defence) | [Step 18 NOTES](../../step-18-build-the-durable-worker/NOTES.md) | Later, by my choice | Done 13 December 2026: practice questions 9 of 11; reflection and five-mistakes finding in my words (the do-differently line picked from Claude's options) |
+| 22 | The same review on ChatGPT's screen (`chatgpt.png`), a testing target of step 22 | [Step 22 NOTES](../../step-22-your-first-mcp-app/NOTES.md) | Before tagging `step-22-done` | Done 15 December 2026, 09:34 UTC ([chatgpt.png](../../step-22-your-first-mcp-app/chatgpt.png)), with the dark-theme chip fix seen |
+| 22 | Two Codex findings left open: the sample card's month after the calendar turns, and the sample database function trusting the user ID its caller passes | Step 22 NOTES, "The Codex review" | Not set | Not done yet |
 
 ## What I said I would do differently
 
@@ -75,6 +80,8 @@ These are habits, not tasks, so most can only be checked in a later step. Status
 | 12 | "Next time I will use warm intro more quickly and make phone calls and go more out of way to show the effort than how I did today" | Not checked yet |
 | 12 | "I'd write each talk up the same day, with the person's exact words and the date, and ask about the last time something happened, not how things usually go." (worked out together) | Not checked yet |
 | 19 | "I would run one full month much earlier, because it showed in one go what hundreds of tests had not." | Not checked yet |
+| 22 | "From now we will slow down to be fully clear on value props and then ship." | Not checked yet |
+| 21 | "For now I do A and B and C: start from the three questions before writing any tool; test inside ChatGPT on day one, not at the end; write the target scores before the build." | Partly shown in step 22: the screens were tested live in Claude in the first hour; ChatGPT first tried at 09:23 UTC, near the end, where it found a dark-theme fault (15 December 2026) |
 
 ## Tests carried forward to step 20 (from step 5's "Known gaps", 9 December 2026)
 

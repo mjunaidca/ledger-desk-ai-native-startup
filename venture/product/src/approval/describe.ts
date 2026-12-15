@@ -3,6 +3,7 @@
 // balances, the break left out or what the AI preparer said. Pure: the app reads the month, this words it.
 import type { Proposal } from "../dsor/types";
 import { otherMonth, type Workpaper } from "../prove/types";
+import { entryItem, type EntryItem } from "../needs/view";
 import type { LinkClaims } from "./link";
 
 export interface MonthRead {
@@ -41,7 +42,14 @@ function saidLine(said: string | undefined): string {
   return `What the AI preparer said (its words, not checked): "${cut}"`;
 }
 
-export function describeLink(c: LinkClaims, m: MonthRead): { title: string; lines: string[] } {
+export interface Described {
+  title: string;
+  lines: string[];
+  /** The entries this link decides, as the month screen's card shows them (step 22). Empty for signing. */
+  entries: EntryItem[];
+}
+
+export function describeLink(c: LinkClaims, m: MonthRead): Described {
   const where = `${c.month}, client ${c.clientId}`;
   if (c.target.kind === "workpapers") {
     const papers = newest(m.workpapers);
@@ -59,6 +67,7 @@ export function describeLink(c: LinkClaims, m: MonthRead): { title: string; line
         saidLine(m.said),
         drafted.length ? `Entries drafted this month: ${drafted.length} (${drafted.map((p) => `${p.id} ${p.state}`).join(", ")}).` : "Entries drafted this month: none.",
       ],
+      entries: [],
     };
   }
   if (c.target.kind === "batch") {
@@ -66,6 +75,7 @@ export function describeLink(c: LinkClaims, m: MonthRead): { title: string; line
     return {
       title: `Approve the month's entries: ${where}`,
       lines: [`${plural(waiting.length, "entry waits", "entries wait")} in this batch:`, ...waiting.map(entryLine), saidLine(m.said)],
+      entries: waiting.map(entryItem),
     };
   }
   const id = c.target.proposalId;
@@ -73,6 +83,7 @@ export function describeLink(c: LinkClaims, m: MonthRead): { title: string; line
   return {
     title: `One entry held back: ${where}`,
     lines: p ? [entryLine(p), `Held back because: ${p.exceptionReasons.join(", ") || "not given"}.`] : [`Entry ${id} is not in this month's record. Do not approve; tell us.`],
+    entries: p ? [entryItem(p)] : [],
   };
 }
 

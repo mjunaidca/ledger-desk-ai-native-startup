@@ -54,6 +54,7 @@ describe("setting up a database for step 20", () => {
       "the AI apps' sign-in tables (Better Auth): added",
       "the wall around the AI apps' sign-in tables: added",
       "WhatsApp and Telegram links: added",
+      "the sample client button (step 22): added",
       made(d, NAMES.worker),
       made(d, NAMES.auth),
     ]);

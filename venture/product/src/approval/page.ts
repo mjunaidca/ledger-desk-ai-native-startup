@@ -13,6 +13,8 @@ import type { StepUp } from "../auth/step-up";
 import type { Resolved } from "../auth/tenant";
 import type { Caller } from "../dsor/types";
 import type { MonthKey } from "../month/contract";
+import { SCREENS } from "../mcp/screens.generated";
+import type { EntryItem } from "../needs/view";
 import { type LinkClaims, verifyLink } from "./link";
 
 export type PageDecision = "approve" | "reject" | "sign";
@@ -32,7 +34,7 @@ export interface ApprovalPageDeps {
   /** False when the month no longer has this link open: used, expired or the month moved on (stage 8k). Left out: not checked. */
   stillOpen?(firmId: string, month: Pick<MonthKey, "clientId" | "month">, token: string): Promise<boolean>;
   /** What the link decides, in words: the entries, the breaks left out and the reconciling items. */
-  describe(firmId: string, claims: LinkClaims): Promise<{ title: string; lines: string[] }>;
+  describe(firmId: string, claims: LinkClaims): Promise<{ title: string; lines: string[]; entries?: EntryItem[] }>;
 }
 
 const MONTH = /^\d{4}-\d{2}$/;
@@ -133,75 +135,22 @@ export function approvalPage(deps: ApprovalPageDeps): { handle(request: Request)
   };
 }
 
-// ----- the page: plain HTML, one small script, every text shown as text -----
+// ----- the page: the React screen web/screens/approve (step 22), the same entry card as the month screen in the chat -----
 
 function pageFor(mode: "approve" | "resume"): Response {
   const nonce = btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(16))));
-  const html = `<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ledger Desk: ${mode === "approve" ? "approve or sign" : "carry a month on"}</title>
-<style nonce="${nonce}">body{font:16px/1.5 system-ui,sans-serif;max-width:40rem;margin:2rem auto;padding:0 1rem}button{font:inherit;padding:.6rem 1.2rem}button[disabled]{opacity:.5}#progress{min-height:1.5em;color:#444}li{margin:.2rem 0}</style>
-</head><body>
-<h1 id="title">Loading what you are asked to decide…</h1>
-<ul id="lines"></ul>
-<p id="progress" role="status" aria-live="polite"></p>
-<button id="go" disabled>Confirm with your passkey</button>
-<script nonce="${nonce}">
-(() => {
-  const mode = ${JSON.stringify(mode)};
-  const q = new URLSearchParams(location.search);
-  const body = mode === "approve" ? { link: q.get("link"), decision: q.get("decision") } : { clientId: q.get("client"), month: q.get("month") };
-  const title = document.getElementById("title"), lines = document.getElementById("lines"), progress = document.getElementById("progress"), button = document.getElementById("go");
-  const say = (t) => { progress.textContent = t; };
-  const toBytes = (s) => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((s.length + 3) % 4)), (c) => c.charCodeAt(0));
-  const toText = (b) => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\\+/g, "-").replace(/\\//g, "_").replace(/=+$/, "");
-  const send = async (step, extra) => {
-    const res = await fetch("/" + mode + "/" + step, { method: "POST", headers: { "content-type": "application/json" }, credentials: "same-origin", body: JSON.stringify({ ...body, ...extra }) });
-    const out = await res.json().catch(() => ({ error: "The answer could not be read." }));
-    if (!res.ok) throw Object.assign(new Error(out.error || "Refused."), { status: res.status });
-    return out;
-  };
-  let options = null;
-  const ask = async () => {
-    button.disabled = true;
-    try {
-      const out = await send("begin", {});
-      options = out.options;
-      title.textContent = out.what.title;
-      lines.replaceChildren(...out.what.lines.map((l) => { const li = document.createElement("li"); li.textContent = l; return li; }));
-      // A reason shown before is kept until the next press (stage 8k).
-      button.disabled = false;
-    } catch (e) { say(e.message); }
-  };
-  button.addEventListener("click", async () => {
-    if (!options) return;
-    button.disabled = true;
-    say("Waiting for your fingerprint or PIN…");
-    try {
-      const cred = await navigator.credentials.get({ publicKey: { challenge: toBytes(options.challenge), rpId: options.rpId, timeout: options.timeout, userVerification: "required", allowCredentials: (options.allowCredentials || []).map((c) => ({ type: "public-key", id: toBytes(c.id), transports: c.transports })) } });
-      say("Sending your decision… This can take up to half a minute.");
-      const r = cred.response;
-      await send("finish", { touch: { id: cred.id, rawId: toText(cred.rawId), type: cred.type, clientExtensionResults: cred.getClientExtensionResults(), response: { clientDataJSON: toText(r.clientDataJSON), authenticatorData: toText(r.authenticatorData), signature: toText(r.signature), userHandle: r.userHandle ? toText(r.userHandle) : undefined } } });
-      options = null;
-      say("Done. The month has your decision; you can close this page.");
-    } catch (e) {
-      options = null;
-      // The month refused it (already signed, used, moved on): final, so the passkey is not offered again.
-      if (e.status === 409) { say(e.message); return; }
-      say((e && e.message ? e.message : "It did not work.") + " Asking again…");
-      await ask();
-    }
-  });
-  ask();
-})();
-</script></body></html>`;
+  // The built page has its script and style inline; each gets this response's nonce, and nothing else may run.
+  const html = (SCREENS.approve ?? "")
+    .replace(/<script\b/g, `<script nonce="${nonce}"`)
+    .replace(/<style\b/g, `<style nonce="${nonce}"`)
+    .replace("<title>Ledger Desk: approve or sign</title>", `<title>Ledger Desk: ${mode === "approve" ? "approve or sign" : "carry a month on"}</title>`);
   return new Response(html, {
     headers: {
       "content-type": "text/html; charset=utf-8",
       "cache-control": "no-store",
       // The link is in the address: it must not leak to another site.
       "referrer-policy": "no-referrer",
-      "content-security-policy": `default-src 'none'; script-src 'nonce-${nonce}'; style-src 'nonce-${nonce}'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`,
+      "content-security-policy": `default-src 'none'; script-src 'nonce-${nonce}'; style-src 'nonce-${nonce}'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`,
       "x-content-type-options": "nosniff",
     },
   });

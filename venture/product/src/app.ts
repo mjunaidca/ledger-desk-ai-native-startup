@@ -9,6 +9,8 @@
 //
 // Each request gets its own connections, closed when it is answered. Nothing here decides who may do
 // what: the tenant module, the role table, the door and the coordinator do, as tested in their own files.
+import type { FirmCoordinator } from "./month/coordinator";
+import { addSampleClient } from "./sample/add";
 import { apiV1 } from "./api/v1";
 import { describeLink } from "./approval/describe";
 import { approvalPage } from "./approval/page";
@@ -190,6 +192,13 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
             },
             startMonth: (clientId, month) => startMonthAs({ store, start: (key) => startMonthIn(env, key) }, person, clientId, month),
             log: (line) => console.log(JSON.stringify(line)),
+            // Step 22: the firm is the person's own (the transaction's), the person is the signed-in one.
+            addSample: () => addSampleClient(records, person.firmId, person.userId, new Date()),
+            // Step 22: a reviewer's marks, in the firm's own coordinator; the firm is the object's own name.
+            drafts: {
+              get: (firmId, userId, clientId, month) => (coordinator(firmId) as unknown as FirmCoordinator).draftGet(firmId, userId, clientId, month),
+              change: (firmId, userId, clientId, month, change, waiting) => (coordinator(firmId) as unknown as FirmCoordinator).draftChange(firmId, userId, clientId, month, change, waiting),
+            },
           }),
         });
 

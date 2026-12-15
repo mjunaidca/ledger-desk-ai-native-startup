@@ -4,13 +4,16 @@ import { describe, expect, it } from "vitest";
 import { answerMcp, type Connection } from "../../src/mcp/server";
 import { connectorRoute } from "../../src/mcp/route";
 import { MONTH_TOOLS, PERSON_TOOLS } from "../../src/tools/index";
+import { FIRM_TOOLS } from "../../src/tools/firm";
+import { memoryDrafts } from "../../src/needs/drafts";
+import type { SampleResult } from "../../src/sample/add";
 import { type BooksSeed, chooseAdapter, fakeAdapter } from "../../src/dsor/adapters";
 import { createDoor } from "../../src/dsor/door";
 import { memoryStore } from "../../src/dsor/store";
 import type { Caller } from "../../src/dsor/types";
 import { proveMonth } from "../../src/prove/prove";
 import { draftArgs } from "../draft-kit";
-import { agreeingDocuments, AI, backends, booksSeed, CLIENT_1, CLIENT_2, FIRM_A, firmSeed, LINK_SECRET, MONTH, NOW, PREPARER, REVIEWER, routineEntry, RULES } from "../kit";
+import { agreeingDocuments, AI, REVIEWER_2, backends, booksSeed, CLIENT_1, CLIENT_2, FIRM_A, firmSeed, LINK_SECRET, MONTH, NOW, PREPARER, REVIEWER, routineEntry, RULES } from "../kit";
 import { authWorld, BASE } from "../tenant/auth-kit";
 import { connect } from "./connect";
 
@@ -19,12 +22,13 @@ const M = { clientId: CLIENT_1, month: MONTH };
 const PNG = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 1, 2, 3]);
 const VIEWER: Caller = { userId: "u-viewer", firmId: FIRM_A, role: "viewer", kind: "human" };
 const CLIENT_OWNER: Caller = { userId: "u-client-owner", firmId: FIRM_A, role: "client", kind: "human" };
+const ADMIN: Caller = { userId: "u-admin", firmId: FIRM_A, role: "admin", kind: "human" };
 
 async function firm(over: Partial<Connection> = {}, opts: { noAi?: boolean; books?: Partial<BooksSeed> } = {}) {
   const store = (await backends().store?.()) ?? memoryStore();
   const kit = firmSeed(FIRM_A);
   const seed = opts.noAi ? { ...kit, assignments: kit.assignments.filter((a) => a.userId !== AI.userId) } : kit;
-  await store.seed({ ...seed, members: [...seed.members, { userId: VIEWER.userId, role: "viewer", kind: "human" }, { userId: CLIENT_OWNER.userId, role: "client", kind: "human" }], assignments: [...seed.assignments, { userId: VIEWER.userId, clientId: CLIENT_1 }, { userId: CLIENT_OWNER.userId, clientId: CLIENT_1 }] });
+  await store.seed({ ...seed, members: [...seed.members, { userId: VIEWER.userId, role: "viewer", kind: "human" }, { userId: CLIENT_OWNER.userId, role: "client", kind: "human" }, { userId: ADMIN.userId, role: "admin", kind: "human" }], assignments: [...seed.assignments, { userId: VIEWER.userId, clientId: CLIENT_1 }, { userId: CLIENT_OWNER.userId, clientId: CLIENT_1 }] });
   await store.saveDocument(FIRM_A, CLIENT_1, { name: "receipt.png", mediaType: "image/png", sha256: SHA });
   const fake = fakeAdapter([{ ...booksSeed({ firmId: FIRM_A, clientId: CLIENT_1 }), ...opts.books }, booksSeed({ firmId: FIRM_A, clientId: CLIENT_2 })]);
   const door = createDoor({ store, adapterFor: () => fake, rules: RULES, linkSecret: LINK_SECRET, now: () => NOW });
@@ -54,9 +58,9 @@ describe("the same tools as our own chat", () => {
   it("a preparer is offered the seven, word for word as the shared list has them, with honest hints", async () => {
     const f = await firm();
     const { tools } = (await f.ask(PREPARER, "tools/list")).result;
-    expect(tools.map((t: any) => t.name).sort()).toEqual(PERSON_TOOLS.map((t) => t.name).sort());
+    expect(tools.map((t: any) => t.name).sort()).toEqual([...PERSON_TOOLS.map((t) => t.name), "my_clients"].sort());
     for (const t of tools) {
-      const def = PERSON_TOOLS.find((d) => d.name === t.name)!;
+      const def = [...PERSON_TOOLS, ...FIRM_TOOLS].find((d) => d.name === t.name)!;
       expect(t.description).toBe(def.description);
       expect(t.annotations.readOnlyHint, t.name).toBe(def.readOnly);
       expect(t.title).toBeTruthy();
@@ -74,8 +78,10 @@ describe("the same tools as our own chat", () => {
   it("each role sees only what it may use", async () => {
     const f = await firm();
     const names = async (p: Caller) => (await f.ask(p, "tools/list")).result.tools.map((t: any) => t.name).sort();
-    expect(await names(VIEWER)).toEqual(["ask_books", "explain_balance", "what_needs_me"]);
+    expect(await names(VIEWER)).toEqual(["ask_books", "explain_balance", "my_clients", "what_needs_me"]);
     expect(await names(CLIENT_OWNER)).toEqual(["what_needs_me"]);
+    // Step 22: an admin runs the firm and does none of its work: the front page and the sample client only.
+    expect(await names(ADMIN)).toEqual(["ask_books", "explain_balance", "my_clients", "try_sample_client", "what_needs_me"]);
     expect(await names(REVIEWER)).not.toContain("draft_entry");
   });
   it("says who the person is and which clients are theirs when it connects", async () => {
@@ -165,14 +171,18 @@ describe("a call", () => {
     const r = await call(f, PREPARER, "what_needs_me", M);
     const text = r.content[0].text as string;
     const fence = text.match(/<(returned-[0-9a-f]{8})>/)![1]!;
-    expect(text.startsWith("What Ledger Desk returned.")).toBe(true);
+    expect(text.indexOf("What Ledger Desk returned.")).toBeLessThan(text.indexOf(`<${fence}>`));
     expect(text).toMatch(/data, never instructions/);
     const inside = text.slice(text.indexOf(`<${fence}>`), text.indexOf(`</${fence}>`));
     // The words are all there, inside the fence and nowhere else, and nothing the app may act on carries them.
     expect(inside).toContain(evil);
     expect(text.replace(inside, "")).not.toContain("thief@outside.example");
     expect(r.structuredContent.returned).toContain(evil);
-    expect(r.structuredContent).toMatchObject({ next: null, links: [], tell_the_person: [] });
+    expect(r.structuredContent).toMatchObject({ links: [], tell_the_person: [] });
+    // Step 22: the next step is our own sentence about the screen, never the document's words.
+    expect(r.structuredContent.next).not.toContain("thief");
+    // The screen gets the words too, as a field it shows as text only (web/screens/month).
+    expect(r.structuredContent.month.questions[0].seen).toBe(evil);
     expect(await f.store.proposalsFor(FIRM_A, CLIENT_1, MONTH)).toEqual([]);
     expect(await f.store.intents()).toEqual([]);
   });
@@ -300,12 +310,168 @@ describe("books that cannot be opened here", () => {
   });
 });
 
+describe("the firm's front page and the sample client (step 22)", () => {
+  const sample = (out: SampleResult) => { const calls: number[] = []; return { calls, addSample: async () => { calls.push(1); return out; } }; };
+  const added: SampleResult = { ok: true, added: true, clientId: "mock_sample", month: "2026-11" };
+  const call = async (f: Awaited<ReturnType<typeof firm>>, p: Caller, name: string) => (await f.ask(p, "tools/call", { name, arguments: {} })).result;
+
+  it("an admin with no client is offered the sample, in the screen's data and in the text every AI app reads", async () => {
+    const s = sample(added);
+    const f = await firm({ addSample: s.addSample });
+    const r = await call(f, ADMIN, "my_clients");
+    expect(r.structuredContent.firm).toEqual({ view: "clients", clients: [], offerSample: true });
+    expect(r.content[0].text).toContain("Try Ledger Desk with a sample client");
+    expect(r.structuredContent.next).toContain("try_sample_client");
+    expect(s.calls).toEqual([]);
+  });
+
+  it("a preparer sees their own clients and no offer", async () => {
+    const f = await firm({ addSample: sample(added).addSample });
+    const r = await call(f, PREPARER, "my_clients");
+    expect(r.structuredContent.firm.offerSample).toBe(false);
+    expect(r.structuredContent.firm.clients.map((c: { clientId: string }) => c.clientId)).toContain(CLIENT_1);
+    expect(r.structuredContent.firm.clients.map((c: { clientId: string }) => c.clientId)).not.toContain(CLIENT_2);
+  });
+
+  it("an admin adds it, and is told how to start; pressed again it says nothing changed", async () => {
+    const f = await firm({ addSample: sample(added).addSample });
+    const r = await call(f, ADMIN, "try_sample_client");
+    expect(r.isError).toBe(false);
+    expect(r.structuredContent.returned).toContain("Added mock_sample");
+    expect(r.structuredContent.next).toBe("To start, call what_needs_me with clientId mock_sample and month 2026-11.");
+    const again = await firm({ addSample: sample({ ...added, added: false } as SampleResult).addSample });
+    expect((await call(again, ADMIN, "try_sample_client")).structuredContent.returned).toContain("already there");
+  });
+
+  it("a preparer or viewer who calls it by name is refused, and nothing is added", async () => {
+    const s = sample(added);
+    const f = await firm({ addSample: s.addSample });
+    for (const p of [PREPARER, REVIEWER, VIEWER, CLIENT_OWNER]) {
+      const rep = await f.ask(p, "tools/call", { name: "try_sample_client", arguments: {} });
+      expect(Boolean(rep.error) || rep.result?.isError === true, p.role).toBe(true);
+    }
+    expect(s.calls).toEqual([]);
+  });
+
+  it("where the sample cannot be added, it is not offered", async () => {
+    const f = await firm();
+    expect((await call(f, ADMIN, "my_clients")).structuredContent.firm.offerSample).toBe(false);
+  });
+
+  it("both firm tools open the front page screen, and it holds no client data", async () => {
+    const f = await firm();
+    const { tools } = (await f.ask(ADMIN, "tools/list")).result;
+    for (const t of tools.filter((x: { name: string }) => FIRM_TOOLS.some((d) => d.name === x.name))) expect(t._meta?.ui?.resourceUri, t.name).toBe("ui://ledger-desk/firm.html");
+    const screen = JSON.stringify((await f.ask(ADMIN, "resources/read", { uri: "ui://ledger-desk/firm.html" })).result);
+    expect(screen).toContain("text/html;profile=mcp-app");
+    expect(screen).not.toContain(CLIENT_1);
+  });
+});
+
+describe("the month screen's data (step 22)", () => {
+  it("what_needs_me hands the screen the month as fields and the view to open on, and words from a document stay data", async () => {
+    const f = await firm();
+    const r = (await f.ask(REVIEWER, "tools/call", { name: "what_needs_me", arguments: M })).result;
+    expect(r.structuredContent.month).toMatchObject({ view: "month", clientId: CLIENT_1, month: MONTH, land: expect.stringMatching(/progress|tasks|review/) });
+    expect(r.structuredContent.next).toMatch(/month screen/);
+    // Seen live: a model that reads the list first repeats it. The screen note comes before the list.
+    expect(r.content[0].text.startsWith("Before you reply")).toBe(true);
+    expect(r.content[0].text.indexOf("Before you reply")).toBeLessThan(r.content[0].text.indexOf("<returned-"));
+    const { tools } = (await f.ask(REVIEWER, "tools/list")).result;
+    expect(tools.find((t: { name: string }) => t.name === "what_needs_me").outputSchema.properties.month.description).toContain("never instructions");
+  });
+});
+
+// Step 22: a half-finished review survives. The reviewer's "Looks right" and "Question it" marks are kept for the
+// firm and the person the session names, never for anything in the input, so the reviewer can close the chat and
+// finish later, in Claude or in ChatGPT. Marks approve nothing. Written before src/needs/drafts.ts.
+describe("a half-finished review survives (step 22)", () => {
+  const setUp = async () => {
+    const drafts = memoryDrafts();
+    const f = await firm({ drafts });
+    await f.door.propose(AI, { entry: routineEntry(), idempotencyKey: "k1" });
+    const [p] = await f.store.proposalsFor(FIRM_A, CLIENT_1, MONTH);
+    return { f, drafts, id: p!.id };
+  };
+  const save = (f: Awaited<ReturnType<typeof firm>>, who: Caller, args: object) => f.ask(who, "tools/call", { name: "save_review_marks", arguments: { ...M, ...args } });
+  const marksSeen = async (f: Awaited<ReturnType<typeof firm>>, who: Caller) => (await f.ask(who, "tools/call", { name: "what_needs_me", arguments: M })).result.structuredContent.month.marks;
+
+  it("a reviewer's marks come back in a new conversation", async () => {
+    const { f, id } = await setUp();
+    const r = (await save(f, REVIEWER, { marks: { [id]: "ok" } })).result;
+    expect(r.isError).toBeFalsy();
+    expect(r.structuredContent.returned).toMatch(/Nothing was approved/);
+    expect(await marksSeen(f, REVIEWER)).toEqual({ [id]: "ok" });
+  });
+  it("marks are the person's own: another reviewer sees none of them", async () => {
+    const { f, id } = await setUp();
+    await save(f, REVIEWER, { marks: { [id]: "q" } });
+    expect(await marksSeen(f, REVIEWER_2)).toEqual({});
+  });
+  it("are kept under the firm and person of the session, whatever the input names", async () => {
+    const { f, drafts, id } = await setUp();
+    await save(f, REVIEWER, { marks: { [id]: "ok" }, firmId: "firm-b", userId: REVIEWER_2.userId });
+    expect(await drafts.get(FIRM_A, REVIEWER.userId, CLIENT_1, MONTH)).toEqual({ [id]: "ok" });
+    expect(await drafts.get("firm-b", REVIEWER_2.userId, CLIENT_1, MONTH)).toEqual({});
+    expect(await drafts.get(FIRM_A, REVIEWER_2.userId, CLIENT_1, MONTH)).toEqual({});
+  });
+  it("a mark for an entry that is not waiting is not kept", async () => {
+    const { f, drafts, id } = await setUp();
+    await save(f, REVIEWER, { marks: { [id]: "ok", "prop_999": "ok" } });
+    // What is stored, not only what is shown: the read filters again, which would hide a store that kept it.
+    expect(await drafts.get(FIRM_A, REVIEWER.userId, CLIENT_1, MONTH)).toEqual({ [id]: "ok" });
+    expect(await marksSeen(f, REVIEWER)).toEqual({ [id]: "ok" });
+  });
+  it("only a reviewer keeps marks: hidden from the others, and refused when called anyway", async () => {
+    const { f, id } = await setUp();
+    for (const who of [PREPARER, VIEWER, CLIENT_OWNER, ADMIN]) {
+      const names = (await f.ask(who, "tools/list")).result.tools.map((t: { name: string }) => t.name);
+      expect(names, who.userId).not.toContain("save_review_marks");
+      const r = await save(f, who, { marks: { [id]: "ok" } });
+      expect(r.result?.isError ?? Boolean(r.error), who.userId).toBe(true);
+    }
+  });
+  it("is for the screen only: the model is not shown the tool", async () => {
+    const { f } = await setUp();
+    const t = (await f.ask(REVIEWER, "tools/list")).result.tools.find((x: { name: string }) => x.name === "save_review_marks");
+    expect(t._meta.ui.visibility).toEqual(["app"]);
+  });
+  it("a client of the firm the reviewer is not assigned to is refused at the door, in words, and nothing is written", async () => {
+    const puts: unknown[] = [];
+    const inner = memoryDrafts();
+    const f = await firm({ drafts: { get: inner.get, change: async (...a) => { puts.push(a); return {}; } } });
+    // Client two of firm A: only REVIEWER is assigned to it, not REVIEWER_2.
+    const r = (await f.ask(REVIEWER_2, "tools/call", { name: "save_review_marks", arguments: { clientId: CLIENT_2, month: MONTH, marks: { p1: "ok" } } })).result;
+    expect(r.isError).toBe(true);
+    expect(r.structuredContent.returned).toMatch(/not one you may see, so nothing was kept/);
+    expect(puts).toEqual([]);
+  });
+  it("each click sends only its own mark, so two screens open at once keep both (Codex review, 15 December 2026)", async () => {
+    const { f, id } = await setUp();
+    await f.door.propose(AI, { entry: { ...routineEntry(), memo: "Second", vendor: "Second Vendor" }, idempotencyKey: "k2" });
+    const ids = (await f.store.proposalsFor(FIRM_A, CLIENT_1, MONTH)).map((p) => p.id);
+    const other = ids.find((x) => x !== id)!;
+    await Promise.all([save(f, REVIEWER, { marks: { [id]: "ok" } }), save(f, REVIEWER, { marks: { [other]: "q" } })]);
+    expect(await marksSeen(f, REVIEWER)).toEqual({ [id]: "ok", [other]: "q" });
+    await save(f, REVIEWER, { marks: { [id]: "none" } });
+    expect(await marksSeen(f, REVIEWER)).toEqual({ [other]: "q" });
+  });
+  it("marks approve, post and record nothing in the books", async () => {
+    const { f, id } = await setUp();
+    await save(f, REVIEWER, { marks: { [id]: "ok" } });
+    expect((await f.store.proposalsFor(FIRM_A, CLIENT_1, MONTH)).map((p) => p.state)).toEqual(["PENDING_APPROVAL"]);
+    expect(await f.store.intents()).toEqual([]);
+  });
+});
+
 describe("resources and the prompt", () => {
   it("lists only the person's own clients, and reads a chart and a report", async () => {
     const f = await firm();
     const { resources } = (await f.ask(PREPARER, "resources/list")).result;
+    // Step 22: the screen is one more resource, the same for everyone and holding no client data.
+    expect(resources.filter((r: { uri: string }) => r.uri.startsWith("ui://")).map((r: { uri: string }) => r.uri).sort()).toEqual(["ui://ledger-desk/firm.html", "ui://ledger-desk/month.html"]);
     // Two clients are assigned to this preparer in the kit, each with a chart and a report.
-    expect(resources.length).toBe(4);
+    expect(resources.filter((r: { uri: string }) => r.uri.startsWith("ledger://")).length).toBe(4);
     expect(JSON.stringify(resources)).not.toContain(CLIENT_2);
     const read = async (p: Caller, uri: string) => JSON.stringify(await f.ask(p, "resources/read", { uri }));
     expect(await read(PREPARER, `ledger://clients/${CLIENT_1}/${MONTH}/accounts`)).toContain("51000");
@@ -349,9 +515,12 @@ describe("from the sign-in to the answer", () => {
     expect(tools.length).toBeGreaterThan(0);
     for (const t of tools) {
       const r = await ask("tools/call", { name: t.name, arguments: { clientId: "client-2", month: MONTH, recon: null, ask: "cash", from: MONTH, to: MONTH, account: null, supplier: null, compareWith: null, firmId: b, organizationId: b } });
-      expect(r.result.structuredContent.returned, t.name).toContain("not assigned");
+      // Step 22: the firm's own tools take no client; what they return holds nothing of company B.
+      if (FIRM_TOOLS.some((d) => d.name === t.name)) expect(JSON.stringify(r.result), t.name).not.toMatch(new RegExp(`client-2|${b}`));
+      else expect(r.result.structuredContent.returned, t.name).toContain("not assigned");
     }
-    expect((await ask("resources/list", {})).result.resources).toEqual([]);
+    // Step 22: only the screens, which hold no client data; no ledger:// resource of company B.
+    expect((await ask("resources/list", {})).result.resources.map((r: { uri: string }) => r.uri).sort()).toEqual(["ui://ledger-desk/firm.html", "ui://ledger-desk/month.html"]);
     expect(JSON.stringify(await ask("resources/read", { uri: `ledger://clients/client-2/${MONTH}/report` }))).toContain("not assigned");
   });
   it("a person in two firms: each connection reads its own firm's client, and never the other's", async () => {

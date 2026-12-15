@@ -6,6 +6,7 @@ import type { DoorStore, SavedQuestion } from "../dsor/store";
 import type { Caller, Door, DoorErr, Proposal } from "../dsor/types";
 import { findMisfiled } from "../prepare/reclassify";
 import { otherMonth, type Workpaper } from "../prove/types";
+import { entryItem, type MonthView } from "./view";
 
 const many = (n: number, one: string, more: string) => `${n} ${n === 1 ? one : more}`;
 const entry = (p: Proposal) => `${p.id}: ${p.entry.date}, ${p.entry.memo}, ${p.entry.lines.map((l) => `${l.account} ${l.amount}`).join(" / ")} ${p.entry.currency}`;
@@ -16,7 +17,7 @@ function openQuestions(questions: SavedQuestion[], used: Set<string>): SavedQues
   return [...newest.values()].filter((q) => !used.has(q.sha256) && !q.answer?.nothingToBook);
 }
 
-export async function whatNeedsMe(deps: { door: Door; store: DoorStore }, caller: Caller, on: { clientId: string; month: string }, countsOnly = false): Promise<{ ok: true; say: string } | DoorErr> {
+export async function whatNeedsMe(deps: { door: Door; store: DoorStore }, caller: Caller, on: { clientId: string; month: string }, countsOnly = false): Promise<{ ok: true; say: string; view: Omit<MonthView, "view" | "clientId" | "month" | "stage" | "land" | "role" | "totalsOnly" | "asOf" | "links"> } | DoorErr> {
   // The door first: nothing is looked up for a client the caller may not see.
   const month = await deps.door.month(caller, on);
   if (!month.ok) return month;
@@ -59,8 +60,20 @@ export async function whatNeedsMe(deps: { door: Door; store: DoorStore }, caller
   // The reviewer answers for the month, so what left the list without an entry is still shown.
   const closed = part("Closed with nothing to book (for the reviewer to know):", [...new Map(questions.map((q) => [q.sha256, q])).values()].filter((q) => q.answer?.nothingToBook && !used.has(q.sha256)).map((q) => `${q.id}: ${q.ask} Answer under ${q.answer?.by}${q.answer?.viaApp ? ", as written down by an AI app" : ""}: "${q.answer?.text}"`));
   const after = closed.length ? `\n\n${closed.join("\n")}` : "";
-  if (!parts.length) return { ok: true, say: papers.length || proposals.length ? `Nothing needs a person for ${on.month}.${after}` : `Nothing needs a person for ${on.month}. The month has not been proved yet.${after}` };
-  return { ok: true, say: `${parts.join("\n\n")}${after}` };
+  // The same month as fields, for a screen. A reader who may see totals only gets the counts and nothing else.
+  const asked = [
+    ...open.filter((q) => !q.answer).map((q) => ({ id: q.id, ask: q.ask, seen: q.seen, suggestion: q.suggestion })),
+    ...misfiled.lines.filter((l) => !moving.has(l.lineId)).map((l) => ({ id: `line:${l.lineId}`, ask: `The line of ${l.date} for ${l.amount} sits in holding account ${l.account}. Which account does it belong to?`, seen: l.memo, suggestion: null })),
+  ];
+  const view = {
+    counts: { questions: asked.length, untouched: untouched.length, waiting: waiting.length, breaks: apart.length, toSign: toSign.length, unsure: unsure.length },
+    questions: countsOnly ? [] : asked,
+    entries: countsOnly ? [] : waiting.map(entryItem),
+    breaks: countsOnly ? [] : apart.map((w) => ({ recon: w.recon, account: w.account, difference: w.status === "missing_document" || otherMonth(w) ? null : w.difference, note: otherMonth(w) ? `The document on file is dated ${otherMonth(w)}, not in ${on.month}.` : w.status === "missing_document" ? "No document on file." : "No line explains the difference." })),
+    untouched: countsOnly ? [] : untouched.map((d) => ({ name: d.name, sha256: d.sha256 })),
+  };
+  if (!parts.length) return { ok: true, view, say: papers.length || proposals.length ? `Nothing needs a person for ${on.month}.${after}` : `Nothing needs a person for ${on.month}. The month has not been proved yet.${after}` };
+  return { ok: true, view, say: `${parts.join("\n\n")}${after}` };
 }
 
 // Assumed by Claude:

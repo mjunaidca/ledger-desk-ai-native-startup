@@ -4,6 +4,7 @@
 // and it decides nothing: authority is the door's. Who may use a tool is one table, src/auth/roles.ts.
 // Step 20 (main decision C+, 14 December 2026): the chat drives the month and only the month's
 // Workflow writes to the books, so no tool here posts, approves, signs or signs a link for a batch.
+import { capLists, landOn, type MonthView } from "../needs/view";
 import { describeChange } from "../dsor/category";
 import { describeDuplicates } from "../dsor/duplicates";
 import type { MonthBrief } from "../month/contract";
@@ -54,6 +55,8 @@ export interface Fact {
 export interface ToolResult {
   /** What the model reads. */
   text: string;
+  /** The same month as fields, for a screen (step 22). Never read by the model as instructions. */
+  month?: MonthView;
   facts: Fact[];
   /** The product's own next step for the model. Kept apart from text that may hold a stranger's words. */
   next?: string;
@@ -334,14 +337,18 @@ export const whatNeedsMeTool = define({
     const counts = await seesTotalsOnly(ctx);
     const r = await whatNeedsMe({ door: ctx.door, store: ctx.store }, ctx.caller, args, counts);
     if (!r.ok) return refused(r);
-    if (counts) return { text: `${stands}\n${r.say}`, facts: [{ kind: "note", say: `${stands}\n${r.say}` }] };
+    const month: MonthView = capLists({ view: "month", clientId: args.clientId, month: args.month, stage: stage(proposals, workpapers, Boolean(brief)), land: landOn(role, r.view.counts), role: role ?? null, totalsOnly: counts, asOf: ctx.now().toISOString(), links: 0, ...r.view });
+    // Our own chat has no screen. In another company's AI app the month may also show as a screen, which already says all of it.
+    const onScreen = ctx.viaApp ? { next: "If the person can see Ledger Desk's month screen for this month, it already shows all of this: say only where the month stands, in one line. If not, give them the list." } : {};
+    if (counts) return { text: `${stands}\n${r.say}`, facts: [{ kind: "note", say: `${stands}\n${r.say}` }], month, ...onScreen };
     const links = may(role, "approval_links") ? await openLinks(ctx, args, proposals) : [];
     const sign = may(role, "sign") ? await ctx.signLink?.(args.clientId, args.month) : null;
     if (sign) links.push({ kind: "note", say: "The proved balances wait for the reviewer's signature on the approval page.", link: sign, decision: "sign" });
+    month.links = links.filter((l) => l.link).length;
     // Said in code, so the model cannot turn "drafted" into "sent for approval".
     const unsent = may(role, "approval_links") && !links.some((l) => l.kind === "waiting_approval") && proposals.some((p) => p.state === "PENDING_APPROVAL");
     const say = `${stands}\n${r.say}${unsent ? "\n\nNo approval link is open here: the reviewer has not been asked yet, or was asked in another conversation." : ""}`;
-    return { text: `${say}${ctx.viaApp ? "" : caseFileText(brief)}`, facts: [{ kind: "note", say }, ...links] };
+    return { text: `${say}${ctx.viaApp ? "" : caseFileText(brief)}`, facts: [{ kind: "note", say }, ...links], month, ...onScreen };
   },
 });
 
@@ -408,7 +415,7 @@ export const askBooksTool = define({
     from: YearMonth.describe("The first month, YYYY-MM"),
     to: YearMonth.describe("The last month, YYYY-MM. The same as from for one month"),
     account: z.string().max(20).nullable().describe("For spend: one account code from the client's chart, or null for all"),
-    supplier: z.string().trim().min(2).max(100).nullable().describe("For spend: a supplier's name or part of it, or null for all"),
+    supplier: z.string().trim().min(2).max(100).nullable().describe("For spend: a supplier's name or part of it, or null for all. Not an account: when the person names a kind of cost (fuel, materials, rent), put that account's code in account and leave this null"),
     compareWith: z.object({ from: YearMonth, to: YearMonth }).nullable().describe("For spend and profit: a second period to compare with, or null"),
   }),
   readOnly: true,

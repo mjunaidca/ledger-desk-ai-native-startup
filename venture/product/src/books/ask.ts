@@ -94,6 +94,13 @@ export async function askBooks(deps: { door: Door; store: DoorStore }, caller: C
 
   const got = await read(q);
   if ("refusal" in got) return no(got.refusal);
+  // A word such as "Fuel" can name an account as well as a supplier. Which one the person meant is theirs to say.
+  if (q.supplier && !q.account) {
+    const word = party(q.supplier);
+    const alsoAccounts = accounts.filter((a) => isCost(a.account) && party(a.name).includes(word));
+    const alsoSuppliers = [...new Set(bySupplier(got.lines).map((l) => l.vendor ?? ""))].filter(Boolean).sort();
+    if (alsoAccounts.length) return no([`"${q.supplier}" fits ${alsoAccounts.length === 1 ? "an account" : "accounts"} as well as ${alsoSuppliers.length ? "suppliers" : "a supplier name"}, so I won't guess which was meant.`, ...alsoAccounts.map((a) => `- Account ${label(a.account)}`), ...alsoSuppliers.map((v) => `- Supplier ${v}`), "Ask again with the account's code, or with the supplier's fuller name."].join("\n"));
+  }
   const lines = bySupplier(got.lines);
   const suppliers = q.supplier ? [...new Map(lines.map((l) => [party(l.vendor), l.vendor ?? ""])).values()].sort() : [];
   if (q.supplier && !lines.length) return no(`No cost from a supplier called "${q.supplier}" is in the books for ${named(q)}.`);
@@ -154,3 +161,4 @@ async function caveats(deps: { door: Door }, caller: Caller, clientId: string, m
 // - A supplier is found by part of its name. Two suppliers that share the words are shown apart.
 // - Which accounts count as pay is read from the approved chart (class TC08). The expert has not checked this list.
 // - Only books that use the rulebook's account numbers are answered for spending and profit.
+// - A supplier word that is part of a cost account's name is asked back, even when it also fits a supplier (step 22).

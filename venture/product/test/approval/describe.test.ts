@@ -110,6 +110,18 @@ describe("the approval pages show the entries", () => {
     expect(d.lines.join("\n")).not.toContain("p1,");
   });
 
+  // Step 22: one screen, two faces. The page draws each entry with the same card as the month screen in the chat,
+  // so the page gets each entry as the same fields the chat screen gets.
+  it("the batch also gives each entry as the month screen's fields, amount added in code", () => {
+    const d = describeLink(claims({ kind: "batch" }), month({ proposals: [entry("p1", "PENDING_APPROVAL"), entry("p2", "COMMITTED")] }));
+    expect(d.entries).toEqual([{ id: "p1", date: "2026-11-21", memo: "Fuel", vendor: "Sample Fuel Stop", amount: "50.00", currency: "USD", lane: "batch", reasons: [], duplicateOf: null, rule: "C1", lines: [{ account: "51100", amount: "50.00" }, { account: "21100", amount: "-50.00" }] }]);
+  });
+  it("a held-back entry gives its fields with its reasons in words; signing gives no entries", () => {
+    const held = { ...entry("p3", "PENDING_APPROVAL", "exception"), exceptionReasons: ["over_limit"] as Proposal["exceptionReasons"] };
+    expect(describeLink(claims({ kind: "exception", proposalId: "p3" }), month({ proposals: [held] })).entries).toEqual([expect.objectContaining({ id: "p3", lane: "exception", reasons: ["over limit"] })]);
+    expect(describeLink(claims({ kind: "workpapers" }), month()).entries).toEqual([]);
+  });
+
   it("an entry the link names that is not in the month says so", () => {
     const d = describeLink(claims({ kind: "exception", proposalId: "p9" }), month());
     expect(d.lines).toContain("Entry p9 is not in this month's record. Do not approve; tell us.");

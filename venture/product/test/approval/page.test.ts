@@ -3,6 +3,7 @@
 // before the code. Better Auth runs for real (memory adapter); the passkeys are software keys made in
 // the test (test/tenant/soft-passkey.ts); the month's coordinator is a stand-in that records calls.
 import { describe, expect, it } from "vitest";
+import { afterRefusal, decisionWords, SAYS } from "../../src/approval/press-flow";
 import { type LinkClaims, signLink } from "../../src/approval/link";
 import { type ApprovalPageDeps, approvalPage } from "../../src/approval/page";
 import { betterAuthChallenges, betterAuthPasskeys, createStepUp } from "../../src/auth/step-up";
@@ -81,6 +82,21 @@ async function setUp(over: Partial<ApprovalPageDeps> = {}) {
   };
   return { a, olu, ana, cy, pat, bo, firmA, firmB, keys, calls, page, link, post, act, demote, later: (ms: number) => void (now += ms) };
 }
+
+describe("the page says which decision the passkey confirms (Codex review, 15 December 2026)", () => {
+  it("a reject link says reject in the heading and on the button, never approve", () => {
+    const w = decisionWords("reject")!;
+    expect(w.heading).toMatch(/^Reject/);
+    expect(w.button).toMatch(/^Reject/);
+    expect(`${w.heading} ${w.button}`).not.toMatch(/approve/i);
+  });
+  it("approve and sign say so; an address with no decision we know offers nothing to confirm", () => {
+    expect(decisionWords("approve")?.button).toMatch(/^Approve/);
+    expect(decisionWords("sign")?.button).toMatch(/^Sign/);
+    expect(decisionWords("nonsense")).toBeNull();
+    expect(decisionWords(null)).toBeNull();
+  });
+});
 
 describe("approving, rejecting and signing on the page", () => {
   it("the reviewer the link names, signed in, with their own passkey touched: the decision goes to the month once", async () => {
@@ -224,12 +240,17 @@ describe("the page itself", () => {
     expect(res.status).toBe(200);
     expect(res.headers.get("content-type")).toMatch(/text\/html/);
     const html = await res.text();
+    // Step 22: the page is the React screen web/screens/approve, built into the Worker like the chat screens.
+    expect(html).toContain("Ledger Desk: approve or sign");
     expect(html).toContain("navigator.credentials.get");
-    expect(html).toMatch(/button\.disabled = true/);
-    expect(html).toContain('id="progress"');
-    // Shown as text, never as HTML: nothing in a description can run on the page.
-    expect(html).not.toContain("innerHTML");
+    expect(html).toContain("This can take up to half a minute.");
+    // Every script and style on the page carries this response's nonce, so nothing else can run.
+    const nonce = res.headers.get("content-security-policy")!.match(/'nonce-([^']+)'/)![1]!;
+    for (const tag of html.match(/<(script|style)\b[^>]*>/g) ?? []) expect(tag).toContain(`nonce="${nonce}"`);
+    expect(html.match(/<script\b/g)?.length).toBeGreaterThan(0);
+    // Shown as text, never as HTML: test/native/screens.node.ts reads the page's source for that.
     expect(res.headers.get("content-security-policy")).toMatch(/default-src 'none'/);
+    expect(res.headers.get("content-security-policy")).toMatch(/frame-ancestors 'none'/);
   });
 
   it("a path that is not the page's is left to the rest of the Worker", async () => {
@@ -270,9 +291,9 @@ describe("a link that was already used", () => {
   });
 
   it("the page stops on a refusal from the month instead of asking for the passkey again", async () => {
-    const s = await setUp();
-    const html = await (await s.page.handle(new Request(`${BASE}/approve?link=x&decision=approve`)))!.text();
-    expect(html).toContain("if (e.status === 409) { say(e.message); return; }");
-    expect(html).toContain("This can take up to half a minute.");
+    // The page's steps are src/approval/press-flow.ts, which the React page runs; tested here without a browser.
+    expect(afterRefusal(409)).toBe("stop");
+    for (const status of [400, 401, 403, 500, undefined]) expect(afterRefusal(status), String(status)).toBe("ask_again");
+    expect(SAYS.sending).toBe("Sending your decision… This can take up to half a minute.");
   });
 });
