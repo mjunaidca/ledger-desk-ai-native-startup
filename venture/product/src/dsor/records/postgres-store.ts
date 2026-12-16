@@ -241,12 +241,12 @@ export function postgresStore(sql: RecordsSql): DoorStore {
     },
     mappingConfirmed: (firmId, clientId, mappingFingerprint) => sql.tx(firmId, async (q) => (await q("SELECT 1 FROM door_confirmations WHERE firm_id = $1 AND kind = 'mapping' AND client_id = $2 AND fingerprint = $3", [firmId, clientId, mappingFingerprint])).length > 0),
 
-    async saveDocument(firmId, clientId, doc) {
+    async saveDocument(firmId, clientId, doc, sentBy) {
       write();
       return sql.tx(firmId, async (q) => {
         const n = await next(q);
-        const rec: StoredDocument = { documentId: `doc_${n}`, firmId, clientId, sha256: doc.sha256, name: doc.name };
-        await q("INSERT INTO door_documents (document_id, n, firm_id, client_id, sha256, name) VALUES ($1, $2, $3, $4, $5, $6)", [rec.documentId, n, firmId, clientId, doc.sha256, doc.name]);
+        const rec: StoredDocument = { documentId: `doc_${n}`, firmId, clientId, sha256: doc.sha256, name: doc.name, ...(sentBy ? { sentBy } : {}) };
+        await q("INSERT INTO door_documents (document_id, n, firm_id, client_id, sha256, name, sent_by) VALUES ($1, $2, $3, $4, $5, $6, $7)", [rec.documentId, n, firmId, clientId, doc.sha256, doc.name, sentBy ?? null]);
         return rec;
       });
     },
@@ -267,8 +267,8 @@ export function postgresStore(sql: RecordsSql): DoorStore {
 
     documentsFor: (firmId, clientId) =>
       sql.tx(firmId, async (q) => {
-        const rows = await q("SELECT d.document_id, d.sha256, d.name, u.proposal_id FROM door_documents d LEFT JOIN door_document_uses u USING (document_id) WHERE d.firm_id = $1 AND d.client_id = $2 ORDER BY d.n", [firmId, clientId]);
-        return rows.map((d) => ({ documentId: s(d.document_id), firmId, clientId, sha256: s(d.sha256), name: s(d.name), ...(d.proposal_id ? { usedBy: s(d.proposal_id) } : {}) }));
+        const rows = await q("SELECT d.document_id, d.sha256, d.name, d.sent_by, u.proposal_id FROM door_documents d LEFT JOIN door_document_uses u USING (document_id) WHERE d.firm_id = $1 AND d.client_id = $2 ORDER BY d.n", [firmId, clientId]);
+        return rows.map((d) => ({ documentId: s(d.document_id), firmId, clientId, sha256: s(d.sha256), name: s(d.name), ...(d.proposal_id ? { usedBy: s(d.proposal_id) } : {}), ...(d.sent_by ? { sentBy: s(d.sent_by) } : {}) }));
       }),
     async saveQuestion(firmId, x) {
       write();
@@ -303,9 +303,11 @@ export function postgresStore(sql: RecordsSql): DoorStore {
       write();
       await sql.tx(firmId, (q) => once(q, "INSERT INTO door_workpaper_marks (workpaper_id, kind, firm_id) VALUES ($1, 'books_moved', $2)", [workpaperId, firmId]));
     },
-    async signWorkpaper(firmId, workpaperId, by, at) {
+    async signWorkpapers(firmId, workpaperIds, by, at) {
       write();
-      await sql.tx(firmId, (q) => once(q, "INSERT INTO door_workpaper_marks (workpaper_id, kind, firm_id, by, at) VALUES ($1, 'signed', $2, $3, $4)", [workpaperId, firmId, by, at]));
+      await sql.tx(firmId, async (q) => {
+        for (const workpaperId of workpaperIds) await once(q, "INSERT INTO door_workpaper_marks (workpaper_id, kind, firm_id, by, at) VALUES ($1, 'signed', $2, $3, $4)", [workpaperId, firmId, by, at]);
+      });
     },
     proposalsFor: (firmId, clientId, month) => sql.tx(firmId, async (q) => (await loadProposals(q, "firm_id = $1 AND client_id = $2 AND month = $3", [firmId, clientId, month])).map(plain)),
     workpapersFor: (firmId, clientId, month) => sql.tx(firmId, (q) => loadWorkpapers(q, "firm_id = $1 AND client_id = $2 AND month = $3", [firmId, clientId, month])),

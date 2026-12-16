@@ -324,6 +324,49 @@ export function createDoorAndSettler(deps: DoorDeps): { door: Door; settler: Set
     if (!entry.currency) throw bad("The entry needs a currency.");
   }
 
+  /** Everything a signature needs, for one workpaper, read now. Refuses, or gives the evidence for the decision. */
+  async function checkSignature(ctx: Ctx, workpaperId: string, req: { channel: ApprovalChannel; payloadHashes: Record<string, string> }) {
+    const w = await store.workpaper(ctx.caller.firmId, workpaperId);
+    if (!w || !(await store.assigned(ctx.caller.firmId, ctx.caller.userId, w.clientId))) throw new Refusal("RESOURCE_NOT_FOUND", NOT_FOUND);
+    const evidence = { clientId: w.clientId, ruleIds: w.ruleIds, rulebookVersion: w.rulebookVersion };
+    const refuse = (code: DoorErrorCode, message: string) => new Refusal(code, message, evidence);
+    if (ctx.kind !== "human" || ctx.role !== "reviewer") throw refuse("AUTHORIZATION_DENIED", "Only the firm's reviewer can sign.");
+    // Step 20 (his ask, 13 December 2026): a signature is the reviewer's own act, by their own
+    // signed link for this workpaper as it is now. A chat, even the reviewer's own, cannot sign.
+    const channel = req.channel;
+    if (channel?.kind !== "signed_link") throw refuse("AUTHORIZATION_DENIED", "A workpaper is signed only by the reviewer's own signing link, never in a chat.");
+    const check = await verifyLink(channel.token, deps.linkSecret, deps.now().getTime());
+    if (!check.ok) throw check.reason === "expired" ? refuse("APPROVAL_EXPIRED", "This signing link has expired.") : refuse("AUTHORIZATION_DENIED", "This signing link is not valid.");
+    const c = check.claims;
+    const hashes = req.payloadHashes ?? {};
+    const forThis = c.reviewerId === ctx.caller.userId && c.firmId === ctx.caller.firmId && c.clientId === w.clientId && c.month === w.month && c.target.kind === "workpapers";
+    if (!forThis || c.payloadHash !== (await fingerprintOf(hashes)) || hashes[w.id] !== (await workpaperHash(w))) {
+      throw refuse("AUTHORIZATION_DENIED", "This signing link is not for this reviewer and this workpaper as it is now.");
+    }
+    if (w.preparedBy === ctx.caller.userId || (await store.preparedInMonth(ctx.caller.firmId, w.clientId, w.month, ctx.caller.userId))) {
+      throw refuse("SOD_VIOLATION", "You prepared work in this month, so another reviewer must sign.");
+    }
+    if (w.booksMoved) throw refuse("STALE_STATE", "The books have changed since this workpaper was prepared. It must be re-read first.");
+    if (w.draft) throw refuse("POLICY_DENIED", "This workpaper rests on a reported figure. Confirm the source first.");
+    const dated = otherMonth(w);
+    if (dated) throw refuse("POLICY_DENIED", `The document for this balance is dated ${dated}, which is not in ${w.month}. Please send the one for ${w.month}.`);
+    if (w.status !== "proved") throw refuse("POLICY_DENIED", w.status === "missing_document" ? "The document for this balance is missing." : "This balance does not tie out.");
+    // Step 24 (F-22): the books are read at the moment of signing. A change after the link was made marks nothing by itself.
+    const b = books(ctx, w.clientId);
+    const shown = (await (await openBooks(b)).trialBalance(b, w.month)).data.find((a) => a.account === w.account)?.balance ?? "0.00";
+    if (shown !== w.bookBalance) throw refuse("STALE_STATE", `The books changed after this balance was checked (then ${w.bookBalance}, now ${shown}). Nothing was signed. It is checked again first.`);
+    return evidence;
+  }
+  const signAll = (caller: Caller, req: { workpaperIds: string[]; channel: ApprovalChannel; payloadHashes: Record<string, string> }) =>
+    run("sign_workpaper", caller, null, async (ctx) => {
+      if (req.workpaperIds.length === 0) throw new Refusal("VALIDATION_FAILED", "There is nothing to sign.");
+      // Every one is checked before any is signed, and the signatures are written in one step.
+      const checked = [];
+      for (const id of req.workpaperIds) checked.push(await checkSignature(ctx, id, req));
+      const decision = { ...checked[0]!, ruleIds: [...new Set(checked.flatMap((c) => c.ruleIds))], reason: `signed together: ${req.workpaperIds.join(", ")}` };
+      return { outcome: "SIGNED", value: { workpaperIds: req.workpaperIds, signedBy: ctx.caller.userId }, decision, after: async () => store.signWorkpapers(ctx.caller.firmId, req.workpaperIds, ctx.caller.userId, at()) };
+    });
+
   const door: Door = {
     read: (caller, req) =>
       run("read", caller, req.clientId, async (ctx) => {
@@ -689,41 +732,17 @@ export function createDoorAndSettler(deps: DoorDeps): { door: Door; settler: Set
           outcome: "ATTACHED",
           value: { documentId: "" },
           after: async (decisionId) => {
-            const saved = await store.saveDocument(ctx.caller.firmId, req.clientId, req.doc);
+            const saved = await store.saveDocument(ctx.caller.firmId, req.clientId, req.doc, ctx.caller.userId);
             return { ok: true, outcome: "ATTACHED", value: { documentId: saved.documentId }, decisionId, requestId: ctx.requestId };
           },
         };
       }),
 
-    signWorkpaper: (caller, req) =>
-      run("sign_workpaper", caller, null, async (ctx) => {
-        const w = await store.workpaper(ctx.caller.firmId, req.workpaperId);
-        if (!w || !(await store.assigned(ctx.caller.firmId, ctx.caller.userId, w.clientId))) throw new Refusal("RESOURCE_NOT_FOUND", NOT_FOUND);
-        const evidence = { clientId: w.clientId, ruleIds: w.ruleIds, rulebookVersion: w.rulebookVersion };
-        const refuse = (code: DoorErrorCode, message: string) => new Refusal(code, message, evidence);
-        if (ctx.kind !== "human" || ctx.role !== "reviewer") throw refuse("AUTHORIZATION_DENIED", "Only the firm's reviewer can sign.");
-        // Step 20 (his ask, 13 December 2026): a signature is the reviewer's own act, by their own
-        // signed link for this workpaper as it is now. A chat, even the reviewer's own, cannot sign.
-        const channel = req.channel;
-        if (channel?.kind !== "signed_link") throw refuse("AUTHORIZATION_DENIED", "A workpaper is signed only by the reviewer's own signing link, never in a chat.");
-        const check = await verifyLink(channel.token, deps.linkSecret, deps.now().getTime());
-        if (!check.ok) throw check.reason === "expired" ? refuse("APPROVAL_EXPIRED", "This signing link has expired.") : refuse("AUTHORIZATION_DENIED", "This signing link is not valid.");
-        const c = check.claims;
-        const hashes = req.payloadHashes ?? {};
-        const forThis = c.reviewerId === ctx.caller.userId && c.firmId === ctx.caller.firmId && c.clientId === w.clientId && c.month === w.month && c.target.kind === "workpapers";
-        if (!forThis || c.payloadHash !== (await fingerprintOf(hashes)) || hashes[w.id] !== (await workpaperHash(w))) {
-          throw refuse("AUTHORIZATION_DENIED", "This signing link is not for this reviewer and this workpaper as it is now.");
-        }
-        if (w.preparedBy === ctx.caller.userId || (await store.preparedInMonth(ctx.caller.firmId, w.clientId, w.month, ctx.caller.userId))) {
-          throw refuse("SOD_VIOLATION", "You prepared work in this month, so another reviewer must sign.");
-        }
-        if (w.booksMoved) throw refuse("STALE_STATE", "The books have changed since this workpaper was prepared. It must be re-read first.");
-        if (w.draft) throw refuse("POLICY_DENIED", "This workpaper rests on a reported figure. Confirm the source first.");
-        const dated = otherMonth(w);
-        if (dated) throw refuse("POLICY_DENIED", `The document for this balance is dated ${dated}, which is not in ${w.month}. Please send the one for ${w.month}.`);
-        if (w.status !== "proved") throw refuse("POLICY_DENIED", w.status === "missing_document" ? "The document for this balance is missing." : "This balance does not tie out.");
-        return { outcome: "SIGNED", value: { workpaperId: w.id, signedBy: ctx.caller.userId }, decision: evidence, after: async () => store.signWorkpaper(ctx.caller.firmId, w.id, ctx.caller.userId, at()) };
-      }),
+    signWorkpapers: signAll,
+    signWorkpaper: async (caller, { workpaperId, ...req }) => {
+      const r = await signAll(caller, { ...req, workpaperIds: [workpaperId] });
+      return r.ok ? { ...r, value: { workpaperId, signedBy: r.value.signedBy } } : r;
+    },
   };
   const settler: Settler = {
     settleUnknown: ({ firmId, clientId, proposalId }) =>

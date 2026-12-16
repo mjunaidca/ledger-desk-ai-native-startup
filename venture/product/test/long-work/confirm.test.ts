@@ -27,19 +27,5 @@ describe("sealed requestState", () => {
   });
 });
 
-describe("two-call fallback code", () => {
-  it("is good for this call for up to ten minutes, never for another person, firm or arguments, and not after", async () => {
-    const c = confirmations(LINK_SECRET, () => T);
-    const { code } = await c.code(B, T);
-    expect(await c.codeMatches(code, B, T + 4 * 60_000)).toBe(true);
-    expect(await c.codeMatches(code.toLowerCase(), B, T)).toBe(true);
-    expect(await c.codeMatches(code, { ...B, userId: REVIEWER_2.userId }, T)).toBe(false);
-    expect(await c.codeMatches(code, { ...B, firm: FIRM_B }, T)).toBe(false);
-    expect(await c.codeMatches(code, { ...B, args: { clientId: CLIENT_2, month: MONTH } }, T)).toBe(false);
-    expect(await c.codeMatches(code, B, T + 11 * 60_000)).toBe(false);
-    expect(await c.codeMatches("ZZZZZZZZ", B, T)).toBe(false);
-  });
-});
-
 // Assumed by Claude:
-// - Five minutes is long enough for a person to read and answer; the code's window accepts the previous five minutes too.
+// - Five minutes is long enough for a person to read and answer.

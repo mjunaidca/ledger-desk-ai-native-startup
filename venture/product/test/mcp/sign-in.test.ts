@@ -2,8 +2,11 @@
 import { describe, expect, it, vi } from "vitest";
 import { clientDocumentFetch } from "../../src/auth/client-document";
 import { resolveConnector } from "../../src/auth/connector";
-import { authWorld, BASE } from "../tenant/auth-kit";
-import { answerScreen, CALLBACK, claimsOf, connect, consent, firmShown, follow, token, VERIFIER } from "./connect";
+import { dropHooksOf } from "../../src/mcp/webhooks";
+import { createAuth } from "../../src/auth/auth";
+import { authWorld, BASE, PASSWORD, SECRET } from "../tenant/auth-kit";
+import { knownApp } from "../../src/auth/known-apps";
+import { answerScreen, APP_ID, authorizeUrl, CALLBACK, claimsOf, clientDocument, connect, consent, firmShown, follow, token, VERIFIER } from "./connect";
 
 const MCP = `${BASE}/mcp`;
 const call = (jwt: string | null) => new Request(MCP, { method: "POST", headers: jwt ? { authorization: `Bearer ${jwt}` } : {} });
@@ -171,9 +174,99 @@ describe("on every call, again", () => {
   });
 });
 
+describe("F-21 (step 24): only Claude and ChatGPT connect", () => {
+  it.each(["https://claude.ai/oauth/mcp-oauth-client-metadata", "https://claude.ai/oauth/claude-code-client-metadata", "https://chatgpt.com/oauth/client.json", "https://chatgpt.com/oauth/Abc-123_x/client.json"])("%s is known", (id) => expect(knownApp(id)).toBe(true));
+  it.each(["https://assistant.example/oauth/client.json", "https://claude.ai.thief.example/oauth/mcp-oauth-client-metadata", "https://claude.ai/oauth/mcp-oauth-client-metadata?x=1", "https://claude.ai/share/anything", "https://chatgpt.com/oauth/../share/client.json", "https://chatgpt.com/oauth/a/b/client.json", "http://chatgpt.com/oauth/client.json", "https://x@chatgpt.com/oauth/client.json", "https://CHATGPT.com/oauth/client.json\n", "", null, 7])("%s is not", (id) => expect(knownApp(id)).toBe(false));
+
+  it("another app's request never reaches the Allow screen, and its document is never fetched", async () => {
+    const w = await authWorld();
+    const p = await w.person("Prep");
+    await w.firm(p.headers, "Sample Firm");
+    let fetched = 0;
+    const strict = createAuth({ database: w.database, secret: SECRET, baseURL: BASE, clientDocument: async (i) => { fetched++; return clientDocument(i); } });
+    const res = await strict.handler(new Request(await authorizeUrl(), { headers: p.headers, redirect: "manual" }));
+    expect(res.status).toBe(403);
+    expect(await res.text()).toContain("APP_NOT_KNOWN");
+    expect(fetched).toBe(0);
+  });
+
+  it("an app connected before the list is refused a new token", async () => {
+    const { w, prep } = await firmOfTwo();
+    const { refresh } = await connect(w, prep.headers);
+    const strict = createAuth({ database: w.database, secret: SECRET, baseURL: BASE, clientDocument });
+    const ask = (auth: typeof strict) => auth.handler(new Request(`${BASE}/api/auth/oauth2/token`, { method: "POST", headers: { "content-type": "application/x-www-form-urlencoded" }, body: new URLSearchParams({ client_id: APP_ID, resource: MCP, grant_type: "refresh_token", refresh_token: refresh }) }));
+    expect((await ask(strict)).status).toBe(403);
+    expect((await ask(w.auth as typeof strict)).status).toBe(200);
+  });
+});
+
+describe("F-21 (step 24): a person disconnects their AI apps", () => {
+  const post = (w: Awaited<ReturnType<typeof authWorld>>, headers: Headers, path: string, body: unknown = {}) =>
+    w.auth.handler(new Request(`${BASE}/api/auth${path}`, { method: "POST", headers: { cookie: headers.get("cookie") ?? "", origin: BASE, "content-type": "application/json", "cf-connecting-ip": "2001:db8:c::1" }, body: JSON.stringify(body) }));
+
+  it("at once: the token in use and the refresh token both stop, for that person only", async () => {
+    const { w, owner, prep } = await firmOfTwo();
+    const mine = await connect(w, prep.headers);
+    const theirs = await connect(w, owner.headers);
+    expect((await post(w, prep.headers, "/connected-apps/disconnect")).status).toBe(200);
+    const r = await resolveConnector(w.auth, call(mine.access), w.store);
+    expect(r.ok).toBe(false);
+    if (!r.ok) expect(r.response.status).toBe(401);
+    expect((await token(w, { grant_type: "refresh_token", refresh_token: mine.refresh })).status).toBeGreaterThanOrEqual(400);
+    expect((await resolveConnector(w.auth, call(theirs.access), w.store)).ok).toBe(true);
+    // They can connect again, and are asked again.
+    expect((await follow(w, prep.headers)).pathname).toBe("/connect/allow");
+    expect((await resolveConnector(w.auth, call((await connect(w, prep.headers)).access), w.store)).ok).toBe(true);
+    // F-25 (Codex): the new yes is not a yes to the old token, though it has minutes left to live.
+    expect((await resolveConnector(w.auth, call(mine.access), w.store)).ok).toBe(false);
+  });
+
+  it("F-26 (Codex): a call that began before the disconnect can ask whether its connection still stands", async () => {
+    const { w, prep } = await firmOfTwo();
+    const { access } = await connect(w, prep.headers);
+    const r = await resolveConnector(w.auth, call(access), w.store);
+    if (!r.ok) throw new Error("refused");
+    expect(await r.stands()).toBe(true);
+    await post(w, prep.headers, "/connected-apps/disconnect");
+    expect(await r.stands()).toBe(false);
+    await connect(w, prep.headers);
+    expect(await r.stands()).toBe(false);
+  });
+
+  it("changing the password does it too, and ends every other session; a wrong password changes nothing", async () => {
+    const { w, prep } = await firmOfTwo();
+    const { access } = await connect(w, prep.headers);
+    const thief = await w.signIn(prep.email);
+    const change = (currentPassword: string) => post(w, prep.headers, "/change-password", { currentPassword, newPassword: "another-made-up-password-1", revokeOtherSessions: false });
+    expect((await change("not-the-password")).status).toBeGreaterThanOrEqual(400);
+    expect((await resolveConnector(w.auth, call(access), w.store)).ok).toBe(true);
+    expect((await change(PASSWORD)).status).toBe(200);
+    expect((await resolveConnector(w.auth, call(access), w.store)).ok).toBe(false);
+    expect(await w.auth.api.getSession({ headers: thief })).toBeNull();
+  });
+
+  it("the notices their apps asked for stop too, in each of their firms and for nobody else", async () => {
+    const { w, prep, firmId } = await firmOfTwo();
+    const stopped: string[][] = [];
+    const strict = createAuth({ database: w.database, secret: SECRET, baseURL: BASE, knownApp: () => true, clientDocument, stopNotices: async (f, u) => void stopped.push([f, u]) });
+    const r = await strict.handler(new Request(`${BASE}/api/auth/connected-apps/disconnect`, { method: "POST", headers: { cookie: prep.headers.get("cookie") ?? "", origin: BASE, "content-type": "application/json" }, body: "{}" }));
+    expect(r.status).toBe(200);
+    expect(stopped).toEqual([[firmId, prep.userId]]);
+    const kept = [{ id: "a", userId: prep.userId }, { id: "b", userId: "someone-else" }] as never[];
+    const dropped: string[] = [];
+    await dropHooksOf({ list: async () => kept, drop: async (_f, id) => void dropped.push(id) }, firmId, prep.userId);
+    expect(dropped).toEqual(["a"]);
+  });
+
+  it("signed out, nobody is disconnected", async () => {
+    const w = await authWorld();
+    expect((await post(w, new Headers(), "/connected-apps/disconnect")).status).toBe(401);
+  });
+});
+
 describe("an AI app's own document is fetched with care", () => {
   const never = async () => { throw new Error("fetched"); };
-  it.each(["http://assistant.example/c.json", "https://127.0.0.1/c.json", "https://[::1]/c.json", "https://localhost/c.json", "https://10.0.0.8/c.json", "https://thing.internal/c.json", "https://user:pw@assistant.example/c.json"])("%s is not fetched", async (url) => {
+  it.each(["http://assistant.example/c.json", "https://127.0.0.1/c.json", "https://[::1]/c.json", "https://localhost/c.json", "https://10.0.0.8/c.json", "https://thing.internal/c.json", "https://localhost./c.json", "https://thing.internal./c.json", "https://nas.home.arpa/c.json", "https://user:pw@assistant.example/c.json"])("%s is not fetched", async (url) => {
     await expect(clientDocumentFetch(never as never)(url)).rejects.toThrow(/not fetched/);
   });
   it("a redirect is handed back, never followed, and nothing of ours is sent", async () => {

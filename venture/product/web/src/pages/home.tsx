@@ -1,10 +1,12 @@
 import { type FormEvent, useEffect, useState } from "react";
 import { Months } from "@/components/months";
+import { Reviewers } from "@/components/reviewers";
 import { Note, Shell } from "@/components/shell";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { api, auth } from "@/lib/auth-client";
+import { touchFor } from "@/lib/touch";
 
 type Me = { userId: string; firmId: string; role: string };
 
@@ -71,13 +73,32 @@ export function Home() {
         </form>
       ) : null}
       {activeFirm && !error ? <Months key={activeFirm} /> : null}
+      {me?.role === "owner" ? <Reviewers key={me.firmId} /> : null}
       {me && (me.role === "owner" || me.role === "admin") ? <Invite /> : null}
       <nav className="grid gap-2 pt-2">
         <Button variant="outline" asChild><a href="/passkey">Your passkeys (needed to approve or sign)</a></Button>
         <Button variant="outline" asChild><a href="/link">Link WhatsApp or Telegram</a></Button>
+        <DisconnectApps />
         <Button variant="ghost" onClick={async () => { await auth.signOut(); location.assign("/sign-in"); }}>Sign out</Button>
       </nav>
     </Shell>
+  );
+}
+
+/** Ends every AI app's connection at once (step 24, F-21), for someone who lost a device or allowed the wrong app. */
+function DisconnectApps() {
+  const [state, setState] = useState<"idle" | "busy" | "done" | "failed">("idle");
+  async function disconnect() {
+    setState("busy");
+    const r = await fetch("/api/auth/connected-apps/disconnect", { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: "{}" }).catch(() => null);
+    setState(r?.ok ? "done" : "failed");
+  }
+  return (
+    <>
+      <Button variant="outline" disabled={state === "busy"} onClick={() => void disconnect()}>Disconnect all my AI apps</Button>
+      {state === "done" ? <p className="text-sm">Disconnected. Claude and ChatGPT can no longer open Ledger Desk as you, until you connect them again.</p> : null}
+      {state === "failed" ? <Note text="Your AI apps were not disconnected. Reload the page and try again." tone="error" /> : null}
+    </>
   );
 }
 
@@ -96,7 +117,14 @@ function Invite() {
     setBusy(true);
     setError(null);
     setLink(null);
-    const r = await auth.organization.inviteMember({ email, role: role as "admin" }); // the server knows our five roles; the browser client knows only its defaults
+    let headers: Record<string, string>;
+    try {
+      headers = await touchFor("people");
+    } catch (e) {
+      setBusy(false);
+      return setError((e as Error).message);
+    }
+    const r = await auth.organization.inviteMember({ email, role: role as "admin", fetchOptions: { headers } }); // the server knows our five roles; the browser client knows only its defaults
     setBusy(false);
     if (r.error) return setError(r.error.message ?? "The invitation was not made.");
     setLink(`${location.origin}/accept-invitation?id=${encodeURIComponent(r.data.id)}`);
@@ -111,11 +139,11 @@ function Invite() {
           <Button key={r} type="button" size="sm" variant={role === r ? "default" : "outline"} role="radio" aria-checked={role === r} onClick={() => setRole(r)}>{r}</Button>
         ))}
       </div>
-      <Button type="submit" className="w-full" disabled={busy}>Invite as {role}</Button>
+      <Button type="submit" className="w-full" disabled={busy}>Invite as {role} (touch your passkey)</Button>
       <Note text={error} tone="error" />
       {link ? (
         <div className="space-y-1">
-          <p className="text-sm">Send them this link. They sign up with that email, then open it:</p>
+          <p className="text-sm">Send them this link. They open it and make an account with that email:{role === "reviewer" ? " Once they have added a passkey, you confirm them on this page." : ""}</p>
           <Input readOnly value={link} aria-label="Invitation link" onFocus={(e) => e.currentTarget.select()} />
         </div>
       ) : null}

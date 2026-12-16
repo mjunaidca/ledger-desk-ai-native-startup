@@ -16,7 +16,7 @@ export interface OpenDeps {
 export type Opened = { ok: true; text: string; file?: { data: string; mimeType: string } } | { ok: false; say: string };
 
 /** What the file is, by its first bytes. The sender's word for it is not used. */
-function kindOf(b: Uint8Array): string | null {
+export function kindOf(b: Uint8Array): string | null {
   const is = (...v: number[]) => v.every((x, i) => b[i] === x);
   if (is(0x25, 0x50, 0x44, 0x46)) return "application/pdf";
   if (is(0x89, 0x50, 0x4e, 0x47)) return "image/png";

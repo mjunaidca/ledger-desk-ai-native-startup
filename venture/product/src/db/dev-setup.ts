@@ -18,6 +18,11 @@ export const PARTS = [
   { name: "the wall around the AI apps' sign-in tables", file: "src/auth/connector.sql", marker: `SELECT has_table_privilege('ledger_auth', '"oauthClient"', 'SELECT') AS there` },
   { name: "WhatsApp and Telegram links", file: "src/channels/schema.sql", marker: "SELECT to_regclass('public.channel_links') IS NOT NULL AS there" },
   { name: "the sample client button (step 22)", file: "src/sample/schema.sql", marker: "SELECT EXISTS (SELECT 1 FROM pg_proc WHERE proname = 'add_sample_client') AS there" },
+  { name: "the sample client button, for the signed-in person only (step 24)", file: "src/sample/signed-in-user.sql", marker: "SELECT EXISTS (SELECT 1 FROM pg_proc WHERE proname = 'add_sample_client_inner') AS there" },
+  { name: "removing a linked number (step 24)", file: "src/channels/linking.sql", marker: "SELECT EXISTS (SELECT 1 FROM pg_proc WHERE proname = 'channel_peek_code') AS there" },
+  { name: "who sent a document (step 24)", file: "src/dsor/records/document-sender.sql", marker: "SELECT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema = 'public' AND table_name = 'door_documents' AND column_name = 'sent_by') AS there" },
+  { name: "sign-in tries and confirmed reviewers (step 24)", file: "src/auth/step24-schema.generated.sql", marker: `SELECT to_regclass('public."reviewerCheck"') IS NOT NULL AS there` },
+  { name: "the wall around those two", file: "src/auth/step24.sql", marker: `SELECT has_table_privilege('ledger_auth', '"reviewerCheck"', 'SELECT') AS there` },
 ] as const;
 
 /**

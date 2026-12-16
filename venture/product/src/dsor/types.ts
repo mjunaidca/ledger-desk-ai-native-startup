@@ -396,4 +396,6 @@ export interface Door {
    * link's list of workpaper fingerprints, and this workpaper must be in it as it is now.
    */
   signWorkpaper(caller: Caller, req: { workpaperId: string; channel: ApprovalChannel; payloadHashes: Record<string, string> }): Promise<DoorResult<{ workpaperId: string; signedBy: string }>>;
+  /** The same for several: every one is checked first, and they are signed together or not at all (step 24, F-27). */
+  signWorkpapers(caller: Caller, req: { workpaperIds: string[]; channel: ApprovalChannel; payloadHashes: Record<string, string> }): Promise<DoorResult<{ workpaperIds: string[]; signedBy: string }>>;
 }

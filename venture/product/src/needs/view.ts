@@ -6,6 +6,9 @@ import type { Proposal } from "../dsor/types";
 
 export type View = "progress" | "tasks" | "review";
 
+/** A kept document the reviewer can open. `from` is the member who sent it, or null when that was not kept. */
+export interface EntryDocument { name: string; sha256: string; from: string | null }
+
 export type EntryItem = MonthView["entries"][number];
 
 /** One entry as the screens show it, in the chat and on the approval page alike. The debits are added in code, never by the model. */
@@ -54,7 +57,7 @@ export interface MonthView {
   counts: Counts;
   /** Empty when the person may see counts only. */
   questions: Array<{ id: string; ask: string; seen: string; suggestion: string | null }>;
-  entries: Array<{ id: string; date: string; memo: string; vendor: string | null; amount: string; currency: string; lane: "batch" | "exception"; reasons: string[]; duplicateOf: string | null; rule: string; lines: Array<{ account: string; amount: string }> }>;
+  entries: Array<{ id: string; date: string; memo: string; vendor: string | null; amount: string; currency: string; lane: "batch" | "exception"; reasons: string[]; duplicateOf: string | null; rule: string; lines: Array<{ account: string; amount: string; /** On the approval page (step 24). */ name?: string }>; /** On the approval page (step 24): the documents kept as this entry's evidence. */ documents?: EntryDocument[] }>;
   breaks: Array<{ recon: string; account: string; difference: string | null; note: string }>;
   untouched: Array<{ name: string; sha256: string }>;
   /** The person's own marks from an earlier visit (step 22), for entries that still wait. Absent: none kept. */

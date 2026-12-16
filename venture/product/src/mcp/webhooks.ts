@@ -3,6 +3,7 @@
 // check the endpoint before the first event, and post each event signed in the Standard Webhooks way.
 // Read 16 December 2026: ext-events specification (beta), "Webhook-Based Delivery" and "Webhook security".
 import { encodeCursor, type EventArgs, type EventName, forPerson, mayHear, occurrence, type Position, positionOf, type Transition } from "./events";
+import { besideUs, plainHost, publicHost } from "../net/public-host";
 
 export interface Hook {
   /** Derived from who, where, what and the arguments: the same subscription always has the same ID. */
@@ -28,6 +29,14 @@ export interface HookStore {
    * An unsubscribe during a post is not undone, and two deliveries racing cannot move it backwards.
    */
   advance(firmId: string, id: string, from: Position | null, to: Position): Promise<boolean>;
+  /** Holds a subscription for one delivery round until a moment, or holds it longer for the same round. False while another round has it. */
+  claim(firmId: string, id: string, holder: string, now: number, until: number): Promise<boolean>;
+  release(firmId: string, id: string, holder: string): Promise<void>;
+}
+
+/** Ends every subscription made in one person's name (step 24, F-21: they disconnected their AI apps). */
+export async function dropHooksOf(hooks: Pick<HookStore, "list" | "drop">, firmId: string, userId: string): Promise<void> {
+  for (const h of await hooks.list(firmId)) if (h.userId === userId) await hooks.drop(firmId, h.id);
 }
 
 /** Grants: the app suggests, we decide. A day at most; ten minutes at least. */
@@ -50,7 +59,8 @@ export const validSecret = (s: unknown): s is string => typeof s === "string" &&
 
 /**
  * Only a public https address with a name. An address that is a number, or a name for this computer or a
- * private network, is refused, so a subscription cannot make us call something inside a network.
+ * private network, is refused, so a subscription cannot make us call something inside a network. So is any name
+ * beside ours (step 24, F-12). What a public name points at is not known here: the endpoint must also echo a challenge.
  */
 export function validUrl(u: unknown, own: string): u is string {
   if (typeof u !== "string" || u.length > 2000) return false;
@@ -60,11 +70,10 @@ export function validUrl(u: unknown, own: string): u is string {
   } catch {
     return false;
   }
-  const host = url.hostname.toLowerCase();
   if (url.protocol !== "https:" || url.username || url.password || url.port) return false;
-  if (/^[\d.]+$/.test(host) || host.includes(":") || host.startsWith("[")) return false;
-  if (host === "localhost" || /\.(localhost|local|internal|lan|home|corp|test|example|invalid)$/.test(host) || !host.includes(".")) return false;
-  return host !== new URL(own).hostname;
+  // Endings kept for examples and tests never name a real receiver.
+  if (/\.(test|example|invalid)$/.test(plainHost(url.hostname))) return false;
+  return publicHost(url.hostname) && !besideUs(url.hostname, own);
 }
 
 async function sha256(text: string): Promise<string> {
@@ -82,6 +91,11 @@ export async function sign(secret: string, id: string, timestamp: number, body: 
   return `v1,${btoa(String.fromCharCode(...mac))}`;
 }
 
+/** A receiver that does not answer in this time is tried again later. */
+const POST_MS = 10_000;
+/** Longer than one post, so a round that is still running keeps its hold; one that died loses it. */
+const HOLD_MS = 30_000;
+
 type Fetch = (url: string, init: RequestInit) => Promise<Response>;
 async function post(fetch: Fetch, hook: Hook, messageId: string, body: unknown, now: number): Promise<Response | null> {
   const text = JSON.stringify(body);
@@ -92,6 +106,7 @@ async function post(fetch: Fetch, hook: Hook, messageId: string, body: unknown, 
       headers: { "content-type": "application/json", "webhook-id": messageId, "webhook-timestamp": String(ts), "webhook-signature": await sign(hook.secret, messageId, ts, text), "x-mcp-subscription-id": hook.id },
       body: text,
       redirect: "manual",
+      signal: AbortSignal.timeout(POST_MS),
     });
   } catch {
     return null;
@@ -126,41 +141,57 @@ export interface DeliverDeps {
  * A person who left the firm, or lost the role, ends their subscriptions: each is told, then removed.
  * Run again after a failure, it posts the unaccepted events again with the same webhook-id, so the app drops repeats.
  */
-export async function deliverHooks(firmId: string, d: DeliverDeps): Promise<{ posted: number; failed: number; ended: number }> {
-  let posted = 0;
-  let failed = 0;
-  let ended = 0;
-  for (const hook of await d.hooks.list(firmId)) {
-    if (!hook.verified) continue;
-    if (hook.refreshBefore <= d.now()) {
-      await d.hooks.drop(firmId, hook.id);
+export async function deliverHooks(firmId: string, d: DeliverDeps): Promise<{ posted: number; failed: number; ended: number; busy: number }> {
+  const n = { posted: 0, failed: 0, ended: 0, busy: 0 };
+  const holder = crypto.randomUUID();
+  for (const { id, verified } of await d.hooks.list(firmId)) {
+    if (!verified) continue;
+    // Step 24 (F-15): one round at a time for each subscription. The other is tried again, so nothing waits unheard.
+    const hold = () => d.hooks.claim(firmId, id, holder, d.now(), d.now() + HOLD_MS);
+    if (!(await hold())) {
+      n.busy += 1;
       continue;
     }
-    const who = await d.person(hook.userId);
-    if (!who || !mayHear(hook.name, who.role)) {
-      await post(d.fetch, hook, `end_${hook.id}`, { type: "terminated", error: { code: -32003, message: "Forbidden: you may no longer hear this event.", data: { reason: "access_revoked" } } }, d.now());
-      await d.hooks.drop(firmId, hook.id);
-      ended += 1;
-      continue;
+    try {
+      // Read again now it is ours: another round may have moved or ended it since the list.
+      const hook = await d.hooks.get(firmId, id);
+      if (hook) await deliverOne(firmId, hook, d, n, hold);
+    } finally {
+      await d.hooks.release(firmId, id, holder);
     }
-    const rows = await d.transitions(hook.after);
-    const mine = forPerson(hook.name, who.role, who.clients, hook.args, rows);
-    let after = hook.after;
-    for (const t of rows) {
-      if (mine.includes(t)) {
-        const o = occurrence(hook.name, t);
-        const res = await post(d.fetch, hook, o.eventId, { ...o, cursor: encodeCursor(positionOf(t)) }, d.now());
-        if (!res || res.status < 200 || res.status >= 300) {
-          failed += 1;
-          break;
-        }
-        posted += 1;
-      }
-      after = positionOf(t);
-    }
-    if (after !== hook.after && after) await d.hooks.advance(firmId, hook.id, hook.after, after);
   }
-  return { posted, failed, ended };
+  return n;
+}
+
+async function deliverOne(firmId: string, hook: Hook, d: DeliverDeps, n: { posted: number; failed: number; ended: number; busy: number }, hold: () => Promise<boolean>): Promise<void> {
+  if (hook.refreshBefore <= d.now()) return d.hooks.drop(firmId, hook.id);
+  const who = await d.person(hook.userId);
+  if (!who || !mayHear(hook.name, who.role)) {
+    await post(d.fetch, hook, `end_${hook.id}`, { type: "terminated", error: { code: -32003, message: "Forbidden: you may no longer hear this event.", data: { reason: "access_revoked" } } }, d.now());
+    await d.hooks.drop(firmId, hook.id);
+    n.ended += 1;
+    return;
+  }
+  const rows = await d.transitions(hook.after);
+  const mine = forPerson(hook.name, who.role, who.clients, hook.args, rows);
+  let after = hook.after;
+  for (const t of rows) {
+    if (mine.includes(t)) {
+      if (!(await hold())) {
+        n.busy += 1;
+        break;
+      }
+      const o = occurrence(hook.name, t);
+      const res = await post(d.fetch, hook, o.eventId, { ...o, cursor: encodeCursor(positionOf(t)) }, d.now());
+      if (!res || res.status < 200 || res.status >= 300) {
+        n.failed += 1;
+        break;
+      }
+      n.posted += 1;
+    }
+    after = positionOf(t);
+  }
+  if (after !== hook.after && after) await d.hooks.advance(firmId, hook.id, hook.after, after);
 }
 
 /** A position for "from now": the newest transition there is, or none. */

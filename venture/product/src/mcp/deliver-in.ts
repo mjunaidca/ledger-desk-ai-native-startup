@@ -5,10 +5,10 @@ import { postgresStore } from "../dsor/records/postgres-store";
 import { transitionsOver } from "./transitions";
 import { deliverHooks, type HookStore } from "./webhooks";
 
-type Hooks = { hookPut: HookStore["put"]; hookGet: HookStore["get"]; hookDrop: HookStore["drop"]; hookList: HookStore["list"]; hookAdvance: HookStore["advance"] };
+type Hooks = { hookPut: HookStore["put"]; hookGet: HookStore["get"]; hookDrop: HookStore["drop"]; hookList: HookStore["list"]; hookAdvance: HookStore["advance"]; hookClaim: HookStore["claim"]; hookRelease: HookStore["release"] };
 export const hooksOf = (co: unknown): HookStore => {
   const h = co as Hooks;
-  return { put: (f, x) => h.hookPut(f, x), get: (f, id) => h.hookGet(f, id), drop: (f, id) => h.hookDrop(f, id), list: (f) => h.hookList(f), advance: (f, id, from, to) => h.hookAdvance(f, id, from, to) };
+  return { put: (f, x) => h.hookPut(f, x), get: (f, id) => h.hookGet(f, id), drop: (f, id) => h.hookDrop(f, id), list: (f) => h.hookList(f), advance: (f, id, from, to) => h.hookAdvance(f, id, from, to), claim: (f, id, holder, now, until) => h.hookClaim(f, id, holder, now, until), release: (f, id, holder) => h.hookRelease(f, id, holder) };
 };
 
 export async function deliverHooksIn(env: Pick<Env, "COORDINATOR" | "RECORDS_DB">, firmId: string): Promise<void> {
@@ -30,6 +30,8 @@ export async function deliverHooksIn(env: Pick<Env, "COORDINATOR" | "RECORDS_DB"
     });
     if (r.posted || r.failed || r.ended) console.log(JSON.stringify({ event: "webhooks", firm: firmId, ...r }));
     if (r.failed) throw new Error(`${r.failed} webhook deliveries failed; they are tried again.`);
+    // Another round holds a subscription. Trying again later picks up anything that came too late for it.
+    if (r.busy) throw new Error("Another delivery round is under way.");
   } finally {
     await sql.close();
   }

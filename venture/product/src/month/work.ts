@@ -17,6 +17,7 @@ import { APPROVAL_REQUEST_TTL_MS, openApproval, type ToolContext } from "../tool
 import type { CaseFile, Decision, Halt, MonthKey, NewCaseRecord, Told, WorkInput, WorkStep } from "./contract";
 import { matterIdFor, workflowIdFor } from "./ids";
 import { eventOf, type MonthLink, type MonthLinks } from "./links";
+import { may } from "../auth/roles";
 import { askedInstead } from "./prepare";
 import { newest, signable } from "../approval/describe";
 
@@ -42,6 +43,11 @@ export interface DeskDeps {
 
 /** New work, which the stop switch holds back. Settling, reading a decision and ending a month are not new work. */
 const NEW_WORK: ReadonlySet<WorkStep> = new Set(["read-books", "prove-balances", "prepare-entries", "open-approval", "post-entries", "open-signature", "hand-over", "announce-finished"]);
+/**
+ * The steps a person's start carries (step 24, F-14). From the approval link on, the month is in the reviewer's
+ * hands: only a current reviewer's decision moves it, so whoever started it no longer matters.
+ */
+const ON_THE_STARTERS_WORD: ReadonlySet<WorkStep> = new Set(["read-books", "prove-balances", "prepare-entries", "open-approval"]);
 /** The wait lasts a little longer than the links, so that when it ends the door agrees the deadline has passed. */
 const PAST_DEADLINE_MS = 60_000;
 
@@ -68,11 +74,12 @@ export class MonthDesk {
 
   async run(step: WorkStep, input: WorkInput = {}): Promise<Told> {
     if (NEW_WORK.has(step)) {
-      const may = this.d.mayWork(step === "prepare-entries");
+      const free = this.d.mayWork(step === "prepare-entries");
       // Finding out what became of an entry already sent is not new work. It comes before the stop.
-      if (!may.ok && step === "post-entries" && (await this.view()).proposals.some(unsure)) return { unknown: true };
-      if (!may.ok) return halt("stopped", may.reason === "stopped" ? "The firm's stop switch is on." : "The firm's budget for the month is used up.");
+      if (!free.ok && step === "post-entries" && (await this.view()).proposals.some(unsure)) return { unknown: true };
+      if (!free.ok) return halt("stopped", free.reason === "stopped" ? "The firm's stop switch is on." : "The firm's budget for the month is used up.");
     }
+    if (ON_THE_STARTERS_WORD.has(step) && !(await this.starterMayStill())) return halt("stopped", "The person who started this month can no longer do that in this firm. A reviewer can carry it on.");
     switch (step) {
       case "record-started": return this.recordStarted();
       case "read-books": return this.readBooks();
@@ -107,6 +114,13 @@ export class MonthDesk {
   }
   private records() {
     return this.d.caseFile.records(this.key.firmId, this.matterId);
+  }
+  /** The same two questions as at the start (startMonthAs), read from the firm's own records on every such step. A month that the schedule started has nobody to check. */
+  private async starterMayStill(): Promise<boolean> {
+    const by = (await this.records()).findLast((r) => r.body.action === "started-by" || r.body.action === "resumed")?.body.by;
+    if (typeof by !== "string") return true;
+    const member = await this.d.store.member(this.key.firmId, by);
+    return !!member && may(member.role, "workflow_start") && (await this.d.store.assigned(this.key.firmId, by, this.key.clientId));
   }
   private async noted(step: WorkStep) {
     return (await this.records()).some((r) => r.body.step === step);
@@ -253,7 +267,8 @@ export class MonthDesk {
     this.d.links.nudge(link.token, false);
     const view = await this.view();
     const decision = await this.decisionOn(link, view);
-    const news = this.unasked(view.proposals).length > 0 ? { again: true } : {};
+    const moved = link.kind === "workpapers" && view.workpapers.some((w) => w.id in link.payloadHashes && w.booksMoved && !w.signedBy);
+    const news = moved || this.unasked(view.proposals).length > 0 ? { again: true } : {};
     if (decision) return { decision, ...news, waitMs: this.left([link]) };
     // Only our own deadline ends the wait. The engine may end one early or say it in another way, and then the month waits on.
     if (this.d.now().getTime() < link.expiresAt) return { ...news, waitMs: this.left([link]) };
@@ -473,13 +488,16 @@ export class MonthDesk {
     if (signing) {
       // Nobody signs a month while an entry waits that could still change it.
       if (this.unasked((await this.view()).proposals).length > 0) return { ok: false, reason: "new_entry", wake: true };
-      let last = "";
-      for (const workpaperId of Object.keys(link.payloadHashes)) {
-        const r = await door.signWorkpaper(reviewer, { workpaperId, channel: { kind: "signed_link", token: link.token }, payloadHashes: link.payloadHashes });
-        if (!r.ok) return { ok: false, reason: r.code };
-        last = r.decisionId;
+      // Step 24 (F-27): all of them or none, so "nothing was signed" is true.
+      const workpaperIds = Object.keys(link.payloadHashes);
+      const r = await door.signWorkpapers(reviewer, { workpaperIds, channel: { kind: "signed_link", token: link.token }, payloadHashes: link.payloadHashes });
+      if (!r.ok) {
+        if (r.code !== "STALE_STATE") return { ok: false, reason: r.code };
+        // Step 24 (F-22): a balance moved. It is marked, and the month proves it again and asks with a new link.
+        for (const workpaperId of workpaperIds) await recheckWorkpaper({ door, store: this.d.store, rulebookVersion: this.d.rulebookVersion, now }, this.d.ai, { workpaperId });
+        return { ok: false, reason: "books_changed", wake: true };
       }
-      await this.noteDecision(link, "signed", last);
+      await this.noteDecision(link, "signed", r.decisionId);
       return { ok: true, wake: true };
     }
     const channel = { kind: "signed_link" as const, token: link.token };

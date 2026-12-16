@@ -4,6 +4,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { api, auth } from "@/lib/auth-client";
+import { answerWithPasskey } from "@/lib/touch";
+import type { ChallengeOptions } from "../../screens/approve/passkey";
 
 /** Links the WhatsApp number or Telegram account that was sent a code to the person signed in here. */
 export function Link() {
@@ -12,6 +14,9 @@ export function Link() {
   const [channel, setChannel] = useState<"whatsapp" | "telegram">("whatsapp");
   const [note, setNote] = useState<{ text: string; tone: "info" | "error" } | null>(null);
   const [busy, setBusy] = useState(false);
+  // The code typed and the number the server says it is for, waiting for the person's yes (step 24, F-02).
+  const [asked, setAsked] = useState<{ code: string; number: string; touch?: ChallengeOptions } | null>(null);
+  const [mine, setMine] = useState<Array<{ id: string; channel: "whatsapp" | "telegram"; number: string }>>([]);
 
   useEffect(() => {
     if (!session.isPending && !session.data) location.replace(`/sign-in?next=${encodeURIComponent("/link")}`);
@@ -26,14 +31,61 @@ export function Link() {
     else setNote({ text: "Choose your firm on the first page, then come back here.", tone: "error" });
   }, [session.data, active, firms.data]);
 
+  async function refresh() {
+    const r = await api<{ channels: typeof mine }>("/api/v1/channels");
+    if (r.ok) setMine(r.data.channels);
+    else setNote({ text: `Your linked numbers could not be read: ${r.error}`, tone: "error" });
+  }
+  useEffect(() => {
+    if (session.data && active) void refresh();
+  }, [session.data, active]);
+
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const code = String(new FormData(e.currentTarget).get("code") ?? "").trim();
     setBusy(true);
     setNote(null);
-    const r = await api<{ linked: true }>("/api/v1/channels/confirm", { method: "POST", body: { channel, code } });
+    const r = await api<{ linked: false; number: string; touch?: ChallengeOptions }>("/api/v1/channels/confirm", { method: "POST", body: { channel, code } });
     setBusy(false);
+    if (r.ok) setAsked({ code, number: r.data.number, touch: r.data.touch });
+    else setNote({ text: r.error, tone: "error" });
+  }
+  async function yes() {
+    if (!asked) return;
+    setBusy(true);
+    let touch: unknown;
+    try {
+      // Step 24 (F-28): someone who has a passkey touches it for this very number.
+      if (asked.touch) touch = await answerWithPasskey(asked.touch);
+    } catch (e) {
+      setBusy(false);
+      setAsked(null);
+      setNote({ text: (e as Error).message, tone: "error" });
+      return;
+    }
+    const r = await api<{ linked: true }>("/api/v1/channels/confirm", { method: "POST", body: { channel, code: asked.code, number: asked.number, touch } });
+    setBusy(false);
+    setAsked(null);
     setNote(r.ok ? { text: "Linked. Messages from that number now act as you, in your firm and role.", tone: "info" } : { text: r.error, tone: "error" });
+    await refresh();
+  }
+  async function remove(id: string) {
+    setBusy(true);
+    const r = await api<{ unlinked: true }>("/api/v1/channels/unlink", { method: "POST", body: { id } });
+    setBusy(false);
+    setNote(r.ok ? { text: "Removed. Messages from that number no longer act as you.", tone: "info" } : { text: r.error, tone: "error" });
+    await refresh();
+  }
+  const nameOf = (c: "whatsapp" | "telegram") => (c === "whatsapp" ? "WhatsApp number" : "Telegram account");
+
+  if (asked) {
+    return (
+      <Shell title={`Is this your ${nameOf(channel)}?`} description={`This code is for the ${nameOf(channel)} ending ${asked.number}. Once linked, whoever holds it can ask about the books and send documents as you.`}>
+        <p className="text-sm">If someone else sent you this code, stop here: it is their phone, not yours.</p>
+        <Button className="w-full" disabled={busy} onClick={yes}>Yes, it is mine. Link it</Button>
+        <Button variant="outline" className="w-full" disabled={busy} onClick={() => setAsked(null)}>No, do not link it</Button>
+      </Shell>
+    );
   }
 
   return (
@@ -52,8 +104,22 @@ export function Link() {
           <Input id="code" name="code" inputMode="numeric" autoComplete="one-time-code" maxLength={20} required />
         </div>
         <Note text={note?.text ?? null} tone={note?.tone} />
-        <Button type="submit" className="w-full" disabled={busy}>Link</Button>
+        <Button type="submit" className="w-full" disabled={busy}>Continue</Button>
       </form>
+      {mine.length ? (
+        <section className="space-y-2">
+          <h2 className="text-sm font-medium">Linked to you</h2>
+          <ul className="space-y-2 text-sm">
+            {mine.map((l) => (
+              <li key={l.id} className="flex items-center justify-between rounded-md border px-3 py-2">
+                <span>{nameOf(l.channel)} ending {l.number}</span>
+                <Button variant="outline" size="sm" disabled={busy} onClick={() => remove(l.id)} aria-label={`Remove ${nameOf(l.channel)} ending ${l.number}`}>Remove</Button>
+              </li>
+            ))}
+          </ul>
+          <p className="text-sm text-muted-foreground">Lost a phone or changed your number? Remove it here.</p>
+        </section>
+      ) : null}
       <Button variant="link" className="w-full" asChild><a href="/">Back</a></Button>
     </Shell>
   );

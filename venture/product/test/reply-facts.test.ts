@@ -22,6 +22,8 @@ const world = (over: Partial<DevWorld> = {}): DevWorld => ({
 /** The card statement says 990.10 where the books say 940.10: one break of 50.00. */
 const withBreak = () => world({ documents: agreeingDocuments().map((d) => (d.recon === "R03" ? { ...d, balance: "-990.10" } : d)) });
 const SCRIPT: CloseScript = {
+  "only a claim": [{ text: "Paid. The month is approved and signed." }],
+  "small talk": [{ text: "Which client and month do you mean?" }],
   "breaks": [{ toolCall: { name: "what_needs_me", args: M } }, { text: "The month looks fine." }],
   "breaks and links": [{ toolCall: { name: "what_needs_me", args: M } }, { toolCall: { name: "explain_balance", args: M } }, { text: "Sent for approval." }],
   "status then breaks": [{ toolCall: { name: "explain_balance", args: M } }, { toolCall: { name: "what_needs_me", args: M } }, { text: "All good." }],
@@ -34,6 +36,19 @@ async function worker(w: DevWorld) {
   await stub.setUp(SCRIPT, w);
   return stub;
 }
+
+describe("F-29 (step 24, Codex): the model alone says a month is approved, signed or paid", () => {
+  it("the reply says in code, beside it, that this chat can do none of that", async () => {
+    const w = await worker(world());
+    const r = await w.ask({ text: "only a claim", requestId: "r1" });
+    expect(r.answer).toContain("This chat cannot approve, sign, post or pay");
+    expect((await w.record()).posted).toEqual([]);
+  });
+  it("an answer that claims nothing of the kind is left alone", async () => {
+    const w = await worker(world());
+    expect((await w.ask({ text: "small talk", requestId: "r1" })).answer).toBe("Which client and month do you mean?");
+  });
+});
 
 describe("a break is always in the reply", () => {
   it("when the model also asks what is waiting in the same request, the reply still names the break and its amount", async () => {

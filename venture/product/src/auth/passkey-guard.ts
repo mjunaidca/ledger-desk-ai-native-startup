@@ -1,0 +1,76 @@
+// Step 24, finding F-01: changing a person's passkeys needs a touch of one they already have. Better Auth's
+// passkey plugin asks only for a session less than a day old to add one, and only a session to delete one
+// (@better-auth/passkey 1.7.30, read 16 December 2026), so a stolen session could add its own key and approve.
+// Finding F-19 is the same for people: an owner's or admin's stolen session could make a preparer a reviewer.
+// The touch travels with the very request it allows, in a header, and its challenge is used once.
+import type { BetterAuthPlugin } from "better-auth";
+import { APIError, createAuthEndpoint, createAuthMiddleware, getSessionFromCtx, sessionMiddleware } from "better-auth/api";
+import { z } from "zod";
+import { type AuthRecords, betterAuthChallenges, betterAuthPasskeys, createStepUp } from "./step-up";
+
+export const PASSKEY_PROOF = "x-passkey-proof";
+/** What a touch is for. One given for passkeys does not change people, nor the other way round. */
+const ACTS = { passkeys: "change-passkeys", people: "change-people" } as const;
+const GUARDED = new Map<string, keyof typeof ACTS>([
+  ["/passkey/verify-registration", "passkeys"],
+  ["/passkey/delete-passkey", "passkeys"],
+  ["/organization/invite-member", "people"],
+  ["/organization/update-member-role", "people"],
+  ["/organization/remove-member", "people"],
+]);
+
+/** The step-up over the sign-in records of the request being answered. */
+export function stepUpOf(context: unknown, baseURL: string) {
+  const { origin, hostname } = new URL(baseURL);
+  const records: AuthRecords = { $context: Promise.resolve(context as Awaited<AuthRecords["$context"]>) };
+  const passkeys = betterAuthPasskeys(records);
+  return { passkeys, stepUp: createStepUp({ rpID: hostname, origin, passkeys, challenges: betterAuthChallenges(records), now: () => new Date() }) };
+}
+/** The touch in the header, or null when it is missing or not JSON. */
+export function proofOf(header: string | null | undefined): unknown {
+  try {
+    return JSON.parse(header ?? "null");
+  } catch {
+    return null;
+  }
+}
+const Begin = z.union([z.object({ for: z.enum(["passkeys", "people"]) }), z.object({ for: z.literal("confirm-reviewer"), memberId: z.string().min(1).max(100) })]);
+
+export function passkeyGuard(baseURL: string) {
+  return {
+    id: "passkey-guard",
+    endpoints: {
+      beginPasskeyChange: createAuthEndpoint("/passkey-guard/begin", { method: "POST", body: Begin, use: [sessionMiddleware] }, async (ctx) => {
+        const purpose = ctx.body.for === "confirm-reviewer" ? `confirm-reviewer:${ctx.body.memberId}` : ACTS[ctx.body.for];
+        const began = await stepUpOf(ctx.context, baseURL).stepUp.begin(ctx.context.session.user.id, purpose);
+        if (!began.ok) throw new APIError("CONFLICT", { code: "NO_PASSKEY", message: "You have no passkey yet. Add your first one on the passkeys page." });
+        return ctx.json(began.options);
+      }),
+    },
+    hooks: {
+      before: [
+        {
+          matcher: (ctx) => GUARDED.has(ctx.path ?? ""),
+          handler: createAuthMiddleware(async (ctx) => {
+            const act = GUARDED.get(ctx.path ?? "") ?? "passkeys";
+            // Our own code calling Better Auth without a request is not a person at a browser. Nothing in src/ does it for people.
+            if (act === "people" && !ctx.request) return;
+            const session = await getSessionFromCtx(ctx, { disableCookieCache: true });
+            if (!session) throw new APIError("UNAUTHORIZED", { code: "UNAUTHORIZED", message: "Sign in first." });
+            const { passkeys, stepUp } = stepUpOf(ctx.context, baseURL);
+            // The first passkey has none before it to touch; the plugin still asks for a session less than a day old.
+            if (act === "passkeys" && (await passkeys.forUser(session.user.id)).length === 0) return;
+            const proof = proofOf(ctx.headers?.get(PASSKEY_PROOF));
+            if (!proof || !(await stepUp.finish(session.user.id, ACTS[act], proof)).ok) {
+              throw new APIError("FORBIDDEN", { code: "PASSKEY_TOUCH_NEEDED", message: "Touch a passkey you already have first. Nothing was changed." });
+            }
+          }),
+        },
+      ],
+    },
+  } satisfies BetterAuthPlugin;
+}
+
+// Assumed by Claude:
+// - A person who has lost every passkey cannot add one themselves. That is on purpose; the firm's way back in is the written procedure in venture/docs/security-review.md.
+// - A thief who holds a session less than a day old, of a person with no passkey yet, can still add the first one.

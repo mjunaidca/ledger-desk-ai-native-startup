@@ -6,16 +6,20 @@ import { memoryAdapter } from "better-auth/adapters/memory";
 import { type AuthOptions, createAuth, type LedgerAuth } from "../../src/auth/auth";
 import { type DoorStore, type FirmSeed, memoryStore } from "../../src/dsor/store";
 import type { Role } from "../../src/dsor/types";
-import { clientDocument } from "../mcp/connect";
+import { APP_ID, clientDocument } from "../mcp/connect";
 
 export const SECRET = "test-only-auth-secret-not-a-real-one-0123456789";
 export const BASE = "https://ledger.test";
+/** The one made-up person who may open a firm with no invitation. */
+export const FIRM_OWNER = "first-owner@example.test";
 export const PASSWORD = "made-up-password-123";
 
 type Row = Record<string, unknown>;
 
 export interface AuthWorld {
   auth: LedgerAuth;
+  /** The records behind it, for a test that needs the sign-in with other settings. */
+  database: AuthOptions["database"];
   store: DoorStore & { dump(): unknown };
   /** Better Auth's member rows, read fresh. */
   members(): Promise<Row[]>;
@@ -51,7 +55,7 @@ const backend = (): (() => Promise<AuthBackend>) | undefined => (globalThis as {
 export async function authWorld(): Promise<AuthWorld> {
   const make = backend();
   if (make) return overBackend(await make());
-  const db: Record<string, Row[]> = { user: [], session: [], account: [], verification: [], organization: [], member: [], invitation: [], passkey: [], jwks: [], oauthClient: [], oauthAccessToken: [], oauthRefreshToken: [], oauthConsent: [], oauthResource: [], oauthClientResource: [], oauthClientAssertion: [] };
+  const db: Record<string, Row[]> = { user: [], session: [], account: [], verification: [], organization: [], member: [], invitation: [], passkey: [], rateLimit: [], reviewerCheck: [], jwks: [], oauthClient: [], oauthAccessToken: [], oauthRefreshToken: [], oauthConsent: [], oauthResource: [], oauthClientResource: [], oauthClientAssertion: [] };
   const store = memoryStore();
   const invitations: AuthWorld["invitations"] = [];
   const extra = new Map<string, Pick<FirmSeed, "clients" | "assignments">>();
@@ -63,10 +67,13 @@ export async function authWorld(): Promise<AuthWorld> {
     extra.set(firmId, { ...kept, assignments });
     await store.seed({ firmId, exceptionLimit: "1000.00", members, clients: kept.clients, assignments });
   };
+  const database = memoryAdapter(db);
   const auth = createAuth({
-    database: memoryAdapter(db),
+    database,
+    knownApp: (id) => id === APP_ID,
     secret: SECRET,
     baseURL: BASE,
+    firmOwners: [FIRM_OWNER],
     membership: { changed: copy },
     clientDocument,
     sendInvitation: async (i) => void invitations.push({ email: i.email, invitationId: i.invitationId, role: i.role }),
@@ -78,7 +85,7 @@ export async function authWorld(): Promise<AuthWorld> {
     return new Headers({ cookie: cookieOf(res) });
   };
   return {
-    auth, store, invitations, signIn,
+    auth, database, store, invitations, signIn,
     members: async () => db.member!,
     async person(name) {
       const email = `${name.toLowerCase()}-${n++}@example.test`;
@@ -112,7 +119,7 @@ const cookie = (res: Response) => (res.headers.get("set-cookie") ?? "").split(";
 
 async function overBackend(b: AuthBackend): Promise<AuthWorld> {
   const invitations: AuthWorld["invitations"] = [];
-  const auth = createAuth({ database: b.database, secret: SECRET, baseURL: BASE, clientDocument, sendInvitation: async (i) => void invitations.push({ email: i.email, invitationId: i.invitationId, role: i.role }) });
+  const auth = createAuth({ database: b.database, knownApp: (id) => id === APP_ID, secret: SECRET, baseURL: BASE, firmOwners: [FIRM_OWNER], clientDocument, sendInvitation: async (i) => void invitations.push({ email: i.email, invitationId: i.invitationId, role: i.role }) });
   let n = 0;
   const signIn = async (email: string) => {
     const res = await auth.api.signInEmail({ body: { email, password: PASSWORD }, asResponse: true });
@@ -120,7 +127,7 @@ async function overBackend(b: AuthBackend): Promise<AuthWorld> {
     return new Headers({ cookie: cookie(res) });
   };
   return {
-    auth, store: b.store, invitations, signIn, members: b.members,
+    auth, database: b.database, store: b.store, invitations, signIn, members: b.members,
     async person(name) {
       const email = `${name.toLowerCase()}-${n++}-${Math.random().toString(36).slice(2, 8)}@example.test`;
       const res = await auth.api.signUpEmail({ body: { email, password: PASSWORD, name }, asResponse: true });

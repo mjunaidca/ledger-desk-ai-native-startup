@@ -166,6 +166,35 @@ describe("an expense told while the month waits for the signature", () => {
   });
 });
 
+describe("the books change between the signing link and the signature (step 24, F-22)", () => {
+  it("that balance is not signed; it is checked again, and a new link asks for what still agrees", async () => {
+    const r = await waiting();
+    await r.co.followLink((await r.view()).links.batch as string, "approve");
+    const before = await until(r.view, (v) => v.matter?.state === "waiting_signature" && !!v.links.signature);
+    await runInDurableObject(r.co, (o) => (o as unknown as { standInWorld: { books: { changeBalance(a: string, b: string): void } } }).standInWorld.books.changeBalance("10100", "1.23"));
+    expect(await r.co.followLink(before.links.signature as string, "sign")).toEqual({ ok: false, reason: "books_changed" });
+    expect((await r.view()).workpapers.filter((w) => w.signedBy)).toEqual([]);
+    const again = await until(r.view, (v) => v.matter?.state === "waiting_signature" && v.links.signature !== before.links.signature);
+    expect(await r.co.followLink(again.links.signature as string, "sign")).toEqual({ ok: true });
+    const done = await until(r.view, stateOf("finished"));
+    expect(done.workpapers.filter((w) => w.recon === "R01" && w.signedBy)).toEqual([]);
+    expect(done.workpapers.filter((w) => w.signedBy && w.booksMoved)).toEqual([]);
+    expect(done.workpapers.some((w) => w.signedBy)).toBe(true);
+  });
+});
+
+describe("a later balance moves (step 24, F-27, Codex)", () => {
+  it("none is signed, also not the ones before it", async () => {
+    const r = await waiting();
+    await r.co.followLink((await r.view()).links.batch as string, "approve");
+    const before = await until(r.view, (v) => v.matter?.state === "waiting_signature" && !!v.links.signature);
+    expect(before.workpapers.find((w) => w.recon === "R08")?.status).toBe("proved"); // It comes after R01 and others.
+    await runInDurableObject(r.co, (o) => (o as unknown as { standInWorld: { books: { changeBalance(a: string, b: string): void } } }).standInWorld.books.changeBalance("23100", "1.23"));
+    expect(await r.co.followLink(before.links.signature as string, "sign")).toEqual({ ok: false, reason: "books_changed" });
+    expect((await r.view()).workpapers.filter((w) => w.signedBy)).toEqual([]);
+  });
+});
+
 describe("when the month cannot take it", () => {
   it("a finished month: nothing is drafted, and the person is told", async () => {
     const r = await waiting();

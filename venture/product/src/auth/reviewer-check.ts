@@ -1,0 +1,91 @@
+// Step 24, finding F-17 (the founder's pick B, 16 December 2026): a reviewer approves and signs nothing until the
+// firm's owner has checked with them, in person or by phone, that the account and its passkey are theirs, and has
+// confirmed it here with the owner's own passkey touch. The approval page asks confirmedPasskeys on every press.
+//
+// A confirmation is for one membership and for the passkeys that were there at that moment. Once none of those is
+// left (a lost phone, a new one), it no longer counts and the owner confirms again. A passkey added later decides
+// nothing until the owner confirms again (F-24, found by Codex).
+import type { BetterAuthPlugin } from "better-auth";
+import { APIError, createAuthEndpoint, sessionMiddleware } from "better-auth/api";
+import { z } from "zod";
+import { PASSKEY_PROOF, proofOf, stepUpOf } from "./passkey-guard";
+import type { AuthRecords } from "./step-up";
+
+type Adapter = Awaited<AuthRecords["$context"]>["adapter"];
+type Row = Record<string, unknown>;
+const time = (v: unknown) => (v ? new Date(v as string | Date).getTime() : Number.NaN);
+const one = (db: Adapter, model: string, where: Record<string, string>) => db.findOne<Row>({ model, where: Object.entries(where).map(([field, value]) => ({ field, value })) });
+const passkeyTimes = async (db: Adapter, userId: string) => (await db.findMany<Row>({ model: "passkey", where: [{ field: "userId", value: userId }] })).map((p) => time(p.createdAt));
+
+/** The passkeys this member's confirmation covers: the ones that were there when the owner confirmed. */
+async function coveredPasskeys(db: Adapter, member: Row): Promise<string[]> {
+  const check = await one(db, "reviewerCheck", { memberId: String(member.id) });
+  if (!check || String(check.userId) !== String(member.userId)) return [];
+  const at = time(check.confirmedAt);
+  const keys = await db.findMany<Row>({ model: "passkey", where: [{ field: "userId", value: String(member.userId) }] });
+  return keys.filter((k) => time(k.createdAt) <= at).map((k) => String(k.credentialID));
+}
+
+/** The passkeys this person may decide with as a reviewer of this firm; none when not confirmed. Read from the records each time. */
+export async function confirmedPasskeys(auth: AuthRecords, firmId: string, userId: string): Promise<string[]> {
+  const { adapter } = await auth.$context;
+  const member = await one(adapter, "member", { organizationId: firmId, userId });
+  return member ? coveredPasskeys(adapter, member) : [];
+}
+
+export function reviewerCheck(baseURL: string) {
+  /** The firm this person is working in, when they are its owner. An admin is not enough: they came by an invitation too. */
+  async function ownFirm(db: Adapter, session: { user: { id: string }; session: unknown }): Promise<string> {
+    const firm = (session.session as { activeOrganizationId?: string | null }).activeOrganizationId;
+    const me = firm ? await one(db, "member", { organizationId: firm, userId: session.user.id }) : null;
+    if (!firm || me?.role !== "owner") throw new APIError("FORBIDDEN", { code: "OWNER_ONLY", message: "Only the firm's owner confirms reviewers." });
+    return firm;
+  }
+  return {
+    id: "reviewer-check",
+    schema: {
+      reviewerCheck: {
+        fields: {
+          memberId: { type: "string", required: true, unique: true },
+          userId: { type: "string", required: true },
+          confirmedBy: { type: "string", required: true },
+          confirmedAt: { type: "date", required: true },
+        },
+      },
+    },
+    endpoints: {
+      listReviewerChecks: createAuthEndpoint("/reviewer-check/list", { method: "GET", use: [sessionMiddleware] }, async (ctx) => {
+        const db = ctx.context.adapter;
+        const firm = await ownFirm(db, ctx.context.session);
+        const members = await db.findMany<Row>({ model: "member", where: [{ field: "organizationId", value: firm }, { field: "role", value: "reviewer" }] });
+        const out = [];
+        for (const m of members) {
+          const user = await one(db, "user", { id: String(m.userId) });
+          const added = (await passkeyTimes(db, String(m.userId))).filter(Number.isFinite).sort((a, b) => a - b);
+          out.push({ memberId: String(m.id), name: String(user?.name ?? ""), email: String(user?.email ?? ""), passkeysAdded: added.map((t) => new Date(t).toISOString()), confirmed: (await coveredPasskeys(db, m)).length > 0 });
+        }
+        return ctx.json(out);
+      }),
+      confirmReviewer: createAuthEndpoint("/reviewer-check/confirm", { method: "POST", body: z.object({ memberId: z.string().min(1).max(100) }), use: [sessionMiddleware] }, async (ctx) => {
+        const db = ctx.context.adapter;
+        const me = ctx.context.session.user.id;
+        const { memberId } = ctx.body;
+        const firm = await ownFirm(db, ctx.context.session);
+        // The time is taken before the passkeys are read, so one added during this request is not covered by it.
+        const confirmedAt = new Date();
+        const touched = await stepUpOf(ctx.context, baseURL).stepUp.finish(me, `confirm-reviewer:${memberId}`, proofOf(ctx.headers?.get(PASSKEY_PROOF)));
+        if (!touched.ok) throw new APIError("FORBIDDEN", { code: "PASSKEY_TOUCH_NEEDED", message: "Touch your own passkey to confirm this reviewer. Nothing was changed." });
+        const member = await one(db, "member", { id: memberId, organizationId: firm });
+        if (!member || member.role !== "reviewer" || String(member.userId) === me) throw new APIError("CONFLICT", { code: "NOT_A_REVIEWER", message: "That person is not a reviewer in this firm." });
+        if (!(await passkeyTimes(db, String(member.userId))).some((added) => added <= confirmedAt.getTime())) throw new APIError("CONFLICT", { code: "NO_PASSKEY", message: "They have no passkey yet. Ask them to add one, then confirm." });
+        await db.deleteMany({ model: "reviewerCheck", where: [{ field: "memberId", value: memberId }] });
+        await db.create({ model: "reviewerCheck", data: { memberId, userId: String(member.userId), confirmedBy: me, confirmedAt } });
+        return ctx.json({ confirmed: true });
+      }),
+    },
+  } satisfies BetterAuthPlugin;
+}
+
+// Assumed by Claude:
+// - Only the owner confirms. A firm whose owner is also its only reviewer needs a second account for reviewing, as the role table already says.
+// - A preparer later made a reviewer is confirmed then, not before.

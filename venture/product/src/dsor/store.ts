@@ -86,6 +86,8 @@ export interface StoredDocument {
   name: string;
   /** The proposal this document was first used as evidence for, once there is one. */
   usedBy?: string;
+  /** The member who sent it, as the door checked them when it arrived (step 24). Absent for older documents. */
+  sentBy?: string;
 }
 
 /** The worker's question about a received document, and the one answer a person gave it (step 21). */
@@ -142,7 +144,7 @@ export interface DoorStore {
   sourceConfirmed(firmId: string, clientId: string, month: string, fingerprint: string): Promise<boolean>;
   confirmMapping(firmId: string, clientId: string, mappingFingerprint: string, by: string): Promise<void>;
   mappingConfirmed(firmId: string, clientId: string, mappingFingerprint: string): Promise<boolean>;
-  saveDocument(firmId: string, clientId: string, doc: DocumentInput): Promise<StoredDocument>;
+  saveDocument(firmId: string, clientId: string, doc: DocumentInput, sentBy?: string): Promise<StoredDocument>;
   /** The earlier document with the same contents that was already used for an entry, if any. */
   documentBySha(firmId: string, clientId: string, sha256: string): Promise<StoredDocument | null>;
   /** The first document with this fingerprint received for this client (used or not); null when none was ever kept. Step 20. */
@@ -159,7 +161,8 @@ export interface DoorStore {
   workpaper(firmId: string, workpaperId: string): Promise<Workpaper | null>;
   /** The only two changes a workpaper allows: marking that the books moved, and the signature. */
   markBooksMoved(firmId: string, workpaperId: string): Promise<void>;
-  signWorkpaper(firmId: string, workpaperId: string, by: string, at: string): Promise<void>;
+  /** All of them in one step, or none. */
+  signWorkpapers(firmId: string, workpaperIds: string[], by: string, at: string): Promise<void>;
   proposalsFor(firmId: string, clientId: string, month: string): Promise<Proposal[]>;
   workpapersFor(firmId: string, clientId: string, month: string): Promise<Workpaper[]>;
   /** The human reviewers assigned to the client, in the order the firm listed them. */
@@ -313,9 +316,9 @@ export function memoryStore(saved?: unknown): DoorStore & { dump(): unknown } {
       confirmed.add(["mapping", firmId, clientId, mappingFingerprint].join("|"));
     },
     mappingConfirmed: async (firmId, clientId, mappingFingerprint) => confirmed.has(["mapping", firmId, clientId, mappingFingerprint].join("|")),
-    async saveDocument(firmId, clientId, doc) {
+    async saveDocument(firmId, clientId, doc, sentBy) {
       write();
-      const rec: StoredDocument = { documentId: id("doc"), firmId, clientId, sha256: doc.sha256, name: doc.name };
+      const rec: StoredDocument = { documentId: id("doc"), firmId, clientId, sha256: doc.sha256, name: doc.name, ...(sentBy ? { sentBy } : {}) };
       documents.push(rec);
       return copy(rec);
     },
@@ -360,10 +363,12 @@ export function memoryStore(saved?: unknown): DoorStore & { dump(): unknown } {
       const w = workpapers.get(workpaperId);
       if (w) w.booksMoved = true;
     },
-    async signWorkpaper(_firmId, workpaperId, by, at) {
+    async signWorkpapers(_firmId, workpaperIds, by, at) {
       write();
-      const w = workpapers.get(workpaperId);
-      if (w && !w.signedBy) (w.signedBy = by), (w.signedAt = at);
+      for (const id of workpaperIds) {
+        const w = workpapers.get(id);
+        if (w && !w.signedBy) (w.signedBy = by), (w.signedAt = at);
+      }
     },
     async proposalsFor(firmId, clientId, month) {
       return [...proposals.values()].filter((p) => p.firmId === firmId && p.clientId === clientId && p.month === month).map(plain);

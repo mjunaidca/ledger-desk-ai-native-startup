@@ -16,11 +16,14 @@ export interface ChannelRouteDeps {
   waitUntil?(p: Promise<unknown>): void;
 }
 
+/** An error's words for our log, with a Telegram bot's token taken out of any address in them (step 24, F-09). */
+export const withoutToken = (e: unknown) => String((e as Error)?.message ?? e).replace(/\/bot[^/\s]+/g, "/bot[token]");
+
 const MAX_BODY = 256_000;
 
 export function channelRoutes(d: ChannelRouteDeps): { handle(request: Request): Promise<Response | null> } {
   const run = async (messages: Inbound[]) => {
-    const all = Promise.all(messages.map((m) => d.handle(m).catch((e) => console.warn("A channel message failed:", String((e as Error).message)))));
+    const all = Promise.all(messages.map((m) => d.handle(m).catch((e) => console.warn("A channel message failed:", withoutToken(e)))));
     if (d.waitUntil) d.waitUntil(all);
     else await all;
   };
@@ -36,7 +39,8 @@ export function channelRoutes(d: ChannelRouteDeps): { handle(request: Request): 
         try {
           return Response.json(await d.connectTelegram(), { headers: { "cache-control": "no-store" } });
         } catch (e) {
-          return Response.json({ error: String((e as Error).message) }, { status: 502 });
+          console.warn("Telegram could not be connected:", withoutToken(e));
+          return Response.json({ error: "Telegram could not be connected. The Worker's log says why." }, { status: 502 });
         }
       }
       if (request.method !== "POST" || (url.pathname !== "/channels/whatsapp" && url.pathname !== "/channels/telegram")) return null;

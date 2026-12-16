@@ -125,6 +125,18 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
     this.ctx.storage.kv.put(`hook:${id}`, { ...now, after: to });
     return true;
   }
+  /** Step 24 (F-15): read and write with no await between, so of two rounds asking at once one gets it. */
+  async hookClaim(firmId: string, id: string, holder: string, now: number, until: number): Promise<boolean> {
+    this.own(firmId);
+    const held = this.ctx.storage.kv.get<{ holder: string; until: number }>(`hookheld:${id}`);
+    if (held && held.holder !== holder && held.until > now) return false;
+    this.ctx.storage.kv.put(`hookheld:${id}`, { holder, until });
+    return true;
+  }
+  async hookRelease(firmId: string, id: string, holder: string): Promise<void> {
+    this.own(firmId);
+    if (this.ctx.storage.kv.get<{ holder: string }>(`hookheld:${id}`)?.holder === holder) this.ctx.storage.kv.delete(`hookheld:${id}`);
+  }
   async hookList(firmId: string): Promise<Hook[]> {
     this.own(firmId);
     return [...this.ctx.storage.kv.list<Hook>({ prefix: "hook:" })].map(([, h]) => h);

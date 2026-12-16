@@ -1,0 +1,31 @@
+Wed Dec 16 15:35:19 UTC 2026
+--- home
+200
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ledger Desk</title>
+    <script type="module" crossorigin src="/assets/index-B6iZUoow.js"></script>
+    <link rel="stylesheet" crossorigin hr
+--- me, signed out
+401
+{"error":"Not signed in."}
+--- mcp, no token
+401
+{"jsonrpc":"2.0","error":{"code":-32000,"message":"missing authorization header"},"id":null}
+--- sign-up without an invitation
+403
+{"code":"INVITATION_NEEDED","message":"Accounts are by invitation only. Open the invitation link you were sent, and use the email it was sent to."}
+--- an unknown AI app
+403
+{"code":"APP_NOT_KNOWN","message":"During the pilot only Claude and ChatGPT can connect to Ledger Desk. Nothing was connected."}
+--- ChatGPT's address
+302
+
+--- disconnect, signed out
+401
+{"message":"Unauthorized","code":"UNAUTHORIZED"}
+--- wrong password, five times
+401 401 401 401 401 

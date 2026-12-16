@@ -30,7 +30,8 @@ export default defineConfig(({ mode }) => {
     worker: {
       name: WORKER,
       compatibilityDate: "2026-12-01",
-      compatibilityFlags: ["nodejs_compat"],
+      // Step 24 (F-12): a fetch to a name in our own zone goes through Cloudflare's front door, never straight to an origin.
+      compatibilityFlags: ["nodejs_compat", "global_fetch_strictly_public"],
       entrypoint: "src/index.ts",
       observability: { enabled: true },
       // Staging serves the sign-in screens (web/dist, built by wrangler.config.ts). The Worker answers first on every

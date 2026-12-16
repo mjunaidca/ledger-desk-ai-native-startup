@@ -14,15 +14,18 @@ async function setUp() {
   const base = firmSeed(FIRM_A);
   await w.store.seed({ ...base, members: [...base.members, { userId: VIEWER.userId, role: "viewer", kind: "human" }], assignments: [...base.assignments, { userId: VIEWER.userId, clientId: CLIENT_1 }] });
   const started: MonthKey[] = [];
-  const deps = { store: w.store, start: async (key: MonthKey) => { started.push(key); return { started: true as const, workflowId: "close-test" }; } };
-  return { deps, started };
+  const by: string[] = [];
+  const deps = { store: w.store, start: async (key: MonthKey, who: string) => { started.push(key); by.push(who); return { started: true as const, workflowId: "close-test" }; } };
+  return { deps, started, by };
 }
 
 describe("a person starts a month only with a role that may, for a client they are assigned to", () => {
   it("a reviewer and a preparer assigned to the client start it, in their own firm", async () => {
-    const { deps, started } = await setUp();
+    const { deps, started, by } = await setUp();
     expect((await startMonthAs(deps, REVIEWER, CLIENT_1, MONTH)).started).toBe(true);
     expect((await startMonthAs(deps, PREPARER, CLIENT_1, MONTH)).started).toBe(true);
+    // Who started it goes with it (step 24, F-14).
+    expect(by).toEqual([REVIEWER.userId, PREPARER.userId]);
     expect(started).toEqual([{ firmId: FIRM_A, clientId: CLIENT_1, month: MONTH }, { firmId: FIRM_A, clientId: CLIENT_1, month: MONTH }]);
   });
 

@@ -25,19 +25,23 @@ const AUTH_SQL = readFileSync(decodeURIComponent(new URL("../../src/auth/postgre
 const path = (p: string) => decodeURIComponent(new URL(p, import.meta.url).pathname);
 const CONNECTOR = path("../../src/auth/connector-schema.generated.sql");
 const CONNECTOR_WALLS = readFileSync(path("../../src/auth/connector.sql"), "utf8");
+const LIMITS = path("../../src/auth/step24-schema.generated.sql");
+const LIMITS_WALLS = readFileSync(path("../../src/auth/step24.sql"), "utf8");
 const GENERATED = decodeURIComponent(new URL("../../src/auth/schema.generated.sql", import.meta.url).pathname);
 
 /** A fresh database with sign-in's tables, as a deploy would make it. */
 async function withSignIn() {
   const db = await freshLedger();
   const owner = db.ownerPool;
-  // Step 20's tables as staging has them, then what Better Auth's own migration plan says is still missing.
+  // Step 20's and 21's tables as staging has them, then what Better Auth's own migration plan says is still missing.
   await owner.query(readFileSync(GENERATED, "utf8"));
   await owner.query(AUTH_SQL);
+  await owner.query(readFileSync(CONNECTOR, "utf8"));
+  await owner.query(CONNECTOR_WALLS);
   const plan = await getMigrations(createAuth({ database: owner, secret: SECRET, baseURL: BASE }).options);
   const sql = await plan.compileMigrations();
   await owner.query(sql);
-  await owner.query(CONNECTOR_WALLS);
+  await owner.query(LIMITS_WALLS);
   // Sign-in's own login: a role that acts as ledger_auth, as the Worker's second connection does.
   await owner.query("DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'ledger_auth_login') THEN CREATE ROLE ledger_auth_login LOGIN NOINHERIT; END IF; END $$");
   await owner.query("GRANT ledger_auth TO ledger_auth_login WITH INHERIT FALSE, SET TRUE");
@@ -63,16 +67,21 @@ async function withSignIn() {
 await import("../tenant/tenant.test");
 // The passkey touch over the same database: the single-use challenge depends on the delete count Postgres reports.
 await import("../tenant/step-up.test");
+// The guessing limit and the passkey guard (step 24): both count on what Postgres does with tries at the same moment.
+await import("../tenant/sign-in-limits.test");
+await import("../tenant/passkey-guard.test");
+await import("../tenant/invite-only.test");
+await import("../tenant/reviewer-check.test");
 // Connecting an AI app, over the same database and the same roles as on Cloudflare.
 await import("../mcp/sign-in.test");
 
 describe("sign-in's tables in Postgres", () => {
   it("the committed files are what Better Auth itself makes, and nothing is missing after them", async () => {
     const { sql, db } = await withSignIn();
-    const made = `-- Made by Better Auth's own migration plan (better-auth, mcp and cimd 1.7.30) over step 20's tables. Never edit by hand: test/native/auth-postgres.node.ts checks it.\n${sql}`.trim() + "\n";
+    const made = `-- Made by Better Auth's own migration plan (better-auth, mcp and cimd 1.7.30) over step 20's and 21's tables. Never edit by hand: test/native/auth-postgres.node.ts checks it.\n${sql}`.trim() + "\n";
     // After a Better Auth upgrade: WRITE_AUTH_SCHEMA=1 npm run test:ledger rewrites the file, and the diff shows what changed.
-    if (process.env.WRITE_AUTH_SCHEMA === "1") writeFileSync(CONNECTOR, made);
-    const committed = (() => { try { return readFileSync(CONNECTOR, "utf8"); } catch { return ""; } })();
+    if (process.env.WRITE_AUTH_SCHEMA === "1") writeFileSync(LIMITS, made);
+    const committed = (() => { try { return readFileSync(LIMITS, "utf8"); } catch { return ""; } })();
     expect(committed).toBe(made);
     const left = await getMigrations(createAuth({ database: db.ownerPool, secret: SECRET, baseURL: BASE }).options);
     expect([left.toBeCreated, left.toBeAdded]).toEqual([[], []]);
@@ -87,7 +96,7 @@ describe("sign-in's tables in Postgres", () => {
 
   it("the door's role cannot read a password hash, a session token or a passkey", async () => {
     const { db } = await withSignIn();
-    for (const t of ["user", "session", "account", "verification", "passkey", "member", "organization", "invitation"]) {
+    for (const t of ["user", "session", "account", "verification", "passkey", "member", "organization", "invitation", "rateLimit", "reviewerCheck"]) {
       const r = await db.asAppOfFirm(`SELECT * FROM "${t}"`, [], "any-firm");
       expect(r.ok, t).toBe(false);
     }

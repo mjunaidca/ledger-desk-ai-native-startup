@@ -13,7 +13,12 @@ import { APIError, createAuthMiddleware } from "better-auth/api";
 import { jwt, organization } from "better-auth/plugins";
 import { createAccessControl } from "better-auth/plugins/access";
 import { clientDocumentFetch } from "./client-document";
-import { FIRM_CLAIM, FIRM_SHOWN, SCOPE } from "./connector";
+import { FIRM_CLAIM, FIRM_SHOWN, SCOPE, YES_CLAIM } from "./connector";
+import { connectedApps, knownApp, type StopNotices } from "./known-apps";
+import { inviteOnly } from "./invite-only";
+import { passkeyGuard } from "./passkey-guard";
+import { reviewerCheck } from "./reviewer-check";
+import { signInLimit } from "./sign-in-limit";
 import { FIRM_ROLES, type FirmRole } from "./roles";
 
 /**
@@ -52,6 +57,12 @@ export interface AuthOptions {
   /** Sends an invitation. The product logs the link to the inviter until email is set up; tests collect it. */
   sendInvitation?(i: { email: string; invitationId: string; firmName: string; role: string }): Promise<void>;
   membership?: MembershipCopy;
+  /** Emails that may open an account and a firm with no invitation (step 24, F-23). None when left out. */
+  firmOwners?: readonly string[];
+  /** Which AI apps may connect; Claude and ChatGPT when left out (step 24, F-21). Tests name their made-up one. */
+  knownApp?(id: unknown): boolean;
+  /** Called for each of a person's firms when they disconnect their AI apps. */
+  stopNotices?: StopNotices;
   /** Reads the public document an AI app names itself with (step 21). Tests give their own. */
   clientDocument?(input: RequestInfo | URL, init?: RequestInit): Promise<Response>;
 }
@@ -82,6 +93,11 @@ export function createAuth(o: AuthOptions) {
     emailAndPassword: { enabled: true, minPasswordLength: 12 },
     // A session cached in a cookie could outlive a removed membership; every request reads the database.
     session: { cookieCache: { enabled: false } },
+    // Step 24 (F-18): on always. Better Auth turns it on by itself only where NODE_ENV says production, which a
+    // Worker does not. Kept in the database, because each copy of the Worker has its own memory. Cloudflare sets
+    // cf-connecting-ip itself, so a caller cannot choose it; any other address header is ignored.
+    rateLimit: { enabled: true, storage: "database" },
+    advanced: { ipAddress: { ipAddressHeaders: ["cf-connecting-ip"] } },
     hooks: {
       // Step 21 (the founder's answer, 15 December 2026): a connection stays until the person disconnects it or
       // leaves it unused for 30 days, so an AI app that asks only for `ledger` still gets a refresh token. ChatGPT
@@ -113,6 +129,14 @@ export function createAuth(o: AuthOptions) {
       // The docs describe a passkey "step-up", but it ships only in 1.8 beta (checked 14 December 2026).
       // The approval page builds its own step-up on these same passkey records (src/auth/step-up.ts).
       passkey({ rpName: "Ledger Desk" }),
+      signInLimit(),
+      // Step 24 (F-17, F-23): no open sign-up, and the owner confirms each reviewer before they decide anything.
+      inviteOnly(o.firmOwners ?? []),
+      reviewerCheck(o.baseURL),
+      // Step 24 (F-21): only the AI apps we know, and a way to end every connection.
+      connectedApps(o.knownApp ?? knownApp, o.stopNotices),
+      // Step 24 (F-01, F-19): who is in the firm changes only with a passkey touch; and once a person has a passkey, adding or deleting one needs a touch of it.
+      passkeyGuard(o.baseURL),
       // Step 21: AI apps sign a person in here and get a token for /mcp only. Read 15 December 2026:
       // better-auth.com/docs/plugins/mcp, claude.com/docs/connectors/building/authentication and
       // developers.openai.com/plugins/build/auth. Both apps name themselves with a public document, so open
@@ -133,7 +157,13 @@ export function createAuth(o: AuthOptions) {
           shouldRedirect: ({ session }) => !activeFirm(session),
           consentReferenceId: ({ session }) => firmToConnect(session),
         },
-        customAccessTokenClaims: ({ referenceId }) => ({ [FIRM_CLAIM]: referenceId }),
+        // Better Auth does not say here which app asks, so the token names every yes of this person in this firm;
+        // the connector then looks for this app's own among them (step 24, F-25).
+        customAccessTokenClaims: async ({ referenceId, user }) => {
+          const adapter = (await tryGetCurrentAuthEndpointContext())?.context.adapter;
+          const yeses = adapter && user && referenceId ? await adapter.findMany<{ id: string }>({ model: "oauthConsent", where: [{ field: "userId", value: user.id }, { field: "referenceId", value: referenceId }] }) : [];
+          return { [FIRM_CLAIM]: referenceId, [YES_CLAIM]: yeses.map((y) => y.id) };
+        },
       }),
       cimd({ fetchClientMetadataResource: o.clientDocument ?? clientDocumentFetch((i, init) => fetch(i, init)), metadataProfile: "mcp-2026-07-28" }),
     ],

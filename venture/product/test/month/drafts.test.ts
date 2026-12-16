@@ -20,8 +20,10 @@ describe("a reviewer's marks in the firm's coordinator", () => {
   it("another firm's ID is refused by this firm's object, to read and to write", async () => {
     const co = open("firm-drafts-a");
     await co.draftChange("firm-drafts-a", "u-rev", "client-1", "2026-12", { p1: "ok" }, ["p1"]);
-    await expect(co.draftGet("firm-drafts-b", "u-rev", "client-1", "2026-12")).rejects.toThrow(/another firm/);
-    await expect(co.draftChange("firm-drafts-b", "u-rev", "client-1", "2026-12", { p1: "q" }, ["p1"])).rejects.toThrow(/another firm/);
+    // Each call is awaited inside its own function: a refused call to a Durable Object handed straight to expect() was
+    // also reported as unhandled, so `npm test` stopped before the database tests (found in step 24).
+    await expect((async () => await co.draftGet("firm-drafts-b", "u-rev", "client-1", "2026-12"))()).rejects.toThrow(/another firm/);
+    await expect((async () => await co.draftChange("firm-drafts-b", "u-rev", "client-1", "2026-12", { p1: "q" }, ["p1"]))()).rejects.toThrow(/another firm/);
     expect(await co.draftGet("firm-drafts-a", "u-rev", "client-1", "2026-12")).toEqual({ p1: "ok" });
   });
   it("two screens changing different entries at once both keep their marks, and null clears one (Codex review, 15 December 2026)", async () => {

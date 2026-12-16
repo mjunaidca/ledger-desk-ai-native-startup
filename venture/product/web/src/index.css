@@ -1,5 +1,7 @@
 /* Tailwind v4 with shadcn/ui neutral colours (ui.shadcn.com/r/colors/neutral.json, cssVarsV4, fetched 14 December 2026). */
 @import "tailwindcss";
+/* Each screen is built from its own folder, so the card they share has to be named here (step 24: it had no styles on the approval page). */
+@source "../screens";
 
 @custom-variant dark (&:is(.dark *));
 

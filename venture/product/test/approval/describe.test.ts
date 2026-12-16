@@ -122,6 +122,23 @@ describe("the approval pages show the entries", () => {
     expect(describeLink(claims({ kind: "workpapers" }), month()).entries).toEqual([]);
   });
 
+  // Step 24, F-20: the page showed only the AI's version of a receipt, and account codes without names.
+  it("each entry comes with its own document, who sent it and the accounts' names", () => {
+    const p1 = entry("p1", "PENDING_APPROVAL");
+    p1.entry.evidenceIds = ["doc_7"];
+    const documents = [{ documentId: "doc_7", name: "fuel.jpg", sha256: "a".repeat(64), from: "Sample Owner (client)" }, { documentId: "doc_8", name: "other.jpg", sha256: "b".repeat(64), from: null }];
+    const d = describeLink(claims({ kind: "batch" }), month({ proposals: [p1], documents, accounts: { "51100": "Fuel", "21100": "Company card" } }));
+    expect(d.entries[0]!.documents).toEqual([{ name: "fuel.jpg", sha256: "a".repeat(64), from: "Sample Owner (client)" }]);
+    expect(d.entries[0]!.lines).toEqual([{ account: "51100", amount: "50.00", name: "Fuel" }, { account: "21100", amount: "-50.00", name: "Company card" }]);
+  });
+  it("an entry with no document, or whose document is not on record, says it has none, and an unknown account says so", () => {
+    const p2 = entry("p2", "PENDING_APPROVAL");
+    p2.entry.evidenceIds = ["doc_gone"];
+    const d = describeLink(claims({ kind: "batch" }), month({ proposals: [entry("p1", "PENDING_APPROVAL"), p2], documents: [], accounts: { "51100": "Fuel" } }));
+    expect(d.entries.map((e) => e.documents)).toEqual([[], []]);
+    expect(d.entries[0]!.lines[1]!.name).toBe("name not found");
+  });
+
   it("an entry the link names that is not in the month says so", () => {
     const d = describeLink(claims({ kind: "exception", proposalId: "p9" }), month());
     expect(d.lines).toContain("Entry p9 is not in this month's record. Do not approve; tell us.");

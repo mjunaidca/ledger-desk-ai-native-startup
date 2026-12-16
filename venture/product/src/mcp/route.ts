@@ -5,7 +5,7 @@ import type { DoorStore } from "../dsor/store";
 import type { Caller } from "../dsor/types";
 import { answerMcp, type Connection } from "./server";
 
-export function connectorRoute(p: { auth: LedgerAuth; store: DoorStore; connection(person: Caller): Connection }) {
+export function connectorRoute(p: { auth: LedgerAuth; store: DoorStore; connection(person: Caller, stands: () => Promise<boolean>): Connection }) {
   return {
     async handle(request: Request): Promise<Response | null> {
       if (new URL(request.url).pathname !== "/mcp") return null;
@@ -13,7 +13,7 @@ export function connectorRoute(p: { auth: LedgerAuth; store: DoorStore; connecti
       if (!who.ok) return who.response;
       // Nothing is kept between calls, so there is no stream to open and no session to end.
       if (request.method !== "POST") return new Response(null, { status: 405, headers: { allow: "POST" } });
-      const res = await answerMcp(request, p.connection(who.person));
+      const res = await answerMcp(request, p.connection(who.person, who.stands));
       // The answer may be a stream that a tool is still writing. It is read to its end here, because the
       // database connections of this request are closed as soon as this returns.
       return new Response(await res.arrayBuffer(), res);

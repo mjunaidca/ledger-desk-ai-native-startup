@@ -5,7 +5,7 @@ import type { EntryItem } from "../../../src/needs/view";
 
 const chip = (tone: "warn" | "plain") => `inline-flex rounded-full px-2 py-0.5 text-xs font-semibold ${tone === "warn" ? "bg-amber-100 text-amber-900" : "border border-[var(--color-border-primary,#d4d4d8)] bg-transparent"}`;
 
-export function EntryCard({ e, tone, children }: { e: EntryItem; tone?: "ok" | "q"; children?: ReactNode }) {
+export function EntryCard({ e, tone, children, documentHref }: { e: EntryItem; /** Where a document opens; the approval page gives it. */ documentHref?: (sha256: string) => string; tone?: "ok" | "q"; children?: ReactNode }) {
   return (
     <article className={`flex flex-col gap-2 rounded-xl border border-[var(--color-border-primary,#e4e4e7)] p-4 ${tone === "ok" ? "bg-emerald-50" : tone === "q" ? "bg-amber-50" : ""}`}>
       <div className="flex items-start justify-between gap-3">
@@ -25,13 +25,19 @@ export function EntryCard({ e, tone, children }: { e: EntryItem; tone?: "ok" | "
         <tbody>
           {e.lines.map((l, i) => (
             <tr key={`${l.account}-${i}`}>
-              <td>{l.account}</td>
+              <td>{l.account}{l.name ? ` ${l.name}` : ""}</td>
               <td className="text-right">{l.amount.startsWith("-") ? "" : l.amount}</td>
               <td className="text-right">{l.amount.startsWith("-") ? l.amount.slice(1) : ""}</td>
             </tr>
           ))}
         </tbody>
       </table>
+      {/* The document itself, so the reviewer compares it with the entry (step 24, F-20): everything above is the AI's reading of it. */}
+      {e.documents && documentHref ? (e.documents.length === 0 ? <p className="m-0 text-amber-900">No document is kept with this entry. Ask for one before you approve it.</p> : (
+        <ul className="m-0 flex list-none flex-col gap-1 p-0 text-sm">
+          {e.documents.map((d) => <li key={d.sha256}><a className="underline" href={documentHref(d.sha256)} target="_blank" rel="noopener noreferrer">Open the document: {d.name}</a>, {d.from ? `sent by ${d.from}` : "sender not recorded"}. Compare the vendor, date and amount.</li>)}
+        </ul>
+      )) : null}
       {e.duplicateOf ? <p className="m-0 text-amber-900">This may already be recorded ({e.duplicateOf}). Approve it only if it is another cost.</p> : null}
       {children}
     </article>

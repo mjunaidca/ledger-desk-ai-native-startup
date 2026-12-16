@@ -10,18 +10,21 @@
 // Each request gets its own connections, closed when it is answered. Nothing here decides who may do
 // what: the tenant module, the role table, the door and the coordinator do, as tested in their own files.
 import type { FirmCoordinator } from "./month/coordinator";
-import { addSampleClient } from "./sample/add";
+import { addSampleClient, sampleMonth } from "./sample/add";
 import { apiV1 } from "./api/v1";
 import { describeLink } from "./approval/describe";
 import { approvalPage } from "./approval/page";
 import { createAuth, type LedgerAuth } from "./auth/auth";
 import { betterAuthChallenges, betterAuthPasskeys, createStepUp } from "./auth/step-up";
+import { ownersFrom } from "./auth/invite-only";
+import { confirmedPasskeys } from "./auth/reviewer-check";
 import { resolveCaller } from "./auth/tenant";
 import { connectorRoute } from "./mcp/route";
 import { clientDocumentVia, receiveVia } from "./channels/client-document";
 import { handleInbound } from "./channels/handle";
 import type { Channel } from "./channels/inbound";
-import { confirmLink } from "./channels/links";
+import { touchedLinking } from "./channels/link-touch";
+import { myLinks, unlinkMine } from "./channels/links";
 import { postgresChannelStore } from "./channels/postgres-store";
 import { channelRoutes } from "./channels/routes";
 import { authPoolOver } from "./db/auth-connection";
@@ -30,13 +33,14 @@ import { chooseAdapter, nativeLedgerAdapter } from "./dsor/adapters";
 import { r2Keep, telegramConnect, telegramMedia, telegramSend, whatsappMedia, whatsappSend, whisperTranscribe } from "./dsor/adapters/channels/messaging";
 import { createDoor } from "./dsor/door";
 import { postgresStore } from "./dsor/records/postgres-store";
-import type { Caller } from "./dsor/types";
+import type { AccountBalance, Caller } from "./dsor/types";
 import type { MonthKey } from "./month/contract";
 import { matterIdFor } from "./month/ids";
 import { startMonthAs, startMonthIn } from "./month/start";
 import { postgresCaseFile } from "./ssor/postgres-case-file";
 import { transitionsOver } from "./mcp/transitions";
 import { hooksOf } from "./mcp/deliver-in";
+import { dropHooksOf } from "./mcp/webhooks";
 import { admittedRules } from "./rules/admitted";
 import type { CloseReply } from "./worker/contract";
 
@@ -114,7 +118,7 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
       const records = recordsOver(recordsUrl);
       let later: Promise<unknown> | undefined;
       try {
-        const auth: LedgerAuth = createAuth({ database: authDb as never, secret: authSecret, baseURL: origin });
+        const auth: LedgerAuth = createAuth({ database: authDb as never, secret: authSecret, baseURL: origin, firmOwners: ownersFrom(env.FIRM_OWNERS), stopNotices: (firmId, userId) => dropHooksOf(hooksOf(env.COORDINATOR.get(env.COORDINATOR.idFromName(`firm:${firmId}`))), firmId, userId) });
         const store = postgresStore(records);
         const caller = (headers: Headers) => resolveCaller(auth, headers, store);
         const assigned = (firmId: string, userId: string, clientId: string) => store.assigned(firmId, userId, clientId);
@@ -123,6 +127,19 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
         const chat = (person: Caller, desk: { clientId: string; month: string }, conversation: string, input: { text: string; requestId: string }) =>
           (env.CLOSE_WORKER.get(env.CLOSE_WORKER.idFromName(conversation)) as unknown as Chat).askAsIn(person, { firmId: person.firmId, ...desk }, input);
         const channels = postgresChannelStore(records);
+
+        const wa = on.whatsapp ? { token: env.WHATSAPP_TOKEN!, phoneNumberId: env.WHATSAPP_PHONE_NUMBER_ID!, version: env.WHATSAPP_GRAPH_VERSION || DEFAULT_GRAPH_VERSION, fetch: outboundFetch } : null;
+        const tg = on.telegram ? { token: env.TELEGRAM_BOT_TOKEN!, fetch: outboundFetch } : null;
+        const off = (channel: Channel) => new Error(`${channel} is not set up on this Worker.`);
+        const sendOn = async (channel: Channel, to: string, text: string): Promise<void> => {
+          if (channel === "whatsapp" && wa) return whatsappSend(wa)(to, text);
+          if (channel === "telegram" && tg) return telegramSend(tg)(to, text);
+          throw off(channel);
+        };
+
+        const passkeys = betterAuthPasskeys(auth);
+        const stepUp = createStepUp({ rpID: new URL(origin).hostname, origin, passkeys, challenges: betterAuthChallenges(auth), now: () => new Date() });
+        const linking = touchedLinking({ store: channels, send: sendOn, appOrigin: origin, passkeys, stepUp, now: () => Date.now() });
 
         const api = apiV1({
           origin,
@@ -136,21 +153,31 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
             const co = coordinator(firmId);
             return { brief: (key: MonthKey) => co.brief(key), openPages: (key: MonthKey) => co.openPages(key), stop: (by: string) => co.stop(by) };
           },
-          start: (person, clientId, month) => startMonthAs({ store, start: (key) => startMonthIn(env, key) }, person, clientId, month),
-          confirmChannel: (person, channel, code) => confirmLink(channels, person, channel, code, Date.now()),
+          start: (person, clientId, month) => startMonthAs({ store, start: (key, by) => startMonthIn(env, key, by) }, person, clientId, month),
+          previewChannel: linking.preview,
+          confirmChannel: linking.confirm,
+          myChannels: (person) => myLinks(channels, person),
+          unlinkChannel: (person, id) => unlinkMine(channels, person, id),
           chat,
         });
 
         const page = approvalPage({
           origin,
           caller,
-          stepUp: createStepUp({ rpID: new URL(origin).hostname, origin, passkeys: betterAuthPasskeys(auth), challenges: betterAuthChallenges(auth), now: () => new Date() }),
+          stepUp,
           linkSecret,
           now: () => Date.now(),
           assigned,
+          confirmed: (firmId, userId) => confirmedPasskeys(auth, firmId, userId),
           follow: (firmId, token, decision) => coordinator(firmId).followLink(token, decision),
           resume: (firmId, month, by) => coordinator(firmId).resumeMonth({ firmId, ...month }, by),
           stillOpen: async (firmId, month, token) => (await coordinator(firmId).openPages({ firmId, ...month })).some((p) => p.token === token),
+          // Only a document this client of this firm received; its file is found by the session's firm, never by the address alone.
+          document: async (firmId, clientId, sha256) => {
+            if (!(await store.receivedDocument(firmId, clientId, sha256))) return null;
+            const kept = await env.EVIDENCE?.get(`evidence/${firmId}/${clientId}/${sha256}`);
+            return kept ? new Uint8Array(await kept.arrayBuffer()) : null;
+          },
           // What the reviewer decides, read from the month's own records (stage 8k): balances, breaks left out, entries and the AI preparer's words.
           describe: async (firmId, c) => {
             const key = { firmId, clientId: c.clientId, month: c.month };
@@ -160,7 +187,18 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
               await postgresCaseFile(records).records(firmId, matterIdFor(key)),
             ];
             const said = caseRecords.map((r) => r.body as { step?: string; said?: unknown }).findLast((b) => b?.step === "prepare-entries" && typeof b.said === "string")?.said as string | undefined;
-            return describeLink(c, { workpapers, proposals, ...(said !== undefined ? { said } : {}) });
+            // Step 24 (F-20): the documents behind the entries, who sent each, and the accounts' names, read as this reviewer.
+            const { adapter } = await auth.$context;
+            const senders = new Map<string, string>();
+            const kept = await store.documentsFor(firmId, c.clientId);
+            for (const id of new Set(kept.flatMap((d) => (d.sentBy ? [d.sentBy] : [])))) {
+              const member = await store.member(firmId, id);
+              const user = member?.kind === "human" ? await adapter.findOne<{ name: string }>({ model: "user", where: [{ field: "id", value: id }] }) : null;
+              senders.set(id, user ? `${user.name} (${member?.role})` : member?.kind === "ai" ? "the AI preparer, from a message" : "someone no longer in the firm");
+            }
+            const books = await door.read({ userId: c.reviewerId, firmId, role: "reviewer", kind: "human" }, { clientId: c.clientId, month: c.month, what: "trial_balance" });
+            const accounts = books.ok ? Object.fromEntries((books.value.data as AccountBalance[]).map((a) => [a.account, a.name])) : {};
+            return describeLink(c, { workpapers, proposals, accounts, documents: kept.map((d) => ({ documentId: d.documentId, name: d.name, sha256: d.sha256, from: d.sentBy ? senders.get(d.sentBy)! : null })), ...(said !== undefined ? { said } : {}) });
           },
         });
 
@@ -177,8 +215,8 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
         const connector = connectorRoute({
           auth,
           store,
-          connection: (person) => ({
-            person, store, door, linkSecret, origin,
+          connection: (person, stands) => ({
+            person, stands, store, door, linkSecret, origin,
             rulebookVersion: admittedRules().version,
             now: () => new Date(),
             desk: (clientId, month) => {
@@ -192,7 +230,7 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
               const kept = await env.EVIDENCE?.get(`evidence/${person.firmId}/${clientId}/${sha256}`);
               return kept ? new Uint8Array(await kept.arrayBuffer()) : null;
             },
-            startMonth: (clientId, month) => startMonthAs({ store, start: (key) => startMonthIn(env, key) }, person, clientId, month),
+            startMonth: (clientId, month) => startMonthAs({ store, start: (key, by) => startMonthIn(env, key, by) }, person, clientId, month),
             // Step 23: the month's row in the case file is the task's status. Read in the person's own firm.
             matter: async (clientId, month) => {
               const m = await postgresCaseFile(records).matter({ firmId: person.firmId, clientId, month });
@@ -204,6 +242,7 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
             fetch: (url, init) => outboundFetch(url, init),
             log: (line) => console.log(JSON.stringify(line)),
             // Step 22: the firm is the person's own (the transaction's), the person is the signed-in one.
+            sampleMonth: () => sampleMonth(records, person.firmId),
             addSample: () => addSampleClient(records, person.firmId, person.userId, new Date()),
             // Step 22: a reviewer's marks, in the firm's own coordinator; the firm is the object's own name.
             drafts: {
@@ -215,9 +254,6 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
 
         let routes: Handler | undefined;
         if (on.whatsapp || on.telegram) {
-          const wa = on.whatsapp ? { token: env.WHATSAPP_TOKEN!, phoneNumberId: env.WHATSAPP_PHONE_NUMBER_ID!, version: env.WHATSAPP_GRAPH_VERSION || DEFAULT_GRAPH_VERSION, fetch: outboundFetch } : null;
-          const tg = on.telegram ? { token: env.TELEGRAM_BOT_TOKEN!, fetch: outboundFetch } : null;
-          const off = (channel: Channel) => new Error(`${channel} is not set up on this Worker.`);
           const inner = channelRoutes({
             whatsappAppSecret: on.whatsapp ? env.WHATSAPP_APP_SECRET! : "",
             whatsappVerifyToken: on.whatsapp ? env.WHATSAPP_VERIFY_TOKEN! : "",
@@ -246,11 +282,7 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
                   chat,
                   receive: receiveVia(door),
                   clientDocument: clientDocumentVia(door),
-                  send: (channel, to, text) => {
-                    if (channel === "whatsapp" && wa) return whatsappSend(wa)(to, text);
-                    if (channel === "telegram" && tg) return telegramSend(tg)(to, text);
-                    throw off(channel);
-                  },
+                  send: sendOn,
                   appOrigin: origin,
                   now: () => Date.now(),
                 },

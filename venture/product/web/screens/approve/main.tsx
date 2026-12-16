@@ -28,6 +28,7 @@ function ApprovePage() {
   const [title, setTitle] = useState<string>(SAYS.loading);
   const [lines, setLines] = useState<string[]>([]);
   const [entries, setEntries] = useState<EntryItem[]>([]);
+  const [client, setClient] = useState("");
   const [progress, setProgress] = useState("");
   const [busy, setBusy] = useState(true);
   const options = useRef<ChallengeOptions | null>(null);
@@ -42,6 +43,7 @@ function ApprovePage() {
       setTitle(!words?.heading ? t : /^(Approve|Sign) /.test(t) ? t.replace(/^(Approve|Sign) /, `${words.heading} `) : `${words.heading}: ${t}`);
       setLines(out.what.lines);
       setEntries(out.what.entries ?? []);
+      setClient(String(out.what.clientId ?? ""));
       setBusy(false);
     } catch (e) {
       // Nothing to decide here: the title says so rather than "Loading" (seen live on staging, 15 December 2026).
@@ -80,7 +82,7 @@ function ApprovePage() {
       <span className="text-xs tracking-wide text-zinc-600">LEDGER DESK</span>
       <h1 className="m-0 text-xl font-semibold">{title}</h1>
       <ul className="m-0 flex flex-col gap-1 pl-5">{shown.map((l) => <li key={l}>{l}</li>)}</ul>
-      <section aria-label="Entries" className="flex flex-col gap-2">{entries.map((e) => <EntryCard key={e.id} e={e} />)}</section>
+      <section aria-label="Entries" className="flex flex-col gap-2">{entries.map((e) => <EntryCard key={e.id} e={e} documentHref={(sha256) => `/approve/document?${new URLSearchParams({ client, sha256 })}`} />)}</section>
       <p id="progress" role="status" aria-live="polite" className="m-0 min-h-6 text-zinc-700">{progress}</p>
       <div><button id="go" type="button" className={strong} disabled={busy} onClick={press}>{words?.button ?? "Confirm with your passkey"}</button></div>
     </main>

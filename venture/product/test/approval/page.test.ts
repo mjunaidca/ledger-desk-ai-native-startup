@@ -42,6 +42,8 @@ async function setUp(over: Partial<ApprovalPageDeps> = {}) {
     await ctx.adapter.create({ model: "passkey", data: k.row(p.userId) });
   }
   const calls: Array<{ what: string; args: unknown[] }> = [];
+  const files = new Map<string, Uint8Array>();
+  const read: string[] = [];
   let now = NOW;
   const deps: ApprovalPageDeps = {
     origin: BASE,
@@ -50,6 +52,11 @@ async function setUp(over: Partial<ApprovalPageDeps> = {}) {
     linkSecret: LINK_SECRET,
     now: () => now,
     assigned: (firmId, userId, clientId) => a.store.assigned(firmId, userId, clientId),
+    confirmed: async (_firmId, userId) => [keys.get(userId)!.credentialID],
+    document: async (firmId, clientId, sha256) => {
+      read.push([firmId, clientId, sha256].join("/"));
+      return files.get(`${firmId}/${clientId}/${sha256}`) ?? null;
+    },
     follow: async (...args) => {
       calls.push({ what: "follow", args });
       return { ok: true };
@@ -80,7 +87,7 @@ async function setUp(over: Partial<ApprovalPageDeps> = {}) {
     const m = (await a.members()).find((x) => x.userId === who.userId && x.organizationId === firmA);
     await a.auth.api.updateMemberRole({ headers: olu.headers, body: { memberId: String(m?.id), role: role as never, organizationId: firmA } });
   };
-  return { a, olu, ana, cy, pat, bo, firmA, firmB, keys, calls, page, link, post, act, demote, later: (ms: number) => void (now += ms) };
+  return { a, olu, ana, cy, pat, bo, firmA, firmB, keys, calls, files, read, page, link, post, act, demote, later: (ms: number) => void (now += ms) };
 }
 
 describe("the page says which decision the passkey confirms (Codex review, 15 December 2026)", () => {
@@ -95,6 +102,83 @@ describe("the page says which decision the passkey confirms (Codex review, 15 De
     expect(decisionWords("sign")?.button).toMatch(/^Sign/);
     expect(decisionWords("nonsense")).toBeNull();
     expect(decisionWords(null)).toBeNull();
+  });
+});
+
+describe("F-17 (step 24): a reviewer the firm's owner has not confirmed decides nothing", () => {
+  it("approve, sign and carry on are refused before the touch, and again if the confirmation goes in between", async () => {
+    let yes = false;
+    const s: Awaited<ReturnType<typeof setUp>> = await setUp({ confirmed: async (_f, userId) => (yes ? [s.keys.get(userId)!.credentialID] : []) });
+    const link = await s.link();
+    for (const res of [await s.act(s.ana, "/approve", { link, decision: "approve" }), await s.act(s.ana, "/approve", { link: await s.link({ target: { kind: "workpapers" } } as never), decision: "sign" }), await s.act(s.ana, "/resume", { clientId: "client-1", month: "2026-11" })]) {
+      expect(res.status).toBe(403);
+      expect(((await res.json()) as { error: string }).error).toMatch(/owner has not confirmed you/);
+    }
+    yes = true;
+    const begun = (await (await s.post("/approve/begin", s.ana, { link, decision: "approve" })).json()) as { options: { challenge: string } };
+    yes = false;
+    const late = await s.post("/approve/finish", s.ana, { link, decision: "approve", touch: await s.keys.get(s.ana.userId)!.answer(begun.options.challenge) });
+    expect(late.status).toBe(403);
+    expect(s.calls).toEqual([]);
+  });
+});
+
+describe("F-24 (step 24, Codex): a passkey the owner has not confirmed decides nothing", () => {
+  it("approve, sign and carry on refuse a key added later, and the page does not offer it", async () => {
+    const s = await setUp();
+    const later = await softPasskey();
+    await (await s.a.auth.$context).adapter.create({ model: "passkey", data: later.row(s.ana.userId) });
+    const acts = [["/approve", { link: await s.link(), decision: "approve" }], ["/approve", { link: await s.link({ target: { kind: "workpapers" } } as never), decision: "sign" }], ["/resume", { clientId: "client-1", month: "2026-11" }]] as const;
+    for (const [path, body] of acts) {
+      const begun = (await (await s.post(`${path}/begin`, s.ana, body)).json()) as { options: { allowCredentials: Array<{ id: string }> } };
+      expect(begun.options.allowCredentials.map((c) => c.id)).toEqual([s.keys.get(s.ana.userId)!.credentialID]);
+      expect((await s.act(s.ana, path, body, later)).status).toBe(403);
+    }
+    expect(s.calls).toEqual([]);
+    expect((await s.act(s.ana, "/approve", { link: await s.link(), decision: "approve" })).status).toBe(200);
+  });
+});
+
+describe("F-20 (step 24): the reviewer opens the receipt itself", () => {
+  const SHA = "a".repeat(64);
+  const PNG = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 1, 2, 3]);
+  const open = (s: Awaited<ReturnType<typeof setUp>>, who: Person | null, q = `client=client-1&sha256=${SHA}`) =>
+    s.page.handle(new Request(`${BASE}/approve/document?${q}`, { headers: who ? { cookie: who.headers.get("cookie") ?? "" } : {} })) as Promise<Response>;
+
+  it("shows the kept file to an assigned reviewer, as the kind its own bytes say, and lets nothing in it run", async () => {
+    const s = await setUp();
+    s.files.set(`${s.firmA}/client-1/${SHA}`, PNG);
+    const res = await open(s, s.ana);
+    expect(res.status).toBe(200);
+    expect(res.headers.get("content-type")).toBe("image/png");
+    expect(res.headers.get("x-content-type-options")).toBe("nosniff");
+    expect(res.headers.get("cache-control")).toBe("no-store");
+    expect(res.headers.get("content-security-policy")).toMatch(/default-src 'none'/);
+    expect(new Uint8Array(await res.arrayBuffer())).toEqual(PNG);
+  });
+
+  it("refuses someone signed out, not assigned, in a role that may not, or in another firm, before the file is read", async () => {
+    const s = await setUp();
+    s.files.set(`${s.firmA}/client-1/${SHA}`, PNG);
+    expect((await open(s, null)).status).toBe(401);
+    expect((await open(s, s.ana, `client=client-2&sha256=${SHA}`)).status).toBe(403);
+    expect((await open(s, s.olu)).status).toBe(403);
+    // Assigned, and still not in a role that opens documents.
+    const vi = await s.a.person("Vi");
+    await s.a.join(s.olu.headers, s.firmA, vi, "viewer");
+    await s.a.assign(s.firmA, vi.userId, "client-1");
+    expect((await open(s, vi)).status).toBe(403);
+    expect(s.read).toEqual([]);
+    // Another firm's reviewer, with a client of the same name: only their own firm is looked in.
+    expect((await open(s, s.bo)).status).toBe(404);
+    expect(s.read).toEqual([`${s.firmB}/client-1/${SHA}`]);
+  });
+
+  it("a web page, a script or an odd address is never served", async () => {
+    const s = await setUp();
+    s.files.set(`${s.firmA}/client-1/${SHA}`, new TextEncoder().encode("<html><script>1</script>"));
+    expect((await open(s, s.ana)).status).toBe(404);
+    for (const q of ["client=client-1&sha256=../x", "client=..%2Fclient-1&sha256=" + SHA, "client=client-1"]) expect((await open(s, s.ana, q)).status).toBe(400);
   });
 });
 

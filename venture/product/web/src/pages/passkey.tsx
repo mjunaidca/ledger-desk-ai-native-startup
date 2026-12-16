@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Note, Shell } from "@/components/shell";
 import { Button } from "@/components/ui/button";
 import { auth } from "@/lib/auth-client";
+import { touchFor } from "@/lib/touch";
 
 /** Adds a passkey on this device. The approval and signing pages ask for it again at the moment of the decision. */
 export function Passkey() {
@@ -14,17 +15,25 @@ export function Passkey() {
     if (!session.isPending && !session.data) location.replace("/sign-in?next=/passkey");
   }, [session.isPending, session.data]);
 
+  const list = passkeys.data ?? [];
+
   async function add() {
     setBusy(true);
     setNote(null);
-    const r = await auth.passkey.addPasskey({ name: `${navigator.platform || "This device"} (${new Date().toISOString().slice(0, 10)})` });
+    let headers: Record<string, string> = {};
+    try {
+      if (list.length) headers = await touchFor("passkeys");
+    } catch (e) {
+      setBusy(false);
+      return setNote({ text: (e as Error).message, tone: "error" });
+    }
+    const r = await auth.passkey.addPasskey({ name: `${navigator.platform || "This device"} (${new Date().toISOString().slice(0, 10)})`, fetchOptions: { headers } });
     setBusy(false);
     if (r?.error) return setNote({ text: r.error.message ?? "No passkey was added.", tone: "error" });
     setNote({ text: "Passkey added. You can now approve and sign from this device.", tone: "info" });
     passkeys.refetch?.();
   }
 
-  const list = passkeys.data ?? [];
   return (
     <Shell title="Your passkeys" description="A passkey is your fingerprint, face or device PIN. Approving entries and signing a month need it, so nobody else, and no AI in your browser, can do it for you.">
       {list.length ? (
@@ -34,8 +43,9 @@ export function Passkey() {
       ) : (
         <p className="text-sm text-muted-foreground">{passkeys.isPending ? "Loading…" : "No passkey yet."}</p>
       )}
+      {list.length ? <p className="text-sm text-muted-foreground">To add another, you first touch a passkey you already have, then make the new one.</p> : null}
       <Note text={note?.text ?? null} tone={note?.tone} />
-      <Button className="w-full" disabled={busy} onClick={add}>Add a passkey on this device</Button>
+      <Button className="w-full" disabled={busy || passkeys.isPending} onClick={add}>Add a passkey on this device</Button>
       <Button variant="link" className="w-full" asChild><a href="/">Back</a></Button>
     </Shell>
   );

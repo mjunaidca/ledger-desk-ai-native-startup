@@ -39,6 +39,7 @@ export async function startMonth(deps: StartDeps, key: MonthKey): Promise<StartR
     const { matter } = await deps.caseFile.openMatter(key, deps.now().toISOString());
     // Only a month whose Workflow was never confirmed may be started again, whatever the engine remembers.
     if (matter.state !== "starting") return { started: false, reason: "already_started", workflowId };
+    if (deps.by) await deps.caseFile.append(key.firmId, { matterId: matter.id, kind: "episode", source: "door", occurredAt: deps.now().toISOString(), idempotencyKey: `started-by:${deps.by}`, body: { action: "started-by", by: deps.by } });
     // Here the Workflow may exist already: an earlier start died before the next line. Its ID finds it.
     await deps.createWorkflow(workflowId, key);
     await deps.caseFile.setState(key, "started", deps.now().toISOString(), "starting");
@@ -56,7 +57,7 @@ export async function startMonth(deps: StartDeps, key: MonthKey): Promise<StartR
  * and does not come this way.
  */
 export async function startMonthAs(
-  deps: { store: Pick<DoorStore, "member" | "assigned">; start: (key: MonthKey) => Promise<StartResult> },
+  deps: { store: Pick<DoorStore, "member" | "assigned">; start: (key: MonthKey, by: string) => Promise<StartResult> },
   caller: Caller,
   clientId: string,
   month: string,
@@ -66,11 +67,11 @@ export async function startMonthAs(
   const member = await deps.store.member(caller.firmId, caller.userId);
   if (!member || !may(member.role, "workflow_start")) return no;
   if (!(await deps.store.assigned(caller.firmId, caller.userId, clientId))) return no;
-  return deps.start({ firmId: caller.firmId, clientId, month });
+  return deps.start({ firmId: caller.firmId, clientId, month }, caller.userId);
 }
 
 /** The same start with this Worker's own bindings: the firm's coordinator, its case file and the Workflow. */
-export async function startMonthIn(env: Pick<Env, "COORDINATOR" | "MONTHLY_CLOSE" | "RECORDS_DB" | "MONTH_EVENTS">, key: MonthKey): Promise<StartResult> {
+export async function startMonthIn(env: Pick<Env, "COORDINATOR" | "MONTHLY_CLOSE" | "RECORDS_DB" | "MONTH_EVENTS">, key: MonthKey, by?: string): Promise<StartResult> {
   const workflow = env.MONTHLY_CLOSE;
   if (!workflow) throw new Error("MONTHLY_CLOSE is not bound, so no month can be started.");
   const co = env.COORDINATOR.get(env.COORDINATOR.idFromName(`firm:${key.firmId}`));
@@ -81,6 +82,7 @@ export async function startMonthIn(env: Pick<Env, "COORDINATOR" | "MONTHLY_CLOSE
         openMatter: (...a) => co.standIn("openMatter", a) as ReturnType<CaseFile["openMatter"]>,
         matter: (...a) => co.standIn("matter", a) as ReturnType<CaseFile["matter"]>,
         setState: async (...a) => void (await co.standIn("setState", a)),
+        append: (...a) => co.standIn("append", a) as unknown as ReturnType<CaseFile["append"]>,
       };
   try {
     const result = await startMonth(
@@ -91,6 +93,7 @@ export async function startMonthIn(env: Pick<Env, "COORDINATOR" | "MONTHLY_CLOSE
         caseFile,
         createWorkflow: (id, k) => createOnce(workflow, id, k),
         now: () => new Date(),
+        ...(by ? { by } : {}),
       },
       key,
     );

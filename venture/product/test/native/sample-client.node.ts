@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it } from "vitest";
 import { setUpDatabase } from "../../src/db/dev-setup";
 import { realFirmWorld } from "../../src/month/real-firm";
-import { addSampleClient } from "../../src/sample/add";
+import { addSampleClient, sampleMonth } from "../../src/sample/add";
 import { lastMonth, SAMPLE_CLIENT_ID, sampleClient } from "../../src/sample/template";
 import { freshLedger } from "./harness.mjs";
 
@@ -104,9 +104,30 @@ describe("the sample client button", () => {
     expect(seen.rows).toEqual([]);
   });
 
+  it("F-08 (step 24): no caller can name a person; with nobody set it refuses, and the first function is closed to the app", async () => {
+    const { d } = await twoFirms();
+    const rows = JSON.stringify(sampleClient(DEC).rows);
+    const nobody = await d.asAppOfFirm("SELECT add_sample_client($1::jsonb, '{}'::jsonb)", [rows], FIRM);
+    expect(nobody.ok).toBe(false);
+    expect(nobody.error).toContain("SAMPLE_NOT_ADMIN");
+    for (const name of ["add_sample_client", "add_sample_client_inner"]) {
+      expect((await d.asAppOfFirm(`SELECT ${name}('u-admin', $1::jsonb, '{}'::jsonb)`, [rows], FIRM)).ok, name).toBe(false);
+    }
+  });
+
+  it("F-16 (step 24): the sample keeps the month its books are for when the calendar turns", async () => {
+    const { d } = await twoFirms();
+    const JAN = new Date("2027-01-05T00:00:00Z");
+    expect(await sampleMonth(d.records, FIRM)).toBeNull();
+    await addSampleClient(d.records, FIRM, "u-owner", DEC);
+    expect(await sampleMonth(d.records, FIRM)).toBe("2026-11");
+    expect(await sampleMonth(d.records, OTHER)).toBeNull();
+    expect(await addSampleClient(d.records, FIRM, "u-owner", JAN)).toEqual({ ok: true, added: false, clientId: SAMPLE_CLIENT_ID, month: "2026-11" });
+  });
+
   it("with no firm set, the function refuses", async () => {
     const { d } = await twoFirms();
-    const r = await d.asAppOfFirm("SELECT add_sample_client('u-admin', $1::jsonb, '{}'::jsonb)", [JSON.stringify(sampleClient(DEC).rows)]);
+    const r = await d.asAppOfFirm("SELECT set_config('app.user_id', 'u-admin', true), add_sample_client($1::jsonb, '{}'::jsonb)", [JSON.stringify(sampleClient(DEC).rows)]);
     expect(r.ok).toBe(false);
     expect(r.error).toContain("SAMPLE_NO_FIRM");
   });

@@ -55,9 +55,22 @@ async function setUp() {
       calls.push({ what: "start", firmId: caller.firmId, args: [caller.userId, clientId, month] });
       return { started: true, workflowId: "close-test" };
     },
-    confirmChannel: async (caller: Caller, channel, code) => {
-      calls.push({ what: "confirmChannel", firmId: caller.firmId, args: [caller.userId, channel, code] });
-      return code === "GOOD-CODE" ? { ok: true } : { ok: false, reason: code === "SLOW-CODE" ? "too_many_tries" : "no_code" };
+    previewChannel: async (caller: Caller, channel, code) => {
+      calls.push({ what: "previewChannel", firmId: caller.firmId, args: [caller.userId, channel, code] });
+      return code === "TOUCH-CODE" ? { ok: true, number: "•••1111", touch: { challenge: "c", rpId: "ledger.test" } as never } : code === "GOOD-CODE" ? { ok: true, number: "•••1111" } : { ok: false, reason: "no_code" };
+    },
+    myChannels: async (caller: Caller) => {
+      calls.push({ what: "myChannels", firmId: caller.firmId, args: [caller.userId] });
+      return [{ id: "a".repeat(64), channel: "whatsapp" as const, number: "•••1111" }];
+    },
+    unlinkChannel: async (caller: Caller, id) => {
+      calls.push({ what: "unlinkChannel", firmId: caller.firmId, args: [caller.userId, id] });
+      return id === "a".repeat(64);
+    },
+    confirmChannel: async (caller: Caller, channel, code, number, touch) => {
+      if (code === "TOUCH-CODE" && !touch) return { ok: false, reason: "touch_needed" };
+      calls.push({ what: "confirmChannel", firmId: caller.firmId, args: [caller.userId, channel, code, number] });
+      return code === "GOOD-CODE" || code === "TOUCH-CODE" ? { ok: true } : { ok: false, reason: code === "SLOW-CODE" ? "too_many_tries" : "no_code" };
     },
     chat: async (caller: Caller, desk, conversation, input) => {
       calls.push({ what: "chat", firmId: caller.firmId, args: [caller.userId, desk, conversation, input] });
@@ -236,16 +249,42 @@ describe("the chat", () => {
 describe("linking a phone or a Telegram account", () => {
   it("the signed-in member enters the code their number was sent; the member is the session's, never the body's", async () => {
     const s = await setUp();
-    const res = await s.call("POST", "/api/v1/channels/confirm", s.pat, { channel: "whatsapp", code: "GOOD-CODE", firmId: s.firmB, userId: s.ana.userId });
+    const res = await s.call("POST", "/api/v1/channels/confirm", s.pat, { channel: "whatsapp", code: "GOOD-CODE", number: "•••1111", firmId: s.firmB, userId: s.ana.userId });
     expect(res.status).toBe(200);
-    expect(s.calls).toEqual([{ what: "confirmChannel", firmId: s.firmA, args: [s.pat.userId, "whatsapp", "GOOD-CODE"] }]);
+    expect(s.calls).toEqual([{ what: "confirmChannel", firmId: s.firmA, args: [s.pat.userId, "whatsapp", "GOOD-CODE", "•••1111"] }]);
+  });
+  it("step 24, F-02: without the number, the answer only shows which number the code is for, and nothing is linked", async () => {
+    const s = await setUp();
+    const res = await s.call("POST", "/api/v1/channels/confirm", s.pat, { channel: "whatsapp", code: "GOOD-CODE" });
+    expect(await res.json()).toEqual({ linked: false, number: "•••1111" });
+    expect(s.calls.map((c) => c.what)).toEqual(["previewChannel"]);
+  });
+  it("step 24, F-28: the page gets the passkey request with the number, and a link without the touch is refused", async () => {
+    const s = await setUp();
+    const ask = (more: object = {}) => s.call("POST", "/api/v1/channels/confirm", s.pat, { channel: "whatsapp", code: "TOUCH-CODE", ...more });
+    expect(await (await ask()).json()).toEqual({ linked: false, number: "•••1111", touch: { challenge: "c", rpId: "ledger.test" } });
+    expect((await ask({ number: "•••1111" })).status).toBe(403);
+    expect(await (await ask({ number: "•••1111", touch: { id: "k" } })).json()).toEqual({ linked: true });
+  });
+  it("step 24, F-03: a person lists and removes their own numbers, as the session's person, from our own page only", async () => {
+    const s = await setUp();
+    expect(await (await s.call("GET", "/api/v1/channels", s.pat)).json()).toEqual({ channels: [{ id: "a".repeat(64), channel: "whatsapp", number: "•••1111" }] });
+    expect((await s.call("POST", "/api/v1/channels/unlink", s.pat, { id: "a".repeat(64), userId: s.ana.userId, firmId: s.firmB })).status).toBe(200);
+    expect((await s.call("POST", "/api/v1/channels/unlink", s.pat, { id: "b".repeat(64) })).status).toBe(404);
+    expect((await s.call("POST", "/api/v1/channels/unlink", s.pat, { id: "a".repeat(64) }, { origin: "https://evil.test" })).status).toBe(403);
+    expect((await s.call("GET", "/api/v1/channels", null)).status).toBe(401);
+    expect(s.calls).toEqual([
+      { what: "myChannels", firmId: s.firmA, args: [s.pat.userId] },
+      { what: "unlinkChannel", firmId: s.firmA, args: [s.pat.userId, "a".repeat(64)] },
+      { what: "unlinkChannel", firmId: s.firmA, args: [s.pat.userId, "b".repeat(64)] },
+    ]);
   });
   it("a wrong code links nothing; an unknown channel is refused before anything is asked", async () => {
     const s = await setUp();
-    expect((await s.call("POST", "/api/v1/channels/confirm", s.pat, { channel: "whatsapp", code: "BAD-CODE" })).status).toBe(409);
+    expect((await s.call("POST", "/api/v1/channels/confirm", s.pat, { channel: "whatsapp", code: "BAD-CODE", number: "•••1111" })).status).toBe(409);
     expect((await s.call("POST", "/api/v1/channels/confirm", s.pat, { channel: "sms", code: "GOOD-CODE" })).status).toBe(400);
     // Too many wrong codes in an hour (stage 8): told plainly, with its own status.
-    expect((await s.call("POST", "/api/v1/channels/confirm", s.pat, { channel: "whatsapp", code: "SLOW-CODE" })).status).toBe(429);
+    expect((await s.call("POST", "/api/v1/channels/confirm", s.pat, { channel: "whatsapp", code: "SLOW-CODE", number: "•••1111" })).status).toBe(429);
     expect(s.calls).toHaveLength(2);
   });
 });

@@ -13,7 +13,7 @@
 | Proposals, approvals and what was posted | The record of who decided what, and why | Neon, in the client's case file for the month | The firm's members assigned to that client | As above. The firm can export it first |
 | The firm's staff: names, emails and roles | Sign-in and assignments | Neon (Better Auth's tables) | The person, the firm's admin, Ledger Desk | Until the account is closed |
 
-**Who else sees it:** the AI model provider that reads a line or a document to sort or match it (Anthropic's Claude, through Cloudflare AI Gateway), under that provider's commercial terms. Those terms are opened and linked when the privacy notice is written (step 24), not assumed here. Personal data is filtered before the model from step 31. Intuit, as the keeper of the client's books.
+**Who else sees it:** the AI model provider that reads a line or a document to sort or match it (Anthropic's Claude, called directly today, not through Cloudflare AI Gateway; corrected 16 December 2026, security finding F-11), under that provider's commercial terms. Those terms are opened and linked when the privacy notice is written (step 24), not assumed here. Personal data is filtered before the model from step 31. Intuit, as the keeper of the client's books.
 
 **What never happens:** a client's data in Git, in a test, in a demo or in a slide; one firm's or one client's data reaching another; a client's data used as shared knowledge (only expert-approved, de-identified rules go into the rulebook); a post to the client's books without the reviewer's recorded approval.
 
@@ -35,7 +35,7 @@ No firm's or client's name, and no detail that identifies them, goes in this tab
 
 ## Assumed by Claude
 
-- The 30 days after a firm leaves is a draft figure; I chose "while a customer" and have not set the days. The request above states 30 days, so I must set the figure before it is sent.
+- The 30 days after a firm leaves was a draft figure until 16 December 2026, when I set it: "its 30 days to data del".
 - The request asks for the client's agreement as well as the firm's. That is the stricter default until a local adviser says what is required.
 - Two gates stand before any real data: written permission, and the deletion path of step 30 built and tested.
 - A firm's own duty to keep working papers may be longer than our retention; the export is how it keeps them. That duty differs by country and professional body and is not stated here.

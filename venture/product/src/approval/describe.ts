@@ -3,7 +3,7 @@
 // balances, the break left out or what the AI preparer said. Pure: the app reads the month, this words it.
 import type { Proposal } from "../dsor/types";
 import { otherMonth, type Workpaper } from "../prove/types";
-import { entryItem, type EntryItem } from "../needs/view";
+import { entryItem, type EntryDocument, type EntryItem } from "../needs/view";
 import type { LinkClaims } from "./link";
 
 export interface MonthRead {
@@ -12,6 +12,10 @@ export interface MonthRead {
   proposals: Proposal[];
   /** The AI preparer's own answer when asked to prepare the month, from the case file. */
   said?: string;
+  /** The client's documents, each with who sent it (step 24, F-20). */
+  documents?: Array<EntryDocument & { documentId: string }>;
+  /** The client's account names by code. */
+  accounts?: Record<string, string>;
 }
 
 /** The newest workpaper for each balance. */
@@ -35,6 +39,17 @@ function entryLine(p: Proposal): string {
   return `${p.id}, ${e.date}, ${who}${e.memo}: ${e.lines.map((l) => `${l.account} ${l.amount}`).join(", ")} (${e.currency}).`;
 }
 
+/** The entry's card with what the AI did not write: the document itself, who sent it and what each account is called. */
+function evidenced(p: Proposal, m: MonthRead): EntryItem {
+  const e = entryItem(p);
+  const ids = new Set(p.entry.evidenceIds ?? []);
+  return {
+    ...e,
+    ...(m.accounts ? { lines: e.lines.map((l) => ({ ...l, name: m.accounts![l.account] ?? "name not found" })) } : {}),
+    ...(m.documents ? { documents: m.documents.filter((d) => ids.has(d.documentId)).map(({ documentId: _d, ...d }) => d) } : {}),
+  };
+}
+
 function saidLine(said: string | undefined): string {
   const text = said?.trim();
   if (!text) return "The AI preparer's words are not in the month's record.";
@@ -44,6 +59,8 @@ function saidLine(said: string | undefined): string {
 
 export interface Described {
   title: string;
+  /** The client the link is for, so the page can open its documents. */
+  clientId: string;
   lines: string[];
   /** The entries this link decides, as the month screen's card shows them (step 22). Empty for signing. */
   entries: EntryItem[];
@@ -58,6 +75,7 @@ export function describeLink(c: LinkClaims, m: MonthRead): Described {
     const out = papers.filter((w) => !w.signedBy && !signable(w));
     const drafted = m.proposals.filter((p) => p.clientId === c.clientId && p.month === c.month);
     return {
+      clientId: c.clientId,
       title: `Sign the workpapers: ${where}`,
       lines: [
         ready.length === 1 ? "You sign 1 balance that agrees with its document:" : `You sign ${ready.length} balances that agree with their documents:`,
@@ -73,17 +91,19 @@ export function describeLink(c: LinkClaims, m: MonthRead): Described {
   if (c.target.kind === "batch") {
     const waiting = m.proposals.filter((p) => p.lane === "batch" && p.state === "PENDING_APPROVAL" && p.clientId === c.clientId && p.month === c.month);
     return {
+      clientId: c.clientId,
       title: `Approve the month's entries: ${where}`,
       lines: [`${plural(waiting.length, "entry waits", "entries wait")} in this batch:`, ...waiting.map(entryLine), saidLine(m.said)],
-      entries: waiting.map(entryItem),
+      entries: waiting.map((p) => evidenced(p, m)),
     };
   }
   const id = c.target.proposalId;
   const p = m.proposals.find((x) => x.id === id && x.clientId === c.clientId && x.month === c.month);
   return {
+    clientId: c.clientId,
     title: `One entry held back: ${where}`,
     lines: p ? [entryLine(p), `Held back because: ${p.exceptionReasons.join(", ") || "not given"}.`] : [`Entry ${id} is not in this month's record. Do not approve; tell us.`],
-    entries: p ? [entryItem(p)] : [],
+    entries: p ? [evidenced(p, m)] : [],
   };
 }
 

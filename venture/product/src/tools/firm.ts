@@ -14,6 +14,8 @@ export interface FirmContext {
   now(): Date;
   /** Adds the firm's sample client. Absent where it cannot be added (then the offer is not made). */
   addSample?(): Promise<SampleResult>;
+  /** The month the firm's sample books are for (step 24, F-16). */
+  sampleMonth?(): Promise<string | null>;
 }
 
 /** What the front page shows, beside the text every AI app reads. */
@@ -34,7 +36,7 @@ async function role(ctx: FirmContext) {
 async function view(ctx: FirmContext, r: string | undefined): Promise<FirmView> {
   const mine = await ctx.store.clientsOf(ctx.person.firmId, ctx.person.userId);
   const thisMonth = ctx.now().toISOString().slice(0, 7);
-  const sampleMonth = lastMonth(ctx.now());
+  const sampleMonth = (mine.includes(SAMPLE_CLIENT_ID) ? await ctx.sampleMonth?.() : null) ?? lastMonth(ctx.now());
   return {
     view: "clients",
     clients: mine.map((clientId) => ({ clientId, month: clientId === SAMPLE_CLIENT_ID ? sampleMonth : thisMonth, sample: clientId === SAMPLE_CLIENT_ID })),

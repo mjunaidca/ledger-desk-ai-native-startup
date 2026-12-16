@@ -1,6 +1,7 @@
 // Step 23: Events, by poll and by webhook. Made-up firm, clients, people and endpoints.
 import { describe, expect, it } from "vitest";
-import { deliverHooks, sign } from "../../src/mcp/webhooks";
+import { deliverHooks, sign, validUrl } from "../../src/mcp/webhooks";
+import { BASE } from "../tenant/auth-kit";
 import { CLIENT_1, CLIENT_2, FIRM_A, FIRM_B, MONTH, PREPARER, REVIEWER } from "../kit";
 import { change, longWorkFirm, type Months } from "./kit";
 
@@ -80,6 +81,60 @@ describe("events by webhook", () => {
     expect((await sub(f, { delivery: { url: "https://10.0.0.1/x", secret: SECRET } })).error).toBeDefined();
     expect((await sub(f, { delivery: { url: URL_OK, secret: "plain" } })).error).toBeDefined();
     expect(f.hooks.all.size).toBe(0);
+  });
+
+  it.each([
+    ["a name that ends in a dot", "https://localhost./x"], ["a private name that ends in a dot", "https://vault.internal./x"],
+    ["a home network's name", "https://nas.home.arpa/x"], ["an intranet name", "https://wiki.intranet/x"],
+    ["this Worker", `${BASE}/mcp`], ["this Worker, with a dot", `${BASE}./mcp`],
+  ])("step 24, F-12: refuses %s, and calls nobody", async (_what, url) => {
+    const f = await longWorkFirm();
+    expect((await sub(f, { delivery: { url, secret: SECRET } })).error?.message).toMatch(/public https address/);
+    expect(f.hook.got).toEqual([]);
+  });
+  it("step 24, F-12: refuses every other name beside ours, and not a stranger's", () => {
+    const own = "https://ledger-desk-staging.example-account.workers.dev";
+    expect(validUrl("https://other.example-account.workers.dev/x", own)).toBe(false);
+    expect(validUrl("https://example-account.workers.dev/x", own)).toBe(false);
+    expect(validUrl("https://hooks.another-account.workers.dev/x", own)).toBe(true);
+    expect(validUrl("https://admin.ledger-desk.dev/x", "https://app.ledger-desk.dev")).toBe(false);
+    expect(validUrl("https://notledger-desk.dev/x", "https://app.ledger-desk.dev")).toBe(true);
+  });
+
+  it("step 24, F-26 (Codex): an app disconnected while its callback is being checked leaves no subscription behind", async () => {
+    let connected = true;
+    const f = await longWorkFirm({ stands: async () => connected });
+    const fetch = f.hook.fetch;
+    f.hook.fetch = async (u, i) => { connected = false; return fetch(u, i); };
+    expect((await sub(f)).error?.message).toMatch(/disconnected/);
+    expect(f.hooks.all.size).toBe(0);
+    connected = true;
+    f.hook.fetch = fetch;
+    expect((await sub(f)).error).toBeUndefined();
+    expect(f.hooks.all.size).toBe(1);
+  });
+
+  it("step 24, F-15: two delivery rounds at the same moment post each event once, and the later round is tried again", async () => {
+    const f = await longWorkFirm();
+    await sub(f);
+    change(f.months, FIRM_A, CLIENT_1, MONTH, "waiting_approval", T1);
+    const d = { ...deps(f, asReviewer), fetch: async (u: string, i: RequestInit) => { await new Promise((r) => setTimeout(r, 20)); return f.hook.fetch(u, i); } };
+    const rounds = await Promise.all([deliverHooks(FIRM_A, d), deliverHooks(FIRM_A, d), deliverHooks(FIRM_A, d)]);
+    expect(f.hook.got.filter((g) => !g.body.type)).toHaveLength(1);
+    expect(rounds.reduce((n, r) => n + r.posted, 0)).toBe(1);
+    expect(rounds.reduce((n, r) => n + r.busy, 0)).toBe(2);
+    // Nothing is left held: the next round runs.
+    change(f.months, FIRM_A, CLIENT_2, MONTH, "waiting_approval", "2026-12-05T08:30:00.000Z");
+    expect(await deliverHooks(FIRM_A, d)).toMatchObject({ posted: 1, busy: 0 });
+  });
+  it("step 24, F-15: every post has a time limit", async () => {
+    const f = await longWorkFirm();
+    await sub(f);
+    change(f.months, FIRM_A, CLIENT_1, MONTH, "waiting_approval", T1);
+    const limits: unknown[] = [];
+    await deliverHooks(FIRM_A, { ...deps(f, asReviewer), fetch: async (u, i) => { limits.push(i.signal); return f.hook.fetch(u, i); } });
+    expect(limits).toHaveLength(1);
+    expect(limits[0]).toBeInstanceOf(AbortSignal);
   });
 
   it("checks the endpoint first, and keeps nothing when it does not echo", async () => {

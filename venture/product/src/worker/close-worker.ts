@@ -40,6 +40,10 @@ type Row = Record<string, SqlStorageValue>;
 /** Facts that replace the model's own sentence but change no status: what the door reported posted or proposed, and a drafting tool's question. */
 const QUIET: ReadonlySet<Fact["kind"]> = new Set(["posted", "drafted", "question"]);
 
+/** Step 24 (F-29, found by Codex): the model's own words about a decision cannot be checked, so what is always true stands beside them. */
+const CLAIMS_A_DECISION = /\b(?:approved|signed|posted|paid|finali[sz]ed|committed)\b/i;
+const CANNOT_DECIDE = "(From Ledger Desk, not the AI: This chat cannot approve, sign, post or pay. Only the firm's reviewer approves and signs, on Ledger Desk's own page.)";
+
 export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurface {
   // One registry per object, never at module scope (Pi keeps a Harness subscribed to it).
   private registry = this.createRegistry();
@@ -184,7 +188,7 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
           // What the month's own worker drafts is the month's own work, so nobody needs telling.
           ...(running && !this.isMonthsOwn() ? { drafted: running.drafted } : {}),
           // C+: a person starts the month's Workflow from the chat; the role and assignment are read again first.
-          ...(!month && this.env.MONTHLY_CLOSE ? { startMonth: (clientId: string, m: string) => startMonthAs({ store: w.store, start: (key) => startMonthIn(this.env, key) }, this.speaker() ?? w.world.conversationCaller, clientId, m) } : {}),
+          ...(!month && this.env.MONTHLY_CLOSE ? { startMonth: (clientId: string, m: string) => startMonthAs({ store: w.store, start: (key, by) => startMonthIn(this.env, key, by) }, this.speaker() ?? w.world.conversationCaller, clientId, m) } : {}),
         };
         const result: ToolResult = await runTool(def, ctx, args);
         this.ctx.storage.kv.put(`result:${attemptId}`, result.text);
@@ -316,7 +320,7 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
     const modelText = r.status === "done" ? (r.text ?? "") : "";
     // Notes are always in the answer, and the model's sentence stays beside them when nothing else was reported.
     const keepModelText = hard.length === 0;
-    const answer = [...new Set(facts.map((f) => f.say)), ...(keepModelText && modelText ? [modelText] : [])].join("\n") || "The worker could not answer.";
+    const answer = [...new Set(facts.map((f) => f.say)), ...(keepModelText && modelText ? [modelText, ...(CLAIMS_A_DECISION.test(modelText) ? [CANNOT_DECIDE] : [])] : [])].join("\n") || "The worker could not answer.";
     const link = facts.find((f) => f.link && !f.proposalId && f.decision !== "sign")?.link;
     const sign = facts.find((f) => f.link && f.decision === "sign")?.link;
     const single = new Map(facts.filter((f) => f.link && f.proposalId).map((f) => [f.proposalId as string, f.link as string]));

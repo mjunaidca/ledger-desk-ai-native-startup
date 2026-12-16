@@ -89,6 +89,38 @@ describe("a signature is the reviewer's own act, by their signed link", () => {
     expect(await signedBy(w, papers[0]!.id)).toBeUndefined();
   });
 
+  it("a balance that moved after the link was made is not signed, though nothing marked it (step 24, F-22)", async () => {
+    const w = await world();
+    const papers = await proved(w);
+    const link = await linkFor(w, REVIEWER.userId, papers);
+    const [first, second] = papers;
+    w.fake.changeBalance(first!.account, "1.23");
+    const r = await sign(w, REVIEWER, { workpaperId: first!.id, channel: { kind: "signed_link", token: link.token }, payloadHashes: link.payloadHashes });
+    expect(r.ok).toBe(false);
+    if (!r.ok) expect(r.code).toBe("STALE_STATE");
+    expect(await signedBy(w, first!.id)).toBeUndefined();
+    // One that did not move is still good.
+    expect((await sign(w, REVIEWER, { workpaperId: second!.id, channel: { kind: "signed_link", token: link.token }, payloadHashes: link.payloadHashes })).ok).toBe(true);
+  });
+
+  it("several are signed together or not at all: one that moved leaves none signed (step 24, F-27, Codex)", async () => {
+    const w = await world();
+    const papers = await proved(w);
+    const link = await linkFor(w, REVIEWER.userId, papers);
+    const req = { workpaperIds: papers.map((p) => p.id), channel: { kind: "signed_link" as const, token: link.token }, payloadHashes: link.payloadHashes };
+    const moved = papers.find((p) => p.account === "23100")!; // Not the first: the ones before it pass.
+    expect(papers.indexOf(moved)).toBeGreaterThan(0);
+    w.fake.changeBalance(moved.account, "1.23");
+    const r = await w.door.signWorkpapers(REVIEWER, req);
+    expect(r.ok).toBe(false);
+    if (!r.ok) expect(r.code).toBe("STALE_STATE");
+    for (const p of papers) expect(await signedBy(w, p.id)).toBeUndefined();
+    w.fake.changeBalance(moved.account, moved.bookBalance);
+    expect((await w.door.signWorkpapers(REVIEWER, req)).ok).toBe(true);
+    for (const p of papers) expect(await signedBy(w, p.id)).toBe(REVIEWER.userId);
+    expect((await w.door.signWorkpapers(REVIEWER, { ...req, workpaperIds: [] })).ok).toBe(false);
+  });
+
   it("the named reviewer, with their own link for this workpaper, signs it", async () => {
     const w = await world();
     const papers = await proved(w);

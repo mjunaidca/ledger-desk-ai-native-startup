@@ -36,7 +36,17 @@ const after = (t: Position, p: Position | null) => !p || t.at > p.at || (t.at ==
 
 export function memoryHooks(): HookStore & { all: Map<string, Hook> } {
   const all = new Map<string, Hook>();
+  const held = new Map<string, { holder: string; until: number }>();
   return {
+    claim: async (f, id, holder, now, until) => {
+      const h = held.get(`${f}/${id}`);
+      if (h && h.holder !== holder && h.until > now) return false;
+      held.set(`${f}/${id}`, { holder, until });
+      return true;
+    },
+    release: async (f, id, holder) => {
+      if (held.get(`${f}/${id}`)?.holder === holder) held.delete(`${f}/${id}`);
+    },
     all,
     put: async (f, h) => void all.set(`${f}/${h.id}`, structuredClone(h)),
     get: async (f, id) => structuredClone(all.get(`${f}/${id}`) ?? null),
@@ -74,7 +84,7 @@ export async function longWorkFirm(over: Partial<Connection> = {}) {
   const hook = receiver();
   const lines: Array<Record<string, string | number>> = [];
   const connection = (person: Caller): Connection => ({
-    person, store, door, rulebookVersion: RULES.version, linkSecret: LINK_SECRET, origin: BASE, now: () => NOW,
+    person, store, door, rulebookVersion: RULES.version, linkSecret: LINK_SECRET, origin: BASE, now: () => NOW, stands: async () => true,
     desk: (clientId, month) => ({
       about: { firmId: person.firmId, clientId, month },
       desk: { openLink: async () => null, openPages: async () => months.pages.get(`${clientId}:${month}`) ?? [], brief: async () => null, takesEntries: async () => ({ ok: true }), entryArrived: async () => "told" },
@@ -123,8 +133,8 @@ export async function rpc(c: Connection, method: string, params: Record<string, 
 }
 
 /**
- * start_month as a person who says yes: the first call asks (a form on the 2026 revision, a code otherwise), the
- * second answers. Returns the first answer and the final one.
+ * start_month as a person who says yes: the first call asks, with a form or with our start page's
+ * address; the person then says yes there. Returns the first answer and the final one.
  */
 export async function startSaidYes(c: Connection, args: Record<string, unknown>, era = NEW, caps: Record<string, unknown> = FULL) {
   const asked = await rpc(c, "tools/call", { name: "start_month", arguments: args }, era, caps);
@@ -133,10 +143,9 @@ export async function startSaidYes(c: Connection, args: Record<string, unknown>,
     const done = await rpc(c, "tools/call", { name: "start_month", arguments: args, inputResponses: { confirm: { action: "accept", content: { confirm: true } } }, requestState: r.requestState }, era, caps);
     return { asked, done };
   }
-  const code = /goAheadCode ([0-9A-F]{8})/.exec(JSON.stringify(r ?? {}))?.[1];
-  if (!code) return { asked, done: asked };
-  const done = await rpc(c, "tools/call", { name: "start_month", arguments: { ...args, goAheadCode: code } }, era, caps);
-  return { asked, done };
+  // An app with no form: the person presses Start on our page, which calls the same start.
+  await c.startMonth(String(args.clientId), String(args.month));
+  return { asked, done: await rpc(c, "tools/call", { name: "start_month", arguments: args }, era, caps) };
 }
 
 // Assumed by Claude:

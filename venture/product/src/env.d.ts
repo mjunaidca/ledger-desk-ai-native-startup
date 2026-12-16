@@ -18,6 +18,8 @@ interface LedgerDeskEnv {
   LINK_SECRET?: string;
   /** The product's own https origin, such as https://ledger-desk-dev.<account>.workers.dev. Passkeys are bound to it. */
   APP_ORIGIN?: string;
+  /** Step 24: emails that may open an account and a firm with no invitation, with commas between. A Worker secret: they are personal details. */
+  FIRM_OWNERS?: string;
   /** WhatsApp Cloud API: on only when all four are set (plus EVIDENCE and AI). */
   WHATSAPP_TOKEN?: string;
   WHATSAPP_PHONE_NUMBER_ID?: string;

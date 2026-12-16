@@ -6,10 +6,11 @@ import { ConnectAllow, ConnectFirm } from "./pages/connect";
 import { Home } from "./pages/home";
 import { Link } from "./pages/link";
 import { Passkey } from "./pages/passkey";
+import { Start } from "./pages/start";
 import { SignIn } from "./pages/sign-in";
 
-// Seven screens, chosen by the address. The approval and signing pages are served by the Worker itself (/approve, /resume).
-const pages: Record<string, () => React.JSX.Element> = { "/": Home, "/sign-in": SignIn, "/passkey": Passkey, "/link": Link, "/accept-invitation": AcceptInvitation, "/connect/firm": ConnectFirm, "/connect/allow": ConnectAllow };
+// Eight screens, chosen by the address. The approval and signing pages are served by the Worker itself (/approve, /resume).
+const pages: Record<string, () => React.JSX.Element> = { "/": Home, "/sign-in": SignIn, "/passkey": Passkey, "/link": Link, "/start": Start, "/accept-invitation": AcceptInvitation, "/connect/firm": ConnectFirm, "/connect/allow": ConnectAllow };
 const Page = pages[location.pathname.replace(/\/$/, "") || "/"] ?? (() => { location.replace("/"); return <></>; });
 
 createRoot(document.getElementById("root")!).render(

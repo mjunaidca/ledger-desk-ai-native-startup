@@ -55,6 +55,11 @@ describe("setting up a database for step 20", () => {
       "the wall around the AI apps' sign-in tables: added",
       "WhatsApp and Telegram links: added",
       "the sample client button (step 22): added",
+      "the sample client button, for the signed-in person only (step 24): added",
+      "removing a linked number (step 24): added",
+      "who sent a document (step 24): already there",
+      "sign-in tries and confirmed reviewers (step 24): added",
+      "the wall around those two: added",
       made(d, NAMES.worker),
       made(d, NAMES.auth),
     ]);

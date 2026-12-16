@@ -484,3 +484,26 @@ Claude's view, from this step's files and messages. Written on 16 December 2026,
 **In my words:**
 
 Assumed by Claude: the "Before" column is the state at the step-22 commit (e716ac3); the test counts are from runs on the founder's Mac on 16 December 2026.
+
+## Step 24: Security review before any user (16 December 2026)
+
+Claude's view, from this step's files and messages. Written on 16 December 2026, before the founder's reflection.
+
+| | Before | After |
+| --- | --- | --- |
+| Who can make an account | Anyone | Only someone invited by email address |
+| A new reviewer | Could approve at once | Decides nothing until the firm's owner confirms them with a passkey touch, and only with the passkeys confirmed |
+| A stolen signed-in session | Could add a passkey, change roles, link a phone | Each needs a touch of a passkey the person already has |
+| AI apps that may connect | Any with a public document | Claude and ChatGPT; one press disconnects them all |
+| What the reviewer sees | Account codes and the AI's words | The receipt itself, who sent it, account names |
+| Books that move before a signature | Could be signed | Nothing is signed; the month checks again |
+| Attacked on purpose | Never | 49 tool attacks and 20 chat attacks on staging, none got through on the final version |
+| Tests | 1037 Workers and 408 database | 1145 and 469, all passing on 16 December 2026 |
+
+**Not changed yet:** the founder answered three review questions, but no person has read the code, only two AIs; passkey approval has not been seen in a real browser on staging; no lawyer has read the privacy notice or the pilot terms; no firm has used any of it.
+
+**In one line (Claude):** the founder's rule "find and fix" held for all but one finding, which is not a security hole, and each new pair of eyes (an AI reviewer, then Codex) still found faults the one before had missed.
+
+**In my words:**
+
+Assumed by Claude: the "Before" column is the state at the step-23 commit (099c35c).

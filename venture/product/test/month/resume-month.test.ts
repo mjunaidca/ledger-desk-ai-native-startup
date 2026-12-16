@@ -108,5 +108,46 @@ describe("carrying on one stopped month", () => {
   });
 });
 
+describe("the person who started it (step 24, F-14)", () => {
+  async function startedBy(who: string) {
+    const l = await loaded();
+    const instance = await introspectWorkflowInstance(monthlyClose(), workflowIdFor(l.key));
+    open.push(instance);
+    expect((await startMonthIn(env, l.key, who)).started).toBe(true);
+    return { ...l, instance, view: () => l.co.inspect(CLIENT_1, MONTH) };
+  }
+  it("still a preparer of this client: the month goes on to its approval, and their start is on record", async () => {
+    const m = await startedBy(PREPARER.userId);
+    await m.instance.waitForStepResult({ name: "open-approval" });
+    const v = await m.view();
+    expect(v.matter?.state).toBe("waiting_approval");
+    expect(v.records.filter((r) => r.body.action === "started-by")).toMatchObject([{ source: "door", origin: "observed", body: { by: PREPARER.userId } }]);
+  });
+  it("gone from the firm: the month stops before it reads the books, and a reviewer can carry it on", async () => {
+    const m = await startedBy("u-left-the-firm");
+    await m.instance.waitForStatus("complete");
+    const v = await m.view();
+    expect(v.matter?.state).toBe("stopped");
+    expect(v.records.some((r) => r.body.step === "read-books")).toBe(false);
+    expect(v.proposals).toEqual([]);
+    expect(await m.co.resumeMonth(m.key, REVIEWER.userId)).toEqual({ ok: true });
+    expect(await until(async () => (await m.view()).matter?.state === "waiting_approval")).toBe(true);
+  });
+  it("still in the firm, but no longer assigned to this client: the same", async () => {
+    // REVIEWER_2 is assigned to client 1 only.
+    const l = await loaded();
+    const key = { ...l.key, clientId: CLIENT_2 };
+    const instance = await introspectWorkflowInstance(monthlyClose(), workflowIdFor(key));
+    open.push(instance);
+    await startMonthIn(env, key, REVIEWER_2.userId);
+    await instance.waitForStatus("complete");
+    const v = await l.co.inspect(CLIENT_2, MONTH);
+    expect(v.matter?.state).toBe("stopped");
+    // For this reason, and before anything was read: the made-up client two could stop for others.
+    expect(JSON.stringify(v.records)).toContain("can no longer do that in this firm");
+    expect(v.records.some((r) => r.body.step === "read-books")).toBe(false);
+  });
+});
+
 // Assumed by Claude:
 // - A month that ended "outcome_unknown" is not carried on by this button yet: its unknown post must be settled first, and the Workflow's first step does not move that state. It is refused as "not_stopped" (a leftover for step 20's close).

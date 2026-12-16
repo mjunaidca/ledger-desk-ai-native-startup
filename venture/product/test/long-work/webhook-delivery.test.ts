@@ -35,6 +35,20 @@ describe("webhooks kept in the firm's coordinator", () => {
     expect(post[0]!.body.data).toMatchObject({ clientId: CLIENT_1, month: MONTH, state: "waiting_approval" });
   });
 
+  it("step 24, F-15: the real coordinator lets one round hold a subscription, until it lets go or its time is up", async () => {
+    const hooks = hooksOf(coordinator("firm-held"));
+    const got = await Promise.all(Array.from({ length: 8 }, (_, i) => hooks.claim("firm-held", "sub_1", `round-${i}`, 1_000, 31_000)));
+    expect(got.filter(Boolean)).toHaveLength(1);
+    const holder = `round-${got.indexOf(true)}`;
+    expect(await hooks.claim("firm-held", "sub_1", holder, 5_000, 35_000)).toBe(true);
+    await hooks.release("firm-held", "sub_1", "someone-else");
+    expect(await hooks.claim("firm-held", "sub_1", "next", 34_999, 60_000)).toBe(false);
+    expect(await hooks.claim("firm-held", "sub_1", "next", 35_000, 60_000)).toBe(true);
+    await hooks.release("firm-held", "sub_1", "next");
+    expect(await hooks.claim("firm-held", "sub_1", "last", 35_001, 60_000)).toBe(true);
+    expect(await hooks.list("firm-held")).toEqual([]);
+  });
+
   it("unsubscribe removes it from the coordinator", async () => {
     const f = await longWorkFirm();
     const hooks = hooksOf(coordinator("firm-unsub"));

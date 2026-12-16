@@ -8,7 +8,13 @@
 // with @simplewebauthn/server, the library that plugin uses. One auth layer, as he asked.
 import { generateAuthenticationOptions, verifyAuthenticationResponse } from "@simplewebauthn/server";
 import type { AuthenticationResponseJSON } from "@simplewebauthn/server";
-import type { LedgerAuth } from "./auth";
+import type { DBAdapter } from "@better-auth/core/db/adapter";
+
+/** Better Auth's own records, all this file needs of it: the sign-in itself, or a request inside it. Not named after
+ *  LedgerAuth, whose type is made from the plugins that use this file. */
+export interface AuthRecords {
+  $context: Promise<{ adapter: Pick<DBAdapter, "create" | "findOne" | "findMany" | "update" | "deleteMany" | "incrementOne"> }>;
+}
 
 export interface StoredPasskey {
   id: string;
@@ -37,9 +43,9 @@ const fromBase64 = (s: string) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0
 export function createStepUp(deps: { rpID: string; origin: string; passkeys: PasskeyStore; challenges: ChallengeStore; now(): Date; minutes?: number }) {
   const minutes = deps.minutes ?? 5;
   return {
-    /** A challenge for this person and this act only, kept for a few minutes. */
-    async begin(userId: string, purpose: string): Promise<Began> {
-      const mine = await deps.passkeys.forUser(userId);
+    /** A challenge for this person and this act only, kept for a few minutes. `only`: the credential IDs that count for it. */
+    async begin(userId: string, purpose: string, only?: readonly string[]): Promise<Began> {
+      const mine = (await deps.passkeys.forUser(userId)).filter((p) => !only || only.includes(p.credentialID));
       if (mine.length === 0) return { ok: false, reason: "no_passkey" };
       const options = await generateAuthenticationOptions({
         rpID: deps.rpID,
@@ -51,12 +57,12 @@ export function createStepUp(deps: { rpID: string; origin: string; passkeys: Pas
       return { ok: true, options };
     },
     /** True only for this person's own passkey, with a fingerprint or PIN, answering this act's challenge, once. */
-    async finish(userId: string, purpose: string, response: unknown): Promise<Finished> {
+    async finish(userId: string, purpose: string, response: unknown, only?: readonly string[]): Promise<Finished> {
       // Taken first, whatever happens next: a challenge is never tried twice.
       const kept = await deps.challenges.take(keyOf(userId, purpose));
       if (!kept || kept.expiresAt.getTime() <= deps.now().getTime()) return { ok: false, reason: "no_challenge" };
       const r = response as AuthenticationResponseJSON;
-      const passkey = (await deps.passkeys.forUser(userId)).find((p) => p.credentialID === r?.id);
+      const passkey = (await deps.passkeys.forUser(userId)).find((p) => p.credentialID === r?.id && (!only || only.includes(p.credentialID)));
       if (!passkey) return { ok: false, reason: "not_their_passkey" };
       try {
         const v = await verifyAuthenticationResponse({
@@ -80,7 +86,7 @@ export function createStepUp(deps: { rpID: string; origin: string; passkeys: Pas
 export type StepUp = ReturnType<typeof createStepUp>;
 
 /** The passkeys Better Auth's passkey plugin registered, read through its own adapter. */
-export function betterAuthPasskeys(auth: LedgerAuth): PasskeyStore {
+export function betterAuthPasskeys(auth: AuthRecords): PasskeyStore {
   return {
     async forUser(userId) {
       const { adapter } = await auth.$context;
@@ -95,7 +101,7 @@ export function betterAuthPasskeys(auth: LedgerAuth): PasskeyStore {
 }
 
 /** Challenges kept in Better Auth's own verification table. Taking one deletes it; only the call that deleted it gets it. */
-export function betterAuthChallenges(auth: LedgerAuth): ChallengeStore {
+export function betterAuthChallenges(auth: AuthRecords): ChallengeStore {
   return {
     async put(key, challenge, expiresAt) {
       const { adapter } = await auth.$context;

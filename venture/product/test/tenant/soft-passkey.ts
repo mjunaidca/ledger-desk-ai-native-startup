@@ -36,6 +36,8 @@ export interface SoftPasskey {
   credentialID: string;
   /** The row Better Auth's passkey plugin keeps for a registered passkey. */
   row(userId: string): Record<string, unknown>;
+  /** Answers a registration challenge, as a new device does when its owner adds it (no attestation). */
+  register(challenge: string): Promise<Record<string, unknown>>;
   /** Answers a challenge. `uv: false` is a touch with no fingerprint or PIN; `counter` is what the device reports. */
   answer(challenge: string, opts?: { origin?: string; rpID?: string; uv?: boolean; counter?: number; type?: string }): Promise<Record<string, unknown>>;
 }
@@ -50,6 +52,16 @@ export async function softPasskey(rpID = "ledger.test", origin = "https://ledger
   return {
     credentialID,
     row: (userId) => ({ name: "test key", publicKey: b64(cose), userId, credentialID, counter: 0, deviceType: "singleDevice", backedUp: false, transports: "internal", createdAt: new Date() }),
+    async register(challenge) {
+      const id = fromB64url(credentialID);
+      const attested = concat(new Uint8Array(16), new Uint8Array([0, id.length]), id, cose);
+      const authData = concat(await sha256(enc.encode(rpID)), new Uint8Array([0x01 | 0x04 | 0x40, 0, 0, 0, 0]), attested);
+      const text = (t: string) => concat(new Uint8Array([0x60 | t.length]), enc.encode(t));
+      // CBOR: { fmt: "none", attStmt: {}, authData: bytes }
+      const attestation = concat(new Uint8Array([0xa3]), text("fmt"), text("none"), text("attStmt"), new Uint8Array([0xa0]), text("authData"), new Uint8Array([0x58, authData.length]), authData);
+      const clientData = enc.encode(JSON.stringify({ type: "webauthn.create", challenge, origin, crossOrigin: false }));
+      return { id: credentialID, rawId: credentialID, type: "public-key", response: { attestationObject: b64url(attestation), clientDataJSON: b64url(clientData), transports: ["internal"] }, clientExtensionResults: {} };
+    },
     async answer(challenge, opts = {}) {
       used += 1;
       const counter = opts.counter ?? used;

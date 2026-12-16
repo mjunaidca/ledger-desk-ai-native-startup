@@ -6,7 +6,10 @@ import { Label } from "@/components/ui/label";
 import { auth, nextPath } from "@/lib/auth-client";
 import { isConnecting, requestAgain } from "@/lib/connect";
 
-/** Sign in with email and password or a passkey, or create an account (a firm is created after). */
+/** The invitation a person was on their way to accept, if any: an account needs one (step 24, F-17). */
+const invitation = () => { const next = new URL(nextPath(), location.origin); return next.pathname === "/accept-invitation" ? next.searchParams.get("id") : null; };
+
+/** Sign in with email and password or a passkey, or create an account from an invitation. */
 export function SignIn() {
   const [mode, setMode] = useState<"in" | "up">("in");
   const [busy, setBusy] = useState(false);
@@ -20,7 +23,7 @@ export function SignIn() {
     const password = String(f.get("password") ?? "");
     setBusy(true);
     setError(null);
-    const r = mode === "in" ? await auth.signIn.email({ email, password }) : await auth.signUp.email({ email, password, name: String(f.get("name") ?? "").trim() });
+    const r = mode === "in" ? await auth.signIn.email({ email, password }) : await auth.signUp.email({ email, password, name: String(f.get("name") ?? "").trim(), fetchOptions: { headers: { "x-ledger-invitation": invitation() ?? "" } } });
     setBusy(false);
     if (r.error) return setError(r.error.message ?? "That did not work. Check the email and password.");
     done();
@@ -36,7 +39,7 @@ export function SignIn() {
   }
 
   return (
-    <Shell title={mode === "in" ? "Sign in" : "Create your account"} description={mode === "in" ? "For staff of a firm and client owners who were invited." : "Then you create your firm, or accept an invitation to one."}>
+    <Shell title={mode === "in" ? "Sign in" : "Create your account"} description={mode === "in" ? "For staff of a firm and client owners who were invited." : invitation() ? "Use the email your invitation was sent to." : "By invitation only. Open the invitation link your firm sent you first."}>
       <form className="space-y-4" onSubmit={submit}>
         {mode === "up" ? (
           <div className="space-y-2">

@@ -168,7 +168,9 @@ export interface StartDeps {
   /** Gives the lock back early. If it fails or is missing, the lock runs out by itself. */
   unlock?(key: MonthKey, holder: string): Promise<void>;
   mayStart(): Promise<{ ok: true } | { ok: false; reason: "stopped" | "over_budget" }>;
-  caseFile: Pick<CaseFile, "openMatter" | "matter" | "setState">;
+  caseFile: Pick<CaseFile, "openMatter" | "matter" | "setState" | "append">;
+  /** The person who started it, for the record (step 24, F-14). A scheduled or web-event start has none. */
+  by?: string;
   /** `created: false` means an instance with this ID already exists. Any other failure throws. */
   createWorkflow(id: string, key: MonthKey): Promise<{ created: boolean }>;
   now(): Date;

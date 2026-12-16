@@ -2,6 +2,7 @@
 // foreign or late answer. Made-up firm, clients and people.
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { CLIENT_2, MONTH, PREPARER, REVIEWER } from "../kit";
+import { BASE } from "../tenant/auth-kit";
 import { FULL, longWorkFirm, OLD, PLAIN, rpc, startSaidYes } from "./kit";
 import { CLIENT_1 } from "../kit";
 
@@ -72,33 +73,39 @@ describe("an app that can ask (2026 revision, elicitation)", () => {
   });
 });
 
-describe("an app that cannot ask (2025 revision, or no elicitation): the two-call code", () => {
+describe("an app that cannot ask (2025 revision, or no elicitation): the person presses Start on our page (step 24, F-13)", () => {
   for (const [name, era, caps] of [["2025 revision", OLD, FULL], ["no elicitation", undefined, PLAIN]] as const) {
-    it(`${name}: the first call gives a code and starts nothing; a wrong or another person's code starts nothing`, async () => {
+    it(`${name}: the answer is our page's address with the client and month; nothing starts, whatever the app sends back`, async () => {
       const f = await longWorkFirm();
-      const first = (await rpc(f.connection(PREPARER), "tools/call", { name: "start_month", arguments: M }, era, caps)).result;
-      const code = /goAheadCode ([0-9A-F]{8})/.exec(JSON.stringify(first))?.[1];
-      expect(code).toBeDefined();
+      const call = async (more: Record<string, unknown> = {}) => (await rpc(f.connection(PREPARER), "tools/call", { name: "start_month", arguments: { ...M, ...more } }, era, caps)).result;
+      const first = await call();
+      const url = new URL(/https:\/\/\S+/.exec(first.content[0].text)![0]);
+      expect([url.origin, url.pathname, url.searchParams.get("client"), url.searchParams.get("month"), url.searchParams.get("firm")]).toEqual([BASE, "/start", CLIENT_1, MONTH, PREPARER.firmId]);
       // Asked, not refused: no app should show the question as an error.
       expect(first.structuredContent.status).toBe("ok");
       expect(first.isError ?? false).toBe(false);
+      // No code, in any spelling, that an AI could send back by itself.
+      expect(JSON.stringify([first.content, first.structuredContent])).not.toMatch(/goAheadCode|\b[0-9A-F]{8}\b/);
+      for (const more of [{}, { goAheadCode: "00000000" }, { confirm: true }]) await call(more);
       expect(f.months.started).toEqual([]);
-      await rpc(f.connection(PREPARER), "tools/call", { name: "start_month", arguments: { ...M, goAheadCode: "00000000" } }, era, caps);
-      await rpc(f.connection(REVIEWER), "tools/call", { name: "start_month", arguments: { ...M, goAheadCode: code } }, era, caps);
-      await rpc(f.connection(PREPARER), "tools/call", { name: "start_month", arguments: { clientId: CLIENT_1, month: "2026-10", goAheadCode: code } }, era, caps);
-      expect(f.months.started).toEqual([]);
-      await rpc(f.connection(PREPARER), "tools/call", { name: "start_month", arguments: { ...M, goAheadCode: code } }, era, caps);
-      expect(f.months.started).toHaveLength(1);
     });
   }
 
-  it("a client the person is not assigned to is refused as before, with no question and no code", async () => {
+  it("a month that already started answers with its handle, as before", async () => {
+    const f = await longWorkFirm();
+    await startSaidYes(f.connection(PREPARER), M);
+    const r = (await rpc(f.connection(PREPARER), "tools/call", { name: "start_month", arguments: M }, undefined, PLAIN)).result;
+    expect(JSON.stringify(r)).toMatch(/Its handle is/);
+    expect(JSON.stringify(r)).not.toMatch(/\/start\?/);
+  });
+
+  it("a client the person is not assigned to is refused as before, with no question and no page", async () => {
     const f = await longWorkFirm();
     const r = (await rpc(f.connection(PREPARER), "tools/call", { name: "start_month", arguments: { clientId: CLIENT_2, month: MONTH } }, undefined, PLAIN)).result;
-    expect(JSON.stringify(r)).not.toMatch(/goAheadCode/);
+    expect(JSON.stringify(r)).not.toMatch(/\/start\?/);
     expect(f.months.started).toEqual([]);
   });
 });
 
 // Assumed by Claude:
-// - An app that declares no elicitation gets the code; one that declares form elicitation gets the form.
+// - An app that declares no elicitation gets our start page; one that declares form elicitation gets the form.

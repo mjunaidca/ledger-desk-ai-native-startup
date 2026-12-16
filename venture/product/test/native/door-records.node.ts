@@ -84,6 +84,14 @@ describe("the door's records in Postgres: the guards are in the database", () =>
     expect(await w.store.receivedDocument(FIRM_A, CLIENT_1, "e".repeat(64))).toBeNull();
   });
 
+  it("who sent a document is kept with it, and an older one without a sender says nothing (step 24, F-20)", async () => {
+    const w = await world();
+    const doc = { name: "receipt.png", mediaType: "image/png", sha256: "d".repeat(64) };
+    expect((await w.store.saveDocument(FIRM_A, CLIENT_1, doc, "u-sender")).sentBy).toBe("u-sender");
+    await w.store.saveDocument(FIRM_A, CLIENT_1, doc);
+    expect((await w.store.documentsFor(FIRM_A, CLIENT_1)).map((d) => d.sentBy)).toEqual(["u-sender", undefined]);
+  });
+
   it("a question is kept once, its first answer stays, and only its own firm and client find it", async () => {
     const w = await world();
     const q = { clientId: CLIENT_1, month: "2026-11", sha256: "d".repeat(64), ask: "What is the total?", seen: "a torn receipt", suggestion: null, askedBy: "svc-ai-client-1", at: "2026-12-05T09:00:00.000Z" };

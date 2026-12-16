@@ -325,6 +325,18 @@ describe("the firm's front page and the sample client (step 22)", () => {
     expect(s.calls).toEqual([]);
   });
 
+  it("F-16 (step 24): the sample keeps the month its books are for, whatever month it is now", async () => {
+    const months = async (over: Partial<Connection>) => {
+      const f = await firm(over);
+      const c = f.connection(PREPARER);
+      const store = { ...c.store, clientsOf: async () => [CLIENT_1, "mock_sample"] };
+      const r = await rpc((q) => answerMcp(q, { ...c, store }), "tools/call", { name: "my_clients", arguments: {} });
+      return r.result.structuredContent.firm.clients.map((x: { month: string }) => x.month);
+    };
+    const thisMonth = NOW.toISOString().slice(0, 7);
+    expect(await months({ sampleMonth: async () => "2026-03" })).toEqual([thisMonth, "2026-03"]);
+  });
+
   it("a preparer sees their own clients and no offer", async () => {
     const f = await firm({ addSample: sample(added).addSample });
     const r = await call(f, PREPARER, "my_clients");

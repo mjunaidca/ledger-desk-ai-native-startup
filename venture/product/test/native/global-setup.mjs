@@ -40,6 +40,7 @@ async function remote(url) {
   await t.query(readFileSync(new URL("../../src/dsor/adapters/native/schema.sql", import.meta.url), "utf8"));
   await t.query(readFileSync(new URL("../../src/dsor/records/schema.sql", import.meta.url), "utf8"));
   await t.query(readFileSync(new URL("../../src/dsor/records/questions.sql", import.meta.url), "utf8"));
+  await t.query(readFileSync(new URL("../../src/dsor/records/document-sender.sql", import.meta.url), "utf8"));
   await t.query(readFileSync(new URL("../../src/ssor/schema.sql", import.meta.url), "utf8"));
   // Here the owner is not a superuser, so it must be allowed to act as the app's role, as the Worker's connection is.
   await t.query("DO $$ BEGIN EXECUTE format('GRANT ledger_app TO %I WITH SET TRUE', current_user); END $$");
@@ -75,9 +76,14 @@ export default async function setup() {
   await template.query(readFileSync(new URL("../../src/dsor/adapters/native/schema.sql", import.meta.url), "utf8"));
   await template.query(readFileSync(new URL("../../src/dsor/records/schema.sql", import.meta.url), "utf8"));
   await template.query(readFileSync(new URL("../../src/dsor/records/questions.sql", import.meta.url), "utf8"));
+  await template.query(readFileSync(new URL("../../src/dsor/records/document-sender.sql", import.meta.url), "utf8"));
   await template.query(readFileSync(new URL("../../src/ssor/schema.sql", import.meta.url), "utf8"));
   // The sample client's role is shared by every test database on this server; made once here so parallel set-ups find it (step 22).
-  await template.query("DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'sample_maker') THEN CREATE ROLE sample_maker NOLOGIN NOBYPASSRLS; END IF; END $$");
+  // Roles belong to the whole server, so two test files making the same one at the same moment collide (seen 16 December 2026).
+  for (const role of ["ledger_auth", "channel_router", "sample_maker"]) {
+    await template.query(`DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = '${role}') THEN CREATE ROLE ${role} NOLOGIN NOBYPASSRLS; END IF; END $$`);
+  }
+  await template.query("DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'ledger_auth_login') THEN CREATE ROLE ledger_auth_login LOGIN NOINHERIT; END IF; END $$");
   // For breaking a guard on purpose: extra SQL run after the schema, so its test can be shown failing.
   if (process.env.LEDGER_TEST_BREAK) await template.query(process.env.LEDGER_TEST_BREAK);
   await template.end();

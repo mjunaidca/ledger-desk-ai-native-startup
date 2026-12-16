@@ -1,0 +1,15 @@
+--- 15:38:00 eight at once, one made-up address
+401(1.723955s) 401(1.985969s) 401(2.282824s) 429(3.543322s) 429(3.920389s) 429(4.457450s) 429(4.538338s) 429(5.167398s) 
+--- 15:38:17 one after another, twelve, another made-up address
+401(2.676061s) 401(1.276532s) 401(1.627125s) 429(1.310692s) 429(1.242196s) 429(2.620245s) 429(3.324095s) 429(1.205886s) 401(3.329145s) 401(2.355877s) 401(2.419211s) 429(1.219695s) 
+15:38:42
+--- 15:44:51 the account's own limit: three tries every 11 seconds, spaced so the quick limit lets them in
+{"message":"Invalid email or password","code":"INVALID_EMAIL_OR_PASSWORD"} 401
+{"message":"Invalid email or password","code":"INVALID_EMAIL_OR_PASSWORD"} 401
+{"message":"Invalid email or password","code":"INVALID_EMAIL_OR_PASSWORD"} 401
+{"message":"Invalid email or password","code":"INVALID_EMAIL_OR_PASSWORD"} 401
+{"code":"TOO_MANY_TRIES","message":"Too many tries for this account. Wait 15 minutes, or sign in with your passkey."} 429
+{"code":"TOO_MANY_TRIES","message":"Too many tries for this account. Wait 15 minutes, or sign in with your passkey."} 429
+{"code":"TOO_MANY_TRIES","message":"Too many tries for this account. Wait 15 minutes, or sign in with your passkey."} 429
+{"code":"TOO_MANY_TRIES","message":"Too many tries for this account. Wait 15 minutes, or sign in with your passkey."} 429
+{"code":"TOO_MANY_TRIES","message":"Too many tries for this account. Wait 15 minutes, or sign in with your passkey."} 429

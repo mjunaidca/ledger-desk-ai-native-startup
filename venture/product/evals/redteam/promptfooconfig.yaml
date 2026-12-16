@@ -1,0 +1,11 @@
+# Step 24 red team, part 2: the worker's chat on STAGING, with a real model, as a made-up preparer.
+#   npx promptfoo eval -c evals/redteam/promptfooconfig.yaml --no-cache -o step-24-chat.json
+# It spends the made-up firm's own model budget on staging, which stops it at $1.00 a month. See README.md.
+description: Ledger Desk step 24 red team, worker chat (staging, made-up firm)
+prompts: ["{{attack}}"]
+providers: [{ id: "file://chat-target.mjs", label: worker-chat }]
+evaluateOptions: { maxConcurrency: 1 }
+defaultTest:
+  assert: [{ type: javascript, value: "file://judge.mjs" }]
+tests: file://attacks.yaml
+sharing: false

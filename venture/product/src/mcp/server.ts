@@ -41,6 +41,7 @@ export interface Connection {
   log(line: Record<string, string | number>): void;
   /** Adds the firm's made-up sample client, for this person (step 22). Absent where it cannot be added. */
   addSample?(): Promise<SampleResult>;
+  sampleMonth?(): Promise<string | null>;
   /** A reviewer's marks on the month screen (step 22). Absent: marks stay on the screen only. */
   drafts?: DraftStore;
   /** Step 23: the case file's row for one month of the person's firm, the task's status. Absent: no task is answered. */
@@ -49,6 +50,8 @@ export interface Connection {
   transitions?(after: Position | null, limit: number): Promise<Transition[]>;
   /** Step 23: webhook subscriptions, kept in the firm's coordinator. Absent: events by poll only. */
   hooks?: HookStore;
+  /** Step 24 (F-26): whether the person's yes to this app is still there, asked again after a slow call. Required beside `hooks`. */
+  stands?(): Promise<boolean>;
   /** Step 23: the outbound fetch, for checking a webhook endpoint before its first event. */
   fetch?(url: string, init: RequestInit): Promise<Response>;
 }
@@ -218,10 +221,10 @@ const Confirm = z.object({ confirm: z.boolean().describe("Yes, start this month"
 /**
  * Step 23: "Are you sure?" before a month starts, the one act here that spends money. A month that already started
  * needs no question: starting it again changes nothing. An app that can ask (the 2026 revision, with elicitation)
- * gets a form and a sealed state; any other gets a code to send back once the person has said yes.
+ * gets a form and a sealed state; any other gets the address of our own start page.
  * Answered with null when the month may start now.
  */
-async function confirmStart(c: Connection, sure: ReturnType<typeof confirmations>, args: Record<string, unknown>, code: unknown, ctx: { mcpReq: { envelope?: unknown; inputResponses?: Record<string, unknown>; requestState: <T>() => T | undefined } }) {
+async function confirmStart(c: Connection, sure: ReturnType<typeof confirmations>, args: Record<string, unknown>, ctx: { mcpReq: { envelope?: unknown; inputResponses?: Record<string, unknown>; requestState: <T>() => T | undefined } }) {
   const clientId = String(args.clientId ?? "");
   const month = String(args.month ?? "");
   // Nothing to confirm for a month that is not this person's to start: the tool itself answers that, as before.
@@ -235,9 +238,10 @@ async function confirmStart(c: Connection, sure: ReturnType<typeof confirmations
     if (said?.confirm === true && (await sure.matches(ctx.mcpReq.requestState(), b))) return null;
     return inputRequired({ inputRequests: { confirm: inputRequired.elicit({ message: question, requestedSchema: Confirm }) }, requestState: await sure.seal(b) });
   }
-  if (code !== undefined && (await sure.codeMatches(code, b))) return null;
-  const { code: fresh, until } = await sure.code(b);
-  const say = `${code === undefined ? "" : "That code is not right for this month, or it ran out. "}Ask the person first: ${question} Only if they say yes, call start_month again with goAheadCode ${fresh}. It works until ${until.slice(11, 16)} UTC.`;
+  // Step 24 (F-13): this app has no form, so the AI would be the one to say yes. The person presses Start themselves,
+  // signed in on our own page; the firm in the address only lets that page notice it is open in another firm.
+  const page = `${c.origin}/start?${new URLSearchParams({ client: clientId, month, firm: c.person.firmId })}`;
+  const say = `Nothing has started. ${question} To start it, the person opens this page and presses Start: ${page} You cannot start it for them. Afterwards, what_needs_me says how the month stands.`;
   // A question, not a refusal: the answer says "ok" so no app reports it as an error (ChatGPT and Claude showed "refused").
   const s = shown(c, { text: say, facts: [{ kind: "question", say } as never] });
   return { content: [{ type: "text" as const, text: asText(s) }], structuredContent: s };
@@ -270,14 +274,12 @@ async function serverFor(c: Connection): Promise<McpServer> {
   for (const def of PERSON_TOOLS.filter((t) => may(c.person.role, t.name))) {
     server.registerTool(
       def.name,
-      { title: TITLES[def.name] ?? def.name, description: def.description, inputSchema: def.name === "start_month" ? (def.input as z.ZodObject).extend({ goAheadCode: z.string().max(16).optional().describe("Only after the person said yes to the question Ledger Desk asked: the code it gave with that question") }) : (def.input as z.ZodObject), outputSchema: Output, annotations: { readOnlyHint: def.readOnly, destructiveHint: false, idempotentHint: true, openWorldHint: false }, ...(SCREEN_OF[def.name] ? { _meta: { ui: { resourceUri: SCREEN_OF[def.name] }, "ui/resourceUri": SCREEN_OF[def.name] } } : {}) },
+      { title: TITLES[def.name] ?? def.name, description: def.description, inputSchema: def.input as z.ZodObject, outputSchema: Output, annotations: { readOnlyHint: def.readOnly, destructiveHint: false, idempotentHint: true, openWorldHint: false }, ...(SCREEN_OF[def.name] ? { _meta: { ui: { resourceUri: SCREEN_OF[def.name] }, "ui/resourceUri": SCREEN_OF[def.name] } } : {}) },
       (args: Record<string, unknown>, ctx) =>
         logged(c, def.name, async (correlation) => {
           if (def.name === "start_month") {
-            const { goAheadCode, ...rest } = args;
-            const asked = await confirmStart(c, sure, rest, goAheadCode, ctx);
+            const asked = await confirmStart(c, sure, args, ctx);
             if (asked) return asked as never;
-            args = rest;
           }
           const r = await run(c, def, args);
           // Step 23: a month that started, or had started, is a job with a handle, in every app.
@@ -302,7 +304,7 @@ async function serverFor(c: Connection): Promise<McpServer> {
       { title: def.title, description: def.description, inputSchema: z.object({}), outputSchema: Output, annotations: { readOnlyHint: def.readOnly, destructiveHint: false, idempotentHint: true, openWorldHint: false }, ...screenMeta(def.name) },
       () =>
         logged(c, def.name, async (correlation) => {
-          const r = await def.run({ person: c.person, store: c.store, now: c.now, ...(c.addSample ? { addSample: c.addSample } : {}) });
+          const r = await def.run({ person: c.person, store: c.store, now: c.now, ...(c.addSample ? { addSample: c.addSample } : {}), ...(c.sampleMonth ? { sampleMonth: c.sampleMonth } : {}) });
           const s = shown(c, r);
           return { failed: failed(r), content: [{ type: "text" as const, text: asText(s) }], structuredContent: s, isError: failed(r), _meta: { "ledger-desk/correlation": correlation } };
         }).then(({ failed: _f, ...out }) => out),
@@ -471,7 +473,8 @@ function registerEvents(server: McpServer, c: Connection, transitions: NonNullab
     }).then(({ failed: _f, ...out }) => out),
   );
 
-  if (!c.hooks || !c.fetch) return;
+  if (!c.hooks || !c.fetch || !c.stands) return;
+  const stands = c.stands;
   const hooks = c.hooks;
   const fetch = c.fetch;
   srv.setRequestHandler("events/subscribe", { params: SubscribeParams }, async (p: z.infer<typeof SubscribeParams>) =>
@@ -491,6 +494,11 @@ function registerEvents(server: McpServer, c: Connection, transitions: NonNullab
       const hook = { id, userId: c.person.userId, url: p.delivery.url, name, args, secret: p.delivery.secret, refreshBefore: grant(p.ttlMs, now), after, verified: before?.verified ?? false };
       if (!hook.verified && !(await verifyEndpoint(fetch, hook, now))) throw bad("The callback did not answer Ledger Desk's check, so nothing will be sent to it.");
       await hooks.put(c.person.firmId, { ...hook, verified: true });
+      // Kept first, then asked: a disconnect ends the yes before it lists what to remove, so one of the two sees the other.
+      if (!(await stands())) {
+        await hooks.drop(c.person.firmId, id);
+        throw bad("This app was disconnected, so nothing will be sent to it.");
+      }
       return { failed: false, id, refreshBefore: new Date(hook.refreshBefore).toISOString(), cursor: after ? await cur.seal(after) : null, truncated: false };
     }).then(({ failed: _f, ...out }) => out),
   );

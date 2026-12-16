@@ -35,6 +35,7 @@ export async function freshLedger(seeds = []) {
     await pool.query(readFileSync(new URL("../../src/dsor/adapters/native/schema.sql", import.meta.url), "utf8"));
     await pool.query(readFileSync(new URL("../../src/dsor/records/schema.sql", import.meta.url), "utf8"));
     await pool.query(readFileSync(new URL("../../src/dsor/records/questions.sql", import.meta.url), "utf8"));
+    await pool.query(readFileSync(new URL("../../src/dsor/records/document-sender.sql", import.meta.url), "utf8"));
     await pool.query(readFileSync(new URL("../../src/ssor/schema.sql", import.meta.url), "utf8"));
     if (process.env.LEDGER_TEST_BREAK) await pool.query(process.env.LEDGER_TEST_BREAK);
   }

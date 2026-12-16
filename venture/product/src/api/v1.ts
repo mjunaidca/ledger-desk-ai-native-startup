@@ -10,7 +10,10 @@
 //   GET  /api/v1/months/:clientId/:month/approval-links   the month's own link, as the page's address
 //   POST /api/v1/stop                                     the firm's stop switch
 //   POST /api/v1/chat                                     a message to the person's own conversation about one client's month
-//   POST /api/v1/channels/confirm                         links the number that was sent this code to this person
+//   POST /api/v1/channels/confirm                         shows which number a code is for; with that number, links it to this person
+//   GET  /api/v1/channels                                 this person's own linked numbers (the end of each)
+//   POST /api/v1/channels/unlink                          removes one of this person's own numbers
+import type { TouchOptions } from "../channels/link-touch";
 import { type Action, may } from "../auth/roles";
 import type { Resolved } from "../auth/tenant";
 import type { Caller } from "../dsor/types";
@@ -33,8 +36,13 @@ export interface ApiDeps {
   };
   /** Starts the month's Workflow as this person (startMonthAs reads the role and assignment again). */
   start(caller: Caller, clientId: string, month: string): Promise<{ started: true; workflowId: string } | { started: false; reason: string; workflowId?: string }>;
-  /** Links the phone or Telegram account that was sent this code to this person (src/channels/links.ts). */
-  confirmChannel(caller: Caller, channel: "whatsapp" | "telegram", code: string): Promise<{ ok: true } | { ok: false; reason: string }>;
+  /** Which number a code is for; links nothing (step 24, F-02). */
+  previewChannel(caller: Caller, channel: "whatsapp" | "telegram", code: string): Promise<{ ok: true; number: string; touch?: TouchOptions } | { ok: false; reason: string }>;
+  /** The person's own linked numbers, and removing one (step 24, F-03). */
+  myChannels(caller: Caller): Promise<Array<{ id: string; channel: "whatsapp" | "telegram"; number: string }>>;
+  unlinkChannel(caller: Caller, id: string): Promise<boolean>;
+  /** Links the phone or Telegram account that was sent this code to this person, who was shown its number (src/channels/links.ts). */
+  confirmChannel(caller: Caller, channel: "whatsapp" | "telegram", code: string, number: string, touch: unknown): Promise<{ ok: true } | { ok: false; reason: string }>;
   /** The person's own conversation about one client's month (CloseWorker.askAsIn). */
   chat(caller: Caller, desk: { clientId: string; month: string }, conversation: string, input: { text: string; requestId: string }): Promise<CloseReply>;
 }
@@ -80,6 +88,8 @@ export function apiV1(deps: ApiDeps): { handle(request: Request): Promise<Respon
         : method === "POST" && parts.length === 1 && parts[0] === "stop" ? "stop"
         : method === "POST" && parts.length === 1 && parts[0] === "chat" ? "chat"
         : method === "POST" && parts.length === 2 && parts[0] === "channels" && parts[1] === "confirm" ? "confirm"
+        : method === "GET" && parts.length === 1 && parts[0] === "channels" ? "channels"
+        : method === "POST" && parts.length === 2 && parts[0] === "channels" && parts[1] === "unlink" ? "unlink"
         : null;
       if (!route) return refuse(404, "No such route.");
       // A cookie travels with a press from any website; only our own pages may press.
@@ -99,15 +109,25 @@ export function apiV1(deps: ApiDeps): { handle(request: Request): Promise<Respon
         return json(200, { stopped: true });
       }
 
+      // A person's own numbers: no role is asked, so someone whose role changed can still remove a lost phone.
+      if (route === "channels") return json(200, { channels: await deps.myChannels(caller) });
+      if (route === "unlink") {
+        const body = await bodyOf(request);
+        if (body instanceof Response) return body;
+        if (typeof body.id !== "string" || !/^[0-9a-f]{64}$/.test(body.id)) return refuse(400, "Name the number to remove.");
+        return (await deps.unlinkChannel(caller, body.id)) ? json(200, { unlinked: true }) : refuse(404, "That number is not linked to you.");
+      }
+
       if (route === "confirm") {
         const body = await bodyOf(request);
         if (body instanceof Response) return body;
-        const { channel, code } = body;
-        if ((channel !== "whatsapp" && channel !== "telegram") || typeof code !== "string" || code.length > 20) return refuse(400, "Name the channel (whatsapp or telegram) and the code you were sent.");
+        const { channel, code, number } = body;
+        if ((channel !== "whatsapp" && channel !== "telegram") || typeof code !== "string" || code.length > 20 || (number !== undefined && (typeof number !== "string" || number.length > 20))) return refuse(400, "Name the channel (whatsapp or telegram) and the code you were sent.");
         const no = await allowed(caller, "link_channel");
         if (no) return no;
-        const r = await deps.confirmChannel(caller, channel, code);
-        if (r.ok) return json(200, { linked: true });
+        const r: { ok: true; number?: string; touch?: TouchOptions } | { ok: false; reason: string } = number === undefined ? await deps.previewChannel(caller, channel, code) : await deps.confirmChannel(caller, channel, code, number, body.touch);
+        if (r.ok) return json(200, r.number ? { linked: false, number: r.number, ...(r.touch ? { touch: r.touch } : {}) } : { linked: true });
+        if (r.reason === "touch_needed") return refuse(403, "Touch your passkey to link this number. Nothing was linked.");
         if (r.reason === "too_many_tries") return refuse(429, "Too many wrong codes. Try again in an hour.");
         return refuse(409, r.reason === "taken" ? "That number is linked to someone else." : "That code is wrong or has run out. Write to us again for a new one.");
       }

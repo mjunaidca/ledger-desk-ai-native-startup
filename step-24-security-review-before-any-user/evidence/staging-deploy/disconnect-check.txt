@@ -1,0 +1,5 @@
+first connection: 200
+disconnect: 200
+first token after disconnect: 401
+new connection: 200
+first token after connecting again: 401
