@@ -58,6 +58,9 @@ Built by Claude on 4 December 2026 from the NOTES.md of steps 00 to 07. Status a
 | 18 | My five-mistakes check, practice questions and reflection for step 18 (the step has no Defence) | [Step 18 NOTES](../../step-18-build-the-durable-worker/NOTES.md) | Later, by my choice | Done 13 December 2026: practice questions 9 of 11; reflection and five-mistakes finding in my words (the do-differently line picked from Claude's options) |
 | 22 | The same review on ChatGPT's screen (`chatgpt.png`), a testing target of step 22 | [Step 22 NOTES](../../step-22-your-first-mcp-app/NOTES.md) | Before tagging `step-22-done` | Done 15 December 2026, 09:34 UTC ([chatgpt.png](../../step-22-your-first-mcp-app/chatgpt.png)), with the dark-theme chip fix seen |
 | 22 | Two Codex findings left open: the sample card's month after the calendar turns, and the sample database function trusting the user ID its caller passes | Step 22 NOTES, "The Codex review" | Not set | Not done yet |
+| 23 | ChatGPT webhooks: no app subscribed to our events on staging (ChatGPT only called `events/list`); my Done when names "ChatGPT by webhook" | [Step 23 NOTES](../../step-23-long-work-in-the-chat/NOTES.md), "Where it stands"; my line: "I will try event-based webhooks in 2 AI apps by 25 dec" | 25 Dec 2026 | Not done yet |
+| 23 | Events by poll from our own test client on staging (tested in the Workers runtime only) | Step 23 NOTES, "Where it stands" | Not set | Not done yet |
+| 23 | Three Codex findings written up, not fixed: a chat yes can be given by the AI where the app has no form; the webhook address check does not resolve the name; the Workflow does not re-check the person who started the month | Step 23 NOTES, "The Codex review" | Not set | Not done yet |
 
 ## What I said I would do differently
 

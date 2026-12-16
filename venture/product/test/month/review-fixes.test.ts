@@ -190,7 +190,8 @@ describe("finding 4: an ending nobody is told about, and a wait that fails witho
     const r = await runWith(() => Object.assign(new Error("Execution timed out after 5000ms"), { name: "WorkflowTimeoutError" }));
     expect(r.end).toBe("expired");
     // The Workflow itself says that something waits to be told; nobody has to come by and find it.
-    expect(r.sent).toEqual([{ kind: "outbox-waiting", firmId: "firm-w" }]);
+    // Step 23: twice now. Once when the month comes to wait for the reviewer (the events), once when it ends.
+    expect(r.sent).toEqual([{ kind: "outbox-waiting", firmId: "firm-w" }, { kind: "outbox-waiting", firmId: "firm-w" }]);
   });
 
   it("if the engine words it another way, our own deadline still ends the wait", async () => {

@@ -1,0 +1,102 @@
+# Step 23 notes
+
+**Done when:** on staging, start_month in Claude web (ChatGPT later, once Claude works the native way) returns a task handle at once, a close.ready_to_approve and a close.waiting_for_you event tells ChatGPT by webhook and our test client by poll that the month is waiting, and both tools ask a confirmation that a replayed, changed or expired answer can't reuse, with those tests passing.
+
+*(Picked by me on 16 December 2026 at 07:49 UTC, option a, from sentences Claude built only from my blank picks: "a and b later once a is proven to work native way / a and b / a and b / c both toold". Placed by Claude unchanged.)*
+
+## What could go wrong (mine, before building)
+
+1. We spend too much time thinking it's a security breach rather than a headless app design.
+2. MCP App becomes confusing to use and complex.
+
+*(My words from the thread, before the build on 16 December 2026, placed by Claude with typo fixes only; I chose these two at 07:49 UTC.)*
+
+## My two risks against what was found (Claude's comparison)
+
+| My risk | What happened |
+| --- | --- |
+| 1. Too much time on security instead of headless design | Partly happened: the step's main decision was about where a yes may be given, and live tests then showed the apps themselves decide most of the design (forms in Claude web, none in ChatGPT) |
+| 2. The MCP App becomes confusing | Avoided this step: no new screen; Claude web shows our question as its own form, ChatGPT as its own allow prompt |
+
+## Practice questions
+
+10 of 10, answered on 16 December 2026 at 07:43 UTC, without AI. Missed: none. Recorded by Claude at my request.
+
+## Where it stands (Claude's log, 16 December 2026, 03:00 UTC)
+
+| Part of my Done when frame | Now |
+| --- | --- |
+| `start_month` in Claude web returns a task handle at once | Done on staging. August 2026 for the made-up client: the form, then a native task; Claude polled it with `tasks/get` (`claude.png`, `evidence/claude-web/03-task-accepted-august.jpg`, `evidence/client-matrix-from-log.txt`: 34 `tasks/get` calls) |
+| The same in ChatGPT, "later once a is proven to work native way" | ChatGPT declares no Tasks support, so it gets the fallback: the month starts and `get_job_status` follows it. July 2026 started this way (`chatgpt.png`) |
+| `close.ready_to_approve` and `close.waiting_for_you` events | Done and tested: IDs and one sentence only, per role and assigned client, firm-walled (`test/long-work/events.test.ts`, `webhook-delivery.test.ts`) |
+| ...tell ChatGPT by webhook | **Not done yet.** Our webhook works end to end in tests through the firm's real coordinator (signed post the receiver verifies, no repeat on a retried queue message, unsubscribe). But live, ChatGPT only called `events/list` and never `events/subscribe`, so no webhook has gone to ChatGPT |
+| ...and our test client by poll | Tested in the Workers runtime only. **Not done yet** live on staging: we have no signed-in test client outside the apps |
+| Both tools ask a confirmation that a replayed, changed or expired answer can't reuse | `start_month`: done and seen live (a form in Claude web, a code in ChatGPT). Sealed `requestState` bound to firm, person, tool and arguments, five minutes, checked by the SDK and by us (`test/long-work/confirm.test.ts`, `start-confirm.test.ts`). The approve step: approving happens only on the passkey page (my pick C), so the chat never confirms it; the page re-checks role and assignment on every request, and now the door does too |
+| Tests passing | 1037 Workers and 408 database tests, typecheck and architecture check, 16 December 2026, 02:49 UTC |
+
+### Which fallbacks each app needed (from our own log of what each app declares)
+
+| App | Tasks | Forms (elicitation) | Events | Fallback used |
+| --- | --- | --- | --- | --- |
+| Claude web chat (client `claude-code 2.1.348`) | Yes | Form and URL | No | Events: `what_needs_me` |
+| Claude's connector service (`Anthropic/ClaudeAI 1.0.0`) | No | No | No | `get_job_status`, the code, `what_needs_me` |
+| ChatGPT (`openai-mcp 1.0.0`) | No | No | Lists them, never subscribed | `get_job_status`, the code (ChatGPT showed it in its own "Allow ChatGPT to use Ledger Desk?" prompt), `what_needs_me` |
+
+## What was done (Claude's log)
+
+- Long work as an MCP Task: the month's Workflow run ID is the task handle; `tasks/get`, `tasks/update`, `tasks/cancel`, and `get_job_status` for apps without Tasks. A handle is read only inside the caller's own firm.
+- Events: `events/list`, `events/poll` and webhook `events/subscribe`/`unsubscribe` (Standard Webhooks signing, a challenge the endpoint must echo, https public names only, the person and role re-checked at every delivery). The Workflow nudges the queue when a month comes to wait; delivery runs from the queue, so no tool call waits on a post.
+- Confirmation before starting a month: a form on the 2026 revision, a code otherwise. A month already started, or a person who may not start it, gets the old answer with no question.
+- A reviewer removed or demoted after approving: the door refuses to post and marks the proposal invalid.
+- Live, Claude web refused our task result as an "unsupported result type": the 2026 Tasks schema wants the task fields flat, and we had nested them. Fixed (the old shape's test failed first), redeployed, then August ran as a native task.
+- The code question first said "refused" in its status, and ChatGPT showed a red "Waiting for your confirmation" badge. It now says "ok" (test failed first), seen live after the fix on June 2026, which was not started (`evidence/chatgpt/04-after-fix-question-not-refused.jpg`).
+- Every new guard broken on purpose and its test seen failing, then restored: 22 breaks this step.
+- Staging: five deploys, the last `7cec2fec` (`evidence/staging-deploy/`). Spend: four months started on the made-up client, each under staging's $1 budget, within my "spend 5 usd no issue".
+
+## Deviation: where webhook subscriptions live (Claude's log)
+
+The step's design keeps no subscription store of its own. Ledger Desk keeps each webhook subscription in the firm's existing coordinator object (`firm:<firmId>`) under a `hook:` key, as step 22 did for review marks. A new Durable Object class needs a remote migration, and those wait for my approval. The coordinator refuses any call naming another firm, and `test/long-work/webhook-delivery.test.ts` runs against the real object.
+
+## Deviation: the approve step's confirmation (Claude's log)
+
+My Done when frame says both tools ask a confirmation. With pick C, approving is never confirmed in the chat: the chat only links to the passkey page, which asks with the reviewer's passkey and re-checks role and assignment on every request. So the second "confirmation" is the passkey page, not a chat form. The tests for it are step 20's (`test/approval/`) and this step's door test (`test/long-work/authority.test.ts`).
+
+## The Codex review (16 December 2026, `evidence/codex-review/`)
+
+| Finding | Severity | What was done |
+| --- | --- | --- |
+| Where the app has no form, the model gets the code and can confirm its own request | High | Not fixed: a known limit of pick C. It is why approving and signing stay on the passkey page. Seen live: Claude Code's connector passed the code itself. A start posts nothing and can be stopped |
+| The webhook address check does not prove the address is public; a public name can point to a private address | High | Not fixed. Only https, a name, no port, no local names. Whether a Worker's outbound fetch can reach a private address is **unverified** (Cloudflare's docs to be checked in step 24's security review) |
+| A poll cursor named another client's month | High | Fixed: cursors are sealed; a changed cursor is refused (`test/long-work/review-fixes.test.ts`, failed on the old code) |
+| The Workflow does not re-check the person who started the month | High | Not fixed, by design: the month runs as the client's service identity (the scheduled run has no person), and nothing posts until a reviewer approves; the door re-checks that reviewer. A removed preparer's started month still uses the model until it waits. Written up for step 24 |
+| Two deliveries at once can post twice, and an unsubscribe during a post could be undone | Medium | Undoing fixed: a delivery moves the position only if the subscription is still there and where it was found (test failed on the old code). Two posts of the same event can still happen; both carry the same `webhook-id`, so the app drops the repeat |
+| An expired month told the person to start it again, which the door refuses | Medium | Fixed: it now says nothing was posted and a person at the firm looks at it (test failed on the old code) |
+| A finished task's result was only the status sentence | Medium | Fixed: it says where the workpapers are, with the state (test failed on the old code) |
+| `claude.png` and `chatgpt.png` missing | Low | Fixed: each shows the question and the started month |
+
+## Self-grade against the rubric (Claude's, 16 December 2026; Gilsdorf round 1)
+
+| Part | Points | Grade | Evidence and what is missing |
+| --- | --- | --- | --- |
+| Real evidence | 2 | 2 | Live screenshots in Claude web and ChatGPT, our own log of what each app declares, five deploy logs |
+| Builds what the step asks | 2 | 1.5 | Tasks, events, confirmations, removal mid-run, firm walls: built. Not seen live: any app subscribing to events, and a poll from our own test client |
+| Tested and measured | 2 | 2 | Every Testing target has tests that pass; 22 guards broken on purpose. "Approved in Claude and ChatGPT" this step was not redone (no reviewer link was opened live; step 22 showed the page) |
+| Honest reasoning | 1 | 1 | The first pick, Claude's argument and the final "ok" recorded as given; what is not done says so |
+| Safety, isolation, privacy and spend | 2 | 2 | Firm and client walls on handles, status and events, tested; no record contents in events; spend inside my $5; no secret in any file (scan clean) |
+| NOTES in my own words | 1 | 1 | Done when (picked from options built from my picks), my two risks, practice questions 10 of 10 and three reflection lines, all mine |
+| **Total** | **10** | **9.5** | To reach 10, events must be seen live by an app or our own client (my learn-next line, by 25 December 2026) |
+
+## Reflection
+
+*(Three lines, mine to write: what I learned; what was hard and how I got past it; what I will learn next, with a number and a date.)*
+
+- What I learned: I have learned how to manage long running work and update clients and take approvals. *(My words of 16 December 2026, 07:47 UTC, placed by Claude with typo fixes only.)*
+- What was hard and how I got past it: The hard part was Claude web refused our task shape; I got past it by making it match the 2026 schema. *(My words of 16 December 2026, 07:51 UTC, placed by Claude with typo fixes only.)*
+- What I will learn next: I will try event-based webhooks in 2 AI apps by 25 December 2026. *(My words of 16 December 2026, 07:51 UTC, placed by Claude with the date written out.)*
+
+## Assumed by Claude
+
+- The `claude-code 2.1.348` client is Claude web's chat on my Mac (the chat showed "Muhammad's MacBook Pro"); `mcp-poller-worker 1.0` is Claude's background poller.
+- ChatGPT may subscribe to events outside a chat; nothing in the log shows it so far.
+- The rubric halves are Claude's reading; the rubric itself gives whole points per part.
+- "Approve step" in my frame is read as the passkey page, because of pick C.

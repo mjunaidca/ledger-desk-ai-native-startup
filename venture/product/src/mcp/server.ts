@@ -5,7 +5,8 @@
 // Read 15 December 2026: developers.cloudflare.com/agents/model-context-protocol (createMcpHandler).
 import { createMcpHandler, getMcpAuthContext } from "agents/mcp/server";
 import { RESOURCE_MIME_TYPE, registerAppResource } from "@modelcontextprotocol/ext-apps/server";
-import { McpServer, ResourceTemplate } from "@modelcontextprotocol/server";
+import { acceptedContent, inputRequired, McpServer, ProtocolError, ResourceTemplate } from "@modelcontextprotocol/server";
+import { type Binding, confirmations } from "./confirm";
 import { SCREENS } from "./screens.generated";
 import { z } from "zod";
 import { may } from "../auth/roles";
@@ -16,6 +17,11 @@ import { listAccounts, listBreaks, PERSON_TOOLS, runTool, type ToolContext, type
 import { FIRM_TOOLS, type FirmView } from "../tools/firm";
 import { type DraftStore, keepable } from "../needs/drafts";
 import type { SampleResult } from "../sample/add";
+import type { MatterState } from "../month/contract";
+import { workflowIdFor } from "../month/ids";
+import { cursors, EVENT_NAMES, type EventName, eventList, forPerson, mayHear, occurrence, parseArgs, type Position, positionOf, type Transition } from "./events";
+import { grant, type HookStore, hookId, startingPoint, validSecret, validUrl, verifyEndpoint } from "./webhooks";
+import { EVENTS, monthOfHandle, NO_SUCH_TASK, type Page, TASKS, type TaskView, taskView, wantsTasks, wireTask } from "./long-work";
 
 export interface Connection {
   /** The signed-in person, their firm and role, read again for this request. */
@@ -37,6 +43,14 @@ export interface Connection {
   addSample?(): Promise<SampleResult>;
   /** A reviewer's marks on the month screen (step 22). Absent: marks stay on the screen only. */
   drafts?: DraftStore;
+  /** Step 23: the case file's row for one month of the person's firm, the task's status. Absent: no task is answered. */
+  matter?(clientId: string, month: string): Promise<{ state: MatterState; startedAt: string } | null>;
+  /** Step 23: the firm's month changes after a position, oldest first, at most `limit`. Absent: no events are offered. */
+  transitions?(after: Position | null, limit: number): Promise<Transition[]>;
+  /** Step 23: webhook subscriptions, kept in the firm's coordinator. Absent: events by poll only. */
+  hooks?: HookStore;
+  /** Step 23: the outbound fetch, for checking a webhook endpoint before its first event. */
+  fetch?(url: string, init: RequestInit): Promise<Response>;
 }
 
 const TITLES: Record<string, string> = {
@@ -161,6 +175,11 @@ async function logged<T extends { failed: boolean }>(c: Connection, what: string
     line(r.failed ? "refused" : "ok");
     return r;
   } catch (e) {
+    // A refusal the protocol names (step 23: a handle that is not the person's) is said as it is, not as a failure.
+    if (e instanceof ProtocolError) {
+      line("refused");
+      throw e;
+    }
     line("error");
     throw new Error(`Ledger Desk could not finish this. Nothing was posted or approved. Ask what_needs_me to see where the month stands before trying again. Give support this ID: ${id}.`, { cause: e });
   }
@@ -172,9 +191,65 @@ const FIRM_SCREEN = "ui://ledger-desk/firm.html";
 const SCREEN_OF: Record<string, string> = { what_needs_me: MONTH_SCREEN, my_clients: FIRM_SCREEN, try_sample_client: FIRM_SCREEN };
 const screenMeta = (name: string) => (SCREEN_OF[name] ? { _meta: { ui: { resourceUri: SCREEN_OF[name] }, "ui/resourceUri": SCREEN_OF[name] } } : {});
 
+/**
+ * Step 23: one month as a job, for the person asking, or null. The firm is the session's; the person must be assigned
+ * to the client now, read from our records on this call; and the month must have a row in the case file.
+ */
+async function jobFor(c: Connection, clientId: string, month: string): Promise<TaskView | null> {
+  let key;
+  try {
+    key = monthOfHandle(workflowIdFor({ firmId: c.person.firmId, clientId, month }), c.person.firmId);
+  } catch {
+    return null;
+  }
+  if (!key || !c.matter || !may(c.person.role, "get_job_status")) return null;
+  if (!(await c.store.assigned(c.person.firmId, c.person.userId, clientId))) return null;
+  const matter = await c.matter(clientId, month);
+  if (!matter) return null;
+  const pages: Page[] = (await c.desk(clientId, month).desk.openPages(key)).map((p) => ({ decision: p.decision, url: `${c.origin}/approve?link=${encodeURIComponent(p.token)}&decision=${p.decision}` }));
+  return taskView(key, matter, pages);
+}
+async function jobOfHandle(c: Connection, taskId: unknown): Promise<TaskView | null> {
+  const key = monthOfHandle(taskId, c.person.firmId);
+  return key ? jobFor(c, key.clientId, key.month) : null;
+}
+const Confirm = z.object({ confirm: z.boolean().describe("Yes, start this month") });
+
+/**
+ * Step 23: "Are you sure?" before a month starts, the one act here that spends money. A month that already started
+ * needs no question: starting it again changes nothing. An app that can ask (the 2026 revision, with elicitation)
+ * gets a form and a sealed state; any other gets a code to send back once the person has said yes.
+ * Answered with null when the month may start now.
+ */
+async function confirmStart(c: Connection, sure: ReturnType<typeof confirmations>, args: Record<string, unknown>, code: unknown, ctx: { mcpReq: { envelope?: unknown; inputResponses?: Record<string, unknown>; requestState: <T>() => T | undefined } }) {
+  const clientId = String(args.clientId ?? "");
+  const month = String(args.month ?? "");
+  // Nothing to confirm for a month that is not this person's to start: the tool itself answers that, as before.
+  if (!may(c.person.role, "start_month") || !(await c.store.assigned(c.person.firmId, c.person.userId, clientId))) return null;
+  if (c.matter && (await c.matter(clientId, month))) return null;
+  const b: Binding = { firm: c.person.firmId, userId: c.person.userId, tool: "start_month", args: { clientId, month } };
+  const question = `Start ${month} for client ${clientId}? Ledger Desk will read the books, draft entries and use the model, within the firm's budget. Nothing is posted until a reviewer approves on Ledger Desk's page.`;
+  const caps = (ctx.mcpReq.envelope as Record<string, { elicitation?: { form?: unknown } }> | undefined)?.["io.modelcontextprotocol/clientCapabilities"];
+  if (caps?.elicitation) {
+    const said = acceptedContent(ctx.mcpReq.inputResponses, "confirm", Confirm);
+    if (said?.confirm === true && (await sure.matches(ctx.mcpReq.requestState(), b))) return null;
+    return inputRequired({ inputRequests: { confirm: inputRequired.elicit({ message: question, requestedSchema: Confirm }) }, requestState: await sure.seal(b) });
+  }
+  if (code !== undefined && (await sure.codeMatches(code, b))) return null;
+  const { code: fresh, until } = await sure.code(b);
+  const say = `${code === undefined ? "" : "That code is not right for this month, or it ran out. "}Ask the person first: ${question} Only if they say yes, call start_month again with goAheadCode ${fresh}. It works until ${until.slice(11, 16)} UTC.`;
+  // A question, not a refusal: the answer says "ok" so no app reports it as an error (ChatGPT and Claude showed "refused").
+  const s = shown(c, { text: say, facts: [{ kind: "question", say } as never] });
+  return { content: [{ type: "text" as const, text: asText(s) }], structuredContent: s };
+}
+
+const noSuchTask = () => new ProtocolError(-32602, NO_SUCH_TASK);
+const TaskIdParams = z.looseObject({ taskId: z.string().max(200) });
+
 async function serverFor(c: Connection): Promise<McpServer> {
   const mine = await c.store.clientsOf(c.person.firmId, c.person.userId);
   const month = c.now().toISOString().slice(0, 7);
+  const sure = confirmations(c.linkSecret, () => c.now().getTime());
   const server = new McpServer(
     { name: "ledger-desk", title: "Ledger Desk", version: "0.21.0" },
     {
@@ -182,19 +257,38 @@ async function serverFor(c: Connection): Promise<McpServer> {
         "Ledger Desk prepares the month in a client's books for an accounting firm. A person at the firm approves and signs on our own page; no tool here approves, posts or signs.",
         `The person is a ${c.person.role}. ${mine.length ? `Their clients, by ID: ${mine.join(", ")}.` : "They have no client assigned yet."}`,
         "Every figure comes from a tool. Never add, convert or guess one. When a tool says it does not know, say so.",
+        "A month runs for minutes or days. start_month gives a handle at once; get_job_status with that handle says how it stands.",
       ].join("\n"),
-    },
+      // Step 23: the Tasks and Events extensions, for the apps that say they know them.
+      capabilities: { extensions: { [TASKS]: {}, [EVENTS]: {} } } as never,
+      // Step 23: a confirmation's state is sealed by us; a changed, foreign or late one is refused before any tool runs.
+      requestState: { verify: (state: string, ctx: never) => sure.verify(state, ctx) },
+    } as never,
   );
 
   // A person sees only the tools their role may use. The role is checked again when one is called.
   for (const def of PERSON_TOOLS.filter((t) => may(c.person.role, t.name))) {
     server.registerTool(
       def.name,
-      { title: TITLES[def.name] ?? def.name, description: def.description, inputSchema: def.input as z.ZodObject, outputSchema: Output, annotations: { readOnlyHint: def.readOnly, destructiveHint: false, idempotentHint: true, openWorldHint: false }, ...(SCREEN_OF[def.name] ? { _meta: { ui: { resourceUri: SCREEN_OF[def.name] }, "ui/resourceUri": SCREEN_OF[def.name] } } : {}) },
-      (args: Record<string, unknown>) =>
+      { title: TITLES[def.name] ?? def.name, description: def.description, inputSchema: def.name === "start_month" ? (def.input as z.ZodObject).extend({ goAheadCode: z.string().max(16).optional().describe("Only after the person said yes to the question Ledger Desk asked: the code it gave with that question") }) : (def.input as z.ZodObject), outputSchema: Output, annotations: { readOnlyHint: def.readOnly, destructiveHint: false, idempotentHint: true, openWorldHint: false }, ...(SCREEN_OF[def.name] ? { _meta: { ui: { resourceUri: SCREEN_OF[def.name] }, "ui/resourceUri": SCREEN_OF[def.name] } } : {}) },
+      (args: Record<string, unknown>, ctx) =>
         logged(c, def.name, async (correlation) => {
+          if (def.name === "start_month") {
+            const { goAheadCode, ...rest } = args;
+            const asked = await confirmStart(c, sure, rest, goAheadCode, ctx);
+            if (asked) return asked as never;
+            args = rest;
+          }
           const r = await run(c, def, args);
+          // Step 23: a month that started, or had started, is a job with a handle, in every app.
+          const job = def.name === "start_month" ? await jobFor(c, String(args.clientId ?? ""), String(args.month ?? "")) : null;
+          if (job) r.facts.push({ kind: "note", say: `Its handle is ${job.taskId}. Ask get_job_status with it, or what_needs_me, to see how it stands.` });
           const s = shown(c, r);
+          if (job && wantsTasks(ctx.mcpReq.envelope)) {
+            // The app knows tasks: the same answer, as a task it can poll with tasks/get. The 2026-07-28 schema is flat
+            // (Result & Task): taskId, status and times sit beside content, not under a "task" key.
+            return { failed: false, content: [{ type: "text" as const, text: asText(s) }], structuredContent: s, ...wireTask(job), resultType: "task", _meta: { "ledger-desk/correlation": correlation } } as never;
+          }
           const file = r.file ? (r.file.mimeType.startsWith("image/") ? [{ type: "image" as const, data: r.file.data, mimeType: r.file.mimeType }] : [{ type: "resource" as const, resource: { uri: `ledger://documents/${String(args.sha256)}`, mimeType: r.file.mimeType, blob: r.file.data } }]) : [];
           return { failed: failed(r), content: [{ type: "text" as const, text: asText(s) }, ...file], structuredContent: s, isError: failed(r), _meta: { "ledger-desk/correlation": correlation } };
         }).then(({ failed: _f, ...out }) => out),
@@ -281,7 +375,132 @@ async function serverFor(c: Connection): Promise<McpServer> {
       }),
     );
   }
+  // Step 23: the job's status, for every app; tasks/get gives the same answer to apps that know tasks.
+  if (c.matter && may(c.person.role, "get_job_status")) {
+    server.registerTool(
+      "get_job_status",
+      {
+        title: "How is the month going?",
+        description: "How one month's work stands, from the handle start_month gave: working, waiting for the reviewer on Ledger Desk's approval page, finished, or ended with a reason. It never approves, posts or signs.",
+        inputSchema: z.object({ jobId: z.string().min(1).max(200).describe("The handle start_month gave") }),
+        outputSchema: Output.extend({ job: z.object({ taskId: z.string(), status: z.string(), statusMessage: z.string() }).optional() }),
+        annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+      },
+      (args) =>
+        logged(c, "get_job_status", async (correlation) => {
+          const job = await jobOfHandle(c, args.jobId);
+          const r: ToolResult = job
+            ? { text: job.statusMessage, facts: job.pages.map((p) => ({ kind: "note" as const, say: p.decision === "sign" ? "The reviewer signs on this page." : "The reviewer approves on this page.", link: undefined })) }
+            : { text: NO_SUCH_TASK, facts: [{ kind: "refused" as const, say: NO_SUCH_TASK }] };
+          const s = shown(c, r);
+          const links = job ? job.pages.map((p) => ({ say: p.decision === "sign" ? "Sign the workpapers" : "Approve or reject the entries", url: p.url })) : [];
+          const out = { ...s, links, ...(job ? { job: { taskId: job.taskId, status: job.status, statusMessage: job.statusMessage } } : {}) };
+          return { failed: !job, content: [{ type: "text" as const, text: asText(out) }], structuredContent: out, isError: !job, _meta: { "ledger-desk/correlation": correlation } };
+        }).then(({ failed: _f, ...out }) => out),
+    );
+    const srv = server.server as unknown as { setRequestHandler(method: string, schemas: { params: z.ZodType }, h: (p: never) => Promise<unknown>): void };
+    srv.setRequestHandler("tasks/get", { params: TaskIdParams }, async (p: { taskId: string }) =>
+      logged(c, "tasks/get", async () => {
+        const job = await jobOfHandle(c, p.taskId);
+        if (!job) throw noSuchTask();
+        const done = { taskId: job.taskId, state: "finished", next: "Open the workpapers and the handover with what_needs_me for this client and month." };
+        return { failed: false, ...wireTask(job, job.status === "completed" ? { content: [{ type: "text", text: `${job.statusMessage} ${done.next}` }], structuredContent: done } : undefined) };
+      }).then(({ failed: _f, ...out }) => out),
+    );
+    // The page decides, not the chat: an answer to a URL request is only an acknowledgement.
+    srv.setRequestHandler("tasks/update", { params: TaskIdParams }, async (p: { taskId: string }) =>
+      logged(c, "tasks/update", async () => {
+        if (!(await jobOfHandle(c, p.taskId))) throw noSuchTask();
+        return { failed: false };
+      }).then(() => ({})),
+    );
+    srv.setRequestHandler("tasks/cancel", { params: TaskIdParams }, async (p: { taskId: string }) =>
+      logged(c, "tasks/cancel", async () => {
+        if (!(await jobOfHandle(c, p.taskId))) throw noSuchTask();
+        return { failed: false };
+      }).then(() => ({})),
+    );
+  }
+  if (c.transitions) registerEvents(server, c, c.transitions, mine);
   return server;
+}
+
+const MOST_EVENTS = 50;
+const NEXT_POLL_MS = 60_000;
+const EventParams = z.looseObject({ name: z.string().max(100), arguments: z.unknown().optional(), cursor: z.string().max(400).nullable().optional(), maxEvents: z.number().int().positive().optional() });
+const SubscribeParams = EventParams.extend({ delivery: z.looseObject({ mode: z.literal("webhook").optional(), url: z.string().max(2000), secret: z.string().max(200).optional() }), ttlMs: z.number().nullable().optional() });
+
+/** Step 23: Events, by poll and by webhook. Every call re-reads the person's role and clients. */
+function registerEvents(server: McpServer, c: Connection, transitions: NonNullable<Connection["transitions"]>, mine: string[]) {
+  const srv = server.server as unknown as { setRequestHandler(method: string, schemas: { params: z.ZodType }, h: (p: never) => Promise<unknown>): void };
+  const bad = (why: string) => new ProtocolError(-32602, why);
+  /** The event and its arguments, if this person may hear it. */
+  const checked = (p: { name: string; arguments?: unknown }) => {
+    if (!(EVENT_NAMES as readonly string[]).includes(p.name)) throw new ProtocolError(-32602, "There is no event with this name.", { kind: "event" });
+    const name = p.name as EventName;
+    if (!mayHear(name, c.person.role)) throw new ProtocolError(-32003, "Your role does not hear this event.");
+    const args = parseArgs(p.arguments);
+    if (!args.success) throw bad("The only argument is clientId, one of your clients' IDs.");
+    if (args.data.clientId && !mine.includes(args.data.clientId)) throw new ProtocolError(-32003, "That client is not one of yours.");
+    return { name, args: args.data };
+  };
+  /** Only this firm's rows, whatever the reader returned: a handle names its firm, and it must be this one. */
+  const own = (rows: Transition[]) => rows.filter((t) => monthOfHandle(t.workflowId, c.person.firmId));
+
+  const cur = cursors(c.linkSecret);
+
+  srv.setRequestHandler("events/list", { params: z.looseObject({}) }, async () => ({ events: eventList(c.person.role) }));
+
+  srv.setRequestHandler("events/poll", { params: EventParams }, async (p: z.infer<typeof EventParams>) =>
+    logged(c, "events/poll", async () => {
+      const { name, args } = checked(p);
+      const at = await cur.open(p.cursor);
+      if (at === "bad") throw bad("This cursor is not one Ledger Desk gave.");
+      const limit = Math.min(p.maxEvents ?? MOST_EVENTS, MOST_EVENTS);
+      if (at === null) {
+        // "From now": no events, and a position to come back with.
+        let last: Position | null = null;
+        for (let rows = own(await transitions(null, 500)); rows.length; rows = own(await transitions(last, 500))) last = startingPoint(rows);
+        return { failed: false, events: [], cursor: await cur.seal(last ?? { at: new Date(0).toISOString(), matterId: "", step: 0 }), truncated: false, hasMore: false, nextPollMs: NEXT_POLL_MS };
+      }
+      const rows = own(await transitions(at, limit + 1));
+      const page = rows.slice(0, limit);
+      const heard = forPerson(name, c.person.role, mine, args, page);
+      const end = page.length ? positionOf(page[page.length - 1]!) : at;
+      return { failed: false, events: heard.map((t) => occurrence(name, t)), cursor: await cur.seal(end), truncated: false, hasMore: rows.length > limit, nextPollMs: NEXT_POLL_MS };
+    }).then(({ failed: _f, ...out }) => out),
+  );
+
+  if (!c.hooks || !c.fetch) return;
+  const hooks = c.hooks;
+  const fetch = c.fetch;
+  srv.setRequestHandler("events/subscribe", { params: SubscribeParams }, async (p: z.infer<typeof SubscribeParams>) =>
+    logged(c, "events/subscribe", async () => {
+      const { name, args } = checked(p);
+      if (!validUrl(p.delivery.url, c.origin)) throw bad("The callback must be a public https address with a name.");
+      if (!validSecret(p.delivery.secret)) throw bad("The secret must be whsec_ and 24 to 64 random bytes in base64.");
+      const at = await cur.open(p.cursor);
+      if (at === "bad") throw bad("This cursor is not one Ledger Desk gave.");
+      const now = c.now().getTime();
+      const id = await hookId(c.person.firmId, c.person.userId, p.delivery.url, name, args);
+      const before = await hooks.get(c.person.firmId, id);
+      let after = at ?? before?.after ?? null;
+      if (!after) {
+        for (let rows = own(await transitions(null, 500)); rows.length; rows = own(await transitions(after, 500))) after = startingPoint(rows);
+      }
+      const hook = { id, userId: c.person.userId, url: p.delivery.url, name, args, secret: p.delivery.secret, refreshBefore: grant(p.ttlMs, now), after, verified: before?.verified ?? false };
+      if (!hook.verified && !(await verifyEndpoint(fetch, hook, now))) throw bad("The callback did not answer Ledger Desk's check, so nothing will be sent to it.");
+      await hooks.put(c.person.firmId, { ...hook, verified: true });
+      return { failed: false, id, refreshBefore: new Date(hook.refreshBefore).toISOString(), cursor: after ? await cur.seal(after) : null, truncated: false };
+    }).then(({ failed: _f, ...out }) => out),
+  );
+  srv.setRequestHandler("events/unsubscribe", { params: z.looseObject({ name: z.string().max(100), arguments: z.unknown().optional(), delivery: z.looseObject({ url: z.string().max(2000) }) }) }, async (p: { name: string; arguments?: unknown; delivery: { url: string } }) =>
+    logged(c, "events/unsubscribe", async () => {
+      const { name, args } = checked(p);
+      await hooks.drop(c.person.firmId, await hookId(c.person.firmId, c.person.userId, p.delivery.url, name, args));
+      return { failed: false };
+    }).then(() => ({})),
+  );
 }
 
 // Made once, at module level. What differs from one request to the next travels in its own context.
@@ -292,7 +511,27 @@ const handler = createMcpHandler(() => {
 }, { route: "/mcp" });
 
 /** Answers one MCP request for a person whose sign-in was already checked. */
-export const answerMcp = (request: Request, connection: Connection): Promise<Response> => handler(request, {}, { props: { connection } } as unknown as ExecutionContext);
+export async function answerMcp(request: Request, connection: Connection): Promise<Response> {
+  // Step 23: what each AI app says it speaks, so we learn which one gets tasks, events and the form. No content, no person.
+  if (request.method === "POST") await heard(request.clone()).catch(() => undefined);
+  return handler(request, {}, { props: { connection } } as unknown as ExecutionContext);
+}
+
+async function heard(request: Request): Promise<void> {
+  const body = (await request.json()) as { method?: string; params?: { protocolVersion?: string; clientInfo?: { name?: string; version?: string }; capabilities?: Record<string, unknown>; _meta?: Record<string, any> } };
+  const meta = body.params?._meta ?? {};
+  const caps = (meta["io.modelcontextprotocol/clientCapabilities"] ?? body.params?.capabilities ?? {}) as { extensions?: Record<string, unknown>; elicitation?: Record<string, unknown> };
+  const info = (meta["io.modelcontextprotocol/clientInfo"] ?? body.params?.clientInfo ?? {}) as { name?: string; version?: string };
+  console.log(JSON.stringify({
+    event: "mcp-client",
+    method: String(body.method ?? "").slice(0, 40),
+    protocol: String(meta["io.modelcontextprotocol/protocolVersion"] ?? body.params?.protocolVersion ?? request.headers.get("mcp-protocol-version") ?? "none").slice(0, 20),
+    client: `${String(info.name ?? "unknown").slice(0, 40)} ${String(info.version ?? "").slice(0, 20)}`.trim(),
+    tasks: caps.extensions && TASKS in caps.extensions ? 1 : 0,
+    events: caps.extensions && EVENTS in caps.extensions ? 1 : 0,
+    elicitation: caps.elicitation ? Object.keys(caps.elicitation).join("+") || "yes" : "no",
+  }));
+}
 
 // Assumed by Claude:
 // - The whole answer is given twice, as structured output and as text, because not every AI app reads both. The MCP specification recommends the text copy.

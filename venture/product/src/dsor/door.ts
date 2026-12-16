@@ -563,6 +563,14 @@ export function createDoorAndSettler(deps: DoorDeps): { door: Door; settler: Set
           await store.moveProposal(ctx.caller.firmId, p.id, ["APPROVED"], "INVALIDATED", "door", stillAdmitted ? "the approver has since prepared an entry in the month" : "the rule is no longer admitted");
           throw refuse("APPROVAL_INVALIDATED", "The approval no longer holds. Propose the entry again.");
         }
+        // Step 23, authority at run time: the approval counts only while its approver is still a reviewer of this
+        // client, read from the firm's records now. A reviewer removed or demoted after approving posts nothing.
+        const approver = await store.member(ctx.caller.firmId, approval.approverId);
+        const stillReviewer = approver?.role === "reviewer" && approver.kind === "human" && (await store.assigned(ctx.caller.firmId, approval.approverId, p.clientId));
+        if (!stillReviewer) {
+          await store.moveProposal(ctx.caller.firmId, p.id, ["APPROVED"], "INVALIDATED", "door", "the approver is no longer a reviewer of this client");
+          throw refuse("APPROVAL_INVALIDATED", "The person who approved this entry is no longer a reviewer of this client, so nothing was posted. A current reviewer must decide on it again.");
+        }
 
         const b = books(ctx, p.clientId);
         // Read once: the books that are checked here are the ones that are opened.

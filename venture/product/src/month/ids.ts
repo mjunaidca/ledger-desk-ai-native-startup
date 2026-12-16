@@ -27,3 +27,22 @@ export function workflowIdFor(key: MonthKey): string {
   if (id.length > 100) throw new Error("This firm and client ID together are too long for a Workflow's ID (100 characters).");
   return id;
 }
+
+/**
+ * Step 23: the month a Workflow's ID names, or null when it names none. The firm's length at the end says
+ * where the firm stops; the ID is accepted only if writing the month back gives the very same ID.
+ * A task handle is this ID, so a handle someone made up or changed names no month.
+ */
+export function monthOfWorkflowId(id: string): MonthKey | null {
+  const m = /^close-(.+)-(\d{4}-\d{2})-(\d{1,2})$/.exec(id);
+  if (!m) return null;
+  const n = Number(m[3]);
+  const rest = m[1]!;
+  if (rest.length < n + 2 || rest[n] !== "-") return null;
+  const key = { firmId: rest.slice(0, n), clientId: rest.slice(n + 1), month: m[2]! };
+  try {
+    return workflowIdFor(key) === id ? key : null;
+  } catch {
+    return null;
+  }
+}

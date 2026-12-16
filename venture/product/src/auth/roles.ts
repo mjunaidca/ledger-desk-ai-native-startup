@@ -56,6 +56,8 @@ export const CAN = {
   try_sample_client: ["owner", "admin"],
   // Step 22: the month screen keeps a reviewer's marks; the screen only, never the model.
   save_review_marks: ["reviewer"],
+  // Step 23: how a started month stands, by its handle. Staff only; a client contact asks what_needs_me.
+  get_job_status: STAFF,
   // Linking a phone or a Telegram account to oneself.
   link_channel: [...STAFF, "client"],
 } as const satisfies Record<string, readonly FirmRole[]>;

@@ -91,7 +91,12 @@ export class MonthlyClose extends WorkflowEntrypoint<Env, MonthKey> {
     for (let turn = 1; ; turn++) {
       if (turn > MOST_TURNS) return { state: "stopped", reason: "New entries kept arriving, and the month never came to its signature." };
       // The approval: the batch first, then each exception.
-      const approval = await run(named("open-approval", "", turn), () => work("open-approval"));
+      const approval = await run(named("open-approval", "", turn), async () => {
+        const told = await work("open-approval");
+        // Step 23: a month that now waits for the reviewer is told to subscribed AI apps, through the queue.
+        if (told.waits?.some((w) => !w.decision)) await nudgeOutbox(this.env, key.firmId);
+        return told;
+      });
       if (approval.halt) return approval.halt;
       let again = false;
       for (const wait of approval.waits ?? []) {
@@ -134,7 +139,11 @@ export class MonthlyClose extends WorkflowEntrypoint<Env, MonthKey> {
       underWay = true;
       if (late) return { state: "expired", reason: "Not every decision came before its link ran out." };
 
-      const signature = await run(named("open-signature", "", turn), () => work("open-signature"));
+      const signature = await run(named("open-signature", "", turn), async () => {
+        const told = await work("open-signature");
+        if (told.waits?.length) await nudgeOutbox(this.env, key.firmId);
+        return told;
+      });
       if (signature.halt) return signature.halt;
       if (signature.again) continue;
       const wait = signature.waits?.[0];

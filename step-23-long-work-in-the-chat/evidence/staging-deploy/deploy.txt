@@ -1,0 +1,74 @@
+├  Build
+│  Delegating to Wrangler
+[custom build] Running: npm --prefix web run build
+[custom build] 
+[custom build] > build
+[custom build] > vite build
+[custom build] 
+[custom build] 
+[custom build] vite v8.4.2 building client environment for production...
+[custom build] 
+[custom build] transforming...
+[custom build] 
+[custom build] ✓ 243 modules transformed.
+[custom build] 
+[custom build] rendering chunks...
+[custom build] 
+[custom build] computing gzip size...
+[custom build] 
+[custom build] dist/index.html                   0.39 kB │ gzip:   0.26 kB
+[custom build] dist/assets/index-C-KooI13.css   25.83 kB │ gzip:   5.61 kB
+[custom build] dist/assets/index-DyvLXq9u.js   332.13 kB │ gzip: 104.66 kB
+[custom build] 
+[custom build] 
+[custom build] ✓ built in 198ms
+[custom build] 
+◆  Build complete
+│
+├  Deploy
+│  🌀 Building list of assets...
+│  ✨ Read 5 files from the assets directory ~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/.cloudflare/output/v1/workers/default/assets
+│  🌀 Starting asset upload...
+│  No updated asset files to upload. Proceeding with deployment...
+│  Total Upload: 8162.54 KiB / gzip: 1669.42 KiB
+│
+│  Durable Object exports reconciliation:
+│
+│    Info:
+│      [stale_tombstone] FakeManagedAgents: `deleted` tombstone for class 'FakeManagedAgents' has no effect (no namespace exists with this class name). Safe to remove from `exports`.
+│      [stale_tombstone] ManagedWorker: `deleted` tombstone for class 'ManagedWorker' has no effect (no namespace exists with this class name). Safe to remove from `exports`.
+│      [stale_tombstone] PiWorker: `deleted` tombstone for class 'PiWorker' has no effect (no namespace exists with this class name). Safe to remove from `exports`.
+│
+│    Safe to remove from `exports`: FakeManagedAgents, ManagedWorker, PiWorker
+│
+│  Worker Startup Time: 215 ms
+│  Your Worker has access to the following bindings:
+│  Binding                                                                       Resource                  
+│  env.CLOSE_WORKER (CloseWorker, defined in ledger-desk-staging)                Durable Object            
+│  env.COORDINATOR (FirmCoordinator, defined in ledger-desk-staging)             Durable Object            
+│  env.MONTHLY_CLOSE (MonthlyClose (defined in ledger-desk-staging))             Workflow                  
+│  env.MONTH_EVENTS (inherited)                                                  Queue                     
+│  env.RECORDS_DB (f981f09129134e499951f80a2621c8bf)                             Hyperdrive Config         
+│  env.AUTH_DB (518ab72316e8409693dde0b632bb7d67)                                Hyperdrive Config         
+│  env.EVIDENCE (ledger-desk-staging-evidence)                                   R2 Bucket                 
+│  env.AI                                                                        AI                        
+│  env.APP_ORIGIN ("https://ledger-desk-staging.mr-junaid...")                   Environment Variable      
+│  env.MONTH_MODEL ("live")                                                      Environment Variable      
+│  env.MONTH_BUDGET_USD ("1.00")                                                 Environment Variable      
+│  env.LIVE_MODEL ("claude-sonnet-5-5")                                          Environment Variable      
+│  env.BETTER_AUTH_SECRET ("(hidden)")                                           Secret                    
+│  env.LINK_SECRET ("(hidden)")                                                  Secret                    
+│  env.ANTHROPIC_API_KEY ("(hidden)")                                            Secret                    
+│  env.TELEGRAM_BOT_TOKEN ("(hidden)")                                           Secret                    
+│  env.TELEGRAM_SECRET ("(hidden)")                                              Secret                    
+│
+│  Uploaded ledger-desk-staging (12.32 sec)
+│  Deployed ledger-desk-staging triggers (5.42 sec)
+│    https://ledger-desk-staging.mr-junaid-ca.workers.dev
+│    schedule: 0 12,18 * * *
+│    schedule: 0 3 * * *
+│    Producer for month-events-staging
+│    Consumer for month-events-staging
+│    workflow: monthly-close-staging
+│  Current Version ID: 50e62f72-b9f7-43a9-8105-97bac2dd7f0e
+◆  Deploy complete

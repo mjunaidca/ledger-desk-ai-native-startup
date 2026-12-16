@@ -463,3 +463,24 @@ Claude's view, from this step's files and messages. Written on 15 December 2026,
 **In my words:**
 
 Assumed by Claude: the "Before" column is the state at the step-21 commit (59d7be7); the test counts are from runs on the founder's Mac on 15 December 2026.
+
+## Step 23: Long work in the chat (16 December 2026)
+
+Claude's view, from this step's files and messages. Written on 16 December 2026, before the founder's reflection.
+
+| | Before | After |
+| --- | --- | --- |
+| Starting a month from a chat | Started at once on the model's word | Asks first: a form in Claude web (tick, then Submit), a short code where the app has no form (ChatGPT shows it in its own allow prompt) |
+| What the app gets back | A sentence | A task handle at once; Claude web follows it with `tasks/get` in the background |
+| Knowing the month waits | Ask `what_needs_me` | Also two events, `close.ready_to_approve` and `close.waiting_for_you`, by poll or signed webhook, IDs and one sentence only |
+| A reviewer removed mid-month | The approval page refused them (step 20) | The door also refuses to post their approval, and the proposal is marked invalid |
+| Where approval and signing happen | The passkey page | Still only there (the founder's pick C) |
+| Tests | 998 Workers and 407 database | 1037 and 408, all passing on 16 December 2026 |
+
+**Not changed yet:** no app has subscribed to our events (ChatGPT only lists them); no live poll from our own test client; a chat yes can be given by the AI itself where the app has no form; no firm has used any of it.
+
+**In one line (Claude):** the founder's first pick (signing in the chat) met the rule that the AI never signs, and live use in Claude web then found the one fault no test could: our task result's shape was refused until it matched the 2026 schema.
+
+**In my words:**
+
+Assumed by Claude: the "Before" column is the state at the step-22 commit (e716ac3); the test counts are from runs on the founder's Mac on 16 December 2026.

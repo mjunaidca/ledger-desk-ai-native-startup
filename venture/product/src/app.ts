@@ -35,6 +35,8 @@ import type { MonthKey } from "./month/contract";
 import { matterIdFor } from "./month/ids";
 import { startMonthAs, startMonthIn } from "./month/start";
 import { postgresCaseFile } from "./ssor/postgres-case-file";
+import { transitionsOver } from "./mcp/transitions";
+import { hooksOf } from "./mcp/deliver-in";
 import { admittedRules } from "./rules/admitted";
 import type { CloseReply } from "./worker/contract";
 
@@ -191,6 +193,15 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
               return kept ? new Uint8Array(await kept.arrayBuffer()) : null;
             },
             startMonth: (clientId, month) => startMonthAs({ store, start: (key) => startMonthIn(env, key) }, person, clientId, month),
+            // Step 23: the month's row in the case file is the task's status. Read in the person's own firm.
+            matter: async (clientId, month) => {
+              const m = await postgresCaseFile(records).matter({ firmId: person.firmId, clientId, month });
+              return m ? { state: m.state, startedAt: m.startedAt } : null;
+            },
+            // Step 23: events from the case file's month changes, and webhook subscriptions in the firm's coordinator.
+            transitions: transitionsOver(records, person.firmId),
+            hooks: hooksOf(coordinator(person.firmId)),
+            fetch: (url, init) => outboundFetch(url, init),
             log: (line) => console.log(JSON.stringify(line)),
             // Step 22: the firm is the person's own (the transaction's), the person is the signed-in one.
             addSample: () => addSampleClient(records, person.firmId, person.userId, new Date()),

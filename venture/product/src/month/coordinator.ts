@@ -9,6 +9,7 @@
 // It also does each month's work when that month's Workflow asks (work.ts), because the made-up books
 // and the stand-in records live here. Each client's books are opened by the adapter its settings name.
 // Until sign-in exists (step 20), only tests load a firm.
+import type { Hook } from "../mcp/webhooks";
 import { applyChange, draftKey, type Mark, type Marks } from "../needs/drafts";
 import type { ApprovalRequest } from "../tools/index";
 import { DurableObject } from "cloudflare:workers";
@@ -102,6 +103,31 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
     const next = applyChange(this.ctx.storage.kv.get<Marks>(key) ?? {}, change, waiting);
     this.ctx.storage.kv.put(key, next);
     return next;
+  }
+  // ----- Step 23: webhook subscriptions for the firm's people, kept in the firm's own object -----
+  async hookPut(firmId: string, hook: Hook): Promise<void> {
+    this.own(firmId);
+    this.ctx.storage.kv.put(`hook:${hook.id}`, hook);
+  }
+  async hookGet(firmId: string, id: string): Promise<Hook | null> {
+    this.own(firmId);
+    return this.ctx.storage.kv.get<Hook>(`hook:${id}`) ?? null;
+  }
+  async hookDrop(firmId: string, id: string): Promise<void> {
+    this.own(firmId);
+    this.ctx.storage.kv.delete(`hook:${id}`);
+  }
+  async hookAdvance(firmId: string, id: string, from: unknown, to: unknown): Promise<boolean> {
+    this.own(firmId);
+    // One call at a time in this object, so the read and the write below cannot interleave with another.
+    const now = this.ctx.storage.kv.get<Hook>(`hook:${id}`);
+    if (!now || JSON.stringify(now.after ?? null) !== JSON.stringify(from ?? null)) return false;
+    this.ctx.storage.kv.put(`hook:${id}`, { ...now, after: to });
+    return true;
+  }
+  async hookList(firmId: string): Promise<Hook[]> {
+    this.own(firmId);
+    return [...this.ctx.storage.kv.list<Hook>({ prefix: "hook:" })].map(([, h]) => h);
   }
   private world(): MonthWorld | undefined {
     return this.ctx.storage.kv.get<MonthWorld>("world");
