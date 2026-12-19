@@ -1,0 +1,11 @@
+Weekly report on staging (version 82d05506), week of 2026-12-14, before any job, 06:45 UTC (run again after the row-security fix; the first try failed, see NOTES)
+Ledger Desk weekly report: 2026-12-14T00:00:00Z to 2026-12-21T00:00:00Z (UTC)
+Active firms: 0
+activation: first client month signed (founder, 19 December 2026; a month signed with open items counts, and so does a self-confirmed reviewer's signature): 0 firm(s) activated this week, 0 so far
+Jobs started: 0 (month closes 0, chat turns 0, MCP calls 0)
+Model calls made: 0
+Cost per job: no model calls in this week's jobs
+Accepted without correction: no job's outcome was decided this week
+Review minutes: median unknown, mean unknown
+This week's jobs with no outcome yet: 0 (undecided, or they proposed no entry)
+Retention by weekly cohort (firms active each week):

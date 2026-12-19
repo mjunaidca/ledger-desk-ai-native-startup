@@ -35,6 +35,9 @@ import { monthBefore } from "./schedule";
 import { eventOf, type MonthLink, MonthLinks } from "./links";
 import { MonthDesk } from "./work";
 import { realFirmWorld } from "./real-firm";
+import { jobOutcomes } from "../usage/outcome";
+import { writeUsage } from "../usage/postgres-usage";
+import { type CallRow, isSampleClient, logJob, microsToDecimal, monthJobId, type MonthSignedRow, type UsageBatch, type UsageIn } from "../usage/usage";
 
 /** What the month says when a real client is not set up to run (stage 8b). */
 const NOT_READY = {
@@ -78,6 +81,15 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
     sql.exec("CREATE TABLE IF NOT EXISTS notices (n INTEGER PRIMARY KEY AUTOINCREMENT, id TEXT NOT NULL UNIQUE, topic TEXT NOT NULL, client_id TEXT NOT NULL, month TEXT NOT NULL, at INTEGER NOT NULL, about TEXT)");
     // Entries a check saw waiting with nobody asked, and when it first did. Gone again once they are asked about.
     sql.exec("CREATE TABLE IF NOT EXISTS seen_waiting (entry_id TEXT PRIMARY KEY, since INTEGER NOT NULL)");
+    // Step 25: the firm's usage rows. This object is the only writer in the Worker: a model call's row is kept in the
+    // same step as its charge, so the budget and the rows never disagree here. Without a database these tables are the
+    // usage rows; with one they are also its outbox, and `sent` says what has reached Postgres.
+    sql.exec("CREATE TABLE IF NOT EXISTS usage_jobs (correlation_id TEXT PRIMARY KEY, row TEXT NOT NULL, sent INTEGER NOT NULL DEFAULT 0)");
+    sql.exec("CREATE TABLE IF NOT EXISTS usage_calls (call_id TEXT PRIMARY KEY, row TEXT NOT NULL, sent INTEGER NOT NULL DEFAULT 0)");
+    sql.exec("CREATE TABLE IF NOT EXISTS usage_entries (correlation_id TEXT NOT NULL, proposal_id TEXT NOT NULL, client_id TEXT NOT NULL, month TEXT NOT NULL, sent INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (correlation_id, proposal_id))");
+    sql.exec("CREATE TABLE IF NOT EXISTS usage_outcomes (outcome_key TEXT PRIMARY KEY, row TEXT NOT NULL, sent INTEGER NOT NULL DEFAULT 0)");
+    // Activation (the founder's rule, 19 December 2026): each client month signed, once.
+    sql.exec("CREATE TABLE IF NOT EXISTS usage_signed (client_id TEXT NOT NULL, month TEXT NOT NULL, row TEXT NOT NULL, sent INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (client_id, month))");
     this.links = new MonthLinks(sql);
   }
 
@@ -261,14 +273,133 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
   async charge(usd: string) {
     const cost = toMicros(usd);
     if (cost === 0n) throw new Error("A charge needs an amount above zero.");
+    return { allowed: this.count(cost).allowed };
+  }
+  /** The budget's one count, used by charge() and by recordUsage(). Nothing is awaited inside it. */
+  private count(cost: bigint): { allowed: boolean; month: string } {
     const s = this.spending();
     const allowed = s.micros + cost <= toMicros(this.budget());
     // A refused charge closes the month to new work, even when a little of the budget is left.
-    this.ctx.storage.sql.exec(
-      "INSERT INTO spending (month, micros, refused) VALUES (?, ?, ?) ON CONFLICT (month) DO UPDATE SET micros = excluded.micros, refused = max(refused, excluded.refused)",
-      s.month, String(allowed ? s.micros + cost : s.micros), allowed ? 0 : 1,
-    );
-    return { allowed };
+    if (cost > 0n) {
+      this.ctx.storage.sql.exec(
+        "INSERT INTO spending (month, micros, refused) VALUES (?, ?, ?) ON CONFLICT (month) DO UPDATE SET micros = excluded.micros, refused = max(refused, excluded.refused)",
+        s.month, String(allowed ? s.micros + cost : s.micros), allowed ? 0 : 1,
+      );
+    }
+    return { allowed, month: s.month };
+  }
+
+  // ----- step 25: usage rows -----
+
+  /**
+   * Keeps a job, its model calls and the entries it proposed, and charges the calls' cost to the budget, all in one
+   * step with nothing awaited, so the spending and the rows agree. A call already kept is not counted again, so a
+   * worker that sends the same calls twice (its answer was lost) is charged once. Every call is kept, also one whose
+   * charge is refused: the money was spent, and its row says it was not counted.
+   */
+  async recordUsage(firmId: string, u: UsageIn): Promise<{ allowed: boolean; month: string }> {
+    this.own(firmId);
+    const sql = this.ctx.storage.sql;
+    // One transaction (Codex's review of step 25): a write that fails part way leaves neither the charge nor any row.
+    const counted = this.ctx.storage.transactionSync(() => {
+      const seen = new Set<string>();
+      const fresh = u.calls.filter((c) => {
+        if (seen.has(c.callId)) return false;
+        seen.add(c.callId);
+        return sql.exec<Row>("SELECT 1 AS x FROM usage_calls WHERE call_id = ?", c.callId).toArray().length === 0;
+      });
+      for (const c of fresh) if (!/^\d{1,18}$/.test(c.costMicros)) throw new Error("A model call's cost must be a whole number of millionths, never below zero.");
+      const counted = this.count(fresh.reduce((sum, c) => sum + BigInt(c.costMicros), 0n));
+      for (const { costMicros, ...c } of fresh) {
+        const row: CallRow = { ...c, cost: microsToDecimal(BigInt(costMicros)), budgetMonth: counted.month, counted: counted.allowed };
+        sql.exec("INSERT INTO usage_calls (call_id, row) VALUES (?, ?)", c.callId, JSON.stringify(row));
+      }
+      for (const j of u.jobs) sql.exec("INSERT INTO usage_jobs (correlation_id, row) VALUES (?, ?) ON CONFLICT DO NOTHING", j.correlationId, JSON.stringify(j));
+      for (const e of u.entries) sql.exec("INSERT INTO usage_entries (correlation_id, proposal_id, client_id, month) VALUES (?, ?, ?, ?) ON CONFLICT DO NOTHING", e.correlationId, e.proposalId, e.clientId, e.month);
+      return counted;
+    });
+    void this.sendUsage();
+    return counted;
+  }
+
+  /** Sends what is not yet in Postgres, oldest first, one batch at a time. Without a database there is nowhere to send. */
+  private sending: Promise<void> = Promise.resolve();
+  private sendUsage(): Promise<void> {
+    const url = this.env.RECORDS_DB?.connectionString;
+    if (!url) return Promise.resolve();
+    const next = this.sending.then(async () => {
+      const sql = this.ctx.storage.sql;
+      const take = (table: string, key: string) => sql.exec<Row>(`SELECT ${key} AS k, * FROM ${table} WHERE sent = 0 ORDER BY rowid LIMIT 500`).toArray();
+      const jobs = take("usage_jobs", "correlation_id");
+      const calls = take("usage_calls", "call_id");
+      const entries = take("usage_entries", "correlation_id || '|' || proposal_id");
+      const outcomes = take("usage_outcomes", "outcome_key");
+      const signed = take("usage_signed", "client_id || '|' || month");
+      if (jobs.length + calls.length + entries.length + outcomes.length + signed.length === 0) return;
+      const batch: UsageBatch = {
+        jobs: jobs.map((r) => JSON.parse(String(r.row))),
+        calls: calls.map((r) => JSON.parse(String(r.row))),
+        entries: entries.map((r) => ({ correlationId: String(r.correlation_id), proposalId: String(r.proposal_id), clientId: String(r.client_id), month: String(r.month) })),
+        outcomes: outcomes.map((r) => JSON.parse(String(r.row))),
+        signed: signed.map((r) => JSON.parse(String(r.row))),
+      };
+      const db = recordsOver(url);
+      try {
+        await writeUsage(db, this.firmId(), batch);
+      } finally {
+        await db.close();
+      }
+      const mark = (table: string, key: string, rows: Row[]) => { for (const r of rows) sql.exec(`UPDATE ${table} SET sent = 1 WHERE ${key} = ?`, r.k); };
+      mark("usage_jobs", "correlation_id", jobs);
+      mark("usage_calls", "call_id", calls);
+      mark("usage_entries", "correlation_id || '|' || proposal_id", entries);
+      mark("usage_outcomes", "outcome_key", outcomes);
+      mark("usage_signed", "client_id || '|' || month", signed);
+    });
+    // Rows that could not be sent stay here and go with the next ones (or the daily check). Not a job's line: no ID.
+    this.sending = next.catch(() => console.warn(JSON.stringify({ event: "usage_waiting", firm: this.firmId(), say: "Usage rows could not reach the database yet. They are kept and sent with the next ones." })));
+    return this.sending;
+  }
+
+  /** Test-only, and for the founder's own checks: every usage row this firm's object holds, sent or not, oldest first. */
+  async usageRows(): Promise<UsageBatch> {
+    const sql = this.ctx.storage.sql;
+    const all = (table: string) => sql.exec<Row>(`SELECT * FROM ${table} ORDER BY rowid`).toArray();
+    return {
+      jobs: all("usage_jobs").map((r) => JSON.parse(String(r.row))),
+      calls: all("usage_calls").map((r) => JSON.parse(String(r.row))),
+      entries: all("usage_entries").map((r) => ({ correlationId: String(r.correlation_id), proposalId: String(r.proposal_id), clientId: String(r.client_id), month: String(r.month) })),
+      outcomes: all("usage_outcomes").map((r) => JSON.parse(String(r.row))),
+      signed: all("usage_signed").map((r) => JSON.parse(String(r.row))),
+    };
+  }
+
+  /** The month's own job, written when its Workflow records that it started. A later run of the same month keeps the first. */
+  private async monthJobStarted(key: MonthKey, correlationId: string): Promise<void> {
+    await this.recordUsage(key.firmId, { jobs: [{ correlationId, kind: "month_close", clientId: key.clientId, month: key.month, what: null, startedAt: new Date(this.now()).toISOString() }], calls: [], entries: [] });
+  }
+
+  /**
+   * At a month's end: each job that proposed one of its entries, accepted or corrected (src/usage/outcome.ts). A job
+   * with an entry still undecided gets no row now; a later end of the same month writes it. Never fails the month.
+   */
+  private async monthOutcomes(key: MonthKey, correlationId: string): Promise<void> {
+    try {
+      const facts = await this.atDesk(key, (desk) => desk.usageFacts());
+      const links = this.ctx.storage.sql.exec<Row>("SELECT correlation_id, proposal_id FROM usage_entries WHERE client_id = ? AND month = ?", key.clientId, key.month).toArray()
+        .map((r) => ({ correlationId: String(r.correlation_id), proposalId: String(r.proposal_id) }));
+      const { signed, ...decisions } = facts;
+      const rows = jobOutcomes({ clientId: key.clientId, month: key.month, monthJob: correlationId, links, ...decisions, now: new Date(this.now()).toISOString() });
+      for (const o of rows) this.ctx.storage.sql.exec("INSERT INTO usage_outcomes (outcome_key, row) VALUES (?, ?) ON CONFLICT DO NOTHING", o.key, JSON.stringify(o));
+      // Activation: a month handed over with a balance signed is a signed month. A month is signed once: the first row stands.
+      if (signed) {
+        const row: MonthSignedRow = { correlationId, clientId: key.clientId, month: key.month, ...signed, sample: isSampleClient(key.clientId) };
+        this.ctx.storage.sql.exec("INSERT INTO usage_signed (client_id, month, row) VALUES (?, ?, ?) ON CONFLICT DO NOTHING", key.clientId, key.month, JSON.stringify(row));
+      }
+      void this.sendUsage();
+    } catch {
+      logJob(correlationId, { event: "month_outcome_not_kept", firm: key.firmId, say: "The month's outcome for the autonomy rate could not be worked out. The month itself is not affected." }, "warn");
+    }
   }
   async mayStart(): Promise<{ ok: true } | { ok: false; reason: "stopped" | "over_budget" }> {
     return this.stopped() ? { ok: false, reason: "stopped" } : this.canSpend();
@@ -391,15 +522,19 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
 
   async checkMonths(): Promise<{ recorded: number }> {
     const firmId = this.firmId();
+    // Step 25: usage rows that could not reach the database before go now, once a day at least.
+    await this.sendUsage();
     const url = this.env.RECORDS_DB?.connectionString;
     const sql = url ? recordsOver(url) : undefined;
     const caseFile = sql ? postgresCaseFile(sql) : this.standInCaseFile();
     const store = sql ? postgresStore(sql) : this.standInFor(this.loaded()).store;
     const before = (ms: number) => new Date(this.now() - ms).toISOString();
     try {
+      const months = await caseFile.monthsToCheck(firmId, before(LOOK_BACK_MS));
+      await this.signedMonthsWithoutARow(firmId, months.map((m) => m.matter));
       return await checkFirm({
         now: () => new Date(this.now()),
-        months: () => caseFile.monthsToCheck(firmId, before(LOOK_BACK_MS)),
+        months: async () => months,
         current: (m) => caseFile.matter(m),
         workflow: (id) => statusOf(this.env.MONTHLY_CLOSE, id),
         waitingEntries: async (m) => this.waitingEntries(m, (await store.proposalsFor(firmId, m.clientId, m.month)).filter((p) => p.state === "PENDING_APPROVAL").map((p) => p.id)),
@@ -416,6 +551,20 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
       });
     } finally {
       await sql?.close();
+    }
+  }
+  /**
+   * Codex's review of step 25: a month's outcome is read at its hand-over and again as it is announced, and both can
+   * fail. Each day, a finished month (it reached its hand-over, so a reviewer signed) with no signed row here is read
+   * again. Every row is kept once, so a month already counted adds nothing.
+   */
+  private async signedMonthsWithoutARow(firmId: string, matters: ReadonlyArray<{ clientId: string; month: string; state: string }>): Promise<void> {
+    const db = this.ctx.storage.sql;
+    for (const m of matters) {
+      if (m.state !== "finished") continue;
+      if (db.exec<Row>("SELECT 1 AS x FROM usage_signed WHERE client_id = ? AND month = ?", m.clientId, m.month).toArray().length > 0) continue;
+      const key: MonthKey = { firmId, clientId: m.clientId, month: m.month };
+      await this.monthOutcomes(key, await monthJobId(key));
     }
   }
   /** An entry carries no time of its own, so the first check to see it unasked starts its hour. */
@@ -520,7 +669,25 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
     return next;
   }
 
+  /** Each piece of the month's work is one log line, with the month's job ID (step 25). */
   async work(key: MonthKey, step: WorkStep, input?: WorkInput): Promise<Told> {
+    const job = await monthJobId(key);
+    const started = Date.now();
+    let told: Told;
+    try {
+      told = await this.workNow(key, step, input);
+    } catch (e) {
+      logJob(job, { event: "month_step", firm: key.firmId, step, ms: Date.now() - started, outcome: "error" }, "warn");
+      throw e;
+    }
+    logJob(job, { event: "month_step", firm: key.firmId, step, ms: Date.now() - started, outcome: told.halt ? `halt:${told.halt.state}` : told.over ? "over" : "ok" });
+    if (step === "record-started" && !told.over && !told.halt) await this.monthJobStarted(key, job);
+    // The month's outcome, and whether it was signed (activation). Read again as the month is announced, in case the
+    // read at the hand-over failed: every row is kept once, so a second read adds nothing new.
+    if (step === "hand-over" || step === "announce-finished" || step === "end-month") await this.monthOutcomes(key, job);
+    return told;
+  }
+  private async workNow(key: MonthKey, step: WorkStep, input?: WorkInput): Promise<Told> {
     const run = () => this.atDesk(key, (desk) => desk.run(step, input));
     if (ONE_AT_A_TIME.has(step)) return this.inTurn(run);
     const id = matterIdFor(key);
@@ -557,7 +724,7 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
       await instance.sendEvent({ type: eventOf(link), payload: {} });
       this.links.woke(link.token);
     } catch {
-      console.warn("A month's Workflow could not be told that a link was followed. The decision is on record.");
+      logJob(await monthJobId(key), { event: "month_warning", firm: key.firmId, say: "A month's Workflow could not be told that a link was followed. The decision is on record." }, "warn");
     }
   }
 
@@ -582,6 +749,15 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
       .map((l) => ({ decision: l.kind === "workpapers" ? ("sign" as const) : ("approve" as const), token: l.token, ...(l.proposalId ? { proposalId: l.proposalId } : {}) }));
   }
 
+  /** The month's links already decided on, oldest first (19 December 2026: the task says what was done on the page). */
+  async decidedPages(key: MonthKey): Promise<Array<{ decision: "approve" | "sign"; token: string; status: "approved" | "rejected" | "signed" }>> {
+    this.own(key.firmId);
+    return this.links
+      .all(key.clientId, key.month)
+      .filter((l): l is typeof l & { status: "approved" | "rejected" | "signed" } => l.status === "approved" || l.status === "rejected" || l.status === "signed")
+      .map((l) => ({ decision: l.kind === "workpapers" ? ("sign" as const) : ("approve" as const), token: l.token, status: l.status }));
+  }
+
   // ----- an entry drafted in a chat -----
 
   async brief(key: MonthKey): Promise<MonthBrief | null> {
@@ -591,7 +767,8 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
   async takesEntries(key: MonthKey) {
     return this.atDesk(key, (desk) => desk.takesEntries());
   }
-  async entryArrived(key: MonthKey, proposalId: string): Promise<"told" | "waiting" | "too_late"> {
+  /** `cause`: the job (a chat turn, an MCP call) whose entry this is, so its log line names both (step 25). */
+  async entryArrived(key: MonthKey, proposalId: string, cause?: string): Promise<"told" | "waiting" | "too_late"> {
     const r = await this.inTurn(() => this.atDesk(key, (desk) => desk.arrived(proposalId)));
     if (r !== "tell") return r;
     const open = this.links.all(key.clientId, key.month).filter((l) => l.status === "open");
@@ -607,7 +784,7 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
       }
       return "told";
     } catch {
-      console.warn("A month's Workflow could not be told of a new entry. The month finds it before anyone can sign.");
+      logJob(await monthJobId(key), { event: "month_warning", firm: key.firmId, cause: cause ?? null, say: "A month's Workflow could not be told of a new entry. The month finds it before anyone can sign." }, "warn");
       return "waiting";
     }
   }
@@ -712,3 +889,14 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
     }
   }
 }
+
+// Assumed by Claude (step 25, usage rows):
+// - This object is the only writer of usage rows in the Worker; recordUsage counts and keeps in one step with nothing
+//   awaited, so a crash leaves either both or neither.
+// - The rows are sent to Postgres after the step, not in it; until then this object's storage holds them, and the daily
+//   check sends whatever is left. A row may reach Postgres twice; the writer keeps the first.
+// - A month's outcome is worked out at its hand-over, again as it is announced, and at its early end; a failure there is
+//   logged and never stops the month.
+// - Activation (the founder's rule, 19 December 2026): a month handed over with a balance signed is a signed month, kept
+//   once per client and month. No test forces the hand-over's read to fail, so the second read is untested as a retry;
+//   it is safe to repeat because every row is kept once. It adds one more read decision to the door's record per month.

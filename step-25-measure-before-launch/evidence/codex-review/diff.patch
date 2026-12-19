@@ -1,0 +1,1184 @@
+diff --git a/venture/product/src/app.ts b/venture/product/src/app.ts
+index 5a34aea..518c644 100644
+--- a/venture/product/src/app.ts
++++ b/venture/product/src/app.ts
+@@ -236,7 +236,7 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
+               const co = coordinator(person.firmId);
+               return {
+                 about: { firmId: person.firmId, clientId, month },
+-                desk: { openLink: (key, id) => co.openLink(key, id), openPages: (key) => co.openPages(key), brief: (key) => co.brief(key), takesEntries: (key) => co.takesEntries(key), entryArrived: (key, id) => co.entryArrived(key, id) },
++                desk: { openLink: (key, id) => co.openLink(key, id), openPages: (key) => co.openPages(key), brief: (key) => co.brief(key), takesEntries: (key) => co.takesEntries(key), entryArrived: (key, id, cause) => co.entryArrived(key, id, cause) },
+               };
+             },
+             file: async (clientId, sha256) => {
+@@ -254,6 +254,8 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
+             hooks: hooksOf(coordinator(person.firmId)),
+             fetch: (url, init) => outboundFetch(url, init),
+             log: (line) => console.log(JSON.stringify(line)),
++            // Step 25: each tool call is one job in the firm's usage rows, kept by the person's own firm's coordinator.
++            usage: (u) => coordinator(person.firmId).recordUsage(person.firmId, u),
+             // Step 22: the firm is the person's own (the transaction's), the person is the signed-in one.
+             sampleMonth: (clientId) => sampleMonth(records, person.firmId, clientId),
+             addSample: async (which) => {
+@@ -334,3 +336,4 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
+ // - describe() reads the month's workpapers, proposals and the AI preparer's words from the records for each page load (stage 8k); a page is opened rarely, so three reads are fine.
+ // - A client's owner is assigned to exactly one client; with two or none, their documents are refused rather than guessed.
+ // - The Worker's own fetch is used for WhatsApp and Telegram; Cloudflare's outbound limits were not checked here.
++// - Step 25: the connector's usage rows go to the signed-in person's own firm's coordinator, never to one named in input.
+diff --git a/venture/product/src/db/dev-setup.ts b/venture/product/src/db/dev-setup.ts
+index 617ec9d..b596f42 100644
+--- a/venture/product/src/db/dev-setup.ts
++++ b/venture/product/src/db/dev-setup.ts
+@@ -26,6 +26,9 @@ export const PARTS = [
+   { name: "the wall around those two", file: "src/auth/step24.sql", marker: `SELECT has_table_privilege('ledger_auth', '"reviewerCheck"', 'SELECT') AS there` },
+   // Step 24 (founder's decision, 18 December 2026): roles are a list. A fresh door_members has the column already.
+   { name: "roles as a list (step 24)", file: "src/dsor/records/roles-list.sql", marker: "SELECT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema = 'public' AND table_name = 'door_members' AND column_name = 'roles') AS there" },
++  // Step 25: one row per job, per model call, per entry a job proposed and per outcome, and the report's read-only role.
++  // Its last object is the marker, so a part stopped halfway (it cannot be: one transaction) would not read as there.
++  { name: "usage rows and the weekly report (step 25)", file: "src/usage/schema.sql", marker: "SELECT EXISTS (SELECT 1 FROM pg_proc WHERE proname = 'usage_activated_firms') AS there" },
+ ] as const;
+ 
+ /**
+@@ -83,3 +86,4 @@ export async function setUpDatabase(q: Q, read: (path: string) => string, passwo
+ // Assumed by Claude:
+ // - A part whose first table or function exists is complete, because each part is applied in one transaction.
+ // - The founder's owner login on Neon may create roles (Neon's owner role has CREATEROLE through neon_superuser).
++// - Step 25: the usage part's marker is its last function, so a part found half there cannot read as there.
+diff --git a/venture/product/src/mcp/server.ts b/venture/product/src/mcp/server.ts
+index 7dc5c19..154acff 100644
+--- a/venture/product/src/mcp/server.ts
++++ b/venture/product/src/mcp/server.ts
+@@ -13,6 +13,7 @@ import { z } from "zod";
+ import { aRoleWords, may, roleWords, yourRole } from "../auth/roles";
+ import type { DoorStore } from "../dsor/store";
+ import type { Caller, Door } from "../dsor/types";
++import type { EntryLink, UsageIn } from "../usage/usage";
+ import { aboutMonth, type MonthDesk } from "../month/for-person";
+ import { listAccounts, listBreaks, PERSON_TOOLS, runTool, type ToolContext, type ToolDef, type ToolResult, whatNeedsMeTool } from "../tools/index";
+ import { FIRM_TOOLS, type FirmView } from "../tools/firm";
+@@ -42,6 +43,11 @@ export interface Connection {
+   startMonth: NonNullable<ToolContext["startMonth"]>;
+   /** One line for each call: the firm, the tool, how it ended and an ID. Never what was asked or answered. */
+   log(line: Record<string, string | number>): void;
++  /**
++   * Step 25: keeps each tool call as one job in the firm's usage rows (the firm's coordinator), with the entries it
++   * drafted. Absent: no usage rows (tests that do not look at them).
++   */
++  usage?(u: UsageIn): Promise<unknown>;
+   /** Adds the firm's made-up sample client, for this person (step 22). Absent where it cannot be added. */
+   addSample?(which?: "first" | "second"): Promise<SampleResult>;
+   sampleMonth?(clientId?: string): Promise<string | null>;
+@@ -106,11 +112,16 @@ type Shown = z.infer<typeof Output>;
+ const hex = async (text: string) => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)))].map((b) => b.toString(16).padStart(2, "0")).join("");
+ 
+ /** Runs one shared tool for the person, as the client's own AI preparer, exactly as our chat does. */
+-async function run(c: Connection, def: ToolDef, args: Record<string, unknown>): Promise<ToolResult> {
++async function run(c: Connection, def: ToolDef, args: Record<string, unknown>, job: JobNote): Promise<ToolResult> {
+   const clientId = String(args.clientId ?? "");
+   const month = String(args.month ?? args.to ?? "");
++  // Step 25: the job names the client only once the person's assignment to it is read from the records, never from input alone.
++  if (c.usage && clientId && (await c.store.assigned(c.person.firmId, c.person.userId, clientId))) {
++    job.clientId = clientId;
++    job.month = /^\d{4}-\d{2}$/.test(month) ? month : null;
++  }
+   const { desk, about } = c.desk(clientId, month);
+-  const running = aboutMonth(desk, about);
++  const running = aboutMonth(desk, about, job.correlationId);
+   const ais = await c.store.assistantsFor(c.person.firmId, clientId);
+   const ai: Caller | null = ais.length === 1 ? { ...c.person, userId: ais[0]!, roles: ["preparer"], kind: "ai" } : null;
+   const stop = (say: string): ToolResult => ({ text: say, facts: [{ kind: "stopped", say }] });
+@@ -124,7 +135,7 @@ async function run(c: Connection, def: ToolDef, args: Record<string, unknown>):
+     },
+   };
+   const result = await runTool(guarded, {
+-    door: c.door,
++    door: c.usage ? linking(c.door, job) : c.door,
+     store: c.store,
+     caller: ai ?? c.person,
+     speaker: c.person,
+@@ -186,15 +197,49 @@ function asText(s: Shown): string {
+   return [...screen, s.signed_in_as, ...(s.your_role ? [s.your_role] : []), DATA, `<${fence}>`, s.returned, `</${fence}>`, ...s.tell_the_person.map((t) => `Tell the person: ${t}`), ...(s.next ? [`Next: ${s.next}`] : []), ...s.links.map((l) => `${l.say} ${l.url}`)].join("\n");
+ }
+ 
+-async function logged<T extends { failed: boolean }>(c: Connection, what: string, work: (id: string) => Promise<T>): Promise<T> {
++/** Step 25: what a tool call's job row says, filled in as the call runs. */
++interface JobNote {
++  correlationId: string;
++  clientId: string | null;
++  month: string | null;
++  entries: EntryLink[];
++}
++/** The door, telling the job which entries it proposed. */
++function linking(door: Door, job: JobNote): Door {
++  return {
++    ...door,
++    propose: async (caller, req) => {
++      const r = await door.propose(caller, req);
++      if (r.ok) job.entries.push({ correlationId: job.correlationId, proposalId: r.value.id, clientId: r.value.clientId, month: r.value.month });
++      return r;
++    },
++  };
++}
++/** Resource reads, task polls and event calls are not jobs: they start no work of their own. */
++const NOT_A_JOB = /^(resource:|tasks\/|events\/)/;
++
++async function logged<T extends { failed: boolean }>(c: Connection, what: string, work: (id: string, job: JobNote) => Promise<T>): Promise<T> {
+   const id = crypto.randomUUID();
+   const started = Date.now();
++  const startedAt = c.now().toISOString();
++  const job: JobNote = { correlationId: id, clientId: null, month: null, entries: [] };
+   const line = (outcome: string) => c.log({ event: "mcp_call", firm: c.person.firmId, tool: what, correlation: id, outcome, ms: Date.now() - started });
++  // Step 25: the call is one job. Kept even when the call failed; a job that could not be kept never fails the call.
++  const keep = async () => {
++    if (!c.usage || NOT_A_JOB.test(what)) return;
++    try {
++      await c.usage({ jobs: [{ correlationId: id, kind: "mcp_call", clientId: job.clientId, month: job.month, what, startedAt }], calls: [], entries: job.entries });
++    } catch {
++      c.log({ event: "usage_not_kept", firm: c.person.firmId, tool: what, correlation: id });
++    }
++  };
+   try {
+-    const r = await work(id);
++    const r = await work(id, job);
++    await keep();
+     line(r.failed ? "refused" : "ok");
+     return r;
+   } catch (e) {
++    await keep();
+     // A refusal the protocol names (step 23: a handle that is not the person's) is said as it is, not as a failure.
+     if (e instanceof ProtocolError) {
+       line("refused");
+@@ -297,12 +342,12 @@ async function serverFor(c: Connection): Promise<McpServer> {
+       def.name,
+       { title: TITLES[def.name] ?? def.name, description: def.description, inputSchema: def.input as z.ZodObject, outputSchema: Output, annotations: { readOnlyHint: def.readOnly, destructiveHint: false, idempotentHint: true, openWorldHint: false }, ...(SCREEN_OF[def.name] ? { _meta: { ui: { resourceUri: SCREEN_OF[def.name] }, "ui/resourceUri": SCREEN_OF[def.name] } } : {}) },
+       (args: Record<string, unknown>, ctx) =>
+-        logged(c, def.name, async (correlation) => {
++        logged(c, def.name, async (correlation, usageJob) => {
+           if (def.name === "start_month") {
+             const asked = await confirmStart(c, sure, args, ctx);
+             if (asked) return asked as never;
+           }
+-          const r = await run(c, def, args);
++          const r = await run(c, def, args, usageJob);
+           // Step 23: a month that started, or had started, is a job with a handle, in every app.
+           const job = def.name === "start_month" ? await jobFor(c, String(args.clientId ?? ""), String(args.month ?? "")) : null;
+           if (job) r.facts.push({ kind: "note", say: `Its handle is ${job.taskId}. Ask get_job_status with it, or what_needs_me, to see how it stands.` });
+@@ -378,10 +423,10 @@ async function serverFor(c: Connection): Promise<McpServer> {
+       new ResourceTemplate(`ledger://clients/{clientId}/{month}/${name}`, { list: async () => ({ resources: mine.map((id) => ({ uri: `ledger://clients/${encodeURIComponent(id)}/${month}/${name}`, name: `${title}: ${id}, ${month}`, mimeType: "text/plain" })) }) }),
+       { title, description, mimeType: "text/plain" },
+       (uri, v) =>
+-        logged(c, `resource:${name}`, async () => {
++        logged(c, `resource:${name}`, async (_id, job) => {
+           const args = { clientId: decodeURIComponent(String(v.clientId)), month: String(v.month) };
+           const out: ToolResult[] = [];
+-          for (const def of parts) if (may(c.person.roles, def.name)) out.push(await run(c, def, args));
++          for (const def of parts) if (may(c.person.roles, def.name)) out.push(await run(c, def, args, job));
+           const text = out.map((r) => r.text).join("\n\n");
+           return { failed: out.some(failed), contents: [{ uri: uri.href, mimeType: "text/plain", text: `${DATA}\n\n${text}` }] };
+         }).then(({ failed: _f, ...rest }) => rest),
+@@ -570,3 +615,5 @@ async function heard(request: Request): Promise<void> {
+ // - The whole answer is given twice, as structured output and as text, because not every AI app reads both. The MCP specification recommends the text copy.
+ // - destructiveHint is false on every tool: a draft, a question or a started month adds a record, and posting waits for the reviewer's approval on our own page.
+ // - A person's clients are listed in the server's instructions and in the refusal when an ID is wrong, so no eighth tool is needed.
++// - Step 25: a tool call's job names a client only after the person's assignment is read; a job that cannot be kept
++//   is logged with the call's ID and never fails the call.
+diff --git a/venture/product/src/month/contract.ts b/venture/product/src/month/contract.ts
+index 247e881..d921dff 100644
+--- a/venture/product/src/month/contract.ts
++++ b/venture/product/src/month/contract.ts
+@@ -310,6 +310,13 @@ export interface Coordinator {
+   status(): Promise<{ stopped: boolean; spentUsd: string; budgetUsd: string; locks: Array<{ clientId: string; month: string; holder: string }> }>;
+   /** Adds to the month's spending. Refused once the firm's budget is reached. */
+   charge(usd: string): Promise<{ allowed: boolean }>;
++  /**
++   * Step 25: keeps a job, its model calls and the entries it proposed, and charges the calls to the budget in the
++   * same step (src/usage/usage.ts). A call already kept is not charged again. Refused for another firm.
++   */
++  recordUsage(firmId: string, u: import("../usage/usage").UsageIn): Promise<{ allowed: boolean; month: string }>;
++  /** Step 25, test-only and for the founder's checks: every usage row this firm's object holds. */
++  usageRows(): Promise<import("../usage/usage").UsageBatch>;
+   /** Test-only: loads the made-up firm, its books and the recorded model answers. */
+   setUp(world: MonthWorld): Promise<void>;
+   /** The stand-in case file, kept in this object until the database is bound. Refused once it is. */
+@@ -334,7 +341,7 @@ export interface Coordinator {
+    * A chat's worker drafted an entry through the door. Notes it in the case file and wakes the month. "waiting": the
+    * month has not started, or could not be told, and will find the entry itself. "too_late": the month was over.
+    */
+-  entryArrived(key: MonthKey, proposalId: string): Promise<"told" | "waiting" | "too_late">;
++  entryArrived(key: MonthKey, proposalId: string, cause?: string): Promise<"told" | "waiting" | "too_late">;
+   /** One call on the stand-in records or books, for the month's worker. It can read the books and can never post to them. */
+   shared(key: MonthKey, part: "store" | "books", op: string, args: unknown[]): Promise<SharedAnswer>;
+   /**
+diff --git a/venture/product/src/month/coordinator.ts b/venture/product/src/month/coordinator.ts
+index b32b87d..9165651 100644
+--- a/venture/product/src/month/coordinator.ts
++++ b/venture/product/src/month/coordinator.ts
+@@ -35,6 +35,9 @@ import { monthBefore } from "./schedule";
+ import { eventOf, type MonthLink, MonthLinks } from "./links";
+ import { MonthDesk } from "./work";
+ import { realFirmWorld } from "./real-firm";
++import { jobOutcomes } from "../usage/outcome";
++import { writeUsage } from "../usage/postgres-usage";
++import { type CallRow, isSampleClient, logJob, microsToDecimal, monthJobId, type MonthSignedRow, type UsageBatch, type UsageIn } from "../usage/usage";
+ 
+ /** What the month says when a real client is not set up to run (stage 8b). */
+ const NOT_READY = {
+@@ -78,6 +81,15 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
+     sql.exec("CREATE TABLE IF NOT EXISTS notices (n INTEGER PRIMARY KEY AUTOINCREMENT, id TEXT NOT NULL UNIQUE, topic TEXT NOT NULL, client_id TEXT NOT NULL, month TEXT NOT NULL, at INTEGER NOT NULL, about TEXT)");
+     // Entries a check saw waiting with nobody asked, and when it first did. Gone again once they are asked about.
+     sql.exec("CREATE TABLE IF NOT EXISTS seen_waiting (entry_id TEXT PRIMARY KEY, since INTEGER NOT NULL)");
++    // Step 25: the firm's usage rows. This object is the only writer in the Worker: a model call's row is kept in the
++    // same step as its charge, so the budget and the rows never disagree here. Without a database these tables are the
++    // usage rows; with one they are also its outbox, and `sent` says what has reached Postgres.
++    sql.exec("CREATE TABLE IF NOT EXISTS usage_jobs (correlation_id TEXT PRIMARY KEY, row TEXT NOT NULL, sent INTEGER NOT NULL DEFAULT 0)");
++    sql.exec("CREATE TABLE IF NOT EXISTS usage_calls (call_id TEXT PRIMARY KEY, row TEXT NOT NULL, sent INTEGER NOT NULL DEFAULT 0)");
++    sql.exec("CREATE TABLE IF NOT EXISTS usage_entries (correlation_id TEXT NOT NULL, proposal_id TEXT NOT NULL, client_id TEXT NOT NULL, month TEXT NOT NULL, sent INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (correlation_id, proposal_id))");
++    sql.exec("CREATE TABLE IF NOT EXISTS usage_outcomes (outcome_key TEXT PRIMARY KEY, row TEXT NOT NULL, sent INTEGER NOT NULL DEFAULT 0)");
++    // Activation (the founder's rule, 19 December 2026): each client month signed, once.
++    sql.exec("CREATE TABLE IF NOT EXISTS usage_signed (client_id TEXT NOT NULL, month TEXT NOT NULL, row TEXT NOT NULL, sent INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (client_id, month))");
+     this.links = new MonthLinks(sql);
+   }
+ 
+@@ -261,14 +273,129 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
+   async charge(usd: string) {
+     const cost = toMicros(usd);
+     if (cost === 0n) throw new Error("A charge needs an amount above zero.");
++    return { allowed: this.count(cost).allowed };
++  }
++  /** The budget's one count, used by charge() and by recordUsage(). Nothing is awaited inside it. */
++  private count(cost: bigint): { allowed: boolean; month: string } {
+     const s = this.spending();
+     const allowed = s.micros + cost <= toMicros(this.budget());
+     // A refused charge closes the month to new work, even when a little of the budget is left.
+-    this.ctx.storage.sql.exec(
+-      "INSERT INTO spending (month, micros, refused) VALUES (?, ?, ?) ON CONFLICT (month) DO UPDATE SET micros = excluded.micros, refused = max(refused, excluded.refused)",
+-      s.month, String(allowed ? s.micros + cost : s.micros), allowed ? 0 : 1,
+-    );
+-    return { allowed };
++    if (cost > 0n) {
++      this.ctx.storage.sql.exec(
++        "INSERT INTO spending (month, micros, refused) VALUES (?, ?, ?) ON CONFLICT (month) DO UPDATE SET micros = excluded.micros, refused = max(refused, excluded.refused)",
++        s.month, String(allowed ? s.micros + cost : s.micros), allowed ? 0 : 1,
++      );
++    }
++    return { allowed, month: s.month };
++  }
++
++  // ----- step 25: usage rows -----
++
++  /**
++   * Keeps a job, its model calls and the entries it proposed, and charges the calls' cost to the budget, all in one
++   * step with nothing awaited, so the spending and the rows agree. A call already kept is not counted again, so a
++   * worker that sends the same calls twice (its answer was lost) is charged once. Every call is kept, also one whose
++   * charge is refused: the money was spent, and its row says it was not counted.
++   */
++  async recordUsage(firmId: string, u: UsageIn): Promise<{ allowed: boolean; month: string }> {
++    this.own(firmId);
++    const sql = this.ctx.storage.sql;
++    const seen = new Set<string>();
++    const fresh = u.calls.filter((c) => {
++      if (seen.has(c.callId)) return false;
++      seen.add(c.callId);
++      return sql.exec<Row>("SELECT 1 AS x FROM usage_calls WHERE call_id = ?", c.callId).toArray().length === 0;
++    });
++    for (const c of fresh) if (!/^\d{1,18}$/.test(c.costMicros)) throw new Error("A model call's cost must be a whole number of millionths, never below zero.");
++    const counted = this.count(fresh.reduce((sum, c) => sum + BigInt(c.costMicros), 0n));
++    for (const { costMicros, ...c } of fresh) {
++      const row: CallRow = { ...c, cost: microsToDecimal(BigInt(costMicros)), budgetMonth: counted.month, counted: counted.allowed };
++      sql.exec("INSERT INTO usage_calls (call_id, row) VALUES (?, ?)", c.callId, JSON.stringify(row));
++    }
++    for (const j of u.jobs) sql.exec("INSERT INTO usage_jobs (correlation_id, row) VALUES (?, ?) ON CONFLICT DO NOTHING", j.correlationId, JSON.stringify(j));
++    for (const e of u.entries) sql.exec("INSERT INTO usage_entries (correlation_id, proposal_id, client_id, month) VALUES (?, ?, ?, ?) ON CONFLICT DO NOTHING", e.correlationId, e.proposalId, e.clientId, e.month);
++    void this.sendUsage();
++    return counted;
++  }
++
++  /** Sends what is not yet in Postgres, oldest first, one batch at a time. Without a database there is nowhere to send. */
++  private sending: Promise<void> = Promise.resolve();
++  private sendUsage(): Promise<void> {
++    const url = this.env.RECORDS_DB?.connectionString;
++    if (!url) return Promise.resolve();
++    const next = this.sending.then(async () => {
++      const sql = this.ctx.storage.sql;
++      const take = (table: string, key: string) => sql.exec<Row>(`SELECT ${key} AS k, * FROM ${table} WHERE sent = 0 ORDER BY rowid LIMIT 500`).toArray();
++      const jobs = take("usage_jobs", "correlation_id");
++      const calls = take("usage_calls", "call_id");
++      const entries = take("usage_entries", "correlation_id || '|' || proposal_id");
++      const outcomes = take("usage_outcomes", "outcome_key");
++      const signed = take("usage_signed", "client_id || '|' || month");
++      if (jobs.length + calls.length + entries.length + outcomes.length + signed.length === 0) return;
++      const batch: UsageBatch = {
++        jobs: jobs.map((r) => JSON.parse(String(r.row))),
++        calls: calls.map((r) => JSON.parse(String(r.row))),
++        entries: entries.map((r) => ({ correlationId: String(r.correlation_id), proposalId: String(r.proposal_id), clientId: String(r.client_id), month: String(r.month) })),
++        outcomes: outcomes.map((r) => JSON.parse(String(r.row))),
++        signed: signed.map((r) => JSON.parse(String(r.row))),
++      };
++      const db = recordsOver(url);
++      try {
++        await writeUsage(db, this.firmId(), batch);
++      } finally {
++        await db.close();
++      }
++      const mark = (table: string, key: string, rows: Row[]) => { for (const r of rows) sql.exec(`UPDATE ${table} SET sent = 1 WHERE ${key} = ?`, r.k); };
++      mark("usage_jobs", "correlation_id", jobs);
++      mark("usage_calls", "call_id", calls);
++      mark("usage_entries", "correlation_id || '|' || proposal_id", entries);
++      mark("usage_outcomes", "outcome_key", outcomes);
++      mark("usage_signed", "client_id || '|' || month", signed);
++    });
++    // Rows that could not be sent stay here and go with the next ones (or the daily check). Not a job's line: no ID.
++    this.sending = next.catch(() => console.warn(JSON.stringify({ event: "usage_waiting", firm: this.firmId(), say: "Usage rows could not reach the database yet. They are kept and sent with the next ones." })));
++    return this.sending;
++  }
++
++  /** Test-only, and for the founder's own checks: every usage row this firm's object holds, sent or not, oldest first. */
++  async usageRows(): Promise<UsageBatch> {
++    const sql = this.ctx.storage.sql;
++    const all = (table: string) => sql.exec<Row>(`SELECT * FROM ${table} ORDER BY rowid`).toArray();
++    return {
++      jobs: all("usage_jobs").map((r) => JSON.parse(String(r.row))),
++      calls: all("usage_calls").map((r) => JSON.parse(String(r.row))),
++      entries: all("usage_entries").map((r) => ({ correlationId: String(r.correlation_id), proposalId: String(r.proposal_id), clientId: String(r.client_id), month: String(r.month) })),
++      outcomes: all("usage_outcomes").map((r) => JSON.parse(String(r.row))),
++      signed: all("usage_signed").map((r) => JSON.parse(String(r.row))),
++    };
++  }
++
++  /** The month's own job, written when its Workflow records that it started. A later run of the same month keeps the first. */
++  private async monthJobStarted(key: MonthKey, correlationId: string): Promise<void> {
++    await this.recordUsage(key.firmId, { jobs: [{ correlationId, kind: "month_close", clientId: key.clientId, month: key.month, what: null, startedAt: new Date(this.now()).toISOString() }], calls: [], entries: [] });
++  }
++
++  /**
++   * At a month's end: each job that proposed one of its entries, accepted or corrected (src/usage/outcome.ts). A job
++   * with an entry still undecided gets no row now; a later end of the same month writes it. Never fails the month.
++   */
++  private async monthOutcomes(key: MonthKey, correlationId: string): Promise<void> {
++    try {
++      const facts = await this.atDesk(key, (desk) => desk.usageFacts());
++      const links = this.ctx.storage.sql.exec<Row>("SELECT correlation_id, proposal_id FROM usage_entries WHERE client_id = ? AND month = ?", key.clientId, key.month).toArray()
++        .map((r) => ({ correlationId: String(r.correlation_id), proposalId: String(r.proposal_id) }));
++      const { signed, ...decisions } = facts;
++      const rows = jobOutcomes({ clientId: key.clientId, month: key.month, monthJob: correlationId, links, ...decisions, now: new Date(this.now()).toISOString() });
++      for (const o of rows) this.ctx.storage.sql.exec("INSERT INTO usage_outcomes (outcome_key, row) VALUES (?, ?) ON CONFLICT DO NOTHING", o.key, JSON.stringify(o));
++      // Activation: a month handed over with a balance signed is a signed month. A month is signed once: the first row stands.
++      if (signed) {
++        const row: MonthSignedRow = { correlationId, clientId: key.clientId, month: key.month, ...signed, sample: isSampleClient(key.clientId) };
++        this.ctx.storage.sql.exec("INSERT INTO usage_signed (client_id, month, row) VALUES (?, ?, ?) ON CONFLICT DO NOTHING", key.clientId, key.month, JSON.stringify(row));
++      }
++      void this.sendUsage();
++    } catch {
++      logJob(correlationId, { event: "month_outcome_not_kept", firm: key.firmId, say: "The month's outcome for the autonomy rate could not be worked out. The month itself is not affected." }, "warn");
++    }
+   }
+   async mayStart(): Promise<{ ok: true } | { ok: false; reason: "stopped" | "over_budget" }> {
+     return this.stopped() ? { ok: false, reason: "stopped" } : this.canSpend();
+@@ -391,6 +518,8 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
+ 
+   async checkMonths(): Promise<{ recorded: number }> {
+     const firmId = this.firmId();
++    // Step 25: usage rows that could not reach the database before go now, once a day at least.
++    await this.sendUsage();
+     const url = this.env.RECORDS_DB?.connectionString;
+     const sql = url ? recordsOver(url) : undefined;
+     const caseFile = sql ? postgresCaseFile(sql) : this.standInCaseFile();
+@@ -520,7 +649,25 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
+     return next;
+   }
+ 
++  /** Each piece of the month's work is one log line, with the month's job ID (step 25). */
+   async work(key: MonthKey, step: WorkStep, input?: WorkInput): Promise<Told> {
++    const job = await monthJobId(key);
++    const started = Date.now();
++    let told: Told;
++    try {
++      told = await this.workNow(key, step, input);
++    } catch (e) {
++      logJob(job, { event: "month_step", firm: key.firmId, step, ms: Date.now() - started, outcome: "error" }, "warn");
++      throw e;
++    }
++    logJob(job, { event: "month_step", firm: key.firmId, step, ms: Date.now() - started, outcome: told.halt ? `halt:${told.halt.state}` : told.over ? "over" : "ok" });
++    if (step === "record-started" && !told.over && !told.halt) await this.monthJobStarted(key, job);
++    // The month's outcome, and whether it was signed (activation). Read again as the month is announced, in case the
++    // read at the hand-over failed: every row is kept once, so a second read adds nothing new.
++    if (step === "hand-over" || step === "announce-finished" || step === "end-month") await this.monthOutcomes(key, job);
++    return told;
++  }
++  private async workNow(key: MonthKey, step: WorkStep, input?: WorkInput): Promise<Told> {
+     const run = () => this.atDesk(key, (desk) => desk.run(step, input));
+     if (ONE_AT_A_TIME.has(step)) return this.inTurn(run);
+     const id = matterIdFor(key);
+@@ -557,7 +704,7 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
+       await instance.sendEvent({ type: eventOf(link), payload: {} });
+       this.links.woke(link.token);
+     } catch {
+-      console.warn("A month's Workflow could not be told that a link was followed. The decision is on record.");
++      logJob(await monthJobId(key), { event: "month_warning", firm: key.firmId, say: "A month's Workflow could not be told that a link was followed. The decision is on record." }, "warn");
+     }
+   }
+ 
+@@ -591,7 +738,8 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
+   async takesEntries(key: MonthKey) {
+     return this.atDesk(key, (desk) => desk.takesEntries());
+   }
+-  async entryArrived(key: MonthKey, proposalId: string): Promise<"told" | "waiting" | "too_late"> {
++  /** `cause`: the job (a chat turn, an MCP call) whose entry this is, so its log line names both (step 25). */
++  async entryArrived(key: MonthKey, proposalId: string, cause?: string): Promise<"told" | "waiting" | "too_late"> {
+     const r = await this.inTurn(() => this.atDesk(key, (desk) => desk.arrived(proposalId)));
+     if (r !== "tell") return r;
+     const open = this.links.all(key.clientId, key.month).filter((l) => l.status === "open");
+@@ -607,7 +755,7 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
+       }
+       return "told";
+     } catch {
+-      console.warn("A month's Workflow could not be told of a new entry. The month finds it before anyone can sign.");
++      logJob(await monthJobId(key), { event: "month_warning", firm: key.firmId, cause: cause ?? null, say: "A month's Workflow could not be told of a new entry. The month finds it before anyone can sign." }, "warn");
+       return "waiting";
+     }
+   }
+@@ -712,3 +860,14 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
+     }
+   }
+ }
++
++// Assumed by Claude (step 25, usage rows):
++// - This object is the only writer of usage rows in the Worker; recordUsage counts and keeps in one step with nothing
++//   awaited, so a crash leaves either both or neither.
++// - The rows are sent to Postgres after the step, not in it; until then this object's storage holds them, and the daily
++//   check sends whatever is left. A row may reach Postgres twice; the writer keeps the first.
++// - A month's outcome is worked out at its hand-over, again as it is announced, and at its early end; a failure there is
++//   logged and never stops the month.
++// - Activation (the founder's rule, 19 December 2026): a month handed over with a balance signed is a signed month, kept
++//   once per client and month. No test forces the hand-over's read to fail, so the second read is untested as a retry;
++//   it is safe to repeat because every row is kept once. It adds one more read decision to the door's record per month.
+diff --git a/venture/product/src/month/events.ts b/venture/product/src/month/events.ts
+index 285b304..33ff502 100644
+--- a/venture/product/src/month/events.ts
++++ b/venture/product/src/month/events.ts
+@@ -10,6 +10,7 @@ import { workflowIdFor } from "./ids";
+ import { deliverWaitingIn, nudgeOutbox } from "./outbox";
+ import { deliverHooksIn } from "../mcp/deliver-in";
+ import { startMonthIn } from "./start";
++import { logJob, monthJobId } from "../usage/usage";
+ 
+ export const EVENT_PATH = "/events/export-arrived";
+ const SIGNATURE_HEADER = "x-ledger-signature";
+@@ -119,7 +120,11 @@ export async function consumeMonthEvents(batch: MessageBatch<unknown>, env: Env)
+       else await due({ firmId: read.data.firmId, clientId: read.data.clientId, month: read.data.month }, env);
+       message.ack();
+     } catch {
+-      console.warn("A month event could not be handled yet. It will be tried again.");
++      // Step 25: a message about one month carries that month's job ID; a firm's outbox or check is not one job.
++      const say = "A month event could not be handled yet. It will be tried again.";
++      const about = read.data.kind === "export-arrived" ? read.data.event : read.data.kind === "outbox-waiting" || read.data.kind === "check-months" ? null : read.data;
++      if (about) logJob(await monthJobId({ firmId: about.firmId, clientId: about.clientId, month: about.month }), { event: "month_event_retry", firm: about.firmId, say }, "warn");
++      else console.warn(say);
+       message.retry({ delaySeconds: RETRY_SECONDS });
+     }
+   }
+@@ -128,7 +133,7 @@ export async function consumeMonthEvents(batch: MessageBatch<unknown>, env: Env)
+ async function arrived(event: ExportArrived, env: Env): Promise<void> {
+   const { noted } = await coordinatorOf(env, event.firmId).noteArrival(event);
+   if (!noted) {
+-    console.warn("A month event for a client its firm does not have was dropped.");
++    logJob(await monthJobId({ firmId: event.firmId, clientId: event.clientId, month: event.month }), { event: "month_event_dropped", firm: event.firmId, say: "A month event for a client its firm does not have was dropped." }, "warn");
+     return;
+   }
+   await start({ firmId: event.firmId, clientId: event.clientId, month: event.month }, env);
+@@ -137,7 +142,7 @@ async function arrived(event: ExportArrived, env: Env): Promise<void> {
+ /** The client's day has come. A firm that is stopped or out of budget stays due, and the schedule's next run asks again. */
+ async function due(key: MonthKey, env: Env): Promise<void> {
+   if (!(await coordinatorOf(env, key.firmId).hasClient(key.clientId))) {
+-    console.warn("A month that was due for a client its firm does not have was dropped.");
++    logJob(await monthJobId(key), { event: "month_event_dropped", firm: key.firmId, say: "A month that was due for a client its firm does not have was dropped." }, "warn");
+     return;
+   }
+   await start(key, env);
+@@ -157,3 +162,6 @@ async function start(key: MonthKey, env: Env): Promise<void> {
+   // Someone else is starting it right now. Come back, in case that start dies.
+   if (!r.started && r.reason === "locked") throw new Error("The month is being started by someone else.");
+ }
++
++// Assumed by Claude (step 25): a queue message about one client's month carries that month's job ID on its lines; a
++// firm's outbox or check, or a message that is not a month event, is not one job.
+diff --git a/venture/product/src/month/for-person.ts b/venture/product/src/month/for-person.ts
+index e0ad15a..0aba30c 100644
+--- a/venture/product/src/month/for-person.ts
++++ b/venture/product/src/month/for-person.ts
+@@ -5,6 +5,7 @@
+ // ask here, and the firm's coordinator answers.
+ import type { ApprovalRequest, ToolContext } from "../tools/index";
+ import type { MonthBrief, MonthKey } from "./contract";
++import { logJob, monthJobId } from "../usage/usage";
+ 
+ /** The five things asked of the firm's coordinator. */
+ export interface MonthDesk {
+@@ -12,7 +13,8 @@ export interface MonthDesk {
+   openPages(key: MonthKey): Promise<Array<{ decision: "approve" | "sign"; token: string }>>;
+   brief(key: MonthKey): Promise<MonthBrief | null>;
+   takesEntries(key: MonthKey): Promise<{ ok: true } | { ok: false; say: string }>;
+-  entryArrived(key: MonthKey, proposalId: string): Promise<"told" | "waiting" | "too_late">;
++  /** `cause`: the job whose entry this is (step 25), for the month's log line. */
++  entryArrived(key: MonthKey, proposalId: string, cause?: string): Promise<"told" | "waiting" | "too_late">;
+ }
+ 
+ export type AboutMonth = Pick<ToolContext, "approvals"> & Required<Pick<ToolContext, "brief" | "drafted" | "signLink" | "monthState">> & {
+@@ -20,7 +22,8 @@ export type AboutMonth = Pick<ToolContext, "approvals"> & Required<Pick<ToolCont
+   refused(): Promise<string | undefined>;
+ };
+ 
+-export function aboutMonth(desk: MonthDesk, key: MonthKey): AboutMonth {
++/** `job`: the correlation ID of the job asking (a chat turn, an MCP call), carried on its log lines (step 25). */
++export function aboutMonth(desk: MonthDesk, key: MonthKey, job?: string): AboutMonth {
+   const same = (clientId: string, month: string) => clientId === key.clientId && month === key.month;
+   return {
+     approvals: {
+@@ -38,11 +41,11 @@ export function aboutMonth(desk: MonthDesk, key: MonthKey): AboutMonth {
+     },
+     async drafted(proposalId) {
+       try {
+-        const r = await desk.entryArrived(key, proposalId);
++        const r = await desk.entryArrived(key, proposalId, job);
+         return r === "too_late" ? "The month was signed before this entry reached it, so it will not be posted. The reviewer must say what to do with it." : undefined;
+       } catch {
+         // The entry is on record at the door, and the month looks there before it lets anyone sign.
+-        console.warn("A month could not be told of a new entry. The entry is on record.");
++        logJob(job ?? (await monthJobId(key)), { event: "month_not_told", firm: key.firmId, month_job: await monthJobId(key), say: "A month could not be told of a new entry. The entry is on record." }, "warn");
+         return undefined;
+       }
+     },
+@@ -55,3 +58,4 @@ export function aboutMonth(desk: MonthDesk, key: MonthKey): AboutMonth {
+ 
+ // Assumed by Claude:
+ // - start_month is not asked here: starting checks the stop switch and the budget itself.
++// - Step 25: a line about the month caused by a chat or an MCP call carries that job's ID, and the month's job ID beside it.
+diff --git a/venture/product/src/month/monthly-close.ts b/venture/product/src/month/monthly-close.ts
+index 5923948..daacfe2 100644
+--- a/venture/product/src/month/monthly-close.ts
++++ b/venture/product/src/month/monthly-close.ts
+@@ -11,6 +11,7 @@ import type { CloseWorker } from "../worker/contract";
+ import type { Halt, MonthKey, Told, Wait, WorkInput, WorkStep } from "./contract";
+ import { workflowIdFor } from "./ids";
+ import { nudgeOutbox } from "./outbox";
++import { monthJobId } from "../usage/usage";
+ import { prepareFor } from "./prepare";
+ 
+ const NO_RETRY = { retries: { limit: 0, delay: 0 } };
+@@ -29,6 +30,8 @@ export class MonthlyClose extends WorkflowEntrypoint<Env, MonthKey> {
+     const key = event.payload;
+     // One month, one ID. A Workflow under any other name could run beside the real one.
+     if (event.instanceId !== workflowIdFor(key)) throw new NonRetryableError("This Workflow's ID is not its month's.");
++    // Step 25: the month is one job; its ID is worked out from the month, the same every time (src/usage/usage.ts).
++    const job = await monthJobId(key);
+     const ns = this.env.COORDINATOR;
+     // Opened anew for every call: a connection to an object that died stays broken, and a retry over it would fail too.
+     const work = async (name: WorkStep, input: WorkInput = {}): Promise<Told> => ({ ...(await ns.get(ns.idFromName(`firm:${key.firmId}`)).work(key, name, input)) });
+@@ -51,7 +54,7 @@ export class MonthlyClose extends WorkflowEntrypoint<Env, MonthKey> {
+     if (halt) {
+       await step.do("end-month", async () => {
+         const told = await work("end-month", { halt, run: begun.run ?? 0 });
+-        await nudgeOutbox(this.env, key.firmId);
++        await nudgeOutbox(this.env, key.firmId, job);
+         return told;
+       });
+     }
+@@ -63,6 +66,7 @@ export class MonthlyClose extends WorkflowEntrypoint<Env, MonthKey> {
+       current.step = name;
+       return config ? step.do(name, config, fn) : step.do(name, fn);
+     };
++    const job = await monthJobId(key);
+ 
+     for (const name of ["read-books", "prove-balances"] as const) {
+       const r = await run(name, () => work(name));
+@@ -94,7 +98,7 @@ export class MonthlyClose extends WorkflowEntrypoint<Env, MonthKey> {
+       const approval = await run(named("open-approval", "", turn), async () => {
+         const told = await work("open-approval");
+         // Step 23: a month that now waits for the reviewer is told to subscribed AI apps, through the queue.
+-        if (told.waits?.some((w) => !w.decision)) await nudgeOutbox(this.env, key.firmId);
++        if (told.waits?.some((w) => !w.decision)) await nudgeOutbox(this.env, key.firmId, job);
+         return told;
+       });
+       if (approval.halt) return approval.halt;
+@@ -141,7 +145,7 @@ export class MonthlyClose extends WorkflowEntrypoint<Env, MonthKey> {
+ 
+       const signature = await run(named("open-signature", "", turn), async () => {
+         const told = await work("open-signature");
+-        if (told.waits?.length) await nudgeOutbox(this.env, key.firmId);
++        if (told.waits?.length) await nudgeOutbox(this.env, key.firmId, job);
+         return told;
+       });
+       if (signature.halt) return signature.halt;
+@@ -157,7 +161,7 @@ export class MonthlyClose extends WorkflowEntrypoint<Env, MonthKey> {
+     for (const name of ["hand-over", "announce-finished"] as const) {
+       const r = await run(name, async () => {
+         const told = await work(name);
+-        if (name === "announce-finished" && !told.halt) await nudgeOutbox(this.env, key.firmId);
++        if (name === "announce-finished" && !told.halt) await nudgeOutbox(this.env, key.firmId, job);
+         return told;
+       });
+       if (r.halt) return r.halt;
+@@ -186,3 +190,6 @@ export class MonthlyClose extends WorkflowEntrypoint<Env, MonthKey> {
+     return {};
+   }
+ }
++
++// Assumed by Claude (step 25): the month's job ID is worked out from its key, so working it out again after a restart
++// gives the same ID without a step.
+diff --git a/venture/product/src/month/outbox.ts b/venture/product/src/month/outbox.ts
+index 3c0cdb1..963fab6 100644
+--- a/venture/product/src/month/outbox.ts
++++ b/venture/product/src/month/outbox.ts
+@@ -12,6 +12,7 @@
+ import { recordsOver } from "../db/records-connection";
+ import { postgresCaseFile } from "../ssor/postgres-case-file";
+ import type { Announcement, CaseFile } from "./contract";
++import { logJob } from "../usage/usage";
+ 
+ export interface OutboxWaiting {
+   kind: "outbox-waiting";
+@@ -55,12 +56,15 @@ export async function deliverWaitingIn(env: Pick<Env, "COORDINATOR" | "RECORDS_D
+ }
+ 
+ /** Says that a firm has something waiting. It never fails the work it follows: that work is done, and the row waits. */
+-export async function nudgeOutbox(env: Pick<Env, "MONTH_EVENTS">, firmId: string): Promise<void> {
++export async function nudgeOutbox(env: Pick<Env, "MONTH_EVENTS">, firmId: string, job?: string): Promise<void> {
+   try {
+     if (!env.MONTH_EVENTS) throw new Error("MONTH_EVENTS is not bound.");
+     await env.MONTH_EVENTS.send({ kind: "outbox-waiting", firmId });
+   } catch {
+-    console.warn("An announcement could not be queued. It waits for the next scheduled run.");
++    // Step 25: with the ID of the job that wrote the announcement (a month's), when there is one.
++    const say = "An announcement could not be queued. It waits for the next scheduled run.";
++    if (job) logJob(job, { event: "announcement_waiting", firm: firmId, say }, "warn");
++    else console.warn(say);
+   }
+ }
+ 
+@@ -77,3 +81,6 @@ export async function nudgeWaitingFirms(deps: { firmIds(): Promise<string[]>; wa
+   }
+   if (failed > 0) throw new Error(`The outbox of ${failed} of ${firms.length} firms could not be checked. The next run tries again.`);
+ }
++
++// Assumed by Claude (step 25): a nudge after a month's step carries the month's job ID; the scheduled run's nudge is
++// the firm's, not one job's, and has none.
+diff --git a/venture/product/src/month/start.ts b/venture/product/src/month/start.ts
+index 6b88694..11c4edf 100644
+--- a/venture/product/src/month/start.ts
++++ b/venture/product/src/month/start.ts
+@@ -6,6 +6,7 @@ import { postgresCaseFile } from "../ssor/postgres-case-file";
+ import type { CaseFile, MonthKey, StartDeps, StartResult } from "./contract";
+ import { workflowIdFor } from "./ids";
+ import { nudgeOutbox } from "./outbox";
++import { monthJobId } from "../usage/usage";
+ import { may } from "../auth/roles";
+ import type { DoorStore } from "../dsor/store";
+ import type { Caller } from "../dsor/types";
+@@ -97,9 +98,11 @@ export async function startMonthIn(env: Pick<Env, "COORDINATOR" | "MONTHLY_CLOSE
+       },
+       key,
+     );
+-    if (result.started) await nudgeOutbox(env, key.firmId);
++    if (result.started) await nudgeOutbox(env, key.firmId, await monthJobId(key));
+     return result;
+   } finally {
+     await sql?.close();
+   }
+ }
++
++// Assumed by Claude (step 25): the nudge after a start carries the started month's job ID.
+diff --git a/venture/product/src/month/work.ts b/venture/product/src/month/work.ts
+index cfc1e91..bc68fcc 100644
+--- a/venture/product/src/month/work.ts
++++ b/venture/product/src/month/work.ts
+@@ -21,6 +21,7 @@ import { eventOf, type MonthLink, type MonthLinks } from "./links";
+ import { may } from "../auth/roles";
+ import { askedInstead } from "./prepare";
+ import { newest, signable } from "../approval/describe";
++import { monthSigned } from "../usage/outcome";
+ 
+ export interface DeskDeps {
+   door: Door;
+@@ -148,6 +149,23 @@ export class MonthDesk {
+     return { ...r.value, decisionId: r.decisionId, proposals: r.value.proposals.sort((a, b) => a.id.localeCompare(b.id)) };
+   }
+ 
++  /**
++   * Step 25: what the autonomy rate's outcome needs, read and never written: each entry of the month with its state,
++   * and when the case file says approval was asked for and decided, with the entries each held.
++   */
++  async usageFacts() {
++    const view = await this.view();
++    const records = await this.records();
++    const ids = (x: unknown) => (Array.isArray(x) ? x.filter((i): i is string => typeof i === "string") : []);
++    return {
++      proposals: view.proposals.map((p) => ({ id: p.id, state: p.state, ...(p.supersedes ? { supersedes: p.supersedes } : {}) })),
++      requested: records.filter((r) => r.body.action === "approval-requested").map((r) => ({ at: r.occurredAt, ids: [...ids(r.body.batch), ...ids(r.body.exceptions)] })),
++      decided: records.filter((r) => r.body.action === "approved" || r.body.action === "rejected").map((r) => ({ at: r.occurredAt, ids: ids(r.body.items) })),
++      // Activation (the founder's rule, 19 December 2026): whether, when and how the month was signed. Null until handed over.
++      signed: monthSigned(records),
++    };
++  }
++
+   // ----- starting, reading, proving, preparing -----
+ 
+   private async recordStarted(): Promise<Told> {
+@@ -557,3 +575,8 @@ export class MonthDesk {
+     return { ok: true, wake: true };
+   }
+ }
++
++// Assumed by Claude (step 25): usageFacts reads through the door like any other read, so it adds one read decision to
++// the door's record at the month's end.
++// Assumed by Claude (step 25, activation): usageFacts also says whether the month was signed (src/usage/outcome.ts
++// monthSigned), from the same records, so activation costs no extra read.
+diff --git a/venture/product/src/worker/close-worker.ts b/venture/product/src/worker/close-worker.ts
+index 0317cda..bedad9f 100644
+--- a/venture/product/src/worker/close-worker.ts
++++ b/venture/product/src/worker/close-worker.ts
+@@ -17,7 +17,7 @@ import { DurableObject } from "cloudflare:workers";
+ import { createModels } from "@earendil-works/pi-ai/models";
+ import { fauxAssistantMessage, fauxProvider, fauxText, fauxToolCall, InMemoryCredentialStore } from "@earendil-works/pi-ai";
+ import { anthropicProvider } from "@earendil-works/pi-ai/providers/anthropic";
+-import { checkLiveModel, costUsd } from "../prices";
++import { checkLiveModel } from "../prices";
+ import { createRegistry, defineExtension, GenerationTask, Harness, hook, type ToolRegistration } from "@earendil-works/pi-durable";
+ import { PiHarness } from "agents/harness/pi";
+ import { Lifecycle } from "agents/lifecycle";
+@@ -35,6 +35,26 @@ import type { MonthKey, SharedAnswer } from "../month/contract";
+ import { aboutMonth } from "../month/for-person";
+ import { documentBlocks } from "./document-blocks";
+ import { CLOSE_INSTRUCTIONS } from "./instructions";
++import { type CallIn, costMicros, type EntryLink, type JobKind, type JobRow, logJob, monthJobId } from "../usage/usage";
++
++/** One model call, as Pi stored it in the transcript (step 25). */
++export interface ModelCall {
++  /** The conversation's object and the transcript entry: the same call is the same ID however often it is read. */
++  callId: string;
++  /** The request it answered, when the transcript says. */
++  requestId: string | undefined;
++  model: string;
++  provider: string;
++  input: number;
++  output: number;
++  cacheRead: number;
++  cacheWrite: number;
++  at: string;
++}
++/** The job one request belongs to, kept with the request so that asking again is the same job. */
++interface WorkerJob extends JobRow {
++  sent: boolean;
++}
+ 
+ type Row = Record<string, SqlStorageValue>;
+ /** Facts that replace the model's own sentence but change no status: what the door reported posted or proposed, and a drafting tool's question. */
+@@ -73,6 +93,10 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
+     const sql = ctx.storage.sql;
+     sql.exec("CREATE TABLE IF NOT EXISTS tool_calls (call_id TEXT PRIMARY KEY, seq INTEGER, name TEXT, runs INTEGER NOT NULL DEFAULT 0, finished INTEGER NOT NULL DEFAULT 0, facts TEXT NOT NULL DEFAULT '[]')");
+     sql.exec("CREATE TABLE IF NOT EXISTS dev_state (k TEXT PRIMARY KEY, v BLOB)");
++    // Step 25: which model calls the firm's coordinator has (it counts them and keeps their rows), and the entries
++    // a chat's tool calls proposed, to link to the chat's job.
++    sql.exec("CREATE TABLE IF NOT EXISTS usage_sent (call_id TEXT PRIMARY KEY)");
++    sql.exec("CREATE TABLE IF NOT EXISTS usage_drafts (attempt_id TEXT NOT NULL, proposal_id TEXT NOT NULL, client_id TEXT NOT NULL, month TEXT NOT NULL, sent INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (attempt_id, proposal_id))");
+     this.faux.appendResponses(Array.from({ length: 1000 }, () => (context) => this.recordedTurn(context)));
+   }
+ 
+@@ -163,12 +187,12 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
+         // The month this conversation is about: the month's own worker, or the desk a signed-in person opened.
+         const about = month ?? desk;
+         const no = about && !def.readOnly && def.name !== "start_month" && !before ? await this.refusedByMonth(about, args) : undefined;
+-        const running = about ? aboutMonth(this.coordinatorOf(about), about) : undefined;
++        const running = about ? aboutMonth(this.coordinatorOf(about), about, this.jobNow) : undefined;
+         if (no) return { output: [{ type: "text", text: no }] };
+         sql.exec("INSERT INTO tool_calls (call_id, seq, name, runs) VALUES (?, (SELECT coalesce(max(seq), 0) + 1 FROM tool_calls), ?, 1) ON CONFLICT(call_id) DO UPDATE SET runs = runs + 1", attemptId, def.name);
+         const w = this.world();
+         const ctx: ToolContext = {
+-          door: this.door(),
++          door: this.drafting(this.door(), attemptId),
+           store: w.store,
+           caller: w.world.conversationCaller,
+           ...(this.speaker() ? { speaker: this.speaker() } : {}),
+@@ -267,22 +291,43 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
+   }
+ 
+   async ask(input: { text: string; requestId: string }): Promise<CloseReply> {
+-    // A live model spends the firm's money: asked first, counted after (the founder's cap, step 20).
++    // Step 25: one request is one job, with one correlation ID on its usage rows and its log line.
++    const job = await this.jobFor(input.requestId);
++    const started = Date.now();
++    const line = (outcome: string) => logJob(job.correlationId, { event: job.kind === "month_close" ? "month_ask" : "chat_turn", firm: this.firmOf() ?? "unknown", ms: Date.now() - started, outcome });
++    // A live model spends the firm's money: asked first, counted after (the founder's cap, step 20). What an earlier
++    // request spent and could not yet be counted is counted before this one may start.
++    const owed = await this.sendUsage(input.requestId);
++    if (owed) {
++      line("not_counted");
++      return { status: "stopped", answer: "This firm's spending could not be counted just now, so nothing was done. Try again in a minute." };
++    }
+     const closed = await this.spendingClosed();
+-    if (closed) return { status: "stopped", answer: closed };
++    if (closed) {
++      line("budget_closed");
++      return { status: "stopped", answer: closed };
++    }
+     await this.useLiveModelOnce();
++    let reply: CloseReply | undefined;
+     try {
+-      return await this.askNow(input);
++      this.jobNow = job.correlationId;
++      reply = await this.askNow(input);
++      return reply;
+     } finally {
+-      await this.chargeSpending();
++      this.jobNow = undefined;
++      await this.sendUsage(input.requestId);
++      line(reply?.status ?? "error");
+     }
+   }
+   /** The firm whose budget a live model call is charged to: the conversation's own firm. */
+   private spenderOf(): ReturnType<CloseWorker["coordinatorOf"]> | undefined {
+     if (!this.setting("live-model")) return undefined;
+-    const firmId = this.setting<DevWorld>("dev-world")?.firm.firmId;
++    const firmId = this.firmOf();
+     return firmId ? this.coordinatorOf({ firmId, clientId: "", month: "" }) : undefined;
+   }
++  private firmOf(): string | undefined {
++    return this.setting<DevWorld>("dev-world")?.firm.firmId;
++  }
+   private async spendingClosed(): Promise<string | undefined> {
+     const co = this.spenderOf();
+     if (!co) return undefined;
+@@ -290,19 +335,106 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
+     if (r.ok) return undefined;
+     return r.reason === "over_budget" ? "This firm's model budget for the month is used up, so nothing was done. A reviewer can raise it." : "The firm's work is stopped, so nothing was done.";
+   }
+-  /** Charges what this conversation's model calls cost since the last charge, in millionths of a dollar, rounded up. */
+-  private async chargeSpending(): Promise<void> {
+-    const co = this.spenderOf();
+-    const model = this.setting<string>("live-model");
+-    if (!co || !model) return;
+-    const u = await this.usage();
+-    const total = BigInt(Math.ceil(costUsd(model, u) * 1_000_000));
+-    const before = BigInt(this.setting<string>("charged-micros") ?? "0");
+-    if (total <= before) return;
+-    const delta = total - before;
+-    await co.charge(`${delta / 1_000_000n}.${(delta % 1_000_000n).toString().padStart(6, "0")}`);
+-    // Counted even when the charge was refused: the money is spent, and the refusal closes the month to new work.
+-    this.ctx.storage.kv.put("charged-micros", total.toString());
++
++  // ---------- step 25: usage rows ----------
++
++  /**
++   * The job of the request being answered, for the log lines its tool calls cause in the month. Pi answers one request
++   * of a conversation at a time, so while askNow runs this is its job.
++   */
++  private jobNow: string | undefined;
++
++  /** The request's job: the month's own job for the month's worker; a new one for each request in a chat. */
++  private async jobFor(requestId: string): Promise<WorkerJob> {
++    const kept = this.setting<WorkerJob>(`job:${requestId}`);
++    if (kept) return kept;
++    const month = this.setting<MonthKey>("month");
++    const about = month ?? this.setting<MonthKey>("desk");
++    const kind: JobKind = this.isMonthsOwn() && month ? "month_close" : "chat_turn";
++    const job: WorkerJob = {
++      correlationId: kind === "month_close" ? await monthJobId(month!) : crypto.randomUUID(),
++      kind,
++      clientId: about?.clientId ?? null,
++      month: about?.month ?? null,
++      what: null,
++      startedAt: this.now().toISOString(),
++      // The month's job row is the coordinator's, written when the month records that it started.
++      sent: kind === "month_close",
++    };
++    this.ctx.storage.kv.put(`job:${requestId}`, job);
++    return job;
++  }
++  /**
++   * Sends the firm's coordinator every model call it does not have yet, with its job and the entries the job's tool
++   * calls proposed. The coordinator keeps the rows and charges the budget in one step, and takes the same call twice
++   * as once. Before step 25 the conversation's calls were charged as one running total: those are not sent again.
++   * Returns true when a call that cost money could not be counted.
++   */
++  private async sendUsage(requestId: string): Promise<boolean> {
++    const firmId = this.firmOf();
++    if (!firmId) return false;
++    const sql = this.ctx.storage.sql;
++    const all = await this.modelCalls();
++    if (!this.setting("usage-from")) {
++      // The first request since step 25: calls made before it (no job on record) were charged by the old running total.
++      for (const c of all) if (!c.requestId || this.setting(`job:${c.requestId}`) === undefined) sql.exec("INSERT INTO usage_sent (call_id) VALUES (?) ON CONFLICT DO NOTHING", c.callId);
++      this.ctx.storage.kv.put("usage-from", this.now().toISOString());
++    }
++    const sent = new Set(sql.exec<Row>("SELECT call_id FROM usage_sent").toArray().map((r) => String(r.call_id)));
++    const live = this.setting<string>("live-model");
++    const jobs = new Map<string, { job: WorkerJob; requestId: string }>();
++    const jobOf = async (id: string | undefined) => {
++      const r = id ?? requestId;
++      const job = await this.jobFor(r);
++      if (!jobs.has(job.correlationId)) jobs.set(job.correlationId, { job, requestId: r });
++      return job;
++    };
++    const current = await jobOf(requestId);
++    const calls: CallIn[] = [];
++    for (const c of all.filter((x) => !sent.has(x.callId))) {
++      const job = await jobOf(c.requestId);
++      calls.push({
++        callId: c.callId, correlationId: job.correlationId, jobKind: job.kind, clientId: job.clientId,
++        model: c.model, provider: c.provider, tokensIn: c.input, tokensOut: c.output, cacheRead: c.cacheRead, cacheWrite: c.cacheWrite,
++        // As before step 25: a conversation on a live model is charged at that model's price; recorded answers cost nothing.
++        costMicros: live ? costMicros(live, c).toString() : "0",
++        currency: "USD", calledAt: c.at,
++      });
++    }
++    // The entries this conversation's tool calls proposed, each linked to the job of the request that made the call.
++    const drafts = sql.exec<Row>("SELECT attempt_id, proposal_id, client_id, month FROM usage_drafts WHERE sent = 0").toArray();
++    const byRequest = drafts.length ? [...callIdsByOperation((await this.harness.messages()) as unknown[])] : [];
++    const entries: EntryLink[] = [];
++    for (const d of drafts) {
++      const job = await jobOf(byRequest.find(([, ids]) => ids.includes(String(d.attempt_id)))?.[0]);
++      entries.push({ correlationId: job.correlationId, proposalId: String(d.proposal_id), clientId: String(d.client_id), month: String(d.month) });
++    }
++    const newJobs = [...jobs.values()].filter((j) => !j.job.sent);
++    if (calls.length === 0 && entries.length === 0 && newJobs.length === 0) return false;
++    try {
++      await this.coordinatorOf({ firmId, clientId: "", month: "" }).recordUsage(firmId, { jobs: newJobs.map(({ job: { sent: _s, ...j } }) => j), calls, entries });
++    } catch {
++      logJob(current.correlationId, { event: "usage_not_counted", firm: firmId, calls: calls.length, say: "The firm's coordinator did not take this conversation's usage rows. They are sent again before the next request." }, "warn");
++      return calls.some((c) => c.costMicros !== "0");
++    }
++    for (const c of calls) sql.exec("INSERT INTO usage_sent (call_id) VALUES (?) ON CONFLICT DO NOTHING", c.callId);
++    for (const d of drafts) sql.exec("UPDATE usage_drafts SET sent = 1 WHERE attempt_id = ? AND proposal_id = ?", d.attempt_id, d.proposal_id);
++    for (const j of newJobs) this.ctx.storage.kv.put(`job:${j.requestId}`, { ...j.job, sent: true });
++    return false;
++  }
++  /** In a chat, the door remembers which tool call proposed which entry, so the entry can be linked to the chat's job. */
++  private drafting(door: Door, attemptId: string): Door {
++    // The month's own job holds every entry of its month that no other job proposed, so its worker links nothing.
++    if (this.isMonthsOwn()) return door;
++    const sql = this.ctx.storage.sql;
++    return {
++      ...door,
++      propose: async (caller, req) => {
++        const r = await door.propose(caller, req);
++        if (r.ok) sql.exec("INSERT INTO usage_drafts (attempt_id, proposal_id, client_id, month) VALUES (?, ?, ?, ?) ON CONFLICT DO NOTHING", attemptId, r.value.id, r.value.clientId, r.value.month);
++        return r;
++      },
++    };
+   }
+ 
+   private async askNow(input: { text: string; requestId: string }): Promise<CloseReply> {
+@@ -442,13 +574,34 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
+     await root.session.setModel({ provider: "anthropic", id });
+     this.ctx.storage.kv.put("live-model-set", true);
+   }
+-  /** Tokens of every model call in this conversation, as Pi stored them, and each call's stop reason. */
++  /** Tokens of every model call in this conversation, as Pi stored them. */
+   async usage(): Promise<{ model: string | undefined; calls: number; input: number; output: number; cacheRead: number; cacheWrite: number; records: "postgres" | "stand-in"; db: Meter }> {
+     const out = { model: this.setting<string>("live-model"), calls: 0, input: 0, output: 0, cacheRead: 0, cacheWrite: 0, records: this.world().recordsInDatabase ? ("postgres" as const) : ("stand-in" as const), db: { ...this.dbMeter } };
++    for (const c of await this.modelCalls()) {
++      out.calls += 1; out.input += c.input; out.output += c.output; out.cacheRead += c.cacheRead; out.cacheWrite += c.cacheWrite;
++    }
++    return out;
++  }
++  /** Step 25: each model call in this conversation, in order, with the request it answered. */
++  async modelCalls(): Promise<ModelCall[]> {
++    const out: ModelCall[] = [];
++    let requestId: string | undefined;
+     for (const e of (await this.harness.messages()) as unknown[]) {
+-      const u = (findMessage(e, "assistant") as { usage?: { input: number; output: number; cacheRead?: number; cacheWrite?: number } } | undefined)?.usage;
+-      if (!u) continue;
+-      out.calls += 1; out.input += u.input; out.output += u.output; out.cacheRead += u.cacheRead ?? 0; out.cacheWrite += u.cacheWrite ?? 0;
++      const entry = e as { id?: unknown; kind?: string; data?: { operationId?: unknown } };
++      if (entry.kind === "app.request" || entry.kind === "pi.user") {
++        if (typeof entry.data?.operationId === "string") requestId = entry.data.operationId;
++        continue;
++      }
++      const m = findMessage(e, "assistant") as { usage?: { input: number; output: number; cacheRead?: number; cacheWrite?: number }; model?: unknown; provider?: unknown; timestamp?: unknown } | undefined;
++      if (!m?.usage) continue;
++      out.push({
++        callId: `${this.ctx.id.toString()}:${String(entry.id ?? out.length)}`,
++        requestId,
++        model: typeof m.model === "string" ? m.model : "unknown",
++        provider: typeof m.provider === "string" ? m.provider : "unknown",
++        input: m.usage.input, output: m.usage.output, cacheRead: m.usage.cacheRead ?? 0, cacheWrite: m.usage.cacheWrite ?? 0,
++        at: new Date(typeof m.timestamp === "number" ? m.timestamp : this.now().getTime()).toISOString(),
++      });
+     }
+     return out;
+   }
+@@ -516,3 +669,9 @@ function pickTurn(script: CloseScript, messages: readonly unknown[]) {
+   if (!turn) throw new Error(`recorded model: the script for "${question}" has no more turns`);
+   return turn;
+ }
++
++// Assumed by Claude (step 25, usage rows):
++// - Pi stores each model call as one transcript entry with its usage, model, provider and time; the entry's ID is
++//   stable, so the conversation's ID and the entry's ID name the call for good.
++// - The first request after step 25 marks calls made before it as sent: the old running total had charged them.
++// - Pi answers one request of a conversation at a time, so jobNow is the request being answered while askNow runs.
+diff --git a/venture/product/test/mcp/server.test.ts b/venture/product/test/mcp/server.test.ts
+index 0d7ed2d..381ed73 100644
+--- a/venture/product/test/mcp/server.test.ts
++++ b/venture/product/test/mcp/server.test.ts
+@@ -16,6 +16,7 @@ import { draftArgs } from "../draft-kit";
+ import { agreeingDocuments, AI, REVIEWER_2, backends, booksSeed, CLIENT_1, CLIENT_2, FIRM_A, firmSeed, LINK_SECRET, MONTH, NOW, PREPARER, REVIEWER, routineEntry, RULES } from "../kit";
+ import { authWorld, BASE } from "../tenant/auth-kit";
+ import { connect } from "./connect";
++import type { UsageIn } from "../../src/usage/usage";
+ 
+ const SHA = "a".repeat(64);
+ const M = { clientId: CLIENT_1, month: MONTH };
+@@ -652,3 +653,47 @@ describe("the second sample (step 24, 18 December 2026)", () => {
+     expect(asked).toHaveLength(2);
+   });
+ });
++
++// Step 25, item 3: each tool call from an AI app is one job, with the ID its log line already carried. The host's
++// model is not ours, so the call writes a job row and no model-call row; an entry it drafted is linked to the job.
++describe("step 25: each tool call is one job", () => {
++  const call = (f: Awaited<ReturnType<typeof firm>>, p: Caller, name: string, args: object) => f.ask(p, "tools/call", { name, arguments: args }).then((r) => r.result ?? { isError: true, content: [{ text: r.error?.message }] });
++  const DRAFT = draftArgs(M, SHA, { vendor: "Sample Supply Co", date: "2026-11-21", total: "18.75", currency: "USD", account: "51000" });
++
++  it("writes one job row with the log line's ID, and links the entry it drafted to that job", async () => {
++    const got: UsageIn[] = [];
++    const f = await firm({ usage: async (u) => void got.push(u) });
++    await call(f, PREPARER, "draft_entry", DRAFT);
++    const [proposal] = await f.store.proposalsFor(FIRM_A, CLIENT_1, MONTH);
++    const id = String(f.lines[0]!.correlation);
++    expect(got).toEqual([{ jobs: [expect.objectContaining({ correlationId: id, kind: "mcp_call", what: "draft_entry", clientId: CLIENT_1, month: MONTH })], calls: [], entries: [{ correlationId: id, proposalId: proposal!.id, clientId: CLIENT_1, month: MONTH }] }]);
++  });
++
++  it("a read is a job too, with nothing linked; a firm tool names no client", async () => {
++    const got: UsageIn[] = [];
++    const f = await firm({ usage: async (u) => void got.push(u) });
++    await call(f, PREPARER, "what_needs_me", M);
++    await call(f, PREPARER, "my_clients", {});
++    expect(got.map((u) => [u.jobs[0]!.what, u.jobs[0]!.clientId, u.entries.length])).toEqual([["what_needs_me", CLIENT_1, 0], ["my_clients", null, 0]]);
++    expect(got.map((u) => u.jobs[0]!.correlationId)).toEqual(f.lines.map((l) => l.correlation));
++  });
++
++  it("a client the person is not assigned to is not written on the job", async () => {
++    const got: UsageIn[] = [];
++    const f = await firm({ usage: async (u) => void got.push(u) });
++    await call(f, PREPARER, "what_needs_me", { clientId: "client-not-theirs", month: MONTH });
++    expect(got[0]!.jobs[0]).toMatchObject({ clientId: null, month: null });
++  });
++
++  it("when the job cannot be kept, the call still answers, and the line saying so carries the call's ID", async () => {
++    const f = await firm({ usage: async () => { throw new Error("the coordinator is away"); } });
++    const r = await call(f, PREPARER, "what_needs_me", M);
++    expect(r.isError).toBeFalsy();
++    expect(f.lines.map((l) => l.event)).toEqual(["usage_not_kept", "mcp_call"]);
++    expect(new Set(f.lines.map((l) => l.correlation)).size).toBe(1);
++    expect(JSON.stringify(f.lines)).not.toMatch(/client-|2026/);
++  });
++});
++
++// Assumed by Claude (step 25):
++// - The usage sink here is an array; in the Worker it is the firm's coordinator (src/app.ts), tested in test/usage/.
+diff --git a/venture/product/test/month/desk-and-budget.test.ts b/venture/product/test/month/desk-and-budget.test.ts
+index 758c8c4..0c3b0e1 100644
+--- a/venture/product/test/month/desk-and-budget.test.ts
++++ b/venture/product/test/month/desk-and-budget.test.ts
+@@ -6,7 +6,7 @@ import { env, runInDurableObject } from "cloudflare:test";
+ import { describe, expect, it } from "vitest";
+ import type { MonthKey } from "../../src/month/contract";
+ import type { Caller } from "../../src/dsor/types";
+-import type { CloseWorker as CloseWorkerClass } from "../../src/worker/close-worker";
++import type { CloseWorker as CloseWorkerClass, ModelCall } from "../../src/worker/close-worker";
+ import { CLIENT_2, REVIEWER } from "../kit";
+ import { loaded, SCRIPT } from "../month-kit";
+ 
+@@ -21,27 +21,39 @@ function chatFor(key: MonthKey, person: Caller) {
+ const staff = (firmId: string): Caller => ({ ...REVIEWER, firmId });
+ 
+ /** Marks the conversation as on a live model without switching Pi away from its recorded answers, and sets what the meter reads. */
+-async function asIfLive(stub: DurableObjectStub, inputTokens: number) {
++async function asIfLive(stub: DurableObjectStub, _inputTokens: number) {
+   await runInDurableObject(stub, async (o, state) => {
+-    const w = o as unknown as CloseWorkerClass;
+     state.storage.kv.put("live-model", MODEL);
+     state.storage.kv.put("live-model-set", true);
+-    const real = w.usage.bind(w);
+-    w.usage = async () => ({ ...(await real()), model: MODEL, calls: 1, input: inputTokens, output: 0, cacheRead: 0, cacheWrite: 0 });
++    // Step 25: the meter moves when the model is asked (askAgain), as a real call would.
++    (o as unknown as CloseWorkerClass).modelCalls = async () => state.storage.kv.get<ModelCall[]>("test-meter") ?? [];
+   });
+ }
++/**
++ * Step 25: the worker now counts each model call once, from Pi's transcript (modelCalls), instead of a running total
++ * (usage). The meter here still takes the conversation's running total of input tokens, as before, and stands it in
++ * as one more call for what was added since the last reading. The amounts and the assertions below are unchanged.
++ */
++function meterTo(o: unknown, state: DurableObjectState, inputTokens: number, requestId: string) {
++  const w = o as unknown as CloseWorkerClass;
++  const calls = (state.storage.kv.get<ModelCall[]>("test-meter") ?? []);
++  const sofar = calls.reduce((n, c) => n + c.input, 0);
++  if (inputTokens > sofar) calls.push({ callId: `test-meter:${calls.length}`, requestId, model: MODEL, provider: "anthropic", input: inputTokens - sofar, output: 0, cacheRead: 0, cacheWrite: 0, at: "2026-12-05T09:00:00.000Z" });
++  state.storage.kv.put("test-meter", calls);
++  w.modelCalls = async () => state.storage.kv.get<ModelCall[]>("test-meter") ?? [];
++}
+ /** Asks once with the meter at `inputTokens`, and says whether Pi was asked at all (the worker's own askNow). */
+ async function askAgain(stub: DurableObjectStub, inputTokens: number, requestId: string) {
+-  return runInDurableObject(stub, async (o) => {
++  return runInDurableObject(stub, async (o, state) => {
+     const w = o as unknown as CloseWorkerClass;
+-    const real = w.usage.bind(w);
+-    w.usage = async () => ({ ...(await real()), model: MODEL, calls: 1, input: inputTokens, output: 0, cacheRead: 0, cacheWrite: 0 });
+     const inner = w as unknown as { askNow(input: { text: string; requestId: string }): Promise<unknown> };
+     const realAskNow = inner.askNow.bind(w);
+     let piAsked = false;
+     inner.askNow = async (input) => {
+       piAsked = true;
+-      return realAskNow(input);
++      const r = await realAskNow(input);
++      meterTo(o, state, inputTokens, requestId);
++      return r;
+     };
+     const reply = await w.ask({ text: ASK, requestId });
+     return { reply, piAsked };
+@@ -144,3 +156,4 @@ describe("a live model's cost is charged to the firm's monthly cap", () => {
+ // Assumed by Claude:
+ // - Setting the usage meter by hand stands in for Pi's own token counts; the arithmetic from tokens to dollars is src/prices.ts, tested in step 16.
+ // - The cap is per calendar month in UTC, as the coordinator's spending table keeps it.
++// - Step 25: the meter is now a list of calls (modelCalls); each ask adds one call for what the running total added.
+diff --git a/venture/product/test/native/dev-setup.node.ts b/venture/product/test/native/dev-setup.node.ts
+index 79c077b..0ed46c7 100644
+--- a/venture/product/test/native/dev-setup.node.ts
++++ b/venture/product/test/native/dev-setup.node.ts
+@@ -63,6 +63,8 @@ describe("setting up a database for step 20", () => {
+       "the wall around those two: added",
+       // The throwaway database's door_members is made from today's schema, which already keeps roles as a list.
+       "roles as a list (step 24): already there",
++      // Step 25: the throwaway database is made without the usage tables, as the dev branch is before step 25.
++      "usage rows and the weekly report (step 25): added",
+       made(d, NAMES.worker),
+       made(d, NAMES.auth),
+     ]);
+@@ -120,3 +122,4 @@ describe("the two logins Hyperdrive will use", () => {
+ 
+ // Assumed by Claude:
+ // - The local throwaway Postgres trusts local logins, so the login tests check what each role may do, not the password itself; on Neon the password is what lets them in.
++// - Step 25: the throwaway database starts without the usage tables, as the dev branch does before step 25.
+diff --git a/venture/product/test/native/roles-list.node.ts b/venture/product/test/native/roles-list.node.ts
+index 6690c89..32f276a 100644
+--- a/venture/product/test/native/roles-list.node.ts
++++ b/venture/product/test/native/roles-list.node.ts
+@@ -162,8 +162,8 @@ describe("a database made before roles were a list", () => {
+   it("is upgraded by the new part alone, keeps every member's role, and then has the same shape as a fresh one", async () => {
+     const { q, setUp } = await old();
+     const parts = (await setUp()).filter((l) => !l.startsWith("login "));
+-    expect(parts.at(-1)).toBe(`${PART}: added`);
+-    expect(parts.slice(0, -1).every((l) => l.endsWith(": already there"))).toBe(true);
++    // Step 25 added a part after this one, so "the last part" became "the only part added".
++    expect(parts.filter((l) => !l.endsWith(": already there"))).toEqual([`${PART}: added`]);
+     expect(await rolesIn(q)).toEqual({ "ai-1": ["preparer"], "u-owner": ["owner"], "u-prep": ["preparer"], "u-rev": ["reviewer"] });
+ 
+     const fresh = await db();
+@@ -182,3 +182,6 @@ describe("a database made before roles were a list", () => {
+     expect((await q("SELECT user_id FROM door_assignments WHERE firm_id = $1 ORDER BY user_id", [FIRM])).map((r) => r.user_id)).toEqual(["ai-mock_sample", "u-owner", "u-prep", "u-rev"]);
+   });
+ });
++
++// Assumed by Claude (step 25):
++// - Later steps add parts after this one, so the test checks this part was the only one added, not the last.

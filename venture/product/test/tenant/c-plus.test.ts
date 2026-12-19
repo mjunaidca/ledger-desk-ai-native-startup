@@ -7,6 +7,7 @@ import { CAN, may } from "../../src/auth/roles";
 import type { Caller } from "../../src/dsor/types";
 import { proveMonth } from "../../src/prove/prove";
 import { type ApprovalRequest, runTool, TOOLS, type ToolContext } from "../../src/tools/index";
+import { signLink } from "../../src/approval/link";
 import { agreeingDocuments, AI, CLIENT_1, CLIENT_2, FIRM_A, firmSeed, LINK_SECRET, MONTH, PREPARER, proposed, REVIEWER, REVIEWER_B, RULES, world } from "../kit";
 
 const OWNER: Caller = { userId: "u-owner", firmId: FIRM_A, roles: ["owner"], kind: "human" };
@@ -97,10 +98,16 @@ describe("C+: the chat has no tool that writes to the books", () => {
     expect(empty.text).toContain("has not asked for approval yet");
     expect(empty.facts.map((f) => f.kind)).toEqual(["note"]);
     expect(none.opened).toEqual([]);
-    const open: ApprovalRequest = { clientId: CLIENT_1, month: MONTH, payloadHashes: {}, token: "the-months-own-link", expiresAt: w.now().getTime() + 60_000, status: "open" };
-    const withLink = ctxFor(w, PREPARER, { approvals: { open: async () => { throw new Error("approval_links must never open a link"); }, latest: async () => open, forProposal: async () => null } });
-    const shown = await runTool(tool("approval_links")!, withLink, M);
-    expect(shown.facts.map((f) => [f.kind, f.link])).toEqual([["waiting_approval", "the-months-own-link"]]);
+    // 19 December 2026: a link is shown only to the reviewer it is made out to, so this is a real signed link now (it
+    // was the made-up token "the-months-own-link"). The preparer sees the batch waits, without the reviewer's link.
+    const token = await signLink({ reviewerId: REVIEWER.userId, firmId: FIRM_A, clientId: CLIENT_1, month: MONTH, target: { kind: "batch" }, payloadHash: "made-up-hash", expiresAt: w.now().getTime() + 3_600_000 }, LINK_SECRET);
+    const open: ApprovalRequest = { clientId: CLIENT_1, month: MONTH, payloadHashes: {}, token, expiresAt: w.now().getTime() + 60_000, status: "open" };
+    const approvals = { open: async () => { throw new Error("approval_links must never open a link"); }, latest: async () => open, forProposal: async () => null };
+    const shown = await runTool(tool("approval_links")!, ctxFor(w, REVIEWER, { approvals }), M);
+    expect(shown.facts.map((f) => [f.kind, f.link])).toEqual([["waiting_approval", token]]);
+    const toPreparer = await runTool(tool("approval_links")!, ctxFor(w, PREPARER, { approvals }), M);
+    expect(toPreparer.facts.map((f) => [f.kind, f.link])).toEqual([["waiting_approval", undefined]]);
+    expect(JSON.stringify(toPreparer)).not.toContain(token);
   });
 });
 

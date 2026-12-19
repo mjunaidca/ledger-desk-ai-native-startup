@@ -6,6 +6,7 @@ import { useApp, useHostStyles } from "@modelcontextprotocol/ext-apps/react";
 import { StrictMode, useState } from "react";
 import { createRoot } from "react-dom/client";
 import "../../src/index.css";
+import { monthName, oneMessageEach, openLabel, sentSays } from "./open";
 
 interface Client { clientId: string; month: string; sample: boolean }
 interface Shown {
@@ -17,10 +18,6 @@ interface Shown {
   firm?: { view: "clients"; clients: Client[]; offerSample: boolean };
 }
 const isShown = (x: unknown): x is Shown => typeof x === "object" && x !== null && typeof (x as Shown).returned === "string";
-const monthName = (m: string) => {
-  const [y, mo] = m.split("-").map(Number);
-  return y && mo ? new Date(Date.UTC(y, mo - 1, 1)).toLocaleString("en", { month: "long", year: "numeric", timeZone: "UTC" }) : m;
-};
 
 const card = "rounded-xl border border-[var(--color-border-primary,#e4e4e7)] bg-[var(--color-background-primary,transparent)]";
 const strong = "inline-flex min-h-11 items-center rounded-lg bg-[var(--color-text-primary,#18181b)] px-4 text-sm font-semibold text-[var(--color-background-primary,#fff)] disabled:opacity-50";
@@ -31,6 +28,9 @@ function Firm() {
   const [shown, setShown] = useState<Shown | null>(null);
   const [busy, setBusy] = useState(false);
   const [said, setSaid] = useState<string | null>(null);
+  /** The clients whose Open message waits for the chat's answer (founder, 19 December 2026: one press, one message). */
+  const [waiting, setWaiting] = useState<ReadonlySet<string>>(() => new Set());
+  const [send] = useState(() => oneMessageEach(setWaiting));
   const { app, error } = useApp({
     appInfo: { name: "ledger-desk-firm", version: "0.22.0" },
     capabilities: {},
@@ -56,7 +56,11 @@ function Firm() {
       setBusy(false);
     }
   };
-  const open = (c: Client) => app?.sendMessage({ role: "user", content: [{ type: "text", text: `Show what needs me in ${c.clientId} for ${c.month}.` }] });
+  const open = async (c: Client) => {
+    if (!app) return;
+    const r = await send(c, () => app.sendMessage({ role: "user", content: [{ type: "text", text: `Show what needs me in ${c.clientId} for ${c.month}.` }] }));
+    if (r !== "already waiting") setSaid(sentSays(c, r));
+  };
 
   if (error) return <p className="p-4 text-sm">The screen could not connect to Ledger Desk: {error.message}</p>;
   const firm = shown?.firm;
@@ -90,7 +94,7 @@ function Firm() {
                 <span className="font-semibold">{c.clientId}</span>
                 <span className={`text-xs ${muted}`}>{monthName(c.month)}{c.sample ? " · made-up sample" : ""}</span>
               </div>
-              <button type="button" className={c.sample ? strong : quiet} onClick={() => open(c)}>Open {monthName(c.month)}</button>
+              <button type="button" className={c.sample ? strong : quiet} aria-busy={waiting.has(c.clientId)} disabled={waiting.has(c.clientId)} onClick={() => open(c)}>{openLabel(c, waiting.has(c.clientId))}</button>
             </li>
           ))}
         </ul>
@@ -105,4 +109,5 @@ createRoot(document.getElementById("root")!).render(<StrictMode><Firm /></Strict
 
 // Assumed by Claude:
 // - "Open" asks the chat to call what_needs_me (sendMessage), so the month opens in its own screen and the model sees it too.
+// - The Open button names the client by its ID, the only name the firm view carries today.
 // - The host's style variables are used where it gives them; the fallbacks are a plain light theme.

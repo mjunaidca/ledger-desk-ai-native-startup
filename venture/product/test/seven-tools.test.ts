@@ -5,6 +5,7 @@
 import { env, runInDurableObject } from "cloudflare:test";
 import { describe, expect, it } from "vitest";
 import { MONTH_TOOLS, PERSON_TOOLS, runTool, type ToolContext } from "../src/tools/index";
+import { signLink } from "../src/approval/link";
 import type { Caller } from "../src/dsor/types";
 import type { MonthKey } from "../src/month/contract";
 import type { CloseWorker as CloseWorkerClass } from "../src/worker/close-worker";
@@ -72,14 +73,21 @@ async function firm(holding: string[] = []) {
   return { store, door, use };
 }
 
-describe("what the retired tools could do is still there", () => {
-  const link = { clientId: CLIENT_1, month: MONTH, payloadHashes: {}, token: "the-months-own-link", expiresAt: NOW.getTime() + 60_000, status: "open" as const };
+describe("what the retired tools could do is still there", async () => {
+  // 19 December 2026: a link is shown only to the reviewer it is made out to, so this is a real signed link now (it was
+  // the made-up token "the-months-own-link", which no reviewer could have used).
+  const token = await signLink({ reviewerId: REVIEWER.userId, firmId: FIRM_A, clientId: CLIENT_1, month: MONTH, target: { kind: "batch" }, payloadHash: "made-up-hash", expiresAt: NOW.getTime() + 3_600_000 }, LINK_SECRET);
+  const link = { clientId: CLIENT_1, month: MONTH, payloadHashes: {}, token, expiresAt: NOW.getTime() + 60_000, status: "open" as const };
   const approvals = { open: async () => { throw new Error("never"); }, latest: async () => link, forProposal: async () => null };
   it("the reviewer gets the month's own approval link with the list; a viewer does not", async () => {
     const f = await firm();
     const r = await f.use("what_needs_me", M, REVIEWER, { approvals });
-    expect(r.facts.filter((x) => x.link).map((x) => [x.kind, x.link])).toEqual([["waiting_approval", "the-months-own-link"]]);
-    expect(r.text).not.toContain("the-months-own-link");
+    expect(r.facts.filter((x) => x.link).map((x) => [x.kind, x.link])).toEqual([["waiting_approval", token]]);
+    expect(r.text).not.toContain(token);
+    // A preparer is told the batch waits, without the link, which is not theirs to use.
+    const p = await f.use("what_needs_me", M, PREPARER, { approvals });
+    expect(JSON.stringify(p)).not.toContain(token);
+    expect(p.facts.find((x) => x.kind === "waiting_approval")?.say).toMatch(/made out to one reviewer/);
     await f.store.seed({ ...firmSeed(FIRM_A), members: [...firmSeed(FIRM_A).members, { userId: "u-v", roles: ["viewer"], kind: "human" }], assignments: [...firmSeed(FIRM_A).assignments, { userId: "u-v", clientId: CLIENT_1 }] });
     const v = await f.use("what_needs_me", M, { userId: "u-v", firmId: FIRM_A, roles: ["viewer"], kind: "human" }, { approvals });
     expect(v.facts.filter((x) => x.link)).toEqual([]);

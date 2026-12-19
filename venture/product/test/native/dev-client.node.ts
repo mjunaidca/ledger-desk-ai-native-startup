@@ -6,6 +6,8 @@ import { afterEach, describe, expect, it } from "vitest";
 import { addMadeUpClient, costTwice, DEV_AI_ID, DEV_CLIENT_ID, inMonth, oneCardBreak } from "../../src/db/dev-client";
 import { setUpDatabase } from "../../src/db/dev-setup";
 import { realFirmWorld } from "../../src/month/real-firm";
+import type { SourceDocument } from "../../src/prove/types";
+import { sampleClient, sampleWorkClient } from "../../src/sample/template";
 import { agreeingDocuments, booksSeed, MONTH } from "../kit";
 import { freshLedger } from "./harness.mjs";
 
@@ -181,5 +183,47 @@ describe("a second made-up client, with one break on the card statement", () => 
     expect(after.find((x) => x.recon === "R03")).toEqual({ ...before.find((x) => x.recon === "R03"), balance: "-990.10", fingerprint: "sha256:doc-R03-one-break" });
     expect(after.filter((x) => x.recon !== "R03")).toEqual(before.filter((x) => x.recon !== "R03"));
     expect(before.find((x) => x.recon === "R03")?.balance).toBe("-940.10");
+  });
+});
+
+// The founder, 19 December 2026, on staging: "The AI note repeats line L1 twice ('L1' and 'L1-again'). Find why the
+// same line is listed twice." It is not one line listed twice. costTwice puts the first bank payment into the made-up
+// books a second time, on purpose (step 21), so the bank account has a real line to explain. Our own ledger keeps the
+// supplier on the entry, and the made-up month is one entry with none, so the "recorded twice" check cannot pair the
+// two (src/prove/explain.ts needs a supplier): each was named only as "a line for exactly the difference", and nothing
+// said the second was a copy of the first. The first test proves the cause; the second, the fix: the copy says so.
+describe("L1 and L1-again in the made-up books", () => {
+  const DEC = new Date("2026-12-19T12:00:00.000Z");
+  const toCents = (t: string) => Math.round(Number(t) * 100);
+  const samples: Array<[string, ReturnType<typeof sampleClient>]> = [["mock_sample", sampleClient(DEC)], ["mock_sample_2", sampleWorkClient(DEC)]];
+
+  it.each(samples)("%s: L1 is in the books once and L1-again once, same account and amount, and the bank is short by exactly that amount", (_name, s) => {
+    const lines = s.rows.entries.flatMap((e) => e.lines);
+    const refs = lines.map((l) => l.ref).filter((r): r is string => !!r);
+    // No line ID appears twice: L1-again is a second line of its own, not L1 read twice.
+    expect(refs.length).toBe(new Set(refs).size);
+    const l1 = lines.filter((l) => l.ref === "L1");
+    const again = lines.filter((l) => l.ref === "L1-again");
+    expect(l1).toHaveLength(1);
+    expect(again).toHaveLength(1);
+    expect({ account: again[0]!.account, amount: again[0]!.amount }).toEqual({ account: l1[0]!.account, amount: l1[0]!.amount });
+    // The books' bank balance against the statement and its listed items: short by one L1, nothing else.
+    const books = lines.filter((l) => l.account === "10100").reduce((sum, l) => sum + toCents(l.amount), 0);
+    const r01 = (s.settings.madeUpStatements as SourceDocument[]).find((d) => d.recon === "R01")!;
+    const statement = toCents(r01.balance) + (r01.items ?? []).reduce((sum, i) => sum + toCents(i.amount), 0);
+    expect(books - statement).toBe(toCents(l1[0]!.amount));
+  });
+
+  it.each(samples)("%s: L1-again says plainly that it is the same payment as L1, entered a second time", (_name, s) => {
+    const again = s.rows.entries.flatMap((e) => e.lines).find((l) => l.ref === "L1-again")!;
+    expect(again.memo).toBe("Parts (the same payment as line L1, entered a second time)");
+  });
+
+  it("costTwice, as the dev script uses it: the copy is a day later, and its memo says whose copy it is", () => {
+    const books = costTwice(booksSeed({ firmId: FIRM, clientId: "madeup-hvac-5" }));
+    const first = books.lines.find((l) => l.id === "L1")!;
+    const again = books.lines.find((l) => l.id === "L1-again")!;
+    expect(again).toEqual({ ...first, id: "L1-again", date: "2026-11-04", memo: `${first.memo} (the same payment as line L1, entered a second time)` });
+    expect(books.lines.filter((l) => l.id === "L1")).toHaveLength(1);
   });
 });

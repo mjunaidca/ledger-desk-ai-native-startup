@@ -19,6 +19,8 @@ export interface Months {
   rows: Map<string, { state: MatterState; startedAt: string }>;
   /** The approval pages open, by "client:month". */
   pages: Map<string, Array<{ decision: "approve" | "sign"; token: string }>>;
+  /** The pages already decided on, by "client:month" (19 December 2026: the task says what was done there). */
+  decided?: Map<string, Array<{ decision: "approve" | "sign"; token: string; status: "approved" | "rejected" | "signed" }>>;
   started: Array<{ clientId: string; month: string; by: string }>;
   /** The case file's facts for a month, by "client:month" (the hand-over says how many items are open). */
   facts?: Map<string, Array<{ kind: "episode"; origin: "observed"; body: Record<string, unknown> }>>;
@@ -89,7 +91,7 @@ export async function longWorkFirm(over: Partial<Connection> = {}) {
     person, store, door, rulebookVersion: RULES.version, linkSecret: LINK_SECRET, origin: BASE, now: () => NOW, stands: async () => true,
     desk: (clientId, month) => ({
       about: { firmId: person.firmId, clientId, month },
-      desk: { openLink: async () => null, openPages: async () => months.pages.get(`${clientId}:${month}`) ?? [], brief: async () => {
+      desk: { openLink: async () => null, openPages: async () => months.pages.get(`${clientId}:${month}`) ?? [], decidedPages: async () => months.decided?.get(`${clientId}:${month}`) ?? [], brief: async () => {
         const facts = months.facts?.get(`${clientId}:${month}`);
         const row = months.rows.get(`${clientId}:${month}`);
         return facts && row ? ({ matter: { ...row }, waitingFor: null, facts, instructions: [] } as never) : null;

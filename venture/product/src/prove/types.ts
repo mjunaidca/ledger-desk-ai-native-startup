@@ -16,6 +16,13 @@ export const RECON_ACCOUNT: Record<ReconId, string> = {
   R08: "23100", R09: "24100", R10: "11000", R11: "20000", R18: "39000", R27: "journal-register",
 };
 
+/**
+ * What a reconciliation proves when it is not an account on the trial balance, by the name a person reads. Shown in
+ * place of an account code and name (the founder on staging, 19 December 2026: "R27 says 'journal-register name not
+ * found'. It needs a proper name, such as 'Journal register'.").
+ */
+export const NOT_AN_ACCOUNT: Record<string, string> = { "journal-register": "Journal register" };
+
 /** The outside side of a reconciliation: a statement, a report or a list, with where it came from. */
 export interface SourceDocument {
   id: string;

@@ -6,7 +6,7 @@ import { env, runInDurableObject } from "cloudflare:test";
 import { describe, expect, it } from "vitest";
 import type { MonthKey } from "../../src/month/contract";
 import type { Caller } from "../../src/dsor/types";
-import type { CloseWorker as CloseWorkerClass } from "../../src/worker/close-worker";
+import type { CloseWorker as CloseWorkerClass, ModelCall } from "../../src/worker/close-worker";
 import { CLIENT_2, REVIEWER } from "../kit";
 import { loaded, SCRIPT } from "../month-kit";
 
@@ -21,27 +21,39 @@ function chatFor(key: MonthKey, person: Caller) {
 const staff = (firmId: string): Caller => ({ ...REVIEWER, firmId });
 
 /** Marks the conversation as on a live model without switching Pi away from its recorded answers, and sets what the meter reads. */
-async function asIfLive(stub: DurableObjectStub, inputTokens: number) {
+async function asIfLive(stub: DurableObjectStub, _inputTokens: number) {
   await runInDurableObject(stub, async (o, state) => {
-    const w = o as unknown as CloseWorkerClass;
     state.storage.kv.put("live-model", MODEL);
     state.storage.kv.put("live-model-set", true);
-    const real = w.usage.bind(w);
-    w.usage = async () => ({ ...(await real()), model: MODEL, calls: 1, input: inputTokens, output: 0, cacheRead: 0, cacheWrite: 0 });
+    // Step 25: the meter moves when the model is asked (askAgain), as a real call would.
+    (o as unknown as CloseWorkerClass).modelCalls = async () => state.storage.kv.get<ModelCall[]>("test-meter") ?? [];
   });
+}
+/**
+ * Step 25: the worker now counts each model call once, from Pi's transcript (modelCalls), instead of a running total
+ * (usage). The meter here still takes the conversation's running total of input tokens, as before, and stands it in
+ * as one more call for what was added since the last reading. The amounts and the assertions below are unchanged.
+ */
+function meterTo(o: unknown, state: DurableObjectState, inputTokens: number, requestId: string) {
+  const w = o as unknown as CloseWorkerClass;
+  const calls = (state.storage.kv.get<ModelCall[]>("test-meter") ?? []);
+  const sofar = calls.reduce((n, c) => n + c.input, 0);
+  if (inputTokens > sofar) calls.push({ callId: `test-meter:${calls.length}`, requestId, model: MODEL, provider: "anthropic", input: inputTokens - sofar, output: 0, cacheRead: 0, cacheWrite: 0, at: "2026-12-05T09:00:00.000Z" });
+  state.storage.kv.put("test-meter", calls);
+  w.modelCalls = async () => state.storage.kv.get<ModelCall[]>("test-meter") ?? [];
 }
 /** Asks once with the meter at `inputTokens`, and says whether Pi was asked at all (the worker's own askNow). */
 async function askAgain(stub: DurableObjectStub, inputTokens: number, requestId: string) {
-  return runInDurableObject(stub, async (o) => {
+  return runInDurableObject(stub, async (o, state) => {
     const w = o as unknown as CloseWorkerClass;
-    const real = w.usage.bind(w);
-    w.usage = async () => ({ ...(await real()), model: MODEL, calls: 1, input: inputTokens, output: 0, cacheRead: 0, cacheWrite: 0 });
     const inner = w as unknown as { askNow(input: { text: string; requestId: string }): Promise<unknown> };
     const realAskNow = inner.askNow.bind(w);
     let piAsked = false;
     inner.askNow = async (input) => {
       piAsked = true;
-      return realAskNow(input);
+      const r = await realAskNow(input);
+      meterTo(o, state, inputTokens, requestId);
+      return r;
     };
     const reply = await w.ask({ text: ASK, requestId });
     return { reply, piAsked };
@@ -144,3 +156,4 @@ describe("a live model's cost is charged to the firm's monthly cap", () => {
 // Assumed by Claude:
 // - Setting the usage meter by hand stands in for Pi's own token counts; the arithmetic from tokens to dollars is src/prices.ts, tested in step 16.
 // - The cap is per calendar month in UTC, as the coordinator's spending table keeps it.
+// - Step 25: the meter is now a list of calls (modelCalls); each ask adds one call for what the running total added.

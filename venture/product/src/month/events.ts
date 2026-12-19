@@ -10,6 +10,7 @@ import { workflowIdFor } from "./ids";
 import { deliverWaitingIn, nudgeOutbox } from "./outbox";
 import { deliverHooksIn } from "../mcp/deliver-in";
 import { startMonthIn } from "./start";
+import { logJob, monthJobId } from "../usage/usage";
 
 export const EVENT_PATH = "/events/export-arrived";
 const SIGNATURE_HEADER = "x-ledger-signature";
@@ -119,7 +120,11 @@ export async function consumeMonthEvents(batch: MessageBatch<unknown>, env: Env)
       else await due({ firmId: read.data.firmId, clientId: read.data.clientId, month: read.data.month }, env);
       message.ack();
     } catch {
-      console.warn("A month event could not be handled yet. It will be tried again.");
+      // Step 25: a message about one month carries that month's job ID; a firm's outbox or check is not one job.
+      const say = "A month event could not be handled yet. It will be tried again.";
+      const about = read.data.kind === "export-arrived" ? read.data.event : read.data.kind === "outbox-waiting" || read.data.kind === "check-months" ? null : read.data;
+      if (about) logJob(await monthJobId({ firmId: about.firmId, clientId: about.clientId, month: about.month }), { event: "month_event_retry", firm: about.firmId, say }, "warn");
+      else console.warn(say);
       message.retry({ delaySeconds: RETRY_SECONDS });
     }
   }
@@ -128,7 +133,7 @@ export async function consumeMonthEvents(batch: MessageBatch<unknown>, env: Env)
 async function arrived(event: ExportArrived, env: Env): Promise<void> {
   const { noted } = await coordinatorOf(env, event.firmId).noteArrival(event);
   if (!noted) {
-    console.warn("A month event for a client its firm does not have was dropped.");
+    logJob(await monthJobId({ firmId: event.firmId, clientId: event.clientId, month: event.month }), { event: "month_event_dropped", firm: event.firmId, say: "A month event for a client its firm does not have was dropped." }, "warn");
     return;
   }
   await start({ firmId: event.firmId, clientId: event.clientId, month: event.month }, env);
@@ -137,7 +142,7 @@ async function arrived(event: ExportArrived, env: Env): Promise<void> {
 /** The client's day has come. A firm that is stopped or out of budget stays due, and the schedule's next run asks again. */
 async function due(key: MonthKey, env: Env): Promise<void> {
   if (!(await coordinatorOf(env, key.firmId).hasClient(key.clientId))) {
-    console.warn("A month that was due for a client its firm does not have was dropped.");
+    logJob(await monthJobId(key), { event: "month_event_dropped", firm: key.firmId, say: "A month that was due for a client its firm does not have was dropped." }, "warn");
     return;
   }
   await start(key, env);
@@ -157,3 +162,6 @@ async function start(key: MonthKey, env: Env): Promise<void> {
   // Someone else is starting it right now. Come back, in case that start dies.
   if (!r.started && r.reason === "locked") throw new Error("The month is being started by someone else.");
 }
+
+// Assumed by Claude (step 25): a queue message about one client's month carries that month's job ID on its lines; a
+// firm's outbox or check, or a message that is not a month event, is not one job.

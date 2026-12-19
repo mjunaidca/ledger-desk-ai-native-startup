@@ -102,11 +102,95 @@ describe("the signing page shows what is signed and what is not", () => {
     expect(d.lines).toContain("The AI preparer's words are not in the month's record.");
   });
 
-  it("cuts a very long answer from the model", () => {
-    const d = describeLink(claims({ kind: "workpapers" }), month({ said: "x".repeat(5000) }));
-    const line = d.lines.find((l) => l.startsWith("What the AI preparer said"))!;
-    expect(line.length).toBeLessThan(1200);
-    expect(line).toContain("(cut)");
+  // The founder, 19 December 2026, on staging: the note ended "… (cut)", so the reviewer could not read what the AI
+  // said last. The page now folds the note away instead; its words are never shortened.
+  it("never cuts the model's answer, however long", () => {
+    const long = `${"The bank line of 3 November is in the books twice. ".repeat(100)}Last sentence.`;
+    const d = describeLink(claims({ kind: "workpapers" }), month({ said: long }));
+    expect(d.lines).toContain(`What the AI preparer said (its words, not checked): "${long}"`);
+    expect(d.lines.join("\n")).not.toContain("(cut)");
+  });
+});
+
+// The founder, 19 December 2026, on staging: "Signing page is a wall of text. Make it: a table of balances to sign
+// (code, account, books, document, difference), a separate 'handed over, not signed' box (breaks + open questions),
+// the AI's note collapsed and NOT cut off, then the button." The page draws these parts; the words are unchanged.
+describe("the signing page in parts: a table to sign, what is handed over, the AI's note", () => {
+  const accounts = { "10100": "Operating bank account", "21100": "Company card", "26100": "Vehicle loan", "14100": "Processor clearing" };
+  const question = { lineId: "L9", date: "2026-11-20", account: "14100", amount: "310.25", question: "Line L9 of 2026-11-20 for 310.25 sits in holding account 14100. Which account does it belong to?" };
+
+  it("each balance signed is one row: code, account and its name, books, document, difference, and its reconciling items", () => {
+    const d = describeLink(claims({ kind: "workpapers" }), month({ accounts }));
+    expect(d.signing?.toSign).toEqual([
+      { recon: "R01", account: "10100", name: "Operating bank account", books: "18250.40", document: "18550.40", difference: "0.00", items: ["-300.00 (Cheque 1042 not yet cleared)"], why: null },
+      { recon: "R04", account: "26100", name: "Vehicle loan", books: "-9000.00", document: "-9000.00", difference: "0.00", items: [], why: null },
+    ]);
+  });
+
+  it("breaks, held holding accounts, open questions and other open items are handed over apart, each with why", () => {
+    const d = describeLink(claims({ kind: "workpapers" }), month({
+      accounts,
+      workpapers: [...month().workpapers, paper("R05", "14100", "310.25", "310.25"), paper("R06", "14200", "4.00", "4.00", { booksMoved: true })],
+      openQuestions: [question],
+      notEmpty: [{ account: "14100", balance: "310.25" }],
+      holdingNotChecked: "The month's ledger lines could not be read, so holding accounts were not checked: the books did not answer",
+    }));
+    expect(d.signing?.toSign.map((r) => r.recon)).toEqual(["R01", "R04"]);
+    expect(d.signing?.handedOver.balances).toEqual([
+      { recon: "R03", account: "21100", name: "Company card", books: "-940.10", document: "-990.10", difference: "50.00", items: [], why: "break" },
+      { recon: "R05", account: "14100", name: "Processor clearing", books: "310.25", document: "310.25", difference: "0.00", items: [], why: "a holding account that is not settled" },
+      { recon: "R06", account: "14200", name: "name not found", books: "4.00", document: "4.00", difference: "0.00", items: [], why: "the books moved since it was proved" },
+    ]);
+    expect(d.signing?.handedOver.questions).toEqual(["Holding account 14100, 310.25: Line L9 of 2026-11-20 for 310.25 sits in holding account 14100. Which account does it belong to?"]);
+    expect(d.signing?.handedOver.notes).toEqual([
+      "Holding account 14100 is not empty (310.25), with no line of this month to ask about: an amount left from an earlier month. Handed over as an open item.",
+      "The month's ledger lines could not be read, so holding accounts were not checked: the books did not answer. Their balances are not part of this signature.",
+    ]);
+  });
+
+  it("a balance with no document, or a document from another month, says so in its row", () => {
+    const d = describeLink(claims({ kind: "workpapers" }), month({ workpapers: [
+      paper("R08", "23100", "-1200.00", "", { document: undefined, status: "missing_document" }),
+      paper("R09", "24100", "-388.15", "-388.15", { document: { id: "doc-R09", asOf: "2026-10-31", pulledAt: "2026-12-02T10:00:00.000Z", balance: "-388.15", fingerprint: "sha256:x", origin: "observed" } }),
+    ] }));
+    expect(d.signing?.toSign).toEqual([]);
+    expect(d.signing?.handedOver.balances).toEqual([
+      { recon: "R08", account: "23100", name: null, books: "-1200.00", document: null, difference: "0.00", items: [], why: "no document" },
+      { recon: "R09", account: "24100", name: null, books: "-388.15", document: "-388.15", difference: "0.00", items: [], why: "the document is dated 2026-10-31, not in 2026-11" },
+    ]);
+  });
+
+  it("the AI's note comes whole, apart from the rest, so the page can fold it away; none on record is null", () => {
+    const long = `${"x".repeat(5000)} the end`;
+    expect(describeLink(claims({ kind: "workpapers" }), month({ said: long })).signing?.said).toBe(long);
+    expect(describeLink(claims({ kind: "workpapers" }), month({ said: undefined })).signing?.said).toBeNull();
+    expect(describeLink(claims({ kind: "workpapers" }), month({ said: "   " })).signing?.said).toBeNull();
+  });
+
+  it("keeps what is already signed and the entries drafted", () => {
+    const d = describeLink(claims({ kind: "workpapers" }), month({
+      workpapers: [paper("R01", "10100", "1.00", "1.00", { signedBy: "u-rev" }), paper("R04", "26100", "2.00", "2.00")],
+      proposals: [entry("p1", "COMMITTED"), { ...entry("p2", "COMMITTED"), month: "2026-10" }],
+    }));
+    expect(d.signing?.alreadySigned).toEqual(["R01"]);
+    expect(d.signing?.drafted).toBe("Entries drafted this month: 1 (p1 COMMITTED).");
+  });
+
+  it("nothing the page showed as lines is lost: every balance is in the table or handed over, never both", () => {
+    const m = month({ accounts, workpapers: [...month().workpapers, paper("R05", "14100", "310.25", "310.25")], openQuestions: [question] });
+    const d = describeLink(claims({ kind: "workpapers" }), m);
+    const inLines = d.lines.filter((l) => /^R\d\d, account /.test(l)).map((l) => l.slice(0, 3)).sort();
+    const signed = d.signing!.toSign.map((r) => r.recon);
+    const over = d.signing!.handedOver.balances.map((r) => r.recon);
+    expect([...signed, ...over].sort()).toEqual(inLines);
+    expect(signed.filter((r) => over.includes(r))).toEqual([]);
+    // The count the lines give is the table's.
+    expect(d.lines).toContain(`You sign ${signed.length} balances that agree with their documents:`);
+  });
+
+  it("approving and rejecting pages have no signing part: they keep their entries and lines", () => {
+    expect(describeLink(claims({ kind: "batch" }), month({ proposals: [entry("p1", "PENDING_APPROVAL")] })).signing).toBeUndefined();
+    expect(describeLink(claims({ kind: "exception", proposalId: "p9" }), month()).signing).toBeUndefined();
   });
 });
 
@@ -118,6 +202,14 @@ describe("the approval pages show the entries", () => {
     expect(d.lines).toContain("p1, 2026-11-21, Sample Fuel Stop, Fuel: 51100 50.00, 21100 -50.00 (USD).");
     expect(d.lines.join("\n")).not.toContain("p2,");
     expect(d.lines.join("\n")).not.toContain("p3,");
+  });
+
+  // 19 December 2026: the note is folded on the batch page too, as on the signing page, so the page needs it apart.
+  it("the batch page carries the AI's note whole, apart from its lines, for the page to fold", () => {
+    const said = `${"A long note. ".repeat(200)}The last words.`;
+    const d = describeLink(claims({ kind: "batch" }), month({ proposals: [entry("p1", "PENDING_APPROVAL")], said }));
+    expect(d.said).toBe(said.trim());
+    expect(describeLink(claims({ kind: "batch" }), month({ proposals: [entry("p1", "PENDING_APPROVAL")], said: undefined })).said).toBeNull();
   });
 
   it("one held-back entry shows that entry and why it was held back", () => {

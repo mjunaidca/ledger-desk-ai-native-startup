@@ -17,7 +17,7 @@ import { DurableObject } from "cloudflare:workers";
 import { createModels } from "@earendil-works/pi-ai/models";
 import { fauxAssistantMessage, fauxProvider, fauxText, fauxToolCall, InMemoryCredentialStore } from "@earendil-works/pi-ai";
 import { anthropicProvider } from "@earendil-works/pi-ai/providers/anthropic";
-import { checkLiveModel, costUsd } from "../prices";
+import { checkLiveModel } from "../prices";
 import { createRegistry, defineExtension, GenerationTask, Harness, hook, type ToolRegistration } from "@earendil-works/pi-durable";
 import { PiHarness } from "agents/harness/pi";
 import { Lifecycle } from "agents/lifecycle";
@@ -35,6 +35,26 @@ import type { MonthKey, SharedAnswer } from "../month/contract";
 import { aboutMonth } from "../month/for-person";
 import { documentBlocks } from "./document-blocks";
 import { CLOSE_INSTRUCTIONS } from "./instructions";
+import { type CallIn, costMicros, type EntryLink, type JobKind, type JobRow, logJob, monthJobId } from "../usage/usage";
+
+/** One model call, as Pi stored it in the transcript (step 25). */
+export interface ModelCall {
+  /** The conversation's object and the transcript entry: the same call is the same ID however often it is read. */
+  callId: string;
+  /** The request it answered, when the transcript says. */
+  requestId: string | undefined;
+  model: string;
+  provider: string;
+  input: number;
+  output: number;
+  cacheRead: number;
+  cacheWrite: number;
+  at: string;
+}
+/** The job one request belongs to, kept with the request so that asking again is the same job. */
+interface WorkerJob extends JobRow {
+  sent: boolean;
+}
 
 type Row = Record<string, SqlStorageValue>;
 /** Facts that replace the model's own sentence but change no status: what the door reported posted or proposed, and a drafting tool's question. */
@@ -73,6 +93,10 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
     const sql = ctx.storage.sql;
     sql.exec("CREATE TABLE IF NOT EXISTS tool_calls (call_id TEXT PRIMARY KEY, seq INTEGER, name TEXT, runs INTEGER NOT NULL DEFAULT 0, finished INTEGER NOT NULL DEFAULT 0, facts TEXT NOT NULL DEFAULT '[]')");
     sql.exec("CREATE TABLE IF NOT EXISTS dev_state (k TEXT PRIMARY KEY, v BLOB)");
+    // Step 25: which model calls the firm's coordinator has (it counts them and keeps their rows), and the entries
+    // a chat's tool calls proposed, to link to the chat's job.
+    sql.exec("CREATE TABLE IF NOT EXISTS usage_sent (call_id TEXT PRIMARY KEY)");
+    sql.exec("CREATE TABLE IF NOT EXISTS usage_drafts (attempt_id TEXT NOT NULL, proposal_id TEXT NOT NULL, client_id TEXT NOT NULL, month TEXT NOT NULL, sent INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (attempt_id, proposal_id))");
     this.faux.appendResponses(Array.from({ length: 1000 }, () => (context) => this.recordedTurn(context)));
   }
 
@@ -163,12 +187,12 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
         // The month this conversation is about: the month's own worker, or the desk a signed-in person opened.
         const about = month ?? desk;
         const no = about && !def.readOnly && def.name !== "start_month" && !before ? await this.refusedByMonth(about, args) : undefined;
-        const running = about ? aboutMonth(this.coordinatorOf(about), about) : undefined;
+        const running = about ? aboutMonth(this.coordinatorOf(about), about, this.jobNow) : undefined;
         if (no) return { output: [{ type: "text", text: no }] };
         sql.exec("INSERT INTO tool_calls (call_id, seq, name, runs) VALUES (?, (SELECT coalesce(max(seq), 0) + 1 FROM tool_calls), ?, 1) ON CONFLICT(call_id) DO UPDATE SET runs = runs + 1", attemptId, def.name);
         const w = this.world();
         const ctx: ToolContext = {
-          door: this.door(),
+          door: this.drafting(this.door(), attemptId),
           store: w.store,
           caller: w.world.conversationCaller,
           ...(this.speaker() ? { speaker: this.speaker() } : {}),
@@ -267,21 +291,42 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
   }
 
   async ask(input: { text: string; requestId: string }): Promise<CloseReply> {
-    // A live model spends the firm's money: asked first, counted after (the founder's cap, step 20).
+    // Step 25: one request is one job, with one correlation ID on its usage rows and its log line.
+    const job = await this.jobFor(input.requestId);
+    const started = Date.now();
+    const line = (outcome: string) => logJob(job.correlationId, { event: job.kind === "month_close" ? "month_ask" : "chat_turn", firm: this.firmOf() ?? "unknown", ms: Date.now() - started, outcome });
+    // A live model spends the firm's money: asked first, counted after (the founder's cap, step 20). What an earlier
+    // request spent and could not yet be counted is counted before this one may start.
+    const owed = await this.sendUsage(input.requestId);
+    if (owed) {
+      line("not_counted");
+      return { status: "stopped", answer: "This firm's spending could not be counted just now, so nothing was done. Try again in a minute." };
+    }
     const closed = await this.spendingClosed();
-    if (closed) return { status: "stopped", answer: closed };
+    if (closed) {
+      line("budget_closed");
+      return { status: "stopped", answer: closed };
+    }
     await this.useLiveModelOnce();
+    let reply: CloseReply | undefined;
     try {
-      return await this.askNow(input);
+      this.jobNow = job.correlationId;
+      reply = await this.askNow(input);
+      return reply;
     } finally {
-      await this.chargeSpending();
+      this.jobNow = undefined;
+      await this.sendUsage(input.requestId);
+      line(reply?.status ?? "error");
     }
   }
   /** The firm whose budget a live model call is charged to: the conversation's own firm. */
   private spenderOf(): ReturnType<CloseWorker["coordinatorOf"]> | undefined {
     if (!this.setting("live-model")) return undefined;
-    const firmId = this.setting<DevWorld>("dev-world")?.firm.firmId;
+    const firmId = this.firmOf();
     return firmId ? this.coordinatorOf({ firmId, clientId: "", month: "" }) : undefined;
+  }
+  private firmOf(): string | undefined {
+    return this.setting<DevWorld>("dev-world")?.firm.firmId;
   }
   private async spendingClosed(): Promise<string | undefined> {
     const co = this.spenderOf();
@@ -290,19 +335,106 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
     if (r.ok) return undefined;
     return r.reason === "over_budget" ? "This firm's model budget for the month is used up, so nothing was done. A reviewer can raise it." : "The firm's work is stopped, so nothing was done.";
   }
-  /** Charges what this conversation's model calls cost since the last charge, in millionths of a dollar, rounded up. */
-  private async chargeSpending(): Promise<void> {
-    const co = this.spenderOf();
-    const model = this.setting<string>("live-model");
-    if (!co || !model) return;
-    const u = await this.usage();
-    const total = BigInt(Math.ceil(costUsd(model, u) * 1_000_000));
-    const before = BigInt(this.setting<string>("charged-micros") ?? "0");
-    if (total <= before) return;
-    const delta = total - before;
-    await co.charge(`${delta / 1_000_000n}.${(delta % 1_000_000n).toString().padStart(6, "0")}`);
-    // Counted even when the charge was refused: the money is spent, and the refusal closes the month to new work.
-    this.ctx.storage.kv.put("charged-micros", total.toString());
+
+  // ---------- step 25: usage rows ----------
+
+  /**
+   * The job of the request being answered, for the log lines its tool calls cause in the month. Pi answers one request
+   * of a conversation at a time, so while askNow runs this is its job.
+   */
+  private jobNow: string | undefined;
+
+  /** The request's job: the month's own job for the month's worker; a new one for each request in a chat. */
+  private async jobFor(requestId: string): Promise<WorkerJob> {
+    const kept = this.setting<WorkerJob>(`job:${requestId}`);
+    if (kept) return kept;
+    const month = this.setting<MonthKey>("month");
+    const about = month ?? this.setting<MonthKey>("desk");
+    const kind: JobKind = this.isMonthsOwn() && month ? "month_close" : "chat_turn";
+    const job: WorkerJob = {
+      correlationId: kind === "month_close" ? await monthJobId(month!) : crypto.randomUUID(),
+      kind,
+      clientId: about?.clientId ?? null,
+      month: about?.month ?? null,
+      what: null,
+      startedAt: this.now().toISOString(),
+      // The month's job row is the coordinator's, written when the month records that it started.
+      sent: kind === "month_close",
+    };
+    this.ctx.storage.kv.put(`job:${requestId}`, job);
+    return job;
+  }
+  /**
+   * Sends the firm's coordinator every model call it does not have yet, with its job and the entries the job's tool
+   * calls proposed. The coordinator keeps the rows and charges the budget in one step, and takes the same call twice
+   * as once. Before step 25 the conversation's calls were charged as one running total: those are not sent again.
+   * Returns true when a call that cost money could not be counted.
+   */
+  private async sendUsage(requestId: string): Promise<boolean> {
+    const firmId = this.firmOf();
+    if (!firmId) return false;
+    const sql = this.ctx.storage.sql;
+    const all = await this.modelCalls();
+    if (!this.setting("usage-from")) {
+      // The first request since step 25: calls made before it (no job on record) were charged by the old running total.
+      for (const c of all) if (!c.requestId || this.setting(`job:${c.requestId}`) === undefined) sql.exec("INSERT INTO usage_sent (call_id) VALUES (?) ON CONFLICT DO NOTHING", c.callId);
+      this.ctx.storage.kv.put("usage-from", this.now().toISOString());
+    }
+    const sent = new Set(sql.exec<Row>("SELECT call_id FROM usage_sent").toArray().map((r) => String(r.call_id)));
+    const live = this.setting<string>("live-model");
+    const jobs = new Map<string, { job: WorkerJob; requestId: string }>();
+    const jobOf = async (id: string | undefined) => {
+      const r = id ?? requestId;
+      const job = await this.jobFor(r);
+      if (!jobs.has(job.correlationId)) jobs.set(job.correlationId, { job, requestId: r });
+      return job;
+    };
+    const current = await jobOf(requestId);
+    const calls: CallIn[] = [];
+    for (const c of all.filter((x) => !sent.has(x.callId))) {
+      const job = await jobOf(c.requestId);
+      calls.push({
+        callId: c.callId, correlationId: job.correlationId, jobKind: job.kind, clientId: job.clientId,
+        model: c.model, provider: c.provider, tokensIn: c.input, tokensOut: c.output, cacheRead: c.cacheRead, cacheWrite: c.cacheWrite,
+        // As before step 25: a conversation on a live model is charged at that model's price; recorded answers cost nothing.
+        costMicros: live ? costMicros(live, c).toString() : "0",
+        currency: "USD", calledAt: c.at,
+      });
+    }
+    // The entries this conversation's tool calls proposed, each linked to the job of the request that made the call.
+    const drafts = sql.exec<Row>("SELECT attempt_id, proposal_id, client_id, month FROM usage_drafts WHERE sent = 0").toArray();
+    const byRequest = drafts.length ? [...callIdsByOperation((await this.harness.messages()) as unknown[])] : [];
+    const entries: EntryLink[] = [];
+    for (const d of drafts) {
+      const job = await jobOf(byRequest.find(([, ids]) => ids.includes(String(d.attempt_id)))?.[0]);
+      entries.push({ correlationId: job.correlationId, proposalId: String(d.proposal_id), clientId: String(d.client_id), month: String(d.month) });
+    }
+    const newJobs = [...jobs.values()].filter((j) => !j.job.sent);
+    if (calls.length === 0 && entries.length === 0 && newJobs.length === 0) return false;
+    try {
+      await this.coordinatorOf({ firmId, clientId: "", month: "" }).recordUsage(firmId, { jobs: newJobs.map(({ job: { sent: _s, ...j } }) => j), calls, entries });
+    } catch {
+      logJob(current.correlationId, { event: "usage_not_counted", firm: firmId, calls: calls.length, say: "The firm's coordinator did not take this conversation's usage rows. They are sent again before the next request." }, "warn");
+      return calls.some((c) => c.costMicros !== "0");
+    }
+    for (const c of calls) sql.exec("INSERT INTO usage_sent (call_id) VALUES (?) ON CONFLICT DO NOTHING", c.callId);
+    for (const d of drafts) sql.exec("UPDATE usage_drafts SET sent = 1 WHERE attempt_id = ? AND proposal_id = ?", d.attempt_id, d.proposal_id);
+    for (const j of newJobs) this.ctx.storage.kv.put(`job:${j.requestId}`, { ...j.job, sent: true });
+    return false;
+  }
+  /** In a chat, the door remembers which tool call proposed which entry, so the entry can be linked to the chat's job. */
+  private drafting(door: Door, attemptId: string): Door {
+    // The month's own job holds every entry of its month that no other job proposed, so its worker links nothing.
+    if (this.isMonthsOwn()) return door;
+    const sql = this.ctx.storage.sql;
+    return {
+      ...door,
+      propose: async (caller, req) => {
+        const r = await door.propose(caller, req);
+        if (r.ok) sql.exec("INSERT INTO usage_drafts (attempt_id, proposal_id, client_id, month) VALUES (?, ?, ?, ?) ON CONFLICT DO NOTHING", attemptId, r.value.id, r.value.clientId, r.value.month);
+        return r;
+      },
+    };
   }
 
   private async askNow(input: { text: string; requestId: string }): Promise<CloseReply> {
@@ -442,13 +574,34 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
     await root.session.setModel({ provider: "anthropic", id });
     this.ctx.storage.kv.put("live-model-set", true);
   }
-  /** Tokens of every model call in this conversation, as Pi stored them, and each call's stop reason. */
+  /** Tokens of every model call in this conversation, as Pi stored them. */
   async usage(): Promise<{ model: string | undefined; calls: number; input: number; output: number; cacheRead: number; cacheWrite: number; records: "postgres" | "stand-in"; db: Meter }> {
     const out = { model: this.setting<string>("live-model"), calls: 0, input: 0, output: 0, cacheRead: 0, cacheWrite: 0, records: this.world().recordsInDatabase ? ("postgres" as const) : ("stand-in" as const), db: { ...this.dbMeter } };
+    for (const c of await this.modelCalls()) {
+      out.calls += 1; out.input += c.input; out.output += c.output; out.cacheRead += c.cacheRead; out.cacheWrite += c.cacheWrite;
+    }
+    return out;
+  }
+  /** Step 25: each model call in this conversation, in order, with the request it answered. */
+  async modelCalls(): Promise<ModelCall[]> {
+    const out: ModelCall[] = [];
+    let requestId: string | undefined;
     for (const e of (await this.harness.messages()) as unknown[]) {
-      const u = (findMessage(e, "assistant") as { usage?: { input: number; output: number; cacheRead?: number; cacheWrite?: number } } | undefined)?.usage;
-      if (!u) continue;
-      out.calls += 1; out.input += u.input; out.output += u.output; out.cacheRead += u.cacheRead ?? 0; out.cacheWrite += u.cacheWrite ?? 0;
+      const entry = e as { id?: unknown; kind?: string; data?: { operationId?: unknown } };
+      if (entry.kind === "app.request" || entry.kind === "pi.user") {
+        if (typeof entry.data?.operationId === "string") requestId = entry.data.operationId;
+        continue;
+      }
+      const m = findMessage(e, "assistant") as { usage?: { input: number; output: number; cacheRead?: number; cacheWrite?: number }; model?: unknown; provider?: unknown; timestamp?: unknown } | undefined;
+      if (!m?.usage) continue;
+      out.push({
+        callId: `${this.ctx.id.toString()}:${String(entry.id ?? out.length)}`,
+        requestId,
+        model: typeof m.model === "string" ? m.model : "unknown",
+        provider: typeof m.provider === "string" ? m.provider : "unknown",
+        input: m.usage.input, output: m.usage.output, cacheRead: m.usage.cacheRead ?? 0, cacheWrite: m.usage.cacheWrite ?? 0,
+        at: new Date(typeof m.timestamp === "number" ? m.timestamp : this.now().getTime()).toISOString(),
+      });
     }
     return out;
   }
@@ -516,3 +669,9 @@ function pickTurn(script: CloseScript, messages: readonly unknown[]) {
   if (!turn) throw new Error(`recorded model: the script for "${question}" has no more turns`);
   return turn;
 }
+
+// Assumed by Claude (step 25, usage rows):
+// - Pi stores each model call as one transcript entry with its usage, model, provider and time; the entry's ID is
+//   stable, so the conversation's ID and the entry's ID name the call for good.
+// - The first request after step 25 marks calls made before it as sent: the old running total had charged them.
+// - Pi answers one request of a conversation at a time, so jobNow is the request being answered while askNow runs.

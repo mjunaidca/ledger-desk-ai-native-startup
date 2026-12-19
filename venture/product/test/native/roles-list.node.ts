@@ -162,8 +162,8 @@ describe("a database made before roles were a list", () => {
   it("is upgraded by the new part alone, keeps every member's role, and then has the same shape as a fresh one", async () => {
     const { q, setUp } = await old();
     const parts = (await setUp()).filter((l) => !l.startsWith("login "));
-    expect(parts.at(-1)).toBe(`${PART}: added`);
-    expect(parts.slice(0, -1).every((l) => l.endsWith(": already there"))).toBe(true);
+    // Step 25 added a part after this one, so "the last part" became "the only part added".
+    expect(parts.filter((l) => !l.endsWith(": already there"))).toEqual([`${PART}: added`]);
     expect(await rolesIn(q)).toEqual({ "ai-1": ["preparer"], "u-owner": ["owner"], "u-prep": ["preparer"], "u-rev": ["reviewer"] });
 
     const fresh = await db();
@@ -182,3 +182,6 @@ describe("a database made before roles were a list", () => {
     expect((await q("SELECT user_id FROM door_assignments WHERE firm_id = $1 ORDER BY user_id", [FIRM])).map((r) => r.user_id)).toEqual(["ai-mock_sample", "u-owner", "u-prep", "u-rev"]);
   });
 });
+
+// Assumed by Claude (step 25):
+// - Later steps add parts after this one, so the test checks this part was the only one added, not the last.

@@ -21,6 +21,7 @@ import { eventOf, type MonthLink, type MonthLinks } from "./links";
 import { may } from "../auth/roles";
 import { askedInstead } from "./prepare";
 import { newest, signable } from "../approval/describe";
+import { monthSigned } from "../usage/outcome";
 
 export interface DeskDeps {
   door: Door;
@@ -146,6 +147,23 @@ export class MonthDesk {
     const r = await this.d.door.month(this.d.ai, this.scope);
     if (!r.ok) throw new Error(r.message);
     return { ...r.value, decisionId: r.decisionId, proposals: r.value.proposals.sort((a, b) => a.id.localeCompare(b.id)) };
+  }
+
+  /**
+   * Step 25: what the autonomy rate's outcome needs, read and never written: each entry of the month with its state,
+   * and when the case file says approval was asked for and decided, with the entries each held.
+   */
+  async usageFacts() {
+    const view = await this.view();
+    const records = await this.records();
+    const ids = (x: unknown) => (Array.isArray(x) ? x.filter((i): i is string => typeof i === "string") : []);
+    return {
+      proposals: view.proposals.map((p) => ({ id: p.id, state: p.state, ...(p.supersedes ? { supersedes: p.supersedes } : {}) })),
+      requested: records.filter((r) => r.body.action === "approval-requested").map((r) => ({ at: r.occurredAt, ids: [...ids(r.body.batch), ...ids(r.body.exceptions)] })),
+      decided: records.filter((r) => r.body.action === "approved" || r.body.action === "rejected").map((r) => ({ at: r.occurredAt, ids: ids(r.body.items) })),
+      // Activation (the founder's rule, 19 December 2026): whether, when and how the month was signed. Null until handed over.
+      signed: monthSigned(records),
+    };
   }
 
   // ----- starting, reading, proving, preparing -----
@@ -557,3 +575,8 @@ export class MonthDesk {
     return { ok: true, wake: true };
   }
 }
+
+// Assumed by Claude (step 25): usageFacts reads through the door like any other read, so it adds one read decision to
+// the door's record at the month's end.
+// Assumed by Claude (step 25, activation): usageFacts also says whether the month was signed (src/usage/outcome.ts
+// monthSigned), from the same records, so activation costs no extra read.

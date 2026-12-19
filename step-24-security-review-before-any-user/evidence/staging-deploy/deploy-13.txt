@@ -1,0 +1,81 @@
+├  Build
+│  Delegating to Wrangler
+[custom build] Running: npm --prefix web run build
+[custom build] 
+[custom build] > build
+[custom build] > vite build
+[custom build] 
+[custom build] 
+[custom build] vite v8.4.2 building client environment for production...
+[custom build] 
+[custom build] transforming...
+[custom build] 
+[custom build] ✓ 249 modules transformed.
+[custom build] 
+[custom build] rendering chunks...
+[custom build] 
+[custom build] computing gzip size...
+[custom build] 
+[custom build] dist/index.html                   0.39 kB │ gzip:   0.26 kB
+[custom build] dist/assets/index-DGaZNmLS.css   26.44 kB │ gzip:   5.74 kB
+[custom build] dist/assets/index-C3Rogu6Q.js   345.55 kB │ gzip: 108.17 kB
+[custom build] 
+[custom build] 
+[custom build] ✓ built in 162ms
+[custom build] 
+◆  Build complete
+│
+├  Deploy
+│  🌀 Building list of assets...
+│  ✨ Read 5 files from the assets directory ~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/.cloudflare/output/v1/workers/default/assets
+│  🌀 Starting asset upload...
+│  🌀 Found 2 new or modified static assets to upload. Proceeding with upload...
+│  + /index.html
+│  + /assets/index-DGaZNmLS.css
+│  Uploaded 1 of 2 assets
+│  Uploaded 2 of 2 assets
+│  ✨ Success! Uploaded 2 files (1 already uploaded) (1.04 sec)
+│
+│  Total Upload: 8285.30 KiB / gzip: 1701.70 KiB
+│
+│  Durable Object exports reconciliation:
+│
+│    Info:
+│      [stale_tombstone] FakeManagedAgents: `deleted` tombstone for class 'FakeManagedAgents' has no effect (no namespace exists with this class name). Safe to remove from `exports`.
+│      [stale_tombstone] ManagedWorker: `deleted` tombstone for class 'ManagedWorker' has no effect (no namespace exists with this class name). Safe to remove from `exports`.
+│      [stale_tombstone] PiWorker: `deleted` tombstone for class 'PiWorker' has no effect (no namespace exists with this class name). Safe to remove from `exports`.
+│
+│    Safe to remove from `exports`: FakeManagedAgents, ManagedWorker, PiWorker
+│
+│  Worker Startup Time: 228 ms
+│  Your Worker has access to the following bindings:
+│  Binding                                                                       Resource                  
+│  env.CLOSE_WORKER (CloseWorker, defined in ledger-desk-staging)                Durable Object            
+│  env.COORDINATOR (FirmCoordinator, defined in ledger-desk-staging)             Durable Object            
+│  env.MONTHLY_CLOSE (MonthlyClose (defined in ledger-desk-staging))             Workflow                  
+│  env.MONTH_EVENTS (inherited)                                                  Queue                     
+│  env.RECORDS_DB (f981f09129134e499951f80a2621c8bf)                             Hyperdrive Config         
+│  env.AUTH_DB (518ab72316e8409693dde0b632bb7d67)                                Hyperdrive Config         
+│  env.EVIDENCE (ledger-desk-staging-evidence)                                   R2 Bucket                 
+│  env.AI                                                                        AI                        
+│  env.APP_ORIGIN ("https://ledger-desk-staging.mr-junaid...")                   Environment Variable      
+│  env.MONTH_MODEL ("live")                                                      Environment Variable      
+│  env.MONTH_BUDGET_USD ("1.00")                                                 Environment Variable      
+│  env.LIVE_MODEL ("claude-sonnet-5-5")                                          Environment Variable      
+│  env.BETTER_AUTH_SECRET ("(hidden)")                                           Secret                    
+│  env.LINK_SECRET ("(hidden)")                                                  Secret                    
+│  env.ANTHROPIC_API_KEY ("(hidden)")                                            Secret                    
+│  env.TELEGRAM_BOT_TOKEN ("(hidden)")                                           Secret                    
+│  env.TELEGRAM_SECRET ("(hidden)")                                              Secret                    
+│  env.FIRM_OWNERS ("(hidden)")                                                  Secret                    
+│
+│  Uploaded ledger-desk-staging (12.43 sec)
+│  Deployed ledger-desk-staging triggers (5.28 sec)
+│    https://ledger-desk-staging.mr-junaid-ca.workers.dev
+│    schedule: 0 12,18 * * *
+│    schedule: 0 3 * * *
+│    Producer for month-events-staging
+│    Consumer for month-events-staging
+│    workflow: monthly-close-staging
+│  Current Version ID: ae8fe307-bd3b-4f81-84a4-bc337653f85e
+◆  Deploy complete

@@ -1,0 +1,47 @@
+●  Dry run: no traffic changes. A real deploy would replace any active traffic split with a 100% rollout to the new version.
+├  Build
+│  Delegating to Wrangler
+[custom build] Running: npm --prefix web run build
+[custom build] 
+[custom build] > build
+[custom build] > vite build
+[custom build] 
+[custom build] 
+[custom build] vite v8.4.2 building client environment for production...
+[custom build] 
+[custom build] transforming...
+[custom build] 
+[custom build] ✓ 249 modules transformed.
+[custom build] 
+[custom build] rendering chunks...
+[custom build] 
+[custom build] computing gzip size...
+[custom build] 
+[custom build] dist/index.html                   0.39 kB │ gzip:   0.26 kB
+[custom build] dist/assets/index-DGaZNmLS.css   26.44 kB │ gzip:   5.74 kB
+[custom build] dist/assets/index-C3Rogu6Q.js   345.55 kB │ gzip: 108.17 kB
+[custom build] 
+[custom build] 
+[custom build] ✓ built in 214ms
+[custom build] 
+◆  Build complete
+│
+├  Deploy
+│  ✨ Read 5 files from the assets directory ~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/.cloudflare/output/v1/workers/default/assets
+│  Total Upload: 8286.21 KiB / gzip: 1701.98 KiB
+│  Your Worker has access to the following bindings:
+│  Binding                                                                     Resource                  
+│  env.CLOSE_WORKER (CloseWorker, defined in ledger-desk-staging)              Durable Object            
+│  env.COORDINATOR (FirmCoordinator, defined in ledger-desk-staging)           Durable Object            
+│  env.MONTHLY_CLOSE (MonthlyClose (defined in ledger-desk-staging))           Workflow                  
+│  env.MONTH_EVENTS (month-events-staging)                                     Queue                     
+│  env.RECORDS_DB (f981f09129134e499951f80a2621c8bf)                           Hyperdrive Config         
+│  env.AUTH_DB (518ab72316e8409693dde0b632bb7d67)                              Hyperdrive Config         
+│  env.EVIDENCE (ledger-desk-staging-evidence)                                 R2 Bucket                 
+│  env.AI                                                                      AI                        
+│  env.APP_ORIGIN ("https://ledger-desk-staging.mr-junaid...")                 Environment Variable      
+│  env.MONTH_MODEL ("live")                                                    Environment Variable      
+│  env.MONTH_BUDGET_USD ("1.00")                                               Environment Variable      
+│  env.LIVE_MODEL ("claude-sonnet-5-5")                                        Environment Variable      
+│
+│  --dry-run: exiting now.

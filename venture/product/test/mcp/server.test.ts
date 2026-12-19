@@ -1,6 +1,7 @@
 // Step 21: the connector itself, asked the way an AI app asks: JSON-RPC over /mcp. The books, people and
 // documents are made up; the tools, the door and the roles are the real ones.
 import { describe, expect, it } from "vitest";
+import { signLink as signLinkFor } from "../../src/approval/link";
 import { answerMcp, type Connection } from "../../src/mcp/server";
 import { connectorRoute } from "../../src/mcp/route";
 import { MONTH_TOOLS, PERSON_TOOLS } from "../../src/tools/index";
@@ -16,6 +17,7 @@ import { draftArgs } from "../draft-kit";
 import { agreeingDocuments, AI, REVIEWER_2, backends, booksSeed, CLIENT_1, CLIENT_2, FIRM_A, firmSeed, LINK_SECRET, MONTH, NOW, PREPARER, REVIEWER, routineEntry, RULES } from "../kit";
 import { authWorld, BASE } from "../tenant/auth-kit";
 import { connect } from "./connect";
+import type { UsageIn } from "../../src/usage/usage";
 
 const SHA = "a".repeat(64);
 const M = { clientId: CLIENT_1, month: MONTH };
@@ -132,12 +134,32 @@ describe("a call", () => {
     expect((await call(stopped, PREPARER, "what_needs_me", M)).isError).toBeFalsy();
   });
   it("the reviewer gets the approval and signing pages as links to our own site; a preparer gets no signing link", async () => {
-    const link = { ...M, payloadHashes: {}, token: "tok/en", expiresAt: NOW.getTime() + 60_000, status: "open" as const };
-    const f = await firm({ desk: (clientId, month) => ({ about: { firmId: FIRM_A, clientId, month }, desk: { openLink: async (_k, id) => (id ? null : link), openPages: async () => [{ decision: "sign", token: "sign-me" }], brief: async () => null, takesEntries: async () => ({ ok: true }), entryArrived: async () => "told" } }) });
+    // 19 December 2026: a link is shown only to the reviewer it is made out to, so these are real signed links now
+    // (they were the made-up tokens "tok/en" and "sign-me", which no reviewer could have used).
+    const made = (kind: "batch" | "workpapers") => signLinkFor({ reviewerId: REVIEWER.userId, firmId: FIRM_A, ...M, target: { kind }, payloadHash: "made-up-hash", expiresAt: NOW.getTime() + 3_600_000 }, LINK_SECRET);
+    const [tok, signMe] = [await made("batch"), await made("workpapers")];
+    const link = { ...M, payloadHashes: {}, token: tok, expiresAt: NOW.getTime() + 60_000, status: "open" as const };
+    const f = await firm({ desk: (clientId, month) => ({ about: { firmId: FIRM_A, clientId, month }, desk: { openLink: async (_k, id) => (id ? null : link), openPages: async () => [{ decision: "sign", token: signMe }], brief: async () => null, takesEntries: async () => ({ ok: true }), entryArrived: async () => "told" } }) });
     const r = await call(f, REVIEWER, "what_needs_me", M);
-    expect(r.structuredContent.links.map((l: any) => l.url)).toEqual([`${BASE}/approve?link=tok%2Fen&decision=approve`, `${BASE}/approve?link=sign-me&decision=sign`]);
+    expect(r.structuredContent.links.map((l: any) => l.url)).toEqual([`${BASE}/approve?link=${encodeURIComponent(tok)}&decision=approve`, `${BASE}/approve?link=${encodeURIComponent(signMe)}&decision=sign`]);
     const p = await call(f, PREPARER, "what_needs_me", M);
-    expect(JSON.stringify(p)).not.toContain("sign-me");
+    expect(JSON.stringify(p)).not.toContain(signMe);
+  });
+  // Found while fixing the 19 December live test (item 6): a link is made out to one reviewer, and the page refuses
+  // anyone else, so another reviewer was handed links that could only fail. Now each person sees only their own.
+  it("each reviewer sees only the approval and signing links made out to them; another reviewer is told who is asked", async () => {
+    const forReviewer = (kind: "batch" | "workpapers") =>
+      signLinkFor({ reviewerId: REVIEWER.userId, firmId: FIRM_A, ...M, target: { kind }, payloadHash: "made-up-hash", expiresAt: NOW.getTime() + 3_600_000 }, LINK_SECRET);
+    const batch = await forReviewer("batch");
+    const sign = await forReviewer("workpapers");
+    const link = { ...M, payloadHashes: {}, token: batch, expiresAt: NOW.getTime() + 60_000, status: "open" as const };
+    const f = await firm({ desk: (clientId, month) => ({ about: { firmId: FIRM_A, clientId, month }, desk: { openLink: async (_k, id) => (id ? null : link), openPages: async () => [{ decision: "sign", token: sign }], brief: async () => null, takesEntries: async () => ({ ok: true }), entryArrived: async () => "told" } }) });
+    const mine = await call(f, REVIEWER, "what_needs_me", M);
+    expect(mine.structuredContent.links.map((l: any) => l.url)).toEqual([`${BASE}/approve?link=${encodeURIComponent(batch)}&decision=approve`, `${BASE}/approve?link=${encodeURIComponent(sign)}&decision=sign`]);
+    const other = await call(f, REVIEWER_2, "what_needs_me", M);
+    expect(JSON.stringify(other)).not.toContain(batch);
+    expect(JSON.stringify(other)).not.toContain(sign);
+    expect(JSON.stringify(other.structuredContent)).toMatch(/made out to one reviewer, and only they can use it/);
   });
   it("a tool the role may not use is refused even when it is called by name", async () => {
     const f = await firm();
@@ -652,3 +674,47 @@ describe("the second sample (step 24, 18 December 2026)", () => {
     expect(asked).toHaveLength(2);
   });
 });
+
+// Step 25, item 3: each tool call from an AI app is one job, with the ID its log line already carried. The host's
+// model is not ours, so the call writes a job row and no model-call row; an entry it drafted is linked to the job.
+describe("step 25: each tool call is one job", () => {
+  const call = (f: Awaited<ReturnType<typeof firm>>, p: Caller, name: string, args: object) => f.ask(p, "tools/call", { name, arguments: args }).then((r) => r.result ?? { isError: true, content: [{ text: r.error?.message }] });
+  const DRAFT = draftArgs(M, SHA, { vendor: "Sample Supply Co", date: "2026-11-21", total: "18.75", currency: "USD", account: "51000" });
+
+  it("writes one job row with the log line's ID, and links the entry it drafted to that job", async () => {
+    const got: UsageIn[] = [];
+    const f = await firm({ usage: async (u) => void got.push(u) });
+    await call(f, PREPARER, "draft_entry", DRAFT);
+    const [proposal] = await f.store.proposalsFor(FIRM_A, CLIENT_1, MONTH);
+    const id = String(f.lines[0]!.correlation);
+    expect(got).toEqual([{ jobs: [expect.objectContaining({ correlationId: id, kind: "mcp_call", what: "draft_entry", clientId: CLIENT_1, month: MONTH })], calls: [], entries: [{ correlationId: id, proposalId: proposal!.id, clientId: CLIENT_1, month: MONTH }] }]);
+  });
+
+  it("a read is a job too, with nothing linked; a firm tool names no client", async () => {
+    const got: UsageIn[] = [];
+    const f = await firm({ usage: async (u) => void got.push(u) });
+    await call(f, PREPARER, "what_needs_me", M);
+    await call(f, PREPARER, "my_clients", {});
+    expect(got.map((u) => [u.jobs[0]!.what, u.jobs[0]!.clientId, u.entries.length])).toEqual([["what_needs_me", CLIENT_1, 0], ["my_clients", null, 0]]);
+    expect(got.map((u) => u.jobs[0]!.correlationId)).toEqual(f.lines.map((l) => l.correlation));
+  });
+
+  it("a client the person is not assigned to is not written on the job", async () => {
+    const got: UsageIn[] = [];
+    const f = await firm({ usage: async (u) => void got.push(u) });
+    await call(f, PREPARER, "what_needs_me", { clientId: "client-not-theirs", month: MONTH });
+    expect(got[0]!.jobs[0]).toMatchObject({ clientId: null, month: null });
+  });
+
+  it("when the job cannot be kept, the call still answers, and the line saying so carries the call's ID", async () => {
+    const f = await firm({ usage: async () => { throw new Error("the coordinator is away"); } });
+    const r = await call(f, PREPARER, "what_needs_me", M);
+    expect(r.isError).toBeFalsy();
+    expect(f.lines.map((l) => l.event)).toEqual(["usage_not_kept", "mcp_call"]);
+    expect(new Set(f.lines.map((l) => l.correlation)).size).toBe(1);
+    expect(JSON.stringify(f.lines)).not.toMatch(/client-|2026/);
+  });
+});
+
+// Assumed by Claude (step 25):
+// - The usage sink here is an array; in the Worker it is the firm's coordinator (src/app.ts), tested in test/usage/.

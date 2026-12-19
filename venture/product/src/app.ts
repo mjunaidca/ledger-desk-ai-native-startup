@@ -236,7 +236,7 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
               const co = coordinator(person.firmId);
               return {
                 about: { firmId: person.firmId, clientId, month },
-                desk: { openLink: (key, id) => co.openLink(key, id), openPages: (key) => co.openPages(key), brief: (key) => co.brief(key), takesEntries: (key) => co.takesEntries(key), entryArrived: (key, id) => co.entryArrived(key, id) },
+                desk: { openLink: (key, id) => co.openLink(key, id), openPages: (key) => co.openPages(key), decidedPages: (key) => co.decidedPages(key), brief: (key) => co.brief(key), takesEntries: (key) => co.takesEntries(key), entryArrived: (key, id, cause) => co.entryArrived(key, id, cause) },
               };
             },
             file: async (clientId, sha256) => {
@@ -254,6 +254,8 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
             hooks: hooksOf(coordinator(person.firmId)),
             fetch: (url, init) => outboundFetch(url, init),
             log: (line) => console.log(JSON.stringify(line)),
+            // Step 25: each tool call is one job in the firm's usage rows, kept by the person's own firm's coordinator.
+            usage: (u) => coordinator(person.firmId).recordUsage(person.firmId, u),
             // Step 22: the firm is the person's own (the transaction's), the person is the signed-in one.
             sampleMonth: (clientId) => sampleMonth(records, person.firmId, clientId),
             addSample: async (which) => {
@@ -334,3 +336,4 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
 // - describe() reads the month's workpapers, proposals and the AI preparer's words from the records for each page load (stage 8k); a page is opened rarely, so three reads are fine.
 // - A client's owner is assigned to exactly one client; with two or none, their documents are refused rather than guessed.
 // - The Worker's own fetch is used for WhatsApp and Telegram; Cloudflare's outbound limits were not checked here.
+// - Step 25: the connector's usage rows go to the signed-in person's own firm's coordinator, never to one named in input.

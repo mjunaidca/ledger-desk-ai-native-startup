@@ -12,6 +12,7 @@
 import { recordsOver } from "../db/records-connection";
 import { postgresCaseFile } from "../ssor/postgres-case-file";
 import type { Announcement, CaseFile } from "./contract";
+import { logJob } from "../usage/usage";
 
 export interface OutboxWaiting {
   kind: "outbox-waiting";
@@ -55,12 +56,15 @@ export async function deliverWaitingIn(env: Pick<Env, "COORDINATOR" | "RECORDS_D
 }
 
 /** Says that a firm has something waiting. It never fails the work it follows: that work is done, and the row waits. */
-export async function nudgeOutbox(env: Pick<Env, "MONTH_EVENTS">, firmId: string): Promise<void> {
+export async function nudgeOutbox(env: Pick<Env, "MONTH_EVENTS">, firmId: string, job?: string): Promise<void> {
   try {
     if (!env.MONTH_EVENTS) throw new Error("MONTH_EVENTS is not bound.");
     await env.MONTH_EVENTS.send({ kind: "outbox-waiting", firmId });
   } catch {
-    console.warn("An announcement could not be queued. It waits for the next scheduled run.");
+    // Step 25: with the ID of the job that wrote the announcement (a month's), when there is one.
+    const say = "An announcement could not be queued. It waits for the next scheduled run.";
+    if (job) logJob(job, { event: "announcement_waiting", firm: firmId, say }, "warn");
+    else console.warn(say);
   }
 }
 
@@ -77,3 +81,6 @@ export async function nudgeWaitingFirms(deps: { firmIds(): Promise<string[]>; wa
   }
   if (failed > 0) throw new Error(`The outbox of ${failed} of ${firms.length} firms could not be checked. The next run tries again.`);
 }
+
+// Assumed by Claude (step 25): a nudge after a month's step carries the month's job ID; the scheduled run's nudge is
+// the firm's, not one job's, and has none.

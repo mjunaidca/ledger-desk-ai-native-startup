@@ -1,7 +1,8 @@
 // Step 23: a month as an MCP Task. Made-up firm, clients and people.
 import { describe, expect, it } from "vitest";
+import { signLink } from "../../src/approval/link";
 import { workflowIdFor } from "../../src/month/ids";
-import { CLIENT_1, CLIENT_2, FIRM_A, FIRM_B, MONTH, PREPARER, REVIEWER } from "../kit";
+import { CLIENT_1, CLIENT_2, FIRM_A, FIRM_B, LINK_SECRET, MONTH, NOW, PREPARER, REVIEWER } from "../kit";
 import { FULL, longWorkFirm, OLD, PLAIN, rpc, startSaidYes } from "./kit";
 
 const M = { clientId: CLIENT_1, month: MONTH };
@@ -55,18 +56,19 @@ describe("a month as a task", () => {
     expect(j.structuredContent.job.statusMessage).toBe(t.statusMessage);
   });
 
-  it("a month waiting for the reviewer needs input, asked by URL on our own approval page, never as a form", async () => {
+  // 19 December 2026 (the founder's choice after staging): no input request, so no app calls it "a question for you".
+  it("a month waiting for the reviewer stays working and gives our own approval page's address in its status, never a form", async () => {
     const f = await longWorkFirm();
     f.months.rows.set(`${CLIENT_1}:${MONTH}`, { state: "waiting_approval", startedAt: "2026-12-05T08:00:00.000Z" });
-    f.months.pages.set(`${CLIENT_1}:${MONTH}`, [{ decision: "approve", token: "tok-1" }]);
+    // 19 December 2026 (the founder's item 6): the page's token was "tok-1". A wait now asks only the reviewer its
+    // signed link is made out to (test/long-work/who-is-asked.test.ts), so the token is a real link for this reviewer.
+    const token = await signLink({ reviewerId: REVIEWER.userId, firmId: FIRM_A, ...M, target: { kind: "batch" }, payloadHash: "made-up-hash", expiresAt: NOW.getTime() + 3_600_000 }, LINK_SECRET);
+    f.months.pages.set(`${CLIENT_1}:${MONTH}`, [{ decision: "approve", token }]);
     const t = (await f.ask(REVIEWER, "tasks/get", { taskId: HANDLE })).result;
-    expect(t.status).toBe("input_required");
-    const asks = Object.values(t.inputRequests) as any[];
-    expect(asks).toHaveLength(1);
-    expect(asks[0].method).toBe("elicitation/create");
-    expect(asks[0].params.mode).toBe("url");
-    expect(asks[0].params.url).toMatch(/\/approve\?link=tok-1&decision=approve$/);
+    expect([t.status, t.inputRequests]).toEqual(["working", undefined]);
+    expect(t.statusMessage).toContain(`/approve?link=${encodeURIComponent(token)}&decision=approve`);
     expect(JSON.stringify(t)).not.toContain('"form"');
+    expect(JSON.stringify(t)).not.toContain("elicitation");
   });
 
   it("a finished month is completed, a rejected one failed with its reason", async () => {

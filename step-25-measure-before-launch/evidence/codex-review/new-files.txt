@@ -1,0 +1,8 @@
+venture/product/docs/usage-and-report.md
+venture/product/scripts/weekly-report-run.ts
+venture/product/scripts/weekly-report.sh
+venture/product/src/usage/
+venture/product/test/native/fixtures/usage-fifty-jobs.sql
+venture/product/test/native/usage-rows.node.ts
+venture/product/test/native/weekly-report.node.ts
+venture/product/test/usage/

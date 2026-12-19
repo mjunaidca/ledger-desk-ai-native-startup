@@ -310,6 +310,13 @@ export interface Coordinator {
   status(): Promise<{ stopped: boolean; spentUsd: string; budgetUsd: string; locks: Array<{ clientId: string; month: string; holder: string }> }>;
   /** Adds to the month's spending. Refused once the firm's budget is reached. */
   charge(usd: string): Promise<{ allowed: boolean }>;
+  /**
+   * Step 25: keeps a job, its model calls and the entries it proposed, and charges the calls to the budget in the
+   * same step (src/usage/usage.ts). A call already kept is not charged again. Refused for another firm.
+   */
+  recordUsage(firmId: string, u: import("../usage/usage").UsageIn): Promise<{ allowed: boolean; month: string }>;
+  /** Step 25, test-only and for the founder's checks: every usage row this firm's object holds. */
+  usageRows(): Promise<import("../usage/usage").UsageBatch>;
   /** Test-only: loads the made-up firm, its books and the recorded model answers. */
   setUp(world: MonthWorld): Promise<void>;
   /** The stand-in case file, kept in this object until the database is bound. Refused once it is. */
@@ -334,7 +341,7 @@ export interface Coordinator {
    * A chat's worker drafted an entry through the door. Notes it in the case file and wakes the month. "waiting": the
    * month has not started, or could not be told, and will find the entry itself. "too_late": the month was over.
    */
-  entryArrived(key: MonthKey, proposalId: string): Promise<"told" | "waiting" | "too_late">;
+  entryArrived(key: MonthKey, proposalId: string, cause?: string): Promise<"told" | "waiting" | "too_late">;
   /** One call on the stand-in records or books, for the month's worker. It can read the books and can never post to them. */
   shared(key: MonthKey, part: "store" | "books", op: string, args: unknown[]): Promise<SharedAnswer>;
   /**

@@ -14,6 +14,13 @@ export function screenSources() {
     path.join(product, "web/vite.screens.config.ts"),
     path.join(product, "src/needs/view.ts"),
     path.join(product, "src/approval/press-flow.ts"),
+    // Imported by a screen too, directly or through one above (found 19 December 2026; test/native/screens.node.ts
+    // now fails when a screen reaches a file under src/ that is not listed here).
+    path.join(product, "src/approval/signing.ts"),
+    path.join(product, "src/auth/roles.ts"),
+    path.join(product, "src/dsor/money.ts"),
+    path.join(product, "src/dsor/types.ts"),
+    path.join(product, "src/month/end-state.ts"),
   ];
 }
 

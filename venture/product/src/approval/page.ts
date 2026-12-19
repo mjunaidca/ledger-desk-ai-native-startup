@@ -16,6 +16,7 @@ import type { MonthKey, PressMarks } from "../month/contract";
 import { SCREENS } from "../mcp/screens.generated";
 import { kindOf } from "../draft/open";
 import type { EntryItem } from "../needs/view";
+import type { Signing } from "./signing";
 import { type LinkClaims, verifyLink } from "./link";
 
 export type PageDecision = "approve" | "reject" | "sign";
@@ -43,8 +44,8 @@ export interface ApprovalPageDeps {
   stillOpen?(firmId: string, month: Pick<MonthKey, "clientId" | "month">, token: string): Promise<boolean>;
   /** A kept document's bytes, or null when this client of this firm never received it (step 24, F-20). */
   document(firmId: string, clientId: string, sha256: string): Promise<Uint8Array | null>;
-  /** What the link decides, in words: the entries, the breaks left out and the reconciling items. */
-  describe(firmId: string, claims: LinkClaims): Promise<{ title: string; lines: string[]; entries?: EntryItem[]; clientId?: string }>;
+  /** What the link decides, in words: the entries, the breaks left out and the reconciling items; for signing, also in the page's parts. */
+  describe(firmId: string, claims: LinkClaims): Promise<{ title: string; lines: string[]; entries?: EntryItem[]; clientId?: string; signing?: Signing }>;
 }
 
 const MONTH = /^\d{4}-\d{2}$/;

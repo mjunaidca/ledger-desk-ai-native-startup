@@ -63,6 +63,8 @@ describe("setting up a database for step 20", () => {
       "the wall around those two: added",
       // The throwaway database's door_members is made from today's schema, which already keeps roles as a list.
       "roles as a list (step 24): already there",
+      // Step 25: the throwaway database is made without the usage tables, as the dev branch is before step 25.
+      "usage rows and the weekly report (step 25): added",
       made(d, NAMES.worker),
       made(d, NAMES.auth),
     ]);
@@ -120,3 +122,4 @@ describe("the two logins Hyperdrive will use", () => {
 
 // Assumed by Claude:
 // - The local throwaway Postgres trusts local logins, so the login tests check what each role may do, not the password itself; on Neon the password is what lets them in.
+// - Step 25: the throwaway database starts without the usage tables, as the dev branch does before step 25.

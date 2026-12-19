@@ -11,6 +11,7 @@ import type { CloseWorker } from "../worker/contract";
 import type { Halt, MonthKey, Told, Wait, WorkInput, WorkStep } from "./contract";
 import { workflowIdFor } from "./ids";
 import { nudgeOutbox } from "./outbox";
+import { monthJobId } from "../usage/usage";
 import { prepareFor } from "./prepare";
 
 const NO_RETRY = { retries: { limit: 0, delay: 0 } };
@@ -29,6 +30,8 @@ export class MonthlyClose extends WorkflowEntrypoint<Env, MonthKey> {
     const key = event.payload;
     // One month, one ID. A Workflow under any other name could run beside the real one.
     if (event.instanceId !== workflowIdFor(key)) throw new NonRetryableError("This Workflow's ID is not its month's.");
+    // Step 25: the month is one job; its ID is worked out from the month, the same every time (src/usage/usage.ts).
+    const job = await monthJobId(key);
     const ns = this.env.COORDINATOR;
     // Opened anew for every call: a connection to an object that died stays broken, and a retry over it would fail too.
     const work = async (name: WorkStep, input: WorkInput = {}): Promise<Told> => ({ ...(await ns.get(ns.idFromName(`firm:${key.firmId}`)).work(key, name, input)) });
@@ -51,7 +54,7 @@ export class MonthlyClose extends WorkflowEntrypoint<Env, MonthKey> {
     if (halt) {
       await step.do("end-month", async () => {
         const told = await work("end-month", { halt, run: begun.run ?? 0 });
-        await nudgeOutbox(this.env, key.firmId);
+        await nudgeOutbox(this.env, key.firmId, job);
         return told;
       });
     }
@@ -63,6 +66,7 @@ export class MonthlyClose extends WorkflowEntrypoint<Env, MonthKey> {
       current.step = name;
       return config ? step.do(name, config, fn) : step.do(name, fn);
     };
+    const job = await monthJobId(key);
 
     for (const name of ["read-books", "prove-balances"] as const) {
       const r = await run(name, () => work(name));
@@ -94,7 +98,7 @@ export class MonthlyClose extends WorkflowEntrypoint<Env, MonthKey> {
       const approval = await run(named("open-approval", "", turn), async () => {
         const told = await work("open-approval");
         // Step 23: a month that now waits for the reviewer is told to subscribed AI apps, through the queue.
-        if (told.waits?.some((w) => !w.decision)) await nudgeOutbox(this.env, key.firmId);
+        if (told.waits?.some((w) => !w.decision)) await nudgeOutbox(this.env, key.firmId, job);
         return told;
       });
       if (approval.halt) return approval.halt;
@@ -141,7 +145,7 @@ export class MonthlyClose extends WorkflowEntrypoint<Env, MonthKey> {
 
       const signature = await run(named("open-signature", "", turn), async () => {
         const told = await work("open-signature");
-        if (told.waits?.length) await nudgeOutbox(this.env, key.firmId);
+        if (told.waits?.length) await nudgeOutbox(this.env, key.firmId, job);
         return told;
       });
       if (signature.halt) return signature.halt;
@@ -157,7 +161,7 @@ export class MonthlyClose extends WorkflowEntrypoint<Env, MonthKey> {
     for (const name of ["hand-over", "announce-finished"] as const) {
       const r = await run(name, async () => {
         const told = await work(name);
-        if (name === "announce-finished" && !told.halt) await nudgeOutbox(this.env, key.firmId);
+        if (name === "announce-finished" && !told.halt) await nudgeOutbox(this.env, key.firmId, job);
         return told;
       });
       if (r.halt) return r.halt;
@@ -186,3 +190,6 @@ export class MonthlyClose extends WorkflowEntrypoint<Env, MonthKey> {
     return {};
   }
 }
+
+// Assumed by Claude (step 25): the month's job ID is worked out from its key, so working it out again after a restart
+// gives the same ID without a step.

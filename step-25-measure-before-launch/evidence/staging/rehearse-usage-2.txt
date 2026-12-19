@@ -1,0 +1,14 @@
+Rehearsal of the step 25 usage part on staging, 2026-12-19 06:36 UTC, in one transaction rolled back (the part as it is after activation was chosen)
+== who runs it
+ledger_desk_owner, superuser=false, createrole=true, bypassrls=true
+usage_reporter exists before: false
+== rehearsal (rolled back)
+tables under forced RLS: usage=true, usage_job_entries=true, usage_jobs=true, usage_months_signed=true, usage_outcomes=true
+reporter reads jobs: 0
+reporter reads signed months: 0
+activated so far: 0
+activation rule: first client month signed (founder, 19 December 2026; a month signed with open items counts, and so does a self-confirmed reviewer's signature)
+exit: 0
+== after rollback
+usage tables now: 0
+usage_reporter exists after: false

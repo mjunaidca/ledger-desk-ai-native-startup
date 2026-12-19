@@ -1,0 +1,12 @@
+Rehearsal of the step 25 usage part on staging, 2026-12-19 06:26 UTC, in one transaction rolled back (the part as of 05:31 UTC, before activation was chosen)
+== who runs it
+ledger_desk_owner, superuser=false, createrole=true, bypassrls=true
+usage_reporter exists before: false
+== rehearsal (rolled back)
+tables under forced RLS: usage=true, usage_job_entries=true, usage_jobs=true, usage_outcomes=true
+reporter reads jobs: 0
+
+exit: 0
+== after rollback
+usage tables now: 0
+usage_reporter exists after: false

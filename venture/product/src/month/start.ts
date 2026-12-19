@@ -6,6 +6,7 @@ import { postgresCaseFile } from "../ssor/postgres-case-file";
 import type { CaseFile, MonthKey, StartDeps, StartResult } from "./contract";
 import { workflowIdFor } from "./ids";
 import { nudgeOutbox } from "./outbox";
+import { monthJobId } from "../usage/usage";
 import { may } from "../auth/roles";
 import type { DoorStore } from "../dsor/store";
 import type { Caller } from "../dsor/types";
@@ -97,9 +98,11 @@ export async function startMonthIn(env: Pick<Env, "COORDINATOR" | "MONTHLY_CLOSE
       },
       key,
     );
-    if (result.started) await nudgeOutbox(env, key.firmId);
+    if (result.started) await nudgeOutbox(env, key.firmId, await monthJobId(key));
     return result;
   } finally {
     await sql?.close();
   }
 }
+
+// Assumed by Claude (step 25): the nudge after a start carries the started month's job ID.

@@ -13,6 +13,7 @@ import { z } from "zod";
 import { aRoleWords, may, roleWords, yourRole } from "../auth/roles";
 import type { DoorStore } from "../dsor/store";
 import type { Caller, Door } from "../dsor/types";
+import type { EntryLink, UsageIn } from "../usage/usage";
 import { aboutMonth, type MonthDesk } from "../month/for-person";
 import { listAccounts, listBreaks, PERSON_TOOLS, runTool, type ToolContext, type ToolDef, type ToolResult, whatNeedsMeTool } from "../tools/index";
 import { FIRM_TOOLS, type FirmView } from "../tools/firm";
@@ -22,7 +23,7 @@ import type { MatterState } from "../month/contract";
 import { workflowIdFor } from "../month/ids";
 import { cursors, EVENT_NAMES, type EventName, eventList, forPerson, mayHear, occurrence, parseArgs, type Position, positionOf, type Transition } from "./events";
 import { grant, type HookStore, hookId, startingPoint, validSecret, validUrl, verifyEndpoint } from "./webhooks";
-import { EVENTS, monthOfHandle, NO_SUCH_TASK, type Page, TASKS, type TaskView, taskView, wantsTasks, wireTask } from "./long-work";
+import { decidedOf, EVENTS, monthOfHandle, NO_SUCH_TASK, pagesOf, TASKS, type TaskView, taskView, wantsTasks, wireTask } from "./long-work";
 
 export interface Connection {
   /** The signed-in person, their firm and role, read again for this request. */
@@ -42,6 +43,11 @@ export interface Connection {
   startMonth: NonNullable<ToolContext["startMonth"]>;
   /** One line for each call: the firm, the tool, how it ended and an ID. Never what was asked or answered. */
   log(line: Record<string, string | number>): void;
+  /**
+   * Step 25: keeps each tool call as one job in the firm's usage rows (the firm's coordinator), with the entries it
+   * drafted. Absent: no usage rows (tests that do not look at them).
+   */
+  usage?(u: UsageIn): Promise<unknown>;
   /** Adds the firm's made-up sample client, for this person (step 22). Absent where it cannot be added. */
   addSample?(which?: "first" | "second"): Promise<SampleResult>;
   sampleMonth?(clientId?: string): Promise<string | null>;
@@ -106,11 +112,16 @@ type Shown = z.infer<typeof Output>;
 const hex = async (text: string) => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)))].map((b) => b.toString(16).padStart(2, "0")).join("");
 
 /** Runs one shared tool for the person, as the client's own AI preparer, exactly as our chat does. */
-async function run(c: Connection, def: ToolDef, args: Record<string, unknown>): Promise<ToolResult> {
+async function run(c: Connection, def: ToolDef, args: Record<string, unknown>, job: JobNote): Promise<ToolResult> {
   const clientId = String(args.clientId ?? "");
   const month = String(args.month ?? args.to ?? "");
+  // Step 25: the job names the client only once the person's assignment to it is read from the records, never from input alone.
+  if (c.usage && clientId && (await c.store.assigned(c.person.firmId, c.person.userId, clientId))) {
+    job.clientId = clientId;
+    job.month = /^\d{4}-\d{2}$/.test(month) ? month : null;
+  }
   const { desk, about } = c.desk(clientId, month);
-  const running = aboutMonth(desk, about);
+  const running = aboutMonth(desk, about, job.correlationId);
   const ais = await c.store.assistantsFor(c.person.firmId, clientId);
   const ai: Caller | null = ais.length === 1 ? { ...c.person, userId: ais[0]!, roles: ["preparer"], kind: "ai" } : null;
   const stop = (say: string): ToolResult => ({ text: say, facts: [{ kind: "stopped", say }] });
@@ -124,7 +135,7 @@ async function run(c: Connection, def: ToolDef, args: Record<string, unknown>): 
     },
   };
   const result = await runTool(guarded, {
-    door: c.door,
+    door: c.usage ? linking(c.door, job) : c.door,
     store: c.store,
     caller: ai ?? c.person,
     speaker: c.person,
@@ -186,15 +197,49 @@ function asText(s: Shown): string {
   return [...screen, s.signed_in_as, ...(s.your_role ? [s.your_role] : []), DATA, `<${fence}>`, s.returned, `</${fence}>`, ...s.tell_the_person.map((t) => `Tell the person: ${t}`), ...(s.next ? [`Next: ${s.next}`] : []), ...s.links.map((l) => `${l.say} ${l.url}`)].join("\n");
 }
 
-async function logged<T extends { failed: boolean }>(c: Connection, what: string, work: (id: string) => Promise<T>): Promise<T> {
+/** Step 25: what a tool call's job row says, filled in as the call runs. */
+interface JobNote {
+  correlationId: string;
+  clientId: string | null;
+  month: string | null;
+  entries: EntryLink[];
+}
+/** The door, telling the job which entries it proposed. */
+function linking(door: Door, job: JobNote): Door {
+  return {
+    ...door,
+    propose: async (caller, req) => {
+      const r = await door.propose(caller, req);
+      if (r.ok) job.entries.push({ correlationId: job.correlationId, proposalId: r.value.id, clientId: r.value.clientId, month: r.value.month });
+      return r;
+    },
+  };
+}
+/** Resource reads, task polls and event calls are not jobs: they start no work of their own. */
+const NOT_A_JOB = /^(resource:|tasks\/|events\/)/;
+
+async function logged<T extends { failed: boolean }>(c: Connection, what: string, work: (id: string, job: JobNote) => Promise<T>): Promise<T> {
   const id = crypto.randomUUID();
   const started = Date.now();
+  const startedAt = c.now().toISOString();
+  const job: JobNote = { correlationId: id, clientId: null, month: null, entries: [] };
   const line = (outcome: string) => c.log({ event: "mcp_call", firm: c.person.firmId, tool: what, correlation: id, outcome, ms: Date.now() - started });
+  // Step 25: the call is one job. Kept even when the call failed; a job that could not be kept never fails the call.
+  const keep = async () => {
+    if (!c.usage || NOT_A_JOB.test(what)) return;
+    try {
+      await c.usage({ jobs: [{ correlationId: id, kind: "mcp_call", clientId: job.clientId, month: job.month, what, startedAt }], calls: [], entries: job.entries });
+    } catch {
+      c.log({ event: "usage_not_kept", firm: c.person.firmId, tool: what, correlation: id });
+    }
+  };
   try {
-    const r = await work(id);
+    const r = await work(id, job);
+    await keep();
     line(r.failed ? "refused" : "ok");
     return r;
   } catch (e) {
+    await keep();
     // A refusal the protocol names (step 23: a handle that is not the person's) is said as it is, not as a failure.
     if (e instanceof ProtocolError) {
       line("refused");
@@ -227,10 +272,13 @@ async function jobFor(c: Connection, clientId: string, month: string): Promise<T
   const matter = await c.matter(clientId, month);
   if (!matter) return null;
   const desk = c.desk(clientId, month).desk;
-  const pages: Page[] = (await desk.openPages(key)).map((p) => ({ decision: p.decision, url: `${c.origin}/approve?link=${encodeURIComponent(p.token)}&decision=${p.decision}` }));
+  // The founder's item 6 (19 December 2026): each page with the one reviewer its link is made out to, so only they are asked.
+  const pages = await pagesOf(await desk.openPages(key), c.origin, c.linkSecret);
+  // 19 December 2026: a page already decided on, so the task says what was done there, not that a question vanished.
+  const decided = desk.decidedPages ? await decidedOf(await desk.decidedPages(key), c.linkSecret) : [];
   // An ended month says how many items it handed over open (the founder's decision, 18 December 2026).
   const brief = matter.state === "finished" ? await desk.brief(key) : null;
-  return taskView(key, matter, pages, brief ? openItemsOf(brief.facts) : null, brief ? selfSignedOf(brief.facts) : false);
+  return taskView(key, matter, pages, brief ? openItemsOf(brief.facts) : null, brief ? selfSignedOf(brief.facts) : false, c.person.userId, decided);
 }
 async function jobOfHandle(c: Connection, taskId: unknown): Promise<TaskView | null> {
   const key = monthOfHandle(taskId, c.person.firmId);
@@ -297,12 +345,12 @@ async function serverFor(c: Connection): Promise<McpServer> {
       def.name,
       { title: TITLES[def.name] ?? def.name, description: def.description, inputSchema: def.input as z.ZodObject, outputSchema: Output, annotations: { readOnlyHint: def.readOnly, destructiveHint: false, idempotentHint: true, openWorldHint: false }, ...(SCREEN_OF[def.name] ? { _meta: { ui: { resourceUri: SCREEN_OF[def.name] }, "ui/resourceUri": SCREEN_OF[def.name] } } : {}) },
       (args: Record<string, unknown>, ctx) =>
-        logged(c, def.name, async (correlation) => {
+        logged(c, def.name, async (correlation, usageJob) => {
           if (def.name === "start_month") {
             const asked = await confirmStart(c, sure, args, ctx);
             if (asked) return asked as never;
           }
-          const r = await run(c, def, args);
+          const r = await run(c, def, args, usageJob);
           // Step 23: a month that started, or had started, is a job with a handle, in every app.
           const job = def.name === "start_month" ? await jobFor(c, String(args.clientId ?? ""), String(args.month ?? "")) : null;
           if (job) r.facts.push({ kind: "note", say: `Its handle is ${job.taskId}. Ask get_job_status with it, or what_needs_me, to see how it stands.` });
@@ -378,10 +426,10 @@ async function serverFor(c: Connection): Promise<McpServer> {
       new ResourceTemplate(`ledger://clients/{clientId}/{month}/${name}`, { list: async () => ({ resources: mine.map((id) => ({ uri: `ledger://clients/${encodeURIComponent(id)}/${month}/${name}`, name: `${title}: ${id}, ${month}`, mimeType: "text/plain" })) }) }),
       { title, description, mimeType: "text/plain" },
       (uri, v) =>
-        logged(c, `resource:${name}`, async () => {
+        logged(c, `resource:${name}`, async (_id, job) => {
           const args = { clientId: decodeURIComponent(String(v.clientId)), month: String(v.month) };
           const out: ToolResult[] = [];
-          for (const def of parts) if (may(c.person.roles, def.name)) out.push(await run(c, def, args));
+          for (const def of parts) if (may(c.person.roles, def.name)) out.push(await run(c, def, args, job));
           const text = out.map((r) => r.text).join("\n\n");
           return { failed: out.some(failed), contents: [{ uri: uri.href, mimeType: "text/plain", text: `${DATA}\n\n${text}` }] };
         }).then(({ failed: _f, ...rest }) => rest),
@@ -570,3 +618,5 @@ async function heard(request: Request): Promise<void> {
 // - The whole answer is given twice, as structured output and as text, because not every AI app reads both. The MCP specification recommends the text copy.
 // - destructiveHint is false on every tool: a draft, a question or a started month adds a record, and posting waits for the reviewer's approval on our own page.
 // - A person's clients are listed in the server's instructions and in the refusal when an ID is wrong, so no eighth tool is needed.
+// - Step 25: a tool call's job names a client only after the person's assignment is read; a job that cannot be kept
+//   is logged with the call's ID and never fails the call.

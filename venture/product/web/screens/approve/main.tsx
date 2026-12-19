@@ -6,8 +6,10 @@ import { StrictMode, useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import "../../src/index.css";
 import { afterRefusal, bodyFrom, decisionWords, SAYS } from "../../../src/approval/press-flow";
+import { isSaidLine, type Signing } from "../../../src/approval/signing";
 import type { EntryItem } from "../../../src/needs/view";
 import { EntryCard } from "../shared/EntryCard";
+import { SaidNote, SigningParts } from "./Signing";
 import { type ChallengeOptions, passkeyRequest, touchOf } from "./passkey";
 
 const mode: "approve" | "resume" = location.pathname.startsWith("/resume") ? "resume" : "approve";
@@ -28,6 +30,10 @@ function ApprovePage() {
   const [title, setTitle] = useState<string>(SAYS.loading);
   const [lines, setLines] = useState<string[]>([]);
   const [entries, setEntries] = useState<EntryItem[]>([]);
+  // A signing link's balances, handed-over items and the AI's note, in parts (the founder, 19 December 2026).
+  const [signing, setSigning] = useState<Signing | null>(null);
+  // A batch link's AI note, folded like the signing page's; undefined on a page that has none.
+  const [said, setSaid] = useState<string | null | undefined>(undefined);
   const [client, setClient] = useState("");
   const [progress, setProgress] = useState("");
   const [busy, setBusy] = useState(true);
@@ -43,6 +49,8 @@ function ApprovePage() {
       setTitle(!words?.heading ? t : /^(Approve|Sign) /.test(t) ? t.replace(/^(Approve|Sign) /, `${words.heading} `) : `${words.heading}: ${t}`);
       setLines(out.what.lines);
       setEntries(out.what.entries ?? []);
+      setSigning(out.what.signing ?? null);
+      setSaid(out.what.said);
       setClient(String(out.what.clientId ?? ""));
       setBusy(false);
     } catch (e) {
@@ -76,13 +84,16 @@ function ApprovePage() {
   };
 
   // With entries as cards, their text lines are not repeated; what is not an entry is kept.
-  const shown = entries.length ? lines.filter((l) => !entries.some((e) => l.startsWith(`${e.id}, `))) : lines;
+  // The note is folded below the entries, so it is not listed here as well.
+  const listed = said === undefined ? lines : lines.filter((l) => !isSaidLine(l));
+  const shown = entries.length ? listed.filter((l) => !entries.some((e) => l.startsWith(`${e.id}, `))) : listed;
   return (
     <main className="mx-auto flex max-w-2xl flex-col gap-3 p-4 font-sans text-base text-zinc-900">
       <span className="text-xs tracking-wide text-zinc-600">LEDGER DESK</span>
       <h1 className="m-0 text-xl font-semibold">{title}</h1>
-      <ul className="m-0 flex flex-col gap-1 pl-5">{shown.map((l) => <li key={l}>{l}</li>)}</ul>
+      {signing ? <SigningParts s={signing} /> : <ul className="m-0 flex flex-col gap-1 pl-5">{shown.map((l) => <li key={l}>{l}</li>)}</ul>}
       <section aria-label="Entries" className="flex flex-col gap-2">{entries.map((e) => <EntryCard key={e.id} e={e} documentHref={(sha256) => `/approve/document?${new URLSearchParams({ client, sha256 })}`} />)}</section>
+      {!signing && said !== undefined ? <SaidNote said={said} /> : null}
       <p id="progress" role="status" aria-live="polite" className="m-0 min-h-6 text-zinc-700">{progress}</p>
       <div><button id="go" type="button" className={strong} disabled={busy} onClick={press}>{words?.button ?? "Confirm with your passkey"}</button></div>
     </main>

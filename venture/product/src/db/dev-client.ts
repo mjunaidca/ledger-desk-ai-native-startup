@@ -47,11 +47,21 @@ export const oneCardBreak = (statements: SourceDocument[]): SourceDocument[] =>
  * The books hold the first bank payment twice, a day apart, so the bank account is lower than its statement by that
  * amount and "why doesn't the bank agree?" has a real line to name (step 21). The cost sits in owner's equity and
  * results, as the made-up books keep all their costs; every other account is unchanged.
+ *
+ * The copy's memo says whose copy it is (the founder, 19 December 2026: the AI's note listed "L1" and "L1-again" and
+ * read as one line shown twice). Our own ledger keeps the supplier on the entry, not the line, and the made-up month
+ * is one entry with none, so the "recorded twice" check (src/prove/explain.ts) cannot pair the two; without these
+ * words, every answer named two lines that each fit the difference and nothing said the second was a copy.
  */
 export function costTwice(books: BooksSeed): BooksSeed {
   const line = books.lines.find((l) => l.account === "10100");
   if (!line) throw new Error("The made-up books have no line in the bank account.");
-  const again = { ...line, id: `${line.id}-again`, date: new Date(Date.parse(`${line.date}T00:00:00Z`) + 86_400_000).toISOString().slice(0, 10) };
+  const again = {
+    ...line,
+    id: `${line.id}-again`,
+    date: new Date(Date.parse(`${line.date}T00:00:00Z`) + 86_400_000).toISOString().slice(0, 10),
+    memo: `${line.memo} (the same payment as line ${line.id}, entered a second time)`,
+  };
   return { ...books, accounts: books.accounts.map((a) => (a.account === "10100" ? { ...a, balance: money(cents(a.balance) + cents(line.amount)) } : a.account === "30000" ? { ...a, balance: money(cents(a.balance) - cents(line.amount)) } : a)), lines: [...books.lines, again] };
 }
 
@@ -177,3 +187,6 @@ export function ledgerRows(seed: BooksSeed): LedgerRows {
 // - A second made-up client (stage 8j) gets its own AI preparer, ai-<client ID>, as the first one does; one AI member per client.
 // - The 50.00 card break has no receipt in the records, so the AI preparer cannot draft an entry for it (draft_entry needs a document); it can only report it or ask.
 // - No close day is set, so the twice-daily schedule leaves the client alone; a person starts the month.
+// - The copy's memo gives the answer away to the AI preparer as well as the reviewer. That is accepted for made-up
+//   books, whose point is to be understood; a real client's duplicate carries no such words, and finding it there
+//   rests on the checks in src/prove/explain.ts. Clients already added keep the old memo ("Parts"); only new ones change.

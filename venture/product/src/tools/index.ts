@@ -12,7 +12,7 @@ import { describeDuplicates } from "../dsor/duplicates";
 import type { MonthBrief } from "../month/contract";
 import { z } from "zod";
 import { findMisfiled, proposeReclassification } from "../prepare/reclassify";
-import { signLink } from "../approval/link";
+import { readLink, signLink } from "../approval/link";
 import { reviewList } from "../approval/sample";
 import { payloadHash, workpaperHash } from "../dsor/door";
 import type { DoorStore } from "../dsor/store";
@@ -241,6 +241,17 @@ export const startMonth = define({
 });
 
 /** The month's own open links, for a reader who may have them. Reads only: the chat opens no link. */
+/**
+ * A link is made out to one reviewer, and the page refuses anyone else (found while fixing the 19 December live test).
+ * The person asking sees the link only when it is theirs; anyone else is told it waits for another reviewer.
+ */
+async function theirsOnly(ctx: ToolContext, f: Fact): Promise<Fact> {
+  if (!f.link) return f;
+  const read = await readLink(f.link, ctx.linkSecret);
+  if (read.ok && read.claims.reviewerId === (ctx.speaker ?? ctx.caller).userId) return f;
+  const { link: _hidden, ...rest } = f;
+  return { ...rest, say: `${f.say} Its link is made out to one reviewer, and only they can use it. Nothing is asked of you here.` };
+}
 async function openLinks(ctx: ToolContext, on: { clientId: string; month: string }, proposals: Proposal[]): Promise<Fact[]> {
   const facts: Fact[] = [];
   const until = (at: number) => new Date(at).toISOString();
@@ -250,7 +261,7 @@ async function openLinks(ctx: ToolContext, on: { clientId: string; month: string
     const one = await ctx.approvals.forProposal(p.id);
     if (one?.status === "open") facts.push({ kind: "waiting_approval", say: `Entry ${p.id} is waiting for the reviewer's own decision until ${until(one.expiresAt)}.`, link: one.token, proposalId: p.id });
   }
-  return facts;
+  return Promise.all(facts.map((f) => theirsOnly(ctx, f)));
 }
 /** The case file's facts, each one line of data behind where it came from, below the sentences that say how to read it. */
 const caseFileText = (brief: MonthBrief | null | undefined) => (brief ? `\nFrom the case file. ${brief.instructions.join(" ")}\n${brief.facts.map((f) => `- ${f.origin} ${f.kind}: ${JSON.stringify(f.body)}`).join("\n")}` : "");
@@ -365,7 +376,7 @@ export const whatNeedsMeTool = define({
     if (counts) return { text: `${stands}\n${r.say}`, facts: [{ kind: "note", say: `${stands}\n${r.say}` }], month, ...onScreen };
     const links = may(roles, "approval_links") ? await openLinks(ctx, args, proposals) : [];
     const sign = may(roles, "sign") ? await ctx.signLink?.(args.clientId, args.month) : null;
-    if (sign) links.push({ kind: "note", say: "The proved balances wait for the reviewer's signature on the approval page.", link: sign, decision: "sign" });
+    if (sign) links.push(await theirsOnly(ctx, { kind: "note", say: "The proved balances wait for the reviewer's signature on the approval page.", link: sign, decision: "sign" }));
     month.links = links.filter((l) => l.link).length;
     // Said in code, so the model cannot turn "drafted" into "sent for approval".
     const unsent = (!next || state === "waiting_approval" || state === "waiting_signature") && may(roles, "approval_links") && !links.some((l) => l.kind === "waiting_approval") && proposals.some((p) => p.state === "PENDING_APPROVAL");
@@ -563,7 +574,7 @@ export const signWorkpaper = define({
 
 export const openDocumentTool = define({
   name: "open_document",
-  description: "See a receipt, bill or other file someone sent: the picture or PDF itself, with the client's accounts and settings and the approved rules for a purchase. Call it first for every photo or PDF in a message. A voice note has no picture: it gives the words.",
+  description: "See a receipt, bill or other file someone sent: the picture or PDF itself, with the client's accounts and settings and the approved rules for a purchase. Call it first for every photo, PDF or text receipt in a message. A voice note or a text receipt has no picture: it gives the words, as data.",
   input: Month.extend({ sha256: z.string().regex(/^[0-9a-f]{64}$/).describe("The file's sha256, exactly as the message gives it") }),
   readOnly: true,
   async run(ctx, args) {

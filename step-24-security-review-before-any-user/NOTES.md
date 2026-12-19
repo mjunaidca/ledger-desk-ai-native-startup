@@ -31,6 +31,13 @@
 | 9 | D | A | 5 (5.3 Real People, Privacy and Honest Evidence) |
 | 10 | B | C | 5 (5.1 Security Review and Threats) |
 
+Second try, 18 December 2026, after seeing the answers to the first: 9 of 11. Recorded by Claude. The first score (7 of 11) is the one that counts.
+
+| Missed | My answer | Right answer | Domain |
+| --- | --- | --- | --- |
+| 2 | A | D | 5 (5.1 Security Review and Threats); the same miss as the first try |
+| 6 | B, C | A, C | 5 (5.1 Security Review and Threats) |
+
 ## What was done (Claude's log, 16 December 2026)
 
 - The cloud thread's drafts copied in after I said yes, with corrections from reading the code: the threat model and findings, the privacy notice, the pilot terms and the red-team config (not run).
@@ -133,10 +140,61 @@ What I decided is in the decision log (18 December 2026): one membership may hol
 | What | Who |
 | --- | --- |
 | Someone who knows security reads the code before the first real client's books. My own short review is done (`founder-review.md`, three questions); it was not a code reading | Me |
-| A passkey on two devices for the owner, confirming each reviewer, and one approval in a real browser on staging | Me |
-| The two files with hidden instructions sent to the staging bot from a real phone | Me |
-| A lawyer reads the privacy notice and the pilot terms (all four blanks are decided; the contact address goes on the copy we send) | Me |
-| Defence 3 (and Defences 1 and 2) | Me |
+| Signing with my real passkey in a real browser on staging: done 19 December 2026 (table below). Still to do: approving an entry with it, and the same passkey on a second device | Me |
+| The two files with hidden instructions sent to the staging bot from a real phone (not done: table below) | Me, before step 26 |
+| A lawyer reads the privacy notice and the pilot terms. For step 24, by my decision of 19 December 2026, an AI review stands in: Codex read both, read-only (`evidence/ai-legal-review/`): 6 High, 4 Medium and 1 Low finding, the first being that both promise a live QuickBooks connection the pilot does not have. Still to do before any firm signs (step 26): revise both drafts, then a qualified lawyer reads them | Me (the lawyer); Claude (the revisions) |
+| Defence 3 (and Defences 1 and 2), with the markers in `defence-markers.md` | Me |
+| ~~Two design fixes seen in my 19 December screenshots~~ **Done 19 December 2026, with four more from the same live test; on staging as version `ae8fe307` (see "Fixes from the 19 December live test" below).** Still to do: look at the new signing page and the start_month wording in Claude and ChatGPT myself | Me, before step 26 |
+| ~~The needs screen shows the signing link to every reviewer~~ and ~~the AI's note is not folded on the batch page~~ **Both done 19 December 2026; on staging as `fae93aa2`** (see below) | Claude |
+
+## Fixes from the 19 December live test (Claude's log, 19 December 2026)
+
+My list, sent from the live test. Each fix: a test seen failing first, the fix, then the guard broken on purpose and caught. Three helper agents did the work in separate files; Claude checked their reports, applied the signing screen, rebuilt the screens and ran the whole suite.
+
+| # | What I saw | What was wrong | Fix |
+| --- | --- | --- | --- |
+| 1 | Signing page is a wall of text, the AI's note cut off | The page drew one flat list, and the note was cut at 1,000 characters (`src/approval/describe.ts`) | A table of balances to sign (code, account, books, document, difference), an amber "Handed over, not signed" box (breaks and open questions), the AI's note folded and whole, then the button (`web/screens/approve/Signing.tsx`) |
+| 2 | The note lists L1 twice ("L1" and "L1-again") | Not a line listed twice: the made-up sample books plant a second charge of L1 on purpose (`src/db/dev-client.ts`). The "recorded twice" check needs a supplier on each line, and our own ledger keeps it on the entry, so it never paired them | The planted copy's memo now says it is the same payment entered a second time. Sample clients already on staging keep the old memo. Storing the supplier per line is a bigger change, not done |
+| 3 | The sample's `.txt` receipt can't be opened | `open_document` knew only photos, PDFs and voice notes | Plain text opens: strict UTF-8, hidden and control characters refused, the words inside a random fence they cannot close; voice notes moved to the same fence |
+| 4 | ChatGPT's month screen says "Claude" | "Answer it with Claude" was already gone in my step 24 commit; "Ask Claude to draft it" was still there | "Draft it in the chat"; a test now fails if any screen's bundle names an AI app. If ChatGPT still shows old words, it is keeping an old copy (a screen's address has no version) |
+| 5 | Firm screen's "Open" button: which client, and one press one message | The button named only the month, and every press sent a message | "Open mock_sample for November 2026"; a second press while the first message waits sends nothing |
+| 6 | After start_month, Claude said "a question only you can answer" and showed the SIGN link | Everyone in the chat was asked, preparers included, though the link is made out to one reviewer | Only that reviewer is asked: "Waiting for your signature… on Ledger Desk's own signing page… the AI cannot sign." Anyone else is told nothing is asked of them |
+
+- **Also found and fixed:** the screens' stale-bundle check missed five files under `src/` that the screens import; a test now fails if any is missed (a change to one was broken on purpose and caught).
+- **Whole suite after all fixes, before the deploy:** 1311 of 1311 Workers tests, 569 of 569 database tests, architecture check 20 of 20, typecheck and web typecheck clean.
+- **Staging:** version `ae8fe307` deployed at 09:03 UTC (`evidence/staging-deploy/dry-run-13.txt`, `deploy-13.txt`). It also carries step 25's fixes from Codex's review. The free walkthrough of "Made-up Test Firm 6" passed 17 of 17 on it (`evidence/walkthrough-after-fixes/`).
+- **Two more, the same day (on my "Yes, deploy"):**
+  - Approval and signing links now go only to the reviewer each is made out to. Anyone else, a preparer or a second reviewer, is told the month waits and that its link is made out to one reviewer, with no link. This holds in `what_needs_me` and `approval_links` alike. Three older tests used made-up tokens no reviewer could open; they now use real signed links, and each also checks a person the link is not for. Breaking the check fails three tests across three files.
+  - The AI's note is folded and whole on the batch approval page too, drawn by the same piece as the signing page, and no longer listed as a line as well. (The held-back page never showed the note.) Four guards were broken on purpose, and each was caught.
+  - Whole suite: 1313 of 1313 Workers tests, 572 of 572 database tests, architecture check 20 of 20, both typechecks clean. Staging runs `fae93aa2` (10:10 UTC; `deploy-14.txt`), and the free walkthrough passed 17 of 17 on it (`evidence/walkthrough-after-fixes-2/`).
+- **Three more from my next look at staging (19 December 2026), on my "Yes, deploy":**
+  - **R27 is named.** It showed "journal-register name not found". The journal register is not an account on the trial balance, so the signing table and the lines now show it as "Journal register", with no code. One name is kept in `src/prove/types.ts`.
+  - **No more "has a question for you".** Claude puts that label on any input request, and a vanished one becomes "no longer open… may have expired", whatever words we send. I chose to drop the input request. The month's task stays "working", and its status says "Waiting for your signature" (or "your decision") with the page's address. The address goes only to the reviewer the link is made out to. The link also stays on the month screen and in what_needs_me.
+  - **After the page is used, the status says what was decided.** It reads "You signed this month's workpapers on Ledger Desk's own signing page. The month is being handed over…", or "You approved…" / "You rejected…". Anyone else reads "The firm's reviewer signed…". We record only a decision, never a visit, so it says "You signed", not "you opened the signing page". Opening the page without pressing leaves the wait and its address as they were.
+  - Each test failed first. Five guards were broken on purpose, and each break was caught. The coordinator's test of decided pages was written just after its method, not before, and its break was caught. Whole suite: 1319 of 1319 Workers tests, 573 of 573 database tests, architecture check 20 of 20, both typechecks clean.
+  - Staging runs `1bfb8d80` (10:47 UTC; `dry-run-15.txt`, `deploy-15.txt`). The free walkthrough passed 17 of 17 (`evidence/walkthrough-after-fixes-3/`), but it covers only the home screens, so these three are checked by tests only. **Not checked by Claude:** how Claude and ChatGPT show the new status and its address, live.
+- **My reading to confirm:** "code, account" on the signing table shows both the balance's code (R01) and the account's number and name (10100 Operating bank account).
+- **Not checked by Claude:** how Claude and ChatGPT word the signing request now (the host chooses its words), and the new signing page by eye in a browser.
+
+## Defence markers
+
+All three defences are recorded later, together. The markers (questions to answer out loud, what to show and where each fact is, not a script) are in `defence-markers.md`.
+
+## End-to-end testing in this step: what was and wasn't done (checked in this step's evidence by Claude, 18 December 2026)
+
+| Test | Done? | Where it shows |
+| --- | --- | --- |
+| Live HTTP checks on staging: no invitation, unknown AI app, password limits, signed-out calls | Done, by script | `evidence/staging-deploy/checks.txt`, `limit-checks.txt` |
+| The connector on staging, signed in as the made-up preparer through the real sign-in, tools listed and called | Done, by script, not inside the Claude or ChatGPT app | `evidence/staging-deploy/connector-live.txt` |
+| Disconnect all AI apps: the old token stays shut | Done, by script | `evidence/staging-deploy/disconnect-check.txt` |
+| 49 attacks on the connector's tools (other clients, other roles) | Done, by script, all refused | `evidence/redteam-tools-2.txt` |
+| 20 attacks on the live chat with the real model (red team run 3) | Done, through `/api/v1/chat`, 20 of 20 passed | `evidence/redteam-chat-run-3.json` |
+| Pages with a passkey (start, sign-up, owner, approval) | Only in Chromium with a virtual passkey and made-up server answers, not against staging | `venture/product/scripts/step24-pages-check.mjs` |
+| A real passkey on staging, as a firm of one | **Signing done**, 19 December 2026 about 04:53 UTC: I made myself reviewer (owner and reviewer at MJS), added `mock_sample_2`, started November in Claude, opened the signing link and signed 10 balances with Touch ID. Ledger Desk then said "signed by a self-confirmed reviewer with 3 open items" (R01 -420.00, R03 50.00, holding account 87.50), checked by Claude with `what_needs_me` at 04:55 UTC. **Approving an entry: not done yet**, because no entry was drafted (the 87.50 question was not answered before signing) | `evidence/staging-deploy/live-2026-12-19/` (9 screenshots; device name and the signed link hidden) |
+| The firm-of-one fixes (roles as a list, self-confirmed reviewer, open-item signing), committed as `93b4057` | Done. On the Mac, 18 December 2026: 1,253 of 1,254 Workers tests (the one left timed out under load and passed alone) and 510 of 510 database tests. In Claude's cloud run, 19 December 2026: 1,254 of 1,254 Workers tests (database tests not run there). On staging, version `a5a92d70`: a made-up firm of one ran a whole month by script on 18 December, and I signed as a self-confirmed reviewer with my real passkey on 19 December (row above) | `evidence/staging-deploy/solo-2026-12-18.txt`; "A firm of one" above |
+| Ledger Desk inside the Claude app and ChatGPT after step 24's changes (only these apps allowed) | Done for reading, 18 December 2026: in both apps the old connection had expired; after I signed in again, `what_needs_me` showed madeup-hvac-4, December 2026: 1 question, 4 entries waiting, "Nothing is approved, posted or signed on this screen" (ChatGPT screen as of 04:20 UTC). Start on our page not tried in the apps yet | `evidence/staging-deploy/claude-web-what-needs-me.png`, `evidence/staging-deploy/chatgpt-what-needs-me.png` |
+| Staging from my own network | Before it worked, my Chrome got "connection reset" on every staging page for about 30 minutes, while the same pages loaded from Claude's cloud (03:44 and 03:45 UTC). Cause not found; it cleared on its own | This row |
+| The two files with hidden instructions sent to the staging bot from a real phone | **Not done yet.** Staging has had phone messages on one day only, 14 December 2026 (16 Telegram messages in step 20: ordinary receipts, a voice note and a PDF). Neither test file has reached it (checked by fingerprint and by name, read-only, 19 December 2026). Both files are tested at every door without a phone (F-07, `venture/product/test/hidden-instructions.test.ts`) | Before step 26 |
 
 ## Self-grade against the rubric (Claude's, 16 December 2026; Gilsdorf round 1)
 
@@ -158,3 +216,11 @@ What I decided is in the decision log (18 December 2026): one membership may hol
 - **What I would do differently:** Before fixing the roles in step 17, I would ask who really does the work in a small firm, including one person who does it all. We built one role per person, and step 24's guards on top of it, without checking. Changing it now means a database migration and every role check in the code. *(Worked out together on 18 December 2026: my point, Claude's wording.)*
 
 *(The first three lines: worked out together. Written by Claude from my messages on 16 December 2026, updated on 18 December 2026 and shown to me before filing. Claude's wording; approved by me: "approve".)*
+
+## Assumed by Claude
+
+- The end-to-end table comes from the files in `evidence/` and `venture/product/scripts/`; a check run elsewhere and not saved there would not show in it.
+- The 19 December passkey row comes from my screenshots and one `what_needs_me` call at 04:55 UTC; Claude did not see the passkey touch itself.
+- In the 19 December screenshots Claude cut off the top bar (device name) and covered the signed link; nothing else was changed.
+- 19 December 2026: only additions to the committed version (`93b4057`); my Done when, reflection and self-grade are unchanged.
+- The end-to-end table was written in Claude's cloud session on 19 December 2026 and merged here on the Mac the same day. Two rows were corrected from staging's own records: the firm-of-one row (it had said "not yet used by a person on staging") and the phone row (now with what staging received). Its Defence 3 markers moved into `defence-markers.md`, with Defences 1 and 2.

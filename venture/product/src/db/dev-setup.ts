@@ -26,6 +26,9 @@ export const PARTS = [
   { name: "the wall around those two", file: "src/auth/step24.sql", marker: `SELECT has_table_privilege('ledger_auth', '"reviewerCheck"', 'SELECT') AS there` },
   // Step 24 (founder's decision, 18 December 2026): roles are a list. A fresh door_members has the column already.
   { name: "roles as a list (step 24)", file: "src/dsor/records/roles-list.sql", marker: "SELECT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema = 'public' AND table_name = 'door_members' AND column_name = 'roles') AS there" },
+  // Step 25: one row per job, per model call, per entry a job proposed and per outcome, and the report's read-only role.
+  // Its last object is the marker, so a part stopped halfway (it cannot be: one transaction) would not read as there.
+  { name: "usage rows and the weekly report (step 25)", file: "src/usage/schema.sql", marker: "SELECT EXISTS (SELECT 1 FROM pg_proc WHERE proname = 'usage_activated_firms') AS there" },
 ] as const;
 
 /**
@@ -83,3 +86,4 @@ export async function setUpDatabase(q: Q, read: (path: string) => string, passwo
 // Assumed by Claude:
 // - A part whose first table or function exists is complete, because each part is applied in one transaction.
 // - The founder's owner login on Neon may create roles (Neon's owner role has CREATEROLE through neon_superuser).
+// - Step 25: the usage part's marker is its last function, so a part found half there cannot read as there.

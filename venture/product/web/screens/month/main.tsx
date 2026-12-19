@@ -135,7 +135,8 @@ function MonthScreen() {
           {m.untouched.map((d) => (
             <article key={d.sha256} className={`${card} flex flex-wrap items-center justify-between gap-3`}>
               <span>{d.name} <span className={muted}>· arrived, not looked at</span></span>
-              <button type="button" className={quiet} onClick={() => lookAt(d)}>Ask Claude to draft it</button>
+              {/* Neutral words (founder, 19 December 2026): the same screen runs in Claude, ChatGPT and others. */}
+              <button type="button" className={quiet} onClick={() => lookAt(d)}>Draft it in the chat</button>
             </article>
           ))}
         </section>

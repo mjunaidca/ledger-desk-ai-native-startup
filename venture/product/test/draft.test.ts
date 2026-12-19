@@ -118,7 +118,9 @@ describe("open_document: the AI sees the file, the client's accounts and the app
     ["a client the caller is not assigned to", () => open(AI, CLIENT_2)],
     ["a document this client never sent", () => open(AI, CLIENT_1, "c".repeat(64))],
     ["a file that is gone", () => open(AI, CLIENT_1, SHA, null)],
-    ["a file that is no picture or PDF", () => open(AI, CLIENT_1, SHA, new TextEncoder().encode("hello"))],
+    // 19 December 2026 (the founder's item 3): this was the bytes of "hello". Plain text now opens as a text receipt
+    // (test/sample-receipt.test.ts), so the refusal is shown with bytes that are no picture, PDF, text or voice note.
+    ["a file that is no picture, PDF or text", () => open(AI, CLIENT_1, SHA, Uint8Array.from([0x50, 0x4b, 0x03, 0x04, 0x00, 0xff]))],
   ])("refuses %s", async (_n, run) => {
     expect((await run()).ok).toBe(false);
   });
