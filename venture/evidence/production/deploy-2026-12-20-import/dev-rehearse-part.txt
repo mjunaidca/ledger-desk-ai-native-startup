@@ -1,0 +1,6 @@
+# Database part tried on the dev branch (staging's database) in one transaction, then rolled back. Sat Dec 19 20:56:07 UTC 2026
+Branch br-steep-glitter-aw94ew1n (dev): confirmed.
+bringing a client's month in (step 26): ran inside the transaction; its marker says there
+Rolled back.
+bringing a client's month in (step 26): after the rollback, not there, as before
+No role was left behind.

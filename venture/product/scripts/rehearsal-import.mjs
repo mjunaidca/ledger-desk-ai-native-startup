@@ -113,7 +113,8 @@ try {
       if (r.status !== 201) fail(`The package was not brought in: ${body.error ?? r.body.slice(0, 300)}`);
       log(`brought in: ${body.clientId} ${body.month}, ${body.fingerprint}; ${body.totals.entries} entries, ${body.totals.ledgerLines} ledger lines; ${body.flags.length} flags`);
       for (const f of body.flags) log(`  flag: ${f}`);
-      console.log(`\nReady for you to press: open ${BASE}/ signed in as yourself, in rehearsal firm 1. Under "Packages waiting for\nyou to confirm", check what it shows against the package, then confirm it with your passkey.\n`);
+      if (TARGET === "production") console.log(`\nReady for you to press: open ${BASE}/ signed in as yourself, in rehearsal firm 1. Under "Packages waiting for\nyou to confirm", check what it shows against the package, then confirm it with your passkey.\n`);
+      else log("next: confirm-package (the made-up reviewer presses the button on staging)");
     }
     if (move === "status") {
       const r = await prep.api(`/api/v1/imports/${CLIENT.clientId}`);

@@ -1,0 +1,6 @@
+20:49:58 Rehearsal with an AI-played client, not a pilot. staging: https://ledger-desk-staging.mr-junaid-ca.workers.dev, firm "Made-up Test Firm 8", move start.
+20:50:00 preparer: signed in
+20:50:03 start: 202 {"started":true,"workflowId":"close-OLYK2aLSI1Dnh4zt97JC7IP5wL8vDvJG-copperleaf-2026-10-32"}
+
+Started. When its approval and signing links are ready they show on https://ledger-desk-staging.mr-junaid-ca.workers.dev/ under the month, for you only.
+

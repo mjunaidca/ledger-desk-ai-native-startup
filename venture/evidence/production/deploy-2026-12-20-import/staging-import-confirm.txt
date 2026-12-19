@@ -1,0 +1,3 @@
+20:49:41 Rehearsal with an AI-played client, not a pilot. staging: https://ledger-desk-staging.mr-junaid-ca.workers.dev, firm "Made-up Test Firm 8", move confirm-package.
+20:49:42 reviewer: signed in
+20:49:47 reviewer: confirmed the package with their passkey (made-up reviewer, staging)

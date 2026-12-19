@@ -1,0 +1,13 @@
+20:43:52 Rehearsal with an AI-played client, not a pilot. staging: https://ledger-desk-staging.mr-junaid-ca.workers.dev, firm "Made-up Test Firm 8", move upload.
+20:43:56 preparer: signed in
+20:43:58 package: 17 files, 40982 bytes, reviewer: ld-test-reviewer@example.test (A7pAujQ4alfP5XQPOBBOJ7wG75C0npPV)
+20:44:12 upload: 201 in 14128 ms
+20:44:12 brought in: copperleaf 2026-10, sha256:c477fadc2e00dfa7611dac8edbc6e7368906bed0a136e490d241c777004fa518; 137 entries, 287 ledger lines; 4 flags
+20:44:12   flag: 12100 Materials stock: Flag: 12100 is the chart's materials stock; a distributor's stock for sale is a larger, different thing. For the expert.
+20:44:12   flag: 40500 Equipment and parts sales without installation: Flag: the approved chart is for trades contractors; a distributor's product sales have no base account of their own (B2.4). For the expert.
+20:44:12   flag: 51100 Job materials and equipment installed: Flag: the approved chart has job cost (B2.5) but no cost of goods sold for a distributor; B4.1.6 bars a new base account without a rule change. For the expert.
+20:44:12   flag: 61200 Office and administrative wages: Flag: all 45 staff (warehouse, drivers, office) put here because the chart has no distributor labor account. For the expert.
+
+Ready for you to press: open https://ledger-desk-staging.mr-junaid-ca.workers.dev/ signed in as yourself, in rehearsal firm 1. Under "Packages waiting for
+you to confirm", check what it shows against the package, then confirm it with your passkey.
+

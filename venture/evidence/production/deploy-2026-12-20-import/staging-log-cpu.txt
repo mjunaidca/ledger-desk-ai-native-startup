@@ -1,0 +1,15 @@
+# Staging's Worker log (wrangler tail, JSON) for the whole check on version 204788fe, 20 December 2026.
+# Cloudflare's own cpuTime and wallTime per request, in ms. Paths only: no query strings, links or bodies.
+requests seen: 477; outcomes: {'ok': 477}
+with an exception: 0; error logs: 0
+
+Every import call:
+  POST /api/v1/imports                          cpu   48 ms   wall  13704 ms   ok
+  GET /api/v1/imports/copperleaf                cpu   20 ms   wall    147 ms   ok
+  GET /api/v1/imports/mock_sample_2             cpu   17 ms   wall    128 ms   ok
+  GET /api/v1/imports/mock_sample               cpu   26 ms   wall    147 ms   ok
+  GET /api/v1/imports/copperleaf                cpu   40 ms   wall    223 ms   ok
+  POST /api/v1/imports/copperleaf/confirm       cpu   29 ms   wall    260 ms   ok
+  GET /api/v1/imports/copperleaf                cpu   17 ms   wall    142 ms   ok
+
+All requests in the check: CPU median 15 ms, max 380 ms, over 10 ms: 298 of 477, every one 'ok'.
