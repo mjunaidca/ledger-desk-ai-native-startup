@@ -1,6 +1,7 @@
 // What the approval page shows before a passkey is touched (step 20, stage 8k, 14 December 2026).
 // Found in the first live month on staging: the signing page asked a reviewer to sign without showing the
 // balances, the break left out or what the AI preparer said. Pure: the app reads the month, this words it.
+import type { OpenQuestion } from "../month/end-state";
 import type { Proposal } from "../dsor/types";
 import { otherMonth, type Workpaper } from "../prove/types";
 import { entryItem, type EntryDocument, type EntryItem } from "../needs/view";
@@ -14,8 +15,27 @@ export interface MonthRead {
   said?: string;
   /** The client's documents, each with who sent it (step 24, F-20). */
   documents?: Array<EntryDocument & { documentId: string }>;
+  /** Holding-account lines nobody has placed yet (the founder's decision, 18 December 2026). Their accounts are not signed. */
+  openQuestions?: OpenQuestion[];
+  /** Every holding account not signed now, from the same check as the month (Codex's second review). */
+  held?: string[];
+  /** Holding accounts with an amount left from an earlier month. */
+  notEmpty?: Array<{ account: string; balance: string }>;
+  /** Why the holding accounts could not be checked, when they could not. */
+  holdingNotChecked?: string;
   /** The client's account names by code. */
   accounts?: Record<string, string>;
+  /**
+   * Step 24 (founder's decision, 18 December 2026): each entry's reporter (Proposal.reportedBy) in words, by user ID,
+   * named by the app as it names a document's sender: "Name (roles)", or "someone no longer in the firm".
+   */
+  reporters?: Record<string, string>;
+}
+
+/** The line beside an entry a person reported. It does not start with the entry's ID and a comma: the page hides those once it draws the entry's card. */
+function reportedLine(p: Proposal, m: MonthRead): string[] {
+  if (p.reportedBy === undefined) return [];
+  return [`Entry ${p.id}. Reported by ${m.reporters?.[p.reportedBy] ?? "a person whose name was not looked up"}.`];
 }
 
 /** The newest workpaper for each balance. */
@@ -70,9 +90,11 @@ export function describeLink(c: LinkClaims, m: MonthRead): Described {
   const where = `${c.month}, client ${c.clientId}`;
   if (c.target.kind === "workpapers") {
     const papers = newest(m.workpapers);
-    const ready = papers.filter((w) => signable(w) && !w.signedBy);
+    const questions = m.openQuestions ?? [];
+    const held = new Set([...(m.held ?? []), ...questions.map((q) => q.account)]);
+    const ready = papers.filter((w) => signable(w) && !w.signedBy && !held.has(w.account));
     const signed = papers.filter((w) => w.signedBy);
-    const out = papers.filter((w) => !w.signedBy && !signable(w));
+    const out = papers.filter((w) => !w.signedBy && !ready.includes(w));
     const drafted = m.proposals.filter((p) => p.clientId === c.clientId && p.month === c.month);
     return {
       clientId: c.clientId,
@@ -81,6 +103,9 @@ export function describeLink(c: LinkClaims, m: MonthRead): Described {
         ready.length === 1 ? "You sign 1 balance that agrees with its document:" : `You sign ${ready.length} balances that agree with their documents:`,
         ...ready.map(paperLine),
         ...(out.length ? ["Not part of this signature, handed over as they are:", ...out.map(paperLine)] : []),
+        ...(questions.length ? ["Open questions, handed over with the month as open items:", ...questions.map((q) => `Holding account ${q.account}, ${q.amount}: ${q.question}`)] : []),
+        ...(m.notEmpty ?? []).map((a) => `Holding account ${a.account} is not empty (${a.balance}), with no line of this month to ask about: an amount left from an earlier month. Handed over as an open item.`),
+        ...(m.holdingNotChecked ? [`${m.holdingNotChecked}. Their balances are not part of this signature.`] : []),
         ...(signed.length ? [`Already signed: ${signed.map((w) => w.recon).join(", ")}.`] : []),
         saidLine(m.said),
         drafted.length ? `Entries drafted this month: ${drafted.length} (${drafted.map((p) => `${p.id} ${p.state}`).join(", ")}).` : "Entries drafted this month: none.",
@@ -93,7 +118,7 @@ export function describeLink(c: LinkClaims, m: MonthRead): Described {
     return {
       clientId: c.clientId,
       title: `Approve the month's entries: ${where}`,
-      lines: [`${plural(waiting.length, "entry waits", "entries wait")} in this batch:`, ...waiting.map(entryLine), saidLine(m.said)],
+      lines: [`${plural(waiting.length, "entry waits", "entries wait")} in this batch:`, ...waiting.flatMap((p) => [entryLine(p), ...reportedLine(p, m)]), saidLine(m.said)],
       entries: waiting.map((p) => evidenced(p, m)),
     };
   }
@@ -102,7 +127,7 @@ export function describeLink(c: LinkClaims, m: MonthRead): Described {
   return {
     clientId: c.clientId,
     title: `One entry held back: ${where}`,
-    lines: p ? [entryLine(p), `Held back because: ${p.exceptionReasons.join(", ") || "not given"}.`] : [`Entry ${id} is not in this month's record. Do not approve; tell us.`],
+    lines: p ? [entryLine(p), ...reportedLine(p, m), `Held back because: ${p.exceptionReasons.join(", ") || "not given"}.`] : [`Entry ${id} is not in this month's record. Do not approve; tell us.`],
     entries: p ? [evidenced(p, m)] : [],
   };
 }

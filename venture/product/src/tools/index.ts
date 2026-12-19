@@ -4,6 +4,8 @@
 // and it decides nothing: authority is the door's. Who may use a tool is one table, src/auth/roles.ts.
 // Step 20 (main decision C+, 14 December 2026): the chat drives the month and only the month's
 // Workflow writes to the books, so no tool here posts, approves, signs or signs a link for a batch.
+import { openItemsOf, selfSignedOf, signedWith } from "../month/end-state";
+import { nextStep, type MonthState } from "../needs/next-step";
 import { capLists, landOn, type MonthView } from "../needs/view";
 import { describeChange } from "../dsor/category";
 import { describeDuplicates } from "../dsor/duplicates";
@@ -17,7 +19,7 @@ import type { DoorStore } from "../dsor/store";
 import type { AccountBalance, Caller, Door, DoorErr, Proposal } from "../dsor/types";
 import { draftEntry } from "../draft/entry";
 import { openDocument } from "../draft/open";
-import { type Action, may } from "../auth/roles";
+import { type Action, aRoleWords, hasRole, may, whoMay } from "../auth/roles";
 import { askBooks, QUESTIONS } from "../books/ask";
 import { totalsOnly, withoutPay } from "../books/pay";
 import { whatNeedsMe } from "../needs/needs";
@@ -113,6 +115,8 @@ export interface ToolContext {
   drafted?(proposalId: string): Promise<string | undefined>;
   /** What the case file says about the month this conversation is about. Null for any other, or when it has none. */
   brief?(clientId: string, month: string): Promise<MonthBrief | null>;
+  /** The month's state from its case file (step 24): "not_started" when it has none, "unknown" for a month this conversation cannot see. */
+  monthState?(clientId: string, month: string): Promise<MonthState>;
   /**
    * Starts the month's Workflow (step 20, C+). The face checks the person's role and assignment again
    * before it starts anything. Absent where no Workflow can be started: then no month starts here.
@@ -144,16 +148,31 @@ const paper = (w: Workpaper) =>
   `, difference ${w.difference}, ${w.status.replace(/_/g, " ")}${w.draft ? ", draft: built on a reported figure" : ""}${w.booksMoved ? ", the books have moved since" : ""}${w.signedBy ? `, signed by ${w.signedBy}` : ""}`;
 
 /** True when the person being answered may see totals only. Read from our own records; the month's own worker, with nobody to answer, sees all. */
-const seesTotalsOnly = async (ctx: ToolContext) => Boolean(ctx.speaker) && totalsOnly((await ctx.store.member(ctx.speaker!.firmId, ctx.speaker!.userId))?.role);
+const seesTotalsOnly = async (ctx: ToolContext) => Boolean(ctx.speaker) && totalsOnly((await ctx.store.member(ctx.speaker!.firmId, ctx.speaker!.userId))?.roles);
 
 /** One note for each balance that does not agree or has no document, so the reply always carries it. */
 const breakNotes = (workpapers: Workpaper[]): Fact[] => workpapers.filter((w) => w.status !== "proved").map((w) => ({ kind: "note", say: `Not agreed: ${paper(w)}.` }));
 
-function stage(proposals: Proposal[], workpapers: Workpaper[], begun = false): string {
+const has = (proposals: Proposal[], ...states: string[]) => proposals.some((p) => states.includes(p.state));
+
+/** Step 24: who acts next and when, from the month's own state. Null where nothing new can be said truly. */
+async function nextFor(ctx: ToolContext, args: { clientId: string; month: string }, proposals: Proposal[]) {
+  const state: MonthState = ctx.monthState ? await ctx.monthState(args.clientId, args.month) : "unknown";
+  const closeDay = state === "not_started" ? (await ctx.store.closeDays(ctx.caller.firmId)).find((c) => c.clientId === args.clientId)?.closeDay : undefined;
+  // The founder's decision (18 December 2026): an ended month says how many items it handed over open.
+  const brief = state === "finished" ? await ctx.brief?.(args.clientId, args.month) : null;
+  const openItems = brief ? openItemsOf(brief.facts) : null;
+  const selfSigned = brief ? selfSignedOf(brief.facts) : false;
+  const next = has(proposals, "OUTCOME_UNKNOWN", "EXECUTING") ? null : nextStep({ month: args.month, now: ctx.now(), waiting: proposals.filter((p) => p.state === "PENDING_APPROVAL").length, state, closeDay, openItems, selfSigned });
+  return { state, next, ended: state === "finished" ? signedWith(openItems, selfSigned) : null };
+}
+
+function stage(proposals: Proposal[], workpapers: Workpaper[], begun = false, next?: { stage: string } | null, ended?: string | null): string {
   const has = (...states: string[]) => proposals.some((p) => states.includes(p.state));
+  if (ended) return ended;
   if (workpapers.length === 0 && proposals.length === 0) return begun ? "under way, and the balances are not proved yet" : "not started";
   if (has("OUTCOME_UNKNOWN", "EXECUTING")) return "posting: it is not known whether an entry reached the books";
-  if (has("PENDING_APPROVAL")) return "waiting for approval";
+  if (has("PENDING_APPROVAL")) return next?.stage ?? "waiting for approval";
   if (has("APPROVED")) return "approved, not yet posted";
   if (workpapers.some((w) => w.status !== "proved" || otherMonth(w))) return "proved with breaks";
   return workpapers.every((w) => w.signedBy) && workpapers.length > 0 ? "signed" : "ready to sign";
@@ -266,9 +285,10 @@ export const monthStatus = define({
     // Asked only after the door has let this caller see the month.
     const brief = await ctx.brief?.(args.clientId, args.month);
     const file = caseFileText(brief);
+    const { next, ended } = await nextFor(ctx, args, proposals);
     const count = (state: string) => proposals.filter((p) => p.state === state).length;
     return {
-      text: `${args.month}: ${stage(proposals, workpapers, Boolean(brief))}. Workpapers: ${workpapers.length}, of which ${workpapers.filter((w) => w.status === "proved").length} proved and ${workpapers.filter((w) => w.signedBy).length} signed. Entries: ${count("PENDING_APPROVAL")} waiting for approval, ${count("APPROVED")} approved, ${count("COMMITTED")} posted, ${count("HANDED_OVER")} handed over as a file, ${count("REJECTED")} rejected, ${count("EXPIRED")} expired, ${count("OUTCOME_UNKNOWN") + count("EXECUTING")} with an unknown outcome.${file}`,
+      text: `${args.month}: ${stage(proposals, workpapers, Boolean(brief), next, ended)}.${next ? ` ${next.say}` : ""} Workpapers: ${workpapers.length}, of which ${workpapers.filter((w) => w.status === "proved").length} proved and ${workpapers.filter((w) => w.signedBy).length} signed. Entries: ${count("PENDING_APPROVAL")} waiting for approval, ${count("APPROVED")} approved, ${count("COMMITTED")} posted, ${count("HANDED_OVER")} handed over as a file, ${count("REJECTED")} rejected, ${count("EXPIRED")} expired, ${count("OUTCOME_UNKNOWN") + count("EXECUTING")} with an unknown outcome.${file}`,
       facts: [],
     };
   },
@@ -329,24 +349,26 @@ export const whatNeedsMeTool = define({
     if (!view.ok) return refused(view);
     const { proposals, workpapers } = view.value;
     const who = ctx.speaker ?? ctx.caller;
-    const role = (await ctx.store.member(who.firmId, who.userId))?.role;
+    // Step 24 (founder's decision, 18 December 2026): roles are a list, from our own records.
+    const roles = (await ctx.store.member(who.firmId, who.userId))?.roles ?? [];
     const brief = await ctx.brief?.(args.clientId, args.month);
-    const stands = `${args.month}: ${stage(proposals, workpapers, Boolean(brief))}.`;
+    const { state, next, ended } = await nextFor(ctx, args, proposals);
+    const stands = `${args.month}: ${stage(proposals, workpapers, Boolean(brief), next, ended)}.${next ? ` ${next.say}` : ""}`;
     // The client's own contact hears where the month stands, and no figure or question of the firm's.
-    if (role === "client") return { text: stands, facts: [{ kind: "note", say: stands }] };
+    if (hasRole(roles, "client")) return { text: stands, facts: [{ kind: "note", say: stands }] };
     const counts = await seesTotalsOnly(ctx);
     const r = await whatNeedsMe({ door: ctx.door, store: ctx.store }, ctx.caller, args, counts);
     if (!r.ok) return refused(r);
-    const month: MonthView = capLists({ view: "month", clientId: args.clientId, month: args.month, stage: stage(proposals, workpapers, Boolean(brief)), land: landOn(role, r.view.counts), role: role ?? null, totalsOnly: counts, asOf: ctx.now().toISOString(), links: 0, ...r.view });
+    const month: MonthView = capLists({ view: "month", clientId: args.clientId, month: args.month, stage: stage(proposals, workpapers, Boolean(brief), next, ended), ...(next ? { next: next.say } : {}), land: landOn(roles, r.view.counts), roles: [...roles], totalsOnly: counts, asOf: ctx.now().toISOString(), links: 0, ...r.view });
     // Our own chat has no screen. In another company's AI app the month may also show as a screen, which already says all of it.
     const onScreen = ctx.viaApp ? { next: "If the person can see Ledger Desk's month screen for this month, it already shows all of this: say only where the month stands, in one line. If not, give them the list." } : {};
     if (counts) return { text: `${stands}\n${r.say}`, facts: [{ kind: "note", say: `${stands}\n${r.say}` }], month, ...onScreen };
-    const links = may(role, "approval_links") ? await openLinks(ctx, args, proposals) : [];
-    const sign = may(role, "sign") ? await ctx.signLink?.(args.clientId, args.month) : null;
+    const links = may(roles, "approval_links") ? await openLinks(ctx, args, proposals) : [];
+    const sign = may(roles, "sign") ? await ctx.signLink?.(args.clientId, args.month) : null;
     if (sign) links.push({ kind: "note", say: "The proved balances wait for the reviewer's signature on the approval page.", link: sign, decision: "sign" });
     month.links = links.filter((l) => l.link).length;
     // Said in code, so the model cannot turn "drafted" into "sent for approval".
-    const unsent = may(role, "approval_links") && !links.some((l) => l.kind === "waiting_approval") && proposals.some((p) => p.state === "PENDING_APPROVAL");
+    const unsent = (!next || state === "waiting_approval" || state === "waiting_signature") && may(roles, "approval_links") && !links.some((l) => l.kind === "waiting_approval") && proposals.some((p) => p.state === "PENDING_APPROVAL");
     const say = `${stands}\n${r.say}${unsent ? "\n\nNo approval link is open here: the reviewer has not been asked yet, or was asked in another conversation." : ""}`;
     return { text: `${say}${ctx.viaApp ? "" : caseFileText(brief)}`, facts: [{ kind: "note", say }, ...links], month, ...onScreen };
   },
@@ -393,14 +415,19 @@ export const answerQuestionTool = define({
 /** A person's answer about a line in a holding account drafts the move itself (D3.16). The reviewer still decides it. */
 async function moveLine(ctx: ToolContext, person: Caller, args: { clientId: string; month: string; questionId: string; answer: string; moveTo: { account: string; sha256: string } | null }): Promise<ToolResult> {
   const say = (text: string, drafted = false): ToolResult => ({ text, facts: [{ kind: drafted ? "drafted" : "note", say: text }] });
-  const role = (await ctx.store.member(person.firmId, person.userId))?.role;
-  if (!may(role, "reclassify_line")) return say("Moving a line is a preparer's work, so the reviewer who decides it did not prepare it. Ask a preparer to answer this one. Nothing was drafted.");
+  const roles = (await ctx.store.member(person.firmId, person.userId))?.roles;
+  // Step 24 (founder's decision, 18 December 2026): a reviewer may report facts too, so a reviewer's answer moves a line
+  // as a preparer's does. The AI drafts the move (the door proposes as ctx.caller) and a reviewer decides it, so rule
+  // 0.3.1 holds. A viewer, an owner or admin who is not a reviewer, and a client contact are still refused.
+  if (!may(roles, "reclassify_line")) return say(`Only ${whoMay("reclassify_line")} may ask for a line to be moved: the AI drafts the move and a reviewer decides it. Nothing was drafted.`);
   if (!args.moveTo) return say("Which account does this line belong to, and which document shows it? Nothing was drafted.");
   const doc = await ctx.store.receivedDocument(ctx.caller.firmId, args.clientId, args.moveTo.sha256);
   if (!doc) return say("No document with that fingerprint was received for this client. Send the document first. Nothing was drafted.");
   const r = await proposeReclassification({ door: ctx.door, store: ctx.store, rulebookVersion: ctx.rulebookVersion }, ctx.caller, {
     clientId: args.clientId, month: args.month, lineId: args.questionId.slice("line:".length), toAccount: args.moveTo.account, reason: args.answer,
     document: { name: doc.name, mediaType: "application/octet-stream", sha256: doc.sha256 },
+    // Step 24 (founder's decision, 18 December 2026): the person who answered reported the fact behind the move.
+    reportedBy: person.userId,
   });
   return say([r.proposal ? `Proposed as ${r.proposal.id}, waiting for the reviewer's own approval. Nothing is posted until then.` : "Not proposed.", ...r.questions, await toldMonth(ctx, r.proposal?.id)].filter(Boolean).join("\n"), Boolean(r.proposal));
 }
@@ -422,9 +449,9 @@ export const askBooksTool = define({
   async run(ctx, args) {
     // What is shown depends on the role in our own records, never on what the caller claims.
     const who = ctx.speaker ?? ctx.caller;
-    const role = (await ctx.store.member(who.firmId, who.userId))?.role;
-    if (!role) return { text: "This person is not a member of the firm.", facts: [{ kind: "refused", say: "This person is not a member of the firm." }] };
-    const r = await askBooks({ door: ctx.door, store: ctx.store }, ctx.caller, args, role);
+    const member = await ctx.store.member(who.firmId, who.userId);
+    if (!member) return { text: "This person is not a member of the firm.", facts: [{ kind: "refused", say: "This person is not a member of the firm." }] };
+    const r = await askBooks({ door: ctx.door, store: ctx.store }, ctx.caller, args, member.roles);
     return { text: r.say, facts: [{ kind: "note", say: r.say }] };
   },
 });
@@ -588,7 +615,8 @@ export const draftEntryTool = define({
       return { text: `${say}\nKept as question ${kept.id}.`, facts: [{ kind: "question", say }] };
     }
     const e = entry as NonNullable<typeof entry>;
-    const r = await draftEntry({ door: ctx.door, store: ctx.store, rulebookVersion: ctx.rulebookVersion }, ctx.caller, { clientId: args.clientId, month: args.month, sha256: args.sha256, ...e, idempotencyKey: `draft:${ctx.attempt.id}` });
+    const reportedBy = await documentReporter(ctx, args.clientId, args.sha256);
+    const r = await draftEntry({ door: ctx.door, store: ctx.store, rulebookVersion: ctx.rulebookVersion }, ctx.caller, { clientId: args.clientId, month: args.month, sha256: args.sha256, ...e, idempotencyKey: `draft:${ctx.attempt.id}`, ...(reportedBy ? { reportedBy } : {}) });
     if (!r.ok) return notDrafted(r.say);
     const p = r.proposal;
     const name = (account: string) => `${account} ${r.chart.find((a) => a.account === account)?.name ?? ""}`.trim();
@@ -609,6 +637,20 @@ export const draftEntryTool = define({
 
 const toldMonth = async (ctx: ToolContext, proposalId: string | undefined) => (proposalId && (await ctx.drafted?.(proposalId))) || "";
 
+/**
+ * Step 24 (founder's decision, 18 December 2026): who reported the fact behind a drafted document, never from the
+ * tool's input. In a chat, the person speaking (from the session; runTool has already checked they are a person of
+ * this firm, assigned to the client). For the month's own worker, which nobody speaks to, the member who sent the
+ * document, if our records say who did and that member is still a person of the firm; the AI never counts. Otherwise
+ * nobody. The door checks it again before it keeps it, and the client's wall is the door's, checked before any entry.
+ */
+async function documentReporter(ctx: ToolContext, clientId: string, sha256: string): Promise<string | undefined> {
+  if (ctx.speaker) return ctx.speaker.userId;
+  const sender = (await ctx.store.receivedDocument(ctx.caller.firmId, clientId, sha256))?.sentBy;
+  if (!sender) return undefined;
+  return (await ctx.store.member(ctx.caller.firmId, sender))?.kind === "human" ? sender : undefined;
+}
+
 export const reclassifyLineTool = define({
   name: "reclassify_line",
   description: "Propose moving one ledger line to the account a person named, with the document or written answer that shows it (rulebook D3.16). Use it only after a person has answered; never choose the account yourself. Posts nothing.",
@@ -620,7 +662,12 @@ export const reclassifyLineTool = define({
   }),
   readOnly: false,
   async run(ctx, args) {
-    const r = await proposeReclassification({ door: ctx.door, store: ctx.store, rulebookVersion: ctx.rulebookVersion }, ctx.caller, args);
+    // Step 24 (founder's decision, 18 December 2026): the person speaking reported the move. For the month's own
+    // worker, which nobody speaks to, whoever sent the document reported it, as for draft_entry (Codex's review of the solo change, 18 December 2026, finding 3).
+    // Only the schema's own fields are passed on, never a reporter from input.
+    const { clientId, month, lineId, toAccount, reason, document } = args;
+    const reportedBy = await documentReporter(ctx, clientId, document.sha256);
+    const r = await proposeReclassification({ door: ctx.door, store: ctx.store, rulebookVersion: ctx.rulebookVersion }, ctx.caller, { clientId, month, lineId, toAccount, reason, document, ...(reportedBy ? { reportedBy } : {}) });
     const text = [r.status === "proposed" ? `Proposed as ${r.proposal?.id}, waiting for the reviewer's own approval.` : "Not proposed.", ...r.questions, await toldMonth(ctx, r.proposal?.id)].filter(Boolean).join("\n");
     return { text, facts: [{ kind: r.proposal ? "drafted" : "question", say: text }] };
   },
@@ -644,7 +691,9 @@ export async function runTool(def: ToolDef, ctx: ToolContext, rawArgs: unknown):
   if (ctx.speaker && ctx.speaker.firmId !== ctx.caller.firmId) return no("You are not a member of this firm.");
   // The one role table (src/auth/roles.ts), against the role in our own records, never the caller's claim.
   const member = await ctx.store.member(who.firmId, who.userId);
-  if (!member || (ctx.speaker && member.kind !== "human") || !may(member.role, def.name)) return no("This tool is not open to your role.");
+  if (!member || (ctx.speaker && member.kind !== "human")) return no("This tool is not open to your role.");
+  // Step 24, item 5: say who does it, from the same table.
+  if (!may(member.roles, def.name)) return no(`As ${aRoleWords(member.roles)} you cannot do this: ${whoMay(def.name)} does.`);
   // The speaker must be assigned to the client named, read again on this call. (The door checks the AI's own assignment.)
   const named = (rawArgs as { clientId?: unknown } | null)?.clientId;
   if (ctx.speaker && typeof named === "string" && !(await ctx.store.assigned(who.firmId, who.userId, named))) return no("You are not assigned to this client.");

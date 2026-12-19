@@ -6,8 +6,14 @@ import { afterEach, describe, expect, it } from "vitest";
 import { setUpDatabase } from "../../src/db/dev-setup";
 import { realFirmWorld } from "../../src/month/real-firm";
 import { addSampleClient, sampleMonth } from "../../src/sample/add";
-import { lastMonth, SAMPLE_CLIENT_ID, sampleClient } from "../../src/sample/template";
+import { lastMonth, SAMPLE_CLIENT_ID, SAMPLE_WORK_CLIENT_ID, SAMPLE_RECEIPT, sampleClient } from "../../src/sample/template";
 import { freshLedger } from "./harness.mjs";
+import { nativeLedgerAdapter } from "../../src/dsor/adapters";
+import type { LedgerSql } from "../../src/dsor/adapters/native-postgres";
+import { createDoor } from "../../src/dsor/door";
+import { postgresStore } from "../../src/dsor/records/postgres-store";
+import { findMisfiled, proposeReclassification } from "../../src/prepare/reclassify";
+import { admittedRules } from "../../src/rules/admitted";
 
 type Db = Awaited<ReturnType<typeof freshLedger>>;
 const open: Db[] = [];
@@ -136,6 +142,91 @@ describe("the sample client button", () => {
     const { d } = await twoFirms();
     expect((await d.asAppOfFirm("INSERT INTO door_clients (firm_id, client_id, settings) VALUES ($1, 'sneaky', '{}')", [FIRM], FIRM)).ok).toBe(false);
     expect((await d.asAppOfFirm("INSERT INTO ledger_accounts (firm_id, client_id, code, name, currency) VALUES ($1, 'mock_sample', '1', 'x', 'USD')", [FIRM], FIRM)).ok).toBe(false);
+  });
+});
+
+// Step 24, 18 December 2026 (the founder: "Add another sample client ... and add entries for approval"): a second
+// made-up client whose month has work in it: one card charge parked in a holding account and the receipt that
+// shows what it was. The preparer's answer drafts the move; the reviewer approves it; nothing else changes.
+describe("the second sample client, with work for the month", () => {
+  it("an owner adds mock_sample_2: the same books plus one line in a holding account, its receipt kept, the holding account marked", async () => {
+    const { d, q } = await twoFirms();
+    expect(await addSampleClient(d.records, FIRM, "u-owner", DEC, "second")).toEqual({ ok: true, added: true, clientId: SAMPLE_WORK_CLIENT_ID, month: "2026-11", receipt: SAMPLE_RECEIPT });
+    const [sum] = await q("SELECT sum(amount)::text AS total FROM ledger_lines WHERE firm_id = $1 AND client_id = $2", [FIRM, SAMPLE_WORK_CLIENT_ID]);
+    expect(sum?.total).toBe("0.00");
+    expect(await q("SELECT line_ref, amount::text AS amount FROM ledger_lines WHERE firm_id = $1 AND client_id = $2 AND account = '69999'", [FIRM, SAMPLE_WORK_CLIENT_ID])).toEqual([{ line_ref: "L4", amount: "87.50" }]);
+    expect(await q("SELECT name, sha256, sent_by FROM door_documents WHERE firm_id = $1 AND client_id = $2", [FIRM, SAMPLE_WORK_CLIENT_ID])).toEqual([{ name: SAMPLE_RECEIPT.name, sha256: SAMPLE_RECEIPT.sha256, sent_by: "ai-mock_sample_2" }]);
+    const [c] = await q("SELECT settings->'holdingAccounts' AS h FROM door_clients WHERE firm_id = $1 AND client_id = $2", [FIRM, SAMPLE_WORK_CLIENT_ID]);
+    expect(c?.h).toEqual(["69999"]);
+    // Its own AI preparer, assigned to it only; the first sample is untouched.
+    expect((await q("SELECT client_id FROM door_assignments WHERE firm_id = $1 AND user_id = 'ai-mock_sample_2'", [FIRM])).map((r: Record<string, unknown>) => r.client_id)).toEqual([SAMPLE_WORK_CLIENT_ID]);
+    expect(await q("SELECT count(*)::int AS n FROM door_clients WHERE firm_id = $1 AND client_id = $2", [FIRM, SAMPLE_CLIENT_ID])).toEqual([{ n: 0 }]);
+  });
+
+  it("the month loads, and its preparer is asked about the line in the holding account", async () => {
+    const { d } = await twoFirms();
+    await addSampleClient(d.records, FIRM, "u-owner", DEC, "second");
+    const w = await realFirmWorld(d.records, { firmId: FIRM, clientId: SAMPLE_WORK_CLIENT_ID, month: "2026-11" }, { linkSecret: "test-only-link-secret-0123456789abcdef", budgetUsd: "1.00", nowMs: Date.now() });
+    expect(w.ok && w.world.ai.userId).toBe("ai-mock_sample_2");
+  });
+
+  it("a second press changes nothing; a reviewer is refused; the app still cannot name any other client", async () => {
+    const { d, q } = await twoFirms();
+    await addSampleClient(d.records, FIRM, "u-owner", DEC, "second");
+    // Codex finding 1: a press that finds it there hands the receipt back too, so a lost evidence-store write is put back.
+    expect(await addSampleClient(d.records, FIRM, "u-admin", DEC, "second")).toEqual({ ok: true, added: false, clientId: SAMPLE_WORK_CLIENT_ID, month: "2026-11", receipt: SAMPLE_RECEIPT });
+    // Codex finding 4: its month is read for this client, and stays November after the calendar turns.
+    expect(await sampleMonth(d.records, FIRM, SAMPLE_WORK_CLIENT_ID)).toBe("2026-11");
+    expect(await addSampleClient(d.records, FIRM, "u-admin", new Date("2027-01-05T00:00:00Z"), "second")).toMatchObject({ month: "2026-11" });
+    expect(await q("SELECT count(*)::int AS n FROM door_documents WHERE firm_id = $1", [FIRM])).toEqual([{ n: 1 }]);
+    expect((await addSampleClient(d.records, FIRM, "u-rev", DEC, "second")).ok).toBe(false);
+    const rows = JSON.stringify(sampleClient(DEC).rows);
+    const sneaky = await d.asAppOfFirm("SELECT set_config('app.user_id', 'u-admin', true), add_sample_client('third', $1::jsonb, '{}'::jsonb)", [rows], FIRM);
+    expect(sneaky.ok).toBe(false);
+    expect(sneaky.error).toContain("SAMPLE_UNKNOWN");
+    expect((await d.asAppOfFirm("SELECT add_sample_client_named('u-admin', 'real_client', $1::jsonb, '{}'::jsonb)", [rows], FIRM)).ok).toBe(false);
+    // And the inner function itself names only the two samples, even for a caller that could reach it.
+    const c = await d.ownerPool.connect();
+    try {
+      await c.query("BEGIN");
+      await c.query("SELECT set_config('app.firm_id', $1, true)", [FIRM]);
+      await expect(c.query("SELECT add_sample_client_named('u-admin', 'real_client', $1::jsonb, '{}'::jsonb)", [rows])).rejects.toThrow(/SAMPLE_UNKNOWN/);
+    } finally {
+      await c.query("ROLLBACK");
+      c.release();
+    }
+  });
+});
+
+// The whole move, against a real Postgres, as staging's end-to-end run does it (18 December 2026): the preparer is
+// asked about the line, answers with the receipt, the reviewer approves, the move posts, and nothing is asked again.
+describe("the second sample's month, from the question to the posted move", () => {
+  it("one question, one move, approved and posted, then the holding account is empty and nothing is asked again", async () => {
+    const { d } = await twoFirms();
+    await addSampleClient(d.records, FIRM, "u-owner", DEC, "second");
+    const store = postgresStore(d.records);
+    const door = createDoor({ store, adapterFor: () => nativeLedgerAdapter(d.sql as LedgerSql), rules: admittedRules(), linkSecret: "test-only-link-secret-0123456789abcdef", now: () => DEC });
+    const ai = { userId: "ai-mock_sample_2", firmId: FIRM, roles: ["preparer" as const], kind: "ai" as const };
+    const reviewer = { userId: "u-rev", firmId: FIRM, roles: ["reviewer" as const], kind: "human" as const };
+    const scope = { clientId: SAMPLE_WORK_CLIENT_ID, month: "2026-11" };
+
+    const asked = await findMisfiled({ door, store }, ai, scope);
+    expect(asked.lines.map((l) => [l.lineId, l.amount])).toEqual([["L4", "87.50"]]);
+    const r = await proposeReclassification({ door, store, rulebookVersion: admittedRules().version }, ai, { ...scope, lineId: "L4", toAccount: "51100", reason: "Fuel for the service van", document: { name: SAMPLE_RECEIPT.name, mediaType: SAMPLE_RECEIPT.mediaType, sha256: SAMPLE_RECEIPT.sha256 } });
+    expect(r.status, r.questions.join(" ")).toBe("proposed");
+    const p = r.proposal!;
+    // Waiting for the reviewer: not asked again.
+    expect((await findMisfiled({ door, store }, ai, scope)).lines).toEqual([]);
+
+    const ok = await door.decideException(reviewer, { proposalId: p.id, payloadHash: p.payloadHash, decision: "approve", channel: { kind: "screen" } });
+    expect(ok.ok, ok.ok ? "" : ok.message).toBe(true);
+    const posted = await door.execute(ai, { proposalId: p.id });
+    expect(posted.ok, posted.ok ? "" : posted.message).toBe(true);
+
+    // Posted: the holding account is empty, and neither the line nor the move's own line is a question.
+    expect(await findMisfiled({ door, store }, ai, scope)).toEqual({ lines: [], questions: [] });
+    const [held] = await d.ownerPool.query("SELECT coalesce(sum(amount), 0)::text AS total FROM ledger_lines WHERE firm_id = $1 AND client_id = $2 AND account = '69999'", [FIRM, SAMPLE_WORK_CLIENT_ID]).then((x: { rows: Array<Record<string, unknown>> }) => x.rows);
+    expect(held?.total).toBe("0.00");
   });
 });
 

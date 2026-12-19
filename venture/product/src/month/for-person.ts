@@ -15,7 +15,7 @@ export interface MonthDesk {
   entryArrived(key: MonthKey, proposalId: string): Promise<"told" | "waiting" | "too_late">;
 }
 
-export type AboutMonth = Pick<ToolContext, "approvals"> & Required<Pick<ToolContext, "brief" | "drafted" | "signLink">> & {
+export type AboutMonth = Pick<ToolContext, "approvals"> & Required<Pick<ToolContext, "brief" | "drafted" | "signLink" | "monthState">> & {
   /** Why nothing may be written for this month from here: stopped, out of budget or over. */
   refused(): Promise<string | undefined>;
 };
@@ -30,6 +30,12 @@ export function aboutMonth(desk: MonthDesk, key: MonthKey): AboutMonth {
     },
     signLink: async (clientId, month) => (same(clientId, month) ? ((await desk.openPages(key)).findLast((p) => p.decision === "sign")?.token ?? null) : null),
     brief: async (clientId, month) => (same(clientId, month) ? desk.brief(key) : null),
+    // Step 24: a month with no case file has not been started; another month is not this conversation's to say.
+    async monthState(clientId, month) {
+      if (!same(clientId, month)) return "unknown";
+      const b = await desk.brief(key);
+      return b ? (b.matter?.state ?? "unknown") : "not_started";
+    },
     async drafted(proposalId) {
       try {
         const r = await desk.entryArrived(key, proposalId);

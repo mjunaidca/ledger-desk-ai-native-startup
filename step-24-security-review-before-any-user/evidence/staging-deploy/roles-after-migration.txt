@@ -1,0 +1,4 @@
+column: ARRAY
+members by roles: client x6, owner x8, preparer x25, reviewer x7
+Better Auth members whose roles differ from the copy: 0
+checks: door_members_ai_preparer, door_members_client_alone, door_members_kind_check, door_members_roles, not_a_system_name

@@ -72,11 +72,22 @@ describe("a month as a task", () => {
   it("a finished month is completed, a rejected one failed with its reason", async () => {
     const f = await longWorkFirm();
     f.months.rows.set(`${CLIENT_1}:${MONTH}`, { state: "finished", startedAt: "2026-12-05T08:00:00.000Z" });
+    f.months.facts = new Map([[`${CLIENT_1}:${MONTH}`, [{ kind: "episode", origin: "observed", body: { step: "hand-over", openItems: 1 } }]]]);
     const done = (await f.ask(PREPARER, "tasks/get", { taskId: HANDLE })).result;
     expect(done.status).toBe("completed");
+    // The founder's decision, 18 December 2026: never only "finished".
+    expect(done.statusMessage).toBe("The month is signed with 1 open item and handed over. Each open item is in the handover, with what is missing.");
     // Codex finding 7: the result says where the work is, not only the status sentence again.
-    expect(done.result.structuredContent).toMatchObject({ state: "finished" });
+    expect(done.result.structuredContent).toMatchObject({ state: "signed with 1 open item", openItems: 1 });
     expect(done.result.content[0].text).toMatch(/what_needs_me/);
+    // Codex finding 6 (18 December 2026): the signed-in line is on this answer too.
+    expect(done.result.content[0].text).toMatch(/^Signed in as preparer at your firm\./);
+    expect(done.result.structuredContent.signed_in_as).toBe("Signed in as preparer at your firm.");
+    // Step 24 (founder's decision, 18 December 2026): a month signed by a self-confirmed reviewer says so here too.
+    f.months.facts = new Map([[`${CLIENT_1}:${MONTH}`, [{ kind: "episode", origin: "observed", body: { step: "hand-over", openItems: 1, signedBySelfConfirmed: true } }]]]);
+    const self = (await f.ask(PREPARER, "tasks/get", { taskId: HANDLE })).result;
+    expect(self.statusMessage).toBe("The month is signed by a self-confirmed reviewer with 1 open item and handed over. Each open item is in the handover, with what is missing.");
+    expect(self.result.structuredContent).toMatchObject({ state: "signed by a self-confirmed reviewer with 1 open item", openItems: 1, signedBySelfConfirmed: true });
     f.months.rows.set(`${CLIENT_1}:${MONTH}`, { state: "rejected", startedAt: "2026-12-05T08:00:00.000Z" });
     const t = (await f.ask(PREPARER, "tasks/get", { taskId: HANDLE })).result;
     expect(t.status).toBe("failed");

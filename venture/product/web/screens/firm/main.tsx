@@ -9,6 +9,8 @@ import "../../src/index.css";
 
 interface Client { clientId: string; month: string; sample: boolean }
 interface Shown {
+  signed_in_as?: string;
+  your_role?: string;
   status: "ok" | "refused";
   returned: string;
   next: string | null;
@@ -62,6 +64,7 @@ function Firm() {
     <main className="mx-auto flex max-w-2xl flex-col gap-3 p-4 font-sans text-sm" style={{ color: "var(--color-text-primary, inherit)" }}>
       <header className="flex flex-col gap-1">
         <span className={`text-xs tracking-wide ${muted}`}>LEDGER DESK</span>
+        {shown?.signed_in_as ? <span className={`text-xs ${muted}`}>{shown.signed_in_as}{shown.your_role ? ` ${shown.your_role}` : ""}</span> : null}
         <h1 className="m-0 text-lg font-semibold">{firm?.clients.length ? "Your clients" : "Where to start"}</h1>
       </header>
       {!shown ? <p className={muted}>Asking Ledger Desk…</p> : null}

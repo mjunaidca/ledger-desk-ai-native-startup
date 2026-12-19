@@ -38,7 +38,7 @@ describe("Codex review fixes", () => {
       fetch: async (u, i) => { await hooks.drop(FIRM_A, id); return f.hook.fetch(u, i); },
       now: () => Date.parse("2026-12-05T09:00:00.000Z"),
       transitions: (p) => c.transitions!(p, 200),
-      person: async () => ({ role: "reviewer", clients: [CLIENT_1] }),
+      person: async () => ({ roles: ["reviewer" as const], clients: [CLIENT_1] }),
     });
     expect(r.posted).toBe(1);
     expect(await hooks.list(FIRM_A)).toEqual([]);

@@ -7,8 +7,12 @@ import type { AccountBalance } from "../dsor/types";
 /** Pay, withholdings and what goes with them: the accounts of class TC08 in rulebook B2. */
 export const isPay = (account: string) => /^(23\d{3}|25400|53\d{3}|56200|61[1-7]\d{2})$/.test(account);
 
-/** These roles get totals: no entry, no line and no name behind a figure. A role we do not know gets no more. */
-export const totalsOnly = (role: FirmRole | undefined) => !role || role === "viewer" || role === "client";
+/**
+ * These roles get totals: no entry, no line and no name behind a figure. A role we do not know gets no more.
+ * Step 24 (founder's decision, 18 December 2026): roles are a list. Totals only, unless one of the person's roles
+ * sees more: a viewer who is also a preparer sees the lines.
+ */
+export const totalsOnly = (roles: readonly FirmRole[] | null | undefined) => !roles?.some((r) => r !== "viewer" && r !== "client");
 
 /** The chart with every pay account as one line. */
 export function withoutPay(accounts: AccountBalance[]): AccountBalance[] {

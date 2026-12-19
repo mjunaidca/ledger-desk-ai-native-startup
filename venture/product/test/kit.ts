@@ -26,13 +26,13 @@ export const CLIENT_SHEET = "client-sheet";
 export const CLIENT_B = "client-b1";
 
 /** The worker itself: an AI service identity, always the preparer of what it proposes. */
-export const AI: Caller = { userId: "svc-ai-client-1", firmId: FIRM_A, role: "preparer", kind: "ai" };
-export const PREPARER: Caller = { userId: "u-preparer", firmId: FIRM_A, role: "preparer", kind: "human" };
+export const AI: Caller = { userId: "svc-ai-client-1", firmId: FIRM_A, roles: ["preparer"], kind: "ai" };
+export const PREPARER: Caller = { userId: "u-preparer", firmId: FIRM_A, roles: ["preparer"], kind: "human" };
 /** A reviewer who prepared nothing this month. */
-export const REVIEWER: Caller = { userId: "u-reviewer", firmId: FIRM_A, role: "reviewer", kind: "human" };
+export const REVIEWER: Caller = { userId: "u-reviewer", firmId: FIRM_A, roles: ["reviewer"], kind: "human" };
 /** A second reviewer, who also prepared an entry this month in the tests that need one. */
-export const REVIEWER_2: Caller = { userId: "u-reviewer-2", firmId: FIRM_A, role: "reviewer", kind: "human" };
-export const REVIEWER_B: Caller = { userId: "u-reviewer-b", firmId: FIRM_B, role: "reviewer", kind: "human" };
+export const REVIEWER_2: Caller = { userId: "u-reviewer-2", firmId: FIRM_A, roles: ["reviewer"], kind: "human" };
+export const REVIEWER_B: Caller = { userId: "u-reviewer-b", firmId: FIRM_B, roles: ["reviewer"], kind: "human" };
 
 /** The rules the rulebook's build admits (src/rules/admitted.ts). Tests no longer hand the door a list of their own. */
 export const RULES: AdmittedRules = admittedRules();
@@ -127,7 +127,7 @@ export function firmSeed(firmId: string): FirmSeed {
     return {
       firmId,
       exceptionLimit: "1000.00",
-      members: [{ userId: REVIEWER_B.userId, role: "reviewer", kind: "human" }],
+      members: [{ userId: REVIEWER_B.userId, roles: ["reviewer"], kind: "human" }],
       clients: [{ clientId: CLIENT_B, adapter: "fake", knownVendors: [] }],
       assignments: [{ userId: REVIEWER_B.userId, clientId: CLIENT_B }],
     };
@@ -136,10 +136,10 @@ export function firmSeed(firmId: string): FirmSeed {
     firmId,
     exceptionLimit: "1000.00",
     members: [
-      { userId: AI.userId, role: "preparer", kind: "ai" },
-      { userId: PREPARER.userId, role: "preparer", kind: "human" },
-      { userId: REVIEWER.userId, role: "reviewer", kind: "human" },
-      { userId: REVIEWER_2.userId, role: "reviewer", kind: "human" },
+      { userId: AI.userId, roles: ["preparer"], kind: "ai" },
+      { userId: PREPARER.userId, roles: ["preparer"], kind: "human" },
+      { userId: REVIEWER.userId, roles: ["reviewer"], kind: "human" },
+      { userId: REVIEWER_2.userId, roles: ["reviewer"], kind: "human" },
     ],
     clients: [
       { clientId: CLIENT_1, adapter: "fake", knownVendors: ["Sample Supply Co", "Sample Fuel Stop"] },

@@ -148,6 +148,8 @@ Everything below the ownership line is ours. "Slice" means its first version is 
 | The expert | Not a product role; works in `venture/ksor/` | Approve rules | Anything in a client's books |
 | Us | Not a member by default | Run the service | Read a client's books without being invited |
 
+**One person, several roles.** Step 24 (founder's decision, 18 December 2026): roles are a list. One membership may hold several roles, such as owner and reviewer, and a person may do what any of their roles may. Sign-in keeps them as one text value with commas; `rolesOf` (`src/auth/roles.ts`) is the only reader, and the database's trigger copies them into `door_members.roles` (text[]), where checks refuse an unknown or empty role, and a client combined with any other role. The AI is only ever `preparer`. Holding two roles changes nothing in rule 0.3.1: a reviewer who prepared an entry in a month still cannot approve that month.
+
 **Nobody approves their own work.** The worker is always the preparer of what it proposes, so a person is always the second pair of eyes. The rulebook is stricter than my sketch and it wins: the person who reviews a month must not be the preparer of any entry in that month, and if only one human is available the month cannot close until a second human reviews (0.3.1). The rulebook also names the reviewer as a Ledger Desk person (S08); whether a firm's own reviewer may take that role is question A for the expert, and is not settled.
 
 ## The three records
@@ -318,11 +320,12 @@ Checked by `npm run check:architecture`; each checked boundary has a test that b
 | B2 | No tool or connector input names a firm. A client is named only by an ID that the door checks against the person's assignments | The script, and the door's tests (18) |
 | B3 | Only `src/db/` and `src/dsor/adapters/` open a database; only adapters call a vendor's API | The script |
 | B4 | No key or password in source | The script |
-| B5 | A rule lives only in the KSoR | Review |
-| B6 | Memory never decides | Review |
-| B7 | Every figure the chat shows comes from the door or the case file, with its label | Review; tests (21) |
-| B8 | The AI never approves or signs; the approver prepared no entry in the month | The database (G9) and the door's tests (18) |
-| B9 | Nothing posts without a recorded approval that matches the exact entry | The door's tests (18) |
+| B5 | A member's roles are a list, read from a stored value only by `rolesOf` in `src/auth/roles.ts`; in SQL only `auth_copy_member` reads Better Auth's member role (step 24, founder's decision, 18 December 2026: roles are a list) | The script |
+| B6 | A rule lives only in the KSoR | Review |
+| B7 | Memory never decides | Review |
+| B8 | Every figure the chat shows comes from the door or the case file, with its label | Review; tests (21) |
+| B9 | The AI never approves or signs; the approver prepared no entry in the month | The database (G9) and the door's tests (18) |
+| B10 | Nothing posts without a recorded approval that matches the exact entry | The door's tests (18) |
 
 ## Growing without a rewrite
 

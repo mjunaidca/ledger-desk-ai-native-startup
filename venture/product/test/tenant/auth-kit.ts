@@ -5,7 +5,7 @@
 import { memoryAdapter } from "better-auth/adapters/memory";
 import { type AuthOptions, createAuth, type LedgerAuth } from "../../src/auth/auth";
 import { type DoorStore, type FirmSeed, memoryStore } from "../../src/dsor/store";
-import type { Role } from "../../src/dsor/types";
+import { type FirmRole, rolesOf } from "../../src/auth/roles";
 import { APP_ID, clientDocument } from "../mcp/connect";
 
 export const SECRET = "test-only-auth-secret-not-a-real-one-0123456789";
@@ -23,7 +23,7 @@ export interface AuthWorld {
   store: DoorStore & { dump(): unknown };
   /** Better Auth's member rows, read fresh. */
   members(): Promise<Row[]>;
-  invitations: Array<{ email: string; invitationId: string; role: string }>;
+  invitations: Array<{ email: string; invitationId: string; roles: FirmRole[] }>;
   /** Signs a made-up person up and returns their session headers and user ID. */
   person(name: string): Promise<{ headers: Headers; userId: string; email: string }>;
   /** Signs in again, for a fresh session. */
@@ -31,7 +31,7 @@ export interface AuthWorld {
   /** Makes a firm with this person as its owner; it becomes their active firm. */
   firm(owner: Headers, name: string): Promise<string>;
   /** Adds a person to a firm in a role, the way an accepted invitation does. */
-  join(owner: Headers, firmId: string, who: { headers: Headers; email: string }, role: Role): Promise<void>;
+  join(owner: Headers, firmId: string, who: { headers: Headers; email: string }, role: FirmRole): Promise<void>;
   /** Assigns a person to a client of the firm (the firm's own setting; its route is stage 6). */
   assign(firmId: string, userId: string, clientId: string): Promise<void>;
 }
@@ -60,7 +60,9 @@ export async function authWorld(): Promise<AuthWorld> {
   const invitations: AuthWorld["invitations"] = [];
   const extra = new Map<string, Pick<FirmSeed, "clients" | "assignments">>();
   const copy = async (firmId: string) => {
-    const members = db.member!.filter((m) => m.organizationId === firmId).map((m) => ({ userId: String(m.userId), role: String(m.role) as Role, kind: "human" as const }));
+    // As the database's trigger does (src/auth/postgres.sql): roles are a list (step 24), read through the one reader.
+    // A value it cannot read becomes no role, and the memory store refuses it, as door_members' checks do.
+    const members = db.member!.filter((m) => m.organizationId === firmId).map((m) => ({ userId: String(m.userId), roles: rolesOf(m.role), kind: "human" as const }));
     const kept = extra.get(firmId) ?? { clients: [{ clientId: "client-1", adapter: "fake" as const, knownVendors: [] }, { clientId: "client-2", adapter: "fake" as const, knownVendors: [] }], assignments: [] };
     // An assignment of someone no longer in the firm goes with them, as the database's foreign key requires.
     const assignments = kept.assignments.filter((a) => members.some((m) => m.userId === a.userId));
@@ -76,7 +78,7 @@ export async function authWorld(): Promise<AuthWorld> {
     firmOwners: [FIRM_OWNER],
     membership: { changed: copy },
     clientDocument,
-    sendInvitation: async (i) => void invitations.push({ email: i.email, invitationId: i.invitationId, role: i.role }),
+    sendInvitation: async (i) => void invitations.push({ email: i.email, invitationId: i.invitationId, roles: i.roles }),
   });
   let n = 0;
   const signIn = async (email: string) => {
@@ -119,7 +121,7 @@ const cookie = (res: Response) => (res.headers.get("set-cookie") ?? "").split(";
 
 async function overBackend(b: AuthBackend): Promise<AuthWorld> {
   const invitations: AuthWorld["invitations"] = [];
-  const auth = createAuth({ database: b.database, knownApp: (id) => id === APP_ID, secret: SECRET, baseURL: BASE, firmOwners: [FIRM_OWNER], clientDocument, sendInvitation: async (i) => void invitations.push({ email: i.email, invitationId: i.invitationId, role: i.role }) });
+  const auth = createAuth({ database: b.database, knownApp: (id) => id === APP_ID, secret: SECRET, baseURL: BASE, firmOwners: [FIRM_OWNER], clientDocument, sendInvitation: async (i) => void invitations.push({ email: i.email, invitationId: i.invitationId, roles: i.roles }) });
   let n = 0;
   const signIn = async (email: string) => {
     const res = await auth.api.signInEmail({ body: { email, password: PASSWORD }, asResponse: true });

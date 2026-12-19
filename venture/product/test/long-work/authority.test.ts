@@ -13,7 +13,7 @@ function changingStore() {
     member: async (firmId, userId) => {
       const m = await inner.member(firmId, userId);
       if (userId !== REVIEWER.userId || now === "member" || !m) return m;
-      return now === "removed" ? null : { ...m, role: "preparer" };
+      return now === "removed" ? null : { ...m, roles: ["preparer" as const] };
     },
   };
   return { store, inner, set: (s: typeof now) => (now = s) };

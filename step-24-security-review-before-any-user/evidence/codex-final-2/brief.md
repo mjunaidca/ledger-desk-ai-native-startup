@@ -1,0 +1,5 @@
+You are reviewing a change to Ledger Desk, a multi-tenant bookkeeping product (Cloudflare Worker, Workflows, Postgres with row-level security). Read venture/product/AGENTS.md first for the rules. The change is in diff.patch beside this file.
+
+What the change is meant to do (the founder's decision): when a month is signed while a question about a line in a holding account is still open, that holding account's balance is not signed; it is handed over as an open item with the question and the amount, like a balance that does not agree. Other balances are signed. Wherever a person reads the end of a month, it says "signed with N open items", never only "finished".
+
+Find real defects only: places where a held balance could still be signed, where the signing page and the month disagree about what is signed, where the open-item count is wrong or could say 0 when something was left undone, where a firm or client could come from input, or where the code breaks a rule in AGENTS.md. For each, give the file and line, what goes wrong with a concrete input, and how sure you are. Do not report style. Do not change any file. If you find nothing, say so.

@@ -58,8 +58,11 @@ describe("setting up a database for step 20", () => {
       "the sample client button, for the signed-in person only (step 24): added",
       "removing a linked number (step 24): added",
       "who sent a document (step 24): already there",
+      "the second sample client, with work in its month (step 24): added",
       "sign-in tries and confirmed reviewers (step 24): added",
       "the wall around those two: added",
+      // The throwaway database's door_members is made from today's schema, which already keeps roles as a list.
+      "roles as a list (step 24): already there",
       made(d, NAMES.worker),
       made(d, NAMES.auth),
     ]);

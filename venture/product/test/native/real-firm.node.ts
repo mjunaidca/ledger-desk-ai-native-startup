@@ -18,12 +18,12 @@ const FIRM_A: FirmSeed = {
   firmId: "firm-a",
   exceptionLimit: "750.00",
   members: [
-    { userId: "u-olu", role: "owner", kind: "human" },
-    { userId: "u-cy", role: "reviewer", kind: "human" },
-    { userId: "u-ana", role: "reviewer", kind: "human" },
-    { userId: "u-pat", role: "preparer", kind: "human" },
-    { userId: "ai-c1", role: "preparer", kind: "ai" },
-    { userId: "ai-c2", role: "preparer", kind: "ai" },
+    { userId: "u-olu", roles: ["owner"], kind: "human" },
+    { userId: "u-cy", roles: ["reviewer"], kind: "human" },
+    { userId: "u-ana", roles: ["reviewer"], kind: "human" },
+    { userId: "u-pat", roles: ["preparer"], kind: "human" },
+    { userId: "ai-c1", roles: ["preparer"], kind: "ai" },
+    { userId: "ai-c2", roles: ["preparer"], kind: "ai" },
   ],
   clients: [client("c1"), client("c2"), client("c3"), client("c4")],
   assignments: [
@@ -45,7 +45,7 @@ const FIRM_A: FirmSeed = {
 const FIRM_B: FirmSeed = {
   firmId: "firm-b",
   exceptionLimit: "1000.00",
-  members: [{ userId: "u-bo", role: "reviewer", kind: "human" }, { userId: "ai-b", role: "preparer", kind: "ai" }],
+  members: [{ userId: "u-bo", roles: ["reviewer"], kind: "human" }, { userId: "ai-b", roles: ["preparer"], kind: "ai" }],
   clients: [client("b1")],
   assignments: [{ userId: "u-bo", clientId: "b1" }, { userId: "ai-b", clientId: "b1" }],
 };
@@ -67,9 +67,9 @@ describe("a real firm's month, from its own records", () => {
     expect(r.ok).toBe(true);
     if (!r.ok) return;
     const w = r.world;
-    expect(w.ai).toEqual({ userId: "ai-c1", firmId: "firm-a", role: "preparer", kind: "ai" });
+    expect(w.ai).toEqual({ userId: "ai-c1", firmId: "firm-a", roles: ["preparer"], kind: "ai" });
     // u-cy is listed before u-ana in the firm, and both are assigned.
-    expect(w.reviewer).toEqual({ userId: "u-cy", firmId: "firm-a", role: "reviewer", kind: "human" });
+    expect(w.reviewer).toEqual({ userId: "u-cy", firmId: "firm-a", roles: ["reviewer"], kind: "human" });
     expect(w.linkSecret).toBe(SETTINGS.linkSecret);
     expect(w.budgetUsd).toBe("1.00");
     expect(w.nowMs).toBe(SETTINGS.nowMs);

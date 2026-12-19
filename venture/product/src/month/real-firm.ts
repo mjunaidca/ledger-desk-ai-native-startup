@@ -9,6 +9,7 @@
 // made-up statements are read only if the database's owner wrote them into its settings.
 // The books are read through the client's own adapter (our ledger in Postgres for step 20).
 // A web event can never be proved for a real firm yet: its secret is random and kept nowhere (a leftover).
+import { hasRole, rolesOf } from "../auth/roles";
 import type { RecordsSql } from "../dsor/records/postgres-store";
 import type { FirmSeed } from "../dsor/store";
 import type { MonthKey, MonthWorld } from "./contract";
@@ -23,9 +24,10 @@ export async function realFirmWorld(sql: Pick<RecordsSql, "tx">, key: MonthKey, 
     // Each read names the firm as well as relying on the wall, so a missing wall would show here as nothing new.
     const [firm] = await q("SELECT exception_limit FROM door_firms WHERE firm_id = $1", [key.firmId]);
     if (!firm) return { ok: false, reason: "no_firm" };
-    const members = (await q("SELECT user_id, role, kind FROM door_members WHERE firm_id = $1 ORDER BY position, user_id", [key.firmId])).map((r) => ({
+    // Step 24 (founder's decision, 18 December 2026): roles are a list, read through the one reader.
+    const members = (await q("SELECT user_id, roles, kind FROM door_members WHERE firm_id = $1 ORDER BY position, user_id", [key.firmId])).map((r) => ({
       userId: String(r.user_id),
-      role: r.role as FirmSeed["members"][number]["role"],
+      roles: rolesOf(r.roles),
       kind: r.kind as "human" | "ai",
     }));
     const rows = await q("SELECT client_id, settings FROM door_clients WHERE firm_id = $1 ORDER BY client_id", [key.firmId]);
@@ -41,7 +43,7 @@ export async function realFirmWorld(sql: Pick<RecordsSql, "tx">, key: MonthKey, 
     if (!clients.some((c) => c.clientId === key.clientId)) return { ok: false, reason: "no_client" };
 
     const onClient = new Set(assignments.filter((a) => a.clientId === key.clientId).map((a) => a.userId));
-    const reviewer = members.find((m) => m.kind === "human" && m.role === "reviewer" && onClient.has(m.userId));
+    const reviewer = members.find((m) => m.kind === "human" && hasRole(m.roles, "reviewer") && onClient.has(m.userId));
     if (!reviewer) return { ok: false, reason: "no_reviewer" };
     const ais = members.filter((m) => m.kind === "ai" && onClient.has(m.userId));
     if (ais.length !== 1) return { ok: false, reason: "no_ai_preparer" };
@@ -55,8 +57,8 @@ export async function realFirmWorld(sql: Pick<RecordsSql, "tx">, key: MonthKey, 
         prepared: {},
         linkSecret: s.linkSecret,
         webhookSecret: nobodys(),
-        ai: { userId: ais[0]!.userId, firmId: key.firmId, role: "preparer", kind: "ai" },
-        reviewer: { userId: reviewer.userId, firmId: key.firmId, role: "reviewer", kind: "human" },
+        ai: { userId: ais[0]!.userId, firmId: key.firmId, roles: ["preparer"], kind: "ai" },
+        reviewer: { userId: reviewer.userId, firmId: key.firmId, roles: reviewer.roles, kind: "human" },
         script: {},
         budgetUsd: s.budgetUsd,
         nowMs: s.nowMs,

@@ -1,11 +1,11 @@
 // The firm's front page in an AI app (step 22). Two tools that name no client: which clients are mine,
 // and, for an owner or admin, one made-up client to try the month with. Defined once here; the faces
 // only show them. The person and firm come from the sign-in, never from the call.
-import { may } from "../auth/roles";
+import { type FirmRole, may } from "../auth/roles";
 import type { DoorStore } from "../dsor/store";
 import type { Caller } from "../dsor/types";
-import type { SampleResult } from "../sample/add";
-import { lastMonth, SAMPLE_CLIENT_ID } from "../sample/template";
+import type { SampleResult, SampleWhich } from "../sample/add";
+import { lastMonth, SAMPLE_CLIENT_ID, SAMPLE_WORK_CLIENT_ID } from "../sample/template";
 import type { ToolResult } from "./index";
 
 export interface FirmContext {
@@ -13,9 +13,9 @@ export interface FirmContext {
   store: DoorStore;
   now(): Date;
   /** Adds the firm's sample client. Absent where it cannot be added (then the offer is not made). */
-  addSample?(): Promise<SampleResult>;
+  addSample?(which?: SampleWhich): Promise<SampleResult>;
   /** The month the firm's sample books are for (step 24, F-16). */
-  sampleMonth?(): Promise<string | null>;
+  sampleMonth?(clientId?: string): Promise<string | null>;
 }
 
 /** What the front page shows, beside the text every AI app reads. */
@@ -28,18 +28,21 @@ export interface FirmView {
 
 const no = (say: string): ToolResult & { firm?: FirmView } => ({ text: `Refused (AUTHORIZATION_DENIED): ${say}`, facts: [{ kind: "refused", say }] });
 
-async function role(ctx: FirmContext) {
+/** The person's roles from our own records. Step 24 (founder's decision, 18 December 2026): roles are a list. */
+async function roles(ctx: FirmContext): Promise<FirmRole[] | undefined> {
   const m = await ctx.store.member(ctx.person.firmId, ctx.person.userId);
-  return m && m.kind === "human" ? m.role : undefined;
+  return m && m.kind === "human" ? m.roles : undefined;
 }
 
-async function view(ctx: FirmContext, r: string | undefined): Promise<FirmView> {
+async function view(ctx: FirmContext, r: readonly FirmRole[] | undefined): Promise<FirmView> {
   const mine = await ctx.store.clientsOf(ctx.person.firmId, ctx.person.userId);
   const thisMonth = ctx.now().toISOString().slice(0, 7);
-  const sampleMonth = (mine.includes(SAMPLE_CLIENT_ID) ? await ctx.sampleMonth?.() : null) ?? lastMonth(ctx.now());
+  // Each sample keeps the month its own books are for, read for that client (F-16; Codex finding 4 for the second).
+  const samples = [SAMPLE_CLIENT_ID, SAMPLE_WORK_CLIENT_ID];
+  const monthOf = new Map(await Promise.all(samples.filter((s) => mine.includes(s)).map(async (s) => [s, (await ctx.sampleMonth?.(s)) ?? lastMonth(ctx.now())] as const)));
   return {
     view: "clients",
-    clients: mine.map((clientId) => ({ clientId, month: clientId === SAMPLE_CLIENT_ID ? sampleMonth : thisMonth, sample: clientId === SAMPLE_CLIENT_ID })),
+    clients: mine.map((clientId) => ({ clientId, month: monthOf.get(clientId) ?? thisMonth, sample: samples.includes(clientId) })),
     offerSample: Boolean(ctx.addSample) && may(r, "try_sample_client") && !mine.includes(SAMPLE_CLIENT_ID),
   };
 }
@@ -52,7 +55,7 @@ export const myClientsTool = {
   description: "The signed-in person's clients at their firm, each with the month to look at. Use it first, or for \"which clients are mine?\" and \"where do I start?\". Reads only.",
   readOnly: true,
   async run(ctx: FirmContext): Promise<ToolResult & { firm?: FirmView }> {
-    const r = await role(ctx);
+    const r = await roles(ctx);
     if (!may(r, "my_clients")) return no("This tool is not open to your role.");
     const firm = await view(ctx, r);
     const list = firm.clients.length ? `Your clients: ${firm.clients.map((c) => `${c.clientId} (${c.month}${c.sample ? ", made up" : ""})`).join(", ")}.` : "You have no client assigned yet.";
@@ -65,13 +68,13 @@ export const myClientsTool = {
 export const trySampleClientTool = {
   name: "try_sample_client" as const,
   title: "Try a sample client",
-  description: `Adds one made-up client, ${SAMPLE_CLIENT_ID}, with made-up books for last month, so the firm can try Ledger Desk before it connects real books. Only the firm's owner or an admin, and only when the person asks. Pressing it again changes nothing. It touches no real client.`,
+  description: `Adds one made-up client, ${SAMPLE_CLIENT_ID}, with made-up books for last month, so the firm can try Ledger Desk before it connects real books. With which "second", adds ${SAMPLE_WORK_CLIENT_ID} instead: the same books plus one card charge the preparer is asked about, so the month has an entry for the reviewer to approve. Only the firm's owner or an admin, and only when the person asks. Pressing it again changes nothing. It touches no real client.`,
   readOnly: false,
-  async run(ctx: FirmContext): Promise<ToolResult & { firm?: FirmView }> {
-    const r = await role(ctx);
+  async run(ctx: FirmContext, args: { which?: SampleWhich } = {}): Promise<ToolResult & { firm?: FirmView }> {
+    const r = await roles(ctx);
     if (!may(r, "try_sample_client")) return no("Only the firm's owner or an admin can add the sample client.");
     if (!ctx.addSample) return no("The sample client cannot be added here.");
-    const out = await ctx.addSample();
+    const out = await ctx.addSample(args.which ?? "first");
     if (!out.ok) return no(out.message);
     const say = out.added
       ? `Added ${out.clientId}, a made-up client, with made-up books for ${out.month}. Everyone in the firm who prepares or reviews work can see it.`

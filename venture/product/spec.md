@@ -23,8 +23,8 @@ For an accounting firm, the worker prepares one client company's month in the cl
 | `ask_month` | Any assigned member | Answers a question from the workpapers and the case file, or says it cannot |
 | `open_approval` | Preparer or Reviewer | Returns the approval screen or a signed link; never approves by itself. The worker may open one on its own in a preparer's conversation (decided 13 December 2026); only the reviewer the link was signed for can approve |
 | `approve_batch`, `decide_exception` | Preparer or Reviewer, and only after the reviewer has approved | Sends to the books what the reviewer already approved on the screen or by the signed link. Neither can approve or reject: without a recorded approval nothing posts, and the tool says what is missing (corrected 13 December 2026) |
-| `record_expense` | Preparer | Records one expense told in a message with its receipt or bill, as a proposed entry with the document as evidence (added in step 18, 12 December 2026) |
-| `reclassify_line` | Preparer | Proposes moving one ledger line to the account a person named, with the document that shows it, under rulebook D3.16. The worker never picks the account. Each one needs its own approval (the eleventh tool, added by my decision in step 18, 12 December 2026) |
+| `record_expense` | Preparer or Reviewer (a reviewer may report facts since 18 December 2026; the AI still prepares the entry) | Records one expense told in a message with its receipt or bill, as a proposed entry with the document as evidence (added in step 18, 12 December 2026) |
+| `reclassify_line` | Preparer or Reviewer (since 18 December 2026; the AI still drafts the move) | Proposes moving one ledger line to the account a person named, with the document that shows it, under rulebook D3.16. The worker never picks the account. Each one needs its own approval (the eleventh tool, added by my decision in step 18, 12 December 2026) |
 | `sign_workpaper` | Reviewer | Signs a workpaper whose figures are all observed or confirmed and that has no open exception |
 
 No tool takes a firm as input. A client is named by an ID that the door checks against the caller's assignments.
@@ -75,5 +75,7 @@ Writing to a client's spreadsheet. Financial statements, the other fifteen balan
 - The firm's limit for exceptions may be the rulebook's setting S15; the expert is asked.
 - Case 10: the size of the sample of each batch shown to the reviewer.
 - Whether a firm's own reviewer may be the rulebook's reviewer (question A for the expert).
+- Under 0.3.1, does reporting a fact count as preparing the entry? (Asked 18 December 2026 for a one-person firm; decision log.)
+- At close, is a suspense amount with an open client question handed over as an open item rather than signed? (Asked 18 December 2026; Ledger Desk does this now, as the founder decided; decision log.)
 - Which of the twelve reconciliations work from a spreadsheet export (question G).
 - Where authority comes from for a signed link and for the scheduled run, to be written here before step 18 (`docs/architecture.md`, open question 0).

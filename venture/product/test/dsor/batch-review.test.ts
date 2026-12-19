@@ -91,7 +91,7 @@ describe("the category the vendor had last time", () => {
 
   it("an export holds one month: the months before it are not on file, and the entry is still drafted", async () => {
     const w = await world();
-    const r = await w.door.propose({ ...AI, userId: REVIEWER.userId, role: "reviewer", kind: "human" }, { entry: routineEntry({ clientId: CLIENT_SHEET }), idempotencyKey: "k" });
+    const r = await w.door.propose({ ...AI, userId: REVIEWER.userId, roles: ["reviewer"], kind: "human" }, { entry: routineEntry({ clientId: CLIENT_SHEET }), idempotencyKey: "k" });
     expect(r).toMatchObject({ ok: true });
   });
 });

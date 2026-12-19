@@ -39,6 +39,6 @@ describe("the system's own name in the records", () => {
     const db = await freshLedger();
     open.push(db);
     const firm = firmSeed(FIRM_A);
-    await expect(postgresStore(db.records).seed({ ...firm, members: [...firm.members, { userId: SETTLING, role: "reviewer", kind: "human" }] })).rejects.toThrow(/not_a_system_name/);
+    await expect(postgresStore(db.records).seed({ ...firm, members: [...firm.members, { userId: SETTLING, roles: ["reviewer"], kind: "human" }] })).rejects.toThrow(/not_a_system_name/);
   });
 });

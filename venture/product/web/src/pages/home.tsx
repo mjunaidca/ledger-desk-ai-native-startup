@@ -7,10 +7,12 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { api, auth } from "@/lib/auth-client";
 import { touchFor } from "@/lib/touch";
+import { type FirmRole, hasRole, may, roleWords, rolesOf } from "../../../src/auth/roles";
 
-type Me = { userId: string; firmId: string; role: string };
+/** Step 24 (founder's decision, 18 December 2026): roles are a list, such as owner and reviewer. */
+type Me = { userId: string; firmId: string; roles: FirmRole[] };
 
-/** Who you are, in which firm and role, as the API reads it again from the database on every request. */
+/** Who you are, in which firm and roles, as the API reads it again from the database on every request. */
 export function Home() {
   const session = auth.useSession();
   const firms = auth.useListOrganizations();
@@ -29,7 +31,8 @@ export function Home() {
   }, [session.data, activeFirm, firms.data]);
   useEffect(() => {
     if (!activeFirm) return setMe(null);
-    void api<Me>("/api/v1/me").then((r) => (r.ok ? setMe(r.data) : setError(r.error)));
+    // The list is read again through the one reader, so anything else is no role here too.
+    void api<{ userId: string; firmId: string; roles: unknown }>("/api/v1/me").then((r) => (r.ok ? setMe({ userId: r.data.userId, firmId: r.data.firmId, roles: rolesOf(r.data.roles) }) : setError(r.error)));
   }, [activeFirm]);
 
   async function createFirm(e: FormEvent<HTMLFormElement>) {
@@ -52,7 +55,7 @@ export function Home() {
   if (session.isPending || !session.data) return <Shell title="Loading…"><p className="text-sm text-muted-foreground">Checking your sign-in.</p></Shell>;
   const list = firms.data ?? [];
   return (
-    <Shell title={`Signed in as ${session.data.user.email}`} description={me ? `Firm ${me.firmId}, role ${me.role}.` : "Choose or create your firm."}>
+    <Shell title={`Signed in as ${session.data.user.email}`} description={me ? `Working as ${roleWords(me.roles)} at ${list.find((f) => f.id === me.firmId)?.name ?? "your firm"}.` : "Choose or create your firm."}>
       <Note text={error} tone="error" />
       {list.length > 0 ? (
         <div className="space-y-2">
@@ -72,9 +75,9 @@ export function Home() {
           <Button type="submit" className="w-full" disabled={busy}>Create firm (you become its owner)</Button>
         </form>
       ) : null}
-      {activeFirm && !error ? <Months key={activeFirm} /> : null}
-      {me?.role === "owner" ? <Reviewers key={me.firmId} /> : null}
-      {me && (me.role === "owner" || me.role === "admin") ? <Invite /> : null}
+      {activeFirm && !error ? <Months key={activeFirm} roles={me?.roles ?? []} /> : null}
+      {me && hasRole(me.roles, "owner") ? <Reviewers key={me.firmId} roles={me.roles} /> : null}
+      {me && may(me.roles, "invite_member") ? <Invite /> : null}
       <nav className="grid gap-2 pt-2">
         <Button variant="outline" asChild><a href="/passkey">Your passkeys (needed to approve or sign)</a></Button>
         <Button variant="outline" asChild><a href="/link">Link WhatsApp or Telegram</a></Button>

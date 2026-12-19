@@ -1,6 +1,7 @@
 // Sign-in for Ledger Desk (step 20): Better Auth with its organization plugin and passkeys, in our
 // own Worker, its tables in our own database. A firm is a Better Auth organization; its people are
-// members with one role each from src/auth/roles.ts. Approvals and signatures use the same
+// members with roles from src/auth/roles.ts (step 24, founder's decision, 18 December 2026: roles are a list, one or
+// several per member, kept by Better Auth as one text value with commas). Approvals and signatures use the same
 // sign-in: the approval page asks for the signed-in reviewer and a fresh passkey touch.
 // Docs read 14 December 2026: better-auth.com/docs/plugins/organization and /docs/plugins/passkey,
 // with better-auth 1.7.30 and @better-auth/passkey 1.7.30 installed.
@@ -19,7 +20,7 @@ import { inviteOnly } from "./invite-only";
 import { passkeyGuard } from "./passkey-guard";
 import { reviewerCheck } from "./reviewer-check";
 import { signInLimit } from "./sign-in-limit";
-import { FIRM_ROLES, type FirmRole } from "./roles";
+import { FIRM_ROLES, type FirmRole, rolesOf } from "./roles";
 
 /**
  * Better Auth's own permission statements, used only for its own organization routes (who may
@@ -55,7 +56,8 @@ export interface AuthOptions {
   /** Where the product is served, such as https://ledger-desk-dev.example.workers.dev. The passkey's site comes from it. */
   baseURL: string;
   /** Sends an invitation. The product logs the link to the inviter until email is set up; tests collect it. */
-  sendInvitation?(i: { email: string; invitationId: string; firmName: string; role: string }): Promise<void>;
+  /** Step 24 (founder's decision, 18 December 2026): roles are a list. */
+  sendInvitation?(i: { email: string; invitationId: string; firmName: string; roles: FirmRole[] }): Promise<void>;
   membership?: MembershipCopy;
   /** Emails that may open an account and a firm with no invitation (step 24, F-23). None when left out. */
   firmOwners?: readonly string[];
@@ -116,7 +118,7 @@ export function createAuth(o: AuthOptions) {
         creatorRole: "owner",
         requireEmailVerificationOnInvitation: false,
         sendInvitationEmail: async (data) => {
-          await o.sendInvitation?.({ email: data.email, invitationId: data.id, firmName: data.organization.name, role: String(data.role) });
+          await o.sendInvitation?.({ email: data.email, invitationId: data.id, firmName: data.organization.name, roles: rolesOf(data.role) });
         },
         organizationHooks: {
           afterCreateOrganization: async ({ organization: org }) => changed(org.id),
@@ -132,7 +134,7 @@ export function createAuth(o: AuthOptions) {
       signInLimit(),
       // Step 24 (F-17, F-23): no open sign-up, and the owner confirms each reviewer before they decide anything.
       inviteOnly(o.firmOwners ?? []),
-      reviewerCheck(o.baseURL),
+      reviewerCheck(o.baseURL, changed),
       // Step 24 (F-21): only the AI apps we know, and a way to end every connection.
       connectedApps(o.knownApp ?? knownApp, o.stopNotices),
       // Step 24 (F-01, F-19): who is in the firm changes only with a passkey touch; and once a person has a passkey, adding or deleting one needs a touch of it.

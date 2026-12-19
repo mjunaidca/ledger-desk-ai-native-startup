@@ -33,8 +33,15 @@ REVOKE ALL ON FUNCTION auth_copy_firm() FROM PUBLIC;
 CREATE TRIGGER auth_copy_firm AFTER INSERT ON "organization" FOR EACH ROW EXECUTE FUNCTION auth_copy_firm();
 
 -- The door's members, kept equal to the firm's members.
+-- Step 24 (founder's decision, 18 December 2026): roles are a list. Better Auth keeps a member's roles as one text
+-- value with commas ("owner,reviewer"); this function is the only SQL that reads it (npm run check:architecture, B5).
+-- It keeps each part trimmed, once, in the role table's order (src/auth/roles.ts FIRM_ROLES), as rolesOf does. An
+-- unknown or empty part, or a client combined with another role, is kept as it is, so door_members' checks refuse
+-- the whole change and sign-in's change is undone with it.
 CREATE FUNCTION auth_copy_member() RETURNS trigger
   LANGUAGE plpgsql SECURITY DEFINER SET search_path = public, pg_temp AS $$
+DECLARE
+  given text[];
 BEGIN
   IF TG_OP IN ('UPDATE', 'DELETE') THEN
     PERFORM set_config('app.firm_id', OLD."organizationId", true);
@@ -45,10 +52,13 @@ BEGIN
   END IF;
   IF TG_OP IN ('INSERT', 'UPDATE') THEN
     PERFORM set_config('app.firm_id', NEW."organizationId", true);
-    INSERT INTO door_members (firm_id, user_id, role, kind, position)
-      VALUES (NEW."organizationId", NEW."userId", NEW.role, 'human',
+    given := ARRAY(
+      SELECT part FROM (SELECT DISTINCT btrim(p, E' \t\r\n') AS part FROM unnest(string_to_array(NEW.role, ',')) AS p) parts
+      ORDER BY array_position(ARRAY['owner', 'admin', 'reviewer', 'preparer', 'viewer', 'client'], part) NULLS LAST, part);
+    INSERT INTO door_members (firm_id, user_id, roles, kind, position)
+      VALUES (NEW."organizationId", NEW."userId", given, 'human',
               (SELECT coalesce(max(position), 0) + 1 FROM door_members WHERE firm_id = NEW."organizationId"))
-      ON CONFLICT (firm_id, user_id) DO UPDATE SET role = EXCLUDED.role;
+      ON CONFLICT (firm_id, user_id) DO UPDATE SET roles = EXCLUDED.roles;
   END IF;
   RETURN NULL;
 END $$;

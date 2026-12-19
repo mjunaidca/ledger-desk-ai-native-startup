@@ -45,6 +45,7 @@ async function setUp() {
           : [{ decision: "approve", token: "the-month's-own-link" }, { decision: "approve", token: "one-break-link", proposalId: "p-7" }];
       },
       stop: async (by) => void calls.push({ what: "stop", firmId, args: [by] }),
+      status: async () => (calls.push({ what: "status", firmId, args: [] }), { stopped: false, spentUsd: "0.042100", budgetUsd: "1.00", locks: [] }),
     }),
     // The clients this person is assigned to, as the records hold them (a stand-in: client-1 for firm A's three).
     myClients: async (firmId, userId) => {
@@ -111,7 +112,7 @@ describe("who am I", () => {
     const s = await setUp();
     const res = await s.call("GET", "/api/v1/me", s.pat);
     expect(res.status).toBe(200);
-    expect(await res.json()).toMatchObject({ firmId: s.firmA, role: "preparer" });
+    expect(await res.json()).toMatchObject({ firmId: s.firmA, roles: ["preparer"] });
   });
   it("not signed in: 401", async () => {
     const s = await setUp();
@@ -292,3 +293,21 @@ describe("linking a phone or a Telegram account", () => {
 // Assumed by Claude:
 // - The list of a person's clients (list_months) waits for a store query that lists assignments; not in this API yet.
 // - 202 for a start: the month's Workflow runs on its own after the answer.
+
+// Step 24, 18 December 2026: the end-to-end run had to write down what it cost, and nothing showed it. An owner
+// wants the same number: what the firm's AI work has cost this month, against its budget.
+describe("what the firm's AI work has cost this month", () => {
+  it("the owner reads the firm's own spending and budget, and nothing else", async () => {
+    const s = await setUp();
+    const res = await s.call("GET", "/api/v1/spending", s.olu);
+    expect(res.status).toBe(200);
+    expect(await res.json()).toEqual({ spentUsd: "0.042100", budgetUsd: "1.00", stopped: false });
+    expect(firmsReached(s.calls.filter((c) => c.what === "status"))).toEqual([s.firmA]);
+  });
+  it("a preparer, a reviewer and a viewer are refused, and someone signed out gets 401", async () => {
+    const s = await setUp();
+    for (const p of [s.pat, s.ana, s.vic]) expect((await s.call("GET", "/api/v1/spending", p)).status).toBe(403);
+    expect((await s.call("GET", "/api/v1/spending", null)).status).toBe(401);
+    expect(s.calls.filter((c) => c.what === "status")).toEqual([]);
+  });
+});

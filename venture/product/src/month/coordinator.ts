@@ -27,9 +27,9 @@ import type { DevWorld } from "../worker/contract";
 import { openStandIn, type StandIn } from "../worker/dev-world";
 import { DEFAULT_BUDGET_USD, fromMicros, toMicros } from "./budget";
 import { checkFirm, LOOK_BACK_MS, SETTLED_MS, statusOf, type WaitingEntry } from "./check";
-import type { Announcement, CaseFile, Coordinator, EventAnswer, ExportArrived, MatterState, MonthBrief, MonthKey, MonthView, MonthWorld, Notice, ResumeAnswer, SharedAnswer, Told, WorkInput, WorkStep } from "./contract";
+import type { Announcement, CaseFile, Coordinator, PressMarks, EventAnswer, ExportArrived, MatterState, MonthBrief, MonthKey, MonthView, MonthWorld, Notice, ResumeAnswer, SharedAnswer, Told, WorkInput, WorkStep } from "./contract";
 import { matterIdFor, workflowIdFor } from "./ids";
-import { may } from "../auth/roles";
+import { hasRole, may } from "../auth/roles";
 import { eventFrom, signedBy } from "./events";
 import { monthBefore } from "./schedule";
 import { eventOf, type MonthLink, MonthLinks } from "./links";
@@ -205,7 +205,7 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
     this.pull(true, by);
   }
   async resume(by: string) {
-    if ((await this.person(by)).role !== "reviewer") throw new Error("Only a reviewer can let the firm's work go on.");
+    if (!hasRole((await this.person(by)).roles, "reviewer")) throw new Error("Only a reviewer can let the firm's work go on.");
     this.pull(false, by);
   }
 
@@ -214,7 +214,7 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
     return this.inTurn(async () => {
       // Who may: read from the firm's records on this call, never taken from the caller.
       const person = await this.firm((s, f) => s.member(f, by));
-      if (person?.kind !== "human" || !may(person.role, "resume_month")) return { ok: false, reason: "not_allowed" };
+      if (person?.kind !== "human" || !may(person.roles, "resume_month")) return { ok: false, reason: "not_allowed" };
       if (!(await this.firm((s, f) => s.assigned(f, by, key.clientId)))) return { ok: false, reason: "not_allowed" };
       if (this.stopped()) return { ok: false, reason: "firm_stopped" };
       return this.withCaseFile(async (c): Promise<ResumeAnswer> => {
@@ -538,11 +538,11 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
     return post;
   }
 
-  async followLink(token: string, decision: "approve" | "reject" | "sign"): Promise<{ ok: boolean; reason?: string }> {
+  async followLink(token: string, decision: "approve" | "reject" | "sign", marks?: PressMarks): Promise<{ ok: boolean; reason?: string }> {
     const known = this.links.byToken(token);
     if (!known) return { ok: false, reason: "unknown_link" };
     const key = { firmId: this.firmId(), clientId: known.clientId, month: known.month };
-    const r = await this.inTurn(() => this.atDesk(key, (desk) => desk.follow(this.links.byToken(token) ?? known, decision)));
+    const r = await this.inTurn(() => this.atDesk(key, (desk) => desk.follow(this.links.byToken(token) ?? known, decision, marks)));
     if (r.wake) await this.wake(key, known);
     return r.ok ? { ok: true } : { ok: false, ...(r.reason ? { reason: r.reason } : {}) };
   }

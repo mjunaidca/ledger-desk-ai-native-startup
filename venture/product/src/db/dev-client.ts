@@ -7,6 +7,7 @@
 // - the made-up statements the month proves against (document intake is not built yet);
 // - assignments for the named reviewer (and preparer, if named), who must already be members with that role.
 // Nothing is changed if any check fails, or if the firm already has the client.
+import { aRoleWords, hasRole, rolesOf } from "../auth/roles";
 import type { BooksSeed } from "../dsor/adapters";
 import type { SourceDocument } from "../prove/types";
 
@@ -86,10 +87,12 @@ export async function addMadeUpClient(q: Q, c: DevClient): Promise<string[]> {
   if ((await q("SELECT 1 FROM door_clients WHERE firm_id = $1 AND client_id = $2", [firmId, clientId])).length) throw new Error(`The firm already has ${clientId}. Nothing was changed.`);
 
   const memberWith = async (email: string, role: "reviewer" | "preparer") => {
-    const rows = await q(`SELECT u.id AS user_id, m.role FROM "user" u JOIN door_members m ON m.user_id = u.id AND m.firm_id = $1 WHERE lower(u.email) = lower($2)`, [firmId, email]);
+    const rows = await q(`SELECT u.id AS user_id, m.roles FROM "user" u JOIN door_members m ON m.user_id = u.id AND m.firm_id = $1 WHERE lower(u.email) = lower($2)`, [firmId, email]);
     const row = rows[0];
     if (!row) throw new Error(`${email} is not a member of this firm. Invite them as ${role} and have them accept first.`);
-    if (row.role !== role) throw new Error(`${email} is a ${String(row.role)} in this firm, not a ${role}. Change their role first.`);
+    // Step 24 (founder's decision, 18 December 2026): roles are a list; a member holding this role among others counts.
+    const roles = rolesOf(row.roles);
+    if (!hasRole(roles, role)) throw new Error(`${email} is ${aRoleWords(roles)} in this firm, not a ${role}. Change their role first.`);
     return String(row.user_id);
   };
   const reviewer = await memberWith(c.reviewerEmail, "reviewer");
@@ -100,11 +103,12 @@ export async function addMadeUpClient(q: Q, c: DevClient): Promise<string[]> {
   await q("INSERT INTO door_clients (firm_id, client_id, settings) VALUES ($1, $2, $3::jsonb)", [firmId, clientId, JSON.stringify(settings)]);
   report.push(`client ${clientId}: added, on our own ledger, with ${statements.length} made-up statements`);
   await q(
-    "INSERT INTO door_members (firm_id, user_id, role, kind, position) VALUES ($1, $2, 'preparer', 'ai', (SELECT coalesce(max(position), 0) + 1 FROM door_members WHERE firm_id = $1))",
+    "INSERT INTO door_members (firm_id, user_id, roles, kind, position) VALUES ($1, $2, ARRAY['preparer'], 'ai', (SELECT coalesce(max(position), 0) + 1 FROM door_members WHERE firm_id = $1))",
     [firmId, aiId],
   );
   report.push(`AI preparer ${aiId}: added`);
-  for (const userId of [aiId, reviewer, ...(preparer ? [preparer] : [])]) {
+  // Codex's review of the solo change, 18 December 2026, finding 4: one person may be both the reviewer and the preparer; they are assigned once.
+  for (const userId of new Set([aiId, reviewer, ...(preparer ? [preparer] : [])])) {
     await q("INSERT INTO door_assignments (firm_id, user_id, client_id) VALUES ($1, $2, $3)", [firmId, userId, clientId]);
   }
   report.push(`assigned: the AI preparer, the reviewer${preparer ? ", the preparer" : ""}`);

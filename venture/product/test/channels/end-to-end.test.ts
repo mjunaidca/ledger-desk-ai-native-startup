@@ -14,9 +14,9 @@ import type { Caller } from "../../src/dsor/types";
 import type { CloseScript, CloseWorker, DevWorld } from "../../src/worker/contract";
 import { agreeingDocuments, AI, booksSeed, CLIENT_1, CLIENT_2, FIRM_A, firmSeed, LINK_SECRET, MONTH, NOW, PREPARER, REVIEWER, world } from "../kit";
 
-const CLIENT_OWNER: Caller = { userId: "u-client-owner", firmId: FIRM_A, role: "client", kind: "human" };
+const CLIENT_OWNER: Caller = { userId: "u-client-owner", firmId: FIRM_A, roles: ["client"], kind: "human" };
 const base = firmSeed(FIRM_A);
-const FIRM = { ...base, members: [...base.members, { userId: CLIENT_OWNER.userId, role: "client" as const, kind: "human" as const }], assignments: [...base.assignments, { userId: CLIENT_OWNER.userId, clientId: CLIENT_1 }] };
+const FIRM = { ...base, members: [...base.members, { userId: CLIENT_OWNER.userId, roles: ["client" as const], kind: "human" as const }], assignments: [...base.assignments, { userId: CLIENT_OWNER.userId, clientId: CLIENT_1 }] };
 const PHOTO = new TextEncoder().encode("made-up receipt photo bytes, Sample Supply Co 18.75");
 const VOICE = new TextEncoder().encode("made-up voice note bytes");
 const SAID = "Fuel for the van, 40.00, Sample Fuel Stop, 12 November.";
@@ -150,7 +150,7 @@ describe("the client's own owner sends a bill: kept with the client's month, no 
   it("a viewer cannot send a bill through this path", async () => {
     const { w } = await setUp({});
     const send = clientDocumentVia(w.door);
-    const viewer: Caller = { ...CLIENT_OWNER, userId: "u-nobody", role: "viewer" };
+    const viewer: Caller = { ...CLIENT_OWNER, userId: "u-nobody", roles: ["viewer"] };
     await expect(send(viewer, CLIENT_1, { name: "x.pdf", mediaType: "application/pdf", sha256: "a".repeat(64), key: "k" }, "")).rejects.toThrow(/not open to your role/);
   });
 });

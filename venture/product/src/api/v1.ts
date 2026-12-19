@@ -4,6 +4,7 @@
 // Nothing here approves, rejects or signs: that is the approval page only (src/approval/page.ts).
 //
 //   GET  /api/v1/me
+//   GET  /api/v1/spending   (owner or admin: this month's AI cost and budget, step 24)
 //   GET  /api/v1/clients                                  the clients this person is assigned to
 //   GET  /api/v1/months/:clientId/:month                  where the month stands
 //   POST /api/v1/months/:clientId/:month/start            starts the month's Workflow (C+)
@@ -33,6 +34,8 @@ export interface ApiDeps {
     /** The open links the month waits on, each with the decision its page takes (sign for the workpapers). */
     openPages(key: MonthKey): Promise<Array<{ decision: "approve" | "sign"; token: string; proposalId?: string }>>;
     stop(by: string): Promise<void>;
+    /** Step 24: what the firm's AI work has cost this month, its budget and whether it is stopped. */
+    status(): Promise<{ stopped: boolean; spentUsd: string; budgetUsd: string }>;
   };
   /** Starts the month's Workflow as this person (startMonthAs reads the role and assignment again). */
   start(caller: Caller, clientId: string, month: string): Promise<{ started: true; workflowId: string } | { started: false; reason: string; workflowId?: string }>;
@@ -67,7 +70,7 @@ export function apiV1(deps: ApiDeps): { handle(request: Request): Promise<Respon
   }
   /** The person, and for a client's month: the role table and the assignment. */
   async function allowed(caller: Caller, action: Action, clientId?: string): Promise<Response | null> {
-    if (!may(caller.role, action)) return refuse(403, "Your role cannot do this.");
+    if (!may(caller.roles, action)) return refuse(403, "Your role cannot do this.");
     if (clientId !== undefined && !(await deps.assigned(caller.firmId, caller.userId, clientId))) return refuse(403, "You are not assigned to this client.");
     return null;
   }
@@ -82,6 +85,7 @@ export function apiV1(deps: ApiDeps): { handle(request: Request): Promise<Respon
       const route =
         method === "GET" && parts.length === 1 && parts[0] === "me" ? "me"
         : method === "GET" && parts.length === 1 && parts[0] === "clients" ? "clients"
+        : method === "GET" && parts.length === 1 && parts[0] === "spending" ? "spending"
         : method === "GET" && parts.length === 3 && parts[0] === "months" ? "month"
         : method === "POST" && parts.length === 4 && parts[0] === "months" && parts[3] === "start" ? "start"
         : method === "GET" && parts.length === 4 && parts[0] === "months" && parts[3] === "approval-links" ? "links"
@@ -99,8 +103,16 @@ export function apiV1(deps: ApiDeps): { handle(request: Request): Promise<Respon
       if (!who.ok) return refuse(who.status, who.reason);
       const caller = who.caller;
 
-      if (route === "me") return json(200, { userId: caller.userId, firmId: caller.firmId, role: caller.role });
+      // Step 24 (founder's decision, 18 December 2026): roles are a list, as the tenant module read them.
+      if (route === "me") return json(200, { userId: caller.userId, firmId: caller.firmId, roles: caller.roles });
       if (route === "clients") return json(200, { clients: await deps.myClients(caller.firmId, caller.userId) });
+      if (route === "spending") {
+        // The firm's own figure, for the people who run the firm (the same roles that change its settings).
+        const no = await allowed(caller, "change_settings");
+        if (no) return no;
+        const { spentUsd, budgetUsd, stopped } = await deps.coordinator(caller.firmId).status();
+        return json(200, { spentUsd, budgetUsd, stopped });
+      }
 
       if (route === "stop") {
         const no = await allowed(caller, "stop_switch_on");

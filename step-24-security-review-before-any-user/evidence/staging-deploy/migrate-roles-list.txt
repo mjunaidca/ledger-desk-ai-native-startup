@@ -1,0 +1,32 @@
+migration start 14:30:45 UTC
+(node:72078) Warning: SECURITY WARNING: The SSL modes 'prefer', 'require', and 'verify-ca' are treated as aliases for 'verify-full'.
+In the next major version (pg-connection-string v3.0.0 and pg v9.0.0), these modes will adopt standard libpq semantics, which have weaker security guarantees.
+
+To prepare for this change:
+- If you want the current behavior, explicitly use 'sslmode=verify-full'
+- If you want libpq compatibility now, use 'uselibpqcompat=true&sslmode=require'
+
+See https://www.postgresql.org/docs/current/libpq-ssl.html for libpq SSL mode definitions.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Dev branch br-steep-glitter-aw94ew1n: confirmed.
+our own ledger: already there
+the door's records: already there
+the worker's questions: already there
+the case file: already there
+sign-in's tables (Better Auth): already there
+the walls between sign-in and the records: already there
+the AI apps' sign-in tables (Better Auth): already there
+the wall around the AI apps' sign-in tables: already there
+WhatsApp and Telegram links: already there
+the sample client button (step 22): already there
+the sample client button, for the signed-in person only (step 24): already there
+removing a linked number (step 24): already there
+who sent a document (step 24): already there
+the second sample client, with work in its month (step 24): already there
+sign-in tries and confirmed reviewers (step 24): already there
+the wall around those two: already there
+roles as a list (step 24): added
+login ledger_worker: already there; password not changed
+login ledger_auth_login: already there; password not changed
+migration done 14:30:52 UTC
+deploy done 14:31:37 UTC

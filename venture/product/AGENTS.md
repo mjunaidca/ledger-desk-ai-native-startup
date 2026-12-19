@@ -66,7 +66,7 @@ For an accounting firm, one client company and one month: the worker prepares th
   - `npm run test:ledger`: our own ledger's tests, in Node, against a throwaway PostgreSQL 17 that the run starts and deletes. Needs PostgreSQL 17 on the computer; set `PG_BIN` if it is not found.
 - `npm run typecheck`: TypeScript, strict.
 - `npm run rules:sync`: after `ksor build`, rewrites `src/rules/admitted.generated.ts` from `../ksor/build.lock.json`. Never edit that file by hand; a test fails when it differs from the build.
-- `npm run check:architecture`: the boundary check (B1 to B4 in `docs/architecture.md`) and its break-on-purpose tests.
+- `npm run check:architecture`: the boundary check (B1 to B5 in `docs/architecture.md`; B5 added in step 24) and its break-on-purpose tests.
 - `npm run eval`: Promptfoo golden set; spends money; ask me first.
 - `npm run dev`: local Worker (`cf dev`). Cloudflare commands use the `cf` CLI 1.0 as a development package (`npx cf ...`, see the academy's `docs/cloudflare-cli-with-your-agent.md`); the Worker's settings are in `cloudflare.config.ts`. Ask before any deploy, rollback, delete or remote migration.
 - Never set a secret yourself: write the command and I run it in my own terminal.

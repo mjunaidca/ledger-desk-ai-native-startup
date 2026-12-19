@@ -6,7 +6,7 @@
 // 5. A photo, PDF or voice note is kept as evidence under its fingerprint; a voice note's words are
 //    saved beside it. Then the words go to the member's own conversation as data, never instructions.
 //    The client's own owner (role "client") sends documents to their one client; their words reach no tool.
-import { may } from "../auth/roles";
+import { hasRole, may } from "../auth/roles";
 import type { DoorStore } from "../dsor/store";
 import type { Caller } from "../dsor/types";
 import type { CloseReply } from "../worker/contract";
@@ -107,7 +107,7 @@ async function handleClaimed(deps: ChannelDeps, m: Inbound, reply: (text: string
     await reply("This number is no longer linked to a member of a firm. Sign in to link it again.");
     return "refused";
   }
-  const caller: Caller = { firmId: linked.firmId, userId: linked.userId, role: member.role, kind: "human" };
+  const caller: Caller = { firmId: linked.firmId, userId: linked.userId, roles: member.roles, kind: "human" };
 
   if (!m.media && APPROVAL_WORDS.test(m.text)) {
     await reply(`Approvals and signatures are given only on the approval page, signed in, with your passkey: ${deps.appOrigin}. Nothing was approved or signed.`);
@@ -119,7 +119,7 @@ async function handleClaimed(deps: ChannelDeps, m: Inbound, reply: (text: string
   const clientId = await deps.clientOf(caller.firmId, caller.userId);
   if (!clientId || !(await deps.members.assigned(caller.firmId, caller.userId, clientId))) {
     await reply(
-      caller.role === "client"
+      hasRole(caller.roles, "client")
         ? "Your account is not linked to a client yet. Your accountant can set it up."
         : `You work on more than one client, or none yet, so a message can't tell which one. Use the web chat and pick the client: ${deps.appOrigin}. Nothing was kept or recorded.`,
     );
@@ -128,7 +128,7 @@ async function handleClaimed(deps: ChannelDeps, m: Inbound, reply: (text: string
   const desk = { clientId, month: new Date(deps.now()).toISOString().slice(0, 7) };
 
   let doc: KeptDocument | undefined;
-  if (m.media && !may(caller.role, "send_document")) {
+  if (m.media && !may(caller.roles, "send_document")) {
     await reply("Your role in the firm can't send documents. Nothing was kept.");
     return "refused";
   }
@@ -150,7 +150,7 @@ async function handleClaimed(deps: ChannelDeps, m: Inbound, reply: (text: string
     }
   }
 
-  if (caller.role === "client" && doc) {
+  if (hasRole(caller.roles, "client") && doc) {
     return { answer: (await deps.clientDocument(caller, desk.clientId, doc, m.text)).answer };
   }
 

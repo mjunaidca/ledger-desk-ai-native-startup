@@ -7,6 +7,7 @@
 // rest with tools, under the person's own sign-in.
 // Read 16 December 2026: github.com/modelcontextprotocol/ext-events, specification/beta/events/events.mdx.
 import { z } from "zod";
+import type { FirmRole } from "../auth/roles";
 import type { MatterState } from "../month/contract";
 
 export interface Transition {
@@ -25,7 +26,7 @@ export const EVENT_NAMES = ["close.ready_to_approve", "close.waiting_for_you"] a
 export type EventName = (typeof EVENT_NAMES)[number];
 
 /** Which change says what. A state not listed here tells nobody: the task's status already shows it. */
-const TOLD: Record<EventName, { states: MatterState[]; roles: readonly string[]; say: Partial<Record<MatterState, string>> }> = {
+const TOLD: Record<EventName, { states: MatterState[]; roles: readonly FirmRole[]; say: Partial<Record<MatterState, string>> }> = {
   "close.ready_to_approve": {
     states: ["waiting_approval", "waiting_signature"],
     roles: ["reviewer"],
@@ -47,7 +48,8 @@ const TOLD: Record<EventName, { states: MatterState[]; roles: readonly string[];
 };
 
 export const statesOf = (name: EventName) => TOLD[name].states;
-export const mayHear = (name: EventName, role: string) => TOLD[name].roles.includes(role);
+/** Step 24 (founder's decision, 18 December 2026): roles are a list; a person hears an event when any of their roles does. */
+export const mayHear = (name: EventName, roles: readonly FirmRole[]) => roles.some((r) => TOLD[name].roles.includes(r));
 
 const Args = z.strictObject({ clientId: z.string().regex(/^[A-Za-z0-9_-]{1,64}$/).optional() });
 export type EventArgs = z.infer<typeof Args>;
@@ -65,9 +67,9 @@ const payloadSchema = {
   required: ["taskId", "clientId", "month", "state", "summary"],
 };
 
-/** events/list for one role: only the events this person may hear. */
-export function eventList(role: string) {
-  return EVENT_NAMES.filter((n) => mayHear(n, role)).map((name) => ({
+/** events/list for one person's roles: only the events this person may hear. */
+export function eventList(roles: readonly FirmRole[]) {
+  return EVENT_NAMES.filter((n) => mayHear(n, roles)).map((name) => ({
     name,
     title: name === "close.ready_to_approve" ? "A month waits for the reviewer" : "A month waits for a person",
     description:
@@ -144,9 +146,9 @@ export function cursors(secret: string) {
   };
 }
 
-/** The transitions a person may hear about under one subscription: their role, their clients, the arguments. */
-export function forPerson(name: EventName, role: string, mine: readonly string[], args: EventArgs, rows: Transition[]) {
-  if (!mayHear(name, role)) return [];
+/** The transitions a person may hear about under one subscription: their roles, their clients, the arguments. */
+export function forPerson(name: EventName, roles: readonly FirmRole[], mine: readonly string[], args: EventArgs, rows: Transition[]) {
+  if (!mayHear(name, roles)) return [];
   const states = new Set(statesOf(name));
   return rows.filter((t) => states.has(t.toState) && mine.includes(t.clientId) && (!args.clientId || t.clientId === args.clientId));
 }

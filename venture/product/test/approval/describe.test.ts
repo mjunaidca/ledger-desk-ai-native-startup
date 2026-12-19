@@ -32,6 +32,25 @@ const entry = (id: string, state: Proposal["state"], lane: Proposal["lane"] = "b
 });
 
 describe("the signing page shows what is signed and what is not", () => {
+  it("the founder's decision, 18 December 2026: a holding balance with an open question is not signed; the question and amount go over with it", () => {
+    const q = { lineId: "L9", date: "2026-11-20", account: "14100", amount: "310.25", question: "Line L9 of 2026-11-20 for 310.25 sits in holding account 14100. Which account does it belong to?" };
+    const d = describeLink(claims({ kind: "workpapers" }), month({ workpapers: [...month().workpapers, paper("R05", "14100", "310.25", "310.25")], openQuestions: [q] }));
+    expect(d.lines).toContain("You sign 2 balances that agree with their documents:");
+    const out = d.lines.indexOf("Not part of this signature, handed over as they are:");
+    const held = d.lines.indexOf("R05, account 14100: books 310.25, document 310.25. Difference 0.00.");
+    expect(out).toBeGreaterThan(-1);
+    expect(held).toBeGreaterThan(out);
+    expect(d.lines).toContain("Open questions, handed over with the month as open items:");
+    expect(d.lines).toContain("Holding account 14100, 310.25: Line L9 of 2026-11-20 for 310.25 sits in holding account 14100. Which account does it belong to?");
+  });
+  it("Codex's second review: an amount left in a holding account, or a holding account that could not be checked, is not signed and is said", () => {
+    const d = describeLink(claims({ kind: "workpapers" }), month({ workpapers: [...month().workpapers, paper("R05", "14100", "310.25", "310.25")], held: ["14100"], notEmpty: [{ account: "14100", balance: "310.25" }], holdingNotChecked: "The month's ledger lines could not be read, so holding accounts were not checked: the books did not answer" }));
+    expect(d.lines).toContain("You sign 2 balances that agree with their documents:");
+    expect(d.lines.indexOf("R05, account 14100: books 310.25, document 310.25. Difference 0.00.")).toBeGreaterThan(d.lines.indexOf("Not part of this signature, handed over as they are:"));
+    expect(d.lines).toContain("Holding account 14100 is not empty (310.25), with no line of this month to ask about: an amount left from an earlier month. Handed over as an open item.");
+    expect(d.lines).toContain("The month's ledger lines could not be read, so holding accounts were not checked: the books did not answer. Their balances are not part of this signature.");
+  });
+
   it("lists each balance that will be signed, with books, document, items and difference", () => {
     const d = describeLink(claims({ kind: "workpapers" }), month());
     expect(d.title).toBe("Sign the workpapers: 2026-11, client madeup-hvac-2");
@@ -142,5 +161,30 @@ describe("the approval pages show the entries", () => {
   it("an entry the link names that is not in the month says so", () => {
     const d = describeLink(claims({ kind: "exception", proposalId: "p9" }), month());
     expect(d.lines).toContain("Entry p9 is not in this month's record. Do not approve; tell us.");
+  });
+});
+
+// Step 24 (founder's decision, 18 December 2026): every entry records who reported the fact behind it, and the page
+// says so beside the entry. The line does not start with the entry's ID and a comma, because the page hides those
+// lines when it draws the entry as a card (web/screens/approve), and this one must still be read.
+describe("who reported each entry", () => {
+  const reported = (id: string, by: string, lane: Proposal["lane"] = "batch") => ({ ...entry(id, "PENDING_APPROVAL", lane), reportedBy: by });
+  const reporters = { "u-rev-2": "Sample Reviewer (reviewer)", "u-gone": "someone no longer in the firm" };
+
+  it("an entry a person reported says who, by name and roles; one nobody reported says nothing more", () => {
+    const without = describeLink(claims({ kind: "batch" }), month({ proposals: [entry("p1", "PENDING_APPROVAL"), entry("p2", "PENDING_APPROVAL")] }));
+    const d = describeLink(claims({ kind: "batch" }), month({ proposals: [reported("p1", "u-rev-2"), entry("p2", "PENDING_APPROVAL")], reporters }));
+    expect(d.lines).toEqual([...without.lines.slice(0, 2), "Entry p1. Reported by Sample Reviewer (reviewer).", ...without.lines.slice(2)]);
+    expect(d.lines.filter((l) => l.includes("Reported by"))).toEqual(["Entry p1. Reported by Sample Reviewer (reviewer)."]);
+    expect(d.lines.some((l) => l.startsWith("p1, ") && l.includes("Reported"))).toBe(false);
+    expect(d.entries).toEqual(without.entries.map((e) => ({ ...e })));
+  });
+  it("a held-back entry says who reported it too, and a reporter no longer in the firm is named so", () => {
+    const d = describeLink(claims({ kind: "exception", proposalId: "p3" }), month({ proposals: [reported("p3", "u-gone", "exception")], reporters }));
+    expect(d.lines).toContain("Entry p3. Reported by someone no longer in the firm.");
+  });
+  it("a reporter the app did not name is not given a name the page made up", () => {
+    const d = describeLink(claims({ kind: "batch" }), month({ proposals: [reported("p1", "u-unnamed")] }));
+    expect(d.lines).toContain("Entry p1. Reported by a person whose name was not looked up.");
   });
 });

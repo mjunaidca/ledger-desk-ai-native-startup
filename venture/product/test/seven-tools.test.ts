@@ -56,11 +56,11 @@ describe("in a chat about one client's month", () => {
   });
 });
 
-const CLIENT_OWNER: Caller = { userId: "u-client-owner", firmId: FIRM_A, role: "client", kind: "human" };
+const CLIENT_OWNER: Caller = { userId: "u-client-owner", firmId: FIRM_A, roles: ["client"], kind: "human" };
 async function firm(holding: string[] = []) {
   const store = memoryStore();
   const seed = firmSeed(FIRM_A);
-  await store.seed({ ...seed, clients: seed.clients.map((c) => ({ ...c, holdingAccounts: holding })), members: [...seed.members, { userId: CLIENT_OWNER.userId, role: "client", kind: "human" }], assignments: [...seed.assignments, { userId: CLIENT_OWNER.userId, clientId: CLIENT_1 }] });
+  await store.seed({ ...seed, clients: seed.clients.map((c) => ({ ...c, holdingAccounts: holding })), members: [...seed.members, { userId: CLIENT_OWNER.userId, roles: ["client"], kind: "human" }], assignments: [...seed.assignments, { userId: CLIENT_OWNER.userId, clientId: CLIENT_1 }] });
   const books = booksSeed({ firmId: FIRM_A, clientId: CLIENT_1 });
   const fake = fakeAdapter([{ ...books, accounts: [...books.accounts, { account: "14900", name: "Pending: ask owner", balance: "45.00", currency: "USD" }], lines: [...books.lines, { id: "L-HOLD", date: "2026-11-20", account: "14900", amount: "45.00", memo: "Unknown card charge" }] }]);
   const door = createDoor({ store, adapterFor: () => fake, rules: RULES, linkSecret: LINK_SECRET, now: () => NOW });
@@ -80,8 +80,8 @@ describe("what the retired tools could do is still there", () => {
     const r = await f.use("what_needs_me", M, REVIEWER, { approvals });
     expect(r.facts.filter((x) => x.link).map((x) => [x.kind, x.link])).toEqual([["waiting_approval", "the-months-own-link"]]);
     expect(r.text).not.toContain("the-months-own-link");
-    await f.store.seed({ ...firmSeed(FIRM_A), members: [...firmSeed(FIRM_A).members, { userId: "u-v", role: "viewer", kind: "human" }], assignments: [...firmSeed(FIRM_A).assignments, { userId: "u-v", clientId: CLIENT_1 }] });
-    const v = await f.use("what_needs_me", M, { userId: "u-v", firmId: FIRM_A, role: "viewer", kind: "human" }, { approvals });
+    await f.store.seed({ ...firmSeed(FIRM_A), members: [...firmSeed(FIRM_A).members, { userId: "u-v", roles: ["viewer"], kind: "human" }], assignments: [...firmSeed(FIRM_A).assignments, { userId: "u-v", clientId: CLIENT_1 }] });
+    const v = await f.use("what_needs_me", M, { userId: "u-v", firmId: FIRM_A, roles: ["viewer"], kind: "human" }, { approvals });
     expect(v.facts.filter((x) => x.link)).toEqual([]);
   });
   it("a client contact hears only how the month stands", async () => {
@@ -125,14 +125,21 @@ describe("what the retired tools could do is still there", () => {
     expect(m.ok && m.value.proposals.map((p) => [p.state, p.entry.ruleId, p.entry.lines.map((l) => `${l.account} ${l.amount}`)])).toEqual([["PENDING_APPROVAL", "D3.16", ["14900 -45.00", "51000 45.00"]]]);
     expect((await f.use("what_needs_me", M, PREPARER)).text).not.toContain("line:L-HOLD");
   });
-  it("without the account and a received document nothing is drafted, and a reviewer may not draft the move", async () => {
+  it("without the account and a received document nothing is drafted", async () => {
     const f = await firm(["14900"]);
     expect((await f.use("answer_question", answer({ moveTo: null }), PREPARER)).text).toMatch(/Which account/);
     expect((await f.use("answer_question", answer(), PREPARER)).text).toMatch(/No document/);
-    await f.store.saveDocument(FIRM_A, CLIENT_1, { name: "r.jpg", mediaType: "image/jpeg", sha256: SHA });
-    expect((await f.use("answer_question", answer(), REVIEWER)).text).toMatch(/preparer/);
     const m = await f.door.month(PREPARER, M);
     expect(m.ok && m.value.proposals).toEqual([]);
+  });
+  // Step 24 (founder's decision, 18 December 2026): this test said a reviewer may not draft the move. The founder
+  // changed that: a reviewer may report facts in every firm. The AI still prepares the move, so rule 0.3.1 holds.
+  it("a reviewer's answer with a document drafts the move too, prepared by the AI and reported by the reviewer", async () => {
+    const f = await firm(["14900"]);
+    await f.store.saveDocument(FIRM_A, CLIENT_1, { name: "r.jpg", mediaType: "image/jpeg", sha256: SHA });
+    expect((await f.use("answer_question", answer(), REVIEWER)).text).toMatch(/Proposed as prop_/);
+    const m = await f.door.month(PREPARER, M);
+    expect(m.ok && m.value.proposals.map((p) => [p.entry.ruleId, p.preparedBy, p.reportedBy])).toEqual([["D3.16", AI.userId, REVIEWER.userId]]);
   });
   it("a voice note opens as words: the accounts and rules, with no picture", async () => {
     const f = await firm();

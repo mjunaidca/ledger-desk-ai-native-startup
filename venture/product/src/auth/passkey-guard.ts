@@ -9,6 +9,8 @@ import { z } from "zod";
 import { type AuthRecords, betterAuthChallenges, betterAuthPasskeys, createStepUp } from "./step-up";
 
 export const PASSKEY_PROOF = "x-passkey-proof";
+/** What a touch to make oneself a reviewer of a firm is for (step 24, founder's decision, 18 December 2026): one begun for another firm is no use. */
+export const reviewMyselfPurpose = (firmId: string) => `review-myself:${firmId}`;
 /** What a touch is for. One given for passkeys does not change people, nor the other way round. */
 const ACTS = { passkeys: "change-passkeys", people: "change-people" } as const;
 const GUARDED = new Map<string, keyof typeof ACTS>([
@@ -34,14 +36,20 @@ export function proofOf(header: string | null | undefined): unknown {
     return null;
   }
 }
-const Begin = z.union([z.object({ for: z.enum(["passkeys", "people"]) }), z.object({ for: z.literal("confirm-reviewer"), memberId: z.string().min(1).max(100) })]);
+const Begin = z.union([
+  z.object({ for: z.enum(["passkeys", "people"]) }),
+  z.object({ for: z.literal("confirm-reviewer"), memberId: z.string().min(1).max(100) }),
+  // Step 24 (founder's decision, 18 December 2026): "I also review and sign", for the firm the person is working in.
+  z.object({ for: z.literal("review-myself") }),
+]);
 
 export function passkeyGuard(baseURL: string) {
   return {
     id: "passkey-guard",
     endpoints: {
       beginPasskeyChange: createAuthEndpoint("/passkey-guard/begin", { method: "POST", body: Begin, use: [sessionMiddleware] }, async (ctx) => {
-        const purpose = ctx.body.for === "confirm-reviewer" ? `confirm-reviewer:${ctx.body.memberId}` : ACTS[ctx.body.for];
+        const firm = (ctx.context.session.session as { activeOrganizationId?: string | null }).activeOrganizationId ?? "";
+        const purpose = ctx.body.for === "confirm-reviewer" ? `confirm-reviewer:${ctx.body.memberId}` : ctx.body.for === "review-myself" ? reviewMyselfPurpose(firm) : ACTS[ctx.body.for];
         const began = await stepUpOf(ctx.context, baseURL).stepUp.begin(ctx.context.session.user.id, purpose);
         if (!began.ok) throw new APIError("CONFLICT", { code: "NO_PASSKEY", message: "You have no passkey yet. Add your first one on the passkeys page." });
         return ctx.json(began.options);

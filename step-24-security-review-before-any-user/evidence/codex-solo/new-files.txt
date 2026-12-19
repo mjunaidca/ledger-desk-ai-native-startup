@@ -1,0 +1,8 @@
+venture/product/scripts/staging-solo.mjs
+venture/product/src/dsor/records/roles-list.sql
+venture/product/test/month/again-request.test.ts
+venture/product/test/month/self-confirmed.test.ts
+venture/product/test/native/fixtures/before-roles-list.sql
+venture/product/test/native/roles-list.node.ts
+venture/product/test/reported-by.test.ts
+venture/product/test/roles.test.ts

@@ -11,7 +11,7 @@ import type { Caller, Door, LedgerLine } from "../src/dsor/types";
 import { runTool, TOOLS, type ToolContext } from "../src/tools/index";
 import { AI, booksSeed, CLIENT_1, CLIENT_2, FIRM_A, firmSeed, LINK_SECRET, NOW, PREPARER, REVIEWER, routineEntry, RULES } from "./kit";
 
-const VIEWER: Caller = { userId: "u-viewer", firmId: FIRM_A, role: "viewer", kind: "human" };
+const VIEWER: Caller = { userId: "u-viewer", firmId: FIRM_A, roles: ["viewer"], kind: "human" };
 const CHART = [["10100", "Operating checking", "5000.00"], ["10400", "Petty cash", "120.00"], ["20000", "Accounts payable", "0.00"], ["40200", "Service revenue", "0.00"], ["51100", "Job materials", "0.00"], ["61200", "Office wages", "0.00"], ["62100", "Vehicle fuel", "0.00"], ["71100", "Interest expense", "0.00"]] as const;
 let n = 0;
 /** One balanced entry: a cost or income line and its other side on the bank. */
@@ -36,14 +36,14 @@ let door: Door;
 async function setUp(lines = LINES()) {
   store = memoryStore();
   const seed = firmSeed(FIRM_A);
-  await store.seed({ ...seed, members: [...seed.members, { userId: VIEWER.userId, role: "viewer", kind: "human" }], assignments: [...seed.assignments, { userId: VIEWER.userId, clientId: CLIENT_1 }] });
+  await store.seed({ ...seed, members: [...seed.members, { userId: VIEWER.userId, roles: ["viewer"], kind: "human" }], assignments: [...seed.assignments, { userId: VIEWER.userId, clientId: CLIENT_1 }] });
   const fake = fakeAdapter([{ ...booksSeed({ firmId: FIRM_A, clientId: CLIENT_1 }), accounts: CHART.map(([account, name, balance]) => ({ account, name, balance, currency: "USD" })), lines }]);
   door = createDoor({ store, adapterFor: () => fake, rules: RULES, linkSecret: LINK_SECRET, now: () => NOW });
 }
 beforeEach(() => setUp());
 const NOV = { from: "2026-11", to: "2026-11" };
 const ask = async (q: Partial<BooksQuestion> & { ask: BooksQuestion["ask"] }, role: "reviewer" | "viewer" = "reviewer") => {
-  const r = await askBooks({ door, store }, AI, { clientId: CLIENT_1, ...NOV, account: null, supplier: null, compareWith: null, ...q }, role);
+  const r = await askBooks({ door, store }, AI, { clientId: CLIENT_1, ...NOV, account: null, supplier: null, compareWith: null, ...q }, [role]);
   if (!r.ok) throw new Error(r.say);
   return r;
 };
@@ -120,20 +120,20 @@ describe("it says what it is not sure of, and abstains rather than guess", () =>
   });
   it("a comparison it cannot make is refused, not left out in silence", async () => {
     for (const q of ["cash", "customers_owe", "suppliers_owed"] as const) {
-      const r = await askBooks({ door, store }, AI, { clientId: CLIENT_1, ...NOV, ask: q, account: null, supplier: null, compareWith: { from: "2026-10", to: "2026-10" } }, "reviewer");
+      const r = await askBooks({ door, store }, AI, { clientId: CLIENT_1, ...NOV, ask: q, account: null, supplier: null, compareWith: { from: "2026-10", to: "2026-10" } }, ["reviewer"]);
       expect(r.ok, q).toBe(false);
       expect(r.say).toMatch(/one month at a time/);
     }
   });
   it("lines that do not balance are incomplete: no figure is given", async () => {
     await setUp(LINES().filter((l) => l.id !== "E3-2"));
-    const r = await askBooks({ door, store }, AI, { clientId: CLIENT_1, ...NOV, ask: "spend", account: "62100", supplier: null, compareWith: null }, "reviewer");
+    const r = await askBooks({ door, store }, AI, { clientId: CLIENT_1, ...NOV, ask: "spend", account: "62100", supplier: null, compareWith: null }, ["reviewer"]);
     expect(r.ok).toBe(false);
     if (!r.ok) expect(r.say).toMatch(/incomplete/);
   });
   it("an account or a supplier the books do not have: says so, and gives no zero", async () => {
     for (const q of [{ account: "99999" }, { account: "59999" }, { supplier: "Nobody Ltd" }]) {
-      const r = await askBooks({ door, store }, AI, { clientId: CLIENT_1, ...NOV, ask: "spend", account: null, supplier: null, compareWith: null, ...q }, "reviewer");
+      const r = await askBooks({ door, store }, AI, { clientId: CLIENT_1, ...NOV, ask: "spend", account: null, supplier: null, compareWith: null, ...q }, ["reviewer"]);
       expect(r.ok).toBe(false);
       expect(r.say).not.toContain("0.00");
     }
@@ -142,7 +142,7 @@ describe("it says what it is not sure of, and abstains rather than guess", () =>
   // which fits "Sample Fuel Stop" only (64.20) while the account holds 99.35. A word that names an account and a supplier
   // is asked back, never answered as one of them.
   it("a word that fits an account's name as well as a supplier's is asked back, with no figure", async () => {
-    const r = await askBooks({ door, store }, AI, { clientId: CLIENT_1, ...NOV, ask: "spend", account: null, supplier: "Fuel", compareWith: null }, "reviewer");
+    const r = await askBooks({ door, store }, AI, { clientId: CLIENT_1, ...NOV, ask: "spend", account: null, supplier: "Fuel", compareWith: null }, ["reviewer"]);
     expect(r.ok).toBe(false);
     for (const words of ["62100 Vehicle fuel", "Sample Fuel Stop"]) expect(r.say).toContain(words);
     expect(r.say).not.toMatch(/\d+\.\d\d/);
@@ -163,14 +163,14 @@ describe("it says what it is not sure of, and abstains rather than guess", () =>
     await store.seed(firmSeed(FIRM_A));
     const fake = fakeAdapter([{ ...booksSeed({ firmId: FIRM_A, clientId: CLIENT_1 }), accounts: [{ account: "Fuel", name: "Fuel", balance: "0.00", currency: "USD" }], lines: [] }]);
     door = createDoor({ store, adapterFor: () => fake, rules: RULES, linkSecret: LINK_SECRET, now: () => NOW });
-    const r = await askBooks({ door, store }, AI, { clientId: CLIENT_1, ...NOV, ask: "profit", account: null, supplier: null, compareWith: null }, "reviewer");
+    const r = await askBooks({ door, store }, AI, { clientId: CLIENT_1, ...NOV, ask: "profit", account: null, supplier: null, compareWith: null }, ["reviewer"]);
     expect(r.ok).toBe(false);
   });
   it("more than twelve months, or a period that ends before it starts, is refused", async () => {
-    for (const p of [{ from: "2025-11", to: "2026-11" }, { from: "2026-11", to: "2026-10" }]) expect((await askBooks({ door, store }, AI, { clientId: CLIENT_1, ...p, ask: "profit", account: null, supplier: null, compareWith: null }, "reviewer")).ok).toBe(false);
+    for (const p of [{ from: "2025-11", to: "2026-11" }, { from: "2026-11", to: "2026-10" }]) expect((await askBooks({ door, store }, AI, { clientId: CLIENT_1, ...p, ask: "profit", account: null, supplier: null, compareWith: null }, ["reviewer"])).ok).toBe(false);
   });
   it("another client is refused at the door", async () => {
-    expect((await askBooks({ door, store }, PREPARER, { clientId: CLIENT_2, ...NOV, ask: "profit", account: null, supplier: null, compareWith: null }, "reviewer")).ok).toBe(false);
+    expect((await askBooks({ door, store }, PREPARER, { clientId: CLIENT_2, ...NOV, ask: "profit", account: null, supplier: null, compareWith: null }, ["reviewer"])).ok).toBe(false);
   });
 });
 
@@ -184,25 +184,25 @@ describe("the role decides what is shown", () => {
   });
   it("a viewer who asks for a pay account or a payroll supplier is refused", async () => {
     for (const q of [{ account: "61200" }, { supplier: "Made-up Payroll" }]) {
-      const r = await askBooks({ door, store }, AI, { clientId: CLIENT_1, ...NOV, ask: "spend", account: null, supplier: null, compareWith: null, ...q }, "viewer");
+      const r = await askBooks({ door, store }, AI, { clientId: CLIENT_1, ...NOV, ask: "spend", account: null, supplier: null, compareWith: null, ...q }, ["viewer"]);
       expect(r.ok).toBe(false);
       expect(r.say).not.toContain("900.00");
     }
   });
   it("a viewer cannot learn a pay supplier's figure through the period compared with", async () => {
     await setUp([...LINES().filter((l) => l.entryId !== "E5"), ...pair("2026-10-20", "61200", "777.00", "Pay", "Sample Fuel Stop")]);
-    const r = await askBooks({ door, store }, AI, { clientId: CLIENT_1, ...NOV, ask: "spend", account: null, supplier: "Sample Fuel Stop", compareWith: { from: "2026-10", to: "2026-10" } }, "viewer");
+    const r = await askBooks({ door, store }, AI, { clientId: CLIENT_1, ...NOV, ask: "spend", account: null, supplier: "Sample Fuel Stop", compareWith: { from: "2026-10", to: "2026-10" } }, ["viewer"]);
     expect(r.ok).toBe(false);
     expect(r.say).not.toMatch(/777|817/);
   });
   it("profit takes no supplier and no account: it says so instead of giving a half figure", async () => {
-    for (const q of [{ supplier: "Sample Fuel Stop" }, { account: "62100" }]) expect((await askBooks({ door, store }, AI, { clientId: CLIENT_1, ...NOV, ask: "profit", account: null, supplier: null, compareWith: null, ...q }, "reviewer")).ok).toBe(false);
+    for (const q of [{ supplier: "Sample Fuel Stop" }, { account: "62100" }]) expect((await askBooks({ door, store }, AI, { clientId: CLIENT_1, ...NOV, ask: "profit", account: null, supplier: null, compareWith: null, ...q }, ["reviewer"])).ok).toBe(false);
   });
   it("the tool takes the role from our records, not from the caller's claim", async () => {
     const tool = TOOLS.find((t) => t.name === "ask_books");
     if (!tool) throw new Error("no ask_books");
     const run = (speaker: Caller) => runTool(tool, { door, store, caller: AI, speaker, now: () => NOW } as unknown as ToolContext, { clientId: CLIENT_1, ...NOV, ask: "spend", account: null, supplier: null, compareWith: null });
-    const claimed = (await run({ ...VIEWER, role: "owner" })).text;
+    const claimed = (await run({ ...VIEWER, roles: ["owner"] })).text;
     expect(claimed).toContain("Pay and payroll costs");
     expect(claimed).not.toContain("E5");
     expect((await run(REVIEWER)).text).toContain("E5");

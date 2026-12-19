@@ -2,6 +2,7 @@
 // In tests they are in memory (below). In the product they are Neon tables under forced row-level
 // security, where the same guards are database rules. The door reads authority from here,
 // never from what the caller claims.
+import { hasRole, rolesOf } from "../auth/roles";
 import { DEFAULT_MATCH_WINDOW_DAYS, LIVE } from "./duplicates";
 import type { AdapterName, DecisionRecord, DocumentInput, IntentRecord, Proposal, ProposalState, Role } from "./types";
 import type { Workpaper } from "../prove/types";
@@ -10,7 +11,8 @@ export interface FirmSeed {
   firmId: string;
   /** The largest entry, in the firm's currency, that may ride in the batch approval. */
   exceptionLimit: string;
-  members: Array<{ userId: string; role: Role; kind: "human" | "ai" }>;
+  /** Step 24 (founder's decision, 18 December 2026): roles are a list. The AI is a preparer and nothing else. */
+  members: Array<{ userId: string; roles: Role[]; kind: "human" | "ai" }>;
   /** `mappingCheckAccounts`: the cash, receivables and payables accounts a reviewer checks for an export. */
   clients: Array<{
     clientId: string;
@@ -39,6 +41,18 @@ export interface FirmSeed {
 export const SYSTEM_NAMES = "system:";
 export function checkMemberNames(firm: FirmSeed): void {
   if (firm.members.some((m) => m.userId.startsWith(SYSTEM_NAMES))) throw new Error("A name that starts with system: is not a person's, and no firm can list it.");
+}
+
+/**
+ * Step 24 (founder's decision, 18 December 2026): roles are a list. The same rules as door_members' checks in
+ * Postgres: at least one known role, the client's own owner holding no other, and the AI a preparer only.
+ */
+export function checkMemberRoles(firm: FirmSeed): void {
+  for (const m of firm.members) {
+    const roles = rolesOf(m.roles);
+    if (roles.length === 0) throw new Error(`${m.userId}'s roles are not a list of known roles, with a client on its own.`);
+    if (m.kind === "ai" && !(roles.length === 1 && roles[0] === "preparer")) throw new Error(`${m.userId} is the AI, which is a preparer and nothing else.`);
+  }
 }
 
 /** Days 29 to 31 are missing from some months, so a client with one would be skipped. The database has the same rule. */
@@ -122,7 +136,8 @@ export interface DoorStore {
   // ----- what the door uses -----
   // Every call names the firm, because in Postgres the firm is set for the transaction before anything is read.
   firm(firmId: string): Promise<{ exceptionLimit: string } | null>;
-  member(firmId: string, userId: string): Promise<{ role: Role; kind: "human" | "ai" } | null>;
+  /** The person's roles in our own records, read through rolesOf (src/auth/roles.ts). */
+  member(firmId: string, userId: string): Promise<{ roles: Role[]; kind: "human" | "ai" } | null>;
   client(firmId: string, clientId: string): Promise<{ adapter: AdapterName; knownVendors: string[]; mappingCheckAccounts: [string, string, string]; reconAccounts: Record<string, string>; holdingAccounts: string[]; formOnlyAccounts: string[]; matchWindowDays: number; rulebookSettings: Record<string, string>; knownFacts: string[] } | null>;
   /** The firm's clients that have a closing day, for the schedule. */
   closeDays(firmId: string): Promise<Array<{ clientId: string; closeDay: number }>>;
@@ -210,12 +225,13 @@ export function memoryStore(saved?: unknown): DoorStore & { dump(): unknown } {
     async reviewersFor(firmId, clientId) {
       const f = firms.get(firmId);
       if (!f) return [];
-      return f.members.filter((m) => m.role === "reviewer" && m.kind === "human" && f.assignments.some((a) => a.userId === m.userId && a.clientId === clientId)).map((m) => m.userId);
+      return f.members.filter((m) => hasRole(rolesOf(m.roles), "reviewer") && m.kind === "human" && f.assignments.some((a) => a.userId === m.userId && a.clientId === clientId)).map((m) => m.userId);
     },
     dump: () => copy({ firms, decisions, intents, proposals, keys, approvals, transitions, confirmed, documents, questions, workpapers, seq }),
     async seed(firm) {
       checkCloseDays(firm);
       checkMemberNames(firm);
+      checkMemberRoles(firm);
       firms.set(firm.firmId, copy(firm));
     },
     decisions: async () => copy(decisions),
@@ -233,7 +249,7 @@ export function memoryStore(saved?: unknown): DoorStore & { dump(): unknown } {
     },
     async member(firmId, userId) {
       const m = firms.get(firmId)?.members.find((x) => x.userId === userId);
-      return m ? { role: m.role, kind: m.kind } : null;
+      return m ? { roles: rolesOf(m.roles), kind: m.kind } : null;
     },
     async client(firmId, clientId) {
       const c = firms.get(firmId)?.clients.find((x) => x.clientId === clientId);

@@ -9,6 +9,7 @@
 //
 // Each request gets its own connections, closed when it is answered. Nothing here decides who may do
 // what: the tenant module, the role table, the door and the coordinator do, as tested in their own files.
+import { holdingCheck } from "./prepare/reclassify";
 import type { FirmCoordinator } from "./month/coordinator";
 import { addSampleClient, sampleMonth } from "./sample/add";
 import { apiV1 } from "./api/v1";
@@ -17,7 +18,8 @@ import { approvalPage } from "./approval/page";
 import { createAuth, type LedgerAuth } from "./auth/auth";
 import { betterAuthChallenges, betterAuthPasskeys, createStepUp } from "./auth/step-up";
 import { ownersFrom } from "./auth/invite-only";
-import { confirmedPasskeys } from "./auth/reviewer-check";
+import { confirmedPasskeys, reviewerConfirmation } from "./auth/reviewer-check";
+import { roleWords } from "./auth/roles";
 import { resolveCaller } from "./auth/tenant";
 import { connectorRoute } from "./mcp/route";
 import { clientDocumentVia, receiveVia } from "./channels/client-document";
@@ -151,7 +153,7 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
           },
           coordinator: (firmId) => {
             const co = coordinator(firmId);
-            return { brief: (key: MonthKey) => co.brief(key), openPages: (key: MonthKey) => co.openPages(key), stop: (by: string) => co.stop(by) };
+            return { brief: (key: MonthKey) => co.brief(key), openPages: (key: MonthKey) => co.openPages(key), stop: (by: string) => co.stop(by), status: () => co.status() };
           },
           start: (person, clientId, month) => startMonthAs({ store, start: (key, by) => startMonthIn(env, key, by) }, person, clientId, month),
           previewChannel: linking.preview,
@@ -169,7 +171,9 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
           now: () => Date.now(),
           assigned,
           confirmed: (firmId, userId) => confirmedPasskeys(auth, firmId, userId),
-          follow: (firmId, token, decision) => coordinator(firmId).followLink(token, decision),
+          // Step 24 (founder's decision, 18 December 2026): a self-confirmed reviewer's press carries the mark to the month.
+          confirmation: (firmId, userId) => reviewerConfirmation(auth, firmId, userId),
+          follow: (firmId, token, decision, marks) => (marks ? coordinator(firmId).followLink(token, decision, marks) : coordinator(firmId).followLink(token, decision)),
           resume: (firmId, month, by) => coordinator(firmId).resumeMonth({ firmId, ...month }, by),
           stillOpen: async (firmId, month, token) => (await coordinator(firmId).openPages({ firmId, ...month })).some((p) => p.token === token),
           // Only a document this client of this firm received; its file is found by the session's firm, never by the address alone.
@@ -188,17 +192,24 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
             ];
             const said = caseRecords.map((r) => r.body as { step?: string; said?: unknown }).findLast((b) => b?.step === "prepare-entries" && typeof b.said === "string")?.said as string | undefined;
             // Step 24 (F-20): the documents behind the entries, who sent each, and the accounts' names, read as this reviewer.
+            // Step 24 (founder's decision, 18 December 2026): the person who reported each entry is named the same way, by
+            // the session's own firm: "Name (roles)", or "someone no longer in the firm" for a person removed since.
             const { adapter } = await auth.$context;
             const senders = new Map<string, string>();
             const kept = await store.documentsFor(firmId, c.clientId);
-            for (const id of new Set(kept.flatMap((d) => (d.sentBy ? [d.sentBy] : [])))) {
+            const reportedBy = proposals.flatMap((p) => (p.reportedBy !== undefined ? [p.reportedBy] : []));
+            for (const id of new Set([...kept.flatMap((d) => (d.sentBy ? [d.sentBy] : [])), ...reportedBy])) {
               const member = await store.member(firmId, id);
               const user = member?.kind === "human" ? await adapter.findOne<{ name: string }>({ model: "user", where: [{ field: "id", value: id }] }) : null;
-              senders.set(id, user ? `${user.name} (${member?.role})` : member?.kind === "ai" ? "the AI preparer, from a message" : "someone no longer in the firm");
+              senders.set(id, user && member ? `${user.name} (${roleWords(member.roles)})` : member?.kind === "ai" ? "the AI preparer, from a message" : "someone no longer in the firm");
             }
-            const books = await door.read({ userId: c.reviewerId, firmId, role: "reviewer", kind: "human" }, { clientId: c.clientId, month: c.month, what: "trial_balance" });
+            const reporters = Object.fromEntries(reportedBy.map((id) => [id, senders.get(id)!]));
+            const books = await door.read({ userId: c.reviewerId, firmId, roles: ["reviewer"], kind: "human" }, { clientId: c.clientId, month: c.month, what: "trial_balance" });
             const accounts = books.ok ? Object.fromEntries((books.value.data as AccountBalance[]).map((a) => [a.account, a.name])) : {};
-            return describeLink(c, { workpapers, proposals, accounts, documents: kept.map((d) => ({ documentId: d.documentId, name: d.name, sha256: d.sha256, from: d.sentBy ? senders.get(d.sentBy)! : null })), ...(said !== undefined ? { said } : {}) });
+            // The founder's decision (18 December 2026): a holding account with an open question is not signed; the page shows the questions.
+            const check = await holdingCheck({ door, store }, { userId: c.reviewerId, firmId, roles: ["reviewer"], kind: "human" }, { clientId: c.clientId, month: c.month });
+            const holding = { openQuestions: check.questions, held: [...check.held], notEmpty: check.notEmpty, ...(check.notChecked ? { holdingNotChecked: check.notChecked } : {}) };
+            return describeLink(c, { workpapers, proposals, accounts, ...holding, reporters, documents: kept.map((d) => ({ documentId: d.documentId, name: d.name, sha256: d.sha256, from: d.sentBy ? senders.get(d.sentBy)! : null })), ...(said !== undefined ? { said } : {}) });
           },
         });
 
@@ -216,6 +227,8 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
           auth,
           store,
           connection: (person, stands) => ({
+            // Step 24, item 5: the firm's own name, read from sign-in's records for the person's own firm.
+            firmName: async () => (await (await auth.$context).adapter.findOne<{ name: string }>({ model: "organization", where: [{ field: "id", value: person.firmId }] }))?.name ?? null,
             person, stands, store, door, linkSecret, origin,
             rulebookVersion: admittedRules().version,
             now: () => new Date(),
@@ -242,8 +255,13 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
             fetch: (url, init) => outboundFetch(url, init),
             log: (line) => console.log(JSON.stringify(line)),
             // Step 22: the firm is the person's own (the transaction's), the person is the signed-in one.
-            sampleMonth: () => sampleMonth(records, person.firmId),
-            addSample: () => addSampleClient(records, person.firmId, person.userId, new Date()),
+            sampleMonth: (clientId) => sampleMonth(records, person.firmId, clientId),
+            addSample: async (which) => {
+              const r = await addSampleClient(records, person.firmId, person.userId, new Date(), which);
+              // Step 24: the second sample's made-up receipt, kept where every received document is kept; put again on each press (Codex finding 1).
+              if (r.ok && r.receipt) await env.EVIDENCE?.put(`evidence/${person.firmId}/${r.clientId}/${r.receipt.sha256}`, r.receipt.text, { httpMetadata: { contentType: r.receipt.mediaType } });
+              return r;
+            },
             // Step 22: a reviewer's marks, in the firm's own coordinator; the firm is the object's own name.
             drafts: {
               get: (firmId, userId, clientId, month) => (coordinator(firmId) as unknown as FirmCoordinator).draftGet(firmId, userId, clientId, month),

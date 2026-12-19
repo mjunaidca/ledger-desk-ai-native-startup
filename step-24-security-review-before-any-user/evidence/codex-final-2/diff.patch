@@ -1,0 +1,394 @@
+diff --git a/venture/product/src/app.ts b/venture/product/src/app.ts
+index 19ea922..ef61460 100644
+--- a/venture/product/src/app.ts
++++ b/venture/product/src/app.ts
+@@ -9,6 +9,8 @@
+ //
+ // Each request gets its own connections, closed when it is answered. Nothing here decides who may do
+ // what: the tenant module, the role table, the door and the coordinator do, as tested in their own files.
++import { openQuestionsOf } from "./month/end-state";
++import { findMisfiled } from "./prepare/reclassify";
+ import type { FirmCoordinator } from "./month/coordinator";
+ import { addSampleClient, sampleMonth } from "./sample/add";
+ import { apiV1 } from "./api/v1";
+@@ -198,7 +200,9 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
+             }
+             const books = await door.read({ userId: c.reviewerId, firmId, role: "reviewer", kind: "human" }, { clientId: c.clientId, month: c.month, what: "trial_balance" });
+             const accounts = books.ok ? Object.fromEntries((books.value.data as AccountBalance[]).map((a) => [a.account, a.name])) : {};
+-            return describeLink(c, { workpapers, proposals, accounts, documents: kept.map((d) => ({ documentId: d.documentId, name: d.name, sha256: d.sha256, from: d.sentBy ? senders.get(d.sentBy)! : null })), ...(said !== undefined ? { said } : {}) });
++            // The founder's decision (18 December 2026): a holding account with an open question is not signed; the page shows the questions.
++            const openQuestions = openQuestionsOf(await findMisfiled({ door, store }, { userId: c.reviewerId, firmId, role: "reviewer", kind: "human" }, { clientId: c.clientId, month: c.month }));
++            return describeLink(c, { workpapers, proposals, accounts, openQuestions, documents: kept.map((d) => ({ documentId: d.documentId, name: d.name, sha256: d.sha256, from: d.sentBy ? senders.get(d.sentBy)! : null })), ...(said !== undefined ? { said } : {}) });
+           },
+         });
+ 
+diff --git a/venture/product/src/approval/describe.ts b/venture/product/src/approval/describe.ts
+index 0ac6c37..feeb7c7 100644
+--- a/venture/product/src/approval/describe.ts
++++ b/venture/product/src/approval/describe.ts
+@@ -1,6 +1,7 @@
+ // What the approval page shows before a passkey is touched (step 20, stage 8k, 14 December 2026).
+ // Found in the first live month on staging: the signing page asked a reviewer to sign without showing the
+ // balances, the break left out or what the AI preparer said. Pure: the app reads the month, this words it.
++import type { OpenQuestion } from "../month/end-state";
+ import type { Proposal } from "../dsor/types";
+ import { otherMonth, type Workpaper } from "../prove/types";
+ import { entryItem, type EntryDocument, type EntryItem } from "../needs/view";
+@@ -14,6 +15,8 @@ export interface MonthRead {
+   said?: string;
+   /** The client's documents, each with who sent it (step 24, F-20). */
+   documents?: Array<EntryDocument & { documentId: string }>;
++  /** Holding-account lines nobody has placed yet (the founder's decision, 18 December 2026). Their accounts are not signed. */
++  openQuestions?: OpenQuestion[];
+   /** The client's account names by code. */
+   accounts?: Record<string, string>;
+ }
+@@ -70,9 +73,11 @@ export function describeLink(c: LinkClaims, m: MonthRead): Described {
+   const where = `${c.month}, client ${c.clientId}`;
+   if (c.target.kind === "workpapers") {
+     const papers = newest(m.workpapers);
+-    const ready = papers.filter((w) => signable(w) && !w.signedBy);
++    const questions = m.openQuestions ?? [];
++    const held = new Set(questions.map((q) => q.account));
++    const ready = papers.filter((w) => signable(w) && !w.signedBy && !held.has(w.account));
+     const signed = papers.filter((w) => w.signedBy);
+-    const out = papers.filter((w) => !w.signedBy && !signable(w));
++    const out = papers.filter((w) => !w.signedBy && !ready.includes(w));
+     const drafted = m.proposals.filter((p) => p.clientId === c.clientId && p.month === c.month);
+     return {
+       clientId: c.clientId,
+@@ -81,6 +86,7 @@ export function describeLink(c: LinkClaims, m: MonthRead): Described {
+         ready.length === 1 ? "You sign 1 balance that agrees with its document:" : `You sign ${ready.length} balances that agree with their documents:`,
+         ...ready.map(paperLine),
+         ...(out.length ? ["Not part of this signature, handed over as they are:", ...out.map(paperLine)] : []),
++        ...(questions.length ? ["Open questions, handed over with the month as open items:", ...questions.map((q) => `Holding account ${q.account}, ${q.amount}: ${q.question}`)] : []),
+         ...(signed.length ? [`Already signed: ${signed.map((w) => w.recon).join(", ")}.`] : []),
+         saidLine(m.said),
+         drafted.length ? `Entries drafted this month: ${drafted.length} (${drafted.map((p) => `${p.id} ${p.state}`).join(", ")}).` : "Entries drafted this month: none.",
+diff --git a/venture/product/src/mcp/long-work.ts b/venture/product/src/mcp/long-work.ts
+index 819c304..bc5a6f9 100644
+--- a/venture/product/src/mcp/long-work.ts
++++ b/venture/product/src/mcp/long-work.ts
+@@ -5,6 +5,7 @@
+ // Read 16 December 2026: modelcontextprotocol.io/extensions/tasks/overview and the client support matrix.
+ // @modelcontextprotocol/server 2.4.0 has the task types but no task runtime, so tasks/get, tasks/update and
+ // tasks/cancel are answered here.
++import { signedWith } from "../month/end-state";
+ import type { MatterState, MonthKey } from "../month/contract";
+ import { monthOfWorkflowId, workflowIdFor } from "../month/ids";
+ 
+@@ -30,8 +31,13 @@ export interface TaskView {
+   pollIntervalMs: number;
+   /** Only while the reviewer is asked: the page where they decide, never a form in the chat. */
+   pages: Page[];
++  /** An ended month: how many items it handed over open (null when that cannot be read). */
++  openItems?: number | null;
+ }
+ 
++/** The sentence for an ended month, with how many items were handed over open. */
++const endedSay = (n: number | null) => `The month is ${signedWith(n)}${n === null ? "." : " and handed over."}${n ? " Each open item is in the handover, with what is missing." : ""}`;
++
+ /** What a person reads about each state. No figure, name or document text: those are fetched with tools. */
+ const SAYS: Record<MatterState, { status: TaskStatus; say: string }> = {
+   starting: { status: "working", say: "The month is starting." },
+@@ -39,7 +45,7 @@ const SAYS: Record<MatterState, { status: TaskStatus; say: string }> = {
+   waiting_answer: { status: "working", say: "The worker has questions. They are on the month screen (what_needs_me); the month goes on once they are answered." },
+   waiting_approval: { status: "input_required", say: "The month waits for the reviewer to approve its entries on Ledger Desk's approval page. Nothing is posted until then." },
+   waiting_signature: { status: "input_required", say: "The entries are in the books. The month waits for the reviewer to sign the workpapers on Ledger Desk's approval page." },
+-  finished: { status: "completed", say: "The month is finished: entries approved and posted, workpapers signed and handed over." },
++  finished: { status: "completed", say: "" },
+   // A stopped month or an unknown outcome is not the end: a person looks and the month goes on.
+   stopped: { status: "working", say: "The month is stopped and waits for a person at the firm to look at it." },
+   outcome_unknown: { status: "working", say: "It is not known whether an entry reached the books. The month waits until a read of the books settles it; nothing is sent again." },
+@@ -47,8 +53,9 @@ const SAYS: Record<MatterState, { status: TaskStatus; say: string }> = {
+   rejected: { status: "failed", say: "The reviewer rejected the month's entries, so nothing was posted." },
+ };
+ 
+-export function taskView(key: MonthKey, matter: { state: MatterState; startedAt: string; changedAt?: string }, pages: Page[]): TaskView {
+-  const s = SAYS[matter.state];
++export function taskView(key: MonthKey, matter: { state: MatterState; startedAt: string; changedAt?: string }, pages: Page[], openItems: number | null = null): TaskView {
++  // The founder's decision (18 December 2026): an ended month is "signed with N open items", never only "finished".
++  const s = matter.state === "finished" ? { ...SAYS.finished, say: endedSay(openItems) } : SAYS[matter.state];
+   const asking = s.status === "input_required";
+   // A wait with no open page is not one the chat can help with: the link may be opening, or already decided.
+   const shown = asking ? pages.filter((p) => (matter.state === "waiting_signature" ? p.decision === "sign" : p.decision === "approve")) : [];
+@@ -61,6 +68,7 @@ export function taskView(key: MonthKey, matter: { state: MatterState; startedAt:
+     ttlMs: TASK_TTL_MS,
+     pollIntervalMs: POLL_MS,
+     pages: shown,
++    ...(matter.state === "finished" ? { openItems } : {}),
+   };
+ }
+ 
+diff --git a/venture/product/src/mcp/server.ts b/venture/product/src/mcp/server.ts
+index fd4b972..b3b4e0c 100644
+--- a/venture/product/src/mcp/server.ts
++++ b/venture/product/src/mcp/server.ts
+@@ -3,6 +3,7 @@
+ // the same ones our own chat uses. The person and firm come from the sign-in (src/auth/connector.ts), never
+ // from a call. Nothing is kept between calls: a new server is made for each request.
+ // Read 15 December 2026: developers.cloudflare.com/agents/model-context-protocol (createMcpHandler).
++import { openItemsOf, signedWith } from "../month/end-state";
+ import { createMcpHandler, getMcpAuthContext } from "agents/mcp/server";
+ import { RESOURCE_MIME_TYPE, registerAppResource } from "@modelcontextprotocol/ext-apps/server";
+ import { acceptedContent, inputRequired, McpServer, ProtocolError, ResourceTemplate } from "@modelcontextprotocol/server";
+@@ -224,8 +225,11 @@ async function jobFor(c: Connection, clientId: string, month: string): Promise<T
+   if (!(await c.store.assigned(c.person.firmId, c.person.userId, clientId))) return null;
+   const matter = await c.matter(clientId, month);
+   if (!matter) return null;
+-  const pages: Page[] = (await c.desk(clientId, month).desk.openPages(key)).map((p) => ({ decision: p.decision, url: `${c.origin}/approve?link=${encodeURIComponent(p.token)}&decision=${p.decision}` }));
+-  return taskView(key, matter, pages);
++  const desk = c.desk(clientId, month).desk;
++  const pages: Page[] = (await desk.openPages(key)).map((p) => ({ decision: p.decision, url: `${c.origin}/approve?link=${encodeURIComponent(p.token)}&decision=${p.decision}` }));
++  // An ended month says how many items it handed over open (the founder's decision, 18 December 2026).
++  const brief = matter.state === "finished" ? await desk.brief(key) : null;
++  return taskView(key, matter, pages, brief ? openItemsOf(brief.facts) : null);
+ }
+ async function jobOfHandle(c: Connection, taskId: unknown): Promise<TaskView | null> {
+   const key = monthOfHandle(taskId, c.person.firmId);
+@@ -424,7 +428,8 @@ async function serverFor(c: Connection): Promise<McpServer> {
+         if (!job) throw noSuchTask();
+         // Codex finding 6: who the person is goes on this answer too.
+         const who = whoOf.get(c) ?? (await signedInAs(c));
+-        const done = { ...who, taskId: job.taskId, state: "finished", next: "Open the workpapers and the handover with what_needs_me for this client and month." };
++        const n = job.openItems ?? null;
++        const done = { ...who, taskId: job.taskId, state: signedWith(n), openItems: n, next: "Open the workpapers and the handover with what_needs_me for this client and month." };
+         return { failed: false, ...wireTask(job, job.status === "completed" ? { content: [{ type: "text", text: `${who.signed_in_as} ${job.statusMessage} ${done.next}` }], structuredContent: done } : undefined) };
+       }).then(({ failed: _f, ...out }) => out),
+     );
+diff --git a/venture/product/src/month/end-state.ts b/venture/product/src/month/end-state.ts
+new file mode 100644
+index 0000000..20d1210
+--- /dev/null
++++ b/venture/product/src/month/end-state.ts
+@@ -0,0 +1,41 @@
++// How the end of a month is said. The founder's decision of 18 December 2026 (the co-founder's suggestion they
++// accepted; their expert to confirm): a month is never only "finished". It is "signed with N open items", where an
++// open item is anything handed over undone: a balance not signed (it does not agree, has no document, or a question
++// about its holding account is open), a question about a holding-account line with no balance of its own, an
++// approved entry the books do not have, and an entry that arrived as the month was signed.
++
++type Fact = { kind?: string; body: Record<string, unknown> };
++
++const count = (v: unknown) => (Array.isArray(v) ? v.length : 0);
++
++/** The open items of the month's hand-over, from the case file's facts. Null when the month was not handed over. */
++export function openItemsOf(facts: readonly Fact[]): number | null {
++  // The last hand-over counts (the web page is built for an older JavaScript, so no findLast).
++  const handOver = [...facts].reverse().find((f) => f.body.step === "hand-over")?.body;
++  if (!handOver) return null;
++  if (typeof handOver.openItems === "number") return handOver.openItems;
++  // A hand-over written before the count was kept: counted from its own lists.
++  return count(handOver.open) + count(handOver.notPosted) + count(handOver.unanswered);
++}
++
++/** The words for the month's end. */
++export const signedWith = (n: number | null): string =>
++  n === null ? "signed and handed over; its open items are in the handover" : `signed with ${n} open item${n === 1 ? "" : "s"}`;
++
++/** A holding-account line a person has not yet said where it belongs, and the question about it. */
++export interface OpenQuestion {
++  lineId: string;
++  date: string;
++  account: string;
++  amount: string;
++  question: string;
++}
++
++/** The month's open questions, from findMisfiled's lines and questions, which come in the same order. */
++export const openQuestionsOf = (found: { lines: Array<{ lineId: string; date: string; account: string; amount: string }>; questions: string[] }): OpenQuestion[] =>
++  found.lines.map((l, i) => ({ lineId: l.lineId, date: l.date, account: l.account, amount: l.amount, question: found.questions[i] ?? "" }));
++
++// Assumed by Claude:
++// - The count takes in every kind of item the hand-over already listed as undone, not only the new question items, so
++//   that "0 open items" is never said of a month that left an entry or a balance behind.
++// - A month handed over before 18 December 2026 has no count of its own; its lists are counted instead.
+diff --git a/venture/product/src/month/work.ts b/venture/product/src/month/work.ts
+index 94765dc..5670d07 100644
+--- a/venture/product/src/month/work.ts
++++ b/venture/product/src/month/work.ts
+@@ -10,6 +10,7 @@ import { fingerprintOf } from "../dsor/money";
+ import type { DoorStore } from "../dsor/store";
+ import type { Caller, Door, DoorErr, EntryInput, Proposal } from "../dsor/types";
+ import { findMisfiled } from "../prepare/reclassify";
++import { type OpenQuestion, openQuestionsOf } from "./end-state";
+ import { proveMonth, recheckWorkpaper } from "../prove/prove";
+ import type { SourceDocument, Workpaper } from "../prove/types";
+ import { FINAL } from "../ssor/case-file";
+@@ -391,7 +392,10 @@ export class MonthDesk {
+       view = await this.view();
+     }
+     const papers = newest(view.workpapers);
+-    const ready = papers.filter((w) => signable(w) && !w.signedBy);
++    // The founder's decision (18 December 2026): a holding account's balance is not signed while a question about one
++    // of its lines is open. It goes over as an open item with the question; every other balance is signed.
++    const held = new Set((await findMisfiled(this.d, this.d.ai, this.scope)).lines.map((l) => l.account));
++    const ready = papers.filter((w) => signable(w) && !w.signedBy && !held.has(w.account));
+     if (ready.length === 0) return papers.some((w) => w.signedBy) ? {} : halt("stopped", "No balance can be signed: none agrees with a document that can be relied on.");
+     const reviewerId = view.reviewers[0];
+     if (!reviewerId) return halt("stopped", "No assigned reviewer can sign this month, because each one prepared an entry in it.");
+@@ -415,18 +419,32 @@ export class MonthDesk {
+     const view = await this.view();
+     const papers = newest(view.workpapers);
+     const of = (state: Proposal["state"]) => view.proposals.filter((p) => p.state === state).map((p) => p.id);
++    // The founder's decision (18 December 2026): an open holding-account question goes over as an open item, with the
++    // question and the amount. It joins its account's balance when that balance has a workpaper.
++    const found = await findMisfiled(this.d, this.d.ai, this.scope);
++    const asked = new Map<string, Array<Omit<OpenQuestion, "account">>>();
++    for (const { account, ...q } of openQuestionsOf(found)) asked.set(account, [...(asked.get(account) ?? []), q]);
++    // What does not agree is handed over as it is. Nothing is posted to close a difference.
++    const open: Array<Record<string, unknown>> = papers
++      .filter((w) => !w.signedBy)
++      .map((w) => ({ recon: w.recon, account: w.account, difference: w.difference, status: w.status, ...(asked.has(w.account) ? { questions: asked.get(w.account) } : {}) }));
++    for (const [account, questions] of asked) if (!papers.some((w) => w.account === account && !w.signedBy)) open.push({ account, status: "question_open", questions });
++    const notPosted = of("FAILED");
++    const unanswered = of("PENDING_APPROVAL");
+     await this.note("hand-over", {
+       kind: "episode", source: "door", evidence: [view.decisionId],
+       body: {
+         step: "hand-over",
+         signed: papers.filter((w) => w.signedBy).map((w) => w.recon),
+-        // What does not agree is handed over as it is. Nothing is posted to close a difference.
+-        open: papers.filter((w) => !w.signedBy).map((w) => ({ recon: w.recon, account: w.account, difference: w.difference, status: w.status })),
++        open,
++        // The holding accounts could not be checked: said, never taken as "nothing open".
++        ...(found.lines.length === 0 && found.questions.length ? { holdingNotChecked: found.questions[0] } : {}),
+         posted: of("COMMITTED"), asFiles: of("HANDED_OVER"), rejected: of("REJECTED"),
+         // Approved, and the books do not have it.
+-        notPosted: of("FAILED"),
++        notPosted,
+         // Arrived in the moment of signing. It was never asked about and is not in the books.
+-        unanswered: of("PENDING_APPROVAL"),
++        unanswered,
++        openItems: open.length + notPosted.length + unanswered.length,
+       },
+     });
+     return {};
+diff --git a/venture/product/src/needs/next-step.ts b/venture/product/src/needs/next-step.ts
+index 1224acb..c13ac18 100644
+--- a/venture/product/src/needs/next-step.ts
++++ b/venture/product/src/needs/next-step.ts
+@@ -2,6 +2,7 @@
+ // that had never been started, so nobody had been asked. The founder's pick A: one true sentence about who
+ // acts next and when, worked out in code from the month's state, never by the model.
+ import type { MatterState } from "../month/contract";
++import { signedWith } from "../month/end-state";
+ 
+ /** The month's state as the case file has it. "unknown": this conversation cannot see it, so nothing is claimed. */
+ export type MonthState = MatterState | "not_started" | "unknown";
+@@ -15,13 +16,15 @@ export interface NextStepInput {
+   state: MonthState;
+   /** The client's close day, from its firm's settings. Absent: nothing starts the month by itself. */
+   closeDay: number | undefined;
++  /** For an ended month: how many items its hand-over left open. Null or absent when that cannot be read. */
++  openItems?: number | null;
+ }
+ 
+ const NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+ const monthName = (y: number, m0: number) => `${NAMES[m0]} ${y}`;
+ 
+ /** The short word after "The month is", and the sentence under it. Null when there is nothing new to say. */
+-export function nextStep({ month, now, waiting, state, closeDay }: NextStepInput): { stage: string; say: string } | null {
++export function nextStep({ month, now, waiting, state, closeDay, openItems = null }: NextStepInput): { stage: string; say: string } | null {
+   if (waiting === 0 || state === "unknown") return null;
+   const [y, m] = month.split("-").map(Number) as [number, number];
+   const name = monthName(y, m - 1);
+@@ -55,6 +58,8 @@ export function nextStep({ month, now, waiting, state, closeDay }: NextStepInput
+     case "stopped":
+       return { stage: "stopped", say: `The close was stopped, so nobody is asked about ${its} until a reviewer resumes it.` };
+     case "finished":
++      // The founder's decision (18 December 2026): never only "finished".
++      return { stage: signedWith(openItems), say: `The month was ${signedWith(openItems)}, so nobody will be asked about ${its}. A reviewer decides what happens to ${them}.` };
+     case "expired":
+       return { stage: state, say: `The close has ${state}, so nobody will be asked about ${its}. A reviewer decides what happens to them.` };
+     case "rejected":
+diff --git a/venture/product/src/tools/index.ts b/venture/product/src/tools/index.ts
+index 33a2d80..12abadf 100644
+--- a/venture/product/src/tools/index.ts
++++ b/venture/product/src/tools/index.ts
+@@ -4,6 +4,7 @@
+ // and it decides nothing: authority is the door's. Who may use a tool is one table, src/auth/roles.ts.
+ // Step 20 (main decision C+, 14 December 2026): the chat drives the month and only the month's
+ // Workflow writes to the books, so no tool here posts, approves, signs or signs a link for a batch.
++import { openItemsOf, signedWith } from "../month/end-state";
+ import { nextStep, type MonthState } from "../needs/next-step";
+ import { capLists, landOn, type MonthView } from "../needs/view";
+ import { describeChange } from "../dsor/category";
+@@ -158,12 +159,16 @@ const has = (proposals: Proposal[], ...states: string[]) => proposals.some((p) =
+ async function nextFor(ctx: ToolContext, args: { clientId: string; month: string }, proposals: Proposal[]) {
+   const state: MonthState = ctx.monthState ? await ctx.monthState(args.clientId, args.month) : "unknown";
+   const closeDay = state === "not_started" ? (await ctx.store.closeDays(ctx.caller.firmId)).find((c) => c.clientId === args.clientId)?.closeDay : undefined;
+-  const next = has(proposals, "OUTCOME_UNKNOWN", "EXECUTING") ? null : nextStep({ month: args.month, now: ctx.now(), waiting: proposals.filter((p) => p.state === "PENDING_APPROVAL").length, state, closeDay });
+-  return { state, next };
++  // The founder's decision (18 December 2026): an ended month says how many items it handed over open.
++  const brief = state === "finished" ? await ctx.brief?.(args.clientId, args.month) : null;
++  const openItems = brief ? openItemsOf(brief.facts) : null;
++  const next = has(proposals, "OUTCOME_UNKNOWN", "EXECUTING") ? null : nextStep({ month: args.month, now: ctx.now(), waiting: proposals.filter((p) => p.state === "PENDING_APPROVAL").length, state, closeDay, openItems });
++  return { state, next, ended: state === "finished" ? signedWith(openItems) : null };
+ }
+ 
+-function stage(proposals: Proposal[], workpapers: Workpaper[], begun = false, next?: { stage: string } | null): string {
++function stage(proposals: Proposal[], workpapers: Workpaper[], begun = false, next?: { stage: string } | null, ended?: string | null): string {
+   const has = (...states: string[]) => proposals.some((p) => states.includes(p.state));
++  if (ended) return ended;
+   if (workpapers.length === 0 && proposals.length === 0) return begun ? "under way, and the balances are not proved yet" : "not started";
+   if (has("OUTCOME_UNKNOWN", "EXECUTING")) return "posting: it is not known whether an entry reached the books";
+   if (has("PENDING_APPROVAL")) return next?.stage ?? "waiting for approval";
+@@ -279,10 +284,10 @@ export const monthStatus = define({
+     // Asked only after the door has let this caller see the month.
+     const brief = await ctx.brief?.(args.clientId, args.month);
+     const file = caseFileText(brief);
+-    const { next } = await nextFor(ctx, args, proposals);
++    const { next, ended } = await nextFor(ctx, args, proposals);
+     const count = (state: string) => proposals.filter((p) => p.state === state).length;
+     return {
+-      text: `${args.month}: ${stage(proposals, workpapers, Boolean(brief), next)}.${next ? ` ${next.say}` : ""} Workpapers: ${workpapers.length}, of which ${workpapers.filter((w) => w.status === "proved").length} proved and ${workpapers.filter((w) => w.signedBy).length} signed. Entries: ${count("PENDING_APPROVAL")} waiting for approval, ${count("APPROVED")} approved, ${count("COMMITTED")} posted, ${count("HANDED_OVER")} handed over as a file, ${count("REJECTED")} rejected, ${count("EXPIRED")} expired, ${count("OUTCOME_UNKNOWN") + count("EXECUTING")} with an unknown outcome.${file}`,
++      text: `${args.month}: ${stage(proposals, workpapers, Boolean(brief), next, ended)}.${next ? ` ${next.say}` : ""} Workpapers: ${workpapers.length}, of which ${workpapers.filter((w) => w.status === "proved").length} proved and ${workpapers.filter((w) => w.signedBy).length} signed. Entries: ${count("PENDING_APPROVAL")} waiting for approval, ${count("APPROVED")} approved, ${count("COMMITTED")} posted, ${count("HANDED_OVER")} handed over as a file, ${count("REJECTED")} rejected, ${count("EXPIRED")} expired, ${count("OUTCOME_UNKNOWN") + count("EXECUTING")} with an unknown outcome.${file}`,
+       facts: [],
+     };
+   },
+@@ -345,14 +350,14 @@ export const whatNeedsMeTool = define({
+     const who = ctx.speaker ?? ctx.caller;
+     const role = (await ctx.store.member(who.firmId, who.userId))?.role;
+     const brief = await ctx.brief?.(args.clientId, args.month);
+-    const { state, next } = await nextFor(ctx, args, proposals);
+-    const stands = `${args.month}: ${stage(proposals, workpapers, Boolean(brief), next)}.${next ? ` ${next.say}` : ""}`;
++    const { state, next, ended } = await nextFor(ctx, args, proposals);
++    const stands = `${args.month}: ${stage(proposals, workpapers, Boolean(brief), next, ended)}.${next ? ` ${next.say}` : ""}`;
+     // The client's own contact hears where the month stands, and no figure or question of the firm's.
+     if (role === "client") return { text: stands, facts: [{ kind: "note", say: stands }] };
+     const counts = await seesTotalsOnly(ctx);
+     const r = await whatNeedsMe({ door: ctx.door, store: ctx.store }, ctx.caller, args, counts);
+     if (!r.ok) return refused(r);
+-    const month: MonthView = capLists({ view: "month", clientId: args.clientId, month: args.month, stage: stage(proposals, workpapers, Boolean(brief), next), ...(next ? { next: next.say } : {}), land: landOn(role, r.view.counts), role: role ?? null, totalsOnly: counts, asOf: ctx.now().toISOString(), links: 0, ...r.view });
++    const month: MonthView = capLists({ view: "month", clientId: args.clientId, month: args.month, stage: stage(proposals, workpapers, Boolean(brief), next, ended), ...(next ? { next: next.say } : {}), land: landOn(role, r.view.counts), role: role ?? null, totalsOnly: counts, asOf: ctx.now().toISOString(), links: 0, ...r.view });
+     // Our own chat has no screen. In another company's AI app the month may also show as a screen, which already says all of it.
+     const onScreen = ctx.viaApp ? { next: "If the person can see Ledger Desk's month screen for this month, it already shows all of this: say only where the month stands, in one line. If not, give them the list." } : {};
+     if (counts) return { text: `${stands}\n${r.say}`, facts: [{ kind: "note", say: `${stands}\n${r.say}` }], month, ...onScreen };
+diff --git a/venture/product/web/src/components/months.tsx b/venture/product/web/src/components/months.tsx
+index 9c9d12e..fb92018 100644
+--- a/venture/product/web/src/components/months.tsx
++++ b/venture/product/web/src/components/months.tsx
+@@ -1,3 +1,4 @@
++import { openItemsOf, signedWith } from "../../../src/month/end-state";
+ import { useEffect, useState } from "react";
+ import { Note } from "@/components/shell";
+ import { Button } from "@/components/ui/button";
+@@ -80,6 +81,8 @@ function ClientMonth({ clientId, role }: { clientId: string; role: string | null
+   }
+ 
+   const state = brief?.matter?.state ?? null;
++  // The founder's decision (18 December 2026): an ended month is "signed with N open items", never only "finished".
++  const shown = state === "finished" ? signedWith(openItemsOf((brief?.facts ?? []) as Array<{ body: Record<string, unknown> }>)) : state?.replaceAll("_", " ");
+   return (
+     <div className="space-y-2 rounded-md border p-3">
+       <p className="text-sm font-medium">{clientId}</p>
+@@ -91,7 +94,7 @@ function ClientMonth({ clientId, role }: { clientId: string; role: string | null
+         <Button variant="outline" onClick={() => void refresh()} disabled={!valid || busy}>Check</Button>
+       </div>
+       <p className="text-sm text-muted-foreground" aria-live="polite">
+-        {!valid ? "Write the month as YYYY-MM." : brief === undefined ? "Reading…" : state ? `State: ${state.replaceAll("_", " ")}${brief?.waitingFor ? `, waiting for ${brief.waitingFor}` : ""}. ${brief?.facts?.length ?? 0} facts in the case file.` : "Not started."}
++        {!valid ? "Write the month as YYYY-MM." : brief === undefined ? "Reading…" : state ? `State: ${shown}${brief?.waitingFor ? `, waiting for ${brief.waitingFor}` : ""}. ${brief?.facts?.length ?? 0} facts in the case file.` : "Not started."}
+       </p>
+       {/* Step 24, found walking through staging as the owner: a Start button the owner may not press, refused when pressed. */}
+       {valid && brief !== undefined && !state && may(role, "start_month") ? <Button className="w-full" onClick={() => void start()} disabled={busy}>Start {month}</Button> : null}

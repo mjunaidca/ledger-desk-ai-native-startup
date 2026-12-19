@@ -7,12 +7,12 @@ import { startMonthAs } from "../../src/month/start";
 import type { Caller } from "../../src/dsor/types";
 import { CLIENT_1, CLIENT_2, FIRM_A, firmSeed, MONTH, PREPARER, REVIEWER, REVIEWER_B, world } from "../kit";
 
-const VIEWER: Caller = { userId: "u-viewer", firmId: FIRM_A, role: "viewer", kind: "human" };
+const VIEWER: Caller = { userId: "u-viewer", firmId: FIRM_A, roles: ["viewer"], kind: "human" };
 
 async function setUp() {
   const w = await world();
   const base = firmSeed(FIRM_A);
-  await w.store.seed({ ...base, members: [...base.members, { userId: VIEWER.userId, role: "viewer", kind: "human" }], assignments: [...base.assignments, { userId: VIEWER.userId, clientId: CLIENT_1 }] });
+  await w.store.seed({ ...base, members: [...base.members, { userId: VIEWER.userId, roles: ["viewer"], kind: "human" }], assignments: [...base.assignments, { userId: VIEWER.userId, clientId: CLIENT_1 }] });
   const started: MonthKey[] = [];
   const by: string[] = [];
   const deps = { store: w.store, start: async (key: MonthKey, who: string) => { started.push(key); by.push(who); return { started: true as const, workflowId: "close-test" }; } };
@@ -39,7 +39,7 @@ describe("a person starts a month only with a role that may, for a client they a
 
   it("a caller who claims a role our records do not give them starts nothing", async () => {
     const { deps, started } = await setUp();
-    expect(await startMonthAs(deps, { ...VIEWER, role: "reviewer" }, CLIENT_1, MONTH)).toEqual({ started: false, reason: "not_allowed" });
+    expect(await startMonthAs(deps, { ...VIEWER, roles: ["reviewer"] }, CLIENT_1, MONTH)).toEqual({ started: false, reason: "not_allowed" });
     expect(started).toEqual([]);
   });
 

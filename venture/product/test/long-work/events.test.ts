@@ -1,5 +1,7 @@
 // Step 23: Events, by poll and by webhook. Made-up firm, clients, people and endpoints.
 import { describe, expect, it } from "vitest";
+import type { FirmRole } from "../../src/auth/roles";
+import { eventList, mayHear } from "../../src/mcp/events";
 import { deliverHooks, sign, validUrl } from "../../src/mcp/webhooks";
 import { BASE } from "../tenant/auth-kit";
 import { CLIENT_1, CLIENT_2, FIRM_A, FIRM_B, MONTH, PREPARER, REVIEWER } from "../kit";
@@ -68,12 +70,12 @@ describe("events by poll", () => {
 describe("events by webhook", () => {
   const sub = (f: Awaited<ReturnType<typeof longWorkFirm>>, over: object = {}) =>
     f.ask(REVIEWER, "events/subscribe", { name: "close.ready_to_approve", arguments: {}, delivery: { mode: "webhook", url: URL_OK, secret: SECRET }, cursor: null, ttlMs: 3_600_000, ...over });
-  const deps = (f: Awaited<ReturnType<typeof longWorkFirm>>, person: (u: string) => Promise<{ role: string; clients: string[] } | null>) => ({
+  const deps = (f: Awaited<ReturnType<typeof longWorkFirm>>, person: (u: string) => Promise<{ roles: FirmRole[]; clients: string[] } | null>) => ({
     hooks: f.hooks, fetch: f.hook.fetch, now: () => Date.parse("2026-12-05T09:00:00.000Z"),
     transitions: async (p: any) => (await f.connection(REVIEWER).transitions!(p, 500)),
     person,
   });
-  const asReviewer = async () => ({ role: "reviewer", clients: [CLIENT_1, CLIENT_2] });
+  const asReviewer = async () => ({ roles: ["reviewer" as const], clients: [CLIENT_1, CLIENT_2] });
 
   it("refuses an http callback, a callback that is a number, and a secret that is not whsec_", async () => {
     const f = await longWorkFirm();
@@ -177,7 +179,7 @@ describe("events by webhook", () => {
     const f = await longWorkFirm();
     await sub(f);
     change(f.months, FIRM_A, CLIENT_1, MONTH, "waiting_approval", T1);
-    expect(await deliverHooks(FIRM_A, deps(f, async () => ({ role: "preparer", clients: [CLIENT_1] })))).toMatchObject({ posted: 0, ended: 1 });
+    expect(await deliverHooks(FIRM_A, deps(f, async () => ({ roles: ["preparer" as const], clients: [CLIENT_1] })))).toMatchObject({ posted: 0, ended: 1 });
     expect(f.hook.got.at(-1)!.body.type).toBe("terminated");
     expect(f.hooks.all.size).toBe(0);
   });
@@ -185,3 +187,16 @@ describe("events by webhook", () => {
 
 // Assumed by Claude:
 // - The made-up receiver stands in for ChatGPT's webhook endpoint, which no app has registered with us live yet.
+
+// Step 24 (founder's decision, 18 December 2026): roles are a list. A person hears an event when any of their roles does.
+describe("who hears an event, with several roles", () => {
+  it("an owner who is also the reviewer hears what a reviewer hears; an owner alone hears nothing", () => {
+    expect(eventList(["owner", "reviewer"]).map((e) => e.name)).toEqual(eventList(["reviewer"]).map((e) => e.name));
+    expect(eventList(["owner", "reviewer"]).length).toBeGreaterThan(0);
+    expect(eventList(["owner"])).toEqual([]);
+    expect(mayHear("close.ready_to_approve", ["viewer", "reviewer"])).toBe(true);
+    expect(mayHear("close.ready_to_approve", ["viewer", "preparer"])).toBe(false);
+    expect(mayHear("close.waiting_for_you", ["viewer", "preparer"])).toBe(true);
+    expect(mayHear("close.waiting_for_you", [])).toBe(false);
+  });
+});

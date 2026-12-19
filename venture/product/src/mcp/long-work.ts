@@ -5,6 +5,7 @@
 // Read 16 December 2026: modelcontextprotocol.io/extensions/tasks/overview and the client support matrix.
 // @modelcontextprotocol/server 2.4.0 has the task types but no task runtime, so tasks/get, tasks/update and
 // tasks/cancel are answered here.
+import { signedWith } from "../month/end-state";
 import type { MatterState, MonthKey } from "../month/contract";
 import { monthOfWorkflowId, workflowIdFor } from "../month/ids";
 
@@ -30,7 +31,14 @@ export interface TaskView {
   pollIntervalMs: number;
   /** Only while the reviewer is asked: the page where they decide, never a form in the chat. */
   pages: Page[];
+  /** An ended month: how many items it handed over open (null when that cannot be read). */
+  openItems?: number | null;
+  /** Step 24 (founder's decision, 18 December 2026): an ended month signed by a self-confirmed reviewer. */
+  signedBySelfConfirmed?: boolean;
 }
+
+/** The sentence for an ended month, with how many items were handed over open. */
+const endedSay = (n: number | null, self = false) => `The month is ${signedWith(n, self)}${n === null ? "." : " and handed over."}${n ? " Each open item is in the handover, with what is missing." : ""}`;
 
 /** What a person reads about each state. No figure, name or document text: those are fetched with tools. */
 const SAYS: Record<MatterState, { status: TaskStatus; say: string }> = {
@@ -39,7 +47,7 @@ const SAYS: Record<MatterState, { status: TaskStatus; say: string }> = {
   waiting_answer: { status: "working", say: "The worker has questions. They are on the month screen (what_needs_me); the month goes on once they are answered." },
   waiting_approval: { status: "input_required", say: "The month waits for the reviewer to approve its entries on Ledger Desk's approval page. Nothing is posted until then." },
   waiting_signature: { status: "input_required", say: "The entries are in the books. The month waits for the reviewer to sign the workpapers on Ledger Desk's approval page." },
-  finished: { status: "completed", say: "The month is finished: entries approved and posted, workpapers signed and handed over." },
+  finished: { status: "completed", say: "" },
   // A stopped month or an unknown outcome is not the end: a person looks and the month goes on.
   stopped: { status: "working", say: "The month is stopped and waits for a person at the firm to look at it." },
   outcome_unknown: { status: "working", say: "It is not known whether an entry reached the books. The month waits until a read of the books settles it; nothing is sent again." },
@@ -47,8 +55,9 @@ const SAYS: Record<MatterState, { status: TaskStatus; say: string }> = {
   rejected: { status: "failed", say: "The reviewer rejected the month's entries, so nothing was posted." },
 };
 
-export function taskView(key: MonthKey, matter: { state: MatterState; startedAt: string; changedAt?: string }, pages: Page[]): TaskView {
-  const s = SAYS[matter.state];
+export function taskView(key: MonthKey, matter: { state: MatterState; startedAt: string; changedAt?: string }, pages: Page[], openItems: number | null = null, selfSigned = false): TaskView {
+  // The founder's decision (18 December 2026): an ended month is "signed with N open items", never only "finished".
+  const s = matter.state === "finished" ? { ...SAYS.finished, say: endedSay(openItems, selfSigned) } : SAYS[matter.state];
   const asking = s.status === "input_required";
   // A wait with no open page is not one the chat can help with: the link may be opening, or already decided.
   const shown = asking ? pages.filter((p) => (matter.state === "waiting_signature" ? p.decision === "sign" : p.decision === "approve")) : [];
@@ -61,6 +70,7 @@ export function taskView(key: MonthKey, matter: { state: MatterState; startedAt:
     ttlMs: TASK_TTL_MS,
     pollIntervalMs: POLL_MS,
     pages: shown,
+    ...(matter.state === "finished" ? { openItems, ...(selfSigned ? { signedBySelfConfirmed: true } : {}) } : {}),
   };
 }
 

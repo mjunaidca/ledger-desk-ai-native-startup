@@ -88,8 +88,8 @@ afterAll(async () => {
 });
 
 /** Loads a firm into its coordinator and returns the handles a test needs. */
-export async function loaded(over: Partial<MonthWorld> = {}) {
-  const world = monthWorld(over);
+export async function loaded(over: Partial<MonthWorld> = {}, shape: (w: MonthWorld) => MonthWorld = (w) => w) {
+  const world = shape(monthWorld(over));
   const co = coordinator(world.firm.firmId);
   await co.setUp(world);
   firms.push(world);

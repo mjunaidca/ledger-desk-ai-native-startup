@@ -90,6 +90,11 @@ describe("the door's records in Postgres: the guards are in the database", () =>
     expect((await w.store.saveDocument(FIRM_A, CLIENT_1, doc, "u-sender")).sentBy).toBe("u-sender");
     await w.store.saveDocument(FIRM_A, CLIENT_1, doc);
     expect((await w.store.documentsFor(FIRM_A, CLIENT_1)).map((d) => d.sentBy)).toEqual(["u-sender", undefined]);
+    // Step 24 (founder's decision, 18 December 2026): the month's own worker records the sender as who reported the
+    // fact, so the lookup by fingerprint returns the sender too (it did not), and a document with none returns none.
+    expect((await w.store.receivedDocument(FIRM_A, CLIENT_1, doc.sha256))?.sentBy).toBe("u-sender");
+    await w.store.saveDocument(FIRM_A, CLIENT_1, { ...doc, sha256: "f".repeat(64) });
+    expect(await w.store.receivedDocument(FIRM_A, CLIENT_1, "f".repeat(64))).not.toHaveProperty("sentBy");
   });
 
   it("a question is kept once, its first answer stays, and only its own firm and client find it", async () => {

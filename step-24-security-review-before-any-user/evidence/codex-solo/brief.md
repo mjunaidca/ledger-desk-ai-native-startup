@@ -1,0 +1,18 @@
+You are reviewing a change to Ledger Desk, a multi-tenant bookkeeping product for accounting firms (Cloudflare Worker, Durable Objects, Workflows, Postgres with forced row-level security, Better Auth 1.7.30 with the organization and passkey plugins). Read venture/product/AGENTS.md first for the rules. The change is in diff.patch beside this file; read any source file you need.
+
+What the change is meant to do (the founder's decisions of 18 December 2026, for firms of one person):
+
+1. Roles are a list. One membership may hold several roles (for example owner and reviewer). Better Auth stores them as text with commas; our own table `door_members` stores `roles text[]`. Exactly one function reads a stored role (`rolesOf` in `src/auth/roles.ts`); a person may do what any of their roles may. A client contact's role stands alone. `npm run check:architecture` (B5) fails any other direct read. An upgrade part (`src/dsor/records/roles-list.sql`, run by `src/db/dev-setup.ts`) changes an existing database in place.
+2. "I also review and sign": an owner makes themselves a reviewer with a fresh touch of a passkey they already have (`/reviewer-check/review-myself` in `src/auth/reviewer-check.ts`, the touch begun at `/passkey-guard/begin` with `for: "review-myself"`). Before this change, only the owner could confirm a reviewer, and never themselves, so that a stolen account could not make itself a reviewer (finding F-17). This brings that risk back on purpose, for owners only. What is meant to stand in the way: the fresh touch (bound to the firm, used once; adding a passkey already needs a touch of an earlier one), and a mark: everything a self-confirmed reviewer approves or signs says so in the case file (`src/month/work.ts` noteDecision and the hand-over), and the month's end says "signed by a self-confirmed reviewer with N open items" (`src/month/end-state.ts` and each face). Finding F-31 in venture/docs/security-review.md describes it.
+3. A reviewer may report facts in every firm (an expense, a receipt, an answer): `draft_entry`, `reclassify_line` and `send_document` are open to reviewers. The AI identity still prepares every entry, so rule 0.3.1 (the reviewer of a month prepared no entry in that month, `src/dsor/door.ts`) is unchanged.
+4. Every entry records who reported it (`reportedBy` on the proposal), from the signed-in person or the document's sender, never from tool input; the door checks it is a human member of the firm. The approval page shows "Reported by ...".
+
+Find real defects only. In particular:
+- any place that still reads a role as one string, or compares roles in a way that a person with two roles gets more or less than either role allows; any way a client contact gets staff rights by combining roles;
+- any way to become a reviewer, or be counted as confirmed, without the owner's own fresh passkey touch in that firm; any way a self-confirmed reviewer's approval or signature is recorded without the mark, or a reviewer the owner confirmed gets the mark;
+- any way `reportedBy` can be set by the model, a tool input, a document or a message, or names a person outside the firm;
+- any way rule 0.3.1 is weakened: a person, not the AI, recorded as the preparer of an entry a reviewer then approves;
+- the upgrade part: anything that fails, loses a member's role, or leaves a database that differs from a fresh one, on a database with forced row-level security whose owner is not a superuser;
+- a firm or client taken from input, or anything that breaks a rule in AGENTS.md.
+
+For each defect give: the file and line, what goes wrong, a concrete way to make it happen, and how severe it is (High, Medium, Low). Do not report style. If you find nothing in an area, say so in one line. Do not change any file.

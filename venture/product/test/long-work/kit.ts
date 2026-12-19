@@ -20,6 +20,8 @@ export interface Months {
   /** The approval pages open, by "client:month". */
   pages: Map<string, Array<{ decision: "approve" | "sign"; token: string }>>;
   started: Array<{ clientId: string; month: string; by: string }>;
+  /** The case file's facts for a month, by "client:month" (the hand-over says how many items are open). */
+  facts?: Map<string, Array<{ kind: "episode"; origin: "observed"; body: Record<string, unknown> }>>;
   /** Every firm's month changes, as the database holds them; the reader returns only the asked firm's. */
   changes: Array<Transition & { firmId: string }>;
   /** A reader whose firm wall failed: it returns every firm's changes. */
@@ -87,7 +89,11 @@ export async function longWorkFirm(over: Partial<Connection> = {}) {
     person, store, door, rulebookVersion: RULES.version, linkSecret: LINK_SECRET, origin: BASE, now: () => NOW, stands: async () => true,
     desk: (clientId, month) => ({
       about: { firmId: person.firmId, clientId, month },
-      desk: { openLink: async () => null, openPages: async () => months.pages.get(`${clientId}:${month}`) ?? [], brief: async () => null, takesEntries: async () => ({ ok: true }), entryArrived: async () => "told" },
+      desk: { openLink: async () => null, openPages: async () => months.pages.get(`${clientId}:${month}`) ?? [], brief: async () => {
+        const facts = months.facts?.get(`${clientId}:${month}`);
+        const row = months.rows.get(`${clientId}:${month}`);
+        return facts && row ? ({ matter: { ...row }, waitingFor: null, facts, instructions: [] } as never) : null;
+      }, takesEntries: async () => ({ ok: true }), entryArrived: async () => "told" },
     }),
     file: async () => null,
     startMonth: async (clientId, month) => {

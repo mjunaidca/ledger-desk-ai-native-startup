@@ -84,7 +84,7 @@ describe("adding one made-up client on the dev branch", () => {
       "assigned: the AI preparer, the reviewer, the preparer",
       "books for 2026-11: 14 accounts, 2026-10 closed, 2026-11 open with 3 made-up lines",
     ]);
-    expect(await q("SELECT user_id, role, kind FROM door_members WHERE firm_id = $1 AND kind = 'ai'", [FIRM])).toEqual([{ user_id: DEV_AI_ID, role: "preparer", kind: "ai" }]);
+    expect(await q("SELECT user_id, roles, kind FROM door_members WHERE firm_id = $1 AND kind = 'ai'", [FIRM])).toEqual([{ user_id: DEV_AI_ID, roles: ["preparer"], kind: "ai" }]);
     const w = await realFirmWorld(d.records, { firmId: FIRM, clientId: DEV_CLIENT_ID, month: "2026-11" }, { linkSecret: "test-only-link-secret-0123456789abcdef", budgetUsd: "1.00", nowMs: Date.now() });
     expect(w.ok && w.world.reviewer.userId).toBe("u-rev");
     expect(w.ok && w.world.ai.userId).toBe(DEV_AI_ID);
@@ -97,9 +97,28 @@ describe("adding one made-up client on the dev branch", () => {
   it("refuses a reviewer who is not a reviewer in the firm, and changes nothing", async () => {
     const { q, add } = await signedUpFirm();
     expect(await add({ reviewerEmail: "preparer@example.test" })).toEqual({ ok: false, error: "preparer@example.test is a preparer in this firm, not a reviewer. Change their role first." });
-    expect(await add({ reviewerEmail: "owner@example.test" })).toEqual({ ok: false, error: "owner@example.test is a owner in this firm, not a reviewer. Change their role first." });
+    expect(await add({ reviewerEmail: "owner@example.test" })).toEqual({ ok: false, error: "owner@example.test is an owner in this firm, not a reviewer. Change their role first." });
     expect(await q("SELECT count(*)::int AS n FROM door_clients WHERE firm_id = $1", [FIRM])).toEqual([{ n: 0 }]);
     expect(await q("SELECT count(*)::int AS n FROM ledger_accounts WHERE firm_id = $1", [FIRM])).toEqual([{ n: 0 }]);
+  });
+
+  // Step 24 (founder's decision, 18 December 2026): roles are a list. A small firm's owner may be its reviewer too.
+  it("takes an owner who is also a reviewer as the client's reviewer, and the month's reviewer holds both roles", async () => {
+    const { d, q, add } = await signedUpFirm();
+    await q(`UPDATE member SET role = 'owner,reviewer' WHERE id = 'm1'`);
+    const r = await add({ reviewerEmail: "owner@example.test" });
+    expect(r.ok, r.ok ? "" : r.error).toBe(true);
+    const w = await realFirmWorld(d.records, { firmId: FIRM, clientId: DEV_CLIENT_ID, month: "2026-11" }, { linkSecret: "test-only-link-secret-0123456789abcdef", budgetUsd: "1.00", nowMs: Date.now() });
+    expect(w.ok && w.world.reviewer).toEqual({ userId: "u-owner", firmId: FIRM, roles: ["owner", "reviewer"], kind: "human" });
+  });
+
+  // Codex's review of the solo change, 18 December 2026, finding 4: one person may be both; they are assigned once.
+  it("takes one person who is both reviewer and preparer as both, and assigns them once", async () => {
+    const { q, add } = await signedUpFirm();
+    await q(`UPDATE member SET role = 'reviewer,preparer' WHERE id = 'm2'`);
+    const r = await add({ preparerEmail: "reviewer@example.test" });
+    expect(r.ok, r.ok ? "" : r.error).toBe(true);
+    expect(await q("SELECT user_id FROM door_assignments WHERE firm_id = $1 AND user_id = 'u-rev'", [FIRM])).toEqual([{ user_id: "u-rev" }]);
   });
 
   it("refuses a person who is not in the firm, even a reviewer of another firm, and a firm that does not exist", async () => {

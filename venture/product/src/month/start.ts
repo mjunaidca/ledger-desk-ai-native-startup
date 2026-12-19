@@ -65,7 +65,7 @@ export async function startMonthAs(
   const no = { started: false as const, reason: "not_allowed" as const };
   if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(month)) return no;
   const member = await deps.store.member(caller.firmId, caller.userId);
-  if (!member || !may(member.role, "workflow_start")) return no;
+  if (!member || !may(member.roles, "workflow_start")) return no;
   if (!(await deps.store.assigned(caller.firmId, caller.userId, clientId))) return no;
   return deps.start({ firmId: caller.firmId, clientId, month }, caller.userId);
 }

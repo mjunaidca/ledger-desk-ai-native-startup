@@ -1,0 +1,18 @@
+07:08:39 owner: signed in
+07:08:44 firm: made (a further firm, by the page's own call)
+07:08:44 owner passkey: kept
+07:08:47 reviewer: signed in
+07:08:48 reviewer: joined
+07:08:51 preparer: signed in
+07:08:52 preparer: joined
+file:///Users/mjs/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/scripts/staging-people.mjs:100
+    throw new Error(`${p.email}: could not sign in or make the account. The page says: ${(await p.page.locator("[role=alert], .text-destructive").allInnerTexts()).join(" ") || "nothing"}`);
+          ^
+
+Error: ld-test-client@example.test: could not sign in or make the account. The page says: User already exists. Use another email.
+    at signInOrUp (file:///Users/mjs/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/scripts/staging-people.mjs:100:11)
+    at runNextTicks (node:internal/process/task_queues:65:5)
+    at process.processImmediate (node:internal/timers:541:9)
+    at async file:///Users/mjs/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/scripts/staging-test-firm.mjs:47:21
+
+Node.js v24.24.0

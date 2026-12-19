@@ -22,7 +22,7 @@ describe("webhooks kept in the firm's coordinator", () => {
     expect(await hooksOf(coordinator(FIRM_B)).list(FIRM_B)).toEqual([]);
 
     change(f.months, FIRM_A, CLIENT_1, MONTH, "waiting_approval", "2026-12-05T08:10:00.000Z");
-    const deps = { hooks, fetch: f.hook.fetch, now: () => Date.parse("2026-12-05T09:00:00.000Z"), transitions: (p: any) => c.transitions!(p, 200), person: async () => ({ role: "reviewer", clients: [CLIENT_1] }) };
+    const deps = { hooks, fetch: f.hook.fetch, now: () => Date.parse("2026-12-05T09:00:00.000Z"), transitions: (p: any) => c.transitions!(p, 200), person: async () => ({ roles: ["reviewer" as const], clients: [CLIENT_1] }) };
     expect(await deliverHooks(FIRM_A, deps)).toMatchObject({ posted: 1, failed: 0 });
     // Run again, as a retried queue message would: nothing is posted twice.
     expect(await deliverHooks(FIRM_A, deps)).toMatchObject({ posted: 0 });

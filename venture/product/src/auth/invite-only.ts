@@ -4,7 +4,7 @@
 // account from deciding anything.
 import type { BetterAuthPlugin } from "better-auth";
 import { APIError, createAuthMiddleware, getSessionFromCtx } from "better-auth/api";
-import { isFirmRole } from "./roles";
+import { hasRole, rolesOf } from "./roles";
 
 /** The invitation's ID, sent with the sign-up. */
 export const INVITATION = "x-ledger-invitation";
@@ -42,13 +42,14 @@ export function inviteOnly(firmOwners: readonly string[]) {
           }),
         },
         {
-          // An owner confirms reviewers, so nobody becomes one through a link or a role change.
+          // Nobody becomes an owner through a link or a role change. Step 24 (founder's decision, 18 December 2026):
+          // roles are a list, so several may be asked for at once (text with commas, or a list), read through the one
+          // reader: each a role we know, never owner, and a client on its own.
           matcher: (ctx) => ctx.path === "/organization/invite-member" || ctx.path === "/organization/update-member-role",
           handler: createAuthMiddleware(async (ctx) => {
             if (!ctx.request) return;
-            const asked = (ctx.body as { role?: unknown } | undefined)?.role;
-            const role = Array.isArray(asked) && asked.length === 1 ? asked[0] : asked;
-            if (!isFirmRole(role) || role === "owner") throw new APIError("FORBIDDEN", { code: "ROLE_NOT_GIVEN_HERE", message: "Choose one role: admin, reviewer, preparer, viewer or client." });
+            const roles = rolesOf((ctx.body as { role?: unknown } | undefined)?.role);
+            if (!roles.length || hasRole(roles, "owner")) throw new APIError("FORBIDDEN", { code: "ROLE_NOT_GIVEN_HERE", message: "Choose roles from admin, reviewer, preparer and viewer, or client on its own. Nobody is made an owner here." });
           }),
         },
       ],

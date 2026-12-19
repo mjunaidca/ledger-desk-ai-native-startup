@@ -14,7 +14,12 @@ const STAFF = ["owner", "admin", "reviewer", "preparer", "viewer"] as const sati
  * The single table. A role not listed for an action may not do it.
  * - viewer: reads its assigned clients and nothing else.
  * - client: the client's own owner, assigned to one client: sends documents and asks how the month stands.
- * - reviewer: approves and signs, only on the approval page, signed in and with a passkey touch.
+ * - reviewer: approves and signs, only on the approval page, signed in and with a passkey touch. Step 24 (founder's
+ *   decision, 18 December 2026): a reviewer in any firm may also report facts (an expense, a receipt, an answer about
+ *   a line), so draft_entry, reclassify_line and send_document are open to them. The AI still prepares every entry:
+ *   in a chat the reviewer is the speaker and the door proposes as the client's AI service identity, so the entry's
+ *   preparer is the AI and rulebook 0.3.1 (the reviewer of a month prepared no entry in it) still holds. The entry
+ *   records the reviewer as the person who reported it (reportedBy), and the approval page says so.
  * - owner and admin: run the firm (people, roles, clients, settings); they approve nothing unless also a reviewer.
  */
 export const CAN = {
@@ -35,10 +40,11 @@ export const CAN = {
   // The Workflow's own step that signs the approval links, run as the client's service identity. Not a chat tool (C+).
   open_approval: ["preparer"],
   open_document: ["reviewer", "preparer"],
-  draft_entry: ["preparer"],
-  reclassify_line: ["preparer"],
+  // Step 24 (founder's decision, 18 December 2026): a reviewer reports facts too; the AI still prepares the entry.
+  draft_entry: ["reviewer", "preparer"],
+  reclassify_line: ["reviewer", "preparer"],
   sign_workpaper: ["reviewer"],
-  send_document: ["client", "preparer"],
+  send_document: ["client", "reviewer", "preparer"],
   // Processes and pages.
   workflow_start: ["reviewer", "preparer"],
   approve: ["reviewer"],
@@ -66,12 +72,75 @@ export type Action = keyof typeof CAN;
 
 export const isFirmRole = (r: unknown): r is FirmRole => typeof r === "string" && (FIRM_ROLES as readonly string[]).includes(r);
 
-/** True only when the table lists this role for this action. */
-export function may(role: string | null | undefined, action: Action): boolean {
-  return isFirmRole(role) && (CAN[action] as readonly string[]).includes(role);
+/**
+ * Step 24 (founder's decision, 18 December 2026): roles are a list. One membership may hold several roles, such as
+ * owner and reviewer. This is the one function that reads a stored role value: Better Auth's text with commas
+ * ("owner,reviewer", spaces trimmed) or a list (our own records keep text[]). The answer is each role once, in the
+ * role table's order. Anything else (an unknown or empty part, nothing at all, or the client's own owner combined
+ * with another role) is no role: [], which every check below treats as "may do nothing".
+ * `npm run check:architecture` (B5) fails any other code that reads a role field directly.
+ */
+export function rolesOf(stored: unknown): FirmRole[] {
+  const parts = typeof stored === "string" ? stored.split(",") : Array.isArray(stored) ? stored : null;
+  if (!parts || parts.length === 0) return [];
+  const given = new Set<FirmRole>();
+  for (const part of parts) {
+    const role = typeof part === "string" ? part.trim() : part;
+    if (!isFirmRole(role)) return [];
+    given.add(role);
+  }
+  // The client's own owner sees one client's month and sends documents; no firm role goes with that.
+  if (given.has("client") && given.size > 1) return [];
+  return FIRM_ROLES.filter((r) => given.has(r));
 }
+
+/** True when the list holds this role. No list holds nothing. */
+export const hasRole = (roles: readonly FirmRole[] | null | undefined, role: FirmRole): boolean => Boolean(roles?.includes(role));
+
+/** True when any of the person's roles is listed for this action. No role may do anything. */
+export function may(roles: readonly FirmRole[] | null | undefined, action: Action): boolean {
+  return Boolean(roles?.some((r) => (CAN[action] as readonly string[]).includes(r)));
+}
+
+/** Step 24, item 5: the roles that may do an act, as a person would say it ("a preparer or reviewer"). */
+const SAID_ORDER: readonly FirmRole[] = ["owner", "admin", "preparer", "reviewer", "viewer", "client"];
+export function whoMay(action: Action): string {
+  const roles = SAID_ORDER.filter((r) => (CAN[action] as readonly string[]).includes(r));
+  if (!roles.length) return "nobody";
+  const first = roles[0]!;
+  return `${/^[aeiou]/.test(first) ? "an" : "a"} ${roles.join(" or ")}`;
+}
+
+/** Step 24 (founder's decision, 18 December 2026): the person's roles in words, "owner and reviewer", in the table's order. */
+export function roleWords(roles: readonly FirmRole[]): string {
+  const said = FIRM_ROLES.filter((r) => roles.includes(r));
+  if (!said.length) return "no role";
+  return said.length === 1 ? said[0]! : `${said.slice(0, -1).join(", ")} and ${said.at(-1)}`;
+}
+
+/** "an owner and reviewer", "a preparer": the roles in words with their article. */
+export const aRoleWords = (roles: readonly FirmRole[]): string => {
+  const words = roleWords(roles);
+  return `${/^[aeiou]/.test(words) ? "an" : "a"} ${words}`;
+};
+
+/** What the person's roles do not do of the two acts people ask about most, and who does them. Null when they do both, or hold no role. */
+export function yourRole(roles: readonly FirmRole[] | null | undefined): string | null {
+  if (!roles?.length) return null;
+  const not: string[] = [];
+  if (!may(roles, "start_month")) not.push(`start months: ${whoMay("start_month")} does.`);
+  if (!may(roles, "approve")) not.push(`approve or sign: ${whoMay("approve")} does.`);
+  if (!not.length) return null;
+  const [first, ...rest] = not;
+  return [`As ${aRoleWords(roles)} you do not ${first}`, ...rest.map((x) => `You do not ${x}`)].join(" ");
+}
+
+/** True when two lists hold the same roles, whatever their order. */
+export const sameRoles = (a: readonly FirmRole[], b: readonly FirmRole[]): boolean => a.length === b.length && a.every((r) => b.includes(r));
 
 // Assumed by Claude:
 // - Owners and admins approve nothing unless they are also a reviewer, so running a firm and checking its work stay apart.
+// - Step 24 (founder's decision, 18 December 2026): with several roles, a person may do what any of their roles may.
+//   So an owner who is also a reviewer approves and signs, and a viewer who is also a preparer sees the lines.
 // - A client contact is assigned to exactly one client, like any member, through the firm's assignments.
 // - The AI service identity is a preparer in our own records and never appears in this table as a person.

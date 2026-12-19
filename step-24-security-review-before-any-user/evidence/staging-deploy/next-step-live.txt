@@ -1,0 +1,3 @@
+stage: still open
+next: December 2026 is still open. 4 entries are recorded. No close day is set for this client, so nobody is asked about them until a preparer or reviewer starts the close on Ledger Desk's page.
+old line present: False

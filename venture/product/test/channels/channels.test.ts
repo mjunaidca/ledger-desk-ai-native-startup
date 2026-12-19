@@ -14,8 +14,8 @@ const APP_SECRET = "test-only-whatsapp-app-secret";
 const TG_SECRET = "test-only-telegram-secret_token";
 const ORIGIN = "https://ledger.test";
 const NOW = Date.parse("2026-12-14T03:00:00.000Z");
-const CLIENT_OWNER: Caller = { userId: "u-client-owner", firmId: FIRM_A, role: "client", kind: "human" };
-const VIEWER: Caller = { userId: "u-viewer-a", firmId: FIRM_A, role: "viewer", kind: "human" };
+const CLIENT_OWNER: Caller = { userId: "u-client-owner", firmId: FIRM_A, roles: ["client"], kind: "human" };
+const VIEWER: Caller = { userId: "u-viewer-a", firmId: FIRM_A, roles: ["viewer"], kind: "human" };
 const PHONE = "15550001111";
 const OTHER_PHONE = "15550002222";
 
@@ -29,7 +29,7 @@ const waText = (id: string, text: string, from = PHONE) => ({ from, id, timestam
 async function setUp() {
   const w = await world();
   const base = firmSeed(FIRM_A);
-  await w.store.seed({ ...base, members: [...base.members, { userId: CLIENT_OWNER.userId, role: "client", kind: "human" }, { userId: VIEWER.userId, role: "viewer", kind: "human" }], assignments: [...base.assignments, { userId: CLIENT_OWNER.userId, clientId: CLIENT_1 }, { userId: VIEWER.userId, clientId: CLIENT_1 }] });
+  await w.store.seed({ ...base, members: [...base.members, { userId: CLIENT_OWNER.userId, roles: ["client"], kind: "human" }, { userId: VIEWER.userId, roles: ["viewer"], kind: "human" }], assignments: [...base.assignments, { userId: CLIENT_OWNER.userId, clientId: CLIENT_1 }, { userId: VIEWER.userId, clientId: CLIENT_1 }] });
   const store = memoryChannelStore();
   let now = NOW;
   const sent: Array<{ channel: string; to: string; text: string }> = [];
@@ -139,7 +139,7 @@ describe("a number not linked to a member", () => {
     expect(await s.linkAs(PREPARER)).toEqual({ ok: true });
     expect(await handleInbound(s.deps, s.inbound({ text: "Where does November stand?" }))).toBe("handled");
     expect(s.chats).toHaveLength(1);
-    expect(s.chats[0]?.caller).toMatchObject({ userId: PREPARER.userId, firmId: FIRM_A, role: "preparer" });
+    expect(s.chats[0]?.caller).toMatchObject({ userId: PREPARER.userId, firmId: FIRM_A, roles: ["preparer"] });
     // About the member's one client, in the month it is now.
     expect(s.chats[0]?.desk).toEqual({ clientId: CLIENT_1, month: "2026-12" });
     // Found live on staging, 14 December 2026: the worker asked the sender which client; the message now names the desk.
@@ -393,7 +393,7 @@ describe("photos, PDFs and voice notes", () => {
     await s.linkAs(CLIENT_OWNER);
     await handleInbound(s.deps, s.inbound({ text: "November's electricity bill", media: { kind: "document", ref: "media-pdf", mimeType: "application/pdf", name: "bill.pdf" } }));
     expect(s.documents).toHaveLength(1);
-    expect(s.documents[0]).toMatchObject({ clientId: CLIENT_1, caller: { userId: CLIENT_OWNER.userId, role: "client" }, doc: { name: "bill.pdf", mediaType: "application/pdf" } });
+    expect(s.documents[0]).toMatchObject({ clientId: CLIENT_1, caller: { userId: CLIENT_OWNER.userId, roles: ["client"] }, doc: { name: "bill.pdf", mediaType: "application/pdf" } });
     expect(s.chats).toEqual([]);
   });
 });

@@ -1,6 +1,7 @@
 // The month screen's data (step 22, his pick B, 15 December 2026): the same month what_needs_me says in text,
 // as fields, and the view the person lands on. Decided here in code, never by the screen or the model.
 
+import { type FirmRole, hasRole } from "../auth/roles";
 import { fromCents, sumCents } from "../dsor/money";
 import type { Proposal } from "../dsor/types";
 
@@ -45,9 +46,14 @@ export interface MonthView {
   clientId: string;
   month: string;
   stage: string;
+  /** Step 24: one true sentence about who acts next and when, when entries wait. Absent where it cannot be known. */
+  next?: string;
   land: View;
-  /** The person's role in the firm, for what the screen says; the server checks it again on every click. */
-  role: string | null;
+  /**
+   * The person's roles in the firm, for what the screen says; the server checks them again on every click.
+   * Step 24 (founder's decision, 18 December 2026): roles are a list.
+   */
+  roles: FirmRole[];
   /** The person may see how many, not what they say. */
   totalsOnly: boolean;
   /** When Ledger Desk read the month. */
@@ -79,15 +85,23 @@ export function answerHere(q: { id: string }): boolean {
 }
 
 /**
+ * Step 24, the founder's pick (18 December 2026): one way to answer. Where the app takes messages from the
+ * screen, every question is answered in the chat; the box shows only where it cannot.
+ */
+export function answerWay(q: { id: string }, chatWorks: boolean): "chat" | "box" {
+  return chatWorks || !answerHere(q) ? "chat" : "box";
+}
+
+/**
  * The view that holds the person's next decision. Something nobody is sure reached the books comes first for
  * everyone; then what only a preparer or reviewer can answer; then, for a reviewer, what waits for approval.
  * Every other role sees where the month stands.
  */
-export function landOn(role: string | undefined, c: Counts): View {
+export function landOn(roles: readonly FirmRole[], c: Counts): View {
   if (c.unsure > 0) return "progress";
-  const answers = role === "preparer" || role === "reviewer";
+  const answers = hasRole(roles, "preparer") || hasRole(roles, "reviewer");
   if (answers && c.questions + c.untouched > 0) return "tasks";
-  if (role === "reviewer" && c.waiting + c.toSign > 0) return "review";
+  if (hasRole(roles, "reviewer") && c.waiting + c.toSign > 0) return "review";
   return "progress";
 }
 
@@ -103,7 +117,7 @@ const when = (iso: string) => {
  */
 export function notesFor(view: View, m: MonthView): string[] {
   const c = m.counts;
-  const out: string[] = [];
+  const out: string[] = m.next ? [m.next] : [];
   if (c.unsure) out.push(`${n(c.unsure, "entry", "entries")}: it is not known yet whether ${c.unsure === 1 ? "it" : "they"} reached the books. Ledger Desk is checking. Do not post ${c.unsure === 1 ? "it" : "them"} again.`);
   const toAnswer = c.questions + c.untouched;
   if (view === "tasks") {
@@ -115,10 +129,10 @@ export function notesFor(view: View, m: MonthView): string[] {
     if (toAnswer) out.push(`${n(toAnswer, "thing still waits", "things still wait")} for an answer. An entry drafted from it will join this list.`);
     if (!c.waiting && !c.toSign) out.push("Nothing waits for approval or a signature.");
     else if (m.totalsOnly && c.waiting) out.push(`${n(c.waiting, "entry waits", "entries wait")} for approval. You may see how many, not what they say.`);
-    if (c.waiting && m.role !== "reviewer") out.push("Only a reviewer who prepared nothing this month approves. You can see what waits.");
+    if (c.waiting && !hasRole(m.roles, "reviewer")) out.push("Only a reviewer who prepared nothing this month approves. You can see what waits.");
     if (c.breaks) out.push(`${n(c.breaks, "balance is", "balances are")} apart. A balance that is apart cannot be signed until its difference is explained; the others can.`);
     if (!m.totalsOnly && m.entries.length < c.waiting) out.push(`Showing the first ${m.entries.length} of ${c.waiting} entries. Approve the rest on the approval page, where every one is listed.`);
-    if (c.waiting && !m.links) out.push("The reviewer has not been asked yet. When the month asks, the approval page link appears here; you approve and sign there, with your passkey.");
+    if (c.waiting && !m.links && !m.next) out.push("The reviewer has not been asked yet. When the month asks, the approval page link appears here; you approve and sign there, with your passkey.");
   }
   if (view === "progress") {
     if (m.stage === "not started") out.push("The month has not started: nothing has been read or proved yet.");

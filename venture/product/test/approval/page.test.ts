@@ -191,6 +191,23 @@ describe("approving, rejecting and signing on the page", () => {
     expect(s.calls).toEqual([{ what: "follow", args: [s.firmA, token, "approve"] }]);
   });
 
+  // Step 24 (founder's decision, 18 December 2026): everything a self-confirmed reviewer approves or signs says so.
+  it("a self-confirmed reviewer's press carries the mark to the month; a reviewer the owner confirmed carries none", async () => {
+    // Codex's review of the solo change, 18 December 2026, finding 2: the passkeys and the mark come from one read, so they cannot disagree. A second read of
+    // the passkeys alone fails this test.
+    const twice = async (): Promise<string[]> => {
+      throw new Error("the passkeys were read apart from the mark");
+    };
+    const self: Awaited<ReturnType<typeof setUp>> = await setUp({ confirmed: twice, confirmation: async (_f, userId) => ({ keys: [self.keys.get(userId)!.credentialID], self: true }) });
+    const token = await self.link();
+    expect((await self.act(self.ana, "/approve", { link: token, decision: "approve" })).status).toBe(200);
+    expect(self.calls).toEqual([{ what: "follow", args: [self.firmA, token, "approve", { selfConfirmed: true }] }]);
+    const other: Awaited<ReturnType<typeof setUp>> = await setUp({ confirmed: twice, confirmation: async (_f, userId) => ({ keys: [other.keys.get(userId)!.credentialID], self: false }) });
+    const second = await other.link();
+    expect((await other.act(other.ana, "/approve", { link: second, decision: "approve" })).status).toBe(200);
+    expect(other.calls).toEqual([{ what: "follow", args: [other.firmA, second, "approve"] }]);
+  });
+
   it("what the reviewer is approving is shown before the touch, breaks left out included", async () => {
     const s = await setUp();
     const res = await s.post("/approve/begin", s.ana, { link: await s.link(), decision: "approve" });

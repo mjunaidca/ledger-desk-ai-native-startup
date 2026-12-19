@@ -9,12 +9,13 @@ import { signLink, verifyLink } from "../approval/link";
 import { fingerprintOf } from "../dsor/money";
 import type { DoorStore } from "../dsor/store";
 import type { Caller, Door, DoorErr, EntryInput, Proposal } from "../dsor/types";
-import { findMisfiled } from "../prepare/reclassify";
+import { findMisfiled, holdingCheck } from "../prepare/reclassify";
+import { countOpen, handOverItems } from "./end-state";
 import { proveMonth, recheckWorkpaper } from "../prove/prove";
 import type { SourceDocument, Workpaper } from "../prove/types";
 import { FINAL } from "../ssor/case-file";
 import { APPROVAL_REQUEST_TTL_MS, openApproval, type ToolContext } from "../tools/index";
-import type { CaseFile, Decision, Halt, MonthKey, NewCaseRecord, Told, WorkInput, WorkStep } from "./contract";
+import type { CaseFile, Decision, Halt, MonthKey, PressMarks, NewCaseRecord, Told, WorkInput, WorkStep } from "./contract";
 import { matterIdFor, workflowIdFor } from "./ids";
 import { eventOf, type MonthLink, type MonthLinks } from "./links";
 import { may } from "../auth/roles";
@@ -60,6 +61,16 @@ const unasked = (proposals: Proposal[], links: MonthLink[]) => {
 const unsure = (p: Proposal) => p.state === "EXECUTING" || p.state === "OUTCOME_UNKNOWN";
 /** The newest workpaper of each reconciliation: a balance proved again replaces the earlier paper. */
 // The same rules the approval page shows (src/approval/describe.ts), so the page and the link never differ.
+
+/**
+ * The request that proposes an entry again once its approval no longer holds. Step 24 (founder's decision,
+ * 18 December 2026): it keeps who reported the fact, while that person is still a member of the firm; someone
+ * who has left is not named again, so the door does not refuse the month's own work.
+ */
+export async function againRequest(p: Pick<Proposal, "id" | "entry" | "reportedBy">, stillMember: (userId: string) => Promise<boolean>) {
+  const keep = p.reportedBy !== undefined && (await stillMember(p.reportedBy));
+  return { entry: p.entry, idempotencyKey: `again:${p.id}`, ...(keep ? { reportedBy: p.reportedBy } : {}) };
+}
 
 export class MonthDesk {
   private readonly matterId: string;
@@ -120,7 +131,7 @@ export class MonthDesk {
     const by = (await this.records()).findLast((r) => r.body.action === "started-by" || r.body.action === "resumed")?.body.by;
     if (typeof by !== "string") return true;
     const member = await this.d.store.member(this.key.firmId, by);
-    return !!member && may(member.role, "workflow_start") && (await this.d.store.assigned(this.key.firmId, by, this.key.clientId));
+    return !!member && may(member.roles, "workflow_start") && (await this.d.store.assigned(this.key.firmId, by, this.key.clientId));
   }
   private async noted(step: WorkStep) {
     return (await this.records()).some((r) => r.body.step === step);
@@ -240,10 +251,13 @@ export class MonthDesk {
     if (decision !== "expired") await this.noteDecision(l, decision, v.decisionId);
     return decision;
   }
-  private async noteDecision(l: MonthLink, decision: "approved" | "rejected" | "signed", decisionId: string) {
+  private async noteDecision(l: MonthLink, decision: "approved" | "rejected" | "signed", decisionId: string, given?: PressMarks) {
+    // Codex's review of the solo change, 18 December 2026, finding 1: a decision read back from the door has no press with it; the link kept who pressed.
+    const marks = given ?? (this.d.links.byToken(l.token)?.selfConfirmed ? { selfConfirmed: true } : undefined);
     await this.note(`decided:${await fingerprintOf(l.payloadHashes)}`, {
       kind: "episode", source: "reviewer_link", evidence: [decisionId],
-      body: { action: decision, what: l.kind, items: Object.keys(l.payloadHashes), by: this.d.reviewer.userId },
+      // Step 24 (founder's decision, 18 December 2026): a self-confirmed reviewer's decision says so, in the case file, for good.
+      body: { action: decision, what: l.kind, items: Object.keys(l.payloadHashes), by: this.d.reviewer.userId, ...(marks?.selfConfirmed ? { selfConfirmed: true } : {}) },
     });
     this.d.links.mark(l.token, decision);
   }
@@ -257,6 +271,11 @@ export class MonthDesk {
       else await this.d.door.expireBatch(this.d.ai, { ...this.scope, payloadHashes: link.payloadHashes, token: link.token });
     });
   }
+  /** Whether the signing decision now holds any of these workpapers back: a holding account not settled (18 December 2026). */
+  private async holdsAny(workpaperIds: string[], view: { workpapers: Workpaper[] }): Promise<boolean> {
+    const { held } = await holdingCheck(this.d, this.d.ai, this.scope);
+    return workpaperIds.some((id) => held.has(view.workpapers.find((w) => w.id === id)?.account ?? ""));
+  }
   private async readSignature(): Promise<Told> {
     const link = this.d.links.latest(this.key.clientId, this.key.month, "workpapers");
     if (!link) throw new Error("This month has no link for signing.");
@@ -268,7 +287,9 @@ export class MonthDesk {
     const view = await this.view();
     const decision = await this.decisionOn(link, view);
     const moved = link.kind === "workpapers" && view.workpapers.some((w) => w.id in link.payloadHashes && w.booksMoved && !w.signedBy);
-    const news = moved || this.unasked(view.proposals).length > 0 ? { again: true } : {};
+    // Codex finding 1: a balance on the link that a holding account's question now holds makes the month ask again.
+    const held = link.kind === "workpapers" && (await this.holdsAny(Object.keys(link.payloadHashes), view));
+    const news = moved || held || this.unasked(view.proposals).length > 0 ? { again: true } : {};
     if (decision) return { decision, ...news, waitMs: this.left([link]) };
     // Only our own deadline ends the wait. The engine may end one early or say it in another way, and then the month waits on.
     if (this.d.now().getTime() < link.expiresAt) return { ...news, waitMs: this.left([link]) };
@@ -318,7 +339,7 @@ export class MonthDesk {
    */
   private async askAgain(): Promise<Told> {
     for (const p of (await this.view()).proposals.filter((x) => x.state === "INVALIDATED")) {
-      const r = await this.d.door.propose(this.d.ai, { entry: p.entry, idempotencyKey: `again:${p.id}` });
+      const r = await this.d.door.propose(this.d.ai, await againRequest(p, async (userId) => (await this.d.store.member(this.key.firmId, userId))?.kind === "human"));
       if (!r.ok) return this.refused(r);
       await this.note(`held-back:${p.id}`, { kind: "episode", source: "door", body: { action: "held-back", proposalId: p.id, proposedAgainAs: r.value.id, looksLike: r.value.possibleDuplicates ?? [] }, evidence: [r.decisionId] });
     }
@@ -391,7 +412,10 @@ export class MonthDesk {
       view = await this.view();
     }
     const papers = newest(view.workpapers);
-    const ready = papers.filter((w) => signable(w) && !w.signedBy);
+    // The founder's decision (18 December 2026): a holding account's balance is not signed while a question about one
+    // of its lines is open. It goes over as an open item with the question; every other balance is signed.
+    const { held } = await holdingCheck(this.d, this.d.ai, this.scope);
+    const ready = papers.filter((w) => signable(w) && !w.signedBy && !held.has(w.account));
     if (ready.length === 0) return papers.some((w) => w.signedBy) ? {} : halt("stopped", "No balance can be signed: none agrees with a document that can be relied on.");
     const reviewerId = view.reviewers[0];
     if (!reviewerId) return halt("stopped", "No assigned reviewer can sign this month, because each one prepared an entry in it.");
@@ -415,18 +439,31 @@ export class MonthDesk {
     const view = await this.view();
     const papers = newest(view.workpapers);
     const of = (state: Proposal["state"]) => view.proposals.filter((p) => p.state === state).map((p) => p.id);
+    // The founder's decision (18 December 2026): an open holding-account question goes over as an open item, with the
+    // question and the amount. It joins its account's balance when that balance has a workpaper.
+    // An amount left in a holding account from an earlier month goes over too (Codex's second review).
+    const check = await holdingCheck(this.d, this.d.ai, this.scope);
+    // What does not agree is handed over as it is. Nothing is posted to close a difference.
+    const open = handOverItems(papers.filter((w) => !w.signedBy).map((w) => ({ recon: w.recon, account: w.account, difference: w.difference, status: w.status })), check);
+    const notPosted = of("FAILED");
+    const unanswered = of("PENDING_APPROVAL");
+    // Step 24 (founder's decision, 18 December 2026): a month signed by a self-confirmed reviewer says so wherever its end is told.
+    const selfSigned = (await this.records()).some((r) => r.body.action === "signed" && r.body.selfConfirmed === true);
     await this.note("hand-over", {
       kind: "episode", source: "door", evidence: [view.decisionId],
       body: {
         step: "hand-over",
         signed: papers.filter((w) => w.signedBy).map((w) => w.recon),
-        // What does not agree is handed over as it is. Nothing is posted to close a difference.
-        open: papers.filter((w) => !w.signedBy).map((w) => ({ recon: w.recon, account: w.account, difference: w.difference, status: w.status })),
+        open,
+        // The holding accounts could not be checked: said, never taken as "nothing open".
+        ...(check.notChecked ? { holdingNotChecked: check.notChecked } : {}),
         posted: of("COMMITTED"), asFiles: of("HANDED_OVER"), rejected: of("REJECTED"),
         // Approved, and the books do not have it.
-        notPosted: of("FAILED"),
+        notPosted,
         // Arrived in the moment of signing. It was never asked about and is not in the books.
-        unanswered: of("PENDING_APPROVAL"),
+        unanswered,
+        openItems: countOpen({ open, notPosted, unanswered, ...(check.notChecked ? { holdingNotChecked: check.notChecked } : {}) }),
+        ...(selfSigned ? { signedBySelfConfirmed: true } : {}),
       },
     });
     return {};
@@ -473,7 +510,7 @@ export class MonthDesk {
   // ----- the reviewer follows a link -----
 
   /** `wake` is set when the month's Workflow should be told, also when the link had been decided before. */
-  async follow(link: MonthLink, decision: "approve" | "reject" | "sign"): Promise<{ ok: boolean; reason?: string; wake?: boolean }> {
+  async follow(link: MonthLink, decision: "approve" | "reject" | "sign", marks?: PressMarks): Promise<{ ok: boolean; reason?: string; wake?: boolean }> {
     const { door, reviewer, linkSecret, now } = this.d;
     const check = await verifyLink(link.token, linkSecret, now().getTime());
     if (!check.ok) return { ok: false, reason: check.reason };
@@ -487,9 +524,15 @@ export class MonthDesk {
 
     if (signing) {
       // Nobody signs a month while an entry waits that could still change it.
-      if (this.unasked((await this.view()).proposals).length > 0) return { ok: false, reason: "new_entry", wake: true };
+      const now_ = await this.view();
+      if (this.unasked(now_.proposals).length > 0) return { ok: false, reason: "new_entry", wake: true };
       // Step 24 (F-27): all of them or none, so "nothing was signed" is true.
       const workpaperIds = Object.keys(link.payloadHashes);
+      // Codex finding 1 (18 December 2026): a link made before a holding account's question opened signs nothing.
+      // The month wakes and asks again without that balance.
+      if (await this.holdsAny(workpaperIds, now_)) return { ok: false, reason: "holding_question_open", wake: true };
+      // Codex's review of the solo change, 18 December 2026, finding 1: who pressed is kept before the door decides.
+      this.d.links.pressed(link.token, marks?.selfConfirmed === true);
       const r = await door.signWorkpapers(reviewer, { workpaperIds, channel: { kind: "signed_link", token: link.token }, payloadHashes: link.payloadHashes });
       if (!r.ok) {
         if (r.code !== "STALE_STATE") return { ok: false, reason: r.code };
@@ -497,18 +540,20 @@ export class MonthDesk {
         for (const workpaperId of workpaperIds) await recheckWorkpaper({ door, store: this.d.store, rulebookVersion: this.d.rulebookVersion, now }, this.d.ai, { workpaperId });
         return { ok: false, reason: "books_changed", wake: true };
       }
-      await this.noteDecision(link, "signed", r.decisionId);
+      await this.noteDecision(link, "signed", r.decisionId, marks);
       return { ok: true, wake: true };
     }
     const channel = { kind: "signed_link" as const, token: link.token };
     const batch = { ...this.scope, payloadHashes: link.payloadHashes, channel };
+    // Codex's review of the solo change, 18 December 2026, finding 1: who pressed is kept before the door decides.
+    this.d.links.pressed(link.token, marks?.selfConfirmed === true);
     const r = link.proposalId
       ? await door.decideException(reviewer, { proposalId: link.proposalId, payloadHash: link.payloadHashes[link.proposalId] ?? "", decision: decision === "approve" ? "approve" : "reject", channel })
       : decision === "approve"
         ? await door.approveBatch(reviewer, batch)
         : await door.rejectBatch(reviewer, batch);
     if (!r.ok) return { ok: false, reason: r.code };
-    await this.noteDecision(link, decision === "approve" ? "approved" : "rejected", r.decisionId);
+    await this.noteDecision(link, decision === "approve" ? "approved" : "rejected", r.decisionId, marks);
     return { ok: true, wake: true };
   }
 }

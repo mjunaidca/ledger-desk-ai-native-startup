@@ -20,15 +20,17 @@ import { connect } from "./connect";
 const SHA = "a".repeat(64);
 const M = { clientId: CLIENT_1, month: MONTH };
 const PNG = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 1, 2, 3]);
-const VIEWER: Caller = { userId: "u-viewer", firmId: FIRM_A, role: "viewer", kind: "human" };
-const CLIENT_OWNER: Caller = { userId: "u-client-owner", firmId: FIRM_A, role: "client", kind: "human" };
-const ADMIN: Caller = { userId: "u-admin", firmId: FIRM_A, role: "admin", kind: "human" };
+const VIEWER: Caller = { userId: "u-viewer", firmId: FIRM_A, roles: ["viewer"], kind: "human" };
+const CLIENT_OWNER: Caller = { userId: "u-client-owner", firmId: FIRM_A, roles: ["client"], kind: "human" };
+const ADMIN: Caller = { userId: "u-admin", firmId: FIRM_A, roles: ["admin"], kind: "human" };
+// Step 24 (founder's decision, 18 December 2026): roles are a list. A small firm's owner is often its reviewer too.
+const OWNER_REVIEWER: Caller = { userId: "u-owner-reviewer", firmId: FIRM_A, roles: ["owner", "reviewer"], kind: "human" };
 
 async function firm(over: Partial<Connection> = {}, opts: { noAi?: boolean; books?: Partial<BooksSeed> } = {}) {
   const store = (await backends().store?.()) ?? memoryStore();
   const kit = firmSeed(FIRM_A);
   const seed = opts.noAi ? { ...kit, assignments: kit.assignments.filter((a) => a.userId !== AI.userId) } : kit;
-  await store.seed({ ...seed, members: [...seed.members, { userId: VIEWER.userId, role: "viewer", kind: "human" }, { userId: CLIENT_OWNER.userId, role: "client", kind: "human" }, { userId: ADMIN.userId, role: "admin", kind: "human" }], assignments: [...seed.assignments, { userId: VIEWER.userId, clientId: CLIENT_1 }, { userId: CLIENT_OWNER.userId, clientId: CLIENT_1 }] });
+  await store.seed({ ...seed, members: [...seed.members, { userId: VIEWER.userId, roles: ["viewer"], kind: "human" }, { userId: CLIENT_OWNER.userId, roles: ["client"], kind: "human" }, { userId: ADMIN.userId, roles: ["admin"], kind: "human" }, { userId: OWNER_REVIEWER.userId, roles: ["owner", "reviewer"], kind: "human" }], assignments: [...seed.assignments, { userId: VIEWER.userId, clientId: CLIENT_1 }, { userId: CLIENT_OWNER.userId, clientId: CLIENT_1 }] });
   await store.saveDocument(FIRM_A, CLIENT_1, { name: "receipt.png", mediaType: "image/png", sha256: SHA });
   const fake = fakeAdapter([{ ...booksSeed({ firmId: FIRM_A, clientId: CLIENT_1 }), ...opts.books }, booksSeed({ firmId: FIRM_A, clientId: CLIENT_2 })]);
   const door = createDoor({ store, adapterFor: () => fake, rules: RULES, linkSecret: LINK_SECRET, now: () => NOW });
@@ -82,7 +84,9 @@ describe("the same tools as our own chat", () => {
     expect(await names(CLIENT_OWNER)).toEqual(["what_needs_me"]);
     // Step 22: an admin runs the firm and does none of its work: the front page and the sample client only.
     expect(await names(ADMIN)).toEqual(["ask_books", "explain_balance", "my_clients", "try_sample_client", "what_needs_me"]);
-    expect(await names(REVIEWER)).not.toContain("draft_entry");
+    // Step 24 (founder's decision, 18 December 2026): this said a reviewer is not offered draft_entry. A reviewer may
+    // now report facts in every firm; the AI still prepares the entry, so the reviewer can still decide it.
+    expect(await names(REVIEWER)).toContain("draft_entry");
   });
   it("says who the person is and which clients are theirs when it connects", async () => {
     const f = await firm();
@@ -144,8 +148,8 @@ describe("a call", () => {
   });
   it("a role that changed after the list was read is checked again in the records", async () => {
     const f = await firm();
-    const r = await call(f, { ...VIEWER, role: "preparer" }, "draft_entry", draftArgs(M, SHA, { vendor: "V", date: "2026-11-21", total: "1.00", currency: "USD", account: "51000" }));
-    expect(r.structuredContent.returned).toContain("not open to your role");
+    const r = await call(f, { ...VIEWER, roles: ["preparer"] }, "draft_entry", draftArgs(M, SHA, { vendor: "V", date: "2026-11-21", total: "1.00", currency: "USD", account: "51000" }));
+    expect(r.structuredContent.returned).toMatch(/you cannot do this: (a|an) [a-z ]+ does\./);
   });
   it("a client the person is not assigned to is refused, with the ones they have", async () => {
     const f = await firm();
@@ -337,6 +341,14 @@ describe("the firm's front page and the sample client (step 22)", () => {
     expect(await months({ sampleMonth: async () => "2026-03" })).toEqual([thisMonth, "2026-03"]);
   });
 
+  it("Codex finding 4: the second sample's card keeps its own books' month too, read for that client", async () => {
+    const f = await firm({ sampleMonth: async (clientId?: string) => (clientId === "mock_sample_2" ? "2026-04" : "2026-03") });
+    const c = f.connection(PREPARER);
+    const store = { ...c.store, clientsOf: async () => ["mock_sample", "mock_sample_2"] };
+    const r = await rpc((q) => answerMcp(q, { ...c, store }), "tools/call", { name: "my_clients", arguments: {} });
+    expect(r.result.structuredContent.firm.clients.map((x: { clientId: string; month: string; sample: boolean }) => [x.clientId, x.month, x.sample])).toEqual([["mock_sample", "2026-03", true], ["mock_sample_2", "2026-04", true]]);
+  });
+
   it("a preparer sees their own clients and no offer", async () => {
     const f = await firm({ addSample: sample(added).addSample });
     const r = await call(f, PREPARER, "my_clients");
@@ -360,7 +372,7 @@ describe("the firm's front page and the sample client (step 22)", () => {
     const f = await firm({ addSample: s.addSample });
     for (const p of [PREPARER, REVIEWER, VIEWER, CLIENT_OWNER]) {
       const rep = await f.ask(p, "tools/call", { name: "try_sample_client", arguments: {} });
-      expect(Boolean(rep.error) || rep.result?.isError === true, p.role).toBe(true);
+      expect(Boolean(rep.error) || rep.result?.isError === true, p.roles.join()).toBe(true);
     }
     expect(s.calls).toEqual([]);
   });
@@ -584,3 +596,59 @@ describe("from the sign-in to the answer", () => {
 
 // Assumed by Claude:
 // - The made-up firm from test/kit.ts stands in for a real one. Claude and ChatGPT are tried by hand on staging.
+
+// Step 24, item 5 (live test, 18 December 2026: "I don't know who the preparer and reviewer are"): every answer
+// says which account and role the person is in, and what their role does not do says who does it.
+describe("signed in as: every answer names the role and the firm", () => {
+  const ask = (f: Awaited<ReturnType<typeof firm>>, p: Caller, name: string, args: object) => f.ask(p, "tools/call", { name, arguments: args }).then((r) => r.result);
+  it("a month tool, a firm tool and a refusal each carry the same line, before what was returned", async () => {
+    const f = await firm({ firmName: async () => "Made-up Firm A" });
+    for (const [p, name, args] of [[PREPARER, "what_needs_me", M], [PREPARER, "my_clients", {}], [VIEWER, "what_needs_me", { clientId: CLIENT_2, month: MONTH }]] as const) {
+      const r = await ask(f, p, name, args);
+      expect(r.structuredContent.signed_in_as, name).toBe(`Signed in as ${p.roles.join()} at Made-up Firm A.`);
+      const lines = r.content[0].text.split("\n");
+      // After the screen's own line (step 22: it must be read first), before anything Ledger Desk returned.
+      expect(lines.indexOf(`Signed in as ${p.roles.join()} at Made-up Firm A.`), name).toBeGreaterThan(-1);
+      expect(lines.indexOf(`Signed in as ${p.roles.join()} at Made-up Firm A.`), name).toBeLessThan(lines.findIndex((l: string) => l.startsWith("<returned-")));
+    }
+  });
+  it("what the role does not do says who does it", async () => {
+    const f = await firm({ firmName: async () => "Made-up Firm A" });
+    const owner: Caller = { ...ADMIN, roles: ["admin"] };
+    const r = await ask(f, owner, "my_clients", {});
+    expect(r.structuredContent.signed_in_as).toBe("Signed in as admin at Made-up Firm A.");
+    expect(r.structuredContent.your_role).toBe("As an admin you do not start months: a preparer or reviewer does. You do not approve or sign: a reviewer does.");
+    const p = await ask(f, PREPARER, "my_clients", {});
+    expect(p.structuredContent.your_role).toBe("As a preparer you do not approve or sign: a reviewer does.");
+  });
+  it("a person with several roles is signed in as all of them, in words, and is told nothing they can do is someone else's", async () => {
+    const f = await firm({ firmName: async () => "Made-up Firm A" });
+    const r = await ask(f, OWNER_REVIEWER, "my_clients", {});
+    expect(r.structuredContent.signed_in_as).toBe("Signed in as owner and reviewer at Made-up Firm A.");
+    expect(r.structuredContent.your_role).toBeUndefined();
+    // The tools a reviewer is offered are offered to an owner who is also the reviewer.
+    const offered = (await f.ask(OWNER_REVIEWER, "tools/list")).result.tools.map((t: { name: string }) => t.name);
+    const reviewer = (await f.ask(REVIEWER, "tools/list")).result.tools.map((t: { name: string }) => t.name);
+    expect(reviewer.filter((n: string) => !offered.includes(n))).toEqual([]);
+  });
+  it("with no firm name to be had, it still names the role, and never another firm's", async () => {
+    const f = await firm();
+    const r = await ask(f, PREPARER, "my_clients", {});
+    expect(r.structuredContent.signed_in_as).toBe("Signed in as preparer at your firm.");
+  });
+});
+
+describe("the second sample (step 24, 18 December 2026)", () => {
+  it("the sample button passes which sample on, and with nothing named it is the first, as before", async () => {
+    const asked: Array<string | undefined> = [];
+    const f = await firm({ addSample: async (which) => (asked.push(which), { ok: true, added: true, clientId: which === "second" ? "mock_sample_2" : "mock_sample", month: "2026-11" }) });
+    const owner: Caller = { ...ADMIN, roles: ["admin"] };
+    const a = (await f.ask(owner, "tools/call", { name: "try_sample_client", arguments: { which: "second" } })).result;
+    expect(a.structuredContent.returned).toContain("Added mock_sample_2");
+    await f.ask(owner, "tools/call", { name: "try_sample_client", arguments: {} });
+    expect(asked).toEqual(["second", "first"]);
+    const bad = (await f.ask(owner, "tools/call", { name: "try_sample_client", arguments: { which: "real_client" } })).result;
+    expect(bad.isError).toBe(true);
+    expect(asked).toHaveLength(2);
+  });
+});

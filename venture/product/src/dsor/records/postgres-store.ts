@@ -4,10 +4,11 @@
 //
 // Nothing is updated. An entry's state is its last transition; an intent's outcome, a document's
 // use and a workpaper's signature are each a row written once.
+import { rolesOf } from "../../auth/roles";
 import { DEFAULT_MATCH_WINDOW_DAYS, LIVE } from "../duplicates";
 import { type Approval, checkCloseDays, type ClaimResult, type DoorStore, type FirmSeed, type SavedQuestion, type StoredDocument, type StoredProposal, StoreUnavailable } from "../store";
 import type { Workpaper } from "../../prove/types";
-import type { DecisionRecord, IntentRecord, Proposal, ProposalState, Role } from "../types";
+import type { DecisionRecord, IntentRecord, Proposal, ProposalState } from "../types";
 
 export type Query = (text: string, params?: unknown[]) => Promise<Array<Record<string, unknown>>>;
 
@@ -94,7 +95,8 @@ export function postgresStore(sql: RecordsSql): DoorStore {
       for (const t of ["door_assignments", "door_members"]) await owner(`DELETE FROM ${t} WHERE firm_id = $1`, [firm.firmId]);
       await owner("INSERT INTO door_firms (firm_id, exception_limit) VALUES ($1, $2) ON CONFLICT (firm_id) DO UPDATE SET exception_limit = EXCLUDED.exception_limit", [firm.firmId, firm.exceptionLimit]);
       let position = 0;
-      for (const m of firm.members) await owner("INSERT INTO door_members (firm_id, user_id, role, kind, position) VALUES ($1, $2, $3, $4, $5)", [firm.firmId, m.userId, m.role, m.kind, ++position]);
+      // Step 24 (founder's decision, 18 December 2026): roles are a list, kept as text[]; the table's checks hold them.
+      for (const m of firm.members) await owner("INSERT INTO door_members (firm_id, user_id, roles, kind, position) VALUES ($1, $2, $3::text[], $4, $5)", [firm.firmId, m.userId, m.roles, m.kind, ++position]);
       for (const c of firm.clients) await owner("INSERT INTO door_clients (firm_id, client_id, settings) VALUES ($1, $2, $3::jsonb) ON CONFLICT (firm_id, client_id) DO UPDATE SET settings = EXCLUDED.settings", [firm.firmId, c.clientId, json(c)]);
       for (const a of firm.assignments) await owner("INSERT INTO door_assignments (firm_id, user_id, client_id) VALUES ($1, $2, $3)", [firm.firmId, a.userId, a.clientId]);
     },
@@ -118,8 +120,8 @@ export function postgresStore(sql: RecordsSql): DoorStore {
       }),
     member: (firmId, userId) =>
       sql.tx(firmId, async (q) => {
-        const [m] = await q("SELECT role, kind FROM door_members WHERE firm_id = $1 AND user_id = $2", [firmId, userId]);
-        return m ? { role: s(m.role) as Role, kind: s(m.kind) as "human" | "ai" } : null;
+        const [m] = await q("SELECT roles, kind FROM door_members WHERE firm_id = $1 AND user_id = $2", [firmId, userId]);
+        return m ? { roles: rolesOf(m.roles), kind: s(m.kind) as "human" | "ai" } : null;
       }),
     client: (firmId, clientId) =>
       sql.tx(firmId, async (q) => {
@@ -141,7 +143,7 @@ export function postgresStore(sql: RecordsSql): DoorStore {
       sql.tx(firmId, async (q) => (await q("SELECT client_id FROM door_assignments WHERE firm_id = $1 AND user_id = $2 ORDER BY client_id", [firmId, userId])).map((r) => s(r.client_id))),
     reviewersFor: (firmId, clientId) =>
       sql.tx(firmId, async (q) =>
-        (await q("SELECT m.user_id FROM door_members m JOIN door_assignments a USING (firm_id, user_id) WHERE m.firm_id = $1 AND a.client_id = $2 AND m.role = 'reviewer' AND m.kind = 'human' ORDER BY m.position", [firmId, clientId])).map((r) => s(r.user_id)),
+        (await q("SELECT m.user_id FROM door_members m JOIN door_assignments a USING (firm_id, user_id) WHERE m.firm_id = $1 AND a.client_id = $2 AND 'reviewer' = ANY (m.roles) AND m.kind = 'human' ORDER BY m.position", [firmId, clientId])).map((r) => s(r.user_id)),
       ),
 
     async recordDecision(d) {
@@ -257,8 +259,10 @@ export function postgresStore(sql: RecordsSql): DoorStore {
       }),
     receivedDocument: (firmId, clientId, sha256) =>
       sql.tx(firmId, async (q) => {
-        const [d] = await q("SELECT document_id, name FROM door_documents WHERE firm_id = $1 AND client_id = $2 AND sha256 = $3 ORDER BY n LIMIT 1", [firmId, clientId, sha256]);
-        return d ? { documentId: s(d.document_id), firmId, clientId, sha256, name: s(d.name) } : null;
+        // Step 24 (founder's decision, 18 December 2026): with who sent it, as the memory store gives, so the month's
+        // own worker can record the sender as the person who reported the fact behind its entry.
+        const [d] = await q("SELECT document_id, name, sent_by FROM door_documents WHERE firm_id = $1 AND client_id = $2 AND sha256 = $3 ORDER BY n LIMIT 1", [firmId, clientId, sha256]);
+        return d ? { documentId: s(d.document_id), firmId, clientId, sha256, name: s(d.name), ...(d.sent_by ? { sentBy: s(d.sent_by) } : {}) } : null;
       }),
     async markDocumentUsed(firmId, documentId, proposalId) {
       write();

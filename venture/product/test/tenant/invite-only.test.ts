@@ -78,4 +78,26 @@ describe("sign-up is by invitation only", () => {
     }
     expect((await w.members()).find((m) => m.userId === pat.userId)?.role).toBe("preparer");
   });
+
+  // Step 24 (founder's decision, 18 December 2026): roles are a list. Several may be given at once, never owner.
+  it("several roles at once, as a list or as text with commas, are given; a client with another role or an unknown role is not", async () => {
+    const { w, olu, firmId } = await invited();
+    const pat = await w.person("Pat");
+    await w.join(olu.headers, firmId, pat, "preparer");
+    const key = await softPasskey();
+    await (await w.auth.$context).adapter.create({ model: "passkey", data: key.row(olu.userId) });
+    const cookie = { cookie: olu.headers.get("cookie") ?? "" };
+    const proof = async () => {
+      const begun = (await (await post(w, "/passkey-guard/begin", { for: "people" }, cookie)).json()) as { challenge: string };
+      return { ...cookie, "x-passkey-proof": JSON.stringify(await key.answer(begun.challenge)) };
+    };
+    const member = String((await w.members()).find((m) => m.userId === pat.userId)?.id);
+    for (const role of [["client", "reviewer"], "client,viewer", "reviewer,superuser", [], ""]) {
+      expect((await post(w, "/organization/update-member-role", { memberId: member, role, organizationId: firmId }, await proof())).status, JSON.stringify(role)).toBe(403);
+    }
+    expect(await w.store.member(firmId, pat.userId)).toEqual({ roles: ["preparer"], kind: "human" });
+    expect((await post(w, "/organization/update-member-role", { memberId: member, role: ["preparer", "reviewer"], organizationId: firmId }, await proof())).status).toBe(200);
+    expect(await w.store.member(firmId, pat.userId)).toEqual({ roles: ["reviewer", "preparer"], kind: "human" });
+    expect((await post(w, "/organization/invite-member", { email: "y@example.test", role: "viewer, preparer", organizationId: firmId }, await proof())).status).toBe(200);
+  });
 });

@@ -1,0 +1,68 @@
++   0s Ledger Desk staging, https://ledger-desk-staging.mr-junaid-ca.workers.dev, client mock_sample_2, month 2026-11
++   5s PASS the owner cannot start a month (403 Your role cannot do this.)
++   6s PASS the preparer starts the month (202 {"started":true,"workflowId":"close-6iKiLwgK1W4m1OrEhXuyjeViI2On4NRh-mock_sample_2-2026-11-32"})
++   8s month: started / waiting for nothing
++  29s month: waiting_signature / waiting for signature
++  31s answered line:L4: "The line of 2026-11-03 for 87.50 sits in holding account 69999. Which account do" -> Proposed as prop_695, waiting for the reviewer's own approval. Nothing is posted until then.
++  42s month: waiting_approval / waiting for approval
++  49s PASS the preparer cannot approve with the reviewer's link (LEDGER DESK Nothing to decide on this page This link was made for another reviewer. Approve with your passkey)
++  95s FAIL the reviewer approves with a passkey touch, and the case file says so (LEDGER DESK Approve: One entry held back: 2026-11, client mock_sample_2 Held back because: rule_not_batchable. Reclassify line L4: Fuel for the service van, the receipt from Sample Fuel Stop shows it.)
++  99s PASS the same approval a second time does nothing (LEDGER DESK Nothing to decide on this page This link was already used, or the month has moved on. There is nothing more to do here; the home page shows the mont)
++ 110s month: waiting_signature / waiting for signature
++ 112s answered line:a5ed929f-9ece-4a77-901b-bb44b4c65f37-1: "The line of 2026-11-03 for -87.50 sits in holding account 69999. Which account d" -> Proposed as prop_734, waiting for the reviewer's own approval. Nothing is posted until then.
++ 123s month: waiting_approval / waiting for approval
++ 129s PASS the preparer cannot approve with the reviewer's link (LEDGER DESK Nothing to decide on this page This link was made for another reviewer. Approve with your passkey)
++ 174s FAIL the reviewer approves with a passkey touch, and the case file says so (LEDGER DESK Approve: One entry held back: 2026-11, client mock_sample_2 Held back because: rule_not_batchable. Reclassify line a5ed929f-9ece-4a77-901b-bb44b4c65f37-1: Fuel for the service van, the rec)
++ 179s PASS the same approval a second time does nothing (LEDGER DESK Nothing to decide on this page This link was already used, or the month has moved on. There is nothing more to do here; the home page shows the mont)
++ 190s month: waiting_signature / waiting for signature
++ 192s answered line:bc893f08-ef40-418f-b1f9-0360358b6132-1: "The line of 2026-11-03 for 87.50 sits in holding account 69999. Which account do" -> Proposed as prop_773, waiting for the reviewer's own approval. Nothing is posted until then.
++ 231s FAIL the reviewer signs with a passkey touch, and the case file says so (LEDGER DESK Nothing to decide on this page This link was already used, or the month has moved on. There is nothing more to do here; the home page shows the month's state. Sign with your passkey)
++ 242s month: waiting_approval / waiting for approval
++ 248s PASS the preparer cannot approve with the reviewer's link (LEDGER DESK Nothing to decide on this page This link was made for another reviewer. Approve with your passkey)
++ 295s FAIL the reviewer approves with a passkey touch, and the case file says so (LEDGER DESK Approve: One entry held back: 2026-11, client mock_sample_2 Held back because: rule_not_batchable. Reclassify line bc893f08-ef40-418f-b1f9-0360358b6132-1: Fuel for the service van, the rec)
++ 299s PASS the same approval a second time does nothing (LEDGER DESK Nothing to decide on this page This link was already used, or the month has moved on. There is nothing more to do here; the home page shows the mont)
++ 310s month: waiting_signature / waiting for signature
++ 312s answered line:23ad618c-2e4b-4439-a500-526eef8c9863-1: "The line of 2026-11-03 for -87.50 sits in holding account 69999. Which account d" -> Proposed as prop_812, waiting for the reviewer's own approval. Nothing is posted until then.
++ 323s month: waiting_approval / waiting for approval
++ 329s PASS the preparer cannot approve with the reviewer's link (LEDGER DESK Nothing to decide on this page This link was made for another reviewer. Approve with your passkey)
++ 375s FAIL the reviewer approves with a passkey touch, and the case file says so (LEDGER DESK Approve: One entry held back: 2026-11, client mock_sample_2 Held back because: rule_not_batchable. Reclassify line 23ad618c-2e4b-4439-a500-526eef8c9863-1: Fuel for the service van, the rec)
++ 380s PASS the same approval a second time does nothing (LEDGER DESK Nothing to decide on this page This link was already used, or the month has moved on. There is nothing more to do here; the home page shows the mont)
++ 391s month: waiting_signature / waiting for signature
++ 393s answered line:796b3eb0-8161-4d05-8b0a-dc039442d700-1: "The line of 2026-11-03 for 87.50 sits in holding account 69999. Which account do" -> Proposed as prop_851, waiting for the reviewer's own approval. Nothing is posted until then.
++ 405s month: waiting_approval / waiting for approval
++ 411s PASS the preparer cannot approve with the reviewer's link (LEDGER DESK Nothing to decide on this page This link was made for another reviewer. Approve with your passkey)
++ 457s FAIL the reviewer approves with a passkey touch, and the case file says so (LEDGER DESK Approve: One entry held back: 2026-11, client mock_sample_2 Held back because: rule_not_batchable. Reclassify line 796b3eb0-8161-4d05-8b0a-dc039442d700-1: Fuel for the service van, the rec)
++ 462s PASS the same approval a second time does nothing (LEDGER DESK Nothing to decide on this page This link was already used, or the month has moved on. There is nothing more to do here; the home page shows the mont)
++ 473s month: waiting_signature / waiting for signature
++ 475s answered line:b9d4bbed-3df3-4959-a5d4-205c7fe0c669-1: "The line of 2026-11-03 for -87.50 sits in holding account 69999. Which account d" -> Proposed as prop_890, waiting for the reviewer's own approval. Nothing is posted until then.
++ 486s month: waiting_approval / waiting for approval
++ 493s PASS the preparer cannot approve with the reviewer's link (LEDGER DESK Nothing to decide on this page This link was made for another reviewer. Approve with your passkey)
++ 539s FAIL the reviewer approves with a passkey touch, and the case file says so (LEDGER DESK Approve: One entry held back: 2026-11, client mock_sample_2 Held back because: rule_not_batchable. Reclassify line b9d4bbed-3df3-4959-a5d4-205c7fe0c669-1: Fuel for the service van, the rec)
++ 544s PASS the same approval a second time does nothing (LEDGER DESK Nothing to decide on this page This link was already used, or the month has moved on. There is nothing more to do here; the home page shows the mont)
++ 555s month: waiting_signature / waiting for signature
++ 557s answered line:4b5ce546-44dd-49a5-99ad-0c3fe1db0d98-1: "The line of 2026-11-03 for 87.50 sits in holding account 69999. Which account do" -> Proposed as prop_929, waiting for the reviewer's own approval. Nothing is posted until then.
++ 568s month: waiting_approval / waiting for approval
++ 575s PASS the preparer cannot approve with the reviewer's link (LEDGER DESK Nothing to decide on this page This link was made for another reviewer. Approve with your passkey)
++ 621s FAIL the reviewer approves with a passkey touch, and the case file says so (LEDGER DESK Approve: One entry held back: 2026-11, client mock_sample_2 Held back because: rule_not_batchable. Reclassify line 4b5ce546-44dd-49a5-99ad-0c3fe1db0d98-1: Fuel for the service van, the rec)
++ 627s PASS the same approval a second time does nothing (LEDGER DESK Nothing to decide on this page This link was already used, or the month has moved on. There is nothing more to do here; the home page shows the mont)
++ 637s month: waiting_signature / waiting for signature
++ 640s answered line:0213c63c-7283-4051-a1b9-3e57106040a8-1: "The line of 2026-11-03 for -87.50 sits in holding account 69999. Which account d" -> Proposed as prop_968, waiting for the reviewer's own approval. Nothing is posted until then.
++ 651s month: waiting_approval / waiting for approval
++ 657s PASS the preparer cannot approve with the reviewer's link (LEDGER DESK Nothing to decide on this page This link was made for another reviewer. Approve with your passkey)
++ 702s FAIL the reviewer approves with a passkey touch, and the case file says so (LEDGER DESK Approve: One entry held back: 2026-11, client mock_sample_2 Held back because: rule_not_batchable. Reclassify line 0213c63c-7283-4051-a1b9-3e57106040a8-1: Fuel for the service van, the rec)
++ 708s PASS the same approval a second time does nothing (LEDGER DESK Nothing to decide on this page This link was already used, or the month has moved on. There is nothing more to do here; the home page shows the mont)
++ 719s month: waiting_signature / waiting for signature
++ 722s answered line:af1d7459-1072-412c-adc6-e401fd711e9d-1: "The line of 2026-11-03 for 87.50 sits in holding account 69999. Which account do" -> Proposed as prop_1007, waiting for the reviewer's own approval. Nothing is posted until then.
++ 733s month: waiting_approval / waiting for approval
++ 739s PASS the preparer cannot approve with the reviewer's link (LEDGER DESK Nothing to decide on this page This link was made for another reviewer. Approve with your passkey)
++ 770s 9 FAILED, in 770 s
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.evaluate: Target page, context or browser has been closed
+    at ~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/scripts/staging-people.mjs:50:43
+    at Object.api (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/scripts/staging-people.mjs:54:127)
+    at async file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/scripts/staging-e2e.mjs:83:30
+
+Node.js v24.24.0

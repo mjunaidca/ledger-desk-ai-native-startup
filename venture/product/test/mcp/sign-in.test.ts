@@ -57,7 +57,7 @@ describe("the person connects", () => {
     const { w, prep, firmId } = await firmOfTwo();
     const { access } = await connect(w, prep.headers);
     const r = await resolveConnector(w.auth, call(access), w.store);
-    expect(r.ok && r.person).toEqual({ userId: prep.userId, firmId, role: "preparer", kind: "human" });
+    expect(r.ok && r.person).toEqual({ userId: prep.userId, firmId, roles: ["preparer"], kind: "human" });
     const claims = claimsOf(access);
     expect(claims.ledger_firm).toBe(firmId);
     expect(JSON.stringify(claims)).not.toContain(prep.email);
@@ -132,7 +132,22 @@ describe("on every call, again", () => {
     const row = (await w.members()).find((m) => m.userId === prep.userId && m.organizationId === firmId);
     await w.auth.api.updateMemberRole({ headers: owner.headers, body: { memberId: String(row?.id), role: "viewer" as never, organizationId: firmId } });
     const r = await resolveConnector(w.auth, call(access), w.store);
-    expect(r.ok && r.person.role).toBe("viewer");
+    expect(r.ok && r.person.roles).toEqual(["viewer"]);
+  });
+  // Step 24 (founder's decision, 18 December 2026): roles are a list, and the door's copy must hold the same list.
+  it("several roles count as a list, and a door copy holding a different list is refused, not guessed", async () => {
+    const { w, owner, prep, firmId } = await firmOfTwo();
+    const { access } = await connect(w, prep.headers);
+    const row = (await w.members()).find((m) => m.userId === prep.userId && m.organizationId === firmId);
+    await w.auth.api.updateMemberRole({ headers: owner.headers, body: { memberId: String(row?.id), role: ["preparer", "reviewer"] as never, organizationId: firmId } });
+    const r = await resolveConnector(w.auth, call(access), w.store);
+    expect(r.ok && r.person.roles).toEqual(["reviewer", "preparer"]);
+    const members = [
+      { userId: owner.userId, roles: ["owner" as const], kind: "human" as const },
+      { userId: prep.userId, roles: ["preparer" as const], kind: "human" as const },
+    ];
+    await w.store.seed({ firmId, exceptionLimit: "1000.00", members, clients: [], assignments: [] });
+    expect((await resolveConnector(w.auth, call(access), w.store)).ok).toBe(false);
   });
   it("a token someone changed, one for another address and a sign-in cookie are refused", async () => {
     const { w, prep } = await firmOfTwo();

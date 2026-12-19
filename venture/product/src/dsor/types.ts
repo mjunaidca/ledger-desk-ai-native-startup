@@ -11,12 +11,14 @@ export type Role = "owner" | "admin" | "reviewer" | "preparer" | "viewer" | "cli
 
 /**
  * Who is calling, from the verified sign-in (a fixed test firm until step 20).
- * `role` here is only what the caller claims: the door re-checks it in its own records.
+ * `roles` here is only what the caller claims: the door re-checks it in its own records.
+ * Step 24 (founder's decision, 18 December 2026): roles are a list. One person may hold several, such as owner and
+ * reviewer; a caller built from a membership gets them from rolesOf (src/auth/roles.ts), once, where it is built.
  */
 export interface Caller {
   userId: string;
   firmId: string;
-  role: Role;
+  roles: readonly Role[];
   kind: "human" | "ai";
 }
 
@@ -285,6 +287,13 @@ export interface Proposal {
   /** Set when the vendor was under another category last time. The entry stays in the batch, and the reviewer always reads it. */
   categoryChange?: CategoryChange;
   preparedBy: string;
+  /**
+   * Step 24 (founder's decision, 18 December 2026): the user ID of the person who reported the fact behind the entry
+   * (an expense, a receipt, an answer about a line). Absent: no person reported it, and the month's own worker drafted
+   * it from the books. The door checked it was a person of the firm when it was proposed. It is not part of
+   * `payloadHash`: an approval binds to the entry, not to who reported it. The AI is still the preparer.
+   */
+  reportedBy?: string;
   /** The books this was drafted for, by the client's settings that day. An approval reaches no others. Missing: it is not sent. */
   books?: AdapterName;
   supersedes?: string;
@@ -352,7 +361,12 @@ export interface AdmittedRules {
 
 export interface Door {
   read(caller: Caller, req: ReadRequest): Promise<DoorResult<ReadResult<unknown>>>;
-  propose(caller: Caller, req: { entry: EntryInput; idempotencyKey: string }): Promise<DoorResult<Proposal>>;
+  /**
+   * `reportedBy` (step 24, founder's decision, 18 December 2026): the person who reported the fact behind the entry,
+   * from who is speaking or who sent the document, never from a tool's input. The door refuses one who is not a person
+   * of the caller's own firm, and keeps it on the proposal outside the entry's fingerprint.
+   */
+  propose(caller: Caller, req: { entry: EntryInput; idempotencyKey: string; reportedBy?: string }): Promise<DoorResult<Proposal>>;
   /** One approval for every batch-lane proposal of the month. Each hash must match its stored proposal. */
   approveBatch(
     caller: Caller,

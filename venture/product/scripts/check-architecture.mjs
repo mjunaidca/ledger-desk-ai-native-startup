@@ -1,5 +1,5 @@
 // Architecture boundary check (step 17). Fails any change that crosses a boundary
-// written in docs/architecture.md, section "Boundaries the code must keep".
+// written in docs/architecture.md, section "Boundaries the code must keep". B5 added in step 24.
 // Plain Node, no dependencies: node scripts/check-architecture.mjs [rootDir]
 // Drafted by Claude on 10 December 2026; see the "Assumed by Claude" note at the end.
 import { readdirSync, readFileSync, statSync } from "node:fs";
@@ -17,14 +17,14 @@ const VENDOR_HOSTS = /(quickbooks\.api\.intuit\.com|sandbox-quickbooks\.api\.int
 const COMPANY_KEY = /^\s*["']?(companyId|company_id|firmId|firm_id|tenantId|tenant_id|organizationId|organization_id|orgId|org_id)["']?\s*:/m;
 const SECRET = /(sk-ant-[A-Za-z0-9_-]{8,}|sk-[A-Za-z0-9]{20,}|postgres(ql)?:\/\/[^\s"'`:]+:[^\s"'`@]+@)/;
 
-function walk(dir) {
+function walk(dir, kinds = /\.(ts|tsx|mjs|js)$/) {
   let out = [];
   let names = [];
   try { names = readdirSync(dir); } catch { return out; }
   for (const n of names) {
     const p = join(dir, n);
-    if (statSync(p).isDirectory()) out = out.concat(walk(p));
-    else if (/\.(ts|tsx|mjs|js)$/.test(n)) out.push(p);
+    if (statSync(p).isDirectory()) out = out.concat(walk(p, kinds));
+    else if (kinds.test(n)) out.push(p);
   }
   return out;
 }
@@ -67,6 +67,66 @@ for (const f of walk(src)) {
     report("B4", file, "looks like a key or a connection string with a password");
 }
 
+// B5. Step 24 (founder's decision, 18 December 2026): roles are a list, and exactly one function reads a stored role
+// value: rolesOf in src/auth/roles.ts, which turns Better Auth's text ("owner,reviewer") or our own list into the
+// list every check takes. Anything else that reads a role field directly could treat "owner,reviewer" as no role, or
+// as one role, and so decide differently from the rest.
+// - TypeScript under src/ and web/src/: no `.role`, `?.role`, `["role"]`, destructured `role`, or a database filter
+//   on the field "role", outside src/auth/roles.ts. Allowed: the argument of a rolesOf(...) call, and in
+//   src/worker/close-worker.ts exactly the three reads of a model message's role in MODEL_MESSAGE_READS.
+// - SQL under src/: Better Auth's member role (`NEW.role`, `OLD.role`, or `role` in a statement that reads the
+//   member table) only inside the function auth_copy_member, which copies it into door_members as a list.
+const ONE_READER = "src/auth/roles.ts";
+const MODEL_MESSAGE_READS = { file: "src/worker/close-worker.ts", reads: ["o.role === role", 'msgs[i]?.role === "user"', 'm.role === "assistant"'] };
+const ROLE_READS = [
+  { what: "reads a .role property", re: /\??\.\s*role\b/g },
+  { what: 'reads ["role"]', re: /\[\s*["'`]role["'`]\s*\]/g },
+  { what: "destructures role", re: /\b(const|let|var)\s*\{[^}]*\brole\b[^}]*\}\s*=/g },
+  { what: 'filters records on the field "role"', re: /\bfield\s*:\s*["'`]role["'`]/g },
+];
+/** True when position `at` sits inside the parentheses of a rolesOf(...) call, at any depth. */
+function insideRolesOf(code, at) {
+  let depth = 0;
+  for (let i = at - 1; i >= 0; i--) {
+    const ch = code[i];
+    if (ch === ")") depth++;
+    else if (ch === "(") {
+      if (depth > 0) depth--;
+      else if (/\brolesOf\s*$/.test(code.slice(Math.max(0, i - 40), i))) return true;
+    }
+  }
+  return false;
+}
+// Codex's review of the solo change, 18 December 2026, finding 5: the MCP App screens (web/screens) are read too.
+const TS_FILES = [...walk(src), ...walk(join(root, "web", "src")), ...walk(join(root, "web", "screens"))];
+for (const f of TS_FILES) {
+  const file = rel(f);
+  if (file === ONE_READER) continue;
+  // Comments are blanked rather than removed, so a finding's line number is the file's own.
+  let code = readFileSync(f, "utf8").replace(/\/\*[\s\S]*?\*\//g, (c) => c.replace(/[^\n]/g, " ")).replace(/(^|[^:])\/\/.*$/gm, "$1");
+  if (file === MODEL_MESSAGE_READS.file) for (const read of MODEL_MESSAGE_READS.reads) code = code.split(read).join("");
+  for (const { what, re } of ROLE_READS) {
+    for (const m of code.matchAll(re)) {
+      if (insideRolesOf(code, m.index)) continue;
+      const line = code.slice(0, m.index).split("\n").length;
+      report("B5", file, `${what} (line ${line}); read a stored role only with rolesOf in ${ONE_READER}`);
+    }
+  }
+}
+const stripSqlComments = (s) => s.replace(/\/\*[\s\S]*?\*\//g, "").replace(/--.*$/gm, "");
+// The trigger function that copies Better Auth's member into door_members, from its name to the end of its body.
+const COPY_FUNCTION = /CREATE\s+(OR\s+REPLACE\s+)?FUNCTION\s+(public\.)?auth_copy_member\s*\(\s*\)[\s\S]*?\$\$[\s\S]*?\$\$/gi;
+const READS_MEMBER = /\b(FROM|JOIN|UPDATE)\s+(public\s*\.\s*)?"?member"?(?![A-Za-z0-9_"])/i;
+for (const f of walk(src, /\.sql$/)) {
+  const file = rel(f);
+  const sql = stripSqlComments(readFileSync(f, "utf8")).replace(COPY_FUNCTION, "");
+  for (const statement of sql.split(";")) {
+    const trigger = /\b(NEW|OLD)\s*\.\s*"?role"?(?![A-Za-z0-9_])/i.test(statement);
+    const fromMember = READS_MEMBER.test(statement) && /(?<![A-Za-z0-9_])"?role"?(?![A-Za-z0-9_])/i.test(statement);
+    if (trigger || fromMember) report("B5", file, `reads Better Auth's member role outside auth_copy_member: "${statement.trim().replace(/\s+/g, " ").slice(0, 80)}"`);
+  }
+}
+
 for (const a of allowed) console.log(`allowed  ${a.rule} ${a.file}: ${a.message}`);
 for (const x of findings) console.log(`BROKEN   ${x.rule} ${x.file}: ${x.message}`);
 console.log(findings.length === 0 ? `architecture check passed (${allowed.length} known exception(s))` : `architecture check FAILED: ${findings.length} finding(s)`);
@@ -74,5 +134,5 @@ process.exitCode = findings.length === 0 ? 0 : 1;
 
 // Assumed by Claude:
 // - The folder names src/tools/, src/mcp/, src/db/ and src/dsor/adapters/ are the layout step 18 will build; if step 18 names them differently, this check moves with it.
-// - Matching imports and key names by pattern catches the common mistakes, not every one (a company ID passed under another name passes); the review rows B5 to B8 in docs/architecture.md cover the rest.
+// - Matching imports and key names by pattern catches the common mistakes, not every one (a company ID passed under another name passes); the review rows B6 to B10 in docs/architecture.md cover the rest.
 // - (13 December 2026, step 19) A firm is the tenant since step 17, so firmId and firm_id are company keys too. A key that sits mid-line, such as `{ firmId: ctx.caller.firmId }` in a tool's code, is not flagged; only a key at the start of a line, as in an input schema, is.

@@ -1,9 +1,11 @@
+import { openItemsOf, selfSignedOf, signedWith } from "../../../src/month/end-state";
 import { useEffect, useState } from "react";
 import { Note } from "@/components/shell";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { api } from "@/lib/auth-client";
+import { type FirmRole, may, whoMay } from "../../../src/auth/roles";
 
 type Brief = { matter?: { state?: string; workflowId?: string } | null; waitingFor?: string | null; facts?: unknown[] } | null;
 type Pages = { waiting: boolean; pages?: Array<{ decision: "approve" | "sign"; proposalId?: string; page: string }> };
@@ -19,7 +21,8 @@ function lastMonth(now = new Date()): string {
  * that waits for you. Starting only starts the month's Workflow (C+); approving and signing happen only on
  * that page, with your passkey. The server checks your role and assignment again on every press.
  */
-export function Months() {
+/** `roles` are the signed-in person's roles in this firm (step 24: a list); the server checks them again on every press. */
+export function Months({ roles }: { roles: readonly FirmRole[] }) {
   const [clients, setClients] = useState<string[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   useEffect(() => {
@@ -37,12 +40,12 @@ export function Months() {
       {error ? <Note text={error} tone="error" />
         : !clients ? <p className="text-sm text-muted-foreground" role="status">Loading your clients…</p>
         : clients.length === 0 ? <p className="text-sm text-muted-foreground">You are not assigned to any client yet. An owner or admin assigns you.</p>
-        : clients.map((c) => <ClientMonth key={c} clientId={c} />)}
+        : clients.map((c) => <ClientMonth key={c} clientId={c} roles={roles} />)}
     </div>
   );
 }
 
-function ClientMonth({ clientId }: { clientId: string }) {
+function ClientMonth({ clientId, roles }: { clientId: string; roles: readonly FirmRole[] }) {
   const [month, setMonth] = useState(lastMonth());
   const [brief, setBrief] = useState<Brief | undefined>(undefined);
   const [pages, setPages] = useState<Pages | null>(null);
@@ -78,6 +81,9 @@ function ClientMonth({ clientId }: { clientId: string }) {
   }
 
   const state = brief?.matter?.state ?? null;
+  // The founder's decision (18 December 2026): an ended month is "signed with N open items", never only "finished".
+  const facts = (brief?.facts ?? []) as Array<{ body: Record<string, unknown> }>;
+  const shown = state === "finished" ? signedWith(openItemsOf(facts), selfSignedOf(facts)) : state?.replaceAll("_", " ");
   return (
     <div className="space-y-2 rounded-md border p-3">
       <p className="text-sm font-medium">{clientId}</p>
@@ -89,9 +95,11 @@ function ClientMonth({ clientId }: { clientId: string }) {
         <Button variant="outline" onClick={() => void refresh()} disabled={!valid || busy}>Check</Button>
       </div>
       <p className="text-sm text-muted-foreground" aria-live="polite">
-        {!valid ? "Write the month as YYYY-MM." : brief === undefined ? "Reading…" : state ? `State: ${state.replaceAll("_", " ")}${brief?.waitingFor ? `, waiting for ${brief.waitingFor}` : ""}. ${brief?.facts?.length ?? 0} facts in the case file.` : "Not started."}
+        {!valid ? "Write the month as YYYY-MM." : brief === undefined ? "Reading…" : state ? `State: ${shown}${brief?.waitingFor ? `, waiting for ${brief.waitingFor}` : ""}. ${brief?.facts?.length ?? 0} facts in the case file.` : "Not started."}
       </p>
-      {valid && brief !== undefined && !state ? <Button className="w-full" onClick={() => void start()} disabled={busy}>Start {month}</Button> : null}
+      {/* Step 24, found walking through staging as the owner: a Start button the owner may not press, refused when pressed. */}
+      {valid && brief !== undefined && !state && may(roles, "start_month") ? <Button className="w-full" onClick={() => void start()} disabled={busy}>Start {month}</Button> : null}
+      {valid && brief !== undefined && !state && !may(roles, "start_month") ? <p className="text-sm text-muted-foreground">Months are started by {whoMay("start_month")}.</p> : null}
       {pages?.waiting && pages.pages?.length ? (
         <div className="grid gap-2">
           {pages.pages.map((p) => (

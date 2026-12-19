@@ -13,7 +13,7 @@ async function setUp(withPasskey = true) {
   const a = await authWorld();
   const pat = await a.person("Pat");
   const firmId = await a.firm((await a.person("Olu")).headers, "Firm A");
-  const me: Caller = { userId: pat.userId, firmId, role: "preparer", kind: "human" };
+  const me: Caller = { userId: pat.userId, firmId, roles: ["preparer"], kind: "human" };
   const key = await softPasskey();
   if (withPasskey) await (await a.auth.$context).adapter.create({ model: "passkey", data: key.row(pat.userId) });
   const store = memoryChannelStore();

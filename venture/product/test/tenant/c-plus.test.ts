@@ -9,9 +9,9 @@ import { proveMonth } from "../../src/prove/prove";
 import { type ApprovalRequest, runTool, TOOLS, type ToolContext } from "../../src/tools/index";
 import { agreeingDocuments, AI, CLIENT_1, CLIENT_2, FIRM_A, firmSeed, LINK_SECRET, MONTH, PREPARER, proposed, REVIEWER, REVIEWER_B, RULES, world } from "../kit";
 
-const OWNER: Caller = { userId: "u-owner", firmId: FIRM_A, role: "owner", kind: "human" };
-const VIEWER: Caller = { userId: "u-viewer", firmId: FIRM_A, role: "viewer", kind: "human" };
-const CLIENT_OWNER: Caller = { userId: "u-client-owner", firmId: FIRM_A, role: "client", kind: "human" };
+const OWNER: Caller = { userId: "u-owner", firmId: FIRM_A, roles: ["owner"], kind: "human" };
+const VIEWER: Caller = { userId: "u-viewer", firmId: FIRM_A, roles: ["viewer"], kind: "human" };
+const CLIENT_OWNER: Caller = { userId: "u-client-owner", firmId: FIRM_A, roles: ["client"], kind: "human" };
 const M = { clientId: CLIENT_1, month: MONTH };
 const SHA = "a".repeat(64);
 
@@ -22,7 +22,7 @@ async function firm(): Promise<W> {
   const base = firmSeed(FIRM_A);
   await w.store.seed({
     ...base,
-    members: [...base.members, { userId: OWNER.userId, role: "owner", kind: "human" }, { userId: VIEWER.userId, role: "viewer", kind: "human" }, { userId: CLIENT_OWNER.userId, role: "client", kind: "human" }],
+    members: [...base.members, { userId: OWNER.userId, roles: ["owner"], kind: "human" }, { userId: VIEWER.userId, roles: ["viewer"], kind: "human" }, { userId: CLIENT_OWNER.userId, roles: ["client"], kind: "human" }],
     assignments: [...base.assignments, ...[OWNER, VIEWER, CLIENT_OWNER].map((c) => ({ userId: c.userId, clientId: CLIENT_1 }))],
   });
   return w;
@@ -43,7 +43,8 @@ function ctxFor(w: W, caller: Caller, extra: Partial<ToolContext> = {}): ToolCon
     starts,
   };
 }
-const refusedByRole = (text: string) => text.includes("not open to your role");
+// Step 24, item 5: the refusal now says who does it ("As a viewer you cannot do this: a preparer or reviewer does.").
+const refusedByRole = (text: string) => /you cannot do this: (a|an) [a-z ]+ does\./.test(text);
 
 describe("C+: the chat has no tool that writes to the books", () => {
   it("the chat's tools are the ones that read, draft, start a month or hand out a link: no approve_batch, decide_exception or open_approval", () => {
@@ -143,9 +144,9 @@ describe("one role table decides who may use each tool", () => {
 
   it("the role is read from our records on every call, never from the caller's own claim", async () => {
     const w = await firm();
-    const claimsReviewer: Caller = { ...VIEWER, role: "reviewer" };
+    const claimsReviewer: Caller = { ...VIEWER, roles: ["reviewer"] };
     expect(refusedByRole((await runTool(tool("sign_workpaper")!, ctxFor(w, claimsReviewer), { ...M, workpaperId: "wp" })).text)).toBe(true);
-    expect(may("viewer", "sign_workpaper")).toBe(false);
+    expect(may(["viewer"], "sign_workpaper")).toBe(false);
   });
 });
 

@@ -122,7 +122,10 @@ describe("opened through the connector", () => {
     const all = await w.store.proposals();
     expect(all.every((p) => p.state === "PENDING_APPROVAL")).toBe(true);
     expect(all.every((p) => p.clientId === CLIENT_1)).toBe(true);
-    expect(all).toHaveLength(person === PREPARER ? 2 : 1);
+    // Step 24 (founder's decision, 18 December 2026): a reviewer may now report facts, so the ordinary draft for the
+    // right client is made for a reviewer too (this said 1 for a reviewer). It waits, prepared by the AI.
+    expect(all).toHaveLength(2);
+    expect(all.filter((p) => p.id !== waiting.value.id).map((p) => [p.preparedBy, p.reportedBy])).toEqual([[AI.userId, person.userId]]);
     expect(w.fake.posted()).toEqual([]);
     expect((await w.store.workpapersFor(FIRM_A, CLIENT_1, MONTH)).filter((x) => x.signedBy)).toEqual([]);
   });

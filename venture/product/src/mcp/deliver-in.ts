@@ -25,7 +25,7 @@ export async function deliverHooksIn(env: Pick<Env, "COORDINATOR" | "RECORDS_DB"
         const m = await store.member(firmId, userId);
         if (!m || m.kind !== "human") return null;
         const rows = await sql.tx(firmId, (q) => q("SELECT client_id FROM door_assignments WHERE firm_id = $1 AND user_id = $2", [firmId, userId]));
-        return { role: m.role, clients: rows.map((x) => String(x.client_id)) };
+        return { roles: m.roles, clients: rows.map((x) => String(x.client_id)) };
       },
     });
     if (r.posted || r.failed || r.ended) console.log(JSON.stringify({ event: "webhooks", firm: firmId, ...r }));

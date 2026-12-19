@@ -7,13 +7,14 @@ import { useApp, useHostStyles } from "@modelcontextprotocol/ext-apps/react";
 import { StrictMode, useState } from "react";
 import { createRoot } from "react-dom/client";
 import "../../src/index.css";
-import { answerHere, notesFor, type MonthView } from "../../../src/needs/view";
+import { hasRole } from "../../../src/auth/roles";
+import { answerWay, notesFor, type MonthView } from "../../../src/needs/view";
 import { EntryCard } from "../shared/EntryCard";
 
 type View = MonthView["land"];
 type Question = MonthView["questions"][number];
 type Month = MonthView;
-interface Shown { status: "ok" | "refused"; returned: string; links: Array<{ say: string; url: string }>; month?: Month }
+interface Shown { signed_in_as?: string; your_role?: string; status: "ok" | "refused"; returned: string; links: Array<{ say: string; url: string }>; month?: Month }
 const isShown = (x: unknown): x is Shown => typeof x === "object" && x !== null && typeof (x as Shown).returned === "string";
 
 const card = "rounded-xl border border-[var(--color-border-primary,#e4e4e7)] p-4";
@@ -65,7 +66,7 @@ function MonthScreen() {
   /** A mark is kept on our server for this person, so the review can be finished later; it approves nothing. */
   const mark = async (id: string, to: "ok" | "q") => {
     setMarks((was) => ({ ...was, [id]: to }));
-    if (!app || !m || m.role !== "reviewer") return;
+    if (!app || !m || !hasRole(m.roles, "reviewer")) return;
     try {
       // Only this click's mark: the server merges it, so another screen's marks are never erased.
       const r = await app.callServerTool({ name: "save_review_marks", arguments: { clientId: m.clientId, month: m.month, marks: { [id]: to } } });
@@ -91,6 +92,7 @@ function MonthScreen() {
     <main className="mx-auto flex max-w-2xl flex-col gap-3 p-4 font-sans text-sm" style={{ color: "var(--color-text-primary, inherit)" }}>
       <header className="flex flex-col gap-1">
         <span className={`text-xs tracking-wide ${muted}`}>{m.clientId.toUpperCase()} · {monthName(m.month).toUpperCase()}</span>
+        {shown.signed_in_as ? <span className={`text-xs ${muted}`}>{shown.signed_in_as}{shown.your_role ? ` ${shown.your_role}` : ""}</span> : null}
         <h1 className="m-0 text-lg font-semibold">{at === "tasks" ? "What needs you" : at === "review" ? "Review before you approve" : `The month is ${m.stage}`}</h1>
       </header>
       <nav aria-label="Parts of the month" className="flex flex-wrap gap-2">
@@ -115,9 +117,9 @@ function MonthScreen() {
               <div className="flex items-start justify-between gap-3"><h2 className="m-0 text-base font-semibold leading-snug">{q.ask}</h2><span className={chip("warn")}>Needs you</span></div>
               <p className={`m-0 leading-relaxed ${muted}`}>Read from the document: {q.seen}</p>
               {q.suggestion ? <p className="m-0 rounded-lg bg-zinc-100 p-3 leading-relaxed text-zinc-900"><strong>Suggested:</strong> {q.suggestion}</p> : null}
-              {!answerHere(q) ? (
-                // A line in a holding account moves only with an account and its document, which this screen cannot give.
-                <div><button type="button" className={quiet} onClick={() => app?.sendMessage({ role: "user", content: [{ type: "text", text: `Help me answer ${q.id} for ${m.clientId} in ${m.month}: which account it belongs in, and its document.` }] })}>Answer it with Claude</button></div>
+              {answerWay(q, Boolean(app?.getHostCapabilities()?.message)) === "chat" ? (
+                // One way to answer (step 24): in the chat. A line in a holding account always needs it: an account and its document.
+                <div><button type="button" className={quiet} onClick={() => app?.sendMessage({ role: "user", content: [{ type: "text", text: q.id.startsWith("line:") ? `Help me answer ${q.id} for ${m.clientId} in ${m.month}: which account it belongs in, and its document.` : `Help me answer ${q.id} for ${m.clientId} in ${m.month}.` }] })}>Answer it in the chat</button></div>
               ) : (
               <div className="flex flex-wrap items-end gap-2">
                 {q.suggestion ? <button type="button" className={strong} disabled={busy === q.id} onClick={() => answer(q, `Yes: ${q.suggestion}`)}>Use the suggestion</button> : null}
@@ -141,7 +143,7 @@ function MonthScreen() {
 
       {at === "review" ? (
         <section className="flex flex-col gap-2" aria-label="Review">
-          <div className="flex justify-between text-xs"><span className={muted}>{marked} of {m.entries.length} checked{m.role === "reviewer" ? " · your marks are kept for you, so you can finish later" : " · marks stay on this screen"}</span></div>
+          <div className="flex justify-between text-xs"><span className={muted}>{marked} of {m.entries.length} checked{hasRole(m.roles, "reviewer") ? " · your marks are kept for you, so you can finish later" : " · marks stay on this screen"}</span></div>
           {[...m.entries].sort((a, b) => Number(b.lane === "exception") - Number(a.lane === "exception")).map((e) => (
             <EntryCard key={e.id} e={e} tone={marks[e.id]}>
               <div className="flex flex-wrap gap-2">

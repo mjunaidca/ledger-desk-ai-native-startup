@@ -2,7 +2,7 @@
 // in which role comes from the signed-in session, re-checked in the database on every request,
 // never from the request's body, a header, a document or the model.
 import { describe, expect, it } from "vitest";
-import { CAN, FIRM_ROLES, may } from "../../src/auth/roles";
+import { CAN, FIRM_ROLES, may, rolesOf } from "../../src/auth/roles";
 import { resolveCaller } from "../../src/auth/tenant";
 import { authWorld } from "./auth-kit";
 
@@ -35,7 +35,7 @@ describe("who is calling comes from the session", () => {
   it("a signed-in member gets their own firm and their role from the database", async () => {
     const { w, reviewerA, firmA } = await twoFirms();
     const r = await resolveCaller(w.auth, reviewerA.headers, w.store);
-    expect(r).toEqual({ ok: true, caller: { userId: reviewerA.userId, firmId: firmA, role: "reviewer", kind: "human" } });
+    expect(r).toEqual({ ok: true, caller: { userId: reviewerA.userId, firmId: firmA, roles: ["reviewer"], kind: "human" } });
   });
 
   it("a firm named in a header is ignored (the module is never given the body or the query)", async () => {
@@ -80,7 +80,25 @@ describe("who is calling comes from the session", () => {
     const member = (await w.members()).find((m) => m.userId === reviewerA.userId);
     await w.auth.api.updateMemberRole({ headers: ownerA.headers, body: { memberId: String(member?.id), role: "viewer" as never, organizationId: firmA } });
     const r = await resolveCaller(w.auth, reviewerA.headers, w.store);
-    expect(r.ok && r.caller.role).toBe("viewer");
+    expect(r.ok && r.caller.roles).toEqual(["viewer"]);
+  });
+
+  // Step 24 (founder's decision, 18 December 2026): roles are a list. One membership may hold several.
+  it("an owner who is also the firm's reviewer has both roles, as a list, on the next request", async () => {
+    const { w, ownerA, firmA } = await twoFirms();
+    const member = (await w.members()).find((m) => m.userId === ownerA.userId);
+    await w.auth.api.updateMemberRole({ headers: ownerA.headers, body: { memberId: String(member?.id), role: ["owner", "reviewer"] as never, organizationId: firmA } });
+    const r = await resolveCaller(w.auth, ownerA.headers, w.store);
+    expect(r).toEqual({ ok: true, caller: { userId: ownerA.userId, firmId: firmA, roles: ["owner", "reviewer"], kind: "human" } });
+    expect(await w.store.member(firmA, ownerA.userId)).toEqual({ roles: ["owner", "reviewer"], kind: "human" });
+  });
+
+  it("roles given as text with commas, in any order, are the same list in the role table's order", async () => {
+    const { w, ownerA, reviewerA, firmA } = await twoFirms();
+    const member = (await w.members()).find((m) => m.userId === reviewerA.userId);
+    await w.auth.api.updateMemberRole({ headers: ownerA.headers, body: { memberId: String(member?.id), role: "preparer,reviewer" as never, organizationId: firmA } });
+    const r = await resolveCaller(w.auth, reviewerA.headers, w.store);
+    expect(r.ok && r.caller.roles).toEqual(["reviewer", "preparer"]);
   });
 
   it("if the door's own records disagree with the firm's members, the request is refused, not guessed", async () => {
@@ -89,6 +107,19 @@ describe("who is calling comes from the session", () => {
     await w.store.seed({ firmId: firmA, exceptionLimit: "1000.00", members: [], clients: [], assignments: [] });
     const r = await resolveCaller(w.auth, reviewerA.headers, w.store);
     expect(r).toMatchObject({ ok: false, status: 403 });
+  });
+
+  it("if the door's copy holds a different list of roles, the request is refused, not guessed", async () => {
+    const { w, ownerA, reviewerA, viewerA, firmA } = await twoFirms();
+    // The door's copy says the reviewer is also a preparer; the firm's members say reviewer only.
+    const members = [
+      { userId: ownerA.userId, roles: ["owner" as const], kind: "human" as const },
+      { userId: reviewerA.userId, roles: ["reviewer" as const, "preparer" as const], kind: "human" as const },
+      { userId: viewerA.userId, roles: ["viewer" as const], kind: "human" as const },
+    ];
+    await w.store.seed({ firmId: firmA, exceptionLimit: "1000.00", members, clients: [], assignments: [] });
+    expect(await resolveCaller(w.auth, reviewerA.headers, w.store)).toMatchObject({ ok: false, status: 403 });
+    expect((await resolveCaller(w.auth, viewerA.headers, w.store)).ok).toBe(true);
   });
 
   it("a session is always a person: the caller is never the AI", async () => {
@@ -101,7 +132,7 @@ describe("who is calling comes from the session", () => {
 describe("the membership copy", () => {
   it("an accepted invitation puts the person in the door's records with their role", async () => {
     const { w, firmA, viewerA } = await twoFirms();
-    expect(await w.store.member(firmA, viewerA.userId)).toEqual({ role: "viewer", kind: "human" });
+    expect(await w.store.member(firmA, viewerA.userId)).toEqual({ roles: ["viewer"], kind: "human" });
   });
   it("a reviewer of firm A is not a member of firm B in the door's records", async () => {
     const { w, firmB, reviewerA } = await twoFirms();
@@ -112,22 +143,28 @@ describe("the membership copy", () => {
 describe("the role table", () => {
   it("only a reviewer approves, signs or resumes a month", () => {
     for (const action of ["approve", "sign", "resume_month", "sign_workpaper"] as const) {
-      expect(FIRM_ROLES.filter((r) => may(r, action))).toEqual(["reviewer"]);
+      expect(FIRM_ROLES.filter((r) => may([r], action))).toEqual(["reviewer"]);
     }
   });
   it("a viewer and a client can start, post or approve nothing", () => {
     for (const role of ["viewer", "client"] as const) {
-      for (const action of ["start_month", "workflow_start", "approve", "sign", "open_document", "draft_entry", "reclassify_line", "open_approval", "invite_member"] as const) expect(may(role, action)).toBe(false);
+      for (const action of ["start_month", "workflow_start", "approve", "sign", "open_document", "draft_entry", "reclassify_line", "open_approval", "invite_member"] as const) expect(may([role], action)).toBe(false);
     }
   });
   it("a client sends documents and asks how the month stands, and reads nothing else", () => {
-    expect(Object.keys(CAN).filter((a) => may("client", a as keyof typeof CAN)).sort()).toEqual(["link_channel", "list_months", "month_status", "send_document", "what_needs_me"]);
+    expect(Object.keys(CAN).filter((a) => may(["client"], a as keyof typeof CAN)).sort()).toEqual(["link_channel", "list_months", "month_status", "send_document", "what_needs_me"]);
   });
   it("no tool in the table lets anyone approve or post from a chat", () => {
     expect(Object.keys(CAN)).not.toContain("approve_batch");
     expect(Object.keys(CAN)).not.toContain("decide_exception");
   });
-  it("an unknown role, an empty role or two roles in one string may do nothing", () => {
-    for (const role of ["", "superuser", "reviewer,admin", undefined, null]) expect(may(role as string, "month_status")).toBe(false);
+  // Step 24 (founder's decision, 18 December 2026): roles are a list, so "reviewer,admin" is two roles, not an unknown one.
+  it("an unknown role, no role, or a client with another role may do nothing", () => {
+    for (const stored of ["", "superuser", "reviewer,superuser", "client,reviewer", undefined, null]) expect(may(rolesOf(stored), "month_status"), String(stored)).toBe(false);
+  });
+  it("two roles may what either may", () => {
+    expect(may(rolesOf("reviewer,admin"), "month_status")).toBe(true);
+    expect(may(rolesOf("owner,reviewer"), "approve")).toBe(true);
+    expect(may(rolesOf("owner,reviewer"), "invite_member")).toBe(true);
   });
 });

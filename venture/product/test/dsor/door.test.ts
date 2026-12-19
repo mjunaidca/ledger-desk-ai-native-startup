@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { signLink } from "../../src/approval/link";
 import { createDoor, payloadHash } from "../../src/dsor/door";
 import { type DoorStore, memoryStore, StoreUnavailable } from "../../src/dsor/store";
-import { AI, approved, CLIENT_1, DRAFT_RULE, FIRM_A, lastDecision, LINK_SECRET, MONTH, PREPARER, proposed, REVIEWER, REVIEWER_2, routineEntry, RULES, world } from "../kit";
+import { AI, approved, CLIENT_1, DRAFT_RULE, FIRM_A, lastDecision, LINK_SECRET, MONTH, PREPARER, proposed, REVIEWER, REVIEWER_2, REVIEWER_B, routineEntry, RULES, world } from "../kit";
 
 describe("the command pipeline (section 21)", () => {
   it("DSOR-EXE-02: an allowed command has its decision recorded before the answer returns", async () => {
@@ -94,7 +94,7 @@ describe("authority (pipeline steps 1 to 5)", () => {
   it("the role is read from the door's own records, not from what the caller claims", async () => {
     const w = await world();
     const p = await proposed(w, routineEntry({ vendor: "Brand New Vendor Ltd" }));
-    const liar = { ...PREPARER, role: "reviewer" as const };
+    const liar = { ...PREPARER, roles: ["reviewer" as const] };
     const r = await w.door.decideException(liar, { proposalId: p.id, payloadHash: p.payloadHash, decision: "approve", channel: { kind: "screen" } });
     expect(r.ok).toBe(false);
     if (!r.ok) expect(r.code).toBe("AUTHORIZATION_DENIED");
@@ -103,7 +103,7 @@ describe("authority (pipeline steps 1 to 5)", () => {
 
   it("a caller with no membership in the firm is refused", async () => {
     const w = await world();
-    const stranger = { userId: "u-nobody", firmId: FIRM_A, role: "reviewer" as const, kind: "human" as const };
+    const stranger = { userId: "u-nobody", firmId: FIRM_A, roles: ["reviewer" as const], kind: "human" as const };
     const r = await w.door.read(stranger, { clientId: CLIENT_1, month: MONTH, what: "trial_balance" });
     expect(r.ok).toBe(false);
     expect(w.portCalls).toEqual([]);
@@ -516,5 +516,43 @@ describe("an exception nobody decided expires at its own link's deadline", () =>
     expect((await w.door.expireException(AI, { proposalId: x.p.id, token: x.token.slice(0, -2) + (x.token.endsWith("aa") ? "bb" : "aa") })).ok).toBe(false);
     expect(await stateOf(w, x.p.id)).toBe("PENDING_APPROVAL");
     expect(await stateOf(w, other.id)).toBe("PENDING_APPROVAL");
+  });
+});
+
+// Step 24 (founder's decision, 18 December 2026): every entry records who reported the fact behind it. The door keeps
+// it on the proposal, checks it is a person of the caller's own firm, and leaves it out of what an approval binds to.
+// These run over the memory store here and over the Postgres record store in test/native/door-records.node.ts.
+describe("who reported the fact behind an entry", () => {
+  it("a person of the firm is kept with the proposal and read back whole, and is not part of the entry's fingerprint", async () => {
+    const w = await world();
+    const r = await w.door.propose(AI, { entry: routineEntry(), idempotencyKey: "k-reported", reportedBy: REVIEWER.userId });
+    if (!r.ok) throw new Error(`${r.code} ${r.message}`);
+    expect([r.value.preparedBy, r.value.reportedBy]).toEqual([AI.userId, REVIEWER.userId]);
+    expect(r.value.payloadHash).toBe(await payloadHash(routineEntry()));
+    expect((await w.store.proposal(FIRM_A, r.value.id))?.reportedBy).toBe(REVIEWER.userId);
+    expect((await w.store.proposalsFor(FIRM_A, CLIENT_1, MONTH)).map((p) => p.reportedBy)).toEqual([REVIEWER.userId]);
+    const month = await w.door.month(AI, { clientId: CLIENT_1, month: MONTH });
+    expect(month.ok && month.value.proposals.map((p) => p.reportedBy)).toEqual([REVIEWER.userId]);
+  });
+
+  it("an entry nobody reported has no reporter on record", async () => {
+    const w = await world();
+    const p = await proposed(w);
+    expect(p).not.toHaveProperty("reportedBy");
+    expect(await w.store.proposal(FIRM_A, p.id)).not.toHaveProperty("reportedBy");
+  });
+
+  it("a reporter who is not a person of the caller's firm is refused: the AI, another firm's reviewer, an unknown or empty ID; nothing is kept and the refusal is recorded", async () => {
+    const w = await world();
+    for (const [i, reportedBy] of [AI.userId, REVIEWER_B.userId, "u-nobody", ""].entries()) {
+      const r = await w.door.propose(AI, { entry: routineEntry(), idempotencyKey: `k-bad-${i}`, reportedBy });
+      expect(r.ok, reportedBy).toBe(false);
+      if (r.ok) continue;
+      expect(r.code).toBe("VALIDATION_FAILED");
+      expect(r.message).toBe("The person named as reporting this is not a person in this firm, so nothing was proposed.");
+      const d = await lastDecision(w);
+      expect([d.id, d.outcome, d.operation]).toEqual([r.decisionId, "DENY", "propose"]);
+    }
+    expect(await w.store.proposalsFor(FIRM_A, CLIENT_1, MONTH)).toEqual([]);
   });
 });

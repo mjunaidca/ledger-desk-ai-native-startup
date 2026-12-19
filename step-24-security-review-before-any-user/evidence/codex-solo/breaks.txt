@@ -1,0 +1,15 @@
+CAUGHT 1. a decision read back from the door forgets who pressed
+    × keeps the mark when the record of the press was lost 1196ms
+CAUGHT 1b. who pressed is not kept before the door decides (batch)
+    × keeps the mark when the record of the press was lost 1562ms
+CAUGHT 2. confirming again deletes the record, then makes a new one
+    × doing it again after a new passkey confirms the owner again, still as themselves 1915ms
+CAUGHT 2b. the page reads the passkeys apart from the mark
+    × a self-confirmed reviewer's press carries the mark to the month; a reviewer the owner confirmed carries none 2214ms
+CAUGHT 3. the month's own move ignores the document's sender
+    × reclassify_line by the month's own worker, from a document a person sent: that person reported the move 20ms
+CAUGHT 4. one person who is both is assigned twice
+    × takes one person who is both reviewer and preparer as both, and assigns them once 1309ms
+CAUGHT 5. B5 does not read the MCP App screens
+    ✖ B5: an MCP App screen that reads a role directly fails (242.149417ms)
+7/7 caught; every file restored

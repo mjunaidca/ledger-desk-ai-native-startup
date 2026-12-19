@@ -26,6 +26,12 @@ export interface DraftRequest {
   /** Rulebook A2.6.1: how sure the AI is that the whole entry is right, from 0 to 1. */
   confidence: number;
   idempotencyKey: string;
+  /**
+   * Step 24 (founder's decision, 18 December 2026): the person who reported the fact behind the entry: who is speaking
+   * in the chat, or who sent the document. Set by the tool from the session or our records, never from its input.
+   * Absent: nobody did. The door checks it and keeps it beside the entry.
+   */
+  reportedBy?: string;
 }
 export interface DraftDeps {
   door: Door;
@@ -92,7 +98,7 @@ export async function draftEntry(deps: DraftDeps, caller: Caller, r: DraftReques
   };
   const found = await standing();
   if (found) return found;
-  const proposed = await deps.door.propose(caller, { entry, idempotencyKey: r.idempotencyKey });
+  const proposed = await deps.door.propose(caller, { entry, idempotencyKey: r.idempotencyKey, ...(r.reportedBy !== undefined ? { reportedBy: r.reportedBy } : {}) });
   // Another call drafted it between the look and the save: the door let only one through.
   if (!proposed.ok) return (proposed.code === "IDEMPOTENCY_CONFLICT" ? await standing() : null) ?? no(proposed.message);
   await deps.store.markDocumentUsed(caller.firmId, document.documentId, proposed.value.id);

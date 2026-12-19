@@ -5,7 +5,7 @@ import { requireMcpAuth } from "@better-auth/mcp";
 import type { DoorStore } from "../dsor/store";
 import type { Caller } from "../dsor/types";
 import type { LedgerAuth } from "./auth";
-import { isFirmRole } from "./roles";
+import { rolesOf, sameRoles } from "./roles";
 
 /** The token's own name for the firm. Written when the person presses Allow. */
 export const FIRM_CLAIM = "ledger_firm";
@@ -48,10 +48,12 @@ export async function resolveConnector(auth: LedgerAuth, request: Request, store
   };
   if (!(await stands())) return { ok: false, response: Response.json({ jsonrpc: "2.0", error: { code: -32001, message: "This app was disconnected. Connect it again to use it." }, id: null }, { status: 401, headers: { "www-authenticate": `Bearer error="invalid_token", resource_metadata="${new URL(ctx.baseURL).origin}/.well-known/oauth-protected-resource/mcp"` } }) };
   const member = await ctx.adapter.findOne<{ role: string }>({ model: "member", where: [{ field: "userId", value: userId }, { field: "organizationId", value: firmId }] });
-  if (!member || !isFirmRole(member.role)) return refuse("You are no longer in this firm. Connect again with a firm you belong to.");
+  // Step 24 (founder's decision, 18 December 2026): roles are a list, read once here through the one reader.
+  const roles = member ? rolesOf(member.role) : [];
+  if (!roles.length) return refuse("You are no longer in this firm. Connect again with a firm you belong to.");
   const door = await store.member(firmId, userId);
-  if (!door || door.kind !== "human" || door.role !== member.role) return refuse("Your membership is being updated. Try again in a moment.");
-  return { ok: true, person: { userId, firmId, role: member.role, kind: "human" }, app, stands };
+  if (!door || door.kind !== "human" || !sameRoles(door.roles, roles)) return refuse("Your membership is being updated. Try again in a moment.");
+  return { ok: true, person: { userId, firmId, roles, kind: "human" }, app, stands };
 }
 
 // Assumed by Claude:

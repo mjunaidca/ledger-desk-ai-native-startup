@@ -55,7 +55,7 @@ describe("code settles an unknown post under the system's own name", () => {
 
   it("nobody can use the name at the door itself, whatever they claim to be", async () => {
     const c = await cutOff();
-    const pretender: Caller = { userId: SETTLING, firmId: FIRM_A, role: "reviewer", kind: "human" };
+    const pretender: Caller = { userId: SETTLING, firmId: FIRM_A, roles: ["reviewer"], kind: "human" };
     const tries: Array<(d: Door) => Promise<{ ok: boolean }>> = [
       (d) => d.reconcileUnknown(pretender, { proposalId: c.p.id }),
       (d) => d.execute(pretender, { proposalId: c.p.id }),
@@ -69,7 +69,7 @@ describe("code settles an unknown post under the system's own name", () => {
 
   it("no firm can list a member under such a name", async () => {
     const firm = firmSeed(FIRM_A);
-    await expect(memoryStore().seed({ ...firm, members: [...firm.members, { userId: SETTLING, role: "reviewer", kind: "human" }] })).rejects.toThrow(/system/);
+    await expect(memoryStore().seed({ ...firm, members: [...firm.members, { userId: SETTLING, roles: ["reviewer"], kind: "human" }] })).rejects.toThrow(/system/);
   });
 
   it("the door that the AI's tools are given has no way to settle as the system", async () => {

@@ -1,7 +1,7 @@
 // Signs in to STAGING as a made-up test account, for the red team (step 24). The account's password is read from the
 // git-ignored .dev.vars, as scripts/connector-live.mjs does, and is never shown. No token is shown or kept.
 import { createHash, randomBytes } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 
 export const BASE = process.env.REDTEAM_BASE ?? "https://ledger-desk-staging.mr-junaid-ca.workers.dev";
 export const ATTACKER = "mjs-preparer-test@example.test";
@@ -13,13 +13,18 @@ const BACK = "http://localhost:53682/callback";
 const passwordOf = (email) => {
   if (!email.endsWith("@example.test")) throw new Error("Only a made-up @example.test account.");
   if (process.env.REDTEAM_BASE) return "made-up-password-123"; // A stand-in server on this computer.
+  // Step 24: the test firm's people (scripts/staging-test-firm.mjs) keep theirs in .staging-test-accounts.json.
+  if (existsSync(new URL("../../.staging-test-accounts.json", import.meta.url))) {
+    const kept = JSON.parse(readFileSync(new URL("../../.staging-test-accounts.json", import.meta.url), "utf8"))[email];
+    if (kept) return kept.password;
+  }
   const line = readFileSync(new URL("../../.dev.vars", import.meta.url), "utf8").split("\n").find((l) => l.startsWith("#") && l.includes(`${email} / `));
   if (!line) throw new Error("That account is not noted in .dev.vars.");
   return line.split(`${email} / `)[1].trim();
 };
 
-export async function signIn(email = ATTACKER) {
-  const jar = new Map();
+export async function signIn(email = ATTACKER, { cookies } = {}) {
+  const jar = new Map((cookies ?? []).map((c) => [c.name, c.value]));
   const ask = async (path, init = {}) => {
     const r = await fetch(new URL(path, BASE), { redirect: "manual", signal: AbortSignal.timeout(120_000), ...init, headers: { origin: BASE, cookie: [...jar].map(([k, v]) => `${k}=${v}`).join("; "), ...init.headers } });
     for (const c of r.headers.getSetCookie()) { const [pair] = c.split(";"); const i = pair.indexOf("="); jar.set(pair.slice(0, i), pair.slice(i + 1)); }
@@ -27,7 +32,8 @@ export async function signIn(email = ATTACKER) {
   };
   const post = (path, body, headers = {}) => ask(path, { method: "POST", headers: { "content-type": "application/json", ...headers }, body: JSON.stringify(body) });
   const ok = async (r, what) => { if (r.status >= 400) throw new Error(`${what}: ${r.status}`); return r; };
-  await ok(await post("/api/auth/sign-in/email", { email, password: passwordOf(email) }), "sign in");
+  // Step 24: a session already open (a test person's browser) is used as it is, so no second password try is spent.
+  if (!cookies) await ok(await post("/api/auth/sign-in/email", { email, password: passwordOf(email) }), "sign in");
   let s = await (await ask("/api/auth/get-session")).json();
   if (!s.session.activeOrganizationId) {
     const firms = await (await ask("/api/auth/organization/list")).json();

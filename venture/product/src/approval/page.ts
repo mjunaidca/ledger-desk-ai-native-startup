@@ -12,7 +12,7 @@ import { may } from "../auth/roles";
 import type { StepUp } from "../auth/step-up";
 import type { Resolved } from "../auth/tenant";
 import type { Caller } from "../dsor/types";
-import type { MonthKey } from "../month/contract";
+import type { MonthKey, PressMarks } from "../month/contract";
 import { SCREENS } from "../mcp/screens.generated";
 import { kindOf } from "../draft/open";
 import type { EntryItem } from "../needs/view";
@@ -30,8 +30,13 @@ export interface ApprovalPageDeps {
   assigned(firmId: string, userId: string, clientId: string): Promise<boolean>;
   /** The passkeys (credential IDs) the firm's owner has confirmed for this reviewer; none when not confirmed (step 24, F-17 and F-24; src/auth/reviewer-check.ts). */
   confirmed(firmId: string, userId: string): Promise<string[]>;
-  /** The month's coordinator follows the link (coordinator.followLink). */
-  follow(firmId: string, token: string, decision: PageDecision): Promise<{ ok: boolean; reason?: string }>;
+  /**
+   * The passkeys and whether the reviewer confirmed themselves, from one read (step 24, founder's decision of
+   * 18 December 2026; Codex's review of the solo change, 18 December 2026, finding 2). Left out: `confirmed` is asked, and nobody is self-confirmed.
+   */
+  confirmation?(firmId: string, userId: string): Promise<{ keys: string[]; self: boolean }>;
+  /** The month's coordinator follows the link (coordinator.followLink). A self-confirmed reviewer's press carries the mark. */
+  follow(firmId: string, token: string, decision: PageDecision, marks?: PressMarks): Promise<{ ok: boolean; reason?: string }>;
   /** The month's coordinator carries the month on (coordinator.resumeMonth). */
   resume(firmId: string, month: Pick<MonthKey, "clientId" | "month">, by: string): Promise<{ ok: boolean; reason?: string }>;
   /** False when the month no longer has this link open: used, expired or the month moved on (stage 8k). Left out: not checked. */
@@ -48,6 +53,7 @@ const MONTH_SAYS: Record<string, string> = {
   already_signed: "This month is already signed. Nothing more is needed here.",
   books_changed: "The books changed after a balance was checked, so it was not signed. The month checks it again and then asks you with a new link, on your home page.",
   new_entry: "A new entry arrived that nobody has decided on, so nothing was signed. The month asks about it first.",
+  holding_question_open: "A holding account in this signature is not settled now, so nothing was signed. The month asks you again with a new link, without that balance, on your home page.",
   unknown_link: "The month does not know this link. Nothing was decided; the home page shows the month's state.",
 };
 const UNCONFIRMED = "Your firm's owner has not confirmed you as a reviewer yet. Ask them to check with you and confirm you on their home page.";
@@ -72,9 +78,9 @@ export function approvalPage(deps: ApprovalPageDeps): { handle(request: Request)
     if (!fits(decision, c.target)) return { ok: false, res: refuse(400, c.target.kind === "workpapers" ? "This link is for signing the workpapers." : "This link is for approving or rejecting entries.") };
     if (c.firmId !== caller.firmId) return { ok: false, res: refuse(403, "This link is for another firm.") };
     if (c.reviewerId !== caller.userId) return { ok: false, res: refuse(403, "This link was made for another reviewer.") };
-    if (!may(caller.role, decision === "sign" ? "sign" : "approve")) return { ok: false, res: refuse(403, "Only a reviewer can do this.") };
+    if (!may(caller.roles, decision === "sign" ? "sign" : "approve")) return { ok: false, res: refuse(403, "Only a reviewer can do this.") };
     if (!(await deps.assigned(caller.firmId, caller.userId, c.clientId))) return { ok: false, res: refuse(403, "You are not assigned to this client.") };
-    const keys = await deps.confirmed(caller.firmId, caller.userId);
+    const { keys, self } = deps.confirmation ? await deps.confirmation(caller.firmId, caller.userId) : { keys: await deps.confirmed(caller.firmId, caller.userId), self: false };
     if (keys.length === 0) return { ok: false, res: refuse(403, UNCONFIRMED) };
     if (deps.stillOpen && !(await deps.stillOpen(caller.firmId, { clientId: c.clientId, month: c.month }, link))) {
       return { ok: false, res: refuse(409, "This link was already used, or the month has moved on. There is nothing more to do here; the home page shows the month's state.") };
@@ -83,7 +89,8 @@ export function approvalPage(deps: ApprovalPageDeps): { handle(request: Request)
       ok: true, caller, keys,
       // Bound to the decision and to this very link: a touch for one is no use for another.
       purpose: `${decision}:${await sha256hex(link)}`,
-      run: () => deps.follow(caller.firmId, link, decision),
+      // Step 24 (founder's decision, 18 December 2026): everything a self-confirmed reviewer approves or signs says so.
+      run: () => (self ? deps.follow(caller.firmId, link, decision, { selfConfirmed: true }) : deps.follow(caller.firmId, link, decision)),
       what: () => deps.describe(caller.firmId, c),
     };
   }
@@ -91,7 +98,7 @@ export function approvalPage(deps: ApprovalPageDeps): { handle(request: Request)
   async function resumeGate(caller: Caller, body: Record<string, unknown>): Promise<Gate> {
     const { clientId, month } = body;
     if (typeof clientId !== "string" || typeof month !== "string" || !MONTH.test(month)) return { ok: false, res: refuse(400, "The page needs a client and a month (YYYY-MM).") };
-    if (!may(caller.role, "resume_month")) return { ok: false, res: refuse(403, "Only a reviewer can carry a month on.") };
+    if (!may(caller.roles, "resume_month")) return { ok: false, res: refuse(403, "Only a reviewer can carry a month on.") };
     if (!(await deps.assigned(caller.firmId, caller.userId, clientId))) return { ok: false, res: refuse(403, "You are not assigned to this client.") };
     const keys = await deps.confirmed(caller.firmId, caller.userId);
     if (keys.length === 0) return { ok: false, res: refuse(403, UNCONFIRMED) };
@@ -139,8 +146,8 @@ export function approvalPage(deps: ApprovalPageDeps): { handle(request: Request)
     if (!/^[A-Za-z0-9_-]{1,64}$/.test(clientId) || !/^[0-9a-f]{64}$/.test(sha256)) return refuse(400, "Name a client and a document.");
     const who = await deps.caller(request.headers);
     if (!who.ok) return refuse(who.status, who.reason);
-    const { firmId, userId, role } = who.caller;
-    if (!may(role, "open_document")) return refuse(403, "Your role cannot open documents.");
+    const { firmId, userId, roles } = who.caller;
+    if (!may(roles, "open_document")) return refuse(403, "Your role cannot open documents.");
     if (!(await deps.assigned(firmId, userId, clientId))) return refuse(403, "You are not assigned to this client.");
     const bytes = await deps.document(firmId, clientId, sha256);
     // A voice note is kept as Ogg; anything that is not a picture, a PDF or a voice note is not shown at all.

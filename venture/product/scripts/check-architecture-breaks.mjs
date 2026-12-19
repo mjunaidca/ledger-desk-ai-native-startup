@@ -67,5 +67,63 @@ test("a comment that mentions companyId does not fail", () => {
   assert.equal(r.code, 0, r.out);
 });
 
+// Step 24 (founder's decision, 18 December 2026): roles are a list, and exactly one function reads a stored role value
+// (rolesOf in src/auth/roles.ts). B5 fails anything else that reads a role field directly.
+test("B5: a file that reads member.role directly fails", () => {
+  const r = run({ "src/auth/tenant.ts": `export const roleOf = (member) => member.role;\n` });
+  assert.equal(r.code, 1); assert.match(r.out, /B5 src\/auth\/tenant\.ts/);
+});
+// Codex's review of the solo change, 18 December 2026, finding 5.
+test("B5: an MCP App screen that reads a role directly fails", () => {
+  const r = run({ "web/screens/month/main.tsx": `export const reviews = (m) => m.role === "reviewer";\n` });
+  assert.equal(r.code, 1); assert.match(r.out, /B5 web\/screens\/month\/main\.tsx/);
+});
+test("B5: reading role with ?., with brackets or by destructuring fails", () => {
+  for (const body of ["export const r = (m) => m?.role;\n", 'export const r = (m) => m["role"];\n', "export function f(member) {\n  const { kind, role } = member;\n  return role;\n}\n"]) {
+    const r = run({ "src/tools/firm.ts": body });
+    assert.equal(r.code, 1, body); assert.match(r.out, /B5/, body);
+  }
+});
+test("B5: filtering Better Auth's members on the role field fails", () => {
+  const r = run({ "src/auth/reviewer-check.ts": `await db.findMany({ model: "member", where: [{ field: "role", value: "reviewer" }] });\n` });
+  assert.equal(r.code, 1); assert.match(r.out, /B5/);
+});
+test("B5: the web app reading me.role fails", () => {
+  const r = run({ "web/src/pages/home.tsx": `export const Who = ({ me }) => <p>Working as {me.role}</p>;\n` });
+  assert.equal(r.code, 1); assert.match(r.out, /B5 web\/src\/pages\/home\.tsx/);
+});
+test("B5: the one reader may read it, and so may the argument of a rolesOf call", () => {
+  const r = run({
+    "src/auth/roles.ts": `export function rolesOf(stored) { return stored; }\nexport const raw = (m) => m.role;\n`,
+    "src/auth/tenant.ts": `import { rolesOf } from "./roles";\nexport const roles = (member, ctx) => [rolesOf(member.role), rolesOf((ctx.body as { role?: unknown } | undefined)?.role)];\n`,
+  });
+  assert.equal(r.code, 0, r.out);
+});
+test("B5: close-worker's three reads of a model message's role pass, and nothing else there does", () => {
+  const messages = `export const a = (o, role) => o.role === role;\nexport const b = (msgs, i) => msgs[i]?.role === "user";\nexport const c = (msgs) => msgs.filter((m) => m.role === "assistant");\n`;
+  assert.equal(run({ "src/worker/close-worker.ts": messages }).code, 0);
+  const r = run({ "src/worker/close-worker.ts": `${messages}export const d = (member) => member.role === "reviewer";\n` });
+  assert.equal(r.code, 1); assert.match(r.out, /B5 src\/worker\/close-worker\.ts/);
+  // The same model-message read in any other file is a role read like any other.
+  assert.equal(run({ "src/mcp/server.ts": `export const b = (msgs, i) => msgs[i]?.role === "user";\n` }).code, 1);
+});
+test("B5: SQL that reads Better Auth's member role outside auth_copy_member fails", () => {
+  for (const body of [
+    `CREATE FUNCTION who(p text) RETURNS text LANGUAGE sql AS $$ SELECT role FROM "member" WHERE "userId" = p $$;\n`,
+    `CREATE FUNCTION f() RETURNS trigger LANGUAGE plpgsql AS $$\nBEGIN\n  PERFORM set_config('x', NEW.role, true);\n  RETURN NULL;\nEND $$;\n`,
+    `SELECT m."userId" FROM public.member m WHERE m.role = 'reviewer';\n`,
+  ]) {
+    const r = run({ "src/auth/extra.sql": body });
+    assert.equal(r.code, 1, body); assert.match(r.out, /B5 src\/auth\/extra\.sql/, body);
+  }
+});
+test("B5: auth_copy_member may read NEW.role, and Better Auth's own table definition passes", () => {
+  const r = run({
+    "src/auth/postgres.sql": `-- the role is read here only\nCREATE FUNCTION auth_copy_member() RETURNS trigger\n  LANGUAGE plpgsql AS $$\nBEGIN\n  PERFORM string_to_array(NEW.role, ',');\n  RETURN NULL;\nEND $$;\nCREATE ROLE ledger_auth NOLOGIN;\nSELECT 1 FROM pg_roles WHERE rolname = 'x';\n`,
+    "src/auth/schema.generated.sql": `create table "member" ("id" text not null primary key, "role" text not null);\n`,
+  });
+  assert.equal(r.code, 0, r.out);
+});
+
 // Assumed by Claude:
 // - (13 December 2026, step 19) An input schema puts each key on its own line, as zod objects here do; the two firm-id tests rely on that.

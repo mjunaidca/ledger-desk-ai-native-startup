@@ -10,10 +10,10 @@ import { runTool, TOOLS, type ToolContext } from "../../src/tools/index";
 import type { CloseScript, CloseWorker, DevWorld } from "../../src/worker/contract";
 import { agreeingDocuments, AI, booksSeed, CLIENT_1, CLIENT_2, CLIENT_B, FIRM_A, firmSeed, LINK_SECRET, MONTH, NOW, PREPARER, REVIEWER, REVIEWER_B, RULES, world } from "../kit";
 
-const VIEWER: Caller = { userId: "u-viewer", firmId: FIRM_A, role: "viewer", kind: "human" };
+const VIEWER: Caller = { userId: "u-viewer", firmId: FIRM_A, roles: ["viewer"], kind: "human" };
 const M = { clientId: CLIENT_1, month: MONTH };
 const base = firmSeed(FIRM_A);
-const FIRM = { ...base, members: [...base.members, { userId: VIEWER.userId, role: "viewer" as const, kind: "human" as const }], assignments: [...base.assignments, { userId: VIEWER.userId, clientId: CLIENT_1 }] };
+const FIRM = { ...base, members: [...base.members, { userId: VIEWER.userId, roles: ["viewer" as const], kind: "human" as const }], assignments: [...base.assignments, { userId: VIEWER.userId, clientId: CLIENT_1 }] };
 
 const tool = (name: string) => {
   const t = TOOLS.find((x) => x.name === name);
@@ -71,7 +71,7 @@ describe("each tool checks the person speaking, not only the AI it runs as", () 
   });
 
   it("the role the speaker claims is not believed: it is read from our records", async () => {
-    const ctx = await ctxWith({ ...VIEWER, role: "preparer" });
+    const ctx = await ctxWith({ ...VIEWER, roles: ["preparer"] });
     expect(refused((await runTool(tool("start_month"), ctx, M)).text)).toBe(true);
   });
 });
@@ -129,7 +129,7 @@ describe("one conversation, one signed-in person", () => {
   it("a viewer's chat runs the tool, but the tool refuses the viewer: no month starts", async () => {
     const c = await conversation();
     const r = await c.askAs(VIEWER, { text: START, requestId: "v1" });
-    expect(r.answer).toMatch(/not open to your role/);
+    expect(r.answer).toMatch(/you cannot do this: (a|an) [a-z ]+ does\./);
   });
 });
 

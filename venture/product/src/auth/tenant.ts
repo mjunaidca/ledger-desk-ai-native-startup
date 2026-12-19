@@ -9,7 +9,7 @@
 import type { DoorStore } from "../dsor/store";
 import type { Caller } from "../dsor/types";
 import type { LedgerAuth } from "./auth";
-import { isFirmRole } from "./roles";
+import { rolesOf, sameRoles } from "./roles";
 
 export type Resolved = { ok: true; caller: Caller } | { ok: false; status: 401 | 403; reason: string };
 
@@ -41,11 +41,14 @@ export async function resolveCaller(auth: LedgerAuth, headers: Headers, store: D
     member = null;
   }
   if (!member || member.userId !== userId || member.organizationId !== firmId) return no(403, "You are not a member of this firm.");
-  if (!isFirmRole(member.role)) return no(403, "Your role in this firm is not one this product knows.");
+  // Step 24 (founder's decision, 18 December 2026): roles are a list. Better Auth keeps them as one text value with
+  // commas; they are read here, once, through the one reader, and passed on as a list.
+  const roles = rolesOf(member.role);
+  if (!roles.length) return no(403, "Your role in this firm is not one this product knows.");
 
   // The door's own records must say the same, or nothing runs.
   const door = await store.member(firmId, userId);
-  if (!door || door.kind !== "human" || door.role !== member.role) return no(403, "Your membership is being updated. Try again in a moment.");
+  if (!door || door.kind !== "human" || !sameRoles(door.roles, roles)) return no(403, "Your membership is being updated. Try again in a moment.");
 
-  return { ok: true, caller: { userId, firmId, role: member.role, kind: "human" } };
+  return { ok: true, caller: { userId, firmId, roles, kind: "human" } };
 }

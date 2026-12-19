@@ -4,6 +4,7 @@
 // idempotency claim, the rules, the matching approval; then the decision is recorded, then the
 // intent, and only then is an adapter asked to do anything. This does not claim full conformance.
 import { readLink, verifyLink } from "../approval/link";
+import { hasRole } from "../auth/roles";
 import { reviewList } from "../approval/sample";
 import { otherMonth } from "../prove/types";
 import { changeSince, earlierOf, monthsBack } from "./category";
@@ -82,7 +83,8 @@ interface Ctx {
   op: string;
   caller: Caller;
   requestId: string;
-  role: Role;
+  /** Step 24 (founder's decision, 18 December 2026): roles are a list, read from our own records. */
+  roles: readonly Role[];
   kind: "human" | "ai";
   clientId: string | null;
 }
@@ -139,7 +141,7 @@ export function createDoorAndSettler(deps: DoorDeps): { door: Door; settler: Set
     try {
       // 1 to 3: identity, firm, and the role from our own records, not from the caller's claim.
       // Only the settler below runs as the system, which is no member and has no assignments.
-      const member = bySystem ? { role: caller.role, kind: caller.kind } : await store.member(caller.firmId, caller.userId);
+      const member = bySystem ? { roles: caller.roles, kind: caller.kind } : await store.member(caller.firmId, caller.userId);
       if (!member) return await refuse("AUTHORIZATION_DENIED", "You are not a member of this firm.");
       // The second wall: the client must exist in this firm and this person must be assigned to it.
       if (clientId !== null) {
@@ -147,7 +149,7 @@ export function createDoorAndSettler(deps: DoorDeps): { door: Door; settler: Set
         if (!known) return await refuse("RESOURCE_NOT_FOUND", NOT_FOUND, { reason: "client not found in the firm, or the caller is not assigned to it" });
         base.clientId = clientId;
       }
-      const ctx: Ctx = { op, caller, requestId, role: member.role, kind: member.kind, clientId };
+      const ctx: Ctx = { op, caller, requestId, roles: member.roles, kind: member.kind, clientId };
       const done = await body(ctx);
       if (done.decision?.clientId) base.clientId = done.decision.clientId;
       // 11: the decision is recorded before anything else happens.
@@ -297,7 +299,7 @@ export function createDoorAndSettler(deps: DoorDeps): { door: Door; settler: Set
 
   /** An approval comes from a human reviewer, directly: on the approval screen or by their own signed link. */
   async function requireApprover(ctx: Ctx, channel: ApprovalChannel, expect: { clientId: string; month: string; target: { kind: "batch" } | { kind: "exception"; proposalId: string }; payloadHash: string }) {
-    if (ctx.kind !== "human" || ctx.role !== "reviewer") throw new Refusal("AUTHORIZATION_DENIED", "Only the firm's reviewer can approve or reject.");
+    if (ctx.kind !== "human" || !hasRole(ctx.roles, "reviewer")) throw new Refusal("AUTHORIZATION_DENIED", "Only the firm's reviewer can approve or reject.");
     if (channel.kind === "relayed") throw new Refusal("AUTHORIZATION_DENIED", "An approval typed into a chat does not count. Use the approval screen or the signed link.");
     if (channel.kind === "signed_link") {
       const check = await verifyLink(channel.token, deps.linkSecret, deps.now().getTime());
@@ -330,7 +332,7 @@ export function createDoorAndSettler(deps: DoorDeps): { door: Door; settler: Set
     if (!w || !(await store.assigned(ctx.caller.firmId, ctx.caller.userId, w.clientId))) throw new Refusal("RESOURCE_NOT_FOUND", NOT_FOUND);
     const evidence = { clientId: w.clientId, ruleIds: w.ruleIds, rulebookVersion: w.rulebookVersion };
     const refuse = (code: DoorErrorCode, message: string) => new Refusal(code, message, evidence);
-    if (ctx.kind !== "human" || ctx.role !== "reviewer") throw refuse("AUTHORIZATION_DENIED", "Only the firm's reviewer can sign.");
+    if (ctx.kind !== "human" || !hasRole(ctx.roles, "reviewer")) throw refuse("AUTHORIZATION_DENIED", "Only the firm's reviewer can sign.");
     // Step 20 (his ask, 13 December 2026): a signature is the reviewer's own act, by their own
     // signed link for this workpaper as it is now. A chat, even the reviewer's own, cannot sign.
     const channel = req.channel;
@@ -398,6 +400,13 @@ export function createDoorAndSettler(deps: DoorDeps): { door: Door; settler: Set
         if (!isAdmitted(entry.ruleId) || entry.rulebookVersion !== rules.version) {
           throw new Refusal("POLICY_DENIED", "The entry cites a rule that is not in the admitted rulebook.", evidence);
         }
+        // Step 24 (founder's decision, 18 December 2026): who reported the fact behind the entry. It must be a person
+        // of the caller's own firm, read from our records now: never the AI, a member of another firm or an unknown ID.
+        // One message for all three, so the refusal does not say whether an ID exists elsewhere.
+        if (req.reportedBy !== undefined) {
+          const reporter = await store.member(ctx.caller.firmId, req.reportedBy);
+          if (reporter?.kind !== "human") throw new Refusal("VALIDATION_FAILED", "The person named as reporting this is not a person in this firm, so nothing was proposed.", evidence);
+        }
         const [firm, client] = [await store.firm(ctx.caller.firmId), await store.client(ctx.caller.firmId, entry.clientId)];
         if (!client) throw new Refusal("RESOURCE_NOT_FOUND", NOT_FOUND, evidence);
         const limit = toCents(firm?.exceptionLimit ?? "0.00");
@@ -431,6 +440,8 @@ export function createDoorAndSettler(deps: DoorDeps): { door: Door; settler: Set
               ...(duplicates.length ? { possibleDuplicates: duplicates } : {}),
               ...(changed ? { categoryChange: changed } : {}),
               preparedBy: ctx.caller.userId,
+              // Kept beside the entry, not in it, so the fingerprint an approval binds to is the entry alone.
+              ...(req.reportedBy !== undefined ? { reportedBy: req.reportedBy } : {}),
               books: client.adapter,
             }));
             if (claim.status === "conflict") throw new Refusal("IDEMPOTENCY_CONFLICT", "This key was already used for a different entry.", evidence);
@@ -609,7 +620,7 @@ export function createDoorAndSettler(deps: DoorDeps): { door: Door; settler: Set
         // Step 23, authority at run time: the approval counts only while its approver is still a reviewer of this
         // client, read from the firm's records now. A reviewer removed or demoted after approving posts nothing.
         const approver = await store.member(ctx.caller.firmId, approval.approverId);
-        const stillReviewer = approver?.role === "reviewer" && approver.kind === "human" && (await store.assigned(ctx.caller.firmId, approval.approverId, p.clientId));
+        const stillReviewer = hasRole(approver?.roles, "reviewer") && approver?.kind === "human" && (await store.assigned(ctx.caller.firmId, approval.approverId, p.clientId));
         if (!stillReviewer) {
           await store.moveProposal(ctx.caller.firmId, p.id, ["APPROVED"], "INVALIDATED", "door", "the approver is no longer a reviewer of this client");
           throw refuse("APPROVAL_INVALIDATED", "The person who approved this entry is no longer a reviewer of this client, so nothing was posted. A current reviewer must decide on it again.");
@@ -694,7 +705,7 @@ export function createDoorAndSettler(deps: DoorDeps): { door: Door; settler: Set
 
     confirmSource: (caller, req) =>
       run("confirm_source", caller, req.clientId, async (ctx) => {
-        if (ctx.kind !== "human" || ctx.role !== "reviewer") throw new Refusal("AUTHORIZATION_DENIED", "Only the firm's reviewer can confirm a source.");
+        if (ctx.kind !== "human" || !hasRole(ctx.roles, "reviewer")) throw new Refusal("AUTHORIZATION_DENIED", "Only the firm's reviewer can confirm a source.");
         const b = books(ctx, req.clientId);
         const now = await (await openBooks(b)).trialBalance(b, req.month);
         if (now.meta.fingerprint !== req.fingerprint) throw new Refusal("STALE_STATE", "That is not the export on file. Read it again and confirm what you see.");
@@ -714,7 +725,7 @@ export function createDoorAndSettler(deps: DoorDeps): { door: Door; settler: Set
     // totals, so the reviewer ticks three balances they know before an export can be confirmed.
     confirmMapping: (caller, req) =>
       run("confirm_mapping", caller, req.clientId, async (ctx) => {
-        if (ctx.kind !== "human" || ctx.role !== "reviewer") throw new Refusal("AUTHORIZATION_DENIED", "Only the firm's reviewer can confirm a mapping.");
+        if (ctx.kind !== "human" || !hasRole(ctx.roles, "reviewer")) throw new Refusal("AUTHORIZATION_DENIED", "Only the firm's reviewer can confirm a mapping.");
         const now = await readMappingCheck(ctx, req.clientId, req.month);
         if (now.balances.some((b) => !(b.account in (req.ticked ?? {})))) throw new Refusal("VALIDATION_FAILED", "Cash, receivables and payables must all three be ticked.");
         if (now.mappingFingerprint !== req.mappingFingerprint || now.balances.some((b) => req.ticked[b.account] !== b.balance)) {
@@ -746,7 +757,7 @@ export function createDoorAndSettler(deps: DoorDeps): { door: Door; settler: Set
   };
   const settler: Settler = {
     settleUnknown: ({ firmId, clientId, proposalId }) =>
-      run("reconcile_unknown", { userId: SETTLING, firmId, role: "preparer", kind: "ai" }, clientId, async (ctx) => {
+      run("reconcile_unknown", { userId: SETTLING, firmId, roles: ["preparer"], kind: "ai" }, clientId, async (ctx) => {
         const p = await store.proposal(firmId, proposalId);
         if (!p || p.clientId !== clientId) throw new Refusal("RESOURCE_NOT_FOUND", NOT_FOUND, { reason: "proposal not found, or for another client" });
         return settle(ctx, p);

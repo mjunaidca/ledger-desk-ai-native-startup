@@ -31,13 +31,19 @@ CREATE TABLE door_members (
   user_id  text NOT NULL,
   -- The firm's roles from sign-in (step 20, src/auth/roles.ts). Copied here from the firm's members by
   -- a trigger (src/auth/postgres.sql); the door itself checks only "reviewer" for approving and signing.
-  role     text NOT NULL CONSTRAINT door_members_role CHECK (role IN ('owner', 'admin', 'reviewer', 'preparer', 'viewer', 'client')),
+  -- Step 24 (founder's decision, 18 December 2026): roles are a list. One person may hold several, such as owner
+  -- and reviewer. A database made before this is changed by src/dsor/records/roles-list.sql to the same shape.
+  roles    text[] NOT NULL,
   kind     text NOT NULL CHECK (kind IN ('human', 'ai')),
   -- The order the firm listed its people in.
   position int  NOT NULL,
   PRIMARY KEY (firm_id, user_id),
-  -- The AI is always a preparer, never a reviewer or an admin.
-  CHECK (kind = 'human' OR role = 'preparer'),
+  -- At least one role, each one of the six, and no empty or missing one.
+  CONSTRAINT door_members_roles CHECK (array_ndims(roles) = 1 AND cardinality(roles) > 0 AND roles <@ ARRAY['owner', 'admin', 'reviewer', 'preparer', 'viewer', 'client']),
+  -- The client's own owner holds no firm role besides.
+  CONSTRAINT door_members_client_alone CHECK (NOT roles @> ARRAY['client'] OR roles = ARRAY['client']),
+  -- The AI is always a preparer, and only a preparer: never a reviewer or an admin.
+  CONSTRAINT door_members_ai_preparer CHECK (kind = 'human' OR roles = ARRAY['preparer']),
   -- The system's own names stand on records of what code did. They are nobody's account.
   CONSTRAINT not_a_system_name CHECK (user_id NOT LIKE 'system:%')
 );

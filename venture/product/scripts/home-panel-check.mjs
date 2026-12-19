@@ -30,7 +30,7 @@ async function open({ role, clients, clientsStatus = 200 }) {
     const now = new Date().toISOString();
     if (path === "/api/auth/get-session") return json(100, 200, { session: { id: "s1", userId: "u1", activeOrganizationId: "firm-made-up", expiresAt: "2099-01-01T00:00:00.000Z", createdAt: now, updatedAt: now, token: "made-up" }, user: { id: "u1", email: "reviewer@example.test", name: "Made-up", emailVerified: false, createdAt: now, updatedAt: now } });
     if (path === "/api/auth/organization/list") return json(100, 200, [{ id: "firm-made-up", name: "Made-up Firm", slug: "made-up", createdAt: now }]);
-    if (path === "/api/v1/me") return json(2400, 200, { userId: "u1", firmId: "firm-made-up", role });
+    if (path === "/api/v1/me") return json(2400, 200, { userId: "u1", firmId: "firm-made-up", roles: [role] }); // step 24: roles are a list
     if (path === "/api/v1/clients") return json(6000, clientsStatus, clientsStatus === 200 ? { clients } : { error: "Made-up refusal." });
     if (path.endsWith("/approval-links")) return json(100, 200, { waiting: false });
     if (path.startsWith("/api/v1/months/")) return json(100, 404, { error: "This month has not started." });

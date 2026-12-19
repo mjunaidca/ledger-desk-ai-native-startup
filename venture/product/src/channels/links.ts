@@ -53,7 +53,7 @@ export const masked = (address: string) => `•••${address.slice(-4)}`;
 
 type Refused = { ok: false; reason: "no_code" | "taken" | "not_allowed" | "too_many_tries" };
 async function mayTry(store: ChannelStore, caller: Caller, now: number): Promise<Refused | null> {
-  if (caller.kind !== "human" || !may(caller.role, "link_channel")) return { ok: false, reason: "not_allowed" };
+  if (caller.kind !== "human" || !may(caller.roles, "link_channel")) return { ok: false, reason: "not_allowed" };
   // Checked before the code is looked at, so a refused try does not use up someone's real code.
   return (await store.missesSince(caller.firmId, caller.userId, now - 3600_000)) >= MAX_MISSES ? { ok: false, reason: "too_many_tries" } : null;
 }

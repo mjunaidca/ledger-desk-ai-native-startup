@@ -9,6 +9,8 @@ export interface MonthLink extends Omit<ApprovalRequest, "status"> {
   woken: boolean;
   /** True from when the month was told of a new entry until it next looks at this link. */
   nudged: boolean;
+  /** True when the last press of this link was by a self-confirmed reviewer (Codex's review of the solo change, 18 December 2026, finding 1). */
+  selfConfirmed?: boolean;
 }
 type Row = Record<string, SqlStorageValue>;
 
@@ -23,6 +25,7 @@ const toLink = (r: Row): MonthLink => ({
   status: r.status as MonthLink["status"],
   woken: Boolean(r.woken),
   nudged: Boolean(r.nudged),
+  ...(r.self_confirmed ? { selfConfirmed: true } : {}),
 });
 
 /** What an event about this link is called. Cloudflare allows letters, digits, `-` and `_`. */
@@ -33,6 +36,12 @@ export class MonthLinks {
     sql.exec(
       "CREATE TABLE IF NOT EXISTS month_links (seq INTEGER PRIMARY KEY AUTOINCREMENT, token TEXT NOT NULL UNIQUE, kind TEXT NOT NULL, client_id TEXT NOT NULL, month TEXT NOT NULL, proposal_id TEXT, hashes TEXT NOT NULL, expires_at INTEGER NOT NULL, status TEXT NOT NULL DEFAULT 'open', woken INTEGER NOT NULL DEFAULT 0, nudged INTEGER NOT NULL DEFAULT 0)",
     );
+    // Codex's review of the solo change, 18 December 2026, finding 1: a column added to a table that may already be there.
+    try {
+      sql.exec("ALTER TABLE month_links ADD COLUMN self_confirmed INTEGER NOT NULL DEFAULT 0");
+    } catch {
+      // Already there.
+    }
   }
   private one(where: string, ...args: SqlStorageValue[]): MonthLink | null {
     const r = this.sql.exec<Row>(`SELECT * FROM month_links WHERE ${where} ORDER BY seq DESC LIMIT 1`, ...args).toArray()[0];
@@ -57,6 +66,10 @@ export class MonthLinks {
   /** Only an open link changes, so whatever decided it first stands. */
   mark(token: string, status: Exclude<MonthLink["status"], "open">): void {
     this.sql.exec("UPDATE month_links SET status = ? WHERE token = ? AND status = 'open'", status, token);
+  }
+  /** Keeps who pressed, before the door decides: a decision read back from the door later keeps the mark (Codex's review of the solo change, 18 December 2026, finding 1). */
+  pressed(token: string, selfConfirmed: boolean): void {
+    this.sql.exec("UPDATE month_links SET self_confirmed = ? WHERE token = ? AND status = 'open'", selfConfirmed ? 1 : 0, token);
   }
   woke(token: string): void {
     this.sql.exec("UPDATE month_links SET woken = 1 WHERE token = ?", token);

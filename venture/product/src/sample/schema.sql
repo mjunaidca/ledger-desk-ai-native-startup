@@ -33,7 +33,7 @@ DECLARE
   before text := current_setting('app.client_id', true);
   client constant text := 'mock_sample';
   ai     constant text := 'ai-mock_sample';
-  who    text;
+  who    text[];
   e      jsonb;
   l      jsonb;
   o      jsonb;
@@ -44,8 +44,9 @@ BEGIN
   IF firm IS NULL THEN
     RAISE EXCEPTION 'SAMPLE_NO_FIRM: no firm is set for this request, so no sample client was added' USING ERRCODE = 'insufficient_privilege';
   END IF;
-  SELECT role INTO who FROM public.door_members WHERE firm_id = firm AND user_id = p_user AND kind = 'human';
-  IF who IS NULL OR who NOT IN ('owner', 'admin') THEN
+  -- Step 24 (founder's decision, 18 December 2026): roles are a list; an owner or admin among them may.
+  SELECT roles INTO who FROM public.door_members WHERE firm_id = firm AND user_id = p_user AND kind = 'human';
+  IF who IS NULL OR NOT who && ARRAY['owner', 'admin'] THEN
     RAISE EXCEPTION 'SAMPLE_NOT_ADMIN: only the firm''s owner or an admin can add the sample client' USING ERRCODE = 'insufficient_privilege';
   END IF;
   IF coalesce(p_rows->>'open', '') !~ '^\d{4}-(0[1-9]|1[0-2])$' OR coalesce(p_rows->>'closed', '') !~ '^\d{4}-(0[1-9]|1[0-2])$' THEN
@@ -56,13 +57,13 @@ BEGIN
   IF NOT FOUND THEN
     RETURN 'exists';
   END IF;
-  INSERT INTO public.door_members (firm_id, user_id, role, kind, position)
-    VALUES (firm, ai, 'preparer', 'ai', (SELECT coalesce(max(position), 0) + 1 FROM public.door_members WHERE firm_id = firm))
+  INSERT INTO public.door_members (firm_id, user_id, roles, kind, position)
+    VALUES (firm, ai, ARRAY['preparer'], 'ai', (SELECT coalesce(max(position), 0) + 1 FROM public.door_members WHERE firm_id = firm))
     ON CONFLICT DO NOTHING;
   -- Everyone who runs or does the firm's work can see the sample; the role table still decides what each may do.
   INSERT INTO public.door_assignments (firm_id, user_id, client_id)
     SELECT firm, m.user_id, client FROM public.door_members m
-     WHERE m.firm_id = firm AND (m.user_id = ai OR (m.kind = 'human' AND m.role IN ('owner', 'admin', 'reviewer', 'preparer')));
+     WHERE m.firm_id = firm AND (m.user_id = ai OR (m.kind = 'human' AND m.roles && ARRAY['owner', 'admin', 'reviewer', 'preparer']));
 
   PERFORM set_config('app.client_id', client, true);
   FOR a IN SELECT * FROM jsonb_array_elements(p_rows->'accounts') LOOP

@@ -21,8 +21,11 @@ export const PARTS = [
   { name: "the sample client button, for the signed-in person only (step 24)", file: "src/sample/signed-in-user.sql", marker: "SELECT EXISTS (SELECT 1 FROM pg_proc WHERE proname = 'add_sample_client_inner') AS there" },
   { name: "removing a linked number (step 24)", file: "src/channels/linking.sql", marker: "SELECT EXISTS (SELECT 1 FROM pg_proc WHERE proname = 'channel_peek_code') AS there" },
   { name: "who sent a document (step 24)", file: "src/dsor/records/document-sender.sql", marker: "SELECT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema = 'public' AND table_name = 'door_documents' AND column_name = 'sent_by') AS there" },
+  { name: "the second sample client, with work in its month (step 24)", file: "src/sample/second-sample.sql", marker: "SELECT EXISTS (SELECT 1 FROM pg_proc WHERE proname = 'add_sample_client_named') AS there" },
   { name: "sign-in tries and confirmed reviewers (step 24)", file: "src/auth/step24-schema.generated.sql", marker: `SELECT to_regclass('public."reviewerCheck"') IS NOT NULL AS there` },
   { name: "the wall around those two", file: "src/auth/step24.sql", marker: `SELECT has_table_privilege('ledger_auth', '"reviewerCheck"', 'SELECT') AS there` },
+  // Step 24 (founder's decision, 18 December 2026): roles are a list. A fresh door_members has the column already.
+  { name: "roles as a list (step 24)", file: "src/dsor/records/roles-list.sql", marker: "SELECT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema = 'public' AND table_name = 'door_members' AND column_name = 'roles') AS there" },
 ] as const;
 
 /**
@@ -35,8 +38,8 @@ export const AUTH_ROLE_SQL = [
 ] as const;
 
 const LOGINS = [
-  { role: "ledger_worker", sql: WORKER_ROLE_SQL, key: "worker" },
-  { role: "ledger_auth_login", sql: AUTH_ROLE_SQL, key: "auth" },
+  { name: "ledger_worker", sql: WORKER_ROLE_SQL, key: "worker" },
+  { name: "ledger_auth_login", sql: AUTH_ROLE_SQL, key: "auth" },
 ] as const;
 
 /** `names` is for tests only: logins are shared by every database in a Postgres cluster, so each test makes its own. */
@@ -69,7 +72,7 @@ export async function setUpDatabase(q: Q, read: (path: string) => string, passwo
       continue;
     }
     // The password is quoted by Postgres itself (format %L), never pasted into the statement by us.
-    const [create, grant] = login.sql.map((x) => x.replace(login.role, role));
+    const [create, grant] = login.sql.map((x) => x.replace(login.name, role));
     const stmt = (await q("SELECT format(replace($1, '$PASSWORD', '%L'), $2::text) AS s", [create, password]))[0]?.s;
     await q(`${String(stmt)}; ${grant}`);
     report.push(`login ${role}: added`);

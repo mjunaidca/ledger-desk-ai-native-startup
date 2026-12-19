@@ -9,6 +9,7 @@ import { LIVE } from "../dsor/duplicates";
 import { fromCents, toCents } from "../dsor/money";
 import type { DoorStore } from "../dsor/store";
 import type { AccountBalance, Caller, DocumentInput, Door, EntryInput, LedgerLine, Proposal } from "../dsor/types";
+import { type OpenQuestion, openQuestionsOf } from "../month/end-state";
 
 export interface MisfiledLine {
   lineId: string;
@@ -34,11 +35,59 @@ export async function findMisfiled(deps: Pick<ReclassifyDeps, "door" | "store">,
   // The door checks the caller's assignment to this client before anything is read.
   const read = await deps.door.read(caller, { clientId: req.clientId, month: req.month, what: "ledger_lines" });
   if (!read.ok) return { lines: [], questions: read.code === "RESOURCE_NOT_FOUND" || read.code === "AUTHORIZATION_DENIED" ? [] : [`The month's ledger lines could not be read, so holding accounts were not checked: ${read.message}`] };
-  const lines = (read.value.data as LedgerLine[]).filter((l) => holding.includes(l.account)).map((l) => ({ lineId: l.id, date: l.date, account: l.account, amount: l.amount, memo: l.memo }));
+  // Found on staging, 18 December 2026: a line already moved (its move waiting or posted) is not asked about again,
+  // and neither is the posted move's own line in the holding account (same memo, the opposite amount, from a real move).
+  const month = await deps.door.month(caller, req);
+  const moves = month.ok ? month.value.proposals.filter((p) => p.entry.ruleId === RECLASSIFICATION_RULE && LIVE.has(p.state)) : [];
+  // The line a move is for, from the proposal's own subject (a line ID may hold colons: Codex finding 2).
+  const subjectOf = `reclassify:${req.month}:`;
+  const movedIds = new Set(moves.flatMap((p) => (p.entry.subject?.startsWith(subjectOf) ? [p.entry.subject.slice(subjectOf.length)] : [])));
+  // A posted move's own lines, by the ledger entry it was posted as, never by memo or amount (Codex finding 3).
+  const posted = await Promise.all(moves.filter((p) => p.state === "COMMITTED").map(async (p) => (await deps.store.proposal(caller.firmId, p.id))?.entryId));
+  const postedEntries = new Set(posted.filter((e): e is string => Boolean(e)));
+  const ownLine = (l: LedgerLine) => Boolean(l.entryId && postedEntries.has(l.entryId));
+  const lines = (read.value.data as LedgerLine[])
+    .filter((l) => holding.includes(l.account) && !movedIds.has(l.id) && !ownLine(l))
+    .map((l) => ({ lineId: l.id, date: l.date, account: l.account, amount: l.amount, memo: l.memo }));
   return {
     lines,
     questions: lines.map((l) => `Line ${l.lineId} of ${l.date} for ${l.amount} ("${l.memo}") sits in holding account ${l.account}, which must be empty before the month can close. Which account does it belong to, and which document shows it?`),
   };
+}
+
+/** The holding accounts that may not be signed now, and why (the founder's signing decision, 18 December 2026). */
+export interface HoldingCheck {
+  /** Lines of this month nobody has placed, each with its question. */
+  questions: OpenQuestion[];
+  /** Holding accounts with a balance and no line of this month to ask about: an amount left from an earlier month (Codex finding 3). */
+  notEmpty: Array<{ account: string; balance: string }>;
+  /** Why the holding accounts could not be checked. Then every one of them is held (Codex finding 2). */
+  notChecked?: string;
+  held: Set<string>;
+  /** findMisfiled's own answer, for the month screen's questions. */
+  found: { lines: MisfiledLine[]; questions: string[] };
+}
+
+/**
+ * One answer for every path that signs or shows a signature: the month's link, the moment the reviewer signs, the
+ * signing page and the month screen (Codex's second review, 18 December 2026). A holding account is held when a line
+ * of this month in it is unplaced, when its balance is not zero, or when it could not be checked.
+ */
+export async function holdingCheck(deps: Pick<ReclassifyDeps, "door" | "store">, caller: Caller, req: { clientId: string; month: string }): Promise<HoldingCheck> {
+  const holding = (await deps.store.client(caller.firmId, req.clientId))?.holdingAccounts ?? [];
+  const found = await findMisfiled(deps, caller, req);
+  if (holding.length === 0) return { questions: [], notEmpty: [], held: new Set(), found };
+  const questions = openQuestionsOf(found);
+  const asked = new Set(questions.map((q) => q.account));
+  const linesNotRead = found.lines.length === 0 && found.questions.length > 0 ? found.questions[0]!.replace(/\.$/, "") : undefined;
+  // The balance is read to the month's end, so an amount left from an earlier month shows here.
+  const read = await deps.door.read(caller, { clientId: req.clientId, month: req.month, what: "trial_balance" });
+  const notEmpty = read.ok
+    ? (read.value.data as AccountBalance[]).filter((a) => holding.includes(a.account) && !asked.has(a.account) && toCents(a.balance) !== 0n).map((a) => ({ account: a.account, balance: a.balance }))
+    : [];
+  const balancesNotRead = read.ok ? undefined : `The balances could not be read, so holding accounts were not checked: ${read.message.replace(/\.$/, "")}`;
+  const notChecked = linesNotRead ?? balancesNotRead;
+  return { questions, notEmpty, ...(notChecked ? { notChecked } : {}), held: notChecked ? new Set(holding) : new Set([...asked, ...notEmpty.map((a) => a.account)]), found };
 }
 
 export interface ReclassifyResult {
@@ -56,7 +105,9 @@ export interface ReclassifyResult {
 export async function proposeReclassification(
   deps: ReclassifyDeps,
   caller: Caller,
-  req: { clientId: string; month: string; lineId: string; toAccount: string; reason: string; document?: DocumentInput },
+  // Step 24 (founder's decision, 18 December 2026): `reportedBy` is the person whose answer this is, set by the tool
+  // from the session or the answer's author, never from its input. Absent: nobody did. The door checks it.
+  req: { clientId: string; month: string; lineId: string; toAccount: string; reason: string; document?: DocumentInput; reportedBy?: string },
 ): Promise<ReclassifyResult> {
   const question = (...questions: string[]): ReclassifyResult => ({ status: "question", questions });
   // The answer and its evidence come first: without both there is nothing to act on.
@@ -108,7 +159,7 @@ export async function proposeReclassification(
     // The door lets one entry about this line wait at a time, whoever asks and however close together.
     subject: `reclassify:${req.month}:${req.lineId}`,
   };
-  const proposed = await deps.door.propose(caller, { entry, idempotencyKey: `reclassify:${req.month}:${req.lineId}` });
+  const proposed = await deps.door.propose(caller, { entry, idempotencyKey: `reclassify:${req.month}:${req.lineId}`, ...(req.reportedBy !== undefined ? { reportedBy: req.reportedBy } : {}) });
   if (!proposed.ok) {
     if (proposed.code !== "IDEMPOTENCY_CONFLICT") return { status: "question", questions: [proposed.message], documentId };
     // Someone else's entry for this line got there first. The same move is that entry; a different one must wait.

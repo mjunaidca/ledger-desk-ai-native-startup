@@ -28,20 +28,27 @@ const ask = async () => {
 describe("which view the month screen opens on", () => {
   const none = { questions: 0, untouched: 0, waiting: 0, breaks: 0, toSign: 0, unsure: 0 };
   it("an entry nobody is sure reached the books: progress, for everyone", () => {
-    expect(landOn("reviewer", { ...none, unsure: 1, waiting: 3 })).toBe("progress");
-    expect(landOn("preparer", { ...none, unsure: 1, questions: 2 })).toBe("progress");
+    expect(landOn(["reviewer"], { ...none, unsure: 1, waiting: 3 })).toBe("progress");
+    expect(landOn(["preparer"], { ...none, unsure: 1, questions: 2 })).toBe("progress");
   });
   it("a question or an untouched document: open tasks, for a preparer and for a reviewer (who may answer too)", () => {
-    expect(landOn("preparer", { ...none, questions: 1, waiting: 4 })).toBe("tasks");
-    expect(landOn("reviewer", { ...none, untouched: 1, waiting: 4 })).toBe("tasks");
+    expect(landOn(["preparer"], { ...none, questions: 1, waiting: 4 })).toBe("tasks");
+    expect(landOn(["reviewer"], { ...none, untouched: 1, waiting: 4 })).toBe("tasks");
   });
   it("nothing left to answer and something to approve or sign: review, for a reviewer only", () => {
-    expect(landOn("reviewer", { ...none, waiting: 4 })).toBe("review");
-    expect(landOn("reviewer", { ...none, toSign: 9 })).toBe("review");
-    expect(landOn("preparer", { ...none, waiting: 4 })).toBe("progress");
+    expect(landOn(["reviewer"], { ...none, waiting: 4 })).toBe("review");
+    expect(landOn(["reviewer"], { ...none, toSign: 9 })).toBe("review");
+    expect(landOn(["preparer"], { ...none, waiting: 4 })).toBe("progress");
   });
   it("roles that answer nothing land on progress", () => {
-    for (const r of ["viewer", "admin", "owner", "client", undefined]) expect(landOn(r, { ...none, questions: 1, waiting: 1 }), String(r)).toBe("progress");
+    for (const r of [["viewer"], ["admin"], ["owner"], ["client"], []] as const) expect(landOn(r, { ...none, questions: 1, waiting: 1 }), String(r)).toBe("progress");
+  });
+  // Step 24 (founder's decision, 18 December 2026): roles are a list. An owner who is also the reviewer lands where a reviewer does.
+  it("several roles: the person lands where any of their roles would ask them to act", () => {
+    expect(landOn(["owner", "reviewer"], { ...none, waiting: 4 })).toBe("review");
+    expect(landOn(["owner", "reviewer"], { ...none, questions: 1, waiting: 4 })).toBe("tasks");
+    expect(landOn(["viewer", "preparer"], { ...none, questions: 1 })).toBe("tasks");
+    expect(landOn(["owner", "admin"], { ...none, questions: 1, waiting: 1 })).toBe("progress");
   });
 });
 
@@ -71,9 +78,9 @@ describe("what_needs_me carries the month as fields", () => {
 
 describe("a reader who may see totals only", () => {
   it("gets the counts in the screen's data and none of what the questions, entries or documents say", async () => {
-    const VIEWER: Caller = { userId: "u-viewer", firmId: FIRM_A, role: "viewer", kind: "human" };
+    const VIEWER: Caller = { userId: "u-viewer", firmId: FIRM_A, roles: ["viewer"], kind: "human" };
     const seed = firmSeed(FIRM_A);
-    await w.store.seed({ ...seed, members: [...seed.members, { userId: VIEWER.userId, role: "viewer", kind: "human" }], assignments: [...seed.assignments, { userId: VIEWER.userId, clientId: CLIENT_1 }] });
+    await w.store.seed({ ...seed, members: [...seed.members, { userId: VIEWER.userId, roles: ["viewer"], kind: "human" }], assignments: [...seed.assignments, { userId: VIEWER.userId, clientId: CLIENT_1 }] });
     await ask();
     await w.door.propose(AI, { entry: routineEntry(), idempotencyKey: "k" });
     const m = (await needs(VIEWER)).month;
@@ -87,12 +94,12 @@ describe("a reader who may see totals only", () => {
 // screen could say something untrue or hide something a person needs. notesFor gives the lines each view shows.
 describe("what each view says, in every scenario", () => {
   const counts = { questions: 0, untouched: 0, waiting: 0, breaks: 0, toSign: 0, unsure: 0 };
-  const month = (over: Partial<MonthView> = {}): MonthView => ({ view: "month", clientId: "c", month: "2026-12", stage: "waiting for approval", land: "progress", role: "reviewer", totalsOnly: false, asOf: "2026-12-15T08:00:00.000Z", links: 0, counts, questions: [], entries: [], breaks: [], untouched: [], ...over });
+  const month = (over: Partial<MonthView> = {}): MonthView => ({ view: "month", clientId: "c", month: "2026-12", stage: "waiting for approval", land: "progress", roles: ["reviewer"], totalsOnly: false, asOf: "2026-12-15T08:00:00.000Z", links: 0, counts, questions: [], entries: [], breaks: [], untouched: [], ...over });
   const q = { id: "q_1", ask: "Which account?", seen: "a receipt", suggestion: null };
   const e = { id: "p1", date: "2026-12-01", memo: "m", vendor: "v", amount: "1.00", currency: "USD", lane: "batch" as const, reasons: [], duplicateOf: null, rule: "C2.1", lines: [] };
 
   it("S1 a viewer who may see totals only is told why the list is empty, never that there is nothing", () => {
-    const said = notesFor("tasks", month({ role: "viewer", totalsOnly: true, counts: { ...counts, questions: 1 } })).join(" ");
+    const said = notesFor("tasks", month({ roles: ["viewer"], totalsOnly: true, counts: { ...counts, questions: 1 } })).join(" ");
     expect(said).toMatch(/1 thing waits for an answer/);
     expect(said).toMatch(/may see how many/);
     expect(said).not.toMatch(/Nothing to answer/);
@@ -112,7 +119,7 @@ describe("what each view says, in every scenario", () => {
     expect(notesFor("tasks", month({ counts: { ...counts, questions: 1 } })).join(" ")).not.toMatch(/Nothing to answer/);
   });
   it("S5 a preparer looking at review is told only the reviewer approves", () => {
-    expect(notesFor("review", month({ role: "preparer", counts: { ...counts, waiting: 1 }, entries: [e] })).join(" ")).toMatch(/Only a reviewer who prepared nothing this month approves/);
+    expect(notesFor("review", month({ roles: ["preparer"], counts: { ...counts, waiting: 1 }, entries: [e] })).join(" ")).toMatch(/Only a reviewer who prepared nothing this month approves/);
   });
   it("S6 a reviewer with something to answer, who opens review, is told the questions still wait", () => {
     expect(notesFor("review", month({ counts: { ...counts, questions: 1, waiting: 1 }, questions: [q], entries: [e] })).join(" ")).toMatch(/1 thing still waits for an answer/);
@@ -143,7 +150,7 @@ describe("what the screen may do with a question, and how much it is sent", () =
     const e = { id: "p", date: "2026-12-01", memo: "m".repeat(80), vendor: "v".repeat(40), amount: "1.00", currency: "USD", lane: "batch" as const, reasons: [], duplicateOf: null, rule: "C2.1", lines: [{ account: "51000", amount: "1.00" }, { account: "20000", amount: "-1.00" }] };
     const q = { id: "q", ask: "a".repeat(200), seen: "s".repeat(400), suggestion: "x".repeat(200) };
     const counts = { questions: 1000, untouched: 0, waiting: 1000, breaks: 0, toSign: 0, unsure: 0 };
-    const big: MonthView = { view: "month", clientId: "c", month: "2026-12", stage: "s", land: "review", role: "reviewer", totalsOnly: false, asOf: "2026-12-15T08:00:00.000Z", links: 0, counts,
+    const big: MonthView = { view: "month", clientId: "c", month: "2026-12", stage: "s", land: "review", roles: ["reviewer"], totalsOnly: false, asOf: "2026-12-15T08:00:00.000Z", links: 0, counts,
       questions: Array.from({ length: 1000 }, (_, i) => ({ ...q, id: `q${i}` })), entries: Array.from({ length: 1000 }, (_, i) => ({ ...e, id: `p${i}` })), breaks: [], untouched: [] };
     const out = capLists(big);
     expect(out.entries.length).toBe(LIST_MAX);

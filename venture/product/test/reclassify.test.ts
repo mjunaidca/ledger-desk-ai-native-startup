@@ -8,7 +8,7 @@ import { describe, expect, it } from "vitest";
 import { fakeAdapter } from "../src/dsor/adapters";
 import { createDoor } from "../src/dsor/door";
 import { memoryStore } from "../src/dsor/store";
-import type { AdmittedRules, DocumentInput, LedgerLine } from "../src/dsor/types";
+import type { AdmittedRules, Caller, DocumentInput, LedgerLine } from "../src/dsor/types";
 import { findMisfiled, proposeReclassification } from "../src/prepare/reclassify";
 import { type ApprovalRequest, proveAndReport, runTool, TOOLS, type ToolContext } from "../src/tools/index";
 import { may } from "../src/auth/roles";
@@ -18,6 +18,7 @@ const HOLD_EXPENSE = "69999";
 const HOLD_INCOME = "49999";
 const WITH_D316: AdmittedRules = { version: RULES.version, admitted: new Set([...RULES.admitted, "D3.16"]), batchEligible: RULES.batchEligible };
 const RECEIPT: DocumentInput = { name: "fuel-receipt.pdf", mediaType: "application/pdf", sha256: "a".repeat(64) };
+const VIEWER: Caller = { userId: "u-viewer", firmId: FIRM_A, roles: ["viewer"], kind: "human" };
 
 async function reclassWorld(opts: { rules?: AdmittedRules; holding?: string[] | null } = {}) {
   const store = memoryStore();
@@ -26,6 +27,9 @@ async function reclassWorld(opts: { rules?: AdmittedRules; holding?: string[] | 
   for (const client of seed.clients.filter((c) => c.clientId === CLIENT_1 || c.clientId === CLIENT_2)) {
     if (opts.holding !== null) Object.assign(client, { holdingAccounts: opts.holding ?? [HOLD_EXPENSE, HOLD_INCOME], formOnlyAccounts: ["14000", "24100"] });
   }
+  // Step 24 (founder's decision, 18 December 2026): a viewer, to show who is still refused now that a reviewer may move a line.
+  seed.members.push({ userId: VIEWER.userId, roles: ["viewer"], kind: "human" });
+  seed.assignments.push({ userId: VIEWER.userId, clientId: CLIENT_1 });
   await store.seed(seed);
   const books = (clientId: string) => {
     const b = booksSeed({ firmId: FIRM_A, clientId });
@@ -46,8 +50,8 @@ async function reclassWorld(opts: { rules?: AdmittedRules; holding?: string[] | 
   const door = createDoor({ store, adapterFor: () => spied, rules: opts.rules ?? WITH_D316, linkSecret: LINK_SECRET, now: () => NOW });
   const deps = { door, store, rulebookVersion: RULES.version };
   const requests: ApprovalRequest[] = [];
-  const ctx = (caller = AI): ToolContext => ({
-    door, store, caller, rulebookVersion: RULES.version, linkSecret: LINK_SECRET, now: () => NOW,
+  const ctx = (caller = AI, speaker?: Caller): ToolContext => ({
+    door, store, caller, ...(speaker ? { speaker } : {}), rulebookVersion: RULES.version, linkSecret: LINK_SECRET, now: () => NOW,
     documents: async () => agreeingDocuments(),
     approvals: { open: async (r) => void requests.push({ ...r, status: "open" }), latest: async () => null, forProposal: async () => null },
     attempt: { id: `call-${Math.random()}`, resumed: false },
@@ -208,11 +212,12 @@ describe("reclassifying one line on a person's answer and a document", () => {
 describe("reclassify_line, the eleventh tool (added by my decision of 12 December 2026)", () => {
   const args = { clientId: CLIENT_1, month: MONTH, lineId: "L4", toAccount: "51100", reason: "The preparer says it was fuel for the service van", document: RECEIPT };
 
-  it("is defined once, for the preparer only, and says it posts nothing", () => {
+  it("is defined once, for a reviewer or a preparer, and says it posts nothing", () => {
     const t = TOOLS.filter((x) => x.name === "reclassify_line");
     expect(t.length).toBe(1);
-    // Since step 20 the role table says who may use it (src/auth/roles.ts).
-    expect(["owner", "admin", "reviewer", "preparer", "viewer", "client"].filter((r) => may(r, "reclassify_line"))).toEqual(["preparer"]);
+    // Since step 20 the role table says who may use it (src/auth/roles.ts). Step 24 (founder's decision, 18 December
+    // 2026): it was the preparer only; a reviewer may now report facts in every firm, so a reviewer may ask for a move.
+    expect((["owner", "admin", "reviewer", "preparer", "viewer", "client"] as const).filter((r) => may([r], "reclassify_line"))).toEqual(["reviewer", "preparer"]);
     expect(t[0]?.description).toContain("Posts nothing");
   });
 
@@ -225,16 +230,31 @@ describe("reclassify_line, the eleventh tool (added by my decision of 12 Decembe
     expect(w.calls).not.toContain("postEntry");
   });
 
-  it("a reviewer cannot use it, so the person who approves a reclassification never prepared it", async () => {
+  // Step 24 (founder's decision, 18 December 2026): this test said a reviewer cannot use it. The founder changed that.
+  // In a chat the reviewer is the speaker and the door proposes as the AI, so the AI prepared the move and the
+  // reviewer who reported it may still decide it (rulebook 0.3.1 is about preparing, not reporting).
+  it("a reviewer speaking in a chat may use it: the AI prepares the move, the reviewer reported it and may still decide it", async () => {
     const w = await reclassWorld();
-    const reply = await runTool(w.tool("reclassify_line"), w.ctx(REVIEWER), args);
-    expect(reply.text).toContain("Refused");
-    expect(await w.proposals()).toEqual([]);
+    const reply = await runTool(w.tool("reclassify_line"), w.ctx(AI, REVIEWER), args);
+    const [p] = await w.proposals();
+    expect(reply.text).toContain(`Proposed as ${p?.id}`);
+    expect([p?.preparedBy, p?.reportedBy]).toEqual([AI.userId, REVIEWER.userId]);
+    const decided = await w.door.decideException(REVIEWER, { proposalId: p!.id, payloadHash: p!.payloadHash, decision: "approve", channel: { kind: "screen" } });
+    expect(decided.ok).toBe(true);
   });
 
-  it("a reviewer who claims to be a preparer is still refused, because the role comes from our records", async () => {
+  it("a reviewer who reaches the door as themselves is its preparer, and rule 0.3.1 then stops them deciding it", async () => {
     const w = await reclassWorld();
-    const reply = await runTool(w.tool("reclassify_line"), w.ctx({ ...REVIEWER, role: "preparer" }), args);
+    await runTool(w.tool("reclassify_line"), w.ctx(REVIEWER), args);
+    const [p] = await w.proposals();
+    expect(p?.preparedBy).toBe(REVIEWER.userId);
+    const decided = await w.door.decideException(REVIEWER, { proposalId: p!.id, payloadHash: p!.payloadHash, decision: "approve", channel: { kind: "screen" } });
+    expect(!decided.ok && decided.code).toBe("SOD_VIOLATION");
+  });
+
+  it("a viewer who claims to be a preparer is still refused, because the role comes from our records", async () => {
+    const w = await reclassWorld();
+    const reply = await runTool(w.tool("reclassify_line"), w.ctx({ ...VIEWER, roles: ["preparer"] }), args);
     expect(reply.text).toContain("Refused");
     expect(await w.proposals()).toEqual([]);
   });
@@ -253,5 +273,44 @@ describe("reclassify_line, the eleventh tool (added by my decision of 12 Decembe
     const reply = await runTool(w.tool("reclassify_line"), w.ctx(PREPARER), { ...args, toAccount: "20000" });
     expect(reply.text).toContain("Not proposed.");
     expect(reply.text).toContain("through its form, not by a journal entry");
+  });
+});
+
+// Found on staging, 18 December 2026 (step 24's end-to-end run): after a move was posted, the line it left in the
+// holding account (the opposite amount) was asked about as a new line. Answering it moved the money back, and so on,
+// nine times. A line already moved, and the posted move's own line, are not asked about again.
+describe("a line that was moved is not asked about again", () => {
+  const line = (id: string, amount: string, memo: string, entryId = "e-books") => ({ id, date: "2026-11-14", account: HOLD_EXPENSE, amount, memo, entryId });
+  const moved = (state: string, lineId = "L4") => ({ id: "prop_1", state, entry: { ruleId: "D3.16", memo: `Reclassify line ${lineId}: fuel`, subject: `reclassify:${MONTH}:${lineId}`, lines: [{ account: HOLD_EXPENSE, amount: "-87.50" }, { account: "51100", amount: "87.50" }] } });
+  const deps = (lines: unknown[], proposals: unknown[]) => ({
+    // The stored proposal keeps the ledger entry it was posted as (Codex finding 3, 18 December 2026).
+    store: { client: async () => ({ holdingAccounts: [HOLD_EXPENSE] }), proposal: async (_f: string, id: string) => (id === "prop_1" ? { entryId: "e-move" } : null) },
+    door: {
+      read: async () => ({ ok: true, value: { data: lines } }),
+      month: async () => ({ ok: true, value: { proposals } }),
+    },
+  }) as never;
+  const scope = { clientId: CLIENT_1, month: MONTH };
+
+  it("once the move is posted, neither the first line nor the move's own line is a question", async () => {
+    const found = await findMisfiled(deps([line("L4", "87.50", "Card charge, no category"), line("e-move-1", "-87.50", "Reclassify line L4: fuel", "e-move")], [moved("COMMITTED")]), AI, scope);
+    expect(found).toEqual({ lines: [], questions: [] });
+    // A real refund of the same amount, also in the holding account, is still asked about.
+    const refund = await findMisfiled(deps([line("L4", "87.50", "Card charge, no category"), line("e-move-1", "-87.50", "Reclassify line L4: fuel", "e-move"), line("L7", "-87.50", "Card refund, no category")], [moved("COMMITTED")]), AI, scope);
+    expect(refund.lines.map((l) => l.lineId)).toEqual(["L7"]);
+  });
+  it("while the move waits for the reviewer, the line is not asked about twice", async () => {
+    expect((await findMisfiled(deps([line("L4", "87.50", "Card charge, no category")], [moved("PENDING_APPROVAL")]), AI, scope)).lines).toEqual([]);
+  });
+  it("Codex findings 2 and 3: a line ID with colons is matched whole; a line with the move's memo and amount from another entry is still asked about", async () => {
+    const id = `gl:${MONTH}:${HOLD_EXPENSE}:1`;
+    expect((await findMisfiled(deps([line(id, "87.50", "Card charge, no category")], [moved("PENDING_APPROVAL", id)]), AI, scope)).lines).toEqual([]);
+    const copy = await findMisfiled(deps([line("e-move-1", "-87.50", "Reclassify line L4: fuel", "e-move"), line("L8", "-87.50", "Reclassify line L4: fuel", "e-other")], [moved("COMMITTED")]), AI, scope);
+    expect(copy.lines.map((l) => l.lineId)).toEqual(["L8"]);
+  });
+  it("a rejected move asks again; a line whose memo only looks like a move is still asked about", async () => {
+    expect((await findMisfiled(deps([line("L4", "87.50", "Card charge, no category")], [moved("REJECTED")]), AI, scope)).lines.map((l) => l.lineId)).toEqual(["L4"]);
+    // No move for L9 exists, so a memo written to look like one hides nothing.
+    expect((await findMisfiled(deps([line("L9", "-87.50", "Reclassify line L9: hidden")], []), AI, scope)).lines.map((l) => l.lineId)).toEqual(["L9"]);
   });
 });

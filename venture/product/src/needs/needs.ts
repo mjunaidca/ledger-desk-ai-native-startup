@@ -4,7 +4,7 @@ import { signable } from "../approval/describe";
 import { describeDuplicates } from "../dsor/duplicates";
 import type { DoorStore, SavedQuestion } from "../dsor/store";
 import type { Caller, Door, DoorErr, Proposal } from "../dsor/types";
-import { findMisfiled } from "../prepare/reclassify";
+import { holdingCheck } from "../prepare/reclassify";
 import { otherMonth, type Workpaper } from "../prove/types";
 import { entryItem, type MonthView } from "./view";
 
@@ -17,16 +17,16 @@ function openQuestions(questions: SavedQuestion[], used: Set<string>): SavedQues
   return [...newest.values()].filter((q) => !used.has(q.sha256) && !q.answer?.nothingToBook);
 }
 
-export async function whatNeedsMe(deps: { door: Door; store: DoorStore }, caller: Caller, on: { clientId: string; month: string }, countsOnly = false): Promise<{ ok: true; say: string; view: Omit<MonthView, "view" | "clientId" | "month" | "stage" | "land" | "role" | "totalsOnly" | "asOf" | "links"> } | DoorErr> {
+export async function whatNeedsMe(deps: { door: Door; store: DoorStore }, caller: Caller, on: { clientId: string; month: string }, countsOnly = false): Promise<{ ok: true; say: string; view: Omit<MonthView, "view" | "clientId" | "month" | "stage" | "land" | "roles" | "totalsOnly" | "asOf" | "links"> } | DoorErr> {
   // The door first: nothing is looked up for a client the caller may not see.
   const month = await deps.door.month(caller, on);
   if (!month.ok) return month;
   const { proposals } = month.value;
   const papers: Workpaper[] = [...new Map(month.value.workpapers.map((w) => [w.recon, w])).values()];
-  const [questions, documents, misfiled] = await Promise.all([
+  const [questions, documents, holding] = await Promise.all([
     deps.store.questionsFor(caller.firmId, on.clientId, on.month),
     deps.store.documentsFor(caller.firmId, on.clientId),
-    findMisfiled(deps, caller, on),
+    holdingCheck(deps, caller, on),
   ]);
   const used = new Set(documents.filter((d) => d.usedBy).map((d) => d.sha256));
   const open = openQuestions(questions, used);
@@ -38,7 +38,11 @@ export async function whatNeedsMe(deps: { door: Door; store: DoorStore }, caller
   // A line whose move already waits for the reviewer is off the list of questions.
   const moving = new Set(waiting.flatMap((p) => p.entry.subject?.startsWith(`reclassify:${on.month}:`) ? [p.entry.subject.slice(`reclassify:${on.month}:`.length)] : []));
   const apart = papers.filter((w) => w.status !== "proved" || otherMonth(w));
-  const toSign = papers.filter((w) => signable(w) && !w.signedBy);
+  // Codex finding 4 (18 December 2026): a balance held by the signing decision does not wait for a signature.
+  const misfiled = holding.found;
+  const heldBack = papers.filter((w) => !w.signedBy && holding.held.has(w.account));
+  const toSign = papers.filter((w) => signable(w) && !w.signedBy && !holding.held.has(w.account));
+  const heldAccounts = [...new Set(heldBack.map((w) => w.account))];
   const recheck = papers.filter((w) => w.booksMoved && !w.signedBy);
 
   // For a reader who may see totals only, how many there are and nothing of what they say: any of them may name a person's pay.
@@ -55,6 +59,7 @@ export async function whatNeedsMe(deps: { door: Door; store: DoorStore }, caller
     ...part("Balances that do not agree (ask why for any of them):", apart.map((w) => (otherMonth(w) ? `${w.recon}, account ${w.account}: the document on file is dated ${otherMonth(w)}, not in ${on.month}` : w.status === "missing_document" ? `${w.recon}, account ${w.account}: no document on file` : `${w.recon}, account ${w.account}: difference ${w.difference}`))),
     ...part("Documents that arrived and were not looked at:", untouched.map((d) => `${d.name} (sha256 ${d.sha256})`)),
     ...part("Balances to prove again, because the books changed:", recheck.map((w) => `${w.recon}, account ${w.account}`)),
+    ...part(`Not signed while holding account${heldAccounts.length === 1 ? "" : "s"} ${heldAccounts.join(", ")} ${heldAccounts.length === 1 ? "is" : "are"} not settled (handed over as open items):`, heldBack.map((w) => `${w.recon}, account ${w.account}`)),
     ...(toSign.length ? [`${many(toSign.length, "balance agrees and waits", "balances agree and wait")} for the reviewer to sign.`] : []),
   ];
   // The reviewer answers for the month, so what left the list without an entry is still shown.

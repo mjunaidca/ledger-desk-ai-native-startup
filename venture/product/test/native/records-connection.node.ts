@@ -70,7 +70,7 @@ describe.skipIf(!!process.env.LEDGER_TEST_DATABASE_URL)("the Worker's connection
     await raw.connect();
     const tryIt = (text: string) => raw.query(text).then(() => "allowed", (e: unknown) => String((e as Error).message));
     expect(await tryIt("SELECT * FROM door_decisions")).toContain("permission denied");
-    expect(await tryIt("UPDATE door_members SET role = 'reviewer'")).toContain("permission denied");
+    expect(await tryIt("UPDATE door_members SET roles = ARRAY['reviewer']")).toContain("permission denied");
     expect(await tryIt("SET ROLE ledger_owner")).toContain("permission denied");
     expect(await tryIt("CREATE TABLE mine (x int)")).toContain("permission denied");
     await raw.end();

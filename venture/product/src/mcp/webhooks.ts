@@ -2,6 +2,7 @@
 // The app gives a callback URL and its own signing secret; we keep the subscription in the firm's coordinator,
 // check the endpoint before the first event, and post each event signed in the Standard Webhooks way.
 // Read 16 December 2026: ext-events specification (beta), "Webhook-Based Delivery" and "Webhook security".
+import type { FirmRole } from "../auth/roles";
 import { encodeCursor, type EventArgs, type EventName, forPerson, mayHear, occurrence, type Position, positionOf, type Transition } from "./events";
 import { besideUs, plainHost, publicHost } from "../net/public-host";
 
@@ -132,8 +133,8 @@ export interface DeliverDeps {
   now(): number;
   /** The firm's transitions after a position, oldest first. */
   transitions(after: Position | null): Promise<Transition[]>;
-  /** The person's role and clients, read from our records now. Null: no longer in the firm. */
-  person(userId: string): Promise<{ role: string; clients: string[] } | null>;
+  /** The person's roles and clients, read from our records now. Null: no longer in the firm. */
+  person(userId: string): Promise<{ roles: FirmRole[]; clients: string[] } | null>;
 }
 
 /**
@@ -166,14 +167,14 @@ export async function deliverHooks(firmId: string, d: DeliverDeps): Promise<{ po
 async function deliverOne(firmId: string, hook: Hook, d: DeliverDeps, n: { posted: number; failed: number; ended: number; busy: number }, hold: () => Promise<boolean>): Promise<void> {
   if (hook.refreshBefore <= d.now()) return d.hooks.drop(firmId, hook.id);
   const who = await d.person(hook.userId);
-  if (!who || !mayHear(hook.name, who.role)) {
+  if (!who || !mayHear(hook.name, who.roles)) {
     await post(d.fetch, hook, `end_${hook.id}`, { type: "terminated", error: { code: -32003, message: "Forbidden: you may no longer hear this event.", data: { reason: "access_revoked" } } }, d.now());
     await d.hooks.drop(firmId, hook.id);
     n.ended += 1;
     return;
   }
   const rows = await d.transitions(hook.after);
-  const mine = forPerson(hook.name, who.role, who.clients, hook.args, rows);
+  const mine = forPerson(hook.name, who.roles, who.clients, hook.args, rows);
   let after = hook.after;
   for (const t of rows) {
     if (mine.includes(t)) {

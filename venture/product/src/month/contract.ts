@@ -225,6 +225,11 @@ export interface Halt {
   entries?: string[];
 }
 export type Decision = "approved" | "rejected" | "signed" | "expired";
+
+/** What is kept with a reviewer's press. Step 24 (founder's decision, 18 December 2026): a self-confirmed reviewer's press says so. */
+export interface PressMarks {
+  selfConfirmed?: boolean;
+}
 /** One signed link the month waits on. */
 export interface Wait {
   /** The end of the step's name: empty for the batch and the signature, the entry's ID for an exception. */
@@ -350,7 +355,7 @@ export interface Coordinator {
   /** Test-only: everything the tests read about one month. */
   inspect(clientId: string, month: string): Promise<MonthView>;
   /** What the link's route does when the reviewer follows it. Stands in for the route until sign-in (step 20). */
-  followLink(token: string, decision: "approve" | "reject" | "sign"): Promise<{ ok: boolean; reason?: string }>;
+  followLink(token: string, decision: "approve" | "reject" | "sign", marks?: PressMarks): Promise<{ ok: boolean; reason?: string }>;
 }
 
 /** The body of the signed web event "a new export arrived". */

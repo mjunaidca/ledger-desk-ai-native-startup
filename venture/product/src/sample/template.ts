@@ -78,6 +78,45 @@ function statements(month: string): SourceDocument[] {
   ];
 }
 
+// Step 24, 18 December 2026 (the founder: "Add another sample client ... and add entries for approval"): a second
+// made-up client whose month has work in it, so a firm (and our own end-to-end run) sees a question, a drafted
+// entry, an approval and a post, not only a signature.
+export const SAMPLE_WORK_CLIENT_ID = "mock_sample_2";
+export const SAMPLE_HOLDING_ACCOUNT = "69999";
+/** The made-up receipt for the line in the holding account. Its fingerprint is checked against its words in a test. */
+export const SAMPLE_RECEIPT = {
+  name: "sample-fuel-receipt.txt",
+  mediaType: "text/plain; charset=utf-8",
+  text: "MADE-UP RECEIPT: no real business, person or payment\nSample Fuel Stop\nFuel for the service van: 87.50 USD\nPaid with the company card\n",
+  sha256: "b6904be6f4798c51a04d6cd6423d2609319099ff4fae071a14ab7949cef98094",
+} as const;
+
+function workBooks(month: string): BooksSeed {
+  const b = books(month);
+  return {
+    ...b,
+    books: { firmId: "", clientId: SAMPLE_WORK_CLIENT_ID },
+    // The charge is a cost of the month, so the owner's equity and results carry it: the books still balance.
+    accounts: [...b.accounts.map((x) => (x.account === "30000" ? { ...x, balance: "-11869.90" } : x)), { account: SAMPLE_HOLDING_ACCOUNT, name: "Ask my accountant (holding)", balance: "87.50", currency: "USD" }],
+    lines: [
+      ...b.lines,
+      // A card charge nobody categorized: in the holding account, which must be empty at the close (B3).
+      { id: "L4", date: `${month}-14`, account: SAMPLE_HOLDING_ACCOUNT, amount: "87.50", memo: "Card charge, no category", vendor: "Sample Fuel Stop", cleared: true },
+      { id: "L5", date: `${month}-14`, account: "21100", amount: "-87.50", memo: "Card charge, no category", vendor: "Sample Fuel Stop", cleared: true },
+    ],
+  };
+}
+
+/** The second sample: the first one's books and statements, plus one line in a holding account and its receipt. */
+export function sampleWorkClient(now: Date): { month: string; rows: LedgerRows & { documents: Array<{ name: string; sha256: string }> }; settings: Record<string, unknown> } {
+  const month = lastMonth(now);
+  return {
+    month,
+    rows: { ...ledgerRows(costTwice(workBooks(month))), documents: [{ name: SAMPLE_RECEIPT.name, sha256: SAMPLE_RECEIPT.sha256 }] },
+    settings: { adapter: "native-postgres", knownVendors: SAMPLE_VENDORS, holdingAccounts: [SAMPLE_HOLDING_ACCOUNT], madeUpStatements: oneCardBreak(statements(month)), sample: true },
+  };
+}
+
 /** What the sample client is made of, for the month before `now`. */
 export function sampleClient(now: Date): { month: string; rows: LedgerRows; settings: Record<string, unknown> } {
   const month = lastMonth(now);

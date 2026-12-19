@@ -42,8 +42,8 @@ const named = (p: { from: string; to: string }) => (p.from === p.to ? p.from : `
 const add = (lines: Array<{ amount: string }>) => sumCents(lines.map((l) => l.amount));
 const no = (say: string): BooksAnswer => ({ ok: false, say });
 
-export async function askBooks(deps: { door: Door; store: DoorStore }, caller: Caller, q: BooksQuestion, role: FirmRole): Promise<BooksAnswer> {
-  const totalsOnly = onlyTotals(role);
+export async function askBooks(deps: { door: Door; store: DoorStore }, caller: Caller, q: BooksQuestion, roles: readonly FirmRole[]): Promise<BooksAnswer> {
+  const totalsOnly = onlyTotals(roles);
   for (const p of [q, ...(q.compareWith ? [q.compareWith] : [])]) {
     const n = monthsOf(p).length;
     if (n < 1 || n > MAX_MONTHS) return no(`A period runs from its first month to its last, for at most ${MAX_MONTHS} months.`);

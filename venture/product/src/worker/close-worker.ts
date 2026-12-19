@@ -184,7 +184,7 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
             forProposal: async () => null,
           },
           attempt: { id: attemptId, resumed: Boolean(before) },
-          ...(running ? { brief: running.brief, signLink: running.signLink } : {}),
+          ...(running ? { brief: running.brief, signLink: running.signLink, monthState: running.monthState } : {}),
           // What the month's own worker drafts is the month's own work, so nobody needs telling.
           ...(running && !this.isMonthsOwn() ? { drafted: running.drafted } : {}),
           // C+: a person starts the month's Workflow from the chat; the role and assignment are read again first.
@@ -360,8 +360,8 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
   /** The person who owns this conversation, if a signed-in person opened it. Their role is read again by each tool. */
   private speaker(): Caller | undefined {
     const s = this.setting<{ firmId: string; userId: string }>("speaker");
-    // The role here is a placeholder: runTool reads the real one from our records on every call.
-    return s ? { ...s, role: "viewer", kind: "human" } : undefined;
+    // The roles here are a placeholder: runTool reads the real ones from our records on every call.
+    return s ? { ...s, roles: ["viewer"], kind: "human" } : undefined;
   }
 
   /** The facts of the tool calls that belong to one request, read from Pi's own transcript. */

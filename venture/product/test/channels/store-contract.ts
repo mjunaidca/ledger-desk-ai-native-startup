@@ -7,9 +7,9 @@ import { type ChannelStore, codeHash, MAX_MISSES, myLinks, unlinkMine } from "..
 import { confirmLink } from "./link-kit";
 
 const NOW = Date.parse("2026-12-14T03:00:00.000Z");
-const A: Caller = { firmId: "firm-a", userId: "u-pat", role: "preparer", kind: "human" };
-const A2: Caller = { firmId: "firm-a", userId: "u-rev", role: "reviewer", kind: "human" };
-const B: Caller = { firmId: "firm-b", userId: "u-bo", role: "reviewer", kind: "human" };
+const A: Caller = { firmId: "firm-a", userId: "u-pat", roles: ["preparer"], kind: "human" };
+const A2: Caller = { firmId: "firm-a", userId: "u-rev", roles: ["reviewer"], kind: "human" };
+const B: Caller = { firmId: "firm-b", userId: "u-bo", roles: ["reviewer"], kind: "human" };
 
 export function channelStoreSuite(name: string, make: () => Promise<ChannelStore>) {
   describe(`channel store: ${name}`, () => {

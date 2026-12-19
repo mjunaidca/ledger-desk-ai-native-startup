@@ -1,7 +1,8 @@
 // Step 24, F-17: a reviewer decides nothing until the firm's owner has confirmed, with their own passkey, that the
 // account and its passkey are that person's. Made-up people; Better Auth's real HTTP routes.
 import { describe, expect, it } from "vitest";
-import { confirmedPasskeys } from "../../src/auth/reviewer-check";
+import { confirmedPasskeys, selfConfirmed } from "../../src/auth/reviewer-check";
+import { rolesOf } from "../../src/auth/roles";
 import { authWorld, BASE } from "./auth-kit";
 import { softPasskey, type SoftPasskey } from "./soft-passkey";
 
@@ -124,6 +125,22 @@ describe("confirming a reviewer", () => {
     expect(await s.ok(s.ana)).toBe(false);
   });
 
+  // Step 24 (founder's decision, 18 December 2026): roles are a list. A reviewer among other roles is a reviewer here
+  // too; an owner who is also the reviewer is listed, and still cannot confirm themselves.
+  it("a reviewer with other roles is listed and confirmed; an owner who is also the reviewer cannot confirm themselves", async () => {
+    const s = await setUp();
+    await s.w.auth.api.updateMemberRole({ headers: s.olu.headers, body: { memberId: await s.memberOf(s.pat), role: ["preparer", "reviewer"] as never, organizationId: s.firmA } });
+    await s.w.auth.api.updateMemberRole({ headers: s.olu.headers, body: { memberId: await s.memberOf(s.olu), role: "owner,reviewer" as never, organizationId: s.firmA } });
+    await s.give(s.pat);
+    const key = await s.give(s.olu);
+    const list = (await (await s.call(s.olu, "/reviewer-check/list")).json()) as Array<Record<string, unknown>>;
+    expect(list.map((r) => r.email).sort()).toEqual([s.ana.email, s.olu.email, s.pat.email].sort());
+    expect((await s.confirm(s.olu, key, await s.memberOf(s.pat))).status).toBe(200);
+    expect(await s.ok(s.pat)).toBe(true);
+    expect((await s.confirm(s.olu, key, await s.memberOf(s.olu))).status).toBe(409);
+    expect(await s.ok(s.olu)).toBe(false);
+  });
+
   it("only the owner reads the list: each reviewer, when their passkeys were added, and whether they are confirmed", async () => {
     const s = await setUp();
     await s.give(s.ana);
@@ -132,6 +149,110 @@ describe("confirming a reviewer", () => {
     expect(list).toHaveLength(1);
     expect(list[0]).toMatchObject({ email: s.ana.email, confirmed: false });
     expect(list[0]!.passkeysAdded).toHaveLength(1);
-    expect(Object.keys(list[0]!).sort()).toEqual(["confirmed", "email", "memberId", "name", "passkeysAdded"]);
+    expect(Object.keys(list[0]!).sort()).toEqual(["confirmed", "email", "memberId", "name", "passkeysAdded", "self", "selfConfirmed"]);
+  });
+});
+
+// Step 24 (founder's decision, 18 December 2026): an owner who works alone, or also reviews, makes themselves a reviewer
+// with a fresh touch of their own passkey. It is kept as a self-confirmation (finding F-31).
+describe("I also review and sign", () => {
+  const rolesNow = async (s: Awaited<ReturnType<typeof setUp>>, who: { userId: string }) => rolesOf((await s.w.members()).find((m) => m.userId === who.userId)?.role);
+  const reviewMyself = async (s: Awaited<ReturnType<typeof setUp>>, who: { headers: Headers }, key: SoftPasskey | null, begin: unknown = { for: "review-myself" }) =>
+    s.call(who, "/reviewer-check/review-myself", {}, key ? ((await s.touch(who, key, begin)) ?? { id: "none" }) : undefined);
+
+  it("the owner's own touch makes them owner and reviewer, self-confirmed, in that firm only", async () => {
+    const s = await setUp();
+    const key = await s.give(s.olu);
+    const res = await reviewMyself(s, s.olu, key);
+    expect(res.status).toBe(200);
+    expect(await res.json()).toEqual({ reviewer: true, selfConfirmed: true });
+    expect(await rolesNow(s, s.olu)).toEqual(["owner", "reviewer"]);
+    expect(await s.ok(s.olu)).toBe(true);
+    expect(await selfConfirmed(s.w.auth, s.firmA, s.olu.userId)).toBe(true);
+    expect(await selfConfirmed(s.w.auth, s.firmB, s.olu.userId)).toBe(false);
+    const mine = ((await (await s.call(s.olu, "/reviewer-check/list")).json()) as Array<Record<string, unknown>>).find((r) => r.email === s.olu.email);
+    expect(mine).toMatchObject({ self: true, selfConfirmed: true, confirmed: true });
+  });
+
+  it("a reviewer the owner confirmed is not self-confirmed", async () => {
+    const s = await setUp();
+    await s.give(s.ana);
+    const key = await s.give(s.olu);
+    await s.confirm(s.olu, key, await s.memberOf(s.ana));
+    expect(await s.ok(s.ana)).toBe(true);
+    expect(await selfConfirmed(s.w.auth, s.firmA, s.ana.userId)).toBe(false);
+  });
+
+  it("without a touch, or with a touch given for something else, nothing changes", async () => {
+    const s = await setUp();
+    const key = await s.give(s.olu);
+    expect((await reviewMyself(s, s.olu, null)).status).toBe(403);
+    for (const begin of [{ for: "people" }, { for: "passkeys" }, { for: "confirm-reviewer", memberId: await s.memberOf(s.ana) }]) {
+      expect((await reviewMyself(s, s.olu, key, begin)).status).toBe(403);
+    }
+    expect(await rolesNow(s, s.olu)).toEqual(["owner"]);
+    expect(await s.ok(s.olu)).toBe(false);
+  });
+
+  it("a touch begun in one firm does not make the owner a reviewer of another", async () => {
+    const s = await setUp();
+    const key = await s.give(s.olu);
+    const firmC = await s.w.firm(s.olu.headers, "Firm C");
+    await s.w.auth.api.setActiveOrganization({ headers: s.olu.headers, body: { organizationId: firmC } });
+    const proof = await s.touch(s.olu, key, { for: "review-myself" });
+    await s.w.auth.api.setActiveOrganization({ headers: s.olu.headers, body: { organizationId: s.firmA } });
+    expect((await s.call(s.olu, "/reviewer-check/review-myself", {}, proof)).status).toBe(403);
+    expect(await rolesNow(s, s.olu)).toEqual(["owner"]);
+  });
+
+  it("a touch counts once", async () => {
+    const s = await setUp();
+    const key = await s.give(s.olu);
+    const proof = await s.touch(s.olu, key, { for: "review-myself" });
+    expect((await s.call(s.olu, "/reviewer-check/review-myself", {}, proof)).status).toBe(200);
+    expect((await s.call(s.olu, "/reviewer-check/review-myself", {}, proof)).status).toBe(403);
+  });
+
+  it("an admin, a reviewer and a preparer cannot make themselves reviewers; an owner with no passkey cannot start", async () => {
+    const s = await setUp();
+    for (const who of [s.ade, s.ana, s.pat]) {
+      const key = await s.give(who);
+      expect((await reviewMyself(s, who, key)).status).toBe(403);
+    }
+    expect(await rolesNow(s, s.ade)).toEqual(["admin"]);
+    expect(await rolesNow(s, s.pat)).toEqual(["preparer"]);
+    expect(await s.ok(s.ana)).toBe(false);
+    expect((await s.call(s.olu, "/passkey-guard/begin", { for: "review-myself" })).status).toBe(409);
+  });
+
+  it("the owner's confirm button still refuses themselves, and says where to go", async () => {
+    const s = await setUp();
+    const key = await s.give(s.olu);
+    await reviewMyself(s, s.olu, key);
+    const res = await s.confirm(s.olu, key, await s.memberOf(s.olu));
+    expect(res.status).toBe(409);
+    expect(((await res.json()) as { code: string }).code).toBe("SELF");
+  });
+
+  it("doing it again after a new passkey confirms the owner again, still as themselves", async () => {
+    const s = await setUp();
+    const first = await s.give(s.olu);
+    await reviewMyself(s, s.olu, first);
+    // A new phone, added after the first confirmation: that confirmation does not cover it.
+    await new Promise((r) => setTimeout(r, 5));
+    const second = await s.give(s.olu);
+    // Codex's review of the solo change, 18 December 2026, finding 2: confirming again changes the record in place; a reader never finds none in between.
+    const checks = () => s.adapter.findMany<{ id: string }>({ model: "reviewerCheck", where: [{ field: "userId", value: s.olu.userId }] });
+    const kept = (await checks()).map((c) => c.id);
+    expect(kept).toHaveLength(1);
+    await s.adapter.deleteMany({ model: "passkey", where: [{ field: "credentialID", value: first.credentialID }] });
+    expect(await s.ok(s.olu)).toBe(false);
+    // With the passkey it covered gone, the self-confirmation no longer counts either.
+    expect(await selfConfirmed(s.w.auth, s.firmA, s.olu.userId)).toBe(false);
+    const res = await reviewMyself(s, s.olu, second);
+    expect(res.status).toBe(200);
+    expect(await rolesNow(s, s.olu)).toEqual(["owner", "reviewer"]);
+    expect(await selfConfirmed(s.w.auth, s.firmA, s.olu.userId)).toBe(true);
+    expect((await checks()).map((c) => c.id)).toEqual(kept);
   });
 });
