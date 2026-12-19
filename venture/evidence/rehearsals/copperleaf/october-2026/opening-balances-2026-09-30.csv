@@ -1,0 +1,31 @@
+# Synthetic, made for the Ledger Desk rehearsal. Not Copperleaf's books or anyone's real records. Built by make-october.mjs.
+Account,Name,Balance
+10100,Operating checking,412860.55
+11000,Accounts receivable,45890.57
+12100,Materials stock,410000.00
+14000,Undeposited Funds,0.00
+14100,Processor clearing,71034.21
+14200,Processor reserves held,15000.00
+14900,Pending: ask owner,0.00
+15100,Vehicles,168000.00
+16100,Accumulated depreciation: vehicles,-54600.00
+20000,Accounts payable,-182000.00
+21100,Business credit card,-9412.10
+23100,Payroll liabilities: employee withholdings,-38360.00
+23200,Payroll liabilities: employer payroll taxes,-13648.00
+24100,Sales tax payable,0.00
+27100,Vehicle loan,-186400.00
+32100,Common stock,-100000.00
+33000,Retained Earnings,-715783.23
+39000,Opening Balance Equity,0.00
+40500,Equipment and parts sales without installation,-6812400.00
+51100,Job materials and equipment installed,4768680.00
+60200,Bank charges,1305.00
+60300,Card processing fees,129430.00
+60400,Software and subscriptions,3501.00
+61200,Office and administrative wages,1605600.00
+61400,Employer payroll taxes: overhead,122832.00
+62100,Vehicle fuel,81240.00
+63100,Rent,216000.00
+63200,Utilities,58340.00
+71100,Interest expense,2890.00

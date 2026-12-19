@@ -4,6 +4,8 @@
 // No imports from the rest of the product: the script bundles only this file.
 
 /** What the report says when no activation rule is set (usage_activation_rule() returns null). The founder chose one on 19 December 2026. */
+/** Step 26 (the founder's brief, 19 December 2026): the label on every rehearsal file, log row and report line. */
+export const REHEARSAL_LABEL = "Rehearsal with an AI-played client, not a pilot";
 export const ACTIVATION_NOT_CHOSEN = "activation: definition not chosen yet (founder decides in venture/docs/metrics.md)";
 
 type Kind = "all" | "month_close" | "chat_turn" | "mcp_call";
@@ -25,6 +27,10 @@ export interface WeeklyReport {
   markedFirms: number;
   /** Jobs on the made-up sample clients in the week: shown, never counted. */
   sampleJobsLeftOut: number;
+  /** Step 26: firms the founder marked as rehearsals (an AI-played client, never a pilot), left out of every number. */
+  rehearsalFirms: number;
+  /** Step 26: the rehearsal firms' jobs started in the week, left out. */
+  rehearsalJobsLeftOut: number;
   /** Day 7 (the founder, 19 December 2026, change A the same day): entries in both the firm's first month-end week (the last 7 days of the month of its first job) and the 7 days after. */
   day7: { thisWeek: { measured: number; retained: number }; soFar: { measured: number; retained: number } };
   /** Day 30 (the founder, 19 December 2026): month two started by a person at the firm, with no nudge since month one. */
@@ -118,6 +124,8 @@ function shape(r: Record<string, any>): WeeklyReport {
     retention: (r.retention as any[]).map((c) => ({ cohort: c.cohort, firms: n(c.firms), active: (c.active as any[]).map((a) => ({ week: a.week, firms: n(a.firms) })) })),
     markedFirms: n(r.marked_firms),
     sampleJobsLeftOut: n(r.sample_jobs_left_out),
+    rehearsalFirms: n(r.rehearsal_firms),
+    rehearsalJobsLeftOut: n(r.rehearsal_jobs_left_out),
     day7: {
       thisWeek: { measured: n(r.day7.this_week.measured), retained: n(r.day7.this_week.retained) },
       soFar: { measured: n(r.day7.so_far.measured), retained: n(r.day7.so_far.retained) },
@@ -154,6 +162,8 @@ export function reportText(r: WeeklyReport): string {
   out.push("Retention by weekly cohort (firms active each week):");
   for (const c of r.retention) out.push(`  ${c.cohort} (${c.firms}): ${c.active.map((w) => `${w.week} ${w.firms}`).join(", ")}`);
   out.push(`Sample clients' jobs left out this week: ${r.sampleJobsLeftOut}`);
+  // Step 26: the words every rehearsal carries, so the report can never be read as counting a pilot.
+  out.push(`Rehearsal firms left out of every number (${REHEARSAL_LABEL}): ${r.rehearsalFirms}, with ${r.rehearsalJobsLeftOut} jobs this week`);
   return out.join("\n");
 }
 

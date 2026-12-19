@@ -1,0 +1,8 @@
+# Staging check after the build-once fix, version 23c606dd, Sat Dec 19 18:35:40 UTC 2026
+/ 200
+/sign-in 200
+/mcp 401
+/.well-known/oauth-protected-resource 200
+/api/auth/ok 200
+30 plain /api/auth/get-session calls: 0 answered 5xx; codes: 200 200 200 200 200 200 200 200 200 200 200 200 200 200 200 200 200 200 200 200 200 200 200 200 200 200 200 200 200 200
+Cloudflare log (wrangler tail), CPU per get-session call: 29 calls, median 20 ms, max 150 ms, over 10 ms: 22; outcomes: ok

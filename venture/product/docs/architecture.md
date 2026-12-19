@@ -115,7 +115,7 @@ Everything below the ownership line is ours. "Slice" means its first version is 
 | 2. Core | Search by meaning | Rule passages by meaning | Later | 32 |
 | 2. Core | Model router (AI Gateway) | One route in the slice | Slice: one route | 18, 35 |
 | 2. Core | Paid check | Is this firm's plan paid? | Later | 37 |
-| 3. Trust | Sign-in (Better Auth, organization plugin) | The session's active organization is the firm | Slice | 20 |
+| 3. Trust | Sign-in (Better Auth, organization plugin) | The session's active organization is the firm. Built once per copy of the Worker (step 26, `src/auth/shared-auth.ts`), holding no connection: each query goes to the pool of the request it runs in, and outside a request it refuses | Slice | 20, 26 |
 | 3. Trust | The two walls (forced RLS) | The firm set per transaction from the session; the client checked against the person's assignments in the database; the Worker's database role owns nothing and cannot bypass | Slice | 20, 30 |
 | 3. Trust | Guards in the database | See "Guards in the database" below | Slice | 17 tested in part, 18 builds |
 | 3. Trust | Audit, evals, security review | Decision records (refusals too), golden cases, the cross-tenant suite for both walls, red team | Slice | 18, 24, 25, 30 |
@@ -301,7 +301,7 @@ Intuit's own QuickBooks Online MCP server (open source, runs locally) lists 142 
 
 ## The connector, as built in step 21 (15 December 2026, used on staging from Claude and ChatGPT)
 
-- **One set of seven tools** for our own chat and for an AI app: `what_needs_me`, `open_document`, `draft_entry`, `answer_question`, `explain_balance`, `ask_books`, `start_month`. They are defined once in `src/tools/`. None approves, posts or signs.
+- **One set of eight tools** for our own chat and for an AI app: `what_needs_me`, `open_document`, `draft_entry`, `answer_question`, `explain_balance`, `ask_books`, `start_month`, and `send_feedback` (step 26: a bug, request, praise or confusion kept with the signed-in person's own firm, never a name or contact). They are defined once in `src/tools/`. None approves, posts or signs.
 - **Signing in.** The AI app names itself with a public document; nobody can register one with us. The person signs in on our own page and allows one app for one firm. Sign-in refuses the answer when the firm on the screen is not the firm of the session.
 - **On every call** the token gives the person and the firm; the membership, the role and the client assignment are read again from our records. Nothing is kept between calls.
 - **What comes back is data.** Words from documents and people sit inside a fence with a random name. Links go only to our own approval page.

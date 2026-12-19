@@ -3,6 +3,7 @@
 //   - markFirm: a firm run by the founder's students or friends. It stays in the totals; the weekly report shows the
 //     totals without it too, reading the mark each time it runs.
 //   - recordNudge: the founder chased a firm. Day 30 counts month two only with no nudge since month one started.
+//   - markRehearsal (step 26): a firm run with an AI-played client, never a pilot. In no number of the report.
 // Each runs in a transaction of its own, with the firm set first, so it works whether or not the firm wall holds the
 // login (the dev branch's owner has BYPASSRLS, rehearsal of 19 December 2026; a stricter owner would be held). No
 // imports from the rest of the product: the script bundles only this file.
@@ -41,6 +42,19 @@ export async function markFirm(c: OwnerClient, firmId: string, studentOrFriend: 
   });
 }
 
+/**
+ * Step 26 (item 6 of the founder's brief, 19 December 2026): marks a firm as a rehearsal, run with an AI-played client
+ * and never a pilot (true), or takes the mark off (false). A rehearsal firm is in no number of the weekly report.
+ */
+export async function markRehearsal(c: OwnerClient, firmId: string, rehearsal: boolean): Promise<{ firmId: string; rehearsal: boolean }> {
+  checkFirmId(firmId);
+  return inFirm(c, firmId, async () => {
+    const r = await c.query("UPDATE door_firms SET rehearsal = $2 WHERE firm_id = $1 RETURNING firm_id, rehearsal", [firmId, rehearsal]);
+    if (r.rows.length !== 1) throw new Error(`No firm with the ID ${firmId}. Nothing was changed.`);
+    return { firmId, rehearsal: r.rows[0]!.rehearsal === true };
+  });
+}
+
 /** Records that the founder chased a firm at `at` (an ISO time). The same nudge twice is one row. */
 export async function recordNudge(c: OwnerClient, firmId: string, at: string, now: Date = new Date()): Promise<{ firmId: string; nudgedAt: string }> {
   checkFirmId(firmId);
@@ -59,12 +73,12 @@ export async function recordNudge(c: OwnerClient, firmId: string, at: string, no
  * Every firm with its mark, and its name from sign-in when the owner can read it, for the founder's own screen only.
  * The firms are read as the report's role (which reads every firm's ID and mark); the names as the owner.
  */
-export async function firmsAndMarks(c: OwnerClient): Promise<Array<{ firmId: string; name: string | null; studentOrFriend: boolean }>> {
+export async function firmsAndMarks(c: OwnerClient): Promise<Array<{ firmId: string; name: string | null; studentOrFriend: boolean; rehearsal: boolean }>> {
   await c.query("BEGIN TRANSACTION READ ONLY");
   try {
     await c.query("SET LOCAL row_security = on");
     await c.query("SET LOCAL ROLE usage_reporter");
-    const firms = (await c.query("SELECT firm_id, student_or_friend FROM door_firms ORDER BY firm_id")).rows;
+    const firms = (await c.query("SELECT firm_id, student_or_friend, rehearsal FROM door_firms ORDER BY firm_id")).rows;
     await c.query("RESET ROLE");
     const names = new Map<string, string>();
     await c.query("SAVEPOINT names");
@@ -76,7 +90,7 @@ export async function firmsAndMarks(c: OwnerClient): Promise<Array<{ firmId: str
       await c.query("ROLLBACK TO SAVEPOINT names");
     }
     await c.query("COMMIT");
-    return firms.map((f) => ({ firmId: String(f.firm_id), name: names.get(String(f.firm_id)) ?? null, studentOrFriend: f.student_or_friend === true }));
+    return firms.map((f) => ({ firmId: String(f.firm_id), name: names.get(String(f.firm_id)) ?? null, studentOrFriend: f.student_or_friend === true, rehearsal: f.rehearsal === true }));
   } catch (e) {
     await c.query("ROLLBACK").catch(() => undefined);
     throw e;

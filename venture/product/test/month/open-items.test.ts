@@ -83,15 +83,15 @@ describe("a balance with an open holding-account question is handed over, not si
     expect(handOver.openItems).toBe(2);
   });
 
-  it("a holding account with no balance of its own (the sample's 69999): its question goes over as an item of its own", async () => {
-    const line = { ...HOLDING_LINE, account: "69999", amount: "87.50", memo: "Card charge, no category" };
+  it("a holding account with no balance of its own (the sample's 14900): its question goes over as an item of its own", async () => {
+    const line = { ...HOLDING_LINE, account: "14900", amount: "87.50", memo: "Card charge, no category" };
     const { handOver } = await toTheEnd((w) => ({
       ...w,
-      firm: { ...w.firm, clients: w.firm.clients.map((c) => (c.clientId === CLIENT_1 ? { ...c, holdingAccounts: ["69999"] } : c)) },
+      firm: { ...w.firm, clients: w.firm.clients.map((c) => (c.clientId === CLIENT_1 ? { ...c, holdingAccounts: ["14900"] } : c)) },
       books: w.books.map((b) => (b.books.clientId === CLIENT_1 ? { ...b, lines: [...b.lines, line] } : b)),
     }));
     expect(handOver.signed).toContain("R05");
-    expect(handOver.open).toContainEqual({ account: "69999", status: "question_open", questions: [expect.objectContaining({ lineId: "L9", date: "2026-11-20", amount: "87.50" })] });
+    expect(handOver.open).toContainEqual({ account: "14900", status: "question_open", questions: [expect.objectContaining({ lineId: "L9", date: "2026-11-20", amount: "87.50" })] });
     expect(handOver.openItems).toBe(2);
   });
 

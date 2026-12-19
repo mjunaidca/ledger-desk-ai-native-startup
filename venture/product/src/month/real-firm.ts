@@ -14,6 +14,7 @@ import type { RecordsSql } from "../dsor/records/postgres-store";
 import type { FirmSeed } from "../dsor/store";
 import type { MonthKey, MonthWorld } from "./contract";
 import type { SourceDocument } from "../prove/types";
+import type { ImportedStatement } from "../import/package";
 
 export type RealFirm = { ok: true; world: MonthWorld } | { ok: false; reason: "no_firm" | "no_client" | "no_reviewer" | "no_ai_preparer" };
 
@@ -32,13 +33,22 @@ export async function realFirmWorld(sql: Pick<RecordsSql, "tx">, key: MonthKey, 
     }));
     const rows = await q("SELECT client_id, settings FROM door_clients WHERE firm_id = $1 ORDER BY client_id", [key.firmId]);
     const documents: MonthWorld["documents"] = {};
-    const clients = rows.map((r) => {
+    const clients = [];
+    for (const r of rows) {
       // A dev client's made-up statements (scripts/dev-add-client.ts, written by the database's owner) stand in for
       // document intake, which is not built yet. They are the month's documents, not a client setting.
-      const { madeUpStatements, ...settings } = r.settings as Omit<FirmSeed["clients"][number], "clientId"> & { madeUpStatements?: unknown };
+      const { madeUpStatements, importedStatements, ...settings } = r.settings as Omit<FirmSeed["clients"][number], "clientId"> & { madeUpStatements?: unknown; importedStatements?: ImportedStatement[] };
       if (Array.isArray(madeUpStatements)) documents[String(r.client_id)] = madeUpStatements as SourceDocument[];
-      return { ...settings, clientId: String(r.client_id) };
-    });
+      // Step 26: a client brought in by a package proves against the package's statements. They are what the firm
+      // sent, so they are reported until the reviewer confirms the package as the client's books (door_confirmations).
+      const from = settings.import;
+      if (Array.isArray(importedStatements) && from && String(r.client_id) === key.clientId) {
+        const [confirmed] = await q("SELECT 1 FROM door_confirmations WHERE firm_id = $1 AND kind = 'source' AND client_id = $2 AND month = $3 AND fingerprint = $4", [key.firmId, key.clientId, from.month, from.fingerprint]);
+        const origin = confirmed ? ("confirmed" as const) : ("reported" as const);
+        documents[key.clientId] = importedStatements.map((d) => ({ ...d, origin, pulledAt: from.at }));
+      }
+      clients.push({ ...settings, clientId: String(r.client_id) });
+    }
     const assignments = (await q("SELECT user_id, client_id FROM door_assignments WHERE firm_id = $1 ORDER BY client_id, user_id", [key.firmId])).map((r) => ({ userId: String(r.user_id), clientId: String(r.client_id) }));
     if (!clients.some((c) => c.clientId === key.clientId)) return { ok: false, reason: "no_client" };
 

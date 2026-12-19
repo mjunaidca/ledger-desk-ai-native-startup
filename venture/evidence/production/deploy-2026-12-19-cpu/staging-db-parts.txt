@@ -1,0 +1,25 @@
+# Staging's database (Neon dev branch): step 26's two parts added, Sat Dec 19 18:31:24 UTC 2026. The founder's "Add them, then deploy both".
+Dev branch br-steep-glitter-aw94ew1n, database ledger_desk. No passwords given, so no login is made or changed.
+- our own ledger: already there
+- the door's records: already there
+- the worker's questions: already there
+- the case file: already there
+- sign-in's tables (Better Auth): already there
+- the walls between sign-in and the records: already there
+- the AI apps' sign-in tables (Better Auth): already there
+- the wall around the AI apps' sign-in tables: already there
+- WhatsApp and Telegram links: already there
+- the sample client button (step 22): already there
+- the sample client button, for the signed-in person only (step 24): already there
+- removing a linked number (step 24): already there
+- who sent a document (step 24): already there
+- the second sample client, with work in its month (step 24): already there
+- sign-in tries and confirmed reviewers (step 24): already there
+- the wall around those two: already there
+- roles as a list (step 24): already there
+- usage rows and the weekly report (step 25): already there
+- students' and friends' firms, nudges, who started a month and when an entry was proposed (step 25): already there
+- rehearsal firms (step 26): added
+- the feedback intake (step 26): added
+- login ledger_worker: already there; password not changed
+- login ledger_auth_login: already there; password not changed

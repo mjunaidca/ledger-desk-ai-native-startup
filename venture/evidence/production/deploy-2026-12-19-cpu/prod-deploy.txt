@@ -1,0 +1,63 @@
+├  Build
+│  Delegating to Wrangler
+[custom build] Running: npm --prefix web run build
+[custom build] 
+[custom build] > build
+[custom build] > vite build
+[custom build] 
+[custom build] 
+[custom build] vite v8.4.2 building client environment for production...
+[custom build] 
+[custom build] transforming...
+[custom build] 
+[custom build] ✓ 249 modules transformed.
+[custom build] 
+[custom build] rendering chunks...
+[custom build] 
+[custom build] computing gzip size...
+[custom build] 
+[custom build] dist/index.html                   0.39 kB │ gzip:   0.26 kB
+[custom build] dist/assets/index-DGaZNmLS.css   26.44 kB │ gzip:   5.74 kB
+[custom build] dist/assets/index-DhVBENxk.js   345.57 kB │ gzip: 108.18 kB
+[custom build] 
+[custom build] 
+[custom build] ✓ built in 162ms
+[custom build] 
+◆  Build complete
+│
+├  Deploy
+│  🌀 Building list of assets...
+│  ✨ Read 5 files from the assets directory ~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/.cloudflare/output/v1/workers/default/assets
+│  🌀 Starting asset upload...
+│  No updated asset files to upload. Proceeding with deployment...
+│  Total Upload: 8303.03 KiB / gzip: 1707.15 KiB
+│  Worker Startup Time: 196 ms
+│  Your Worker has access to the following bindings:
+│  Binding                                                                    Resource                  
+│  env.CLOSE_WORKER (CloseWorker, defined in ledger-desk-prod)                Durable Object            
+│  env.COORDINATOR (FirmCoordinator, defined in ledger-desk-prod)             Durable Object            
+│  env.MONTHLY_CLOSE (MonthlyClose (defined in ledger-desk-prod))             Workflow                  
+│  env.MONTH_EVENTS (inherited)                                               Queue                     
+│  env.RECORDS_DB (9c56ede873c346be8cc09d6fcbb0b055)                          Hyperdrive Config         
+│  env.AUTH_DB (a716f3d00a1c4bb8b4176566c7d936bb)                             Hyperdrive Config         
+│  env.EVIDENCE (ledger-desk-prod-evidence)                                   R2 Bucket                 
+│  env.AI                                                                     AI                        
+│  env.APP_ORIGIN ("https://ledger-desk-prod.mr-junaid-ca...")                Environment Variable      
+│  env.MONTH_MODEL ("live")                                                   Environment Variable      
+│  env.MONTH_BUDGET_USD ("1.00")                                              Environment Variable      
+│  env.LIVE_MODEL ("claude-sonnet-5-5")                                       Environment Variable      
+│  env.BETTER_AUTH_SECRET ("(hidden)")                                        Secret                    
+│  env.LINK_SECRET ("(hidden)")                                               Secret                    
+│  env.FIRM_OWNERS ("(hidden)")                                               Secret                    
+│  env.ANTHROPIC_API_KEY ("(hidden)")                                         Secret                    
+│
+│  Uploaded ledger-desk-prod (11.35 sec)
+│  Deployed ledger-desk-prod triggers (5.91 sec)
+│    https://ledger-desk-prod.mr-junaid-ca.workers.dev
+│    schedule: 0 12,18 * * *
+│    schedule: 0 3 * * *
+│    Producer for month-events-prod
+│    Consumer for month-events-prod
+│    workflow: monthly-close-prod
+│  Current Version ID: d2b0e327-a363-4a70-8b57-66301ceb2b0b
+◆  Deploy complete

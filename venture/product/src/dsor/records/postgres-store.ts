@@ -4,6 +4,7 @@
 //
 // Nothing is updated. An entry's state is its last transition; an intent's outcome, a document's
 // use and a workpaper's signature are each a row written once.
+import { loadImport } from "../../import/load";
 import { rolesOf } from "../../auth/roles";
 import { DEFAULT_MATCH_WINDOW_DAYS, LIVE } from "../duplicates";
 import { type Approval, checkCloseDays, type ClaimResult, type DoorStore, type FirmSeed, type SavedQuestion, type StoredDocument, type StoredProposal, StoreUnavailable } from "../store";
@@ -128,7 +129,7 @@ export function postgresStore(sql: RecordsSql): DoorStore {
         const [row] = await q("SELECT settings FROM door_clients WHERE firm_id = $1 AND client_id = $2", [firmId, clientId]);
         if (!row) return null;
         const c = row.settings as FirmSeed["clients"][number];
-        return { adapter: c.adapter, knownVendors: [...c.knownVendors], mappingCheckAccounts: c.mappingCheckAccounts ?? ["10100", "11000", "20000"], reconAccounts: { ...(c.reconAccounts ?? {}) }, holdingAccounts: [...(c.holdingAccounts ?? [])], formOnlyAccounts: [...(c.formOnlyAccounts ?? [])], matchWindowDays: c.matchWindowDays ?? DEFAULT_MATCH_WINDOW_DAYS, rulebookSettings: { ...(c.rulebookSettings ?? {}) }, knownFacts: [...(c.knownFacts ?? [])] };
+        return { ...(c.import ? { import: { ...c.import } } : {}), adapter: c.adapter, knownVendors: [...c.knownVendors], mappingCheckAccounts: c.mappingCheckAccounts ?? ["10100", "11000", "20000"], reconAccounts: { ...(c.reconAccounts ?? {}) }, holdingAccounts: [...(c.holdingAccounts ?? [])], formOnlyAccounts: [...(c.formOnlyAccounts ?? [])], matchWindowDays: c.matchWindowDays ?? DEFAULT_MATCH_WINDOW_DAYS, rulebookSettings: { ...(c.rulebookSettings ?? {}) }, knownFacts: [...(c.knownFacts ?? [])] };
       }),
     closeDays: (firmId) =>
       sql.tx(firmId, async (q) =>
@@ -243,6 +244,11 @@ export function postgresStore(sql: RecordsSql): DoorStore {
     },
     mappingConfirmed: (firmId, clientId, mappingFingerprint) => sql.tx(firmId, async (q) => (await q("SELECT 1 FROM door_confirmations WHERE firm_id = $1 AND kind = 'mapping' AND client_id = $2 AND fingerprint = $3", [firmId, clientId, mappingFingerprint])).length > 0),
 
+    // Step 26: one database function loads the package, in one transaction, as the person on it (src/import/schema.sql).
+    async loadImport(firmId, userId, load, texts) {
+      write();
+      return loadImport(sql, firmId, userId, load, texts);
+    },
     async saveDocument(firmId, clientId, doc, sentBy) {
       write();
       return sql.tx(firmId, async (q) => {

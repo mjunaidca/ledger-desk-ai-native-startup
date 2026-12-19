@@ -1,0 +1,6 @@
+# Rehearsal marks on production, run by the founder on 20 December 2026 from Claude Code's "!" line:
+#   zsh venture/product/scripts/founder-marks.sh --clipboard rehearsal svLFhXiXgKPBnPCMFUk8Hf7TjMLyeFFj FDgWbztmT9fdpEUb1d6BfZwHcpZWaW58
+# Output as shown, without pg's SSL-mode warning. Rehearsal with an AI-played client, not a pilot.
+Branch: br-wandering-bar-awncvvrr, production.
+svLFhXiXgKPBnPCMFUk8Hf7TjMLyeFFj: a rehearsal (Rehearsal with an AI-played client, not a pilot): left out of every number of the weekly report. The report reads this each time it runs.
+FDgWbztmT9fdpEUb1d6BfZwHcpZWaW58: a rehearsal (Rehearsal with an AI-played client, not a pilot): left out of every number of the weekly report. The report reads this each time it runs.

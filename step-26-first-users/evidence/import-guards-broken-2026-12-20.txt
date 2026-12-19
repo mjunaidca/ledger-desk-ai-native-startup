@@ -1,0 +1,184 @@
+# Step 26: the import's guards broken on purpose (20 December 2026)
+# The founder's rule: "Break each guard on purpose and show me its test failing before we call it done."
+# Run by Claude with a script that changes one guard, runs the test file that should catch it, and puts the file back.
+# The founder's five risks: (a) the same file imported twice; (b) one firm's file lands in another firm's client;
+# (c) Copperleaf's chart treated as approved too early; (d) the made-up statement has our own mistakes;
+# (e) a big file runs out of CPU partway through. "By hand", "who and when", roles and evidence are the founder's
+# three conditions. Synthetic data only (Copperleaf Supply, credited in venture/evidence/rehearsals/copperleaf/README.md).
+
+Import guards broken on purpose, 2026-12-19 20:12 UTC.
+Each row: the guard broken, the test run, and what it said. Every file was restored after its run.
+
+a1  CAUGHT  Risk (a), database: the check for a package already brought in is removed from import_client_month (the unique index stays)
+    file: src/import/schema.sql; run: npx vitest run --config vitest.native.config.ts test/native/import.node.ts
+    result: 1 failed | 14 passed (15)
+    × the same package is refused a second time, under any client ID, and nothing more is kept 374ms
+
+a2  CAUGHT  Risk (a), database: the unique index on a file's fingerprint is made an ordinary index (the function's own check stays)
+    file: src/import/schema.sql; run: npx vitest run --config vitest.native.config.ts test/native/import.node.ts
+    result: 1 failed | 14 passed (15)
+    × the same file is refused by the table itself, even past the function's own check (two imports at the same moment) 292ms
+
+a2b  CAUGHT  Risk (a), database: the function's own file check is removed (the unique index stays)
+    file: src/import/schema.sql; run: npx vitest run --config vitest.native.config.ts test/native/import.node.ts
+    result: 1 failed | 14 passed (15)
+    × one file already brought in, inside an otherwise new package, refuses the whole package and names the file 211ms
+
+a3  CAUGHT  Risk (a), door (memory store): the package-seen check is skipped
+    file: src/dsor/store.ts; run: npx vitest run test/import-door.test.ts
+    result: 1 failed | 11 passed (12)
+    × the same package is refused under the same or another client ID, and the refusal is recorded against it 13ms
+
+b1  MISSED  Risk (b), database: the importer's membership is looked up in any firm, not the transaction's
+    file: src/import/schema.sql; run: npx vitest run --config vitest.native.config.ts test/native/import.node.ts
+    result: 15 passed (15)
+
+b1b  CAUGHT  Risk (b), database: as b1, and the function's role may also pass the wall (BYPASSRLS)
+    file: src/import/schema.sql; run: npx vitest run --config vitest.native.config.ts test/native/import.node.ts
+    result: 13 failed | 2 passed (15)
+    × a preparer loads the whole package as a new client: who and when are the database's, and the month proves against the package's statements 249ms
+    × who, when, the month and the fingerprint are the database's own, whatever the settings sent say 231ms
+    × only a human owner, admin or preparer may: a reviewer alone or a viewer is refused, and nothing is kept 238ms
+    × the reviewer named must be a reviewer of this firm; a client ID must be new and not a sample's 244ms
+
+b2  CAUGHT  Risk (b), door: a firm named in the request is used in place of the caller's
+    file: src/dsor/door.ts; run: npx vitest run test/import-door.test.ts
+    result: 1 failed | 11 passed (12)
+    × the firm is the caller's: a firm named in the request is ignored, and firm B cannot see firm A's Copperleaf 11ms
+
+b3  CAUGHT  Risk (b), database: the wall on door_imports is not forced
+    file: src/import/schema.sql; run: npx vitest run --config vitest.native.config.ts test/native/import.node.ts
+    result: 1 failed | 14 passed (15)
+    × the firm is the transaction's: firm B's own Copperleaf is its own, and firm A's rows are untouched and unseen 248ms
+
+c1  CAUGHT  Risk (c), door: an imported client reads as observed, as our own ledger would
+    file: src/dsor/door.ts; run: npx vitest run test/import-door.test.ts
+    result: 1 failed | 11 passed (12)
+    × the books read as reported until the named reviewer confirms that exact package; only then can the month start 18ms
+
+c2  CAUGHT  Risk (c), month start: the gate on an unconfirmed package is removed
+    file: src/month/start.ts; run: npx vitest run test/import-door.test.ts
+    result: 1 failed | 11 passed (12)
+    × the books read as reported until the named reviewer confirms that exact package; only then can the month start 13ms
+
+c3  CAUGHT  Risk (c), the month's documents: the package's statements are read as confirmed without a confirmation
+    file: src/month/real-firm.ts; run: npx vitest run --config vitest.native.config.ts test/native/import.node.ts
+    result: 1 failed | 14 passed (15)
+    × the package's statements are reported until the reviewer confirms that exact package, and confirmed only after 290ms
+
+c4  CAUGHT  Risk (c), confirmation: any fingerprint is accepted for an imported package
+    file: src/dsor/door.ts; run: npx vitest run test/import-door.test.ts
+    result: 1 failed | 11 passed (12)
+    × the books read as reported until the named reviewer confirms that exact package; only then can the month start 27ms
+
+c5  CAUGHT  Risk (c), confirmation: the preparer who brought it in may confirm it
+    file: src/dsor/door.ts; run: npx vitest run test/import-door.test.ts
+    result: 1 failed | 11 passed (12)
+    × the books read as reported until the named reviewer confirms that exact package; only then can the month start 12ms
+
+d1  CAUGHT  Risk (d): one figure in a made-up statement (R05) is off by 0.01 (the test data, not a guard), to show the exact-three-breaks test notices our own mistake
+    file: src/import/package.ts; run: npx vitest run test/import-package.test.ts test/import-door.test.ts
+    result: 2 failed | 25 passed (27)
+    × proves to exactly the three planted breaks, with nothing missing and no other difference 12ms
+    × once confirmed, the month proves to exactly the three planted breaks in the answer key, and nothing else 11ms
+
+e1  CAUGHT  Risk (e), database: the client wall is cleared before commit, so the ledger's balance guard sees no rows (the fault found while building)
+    file: src/import/schema.sql; run: npx vitest run --config vitest.native.config.ts test/native/import.node.ts
+    result: 1 failed | 14 passed (15)
+    × an entry that does not balance, found by the ledger's own guard at commit, rolls the whole package back 1132ms
+
+e2  CAUGHT  Risk (e), package: the file-count limit is raised from 40 to 1000
+    file: src/import/package.ts; run: npx vitest run test/import-package.test.ts
+    result: 1 failed | 14 passed (15)
+    × refuses too many files before reading any 103ms
+
+e3  CAUGHT  Risk (e), package: the ledger line limit is raised from 5,000 to 500,000
+    file: src/import/package.ts; run: npx vitest run test/import-package.test.ts
+    result: 2 failed | 13 passed (15)
+    × refuses too many files before reading any 7ms
+    × refuses a ledger over the line limit before reading it 36ms
+
+h1  CAUGHT  By hand: the Worker's role is given INSERT and UPDATE on door_imports
+    file: src/import/schema.sql; run: npx vitest run --config vitest.native.config.ts test/native/import.node.ts
+    result: 1 failed | 14 passed (15)
+    × the Worker's role may read the import rows but never add, change or delete one; the table refuses changes from anyone 380ms
+
+h2  CAUGHT  By hand: the trigger that refuses changes to an import row is removed
+    file: src/import/schema.sql; run: npx vitest run --config vitest.native.config.ts test/native/import.node.ts
+    result: 1 failed | 14 passed (15)
+    × the Worker's role may read the import rows but never add, change or delete one; the table refuses changes from anyone 582ms
+
+h3  CAUGHT  Who and when: the import row takes who brought it in from the package, not the transaction
+    file: src/import/schema.sql; run: npx vitest run --config vitest.native.config.ts test/native/import.node.ts
+    result: 2 failed | 13 passed (15)
+    × a preparer loads the whole package as a new client: who and when are the database's, and the month proves against the package's statements 1113ms
+    × the firm is the transaction's: firm B's own Copperleaf is its own, and firm A's rows are untouched and unseen 299ms
+
+g1  CAUGHT  Roles: a viewer may bring a month in (database)
+    file: src/import/schema.sql; run: npx vitest run --config vitest.native.config.ts test/native/import.node.ts
+    result: 1 failed | 14 passed (15)
+    × only a human owner, admin or preparer may: a reviewer alone or a viewer is refused, and nothing is kept 364ms
+
+g2  CAUGHT  Roles: the AI may bring a month in (door)
+    file: src/dsor/door.ts; run: npx vitest run test/import-door.test.ts
+    result: 1 failed | 11 passed (12)
+    × the AI, a reviewer alone and an unknown person are refused, each refusal recorded, and nothing is kept or loaded 15ms
+
+g3  CAUGHT  Evidence: the load goes ahead when the files could not be kept
+    file: src/dsor/door.ts; run: npx vitest run test/import-door.test.ts
+    result: 1 failed | 11 passed (12)
+    × when the files cannot be kept as evidence, nothing is loaded and the refusal is recorded 10ms
+
+api1  CAUGHT  Confirm route: the passkey touch is not checked
+    file: src/import/touched.ts; run: npx vitest run test/api/imports.test.ts
+    result: 1 failed | 9 passed (10)
+    × confirming needs the reviewer's role, a touch made for this exact package, and the package on file 862ms
+
+api2  CAUGHT  Confirm route: a reviewer with no passkey the firm confirmed is let through to the touch
+    file: src/import/touched.ts; run: npx vitest run test/api/imports.test.ts
+    result: 1 failed | 9 passed (10)
+    × a reviewer whose passkey the firm has not confirmed cannot confirm a package 622ms
+
+api3  CAUGHT  Confirm route: a touch is good for any package of that client and month (the fingerprint left out of its purpose)
+    file: src/import/touched.ts; run: npx vitest run test/api/imports.test.ts
+    result: 1 failed | 9 passed (10)
+    × confirming needs the reviewer's role, a touch made for this exact package, and the package on file 531ms
+
+api4  CAUGHT  Upload route: a firm named in the body replaces the session's
+    file: src/api/v1.ts; run: npx vitest run test/api/imports.test.ts
+    result: 1 failed | 9 passed (10)
+    × risk (b): firm B's preparer cannot name firm A's reviewer, and a firm in the body changes nothing 3774ms
+
+api5  MISSED  Upload route: the role table is not asked (the door still is)
+    file: src/api/v1.ts; run: npx vitest run test/api/imports.test.ts
+    result: 10 passed (10)
+
+api6  CAUGHT  Upload route: the body limit is raised from 400,000 to 4,000,000 characters
+    file: src/api/v1.ts; run: npx vitest run test/api/imports.test.ts
+    result: 1 failed | 9 passed (10)
+    × risk (e): a body over the limit is refused before it is read as a package 549ms
+
+api7  CAUGHT  Show route: the person's assignment is not asked
+    file: src/api/v1.ts; run: npx vitest run test/api/imports.test.ts
+    result: 1 failed | 9 passed (10)
+    × the named reviewer sees the package and a passkey request for that package only; the preparer sees no request 535ms
+
+api8  CAUGHT  Show route: a passkey request is offered to someone who is not a reviewer
+    file: src/import/touched.ts; run: npx vitest run test/api/imports.test.ts
+    result: 1 failed | 9 passed (10)
+    × the named reviewer sees the package and a passkey request for that package only; the preparer sees no request 528ms
+
+Caught 29 of 31.
+
+Rerun after a test was added (20 December 2026, same day):
+api5  CAUGHT  Upload route: the role table is not asked (the door still is)
+    file: src/api/v1.ts; run: npx vitest run test/api/imports.test.ts
+    result: 1 failed | 9 passed (10)
+    The new assertion: a viewer who sends a 400,001-character body is refused by role (403) before the body is read.
+
+Summary: 31 guards broken. 30 were caught by their own test (api5 after the test above was added).
+b1 was not caught by its test because a second guard held: the function runs as import_maker, which cannot pass
+the forced wall on door_members, so firm A's preparer is still unknown in firm B. With both broken (b1b), 11 of
+13 tests failed. Earlier rounds the same day found two gaps that are now tests: a raised file limit went unseen
+(the test followed the constant; the numbers are now written out), and the unique index on a file's fingerprint
+had no test of its own (now one goes past the function).

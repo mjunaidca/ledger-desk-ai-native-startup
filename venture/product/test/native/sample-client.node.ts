@@ -154,10 +154,10 @@ describe("the second sample client, with work for the month", () => {
     expect(await addSampleClient(d.records, FIRM, "u-owner", DEC, "second")).toEqual({ ok: true, added: true, clientId: SAMPLE_WORK_CLIENT_ID, month: "2026-11", receipt: SAMPLE_RECEIPT });
     const [sum] = await q("SELECT sum(amount)::text AS total FROM ledger_lines WHERE firm_id = $1 AND client_id = $2", [FIRM, SAMPLE_WORK_CLIENT_ID]);
     expect(sum?.total).toBe("0.00");
-    expect(await q("SELECT line_ref, amount::text AS amount FROM ledger_lines WHERE firm_id = $1 AND client_id = $2 AND account = '69999'", [FIRM, SAMPLE_WORK_CLIENT_ID])).toEqual([{ line_ref: "L4", amount: "87.50" }]);
+    expect(await q("SELECT line_ref, amount::text AS amount FROM ledger_lines WHERE firm_id = $1 AND client_id = $2 AND account = '14900'", [FIRM, SAMPLE_WORK_CLIENT_ID])).toEqual([{ line_ref: "L4", amount: "87.50" }]);
     expect(await q("SELECT name, sha256, sent_by FROM door_documents WHERE firm_id = $1 AND client_id = $2", [FIRM, SAMPLE_WORK_CLIENT_ID])).toEqual([{ name: SAMPLE_RECEIPT.name, sha256: SAMPLE_RECEIPT.sha256, sent_by: "ai-mock_sample_2" }]);
     const [c] = await q("SELECT settings->'holdingAccounts' AS h FROM door_clients WHERE firm_id = $1 AND client_id = $2", [FIRM, SAMPLE_WORK_CLIENT_ID]);
-    expect(c?.h).toEqual(["69999"]);
+    expect(c?.h).toEqual(["14900"]);
     // Its own AI preparer, assigned to it only; the first sample is untouched.
     expect((await q("SELECT client_id FROM door_assignments WHERE firm_id = $1 AND user_id = 'ai-mock_sample_2'", [FIRM])).map((r: Record<string, unknown>) => r.client_id)).toEqual([SAMPLE_WORK_CLIENT_ID]);
     expect(await q("SELECT count(*)::int AS n FROM door_clients WHERE firm_id = $1 AND client_id = $2", [FIRM, SAMPLE_CLIENT_ID])).toEqual([{ n: 0 }]);
@@ -212,7 +212,7 @@ describe("the second sample's month, from the question to the posted move", () =
 
     const asked = await findMisfiled({ door, store }, ai, scope);
     expect(asked.lines.map((l) => [l.lineId, l.amount])).toEqual([["L4", "87.50"]]);
-    const r = await proposeReclassification({ door, store, rulebookVersion: admittedRules().version }, ai, { ...scope, lineId: "L4", toAccount: "51100", reason: "Fuel for the service van", document: { name: SAMPLE_RECEIPT.name, mediaType: SAMPLE_RECEIPT.mediaType, sha256: SAMPLE_RECEIPT.sha256 } });
+    const r = await proposeReclassification({ door, store, rulebookVersion: admittedRules().version }, ai, { ...scope, lineId: "L4", toAccount: "62100", reason: "Fuel for the service van", document: { name: SAMPLE_RECEIPT.name, mediaType: SAMPLE_RECEIPT.mediaType, sha256: SAMPLE_RECEIPT.sha256 } });
     expect(r.status, r.questions.join(" ")).toBe("proposed");
     const p = r.proposal!;
     // Waiting for the reviewer: not asked again.
@@ -225,7 +225,7 @@ describe("the second sample's month, from the question to the posted move", () =
 
     // Posted: the holding account is empty, and neither the line nor the move's own line is a question.
     expect(await findMisfiled({ door, store }, ai, scope)).toEqual({ lines: [], questions: [] });
-    const [held] = await d.ownerPool.query("SELECT coalesce(sum(amount), 0)::text AS total FROM ledger_lines WHERE firm_id = $1 AND client_id = $2 AND account = '69999'", [FIRM, SAMPLE_WORK_CLIENT_ID]).then((x: { rows: Array<Record<string, unknown>> }) => x.rows);
+    const [held] = await d.ownerPool.query("SELECT coalesce(sum(amount), 0)::text AS total FROM ledger_lines WHERE firm_id = $1 AND client_id = $2 AND account = '14900'", [FIRM, SAMPLE_WORK_CLIENT_ID]).then((x: { rows: Array<Record<string, unknown>> }) => x.rows);
     expect(held?.total).toBe("0.00");
   });
 });

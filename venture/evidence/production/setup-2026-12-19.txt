@@ -1,0 +1,38 @@
+Production database set up by the founder, 19 December 2026 (16:45 UTC), with
+  zsh scripts/prod-setup.sh --clipboard --confirm=production
+Output as printed in the founder's Claude Code session, copied by Claude. The Neon host is replaced with [host removed];
+the two Hyperdrive IDs are not secret (they go in cloudflare.config.ts). No password was printed or saved.
+
+Database: ledger_desk, on the branch whose ID the next step checks (production's is br-wandering-bar-awncvvrr).
+Production branch br-wandering-bar-awncvvrr, database ledger_desk, as ledger_desk_owner (PostgreSQL 17.12)
+- our own ledger: added
+- the door's records: added
+- the worker's questions: added
+- the case file: added
+- sign-in's tables (Better Auth): added
+- the walls between sign-in and the records: added
+- the AI apps' sign-in tables (Better Auth): added
+- the wall around the AI apps' sign-in tables: added
+- WhatsApp and Telegram links: added
+- the sample client button (step 22): added
+- the sample client button, for the signed-in person only (step 24): added
+- removing a linked number (step 24): added
+- who sent a document (step 24): added
+- the second sample client, with work in its month (step 24): added
+- sign-in tries and confirmed reviewers (step 24): added
+- the wall around those two: added
+- roles as a list (step 24): already there
+- usage rows and the weekly report (step 25): added
+- students' and friends' firms, nudges, who started a month and when an entry was proposed (step 25): added
+- rehearsal firms (step 26): added
+- the feedback intake (step 26): added
+- login ledger_worker: added
+- login ledger_auth_login: added
+Hyperdrive for the door's records (ledger_worker): id 9c56ede873c346be8cc09d6fcbb0b055, name ledger-desk-prod-records,
+  origin [host removed]:5432/ledger_desk as ledger_worker, caching disabled, created 2026-12-19T16:45:38Z
+Hyperdrive for sign-in (ledger_auth_login): id a716f3d00a1c4bb8b4176566c7d936bb, name ledger-desk-prod-auth,
+  origin [host removed]:5432/ledger_desk as ledger_auth_login, caching disabled, created 2026-12-19T16:45:43Z
+
+Note (Claude): "roles as a list (step 24): already there" on an empty database is expected. Today's base schema
+(src/dsor/records/schema.sql) already keeps roles as a list, so the step 24 change has nothing to do; the setup test
+expects the same line on a fresh database (test/native/dev-setup.node.ts:64-65).

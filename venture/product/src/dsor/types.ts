@@ -212,7 +212,7 @@ export type DoorErrorCode =
 export type RetryClass = "never" | "safe_same_key" | "after_delay" | "after_state_refresh" | "after_reconciliation";
 
 /** HANDED_OVER is our extension: the entry was returned as a file because the books are read-only to us. */
-export type DoorOutcome = "READ" | "PENDING_APPROVAL" | "APPROVED" | "REJECTED" | "EXPIRED" | "COMMITTED" | "HANDED_OVER" | "SIGNED" | "CONFIRMED" | "RECONCILED" | "ATTACHED" | "MAPPING_SHOWN" | "MAPPING_CONFIRMED";
+export type DoorOutcome = "IMPORTED" | "READ" | "PENDING_APPROVAL" | "APPROVED" | "REJECTED" | "EXPIRED" | "COMMITTED" | "HANDED_OVER" | "SIGNED" | "CONFIRMED" | "RECONCILED" | "ATTACHED" | "MAPPING_SHOWN" | "MAPPING_CONFIRMED";
 
 export interface DoorOk<T> {
   ok: true;
@@ -403,6 +403,12 @@ export interface Door {
   confirmMapping(caller: Caller, req: { clientId: string; month: string; mappingFingerprint: string; ticked: Record<string, Decimal> }): Promise<DoorResult<{ mappingFingerprint: string }>>;
   /** The reviewer confirms that a supplied export is the client's books as of its date. */
   confirmSource(caller: Caller, req: { clientId: string; month: string; fingerprint: string }): Promise<DoorResult<{ fingerprint: string }>>;
+  /**
+   * Step 26 (the founder's yes of 20 December 2026): brings a client's month in as one checked package, as a new client.
+   * The firm and the person are the caller's; the files are checked whole before anything is kept; `keep` stores each
+   * file's bytes by its fingerprint (the evidence store), and then one database function loads the package, once.
+   */
+  importMonth(caller: Caller, req: ImportRequest): Promise<DoorResult<ImportResult>>;
   /** Keeps a document (a receipt, a bill) as evidence for the client. Returns its ID. */
   attachDocument(caller: Caller, req: { clientId: string; doc: DocumentInput }): Promise<DoorResult<{ documentId: string }>>;
   /**
@@ -412,4 +418,25 @@ export interface Door {
   signWorkpaper(caller: Caller, req: { workpaperId: string; channel: ApprovalChannel; payloadHashes: Record<string, string> }): Promise<DoorResult<{ workpaperId: string; signedBy: string }>>;
   /** The same for several: every one is checked first, and they are signed together or not at all (step 24, F-27). */
   signWorkpapers(caller: Caller, req: { workpaperIds: string[]; channel: ApprovalChannel; payloadHashes: Record<string, string> }): Promise<DoorResult<{ workpaperIds: string[]; signedBy: string }>>;
+}
+
+/** Step 26: what a person sends to bring a client's month in. The firm is never in it. */
+export interface ImportRequest {
+  clientId: string;
+  clientName: string;
+  month: string;
+  reviewerUserId: string;
+  files: Array<{ name: string; text: string }>;
+  /** Keeps each file's bytes as they arrived, by fingerprint, before the load. Set by the server, never by the caller. */
+  keep?: (files: Array<{ name: string; sha256: string; text: string }>) => Promise<void>;
+}
+export interface ImportResult {
+  clientId: string;
+  month: string;
+  /** "sha256:<package fingerprint>": what the reviewer confirms. */
+  fingerprint: string;
+  files: Array<{ name: string; sha256: string; bytes: number; kind: string }>;
+  flags: string[];
+  totals: { trialBalanceDebits: string; ledgerLines: number; entries: number };
+  reviewerUserId: string;
 }

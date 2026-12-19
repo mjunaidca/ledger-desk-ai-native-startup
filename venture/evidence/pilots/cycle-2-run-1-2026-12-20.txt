@@ -1,0 +1,61 @@
+# Rehearsal cycle 2, run 1 (the "before"), production, 20 December 2026
+# Rehearsal with an AI-played client, not a pilot. Rehearsal firm 2 (one-person practice, AI-played), FDgWbztmT9fdpEUb1d6BfZwHcpZWaW58,
+# marked rehearsal (left out of the weekly report). Client mock_sample_2 (the made-up second sample), November 2026.
+# Run by Claude Code, on the founder's choices of 20 December 2026: the sample client, tonight; the script approves and signs with
+# the made-up account's virtual passkey. The practitioner's answer to the worker's question is the script's fixed sentence
+# (Claude playing the made-up practitioner). The number: planted problems caught, out of those planted (src/sample/template.ts).
+#   LD_TARGET=production LD_PEOPLE=ld-rehearsal-firm2 LD_OWNER=ld-rehearsal-firm2-solo@example.test \
+#     LD_FIRM="Rehearsal Firm 2 (one-person practice, AI-played)" node venture/product/scripts/staging-solo.mjs 2026-11
+# Output as printed:
++   0s Ledger Desk production, https://ledger-desk-prod.mr-junaid-ca.workers.dev, a firm of one: "Rehearsal Firm 2 (one-person practice, AI-played)", client mock_sample_2, month 2026-11
++   0s Rehearsal with an AI-played client, not a pilot. Made-up @example.test people only.
++  14s owner: signed in
++  20s firm: there
++  21s owner passkey: kept
++  22s PASS the owner made themselves a reviewer with their own touch (["owner","reviewer"])
++  23s PASS the home page says they are a self-confirmed reviewer
++  26s sample client: mock_sample_2 is already there, with made-up books for 2026-11. Nothing was changed.
++  26s spent before the run: $0.00 of a $1.00 budget
++  28s PASS the owner, now also a reviewer, starts the month (202 {"started":true,"workflowId":"close-FDgWbztmT9fdpEUb1d6BfZwHcpZWaW58-mock_sample_2-2026-11-32"})
++  28s month: started / waiting for nothing
++  50s month: waiting_signature / waiting for signature
++  54s answered line:L4 -> Proposed as prop_147, waiting for the reviewer's own approval. Nothing is posted until then.
++  54s PASS the owner and reviewer may report a fact: the move is drafted, not refused (Proposed as prop_147, waiting for the reviewer's own approval. Nothing is posted until then.)
++  65s month: waiting_approval / waiting for approval
++  80s PASS the owner approves alone with a passkey touch, and the case file marks it self-confirmed (1 items, selfConfirmed: true)
++  91s month: waiting_signature / waiting for signature
++ 107s PASS the owner signs alone with a passkey touch, and the case file marks it self-confirmed (10 items, selfConfirmed: true)
++ 117s month: finished / waiting for nothing
++ 118s planted: bank R01, a parts payment entered twice: caught
++ 118s planted: card R03, a statement 50.00 apart from the books: caught
++ 118s planted: the 87.50 card charge in the holding account, asked about: caught
++ 118s Planted problems caught: 3 of 3 (planted in src/sample/template.ts; breaks read from the case file's last list of open balances, the question from what_needs_me)
++ 118s PASS the month ended, signed by a self-confirmed reviewer, with a count of its open items (2 open items, signedBySelfConfirmed: true)
++ 118s PASS the approval page said who reported the entry
++ 119s PASS the chat tells the month's end as signed by a self-confirmed reviewer (signed by a self-confirmed reviewer with 2 open items)
++ 119s case file, in order:
++ 119s   observed episode: {"by":"if1YA7E0BkhoKiNfMVG4NRXlgpPa1i7m","action":"started-by"}
++ 119s   reported claim: {"asOf":"2026-11-30","recon":"R01","account":"10100","balance":"18550.40","document":"sample-R01","pulledAt":"2026-11-30T10:00:00.000Z","fingerprint":"sha256:sa
++ 119s   reported claim: {"asOf":"2026-11-30","recon":"R03","account":"21100","balance":"-990.10","document":"sample-R03","pulledAt":"2026-11-30T10:00:00.000Z","fingerprint":"sha256:sam
++ 119s   reported claim: {"asOf":"2026-11-30","recon":"R04","account":"27100","balance":"-9000.00","document":"sample-R04","pulledAt":"2026-11-30T10:00:00.000Z","fingerprint":"sha256:sa
++ 119s   reported claim: {"asOf":"2026-11-30","recon":"R05","account":"14100","balance":"310.25","document":"sample-R05","pulledAt":"2026-11-30T10:00:00.000Z","fingerprint":"sha256:samp
++ 119s   reported claim: {"asOf":"2026-11-30","recon":"R06","account":"14200","balance":"500.00","document":"sample-R06","pulledAt":"2026-11-30T10:00:00.000Z","fingerprint":"sha256:samp
++ 119s   reported claim: {"asOf":"2026-11-30","recon":"R07","account":"14000","balance":"0.00","document":"sample-R07","pulledAt":"2026-11-30T10:00:00.000Z","fingerprint":"sha256:sample
++ 119s   reported claim: {"asOf":"2026-11-30","recon":"R08","account":"23100","balance":"-1200.00","document":"sample-R08","pulledAt":"2026-11-30T10:00:00.000Z","fingerprint":"sha256:sa
++ 119s   reported claim: {"asOf":"2026-11-30","recon":"R09","account":"24100","balance":"-388.15","document":"sample-R09","pulledAt":"2026-11-30T10:00:00.000Z","fingerprint":"sha256:sam
++ 119s   reported claim: {"asOf":"2026-11-30","recon":"R10","account":"11000","balance":"6400.00","document":"sample-R10","pulledAt":"2026-11-30T10:00:00.000Z","fingerprint":"sha256:sam
++ 119s   reported claim: {"asOf":"2026-11-30","recon":"R11","account":"20000","balance":"-2150.00","document":"sample-R11","pulledAt":"2026-11-30T10:00:00.000Z","fingerprint":"sha256:sa
++ 119s   reported claim: {"asOf":"2026-11-30","recon":"R18","account":"39000","balance":"0.00","document":"sample-R18","pulledAt":"2026-11-30T10:00:00.000Z","fingerprint":"sha256:sample
++ 119s   reported claim: {"asOf":"2026-11-30","recon":"R27","account":"journal-register","balance":"0.00","document":"sample-R27","pulledAt":"2026-11-30T10:00:00.000Z","fingerprint":"sh
++ 119s   observed episode: {"step":"read-books","readAt":"2026-12-19T19:24:54.590Z","adapter":"native-postgres","figures":"observed","accounts":15,"fingerprint":"sha256:dee99a31703d0cfe26
++ 119s   observed episode: {"open":[{"recon":"R01","status":"break","account":"10100","difference":"-420.00"},{"recon":"R03","status":"break","account":"21100","difference":"50.00"}],"ste
++ 119s   inferred claim: {"said":"Not agreed: R01 account 10100: books 17830.40 (observed, read 2026-12-19T19:24:55.034Z), document 18550.40 as of 2026-11-30 (observed, pulled 2026-11-3
++ 119s   reported claim: {"action":"entry-arrived","proposalId":"prop_147"}
++ 119s   observed episode: {"batch":[],"action":"approval-requested","exceptions":["prop_147"]}
++ 119s   confirmed episode: {"by":"if1YA7E0BkhoKiNfMVG4NRXlgpPa1i7m","what":"exception","items":["prop_147"],"action":"approved","selfConfirmed":true}
++ 119s   observed decision: {"action":"post","proposalId":"prop_147","payloadHash":"sha256:34c63f4004bc6e6d17dd15533aacb50d78070e26bc3098c791fb731f13199f42"}
++ 119s   observed episode: {"action":"posted","proposalId":"prop_147"}
++ 119s   confirmed episode: {"by":"if1YA7E0BkhoKiNfMVG4NRXlgpPa1i7m","what":"workpapers","items":["wp_95","wp_96","wp_97","wp_98","wp_99","wp_100","wp_101","wp_102","wp_103","wp_104"],"act
++ 119s   observed episode: {"open":[{"recon":"R01","status":"break","account":"10100","difference":"-420.00"},{"recon":"R03","status":"break","account":"21100","difference":"50.00"}],"ste
++ 120s spent after the run: $0.034713; this run's model calls cost $0.034713 (the firm's own count, at the model's list price)
++ 120s all passed, in 120 s

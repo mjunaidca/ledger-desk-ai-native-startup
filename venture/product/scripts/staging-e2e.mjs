@@ -70,7 +70,7 @@ try {
         // A line in the holding account: the preparer says what it was and names the receipt, as a preparer would.
         const line = q.id.startsWith("line:");
         const said = line ? "Fuel for the service van, the receipt from Sample Fuel Stop shows it." : q.suggestion ? `Yes: ${q.suggestion}` : "Nothing to book for this one.";
-        const r = await tool(mcp, "answer_question", { clientId: CLIENT, month: MONTH, questionId: q.id, answer: said, moveTo: line ? { account: "51100", sha256: RECEIPT } : null, nothingToBook: !line && !q.suggestion });
+        const r = await tool(mcp, "answer_question", { clientId: CLIENT, month: MONTH, questionId: q.id, answer: said, moveTo: line ? { account: "62100", sha256: RECEIPT } : null, nothingToBook: !line && !q.suggestion });
         answeredNow = true;
         log(`answered ${q.id}: "${q.ask.slice(0, 80)}" -> ${r.isError ? "REFUSED " : ""}${(r.structuredContent?.returned ?? "").slice(0, 100)}`);
       }

@@ -1,5 +1,6 @@
 import { type FormEvent, useEffect, useState } from "react";
 import { Months } from "@/components/months";
+import { Packages } from "@/components/packages";
 import { Reviewers } from "@/components/reviewers";
 import { Note, Shell } from "@/components/shell";
 import { Button } from "@/components/ui/button";
@@ -75,6 +76,7 @@ export function Home() {
           <Button type="submit" className="w-full" disabled={busy}>Create firm (you become its owner)</Button>
         </form>
       ) : null}
+      {me && hasRole(me.roles, "reviewer") ? <Packages key={me.firmId} /> : null}
       {activeFirm && !error ? <Months key={activeFirm} roles={me?.roles ?? []} /> : null}
       {me && hasRole(me.roles, "owner") ? <Reviewers key={me.firmId} roles={me.roles} /> : null}
       {me && may(me.roles, "invite_member") ? <Invite /> : null}

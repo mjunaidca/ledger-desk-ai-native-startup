@@ -74,9 +74,11 @@ describe("the usage part on a database that does not have it yet", () => {
   });
 
   it("comes after every part before step 25, and just before step 25's second part", () => {
-    // Was "is the last part" until step 25's second part (the founder's measures, 19 December 2026) came after it.
-    expect(PARTS.at(-2)?.name).toBe(PART);
-    expect(PARTS.at(-1)?.file).toBe("src/usage/schema-2.sql");
+    // Was "is the last part" until step 25's second part (the founder's measures, 19 December 2026) came after it, and
+    // at(-2) until step 26's parts came after both (19 December 2026). Now by position, so a later part changes nothing.
+    const i = PARTS.findIndex((p) => p.name === PART);
+    expect(i).toBe(PARTS.findIndex((p) => p.name === "roles as a list (step 24)") + 1);
+    expect(PARTS[i + 1]?.file).toBe("src/usage/schema-2.sql");
   });
 });
 

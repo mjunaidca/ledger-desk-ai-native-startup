@@ -7,6 +7,7 @@ import { readLink, verifyLink } from "../approval/link";
 import { hasRole } from "../auth/roles";
 import { reviewList } from "../approval/sample";
 import { otherMonth } from "../prove/types";
+import { checkImport } from "../import/package";
 import { changeSince, earlierOf, monthsBack } from "./category";
 import { matchesInBooks, matchesWaiting, MATCH_TEST, monthsToRead } from "./duplicates";
 import { fingerprintOf, isDecimal, sumCents, toCents } from "./money";
@@ -383,7 +384,12 @@ export function createDoorAndSettler(deps: DoorDeps): { door: Door; settler: Set
         // The origin is ours to assign. A read-only export is reported until the reviewer has
         // confirmed that this exact export is the client's books.
         let origin: "observed" | "reported" | "confirmed" = "observed";
-        if (!port.canPost) {
+        // Step 26: a client brought in by a package is reported, on our own ledger too, until the reviewer has
+        // confirmed that exact package as the client's books for the month it was brought in for.
+        const imported = (await store.client(ctx.caller.firmId, req.clientId))?.import;
+        if (imported) {
+          origin = imported.month === req.month && (await store.sourceConfirmed(ctx.caller.firmId, req.clientId, req.month, imported.fingerprint)) ? "confirmed" : "reported";
+        } else if (!port.canPost) {
           // The confirmation is tied to the whole export, so a change in any of its files undoes it.
           origin = (await store.sourceConfirmed(ctx.caller.firmId, req.clientId, req.month, result.meta.sourceFingerprint ?? result.meta.fingerprint)) ? "confirmed" : "reported";
         }
@@ -703,9 +709,63 @@ export function createDoorAndSettler(deps: DoorDeps): { door: Door; settler: Set
         return settle(ctx, p);
       }),
 
+    // Step 26 (the founder's yes of 20 December 2026). Section 21 in order: who and which firm from our own records
+    // (run), the role denied by default, a new client only, the reviewer named checked, the whole package checked; the
+    // decision is recorded (run) before the files are kept by fingerprint and the one database function loads them.
+    importMonth: (caller, req) =>
+      run("import_month", caller, null, async (ctx) => {
+        if (ctx.kind !== "human" || !(hasRole(ctx.roles, "owner") || hasRole(ctx.roles, "admin") || hasRole(ctx.roles, "preparer"))) {
+          throw new Refusal("AUTHORIZATION_DENIED", "Only the firm's owner, an admin or a preparer can bring a client's month in. Nothing was brought in.");
+        }
+        const clientId = typeof req?.clientId === "string" ? req.clientId : "";
+        if (!/^[a-z][a-z0-9_]{2,39}$/.test(clientId) || clientId.startsWith("mock_")) throw new Refusal("VALIDATION_FAILED", "A client ID is 3 to 40 lower-case letters, digits or underscores, and not a sample's. Nothing was brought in.");
+        const clientName = typeof req.clientName === "string" ? req.clientName.trim().slice(0, 120) : "";
+        if (!clientName) throw new Refusal("VALIDATION_FAILED", "Give the client a name. Nothing was brought in.");
+        if (await store.client(ctx.caller.firmId, clientId)) throw new Refusal("CONFLICT", "This firm already has a client with that ID. Nothing was brought in, and no client's books were changed.", { clientId: null });
+        const reviewer = typeof req.reviewerUserId === "string" ? await store.member(ctx.caller.firmId, req.reviewerUserId) : null;
+        if (!reviewer || reviewer.kind !== "human" || !hasRole(reviewer.roles, "reviewer")) throw new Refusal("VALIDATION_FAILED", "The reviewer named is not a reviewer of this firm. Nothing was brought in.");
+        const checked = await checkImport(req.files, req.month);
+        if (!checked.ok) {
+          throw new Refusal("VALIDATION_FAILED", `The package was refused whole, so nothing was kept or loaded. ${checked.problems.length === 1 ? "One problem" : `${checked.problems.length} problems`}: ${checked.problems.slice(0, 10).join(" ")}`, { reason: `package refused: ${checked.problems.length} problem(s)` });
+        }
+        const c = checked.checked;
+        const texts = new Map(req.files.map((f) => [f.name, f.text]));
+        const value = { clientId, month: c.month, fingerprint: `sha256:${c.packageSha256}`, files: c.files.map((f) => ({ ...f })), flags: [...c.flags], totals: { ...c.totals }, reviewerUserId: req.reviewerUserId };
+        return {
+          outcome: "IMPORTED",
+          value,
+          decision: { clientId, reason: `package sha256:${c.packageSha256} for ${c.month}: ${c.files.length} files, reviewer ${req.reviewerUserId}` },
+          after: async (decisionId) => {
+            const fail = async (code: DoorErrorCode, message: string): Promise<DoorErr> => {
+              // The load was refused after the decision: that refusal is recorded too, against the same package.
+              const d = await store.recordDecision({ at: at(), operation: "import_month", callerId: ctx.caller.userId, firmId: ctx.caller.firmId, clientId, ruleIds: [], outcome: "DENY", code, reason: message });
+              return { ok: false, code, retry: RETRY[code] ?? "never", message, decisionId: d.id, requestId: ctx.requestId };
+            };
+            // The evidence first: each file's bytes as they arrived, by fingerprint, so what was loaded can be shown.
+            if (req.keep) {
+              try {
+                await req.keep(c.files.map((f) => ({ name: f.name, sha256: f.sha256, text: texts.get(f.name)! })));
+              } catch {
+                return fail("EVIDENCE_STORE_UNAVAILABLE", "The files could not be kept as evidence, so nothing was loaded. Send the package again.");
+              }
+            }
+            const loaded = await store.loadImport(ctx.caller.firmId, ctx.caller.userId, { clientId, clientName, reviewerUserId: req.reviewerUserId, checked: c }, texts);
+            if (!loaded.ok) return fail(loaded.code === "FAILED" ? "VALIDATION_FAILED" : loaded.code === "NOT_ALLOWED" ? "AUTHORIZATION_DENIED" : "CONFLICT", loaded.message);
+            return { ok: true, outcome: "IMPORTED", value, decisionId, requestId: ctx.requestId };
+          },
+        };
+      }),
+
     confirmSource: (caller, req) =>
       run("confirm_source", caller, req.clientId, async (ctx) => {
         if (ctx.kind !== "human" || !hasRole(ctx.roles, "reviewer")) throw new Refusal("AUTHORIZATION_DENIED", "Only the firm's reviewer can confirm a source.");
+        // Step 26: a package brought in is confirmed as a whole, by its own fingerprint, for its own month.
+        const imported = (await store.client(ctx.caller.firmId, req.clientId))?.import;
+        if (imported) {
+          if (imported.month !== req.month || imported.fingerprint !== req.fingerprint) throw new Refusal("STALE_STATE", "That is not the package on file for this month. Open it again and confirm what you see.");
+          if (await store.sourceConfirmed(ctx.caller.firmId, req.clientId, req.month, imported.fingerprint)) return { outcome: "CONFIRMED", value: { fingerprint: imported.fingerprint } };
+          return { outcome: "CONFIRMED", value: { fingerprint: imported.fingerprint }, after: async () => store.confirmSource(ctx.caller.firmId, req.clientId, req.month, imported.fingerprint, ctx.caller.userId) };
+        }
         const b = books(ctx, req.clientId);
         const now = await (await openBooks(b)).trialBalance(b, req.month);
         if (now.meta.fingerprint !== req.fingerprint) throw new Refusal("STALE_STATE", "That is not the export on file. Read it again and confirm what you see.");

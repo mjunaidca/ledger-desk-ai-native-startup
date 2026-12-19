@@ -5,9 +5,21 @@
 // every entry), that each entry says who reported it, and that every decision and the month's end say "self-confirmed".
 //   LD_FIRM="Made-up Solo Firm 1" node scripts/staging-solo.mjs > ../../step-24-security-review-before-any-user/evidence/staging-deploy/solo-<date>.txt
 // The month's worker calls the model (live Claude, the firm's own budget). Made-up accounts only.
-import { addPasskey, BASE, closeBrowser, PEOPLE, person, signInOrUp, useFirm } from "./staging-people.mjs";
+// Step 26, rehearsal cycle 2 on PRODUCTION (Rehearsal with an AI-played client, not a pilot): with LD_TARGET=production
+// it uses rehearsal firm 2 as it is and never makes a firm there; the practitioner's answer is this script's fixed
+// sentence (Claude playing the made-up practitioner); the approval and signature are the account's virtual passkey
+// (the founder's choice of 20 December 2026). At the end it counts the sample's planted problems the month caught.
+//   LD_TARGET=production LD_PEOPLE=ld-rehearsal-firm2 LD_OWNER=ld-rehearsal-firm2-solo@example.test \
+//     LD_FIRM="Rehearsal Firm 2 (one-person practice, AI-played)" node scripts/staging-solo.mjs 2026-11
+import { addPasskey, BASE, closeBrowser, PEOPLE, person, signInOrUp, TARGET, useFirm } from "./staging-people.mjs";
 
 const FIRM = process.env.LD_FIRM ?? "Made-up Solo Firm";
+/** What the second sample client plants on purpose (src/sample/template.ts): two statement breaks and one charge with no category. */
+const PLANTED = [
+  { what: "bank R01, a parts payment entered twice", recon: "R01", difference: "-420.00" },
+  { what: "card R03, a statement 50.00 apart from the books", recon: "R03", difference: "50.00" },
+  { what: "the 87.50 card charge in the holding account, asked about", question: "line:" },
+];
 const CLIENT = "mock_sample_2";
 const RECEIPT = "b6904be6f4798c51a04d6cd6423d2609319099ff4fae071a14ab7949cef98094";
 const MONTH = process.argv[2] ?? "2026-11";
@@ -31,11 +43,13 @@ async function press(p, page) {
 }
 
 try {
-  log(`Ledger Desk staging, ${BASE}, a firm of one: "${FIRM}", client ${CLIENT}, month ${MONTH}`);
+  log(`Ledger Desk ${TARGET}, ${BASE}, a firm of one: "${FIRM}", client ${CLIENT}, month ${MONTH}`);
+  if (TARGET === "production") log("Rehearsal with an AI-played client, not a pilot. Made-up @example.test people only.");
   const owner = await person(PEOPLE.owner);
   log("owner:", await signInOrUp(owner));
   const firms = JSON.parse((await owner.api("/api/auth/organization/list")).body);
   let firm = firms.find((f) => f.name === FIRM);
+  if (!firm && TARGET === "production") throw new Error(`No firm "${FIRM}" for this person on production, and this script never makes one there. Nothing was run.`);
   if (!firm) {
     const slug = `${FIRM.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-${Math.random().toString(36).slice(2, 8)}`;
     const r = await owner.api("/api/auth/organization/create", { method: "POST", body: JSON.stringify({ name: FIRM, slug }) });
@@ -90,7 +104,7 @@ try {
         // The owner reports the fact, as a person working alone would; the AI drafts the move.
         const line = q.id.startsWith("line:");
         const said = line ? "Fuel for the service van, the receipt from Sample Fuel Stop shows it." : q.suggestion ? `Yes: ${q.suggestion}` : "Nothing to book for this one.";
-        const r = await tool(mcp, "answer_question", { clientId: CLIENT, month: MONTH, questionId: q.id, answer: said, moveTo: line ? { account: "51100", sha256: RECEIPT } : null, nothingToBook: !line && !q.suggestion });
+        const r = await tool(mcp, "answer_question", { clientId: CLIENT, month: MONTH, questionId: q.id, answer: said, moveTo: line ? { account: "62100", sha256: RECEIPT } : null, nothingToBook: !line && !q.suggestion });
         answeredNow = true;
         const returned = r.structuredContent?.returned ?? "";
         log(`answered ${q.id} -> ${r.isError ? "REFUSED " : ""}${returned.slice(0, 120)}`);
@@ -119,6 +133,11 @@ try {
   }
 
   const end = json(await owner.api(path));
+  // The number chosen for the rehearsal cycles: planted problems caught, out of those planted.
+  const open = [...(end.facts ?? [])].reverse().find((f) => Array.isArray(f.body?.open))?.body?.open ?? [];
+  const caught = PLANTED.map((p) => ({ ...p, seen: p.recon ? open.some((o) => o.recon === p.recon && o.status === "break" && o.difference === p.difference) : [...seen].some((id) => id.startsWith(p.question)) }));
+  for (const c of caught) log(`planted: ${c.what}: ${c.seen ? "caught" : "NOT caught"}`);
+  log(`Planted problems caught: ${caught.filter((c) => c.seen).length} of ${PLANTED.length} (planted in src/sample/template.ts; breaks read from the case file's last list of open balances, the question from what_needs_me)`);
   const handOver = [...(end.facts ?? [])].reverse().find((f) => f.body?.step === "hand-over")?.body;
   const items = typeof handOver?.openItems === "number" ? handOver.openItems : null;
   check("the month ended, signed by a self-confirmed reviewer, with a count of its open items", end.matter?.state === "finished" && items !== null && handOver?.signedBySelfConfirmed === true, `${items} open item${items === 1 ? "" : "s"}, signedBySelfConfirmed: ${handOver?.signedBySelfConfirmed}`);
@@ -131,6 +150,9 @@ try {
   const spentAfter = json(await owner.api("/api/v1/spending"));
   log(`spent after the run: $${spentAfter.spentUsd}; this run's model calls cost $${(Number(spentAfter.spentUsd) - Number(spentBefore.spentUsd)).toFixed(6)} (the firm's own count, at the model's list price)`);
   await owner.close();
+} catch (e) {
+  failed++;
+  log(`STOPPED: ${e instanceof Error ? e.message : String(e)}`);
 } finally {
   await closeBrowser();
   log(`${failed ? `${failed} FAILED` : "all passed"}, in ${Math.round((Date.now() - started) / 1000)} s`);

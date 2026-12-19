@@ -32,6 +32,14 @@ export const PARTS = [
   // Step 25, the founder's measures of 19 December 2026: the student-or-friend mark, nudges, who started a month and
   // when an entry was proposed. The first part is already on the dev branch, so this is a part of its own.
   { name: "students' and friends' firms, nudges, who started a month and when an entry was proposed (step 25)", file: "src/usage/schema-2.sql", marker: "SELECT to_regclass('public.usage_nudges') IS NOT NULL AND has_table_privilege('usage_reporter', 'public.usage_nudges', 'SELECT') AS there" },
+  // Step 26, item 6 of the founder's brief: rehearsal firms, left out of every number. Its marker is its last grant.
+  { name: "rehearsal firms (step 26)", file: "src/usage/schema-3.sql", marker: "SELECT CASE WHEN EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema = 'public' AND table_name = 'door_firms' AND column_name = 'rehearsal') THEN has_column_privilege('usage_reporter', 'public.door_firms', 'rehearsal', 'SELECT') ELSE false END AS there" },
+  // Step 26, item 3 of the founder's brief: the feedback intake, one row per item a signed-in person sends, read weekly
+  // by the founder as usage_reporter. Its marker is its last grant.
+  { name: "the feedback intake (step 26)", file: "src/feedback/schema.sql", marker: "SELECT to_regclass('public.feedback_items') IS NOT NULL AND has_table_privilege('usage_reporter', 'public.feedback_items', 'SELECT') AS there" },
+  // Step 26 (the founder's yes of 20 December 2026): a client's month brought in as one checked package, by one
+  // function, with each file's fingerprint, who and when. Its marker is the function the Worker may call.
+  { name: "bringing a client's month in (step 26)", file: "src/import/schema.sql", marker: "SELECT to_regclass('public.door_import_files') IS NOT NULL AND has_function_privilege('ledger_app', 'public.import_client_month(text, text, jsonb, jsonb, jsonb)', 'EXECUTE') AS there" },
 ] as const;
 
 /**

@@ -166,10 +166,10 @@ try {
   check("home page: a failed disconnect never says it worked", (await bad.sees("were not disconnected")) && !(await bad.page.getByText("Disconnected. Claude").count()));
   await bad.context.close();
 
-  const entry = { id: "p1", date: "2026-11-21", memo: "Fuel", vendor: "Sample Fuel Stop", amount: "50.00", currency: "USD", lane: "batch", reasons: [], duplicateOf: null, rule: "C1", lines: [{ account: "51100", amount: "50.00", name: "Fuel" }, { account: "21100", amount: "-50.00", name: "Company card" }] };
+  const entry = { id: "p1", date: "2026-11-21", memo: "Fuel", vendor: "Sample Fuel Stop", amount: "50.00", currency: "USD", lane: "batch", reasons: [], duplicateOf: null, rule: "C1", lines: [{ account: "62100", amount: "50.00", name: "Vehicle fuel" }, { account: "21100", amount: "-50.00", name: "Business credit card" }] };
   const what = { title: "Approve the month's entries: 2026-11, client madeup-hvac-1", clientId: "madeup-hvac-1", lines: ["2 entries wait in this batch:"], entries: [{ ...entry, documents: [{ name: "fuel.jpg", sha256: "a".repeat(64), from: "Sample Owner (client)" }] }, { ...entry, id: "p2", documents: [] }] };
   const a = await open("/approve?link=made-up&decision=approve", { answers: { "/approve/begin": [200, { options: { ...challenge, allowCredentials: [] }, what }] } });
-  check("approval page: the receipt, its sender and the account names are there", (await a.sees("Open the document: fuel.jpg")) && (await a.sees("sent by Sample Owner (client)")) && (await a.sees("51100 Fuel")));
+  check("approval page: the receipt, its sender and the account names are there", (await a.sees("Open the document: fuel.jpg")) && (await a.sees("sent by Sample Owner (client)")) && (await a.sees("62100 Vehicle fuel")));
   check("approval page: the link opens that client's document", (await a.page.getByRole("link", { name: /fuel.jpg/ }).getAttribute("href")) === `/approve/document?client=madeup-hvac-1&sha256=${"a".repeat(64)}`);
   check("approval page: an entry with no document says so", await a.sees("No document is kept with this entry."));
   const style = (text, what) => a.page.getByText(text).first().evaluate((el, w) => getComputedStyle(el)[w], what);

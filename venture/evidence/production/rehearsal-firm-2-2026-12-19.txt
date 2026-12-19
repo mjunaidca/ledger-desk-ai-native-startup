@@ -1,0 +1,11 @@
+# Rehearsal with an AI-played client, not a pilot. Made-up @example.test people only. Sat Dec 19 17:09:38 UTC 2026
+$ LD_TARGET=production LD_PEOPLE=ld-rehearsal-firm2 LD_OWNER=ld-rehearsal-firm2-solo@example.test LD_FIRM="Rehearsal Firm 2 (one-person practice, AI-played)" node scripts/prod-rehearsal-solo.mjs
+17:10:01 owner: made
+17:10:05 firm: made
+17:10:09 owner passkey: added
+17:10:15 roles: ["owner","reviewer"]
+17:10:17 home page says self-confirmed reviewer: true
+17:10:20 sample client (first): Added mock_sample, a made-up client, with made-up books for 2026-11. Everyone in the firm who prepares or reviews work can see it.
+17:10:23 sample client (second): Added mock_sample_2, a made-up client, with made-up books for 2026-11. Everyone in the firm who prepares or reviews work can see it.
+17:10:23 done: the firm "Rehearsal Firm 2 (one-person practice, AI-played)" on https://ledger-desk-prod.mr-junaid-ca.workers.dev
+exit 0

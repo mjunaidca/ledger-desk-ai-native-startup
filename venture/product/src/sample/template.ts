@@ -6,6 +6,12 @@ import type { BooksSeed } from "../dsor/adapters";
 import type { SourceDocument } from "../prove/types";
 import { costTwice, ledgerRows, oneCardBreak, type LedgerRows } from "../db/dev-client";
 
+/**
+ * The sample's equity account: 33000 Retained Earnings in the approved chart (rulebook B2.3). The made-up books keep
+ * all their results there, as the books' only equity line; nothing in the sample is posted to it by the AI.
+ */
+const SAMPLE_EQUITY = "33000";
+
 export const SAMPLE_CLIENT_ID = "mock_sample";
 export const SAMPLE_VENDORS = ["Sample Supply Co", "Sample Fuel Stop"];
 
@@ -28,20 +34,22 @@ function books(month: string): BooksSeed {
     month,
     currency: "USD",
     accounts: [
-      { account: "10100", name: "Operating bank account", balance: "18250.40", currency: "USD" },
+      // Numbers and names from the approved chart (rulebook Part B, B2.1 to B2.7); a "[bank, last four]" kind of
+      // placeholder is left out. test/sample-chart.test.ts holds every account here to that chart.
+      { account: "10100", name: "Operating checking", balance: "18250.40", currency: "USD" },
       { account: "11000", name: "Accounts receivable", balance: "6400.00", currency: "USD" },
-      { account: "14000", name: "Undeposited funds", balance: "0.00", currency: "USD" },
+      { account: "14000", name: "Undeposited Funds", balance: "0.00", currency: "USD" },
       { account: "14100", name: "Processor clearing", balance: "310.25", currency: "USD" },
       { account: "14200", name: "Processor reserves held", balance: "500.00", currency: "USD" },
       { account: "20000", name: "Accounts payable", balance: "-2150.00", currency: "USD" },
-      { account: "21100", name: "Company card", balance: "-940.10", currency: "USD" },
-      { account: "23100", name: "Payroll liabilities", balance: "-1200.00", currency: "USD" },
+      { account: "21100", name: "Business credit card", balance: "-940.10", currency: "USD" },
+      { account: "23100", name: "Payroll liabilities: employee withholdings", balance: "-1200.00", currency: "USD" },
       { account: "24100", name: "Sales tax payable", balance: "-388.15", currency: "USD" },
-      { account: "26100", name: "Vehicle loan", balance: "-9000.00", currency: "USD" },
-      { account: "39000", name: "Opening balance equity", balance: "0.00", currency: "USD" },
-      { account: "30000", name: "Owner's equity and results", balance: "-11782.40", currency: "USD" },
-      { account: "51000", name: "Parts and materials", balance: "0.00", currency: "USD" },
-      { account: "51100", name: "Fuel", balance: "0.00", currency: "USD" },
+      { account: "27100", name: "Vehicle loan", balance: "-9000.00", currency: "USD" },
+      { account: "39000", name: "Opening Balance Equity", balance: "0.00", currency: "USD" },
+      { account: SAMPLE_EQUITY, name: "Retained Earnings", balance: "-11782.40", currency: "USD" },
+      { account: "51100", name: "Job materials and equipment installed", balance: "0.00", currency: "USD" },
+      { account: "62100", name: "Vehicle fuel", balance: "0.00", currency: "USD" },
     ],
     lines: [
       { id: "L1", date: d(3), account: "10100", amount: "-420.00", memo: "Parts", vendor: "Sample Supply Co", cleared: true },
@@ -65,7 +73,7 @@ function statements(month: string): SourceDocument[] {
   return [
     doc("R01", "10100", "18550.40", [{ date: `${month}-28`, amount: "-300.00", memo: "Cheque 1042 not yet cleared", ageDays: 2 }]),
     doc("R03", "21100", "-940.10"),
-    doc("R04", "26100", "-9000.00"),
+    doc("R04", "27100", "-9000.00"),
     doc("R05", "14100", "310.25"),
     doc("R06", "14200", "500.00"),
     doc("R07", "14000", "0.00"),
@@ -82,7 +90,8 @@ function statements(month: string): SourceDocument[] {
 // made-up client whose month has work in it, so a firm (and our own end-to-end run) sees a question, a drafted
 // entry, an approval and a post, not only a signature.
 export const SAMPLE_WORK_CLIENT_ID = "mock_sample_2";
-export const SAMPLE_HOLDING_ACCOUNT = "69999";
+/** 14900 Pending: ask owner, the only holding account for unknown items (rulebook A2.5.2); never "Ask My Accountant". */
+export const SAMPLE_HOLDING_ACCOUNT = "14900";
 /** The made-up receipt for the line in the holding account. Its fingerprint is checked against its words in a test. */
 export const SAMPLE_RECEIPT = {
   name: "sample-fuel-receipt.txt",
@@ -96,11 +105,14 @@ function workBooks(month: string): BooksSeed {
   return {
     ...b,
     books: { firmId: "", clientId: SAMPLE_WORK_CLIENT_ID },
-    // The charge is a cost of the month, so the owner's equity and results carry it: the books still balance.
-    accounts: [...b.accounts.map((x) => (x.account === "30000" ? { ...x, balance: "-11869.90" } : x)), { account: SAMPLE_HOLDING_ACCOUNT, name: "Ask my accountant (holding)", balance: "87.50", currency: "USD" }],
+    // The card's -940.10 already holds the charge (its line L5), so the card and every statement stay as in the first
+    // sample. The charge waits in 14900, an asset, not yet a cost: 87.50 more debit there is held against 87.50 more
+    // credit in equity (-11782.40 - 87.50 = -11869.90), so the books still balance. Moving it to 62100 Vehicle fuel
+    // (rule D3.16) makes it a cost of the month.
+    accounts: [...b.accounts.map((x) => (x.account === SAMPLE_EQUITY ? { ...x, balance: "-11869.90" } : x)), { account: SAMPLE_HOLDING_ACCOUNT, name: "Pending: ask owner", balance: "87.50", currency: "USD" }],
     lines: [
       ...b.lines,
-      // A card charge nobody categorized: in the holding account, which must be empty at the close (B3).
+      // A card charge nobody categorized: in 14900, which is listed item by item at every close (B2.1, A2.5.2).
       { id: "L4", date: `${month}-14`, account: SAMPLE_HOLDING_ACCOUNT, amount: "87.50", memo: "Card charge, no category", vendor: "Sample Fuel Stop", cleared: true },
       { id: "L5", date: `${month}-14`, account: "21100", amount: "-87.50", memo: "Card charge, no category", vendor: "Sample Fuel Stop", cleared: true },
     ],
@@ -112,7 +124,7 @@ export function sampleWorkClient(now: Date): { month: string; rows: LedgerRows &
   const month = lastMonth(now);
   return {
     month,
-    rows: { ...ledgerRows(costTwice(workBooks(month))), documents: [{ name: SAMPLE_RECEIPT.name, sha256: SAMPLE_RECEIPT.sha256 }] },
+    rows: { ...ledgerRows(costTwice(workBooks(month), SAMPLE_EQUITY), SAMPLE_EQUITY), documents: [{ name: SAMPLE_RECEIPT.name, sha256: SAMPLE_RECEIPT.sha256 }] },
     settings: { adapter: "native-postgres", knownVendors: SAMPLE_VENDORS, holdingAccounts: [SAMPLE_HOLDING_ACCOUNT], madeUpStatements: oneCardBreak(statements(month)), sample: true },
   };
 }
@@ -122,7 +134,7 @@ export function sampleClient(now: Date): { month: string; rows: LedgerRows; sett
   const month = lastMonth(now);
   return {
     month,
-    rows: ledgerRows(costTwice(books(month))),
+    rows: ledgerRows(costTwice(books(month), SAMPLE_EQUITY), SAMPLE_EQUITY),
     settings: { adapter: "native-postgres", knownVendors: SAMPLE_VENDORS, madeUpStatements: oneCardBreak(statements(month)), sample: true },
   };
 }
@@ -130,4 +142,6 @@ export function sampleClient(now: Date): { month: string; rows: LedgerRows; sett
 // Assumed by Claude:
 // - The same made-up books as the tests' kit (test/kit.ts), moved to last month, plus the two troubles the
 //   dev script can add (--cost-twice, --card-break), so the sample shows an exception and a break.
+// - 19 December 2026 (the founder: "fix all five now"): the sample's chart moved to the approved chart's numbers
+//   and names. The kit's own chart (test/kit.ts) still has the old ones; only the sample changed.
 // - "Last month" is counted in UTC; a firm far from UTC may see the month change a few hours early or late.

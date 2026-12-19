@@ -50,7 +50,7 @@ As it happened on staging, with times from the run's start:
 | --- | --- | --- | --- |
 | 8 s | Owner | Tries to start the month | Refuses: "Your role cannot do this." |
 | 10 s | **Preparer** | Presses **Start 2026-11** on the home page (or asks in the chat) | Starts the month: reads the books, proves the balances against the statements (two do not agree: bank −420.00, card 50.00), and finds a card charge of 87.50 sitting in a holding account |
-| 48 s | **Preparer** | Answers the worker's question in the chat: "Fuel for the service van, the receipt from Sample Fuel Stop shows it" | Drafts the entry that moves 87.50 from the holding account to Fuel (rule D3.16), with the receipt as evidence, and waits for the reviewer. Nothing is posted. |
+| 48 s | **Preparer** | Answers the worker's question in the chat: "Fuel for the service van, the receipt from Sample Fuel Stop shows it" | Drafts the entry that moves 87.50 from the holding account to the fuel account (rule D3.16; 62100 Vehicle fuel since 19 December 2026, when the sample's chart was matched to the rulebook; this run used the old sample's 51100 "Fuel"), with the receipt as evidence, and waits for the reviewer. Nothing is posted. |
 | 104 s | Preparer | Opens the reviewer's approval link | Refuses: "This link was made for another reviewer." |
 | 118 s | **Reviewer** | Opens the approval page, reads the entry and the receipt, presses **Approve** and touches their passkey | Records the approval as the reviewer's, then posts the entry to the books |
 | 123 s | Reviewer | Opens the same link again | "This link was already used, or the month has moved on." Nothing is approved twice. |

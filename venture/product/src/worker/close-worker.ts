@@ -36,6 +36,8 @@ import { aboutMonth } from "../month/for-person";
 import { documentBlocks } from "./document-blocks";
 import { CLOSE_INSTRUCTIONS } from "./instructions";
 import { type CallIn, costMicros, type EntryLink, type JobKind, type JobRow, logJob, monthJobId } from "../usage/usage";
+import { type FeedbackStore, memoryFeedback } from "../feedback/feedback";
+import { postgresFeedback } from "../feedback/postgres-feedback";
 
 /** One model call, as Pi stored it in the transcript (step 25). */
 export interface ModelCall {
@@ -70,6 +72,8 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
   private faux = fauxProvider({ provider: "recorded", models: [{ id: "recorded-claude" }] });
   private dev: DevState | undefined;
   private recordsSql: RecordsConnection | undefined;
+  /** Step 26: feedback items, in Postgres when the database is bound; otherwise kept in this object for its life (the stand-in). */
+  private feedbackStore: FeedbackStore | undefined;
   private dbMeter: Meter = { transactions: 0, queries: 0, ms: 0, connections: 0 };
 
   harness = new PiHarness({
@@ -132,6 +136,12 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
     this.recordsSql ??= recordsOver(url, this.dbMeter);
     return this.recordsSql;
   }
+  /** Step 26: where send_feedback keeps an item. The firm is each transaction's own, from the person speaking. */
+  private feedback(): FeedbackStore {
+    const records = this.records();
+    this.feedbackStore ??= records ? postgresFeedback(records) : memoryFeedback();
+    return this.feedbackStore;
+  }
   /** Every entry proposed for this conversation's client and month. */
   private async proposals() {
     const w = this.world();
@@ -186,7 +196,8 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
         // A call that was cut off had passed this already, and its entry may be recorded: it carries on.
         // The month this conversation is about: the month's own worker, or the desk a signed-in person opened.
         const about = month ?? desk;
-        const no = about && !def.readOnly && def.name !== "start_month" && !before ? await this.refusedByMonth(about, args) : undefined;
+        // A tool that names no client (step 26: send_feedback) is not the month's to refuse.
+        const no = about && !def.readOnly && !def.firmWide && def.name !== "start_month" && !before ? await this.refusedByMonth(about, args) : undefined;
         const running = about ? aboutMonth(this.coordinatorOf(about), about, this.jobNow) : undefined;
         if (no) return { output: [{ type: "text", text: no }] };
         sql.exec("INSERT INTO tool_calls (call_id, seq, name, runs) VALUES (?, (SELECT coalesce(max(seq), 0) + 1 FROM tool_calls), ?, 1) ON CONFLICT(call_id) DO UPDATE SET runs = runs + 1", attemptId, def.name);
@@ -212,6 +223,7 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
           // What the month's own worker drafts is the month's own work, so nobody needs telling.
           ...(running && !this.isMonthsOwn() ? { drafted: running.drafted } : {}),
           // C+: a person starts the month's Workflow from the chat; the role and assignment are read again first.
+          feedback: this.feedback(),
           ...(!month && this.env.MONTHLY_CLOSE ? { startMonth: (clientId: string, m: string) => startMonthAs({ store: w.store, start: (key, by) => startMonthIn(this.env, key, by) }, this.speaker() ?? w.world.conversationCaller, clientId, m) } : {}),
         };
         const result: ToolResult = await runTool(def, ctx, args);

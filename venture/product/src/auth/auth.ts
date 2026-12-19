@@ -84,7 +84,12 @@ function firmToConnect(session: unknown): string | undefined {
   return firm;
 }
 
+let built = 0;
+/** How many times this copy of the Worker has built Better Auth (step 26: once, not on every request; test/app.test.ts). */
+export const authsBuilt = () => built;
+
 export function createAuth(o: AuthOptions) {
+  built += 1;
   const changed = async (firmId: string | undefined) => {
     if (firmId) await o.membership?.changed(firmId);
   };

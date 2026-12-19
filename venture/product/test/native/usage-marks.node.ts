@@ -90,8 +90,9 @@ describe("the second usage part", () => {
     expect(await setUp()).toContain(`${PART}: already there`);
   });
 
-  it("is the last part", () => {
-    expect(PARTS.at(-1)?.name).toBe(PART);
+  // Was "is the last part" until step 26's parts came after it (19 December 2026). Now by position.
+  it("comes right after the first usage part", () => {
+    expect(PARTS[PARTS.findIndex((p) => p.file === "src/usage/schema.sql") + 1]?.name).toBe(PART);
   });
 });
 
@@ -148,8 +149,8 @@ describe("students' and friends' firms: a mark on the firm record that only the 
     await owner(d, (c) => markFirm(c, FIRM_B, true));
     const list = await owner(d, (c) => firmsAndMarks(c));
     expect(list).toEqual([
-      { firmId: FIRM_A, name: null, studentOrFriend: false },
-      { firmId: FIRM_B, name: null, studentOrFriend: true },
+      { firmId: FIRM_A, name: null, studentOrFriend: false, rehearsal: false },
+      { firmId: FIRM_B, name: null, studentOrFriend: true, rehearsal: false },
     ]);
   });
 });

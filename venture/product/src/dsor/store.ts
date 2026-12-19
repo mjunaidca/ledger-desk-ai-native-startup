@@ -6,6 +6,7 @@ import { hasRole, rolesOf } from "../auth/roles";
 import { DEFAULT_MATCH_WINDOW_DAYS, LIVE } from "./duplicates";
 import type { AdapterName, DecisionRecord, DocumentInput, IntentRecord, Proposal, ProposalState, Role } from "./types";
 import type { Workpaper } from "../prove/types";
+import type { ImportLoad, ImportLoaded, ImportedFrom } from "../import/load";
 
 export interface FirmSeed {
   firmId: string;
@@ -21,6 +22,8 @@ export interface FirmSeed {
     mappingCheckAccounts?: [string, string, string];
     /** Which of this client's accounts each reconciliation proves, by reconciliation ID. Set by the firm, never by a document. */
     reconAccounts?: Record<string, string>;
+    /** Step 26: set by the database when the client was brought in by a package (src/import/schema.sql). */
+    import?: ImportedFrom;
     /** The accounts that must be empty at the close (rulebook B3), as this client's books name them. */
     holdingAccounts?: string[];
     /** Accounts corrected through a form, never by a journal (rulebook D3.16), besides receivables and payables. */
@@ -138,7 +141,7 @@ export interface DoorStore {
   firm(firmId: string): Promise<{ exceptionLimit: string } | null>;
   /** The person's roles in our own records, read through rolesOf (src/auth/roles.ts). */
   member(firmId: string, userId: string): Promise<{ roles: Role[]; kind: "human" | "ai" } | null>;
-  client(firmId: string, clientId: string): Promise<{ adapter: AdapterName; knownVendors: string[]; mappingCheckAccounts: [string, string, string]; reconAccounts: Record<string, string>; holdingAccounts: string[]; formOnlyAccounts: string[]; matchWindowDays: number; rulebookSettings: Record<string, string>; knownFacts: string[] } | null>;
+  client(firmId: string, clientId: string): Promise<{ adapter: AdapterName; knownVendors: string[]; mappingCheckAccounts: [string, string, string]; reconAccounts: Record<string, string>; holdingAccounts: string[]; formOnlyAccounts: string[]; matchWindowDays: number; rulebookSettings: Record<string, string>; knownFacts: string[] ; import?: ImportedFrom } | null>;
   /** The firm's clients that have a closing day, for the schedule. */
   closeDays(firmId: string): Promise<Array<{ clientId: string; closeDay: number }>>;
   assigned(firmId: string, userId: string, clientId: string): Promise<boolean>;
@@ -159,6 +162,8 @@ export interface DoorStore {
   sourceConfirmed(firmId: string, clientId: string, month: string, fingerprint: string): Promise<boolean>;
   confirmMapping(firmId: string, clientId: string, mappingFingerprint: string, by: string): Promise<void>;
   mappingConfirmed(firmId: string, clientId: string, mappingFingerprint: string): Promise<boolean>;
+  /** Step 26: loads a checked package as a new client, all or nothing, with who and when from the records themselves. */
+  loadImport(firmId: string, userId: string, load: ImportLoad, texts?: ReadonlyMap<string, string>): Promise<ImportLoaded>;
   saveDocument(firmId: string, clientId: string, doc: DocumentInput, sentBy?: string): Promise<StoredDocument>;
   /** The earlier document with the same contents that was already used for an entry, if any. */
   documentBySha(firmId: string, clientId: string, sha256: string): Promise<StoredDocument | null>;
@@ -196,6 +201,8 @@ export function memoryStore(saved?: unknown): DoorStore & { dump(): unknown } {
   // `saved` is an earlier dump(): the development worker keeps the store across a restart this way.
   const from = (saved ? copy(saved) : {}) as Partial<{ firms: Map<string, FirmSeed>; decisions: DecisionRecord[]; intents: IntentRecord[]; proposals: Map<string, StoredProposal>; keys: Map<string, { hash: string; proposalId: string }>; approvals: Map<string, Approval>; transitions: Array<{ proposalId: string; from: ProposalState; to: ProposalState; actor: string; cause: string }>; confirmed: Set<string>; documents: StoredDocument[]; questions: Array<SavedQuestion & { firmId: string }>; workpapers: Map<string, Workpaper & { firmId: string }>; seq: number }>;
   const firms = from.firms ?? new Map<string, FirmSeed>();
+  const imported = new Map<string, { packages: Set<string>; files: Set<string> }>();
+  const isEmptyList = (text: string | undefined) => text !== undefined && text.split(/\r?\n/).filter((l) => l.trim() && !l.startsWith("#")).length <= 1;
   const decisions: DecisionRecord[] = from.decisions ?? [];
   const intents: IntentRecord[] = from.intents ?? [];
   const proposals = from.proposals ?? new Map<string, StoredProposal>();
@@ -253,7 +260,7 @@ export function memoryStore(saved?: unknown): DoorStore & { dump(): unknown } {
     },
     async client(firmId, clientId) {
       const c = firms.get(firmId)?.clients.find((x) => x.clientId === clientId);
-      return c ? { adapter: c.adapter, knownVendors: [...c.knownVendors], mappingCheckAccounts: c.mappingCheckAccounts ?? ["10100", "11000", "20000"], reconAccounts: { ...(c.reconAccounts ?? {}) }, holdingAccounts: [...(c.holdingAccounts ?? [])], formOnlyAccounts: [...(c.formOnlyAccounts ?? [])], matchWindowDays: c.matchWindowDays ?? DEFAULT_MATCH_WINDOW_DAYS, rulebookSettings: { ...(c.rulebookSettings ?? {}) }, knownFacts: [...(c.knownFacts ?? [])] } : null;
+      return c ? { ...(c.import ? { import: structuredClone(c.import) } : {}), adapter: c.adapter, knownVendors: [...c.knownVendors], mappingCheckAccounts: c.mappingCheckAccounts ?? ["10100", "11000", "20000"], reconAccounts: { ...(c.reconAccounts ?? {}) }, holdingAccounts: [...(c.holdingAccounts ?? [])], formOnlyAccounts: [...(c.formOnlyAccounts ?? [])], matchWindowDays: c.matchWindowDays ?? DEFAULT_MATCH_WINDOW_DAYS, rulebookSettings: { ...(c.rulebookSettings ?? {}) }, knownFacts: [...(c.knownFacts ?? [])] } : null;
     },
     async closeDays(firmId) {
       return (firms.get(firmId)?.clients ?? []).flatMap(({ clientId, closeDay }) => (closeDay === undefined ? [] : [{ clientId, closeDay }]));
@@ -332,6 +339,30 @@ export function memoryStore(saved?: unknown): DoorStore & { dump(): unknown } {
       confirmed.add(["mapping", firmId, clientId, mappingFingerprint].join("|"));
     },
     mappingConfirmed: async (firmId, clientId, mappingFingerprint) => confirmed.has(["mapping", firmId, clientId, mappingFingerprint].join("|")),
+    // Step 26: the same rules as import_client_month (src/import/schema.sql), for the tests that run without Postgres.
+    async loadImport(firmId, userId, load, texts = new Map()) {
+      write();
+      const firm = firms.get(firmId);
+      const me = firm?.members.find((m) => m.userId === userId && m.kind === "human");
+      const roles = me ? rolesOf(me.roles) : [];
+      if (!firm || !(hasRole(roles, "owner") || hasRole(roles, "admin") || hasRole(roles, "preparer"))) return { ok: false, code: "NOT_ALLOWED", message: "Only the firm's owner, an admin or a preparer can bring a client's month in. Nothing was brought in." };
+      if (!/^[a-z][a-z0-9_]{2,39}$/.test(load.clientId) || load.clientId.startsWith("mock_")) return { ok: false, code: "BAD_CLIENT", message: "A client ID is 3 to 40 lower-case letters, digits or underscores, and not a sample's. Nothing was brought in." };
+      const reviewer = firm.members.find((m) => m.userId === load.reviewerUserId && m.kind === "human");
+      if (!reviewer || !hasRole(rolesOf(reviewer.roles), "reviewer")) return { ok: false, code: "NO_REVIEWER", message: "The reviewer named is not a reviewer of this firm. Nothing was brought in." };
+      const done = imported.get(firmId) ?? { packages: new Set<string>(), files: new Set<string>() };
+      if (done.packages.has(load.checked.packageSha256)) return { ok: false, code: "PACKAGE_SEEN", message: "This package was already brought in (earlier). Nothing was changed." };
+      const again = load.checked.files.find((f) => f.kind !== "chart" && !isEmptyList(texts.get(f.name)) && done.files.has(f.sha256));
+      if (again) return { ok: false, code: "FILE_SEEN", message: `${again.name} was already brought in, in an earlier package. Nothing was changed.` };
+      if (firm.clients.some((c) => c.clientId === load.clientId)) return { ok: false, code: "CLIENT_EXISTS", message: "This firm already has a client with that ID. Nothing was brought in, and no client's books were changed." };
+      const ai = `ai-${load.clientId}`;
+      firm.clients.push({ clientId: load.clientId, adapter: "native-postgres", knownVendors: [], reconAccounts: { ...load.checked.reconAccounts }, holdingAccounts: [...load.checked.holdingAccounts], import: { files: load.checked.files.map(({ name, sha256, bytes }) => ({ name, sha256, bytes })), flags: [...load.checked.flags], totals: { ...load.checked.totals }, fingerprint: `sha256:${load.checked.packageSha256}`, month: load.checked.month, by: userId, at: new Date().toISOString() } });
+      if (!firm.members.some((m) => m.userId === ai)) firm.members.push({ userId: ai, roles: ["preparer"], kind: "ai" });
+      for (const u of new Set([ai, userId, load.reviewerUserId])) firm.assignments.push({ userId: u, clientId: load.clientId });
+      done.packages.add(load.checked.packageSha256);
+      for (const f of load.checked.files) if (f.kind !== "chart" && !isEmptyList(texts.get(f.name))) done.files.add(f.sha256);
+      imported.set(firmId, done);
+      return { ok: true };
+    },
     async saveDocument(firmId, clientId, doc, sentBy) {
       write();
       const rec: StoredDocument = { documentId: id("doc"), firmId, clientId, sha256: doc.sha256, name: doc.name, ...(sentBy ? { sentBy } : {}) };

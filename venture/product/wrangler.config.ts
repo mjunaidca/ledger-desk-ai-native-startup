@@ -1,11 +1,11 @@
 // Build settings for the Worker (cloudflare.config.ts holds the Worker's own settings). Experimental in Wrangler;
 // read 14 December 2026 from node_modules/wrangler/wrangler-dist/experimental-config.d.mts.
-// In staging the sign-in screens (web/, React + Vite + shadcn, the founder's pick G = c) are built first and
+// In staging and production (step 26) the sign-in screens (web/, React + Vite + shadcn, the founder's pick G = c) are built first and
 // served by the same Worker as static files. Other modes (local dev, the tests) have no screens.
 import { defineWranglerConfig } from "wrangler/experimental-config";
 
 export default defineWranglerConfig(({ mode }) =>
-  mode === "staging" ? { build: { command: "npm --prefix web run build" }, assetsDirectory: "./web/dist" } : {},
+  mode === "staging" || mode === "production" ? { build: { command: "npm --prefix web run build" }, assetsDirectory: "./web/dist" } : {},
 );
 
 // Assumed by Claude:

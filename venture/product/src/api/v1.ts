@@ -18,6 +18,7 @@ import type { TouchOptions } from "../channels/link-touch";
 import { type Action, may } from "../auth/roles";
 import type { Resolved } from "../auth/tenant";
 import type { Caller } from "../dsor/types";
+import type { TouchedImports } from "../import/touched";
 import type { MonthBrief, MonthKey } from "../month/contract";
 import type { CloseReply } from "../worker/contract";
 
@@ -48,7 +49,13 @@ export interface ApiDeps {
   confirmChannel(caller: Caller, channel: "whatsapp" | "telegram", code: string, number: string, touch: unknown): Promise<{ ok: true } | { ok: false; reason: string }>;
   /** The person's own conversation about one client's month (CloseWorker.askAsIn). */
   chat(caller: Caller, desk: { clientId: string; month: string }, conversation: string, input: { text: string; requestId: string }): Promise<CloseReply>;
+  /** Step 26: bringing a client's month in as a package, and confirming it (src/import/touched.ts). Unset: no such route. */
+  imports?: Pick<TouchedImports, "bringIn" | "show" | "confirm">;
 }
+
+/** Step 26: a package is up to 256,000 bytes of files (src/import/package.ts); JSON adds a little to that. */
+const IMPORT_BODY_LIMIT = 400_000;
+const DOOR_STATUS: Record<string, 400 | 401 | 403 | 404 | 409> = { AUTHENTICATION_REQUIRED: 401, AUTHORIZATION_DENIED: 403, VALIDATION_FAILED: 400, RESOURCE_NOT_FOUND: 404, TOUCH_NEEDED: 403, NO_CONFIRMED_PASSKEY: 403 };
 
 const MONTH = /^\d{4}-(0[1-9]|1[0-2])$/;
 const ID = /^[A-Za-z0-9_-]{1,64}$/;
@@ -56,9 +63,11 @@ const json = (status: number, body: unknown) => Response.json(body, { status, he
 const refuse = (status: 400 | 401 | 403 | 404 | 409 | 429, error: string) => json(status, { error });
 
 export function apiV1(deps: ApiDeps): { handle(request: Request): Promise<Response | null> } {
-  async function bodyOf(request: Request): Promise<Record<string, unknown> | Response> {
+  async function bodyOf(request: Request, limit = 64_000): Promise<Record<string, unknown> | Response> {
+    const declared = Number(request.headers.get("content-length") ?? "0");
+    if (declared > limit * 4) return refuse(400, "Too much was sent.");
     const text = await request.text();
-    if (text.length > 64_000) return refuse(400, "Too much was sent.");
+    if (text.length > limit) return refuse(400, "Too much was sent.");
     if (!text) return {};
     try {
       const v: unknown = JSON.parse(text);
@@ -94,6 +103,9 @@ export function apiV1(deps: ApiDeps): { handle(request: Request): Promise<Respon
         : method === "POST" && parts.length === 2 && parts[0] === "channels" && parts[1] === "confirm" ? "confirm"
         : method === "GET" && parts.length === 1 && parts[0] === "channels" ? "channels"
         : method === "POST" && parts.length === 2 && parts[0] === "channels" && parts[1] === "unlink" ? "unlink"
+        : method === "POST" && parts.length === 1 && parts[0] === "imports" && deps.imports ? "import"
+        : method === "GET" && parts.length === 2 && parts[0] === "imports" && deps.imports ? "import_show"
+        : method === "POST" && parts.length === 3 && parts[0] === "imports" && parts[2] === "confirm" && deps.imports ? "import_confirm"
         : null;
       if (!route) return refuse(404, "No such route.");
       // A cookie travels with a press from any website; only our own pages may press.
@@ -144,6 +156,41 @@ export function apiV1(deps: ApiDeps): { handle(request: Request): Promise<Respon
         return refuse(409, r.reason === "taken" ? "That number is linked to someone else." : "That code is wrong or has run out. Write to us again for a new one.");
       }
 
+      // Step 26: a client's month brought in as one package, then confirmed by the client's reviewer with a passkey touch.
+      if (deps.imports && (route === "import" || route === "import_show" || route === "import_confirm")) {
+        const imports = deps.imports;
+        const doorSays = (r: { ok: false; code: string; message: string }) => (r.code === "EVIDENCE_STORE_UNAVAILABLE" ? json(503, { error: r.message }) : refuse(DOOR_STATUS[r.code] ?? 409, r.message));
+        if (route === "import") {
+          const no = await allowed(caller, "import_month");
+          if (no) return no;
+          const body = await bodyOf(request, IMPORT_BODY_LIMIT);
+          if (body instanceof Response) return body;
+          const { clientId, clientName, month, reviewerUserId, files } = body;
+          const fileList = Array.isArray(files) && files.length <= 40 && files.every((f) => f && typeof f === "object" && typeof (f as { name?: unknown }).name === "string" && typeof (f as { text?: unknown }).text === "string") ? (files as Array<{ name: string; text: string }>) : null;
+          if (typeof clientId !== "string" || typeof clientName !== "string" || typeof month !== "string" || !MONTH.test(month) || typeof reviewerUserId !== "string" || !ID.test(reviewerUserId) || !fileList) {
+            return refuse(400, "Send the client's ID and name, the month as YYYY-MM, the reviewer's ID and the files (up to 40, each a name and its text). Nothing was brought in.");
+          }
+          const r = await imports.bringIn(caller, { clientId, clientName, month, reviewerUserId, files: fileList.map((f) => ({ name: f.name, text: f.text })) });
+          return r.ok ? json(201, r.value) : doorSays(r);
+        }
+        const clientId = decodeURIComponent(parts[1] ?? "");
+        if (!ID.test(clientId)) return refuse(400, "Name a client.");
+        if (route === "import_show") {
+          const no = await allowed(caller, "month_status", clientId);
+          if (no) return no;
+          const shown = await imports.show(caller, clientId);
+          return shown ? json(200, shown) : refuse(404, "Nothing was brought in for this client.");
+        }
+        const no = await allowed(caller, "confirm_source", clientId);
+        if (no) return no;
+        const body = await bodyOf(request);
+        if (body instanceof Response) return body;
+        const { month, fingerprint, touch } = body;
+        if (typeof month !== "string" || !MONTH.test(month) || typeof fingerprint !== "string" || !/^sha256:[0-9a-f]{64}$/.test(fingerprint)) return refuse(400, "Name the month as YYYY-MM and the package's fingerprint. Nothing was confirmed.");
+        const r = await imports.confirm(caller, { clientId, month, fingerprint, touch });
+        return r.ok ? json(200, { confirmed: true, fingerprint: r.value.fingerprint }) : doorSays(r);
+      }
+
       if (route === "chat") {
         const body = await bodyOf(request);
         if (body instanceof Response) return body;
@@ -173,6 +220,7 @@ export function apiV1(deps: ApiDeps): { handle(request: Request): Promise<Respon
         const no = await allowed(caller, "start_month", clientId);
         if (no) return no;
         const r = await deps.start(caller, clientId, month);
+        if (!r.started && r.reason === "source_not_confirmed") return refuse(409, "The month did not start: its package is not yet confirmed by the client's reviewer. Nothing was started.");
         return r.started ? json(202, r) : refuse(r.reason === "not_allowed" ? 403 : 409, `The month did not start: ${r.reason}.`);
       }
       // route === "links"

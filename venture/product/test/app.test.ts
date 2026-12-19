@@ -5,6 +5,7 @@
 import { env } from "cloudflare:workers";
 import { describe, expect, it } from "vitest";
 import { appFromEnv, CORE_SETTINGS, channelsOn, composeApp, outboundFetch } from "../src/app";
+import { authsBuilt } from "../src/auth/auth";
 import worker from "../src/index";
 
 const ORIGIN = "https://ledger-desk-dev.example.workers.dev";
@@ -81,6 +82,23 @@ describe("each channel is on only with all of its own settings", () => {
   });
   it("both off without speech to text (a voice note must have its words saved)", () => {
     expect(channelsOn(full({ AI: undefined }))).toEqual({ whatsapp: false, telegram: false });
+  });
+});
+
+describe("sign-in is built once per copy of the Worker, not on every request (step 26)", () => {
+  // Measured 19 December 2026: rebuilding Better Auth was about half of an everyday call's CPU, and the Workers Free
+  // plan allows 10 ms a request. src/index.ts makes a new app object for every request, as here.
+  it("two requests, each through its own app object, build Better Auth at most once", async () => {
+    const before = authsBuilt();
+    await appFromEnv(full(), ctx)!.handle(get("/api/v1/nothing-here"));
+    await appFromEnv(full(), ctx)!.handle(get("/api/v1/nothing-here"));
+    expect(authsBuilt() - before).toBeLessThanOrEqual(1);
+  });
+  it("a new owner list builds a new one, so a firm owner added or removed counts at once", async () => {
+    await appFromEnv(full(), ctx)!.handle(get("/api/v1/nothing-here"));
+    const before = authsBuilt();
+    await appFromEnv(full({ FIRM_OWNERS: "someone-new@example.test" }), ctx)!.handle(get("/api/v1/nothing-here"));
+    expect(authsBuilt() - before).toBe(1);
   });
 });
 

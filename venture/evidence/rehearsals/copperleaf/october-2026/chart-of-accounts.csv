@@ -1,0 +1,31 @@
+# Synthetic, made for the Ledger Desk rehearsal. Not Copperleaf's books or anyone's real records. Built by make-october.mjs.
+Account,Name,Type,Note
+10100,Operating checking,Bank,
+11000,Accounts receivable,Accounts receivable (A/R),
+12100,Materials stock,Other Current Assets,"Flag: 12100 is the chart's materials stock; a distributor's stock for sale is a larger, different thing. For the expert."
+14000,Undeposited Funds,Other Current Assets,
+14100,Processor clearing,Other Current Assets,
+14200,Processor reserves held,Other Current Assets,
+14900,Pending: ask owner,Other Current Assets,Copperleaf's policy 8.1 calls this its unallocated payments account
+15100,Vehicles,Fixed Assets,Delivery vans
+16100,Accumulated depreciation: vehicles,Fixed Assets,
+20000,Accounts payable,Accounts payable (A/P),
+21100,Business credit card,Credit Card,
+23100,Payroll liabilities: employee withholdings,Other Current Liabilities,
+23200,Payroll liabilities: employer payroll taxes,Other Current Liabilities,
+24100,Sales tax payable,Other Current Liabilities,"Copperleaf's invoices show no sales tax, so it is nil here (assumed)"
+27100,Vehicle loan,Long Term Liabilities,
+32100,Common stock,Equity,Assumed a corporation; Copperleaf's files do not say
+33000,Retained Earnings,Equity,
+39000,Opening Balance Equity,Equity,
+40500,Equipment and parts sales without installation,Income,Flag: the approved chart is for trades contractors; a distributor's product sales have no base account of their own (B2.4). For the expert.
+51100,Job materials and equipment installed,Cost of Goods Sold,Flag: the approved chart has job cost (B2.5) but no cost of goods sold for a distributor; B4.1.6 bars a new base account without a rule change. For the expert.
+60200,Bank charges,Expenses,
+60300,Card processing fees,Expenses,
+60400,Software and subscriptions,Expenses,
+61200,Office and administrative wages,Expenses,"Flag: all 45 staff (warehouse, drivers, office) put here because the chart has no distributor labor account. For the expert."
+61400,Employer payroll taxes: overhead,Expenses,
+62100,Vehicle fuel,Expenses,
+63100,Rent,Expenses,
+63200,Utilities,Expenses,
+71100,Interest expense,Other Expense,

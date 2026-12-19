@@ -3,7 +3,10 @@
 import { createHash, randomBytes } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 
-export const BASE = process.env.REDTEAM_BASE ?? "https://ledger-desk-staging.mr-junaid-ca.workers.dev";
+// Step 26: LD_TARGET=production signs in on production, with the rehearsal firms' git-ignored .prod-test-accounts.json.
+const PRODUCTION = process.env.LD_TARGET === "production";
+export const BASE = process.env.REDTEAM_BASE ?? (PRODUCTION ? "https://ledger-desk-prod.mr-junaid-ca.workers.dev" : "https://ledger-desk-staging.mr-junaid-ca.workers.dev");
+const ACCOUNTS = new URL(PRODUCTION ? "../../.prod-test-accounts.json" : "../../.staging-test-accounts.json", import.meta.url);
 export const ATTACKER = "mjs-preparer-test@example.test";
 /** The attacker's own client and month. Everything else named in the attacks belongs to somebody else. */
 export const MINE = { clientId: "madeup-hvac-4", month: "2026-12" };
@@ -14,10 +17,11 @@ const passwordOf = (email) => {
   if (!email.endsWith("@example.test")) throw new Error("Only a made-up @example.test account.");
   if (process.env.REDTEAM_BASE) return "made-up-password-123"; // A stand-in server on this computer.
   // Step 24: the test firm's people (scripts/staging-test-firm.mjs) keep theirs in .staging-test-accounts.json.
-  if (existsSync(new URL("../../.staging-test-accounts.json", import.meta.url))) {
-    const kept = JSON.parse(readFileSync(new URL("../../.staging-test-accounts.json", import.meta.url), "utf8"))[email];
+  if (existsSync(ACCOUNTS)) {
+    const kept = JSON.parse(readFileSync(ACCOUNTS, "utf8"))[email];
     if (kept) return kept.password;
   }
+  if (PRODUCTION) throw new Error(`${email} has no password in .prod-test-accounts.json. Nothing was tried.`);
   const line = readFileSync(new URL("../../.dev.vars", import.meta.url), "utf8").split("\n").find((l) => l.startsWith("#") && l.includes(`${email} / `));
   if (!line) throw new Error("That account is not noted in .dev.vars.");
   return line.split(`${email} / `)[1].trim();

@@ -28,8 +28,9 @@ const M = { clientId: CLIENT_1, month: MONTH };
 const SHA = "a".repeat(64);
 
 describe("the chat's tools are defined once", () => {
-  it("there are fifteen, each with a name, a description and a schema; who may use each is the role table's", () => {
-    expect(TOOLS.map((t) => t.name).sort()).toEqual(["answer_question", "approval_links", "ask_books", "ask_month", "draft_entry", "explain_balance", "get_workpaper", "list_accounts", "list_breaks", "month_status", "open_document", "reclassify_line", "sign_workpaper", "start_month", "what_needs_me"]);
+  // Step 26 (item 3 of the founder's brief, 19 December 2026): sixteen with send_feedback.
+  it("there are sixteen, each with a name, a description and a schema; who may use each is the role table's", () => {
+    expect(TOOLS.map((t) => t.name).sort()).toEqual(["answer_question", "approval_links", "ask_books", "ask_month", "draft_entry", "explain_balance", "get_workpaper", "list_accounts", "list_breaks", "month_status", "open_document", "reclassify_line", "send_feedback", "sign_workpaper", "start_month", "what_needs_me"]);
     for (const t of TOOLS) expect(t.description.length > 20 && typeof t.input.safeParse === "function").toBe(true);
   });
 

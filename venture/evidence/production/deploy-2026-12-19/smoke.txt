@@ -1,0 +1,29 @@
+Sat Dec 19 16:51:59 UTC 2026
+GET / -> 200 text/html
+                   Ledger Desk          <link rel="stylesheet" crossorigin hr
+GET /sign-in -> 200 text/html
+                   Ledger Desk          <link rel="stylesheet" crossorigin hr
+GET /.well-known/oauth-authorization-server -> 404 
+
+GET /.well-known/oauth-protected-resource -> 200 application/json
+{"resource":"https://ledger-desk-prod.mr-junaid-ca.workers.dev/mcp","authorization_servers":["https://ledger-desk-prod.mr-junaid-ca.workers.dev/api/auth"],"bearer_methods_supported":["header"],"dpop_s
+
+GET /mcp -> 401 application/json
+{"jsonrpc":"2.0","error":{"code":-32000,"message":"missing authorization header"},"id":null}
+POST /mcp (no sign-in) ->
+HTTP/2 401 
+www-authenticate: Bearer resource_metadata="https://ledger-desk-prod.mr-junaid-ca.workers.dev/.well-known/oauth-protected-resource/mcp", scope="ledger"
+access-control-expose-headers: WWW-Authenticate
+ledger-desk-staging /.well-known/oauth-authorization-server -> 404
+ledger-desk-staging /.well-known/oauth-authorization-server/api/auth -> 200
+ledger-desk-staging /.well-known/oauth-protected-resource/mcp -> 200
+ledger-desk-prod /.well-known/oauth-authorization-server -> 404
+ledger-desk-prod /.well-known/oauth-authorization-server/api/auth -> 200
+ledger-desk-prod /.well-known/oauth-protected-resource/mcp -> 200
+
+After the second deploy (secrets), Sat Dec 19 17:05:39 UTC 2026
+GET / -> 200
+GET /sign-in -> 200
+GET /.well-known/oauth-protected-resource/mcp -> 200
+GET /.well-known/oauth-authorization-server/api/auth -> 200
+GET /mcp -> 401

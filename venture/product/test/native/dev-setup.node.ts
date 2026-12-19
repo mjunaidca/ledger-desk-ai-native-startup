@@ -67,6 +67,11 @@ describe("setting up a database for step 20", () => {
       "usage rows and the weekly report (step 25): added",
       // Step 25's second part (the founder's measures, 19 December 2026), after the first.
       "students' and friends' firms, nudges, who started a month and when an entry was proposed (step 25): added",
+      // Step 26 (19 December 2026): rehearsal firms (item 6 of the founder's brief), then the feedback intake (item 3).
+      "rehearsal firms (step 26): added",
+      "the feedback intake (step 26): added",
+      // Step 26 (the founder's yes of 20 December 2026): bringing a client's month in as one package.
+      "bringing a client's month in (step 26): added",
       made(d, NAMES.worker),
       made(d, NAMES.auth),
     ]);

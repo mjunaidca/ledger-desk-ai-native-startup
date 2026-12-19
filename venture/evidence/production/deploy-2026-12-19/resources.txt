@@ -1,0 +1,39 @@
+Sat Dec 19 16:47:59 UTC 2026
+$ npx cf queues create --queue-name month-events-prod
+{
+  "queue_id": "46a512f8751840838f8b575c97150098",
+  "queue_name": "month-events-prod",
+  "settings": {
+    "delivery_delay": 0,
+    "message_retention_period": 86400
+  },
+  "created_on": "2026-12-19T16:48:05.457315Z",
+  "modified_on": "2026-12-19T16:48:05.457315Z"
+}
+exit 0
+
+Sat Dec 19 16:48:06 UTC 2026
+$ npx cf queues create --queue-name month-events-prod-failed
+{
+  "queue_id": "2127d08f04a74a2f8e90aeff8a828fc2",
+  "queue_name": "month-events-prod-failed",
+  "settings": {
+    "delivery_delay": 0,
+    "message_retention_period": 86400
+  },
+  "created_on": "2026-12-19T16:48:09.270629Z",
+  "modified_on": "2026-12-19T16:48:09.270629Z"
+}
+exit 0
+
+Sat Dec 19 16:48:10 UTC 2026
+$ npx cf r2 buckets create --name ledger-desk-prod-evidence
+{
+  "name": "ledger-desk-prod-evidence",
+  "creation_date": "2026-12-19T16:48:13.209Z",
+  "location": "APAC",
+  "storage_class": "Standard",
+  "jurisdiction": "default"
+}
+exit 0
+

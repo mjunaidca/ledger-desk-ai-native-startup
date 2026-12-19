@@ -1,0 +1,14 @@
+# Synthetic, made for the Ledger Desk rehearsal. Not Copperleaf's books or anyone's real records. Built by make-october.mjs.
+Recon,Account,As of,Balance,Source file,Items
+R01,10100,2026-10-31,745092.88,bank-statement.csv,"[{""date"":""2026-10-30"",""amount"":""-21940.00"",""memo"":""Payment of CC-7781 (cheque 1187), not yet cleared"",""ageDays"":1}]"
+R03,21100,2026-10-31,-9784.86,card-statement.csv,[]
+R04,27100,2026-10-31,-183711.27,loan-statement.csv,[]
+R05,14100,2026-10-31,141155.00,processor-statement.csv,[]
+R06,14200,2026-10-31,15000.00,processor-statement.csv,[]
+R07,14000,2026-10-31,0.00,undeposited-items.csv,[]
+R08,23100,2026-10-31,-38360.00,payroll-liabilities.csv,[]
+R09,24100,2026-10-31,0.00,sales-tax-liability.csv,[]
+R10,11000,2026-10-31,36878.25,receivables-aging.csv,[]
+R11,20000,2026-10-31,-556045.00,payables-aging.csv,[]
+R18,39000,2026-10-31,0.00,trial-balance.csv,[]
+R27,journal-register,2026-10-31,0.00,ledger.csv,[]

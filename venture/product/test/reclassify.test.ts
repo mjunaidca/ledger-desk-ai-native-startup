@@ -37,6 +37,9 @@ async function reclassWorld(opts: { rules?: AdmittedRules; holding?: string[] | 
       { account: HOLD_EXPENSE, name: "Uncategorized Expense", balance: "87.50", currency: "USD" },
       { account: HOLD_INCOME, name: "Uncategorized Income", balance: "-200.00", currency: "USD" },
       { account: "41000", name: "Service income", balance: "0.00", currency: "USD" },
+      // The approved chart's fuel account (rulebook B2.6), where the fuel line moves (19 December 2026: not 51100,
+      // which the rulebook names "Job materials and equipment installed").
+      { account: "62100", name: "Vehicle fuel", balance: "0.00", currency: "USD" },
     );
     b.lines.push(
       { id: "L4", date: "2026-11-14", account: HOLD_EXPENSE, amount: "87.50", memo: "Card charge, no category" },
@@ -60,7 +63,7 @@ async function reclassWorld(opts: { rules?: AdmittedRules; holding?: string[] | 
   const proposals = async () => (await store.proposals()).filter((p) => p.entry.ruleId === "D3.16");
   return { store, door, deps, calls, ctx, tool, proposals };
 }
-const ask = (over: Partial<Parameters<typeof proposeReclassification>[2]> = {}) => ({ clientId: CLIENT_1, month: MONTH, lineId: "L4", toAccount: "51100", reason: "The preparer says it was fuel for the service van", document: RECEIPT, ...over });
+const ask = (over: Partial<Parameters<typeof proposeReclassification>[2]> = {}) => ({ clientId: CLIENT_1, month: MONTH, lineId: "L4", toAccount: "62100", reason: "The preparer says it was fuel for the service van", document: RECEIPT, ...over });
 
 describe("finding lines that sit in a holding account", () => {
   it("each line in an account the firm marked as a holding account is listed, with its ID, date and amount", async () => {
@@ -99,7 +102,7 @@ describe("reclassifying one line on a person's answer and a document", () => {
     const r = await proposeReclassification(w.deps, AI, ask());
     expect(r.status).toBe("proposed");
     const entry = r.proposal?.entry;
-    expect(entry?.lines).toEqual([{ account: HOLD_EXPENSE, amount: "-87.50" }, { account: "51100", amount: "87.50" }]);
+    expect(entry?.lines).toEqual([{ account: HOLD_EXPENSE, amount: "-87.50" }, { account: "62100", amount: "87.50" }]);
     expect(entry?.date).toBe("2026-11-14");
     expect(entry?.ruleId).toBe("D3.16");
     expect(entry?.evidenceIds?.length).toBe(1);
@@ -210,7 +213,7 @@ describe("reclassifying one line on a person's answer and a document", () => {
 });
 
 describe("reclassify_line, the eleventh tool (added by my decision of 12 December 2026)", () => {
-  const args = { clientId: CLIENT_1, month: MONTH, lineId: "L4", toAccount: "51100", reason: "The preparer says it was fuel for the service van", document: RECEIPT };
+  const args = { clientId: CLIENT_1, month: MONTH, lineId: "L4", toAccount: "62100", reason: "The preparer says it was fuel for the service van", document: RECEIPT };
 
   it("is defined once, for a reviewer or a preparer, and says it posts nothing", () => {
     const t = TOOLS.filter((x) => x.name === "reclassify_line");
@@ -281,7 +284,7 @@ describe("reclassify_line, the eleventh tool (added by my decision of 12 Decembe
 // nine times. A line already moved, and the posted move's own line, are not asked about again.
 describe("a line that was moved is not asked about again", () => {
   const line = (id: string, amount: string, memo: string, entryId = "e-books") => ({ id, date: "2026-11-14", account: HOLD_EXPENSE, amount, memo, entryId });
-  const moved = (state: string, lineId = "L4") => ({ id: "prop_1", state, entry: { ruleId: "D3.16", memo: `Reclassify line ${lineId}: fuel`, subject: `reclassify:${MONTH}:${lineId}`, lines: [{ account: HOLD_EXPENSE, amount: "-87.50" }, { account: "51100", amount: "87.50" }] } });
+  const moved = (state: string, lineId = "L4") => ({ id: "prop_1", state, entry: { ruleId: "D3.16", memo: `Reclassify line ${lineId}: fuel`, subject: `reclassify:${MONTH}:${lineId}`, lines: [{ account: HOLD_EXPENSE, amount: "-87.50" }, { account: "62100", amount: "87.50" }] } });
   const deps = (lines: unknown[], proposals: unknown[]) => ({
     // The stored proposal keeps the ledger entry it was posted as (Codex finding 3, 18 December 2026).
     store: { client: async () => ({ holdingAccounts: [HOLD_EXPENSE] }), proposal: async (_f: string, id: string) => (id === "prop_1" ? { entryId: "e-move" } : null) },

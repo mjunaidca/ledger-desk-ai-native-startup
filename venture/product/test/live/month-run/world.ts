@@ -12,12 +12,13 @@ export function theWorld(): Omit<MonthWorld, "linkSecret" | "webhookSecret" | "n
   const world = {
     // The client's month is due from the first of the month, so the schedule itself starts it.
     firm: { ...firm, clients: firm.clients.map((c) => (c.clientId === CLIENT ? { ...c, closeDay: 1 } : c)) },
-    books: [booksSeed({ firmId: FIRM_A, clientId: CLIENT })],
+    // The kit's books, plus the approved chart's fuel account (62100 Vehicle fuel, rulebook B2.6) for the fuel entry.
+    books: [{ ...booksSeed({ firmId: FIRM_A, clientId: CLIENT }), accounts: [...booksSeed({ firmId: FIRM_A, clientId: CLIENT }).accounts, { account: "62100", name: "Vehicle fuel", balance: "0.00", currency: "USD" }] }],
     documents: { [CLIENT]: agreeingDocuments() },
     prepared: {
       [CLIENT]: [
         routineEntry(),
-        routineEntry({ memo: "Fuel", vendor: "Sample Fuel Stop", lines: [{ account: "51100", amount: "40.00" }, { account: "20000", amount: "-40.00" }] }),
+        routineEntry({ memo: "Fuel", vendor: "Sample Fuel Stop", lines: [{ account: "62100", amount: "40.00" }, { account: "20000", amount: "-40.00" }] }),
         routineEntry({ memo: "Parts from a new vendor", vendor: "Sample New Vendor", date: "2026-11-24", lines: [{ account: "51000", amount: "75.00" }, { account: "20000", amount: "-75.00" }] }),
       ],
     },

@@ -16,6 +16,7 @@ import { apiV1 } from "./api/v1";
 import { describeLink } from "./approval/describe";
 import { approvalPage } from "./approval/page";
 import { createAuth, type LedgerAuth } from "./auth/auth";
+import { keptOne, requestPool, requestScope } from "./auth/shared-auth";
 import { betterAuthChallenges, betterAuthPasskeys, createStepUp } from "./auth/step-up";
 import { ownersFrom } from "./auth/invite-only";
 import { confirmedPasskeys, reviewerConfirmation } from "./auth/reviewer-check";
@@ -29,12 +30,14 @@ import { touchedLinking } from "./channels/link-touch";
 import { myLinks, unlinkMine } from "./channels/links";
 import { postgresChannelStore } from "./channels/postgres-store";
 import { channelRoutes } from "./channels/routes";
-import { authPoolOver } from "./db/auth-connection";
+import { type AuthPool, authPoolOver } from "./db/auth-connection";
 import { recordsOver } from "./db/records-connection";
 import { chooseAdapter, nativeLedgerAdapter } from "./dsor/adapters";
 import { r2Keep, telegramConnect, telegramMedia, telegramSend, whatsappMedia, whatsappSend, whisperTranscribe } from "./dsor/adapters/channels/messaging";
 import { createDoor } from "./dsor/door";
+import { touchedImports } from "./import/touched";
 import { postgresStore } from "./dsor/records/postgres-store";
+import { postgresFeedback } from "./feedback/postgres-feedback";
 import type { AccountBalance, Caller } from "./dsor/types";
 import type { MonthKey } from "./month/contract";
 import { matterIdFor } from "./month/ids";
@@ -100,6 +103,12 @@ function originOf(v: unknown): string | null {
 }
 
 type Coordinator = ReturnType<Env["COORDINATOR"]["get"]>;
+
+// Step 26 (the founder's "Fix now; stay Free, park 4", 19 December 2026): Better Auth is built once per copy of the
+// Worker, not on every request (src/auth/shared-auth.ts). Each request still opens and ends its own connection, which
+// the kept Better Auth reaches only through the request it is answering.
+const authScope = requestScope<{ pool: AuthPool; env: Env }>("Sign-in's database");
+const keptAuth = keptOne<LedgerAuth>({ ready: (auth) => auth.$context, waitMs: 5_000 });
 type Chat = { askAsIn(person: Caller, key: MonthKey, input: { text: string; requestId: string }): Promise<CloseReply> };
 
 export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void }): Handler | null {
@@ -112,15 +121,29 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
   const authSecret = env.BETTER_AUTH_SECRET;
   const linkSecret = env.LINK_SECRET;
   const on = channelsOn(env);
+  // What the kept Better Auth was built with. Another secret, origin or owner list builds a new one.
+  const authSettings = JSON.stringify([origin, authSecret, env.FIRM_OWNERS ?? ""]);
+  const buildAuth = (): LedgerAuth =>
+    createAuth({
+      database: requestPool(authScope, (s) => s.pool) as never,
+      secret: authSecret,
+      baseURL: origin,
+      firmOwners: ownersFrom(env.FIRM_OWNERS),
+      // The env of the request that ends the connection, never of the one that built Better Auth.
+      stopNotices: (firmId, userId) => {
+        const e = authScope.current().env;
+        return dropHooksOf(hooksOf(e.COORDINATOR.get(e.COORDINATOR.idFromName(`firm:${firmId}`))), firmId, userId);
+      },
+    });
 
-  return {
+  const answer: Handler = {
     async handle(request) {
       // Opened for this request only, and closed once it is answered (or after, for work the channels finish later).
-      const authDb = authPoolOver(authUrl);
+      const authDb = authScope.current().pool;
       const records = recordsOver(recordsUrl);
       let later: Promise<unknown> | undefined;
       try {
-        const auth: LedgerAuth = createAuth({ database: authDb as never, secret: authSecret, baseURL: origin, firmOwners: ownersFrom(env.FIRM_OWNERS), stopNotices: (firmId, userId) => dropHooksOf(hooksOf(env.COORDINATOR.get(env.COORDINATOR.idFromName(`firm:${firmId}`))), firmId, userId) });
+        const auth: LedgerAuth = await keptAuth.get(authSettings, buildAuth);
         const store = postgresStore(records);
         const caller = (headers: Headers) => resolveCaller(auth, headers, store);
         const assigned = (firmId: string, userId: string, clientId: string) => store.assigned(firmId, userId, clientId);
@@ -161,6 +184,19 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
           myChannels: (person) => myLinks(channels, person),
           unlinkChannel: (person, id) => unlinkMine(channels, person, id),
           chat,
+          // Step 26: a client's month brought in as one package. The door below is made before any request reaches this.
+          imports: touchedImports({
+            door: { importMonth: (person, req) => door.importMonth(person, req), confirmSource: (person, req) => door.confirmSource(person, req) },
+            store,
+            stepUp,
+            confirmedKeys: (firmId, userId) => confirmedPasskeys(auth, firmId, userId),
+            keep: async (firmId, clientId, files) => {
+              if (!env.EVIDENCE) throw new Error("No evidence store is bound on this Worker.");
+              for (const f of files) {
+                await env.EVIDENCE.put(`evidence/${firmId}/${clientId}/imports/${f.sha256}`, f.text, { httpMetadata: { contentType: "text/csv" }, customMetadata: { name: f.name } });
+              }
+            },
+          }),
         });
 
         const page = approvalPage({
@@ -256,6 +292,8 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
             log: (line) => console.log(JSON.stringify(line)),
             // Step 25: each tool call is one job in the firm's usage rows, kept by the person's own firm's coordinator.
             usage: (u) => coordinator(person.firmId).recordUsage(person.firmId, u),
+            // Step 26, item 3: feedback items, each in the transaction's firm, which is the signed-in person's own.
+            feedback: postgresFeedback(records),
             // Step 22: the firm is the person's own (the transaction's), the person is the signed-in one.
             sampleMonth: (clientId) => sampleMonth(records, person.firmId, clientId),
             addSample: async (which) => {
@@ -329,6 +367,7 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
       }
     },
   };
+  return { handle: (request) => authScope.run({ pool: authPoolOver(authUrl), env }, () => answer.handle(request)) };
 }
 
 // Assumed by Claude

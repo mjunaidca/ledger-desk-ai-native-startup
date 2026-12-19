@@ -26,6 +26,8 @@ import { whatNeedsMe } from "../needs/needs";
 import { explainBalance } from "../prove/explain";
 import { proveMonth } from "../prove/prove";
 import { otherMonth, SLICE_RECONS, type SourceDocument, type Workpaper } from "../prove/types";
+import type { FeedbackStore } from "../feedback/feedback";
+import { sendFeedbackTool } from "./feedback";
 
 /** How long a reviewer has to follow an approval link. A draft number: the firm's own rule replaces it. */
 export const APPROVAL_REQUEST_TTL_MS = 7 * 24 * 60 * 60 * 1000;
@@ -122,6 +124,8 @@ export interface ToolContext {
    * before it starts anything. Absent where no Workflow can be started: then no month starts here.
    */
   startMonth?(clientId: string, month: string): Promise<{ started: true; workflowId: string } | { started: false; reason: string; workflowId?: string }>;
+  /** Step 26, item 3: where feedback items are kept, each in the person's own firm. Absent: send_feedback says it cannot keep one. */
+  feedback?: FeedbackStore;
 }
 
 export interface ToolDef<S extends z.ZodType = z.ZodType> {
@@ -131,6 +135,11 @@ export interface ToolDef<S extends z.ZodType = z.ZodType> {
   input: S;
   /** True when running it twice changes nothing. */
   readOnly: boolean;
+  /**
+   * Step 26: true for a tool that names no client and acts for the signed-in person only (send_feedback). A face runs
+   * it with no client's AI preparer, desk or month; the role table and runTool still check the person.
+   */
+  firmWide?: true;
   run(ctx: ToolContext, args: z.infer<S>): Promise<ToolResult>;
 }
 
@@ -211,6 +220,7 @@ const STOPPED_BECAUSE: Record<string, string> = {
   stopped: "The firm's stop switch is on, so no month starts until a reviewer resumes it.",
   over_budget: "The firm's budget for the month is spent, so no new month starts.",
   locked: "Someone is starting this month at this very moment. Ask again in a minute.",
+  source_not_confirmed: "This month was brought in as a package, and the client's reviewer has not yet confirmed it as the client's books. It starts once they confirm it on Ledger Desk's home page.",
 };
 
 export const startMonth = define({
@@ -684,8 +694,11 @@ export const reclassifyLineTool = define({
   },
 });
 
-/** What a person's assistant is given, in our chat and through the connector (the founder's seven, 14 December 2026). None posts, approves or signs. */
-export const PERSON_TOOLS: ToolDef[] = [whatNeedsMeTool, openDocumentTool, draftEntryTool, answerQuestionTool, explainBalanceTool, askBooksTool, startMonth] as ToolDef[];
+/**
+ * What a person's assistant is given, in our chat and through the connector (the founder's seven, 14 December 2026),
+ * and since step 26 send_feedback (item 3 of the founder's brief, 19 December 2026). None posts, approves or signs.
+ */
+export const PERSON_TOOLS: ToolDef[] = [whatNeedsMeTool, openDocumentTool, draftEntryTool, answerQuestionTool, explainBalanceTool, askBooksTool, startMonth, sendFeedbackTool] as ToolDef[];
 /** What the month's own worker is given: reading and drafting, with nobody to ask. */
 export const MONTH_TOOLS: ToolDef[] = [monthStatus, listBreaks, listAccounts, getWorkpaper, explainBalanceTool, openDocumentTool, draftEntryTool, reclassifyLineTool] as ToolDef[];
 /** Every tool there is, for the role table's tests. ask_month, approval_links and sign_workpaper are given to no AI since step 21. */

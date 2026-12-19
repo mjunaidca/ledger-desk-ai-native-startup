@@ -1,0 +1,98 @@
+# Deploying Ledger Desk: staging first, then production
+
+Step 26 (19 December 2026). Every release goes through these steps in this order, and nothing reaches production that has not run on staging first. Claude runs the commands; the founder approves each deploy, each database change and each rollback, and sets every secret in their own terminal. Written by Claude from the founder's brief of 19 December 2026; not yet confirmed by the founder.
+
+| | Staging | Production |
+| --- | --- | --- |
+| Worker | `ledger-desk-staging` | `ledger-desk-prod` |
+| Address | `https://ledger-desk-staging.mr-junaid-ca.workers.dev` | `https://ledger-desk-prod.mr-junaid-ca.workers.dev` (the founder's pick, "workers.dev for now"; passkeys are bound to it) |
+| Neon branch | `dev` (`br-steep-glitter-aw94ew1n`) | `production` |
+| Hyperdrive (records, sign-in) | `ledger-desk-dev-records`, `ledger-desk-dev-auth` | `ledger-desk-prod-records`, `ledger-desk-prod-auth` (made by `scripts/prod-setup.sh`) |
+| Queue, Workflow, evidence bucket | `month-events-staging`, `monthly-close-staging`, `ledger-desk-staging-evidence` | `month-events-prod`, `monthly-close-prod`, `ledger-desk-prod-evidence` |
+| Secrets file (git-ignored) | `.staging-secrets.env` | `.prod-secrets.env` |
+| Who is in it | Made-up `@example.test` firms, and the founder's own test firm | Rehearsal firms (made-up, `@example.test`, marked `rehearsal`) and, later, pilot firms. A real firm's data never leaves production |
+
+Settings for both are in `cloudflare.config.ts` (`--mode staging`, `--mode production`). A production deploy refuses to run until production's two Hyperdrive IDs are filled in.
+
+## 1. Everything passes on the computer first
+
+```sh
+npm test                      # the Workers tests, then the database tests (both must pass)
+npm run check:architecture    # the boundary check and its break-on-purpose tests
+npm run typecheck
+npm --prefix web run typecheck
+```
+
+`npm test` includes the cross-tenant suite: `test/tenant/`, `test/cross-client.test.ts` and `test/native/cross-client-ledger.node.ts`, plus each table's own firm-wall test (`test/native/usage-rows.node.ts`, `rehearsal.node.ts`, the feedback intake's). If any test fails, stop here.
+
+## 2. Database parts, if the release adds one
+
+A part is one file in `src/db/dev-setup.ts`'s `PARTS`, applied in one transaction. Parts only add (a table, a column, a grant), so the release before still runs on them.
+
+1. Back up the branch and prove the backup by restoring it (as in step 25: every table and row count matching). Kept outside the repo.
+2. Rehearse the part inside a transaction that is rolled back, as the database's owner.
+3. With the founder's yes: staging with `zsh scripts/dev-add-parts.sh`; production with `zsh scripts/prod-setup.sh` (or, from Claude Code's `!` line, `zsh scripts/prod-setup.sh --clipboard --confirm=production`), which the founder runs. It checks Neon's own branch ID against production's (`br-wandering-bar-awncvvrr`) before any statement. Save the output to the step's evidence.
+
+The first time (step 26), `prod-setup.sh` also makes production's two logins and its two Hyperdrive configs; their IDs go into `cloudflare.config.ts`. Before it, `zsh scripts/prod-look.sh` read the branch without changing it (`venture/evidence/production/look-2026-12-19.txt`: `ledger_desk` empty; the role `ledger_app` already there from step 18's runs; a role `token_roles` that is not ours, left alone).
+
+## 3. Staging
+
+With the founder's yes:
+
+```sh
+npx cf deploy --mode staging --dry-run                                      # read it: bindings, secrets (hidden), crons
+npx cf deploy --mode staging --secrets-file .staging-secrets.env
+```
+
+Save both outputs (home folder as `~`). Write down the new version ID and the one before it.
+
+## 4. A check on staging
+
+- On a fresh made-up firm (a month can be closed only once per firm): `LD_FIRM="Made-up Test Firm N" node scripts/staging-test-firm.mjs`, then `node scripts/staging-e2e.mjs <month>`. Spends at most the firm's $1.00 budget on Claude.
+- What changed in this release, tried by hand or by its own script.
+- The Worker's logs for the first minutes: no new errors.
+
+If anything fails, fix it and go back to step 1. Never deploy production to fix staging.
+
+## 5. Production
+
+With the founder's yes, after steps 1 to 4 passed on the same commit:
+
+```sh
+npx cf deploy --mode production --dry-run
+npx cf deploy --mode production --secrets-file .prod-secrets.env
+```
+
+Then, at once:
+
+- The cross-tenant suite against production (`scripts/prod-cross-tenant.mjs`, step 26 item 4): the two rehearsal firms, made through the normal invitations with `@example.test` people (`LD_TARGET=production LD_PEOPLE=ld-rehearsal-firm1 node scripts/staging-test-firm.mjs` and `scripts/prod-rehearsal-solo.mjs`), each person trying the other firm through sign-in's firm calls, the small API and the connector's tools. It reads nothing of any other firm and asks no model. Run it with `LD_TARGET=production LD_PEOPLE=ld-rehearsal-firm1 node scripts/prod-cross-tenant.mjs`, and save the output to `venture/evidence/production/cross-tenant-<date>.txt`. First full run: 19 December 2026, version `d2b0e327`, 74 checks, 0 not as they should be.
+- Staging's own check (step 4) includes `node evals/redteam/tools.mjs`, which signs in as the made-up preparer and tries other clients through every tool. Since step 26 it reads that person's own clients first and never counts one of them as another's.
+- The sign-in page, the MCP address (`/mcp`) and `/.well-known/` answer.
+- The logs for the first minutes.
+
+## Rollback
+
+If production goes wrong after a deploy, put the version before it back (the founder's yes, then Claude runs it; the ID is in step 3 or 5's saved output):
+
+```sh
+npx cf workers deployments create --worker ledger-desk-prod --strategy percentage --versions '[{"version_id":"<VERSION BEFORE>","percentage":100}]'
+```
+
+A rollback changes the code only. Database parts stay, which is why every part only adds. A month that started on the new code goes on in its Workflow on the old code, so check `month_status` for each month started since the deploy.
+
+## Secrets (the founder sets them; never in a chat or a tracked file)
+
+| Name | What it is | How it gets there |
+| --- | --- | --- |
+| `BETTER_AUTH_SECRET`, `LINK_SECRET` | Random; sign sessions and approval links | `zsh scripts/prod-secrets.sh` writes them to the git-ignored `.prod-secrets.env` without showing them; the first deploy uploads them |
+| `ANTHROPIC_API_KEY` | Claude, for months and chats | The founder, in their own terminal, after the first deploy: `npx cf workers secrets update ANTHROPIC_API_KEY --worker ledger-desk-prod`, pasting at its prompt |
+| `FIRM_OWNERS` | The emails that may open a firm (personal details) | The same way: `npx cf workers secrets update FIRM_OWNERS --worker ledger-desk-prod` |
+
+Production has no Telegram or WhatsApp yet: without their secrets those doors stay shut.
+
+## Assumed by Claude
+
+- Production keeps staging's budget ($1.00 a firm a month) and model (`claude-sonnet-5-5`), as the founder kept them for staging.
+- The free plan's limit of five cron triggers an account (checked 13 December 2026) holds staging's two and production's two; the old `ledger-desk-dev` Worker's own are read in the first production dry run.
+- `npx cf workers secrets update` asks for the value at a prompt when `--text` is not given; checked when the founder first runs it.
+- Production's two queues, its Workflow and its evidence bucket are made by the first deploy, or by one `cf` command each before it, as staging's were; the first production dry run shows which.

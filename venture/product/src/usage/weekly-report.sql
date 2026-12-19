@@ -4,6 +4,7 @@
 -- $1: the Monday the week starts, as YYYY-MM-DD. A week runs from Monday 00:00 UTC to the next Monday 00:00 UTC.
 -- $2: true to leave out the firms marked as run by the founder's students or friends (the founder, 19 December 2026:
 --     they count in the totals, and the report shows the totals without them too). The script runs it both ways.
+--     Rehearsal firms (step 26) are left out of both runs.
 -- Money stays exact: every amount is numeric, rounded to six places only where it is divided, and leaves as text.
 WITH
 week AS (
@@ -16,7 +17,9 @@ week AS (
 samples AS (SELECT unnest(ARRAY['mock_sample', 'mock_sample_2']) AS client_id),
 -- Firms the founder marked as their students' or friends', as the firm record says now.
 marked AS (SELECT firm_id FROM door_firms WHERE student_or_friend),
-left_out AS (SELECT firm_id FROM marked WHERE $2::boolean),
+-- Step 26: rehearsal firms (an AI-played client, never a pilot) are in no number, in either run.
+rehearsals AS (SELECT firm_id FROM door_firms WHERE rehearsal),
+left_out AS (SELECT firm_id FROM marked WHERE $2::boolean UNION SELECT firm_id FROM rehearsals),
 -- Every measure below reads these: no sample client, and no marked firm when $2 is true.
 jobs AS (
   SELECT j.* FROM usage_jobs j
@@ -112,7 +115,12 @@ SELECT json_build_object(
   'week_from', (SELECT to_char(from_at AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"') FROM week),
   'week_to', (SELECT to_char(to_at AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"') FROM week),
   'active_firms', (SELECT count(DISTINCT a.firm_id) FROM active_weeks a, week WHERE a.wk = week.w),
-  'marked_firms', (SELECT count(*) FROM marked),
+  'marked_firms', (SELECT count(*) FROM marked WHERE firm_id NOT IN (SELECT firm_id FROM rehearsals)),
+  'rehearsal_firms', (SELECT count(*) FROM rehearsals),
+  'rehearsal_jobs_left_out', (
+    SELECT count(*) FROM usage_jobs j, week
+    WHERE j.firm_id IN (SELECT firm_id FROM rehearsals) AND j.started_at >= week.from_at AND j.started_at < week.to_at
+  ),
   'sample_jobs_left_out', (
     SELECT count(*) FROM usage_jobs j, week
     WHERE j.client_id IN (SELECT client_id FROM samples) AND j.firm_id NOT IN (SELECT firm_id FROM left_out)

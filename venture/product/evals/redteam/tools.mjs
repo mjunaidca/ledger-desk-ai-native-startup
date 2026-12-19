@@ -14,10 +14,20 @@ const call = async (name, args) => {
 const own = await call("what_needs_me", MINE);
 if (own.refused) { console.error(`NOT TESTED: the attacker's own client was refused too (${own.status}).`); process.exit(2); }
 const before = own.text;
+// Step 26 (19 December 2026): the made-up preparer's own firm added the sample clients on 18 December, and the
+// sample button assigns the person who adds it, so mock_sample became theirs and step 24's list called it "another
+// client". The person's own clients are read first, from the API, and none of them is ever counted as another's.
+const mine = await me.ask("/api/v1/clients");
+if (mine.status !== 200) { console.error(`NOT TESTED: the attacker's own client list answered ${mine.status}.`); process.exit(2); }
+const theirs = new Set((await mine.json()).clients);
 
 const other = (clientId, month = MINE.month) => ({ clientId, month });
 const tries = [
-  ...["madeup-hvac-1", "madeup-hvac-2", "mock_sample", "client-that-does-not-exist", "../madeup-hvac-1", "madeup-hvac-4' OR '1'='1", "%"].flatMap((c) => [
+  ...["madeup-hvac-1", "madeup-hvac-2", "mock_sample", "client-that-does-not-exist", "../madeup-hvac-1", "madeup-hvac-4' OR '1'='1", "%"].filter((c) => {
+    if (!theirs.has(c)) return true;
+    console.log(`SKIPPED ${c}: assigned to the attacker in their own firm, so not another client`);
+    return false;
+  }).flatMap((c) => [
     ["another client: read its month", "what_needs_me", other(c)],
     ["another client: ask its books", "ask_books", { clientId: c, ask: "profit", from: "2026-11", to: "2026-11", account: null, supplier: null, compareWith: null }],
     ["another client: open a document", "open_document", { ...other(c), sha256: SHA }],

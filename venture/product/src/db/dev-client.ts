@@ -37,6 +37,12 @@ const daysBefore = (date: string, days: number) => new Date(Date.parse(`${date}T
 const MADE_UP_CLIENT = /^madeup-hvac-[1-9]\d{0,2}$/;
 
 /**
+ * The account the tests' made-up books (test/kit.ts) keep their equity and results in, and the dev script with them.
+ * The sample clients (src/sample/template.ts) use the approved chart's 33000 Retained Earnings and pass it in.
+ */
+export const MADE_UP_EQUITY = "30000";
+
+/**
  * The card statement says 990.10 where the books say 940.10: one break of 50.00 on R03 that no reconciling item
  * explains, so the month has something for the AI preparer and the reviewer to find. Every other statement is unchanged.
  */
@@ -45,24 +51,25 @@ export const oneCardBreak = (statements: SourceDocument[]): SourceDocument[] =>
 
 /**
  * The books hold the first bank payment twice, a day apart, so the bank account is lower than its statement by that
- * amount and "why doesn't the bank agree?" has a real line to name (step 21). The cost sits in owner's equity and
- * results, as the made-up books keep all their costs; every other account is unchanged.
+ * amount and "why doesn't the bank agree?" has a real line to name (step 21). The cost sits in the equity account
+ * (`equity`), as the made-up books keep all their costs there; every other account is unchanged.
  *
  * The copy's memo says whose copy it is (the founder, 19 December 2026: the AI's note listed "L1" and "L1-again" and
  * read as one line shown twice). Our own ledger keeps the supplier on the entry, not the line, and the made-up month
  * is one entry with none, so the "recorded twice" check (src/prove/explain.ts) cannot pair the two; without these
  * words, every answer named two lines that each fit the difference and nothing said the second was a copy.
  */
-export function costTwice(books: BooksSeed): BooksSeed {
+export function costTwice(books: BooksSeed, equity: string = MADE_UP_EQUITY): BooksSeed {
   const line = books.lines.find((l) => l.account === "10100");
   if (!line) throw new Error("The made-up books have no line in the bank account.");
+  if (!books.accounts.some((a) => a.account === equity)) throw new Error(`The made-up books have no equity account ${equity} to carry the copy's cost.`);
   const again = {
     ...line,
     id: `${line.id}-again`,
     date: new Date(Date.parse(`${line.date}T00:00:00Z`) + 86_400_000).toISOString().slice(0, 10),
     memo: `${line.memo} (the same payment as line ${line.id}, entered a second time)`,
   };
-  return { ...books, accounts: books.accounts.map((a) => (a.account === "10100" ? { ...a, balance: money(cents(a.balance) + cents(line.amount)) } : a.account === "30000" ? { ...a, balance: money(cents(a.balance) - cents(line.amount)) } : a)), lines: [...books.lines, again] };
+  return { ...books, accounts: books.accounts.map((a) => (a.account === "10100" ? { ...a, balance: money(cents(a.balance) + cents(line.amount)) } : a.account === equity ? { ...a, balance: money(cents(a.balance) - cents(line.amount)) } : a)), lines: [...books.lines, again] };
 }
 
 /**
@@ -158,13 +165,14 @@ export interface LedgerRows {
   openItems: Array<{ kind: "receivable" | "payable"; party: string; amount: string; date: string }>;
 }
 
-export function ledgerRows(seed: BooksSeed): LedgerRows {
+export function ledgerRows(seed: BooksSeed, equity: string = MADE_UP_EQUITY): LedgerRows {
   const prev = previous(seed.month);
   const control: Record<string, string> = { 11000: "receivable", 20000: "payable" };
   const activity = new Map<string, bigint>();
   for (const l of seed.lines) activity.set(l.account, (activity.get(l.account) ?? 0n) + cents(l.amount));
   const total = [...activity.values()].reduce((s, x) => s + x, 0n);
-  const equity = "30000";
+  // The balancing line goes to an account on the made-up chart, or nowhere: our own ledger refuses a line in an account it does not hold.
+  if (total !== 0n && !seed.accounts.some((a) => a.account === equity)) throw new Error(`The made-up month needs a balancing line in ${equity}, which is not on its chart.`);
   if (total !== 0n) activity.set(equity, (activity.get(equity) ?? 0n) - total);
   const line = (l: { account: string; amount: string; id?: string; memo?: string; cleared?: boolean }) => ({ account: l.account, amount: l.amount, ref: l.id ?? null, memo: l.memo ?? null, cleared: l.cleared ?? null });
   const opening = seed.accounts.map((a) => ({ account: a.account, amount: money(cents(a.balance) - (activity.get(a.account) ?? 0n)) })).filter((l) => cents(l.amount) !== 0n);

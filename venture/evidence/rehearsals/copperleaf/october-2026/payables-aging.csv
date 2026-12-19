@@ -1,0 +1,8 @@
+# Synthetic, made for the Ledger Desk rehearsal. Not Copperleaf's books or anyone's real records. Built by make-october.mjs.
+Supplier,Bill,Bill date,Due date,Open amount,Age days
+Sample Cup Works,CW-2290,2026-09-15,2026-10-15,45.00,46
+Sample Roastery,SR-1006,2026-10-06,2026-11-05,142380.00,25
+Sample Cup Works,CW-2315,2026-10-09,2026-11-08,118920.00,22
+Sample Cleaning Co,CC-7802,2026-10-13,2026-11-12,56410.00,18
+Sample Roastery,SR-1020,2026-10-20,2026-11-19,139775.00,11
+Sample Cup Works,CW-2341,2026-10-27,2026-11-26,98515.00,4

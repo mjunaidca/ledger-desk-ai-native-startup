@@ -1,0 +1,10 @@
+# Production check after the build-once fix, version d2b0e327, Sat Dec 19 18:48:05 UTC 2026
+/ 200
+/sign-in 200
+/mcp 401
+/.well-known/oauth-protected-resource 200
+/api/auth/ok 200
+Warm-up: 30 plain /api/auth/get-session calls, 0 answered 5xx.
+Then 30 more: 0 answered 5xx; codes: 200 200 200 200 200 200 200 200 200 200 200 200 200 200 200 200 200 200 200 200 200 200 200 200 200 200 200 200 200 200
+Before the fix (version 00f55049, earlier on 19 December): 14 of 30 answered 5xx.
+Cloudflare log (wrangler tail) of those 30: 30 logged, CPU in order: 9 13 9 9 70 15 11 8 25 11 11 12 10 13 10 54 6 18 8 15 10 6 20 6 9 8 10 11 8 20; median 11 ms; over 10 ms: 15; cut off (exceededCpu): 0

@@ -11,6 +11,9 @@ import { bindings, defineConfig, exports, triggers } from "cf/config";
 // - "staging": the step 20 Worker `ledger-desk-staging`, on Neon's dev branch through two Hyperdrive
 //   configurations made by scripts/dev-setup.sh (14 December 2026, 04:37 UTC; caching off, 04:44 UTC).
 //   Deploy with `npx cf deploy --mode staging`, only with the founder's go-ahead.
+// - "production" (step 26): the Worker `ledger-desk-prod`, on Neon's production branch through its own two Hyperdrive
+//   configurations made by scripts/prod-setup.sh. The same shape as staging, so what passed on staging is what runs
+//   here; its own queue, Workflow and evidence bucket. Deploy only by docs/deploy.md, with the founder's go-ahead.
 const STAGING = {
   worker: "ledger-desk-staging",
   // Hyperdrive configurations are named ledger-desk-dev-records and ledger-desk-dev-auth: each holds one login.
@@ -19,11 +22,25 @@ const STAGING = {
   origin: "https://ledger-desk-staging.mr-junaid-ca.workers.dev",
 };
 
+// Step 26 (the founder's pick, 19 December 2026: "workers.dev for now"). Passkeys are bound to this address, so moving
+// production to its own domain later means every person adds a new passkey. The two IDs are filled in from
+// scripts/prod-setup.sh's output (they are not secret); until then a production deploy stops here.
+const PRODUCTION = {
+  worker: "ledger-desk-prod",
+  records: "9c56ede873c346be8cc09d6fcbb0b055", // ledger-desk-prod-records: ledger_worker on the production branch (made 19 December 2026)
+  auth: "a716f3d00a1c4bb8b4176566c7d936bb", // ledger-desk-prod-auth: ledger_auth_login on the production branch
+  origin: "https://ledger-desk-prod.mr-junaid-ca.workers.dev",
+};
+
 export default defineConfig(({ mode }) => {
-  const staging = mode === "staging";
-  const WORKER = staging ? STAGING.worker : "ledger-desk-dev";
-  // Queue and Workflow names are the account's, not the Worker's: staging gets its own.
-  const suffix = staging ? "-staging" : "";
+  const production = mode === "production";
+  if (production && !(PRODUCTION.records && PRODUCTION.auth)) throw new Error("Production's Hyperdrive IDs are not set in cloudflare.config.ts yet (scripts/prod-setup.sh prints them). Nothing was deployed.");
+  // Production has exactly staging's shape; only its names and its database differ.
+  const live = mode === "staging" || production;
+  const TARGET = production ? PRODUCTION : STAGING;
+  const WORKER = live ? TARGET.worker : "ledger-desk-dev";
+  // Queue and Workflow names are the account's, not the Worker's: staging and production get their own.
+  const suffix = production ? "-prod" : live ? "-staging" : "";
   const queue = `month-events${suffix}`;
   const workflow = `monthly-close${suffix}`;
   return {
@@ -36,7 +53,7 @@ export default defineConfig(({ mode }) => {
       observability: { enabled: true },
       // Staging serves the sign-in screens (web/dist, built by wrangler.config.ts). The Worker answers first on every
       // path it owns, and any other path gets the screens' index.html, which picks the screen by its address.
-      ...(staging
+      ...(live
         ? {
             assets: {
               notFoundHandling: "single-page-application" as const,
@@ -53,11 +70,11 @@ export default defineConfig(({ mode }) => {
         COORDINATOR: bindings.durableObject({ worker: WORKER, exportName: "FirmCoordinator" }),
         MONTHLY_CLOSE: bindings.workflow({ name: workflow, worker: WORKER, exportName: "MonthlyClose" }),
         MONTH_EVENTS: bindings.queue({ name: queue }),
-        ...(staging
+        ...(live
           ? {
-              RECORDS_DB: bindings.hyperdrive({ id: STAGING.records }),
-              AUTH_DB: bindings.hyperdrive({ id: STAGING.auth }),
-              APP_ORIGIN: bindings.text(STAGING.origin),
+              RECORDS_DB: bindings.hyperdrive({ id: TARGET.records }),
+              AUTH_DB: bindings.hyperdrive({ id: TARGET.auth }),
+              APP_ORIGIN: bindings.text(TARGET.origin),
               // A real firm's month and chat use Claude, capped at $1.00 a firm a month (the founder's pick F, 04:34 UTC).
               // Nothing is spent until the founder sets ANTHROPIC_API_KEY as a secret.
               MONTH_MODEL: bindings.text("live"),
@@ -66,7 +83,7 @@ export default defineConfig(({ mode }) => {
               // Telegram on staging (14 December 2026, after the founder saved the bot token): files people send
               // are kept here as evidence, under evidence/<firm>/<client>/<sha256>; a voice note's words go through
               // Workers AI (Whisper). The bucket is private: nothing in it has a public address.
-              EVIDENCE: bindings.r2({ name: "ledger-desk-staging-evidence" }),
+              EVIDENCE: bindings.r2({ name: production ? "ledger-desk-prod-evidence" : "ledger-desk-staging-evidence" }),
               AI: bindings.ai(),
             }
           : {}),
@@ -90,14 +107,19 @@ export default defineConfig(({ mode }) => {
         // Step 16's OpenAI comparison worker, removed on 14 December 2026 (code in the tag step-16-done). The live
         // ledger-desk-dev Worker of 10 December still has the class, so its next deploy needs this line to retire it.
         // The new staging Worker never had it.
-        ...(staging ? {} : { SdkWorker: exports.durableObject({ state: "deleted" as const }) }),
+        ...(live ? {} : { SdkWorker: exports.durableObject({ state: "deleted" as const }) }),
         // Step 16's spend workers (Pi, Managed and its test double), removed on 15 December 2026 by the founder's
         // decision (code in the tag step-16-done). Staging had the classes but never answered on them (LIVE_RUNS is not
         // set there), so retiring them there loses nothing. The old ledger-desk-dev Worker of 10 December also has them:
         // its next deploy retires them too, so that deploy needs the founder's go-ahead.
-        PiWorker: exports.durableObject({ state: "deleted" as const }),
-        ManagedWorker: exports.durableObject({ state: "deleted" as const }),
-        FakeManagedAgents: exports.durableObject({ state: "deleted" as const }),
+        // Production (step 26) never had them, so it carries no line for them.
+        ...(production
+          ? {}
+          : {
+              PiWorker: exports.durableObject({ state: "deleted" as const }),
+              ManagedWorker: exports.durableObject({ state: "deleted" as const }),
+              FakeManagedAgents: exports.durableObject({ state: "deleted" as const }),
+            }),
       },
     },
   };
@@ -107,5 +129,6 @@ export default defineConfig(({ mode }) => {
 // - Workers AI's free daily allowance covers a few test voice notes; the price was not checked today.
 // - The workers.dev subdomain is mr-junaid-ca, as the step 16 Worker's address shows; the first staging deploy prints the real address, and APP_ORIGIN is corrected before anyone adds a passkey if it differs.
 // - The two queues and the Workflow for staging are created by the first deploy or by one `cf` command each before it; checked at deploy time.
+// - Production (step 26) keeps staging's budget ($1.00 a firm a month) and model: an academy default the founder kept, not a new choice.
 // - Staging's step 16 classes held nothing: their only route answered 404 without LIVE_RUNS, which staging never set (checked 15 December 2026, 02:20 UTC).
 // - Karachi is why connect hung: from aws:us-east-1 it answered in 1.6 seconds (14:50 UTC, 14 December 2026); only the region changed between the two.

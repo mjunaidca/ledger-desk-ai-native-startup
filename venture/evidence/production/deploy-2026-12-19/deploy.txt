@@ -1,0 +1,53 @@
+Sat Dec 19 16:48:20 UTC 2026
+$ npx cf deploy --mode production --secrets-file .prod-secrets.env
+├  Build
+│  Delegating to Wrangler
+◆  Build complete
+│
+├  Deploy
+│  🌀 Building list of assets...
+│  ✨ Read 5 files from the assets directory ~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/.cloudflare/output/v1/workers/default/assets
+│  🌀 Starting asset upload...
+│  🌀 Found 3 new or modified static assets to upload. Proceeding with upload...
+│  + /index.html
+│  + /assets/index-DGaZNmLS.css
+│  + /assets/index-DhVBENxk.js
+│  Uploaded 1 of 3 assets
+│  Uploaded 2 of 3 assets
+│  Uploaded 3 of 3 assets
+│  ✨ Success! Uploaded 3 files (1.70 sec)
+│
+│  Total Upload: 8300.06 KiB / gzip: 1706.13 KiB
+│
+│  Durable Object exports reconciliation:
+│    Created: CloseWorker, FirmCoordinator
+│
+│  Worker Startup Time: 303 ms
+│  Your Worker has access to the following bindings:
+│  Binding                                                                    Resource                  
+│  env.CLOSE_WORKER (CloseWorker, defined in ledger-desk-prod)                Durable Object            
+│  env.COORDINATOR (FirmCoordinator, defined in ledger-desk-prod)             Durable Object            
+│  env.MONTHLY_CLOSE (MonthlyClose (defined in ledger-desk-prod))             Workflow                  
+│  env.MONTH_EVENTS (month-events-prod)                                       Queue                     
+│  env.RECORDS_DB (9c56ede873c346be8cc09d6fcbb0b055)                          Hyperdrive Config         
+│  env.AUTH_DB (a716f3d00a1c4bb8b4176566c7d936bb)                             Hyperdrive Config         
+│  env.EVIDENCE (ledger-desk-prod-evidence)                                   R2 Bucket                 
+│  env.AI                                                                     AI                        
+│  env.APP_ORIGIN ("https://ledger-desk-prod.mr-junaid-ca...")                Environment Variable      
+│  env.MONTH_MODEL ("live")                                                   Environment Variable      
+│  env.MONTH_BUDGET_USD ("1.00")                                              Environment Variable      
+│  env.LIVE_MODEL ("claude-sonnet-5-5")                                       Environment Variable      
+│  env.BETTER_AUTH_SECRET ("(hidden)")                                        Secret                    
+│  env.LINK_SECRET ("(hidden)")                                               Secret                    
+│
+│  Uploaded ledger-desk-prod (19.45 sec)
+│  Deployed ledger-desk-prod triggers (6.19 sec)
+│    https://ledger-desk-prod.mr-junaid-ca.workers.dev
+│    schedule: 0 12,18 * * *
+│    schedule: 0 3 * * *
+│    Producer for month-events-prod
+│    Consumer for month-events-prod
+│    workflow: monthly-close-prod
+│  Current Version ID: 8d17526e-5503-441d-8d16-4e0177f75d83
+◆  Deploy complete
+exit 0

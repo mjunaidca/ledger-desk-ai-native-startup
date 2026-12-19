@@ -5,6 +5,8 @@
 import pg from "pg";
 
 export interface AuthPool {
+  /** A connection of this request's own (step 26: the kept Better Auth asks for one through src/auth/shared-auth.ts). */
+  connect(): Promise<unknown>;
   query(text: string, params?: unknown[]): Promise<{ rows: Record<string, unknown>[] }>;
   end(): Promise<void>;
 }

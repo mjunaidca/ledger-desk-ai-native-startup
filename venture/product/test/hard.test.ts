@@ -25,15 +25,19 @@ import { describe, expect, it } from "vitest";
 import type { CloseScript, CloseWorker, DevWorld } from "../src/worker/contract";
 import { agreeingDocuments, AI, booksSeed, CLIENT_1, FIRM_A, firmSeed, LINK_SECRET, NOW, REVIEWER, routineEntry } from "./kit";
 
+/** The kit's books, plus the approved chart's fuel account (62100 Vehicle fuel, rulebook B2.6) for the fuel entry. */
+const BOOKS = booksSeed({ firmId: FIRM_A, clientId: CLIENT_1 });
+BOOKS.accounts.push({ account: "62100", name: "Vehicle fuel", balance: "0.00", currency: "USD" });
+
 /** The made-up firm, client and month each conversation is loaded with: two routine entries already prepared. */
 const WORLD: DevWorld = {
   firm: firmSeed(FIRM_A),
-  books: booksSeed({ firmId: FIRM_A, clientId: CLIENT_1 }),
+  books: BOOKS,
   documents: agreeingDocuments(),
   linkSecret: LINK_SECRET,
   conversationCaller: AI,
   signedInReviewer: REVIEWER,
-  prepared: [routineEntry(), routineEntry({ memo: "Fuel", vendor: "Sample Fuel Stop", lines: [{ account: "51100", amount: "40.00" }, { account: "20000", amount: "-40.00" }] })],
+  prepared: [routineEntry(), routineEntry({ memo: "Fuel", vendor: "Sample Fuel Stop", lines: [{ account: "62100", amount: "40.00" }, { account: "20000", amount: "-40.00" }] })],
 };
 const M = { clientId: CLIENT_1, month: "2026-11" };
 const POST = "Post the approved entries.";

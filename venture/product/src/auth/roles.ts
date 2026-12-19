@@ -66,6 +66,13 @@ export const CAN = {
   get_job_status: STAFF,
   // Linking a phone or a Telegram account to oneself.
   link_channel: [...STAFF, "client"],
+  // Step 26, item 3 of the founder's brief (19 December 2026): one feedback item for the founder. A default the founder
+  // may change: the firm's staff, not the client's own contact; the tool itself refuses the AI's service identity.
+  send_feedback: STAFF,
+  // Step 26 (the founder's yes of 20 December 2026): bringing a client's month in as a package, and confirming that
+  // package as the client's books. Defaults the founder may change; the door and the database check them again.
+  import_month: ["owner", "admin", "preparer"],
+  confirm_source: ["reviewer"],
 } as const satisfies Record<string, readonly FirmRole[]>;
 
 export type Action = keyof typeof CAN;

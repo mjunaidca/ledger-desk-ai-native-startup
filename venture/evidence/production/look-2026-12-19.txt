@@ -1,0 +1,93 @@
+(node:88367) Warning: SECURITY WARNING: The SSL modes 'prefer', 'require', and 'verify-ca' are treated as aliases for 'verify-full'.
+In the next major version (pg-connection-string v3.0.0 and pg v9.0.0), these modes will adopt standard libpq semantics, which have weaker security guarantees.
+
+To prepare for this change:
+- If you want the current behavior, explicitly use 'sslmode=verify-full'
+- If you want libpq compatibility now, use 'uselibpqcompat=true&sslmode=require'
+
+See https://www.postgresql.org/docs/current/libpq-ssl.html for libpq SSL mode definitions.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Read-only look at the Neon production branch, 2026-12-19T16:40:47.209Z
+Only names and counts are read; no row's contents. Connection string and host left out.
+
+Branch: br-wandering-bar-awncvvrr
+Postgres: 17.12 (2db63eac)
+Databases: ledger_desk, postgres, step-18-build-durable-worker, step-18-dev-build-durable-worker
+
+Roles (system roles left out):
+  ledger_app
+  ledger_desk_owner, can log in, BYPASSRLS
+  token_roles
+
+Database "ledger_desk": 0 tables, 0 functions in public
+  What the setup's markers would say here (src/db/dev-setup.ts):
+    our own ledger: missing
+    the door's records: missing
+    the worker's questions: missing
+    the case file: missing
+    sign-in's tables (Better Auth): missing
+    the walls between sign-in and the records: missing
+    the AI apps' sign-in tables (Better Auth): missing
+    the wall around the AI apps' sign-in tables: could not check (role "ledger_auth" does not exist)
+    WhatsApp and Telegram links: missing
+    the sample client button (step 22): missing
+    the sample client button, for the signed-in person only (step 24): missing
+    removing a linked number (step 24): missing
+    who sent a document (step 24): missing
+    the second sample client, with work in its month (step 24): missing
+    sign-in tries and confirmed reviewers (step 24): missing
+    the wall around those two: could not check (role "ledger_auth" does not exist)
+    roles as a list (step 24): missing
+    usage rows and the weekly report (step 25): missing
+    students' and friends' firms, nudges, who started a month and when an entry was proposed (step 25): missing
+    rehearsal firms (step 26): missing
+    the feedback intake (step 26): missing
+
+Database "step-18-build-durable-worker": 0 tables, 0 functions in public
+  What the setup's markers would say here (src/db/dev-setup.ts):
+    our own ledger: missing
+    the door's records: missing
+    the worker's questions: missing
+    the case file: missing
+    sign-in's tables (Better Auth): missing
+    the walls between sign-in and the records: missing
+    the AI apps' sign-in tables (Better Auth): missing
+    the wall around the AI apps' sign-in tables: could not check (role "ledger_auth" does not exist)
+    WhatsApp and Telegram links: missing
+    the sample client button (step 22): missing
+    the sample client button, for the signed-in person only (step 24): missing
+    removing a linked number (step 24): missing
+    who sent a document (step 24): missing
+    the second sample client, with work in its month (step 24): missing
+    sign-in tries and confirmed reviewers (step 24): missing
+    the wall around those two: could not check (role "ledger_auth" does not exist)
+    roles as a list (step 24): missing
+    usage rows and the weekly report (step 25): missing
+    students' and friends' firms, nudges, who started a month and when an entry was proposed (step 25): missing
+    rehearsal firms (step 26): missing
+    the feedback intake (step 26): missing
+
+Database "step-18-dev-build-durable-worker": 0 tables, 0 functions in public
+  What the setup's markers would say here (src/db/dev-setup.ts):
+    our own ledger: missing
+    the door's records: missing
+    the worker's questions: missing
+    the case file: missing
+    sign-in's tables (Better Auth): missing
+    the walls between sign-in and the records: missing
+    the AI apps' sign-in tables (Better Auth): missing
+    the wall around the AI apps' sign-in tables: could not check (role "ledger_auth" does not exist)
+    WhatsApp and Telegram links: missing
+    the sample client button (step 22): missing
+    the sample client button, for the signed-in person only (step 24): missing
+    removing a linked number (step 24): missing
+    who sent a document (step 24): missing
+    the second sample client, with work in its month (step 24): missing
+    sign-in tries and confirmed reviewers (step 24): missing
+    the wall around those two: could not check (role "ledger_auth" does not exist)
+    roles as a list (step 24): missing
+    usage rows and the weekly report (step 25): missing
+    students' and friends' firms, nudges, who started a month and when an entry was proposed (step 25): missing
+    rehearsal firms (step 26): missing
+    the feedback intake (step 26): missing
+

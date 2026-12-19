@@ -1,23 +1,34 @@
 // Made-up test people on STAGING, each in their own headless Chromium with a virtual passkey (step 24, item 1).
-// Only @example.test accounts, only on staging. Their passwords and virtual passkeys live in the git-ignored
+// Only @example.test accounts. Their passwords and virtual passkeys live in the git-ignored
 // .staging-test-accounts.json (0600), written here and never shown. The founder never pastes them anywhere.
+// Step 26: LD_TARGET=production points the same helper at production, with its own git-ignored
+// .prod-test-accounts.json, for the AI-played rehearsal firms only (Rehearsal with an AI-played client, not a pilot).
+// LD_PEOPLE sets the people's prefix (default ld-test): LD_PEOPLE=ld-rehearsal-firm1 gives ld-rehearsal-firm1-owner@example.test.
 import { execSync } from "node:child_process";
 import { chmodSync, existsSync, readFileSync, writeFileSync } from "node:fs";
 import { randomBytes } from "node:crypto";
 import { createRequire } from "node:module";
 
-export const BASE = "https://ledger-desk-staging.mr-junaid-ca.workers.dev";
+export const TARGET = process.env.LD_TARGET === "production" ? "production" : "staging";
+if (process.env.LD_TARGET && process.env.LD_TARGET !== TARGET) throw new Error(`LD_TARGET must be production or unset, not ${process.env.LD_TARGET}. Nothing was run.`);
+export const BASE = TARGET === "production" ? "https://ledger-desk-prod.mr-junaid-ca.workers.dev" : "https://ledger-desk-staging.mr-junaid-ca.workers.dev";
 const RP = new URL(BASE).hostname;
-const FILE = new URL("../.staging-test-accounts.json", import.meta.url);
-if (!execSync(`git check-ignore -q "${FILE.pathname}" && echo yes || echo no`).toString().includes("yes")) throw new Error(".staging-test-accounts.json is not git-ignored. Nothing was run.");
+export const ACCOUNTS_FILE = new URL(TARGET === "production" ? "../.prod-test-accounts.json" : "../.staging-test-accounts.json", import.meta.url);
+const FILE = ACCOUNTS_FILE;
+if (!execSync(`git check-ignore -q "${FILE.pathname}" && echo yes || echo no`).toString().includes("yes")) throw new Error(`${FILE.pathname.split("/").pop()} is not git-ignored. Nothing was run.`);
 
-/** The test firm's people. The owner's address must be in staging's FIRM_OWNERS. */
+/** The test firm's people. The owner's address must be in the target's FIRM_OWNERS. */
+const PREFIX = process.env.LD_PEOPLE ?? "ld-test";
+if (!/^ld-[a-z0-9-]+$/.test(PREFIX)) throw new Error("LD_PEOPLE must look like ld-something. Nothing was run.");
+// On production only the rehearsal firms' made-up people, never staging's test people.
+if (TARGET === "production" && !PREFIX.startsWith("ld-rehearsal-")) throw new Error("On production only ld-rehearsal-* people. Nothing was run.");
 export const PEOPLE = {
-  owner: "ld-test-owner@example.test",
-  reviewer: "ld-test-reviewer@example.test",
-  preparer: "ld-test-preparer@example.test",
-  client: "ld-test-client@example.test",
+  owner: process.env.LD_OWNER ?? `${PREFIX}-owner@example.test`,
+  reviewer: `${PREFIX}-reviewer@example.test`,
+  preparer: `${PREFIX}-preparer@example.test`,
+  client: `${PREFIX}-client@example.test`,
 };
+if (!PEOPLE.owner.endsWith("@example.test")) throw new Error("LD_OWNER must be a made-up @example.test address. Nothing was run.");
 // A fresh firm for each end-to-end run (a month can be closed only once): LD_FIRM="Made-up Test Firm 2" node ...
 export const FIRM_NAME = process.env.LD_FIRM ?? "Made-up Test Firm";
 
@@ -82,16 +93,31 @@ export async function person(email) {
 }
 
 /** Signs in, or makes the account (with the invitation's ID when there is one). Lands on `next`. */
-export async function signInOrUp(p, opts = {}, burst = 0) {
+export async function signInOrUp(p, opts = {}, burst = 0, cpu = 0) {
   const { next = "/", invitation } = opts;
   const me = account(p.email);
   const to = invitation ? `/accept-invitation?id=${encodeURIComponent(invitation)}` : next;
-  await p.page.goto(`${BASE}/sign-in?next=${encodeURIComponent(to)}`);
+  // Step 26: on the Workers Free plan about one call in four ends "Worker exceeded CPU time limit" (503), and the
+  // sign-in page then says "Check the email and password" although they were right (seen on production, 19 December
+  // 2026; staging is on the same account). The founder chose to stay on Free for now, so a 5xx is asked again, five
+  // times at most, and each retry is printed, never hidden. A real refusal (a 4xx) is never retried.
+  const again = async (what, status) => {
+    if (cpu >= 5) throw new Error(`${p.email}: ${what} answered ${status} six times. Nothing more was tried.`);
+    retried += 1;
+    console.error(`        (retry: ${p.email} ${what} answered ${status}, the Free plan's CPU limit)`);
+    await new Promise((r) => setTimeout(r, Math.min(2000 * 2 ** cpu, 8000)));
+    return signInOrUp(p, opts, burst, cpu + 1);
+  };
+  const page = await p.page.goto(`${BASE}/sign-in?next=${encodeURIComponent(to)}`);
+  if (page && page.status() >= 500) return again("the sign-in page", page.status());
   await p.page.getByLabel("Email").fill(p.email);
   await p.page.getByLabel("Password").fill(me.password);
+  const answer = p.page.waitForResponse((r) => new URL(r.url()).pathname.startsWith("/api/auth/sign-in"), { timeout: 15000 }).catch(() => null);
   await p.page.getByRole("button", { name: "Sign in", exact: true }).click();
   const away = await p.page.waitForURL((u) => !u.pathname.startsWith("/sign-in"), { timeout: 15000 }).then(() => true, () => false);
   if (away) return "signed in";
+  const said = await answer;
+  if (said && said.status() >= 500) return again("signing in", said.status());
   // Only an account that does not exist yet is made; any other refusal (too many tries, say) is reported as it is.
   const why = (await p.page.locator("[role=alert], .text-destructive").allInnerTexts()).join(" ");
   // Several accounts signed in within seconds from one computer meet the sign-in page's short burst limit
@@ -112,6 +138,10 @@ export async function signInOrUp(p, opts = {}, burst = 0) {
   }
   return "made";
 }
+
+/** How many sign-ins were asked again after a 5xx in this run (step 26). */
+let retried = 0;
+export const signInRetries = () => retried;
 
 /** Adds this person's first passkey through the passkeys page and keeps it. */
 export async function addPasskey(p) {
