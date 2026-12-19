@@ -79,16 +79,22 @@ export function jobOutcomes(f: OutcomeFacts): OutcomeRow[] {
 
 /**
  * Activation (the founder's rule, 19 December 2026: a firm's first client month prepared, approved and signed by its
- * reviewer). A month counts as signed once it is handed over with at least one balance signed: the month reaches its
- * hand-over only after the approval stage and the reviewer's signature (src/month/monthly-close.ts), and
+ * reviewer). A month handed over counts as signed when its hand-over has at least one balance signed: the month
+ * reaches its hand-over only after the approval stage and the reviewer's signature (src/month/monthly-close.ts), and
  * src/month/end-state.ts calls it "signed with N open items". The time is the reviewer's latest signature on record,
  * or the hand-over's when none is. Open items and a self-confirmed reviewer are read the way the month's end is told.
+ * A month that stopped between the reviewer's signature and its hand-over counts as signed from the signature (the
+ * founder's row 8, 19 December 2026), with its open items not known (null): no hand-over counted them.
  */
-export function monthSigned(records: ReadonlyArray<{ occurredAt: string; body: Record<string, unknown> }>): { signedAt: string; openItems: number; selfConfirmed: boolean } | null {
+export function monthSigned(records: ReadonlyArray<{ occurredAt: string; body: Record<string, unknown> }>): { signedAt: string; openItems: number | null; selfConfirmed: boolean } | null {
   const handOver = [...records].reverse().find((r) => r.body.step === "hand-over");
-  if (!handOver || !Array.isArray(handOver.body.signed) || handOver.body.signed.length === 0) return null;
   const signature = [...records].reverse().find((r) => r.body.action === "signed");
-  return { signedAt: signature?.occurredAt ?? handOver.occurredAt, openItems: openItemsOf(records) ?? 0, selfConfirmed: selfSignedOf(records) };
+  if (handOver) {
+    if (!Array.isArray(handOver.body.signed) || handOver.body.signed.length === 0) return null;
+    return { signedAt: signature?.occurredAt ?? handOver.occurredAt, openItems: openItemsOf(records) ?? 0, selfConfirmed: selfSignedOf(records) };
+  }
+  if (!signature) return null;
+  return { signedAt: signature.occurredAt, openItems: null, selfConfirmed: signature.body.selfConfirmed === true };
 }
 
 /** Milliseconds as minutes with two decimals, rounded half up, in whole numbers only. */
@@ -99,7 +105,8 @@ function minutes(ms: number): string {
 
 // Assumed by Claude:
 // - monthSigned reads the case file the way src/month/end-state.ts tells the month's end, so the report and the month
-//   screen agree on "signed with N open items". A month signed but stopped before its hand-over is not counted.
+//   screen agree on "signed with N open items". A month signed but stopped before its hand-over counts from the
+//   signature (the founder's row 8); its self-confirmed mark is read from the signature itself, which says so.
 // - An entry still PENDING_APPROVAL holds back its whole job's outcome; when the month ends with it undecided
 //   (stopped), the job has no outcome until a later end of the same month decides it.
 // - EXPIRED counts as corrected under the default, including an approval that expired before it was posted. The founder

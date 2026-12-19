@@ -511,3 +511,24 @@ Claude's view, from this step's files and messages. Written on 16 December 2026,
 **In my words:**
 
 Assumed by Claude: the "Before" column is the state at the step-23 commit (099c35c).
+
+## Step 25: Measure before launch (19 December 2026)
+
+Claude's view, from this step's files and messages. Written on 19 December 2026, after the founder's reflection.
+
+| | Before | After |
+| --- | --- | --- |
+| What success means | Not written down | `metrics.md`, committed before any pilot firm: activation (the reviewer signs the first client month), Day 7, Day 30, revenue and referral, each with a target by 31 January 2027 and its false positive |
+| What the product records about its own work | A running cost per conversation | One row per model call and one per job, with one correlation ID per job; what each job proposed; accepted or corrected; signed months; who started a month |
+| How the founder sees it | Nothing | A weekly report, twice: all firms, then without students' and friends' firms; samples never counted |
+| A firm that goes quiet | Unnoticed | Listed after 14 days, for one question asked by hand: "busy, or not useful?" |
+| On staging | Usage rows of step 25's first part | The second part and version `50e50c00`; one real month whose rows match the firm's spending figure to the millionth |
+| Tests | Step 24's suite | 1328 Workers and 610 database tests, all passing on 19 December 2026 |
+
+**Not changed yet:** no real firm has used it, so every number so far is made-up or a test firm's; a chat turn has not run live.
+
+**In one line (Claude):** the targets came before any user, the counting was proven on made-up and real rows, and the open question that matters most, a quiet firm meaning no time or no value, now has a way to be answered.
+
+**In my words:**
+
+Assumed by Claude: the "Before" column is the state at the step-24 commit (`5844968`), apart from the usage rows' first part, which went on staging during step 25.

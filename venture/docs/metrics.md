@@ -2,6 +2,8 @@
 
 **Written:** 19 December 2026, before any pilot firm has signed up. The commit date of this file is the evidence that the targets came first.
 
+**Changed:** 19 December 2026, still before any pilot firm: Day 7 counts from the firm's first month-end week (change A), and the 14-day question was added (change B). Both are mine, from my co-founder's suggestion, and are in the decision log.
+
 *Drafted by Claude from my picks in the step 25 thread (19 December 2026, 11:01 to 11:17 UTC); confirmed by me.*
 
 Product: Ledger Desk prepares a client's month for an accounting firm. The firm's reviewer approves and signs on our page.
@@ -12,7 +14,7 @@ Pilot: free, 2 to 3 firms, ending **31 January 2027**.
 | Measure | Definition | Target (by 31 Jan 2027) | False positive (looks like success, isn't) |
 | --- | --- | --- | --- |
 | Activation | The firm's first client month is prepared, approved and signed by its reviewer on our page. A month "signed with N open items" counts, and so does a self-confirmed reviewer's signature (both decided in step 24). The statements matching is the step before, not the target. | 2 reviewers sign their first month within 14 days of starting | A firm signs up and never starts a month. A reviewer signs in under 2 minutes, which is a rubber stamp (review minutes are in the usage rows). |
-| Retention, Day 7 | The firm records entries again in its second week | 2 firms | Entries only in the first days, then nothing. |
+| Retention, Day 7 | The firm records entries again in its second week, counted from the firm's first month-end week, not its sign-up date (change A): week 1 is the last 7 days of the month of its first job, week 2 the 7 days after | 2 firms | Entries only in the first days, then nothing. |
 | Retention, Day 30 | The firm starts month two without a nudge from us | 2 firms | Month two started only after we chased them. Praise without a month two. |
 | Revenue | A free pilot, plus a written line from the firm: "if month one is signed, we pay $25 per client file for month two" ($25 is step 13's guessed practice price) | 1 firm signs that line | Free use counted as demand. A token payment reported as revenue. |
 | Referral | A firm introduces a decision maker at another firm by name, and that person replies or books a call | 1 referral that meets this rule | A name passed on that goes nowhere. |
@@ -21,6 +23,10 @@ Pilot: free, 2 to 3 firms, ending **31 January 2027**.
 
 - **Firms run by my students or friends count in the totals** (my choice, 19 December 2026). They are marked in the data, so the weekly report shows the totals with and without them.
 - **Our own sample clients** (`mock_sample`, `mock_sample_2`) never count as firms.
+
+## When an activated firm goes quiet (change B)
+
+After 14 days with no activity from an activated firm, I ask one question by hand: **"busy, or not useful?"** The weekly report flags firms quiet for 14 days. The answer is kept like a survey answer: the firm's ID, the person's role and the date, no names (`sean-ellis-survey.md`).
 
 ## What would make me change course
 
@@ -41,3 +47,5 @@ Pilot: free, 2 to 3 firms, ending **31 January 2027**.
 - This file replaces the 19 December skeleton from the Mac session; its activation notes (open items, self-confirmed reviewer) are kept.
 - The 2-minute rubber-stamp line is a guess; the expert sets the real minimum.
 - The "change course" lines are Claude's suggestions, placed because you asked for no empty lines.
+- Change A: "first month-end week" is Claude's reading: the last 7 days of the calendar month (UTC) of the firm's first job, then the first 7 days of the next month. You kept it ("all defaults", 19 December 2026).
+- Change B: "activity" is Claude's reading: a job a person started (a chat turn, a tool call, a month a person started) or a client month signed; never a month the schedule started, and never the sample clients. You kept it ("all defaults", 19 December 2026).

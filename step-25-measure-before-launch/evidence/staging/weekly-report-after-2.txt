@@ -1,0 +1,18 @@
+Weekly report on staging (version 50e50c00), week of 2026-12-14 (not over yet), after one real month with live Claude on Made-up Test Firm 7, 15:16 UTC. Read only, as usage_reporter.
+Ledger Desk weekly report: 2026-12-14T00:00:00Z to 2026-12-21T00:00:00Z (UTC)
+Active firms: 3
+activation: first client month signed (founder, 19 December 2026; a month signed with open items counts, and so does a self-confirmed reviewer's signature): 0 firm(s) activated this week, 0 so far
+Day 7 (entries in both the firm's first month-end week, the last 7 days of the month of its first job, and the 7 days after): 0 of 0 firms whose week 2 ended this week; 0 of 0 so far
+Day 30 (month two started by a person at the firm, no nudge since month one): 0 this week, 0 so far; not counted: 0 after a nudge, 0 started by the system, 0 starter not recorded
+Activated firms quiet for 14 days (ask by hand: "busy, or not useful?"): none
+Jobs started: 23 (month closes 0, chat turns 0, MCP calls 23)
+Model calls made: 0
+Cost per job: no model calls in this week's jobs
+Accepted without correction: no job's outcome was decided this week
+Review minutes: median unknown, mean unknown
+Reviewed in under 2 minutes (rubber stamp): 0 of 0
+This week's jobs with no outcome yet: 23 (undecided, or they proposed no entry)
+Retention by weekly cohort (firms active each week):
+  2026-12-14 (3): 2026-12-14 3
+Sample clients' jobs left out this week: 30
+Without students' and friends' firms (0 marked): none is marked, so the same as above.

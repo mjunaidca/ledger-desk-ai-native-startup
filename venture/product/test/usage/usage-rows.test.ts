@@ -174,6 +174,52 @@ describe("a month close is one job", () => {
   });
 });
 
+describe("who started a month, and when its entries were proposed (the founder's Day 7 and Day 30, 19 December 2026)", () => {
+  const ISO = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/;
+  async function started(by?: string) {
+    const l = await loaded();
+    const instance = await introspectWorkflowInstance(monthlyClose(), workflowIdFor(l.key));
+    watching.push(instance);
+    expect(await startMonthIn(env, l.key, by)).toMatchObject({ started: true });
+    await instance.waitForStepResult({ name: "open-approval" });
+    return { ...l, job: await monthJobId(l.key) };
+  }
+
+  it("a month a person at the firm started says so on its job row", async () => {
+    const l = await started(REVIEWER.userId);
+    expect((await rowsOf(l.co)).jobs).toEqual([expect.objectContaining({ correlationId: l.job, kind: "month_close", startedBy: "person" })]);
+  });
+
+  it("a month nobody started by hand (the schedule, or a message from outside) says the system started it", async () => {
+    const l = await started();
+    expect((await rowsOf(l.co)).jobs).toEqual([expect.objectContaining({ correlationId: l.job, kind: "month_close", startedBy: "system" })]);
+  });
+
+  it("the month's own entries are linked to its job as they are proposed, each with the time", async () => {
+    const l = await started();
+    const mine = (await rowsOf(l.co)).entries.filter((e) => e.correlationId === l.job);
+    // The made-up month proposes two entries (the outcome tests above count the same two).
+    expect(mine).toHaveLength(2);
+    expect(new Set(mine.map((e) => e.proposalId)).size).toBe(2);
+    for (const e of mine) expect(e).toMatchObject({ clientId: CLIENT_1, month: MONTH, proposedAt: expect.stringMatching(ISO) });
+  });
+
+  it("an entry a chat turn or a tool call links is stamped with the time the firm's coordinator took it", async () => {
+    const l = await loaded();
+    await (l.co as unknown as Co).recordUsage(l.key.firmId, { jobs: [], calls: [], entries: [{ correlationId: "chat-made-up", proposalId: "p-made-up", clientId: CLIENT_1, month: MONTH }] });
+    expect((await rowsOf(l.co)).entries.find((e) => e.proposalId === "p-made-up")).toMatchObject({ correlationId: "chat-made-up", proposedAt: expect.stringMatching(ISO) });
+  });
+
+  it("linking the month's entries to its job leaves its outcome as it was: one job, the same two entries", async () => {
+    const l = await started();
+    await l.co.followLink((await l.co.inspect(CLIENT_1, MONTH)).links.batch!, "reject");
+    const instance = await introspectWorkflowInstance(monthlyClose(), workflowIdFor(l.key));
+    watching.push(instance);
+    await instance.waitForStatus("complete");
+    expect((await rowsOf(l.co)).outcomes).toEqual([expect.objectContaining({ correlationId: l.job, outcome: "corrected", entries: 2, correctedEntries: 2 })]);
+  });
+});
+
 describe("a signed month whose outcome could not be read at its end (Codex's review of step 25)", () => {
   it("is found by the daily check and written once; running the check again adds nothing", async () => {
     const l = await loaded();
@@ -207,6 +253,54 @@ describe("a signed month whose outcome could not be read at its end (Codex's rev
     await l.co.checkMonths();
     expect((await rowsOf(l.co)).signed).toHaveLength(1);
     expect((await rowsOf(l.co)).outcomes).toHaveLength(1);
+  });
+});
+
+// The founder's row 8 (19 December 2026, "all defaults"): a month whose Workflow stops between the reviewer's signature
+// and the hand-over counts as signed (activation) from the signature, with its open items not known.
+describe("a month signed by the reviewer and stopped before its hand-over", () => {
+  async function signedThenStopped(failReads = false) {
+    const l = await loaded();
+    const instance = await introspectWorkflowInstance(monthlyClose(), workflowIdFor(l.key));
+    watching.push(instance);
+    await instance.modify(async (m) => {
+      await m.disableRetryDelays();
+      await m.mockStepError({ name: "hand-over" }, new Error("the hand-over could not be written"));
+    });
+    let real: ((key: MonthKey, job: string) => Promise<void>) | undefined;
+    if (failReads) {
+      await runInDurableObject(l.co as unknown as DurableObjectStub, (o) => {
+        const co = o as unknown as { monthOutcomes(key: MonthKey, job: string): Promise<void> };
+        real = co.monthOutcomes.bind(co);
+        co.monthOutcomes = async () => undefined;
+      });
+    }
+    await startMonthIn(env, l.key);
+    await instance.waitForStepResult({ name: "open-approval" });
+    await l.co.followLink((await l.co.inspect(CLIENT_1, MONTH)).links.batch!, "approve");
+    await instance.waitForStepResult({ name: "post-entries" });
+    await l.co.followLink((await l.co.inspect(CLIENT_1, MONTH)).links.signature!, "sign");
+    await instance.waitForStatus("complete");
+    expect((await l.co.inspect(CLIENT_1, MONTH)).matter?.state).toBe("stopped");
+    const restore = () => runInDurableObject(l.co as unknown as DurableObjectStub, (o) => {
+      (o as unknown as { monthOutcomes: typeof real }).monthOutcomes = real;
+    });
+    return { l, restore };
+  }
+
+  it("counts as signed from the signature, written as the month ends, with its open items not known", async () => {
+    const { l } = await signedThenStopped();
+    expect((await rowsOf(l.co)).signed).toEqual([{ correlationId: await monthJobId(l.key), clientId: CLIENT_1, month: MONTH, signedAt: expect.any(String), openItems: null, selfConfirmed: false, sample: false }]);
+  });
+
+  it("when the read at its end failed, the daily check finds it and writes it once", async () => {
+    const { l, restore } = await signedThenStopped(true);
+    expect((await rowsOf(l.co)).signed).toEqual([]);
+    await restore();
+    await l.co.checkMonths();
+    expect((await rowsOf(l.co)).signed).toEqual([expect.objectContaining({ clientId: CLIENT_1, month: MONTH, openItems: null })]);
+    await l.co.checkMonths();
+    expect((await rowsOf(l.co)).signed).toHaveLength(1);
   });
 });
 

@@ -65,6 +65,8 @@ describe("setting up a database for step 20", () => {
       "roles as a list (step 24): already there",
       // Step 25: the throwaway database is made without the usage tables, as the dev branch is before step 25.
       "usage rows and the weekly report (step 25): added",
+      // Step 25's second part (the founder's measures, 19 December 2026), after the first.
+      "students' and friends' firms, nudges, who started a month and when an entry was proposed (step 25): added",
       made(d, NAMES.worker),
       made(d, NAMES.auth),
     ]);

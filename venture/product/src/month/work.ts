@@ -174,7 +174,12 @@ export class MonthDesk {
     if (FINAL.includes(matter.state)) return { over: true };
     // The start that created this Workflow may have died before it could write this.
     if (matter.state === "starting" || matter.state === "stopped") await this.d.caseFile.setState(this.key, "started", this.at(), matter.state);
-    return { run: (await this.records()).filter((r) => r.body.action === "stopped" || r.body.action === "outcome_unknown").length };
+    const records = await this.records();
+    return {
+      run: records.filter((r) => r.body.action === "stopped" || r.body.action === "outcome_unknown").length,
+      // Step 25 (Day 30): a person's start is on the case file (src/month/start.ts); a scheduled start leaves none.
+      startedBy: records.some((r) => r.body.action === "started-by") ? "person" : "system",
+    };
   }
 
   private async readBooks(): Promise<Told> {
@@ -209,11 +214,13 @@ export class MonthDesk {
   /** Proposes what was prepared for the month. The month's worker is then asked by the Workflow, and its answer noted. */
   private async prepareEntries(): Promise<Told> {
     if (await this.noted("prepare-entries")) return { done: true };
+    const proposed: string[] = [];
     for (const [i, entry] of this.d.prepared.entries()) {
       const r = await this.d.door.propose(this.d.ai, { entry, idempotencyKey: `prepared-${i}` });
-      if (!r.ok) return this.refused(r);
+      if (!r.ok) return proposed.length ? { ...this.refused(r), proposed } : this.refused(r);
+      proposed.push(r.value.id);
     }
-    return {};
+    return { proposed };
   }
   private async notePreparation(said: string): Promise<Told> {
     await this.note("prepare-entries", { kind: "claim", source: "worker", body: { step: "prepare-entries", said } });

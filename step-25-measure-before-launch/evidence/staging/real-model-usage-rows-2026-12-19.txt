@@ -1,0 +1,49 @@
+Usage rows of one real month with live Claude on staging (version 50e50c00), checked against the firm's own spending
+figure. Founder's choice G ("all defaults", then "Firm 7, then the month", 19 December 2026). Made-up firm and people only.
+The run: e2e-real-model-firm-7-2026-12-19.txt (all checks passed; spent before $0.00, after $0.031783).
+An earlier try on Made-up Test Firm 6 was refused (its only month was closed in step 24; no model call, $0):
+e2e-real-model-2026-12-19.txt.
+
+== The rows, read only as usage_reporter (Claude's check script, kept outside the repo)
+
+
+dev branch br-steep-glitter-aw94ew1n; read at 2026-12-19T15:13:22.597Z as usage_reporter, rows since 2026-12-19T15:07:10Z
+== jobs
+{"firm_id":"3VA4Ai90yiq1T9LefWL2vfhz3uVgz0pn","correlation_id":"month-b5cc8643666c50ee6d4d864ac352f273","kind":"month_close","client_id":"mock_sample_2","month":"2026-11","started_by":"person","started_at":"2026-12-19T15:07:30.577Z"}
+{"firm_id":"3VA4Ai90yiq1T9LefWL2vfhz3uVgz0pn","correlation_id":"63e91154-04e2-4cc8-91f9-893397961c58","kind":"mcp_call","client_id":"mock_sample_2","month":"2026-11","started_by":null,"started_at":"2026-12-19T15:08:05.614Z"}
+{"firm_id":"3VA4Ai90yiq1T9LefWL2vfhz3uVgz0pn","correlation_id":"43f1a0ce-b618-45b2-883c-8eb60a5de4f8","kind":"mcp_call","client_id":"mock_sample_2","month":"2026-11","started_by":null,"started_at":"2026-12-19T15:08:07.034Z"}
+{"firm_id":"3VA4Ai90yiq1T9LefWL2vfhz3uVgz0pn","correlation_id":"ce836a26-0c86-440d-a65b-8995c43823fa","kind":"mcp_call","client_id":"mock_sample_2","month":"2026-11","started_by":null,"started_at":"2026-12-19T15:08:20.508Z"}
+{"firm_id":"3VA4Ai90yiq1T9LefWL2vfhz3uVgz0pn","correlation_id":"989c8bff-f1c4-4279-8194-4f647e0086c4","kind":"mcp_call","client_id":"mock_sample_2","month":"2026-11","started_by":null,"started_at":"2026-12-19T15:08:57.692Z"}
+== model calls by job
+{"firm_id":"3VA4Ai90yiq1T9LefWL2vfhz3uVgz0pn","correlation_id":"month-b5cc8643666c50ee6d4d864ac352f273","job_kind":"month_close","calls":3,"distinct_calls":3,"tokens_in":8,"tokens_out":1111,"cache_read":12132,"cost":"0.031783","currency":"USD","models":"claude-sonnet-5-5","all_counted":true}
+== calls whose job row is missing
+{"n":0}
+== entries proposed, by job
+{"correlation_id":"43f1a0ce-b618-45b2-883c-8eb60a5de4f8","entries":1,"with_proposed_time":1,"first":"2026-12-19T15:08:08.665Z","last":"2026-12-19T15:08:08.665Z"}
+== outcomes
+{"correlation_id":"43f1a0ce-b618-45b2-883c-8eb60a5de4f8","outcome":"accepted","entries":1,"corrected_entries":0,"review_minutes":"0.34","rule":"default-2026-12-19","decided_at":"2026-12-19T15:08:33.160Z"}
+== signed months
+{"correlation_id":"month-b5cc8643666c50ee6d4d864ac352f273","client_id":"mock_sample_2","month":"2026-11","signed_at":"2026-12-19T15:09:10.300Z","open_items":2,"self_confirmed":false,"sample":true}
+
+== Each model call
+{"call_id":"6ef455c8602b4ee67687bd623de06033a1619d9cb6ad4bcf86976986bec34e29:11","tokens_in":"4","tokens_out":"286","cache_read_tokens":"0","cache_write_tokens":"4813","cost":"0.014901","called_at":"2026-12-19T15:07:37.362Z"}
+{"call_id":"6ef455c8602b4ee67687bd623de06033a1619d9cb6ad4bcf86976986bec34e29:19","tokens_in":"2","tokens_out":"123","cache_read_tokens":"4813","cache_write_tokens":"2506","cost":"0.007981","called_at":"2026-12-19T15:07:42.459Z"}
+{"call_id":"6ef455c8602b4ee67687bd623de06033a1619d9cb6ad4bcf86976986bec34e29:23","tokens_in":"2","tokens_out":"702","cache_read_tokens":"7319","cache_write_tokens":"458","cost":"0.008901","called_at":"2026-12-19T15:07:46.962Z"}
+
+== Checked by hand (Claude), at src/prices.ts's rates for claude-sonnet-5-5 ($ per million tokens: input 2, output 10,
+cache read 0.10, cache write 2.50; read from claude.com/pricing on 8 December 2026, not checked again today), each call
+rounded up to the millionth:
+  call :11  4 x 2 + 286 x 10 + 0 x 0.10 + 4813 x 2.50 = 14,900.5 millionths -> 0.014901 (row: 0.014901)
+  call :19  2 x 2 + 123 x 10 + 4813 x 0.10 + 2506 x 2.50 = 7,980.3 millionths -> 0.007981 (row: 0.007981)
+  call :23  2 x 2 + 702 x 10 + 7319 x 0.10 + 458 x 2.50 = 8,900.9 millionths -> 0.008901 (row: 0.008901)
+  sum 0.031783 = the firm's spending figure after the run ($0.031783), to the millionth.
+
+== What this shows
+- One row per model call (3 calls, 3 distinct call IDs), each with the month's one correlation ID; no call without its job.
+- The month's job says a person started it (the preparer, through the API): started_by = person.
+- The one entry (proposed while the preparer answered the worker's question through the connector) is linked to that
+  tool call's job, with the time it was proposed; its outcome: accepted, reviewed in 0.34 minutes (a script, not a person).
+- The signed month: 2 open items, not self-confirmed, marked as the sample client's, so it never counts for activation.
+- The weekly report counts none of it (weekly-report-after-2.txt): every job of the month is on a sample client, so it
+  is shown only as "Sample clients' jobs left out". On staging every made-up firm has only sample clients.
+- Not covered: a chat turn (no linked WhatsApp or Telegram account on staging; in the learn-next tracker).

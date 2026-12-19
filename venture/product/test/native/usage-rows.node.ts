@@ -73,8 +73,10 @@ describe("the usage part on a database that does not have it yet", () => {
     expect(await setUp()).toContain(`${PART}: already there`);
   });
 
-  it("is the last part, so a database made before step 25 gets it on top of everything else", () => {
-    expect(PARTS.at(-1)?.name).toBe(PART);
+  it("comes after every part before step 25, and just before step 25's second part", () => {
+    // Was "is the last part" until step 25's second part (the founder's measures, 19 December 2026) came after it.
+    expect(PARTS.at(-2)?.name).toBe(PART);
+    expect(PARTS.at(-1)?.file).toBe("src/usage/schema-2.sql");
   });
 });
 

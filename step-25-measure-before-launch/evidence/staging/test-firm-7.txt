@@ -1,0 +1,16 @@
+Made-up Test Firm 7 on staging (version 50e50c00), for the real-model check (G), founder's pick 19 December 2026. Made-up @example.test people only; no model calls. Started 2026-12-19T15:05:52Z.
+15:05:59 owner: signed in
+15:06:00 firm: made (a further firm, by the page's own call)
+15:06:01 owner passkey: kept
+15:06:08 reviewer: signed in
+15:06:09 reviewer: joined
+15:06:13 preparer: signed in
+15:06:14 preparer: joined
+15:06:55 client: signed in
+15:06:56 client: joined
+15:06:57 reviewer passkey: kept
+15:07:00 reviewer: confirmed by the owner
+15:07:03 sample client (first): Added mock_sample, a made-up client, with made-up books for 2026-11. Everyone in the firm who prepares or reviews work can see it.
+15:07:05 sample client (second): Added mock_sample_2, a made-up client, with made-up books for 2026-11. Everyone in the firm who prepares or reviews work can see it.
+15:07:05 done: the firm "Made-up Test Firm 7" on https://ledger-desk-staging.mr-junaid-ca.workers.dev
+exit 0

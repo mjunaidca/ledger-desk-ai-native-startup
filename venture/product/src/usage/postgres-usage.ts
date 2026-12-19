@@ -10,8 +10,8 @@ export async function writeUsage(sql: Pick<RecordsSql, "tx">, firmId: string, b:
   await sql.tx(firmId, async (q) => {
     for (const j of b.jobs) {
       await q(
-        "INSERT INTO usage_jobs (firm_id, correlation_id, kind, client_id, month, what, started_at) VALUES ($1, $2, $3, $4, $5, $6, $7::timestamptz) ON CONFLICT DO NOTHING",
-        [firmId, j.correlationId, j.kind, j.clientId, j.month, j.what, j.startedAt],
+        "INSERT INTO usage_jobs (firm_id, correlation_id, kind, client_id, month, what, started_at, started_by) VALUES ($1, $2, $3, $4, $5, $6, $7::timestamptz, $8) ON CONFLICT DO NOTHING",
+        [firmId, j.correlationId, j.kind, j.clientId, j.month, j.what, j.startedAt, j.startedBy ?? null],
       );
     }
     for (const c of b.calls) {
@@ -22,7 +22,10 @@ export async function writeUsage(sql: Pick<RecordsSql, "tx">, firmId: string, b:
       );
     }
     for (const e of b.entries) {
-      await q("INSERT INTO usage_job_entries (firm_id, correlation_id, proposal_id, client_id, month) VALUES ($1, $2, $3, $4, $5) ON CONFLICT DO NOTHING", [firmId, e.correlationId, e.proposalId, e.clientId, e.month]);
+      await q(
+        "INSERT INTO usage_job_entries (firm_id, correlation_id, proposal_id, client_id, month, proposed_at) VALUES ($1, $2, $3, $4, $5, $6::timestamptz) ON CONFLICT DO NOTHING",
+        [firmId, e.correlationId, e.proposalId, e.clientId, e.month, e.proposedAt ?? null],
+      );
     }
     // written_at is the moment each row goes in, not the transaction's start (Codex's review of step 25): outcomes of
     // one job sent together keep their order, oldest first, so the report's "newest outcome" is the newest.

@@ -129,10 +129,18 @@ describe("a signed month (for activation)", () => {
   it("a self-confirmed reviewer's signature counts, and says so", () => {
     expect(monthSigned([approved, { ...signed, body: { ...signed.body, selfConfirmed: true } }, handOver({ signedBySelfConfirmed: true })])).toMatchObject({ selfConfirmed: true });
   });
-  it("only started, or only approved, or asked to sign and not yet handed over: not signed", () => {
+  it("only started, or only approved: not signed", () => {
     expect(monthSigned([rec("2026-12-05T08:00:00.000Z", { action: "started-by", by: "u-1" })])).toBeNull();
     expect(monthSigned([approved])).toBeNull();
-    expect(monthSigned([approved, signed])).toBeNull();
+  });
+  // The founder's row 8 (19 December 2026, "all defaults"): a month whose Workflow stops between the reviewer's
+  // signature and the hand-over counts as signed from the signature. Its open items are not known: no hand-over counted them.
+  it("signed by the reviewer and stopped before the hand-over: signed from the signature, open items not known", () => {
+    expect(monthSigned([approved, signed])).toEqual({ signedAt: "2026-12-05T11:00:00.000Z", openItems: null, selfConfirmed: false });
+    expect(monthSigned([approved, { ...signed, body: { ...signed.body, selfConfirmed: true } }])).toMatchObject({ selfConfirmed: true });
+  });
+  it("once handed over, the hand-over still decides: a signature it held back is not a signed month", () => {
+    expect(monthSigned([approved, signed, handOver({ signed: [] })])).toBeNull();
   });
   it("a hand-over with no balance signed is not a signature", () => {
     expect(monthSigned([approved, handOver({ signed: [] })])).toBeNull();

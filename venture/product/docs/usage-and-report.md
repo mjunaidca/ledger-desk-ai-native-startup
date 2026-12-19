@@ -23,6 +23,9 @@ Five tables, all **only ever added to** (a trigger refuses UPDATE, DELETE and TR
 | `usage_job_entries` | entry a job proposed | firm, correlation ID, proposal ID, client, month |
 | `usage_outcomes` | job outcome | firm, correlation ID, client, accepted or corrected, entries, corrected entries, review minutes, decided at, the rule's name, a key |
 | `usage_months_signed` | client month signed (added for activation, 19 December 2026) | firm, client, month, the month's job, signed at, open items, signed by a self-confirmed reviewer, made-up sample client |
+| `usage_nudges` | time the founder chased a firm (second part, 19 December 2026) | firm, nudged at. Written only by the founder; the Worker can neither read nor write it |
+
+The second part (`src/usage/schema-2.sql`, 19 December 2026) also adds `student_or_friend` to the firm record (`door_firms`), `started_by` to a month's job row (`person` or `system`) and `proposed_at` to an entry's link. See "The founder's measures" below.
 
 **The client wall.** A transaction that names a client sees only that client's rows. A transaction that names only the firm sees all of the firm's rows, including jobs with no client (as the door's own records do).
 
@@ -42,7 +45,7 @@ Every model call writes exactly one usage row, at the same point the budget coun
 
 **Cost per call.** Worked out in whole numbers, from `src/prices.ts`: billionths of a dollar per token, rounded up to the millionth for each call. Before step 25 a conversation's running total was rounded once; now each call is, which can add at most a millionth of a dollar per call. A conversation on recorded answers (tests) costs nothing, as before. A conversation on a live model is charged at that model's list price, as before.
 
-## Accepted or corrected (Founder's decision: this is a default)
+## Accepted or corrected (Founder's decision: kept, 19 December 2026)
 
 The baseline of the verified autonomy rate: of the jobs whose outcome was decided, the share accepted without correction (`src/usage/outcome.ts`, rule name `default-2026-12-19`).
 
@@ -53,9 +56,11 @@ The baseline of the verified autonomy rate: of the jobs whose outcome was decide
 - Which entries are a job's: those it linked when it proposed them (a chat turn or an MCP call that drafted an entry), and for the month's own job, every entry of its month that no other job linked.
 - Worked out at the month's end (when it is handed over or ends early), from the month's entries and the case file.
 
-Things you may want to change:
+The founder kept this rule ("all defaults", 19 December 2026, row 3 of the step 25 NOTES): an approval that expired after a person said yes counts as corrected; a job that proposed nothing is left out of the rate; an entry approved and then not posted counts as accepted.
 
-1. An approval that **expired before it was posted** counts as corrected. You may prefer accepted (a person said yes); telling the two apart needs the entry's history, which the month's view does not carry yet.
+Not measured yet:
+
+1. An approval that **expired before it was posted** counts as corrected (kept by the founder). Telling it apart from other expiries would need the entry's history, which the month's view does not carry yet.
 2. A person **moving a posted line** (`reclassify_line`) is not linked to the job that proposed the original entry, so it is not counted as a correction yet.
 3. "Re-proposed by a person": no path does that today. An entry that names the entry it replaces (`supersedes`) is counted as a correction of the one it replaces, ready for when one does.
 
@@ -71,7 +76,8 @@ From the first approval request on record that held one of the job's entries to 
 | A job's month | As above, or the month given is not `YYYY-MM` | Same |
 | Review minutes | No approval request or no decision on record for the job's entries | We do not invent a time we did not record |
 | An outcome | Any entry still waiting; or the job proposed nothing | See above |
-| A signed month | Until the month is handed over with at least one balance signed | That is the point the month itself says "signed with N open items" |
+| A signed month | Until the reviewer's signature is on record (and, once the month is handed over, until its hand-over has a balance signed) | The founder's row 8 (19 December 2026): a month that stopped after the signature counts from it |
+| A signed month's open items | The month stopped between the signature and its hand-over | The hand-over counts them; we do not write a made-up 0 |
 
 ## Not measured yet (gaps, said plainly)
 
@@ -84,7 +90,7 @@ From the first approval request on record that held one of the job's entries to 
 
 `src/usage/weekly-report.sql` (one read-only query) and `scripts/weekly-report.sh`. For a week, Monday 00:00 UTC to Monday 00:00 UTC:
 
-- **Active firms**: firms that started a job or made a model call in the week.
+- **Active firms**: firms that started a job or made a model call in the week (kept by the founder, row 4, 19 December 2026; a firm's cohort is the week it was first active).
 - **Activation**: your definition (below): the firms newly activated in the week, and how many so far. The line reads `activation: first client month signed (founder, 19 December 2026; ...)`.
 - **Retention by weekly cohort**: a firm's cohort is the week it was first active; for the last eight cohorts, how many of each were active each week up to the report's.
 - **Jobs**: jobs started in the week, by kind.
@@ -103,6 +109,7 @@ How the code knows a month was signed (settled from the code, not assumed):
 - **Signed with open items counts** (your step 24 decision: signing with open items is a real signature). The row keeps the number.
 - **A self-confirmed reviewer's signature counts** (step 24). The row says so.
 - The time is the reviewer's latest signature on the case file (the hand-over's time if none is on record).
+- **A month that stopped between the reviewer's signature and its hand-over counts as signed from the signature** (the founder's row 8, 19 December 2026, "all defaults"). Its open items are not known (null), because only the hand-over counts them; the second database part lets that column be empty. Such a month is written when it ends, and the daily check reads a stopped month again for 35 days in case that read failed. Once a month is handed over, the hand-over still decides.
 - **The made-up sample clients** (`mock_sample`, `mock_sample_2`, `src/sample/template.ts`) are kept but **never count**: signing the sample shows the firm tried the product, not that it closed a client's month. This is Claude's reading of "client month"; say if you want samples counted.
 
 In the database: `usage_activation_rule()` returns the rule's words, and `usage_activated_firms(from, to)` returns the firms whose first signed client month was signed in that window. The report shows the firms newly activated in the week and the firms activated so far (to the week's end).
@@ -111,7 +118,7 @@ To change the definition later: write it in `venture/docs/metrics.md`, replace t
 
 ### How to run it
 
-Not yet run on the dev branch (staging): that is yours to approve. When you do:
+Run on the dev branch (staging) on 19 December 2026 with your yes. It prints the report twice: every firm, then the same without the firms you marked as your students' or friends'.
 
 ```text
 zsh scripts/weekly-report.sh                     the last full week
@@ -127,7 +134,25 @@ Fifty made-up jobs (`test/native/fixtures/usage-fifty-jobs.sql`) in a throwaway 
 
 Activation has five made-up signed months in the same seed: a firm first signed the week before and again in the week (not new), one first signed in the week with open items and a self-confirmed reviewer (new), one that signed only the sample (never), one approved but never signed (never) and one first signed after the week. Each part of the rule was broken on purpose once (counting a month only started, only approved, signed in another firm, the sample, every signed month instead of the first; leaving out open items or a self-confirmed reviewer; the table outside the walls; writing it twice; writing it for a month not signed), and a test failed each time. The month itself is tested in the Workers runtime (`test/usage/usage-rows.test.ts`): approved and posted but not signed writes no row, signed writes one with the hand-over's open items, a rejected month writes none.
 
+## The founder's measures (19 December 2026)
+
+From `venture/docs/metrics.md` and the decision log, built after the founder picked each one.
+
+- **Sample clients never count, anywhere.** `mock_sample` and `mock_sample_2` are left out of active firms, jobs, model calls, cost, outcomes, entries, Day 7, Day 30 and activation. The report shows how many of the week's jobs were left out for that reason. A test checks the report names the same two IDs as `src/sample/template.ts`.
+- **Students' and friends' firms count, and are shown apart.** The founder marks a firm with `zsh scripts/founder-marks.sh mark <firm ID>` (and `unmark`, and `list` to see the IDs with their names from sign-in, on screen only). The mark is a column on the firm record. The Worker's role reads the firm record and cannot change it. The report's role reads only the firm's ID and this mark. The report reads the mark each time it runs, so a firm marked late is left out of its past weeks too. The report prints every number twice: all firms, then without the marked ones.
+- **Day 7: entries in both week 1 and week 2, from the firm's first month-end week** (change A, the founder, 19 December 2026; before it, the weeks were counted from the firm's first job). Week 1 is the last 7 days of the calendar month (UTC) of the firm's first job; week 2 is the first 7 days of the next month, because a firm's work comes at the end and the start of a month. An entry is one the AI proposed: a month close's entries are linked to its job as the month proposes them (`prepare-entries`), and a chat turn's or tool call's when the firm's coordinator takes them, with the time. The report shows the firms whose week 2 ended this week, how many of them had entries in both weeks, and the same so far.
+- **Day 30: month two started by a person, with no nudge.** Month one is the firm's first month close. Month two is its first month close for a later calendar month, for any client. It counts only when a person at the firm started it (the case file's `started-by`, so the job row says `person`) and no nudge of the founder's is recorded between the start of month one and the start of month two. The founder records each nudge with `zsh scripts/founder-marks.sh nudge <firm ID> [time]`. The report shows the count, and beside it the months not counted: after a nudge, started by the system (the schedule or a message from outside), or with no starter recorded (months written before the second part).
+- **Quiet for 14 days** (change B, the founder, 19 December 2026). The firms activated by the week's end with no activity of a person's in the 14 days before it, by firm ID, so the founder can ask one person there by hand: "busy, or not useful?" (the answer is kept as `venture/docs/sean-ellis-survey.md` says). A person's activity is a job not started by the system (a chat turn, a tool call, a month a person started, or one written before the starter was recorded) or a client month signed. The schedule's months and the sample clients never count. A firm stays listed every week until someone there does something.
+- **Rubber stamps.** The number of jobs decided in the week whose review took under 2 minutes, next to the accepted share. The 2 minutes is the founder's guess in `metrics.md`; the expert sets the real minimum.
+
+### The 100 made-up jobs (the founder's Done when)
+
+`scripts/made-up-hundred-jobs.ts`: ten made-up firms, ten jobs each, every number the report should give worked out by hand in its comments and checked in `test/native/hundred-jobs.node.ts`. On the dev branch, `zsh scripts/made-up-report-on-dev.sh` writes them, runs the report and rolls the transaction back, so nothing stays (usage rows can never be deleted, so made-up rows written for real would stay in every later staging report). It adds the second part inside the same transaction if the branch does not have it yet, and that is rolled back too. No model is called.
+
 ## On staging (19 December 2026)
+
+Later the same day, with the founder's yes for each: the second part was added (14:36 UTC) and version `50e50c00` deployed. One real month with live Claude on Made-up Test Firm 7 wrote 3 model-call rows with the month's correlation ID, costing $0.031783, the same as the firm's own spending figure (checked by hand, call by call). The report shows that month only as sample jobs left out, because every made-up firm on staging has only sample clients. Evidence: `step-25-measure-before-launch/evidence/staging/real-model-usage-rows-2026-12-19.txt`.
+
 
 - The usage part was rehearsed twice on staging inside a transaction that was rolled back (as Neon's owner, which is not a superuser: the report role's grant works there), then added at 06:42 UTC, after a backup proven by restoring it. Version `82d05506` was deployed at 06:43 UTC.
 - The first report run failed: "query would be affected by row-level security policy". The owner's connection goes through Neon's pooler, and a backup script's count had switched row security off for its whole session, so the next session on that connection got it. The report now switches row security on for its own transaction (`src/usage/weekly-report.ts`), with a test that hands it a connection with row security off (seen failing first, and failing again when the fix is removed). The Worker logs in as its own role, so its connections were never affected.
@@ -135,6 +160,10 @@ Activation has five made-up signed months in the same seed: a firm first signed 
 
 ## Assumed by Claude
 
+- Day 30: a nudge before month one started is about month one, so only nudges between the two starts stop month two counting. Neither Day 7 nor Day 30 has a time limit beyond the founder's words; the target date is `metrics.md`'s.
+- Day 30: "a person at the firm" is anyone whose start went through `startMonthAs` (the chat, a button, the API), which checks their role and assignment; the AI starting a month in a chat on a person's request is that person's start.
+- Day 7: an entry written before the second part has no proposed time; the time it was written stands in.
+- The dev branch's owner has BYPASSRLS (rehearsal of 19 December 2026). The founder's scripts and the made-up seed set the firm before each firm's rows anyway, and are tested with a stricter owner the walls hold.
 - The dev branch's owner is the login that runs the migration and the report; the migration makes it, and only it, a member of `usage_reporter`.
 - The firm's coordinator is the right single writer: it already holds the budget, so one step there keeps the spending and the rows together. The cost is one more call from the worker to the coordinator after each request.
 - A firm is active in a week when it started a job or made a model call; a person deciding an approval is not activity on its own.

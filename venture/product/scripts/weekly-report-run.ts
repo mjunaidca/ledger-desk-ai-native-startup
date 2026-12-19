@@ -4,7 +4,7 @@
 //   --json              the report as JSON instead of words
 import { readFileSync } from "node:fs";
 import pg from "pg";
-import { checkMonday, lastFullWeek, reportText, runWeeklyReport } from "../src/usage/weekly-report";
+import { bothReportsText, checkMonday, lastFullWeek, runWeeklyReports } from "../src/usage/weekly-report";
 
 const url = process.env.REPORT_URL;
 if (!url) throw new Error("No connection string in REPORT_URL. Nothing was run.");
@@ -15,8 +15,8 @@ const sql = readFileSync("src/usage/weekly-report.sql", "utf8");
 const client = new pg.Client({ connectionString: url });
 await client.connect();
 try {
-  const r = await runWeeklyReport(client, sql, week);
-  console.log(args.includes("--json") ? JSON.stringify(r, null, 2) : reportText(r));
+  const r = await runWeeklyReports(client, sql, week);
+  console.log(args.includes("--json") ? JSON.stringify(r, null, 2) : bothReportsText(r));
 } finally {
   await client.end();
 }

@@ -35,10 +35,18 @@ Optional, only if the form allows it without making it longer than a minute:
 - **With fewer than about 30 answers the percentage is not reliable.** In the pilot, report the count ("3 of 5 very disappointed") and read the free-text answers for why, rather than claiming a percentage.
 - **The free text matters more than the score at this size:** the main benefit (question 2) is the sentence to use on the website; what they would use instead (question 3) names the real competitor.
 
+## The 14-day question (change B, 19 December 2026; not part of the score)
+
+- **When:** an activated firm has had no activity for 14 days. The weekly report names it ("Activated firms quiet for 14 days").
+- **How:** I ask one person at the firm, by hand, one question: **"Busy, or not useful?"** Ledger Desk sends nothing.
+- **How the answer is kept:** like the survey's answers: the firm's ID, the person's role, the date and the answer. No names, no email addresses, no phone numbers, no client names; a free-text answer is cleaned the same way before it is saved. One line per answer in `venture/evidence/survey/quiet-14-days.md`.
+- It is never added to the Sean Ellis score. It answers my open question from the co-founder interview: does a quiet firm mean no time or no value?
+
 ## Assumed by Claude
 
 - The survey goes to firm staff who approved or signed, not to the firms' clients.
 - "After the second signed client month" is the academy's "after a customer's second completed job", read for Ledger Desk.
 - I send it by hand during the pilot, because Ledger Desk sends no email (invite-only sign-up, 16 December 2026).
 - The fourth question is optional and comes from the common form of the survey.
-- Written 19 December 2026 for my review; not reviewed by me yet.
+- Written 19 December 2026 for my review; read and OK'd by me, 19 December 2026.
+- The 14-day answers get a file of their own, so they never mix with a survey round. The person asked is the one I know at the firm, usually the reviewer who signed; asked once for each quiet spell.

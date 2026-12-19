@@ -29,6 +29,9 @@ export const PARTS = [
   // Step 25: one row per job, per model call, per entry a job proposed and per outcome, and the report's read-only role.
   // Its last object is the marker, so a part stopped halfway (it cannot be: one transaction) would not read as there.
   { name: "usage rows and the weekly report (step 25)", file: "src/usage/schema.sql", marker: "SELECT EXISTS (SELECT 1 FROM pg_proc WHERE proname = 'usage_activated_firms') AS there" },
+  // Step 25, the founder's measures of 19 December 2026: the student-or-friend mark, nudges, who started a month and
+  // when an entry was proposed. The first part is already on the dev branch, so this is a part of its own.
+  { name: "students' and friends' firms, nudges, who started a month and when an entry was proposed (step 25)", file: "src/usage/schema-2.sql", marker: "SELECT to_regclass('public.usage_nudges') IS NOT NULL AND has_table_privilege('usage_reporter', 'public.usage_nudges', 'SELECT') AS there" },
 ] as const;
 
 /**

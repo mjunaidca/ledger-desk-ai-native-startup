@@ -25,6 +25,12 @@ export interface JobRow {
   /** The tool's name for an MCP call; null otherwise. */
   what: string | null;
   startedAt: string;
+  /**
+   * A month close only: started by a person at the firm (the chat, a button, the API), or by the system (the schedule,
+   * a message from outside). Day 30 counts month two only when a person started it (the founder, 19 December 2026).
+   * Absent on other jobs, and on months written before step 25's second part.
+   */
+  startedBy?: "person" | "system";
 }
 
 /** One model call as the worker measured it, before the firm's budget has counted it. */
@@ -61,6 +67,11 @@ export interface EntryLink {
   proposalId: string;
   clientId: string;
   month: string;
+  /**
+   * When it was proposed, for Day 7 (the founder, 19 December 2026). Stamped by the firm's coordinator when it takes
+   * the link: a worker or the connector sends it straight after the request that proposed it.
+   */
+  proposedAt?: string;
 }
 
 /** A job's outcome, once a person has decided every entry it proposed (src/usage/outcome.ts). */
@@ -87,8 +98,8 @@ export interface MonthSignedRow {
   clientId: string;
   month: string;
   signedAt: string;
-  /** "Signed with N open items": a month signed with open items is signed. */
-  openItems: number;
+  /** "Signed with N open items": a month signed with open items is signed. Null when the month stopped between the signature and its hand-over, which counts them (the founder's row 8, 19 December 2026). */
+  openItems: number | null;
   /** Signed by a self-confirmed reviewer (step 24): it counts. */
   selfConfirmed: boolean;
   /** One of the made-up sample clients: kept, never counted as a client's month. */

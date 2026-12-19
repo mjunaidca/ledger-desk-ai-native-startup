@@ -262,6 +262,16 @@ export interface Told {
   done?: boolean;
   /** How often the month had stopped before this run, so each stop leaves its own record. */
   run?: number;
+  /**
+   * record-started only, for the firm's coordinator and never the Workflow: whether a person at the firm started the
+   * month (the case file's started-by), or the system did. Day 30 counts month two only when a person started it.
+   */
+  startedBy?: "person" | "system";
+  /**
+   * prepare-entries only, for the firm's coordinator and never the Workflow: the entries the month proposed in this
+   * run, so its job links them with the time (Day 7). Empty when the step had run before.
+   */
+  proposed?: string[];
 }
 export interface WorkInput {
   suffix?: string;

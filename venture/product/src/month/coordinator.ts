@@ -87,6 +87,12 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
     sql.exec("CREATE TABLE IF NOT EXISTS usage_jobs (correlation_id TEXT PRIMARY KEY, row TEXT NOT NULL, sent INTEGER NOT NULL DEFAULT 0)");
     sql.exec("CREATE TABLE IF NOT EXISTS usage_calls (call_id TEXT PRIMARY KEY, row TEXT NOT NULL, sent INTEGER NOT NULL DEFAULT 0)");
     sql.exec("CREATE TABLE IF NOT EXISTS usage_entries (correlation_id TEXT NOT NULL, proposal_id TEXT NOT NULL, client_id TEXT NOT NULL, month TEXT NOT NULL, sent INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (correlation_id, proposal_id))");
+    // Step 25 (the founder's Day 7, 19 December 2026): when each entry was proposed. Added to an object made before it.
+    try {
+      sql.exec("ALTER TABLE usage_entries ADD COLUMN proposed_at TEXT");
+    } catch (e) {
+      if (!/duplicate column/i.test(String((e as Error)?.message))) throw e;
+    }
     sql.exec("CREATE TABLE IF NOT EXISTS usage_outcomes (outcome_key TEXT PRIMARY KEY, row TEXT NOT NULL, sent INTEGER NOT NULL DEFAULT 0)");
     // Activation (the founder's rule, 19 December 2026): each client month signed, once.
     sql.exec("CREATE TABLE IF NOT EXISTS usage_signed (client_id TEXT NOT NULL, month TEXT NOT NULL, row TEXT NOT NULL, sent INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (client_id, month))");
@@ -315,7 +321,9 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
         sql.exec("INSERT INTO usage_calls (call_id, row) VALUES (?, ?)", c.callId, JSON.stringify(row));
       }
       for (const j of u.jobs) sql.exec("INSERT INTO usage_jobs (correlation_id, row) VALUES (?, ?) ON CONFLICT DO NOTHING", j.correlationId, JSON.stringify(j));
-      for (const e of u.entries) sql.exec("INSERT INTO usage_entries (correlation_id, proposal_id, client_id, month) VALUES (?, ?, ?, ?) ON CONFLICT DO NOTHING", e.correlationId, e.proposalId, e.clientId, e.month);
+      // Stamped here when the sender gave no time: a chat turn or a tool call sends its links straight after the request.
+      const takenAt = new Date(this.now()).toISOString();
+      for (const e of u.entries) sql.exec("INSERT INTO usage_entries (correlation_id, proposal_id, client_id, month, proposed_at) VALUES (?, ?, ?, ?, ?) ON CONFLICT DO NOTHING", e.correlationId, e.proposalId, e.clientId, e.month, e.proposedAt ?? takenAt);
       return counted;
     });
     void this.sendUsage();
@@ -339,7 +347,7 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
       const batch: UsageBatch = {
         jobs: jobs.map((r) => JSON.parse(String(r.row))),
         calls: calls.map((r) => JSON.parse(String(r.row))),
-        entries: entries.map((r) => ({ correlationId: String(r.correlation_id), proposalId: String(r.proposal_id), clientId: String(r.client_id), month: String(r.month) })),
+        entries: entries.map(entryOf),
         outcomes: outcomes.map((r) => JSON.parse(String(r.row))),
         signed: signed.map((r) => JSON.parse(String(r.row))),
       };
@@ -368,15 +376,24 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
     return {
       jobs: all("usage_jobs").map((r) => JSON.parse(String(r.row))),
       calls: all("usage_calls").map((r) => JSON.parse(String(r.row))),
-      entries: all("usage_entries").map((r) => ({ correlationId: String(r.correlation_id), proposalId: String(r.proposal_id), clientId: String(r.client_id), month: String(r.month) })),
+      entries: all("usage_entries").map(entryOf),
       outcomes: all("usage_outcomes").map((r) => JSON.parse(String(r.row))),
       signed: all("usage_signed").map((r) => JSON.parse(String(r.row))),
     };
   }
 
-  /** The month's own job, written when its Workflow records that it started. A later run of the same month keeps the first. */
-  private async monthJobStarted(key: MonthKey, correlationId: string): Promise<void> {
-    await this.recordUsage(key.firmId, { jobs: [{ correlationId, kind: "month_close", clientId: key.clientId, month: key.month, what: null, startedAt: new Date(this.now()).toISOString() }], calls: [], entries: [] });
+  /**
+   * The month's own job, written when its Workflow records that it started. A later run of the same month keeps the first.
+   * Step 25 (Day 30): it says whether a person at the firm or the system started the month.
+   */
+  private async monthJobStarted(key: MonthKey, correlationId: string, startedBy: "person" | "system" | undefined): Promise<void> {
+    await this.recordUsage(key.firmId, { jobs: [{ correlationId, kind: "month_close", clientId: key.clientId, month: key.month, what: null, startedAt: new Date(this.now()).toISOString(), ...(startedBy ? { startedBy } : {}) }], calls: [], entries: [] });
+  }
+
+  /** Step 25 (Day 7): the entries the month proposed, linked to its own job as they are proposed, with the time. */
+  private async monthEntriesProposed(key: MonthKey, correlationId: string, proposed: string[]): Promise<void> {
+    if (proposed.length === 0) return;
+    await this.recordUsage(key.firmId, { jobs: [], calls: [], entries: proposed.map((proposalId) => ({ correlationId, proposalId, clientId: key.clientId, month: key.month })) });
   }
 
   /**
@@ -391,7 +408,8 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
       const { signed, ...decisions } = facts;
       const rows = jobOutcomes({ clientId: key.clientId, month: key.month, monthJob: correlationId, links, ...decisions, now: new Date(this.now()).toISOString() });
       for (const o of rows) this.ctx.storage.sql.exec("INSERT INTO usage_outcomes (outcome_key, row) VALUES (?, ?) ON CONFLICT DO NOTHING", o.key, JSON.stringify(o));
-      // Activation: a month handed over with a balance signed is a signed month. A month is signed once: the first row stands.
+      // Activation: a month handed over with a balance signed, or stopped after the reviewer's signature (the founder's
+      // row 8), is a signed month. A month is signed once: the first row stands.
       if (signed) {
         const row: MonthSignedRow = { correlationId, clientId: key.clientId, month: key.month, ...signed, sample: isSampleClient(key.clientId) };
         this.ctx.storage.sql.exec("INSERT INTO usage_signed (client_id, month, row) VALUES (?, ?, ?) ON CONFLICT DO NOTHING", key.clientId, key.month, JSON.stringify(row));
@@ -531,7 +549,7 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
     const before = (ms: number) => new Date(this.now() - ms).toISOString();
     try {
       const months = await caseFile.monthsToCheck(firmId, before(LOOK_BACK_MS));
-      await this.signedMonthsWithoutARow(firmId, months.map((m) => m.matter));
+      await this.signedMonthsWithoutARow(firmId, months, before(LOOK_BACK_MS));
       return await checkFirm({
         now: () => new Date(this.now()),
         months: async () => months,
@@ -558,10 +576,14 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
    * fail. Each day, a finished month (it reached its hand-over, so a reviewer signed) with no signed row here is read
    * again. Every row is kept once, so a month already counted adds nothing.
    */
-  private async signedMonthsWithoutARow(firmId: string, matters: ReadonlyArray<{ clientId: string; month: string; state: string }>): Promise<void> {
+  private async signedMonthsWithoutARow(firmId: string, months: ReadonlyArray<{ matter: { clientId: string; month: string; state: string }; movedAt: string }>, since: string): Promise<void> {
     const db = this.ctx.storage.sql;
-    for (const m of matters) {
-      if (m.state !== "finished") continue;
+    for (const { matter: m, movedAt } of months) {
+      // A finished month was signed. A month that stopped (or whose outcome is unknown) may have been signed before it
+      // stopped (the founder's row 8, 19 December 2026); it is read again only while it is recent, so a month that
+      // stopped unsigned is not read every day for good.
+      const signable = m.state === "finished" || ((m.state === "stopped" || m.state === "outcome_unknown") && Date.parse(movedAt) >= Date.parse(since));
+      if (!signable) continue;
       if (db.exec<Row>("SELECT 1 AS x FROM usage_signed WHERE client_id = ? AND month = ?", m.clientId, m.month).toArray().length > 0) continue;
       const key: MonthKey = { firmId, clientId: m.clientId, month: m.month };
       await this.monthOutcomes(key, await monthJobId(key));
@@ -681,11 +703,14 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
       throw e;
     }
     logJob(job, { event: "month_step", firm: key.firmId, step, ms: Date.now() - started, outcome: told.halt ? `halt:${told.halt.state}` : told.over ? "over" : "ok" });
-    if (step === "record-started" && !told.over && !told.halt) await this.monthJobStarted(key, job);
+    // Step 25: who started the month and the entries it proposed are for the usage rows here, never for the Workflow.
+    const { startedBy, proposed, ...forTheWorkflow } = told;
+    if (step === "record-started" && !told.over && !told.halt) await this.monthJobStarted(key, job, startedBy);
+    if (step === "prepare-entries" && proposed) await this.monthEntriesProposed(key, job, proposed);
     // The month's outcome, and whether it was signed (activation). Read again as the month is announced, in case the
     // read at the hand-over failed: every row is kept once, so a second read adds nothing new.
     if (step === "hand-over" || step === "announce-finished" || step === "end-month") await this.monthOutcomes(key, job);
-    return told;
+    return forTheWorkflow;
   }
   private async workNow(key: MonthKey, step: WorkStep, input?: WorkInput): Promise<Told> {
     const run = () => this.atDesk(key, (desk) => desk.run(step, input));
@@ -900,3 +925,8 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
 // - Activation (the founder's rule, 19 December 2026): a month handed over with a balance signed is a signed month, kept
 //   once per client and month. No test forces the hand-over's read to fail, so the second read is untested as a retry;
 //   it is safe to repeat because every row is kept once. It adds one more read decision to the door's record per month.
+
+/** One entry link as the coordinator keeps it. A link kept before step 25's second part has no proposed time. */
+function entryOf(r: Row) {
+  return { correlationId: String(r.correlation_id), proposalId: String(r.proposal_id), clientId: String(r.client_id), month: String(r.month), ...(r.proposed_at ? { proposedAt: String(r.proposed_at) } : {}) };
+}

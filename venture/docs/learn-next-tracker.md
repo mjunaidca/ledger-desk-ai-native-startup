@@ -37,6 +37,7 @@ Built by Claude on 4 December 2026 from the NOTES.md of steps 00 to 07. Status a
 | 21 | "I will test them on Telegram by 18 December 2026." | None given | 18 Dec 2026 | Not started | My third reflection line, step 21 (added at step 22's close). |
 | 22 | "By 19th of Dec we will revisit UIs as get to gen UI step. 1 gen UI screen." | 1 gen UI screen | 19 Dec 2026 | Not started | My third reflection line, step 22. Done when one generative UI screen is in the fork. |
 | 15 | "By 31 December 2026 I'll run three CA interviews and ask each firm what it spends on sales tax matching today and what it last paid for help, so I can test whether the margin works." | None given | 31 Dec 2026 | Not started | My third reflection line, step 15. Done when three CA interviews are in `venture/evidence/interviews/` with the spend and last-paid answers, and logged in `tie-out-test-log.md`. |
+| 25 | "log 3 CA talks for test A by 31 Dec 2026" | 3 CA talks | 31 Dec 2026 | Open | My third reflection line, step 25 ("I will log 3 CA talks for test A by 31 Dec 2026 and will read the 100-job report"). Test A is the Idea gate's reversal test A; its log is `venture/evidence/tie-out-test-log.md`. |
 
 ## Other open items written in NOTES or the decision log
 
@@ -63,6 +64,8 @@ Built by Claude on 4 December 2026 from the NOTES.md of steps 00 to 07. Status a
 | 24 | How approval with a passkey really works, by doing 1 real approval on staging myself | Step 24 NOTES, "Reflection" | 20 December 2026 | Not done yet |
 | 24 | "my expert's answers to the two open questions, before the first pilot in step 26: does reporting a fact count as preparing it, and is an open suspense amount handed over rather than signed?" | Step 24 NOTES, "Reflection" (worked out together, approved 18 December 2026) | Before the first pilot (step 26) | Not done yet: both questions are written in `product/spec.md`, Still open; not sent yet |
 | 23 | ChatGPT webhooks: no app subscribed to our events on staging (ChatGPT only called `events/list`); my Done when names "ChatGPT by webhook" | [Step 23 NOTES](../../step-23-long-work-in-the-chat/NOTES.md), "Where it stands"; my line: "I will try event-based webhooks in 2 AI apps by 25 dec" | 25 Dec 2026 | Not done yet |
+| 25 | Codex's two gaps: a chat's uncounted cost when the person never asks again, and a connector's entry link lost when its usage write fails | [Step 25 NOTES](../../step-25-measure-before-launch/NOTES.md), row 7 ("all defaults", 19 December 2026) | Step 28 | Not done yet |
+| 25 | One real chat turn on staging, its usage row checked against the spending figure (the month close is checked separately, choice G; a chat reaches the worker only through a linked WhatsApp or Telegram account, which needs mine) | Step 25 NOTES, choice G | With my Telegram line from step 21 | Not done yet |
 | 23 | Events by poll from our own test client on staging (tested in the Workers runtime only) | Step 23 NOTES, "Where it stands" | Not set | Not done yet |
 | 23 | Three Codex findings written up, not fixed: a chat yes can be given by the AI where the app has no form; the webhook address check does not resolve the name; the Workflow does not re-check the person who started the month | Step 23 NOTES, "The Codex review" | Not set | Not done yet |
 
