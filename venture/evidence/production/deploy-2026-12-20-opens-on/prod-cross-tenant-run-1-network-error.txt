@@ -1,0 +1,17 @@
+Cross-tenant suite against production, https://ledger-desk-prod.mr-junaid-ca.workers.dev, 2026-12-20T05:01:38.765Z
+Rehearsal with an AI-played client, not a pilot. Two rehearsal firms, made-up @example.test people only.
+
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.goto: net::ERR_QUIC_PROTOCOL_ERROR at https://ledger-desk-prod.mr-junaid-ca.workers.dev/sign-in?next=%2F
+Call log:
+[2m  - navigating to "https://ledger-desk-prod.mr-junaid-ca.workers.dev/sign-in?next=%2F", waiting until "load"[22m
+
+    at signInOrUp (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/scripts/staging-people.mjs:111:29)
+    at ~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/scripts/prod-cross-tenant.mjs:69:11 {
+  name: 'Error'
+}
+
+Node.js v24.24.0

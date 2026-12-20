@@ -28,6 +28,33 @@ export interface ReclassifyDeps {
 export const RECLASSIFICATION_RULE = "D3.16";
 const memoStart = (lineId: string) => `Reclassify line ${lineId}: `;
 
+/** An invoice number as the books' memos write it. Other words in a memo say too little to look up. */
+const INVOICE = /\bINV-\d+\b/gi;
+const invoicesIn = (memo: string) => new Set((memo.match(INVOICE) ?? []).map((n) => n.toUpperCase()));
+const SHOWN = 3;
+
+/**
+ * Where else this month's books name the invoice a held line names (step 26; heard in rehearsal cycle 3, an AI-played
+ * client, not a pilot, 20 December 2026: the reviewer matched each one by hand). Facts from the ledger lines only: it
+ * never says which account is right, nor that an invoice is open or paid. Empty when the line names no invoice.
+ */
+export function alsoNamed(line: LedgerLine, lines: LedgerLine[]): string {
+  const side = (l: LedgerLine) => toCents(l.amount) < 0n;
+  const entry = (l: LedgerLine) => l.entryId ?? `${l.date}|${l.memo}`;
+  return [...invoicesIn(line.memo)]
+    .map((invoice) => {
+      const named = lines.filter((l) => l.id !== line.id && invoicesIn(l.memo).has(invoice));
+      // This payment's own other side is the bank's line, which says nothing about the invoice. In another entry the
+      // other side is left out only beside a line on this side (Codex finding 7: one that stands alone is shown).
+      const others = named.filter((l) => side(l) === side(line) || (entry(l) !== entry(line) && !named.some((o) => entry(o) === entry(l) && side(o) === side(line))));
+      if (others.length === 0) return ` Apart from this payment's own lines, nothing in this month's books names ${invoice}.`;
+      const shown = others.slice(0, SHOWN).map((l) => `line ${l.id} of ${l.date}: ${l.amount} in ${l.account}${toCents(l.amount) === toCents(line.amount) ? ", the same amount" : ""}`);
+      const more = others.length - shown.length;
+      return ` ${invoice} is also on ${shown.join("; ")}${more > 0 ? `; and ${more} more line${more === 1 ? "" : "s"}` : ""}.`;
+    })
+    .join("");
+}
+
 /** The month's lines that sit in one of this client's holding accounts, and a question for a person about each. */
 export async function findMisfiled(deps: Pick<ReclassifyDeps, "door" | "store">, caller: Caller, req: { clientId: string; month: string }): Promise<{ lines: MisfiledLine[]; questions: string[] }> {
   const holding = (await deps.store.client(caller.firmId, req.clientId))?.holdingAccounts ?? [];
@@ -46,12 +73,12 @@ export async function findMisfiled(deps: Pick<ReclassifyDeps, "door" | "store">,
   const posted = await Promise.all(moves.filter((p) => p.state === "COMMITTED").map(async (p) => (await deps.store.proposal(caller.firmId, p.id))?.entryId));
   const postedEntries = new Set(posted.filter((e): e is string => Boolean(e)));
   const ownLine = (l: LedgerLine) => Boolean(l.entryId && postedEntries.has(l.entryId));
-  const lines = (read.value.data as LedgerLine[])
-    .filter((l) => holding.includes(l.account) && !movedIds.has(l.id) && !ownLine(l))
-    .map((l) => ({ lineId: l.id, date: l.date, account: l.account, amount: l.amount, memo: l.memo }));
+  const all = read.value.data as LedgerLine[];
+  const inHolding = all.filter((l) => holding.includes(l.account) && !movedIds.has(l.id) && !ownLine(l));
+  const lines = inHolding.map((l) => ({ lineId: l.id, date: l.date, account: l.account, amount: l.amount, memo: l.memo }));
   return {
     lines,
-    questions: lines.map((l) => `Line ${l.lineId} of ${l.date} for ${l.amount} ("${l.memo}") sits in holding account ${l.account}, which must be empty before the month can close. Which account does it belong to, and which document shows it?`),
+    questions: lines.map((l, i) => `Line ${l.lineId} of ${l.date} for ${l.amount} ("${l.memo}") sits in holding account ${l.account}, which must be empty before the month can close. Which account does it belong to, and which document shows it?${alsoNamed(inHolding[i]!, all)}`),
   };
 }
 

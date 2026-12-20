@@ -7,7 +7,7 @@ import type { PressMarks } from "../../src/month/contract";
 import { openItemsOf, selfSignedOf, signedWith } from "../../src/month/end-state";
 import { startMonthIn, workflowIdFor } from "../../src/month/start";
 import { CLIENT_1, MONTH, NOW } from "../kit";
-import { loaded, monthlyClose } from "../month-kit";
+import { ANSWERED, loaded, monthlyClose } from "../month-kit";
 
 type Introspector = Awaited<ReturnType<typeof introspectWorkflowInstance>>;
 const open: Introspector[] = [];
@@ -27,7 +27,7 @@ async function toTheEnd(marks?: PressMarks) {
   await instance.waitForStepResult({ name: "post-entries" });
   const signature = (await view()).links.signature;
   if (!signature) throw new Error("the month gave no link for signing the workpapers");
-  expect(await l.co.followLink(signature, "sign", marks)).toEqual({ ok: true });
+  expect(await l.co.followLink(signature, "sign", { ...marks, ...ANSWERED })).toEqual({ ok: true });
   await instance.waitForStatus("complete");
   const records = (await view()).records;
   const decided = records.filter((r) => r.source === "reviewer_link").map((r) => r.body as Record<string, unknown>);
@@ -40,6 +40,8 @@ describe("a self-confirmed reviewer's decisions say so", () => {
     const { decided, facts, handOver } = await toTheEnd({ selfConfirmed: true });
     expect(decided.map((d) => [d.action, d.selfConfirmed])).toEqual([
       ["approved", true],
+      // Step 26: what they wrote for each open item, kept just before the signature.
+      ["open-items-answered", true],
       ["signed", true],
     ]);
     expect(handOver).toMatchObject({ signedBySelfConfirmed: true });
@@ -48,7 +50,7 @@ describe("a self-confirmed reviewer's decisions say so", () => {
 
   it("a reviewer the owner confirmed leaves no mark", async () => {
     const { decided, facts, handOver } = await toTheEnd();
-    expect(decided.map((d) => d.selfConfirmed)).toEqual([undefined, undefined]);
+    expect(decided.map((d) => [d.action, d.selfConfirmed])).toEqual([["approved", undefined], ["open-items-answered", undefined], ["signed", undefined]]);
     expect(handOver?.signedBySelfConfirmed).toBeUndefined();
     expect(signedWith(openItemsOf(facts), selfSignedOf(facts))).toMatch(/^signed with \d+ open items?$/);
   }, 30_000);

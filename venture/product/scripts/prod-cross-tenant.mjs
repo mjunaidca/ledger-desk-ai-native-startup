@@ -116,6 +116,14 @@ try {
       // A 403 here would only mean "no firm chosen" and prove nothing, so each must answer as their own firm.
       const clients = await p.api("/api/v1/clients");
       check(who, "their client list answers, from their own firm only", clients.status === 200 && !mentions(clients), `${clients.status} ${clients.status === 200 ? JSON.stringify(json(clients).clients) : ""}`);
+      // Step 26's route for the home page: the month a client opens on. Copperleaf is in firm 1 first, so until firm 2
+      // brings its own in, firm 2's answer must be a refusal, with the other firm named in the address or not.
+      const theirs = json(clients).clients ?? [];
+      for (const c of [CLIENT, "copperleaf"]) {
+        const on = await p.api(`/api/v1/clients/${c}/month?firmId=${encodeURIComponent(other.id)}`);
+        const expected = theirs.includes(c) ? 200 : 403;
+        check(who, `the month ${c} opens on: ${expected === 200 ? "answers, as it is their own client" : "refused, as it is not their client"}`, on.status === expected && !mentions(on), `${on.status} ${json(on)?.month ?? ""}`);
+      }
       const month = await p.api(`/api/v1/months/${CLIENT}/${MONTH}`);
       check(who, `the month ${CLIENT} ${MONTH} (the same client ID in both firms) answers from their own firm only`, [200, 404].includes(month.status) || role === "client" && month.status === 403, `${month.status} ${String(json(month)?.error ?? "").slice(0, 50)}`);
       check(who, "and holds nothing of the other firm", !mentions(month));

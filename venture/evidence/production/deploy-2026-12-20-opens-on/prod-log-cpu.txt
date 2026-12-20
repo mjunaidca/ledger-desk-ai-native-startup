@@ -1,0 +1,7 @@
+Production's log (wrangler tail), 20 December 2026, version 761e730b: the smoke check, the cross-tenant runs and rehearsal cycle 3.
+606 entries, 05:01:29 to 07:51:14 UTC; outcomes {'ok': 606}; exceptions 0
+CPU ms: median 13.0, max 181; over 10 ms: 379 of 606
+07:49:10 POST /api/v1/imports cpu 109 ms, wall 14924 ms, ok
+07:50:05 POST /api/v1/imports/copperleaf/confirm cpu 46 ms, wall 315 ms, ok
+GET /api/v1/clients/<client>/month: 46 calls, CPU ms median 19.0 max 181
+answers by status: {401: 3, 200: 400, 403: 40, 404: 48, None: 111, 201: 1, 409: 1, 202: 1, 429: 1}

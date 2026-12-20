@@ -1,0 +1,14 @@
+04:15:22 Rehearsal with an AI-played client, not a pilot. staging: https://ledger-desk-staging.mr-junaid-ca.workers.dev, firm "Made-up Solo Firm 2", move sign.
+04:15:35 the one-person practice: signed in
+04:15:39 month: waiting_signature, waiting for signature
+04:15:47 home page: opened copperleaf on 2026-10; the signing page offered at once: yes
+04:15:47 actions from the home page to the signing page, at the fewest: 1 (press "Open the signing page")
+04:15:52 signing page: reached from the home page's own link
+04:15:59 month: finished; signed: 9 balances, self-confirmed: true
+04:15:59 planted breaks caught: 3 of 3 (R01 45.00, R03 212.77, R04 311.27)
+04:15:59 open items left at signing: 4
+04:15:59   {"recon":"R01","status":"break","account":"10100","difference":"45.00"}
+04:15:59   {"recon":"R03","status":"break","account":"21100","difference":"212.77"}
+04:15:59   {"recon":"R04","status":"break","account":"27100","difference":"311.27"}
+04:15:59   {"status":"question_open","account":"14900","questions":[{"date":"2026-10-26","amount":"-152.91","lineId":"CL-1068-2","question":"Line CL-1068-2 of 2026-10-26 for -152.91 (\"Payment PAY-9040 (INV-4122) | Quarry Lane Café\") sits in holding account 14900, which must be empty before the month can close. Which account does it belong to, and which document shows it?"},{"date":"2026-10-27","amount":"-640.00","lineId":"CL-1083-2","question":"Line CL-1083-2 of 2026-10-27 for -640.00 (\"Payment PAY-9041 (KESTREL 2211) | KESTREL EVENTS LTD\") sits in holding account 14900, which must be empty before the month can close. Which account does it belong to, and which document shows it?"},{"date":"2026-10-28","amount":"-495.46","lineId":"CL-1089-2","question":"Line CL-1089-2 of 2026-10-28 for -495.46 (\"Payment PAY-9037 (OCT STATEMENT) | Riverside Deli\") sits in holding account 14900, which must be empty before the month can close. Which account does it belong to, and which document shows it?"},{"date":"2026-10-28","amount":"-120.00","lineId":"CL-1088-3","question":"Line CL-1088-3 of 2026-10-28 for -120.00 (\"Payment PAY-9036 (INV-4242) | Station Square Kiosks\") sits in holding account 14900, which must be empty before the month can close. Which account does it belong to, and which document shows it?"},{"date":"2026-10-29","amount":"-212.40","lineId":"CL-1099-2","question":"Line CL-1099-2 of 2026-10-29 for -212.40 (\"Payment PAY-9042 (INV-9999) | Little Fern Café\") sits in holding account 14900, which must be empty before the month can close. Which account does it belong to, and which document shows it?"},{"date":"2026-10-30","amount":"-792.45","lineId":"CL-1104-2","question":"Line CL-1104-2 of 2026-10-30 for -792.45 (\"Payment PAY-9039 (INV-4215) | Sunny Side Diner\") sits in holding account 14900, which must be empty before the month can close. Which account does it belong to, and which document shows it?"}]}
+04:15:59 the firm's model spend, its own count: $0.035776 of $1.00

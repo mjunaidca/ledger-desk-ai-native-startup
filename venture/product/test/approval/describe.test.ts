@@ -148,6 +148,21 @@ describe("the signing page in parts: a table to sign, what is handed over, the A
     ]);
   });
 
+  it("step 26: the page lists every open item the reviewer answers for, as the month counts them", () => {
+    const d = describeLink(claims({ kind: "workpapers" }), month({
+      accounts,
+      workpapers: [...month().workpapers, paper("R05", "14100", "310.25", "310.25")],
+      openQuestions: [question],
+      proposals: [entry("p1", "FAILED"), entry("p2", "COMMITTED"), { ...entry("p3", "FAILED"), month: "2026-10" }],
+    }));
+    expect(d.signing?.openItems.every((i) => /^[0-9a-f]{16}$/.test(i.mark))).toBe(true);
+    expect(d.signing?.openItems.map(({ key, what }) => ({ key, what }))).toEqual([
+      { key: "R03", what: "R03, account 21100 Company card: the books and the document differ by 50.00" },
+      { key: "R05", what: "R05, account 14100 Processor clearing: not part of this signature, 1 line nobody has placed" },
+      { key: "entry:p1", what: "Entry p1: approved, and not in the books" },
+    ]);
+  });
+
   it("a balance with no document, or a document from another month, says so in its row", () => {
     const d = describeLink(claims({ kind: "workpapers" }), month({ workpapers: [
       paper("R08", "23100", "-1200.00", "", { document: undefined, status: "missing_document" }),

@@ -1,7 +1,7 @@
 // What the approval page shows before a passkey is touched (step 20, stage 8k, 14 December 2026).
 // Found in the first live month on staging: the signing page asked a reviewer to sign without showing the
 // balances, the break left out or what the AI preparer said. Pure: the app reads the month, this words it.
-import type { OpenQuestion } from "../month/end-state";
+import { handOverItems, itemsToAnswer, type OpenQuestion } from "../month/end-state";
 import type { Proposal } from "../dsor/types";
 import { NOT_AN_ACCOUNT, otherMonth, type Workpaper } from "../prove/types";
 import { entryItem, type EntryDocument, type EntryItem } from "../needs/view";
@@ -157,6 +157,12 @@ export function describeLink(c: LinkClaims, m: MonthRead): Described {
         toSign: ready.map((w) => row(w, m, null)),
         // A balance that is out but has nothing wrong in its workpaper is out because its holding account is held.
         handedOver: { balances: out.map((w) => row(w, m, notSignable(w) ?? HELD)), questions: questionLines, notes },
+        openItems: itemsToAnswer({
+          open: handOverItems(out.map((w) => ({ recon: w.recon, account: w.account, difference: w.difference, status: w.status })), { questions, notEmpty: m.notEmpty ?? [] }),
+          notPosted: drafted.filter((p) => p.state === "FAILED").map((p) => p.id),
+          unanswered: drafted.filter((p) => p.state === "PENDING_APPROVAL").map((p) => p.id),
+          ...(m.holdingNotChecked ? { holdingNotChecked: m.holdingNotChecked } : {}),
+        }, m.accounts),
         alreadySigned: signed.map((w) => w.recon),
         said: saidText(m.said),
         drafted: draftedLine,

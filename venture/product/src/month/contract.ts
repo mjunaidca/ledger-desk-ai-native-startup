@@ -229,6 +229,10 @@ export type Decision = "approved" | "rejected" | "signed" | "expired";
 /** What is kept with a reviewer's press. Step 24 (founder's decision, 18 December 2026): a self-confirmed reviewer's press says so. */
 export interface PressMarks {
   selfConfirmed?: boolean;
+  /** Signing only (step 26): what happens to each open item, by its key, in the reviewer's own words. */
+  outcomes?: Record<string, string>;
+  /** With `outcomes`: each item's mark as the page showed it. The page's server always sends it, so words for an item that changed are refused. */
+  seen?: Record<string, string>;
 }
 /** One signed link the month waits on. */
 export interface Wait {

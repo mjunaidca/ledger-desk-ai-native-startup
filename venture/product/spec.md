@@ -25,7 +25,7 @@ For an accounting firm, the worker prepares one client company's month in the cl
 | `approve_batch`, `decide_exception` | Preparer or Reviewer, and only after the reviewer has approved | Sends to the books what the reviewer already approved on the screen or by the signed link. Neither can approve or reject: without a recorded approval nothing posts, and the tool says what is missing (corrected 13 December 2026) |
 | `record_expense` | Preparer or Reviewer (a reviewer may report facts since 18 December 2026; the AI still prepares the entry) | Records one expense told in a message with its receipt or bill, as a proposed entry with the document as evidence (added in step 18, 12 December 2026) |
 | `reclassify_line` | Preparer or Reviewer (since 18 December 2026; the AI still drafts the move) | Proposes moving one ledger line to the account a person named, with the document that shows it, under rulebook D3.16. The worker never picks the account. Each one needs its own approval (the eleventh tool, added by my decision in step 18, 12 December 2026) |
-| `sign_workpaper` | Reviewer | Signs a workpaper whose figures are all observed or confirmed and that has no open exception |
+| `sign_workpaper` | Reviewer | Signs a workpaper whose figures are all observed or confirmed and that has no open exception. From 20 December 2026 the month also needs the reviewer's written outcome for each item left open (step 26) |
 
 No tool takes a firm as input. A client is named by an ID that the door checks against the caller's assignments.
 

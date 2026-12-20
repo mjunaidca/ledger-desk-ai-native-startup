@@ -8,6 +8,8 @@ import { api } from "@/lib/auth-client";
 import { type FirmRole, may, whoMay } from "../../../src/auth/roles";
 
 type Brief = { matter?: { state?: string; workflowId?: string } | null; waitingFor?: string | null; facts?: unknown[] } | null;
+/** What /api/v1/clients/:clientId/month answers (src/month/opens-on.ts). */
+type OpensOn = { month: string; why: "waiting" | "running" | "brought_in" | "last" };
 type Pages = { waiting: boolean; pages?: Array<{ decision: "approve" | "sign"; proposalId?: string; page: string }> };
 
 /** Last calendar month, in UTC: the month a close usually works on. */
@@ -40,13 +42,27 @@ export function Months({ roles }: { roles: readonly FirmRole[] }) {
       {error ? <Note text={error} tone="error" />
         : !clients ? <p className="text-sm text-muted-foreground" role="status">Loading your clients…</p>
         : clients.length === 0 ? <p className="text-sm text-muted-foreground">You are not assigned to any client yet. An owner or admin assigns you.</p>
-        : clients.map((c) => <ClientMonth key={c} clientId={c} roles={roles} />)}
+        : clients.map((c) => <ClientOpens key={c} clientId={c} roles={roles} />)}
     </div>
   );
 }
 
-function ClientMonth({ clientId, roles }: { clientId: string; roles: readonly FirmRole[] }) {
-  const [month, setMonth] = useState(lastMonth());
+/**
+ * Step 26, after rehearsal cycle 1: a client opens on the month that waits for someone, not always on last month. The
+ * reviewer had an empty November in front of them while October waited. If the answer does not come, last month it is.
+ */
+function ClientOpens({ clientId, roles }: { clientId: string; roles: readonly FirmRole[] }) {
+  const [on, setOn] = useState<OpensOn | null>(null);
+  useEffect(() => {
+    void api<OpensOn>(`/api/v1/clients/${encodeURIComponent(clientId)}/month`)
+      .then((r) => setOn(r.ok ? r.data : { month: lastMonth(), why: "last" }))
+      .catch(() => setOn({ month: lastMonth(), why: "last" }));
+  }, [clientId]);
+  return on ? <ClientMonth clientId={clientId} roles={roles} opensOn={on.month} /> : <p className="text-sm text-muted-foreground" role="status">Reading {clientId}…</p>;
+}
+
+function ClientMonth({ clientId, roles, opensOn }: { clientId: string; roles: readonly FirmRole[]; opensOn: string }) {
+  const [month, setMonth] = useState(opensOn);
   const [brief, setBrief] = useState<Brief | undefined>(undefined);
   const [pages, setPages] = useState<Pages | null>(null);
   const [note, setNote] = useState<{ text: string; tone: "info" | "error" } | null>(null);

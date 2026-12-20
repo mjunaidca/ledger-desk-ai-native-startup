@@ -7,7 +7,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import type { MonthView, MonthWorld } from "../../src/month/contract";
 import { startMonthIn, workflowIdFor } from "../../src/month/start";
 import { CLIENT_1, MONTH, RULES } from "../kit";
-import { deadlinePassesBefore, loaded, monthlyClose } from "../month-kit";
+import { ANSWERED, deadlinePassesBefore, loaded, monthlyClose } from "../month-kit";
 
 type Introspector = Awaited<ReturnType<typeof introspectWorkflowInstance>>;
 const open: Introspector[] = [];
@@ -48,7 +48,7 @@ async function approvedAndPosted(over: Partial<MonthWorld> = {}, modify?: Parame
 async function signed(r: Awaited<ReturnType<typeof approvedAndPosted>>) {
   const link = (await r.view()).links.signature;
   if (!link) throw new Error("the month gave no link for signing the workpapers");
-  expect(await r.co.followLink(link, "sign")).toEqual({ ok: true });
+  expect(await r.co.followLink(link, "sign", ANSWERED)).toEqual({ ok: true });
   await r.instance.waitForStatus("complete");
 }
 

@@ -11,7 +11,7 @@
 // (the founder's choice of 20 December 2026). At the end it counts the sample's planted problems the month caught.
 //   LD_TARGET=production LD_PEOPLE=ld-rehearsal-firm2 LD_OWNER=ld-rehearsal-firm2-solo@example.test \
 //     LD_FIRM="Rehearsal Firm 2 (one-person practice, AI-played)" node scripts/staging-solo.mjs 2026-11
-import { addPasskey, BASE, closeBrowser, PEOPLE, person, signInOrUp, TARGET, useFirm } from "./staging-people.mjs";
+import { addPasskey, BASE, closeBrowser, PEOPLE, person, signInOrUp, TARGET, useFirm, writeOutcomes } from "./staging-people.mjs";
 
 const FIRM = process.env.LD_FIRM ?? "Made-up Solo Firm";
 /** What the second sample client plants on purpose (src/sample/template.ts): two statement breaks and one charge with no category. */
@@ -20,7 +20,8 @@ const PLANTED = [
   { what: "card R03, a statement 50.00 apart from the books", recon: "R03", difference: "50.00" },
   { what: "the 87.50 card charge in the holding account, asked about", question: "line:" },
 ];
-const CLIENT = "mock_sample_2";
+/** LD_CLIENT=mock_sample closes the first sample instead (a firm whose second sample is closed already); it plants nothing this script counts. */
+const CLIENT = process.env.LD_CLIENT === "mock_sample" ? "mock_sample" : "mock_sample_2";
 const RECEIPT = "b6904be6f4798c51a04d6cd6423d2609319099ff4fae071a14ab7949cef98094";
 const MONTH = process.argv[2] ?? "2026-11";
 const started = Date.now();
@@ -38,6 +39,7 @@ async function press(p, page) {
   await p.page.locator("#go").waitFor({ timeout: 20000 });
   await p.page.waitForTimeout(4000);
   const before = (await p.page.locator("body").innerText()).replace(/\s+/g, " ");
+  await writeOutcomes(p.page);
   if (!(await p.page.locator("#go").isDisabled())) { await p.page.locator("#go").click(); await p.page.waitForTimeout(8000); }
   return { before, after: (await p.page.locator("body").innerText()).replace(/\s+/g, " ").slice(0, 400) };
 }
@@ -75,7 +77,7 @@ try {
 
   // The sample client, through the AI-app door, as an owner in Claude or ChatGPT would add it.
   const mcp = await (await signIn(PEOPLE.owner, { cookies: await owner.context.cookies(BASE) })).connector();
-  const added = await tool(mcp, "try_sample_client", { which: "second" });
+  const added = await tool(mcp, "try_sample_client", { which: CLIENT === "mock_sample" ? "first" : "second" });
   log("sample client:", (added?.structuredContent?.returned ?? JSON.stringify(added)).slice(0, 160));
 
   const spentBefore = json(await owner.api("/api/v1/spending"));
@@ -136,12 +138,14 @@ try {
   // The number chosen for the rehearsal cycles: planted problems caught, out of those planted.
   const open = [...(end.facts ?? [])].reverse().find((f) => Array.isArray(f.body?.open))?.body?.open ?? [];
   const caught = PLANTED.map((p) => ({ ...p, seen: p.recon ? open.some((o) => o.recon === p.recon && o.status === "break" && o.difference === p.difference) : [...seen].some((id) => id.startsWith(p.question)) }));
-  for (const c of caught) log(`planted: ${c.what}: ${c.seen ? "caught" : "NOT caught"}`);
-  log(`Planted problems caught: ${caught.filter((c) => c.seen).length} of ${PLANTED.length} (planted in src/sample/template.ts; breaks read from the case file's last list of open balances, the question from what_needs_me)`);
+  if (CLIENT === "mock_sample_2") for (const c of caught) log(`planted: ${c.what}: ${c.seen ? "caught" : "NOT caught"}`);
+  if (CLIENT === "mock_sample_2") log(`Planted problems caught: ${caught.filter((c) => c.seen).length} of ${PLANTED.length} (planted in src/sample/template.ts; breaks read from the case file's last list of open balances, the question from what_needs_me)`);
   const handOver = [...(end.facts ?? [])].reverse().find((f) => f.body?.step === "hand-over")?.body;
   const items = typeof handOver?.openItems === "number" ? handOver.openItems : null;
+  log(`open items at signing: ${items}; with no written outcome: ${handOver?.withoutOutcome ?? "not counted by this release"}`);
+  for (const o of handOver?.open ?? []) log(`  ${JSON.stringify(o).slice(0, 300)}`);
   check("the month ended, signed by a self-confirmed reviewer, with a count of its open items", end.matter?.state === "finished" && items !== null && handOver?.signedBySelfConfirmed === true, `${items} open item${items === 1 ? "" : "s"}, signedBySelfConfirmed: ${handOver?.signedBySelfConfirmed}`);
-  check("the approval page said who reported the entry", reportedShown, reportedShown ? "" : "no \"Reported by\" line was seen before the touch");
+  if (seen.size && [...seen].some((id) => id.startsWith("line:"))) check("the approval page said who reported the entry", reportedShown, reportedShown ? "" : "no \"Reported by\" line was seen before the touch");
   const status = await tool(mcp, "what_needs_me", { clientId: CLIENT, month: MONTH });
   const words = status?.structuredContent?.month?.stage ?? status?.structuredContent?.returned ?? "";
   check("the chat tells the month's end as signed by a self-confirmed reviewer", /self-confirmed reviewer/.test(JSON.stringify(status?.structuredContent ?? {})), String(words).slice(0, 120));

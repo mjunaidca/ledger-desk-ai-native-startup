@@ -52,6 +52,10 @@ async function setUp() {
       calls.push({ what: "myClients", firmId, args: [userId] });
       return firmId === firmA && [ana.userId, pat.userId, vic.userId].includes(userId) ? ["client-1"] : [];
     },
+    opensOn: async (firmId, clientId) => {
+      calls.push({ what: "opensOn", firmId, args: [clientId] });
+      return { month: "2026-10", why: "waiting" };
+    },
     start: async (caller: Caller, clientId, month) => {
       calls.push({ what: "start", firmId: caller.firmId, args: [caller.userId, clientId, month] });
       return { started: true, workflowId: "close-test" };
@@ -103,6 +107,26 @@ describe("my clients", () => {
     const s = await setUp();
     const res = await s.call("GET", "/api/v1/clients", null);
     expect(res.status).toBe(401);
+    expect(s.calls).toEqual([]);
+  });
+});
+
+describe("the month a client opens on (step 26, after rehearsal cycle 1)", () => {
+  it("tells an assigned person, in the session's firm, whatever the address names", async () => {
+    const s = await setUp();
+    const res = await s.call("GET", `/api/v1/clients/client-1/month?firmId=${s.firmB}`, s.ana);
+    expect(res.status).toBe(200);
+    expect(await res.json()).toEqual({ month: "2026-10", why: "waiting" });
+    expect(s.calls).toEqual([{ what: "opensOn", firmId: s.firmA, args: ["client-1"] }]);
+  });
+  it("refuses someone not assigned, no sign-in, and a client ID that is not one, before reading any month", async () => {
+    const s = await setUp();
+    expect((await s.call("GET", "/api/v1/clients/client-1/month", s.olu)).status).toBe(403);
+    expect((await s.call("GET", "/api/v1/clients/client-2/month", s.ana)).status).toBe(403);
+    expect((await s.call("GET", "/api/v1/clients/client-1/month", null)).status).toBe(401);
+    expect((await s.call("GET", "/api/v1/clients/a%20b/month", s.ana)).status).toBe(400);
+    // Codex finding 8: an address that is not valid is refused, not an error.
+    expect((await s.call("GET", "/api/v1/clients/%E0%A4%A/month", s.ana)).status).toBe(400);
     expect(s.calls).toEqual([]);
   });
 });

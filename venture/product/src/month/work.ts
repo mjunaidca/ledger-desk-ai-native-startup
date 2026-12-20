@@ -9,8 +9,9 @@ import { signLink, verifyLink } from "../approval/link";
 import { fingerprintOf } from "../dsor/money";
 import type { DoorStore } from "../dsor/store";
 import type { Caller, Door, DoorErr, EntryInput, Proposal } from "../dsor/types";
-import { findMisfiled, holdingCheck } from "../prepare/reclassify";
-import { countOpen, handOverItems } from "./end-state";
+import { findMisfiled, type HoldingCheck, holdingCheck } from "../prepare/reclassify";
+import { unanswered as unansweredItems } from "../approval/outcomes";
+import { countOpen, handOverItems, itemsToAnswer, openKey } from "./end-state";
 import { proveMonth, recheckWorkpaper } from "../prove/prove";
 import type { SourceDocument, Workpaper } from "../prove/types";
 import { FINAL } from "../ssor/case-file";
@@ -297,8 +298,8 @@ export class MonthDesk {
     });
   }
   /** Whether the signing decision now holds any of these workpapers back: a holding account not settled (18 December 2026). */
-  private async holdsAny(workpaperIds: string[], view: { workpapers: Workpaper[] }): Promise<boolean> {
-    const { held } = await holdingCheck(this.d, this.d.ai, this.scope);
+  private async holdsAny(workpaperIds: string[], view: { workpapers: Workpaper[] }, check?: HoldingCheck): Promise<boolean> {
+    const { held } = check ?? (await holdingCheck(this.d, this.d.ai, this.scope));
     return workpaperIds.some((id) => held.has(view.workpapers.find((w) => w.id === id)?.account ?? ""));
   }
   private async readSignature(): Promise<Told> {
@@ -460,6 +461,25 @@ export class MonthDesk {
     return { waits: [{ suffix: "", event: eventOf(link), batch: false }], waitMs: this.left([link]) };
   }
 
+  /**
+   * What the month leaves open when the balances in `signing` are signed. One list for the signature, which needs a
+   * written outcome for each (step 26), and for the hand-over, which counts them.
+   */
+  private leftOpen(view: { workpapers: Workpaper[]; proposals: Proposal[] }, check: HoldingCheck, signing: ReadonlySet<string> = new Set()) {
+    const of = (state: Proposal["state"]) => view.proposals.filter((p) => p.state === state).map((p) => p.id);
+    const papers = newest(view.workpapers).filter((w) => !w.signedBy && !signing.has(w.id));
+    return {
+      // What does not agree is handed over as it is. Nothing is posted to close a difference.
+      open: handOverItems(papers.map((w) => ({ recon: w.recon, account: w.account, difference: w.difference, status: w.status })), check),
+      // Approved, and the books do not have it.
+      notPosted: of("FAILED"),
+      // Arrived in the moment of signing. It was never asked about and is not in the books.
+      unanswered: of("PENDING_APPROVAL"),
+      // The holding accounts could not be checked: said, never taken as "nothing open".
+      ...(check.notChecked ? { holdingNotChecked: check.notChecked } : {}),
+    };
+  }
+
   private async handOver(): Promise<Told> {
     const view = await this.view();
     const papers = newest(view.workpapers);
@@ -468,26 +488,30 @@ export class MonthDesk {
     // question and the amount. It joins its account's balance when that balance has a workpaper.
     // An amount left in a holding account from an earlier month goes over too (Codex's second review).
     const check = await holdingCheck(this.d, this.d.ai, this.scope);
-    // What does not agree is handed over as it is. Nothing is posted to close a difference.
-    const open = handOverItems(papers.filter((w) => !w.signedBy).map((w) => ({ recon: w.recon, account: w.account, difference: w.difference, status: w.status })), check);
-    const notPosted = of("FAILED");
-    const unanswered = of("PENDING_APPROVAL");
+    const left = this.leftOpen(view, check);
+    const records = await this.records();
+    // Step 26: what the reviewer wrote for each item before signing stands beside it. One that came up after the
+    // signature has no words, and the count says so.
+    const answers = records.findLast((r) => r.body.action === "open-items-answered")?.body.outcomes as Array<{ key: string; outcome: string }> | undefined;
+    const said = new Map((answers ?? []).map((a) => [a.key, a.outcome]));
+    const open = left.open.map((o) => (said.has(openKey(o)) ? { ...o, outcome: said.get(openKey(o)) } : o));
+    // Words for an entry, or for holding accounts that could not be read, have no line in `open` to stand beside (Codex finding 5).
+    const beside = new Set(left.open.map(openKey));
+    const otherOutcomes = itemsToAnswer(left).flatMap((i) => (!beside.has(i.key) && said.has(i.key) ? [{ key: i.key, outcome: said.get(i.key) }] : []));
+    const withoutOutcome = itemsToAnswer(left).filter((i) => !said.has(i.key)).length;
     // Step 24 (founder's decision, 18 December 2026): a month signed by a self-confirmed reviewer says so wherever its end is told.
-    const selfSigned = (await this.records()).some((r) => r.body.action === "signed" && r.body.selfConfirmed === true);
+    const selfSigned = records.some((r) => r.body.action === "signed" && r.body.selfConfirmed === true);
     await this.note("hand-over", {
       kind: "episode", source: "door", evidence: [view.decisionId],
       body: {
         step: "hand-over",
         signed: papers.filter((w) => w.signedBy).map((w) => w.recon),
+        ...left,
         open,
-        // The holding accounts could not be checked: said, never taken as "nothing open".
-        ...(check.notChecked ? { holdingNotChecked: check.notChecked } : {}),
         posted: of("COMMITTED"), asFiles: of("HANDED_OVER"), rejected: of("REJECTED"),
-        // Approved, and the books do not have it.
-        notPosted,
-        // Arrived in the moment of signing. It was never asked about and is not in the books.
-        unanswered,
-        openItems: countOpen({ open, notPosted, unanswered, ...(check.notChecked ? { holdingNotChecked: check.notChecked } : {}) }),
+        openItems: countOpen(left),
+        withoutOutcome,
+        ...(otherOutcomes.length ? { otherOutcomes } : {}),
         ...(selfSigned ? { signedBySelfConfirmed: true } : {}),
       },
     });
@@ -555,7 +579,23 @@ export class MonthDesk {
       const workpaperIds = Object.keys(link.payloadHashes);
       // Codex finding 1 (18 December 2026): a link made before a holding account's question opened signs nothing.
       // The month wakes and asks again without that balance.
-      if (await this.holdsAny(workpaperIds, now_)) return { ok: false, reason: "holding_question_open", wake: true };
+      const holding = await holdingCheck(this.d, this.d.ai, this.scope);
+      if (await this.holdsAny(workpaperIds, now_, holding)) return { ok: false, reason: "holding_question_open", wake: true };
+      // Step 26 (heard in rehearsal cycle 2, 20 December 2026): nobody signs past an open item without writing what
+      // happens to it. The page asks; the month checks for itself, on what is open now.
+      // A month the door has signed already, whose record was lost, keeps the words it was signed with (Codex finding 4).
+      const signedAlready = now_.workpapers.some((w) => w.signedBy && workpaperIds.includes(w.id));
+      const items = signedAlready ? [] : itemsToAnswer(this.leftOpen(now_, holding, new Set(workpaperIds)));
+      if (unansweredItems(items, marks?.outcomes).length) return { ok: false, reason: "open_item_unanswered" };
+      if (unansweredItems(items, marks?.outcomes, marks?.seen).length) return { ok: false, reason: "open_item_changed" };
+      // Kept before the door decides, like who pressed: a signature is never on record with its reasons lost.
+      if (items.length) {
+        const outcomes = items.map(({ key, what }) => ({ key, what, outcome: marks!.outcomes![key]!.trim() }));
+        await this.note(`answered:${await fingerprintOf({ link: link.payloadHashes, outcomes })}`, {
+          kind: "episode", source: "reviewer_link", evidence: [now_.decisionId],
+          body: { action: "open-items-answered", outcomes, by: reviewer.userId, ...(marks?.selfConfirmed ? { selfConfirmed: true } : {}) },
+        });
+      }
       // Codex's review of the solo change, 18 December 2026, finding 1: who pressed is kept before the door decides.
       this.d.links.pressed(link.token, marks?.selfConfirmed === true);
       const r = await door.signWorkpapers(reviewer, { workpaperIds, channel: { kind: "signed_link", token: link.token }, payloadHashes: link.payloadHashes });

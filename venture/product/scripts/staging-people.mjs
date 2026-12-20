@@ -60,6 +60,14 @@ export async function closeBrowser() { await browser?.close(); browser = undefin
 export async function person(email) {
   const me = account(email);
   const context = await (await openBrowser()).newContext({ viewport: { width: 1000, height: 1000 } });
+  // 20 December 2026: on the network of that day, Chrome to workers.dev was reset or stalled about half the time, while
+  // Node reached it 15 times of 15 and Chrome loaded other sites. With LD_NODE_NET=1 the page, its address and its
+  // passkey stay the browser's, and Node sends its requests (Playwright's route.fetch). Nothing is cached or changed.
+  if (process.env.LD_NODE_NET === "1") {
+    await context.route("**/*", async (route) => {
+      try { await route.fulfill({ response: await route.fetch({ maxRedirects: 0, timeout: 60000 }) }); } catch { await route.abort().catch(() => {}); }
+    });
+  }
   const page = await context.newPage();
   const cdp = await context.newCDPSession(page);
   await cdp.send("WebAuthn.enable");
@@ -108,7 +116,17 @@ export async function signInOrUp(p, opts = {}, burst = 0, cpu = 0) {
     await new Promise((r) => setTimeout(r, Math.min(2000 * 2 ** cpu, 8000)));
     return signInOrUp(p, opts, burst, cpu + 1);
   };
-  const page = await p.page.goto(`${BASE}/sign-in?next=${encodeURIComponent(to)}`);
+  // 20 December 2026: the Mac's own connection reset or stalled on both Workers' addresses. Opening a page only reads,
+  // so a load that fails before any answer is tried again, four times at most, and each try is printed.
+  let page;
+  for (let i = 0; ; i += 1) {
+    try { page = await p.page.goto(`${BASE}/sign-in?next=${encodeURIComponent(to)}`); break; } catch (e) {
+      const why = String(e.message).split("\n")[0];
+      if (i >= 4 || !/net::ERR_|Timeout/.test(why)) throw e;
+      console.error(`        (retry: ${p.email} the sign-in page did not load: ${why.slice(0, 80)})`);
+      await new Promise((r) => setTimeout(r, 3000));
+    }
+  }
   if (page && page.status() >= 500) return again("the sign-in page", page.status());
   await p.page.getByLabel("Email").fill(p.email);
   await p.page.getByLabel("Password").fill(me.password);
@@ -156,3 +174,19 @@ export async function addPasskey(p) {
 // Assumed by Claude:
 // - The virtual passkey's private key is kept in the git-ignored file so the next run can touch the same passkey. It opens only made-up staging accounts.
 // - A person whose saved passkey was lost (the file deleted) cannot add another one without the old one's touch (F-01): run with a fresh firm instead.
+
+/**
+ * Step 26: writes what happens to each open item on the signing page, as a made-up reviewer would. `words` gives one
+ * text for each item's key, else one line for all. Says how many boxes there were and whether the button was off
+ * until they were filled. A page with no boxes (nothing open, or a release before 20 December 2026) is left alone.
+ */
+export async function writeOutcomes(page, words = {}) {
+  const boxes = page.locator('textarea[id^="outcome-"]');
+  const n = await boxes.count();
+  const offBefore = await page.locator("#go").isDisabled();
+  for (let i = 0; i < n; i++) {
+    const key = (await boxes.nth(i).getAttribute("id")).slice("outcome-".length);
+    await boxes.nth(i).fill(words[key] ?? "Made-up outcome: the client sends the paper, and it is checked again next month.");
+  }
+  return { boxes: n, offBefore, offAfter: await page.locator("#go").isDisabled() };
+}

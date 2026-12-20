@@ -1,0 +1,65 @@
+09:44:56 Rehearsal with an AI-played client, not a pilot. staging: https://ledger-desk-staging.mr-junaid-ca.workers.dev, firm "Made-up Solo Firm 4", move firm.
+09:45:24 the one-person practice: signed in
+09:45:26 firm: made
+09:45:28 passkey: kept
+09:45:36 roles: ["owner","reviewer"]
+(exit 0)
+09:46:04 Rehearsal with an AI-played client, not a pilot. staging: https://ledger-desk-staging.mr-junaid-ca.workers.dev, firm "Made-up Solo Firm 4", move upload.
+09:46:12 the one-person practice (as preparer): signed in
+09:46:14 package: 17 files, 40982 bytes, reviewer: ld-test-owner@example.test (bgmlchwiUirfsStSUx7bbJxlTL4oRJNQ)
+09:46:29 upload: 201 in 14664 ms
+09:46:29 brought in: copperleaf 2026-10, sha256:c477fadc2e00dfa7611dac8edbc6e7368906bed0a136e490d241c777004fa518; 137 entries, 287 ledger lines; 4 flags
+09:46:29   flag: 12100 Materials stock: Flag: 12100 is the chart's materials stock; a distributor's stock for sale is a larger, different thing. For the expert.
+09:46:29   flag: 40500 Equipment and parts sales without installation: Flag: the approved chart is for trades contractors; a distributor's product sales have no base account of their own (B2.4). For the expert.
+09:46:29   flag: 51100 Job materials and equipment installed: Flag: the approved chart has job cost (B2.5) but no cost of goods sold for a distributor; B4.1.6 bars a new base account without a rule change. For the expert.
+09:46:29   flag: 61200 Office and administrative wages: Flag: all 45 staff (warehouse, drivers, office) put here because the chart has no distributor labor account. For the expert.
+09:46:29 next: confirm-package (the made-up reviewer presses the button, staging)
+(exit 0)
+09:46:53 Rehearsal with an AI-played client, not a pilot. staging: https://ledger-desk-staging.mr-junaid-ca.workers.dev, firm "Made-up Solo Firm 4", move confirm-package.
+09:46:57 the one-person practice (as reviewer): signed in
+~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/scripts/rehearsal-import.mjs:26
+const fail = (why) => { throw new Error(`${why} Nothing more was run.`); };
+                              ^
+
+Error: Not confirmed. The page says: LEDGER DESK
+
+Signed in as ld-test-owner@example.test
+Working as owner and reviewer at Made-up Solo Firm 4.
+
+Your clients
+
+Reading copperleaf…
+
+Your firms
+
+Made-up Test Firm
+switch
+Made-up Test Firm 2
+switch
+Made-up Test Firm 3
+switch
+Made-up Test Firm 4
+switch
+Made-up Test Firm 5
+switch
+Made-up Test Firm 6
+switch
+Made-up Solo Firm 1
+switch
+Made-up Test Firm 7
+switch
+Made-up Test Firm 8
+switch
+Made Nothing more was run.
+    at fail (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/scripts/rehearsal-import.mjs:26:31)
+    at ~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/scripts/rehearsal-import.mjs:98:51
+
+Node.js v24.24.0
+(exit 1)
+09:47:39 Rehearsal with an AI-played client, not a pilot. staging: https://ledger-desk-staging.mr-junaid-ca.workers.dev, firm "Made-up Solo Firm 4", move start.
+09:47:42 the one-person practice (as preparer): signed in
+09:47:44 start: 409 {"error":"The month did not start: its package is not yet confirmed by the client's reviewer. Nothing was started."}
+(exit 0)
+09:47:45 Rehearsal with an AI-played client, not a pilot. staging: https://ledger-desk-staging.mr-junaid-ca.workers.dev, firm "Made-up Solo Firm 4", move sign.
+09:47:47 the one-person practice: signed in
+(exit 142)

@@ -1,0 +1,49 @@
+# Guards of the two changes built on 20 December 2026 (an outcome for each open item before signing; where else the books name an invoice), each broken on purpose
+1. the month does not check that each open item is answered -> Tests  1 failed | 109 passed (110)
+   failed: refuses with none, with one missing and with one left blank, signs nothing, and the same link works once all are written
+2. the words are not kept in the case file -> Tests  4 failed | 106 passed (110)
+   failed: a holding account with no balance of its own (the sample's 14900): its question goes over as an item of its own
+   failed: a reviewer the owner confirmed leaves no mark
+   failed: each approval and signature in the case file, the hand-over and the month's end are marked
+3. the words are not put beside the items at the month's end -> Tests  2 failed | 108 passed (110)
+   failed: a holding account with no balance of its own (the sample's 14900): its question goes over as an item of its own
+   failed: the words are kept before the signature, with who wrote them, and stand beside each item at the month's end
+4. holding-account items are left out of what must be answered -> Tests  4 failed | 106 passed (110)
+   failed: a holding account with no balance of its own (the sample's 14900): its question goes over as an item of its own
+   failed: each break, balance with no document, holding account, entry not posted and entry not answered, once each
+   failed: refuses with none, with one missing and with one left blank, signs nothing, and the same link works once all are written
+5. a dash counts as written -> Tests  2 failed | 108 passed (110)
+   failed: a few words do; nothing, blank space, marks alone and a text over the limit do not
+   failed: refuses with none, with one missing and with one left blank, signs nothing, and the same link works once all are written
+6. the page's server does not check the shape of the words -> Tests  2 failed | 108 passed (110)
+   failed: anything that is not words by item is refused before the passkey is asked for
+   failed: the words reach the month with the press, trimmed; a self-confirmed reviewer's mark stays beside them
+7. the page's server drops the words -> Tests  1 failed | 109 passed (110)
+   failed: the words reach the month with the press, trimmed; a self-confirmed reviewer's mark stays beside them
+8. the page lists no open items -> Tests  1 failed | 27 passed (28) (describe.test.ts alone; Claude's first try at this break changed nothing, so all 110 passed, and it was done again)
+   failed: step 26: the page lists every open item the reviewer answers for, as the month counts them
+9. INV-421 counts as INV-4215 (a part of a number) -> Tests  1 failed | 109 passed (110)
+   failed: an invoice no other line names is said to be so; INV-421 is not INV-4215
+10. the bank's own line is shown as if it said something -> Tests  3 failed | 107 passed (110)
+   failed: an invoice no other line names is said to be so; INV-421 is not INV-4215
+   failed: the rest of the same payment is shown; its bank line is not
+   failed: the same invoice on another payment: its line, date, amount and account, and that the amount is the same
+restored -> Tests  110 passed (110)
+
+## After the Codex review of the same day (`codex-review/review-2026-12-20.md`), the guards added for its findings
+11. words for an item that changed since the page was opened still count -> Tests  1 failed | 158 passed (159)
+   failed: Codex finding 3: an answer written for an item as it was before is refused, and said so; as it is now, it signs
+12. the mark does not change when the item does -> Tests  1 failed | 158 passed (159)
+   failed: one more payment in the account, or another amount on a balance, changes the mark; the same item keeps it
+13. the page's server does not send what the page showed -> Tests  2 failed | 157 passed (159)
+   failed: Codex finding 3: words sent without what the page showed go to the month as answers to nothing it showed
+   failed: the words reach the month with the press, trimmed; a self-confirmed reviewer's mark stays beside them
+14. a second press replaces the words of a signature that landed -> Tests  1 failed | 158 passed (159)
+   failed: Codex finding 4: the signature landed and its record was lost; a second press does not replace the words it was signed with
+15. words for an entry are left out of the month's end -> Tests  1 failed | 158 passed (159)
+   failed: what the reviewer wrote for an entry that did not reach the books is in the hand-over too
+16. a reversal that names the invoice is not shown -> Tests  1 failed | 158 passed (159)
+   failed: Codex finding 7: a line on the other side that is not this payment's own is shown, never said not to exist
+17. an address that is not valid is an error, not a refusal -> Tests  1 failed | 158 passed (159)
+   failed: refuses someone not assigned, no sign-in, and a client ID that is not one, before reading any month
+restored -> Tests  159 passed (159)

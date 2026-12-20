@@ -42,6 +42,7 @@ import type { AccountBalance, Caller } from "./dsor/types";
 import type { MonthKey } from "./month/contract";
 import { matterIdFor } from "./month/ids";
 import { startMonthAs, startMonthIn } from "./month/start";
+import { opensOn } from "./month/opens-on";
 import { postgresCaseFile } from "./ssor/postgres-case-file";
 import { transitionsOver } from "./mcp/transitions";
 import { hooksOf } from "./mcp/deliver-in";
@@ -174,6 +175,7 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
             const rows = await records.tx(firmId, (q) => q("SELECT client_id FROM door_assignments WHERE firm_id = $1 AND user_id = $2 ORDER BY client_id", [firmId, userId]));
             return rows.map((r) => String(r.client_id));
           },
+          opensOn: (firmId, clientId) => opensOn({ now: () => new Date(), caseFile: postgresCaseFile(records), broughtIn: async (f, c) => (await store.client(f, c))?.import?.month }, firmId, clientId),
           coordinator: (firmId) => {
             const co = coordinator(firmId);
             return { brief: (key: MonthKey) => co.brief(key), openPages: (key: MonthKey) => co.openPages(key), stop: (by: string) => co.stop(by), status: () => co.status() };

@@ -1,0 +1,52 @@
+# Rehearsal cycle 3, run 1, production, 20 December 2026
+# Rehearsal with an AI-played client, not a pilot. Rehearsal firm 2 (one-person practice, AI-played), FDgWbztmT9fdpEUb1d6BfZwHcpZWaW58.
+# Client: Copperleaf Supply (synthetic), October 2026, the same package as cycle 1. One made-up person is owner, preparer and
+# self-confirmed reviewer, and confirms and signs with the script's virtual passkey (the founder's pick for firm 2).
+# Production version 761e730b, after the change heard in cycle 1 (the home page opens on the month that waits).
+# The test browser sent its requests through Node (LD_NODE_NET=1): see ../production/deploy-2026-12-20-opens-on/README.md.
+# The same firm spent $0.034713 in cycle 2, so this month's model calls cost $0.045939 (0.080652 - 0.034713), if no other
+# month of firm 2 asked a model. Times are the script's clock (UTC). Output as printed:
+
+## upload
+07:49:03 Rehearsal with an AI-played client, not a pilot. production: https://ledger-desk-prod.mr-junaid-ca.workers.dev, firm "Rehearsal Firm 2 (one-person practice, AI-played)", move upload.
+07:49:06 the one-person practice (as preparer): signed in
+07:49:10 package: 17 files, 40982 bytes, reviewer: ld-rehearsal-firm2-solo@example.test (if1YA7E0BkhoKiNfMVG4NRXlgpPa1i7m)
+07:49:25 upload: 201 in 15219 ms
+07:49:25 brought in: copperleaf 2026-10, sha256:c477fadc2e00dfa7611dac8edbc6e7368906bed0a136e490d241c777004fa518; 137 entries, 287 ledger lines; 4 flags
+07:49:25   flag: 12100 Materials stock: Flag: 12100 is the chart's materials stock; a distributor's stock for sale is a larger, different thing. For the expert.
+07:49:25   flag: 40500 Equipment and parts sales without installation: Flag: the approved chart is for trades contractors; a distributor's product sales have no base account of their own (B2.4). For the expert.
+07:49:25   flag: 51100 Job materials and equipment installed: Flag: the approved chart has job cost (B2.5) but no cost of goods sold for a distributor; B4.1.6 bars a new base account without a rule change. For the expert.
+07:49:25   flag: 61200 Office and administrative wages: Flag: all 45 staff (warehouse, drivers, office) put here because the chart has no distributor labor account. For the expert.
+07:49:25 next: confirm-package (the made-up reviewer presses the button, production)
+(exit 0)
+## start
+07:49:50 Rehearsal with an AI-played client, not a pilot. production: https://ledger-desk-prod.mr-junaid-ca.workers.dev, firm "Rehearsal Firm 2 (one-person practice, AI-played)", move start.
+07:49:53 the one-person practice (as preparer): signed in
+07:49:57 start: 409 {"error":"The month did not start: its package is not yet confirmed by the client's reviewer. Nothing was started."}
+(exit 0)
+## confirm-package
+07:49:58 Rehearsal with an AI-played client, not a pilot. production: https://ledger-desk-prod.mr-junaid-ca.workers.dev, firm "Rehearsal Firm 2 (one-person practice, AI-played)", move confirm-package.
+07:50:00 the one-person practice (as reviewer): signed in
+07:50:06 reviewer: confirmed the package with their passkey (made-up reviewer, production)
+(exit 0)
+## start
+07:50:07 Rehearsal with an AI-played client, not a pilot. production: https://ledger-desk-prod.mr-junaid-ca.workers.dev, firm "Rehearsal Firm 2 (one-person practice, AI-played)", move start.
+07:50:08 the one-person practice (as preparer): signed in
+07:50:13 start: 202 {"started":true,"workflowId":"close-FDgWbztmT9fdpEUb1d6BfZwHcpZWaW58-copperleaf-2026-10-32"}
+(exit 0)
+## look, then sign
+07:50:14 Rehearsal with an AI-played client, not a pilot. production: https://ledger-desk-prod.mr-junaid-ca.workers.dev, firm "Rehearsal Firm 2 (one-person practice, AI-played)", move sign.
+07:50:51 the one-person practice: signed in
+07:50:56 month: waiting_signature, waiting for signature
+07:51:03 home page: opened copperleaf on 2026-10; the signing page offered at once: yes
+07:51:03 actions from the home page to the signing page, at the fewest: 1 (press "Open the signing page")
+07:51:08 signing page: reached from the home page's own link
+07:51:13 month: finished; signed: 9 balances, self-confirmed: true
+07:51:13 planted breaks caught: 3 of 3 (R01 45.00, R03 212.77, R04 311.27)
+07:51:13 open items left at signing: 4
+07:51:13   {"recon":"R01","status":"break","account":"10100","difference":"45.00"}
+07:51:13   {"recon":"R03","status":"break","account":"21100","difference":"212.77"}
+07:51:13   {"recon":"R04","status":"break","account":"27100","difference":"311.27"}
+07:51:13   {"status":"question_open","account":"14900","questions":[{"date":"2026-10-26","amount":"-152.91","lineId":"CL-1068-2","question":"Line CL-1068-2 of 2026-10-26 for -152.91 (\"Payment PAY-9040 (INV-4122) | Quarry Lane Café\") sits in holding account 14900, which must be empty before the month can close. Which account does it belong to, and which document shows it?"},{"date":"2026-10-27","amount":"-640.00","lineId":"CL-1083-2","question":"Line CL-1083-2 of 2026-10-27 for -640.00 (\"Payment PAY-9041 (KESTREL 2211) | KESTREL EVENTS LTD\") sits in holding account 14900, which must be empty before the month can close. Which account does it belong to, and which document shows it?"},{"date":"2026-10-28","amount":"-495.46","lineId":"CL-1089-2","question":"Line CL-1089-2 of 2026-10-28 for -495.46 (\"Payment PAY-9037 (OCT STATEMENT) | Riverside Deli\") sits in holding account 14900, which must be empty before the month can close. Which account does it belong to, and which document shows it?"},{"date":"2026-10-28","amount":"-120.00","lineId":"CL-1088-3","question":"Line CL-1088-3 of 2026-10-28 for -120.00 (\"Payment PAY-9036 (INV-4242) | Station Square Kiosks\") sits in holding account 14900, which must be empty before the month can close. Which account does it belong to, and which document shows it?"},{"date":"2026-10-29","amount":"-212.40","lineId":"CL-1099-2","question":"Line CL-1099-2 of 2026-10-29 for -212.40 (\"Payment PAY-9042 (INV-9999) | Little Fern Café\") sits in holding account 14900, which must be empty before the month can close. Which account does it belong to, and which document shows it?"},{"date":"2026-10-30","amount":"-792.45","lineId":"CL-1104-2","question":"Line CL-1104-2 of 2026-10-30 for -792.45 (\"Payment PAY-9039 (INV-4215) | Sunny Side Diner\") sits in holding account 14900, which must be empty before the month can close. Which account does it belong to, and which document shows it?"}]}
+07:51:13 the firm's model spend, its own count: $0.080652 of $1.00
+(exit 0)

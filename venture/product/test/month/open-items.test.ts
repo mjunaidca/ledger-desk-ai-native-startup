@@ -7,7 +7,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import type { MonthWorld } from "../../src/month/contract";
 import { startMonthIn, workflowIdFor } from "../../src/month/start";
 import { CLIENT_1, MONTH } from "../kit";
-import { loaded, monthlyClose } from "../month-kit";
+import { ANSWERED, loaded, monthlyClose } from "../month-kit";
 
 type Introspector = Awaited<ReturnType<typeof introspectWorkflowInstance>>;
 const open: Introspector[] = [];
@@ -35,7 +35,7 @@ async function toTheEnd(shape?: (w: MonthWorld) => MonthWorld) {
   await instance.waitForStepResult({ name: "post-entries" });
   const signature = (await view()).links.signature;
   if (!signature) throw new Error("the month gave no link for signing the workpapers");
-  expect(await l.co.followLink(signature, "sign")).toEqual({ ok: true });
+  expect(await l.co.followLink(signature, "sign", ANSWERED)).toEqual({ ok: true });
   await instance.waitForStatus("complete");
   const v = await view();
   const handOver = v.records.find((r) => r.body.step === "hand-over")?.body as { signed: string[]; open: Array<Record<string, unknown>>; openItems: number };
@@ -56,14 +56,14 @@ describe("a balance with an open holding-account question is handed over, not si
     // The firm makes 14100 a holding account after the link was made: line L9 in it is now an open question.
     const firm = { ...l.world.firm, clients: l.world.firm.clients.map((c) => (c.clientId === CLIENT_1 ? { ...c, holdingAccounts: ["14100"] } : c)) };
     expect(await l.co.shared(l.key, "store", "seed", [firm])).toMatchObject({ ok: true });
-    expect(await l.co.followLink(first, "sign")).toMatchObject({ ok: false, reason: "holding_question_open" });
+    expect(await l.co.followLink(first, "sign", ANSWERED)).toMatchObject({ ok: false, reason: "holding_question_open" });
     let again = first;
     for (let i = 0; i < 100 && again === first; i++) {
       await new Promise((r) => setTimeout(r, 50));
       again = (await view()).links.signature ?? first;
     }
     expect(again).not.toBe(first);
-    expect(await l.co.followLink(again, "sign")).toEqual({ ok: true });
+    expect(await l.co.followLink(again, "sign", ANSWERED)).toEqual({ ok: true });
     await instance.waitForStatus("complete");
     const handOver = (await view()).records.find((r) => r.body.step === "hand-over")?.body as { signed: string[]; open: Array<Record<string, unknown>> };
     expect(handOver.signed).not.toContain("R05");
@@ -91,7 +91,7 @@ describe("a balance with an open holding-account question is handed over, not si
       books: w.books.map((b) => (b.books.clientId === CLIENT_1 ? { ...b, lines: [...b.lines, line] } : b)),
     }));
     expect(handOver.signed).toContain("R05");
-    expect(handOver.open).toContainEqual({ account: "14900", status: "question_open", questions: [expect.objectContaining({ lineId: "L9", date: "2026-11-20", amount: "87.50" })] });
+    expect(handOver.open).toContainEqual({ account: "14900", status: "question_open", questions: [expect.objectContaining({ lineId: "L9", date: "2026-11-20", amount: "87.50" })], outcome: ANSWERED.outcomes["14900"] });
     expect(handOver.openItems).toBe(2);
   });
 

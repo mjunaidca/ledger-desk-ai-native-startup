@@ -28,8 +28,13 @@ const fail = (why) => { throw new Error(`${why} Nothing more was run.`); };
 const args = process.argv.slice(2);
 const move = args.find((a) => !a.startsWith("--"));
 if (!["invite-me", "confirm-me", "upload", "status", "start", "confirm-package"].includes(move ?? "")) fail("Say which move: invite-me, confirm-me, upload, status, start or confirm-package.");
-if (TARGET === "production" && !FIRM_NAME.startsWith("Rehearsal Firm 1")) fail(`On production LD_FIRM must be rehearsal firm 1, not "${FIRM_NAME}".`);
-if (TARGET === "production" && move === "confirm-package") fail("On production the founder confirms the package in their own browser.");
+// Cycle 3 (the founder's pick a, 20 December 2026): rehearsal firm 2 brings in the same package. Its one made-up person
+// (LD_OWNER) is owner, preparer and self-confirmed reviewer, and confirms with their virtual passkey (the founder's
+// pick for firm 2). Firm 1's reviewer is the founder, who confirms in their own browser.
+const SOLO = FIRM_NAME.startsWith("Rehearsal Firm 2") || (TARGET === "staging" && FIRM_NAME.startsWith("Made-up Solo Firm")); // the second: cycle 3's trial on staging
+if (TARGET === "production" && !FIRM_NAME.startsWith("Rehearsal Firm 1") && !SOLO) fail(`On production LD_FIRM must be rehearsal firm 1 or 2, not "${FIRM_NAME}".`);
+if (TARGET === "production" && move === "confirm-package" && !SOLO) fail("On production firm 1's package is confirmed by the founder in their own browser.");
+if (SOLO && ["invite-me", "confirm-me"].includes(move)) fail("Firm 2 is a one-person practice: nobody is invited.");
 const me = (() => {
   if (!["invite-me", "confirm-me"].includes(move)) return null;
   const a = (args.includes("--clipboard") ? execSync("pbpaste").toString() : process.env.LD_ME ?? "").trim();
@@ -83,29 +88,30 @@ try {
     }
     await owner.close();
   } else if (move === "confirm-package") {
-    const rev = await person(PEOPLE.reviewer);
-    log("reviewer:", await signInOrUp(rev));
+    const rev = await person(SOLO ? PEOPLE.owner : PEOPLE.reviewer);
+    log(SOLO ? "the one-person practice (as reviewer):" : "reviewer:", await signInOrUp(rev));
     await useFirm(rev);
     await rev.page.goto(`${BASE}/`);
     const button = rev.page.getByRole("button", { name: `Confirm this package is ${CLIENT.clientId}'s books for ${CLIENT.month}` });
     await button.waitFor({ timeout: 20000 }).catch(async () => fail(`No package waits for this reviewer. The page says: ${(await rev.page.locator("main").innerText()).slice(0, 400)}`));
     await button.click();
     if (!(await rev.sees(/^Confirmed: /, 20000))) fail(`Not confirmed. The page says: ${(await rev.page.locator("main").innerText()).slice(0, 400)}`);
-    log("reviewer: confirmed the package with their passkey (made-up reviewer, staging)");
+    log(`reviewer: confirmed the package with their passkey (made-up reviewer, ${TARGET})`);
     await rev.close();
   } else {
-    const prep = await person(PEOPLE.preparer);
-    log("preparer:", await signInOrUp(prep));
+    const prep = await person(SOLO ? PEOPLE.owner : PEOPLE.preparer);
+    log(SOLO ? "the one-person practice (as preparer):" : "preparer:", await signInOrUp(prep));
     const firmId = await useFirm(prep);
 
     if (move === "upload") {
       // On production the reviewer is the firm's one reviewer who is not a made-up person: the founder, after
       // confirm-me. On staging it is the made-up reviewer.
       const members = JSON.parse((await prep.api(`/api/auth/organization/get-full-organization?organizationId=${firmId}`)).body).members ?? [];
-      const founders = members.filter((m) => String(m.role).split(",").includes("reviewer") && (TARGET === "production" ? !m.user.email.endsWith("@example.test") : m.user.email === PEOPLE.reviewer));
-      if (founders.length !== 1) fail(`Expected exactly one reviewer to name (${TARGET === "production" ? "you" : PEOPLE.reviewer}); found ${founders.length}.`);
+      const named = SOLO ? PEOPLE.owner : TARGET === "production" ? "you" : PEOPLE.reviewer;
+      const founders = members.filter((m) => String(m.role).split(",").includes("reviewer") && (SOLO ? m.user.email === PEOPLE.owner : TARGET === "production" ? !m.user.email.endsWith("@example.test") : m.user.email === PEOPLE.reviewer));
+      if (founders.length !== 1) fail(`Expected exactly one reviewer to name (${named}); found ${founders.length}.`);
       const files = readdirSync(DIR).filter((n) => n.endsWith(".csv")).sort().map((name) => ({ name, text: readFileSync(new URL(name, DIR), "utf8") }));
-      log(`package: ${files.length} files, ${files.reduce((n, f) => n + Buffer.byteLength(f.text), 0)} bytes, reviewer: ${TARGET === "production" ? "you" : PEOPLE.reviewer} (${founders[0].userId})`);
+      log(`package: ${files.length} files, ${files.reduce((n, f) => n + Buffer.byteLength(f.text), 0)} bytes, reviewer: ${named} (${founders[0].userId})`);
       const t0 = Date.now();
       const r = await prep.api("/api/v1/imports", { method: "POST", headers: { origin: BASE }, body: JSON.stringify({ ...CLIENT, reviewerUserId: founders[0].userId, files }) });
       log(`upload: ${r.status} in ${Date.now() - t0} ms`);
@@ -113,8 +119,8 @@ try {
       if (r.status !== 201) fail(`The package was not brought in: ${body.error ?? r.body.slice(0, 300)}`);
       log(`brought in: ${body.clientId} ${body.month}, ${body.fingerprint}; ${body.totals.entries} entries, ${body.totals.ledgerLines} ledger lines; ${body.flags.length} flags`);
       for (const f of body.flags) log(`  flag: ${f}`);
-      if (TARGET === "production") console.log(`\nReady for you to press: open ${BASE}/ signed in as yourself, in rehearsal firm 1. Under "Packages waiting for\nyou to confirm", check what it shows against the package, then confirm it with your passkey.\n`);
-      else log("next: confirm-package (the made-up reviewer presses the button on staging)");
+      if (TARGET === "production" && !SOLO) console.log(`\nReady for you to press: open ${BASE}/ signed in as yourself, in rehearsal firm 1. Under "Packages waiting for\nyou to confirm", check what it shows against the package, then confirm it with your passkey.\n`);
+      else log(`next: confirm-package (the made-up reviewer presses the button, ${TARGET})`);
     }
     if (move === "status") {
       const r = await prep.api(`/api/v1/imports/${CLIENT.clientId}`);
@@ -124,7 +130,7 @@ try {
     if (move === "start") {
       const r = await prep.api(`/api/v1/months/${CLIENT.clientId}/${CLIENT.month}/start`, { method: "POST", headers: { origin: BASE } });
       log(`start: ${r.status}`, r.body.slice(0, 300));
-      if (r.status === 202) console.log(`\nStarted. When its approval and signing links are ready they show on ${BASE}/ under the month, for you only.\n`);
+      if (r.status === 202 && !SOLO) console.log(`\nStarted. When its approval and signing links are ready they show on ${BASE}/ under the month, for you only.\n`);
     }
     await prep.close();
   }

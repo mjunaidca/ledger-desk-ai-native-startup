@@ -52,6 +52,20 @@ describe("the signing page in parts", () => {
     for (const t of ["R03", "R05", "Company card", "Which account"]) expect(toSign).not.toContain(t);
   });
 
+  it("step 26: each open item has its own box for what happens to it, named by the item, inside the part not signed", () => {
+    const boxes = [...handedOver.matchAll(/<label[^>]*for="([^"]+)"[^>]*>(.*?)<\/label><textarea[^>]*id="([^"]+)"/g)];
+    expect(boxes.map((b) => b[1])).toEqual(["outcome-R03", "outcome-R05"]);
+    for (const b of boxes) expect(b[1]).toBe(b[3]);
+    expect(boxes[0]![2]).toContain("differ by 50.00");
+    expect(handedOver).toContain("Write what happens to each open item. You can sign once every box is filled.");
+    expect(toSign).not.toContain("<textarea");
+  });
+  it("step 26: with nothing open there is no box and no instruction", () => {
+    const none = renderToStaticMarkup(createElement(SigningParts, { s: { ...d.signing!, handedOver: { balances: [], questions: [], notes: [] }, openItems: [] } }));
+    expect(none).not.toContain("<textarea");
+    expect(none).not.toContain("Write what happens");
+  });
+
   it("the AI's note is folded away, labelled as its own words, and whole: never cut", () => {
     expect(html).toMatch(/<details[^>]*>\s*<summary[^>]*>What the AI preparer said \(its words, not checked\)<\/summary>/);
     expect(html).not.toMatch(/<details[^>]*\bopen\b/);

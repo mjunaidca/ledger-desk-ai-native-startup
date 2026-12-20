@@ -398,3 +398,39 @@ describe("a link that was already used", () => {
     expect(SAYS.sending).toBe("Sending your decision… This can take up to half a minute.");
   });
 });
+
+describe("step 26: what happens to each open item goes with the signature", () => {
+  const sign = { target: { kind: "workpapers" as const } };
+  it("the words reach the month with the press, trimmed; a self-confirmed reviewer's mark stays beside them", async () => {
+    const s = await setUp();
+    const link = await s.link(sign);
+    expect((await s.act(s.ana, "/approve", { link, decision: "sign", outcomes: { R03: " Ask the bank. " }, seen: { R03: "m1" } })).status).toBe(200);
+    expect(s.calls).toEqual([{ what: "follow", args: [s.firmA, link, "sign", { outcomes: { R03: "Ask the bank." }, seen: { R03: "m1" } }] }]);
+    const own = await setUp({ confirmation: async (_f, userId) => ({ keys: [own.keys.get(userId)!.credentialID], self: true }) });
+    const mine = await own.link(sign);
+    expect((await own.act(own.ana, "/approve", { link: mine, decision: "sign", outcomes: { R03: "Ask the bank." }, seen: { R03: "m1" } })).status).toBe(200);
+    expect(own.calls[0]!.args[3]).toEqual({ selfConfirmed: true, outcomes: { R03: "Ask the bank." }, seen: { R03: "m1" } });
+  });
+  it("anything that is not words by item is refused before the passkey is asked for", async () => {
+    const s = await setUp();
+    for (const outcomes of ["text", ["a"], { R03: 4 }, null]) expect((await s.post("/approve/begin", s.ana, { link: await s.link(sign), decision: "sign", outcomes })).status, JSON.stringify(outcomes)).toBe(400);
+    expect(s.calls).toEqual([]);
+  });
+  it("Codex finding 3: words sent without what the page showed go to the month as answers to nothing it showed", async () => {
+    const s = await setUp();
+    expect((await s.act(s.ana, "/approve", { link: await s.link(sign), decision: "sign", outcomes: { R03: "Ask the bank." } })).status).toBe(200);
+    expect(s.calls[0]!.args[3]).toEqual({ outcomes: { R03: "Ask the bank." }, seen: {} });
+  });
+  it("approving entries carries no outcomes, whatever was sent", async () => {
+    const s = await setUp();
+    const link = await s.link();
+    expect((await s.act(s.ana, "/approve", { link, decision: "approve", outcomes: { R03: "Ask the bank." } })).status).toBe(200);
+    expect(s.calls[0]!.args).toEqual([s.firmA, link, "approve"]);
+  });
+  it("the month's refusal is told in plain words", async () => {
+    const s = await setUp({ follow: async () => ({ ok: false, reason: "open_item_unanswered" }) });
+    const res = await s.act(s.ana, "/approve", { link: await s.link(sign), decision: "sign" });
+    expect(res.status).toBe(409);
+    expect(((await res.json()) as { error: string }).error).toBe("An open item has no written outcome, so nothing was signed. Open the signing page again from your home page and write what happens to each one.");
+  });
+});

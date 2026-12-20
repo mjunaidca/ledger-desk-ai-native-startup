@@ -102,6 +102,14 @@ export async function loaded(over: Partial<MonthWorld> = {}, shape: (w: MonthWor
 const hex = (bytes: ArrayBuffer) => [...new Uint8Array(bytes)].map((b) => b.toString(16).padStart(2, "0")).join("");
 
 /** Signs a web event's body the way the sender would: HMAC-SHA256 of the exact bytes, in hex. */
+/**
+ * What a made-up reviewer writes for each open item before signing (step 26): every balance's code and the test firms'
+ * holding accounts. The month keeps only the ones that are open; test/month/outcomes.test.ts tests the refusals.
+ */
+export const ANSWERED = {
+  outcomes: Object.fromEntries([...Array.from({ length: 27 }, (_, i) => `R${String(i + 1).padStart(2, "0")}`), "14100", "14900"].map((key) => [key, `Made-up outcome for ${key}: the client sends the paper by the 5th.`])),
+};
+
 export async function sign(body: string, secret: string): Promise<string> {
   const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
   return hex(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(body)));

@@ -9,7 +9,7 @@ import { deliverWaiting, nudgeOutbox, nudgeWaitingFirms } from "../../src/month/
 import { startMonthIn } from "../../src/month/start";
 import { memoryCaseFile } from "../../src/ssor/case-file";
 import { CLIENT_1, CLIENT_2, MONTH, NOW } from "../kit";
-import { coordinator, loaded, monthWorld } from "../month-kit";
+import { ANSWERED, coordinator, loaded, monthWorld } from "../month-kit";
 
 type Handlers = { queue(batch: MessageBatch<unknown>, env: Env, ctx: ExecutionContext): Promise<void> };
 const app = worker as unknown as Handlers;
@@ -166,7 +166,7 @@ describe("a real month, through the real local queue", () => {
     const batch = (await until(() => co.inspect(CLIENT_1, MONTH), (v) => Boolean(v.links.batch))).links.batch ?? "";
     expect((await co.followLink(batch, "approve")).ok).toBe(true);
     const signature = (await until(() => co.inspect(CLIENT_1, MONTH), (v) => Boolean(v.links.signature))).links.signature ?? "";
-    expect((await co.followLink(signature, "sign")).ok).toBe(true);
+    expect((await co.followLink(signature, "sign", ANSWERED)).ok).toBe(true);
 
     const all = await until(() => co.notices(), (n) => n.length > 1);
     expect(all.map((n) => [n.topic, n.clientId, n.month])).toEqual([["month.started", CLIENT_1, MONTH], ["month.finished", CLIENT_1, MONTH]]);

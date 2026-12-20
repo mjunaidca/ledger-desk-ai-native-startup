@@ -1,0 +1,6 @@
+/ 200
+/sign-in 200
+/mcp 401
+/.well-known/oauth-protected-resource 200
+/api/auth/ok 200
+/api/v1/clients/copperleaf/month 401

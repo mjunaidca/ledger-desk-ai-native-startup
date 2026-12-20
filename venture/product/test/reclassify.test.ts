@@ -9,7 +9,7 @@ import { fakeAdapter } from "../src/dsor/adapters";
 import { createDoor } from "../src/dsor/door";
 import { memoryStore } from "../src/dsor/store";
 import type { AdmittedRules, Caller, DocumentInput, LedgerLine } from "../src/dsor/types";
-import { findMisfiled, proposeReclassification } from "../src/prepare/reclassify";
+import { alsoNamed, findMisfiled, proposeReclassification } from "../src/prepare/reclassify";
 import { type ApprovalRequest, proveAndReport, runTool, TOOLS, type ToolContext } from "../src/tools/index";
 import { may } from "../src/auth/roles";
 import { agreeingDocuments, AI, booksSeed, CLIENT_1, CLIENT_2, FIRM_A, firmSeed, LINK_SECRET, MONTH, NOW, PREPARER, REVIEWER, RULES } from "./kit";
@@ -64,6 +64,49 @@ async function reclassWorld(opts: { rules?: AdmittedRules; holding?: string[] | 
   return { store, door, deps, calls, ctx, tool, proposals };
 }
 const ask = (over: Partial<Parameters<typeof proposeReclassification>[2]> = {}) => ({ clientId: CLIENT_1, month: MONTH, lineId: "L4", toAccount: "62100", reason: "The preparer says it was fuel for the service van", document: RECEIPT, ...over });
+
+// Step 26, change heard in rehearsal cycle 3 (Rehearsal with an AI-played client, not a pilot; 20 December 2026): the
+// practitioner matched each held payment to its invoice by hand. The question now says where else this month's books
+// name that invoice. Facts only: it never says which account, and never that an invoice is open or paid.
+describe("a held line's question says where else the month's books name its invoice", () => {
+  const line = (id: string, account: string, amount: string, memo: string, over: Partial<LedgerLine> = {}): LedgerLine => ({ id, date: "2026-10-30", account, amount, memo, ...over });
+  const held = line("C4-2", "14900", "-792.45", "Payment PAY-9039 (INV-4215)");
+  const own = line("C4-1", "10100", "792.45", "Payment PAY-9039 (INV-4215)");
+  it("the same invoice on another payment: its line, date, amount and account, and that the amount is the same", () => {
+    const before = [line("C1-1", "10100", "792.45", "Payment PAY-9001 (INV-4215)", { date: "2026-10-27" }), line("C1-2", "11000", "-792.45", "Payment PAY-9001 (INV-4215)", { date: "2026-10-27" })];
+    expect(alsoNamed(held, [...before, own, held])).toBe(" INV-4215 is also on line C1-2 of 2026-10-27: -792.45 in 11000, the same amount.");
+  });
+  it("the rest of the same payment is shown; its bank line is not", () => {
+    const part = line("C2-3", "14900", "-120.00", "Payment PAY-9036 (INV-4242)");
+    expect(alsoNamed(part, [line("C2-1", "10100", "401.05", part.memo), line("C2-2", "11000", "-281.05", part.memo), part])).toBe(" INV-4242 is also on line C2-2 of 2026-10-30: -281.05 in 11000.");
+  });
+  it("an invoice no other line names is said to be so; INV-421 is not INV-4215", () => {
+    expect(alsoNamed(held, [own, held, line("C9", "11000", "-792.45", "Payment (INV-421)"), line("C8", "11000", "-792.45", "Payment (INV-42150)")])).toBe(" Apart from this payment's own lines, nothing in this month's books names INV-4215.");
+  });
+  it("Codex finding 7: a line on the other side that is not this payment's own is shown, never said not to exist", () => {
+    const reversal = line("C7-1", "11000", "792.45", "Reversal (INV-4215)", { date: "2026-10-31" });
+    expect(alsoNamed(held, [own, held, reversal])).toBe(" INV-4215 is also on line C7-1 of 2026-10-31: 792.45 in 11000.");
+    // Where the books say which entry a line belongs to, that decides, not the memo.
+    expect(alsoNamed({ ...held, entryId: "E1" }, [{ ...own, entryId: "E2" }, held])).toContain("is also on line C4-1");
+  });
+  it("a line that names no invoice gets nothing added", () => {
+    expect(alsoNamed({ ...held, memo: "OCT STATEMENT" }, [own, held])).toBe("");
+  });
+  it("many lines are cut to three, and the count says so", () => {
+    const many = [1, 2, 3, 4, 5].map((n) => line(`M${n}`, "11000", `-${n}.00`, "INV-4215"));
+    expect(alsoNamed(held, [...many, held])).toMatch(/M3 of 2026-10-30: -3\.00 in 11000; and 2 more lines\.$/);
+  });
+  it("the question a person is asked carries it, after the question itself", async () => {
+    const w = await reclassWorld();
+    const before = (await findMisfiled(w.deps, AI, { clientId: CLIENT_1, month: MONTH })).questions;
+    expect(before.every((q) => !q.includes("INV-"))).toBe(true);
+    const books = booksSeed({ firmId: FIRM_A, clientId: CLIENT_1 });
+    books.lines = [line("L4", HOLD_EXPENSE, "87.50", "Refund (INV-77)", { date: "2026-11-14" }), line("L6", "62100", "87.50", "INV-77 fuel", { date: "2026-11-02" })];
+    const door = createDoor({ store: w.store, adapterFor: () => fakeAdapter([books]), rules: WITH_D316, linkSecret: LINK_SECRET, now: () => NOW });
+    const [q] = (await findMisfiled({ door, store: w.store }, AI, { clientId: CLIENT_1, month: MONTH })).questions;
+    expect(q).toMatch(/Which account does it belong to, and which document shows it\? INV-77 is also on line L6 of 2026-11-02: 87\.50 in 62100, the same amount\.$/);
+  });
+});
 
 describe("finding lines that sit in a holding account", () => {
   it("each line in an account the firm marked as a holding account is listed, with its ID, date and amount", async () => {

@@ -9,7 +9,7 @@ import type { Coordinator, MonthWorld, WorkInput, WorkStep } from "../../src/mon
 import { queueDueMonths } from "../../src/month/schedule";
 import { startMonthIn, workflowIdFor } from "../../src/month/start";
 import { booksSeed, CLIENT_1, FIRM_A, MONTH, NOW } from "../kit";
-import { exportArrived, loaded, monthlyClose, monthWorld } from "../month-kit";
+import { ANSWERED, exportArrived, loaded, monthlyClose, monthWorld } from "../month-kit";
 
 type Inside = Coordinator & { standInWorld: { store: DoorStore; books: LedgerPort } };
 const inside = <T>(co: unknown, run: (o: Inside) => Promise<T>) => runInDurableObject(co as DurableObjectStub, (o) => run(o as unknown as Inside));
@@ -114,6 +114,24 @@ describe("finding 2: a post that did not land never drops out of sight", () => {
     expect(failed).toHaveLength(1);
     expect(v.records.find((r) => r.body.step === "hand-over")?.body).toMatchObject({ notPosted: failed });
   });
+
+  // Codex's review of 20 December 2026, finding 5 (step 26): words for an entry have no balance to stand beside.
+  it("what the reviewer wrote for an entry that did not reach the books is in the hand-over too", async () => {
+    const m = await approvedByHand();
+    await m.co.crashAfterNextPost("before-landing");
+    await m.work("post-entries").catch(() => undefined);
+    await m.work("settle-unknown");
+    await m.work("post-entries");
+    const id = (await m.view()).proposals.find((p) => p.state === "FAILED")!.id;
+    const matterId = (await m.view()).records[0]!.matterId;
+    await runInDurableObject(m.co as unknown as DurableObjectStub, (o) =>
+      (o as unknown as { standInFile: { append(firmId: string, r: object): Promise<unknown> } }).standInFile.append(m.key.firmId, {
+        matterId, kind: "episode", source: "reviewer_link", occurredAt: NOW.toISOString(), idempotencyKey: "answered:test",
+        body: { action: "open-items-answered", outcomes: [{ key: `entry:${id}`, what: id, outcome: "Proposed again in December." }], by: "u-reviewer" },
+      }));
+    await m.work("hand-over");
+    expect((await m.view()).records.find((r) => r.body.step === "hand-over")?.body.otherOutcomes).toEqual([{ key: `entry:${id}`, outcome: "Proposed again in December." }]);
+  });
 });
 
 describe("finding 5: a wait that ends before the link's own deadline", () => {
@@ -162,7 +180,7 @@ describe("finding 5: a wait that ends before the link's own deadline", () => {
     await r.co.followLink((await r.view()).links.batch as string, "approve");
     await r.instance.waitForStepResult({ name: "read-signature" });
     expect((await r.view()).matter?.state).toBe("waiting_signature");
-    expect(await r.co.followLink((await r.view()).links.signature as string, "sign")).toEqual({ ok: true });
+    expect(await r.co.followLink((await r.view()).links.signature as string, "sign", ANSWERED)).toEqual({ ok: true });
     await r.instance.waitForStatus("complete");
     expect((await r.view()).matter?.state).toBe("finished");
   });

@@ -1,0 +1,27 @@
+03:44:49 Rehearsal with an AI-played client, not a pilot. staging: https://ledger-desk-staging.mr-junaid-ca.workers.dev, firm "Made-up Solo Firm 2", move firm.
+03:45:03 the one-person practice: signed in
+03:45:05 firm: made
+03:45:05 passkey: kept
+03:45:12 roles: ["owner","reviewer"]
+03:45:13 Rehearsal with an AI-played client, not a pilot. staging: https://ledger-desk-staging.mr-junaid-ca.workers.dev, firm "Made-up Solo Firm 2", move upload.
+03:45:15 the one-person practice (as preparer): signed in
+03:45:18 package: 17 files, 40982 bytes, reviewer: ld-test-owner@example.test (bgmlchwiUirfsStSUx7bbJxlTL4oRJNQ)
+03:45:32 upload: 201 in 14401 ms
+03:45:32 brought in: copperleaf 2026-10, sha256:c477fadc2e00dfa7611dac8edbc6e7368906bed0a136e490d241c777004fa518; 137 entries, 287 ledger lines; 4 flags
+03:45:32   flag: 12100 Materials stock: Flag: 12100 is the chart's materials stock; a distributor's stock for sale is a larger, different thing. For the expert.
+03:45:32   flag: 40500 Equipment and parts sales without installation: Flag: the approved chart is for trades contractors; a distributor's product sales have no base account of their own (B2.4). For the expert.
+03:45:32   flag: 51100 Job materials and equipment installed: Flag: the approved chart has job cost (B2.5) but no cost of goods sold for a distributor; B4.1.6 bars a new base account without a rule change. For the expert.
+03:45:32   flag: 61200 Office and administrative wages: Flag: all 45 staff (warehouse, drivers, office) put here because the chart has no distributor labor account. For the expert.
+03:45:32 next: confirm-package (the made-up reviewer presses the button, staging)
+(The upload script hung while closing its browser, after the upload had finished; Claude stopped it and went on with the next move.)
+03:50:32 Rehearsal with an AI-played client, not a pilot. staging: https://ledger-desk-staging.mr-junaid-ca.workers.dev, firm "Made-up Solo Firm 2", move confirm-package.
+03:50:45 the one-person practice (as reviewer): signed in
+03:50:50 reviewer: confirmed the package with their passkey (made-up reviewer, staging)
+03:50:56 Rehearsal with an AI-played client, not a pilot. staging: https://ledger-desk-staging.mr-junaid-ca.workers.dev, firm "Made-up Solo Firm 2", move start.
+03:51:05 the one-person practice (as preparer): signed in
+03:51:08 start: 202 {"started":true,"workflowId":"close-TmlVZQfurMyVEaYSTMikNhbJ4wa2yDTS-copperleaf-2026-10-32"}
+03:51:11 Rehearsal with an AI-played client, not a pilot. staging: https://ledger-desk-staging.mr-junaid-ca.workers.dev, firm "Made-up Solo Firm 2", move look.
+03:51:18 the one-person practice: signed in
+03:51:30 month: waiting_signature, waiting for signature
+03:51:39 home page: opened copperleaf on 2026-11; the signing page offered at once: no
+03:51:39 actions from the home page to the signing page, at the fewest: 2 (type 2026-10; press "Open the signing page")

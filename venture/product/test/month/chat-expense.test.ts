@@ -8,7 +8,7 @@ import type { MonthKey, MonthView, MonthWorld } from "../../src/month/contract";
 import { startMonthIn, workflowIdFor } from "../../src/month/start";
 import type { CloseScript, CloseWorker } from "../../src/worker/contract";
 import { CLIENT_1, CLIENT_2, MONTH, NOW, REVIEWER } from "../kit";
-import { loaded, monthlyClose, SCRIPT } from "../month-kit";
+import { ANSWERED, loaded, monthlyClose, SCRIPT } from "../month-kit";
 
 type Introspector = Awaited<ReturnType<typeof introspectWorkflowInstance>>;
 const open: Introspector[] = [];
@@ -127,7 +127,7 @@ describe("an expense told while the month waits for approval", () => {
     expect(await r.co.followLink(v.links.batch as string, "reject")).toEqual({ ok: true });
     const after = await until(r.view, (x) => x.matter?.state === "waiting_signature" && !!x.links.signature);
     expect(after.posted).toHaveLength(2);
-    await r.co.followLink(after.links.signature as string, "sign");
+    await r.co.followLink(after.links.signature as string, "sign", ANSWERED);
     expect((await until(r.view, stateOf("finished"))).matter?.state).toBe("finished");
   });
 });
@@ -139,13 +139,13 @@ describe("an expense told while the month waits for the signature", () => {
     const before = await until(r.view, (v) => v.matter?.state === "waiting_signature" && !!v.links.signature);
     await tell(r.key);
     const asked = await until(r.view, (v) => v.matter?.state === "waiting_approval" && !!v.links.batch);
-    expect(await r.co.followLink(before.links.signature as string, "sign")).toMatchObject({ ok: false });
+    expect(await r.co.followLink(before.links.signature as string, "sign", ANSWERED)).toMatchObject({ ok: false });
     await r.co.followLink(asked.links.batch as string, "approve");
     const again = await until(r.view, (v) => v.matter?.state === "waiting_signature" && !!v.links.signature);
     expect(again.posted).toHaveLength(3);
     expect(again.links.signature).not.toBe(before.links.signature);
     // No balance that can be signed is out of date.
-    expect(await r.co.followLink(again.links.signature as string, "sign")).toEqual({ ok: true });
+    expect(await r.co.followLink(again.links.signature as string, "sign", ANSWERED)).toEqual({ ok: true });
     const done = await until(r.view, stateOf("finished"));
     expect(done.workpapers.filter((w) => w.signedBy && w.booksMoved)).toEqual([]);
     expect(new Set(done.posted.map((p) => p.idempotencyKey)).size).toBe(3);
@@ -159,7 +159,7 @@ describe("an expense told while the month waits for the signature", () => {
     await runInDurableObject(r.co, (o) => { (o as unknown as { entryArrived: unknown }).entryArrived = async () => { throw new Error("lost"); }; });
     await tell(r.key);
     expect((await r.view()).proposals).toHaveLength(3);
-    expect(await r.co.followLink(v.links.signature as string, "sign")).toEqual({ ok: false, reason: "new_entry" });
+    expect(await r.co.followLink(v.links.signature as string, "sign", ANSWERED)).toEqual({ ok: false, reason: "new_entry" });
     // And the refusal itself sends the month back to ask.
     const asked = await until(r.view, (x) => x.matter?.state === "waiting_approval" && !!x.links.batch);
     expect(asked.workpapers.some((w) => w.signedBy)).toBe(false);
@@ -172,10 +172,10 @@ describe("the books change between the signing link and the signature (step 24, 
     await r.co.followLink((await r.view()).links.batch as string, "approve");
     const before = await until(r.view, (v) => v.matter?.state === "waiting_signature" && !!v.links.signature);
     await runInDurableObject(r.co, (o) => (o as unknown as { standInWorld: { books: { changeBalance(a: string, b: string): void } } }).standInWorld.books.changeBalance("10100", "1.23"));
-    expect(await r.co.followLink(before.links.signature as string, "sign")).toEqual({ ok: false, reason: "books_changed" });
+    expect(await r.co.followLink(before.links.signature as string, "sign", ANSWERED)).toEqual({ ok: false, reason: "books_changed" });
     expect((await r.view()).workpapers.filter((w) => w.signedBy)).toEqual([]);
     const again = await until(r.view, (v) => v.matter?.state === "waiting_signature" && v.links.signature !== before.links.signature);
-    expect(await r.co.followLink(again.links.signature as string, "sign")).toEqual({ ok: true });
+    expect(await r.co.followLink(again.links.signature as string, "sign", ANSWERED)).toEqual({ ok: true });
     const done = await until(r.view, stateOf("finished"));
     expect(done.workpapers.filter((w) => w.recon === "R01" && w.signedBy)).toEqual([]);
     expect(done.workpapers.filter((w) => w.signedBy && w.booksMoved)).toEqual([]);
@@ -190,7 +190,7 @@ describe("a later balance moves (step 24, F-27, Codex)", () => {
     const before = await until(r.view, (v) => v.matter?.state === "waiting_signature" && !!v.links.signature);
     expect(before.workpapers.find((w) => w.recon === "R08")?.status).toBe("proved"); // It comes after R01 and others.
     await runInDurableObject(r.co, (o) => (o as unknown as { standInWorld: { books: { changeBalance(a: string, b: string): void } } }).standInWorld.books.changeBalance("23100", "1.23"));
-    expect(await r.co.followLink(before.links.signature as string, "sign")).toEqual({ ok: false, reason: "books_changed" });
+    expect(await r.co.followLink(before.links.signature as string, "sign", ANSWERED)).toEqual({ ok: false, reason: "books_changed" });
     expect((await r.view()).workpapers.filter((w) => w.signedBy)).toEqual([]);
   });
 });
@@ -200,7 +200,7 @@ describe("when the month cannot take it", () => {
     const r = await waiting();
     await r.co.followLink((await r.view()).links.batch as string, "approve");
     const v = await until(r.view, (x) => x.matter?.state === "waiting_signature" && !!x.links.signature);
-    await r.co.followLink(v.links.signature as string, "sign");
+    await r.co.followLink(v.links.signature as string, "sign", ANSWERED);
     await until(r.view, stateOf("finished"));
     await tell(r.key);
     const after = await r.view();

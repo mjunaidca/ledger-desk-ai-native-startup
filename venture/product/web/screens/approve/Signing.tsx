@@ -3,6 +3,7 @@
 // whole, then (in main.tsx) the button. The facts are src/approval/describe.ts's; this file only places them.
 // Words from the month are shown as text only.
 import type { BalanceRow, Signing } from "../../../src/approval/signing";
+import { OUTCOME_MAX } from "../../../src/approval/outcomes";
 import { NO_SAID, SAID_HEADING } from "../../../src/approval/signing";
 
 const cell = "px-2 py-1 text-left align-top";
@@ -52,7 +53,23 @@ export function SaidNote({ said }: { said: string | null }) {
   ) : <p className="m-0 text-zinc-700">{NO_SAID}</p>;
 }
 
-export function SigningParts({ s }: { s: Signing }) {
+/** Step 26: one box for each open item. The button stays off until every box is filled; the month checks it again. */
+function Outcomes({ s, written, onWrite }: { s: Signing; written: Record<string, string>; onWrite: (key: string, text: string) => void }) {
+  if (!s.openItems.length) return null;
+  return (
+    <div className="flex flex-col gap-3">
+      <p className="m-0 text-sm font-semibold">Write what happens to each open item. You can sign once every box is filled.</p>
+      {s.openItems.map((i) => (
+        <div key={i.key} className="flex flex-col gap-1">
+          <label htmlFor={`outcome-${i.key}`} className="text-sm">{i.what}</label>
+          <textarea id={`outcome-${i.key}`} rows={2} maxLength={OUTCOME_MAX} required value={written[i.key] ?? ""} onChange={(e) => onWrite(i.key, e.target.value)} className="w-full rounded-lg border border-zinc-400 bg-white p-2 text-base" />
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export function SigningParts({ s, written = {}, onWrite = () => {} }: { s: Signing; written?: Record<string, string>; onWrite?: (key: string, text: string) => void }) {
   const n = s.toSign.length;
   const over = s.handedOver;
   const nothingOver = !over.balances.length && !over.questions.length && !over.notes.length;
@@ -74,6 +91,7 @@ export function SigningParts({ s }: { s: Signing }) {
           </div>
         ) : null}
         {over.notes.length ? <ul className="m-0 flex flex-col gap-1 pl-5">{over.notes.map((t) => <li key={t}>{t}</li>)}</ul> : null}
+        <Outcomes s={s} written={written} onWrite={onWrite} />
       </section>
       <SaidNote said={s.said} />
       <p className="m-0 text-sm text-zinc-700">{s.drafted}</p>

@@ -1,0 +1,8 @@
+Production's log (wrangler tail), 20 December 2026, version 8c72e4ab: the smoke check, two cross-tenant runs and one rehearsal month in firm 2.
+462 entries, 09:03:00 to 09:08:34 UTC; outcomes {'ok': 462}; exceptions 0
+CPU ms: median 13.0, max 171; over 10 ms: 282 of 462
+answers by status: {'401': 2, '200': 295, '403': 38, '404': 31, 'None': 95, '202': 1}
+The tail lost its connection at times, so this is what it saw, not every request.
+POST /approve/finish cpu 36 ms, 403, ok
+POST /approve/begin cpu 27 ms, 200, ok
+POST /approve/finish cpu 37 ms, 200, ok

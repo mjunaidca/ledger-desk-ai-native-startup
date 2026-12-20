@@ -6,6 +6,7 @@ import { StrictMode, useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import "../../src/index.css";
 import { afterRefusal, bodyFrom, decisionWords, SAYS } from "../../../src/approval/press-flow";
+import { unanswered } from "../../../src/approval/outcomes";
 import { isSaidLine, type Signing } from "../../../src/approval/signing";
 import type { EntryItem } from "../../../src/needs/view";
 import { EntryCard } from "../shared/EntryCard";
@@ -32,6 +33,8 @@ function ApprovePage() {
   const [entries, setEntries] = useState<EntryItem[]>([]);
   // A signing link's balances, handed-over items and the AI's note, in parts (the founder, 19 December 2026).
   const [signing, setSigning] = useState<Signing | null>(null);
+  // What the reviewer writes for each open item (step 26). Kept when the passkey is asked for again.
+  const [written, setWritten] = useState<Record<string, string>>({});
   // A batch link's AI note, folded like the signing page's; undefined on a page that has none.
   const [said, setSaid] = useState<string | null | undefined>(undefined);
   const [client, setClient] = useState("");
@@ -71,7 +74,7 @@ function ApprovePage() {
     try {
       const cred = (await navigator.credentials.get(passkeyRequest(options.current))) as PublicKeyCredential;
       setProgress(SAYS.sending);
-      await send("finish", { touch: touchOf(cred) });
+      await send("finish", { touch: touchOf(cred), ...(signing ? { outcomes: written, seen: Object.fromEntries(signing.openItems.map((i) => [i.key, i.mark])) } : {}) });
       options.current = null;
       setProgress(SAYS.done);
     } catch (e) {
@@ -83,6 +86,7 @@ function ApprovePage() {
     }
   };
 
+  const missing = signing ? unanswered(signing.openItems, written).length : 0;
   // With entries as cards, their text lines are not repeated; what is not an entry is kept.
   // The note is folded below the entries, so it is not listed here as well.
   const listed = said === undefined ? lines : lines.filter((l) => !isSaidLine(l));
@@ -91,11 +95,12 @@ function ApprovePage() {
     <main className="mx-auto flex max-w-2xl flex-col gap-3 p-4 font-sans text-base text-zinc-900">
       <span className="text-xs tracking-wide text-zinc-600">LEDGER DESK</span>
       <h1 className="m-0 text-xl font-semibold">{title}</h1>
-      {signing ? <SigningParts s={signing} /> : <ul className="m-0 flex flex-col gap-1 pl-5">{shown.map((l) => <li key={l}>{l}</li>)}</ul>}
+      {signing ? <SigningParts s={signing} written={written} onWrite={(key, text) => setWritten((w) => ({ ...w, [key]: text }))} /> : <ul className="m-0 flex flex-col gap-1 pl-5">{shown.map((l) => <li key={l}>{l}</li>)}</ul>}
       <section aria-label="Entries" className="flex flex-col gap-2">{entries.map((e) => <EntryCard key={e.id} e={e} documentHref={(sha256) => `/approve/document?${new URLSearchParams({ client, sha256 })}`} />)}</section>
       {!signing && said !== undefined ? <SaidNote said={said} /> : null}
       <p id="progress" role="status" aria-live="polite" className="m-0 min-h-6 text-zinc-700">{progress}</p>
-      <div><button id="go" type="button" className={strong} disabled={busy} onClick={press}>{words?.button ?? "Confirm with your passkey"}</button></div>
+      {missing && !busy ? <p id="missing" className="m-0 text-sm text-zinc-700">{missing === 1 ? "1 open item still needs" : `${missing} open items still need`} what happens to {missing === 1 ? "it" : "them"}, in words, before you can sign.</p> : null}
+      <div><button id="go" type="button" className={strong} disabled={busy || missing > 0} aria-describedby={missing ? "missing" : undefined} onClick={press}>{words?.button ?? "Confirm with your passkey"}</button></div>
     </main>
   );
 }

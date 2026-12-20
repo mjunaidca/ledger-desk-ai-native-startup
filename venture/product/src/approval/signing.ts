@@ -1,7 +1,8 @@
 // The signing page in its parts (the founder, 19 December 2026, on staging): "a table of balances to sign (code,
 // account, books, document, difference), a separate 'handed over, not signed' box (breaks + open questions), the AI's
 // note collapsed and NOT cut off, then the button." src/approval/describe.ts fills these from the month's records;
-// the page (web/screens/approve) draws them. No imports, so the page can use them as they are.
+// the page (web/screens/approve) draws them. Types only are imported, so the page can use them as they are.
+import type { OpenItem } from "./outcomes";
 
 /** One row of the signing page's tables. The words are the workpaper's own; only where they sit changed. */
 export interface BalanceRow {
@@ -26,6 +27,8 @@ export interface Signing {
   toSign: BalanceRow[];
   /** Not signed, handed over with the month: the balances with why, the open questions, and other open items. */
   handedOver: { balances: BalanceRow[]; questions: string[]; notes: string[] };
+  /** Step 26: each open item the reviewer writes an outcome for before signing, as the month itself counts them. */
+  openItems: OpenItem[];
   alreadySigned: string[];
   /** The AI preparer's own words, whole and never cut; null when none are on record. */
   said: string | null;

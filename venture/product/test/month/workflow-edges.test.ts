@@ -7,7 +7,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import type { Coordinator, MonthView, MonthWorld, WorkInput, WorkStep } from "../../src/month/contract";
 import { startMonthIn, workflowIdFor } from "../../src/month/start";
 import { CLIENT_1, CLIENT_2, MONTH, NOW, routineEntry } from "../kit";
-import { coordinator, deadlinePassesBefore, keyOf, loaded, monthlyClose, PAST_DEADLINE, SCRIPT } from "../month-kit";
+import { ANSWERED, coordinator, deadlinePassesBefore, keyOf, loaded, monthlyClose, PAST_DEADLINE, SCRIPT } from "../month-kit";
 
 type Introspector = Awaited<ReturnType<typeof introspectWorkflowInstance>>;
 const open: Introspector[] = [];
@@ -208,7 +208,7 @@ describe("links: each does one thing, for one reviewer, while the month waits fo
   it("an approval link cannot sign, and a signing link cannot approve", async () => {
     const r = await waiting();
     const link = batch(await r.view());
-    expect((await r.co.followLink(link, "sign")).ok).toBe(false);
+    expect((await r.co.followLink(link, "sign", ANSWERED)).ok).toBe(false);
     expect((await r.view()).workpapers.some((w) => w.signedBy)).toBe(false);
     await r.co.followLink(link, "approve");
     await r.instance.waitForStepResult({ name: "post-entries" });
@@ -231,7 +231,7 @@ describe("links: each does one thing, for one reviewer, while the month waits fo
     await m.work("open-signature");
     const sign = signature(await m.view());
     await as("u-reviewer-2");
-    expect((await m.co.followLink(sign, "sign")).ok).toBe(false);
+    expect((await m.co.followLink(sign, "sign", ANSWERED)).ok).toBe(false);
     expect((await m.view()).workpapers.some((w) => w.signedBy)).toBe(false);
   });
 
@@ -275,7 +275,7 @@ describe("links: each does one thing, for one reviewer, while the month waits fo
     expect((await r.co.followLink(approval, "approve")).ok).toBe(true);
     await r.instance.waitForStepResult({ name: "open-signature" });
     const signing = signature(await r.view());
-    expect((await r.co.followLink(signing, "sign")).ok).toBe(true);
+    expect((await r.co.followLink(signing, "sign", ANSWERED)).ok).toBe(true);
     await r.instance.waitForStatus("complete");
     // The whole month, with both links used: neither is anywhere in it.
     const kept = JSON.stringify((await r.view()).records);
@@ -551,7 +551,7 @@ describe("the stop switch, the resume and a Workflow that runs again", () => {
     const r = await waiting();
     await r.co.followLink(batch(await r.view()), "approve");
     await r.instance.waitForStepResult({ name: "post-entries" });
-    await r.co.followLink(signature(await r.view()), "sign");
+    await r.co.followLink(signature(await r.view()), "sign", ANSWERED);
     await r.instance.waitForStatus("complete");
     // Both notices first: a delivery between the two looks would be a change the second run did not make.
     for (let i = 0; i < 100 && (await r.view()).outbox.some((o) => !o.sentAt); i++) await new Promise((done) => setTimeout(done, 50));
@@ -568,7 +568,7 @@ describe("the signature and the hand-over", () => {
     const r = await waiting();
     await r.co.followLink(batch(await r.view()), "approve");
     await r.instance.waitForStepResult({ name: "post-entries" });
-    await r.co.followLink(signature(await r.view()), "sign");
+    await r.co.followLink(signature(await r.view()), "sign", ANSWERED);
     await r.instance.waitForStatus("complete");
     const v = await r.view();
     // The two entries credit payables (20000, R11) by 165.50, which the document on file does not show.

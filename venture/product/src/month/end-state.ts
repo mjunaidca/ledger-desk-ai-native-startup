@@ -4,6 +4,8 @@
 // about its holding account is open), a question about a holding-account line with no balance of its own, an
 // approved entry the books do not have, and an entry that arrived as the month was signed.
 
+import { markOf, type OpenItem } from "../approval/outcomes";
+
 type Fact = { kind?: string; body: Record<string, unknown> };
 
 /** The open items of the month's hand-over, from the case file's facts. Null when the month was not handed over. */
@@ -68,6 +70,31 @@ export function handOverItems(papers: UnsignedPaper[], check: { questions: OpenQ
   for (const [account, balance] of left) if (!own.has(account)) out.push({ account, status: "not_empty", balance });
   return out;
 }
+
+/**
+ * The same open items, each with its key and what it is in words: what the reviewer answers for before they sign
+ * (step 26, heard in rehearsal cycle 2, 20 December 2026). One entry for each item `countOpen` counts.
+ */
+export function itemsToAnswer(h: { open: Array<Record<string, unknown>>; notPosted: string[]; unanswered: string[]; holdingNotChecked?: string }, names: Record<string, string> = {}): OpenItem[] {
+  const about = (o: Record<string, unknown>) => {
+    const lines = list(o.questions).length;
+    const left = o.notEmpty ?? o.balance;
+    const said = o.status === "break" ? [`the books and the document differ by ${o.difference}`] : o.status === "missing_document" ? ["there is no document to compare with"] : o.recon ? ["not part of this signature"] : [];
+    if (lines) said.push(`${lines} line${lines === 1 ? "" : "s"} nobody has placed`);
+    if (left) said.push(`${left} left from an earlier month`);
+    const account = o.account ? `account ${o.account}${names[String(o.account)] ? ` ${names[String(o.account)]}` : ""}` : "";
+    const where = [o.recon, account].filter(Boolean).join(", ");
+    return `${where.charAt(0).toUpperCase()}${where.slice(1)}: ${said.join(", ")}`;
+  };
+  return [
+    ...h.open.map((o) => ({ key: openKey(o), what: about(o), mark: markOf(JSON.stringify(o)) })),
+    ...h.notPosted.map((id) => ({ key: `entry:${id}`, what: `Entry ${id}: approved, and not in the books`, mark: markOf(`not posted ${id}`) })),
+    ...h.unanswered.map((id) => ({ key: `entry:${id}`, what: `Entry ${id}: nobody has decided on it`, mark: markOf(`undecided ${id}`) })),
+    ...(h.holdingNotChecked ? [{ key: "holding_not_checked", what: `Holding accounts: ${h.holdingNotChecked}`, mark: markOf(h.holdingNotChecked) }] : []),
+  ];
+}
+/** A hand-over item's key: the balance's code, or the account's when it has no balance of its own. */
+export const openKey = (o: Record<string, unknown>): string => String(o.recon ?? o.account);
 
 /** How many items a hand-over leaves open. Holding accounts that could not be checked count as one. */
 export const countOpen = (h: { open: unknown[]; notPosted: unknown[]; unanswered: unknown[]; holdingNotChecked?: string }): number =>

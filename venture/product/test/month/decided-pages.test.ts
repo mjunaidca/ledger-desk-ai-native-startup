@@ -8,7 +8,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import type { FirmCoordinator } from "../../src/month/coordinator";
 import { startMonthIn, workflowIdFor } from "../../src/month/start";
 import { CLIENT_1, MONTH } from "../kit";
-import { loaded, monthlyClose } from "../month-kit";
+import { ANSWERED, loaded, monthlyClose } from "../month-kit";
 
 type Introspector = Awaited<ReturnType<typeof introspectWorkflowInstance>>;
 const open: Introspector[] = [];
@@ -34,7 +34,7 @@ describe("the coordinator lists the month's decided pages", () => {
     expect((await co.openPages(l.key)).map((p) => p.token)).not.toContain(batch);
 
     const signature = (await view()).links.signature!;
-    expect(await l.co.followLink(signature, "sign")).toEqual({ ok: true });
+    expect(await l.co.followLink(signature, "sign", ANSWERED)).toEqual({ ok: true });
     await instance.waitForStatus("complete");
     expect(await co.decidedPages(l.key)).toEqual([
       { decision: "approve", token: batch, status: "approved" },

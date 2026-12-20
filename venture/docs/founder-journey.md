@@ -532,3 +532,26 @@ Claude's view, from this step's files and messages. Written on 19 December 2026,
 **In my words:**
 
 Assumed by Claude: the "Before" column is the state at the step-24 commit (`5844968`), apart from the usage rows' first part, which went on staging during step 25.
+
+## Step 26: First users (20 December 2026)
+
+Claude's view, from this step's files and messages. No real firm is in it: every firm and client below is a rehearsal with an AI-played client, not a pilot.
+
+| | Before | After |
+| --- | --- | --- |
+| Where the product runs | Staging only | Production too, on its own database, with backups proven by restoring them (`97239008`) |
+| How a client's month gets in | A sample button, or a script on the dev branch | A package through the door: checked whole, kept by fingerprint, refused twice, "reported" until the reviewer confirms it with a passkey |
+| Who has used production | Nobody | Two rehearsal firms, and the founder as one firm's reviewer, with their own account and real passkey |
+| What a month showed | One test month on staging | Four rehearsal months. In the three that were counted, 3 of 3 planted problems caught; signed with 4, 2, 4 and 2 open items |
+| What a signature says about what is left open | A count: "signed with N open items" | The count, and beside each item what the reviewer wrote will happen to it. Without that, nobody can sign |
+| Between two firms | Tested on staging | 84 cross-tenant checks on production, 0 failures |
+| Tests | 1328 Workers and 610 database | 1441 and 651, all passing on 20 December 2026 |
+| What the home page shows a reviewer | Last month, whatever waits | The month that waits for them: 1 step to the signing page instead of 2 |
+
+**Not changed yet:** no real firm, sponsor or signed contract; two of the three cycles were heard only from an AI; the upload uses 44 to 109 ms of CPU against the Free plan's 10 ms, and Cloudflare has cut off requests over it before.
+
+**In one line (Claude):** the product is ready for a first firm to try and still has none, and the founder found in a minute, by sitting in the reviewer's chair, a fault the scripts had passed over: the page opened on the wrong month.
+
+**In my words:**
+
+Assumed by Claude: the "Before" column is the state at the step-25 tag (`ed19dac`).

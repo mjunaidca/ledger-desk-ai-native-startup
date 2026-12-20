@@ -1,6 +1,8 @@
 # Step 26 notes
 
-**Done when:**
+**Done when:** two firms can work on production without seeing each other's data, a client's month comes in through the import, and I have signed a month myself as the reviewer. I rehearsed with AI-played firms, said so honestly, and didn't wait for real ones.
+
+> Worked out together by me and my AI co-founder (Claude), from what I said in our chats; reviewed and approved by me on 20 December 2026. Written after the work, not before it. It replaces the sentence Claude wrote earlier the same day. **Met on 20 December 2026,** with rehearsals only: no real firm is in any of it.
 
 `step-25-done` sits on `ed19dac`, the academy merge that came after step 25's own commit `8ad3c44`; that merge changed no `venture/` files (checked by Claude with `git diff --stat 8ad3c44 ed19dac -- venture/`, 19 December 2026).
 
@@ -18,18 +20,18 @@ In my words: "I am thinking to do ai rehearsals be honest and tag them while i a
 | 2 | ~~Production's address~~ **Decided 19 December 2026: "workers.dev for now"** | `product/cloudflare.config.ts` |
 | 3 | ~~The sample's chart against the rulebook~~ **Decided 19 December 2026: "Fix all five now"** | `product/src/sample/template.ts` |
 | 4 | ~~How a firm brings in a client's month~~ **Yes, 20 December 2026, on my conditions:** through the governed door with its evidence (fingerprint, who, when), never an edit to the database by hand, the same file refused twice | Decision log |
-| 5 | My three risks for the import (my message of 20 December 2026 had blanks): each gets a failing test and a guard broken on purpose. **Nothing is built until I give them** | This file |
+| 5 | ~~My three risks for the import~~ **Given 20 December 2026: the five in my forwarded message**; all five built and tested | Decision log |
 | 6 | ~~The contract of success template~~ **Saved unchanged on 20 December 2026** | `venture/docs/contract-of-success.md` |
 | 7 | ~~Copperleaf's chart~~ **(c), the client's own chart, "reported" until the reviewer confirms it** (the co-founder's suggestion I accepted) | Decision log |
 | 8 | ~~The number~~ **Planted breaks caught, out of those planted** (the co-founder's suggestion I accepted) | `venture/evidence/pilots/iteration-log.md` |
-| 9 | ~~Who presses approve and sign~~ **Firm 2: the script with its virtual passkey** (my pick in Claude Code's question, after guard F-01 ruled out my passkey on a made-up account). **Firm 1: still open**: my own account invited as its reviewer, so I approve with my real passkey, or the script | Decision log |
+| 9 | ~~Who presses approve and sign~~ **Firm 2: the script with its virtual passkey** (my pick in Claude Code's question, after guard F-01 ruled out my passkey on a made-up account). **Firm 1: me, on my own account with my real passkey**; done in cycle 1, 20 December 2026 | Decision log |
 | 10 | ~~Firm 2's client~~ **The sample client, cycle 2 tonight** (the co-founder's suggestion I accepted); ran 20 December 2026 | `venture/evidence/pilots/iteration-log.md` |
 
 ## Still waiting on people (item 1 of my brief, from step 24's list)
 
 | What | Who | Status |
 | --- | --- | --- |
-| Approving an entry with my real passkey (signing was done on 19 December 2026), and the same passkey on a second device | Me | Not done yet |
+| Approving an entry with my real passkey (signing done on 19 December 2026; in cycle 1, on 20 December 2026, I confirmed a package and signed on production, but the month had no entry to approve), and the same passkey on a second device | Me | Not done yet |
 | My expert's answers to the two open questions: does reporting a fact count as preparing it, and is an open suspense amount handed over rather than signed? (`product/spec.md`, Still open) | My expert, asked by me | Not sent yet |
 | The privacy notice and pilot terms revised for the AI legal review's findings (the first: both promise a live QuickBooks connection the pilot does not have) | Claude | Done: revision 2 of both, 19 December 2026, committed in `5844968`; not yet read by me |
 | I read revision 2 of the privacy notice and pilot terms | Me | Not done yet; before any real firm signs |
@@ -39,6 +41,7 @@ In my words: "I am thinking to do ai rehearsals be honest and tag them while i a
 | The two files with hidden instructions sent from a real phone; a live chat turn on staging | Me | Not done yet |
 | A live look in Claude and ChatGPT at the signing page and the start_month wording | Me | Not done yet |
 | Defences 1 to 3 | Me | Not done yet |
+| The first real engagement: one firm, one client, one month, and a signed contract of success | Me, with the firm | Being discussed; nothing signed, so nothing is counted. Carried past this step (my decision, 20 December 2026) |
 
 ## What was done (Claude's log, 19 December 2026)
 
@@ -76,6 +79,10 @@ In my words: "I am thinking to do ai rehearsals be honest and tag them while i a
 - **The import on staging, 20 December 2026 (my yes that day):** the part tried on the dev branch and rolled back, then added; staging deployed as `204788fe`; in a made-up firm, Copperleaf October came in (17 files, 137 entries), the start was refused until the made-up reviewer confirmed the package with a passkey, then the month found exactly the three planted breaks and the reviewer signed 9 balances, handing over the 3 breaks and 6 holding-account questions. The upload used **48 ms of CPU** (Free plan's published limit 10 ms; it finished "ok", as all 477 requests did). e2e passed, red team 44 of 44. Production not touched. Evidence: `venture/evidence/production/deploy-2026-12-20-import/README.md`. A staging check, not a rehearsal cycle.
 - **Production and rehearsal cycle 1, 20 December 2026:** production's database steps run by Claude at my request ("do all yourself") with `scripts/prod-release-db.sh` from one copy of the owner string: backup proven (59 tables, 675 rows), the part rehearsed and rolled back, then added; production deployed as `f9fb68bf`; cross-tenant suite 74 checks, 0 failures. Cycle 1 (Rehearsal with an AI-played client, not a pilot): I joined firm 1 as reviewer on my own account and passkey, confirmed Copperleaf's package, and signed 9 balances. **3 of 3** planted breaks caught, 6 of 6 holding-account payments asked about, **4 open items** at signing. The upload used 44 ms of CPU on production. Heard from me as reviewer: the home page opened on November, not the imported October. Evidence: `venture/evidence/pilots/cycle-1-run-1-2026-12-20.txt`, `venture/evidence/production/deploy-2026-12-20-import/README.md`.
 
+- **The change from cycle 1, 20 December 2026 (my pick A):** the home page opens each client on the month that waits for a person. Tests seen failing first; 5 guards broken on purpose, 5 caught; staging `2358326d`, then production `761e730b` on my "you have all approvals". Cycle 3 ran on it. The deploy was built from the working folder before my commit. Evidence: `venture/evidence/production/deploy-2026-12-20-opens-on/README.md`.
+- **The AI-played practitioner's answer** was asked for and read through my Chrome by Claude (`venture/evidence/pilots/heard-practitioner-2026-12-20.md`).
+- **The changes from cycles 2 and 3, 20 December 2026:** built by Claude when I said "complete whatever is left"; I did not choose between its two options for cycle 2. Tests seen failing first; Codex reviewed the code once and found 9 things: 6 fixed, 3 left open and written down, one of them a false sentence that was live for about an hour on production, in rehearsal firms only. 17 guards broken on purpose, 17 caught; staging `d42f4846`, production `97239008`. Evidence: `venture/evidence/production/deploy-2026-12-20-outcomes/README.md`.
+
 ## Rehearsals (each one: Rehearsal with an AI-played client, not a pilot)
 
 The log is `venture/evidence/pilots/iteration-log.md` (my choice of 20 December 2026), every row labelled "Rehearsal with an AI-played client, not a pilot", so a rehearsal is never read as a pilot.
@@ -84,27 +91,49 @@ The log is `venture/evidence/pilots/iteration-log.md` (my choice of 20 December 
 
 ## Iteration cycles
 
-Rehearsal cycles in `venture/evidence/pilots/iteration-log.md`; a real pilot's in `venture/evidence/pilots/iteration-log.md`. None run yet.
+Logged in `venture/evidence/pilots/iteration-log.md`. No real pilot's cycle has run. Three rehearsal months have run on production. **Cycle 1 is complete:** I saw an empty November as the reviewer, the home page now opens on the month that waits, and the way to the signing page went from 2 steps to 1. **Cycle 2 is complete:** a month can't be signed until the reviewer writes what happens to each open item; open items signed with no written outcome went from all of them to none. **Cycle 3 is complete:** it ran Copperleaf again in firm 2, and the practitioner asked for help matching held payments to invoices; the questions that name an invoice and say where else the books show it went from 0 of 4 to 4 of 4.
 
 ## My weekly synthesis
 
-(Mine, written before Claude reads the week.)
+`venture/evidence/pilots/week-01.md`. Written by Claude at my request, not by me first as the step asks. Its section "What mattered most to me" was worked out together by me and my AI co-founder, and reviewed and approved by me.
 
-## Self-grade against the rubric
+## Self-grade against the rubric (Claude's, 20 December 2026; round 4, after all three cycles and my approved answers)
 
-Not done yet.
+Gilsdorf round 1: 4 out of 10. Round 2: 4.5 out of 10. Gilsdorf round 3: 6 out of 10. Gilsdorf round 4: 6.5 out of 10, after I approved the wording of my answers.
+
+The Testing targets first:
+- **"The cross-tenant suite passes against production with two real companies' accounts":** met in mechanism only. 84 checks, 0 not as they should be, on version `97239008` (`venture/evidence/production/cross-tenant-2026-12-20-run-4.txt`), but the two companies are rehearsal firms.
+- **"At least three iteration cycles logged":** met with rehearsals. Each has what was heard, changed and seen, with a number before and after. Cycles 2 and 3 were heard from an AI only.
+
+| Part | Points | Grade | Evidence and what is missing |
+| --- | --- | --- | --- |
+| Real evidence | 2 | 0.5 | Real production runs, logs and numbers. No real firm: both firms are played by AI and labelled so. |
+| Builds what the step asks | 2 | 1.5 | Production and staging, the import, the feedback intake, onboarding, the contract template, three full cycles. Missing: two pilot firms with sponsors and signed contracts. |
+| Tested and measured | 2 | 1 | 1,441 Workers and 651 database tests pass; each cycle's change has a before and an after; 52 of 53 broken guards were caught by their own test. One point off: "two real companies" is not met. |
+| Honest reasoning | 1 | 1 | Rehearsals labelled everywhere; the practitioner's wrong example checked and written down; who chose what is in the decision log, including that I did not choose A or B for cycle 2. |
+| Safety, isolation, privacy and spend | 2 | 2 | The month refuses a signature by itself; cross-tenant checks on the new version; made-up people only, apart from me; $0.149963 spent on production in four months. |
+| NOTES in my own words | 1 | 0.5 | The Done when, the week's main point, what I would do differently and the reflection were worked out together by me and my AI co-founder from what I said, and reviewed and approved by me. Not a full point: the rubric asks for my own words, and the wording is mostly Claude's. |
+| **Total** | **10** | **6.5** | The pass mark is 7. My own wording would bring it to about 7. A real firm would bring more. |
 
 ## What I would do differently
 
+> Worked out together by me and my AI co-founder (Claude), from what I said in our chats; reviewed and approved by me on 20 December 2026.
+
+Do what the step asks, then go and talk to a CA. This felt like two days more work than the step needed.
+
 ## Practice questions
 
-Practice: 8/11. Missed: Domain 6 (6.2) x3.
+Practice: 8 of 11
+
+Missed: Domain 6 (6.2 Pilots and the Product-Market Fit Verdict), three questions; the sections re-read are not recorded.
 
 ## Reflection
 
-- **What I learned:**
-- **What was hard and how I got past it:**
-- **What I will learn next:**
+> Worked out together by me and my AI co-founder (Claude), from what I said in our chats; reviewed and approved by me on 20 December 2026.
+
+- **What I learned:** when I opened the page as the reviewer, all I saw was an empty month. The tests had missed that.
+- **What was hard and how I got past it:** having no real firm. Engagements take time, so I rehearsed and kept moving.
+- **What I will learn next:** what a retail shop's books need, and how owners would send us records on WhatsApp.
 
 ## Assumed by Claude
 

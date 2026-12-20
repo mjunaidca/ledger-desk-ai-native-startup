@@ -76,7 +76,10 @@ export default {
       const form = await request.formData();
       const decision = String(form.get("decision"));
       if (decision !== "approve" && decision !== "reject" && decision !== "sign") return new Response("refused", { status: 400 });
-      const r = await co.followLink(String(form.get("link")), decision);
+      // Step 26: the month needs what happens to each open item. This page for the test run has one box for all of them.
+      const said = String(form.get("outcome") ?? "");
+      const keys = [...Array.from({ length: 27 }, (_, i) => `R${String(i + 1).padStart(2, "0")}`), "14100", "14900"];
+      const r = await (decision === "sign" ? co.followLink(String(form.get("link")), decision, { outcomes: Object.fromEntries(keys.map((k) => [k, said])) }) : co.followLink(String(form.get("link")), decision));
       return page("Recorded", `<h1>${r.ok ? "Your decision is recorded" : `Not recorded: ${esc(r.reason?.replace(/_/g, " "))}`}</h1><p><a href="/">Back to the month</a></p>`);
     }
     if (request.method !== "GET") return new Response("not found", { status: 404 });
@@ -91,7 +94,7 @@ export default {
         if (!link) return page("Link", '<h1>This link is not open</h1><p>It was used, replaced or has ended. <a href="/">Back to the month</a></p>');
         const asked = (await store.proposalsFor(FIRM, CLIENT, KEY.month)).filter((p) => p.id in link.payloadHashes);
         const what = link.kind === "workpapers" ? balances(await store.workpapersFor(FIRM, CLIENT, KEY.month)) : link.kind === "batch" ? batchPage(asked) : asked.map(entry).join("");
-        const buttons = link.kind === "workpapers" ? '<button class="yes" name="decision" value="sign">Sign</button>' : '<button class="yes" name="decision" value="approve">Approve</button><button name="decision" value="reject">Reject</button>';
+        const buttons = link.kind === "workpapers" ? '<label>What happens to each open item <textarea name="outcome" required></textarea></label> <button class="yes" name="decision" value="sign">Sign</button>' : '<button class="yes" name="decision" value="approve">Approve</button><button name="decision" value="reject">Reject</button>';
         return page(TITLES[link.kind], `<h1>${TITLES[link.kind]}</h1><p>You are acting as the made-up firm's reviewer, for client ${esc(CLIENT)}, month ${esc(KEY.month)}.</p>${what}<form method="post" action="/decide"><input type="hidden" name="link" value="${esc(link.token)}"><p>${buttons}</p></form><p><a href="/">Back without deciding</a></p>`);
       }
       if (url.pathname !== "/") return new Response("not found", { status: 404 });

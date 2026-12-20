@@ -1,0 +1,41 @@
+08:29:10 Rehearsal with an AI-played client, not a pilot. staging: https://ledger-desk-staging.mr-junaid-ca.workers.dev, firm "Made-up Solo Firm 3", move firm.
+08:29:30 the one-person practice: signed in
+08:29:33 firm: made
+08:29:33 passkey: kept
+08:29:40 roles: ["owner","reviewer"]
+(exit 0)
+08:29:43 Rehearsal with an AI-played client, not a pilot. staging: https://ledger-desk-staging.mr-junaid-ca.workers.dev, firm "Made-up Solo Firm 3", move upload.
+08:29:51 the one-person practice (as preparer): signed in
+08:29:53 package: 17 files, 40982 bytes, reviewer: ld-test-owner@example.test (bgmlchwiUirfsStSUx7bbJxlTL4oRJNQ)
+08:30:10 upload: 201 in 16854 ms
+08:30:10 brought in: copperleaf 2026-10, sha256:c477fadc2e00dfa7611dac8edbc6e7368906bed0a136e490d241c777004fa518; 137 entries, 287 ledger lines; 4 flags
+08:30:10   flag: 12100 Materials stock: Flag: 12100 is the chart's materials stock; a distributor's stock for sale is a larger, different thing. For the expert.
+08:30:10   flag: 40500 Equipment and parts sales without installation: Flag: the approved chart is for trades contractors; a distributor's product sales have no base account of their own (B2.4). For the expert.
+08:30:10   flag: 51100 Job materials and equipment installed: Flag: the approved chart has job cost (B2.5) but no cost of goods sold for a distributor; B4.1.6 bars a new base account without a rule change. For the expert.
+08:30:10   flag: 61200 Office and administrative wages: Flag: all 45 staff (warehouse, drivers, office) put here because the chart has no distributor labor account. For the expert.
+08:30:10 next: confirm-package (the made-up reviewer presses the button, staging)
+(exit 0)
+08:30:32 Rehearsal with an AI-played client, not a pilot. staging: https://ledger-desk-staging.mr-junaid-ca.workers.dev, firm "Made-up Solo Firm 3", move confirm-package.
+08:30:35 the one-person practice (as reviewer): signed in
+08:30:40 reviewer: confirmed the package with their passkey (made-up reviewer, staging)
+(exit 0)
+08:30:41 Rehearsal with an AI-played client, not a pilot. staging: https://ledger-desk-staging.mr-junaid-ca.workers.dev, firm "Made-up Solo Firm 3", move start.
+08:30:43 the one-person practice (as preparer): signed in
+08:30:47 start: 202 {"started":true,"workflowId":"close-QSrkIhIZNDrpntEfLngzEE651bIqCSE7-copperleaf-2026-10-32"}
+(exit 0)
+08:30:48 Rehearsal with an AI-played client, not a pilot. staging: https://ledger-desk-staging.mr-junaid-ca.workers.dev, firm "Made-up Solo Firm 3", move page.
+08:30:51 the one-person practice: signed in
+08:31:14 month: waiting_signature, waiting for signature
+08:31:21 home page: opened copperleaf on 2026-10; the signing page offered at once: yes
+08:31:21 actions from the home page to the signing page, at the fewest: 1 (press "Open the signing page")
+08:31:26 signing page: reached from the home page's own link
+08:31:26 open questions on the page: 6; they name an invoice: 4; of those, the page says where else the books name it: 0
+08:31:26   Holding account 14900, -152.91: Line CL-1068-2 of 2026-10-26 for -152.91 ("Payment PAY-9040 (INV-4122) | Quarry Lane Café") sits in holding account 14900, which must be empty before the month can close. Which account does it belong to, and which document shows it?
+08:31:26   Holding account 14900, -640.00: Line CL-1083-2 of 2026-10-27 for -640.00 ("Payment PAY-9041 (KESTREL 2211) | KESTREL EVENTS LTD") sits in holding account 14900, which must be empty before the month can close. Which account does it belong to, and which document shows it?
+08:31:26   Holding account 14900, -495.46: Line CL-1089-2 of 2026-10-28 for -495.46 ("Payment PAY-9037 (OCT STATEMENT) | Riverside Deli") sits in holding account 14900, which must be empty before the month can close. Which account does it belong to, and which document shows it?
+08:31:26   Holding account 14900, -120.00: Line CL-1088-3 of 2026-10-28 for -120.00 ("Payment PAY-9036 (INV-4242) | Station Square Kiosks") sits in holding account 14900, which must be empty before the month can close. Which account does it belong to, and which document shows it?
+08:31:26   Holding account 14900, -212.40: Line CL-1099-2 of 2026-10-29 for -212.40 ("Payment PAY-9042 (INV-9999) | Little Fern Café") sits in holding account 14900, which must be empty before the month can close. Which account does it belong to, and which document shows it?
+08:31:26   Holding account 14900, -792.45: Line CL-1104-2 of 2026-10-30 for -792.45 ("Payment PAY-9039 (INV-4215) | Sunny Side Diner") sits in holding account 14900, which must be empty before the month can close. Which account does it belong to, and which document shows it?
+08:31:26 with nothing written about any open item, the Sign button is ON; boxes to write in: 0
+(exit 0)
+finished

@@ -12,7 +12,7 @@ import { monthJobId, type CallRow, type UsageBatch } from "../../src/usage/usage
 import { openItemsOf } from "../../src/month/end-state";
 import type { CloseWorker as CloseWorkerClass, ModelCall } from "../../src/worker/close-worker";
 import { CLIENT_1, MONTH, REVIEWER } from "../kit";
-import { loaded, monthlyClose, SCRIPT } from "../month-kit";
+import { ANSWERED, loaded, monthlyClose, SCRIPT } from "../month-kit";
 
 const ASK = Object.keys(SCRIPT)[0]!;
 const MODEL = "claude-sonnet-5-5"; // $2 per million input tokens (src/prices.ts)
@@ -147,7 +147,7 @@ describe("a month close is one job", () => {
     await instance.waitForStepResult({ name: "post-entries" });
     // Approved and posted, not yet signed: the month is not signed, so no firm is activated by it.
     expect((await rowsOf(l.co)).signed).toEqual([]);
-    await l.co.followLink((await l.co.inspect(CLIENT_1, MONTH)).links.signature!, "sign");
+    await l.co.followLink((await l.co.inspect(CLIENT_1, MONTH)).links.signature!, "sign", ANSWERED);
     await instance.waitForStatus("complete");
     const out = (await rowsOf(l.co)).outcomes;
     expect(out).toEqual([expect.objectContaining({ correlationId: await monthJobId(l.key), outcome: "accepted", entries: 2, correctedEntries: 0, reviewMinutes: "0.00" })]);
@@ -238,7 +238,7 @@ describe("a signed month whose outcome could not be read at its end (Codex's rev
     await instance.waitForStepResult({ name: "open-approval" });
     await l.co.followLink((await l.co.inspect(CLIENT_1, MONTH)).links.batch!, "approve");
     await instance.waitForStepResult({ name: "post-entries" });
-    await l.co.followLink((await l.co.inspect(CLIENT_1, MONTH)).links.signature!, "sign");
+    await l.co.followLink((await l.co.inspect(CLIENT_1, MONTH)).links.signature!, "sign", ANSWERED);
     await instance.waitForStatus("complete");
     expect(reads).toBeGreaterThanOrEqual(2);
     expect((await rowsOf(l.co)).signed).toEqual([]);
@@ -279,7 +279,7 @@ describe("a month signed by the reviewer and stopped before its hand-over", () =
     await instance.waitForStepResult({ name: "open-approval" });
     await l.co.followLink((await l.co.inspect(CLIENT_1, MONTH)).links.batch!, "approve");
     await instance.waitForStepResult({ name: "post-entries" });
-    await l.co.followLink((await l.co.inspect(CLIENT_1, MONTH)).links.signature!, "sign");
+    await l.co.followLink((await l.co.inspect(CLIENT_1, MONTH)).links.signature!, "sign", ANSWERED);
     await instance.waitForStatus("complete");
     expect((await l.co.inspect(CLIENT_1, MONTH)).matter?.state).toBe("stopped");
     const restore = () => runInDurableObject(l.co as unknown as DurableObjectStub, (o) => {

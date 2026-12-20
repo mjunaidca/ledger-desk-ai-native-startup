@@ -6,6 +6,7 @@
 //   GET  /api/v1/me
 //   GET  /api/v1/spending   (owner or admin: this month's AI cost and budget, step 24)
 //   GET  /api/v1/clients                                  the clients this person is assigned to
+//   GET  /api/v1/clients/:clientId/month                  the month to open this client on (step 26)
 //   GET  /api/v1/months/:clientId/:month                  where the month stands
 //   POST /api/v1/months/:clientId/:month/start            starts the month's Workflow (C+)
 //   GET  /api/v1/months/:clientId/:month/approval-links   the month's own link, as the page's address
@@ -20,6 +21,7 @@ import type { Resolved } from "../auth/tenant";
 import type { Caller } from "../dsor/types";
 import type { TouchedImports } from "../import/touched";
 import type { MonthBrief, MonthKey } from "../month/contract";
+import type { OpensOn } from "../month/opens-on";
 import type { CloseReply } from "../worker/contract";
 
 export interface ApiDeps {
@@ -29,6 +31,8 @@ export interface ApiDeps {
   assigned(firmId: string, userId: string, clientId: string): Promise<boolean>;
   /** The clients this person is assigned to in their own firm, read from the records each time. */
   myClients(firmId: string, userId: string): Promise<string[]>;
+  /** Which month to open this client on: the one that waits for a person, if any (src/month/opens-on.ts). */
+  opensOn(firmId: string, clientId: string): Promise<OpensOn>;
   /** The firm's coordinator. Only ever called with the session's own firm. */
   coordinator(firmId: string): {
     brief(key: MonthKey): Promise<MonthBrief | null>;
@@ -59,6 +63,14 @@ const DOOR_STATUS: Record<string, 400 | 401 | 403 | 404 | 409> = { AUTHENTICATIO
 
 const MONTH = /^\d{4}-(0[1-9]|1[0-2])$/;
 const ID = /^[A-Za-z0-9_-]{1,64}$/;
+/** A part of the address as written; empty when it is not valid, so the route refuses it as it refuses any other bad name. */
+const decoded = (part: string): string => {
+  try {
+    return decodeURIComponent(part);
+  } catch {
+    return "";
+  }
+};
 const json = (status: number, body: unknown) => Response.json(body, { status, headers: { "cache-control": "no-store" } });
 const refuse = (status: 400 | 401 | 403 | 404 | 409 | 429, error: string) => json(status, { error });
 
@@ -94,6 +106,7 @@ export function apiV1(deps: ApiDeps): { handle(request: Request): Promise<Respon
       const route =
         method === "GET" && parts.length === 1 && parts[0] === "me" ? "me"
         : method === "GET" && parts.length === 1 && parts[0] === "clients" ? "clients"
+        : method === "GET" && parts.length === 3 && parts[0] === "clients" && parts[2] === "month" ? "opens_on"
         : method === "GET" && parts.length === 1 && parts[0] === "spending" ? "spending"
         : method === "GET" && parts.length === 3 && parts[0] === "months" ? "month"
         : method === "POST" && parts.length === 4 && parts[0] === "months" && parts[3] === "start" ? "start"
@@ -118,6 +131,13 @@ export function apiV1(deps: ApiDeps): { handle(request: Request): Promise<Respon
       // Step 24 (founder's decision, 18 December 2026): roles are a list, as the tenant module read them.
       if (route === "me") return json(200, { userId: caller.userId, firmId: caller.firmId, roles: caller.roles });
       if (route === "clients") return json(200, { clients: await deps.myClients(caller.firmId, caller.userId) });
+      if (route === "opens_on") {
+        const clientId = decoded(parts[1] ?? "");
+        if (!ID.test(clientId)) return refuse(400, "Name a client.");
+        const no = await allowed(caller, "month_status", clientId);
+        if (no) return no;
+        return json(200, await deps.opensOn(caller.firmId, clientId));
+      }
       if (route === "spending") {
         // The firm's own figure, for the people who run the firm (the same roles that change its settings).
         const no = await allowed(caller, "change_settings");
@@ -173,7 +193,7 @@ export function apiV1(deps: ApiDeps): { handle(request: Request): Promise<Respon
           const r = await imports.bringIn(caller, { clientId, clientName, month, reviewerUserId, files: fileList.map((f) => ({ name: f.name, text: f.text })) });
           return r.ok ? json(201, r.value) : doorSays(r);
         }
-        const clientId = decodeURIComponent(parts[1] ?? "");
+        const clientId = decoded(parts[1] ?? "");
         if (!ID.test(clientId)) return refuse(400, "Name a client.");
         if (route === "import_show") {
           const no = await allowed(caller, "month_status", clientId);
@@ -206,7 +226,7 @@ export function apiV1(deps: ApiDeps): { handle(request: Request): Promise<Respon
       }
 
       // A client's month.
-      const [, clientId = "", month = ""] = parts.map((p) => decodeURIComponent(p));
+      const [, clientId = "", month = ""] = parts.map(decoded);
       if (!ID.test(clientId) || !MONTH.test(month)) return refuse(400, "Name a client and a month as YYYY-MM.");
       const key: MonthKey = { firmId: caller.firmId, clientId, month };
 

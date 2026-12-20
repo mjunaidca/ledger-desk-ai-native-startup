@@ -1,0 +1,7 @@
+# Guards of the home page's opening month (src/month/opens-on.ts, src/api/v1.ts), each broken on purpose, 20 December 2026
+1. another client's month counts -> Tests 1 failed | 37 passed (38)
+2. newest waiting month first -> Tests 1 failed | 37 passed (38)
+3. waiting not looked for -> Tests 5 failed | 33 passed (38)
+4. an ended package month still opens -> Tests 1 failed | 37 passed (38)
+5. assignment not checked -> Tests 1 failed | 37 passed (38)
+restored -> Tests 38 passed (38)

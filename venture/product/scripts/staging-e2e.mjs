@@ -4,7 +4,7 @@
 // the way: the owner starting, the preparer opening the reviewer's link, the same approval twice.
 //   node scripts/staging-e2e.mjs [YYYY-MM] > ../../step-24-security-review-before-any-user/evidence/staging-deploy/e2e-<date>.txt
 // The month's worker calls the model (live Claude, the firm's own budget). Made-up accounts only.
-import { BASE, closeBrowser, FIRM_NAME, PEOPLE, person, signInOrUp, useFirm } from "./staging-people.mjs";
+import { BASE, closeBrowser, FIRM_NAME, PEOPLE, person, signInOrUp, useFirm, writeOutcomes } from "./staging-people.mjs";
 
 // The second sample (step 24): a month with a question, an entry to approve, a post and a signature.
 const CLIENT = "mock_sample_2";
@@ -25,6 +25,7 @@ async function press(p, page) {
   await p.page.goto(page);
   await p.page.locator("#go").waitFor({ timeout: 20000 });
   await p.page.waitForTimeout(4000);
+  await writeOutcomes(p.page);
   // A page that refused on opening greys its button: what it says is the answer.
   if (!(await p.page.locator("#go").isDisabled())) { await p.page.locator("#go").click(); await p.page.waitForTimeout(8000); }
   return (await p.page.locator("body").innerText()).replace(/\s+/g, " ").slice(0, 400);

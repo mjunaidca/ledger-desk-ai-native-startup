@@ -1,0 +1,19 @@
+Cross-tenant suite against production, https://ledger-desk-prod.mr-junaid-ca.workers.dev, 2026-12-20T07:36:34.204Z
+Rehearsal with an AI-played client, not a pilot. Two rehearsal firms, made-up @example.test people only.
+
+        (retry: ld-rehearsal-firm1-owner@example.test the sign-in page did not load: page.goto: net::ERR_QUIC_PROTOCOL_ERROR at https://ledger-desk-prod.mr-junaid-ca)
+        (retry: ld-rehearsal-firm1-owner@example.test the sign-in page did not load: page.goto: net::ERR_QUIC_PROTOCOL_ERROR at https://ledger-desk-prod.mr-junaid-ca)
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+locator.fill: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByLabel('Email')[22m
+
+    at signInOrUp (~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/scripts/staging-people.mjs:123:36)
+    at async file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/scripts/prod-cross-tenant.mjs:69:5 {
+  name: 'TimeoutError'
+}
+
+Node.js v24.24.0

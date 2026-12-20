@@ -18,6 +18,7 @@ import { kindOf } from "../draft/open";
 import type { EntryItem } from "../needs/view";
 import type { Signing } from "./signing";
 import { type LinkClaims, verifyLink } from "./link";
+import { readOutcomes } from "./outcomes";
 
 export type PageDecision = "approve" | "reject" | "sign";
 
@@ -55,6 +56,8 @@ const MONTH_SAYS: Record<string, string> = {
   books_changed: "The books changed after a balance was checked, so it was not signed. The month checks it again and then asks you with a new link, on your home page.",
   new_entry: "A new entry arrived that nobody has decided on, so nothing was signed. The month asks about it first.",
   holding_question_open: "A holding account in this signature is not settled now, so nothing was signed. The month asks you again with a new link, without that balance, on your home page.",
+  open_item_unanswered: "An open item has no written outcome, so nothing was signed. Open the signing page again from your home page and write what happens to each one.",
+  open_item_changed: "An open item changed after you opened this page, so nothing was signed. Open the signing page again from your home page and write what happens to it as it is now.",
   unknown_link: "The month does not know this link. Nothing was decided; the home page shows the month's state.",
 };
 const UNCONFIRMED = "Your firm's owner has not confirmed you as a reviewer yet. Ask them to check with you and confirm you on their home page.";
@@ -73,6 +76,11 @@ export function approvalPage(deps: ApprovalPageDeps): { handle(request: Request)
   async function linkGate(caller: Caller, body: Record<string, unknown>): Promise<Gate> {
     const { link, decision } = body;
     if (typeof link !== "string" || (decision !== "approve" && decision !== "reject" && decision !== "sign")) return { ok: false, res: refuse(400, "The page needs a link and a decision.") };
+    // Step 26: what happens to each open item, with a signature only. The month checks that none is missing.
+    const outcomes = decision === "sign" ? readOutcomes(body.outcomes) : {};
+    // Each item's mark as the page showed it: the month refuses words for an item that has changed since.
+    const seen = decision === "sign" ? readOutcomes(body.seen) : {};
+    if (!outcomes || !seen) return { ok: false, res: refuse(400, "What happens to each open item must be sent as words, at most 500 characters for each.") };
     const checked = await verifyLink(link, deps.linkSecret, deps.now());
     if (!checked.ok) return { ok: false, res: refuse(403, checked.reason === "expired" ? "This link has run out. The month will say what happens next." : "This link is not one we made.") };
     const c = checked.claims;
@@ -91,7 +99,10 @@ export function approvalPage(deps: ApprovalPageDeps): { handle(request: Request)
       // Bound to the decision and to this very link: a touch for one is no use for another.
       purpose: `${decision}:${await sha256hex(link)}`,
       // Step 24 (founder's decision, 18 December 2026): everything a self-confirmed reviewer approves or signs says so.
-      run: () => (self ? deps.follow(caller.firmId, link, decision, { selfConfirmed: true }) : deps.follow(caller.firmId, link, decision)),
+      run: () => {
+        const marks: PressMarks = { ...(self ? { selfConfirmed: true } : {}), ...(Object.keys(outcomes).length ? { outcomes, seen } : {}) };
+        return Object.keys(marks).length ? deps.follow(caller.firmId, link, decision, marks) : deps.follow(caller.firmId, link, decision);
+      },
       what: () => deps.describe(caller.firmId, c),
     };
   }
