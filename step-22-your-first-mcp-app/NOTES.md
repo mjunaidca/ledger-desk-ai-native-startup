@@ -4,6 +4,8 @@
 
 *(My words of 15 December 2026, 05:03 UTC, placed by Claude with typo fixes only.)*
 
+**Where the product runs:** staging https://ledger-desk-staging.mr-junaid-ca.workers.dev. Production came later, in step 26: https://ledger-desk-prod.mr-junaid-ca.workers.dev.
+
 ## What could go wrong (mine, before building, 06:29 UTC)
 
 1. We blindly design screen and inside it what happens before discussion and finalizing the concept.

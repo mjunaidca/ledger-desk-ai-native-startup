@@ -4,6 +4,8 @@
 
 *(Picked by me on 16 December 2026 at 07:49 UTC, option a, from sentences Claude built only from my blank picks: "a and b later once a is proven to work native way / a and b / a and b / c both toold". Placed by Claude unchanged.)*
 
+**Where the product runs:** staging https://ledger-desk-staging.mr-junaid-ca.workers.dev. Production came later, in step 26: https://ledger-desk-prod.mr-junaid-ca.workers.dev.
+
 ## What could go wrong (mine, before building)
 
 1. We spend too much time thinking it's a security breach rather than a headless app design.
@@ -87,8 +89,6 @@ My Done when frame says both tools ask a confirmation. With pick C, approving is
 | **Total** | **10** | **9.5** | To reach 10, events must be seen live by an app or our own client (my learn-next line, by 25 December 2026) |
 
 ## Reflection
-
-*(Three lines, mine to write: what I learned; what was hard and how I got past it; what I will learn next, with a number and a date.)*
 
 - What I learned: I have learned how to manage long running work and update clients and take approvals. *(My words of 16 December 2026, 07:47 UTC, placed by Claude with typo fixes only.)*
 - What was hard and how I got past it: The hard part was Claude web refused our task shape; I got past it by making it match the 2026 schema. *(My words of 16 December 2026, 07:51 UTC, placed by Claude with typo fixes only.)*

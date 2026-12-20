@@ -18,6 +18,8 @@ As I typed it: "Done when our main business process is built as a Workflow (for 
 
 **How we work on this step:** local only. By my instruction nothing in step 19 is staged or committed until I say so. We worked this step out together: I made the decisions, approved and signed the month and named where a customer could lose money; Claude, my builder, wrote the code and the tests and argued against my picks. Most of my choices rest on the gains and costs we weighed, without a separate reason of my own.
 
+**Where the product runs:** this step ran before there was a staging or production Worker. Since then: staging https://ledger-desk-staging.mr-junaid-ca.workers.dev (from step 20), production https://ledger-desk-prod.mr-junaid-ca.workers.dev (from step 26).
+
 ## Where things stand
 
 - **Main decision** (where each of the seventeen jobs runs): made by me on 13 December 2026, in `start-review.md` and the decision log. I kept job 9 as a Workflow step after Claude argued against it.

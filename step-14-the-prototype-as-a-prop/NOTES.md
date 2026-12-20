@@ -72,7 +72,7 @@ Codex graded the prop 5 out of 10. It reviewed an earlier version of the page. W
 | The tests only read the code, so a stub page could pass | `browser-check.mjs` clicks through the real page; a stub that passes all 22 node tests fails all 10 browser checks (`evidence/broken-guards-browser.txt`) |
 | An 11-day warning is under the two weeks O2 asks about | Payroll moved to 18 days out, a day earlier if it lands on 25 December or 1 January (decision log; test 21) |
 | "Every figure links to where it came from" was untrue | Reworded on the page and in `solution-concept.md` |
-| The artifact signed out, the 5 sessions, version 2 and my reflections aren't done | Not done yet: they wait on real owners and on me |
+| The artifact signed out, the 5 sessions, version 2 and my reflections aren't done | Not done yet on 7 December: they waited on real owners and on me. Done by 11 December 2026 ("Where we stopped", its update line), though none of the five was an HVAC owner |
 
 `market.md` also no longer calls Anthropic's financial-services plugins "free" without saying that running them costs Claude usage.
 
@@ -149,6 +149,8 @@ Codex graded the step **5 of 10, a fail**: Real evidence 1, Builds 1, Tested 0, 
 | Prediction 2 read as supported by signals that don't measure it | Reworded: "not tested" |
 
 ## Where we stopped (drafted by Claude, 7 December 2026, 12:41 UTC, so a later session can pick up)
+
+> *Superseded, kept as the record of that day (note added by Claude, 20 December 2026):* the five sessions and version 2 are in, and the step is tagged. The list below is how it stood on 7 December.
 
 - **Update, 11 December 2026:** the five sessions are in, version 2 is written, and the close items below are done (sections above). Items 1 to 5 are done; item 6 is mine.
 - **State:** the prop is built, tested and published; the step is waiting on real people. No `step-14-done` tag until the five sessions are in and the close is done. Due date in my Done when: 23 December 2026.

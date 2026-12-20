@@ -4,6 +4,8 @@
 
 *Before 01:45 UTC on 15 December it also said "a receipt already sent to us becomes a right draft there". See "Deviation" below.*
 
+**Where the product runs:** staging https://ledger-desk-staging.mr-junaid-ca.workers.dev. Production came later, in step 26: https://ledger-desk-prod.mr-junaid-ca.workers.dev.
+
 ## Where it stands (Claude's log)
 
 | Part of "Done when" | Now |

@@ -69,7 +69,7 @@ The firm's owner can see this month's AI cost against its budget (`/api/v1/spend
 
 ## Known gaps (18 December 2026)
 
-- **A question still open at signing.** The reviewer may sign before the preparer answers. Then the holding account's balance is not signed: it is handed over as an open item, with the question and the amount, and the other balances are signed. The month ends "signed with N open items", and every place that shows the month says so: the home page, the month screen, `what_needs_me`, and the job's status in Claude or ChatGPT. Founder's decision, 18 December 2026; the expert is asked to confirm (decision log).
+- **A question still open at signing.** The reviewer may sign before the preparer answers. Then the holding account's balance is not signed: it is handed over as an open item, with the question and the amount, and the other balances are signed. The month ends "signed with N open items", and every place that shows the month says so: the home page, the month screen, `what_needs_me`, and the job's status in Claude or ChatGPT. Founder's decision, 18 December 2026; the expert is asked to confirm (decision log). *Since 20 December 2026* the reviewer must also write what happens to each open item, and the Sign button stays off until they have.
 - **A client contact cannot yet be given a client** from any page, so a client contact sees no month.
 - **A one-person firm** (one person who reports facts and approves) waits for the expert's answer to the 0.3.1 question; see the decision log, 18 December 2026.
 

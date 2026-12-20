@@ -8,6 +8,8 @@
 
 > **Every rehearsal in this step is labelled "Rehearsal with an AI-played client, not a pilot".** No rehearsal firm, client, run or cycle is a pilot, and none is counted in `venture/docs/metrics.md` or the weekly report.
 
+**Where the product runs:** production https://ledger-desk-prod.mr-junaid-ca.workers.dev, staging https://ledger-desk-staging.mr-junaid-ca.workers.dev.
+
 ## My main decision (19 December 2026, before Claude argued the other side)
 
 In my words: "I am thinking to do ai rehearsals be honest and tag them while i am talking but won't wait for them to complete this bootcamp?" Then my pick: **"Rehearse now; tag without waiting"**. Claude's other side, given after: rehearsals alone likely score about 6 to 7 of 10 (7 passes), because the checklist asks for two signed contracts of success, and a written pilot agreement counts even before a pilot runs. The decision log has the row.

@@ -4,6 +4,8 @@
 
 Scope list (drafted by Claude, confirmed by me): Postgres through Hyperdrive; a role check on every tool and every Workflow start; the approval and signing page with session and passkey; resuming a stopped month; /api/v1; WhatsApp and Telegram with photos, documents and voice (voice turned into text, with the text kept as evidence); cross-tenant tests; and each guard broken on purpose.
 
+**Where the product runs:** staging https://ledger-desk-staging.mr-junaid-ca.workers.dev. Production came later, in step 26: https://ledger-desk-prod.mr-junaid-ca.workers.dev.
+
 ## Main decision (14 December 2026)
 
 My first pick was D (both routes post). Claude argued for C (in the decision log). I chose **C+: the chat and GenUI buttons drive the month; only the Workflow writes to the books**. Full row in `venture/docs/decision-log.md`.
@@ -92,7 +94,7 @@ The WhatsApp, Telegram, R2 and speech-to-text calls are built behind the ports s
 
 `src/app.ts` now serves sign-in (`/api/auth/*`), the approval page, `/api/v1` and the two webhooks from the Worker itself. It is on only when both databases, both secrets (32 characters or more) and the product's https origin are set. Until then the Worker answers 404 on those paths, as before, so it never signs anyone in with a placeholder secret. Each channel is on only when all of its own settings are there, plus the evidence bucket and speech to text. Sign-in has its own pool under `src/db/` (rule B3 unchanged). 28 tests were written first: 16 failed against a stub, and the other 12 only check that something is off, which a stub passes. 8 guards were broken on purpose, and all 8 make a test fail. Full Workers run: 758 tests. Evidence: `evidence/stage-08c-door-wiring/`.
 
-Still a gap: the month's coordinator and the chat run only for a made-up firm that a test loads. A real signed-in firm can sign in, see who it is and link a phone, but cannot yet start a month, follow a link or chat. Loading a real firm from Postgres comes next, and my Done when needs it.
+Still a gap: the month's coordinator and the chat run only for a made-up firm that a test loads. A real signed-in firm can sign in, see who it is and link a phone, but cannot yet start a month, follow a link or chat. Loading a real firm from Postgres comes next, and my Done when needs it. *(Closed later that day: the next section.)*
 
 ### Stage 8b to 8i: a real firm on staging (14 December 2026, drafted by Claude, confirmed by me)
 

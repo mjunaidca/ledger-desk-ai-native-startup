@@ -6,6 +6,8 @@
 
 *(My words of 16 December 2026, placed by Claude; only the spelling "thread" to "threat" was fixed.)*
 
+**Where the product runs:** staging https://ledger-desk-staging.mr-junaid-ca.workers.dev. Production came later, in step 26: https://ledger-desk-prod.mr-junaid-ca.workers.dev.
+
 ## The worst thing an attacker could do to a firm (mine)
 
 "make it all bad gone"

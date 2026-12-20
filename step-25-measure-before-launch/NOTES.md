@@ -2,6 +2,8 @@
 
 **Done when:** Done when metrics.md with targets and false positives for activation and retention only is committed before the first pilot firm signs up; every job writes one usage row with one correlation ID, with tests passing for one row per model call and company isolation; the weekly report runs on dev on 100 made-up jobs; and venture/docs/sean-ellis-survey.md holds the survey, when it is sent (after a customer's second completed job), and how answers are stored without personal details, by 22 Dec 2026.
 
+**Where the product runs:** staging https://ledger-desk-staging.mr-junaid-ca.workers.dev. Production came later, in step 26: https://ledger-desk-prod.mr-junaid-ca.workers.dev.
+
 ## Still mine to decide (brought to the chat one at a time)
 
 | # | Decision | Where it lands |
@@ -20,7 +22,7 @@
 - **Usage rows (item 3 of the README), built by a helper agent and checked by Claude:** four append-only tables in Neon (jobs, model calls, the entries a job proposed, outcomes). Each is under forced row-level security with the firm set per transaction, and the client wall applies to reads. The Worker's role may only read and add, and a trigger refuses any change or deletion, the owner's included. One correlation ID follows each job: a month close (named from its Workflow, with neither firm nor client in it), a chat turn and a tool call in Claude or ChatGPT. It is on every log line of those jobs. The firm's coordinator is the only writer, so the budget and the usage rows always agree. The budget, the stop switch and the existing spending count are unchanged. Design note: `venture/product/docs/usage-and-report.md`.
 - **One new refusal:** if a chat's earlier cost could not be counted, the next request in that chat is refused until it is ("Try again in a minute"). Without it, spending could go uncounted.
 - **The weekly report (item 4):** a query and a script reporting active firms, activation, retention by weekly cohort, jobs, cost per job and the share of jobs accepted without correction (the verified autonomy rate's baseline). Until I define activation, it prints "activation: definition not chosen yet" and no number. It was checked on fifty made-up jobs in a throwaway database, and every number matched one worked out by hand. It has not run on staging yet.
-- **The survey (item 5):** drafted in `venture/docs/sean-ellis-survey.md` for my review.
+- **The survey (item 5):** drafted in `venture/docs/sean-ellis-survey.md` for my review. *(Since then I read it and OK'd it: round 2 of the self-grade, 19 December 2026.)*
 - **Tests:** new tests in `test/usage/`, `test/native/usage-rows.node.ts`, `test/native/weekly-report.node.ts` and `test/mcp/server.test.ts`, most seen failing first (the exceptions are listed in the design note). 29 guards broken on purpose, all caught: walls, append-only, cost rounding, double counting and the report's own counts. Whole suite at Claude's check: 1281 of 1281 Workers tests and 540 of 540 database tests; architecture check 20 of 20; typecheck and web typecheck clean.
 - **Not counted yet:** voice notes turned into text by Workers AI (a model call with no usage row); a few firm-level log lines without a correlation ID (the schedule, outbox delivery); a line moved by a person is not linked to the job that drafted it; a month started before the deploy shows its calls as "calls without a job".
 - **Activation built (my pick, "First month signed"):** a new append-only table of signed client months, written only by the firm's coordinator at the hand-over. A month signed with open items counts, and so does a self-confirmed reviewer's signature. The sample clients never count. The report prints the rule's label and "N firm(s) activated this week, M so far". 16 breaks on purpose, all caught. Whole suite after it: 1287 of 1287 Workers and 541 of 541 database tests, architecture check 20 of 20, typecheck clean.
@@ -35,7 +37,7 @@
   - **Not reachable, so not changed:** Codex's example of one bad row blocking a firm's outbox (review minutes beyond 12 digits). Its second-database-owner case does not apply here: in Neon, roles belong to a branch (Neon's "Manage roles" page, read 19 December 2026), so production's own owner creates the report role.
   - **Brought to me as decisions:** rows 7 and 8 above.
 - **After the Codex fixes:** the whole suite passed (1311 of 1311 Workers, 569 of 569 database tests, with step 24's fixes from the 19 December live test), and staging runs version `ae8fe307` (deployed 09:03 UTC; no database change). Logged in step 24's `evidence/staging-deploy/deploy-13.txt`.
-- **Not done yet:** the rest of `venture/docs/metrics.md` (mine), my predictions (mine), and my decisions in rows 7 and 8.
+- **Not done yet:** the rest of `venture/docs/metrics.md` (mine), my predictions (mine), and my decisions in rows 7 and 8. *(All done later on 19 December 2026: the decisions table, "My predictions" and round 2 of the self-grade.)*
 
 ### Later on 19 December 2026 (the Mac, after the cloud thread)
 

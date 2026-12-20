@@ -10,6 +10,8 @@
 
 **How we work on this step:** Claude and I work on it together. I make the decisions; Claude builds, tests, breaks and argues against my picks. Sections marked "my words" are mine, with only spelling fixed. The stages below were built and written up by Claude, so they do not repeat it.
 
+**Where the product runs:** this step ran before there was a staging or production Worker. Since then: staging https://ledger-desk-staging.mr-junaid-ca.workers.dev (from step 20), production https://ledger-desk-prod.mr-junaid-ca.workers.dev (from step 26).
+
 ## Where the step stands (12 December 2026; states updated 13 December 2026)
 
 Started on 12 December 2026, after `step-17-done`. The plan below was finalized by me ("Now finalized").
@@ -53,7 +55,7 @@ My decision: record every unknown here and test each when its stage comes; risks
 | --- | --- | --- | --- | --- |
 | U1 | How the outside statements (bank, card, payroll) reach the worker for the proofs. My decision: on QuickBooks, use what is already connected there; for spreadsheets and our own ledger, importers are built later, as real sources turn up. Claude's caution: a bank line that came through QuickBooks is QuickBooks' copy of the bank's data, not the statement itself, and rule D2.1.1 asks for the source document | 5 and 7 | Check in the sandbox what QuickBooks holds from the bank and whether it can stand as the outside side of a proof; ask the expert when I next ask them anything | Open |
 | U2 | Whether Pi Durable's wait-for-a-person works for two kinds of approval (the batch, then each exception). The 10 December experiment tested one | 6 | The approval tests | Open |
-| U3 | Whether the two walls hold through Neon's driver from a Worker, not only in local Postgres | 4 | The 20 guard tests rerun on the Neon dev branch | Open |
+| U3 | Whether the two walls hold through Neon's driver from a Worker, not only in local Postgres | 4 | The 20 guard tests rerun on the Neon dev branch | Answered since. 12 December 2026: both walls hold on Neon for `ledger_app`, the role the Worker uses; the owner role bypasses them (`evidence/neon-2026-12-12/ledger-guards-on-neon.txt`). 20 December 2026, through the deployed Worker: 84 cross-tenant checks on production, 0 wrong (step 26) |
 | U4 | What Intuit's sandbox does on a repeated create, a closed period and a revoked sign-in | 7 | Three sandbox runs, output kept as evidence | Open |
 | U5 | Whether a recorded model answer can stand in for reading a receipt image | 3 | The case 16 tests | Open |
 | U7 | Whether an open-source ledger, or an open-source AI-native ledger, exists that we should build on top of, or study and then build our own. Read so far, documentation only: pgledger (three SQL files, MIT licence, built around transfers between two accounts, no company column) | 4 | My instruction: at stage 4, search open-source projects more widely before any ledger design, read the code of the closest ones, then I choose: build on top, or study and build | Open |
@@ -374,7 +376,7 @@ Checked by Claude against the files, not graded. "Met" means a test or file show
 
 **Three gaps for me to decide, each a design choice of mine:** loading the admitted rules from the rulebook's build (which version name the door checks, where batch-eligible rules are recorded, how a sub-rule such as D2.1.1 relates to its document); the door's own records in Postgres; and running the fifty on the dev branch after that.
 
-My Done when says ten tools. There are eleven since I added `reclassify_line`.
+My Done when says ten tools. There are eleven since I added `reclassify_line`. *(Settled on 13 December 2026: the Done when now says eleven.)*
 
 ### Stage 8, third part: the Codex review, and what was done about it (12 December 2026)
 

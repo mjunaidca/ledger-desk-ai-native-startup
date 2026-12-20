@@ -18,6 +18,8 @@
 
 ## Where the step stands (Claude, 7 December 2026, 13:00 UTC)
 
+> *Superseded, kept as the record of that day (note added by Claude, 20 December 2026):* I decided the gate on 11 December 2026: pivot (`venture/docs/idea-gate.md`, section 3).
+
 The gate is drafted, not decided. On 7 December 2026 at 18:09 UTC there were 0 interviews, 39 first messages sent (1 contact form, 38 emails) with 0 replies, and 0 prototype sessions. SUBMITTING.md, section 4, lets a learner start a gate step while waiting on people but not tag it until its evidence is in, so this step stays open until step 12's interviews and step 14's sessions are in (step 14's Done when: 23 December 2026).
 
 What exists now: `venture/docs/idea-gate.md` with the four gates, each marked "not passed yet (no evidence from buyers)", the desk evidence for and against each, and the pass marks set before any evidence comes in.
@@ -36,6 +38,8 @@ What exists now: `venture/docs/idea-gate.md` with the four gates, each marked "n
 - Wrote my Done when and three risks (above).
 
 ## Where we stopped (Claude, 7 December 2026, 18:47 UTC)
+
+> *Superseded, kept as the record of that day (note added by Claude, 20 December 2026):* the gate is decided and the step is tagged. It was tagged without Defence 2, which is still not recorded.
 
 Saved as work in progress, not tagged. To do before 19 December 2026:
 

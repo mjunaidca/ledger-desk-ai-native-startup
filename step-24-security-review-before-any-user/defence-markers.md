@@ -34,6 +34,12 @@ Where the reversal tests stand today is worth one sentence: check `tie-out-test-
 | 3:15–4:00 | **One finding I fixed, with its test.** What was the hole, and which test failed before the fix? | `venture/docs/security-review.md` (F-01 or F-31), `venture/product/test/tenant/passkey-guard.test.ts` | F-01: adding a passkey needed no touch of an existing one. F-31: my own challenge, "Self-confirming brings that risk back" |
 | 4:00–5:00 | **One decision that was mine, and one the AI proposed that I changed.** Options, the one I rejected, what would change it | `venture/docs/decision-log.md`, 16 and 18 December 2026 | Mine: invite-only sign-up instead of an email service; the firm of one. Changed: Claude offered to stop testing before an approval was reached; my answer, "if you don't test end to end who will?", led to the second sample client |
 
+## Changed since these were written (20 December 2026)
+
+- **Defence 3, "It works":** the product is now on production too. A month can no longer be signed until the reviewer writes what happens to each open item, so today's signing page has more on it than my screenshots of 19 December. Say which one is on screen.
+- **Defence 2, the reversal tests:** `tie-out-test-log.md` has no rows yet. Test A ends on 31 December 2026. Say so plainly if it is still empty.
+- **Defence 4** has its own markers: `../step-27-the-pmf-verdict/defence-4-markers.md`.
+
 ## Assumed by Claude
 
 - Written 19 December 2026 from the three steps' NOTES, the decision log and the evidence folders; each fact names its file, so it can be checked the morning of recording.
