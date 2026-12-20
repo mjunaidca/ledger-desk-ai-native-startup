@@ -35,3 +35,19 @@ From Cloudflare's own log (`staging-log-cpu.txt`):
 The account is on the Free plan, whose published limit is 10 ms of CPU a request. The upload used about five times that and was not stopped; the same was seen on 19 December for sign-in (median 20 ms, max 150 ms, all "ok"). So the published limit was not enforced request by request on these runs. That is what we saw, not a promise from Cloudflare: it could be enforced more strictly at any time, and then the upload is one of the first calls that would fail.
 
 The 13.7 seconds of wall time is mostly waiting, which the Free plan does not count. The code keeps the 17 files in R2 one after another (`src/app.ts`, the `keep` function) before the database function runs; which of the two takes most of the time is not measured yet.
+
+## Production, 20 December 2026 (the founder's yes, then "do all yourself")
+
+| Step | What | Result | File |
+| --- | --- | --- | --- |
+| 2.1 to 2.3 | `scripts/prod-release-db.sh` from one copy of the owner string (run by Claude at the founder's request): backup proven by restoring it, the part tried and rolled back, then added | production branch `br-wandering-bar-awncvvrr`: 59 tables, 675 rows, every table matched; rolled back with nothing left; "bringing a client's month in (step 26): added", both logins already there | `prod-db-parts.txt` |
+| 5 | Dry run (before the database steps), then the deploy | version `f9fb68bf-cf7e-4adf-8ef4-50a64193861d` (was `d2b0e327`) | `prod-dry-run.txt`, `prod-deploy.txt` |
+| 5 | Pages | `/` 200, `/sign-in` 200, `/mcp` 401, `/.well-known/oauth-protected-resource` 200, `/api/auth/ok` 200 | `prod-smoke.txt` |
+| 5 | Cross-tenant suite (the two rehearsal firms) | 74 checks, 0 not as they should be; 0 of 148 calls a 5xx | `../cross-tenant-2026-12-20.txt` |
+| 5 | Production's log during those | 316 requests, all "ok", no exception, no error log; CPU median 14 ms, max 214 ms | `prod-log-cpu.txt` |
+
+## Risk (e) on production, during rehearsal cycle 1
+
+From production's log (`prod-cycle-1-log-cpu.txt`): the upload (`POST /api/v1/imports`) used **44 ms of CPU** and 13,121 ms of wall time, outcome "ok", close to staging's 48 ms. The founder's package confirmation used 32 ms; the signing page's two calls 77 and 35 ms. All 255 requests: CPU median 16 ms, max 189 ms.
+
+One entry was not "ok": the month's Workflow (`MonthlyClose.run`) shows one invocation "canceled" after 321 seconds, while the month waited for the founder's signature, and a second `run` "ok"; the month then read "finished" with the signature recorded. My reading, not yet checked in Cloudflare's documentation: a Workflow that waits for an event ends that invocation and is resumed by the event. On staging the signature came sooner and no such entry was seen.

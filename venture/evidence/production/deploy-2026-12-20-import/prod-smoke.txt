@@ -1,0 +1,6 @@
+# Production smoke after the import deploy, version f9fb68bf, Sat Dec 19 21:48:08 UTC 2026
+/ 200
+/sign-in 200
+/mcp 401
+/.well-known/oauth-protected-resource 200
+/api/auth/ok 200

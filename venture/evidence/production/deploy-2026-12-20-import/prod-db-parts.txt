@@ -1,0 +1,40 @@
+# Production's database steps, run by Claude with scripts/prod-release-db.sh at the founder's request ('do all yourself', 20 December 2026), from one copy of the owner string. Sat Dec 19 21:12:44 UTC 2026
+== 1. Backup, proven by restoring it
+Branch: br-wandering-bar-awncvvrr, production.
+On the branch: 59 tables, 675 rows (PostgreSQL 17.12 (2db63eac)).
+Backup: ~/ledger-desk-backups/production-br-wandering-bar-awncvvrr-2026-12-19T21-11-40-596Z.dump (outside the repo, readable by you only).
+Restored locally: 59 tables, 675 rows; 462 lines of Neon's own column setting left out; 14 other statements refused, such as: role "…" does not exist.
+Every table matches (59 of 59). The backup is proven.
+== 2. Every missing part tried in one transaction, then rolled back
+Branch br-wandering-bar-awncvvrr (production): confirmed.
+bringing a client's month in (step 26): ran inside the transaction; its marker says there
+Rolled back.
+bringing a client's month in (step 26): after the rollback, not there, as before
+No role was left behind.
+== 3. The missing parts added
+Production branch br-wandering-bar-awncvvrr, database ledger_desk, as ledger_desk_owner (PostgreSQL 17.12)
+- our own ledger: already there
+- the door's records: already there
+- the worker's questions: already there
+- the case file: already there
+- sign-in's tables (Better Auth): already there
+- the walls between sign-in and the records: already there
+- the AI apps' sign-in tables (Better Auth): already there
+- the wall around the AI apps' sign-in tables: already there
+- WhatsApp and Telegram links: already there
+- the sample client button (step 22): already there
+- the sample client button, for the signed-in person only (step 24): already there
+- removing a linked number (step 24): already there
+- who sent a document (step 24): already there
+- the second sample client, with work in its month (step 24): already there
+- sign-in tries and confirmed reviewers (step 24): already there
+- the wall around those two: already there
+- roles as a list (step 24): already there
+- usage rows and the weekly report (step 25): already there
+- students' and friends' firms, nudges, who started a month and when an entry was proposed (step 25): already there
+- rehearsal firms (step 26): already there
+- the feedback intake (step 26): already there
+- bringing a client's month in (step 26): added
+- login ledger_worker: already there; password not changed
+- login ledger_auth_login: already there; password not changed
+Done: backed up, rehearsed, added.

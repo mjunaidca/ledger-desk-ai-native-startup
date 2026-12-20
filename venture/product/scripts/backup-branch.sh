@@ -12,7 +12,8 @@ if [[ "$1" == "--dev" ]]; then
   URL=$(grep '^DATABASE_URL=' .dev.vars 2>/dev/null | head -1 | cut -d= -f2- | sed -e 's/^"//' -e 's/"$//')
 elif [[ "$1" == "--clipboard" && "$2" == "--confirm=production" ]]; then
   EXPECT=production
-  URL=$(pbpaste | tr -d '\r' | sed -E -e 's/^[[:space:]]*psql[[:space:]]+//' -e "s/^[\"']//" -e "s/[\"'][[:space:]]*$//" -e 's/[[:space:]]+$//')
+  # The first postgres:// or postgresql:// address in what was copied: the plain string, Neon's psql line or its .env line.
+  URL=$(pbpaste | tr -d '\r' | grep -oE "postgres(ql)?://[^[:space:]\"']+" | head -1)
   printf '' | pbcopy
 else
   echo "Say --dev, or --clipboard --confirm=production. Nothing was run."; exit 1

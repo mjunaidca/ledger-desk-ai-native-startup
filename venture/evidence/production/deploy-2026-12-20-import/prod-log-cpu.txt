@@ -1,0 +1,2 @@
+# Production's Worker log (wrangler tail, JSON) during the smoke and the cross-tenant suite, version f9fb68bf, 20 December 2026.
+production log during smoke and cross-tenant: 316 requests; outcomes {'ok': 316}; exceptions 0; error logs 0; CPU median 14.0 ms, max 214 ms, over 10 ms 222

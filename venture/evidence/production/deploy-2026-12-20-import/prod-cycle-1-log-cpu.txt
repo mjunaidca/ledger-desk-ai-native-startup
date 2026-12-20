@@ -1,0 +1,33 @@
+# Production's Worker log (wrangler tail, JSON) during rehearsal cycle 1, version f9fb68bf, 20 December 2026. Paths only.
+requests seen: 255; outcomes: {'ok': 254, 'canceled': 1}; exceptions: 0; error logs: 0
+
+Import, start and signing calls:
+  POST /api/auth/sign-in/email                       cpu  143 ms   wall    225 ms   ok
+  POST /api/v1/imports                               cpu   44 ms   wall  13121 ms   ok
+  POST /api/auth/sign-in/email                       cpu   95 ms   wall    162 ms   ok
+  POST /api/v1/months/copperleaf/2026-10/start       cpu   21 ms   wall    183 ms   ok
+  GET /api/v1/imports/copperleaf                     cpu   50 ms   wall    288 ms   ok
+  POST /api/v1/imports/copperleaf/confirm            cpu   32 ms   wall    314 ms   ok
+  GET /api/v1/imports/copperleaf                     cpu   24 ms   wall    309 ms   ok
+  POST /api/auth/sign-in/email                       cpu  116 ms   wall    193 ms   ok
+  GET /api/v1/imports/copperleaf                     cpu   28 ms   wall    154 ms   ok
+  POST /api/auth/sign-in/email                       cpu  102 ms   wall    162 ms   ok
+  POST /api/v1/months/copperleaf/2026-10/start       cpu   41 ms   wall   1140 ms   ok
+  POST /api/auth/sign-in/email                       cpu  116 ms   wall    189 ms   ok
+  GET /api/v1/imports/copperleaf                     cpu   80 ms   wall    299 ms   ok
+  GET /api/v1/imports/copperleaf                     cpu   98 ms   wall    278 ms   ok
+  GET /api/v1/imports/copperleaf                     cpu   17 ms   wall    172 ms   ok
+  GET /api/v1/imports/copperleaf                     cpu   96 ms   wall    266 ms   ok
+  GET /api/v1/imports/copperleaf                     cpu   83 ms   wall    292 ms   ok
+  GET /api/v1/imports/copperleaf                     cpu   23 ms   wall    168 ms   ok
+  GET /api/v1/imports/copperleaf                     cpu   25 ms   wall    183 ms   ok
+  GET /api/v1/imports/copperleaf                     cpu   21 ms   wall    253 ms   ok
+  GET /api/v1/imports/copperleaf                     cpu   41 ms   wall    213 ms   ok
+  GET /api/v1/imports/copperleaf                     cpu   39 ms   wall    199 ms   ok
+  GET /api/v1/imports/copperleaf                     cpu   64 ms   wall    206 ms   ok
+  GET /approve                                       cpu    3 ms   wall      4 ms   ok
+  POST /approve/begin                                cpu   77 ms   wall    855 ms   ok
+  POST /approve/finish                               cpu   35 ms   wall   1970 ms   ok
+  POST /api/auth/sign-in/email                       cpu  119 ms   wall    233 ms   ok
+
+All requests: CPU median 16 ms, max 189 ms, over 10 ms: 176 of 255.
