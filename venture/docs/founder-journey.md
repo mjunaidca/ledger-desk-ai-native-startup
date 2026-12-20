@@ -555,3 +555,23 @@ Claude's view, from this step's files and messages. No real firm is in it: every
 **In my words:**
 
 Assumed by Claude: the "Before" column is the state at the step-25 tag (`ed19dac`).
+
+## Step 27: The PMF verdict (20 December 2026)
+
+Claude's view, from this step's files and messages. An interim verdict: no real firm has used Ledger Desk.
+
+| | Before | After |
+| --- | --- | --- |
+| Whether we have fit | Not asked | Asked against the step 25 targets, unchanged: all five read 0 real firms; the four rehearsal months named and left out |
+| The founder's verdict | None | First pick launch; after the case against, **adjust and run more cycles** |
+| What would change it | Only metrics.md's "change course" lines | Two dated lines in the verdict that match metrics.md: launch on 2 signings in 14 days plus one more measure; back to step 26 or 15 on 0 signings, both by 31 January 2027 |
+| The case against | Not written | Six points, each with a source in the repo; the founder accepts 2 and disputes 1 (marked unverified) |
+| Second review | None this step | Codex, headless and without Claude's grades: 6 / 8 / 6; its two decision findings fixed |
+
+**Not changed yet:** no real firm, survey answer, real autonomy rate or Defence 4.
+
+**In one line (Claude):** the hardest moment was wanting to count AI-played firms to finish; the honest zero turned out to pass where the made-up number would have failed.
+
+**In my words:**
+
+Assumed by Claude: the "Before" column is the state at the step-26 tag (`d9f75d4`).

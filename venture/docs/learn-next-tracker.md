@@ -73,6 +73,7 @@ Built by Claude on 4 December 2026 from the NOTES.md of steps 00 to 07. Status a
 | 26 | The import keeps the receivables list without its invoice numbers, so a held payment can't be matched to an open invoice (to-do, written by Claude) | [Deploy record, "Limits"](../evidence/production/deploy-2026-12-20-outcomes/README.md) | When a real firm's import asks for it | Not done yet |
 | 26 | Three Codex findings left open: an entry drafted in the instant before a signature; one box for all the lines of one holding account (mine to choose); the size limit of a press with over 125 full boxes (to-do, written by Claude) | [Deploy record, "What Codex found"](../evidence/production/deploy-2026-12-20-outcomes/README.md) | Before a real firm signs a month | Not done yet |
 | 26 | The first real engagement and its signed contract of success; the second firm the checklist asks for (to-do, written by Claude) | Step 26 NOTES, "Still waiting on people" | Before step 27's verdict | Not done yet |
+| 27 | "I will ask 5 firms why they would pay us over free QuickBooks in Claude by 10 January 2027." (picked by me from Claude's options) | Step 27 NOTES, "Reflection" | 10 January 2027 | Not done yet |
 
 ## What I said I would do differently
 
