@@ -1,0 +1,23 @@
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  test/api/v1.test.ts > the months that stopped (step 29) > asks only for the session's firm and the person's own clients, whatever the address names
+AssertionError: expected 404 to be 200 // Object.is equality
+- Expected
++ Received
+ FAIL  test/api/v1.test.ts > the months that stopped (step 29) > a viewer is told that a month stopped, without the reason
+AssertionError: expected 404 to be 200 // Object.is equality
+- Expected
++ Received
+ FAIL  test/api/v1.test.ts > the months that stopped (step 29) > without a sign-in, nothing is read
+AssertionError: expected 404 to be 401 // Object.is equality
+- Expected
++ Received
+ FAIL  test/month/stopped-months.test.ts > the months that stopped and need a person > names the client, the month, when it stopped and the last reason, and leaves out months that go on
+AssertionError: expected [] to deeply equal [ { clientId: 'copperleaf', …(4) } ]
+- Expected
++ Received
+ FAIL  test/month/stopped-months.test.ts > the months that stopped and need a person > a month whose posting has an unknown outcome needs a person too, and is never called stopped
+AssertionError: expected [] to deeply equal [ { clientId: 'copperleaf', …(3) } ]
+- Expected
++ Received
+ FAIL  test/month/stopped-months.test.ts > the months that stopped and need a person > without the right to the reason, the case file is not read
+      Tests  6 failed | 30 passed (36)

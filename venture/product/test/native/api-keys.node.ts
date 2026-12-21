@@ -3,6 +3,7 @@
 import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it } from "vitest";
 import { setUpDatabase } from "../../src/db/dev-setup";
+import { recordsOver, WORKER_ROLE_SQL } from "../../src/db/records-connection";
 import type { Caller } from "../../src/dsor/types";
 import { apiKeys, hashKey } from "../../src/platform/api-keys";
 import { postgresKeyStore, recordsStore } from "../../src/platform/postgres-api-keys";
@@ -12,7 +13,9 @@ import { freshLedger } from "./harness.mjs";
 
 type Db = Awaited<ReturnType<typeof freshLedger>>;
 const open: Db[] = [];
+const closers: Array<() => Promise<void>> = [];
 afterEach(async () => {
+  for (const c of closers.splice(0)) await c();
   for (const d of open.splice(0)) await d.close();
 });
 const read = (path: string) => readFileSync(decodeURIComponent(new URL(`../../${path}`, import.meta.url).pathname), "utf8");
@@ -29,7 +32,13 @@ async function firms() {
     const kit = firmSeed(firmId);
     await store.seed({ ...kit, members: [{ userId: owner(firmId).userId, roles: ["owner"], kind: "human" }, { userId: `rev-${firmId}`, roles: ["reviewer"], kind: "human" }], clients: [{ ...kit.clients[0]!, clientId }], assignments: [] });
   }
-  const keys = apiKeys(postgresKeyStore(d.records, async () => 1), () => Date.now(), 60);
+  // The Worker's own connection, not a stand-in: on staging it refused what the test's looser one let through (21 December 2026).
+  const login = `t_kl_${process.pid}`;
+  await q(`DROP ROLE IF EXISTS ${login}`);
+  for (const s of WORKER_ROLE_SQL) await q(s.replaceAll("ledger_worker", login).replace("$PASSWORD", "'test-only-not-a-real-password'"));
+  const real = recordsOver(d.connectionStringFor(login));
+  closers.push(async () => { await real.close(); });
+  const keys = apiKeys(postgresKeyStore(real, async () => 1), () => Date.now(), 60);
   const make = async (firmId: string, clientId: string) => {
     const r = await keys.create(owner(firmId), { name: "script", scope: "viewer", clientIds: [clientId] });
     if (!r.ok) throw new Error(r.reason);

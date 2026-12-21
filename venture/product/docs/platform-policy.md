@@ -53,9 +53,9 @@ A company being allowed is not enough. A model does a job only after it passes t
 | Claude Haiku 5.5 | Anthropic | None yet: cost measured, answer quality not |
 | One open model | Cloudflare | None yet: the step's trial decides |
 
-**When a model is down:** the work goes to another model only if that model is allowed for the stamp and has passed the same tests for that job. Otherwise the work waits and the firm's staff are told. A month whose worker did not finish stops and says so; started again, the preparation is done again.
+**When a model is down:** the work goes to another model only if that model is allowed for the stamp and has passed the same tests for that job. Otherwise the work waits and the firm's staff are told. A month whose worker did not finish stops and says so; started again, the preparation is done again. Being told means the home page shows it to the staff assigned to that client; no email or message is sent.
 
-**Copies:** every call goes through Cloudflare AI Gateway. The gateway [stores questions and answers by default](https://developers.cloudflare.com/ai-gateway/observability/logging/); we turn that off and keep only the model, cost, time and job number. Without the gateway no client data goes to any model, voice notes included.
+**Copies:** every call goes through Cloudflare AI Gateway. The gateway [stores questions and answers by default](https://developers.cloudflare.com/ai-gateway/observability/logging/); we turn that off and keep only the model, cost, time and job number (seen on staging, 21 December 2026). Without the gateway no client data goes to any model, voice notes included.
 
 ## 4. Claude and ChatGPT through our connector
 

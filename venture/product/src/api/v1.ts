@@ -22,6 +22,7 @@ import type { Caller } from "../dsor/types";
 import type { TouchedImports } from "../import/touched";
 import type { MonthBrief, MonthKey } from "../month/contract";
 import type { OpensOn } from "../month/opens-on";
+import type { StoppedMonth } from "../month/stopped-month";
 import type { CloseReply } from "../worker/contract";
 
 export interface ApiDeps {
@@ -33,6 +34,8 @@ export interface ApiDeps {
   myClients(firmId: string, userId: string): Promise<string[]>;
   /** Which month to open this client on: the one that waits for a person, if any (src/month/opens-on.ts). */
   opensOn(firmId: string, clientId: string): Promise<OpensOn>;
+  /** Step 29: the months of these clients that stopped and need a person (src/month/stopped.ts). */
+  stopped(firmId: string, clientIds: readonly string[], withReason: boolean): Promise<StoppedMonth[]>;
   /** The firm's coordinator. Only ever called with the session's own firm. */
   coordinator(firmId: string): {
     brief(key: MonthKey): Promise<MonthBrief | null>;
@@ -108,6 +111,7 @@ export function apiV1(deps: ApiDeps): { handle(request: Request): Promise<Respon
         : method === "GET" && parts.length === 1 && parts[0] === "clients" ? "clients"
         : method === "GET" && parts.length === 3 && parts[0] === "clients" && parts[2] === "month" ? "opens_on"
         : method === "GET" && parts.length === 1 && parts[0] === "spending" ? "spending"
+        : method === "GET" && parts.length === 1 && parts[0] === "stopped" ? "stopped"
         : method === "GET" && parts.length === 3 && parts[0] === "months" ? "month"
         : method === "POST" && parts.length === 4 && parts[0] === "months" && parts[3] === "start" ? "start"
         : method === "GET" && parts.length === 4 && parts[0] === "months" && parts[3] === "approval-links" ? "links"
@@ -137,6 +141,13 @@ export function apiV1(deps: ApiDeps): { handle(request: Request): Promise<Respon
         const no = await allowed(caller, "month_status", clientId);
         if (no) return no;
         return json(200, await deps.opensOn(caller.firmId, clientId));
+      }
+      if (route === "stopped") {
+        const no = await allowed(caller, "get_job_status");
+        if (no) return no;
+        const mine = await deps.myClients(caller.firmId, caller.userId);
+        // The reason can hold amounts and people's words, so it goes to those who work on the month.
+        return json(200, { months: await deps.stopped(caller.firmId, mine, may(caller.roles, "answer_question")) });
       }
       if (route === "spending") {
         // The firm's own figure, for the people who run the firm (the same roles that change its settings).

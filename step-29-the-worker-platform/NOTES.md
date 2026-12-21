@@ -10,7 +10,7 @@
 
 ## What we did
 
-Written by Claude from this step's files. Nothing is deployed yet, and no paid model call was made.
+Written by Claude from this step's files. On staging since 21 December 2026; not on production.
 
 | Part of the step | What there is now | Shown by |
 | --- | --- | --- |
@@ -20,7 +20,7 @@ Written by Claude from this step's files. Nothing is deployed yet, and no paid m
 | Models | A register with price, limit, data and jobs passed; a router; every call through AI Gateway | the same file |
 | Routing report | Calls and cost by worker, model, job and data, with every hand-over between models | `scripts/weekly-report.sh --routing` |
 | Third door | Company keys, nine tools, an OpenAPI page, a signed `close.ready` message | [`openapi.json`](../venture/product/docs/openapi.json) |
-| Open model trial | Prepared and tried without a model | [`model-trial.md`](../venture/docs/model-trial.md) |
+| Open model trial | Run: no cheaper model did the job as well as Claude Sonnet | [`model-trial.md`](../venture/docs/model-trial.md) |
 
 ## Three things that could go wrong
 
@@ -29,7 +29,7 @@ Written by Claude from this step's files. Nothing is deployed yet, and no paid m
 | My fear | What the review and the code say |
 | --- | --- |
 | The AI bill runs up overnight and nobody notices | Not a finding of Codex's, except that the trial's own cap could be passed (11, fixed). Each firm has a monthly budget that stops new work. Whether anyone is warned before that is not shown |
-| A month is stuck because a model is down and nobody is told | The closest to what Codex found (3 and 8). The month now stops with its reason and is prepared again when restarted. It is written to the firm's notice list, which no page shows yet, so nobody is told unless they look at that month |
+| A month is stuck because a model is down and nobody is told | The closest to what Codex found (3 and 8). The month now stops with its reason and is prepared again when restarted. Checking this fear showed that the notice went to a list no page shows, so nobody was told. Now the home page names each stopped month to the staff assigned to that client, and gives a reviewer the page to carry it on ([screenshot with made-up answers](evidence/owner-page/home-month-stopped.png), [failed first](evidence/red-first/stopped-months-red.txt)). Nobody gets an email or a message: they must open the page |
 | A leaked key lets a stranger read a firm's books | Codex found that a key gave away more than it should (1) and that its clients could be widened later (9); both fixed. A leaked key still reads its own clients until the owner cancels it |
 
 ## Second review (Codex)
@@ -55,13 +55,36 @@ For findings 1 to 5, 8, 9 and 10, a test failed first ([log](evidence/red-first/
 ## What is not shown
 
 - **Failing first:** the first failing runs of the worker's contract inside the real worker and of the router were not saved. For those, the evidence is each guard broken on purpose and its test failing. The first runs for the API and the database failed because the code did not exist yet.
-- **The gateway keeps no copies:** read in Cloudflare's documentation, not yet seen on a real call.
 - **Tool refused after a firm's worker ends well:** a month whose worker was refused one tool and then finished goes on; the refusal is on record.
+- **Point 3 of my "Done when" as written:** no open model did the job as well as Claude ([result](../venture/docs/model-trial.md)).
+- **A hand-over between models on staging:** none happened, so only the tests show it.
+- **A real week:** the report covers one afternoon of made-up work.
 - **A real firm:** 0.
+
+## On staging, 21 December 2026
+
+Version `bd0118eb` (before it: `89ba4244`), one AI Gateway, and two database parts that only add. No fresh backup of the staging database was made first; it holds made-up firms only.
+
+- **Two made-up months** ran from start to signature, for $0.031 ([firm 29](evidence/staging/month-2026-12-21.txt)) and $0.038 ([firm 29B](evidence/staging/month-firm-b-2026-12-21.txt)).
+- **A company key** read its own firm's finished month. It was refused for the other firm, for another client and after it was cancelled. Both firms have a client with the same ID, so only the key tells them apart ([calls and answers](evidence/staging/company-key-2026-12-21.txt)).
+- **The first try failed** ([log](evidence/staging/company-key-first-try-2026-12-21.txt)): every real key got an error 500. The key lookup runs before a firm is known, and our real database connection refuses a transaction without a firm. The test had used a looser stand-in, so it passed. The test now uses the real connection; it [failed first](evidence/red-first/key-lookup-red.txt), then the fix made it pass.
+- **What the gateway kept** of the first month's three calls: model, tokens, cost, time and the job number. Asked for the question and the answer of one call, Cloudflare said they are not available. The gateway's cost and our own count agree: $0.0314.
+- **Found, and older than this step:** a chat opened through the API on one client's month does not tell the worker which client and month it is, so it asks. No page uses that chat yet.
 
 ## Routing report and routing change
 
-Not done yet: it needs a week of made-up work on staging.
+One afternoon of made-up work, standing in for a week ([report](evidence/staging/routing-2026-12-21.txt)):
+
+| Work | Model | Calls | Cost |
+| --- | --- | --- | --- |
+| Chat | Claude Sonnet 5.5 | 17 | $0.089 |
+| Preparing a month | Claude Sonnet 5.5 | 7 | $0.070 |
+| Made before this version, so not labelled | Claude Sonnet 5.5 | 3 | $0.033 |
+| **Total** | | **27** | **$0.191** |
+
+Hand-overs between models: none.
+
+**Proposed by Claude: no change yet.** The trial is the only test of cheaper models we have, and none passed. Chat costs the most, so the next thing to test is Claude Haiku on the 20 tool-choice cases. My decision: not done yet.
 
 ## Practice questions
 

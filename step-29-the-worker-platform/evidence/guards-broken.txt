@@ -1,5 +1,11 @@
-Step 29: each guard broken on purpose, 2026-12-21T13:52Z. The unbroken copy passed the same tests first.
+Step 29: each guard broken on purpose, 2026-12-21T15:00Z. The unbroken copy passed the same tests first.
 
+NOTICED  a stopped month is never told to someone not assigned to its client
+         broken: src/month/stopped.ts: || !clientIds.includes(matter.clientId)
+         failing: the months that stopped and need a person > a client the person is not assigned to is never named
+NOTICED  a viewer is not given the reason a month stopped
+         broken: src/api/v1.ts: mine, may(caller.roles, "answer_question")
+         failing: the months that stopped (step 29) > a viewer is told that a month stopped, without the reason
 NOTICED  alone in a month, a tool outside the list is refused
          broken: src/platform/contract.ts: if (!list.includes(action.name)) return
          failing: the role contract > alone in a month, refuses answer_question
@@ -100,4 +106,4 @@ NOTICED  database: a key's clients cannot be widened later
          broken: src/platform/api-keys.sql: AND k.xmin = pg_current_xact_id()::xid
          failing: company keys in the database > a key's clients are fixed when it is made: our own database user cannot add one later
 
-25 of 25 broken guards were noticed.
+27 of 27 broken guards were noticed.

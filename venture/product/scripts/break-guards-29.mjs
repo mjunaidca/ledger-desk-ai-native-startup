@@ -11,6 +11,8 @@ const W = { config: [], ext: ".test.ts" };
 const N = { config: ["--config", "vitest.native.config.ts"], ext: ".node.ts" };
 // what the guard stops | file | the guard | what it is replaced with | which tests must notice
 const BREAKS = [
+  ["a stopped month is never told to someone not assigned to its client", "src/month/stopped.ts", "|| !clientIds.includes(matter.clientId)", "", W, "month/stopped-months"],
+  ["a viewer is not given the reason a month stopped", "src/api/v1.ts", 'mine, may(caller.roles, "answer_question")', "mine, true", W, "api/v1"],
   ["alone in a month, a tool outside the list is refused", "src/platform/contract.ts", "if (!list.includes(action.name)) return", "if (false) return", W, "platform/platform platform/governed-worker"],
   ["alone in a month, another client is refused", "src/platform/contract.ts", "if (action.clientId !== undefined && action.clientId !== a.clientId)", "if (false)", W, "platform/platform platform/governed-worker"],
   ["client data never reaches a model company that may not see it", "src/platform/router.ts", "m.dataClasses.includes(ask.dataClass)", "true", W, "platform/platform platform/routing-live"],

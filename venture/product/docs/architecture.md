@@ -310,7 +310,7 @@ Intuit's own QuickBooks Online MCP server (open source, runs locally) lists 142 
 - **Renewal.** A token lasts 15 minutes; a connection renews with a refresh token until it is removed or left unused for 30 days (the founder's decision, 15 December 2026). Our sign-in adds `offline_access` itself when an app asks for `ledger`, because ChatGPT asks only for what our resource metadata lists, and `offline_access` is kept out of that metadata as the MCP guidance says.
 - **Known limits.** A client kept as a spreadsheet export is not read from an AI app. A photo attached inside Claude or ChatGPT does not reach us. The "recorded twice" check needs a supplier on both lines; two lines without one are reported as "two lines fit", not as a duplicate. An answer given through an AI app is that app's record of what the person said, and is marked so.
 
-## The worker platform, as built in step 29 (21 December 2026, tested on made-up data, not deployed yet)
+## The worker platform, as built in step 29 (21 December 2026, on staging with made-up data, not on production)
 
 The rules are in `platform-policy.md`; this says where each lives.
 
@@ -323,6 +323,7 @@ The rules are in `platform-policy.md`; this says where each lives.
 | Company keys | `src/platform/api-keys.ts`, `api-keys.sql` | Made by the owner with a passkey touch, stored as a hash, for named clients. The database refuses a key made by anyone else, or widened later |
 | Public API | `src/api/public.ts`, `docs/openapi.json` | The same tools as the chat and the connector, with a key in place of a person |
 | `close.ready` | `src/platform/webhook.ts` | Signed, retried with the same ID, looks back ten minutes for a change saved late |
+| A stopped month is told | `src/month/stopped.ts`, `GET /api/v1/stopped` | The home page names it to the staff assigned to that client; a viewer is not given the reason |
 | Routing report | `src/usage/routing-report.ts` | `scripts/weekly-report.sh --routing` |
 
 **Order of a deploy:** the two database parts (`src/usage/routing.sql`, `src/platform/api-keys.sql`) and the gateway first, then the Worker. Without the gateway a real firm's worker says no model is available.

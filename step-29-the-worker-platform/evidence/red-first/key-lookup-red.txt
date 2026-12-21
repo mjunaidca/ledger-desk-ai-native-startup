@@ -1,0 +1,4 @@
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  test/native/api-keys.node.ts > company keys in the database > a key finds its own firm and clients, and stops the moment it is cancelled
+Error: No transaction without a firm: the firm ID is missing or is not plain letters, digits, dash or underscore.
+      Tests  1 failed | 6 passed (7)

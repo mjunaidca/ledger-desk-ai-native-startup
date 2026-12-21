@@ -1,5 +1,6 @@
 // Step 29: company keys in Postgres (src/platform/api-keys.sql). Only the lookup by hash runs before a firm is known, in
 // a function that answers for one exact hash; everything else is inside the firm's own transaction.
+import type { RecordsConnection } from "../db/records-connection";
 import { postgresStore, type RecordsSql } from "../dsor/records/postgres-store";
 import { KEY_SCOPES, type KeyStore } from "./api-keys";
 import { type FindKey, withCompanyKeys } from "./key-caller";
@@ -14,7 +15,7 @@ const texts = (v: unknown) => (v as unknown[]).map(String);
 const REFUSED = new Set(["23503", "42501"]);
 
 /** `count` is the firm's coordinator's: a count for each minute has no place among records that are never changed. */
-export function postgresKeyStore(sql: Pick<RecordsSql, "tx">, count: KeyStore["count"]): KeyStore {
+export function postgresKeyStore(sql: Pick<RecordsConnection, "tx" | "noFirm">, count: KeyStore["count"]): KeyStore {
   return {
     count,
     async add(r) {
@@ -31,7 +32,7 @@ export function postgresKeyStore(sql: Pick<RecordsSql, "tx">, count: KeyStore["c
     },
     async byHash(hash) {
       // No firm is set: the walls show this transaction no row, and the function answers for this hash alone.
-      const [r] = await sql.tx("", (q) => q("SELECT firm_id, key_id, name, scope, client_ids, ended FROM api_key_by_hash($1)", [hash]));
+      const [r] = await sql.noFirm<Array<Record<string, unknown>>>((q) => q("SELECT firm_id, key_id, name, scope, client_ids, ended FROM api_key_by_hash($1)", [hash]));
       return r ? { id: String(r.key_id), firmId: String(r.firm_id), name: String(r.name), hash, scope: scopeOf(r.scope), clientIds: texts(r.client_ids), madeBy: "", revoked: r.ended === true } : null;
     },
     async list(firmId) {

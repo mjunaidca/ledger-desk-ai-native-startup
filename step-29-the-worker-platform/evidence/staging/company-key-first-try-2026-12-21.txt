@@ -1,0 +1,32 @@
+2026-12-21T14:41Z. Made-up Test Firm 29's key (read only, for mock_sample_2) was made on the owner's page. It is written here as $KEY.
+
+$ curl -H "Authorization: Bearer $KEY" https://ledger-desk-staging.mr-junaid-ca.workers.dev/api/v1/months/mock_sample_2/2026-11
+500 
+FAIL the firm's own software gets its finished month
+
+PASS the answer holds none of the case file's own records
+
+$ curl -X POST -H "Authorization: Bearer $KEY" https://ledger-desk-staging.mr-junaid-ca.workers.dev/api/v1/tools/month_status -d '{"firmId":"sL6GtObHAHhnMY73bYzO9SOqr5dM4UbZ","clientId":"mock_sample_2","month":"2026-11"}'
+500 
+FAIL the same key, naming the other firm: refused
+
+$ curl -H "Authorization: Bearer $KEY" https://ledger-desk-staging.mr-junaid-ca.workers.dev/api/v1/months/mock_sample/2026-11
+500 
+FAIL the same key, another client of its own firm: refused
+
+$ curl -X POST -H "Authorization: Bearer $KEY" https://ledger-desk-staging.mr-junaid-ca.workers.dev/api/v1/tools/approval_links -d '{"clientId":"mock_sample_2","month":"2026-11"}'
+404 {"error":"No such route for a company key."}
+PASS the same key cannot approve or sign: no such route
+
+$ curl -H "Authorization: Bearer $OTHER_FIRMS_KEY" https://ledger-desk-staging.mr-junaid-ca.workers.dev/api/v1/months/mock_sample_2/2026-11
+500 
+FAIL the other firm's key, the very same address: not this firm's finished month
+
+$ curl -H "Authorization: Bearer $MADE_UP" https://ledger-desk-staging.mr-junaid-ca.workers.dev/api/v1/months/mock_sample_2/2026-11
+401 {"error":"This key is not known, or was cancelled."}
+PASS a made-up key: refused
+
+$ curl -H "Authorization: Bearer $KEY" https://ledger-desk-staging.mr-junaid-ca.workers.dev/api/v1/months/mock_sample_2/2026-11
+500 
+FAIL once the owner cancels it, the key is refused
+

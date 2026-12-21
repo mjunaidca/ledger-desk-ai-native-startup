@@ -22,6 +22,7 @@ export function screenSources() {
     path.join(product, "src/dsor/money.ts"),
     path.join(product, "src/dsor/types.ts"),
     path.join(product, "src/month/end-state.ts"),
+    path.join(product, "src/month/stopped-month.ts"),
   ];
 }
 

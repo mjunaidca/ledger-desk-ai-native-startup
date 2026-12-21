@@ -7,6 +7,9 @@
 | 2026-12-21 | I asked how several workers would help, since more subagents alone don't. First pick: one worker, one set of keys. Final pick, after Claude's argument: one worker with fewer keys when alone. | |
 | 2026-12-21 | Too many questions in a row confused me; Claude then drafted the policy in full and asked for one letter. | |
 | 2026-12-21 | Codex found 12 faults in the finished code, three of them serious. Fixing one of them broke an old test, which turned out to have been passing because of the fault. | |
+| 2026-12-21 | My three fears were asked for after the build, not before. One of them still found a gap that Codex did not name: a stopped month was told to nobody. | |
+| 2026-12-21 | All tests passed, and the first real company key on staging still failed. The test had used a looser database connection than the real one. | |
+| 2026-12-21 | The open models cost about 15 times less a call, and far more once a person checks the wrong answers. | |
 
 ## Assumed by Claude
 

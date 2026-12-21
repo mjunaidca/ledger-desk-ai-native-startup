@@ -1,5 +1,6 @@
 import { type FormEvent, useEffect, useState } from "react";
 import { Months } from "@/components/months";
+import { StoppedMonths } from "@/components/stopped-months";
 import { CompanyApi, WorkerSwitch } from "@/components/company-api";
 import { Packages } from "@/components/packages";
 import { Reviewers } from "@/components/reviewers";
@@ -77,6 +78,7 @@ export function Home() {
           <Button type="submit" className="w-full" disabled={busy}>Create firm (you become its owner)</Button>
         </form>
       ) : null}
+      {me && !hasRole(me.roles, "client") ? <StoppedMonths key={`stopped-${me.firmId}`} roles={me.roles} /> : null}
       {me && hasRole(me.roles, "reviewer") ? <Packages key={me.firmId} /> : null}
       {activeFirm && !error ? <Months key={activeFirm} roles={me?.roles ?? []} /> : null}
       {me && hasRole(me.roles, "owner") ? <Reviewers key={me.firmId} roles={me.roles} /> : null}

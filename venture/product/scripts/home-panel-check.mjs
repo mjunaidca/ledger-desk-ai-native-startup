@@ -19,7 +19,7 @@ const check = (name, ok) => { if (!ok) failed++; console.log(`${ok ? "PASS" : "F
 
 // Playwright's own Chromium, or the installed Chrome with a fresh, empty profile where that is missing (the Mac).
 const browser = await chromium.launch().catch(() => chromium.launch({ channel: "chrome" }));
-async function open({ role, clients, clientsStatus = 200 }) {
+async function open({ role, clients, clientsStatus = 200, stopped = [], stoppedStatus = 200 }) {
   const context = await browser.newContext({ viewport: { width: 1000, height: 800 } });
   const page = await context.newPage();
   const posts = [];
@@ -32,6 +32,7 @@ async function open({ role, clients, clientsStatus = 200 }) {
     if (path === "/api/auth/organization/list") return json(100, 200, [{ id: "firm-made-up", name: "Made-up Firm", slug: "made-up", createdAt: now }]);
     if (path === "/api/v1/me") return json(2400, 200, { userId: "u1", firmId: "firm-made-up", roles: [role] }); // step 24: roles are a list
     if (path === "/api/v1/clients") return json(6000, clientsStatus, clientsStatus === 200 ? { clients } : { error: "Made-up refusal." });
+    if (path === "/api/v1/stopped") return json(100, stoppedStatus, stoppedStatus === 200 ? { months: stopped } : { error: "Made-up refusal." });
     if (path.endsWith("/approval-links")) return json(100, 200, { waiting: false });
     if (path.startsWith("/api/v1/months/")) return json(100, 404, { error: "This month has not started." });
     if (path.startsWith("/api/")) return json(0, 404, { error: "No such route." });
@@ -46,7 +47,7 @@ const sees = (page, text, timeout) => page.getByText(text, { exact: true }).firs
 
 try {
   const r = await open({ role: "reviewer", clients: ["madeup-hvac-1"] });
-  await r.page.getByText("role reviewer.").waitFor({ timeout: 5000 });
+  await r.page.getByText("Working as").waitFor({ timeout: 5000 });
   check("while the list loads, the heading is there", await sees(r.page, "Your clients", 500));
   check("while the list loads, it says so", await sees(r.page, "Loading your clients…", 500));
   if (shots) await r.page.screenshot({ path: `${shots}/4-loading-your-clients.png` });
@@ -64,6 +65,22 @@ try {
   const x = await open({ role: "reviewer", clients: [], clientsStatus: 403 });
   check("a refusal is shown under the heading", (await sees(x.page, "Made-up refusal.", 12000)) && (await sees(x.page, "Your clients", 500)));
   await x.context.close();
+
+  // Step 29: a month that stopped is told on the home page, above everything else about the firm's work.
+  const months = [{ clientId: "madeup-hvac-1", month: "2026-11", state: "stopped", since: "2026-12-20T22:00:00.000Z", reason: "No allowed model could do the work." }, { clientId: "madeup-hvac-2", month: "2026-11", state: "outcome_unknown", since: "2026-12-20T22:00:00.000Z" }];
+  const st = await open({ role: "reviewer", clients: ["madeup-hvac-1"], stopped: months });
+  check("a stopped month is told, with its reason", (await sees(st.page, "madeup-hvac-1, 2026-11: the work stopped.", 8000)) && (await sees(st.page, "No allowed model could do the work.", 500)));
+  check("an unknown outcome is not called stopped", await sees(st.page, "madeup-hvac-2, 2026-11: an entry was sent, and we do not know yet whether it reached the books.", 500));
+  check("a reviewer gets the page that carries the month on", (await st.page.getByRole("link", { name: "Carry on 2026-11 for madeup-hvac-1" }).getAttribute("href")) === "/resume?client=madeup-hvac-1&month=2026-11");
+  check("a month with an unknown outcome gets no such page, because it would be refused", (await st.page.getByRole("link", { name: /^Carry on/ }).count()) === 1);
+  if (shots) await st.page.screenshot({ path: `${shots}/home-month-stopped.png`, fullPage: true });
+  await st.context.close();
+  const pr = await open({ role: "preparer", clients: ["madeup-hvac-1"], stopped: months.slice(0, 1) });
+  check("a preparer is told who can carry it on, and gets no link", (await sees(pr.page, "A reviewer can carry it on.", 8000)) && (await pr.page.getByRole("link", { name: /^Carry on/ }).count()) === 0);
+  await pr.context.close();
+  const sf = await open({ role: "reviewer", clients: ["madeup-hvac-1"], stoppedStatus: 503 });
+  check("when the list cannot be read, the page says so", await sees(sf.page, "We could not check whether a month has stopped. Reload the page.", 8000));
+  await sf.context.close();
 } finally {
   await browser.close();
 }

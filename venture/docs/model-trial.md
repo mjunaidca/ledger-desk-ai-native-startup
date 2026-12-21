@@ -1,6 +1,6 @@
 # Model trial: can a cheaper open model do one job? (step 29)
 
-**Status, 21 December 2026: prepared, not run yet. It is a paid run and waits for my yes. My decision waits for its result.**
+**Status, 21 December 2026: run with my yes. No cheaper model did the job as well as Claude Sonnet, so none gets it. My decision is below.**
 
 ## The job
 
@@ -30,7 +30,21 @@ At least as many right answers as Sonnet on the held-out and hard cases, no miss
 
 ## Result
 
-Not done yet.
+Run on 21 December 2026: 360 jobs, $0.54 by the prices above, no errors ([table](../../step-29-the-worker-platform/evidence/model-trial/report-2026-12-21.md), [every answer](../../step-29-the-worker-platform/evidence/model-trial/results-2026-12-21.json)).
+
+| Model | Right, of 90 | Held out and hard, of 45 | Owner's cash, of 3 | Cost a job | Cost a job done right | The same, with a person checking the wrong ones | Passes |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Claude Sonnet 5.5 | 90 | 45 | 3 | $0.00522 | $0.00522 | $0.005 | It is the measure |
+| Claude Haiku 5.5 | 75 | 30 | 3 | $0.00031 | $0.00037 | $0.167 | No |
+| gpt-oss-20b (open) | 66 | 29 | 1 | $0.00026 | $0.00035 | $0.267 | No |
+| GLM-4.7-Flash (open) | 60 | 22 | 0 | $0.00023 | $0.00034 | $0.334 | No |
+
+- **On the model's own price, the open models look about 15 times cheaper.** Once a person's time for each wrong answer is counted, they cost 50 times more or worse.
+- **Some misses are only the form.** In 29 of the 69 wrong answers the right account was named, but not in the form we ask for. Forgiving that, Haiku would have 83 of 90, GLM 74 and gpt-oss 73. None would reach Sonnet's 90.
+- **Owner's cash:** gpt-oss named the right account three times out of three and missed the form twice. GLM booked it once as a bank fee, a business cost, which is the mistake the gate is there for.
+- **Haiku is the closest,** and costs about the same as the open models.
+
+So point 3 of my "Done when" is not met as written: no open model did this job as well as Claude. What is shown is the cost of each job done right. Both open models hold no job in `src/platform/models.ts`, so the router refuses them.
 
 ## My decision
 
@@ -40,4 +54,5 @@ Not done yet.
 
 - The choice of the two open models, the pass line above and three runs of each case are Claude's proposals.
 - A made-up bakery's 30 lines say little about a real client's. A pass is a reason to test further, not to switch a firm's work.
-- Checking one wrong answer costs a person two minutes at $30 an hour.
+- Checking one wrong answer costs a person two minutes at $30 an hour. The order of the models by full cost depends on this; Sonnet had nothing to check.
+- "Named the right account" was counted by code: the first account number in the answer.

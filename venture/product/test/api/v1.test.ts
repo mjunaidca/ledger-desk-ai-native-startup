@@ -56,6 +56,10 @@ async function setUp() {
       calls.push({ what: "opensOn", firmId, args: [clientId] });
       return { month: "2026-10", why: "waiting" };
     },
+    stopped: async (firmId, clientIds, withReason) => {
+      calls.push({ what: "stopped", firmId, args: [clientIds, withReason] });
+      return [{ clientId: "client-1", month: "2026-11", state: "stopped" as const, since: "2026-12-20T22:00:00.000Z" }];
+    },
     start: async (caller: Caller, clientId, month) => {
       calls.push({ what: "start", firmId: caller.firmId, args: [caller.userId, clientId, month] });
       return { started: true, workflowId: "close-test" };
@@ -127,6 +131,29 @@ describe("the month a client opens on (step 26, after rehearsal cycle 1)", () =>
     expect((await s.call("GET", "/api/v1/clients/a%20b/month", s.ana)).status).toBe(400);
     // Codex finding 8: an address that is not valid is refused, not an error.
     expect((await s.call("GET", "/api/v1/clients/%E0%A4%A/month", s.ana)).status).toBe(400);
+    expect(s.calls).toEqual([]);
+  });
+});
+
+describe("the months that stopped (step 29)", () => {
+  it("asks only for the session's firm and the person's own clients, whatever the address names", async () => {
+    const s = await setUp();
+    const res = await s.call("GET", `/api/v1/stopped?firmId=${s.firmB}&clientId=client-9`, s.ana);
+    expect(res.status).toBe(200);
+    expect(await res.json()).toEqual({ months: [{ clientId: "client-1", month: "2026-11", state: "stopped", since: "2026-12-20T22:00:00.000Z" }] });
+    expect(s.calls).toEqual([
+      { what: "myClients", firmId: s.firmA, args: [s.ana.userId] },
+      { what: "stopped", firmId: s.firmA, args: [["client-1"], true] },
+    ]);
+  });
+  it("a viewer is told that a month stopped, without the reason", async () => {
+    const s = await setUp();
+    expect((await s.call("GET", "/api/v1/stopped", s.vic)).status).toBe(200);
+    expect(s.calls.at(-1)).toEqual({ what: "stopped", firmId: s.firmA, args: [["client-1"], false] });
+  });
+  it("without a sign-in, nothing is read", async () => {
+    const s = await setUp();
+    expect((await s.call("GET", "/api/v1/stopped", null)).status).toBe(401);
     expect(s.calls).toEqual([]);
   });
 });

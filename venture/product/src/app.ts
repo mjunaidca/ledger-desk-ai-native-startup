@@ -49,6 +49,7 @@ import type { MonthKey } from "./month/contract";
 import { matterIdFor } from "./month/ids";
 import { startMonthAs, startMonthIn } from "./month/start";
 import { opensOn } from "./month/opens-on";
+import { stoppedMonths } from "./month/stopped";
 import { postgresCaseFile } from "./ssor/postgres-case-file";
 import { newestOver, transitionsOver } from "./mcp/transitions";
 import { hooksOf, readyHooksOf } from "./mcp/deliver-in";
@@ -184,6 +185,7 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
             return rows.map((r) => String(r.client_id));
           },
           opensOn: (firmId, clientId) => opensOn({ now: () => new Date(), caseFile: postgresCaseFile(records), broughtIn: async (f, c) => (await store.client(f, c))?.import?.month }, firmId, clientId),
+          stopped: (firmId, clientIds, withReason) => stoppedMonths({ now: () => new Date(), caseFile: postgresCaseFile(records) }, firmId, clientIds, withReason),
           coordinator: (firmId) => {
             const co = coordinator(firmId);
             return { brief: (key: MonthKey) => co.brief(key), openPages: (key: MonthKey) => co.openPages(key), stop: (by: string) => co.stop(by), status: () => co.status() };

@@ -1,0 +1,32 @@
+2026-12-21T14:48Z. Made-up Test Firm 29's key (read only, for mock_sample_2) was made on the owner's page. It is written here as $KEY.
+
+$ curl -H "Authorization: Bearer $KEY" https://ledger-desk-staging.mr-junaid-ca.workers.dev/api/v1/months/mock_sample_2/2026-11
+200 {"clientId":"mock_sample_2","month":"2026-11","state":"finished","waitingFor":null,"status":"2026-11: signed with 2 open items. Workpapers: 12, of which 10 proved and 10 signed. Entries: 0 waiting for approval, 0 approved, 1 posted, 0 handed over as a file, 0 rejected, 0 expired, 0 with an unknown outcome.","balances":"R01 account 10100: books 17830.40 (observed, read 2026-12-21T14:39:16.458Z), document 18550.40 as of 2026-11-30 (observed, pulled 2026-11-30T10:00:00.000Z), difference -420.00, break\nR03 account 21100: books -940.10 (observed, read 2026-12-21T14:39:16.458Z), document -990.10 as of 2026-11-30 (observed, pulled 2026-11-30T10:00:00.000Z), difference 50.00, break"}
+PASS the firm's own software gets its finished month
+
+PASS the answer holds none of the case file's own records
+
+$ curl -X POST -H "Authorization: Bearer $KEY" https://ledger-desk-staging.mr-junaid-ca.workers.dev/api/v1/tools/month_status -d '{"firmId":"sL6GtObHAHhnMY73bYzO9SOqr5dM4UbZ","clientId":"mock_sample_2","month":"2026-11"}'
+403 {"error":"This key is not for that firm."}
+PASS the same key, naming the other firm: refused
+
+$ curl -H "Authorization: Bearer $KEY" https://ledger-desk-staging.mr-junaid-ca.workers.dev/api/v1/months/mock_sample/2026-11
+403 {"error":"This key is not for that client."}
+PASS the same key, another client of its own firm: refused
+
+$ curl -X POST -H "Authorization: Bearer $KEY" https://ledger-desk-staging.mr-junaid-ca.workers.dev/api/v1/tools/approval_links -d '{"clientId":"mock_sample_2","month":"2026-11"}'
+404 {"error":"No such route for a company key."}
+PASS the same key cannot approve or sign: no such route
+
+$ curl -H "Authorization: Bearer $OTHER_FIRMS_KEY" https://ledger-desk-staging.mr-junaid-ca.workers.dev/api/v1/months/mock_sample_2/2026-11
+404 {"error":"This month has not started."}
+PASS the other firm's key, the very same address: not this firm's finished month
+
+$ curl -H "Authorization: Bearer $MADE_UP" https://ledger-desk-staging.mr-junaid-ca.workers.dev/api/v1/months/mock_sample_2/2026-11
+401 {"error":"This key is not known, or was cancelled."}
+PASS a made-up key: refused
+
+$ curl -H "Authorization: Bearer $KEY" https://ledger-desk-staging.mr-junaid-ca.workers.dev/api/v1/months/mock_sample_2/2026-11
+401 {"error":"This key is not known, or was cancelled."}
+PASS once the owner cancels it, the key is refused
+
