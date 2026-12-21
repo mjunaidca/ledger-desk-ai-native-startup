@@ -10,11 +10,13 @@
 // and the stand-in records live here. Each client's books are opened by the adapter its settings name.
 // Until sign-in exists (step 20), only tests load a firm.
 import type { Hook } from "../mcp/webhooks";
+import type { ReadyHook } from "../platform/webhook";
+import type { Position } from "../mcp/events";
 import { applyChange, draftKey, type Mark, type Marks } from "../needs/drafts";
 import type { ApprovalRequest } from "../tools/index";
 import { DurableObject } from "cloudflare:workers";
 import { recordsOver } from "../db/records-connection";
-import { postgresStore } from "../dsor/records/postgres-store";
+import { recordsStore } from "../platform/postgres-api-keys";
 import { nativeLedgerAdapter } from "../dsor/adapters";
 import { createDoorAndSettler } from "../dsor/door";
 import type { BooksRef, LedgerPort } from "../dsor/types";
@@ -37,6 +39,10 @@ import { MonthDesk } from "./work";
 import { realFirmWorld } from "./real-firm";
 import { jobOutcomes } from "../usage/outcome";
 import { writeUsage } from "../usage/postgres-usage";
+import { type AssignAsk, controlPlane } from "../platform/control-plane";
+import { coordinatorPlaneStore, type Refusal } from "../platform/coordinator-store";
+import { DEFINITIONS } from "../platform/definitions";
+import type { Assignment, Decision, Lifecycle, Place } from "../platform/types";
 import { type CallRow, isSampleClient, logJob, microsToDecimal, monthJobId, type MonthSignedRow, type UsageBatch, type UsageIn } from "../usage/usage";
 
 /** What the month says when a real client is not set up to run (stage 8b). */
@@ -62,6 +68,8 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
   private standInFile: ReturnType<typeof memoryCaseFile> | undefined;
   private standInWorld: StandIn | undefined;
   private links: MonthLinks;
+  /** Step 29: this firm's worker states, assignments and refusals (src/platform/). */
+  private planeStore: ReturnType<typeof coordinatorPlaneStore>;
   /** Posts under way, by month: a second request for the same month joins the first instead of racing it. */
   private posting = new Map<string, Promise<Told>>();
   private queue: Promise<unknown> = Promise.resolve();
@@ -97,6 +105,7 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
     // Activation (the founder's rule, 19 December 2026): each client month signed, once.
     sql.exec("CREATE TABLE IF NOT EXISTS usage_signed (client_id TEXT NOT NULL, month TEXT NOT NULL, row TEXT NOT NULL, sent INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (client_id, month))");
     this.links = new MonthLinks(sql);
+    this.planeStore = coordinatorPlaneStore(sql, (firmId) => this.own(firmId));
   }
 
   // ----- who this object is -----
@@ -159,6 +168,34 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
     this.own(firmId);
     return [...this.ctx.storage.kv.list<Hook>({ prefix: "hook:" })].map(([, h]) => h);
   }
+  // ----- Step 29: the firm's own software: webhook addresses for close.ready, and each key's calls this minute -----
+  async readyPut(firmId: string, hook: ReadyHook): Promise<void> {
+    this.own(firmId);
+    this.ctx.storage.kv.put(`ready:${hook.id}`, hook);
+  }
+  async readyList(firmId: string): Promise<ReadyHook[]> {
+    this.own(firmId);
+    return [...this.ctx.storage.kv.list<ReadyHook>({ prefix: "ready:" })].map(([, h]) => h);
+  }
+  async readyDrop(firmId: string, id: string): Promise<void> {
+    this.own(firmId);
+    this.ctx.storage.kv.delete(`ready:${id}`);
+  }
+  async readyAdvance(firmId: string, id: string, from: Position | null, to: Position, sent: string[]): Promise<boolean> {
+    this.own(firmId);
+    const now = this.ctx.storage.kv.get<ReadyHook>(`ready:${id}`);
+    if (!now || JSON.stringify(now.after ?? null) !== JSON.stringify(from ?? null)) return false;
+    this.ctx.storage.kv.put(`ready:${id}`, { ...now, after: to, sent });
+    return true;
+  }
+  /** Counts one call of a key in this minute. One row for each key, so nothing piles up. */
+  async countKeyCall(firmId: string, keyId: string, minute: number): Promise<number> {
+    this.own(firmId);
+    const was = this.ctx.storage.kv.get<{ minute: number; calls: number }>(`keycalls:${keyId}`);
+    const calls = was?.minute === minute ? was.calls + 1 : 1;
+    this.ctx.storage.kv.put(`keycalls:${keyId}`, { minute, calls });
+    return calls;
+  }
   private world(): MonthWorld | undefined {
     return this.ctx.storage.kv.get<MonthWorld>("world");
   }
@@ -172,7 +209,7 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
     if (url) {
       const sql = recordsOver(url);
       try {
-        return await read(postgresStore(sql), this.firmId());
+        return await read(recordsStore(sql), this.firmId());
       } finally {
         await sql.close();
       }
@@ -225,6 +262,61 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
   async resume(by: string) {
     if (!hasRole((await this.person(by)).roles, "reviewer")) throw new Error("Only a reviewer can let the firm's work go on.");
     this.pull(false, by);
+  }
+
+  // ----- step 29: the control plane (src/platform/control-plane.ts) -----
+
+  private plane() {
+    return controlPlane(this.planeStore, DEFINITIONS);
+  }
+  /**
+   * Pauses the worker, or only its month work, lets it go on, or retires it. As with the stop switch: whoever may stop
+   * the firm's work may pause; only a reviewer lets it go on; only the owner retires, and that is final.
+   */
+  async setWorker(by: string, state: Lifecycle, place: Place | null, worker = "close"): Promise<Decision> {
+    const m = await this.firm((s, f) => s.member(f, by));
+    if (m?.kind !== "human") return { allow: false, reason: "Only a person of this firm can pause the worker or let it go on." };
+    const { roles } = m;
+    const allowed = state === "suspended" ? may(roles, "stop_switch_on") : state === "active" ? hasRole(roles, "reviewer") : hasRole(roles, "owner");
+    if (!allowed) return { allow: false, reason: state === "active" ? "Only a reviewer can let the worker go on." : state === "retired" ? "Only the firm's owner can retire the worker." : "Your role cannot pause the worker." };
+    const d = this.plane().setState(this.firmId(), worker, state, place);
+    if (d.allow) this.planeStore.log(worker, place, state, by, this.now());
+    return d;
+  }
+  /** The worker's state in this firm: as a whole, and in each of its two places. */
+  async workerStates(): Promise<{ worker: Lifecycle; chat: Lifecycle; month: Lifecycle }> {
+    const at = (place: Place | null) => this.planeStore.state(this.firmId(), "close", place);
+    return { worker: at(null), chat: at("chat"), month: at("month") };
+  }
+  /** Gives one piece of work to the worker, once for each ID. The firm is this object's own. */
+  async assignWork(firmId: string, ask: AssignAsk): Promise<{ ok: true; assignment: Assignment } | { ok: false; reason: string }> {
+    this.own(firmId);
+    return this.plane().assign(firmId, ask);
+  }
+  /** Asked before each tool: is this still this firm's work, exactly as given, and is the worker still active? */
+  async mayAct(a: Assignment): Promise<Decision> {
+    if (a.firmId !== this.firmId()) return { allow: false, reason: "this work belongs to another firm" };
+    const given = this.planeStore.assignment(a.firmId, a.id);
+    if (!given || JSON.stringify(given) !== JSON.stringify(a)) return { allow: false, reason: "this work was not given out by this firm" };
+    return this.plane().mayRun(given, { firmId: this.firmId() });
+  }
+  async refuseAction(a: Assignment, action: string, reason: string): Promise<void> {
+    this.own(a.firmId);
+    this.planeStore.refuse({ at: new Date(this.now()).toISOString(), correlationId: a.correlationId, worker: a.worker, version: a.version, place: a.place, action, reason });
+  }
+  async refusals(): Promise<Refusal[]> {
+    return this.planeStore.refusals();
+  }
+  async assignmentsGiven(): Promise<Assignment[]> {
+    return this.planeStore.given();
+  }
+  /** Whether the worker's month work is paused or retired in this firm. */
+  private monthsPaused(): boolean {
+    return [null, "month" as const].some((place) => this.planeStore.state(this.firmId(), "close", place) !== "active");
+  }
+  /** As mayStart, for a month: also no while the worker, or its month work, is paused. */
+  async mayStartMonth(): Promise<{ ok: true } | { ok: false; reason: "stopped" | "over_budget" | "paused" }> {
+    return this.monthsPaused() ? { ok: false, reason: "paused" } : this.mayStart();
   }
 
   async resumeMonth(key: MonthKey, by: string): Promise<ResumeAnswer> {
@@ -545,7 +637,7 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
     const url = this.env.RECORDS_DB?.connectionString;
     const sql = url ? recordsOver(url) : undefined;
     const caseFile = sql ? postgresCaseFile(sql) : this.standInCaseFile();
-    const store = sql ? postgresStore(sql) : this.standInFor(this.loaded()).store;
+    const store = sql ? recordsStore(sql) : this.standInFor(this.loaded()).store;
     const before = (ms: number) => new Date(this.now() - ms).toISOString();
     try {
       const months = await caseFile.monthsToCheck(firmId, before(LOOK_BACK_MS));
@@ -662,7 +754,7 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
     const url = this.env.RECORDS_DB?.connectionString;
     const sql = url ? recordsOver(url) : undefined;
     const standIn = this.standInFor(world);
-    const store = sql ? postgresStore(sql) : standIn.store;
+    const store = sql ? recordsStore(sql) : standIn.store;
     const caseFile = sql ? postgresCaseFile(sql) : this.standInCaseFile();
     const now = () => new Date(this.now());
     const rules = admittedRules();
@@ -675,6 +767,7 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
           prepared: world.prepared[key.clientId] ?? [],
           mayWork: (callsModel) => {
             if (this.stopped()) return { ok: false, reason: "stopped" };
+            if (this.monthsPaused()) return { ok: false, reason: "paused" };
             return callsModel ? this.canSpend() : { ok: true };
           },
         }),
@@ -887,7 +980,7 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
       await this.atRest(key, async () => (await matter())?.state);
       const world = this.world();
       const standIn = world && this.standInFor(world);
-      const store = sql ? postgresStore(sql) : standIn?.store;
+      const store = sql ? recordsStore(sql) : standIn?.store;
       const books = standIn?.books;
       const proposals = (await store?.proposalsFor(firmId, clientId, month)) ?? [];
       const linkOf = (kind: MonthLink["kind"]) => this.links.all(clientId, month).findLast((l) => l.kind === kind)?.token;

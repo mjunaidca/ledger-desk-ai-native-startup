@@ -80,7 +80,7 @@ describe("the whole run, over a real database", () => {
     const at = new Date("2026-12-05T12:00:00.000Z");
     const bindings = {
       RECORDS_DB: { connectionString: db.connectionStringFor("ledger_worker_schedule") },
-      COORDINATOR: { idFromName: (name: string) => name, get: (name: string) => ({ dueClients: async (ms: number) => { asked.push([name, ms]); return name === `firm:${FIRM_A}` ? [CLIENT_1] : []; } }) },
+      COORDINATOR: { idFromName: (name: string) => name, get: (name: string) => ({ readyList: async () => [], dueClients: async (ms: number) => { asked.push([name, ms]); return name === `firm:${FIRM_A}` ? [CLIENT_1] : []; } }) },
       MONTH_EVENTS: { sendBatch: async (m: Iterable<{ body: unknown }>) => void sent.push(...m) },
     };
     await runSchedule(bindings as unknown as Env, at);

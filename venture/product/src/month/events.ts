@@ -8,7 +8,7 @@ import { z } from "zod";
 import type { EventAnswer, ExportArrived, MonthKey } from "./contract";
 import { workflowIdFor } from "./ids";
 import { deliverWaitingIn, nudgeOutbox } from "./outbox";
-import { deliverHooksIn } from "../mcp/deliver-in";
+import { deliverHooksIn, deliverReadyIn } from "../mcp/deliver-in";
 import { startMonthIn } from "./start";
 import { logJob, monthJobId } from "../usage/usage";
 
@@ -112,9 +112,8 @@ export async function consumeMonthEvents(batch: MessageBatch<unknown>, env: Env)
       if (read.data.kind === "export-arrived") await arrived(read.data.event, env);
       else if (read.data.kind === "outbox-waiting") {
         // Step 23: the same nudge posts the firm's webhook events. One failing does not hold the other back.
-        const [a, b] = await Promise.allSettled([deliverWaitingIn(env, read.data.firmId), deliverHooksIn(env, read.data.firmId)]);
-        if (a.status === "rejected") throw a.reason;
-        if (b.status === "rejected") throw b.reason;
+        const sent = await Promise.allSettled([deliverWaitingIn(env, read.data.firmId), deliverHooksIn(env, read.data.firmId), deliverReadyIn(env, read.data.firmId)]);
+        for (const r of sent) if (r.status === "rejected") throw r.reason;
       }
       else if (read.data.kind === "check-months") await check(read.data.firmId, env);
       else await due({ firmId: read.data.firmId, clientId: read.data.clientId, month: read.data.month }, env);

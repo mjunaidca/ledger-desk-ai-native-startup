@@ -11,6 +11,7 @@
 import { PRICES_PER_MTOK } from "../prices";
 import type { MonthKey } from "../month/contract";
 import { workflowIdFor } from "../month/ids";
+import type { Activity, DataClass } from "../platform/types";
 import { SAMPLE_CLIENT_ID, SAMPLE_WORK_CLIENT_ID } from "../sample/template";
 
 export type JobKind = "month_close" | "chat_turn" | "mcp_call";
@@ -50,6 +51,14 @@ export interface CallIn {
   costMicros: string;
   currency: string;
   calledAt: string;
+  /** Step 29: which worker and version made it, for what kind of work, over what kind of data. Absent on older calls. */
+  worker?: string;
+  workerVersion?: number;
+  activity?: Activity;
+  dataClass?: DataClass;
+  /** The model that should have answered and why it did not, when this call was a fallback. */
+  fallbackFrom?: string;
+  fallbackReason?: string;
 }
 
 /** One model call as written: with the month the budget counted it in, and whether it was counted. */

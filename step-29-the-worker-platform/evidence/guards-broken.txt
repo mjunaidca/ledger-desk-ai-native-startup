@@ -1,0 +1,103 @@
+Step 29: each guard broken on purpose, 2026-12-21T13:52Z. The unbroken copy passed the same tests first.
+
+NOTICED  alone in a month, a tool outside the list is refused
+         broken: src/platform/contract.ts: if (!list.includes(action.name)) return
+         failing: the role contract > alone in a month, refuses answer_question
+         failing: the role contract > alone in a month, refuses start_month
+         failing: the role contract > alone in a month, refuses ask_books
+         failing: the role contract > alone in a month, refuses sign_workpaper
+         failing: the role contract > alone in a month, refuses approval_links
+         failing: the role contract > alone in a month, refuses a_tool_nobody_wrote
+         failing: the role contract > in a chat, refuses reclassify_line
+         failing: the role contract > in a chat, refuses sign_workpaper
+         failing: the role contract > in a chat, refuses approval_links
+         failing: the role contract > starts a month from a chat, never from inside a month
+NOTICED  alone in a month, another client is refused
+         broken: src/platform/contract.ts: if (action.clientId !== undefined && action.clientId !== a.clientId)
+         failing: the contract on every tool call > alone in a month, another client is refused before the tool runs, and the refusal is kept
+         failing: the role contract > alone in a month, refuses any other client or month
+NOTICED  client data never reaches a model company that may not see it
+         broken: src/platform/router.ts: m.dataClasses.includes(ask.dataClass)
+         failing: the model router > picks the cheapest model that may see the data and passed the tests, then the next one
+         failing: the model router > never sends customer-financial data to a company we did not allow, even as the last fallback
+         failing: the model router > never sends personal data to a company we did not allow, even as the last fallback
+         failing: the model router > waits when every allowed model is down
+         failing: the model router > waits rather than use an allowed model that has not passed this job's tests
+         failing: the model router > skips a model the request does not fit in
+         failing: the router in the worker > the hand-over never goes to a model that may not see the data, even when it is the only one up
+NOTICED  a model does no job whose tests it has not passed
+         broken: src/platform/router.ts: m.passed.includes(ask.activity)
+         failing: the model router > waits rather than use an allowed model that has not passed this job's tests
+         failing: the register of models > today only Sonnet may chat or prepare a month, and only Whisper may turn voice into words
+         failing: the router in the worker > nor to one that has not passed this job's tests
+NOTICED  the gateway is told to keep no question or answer
+         broken: src/platform/gateway.ts: "cf-aig-collect-log-payload": "false"
+         failing: the door to every model > asks the gateway to keep no question and no answer, and names only the job and the worker
+NOTICED  a key gets nothing of a client that is not its own
+         broken: src/platform/api-keys.ts: if (about.clientId !== undefined && !row.clientIds.includes(about.clientId))
+         failing: a company key > of firm A gets nothing from firm B, or from a client it does not name
+         failing: the public API > the same key gets nothing of another firm, whatever the call names
+NOTICED  a call that names another firm is refused
+         broken: src/platform/api-keys.ts: if (about.firmId !== undefined && about.firmId !== row.firmId)
+         failing: a company key > of firm A gets nothing from firm B, or from a client it does not name
+         failing: the public API > the same key gets nothing of another firm, whatever the call names
+NOTICED  a cancelled key stops at once
+         broken: src/platform/api-keys.ts: if (!row || row.revoked)
+         failing: a company key > cancelled is refused at once, and only its own firm can cancel it
+         failing: the public API > refuses a cancelled key, a made-up key, and a call past the minute's limit
+NOTICED  a viewer's key cannot draft or start
+         broken: src/platform/api-keys.ts: || !may([row.scope], about.tool as Action)
+         failing: a company key > of a viewer cannot draft; of a preparer can
+         failing: the public API > a viewer's key cannot draft or start a month; a preparer's can, and the entry says the key reported it
+NOTICED  a key's calls a minute are limited
+         broken: src/platform/api-keys.ts: > perMinute
+         failing: a company key > past its calls for the minute is told to wait, then works again
+         failing: the public API > refuses a cancelled key, a made-up key, and a call past the minute's limit
+NOTICED  no key reaches a tool that is not open to software
+         broken: src/api/public.ts: API_TOOLS.find(
+         failing: the public API > no key reaches a tool that approves, signs, hands out approval links or answers as a person
+NOTICED  making a key needs the owner's passkey touch
+         broken: src/api/company.ts: if (!(await d.stepUp.finish(caller.userId, makeKeyPurpose(caller.firmId), touch)).ok)
+         failing: company keys on the owner's page > without the touch, or with a touch for another firm, no key is made
+NOTICED  only the owner reaches keys and addresses
+         broken: src/api/company.ts: if (!may(caller.roles, "manage_company_api"))
+         failing: company keys on the owner's page > nobody but the owner sees, makes or cancels one, and a press from another website does nothing
+NOTICED  a press from another website does nothing
+         broken: src/api/company.ts: if (post && request.headers.get("origin") !== d.origin)
+         failing: company keys on the owner's page > nobody but the owner sees, makes or cancels one, and a press from another website does nothing
+NOTICED  close.ready is sent for a signed month only
+         broken: src/platform/webhook.ts: if (t.toState === "finished")
+         failing: close.ready, from the month's own changes > is posted once for a signed month and for no other change; after a failure the same message comes again
+         failing: close.ready, from the month's own changes > one receiver that is down does not hold up another
+NOTICED  database: a firm sees only its own keys
+         broken: src/platform/api-keys.sql: USING (firm_id = current_setting('app.firm_id', true))
+         failing: company keys in the database > an owner sees only their own firm's keys, and never a hash
+NOTICED  database: only an owner makes a key
+         broken: src/platform/api-keys.sql: AND m.roles @> ARRAY['owner']
+         failing: company keys in the database > the database refuses a key made by someone who is not an owner, or for another firm
+NOTICED  database: a cancelled key is told as cancelled
+         broken: src/platform/api-keys.sql: EXISTS (SELECT 1 FROM public.door_api_key_ends e WHERE e.firm_id = k.firm_id AND e.key_id = k.key_id)
+         failing: company keys in the database > a key finds its own firm and clients, and stops the moment it is cancelled
+NOTICED  database: a hand-over needs its reason
+         broken: src/usage/routing.sql: CHECK ((fallback_from IS NULL) = (fallback_reason IS NULL))
+         failing: the weekly routing report > a hand-over with no reason is refused by the database
+NOTICED  a key never gets the case file's own records
+         broken: src/tools/index.ts: brief && (await seesTotalsOnly(ctx)) ?
+         failing: the public API > a viewer's key never gets the case file's own records, only where the month stands and its balances
+NOTICED  a month change saved late is still told
+         broken: src/platform/webhook.ts: const LOOK_BACK_MS = 10 * 60_000;
+         failing: close.ready, from the month's own changes > a month whose change was saved late, with an earlier time, is still told, and nothing is told twice
+NOTICED  a failed preparation is done again after a restart
+         broken: src/month/work.ts: if (said.startsWith(NOT_PREPARED)) {
+         failing: the router in the worker > a month whose models are all down stops and says why, and never goes on as prepared
+NOTICED  a run that did not finish is never told as done
+         broken: src/worker/close-worker.ts: const unfinished = r.status !== "done";
+         failing: what was there before step 29 > a run that ended without finishing is told as stopped, never as done
+NOTICED  a voice note goes nowhere without the gateway
+         broken: src/platform/gateway.ts: if (!ai || !gateway) return async () => { throw
+         failing: what was there before step 29 > a voice note is not sent to a model when there is no gateway
+NOTICED  database: a key's clients cannot be widened later
+         broken: src/platform/api-keys.sql: AND k.xmin = pg_current_xact_id()::xid
+         failing: company keys in the database > a key's clients are fixed when it is made: our own database user cannot add one later
+
+25 of 25 broken guards were noticed.

@@ -1,0 +1,28 @@
+
+ RUN  v4.1.12 ~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product
+
+ ❯ test/platform/public-api.test.ts (0 test)
+ ❯ test/api/company.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/api/company.test.ts [ test/api/company.test.ts ]
+Error: Cannot find module '../../src/api/company' imported from ~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/test/api/company.test.ts
+ ❯ maybeHandleRunRequest node_modules/@cloudflare/vitest-plugin/src/worker/durable-objects.ts:226:17
+ ❯ __VITEST_POOL_WORKERS_RUNNER_DURABLE_OBJECT__.fetch ../../../../../../../../bundle/index.mjs:1120:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  test/platform/public-api.test.ts [ test/platform/public-api.test.ts ]
+Error: Cannot find module '../../docs/openapi.json' imported from ~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/test/platform/public-api.test.ts
+ ❯ maybeHandleRunRequest node_modules/@cloudflare/vitest-plugin/src/worker/durable-objects.ts:226:17
+ ❯ __VITEST_POOL_WORKERS_RUNNER_DURABLE_OBJECT__.fetch ../../../../../../../../bundle/index.mjs:1120:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  no tests
+   Start at  17:53:41
+   Duration  1.26s (transform 70ms, setup 0ms, import 0ms, tests 0ms, environment 0ms)
+

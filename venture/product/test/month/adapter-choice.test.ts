@@ -8,6 +8,7 @@ import { createDoor } from "../../src/dsor/door";
 import { memoryStore } from "../../src/dsor/store";
 import type { AdapterName } from "../../src/dsor/types";
 import type { MonthKey, MonthWorld, SharedAnswer } from "../../src/month/contract";
+import { prepareFor } from "../../src/month/prepare";
 import { startMonthIn, workflowIdFor } from "../../src/month/start";
 import type { CloseWorker, DevWorld } from "../../src/worker/contract";
 import { sharedDevWorld } from "../../src/worker/dev-world";
@@ -78,7 +79,8 @@ const sheetWorld = (): Partial<MonthWorld> => {
     exports: [own(exportFileFrom(booksSeed({ firmId: FIRM_A, clientId: CLIENT_SHEET })))],
     documents: { ...w.documents, [CLIENT_SHEET]: agreeingDocuments() },
     prepared: { ...w.prepared, [CLIENT_SHEET]: [routineEntry({ clientId: CLIENT_SHEET })] },
-    script: { ...SCRIPT, [TELL]: [{ toolCall: receipt }, { text: "Recorded." }] },
+    // Step 29: a month whose worker gave no answer now stops, so this client's month has its own recorded answer.
+    script: { ...SCRIPT, [prepareFor({ clientId: CLIENT_SHEET, month: MONTH })]: [{ text: "One routine entry is prepared for the reviewer." }], [TELL]: [{ toolCall: receipt }, { text: "Recorded." }] },
   };
 };
 async function started(over: Partial<MonthWorld>, clientId: string) {

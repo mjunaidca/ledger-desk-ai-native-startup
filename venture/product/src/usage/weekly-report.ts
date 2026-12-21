@@ -85,7 +85,7 @@ export async function runReportsNow(client: ReportClient, sql: string, week: str
   };
 }
 
-async function asReporter<T>(client: ReportClient, week: string, fn: () => Promise<T>): Promise<T> {
+export async function asReporter<T>(client: ReportClient, week: string, fn: () => Promise<T>): Promise<T> {
   checkMonday(week);
   await client.query("BEGIN TRANSACTION READ ONLY");
   try {

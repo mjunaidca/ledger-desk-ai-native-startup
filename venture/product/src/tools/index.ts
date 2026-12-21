@@ -66,6 +66,8 @@ export interface ToolResult {
   next?: string;
   /** A picture or a PDF the model sees beside the text. */
   file?: { data: string; mimeType: string };
+  /** The input did not fit the tool, so nothing ran. A caller that is a program is told so as an error. */
+  invalid?: true;
 }
 
 export interface ApprovalRequest {
@@ -219,6 +221,7 @@ export async function proveAndReport(ctx: ToolContext, args: { clientId: string;
 const STOPPED_BECAUSE: Record<string, string> = {
   stopped: "The firm's stop switch is on, so no month starts until a reviewer resumes it.",
   over_budget: "The firm's budget for the month is spent, so no new month starts.",
+  paused: "The worker's month work is paused in this firm, so no month starts until a reviewer lets it go on.",
   locked: "Someone is starting this month at this very moment. Ask again in a minute.",
   source_not_confirmed: "This month was brought in as a package, and the client's reviewer has not yet confirmed it as the client's books. It starts once they confirm it on Ledger Desk's home page.",
 };
@@ -305,7 +308,8 @@ export const monthStatus = define({
     const { proposals, workpapers } = view.value;
     // Asked only after the door has let this caller see the month.
     const brief = await ctx.brief?.(args.clientId, args.month);
-    const file = caseFileText(brief);
+    // The case file's records hold people's words and single amounts: a role that sees totals only gets the product's lines.
+    const file = caseFileText(brief && (await seesTotalsOnly(ctx)) ? { ...brief, facts: [] } : brief);
     const { next, ended } = await nextFor(ctx, args, proposals);
     const count = (state: string) => proposals.filter((p) => p.state === state).length;
     return {
@@ -355,7 +359,7 @@ export const getWorkpaper = define({
     if (!view.ok) return refused(view);
     const w = view.value.workpapers.filter((x) => x.recon === args.recon).at(-1);
     if (!w) return { text: `There is no workpaper for ${args.recon} in ${args.month}.`, facts: [] };
-    const items = w.reconcilingItems.map((i) => `  ${i.date} ${i.amount} ${i.memo}, ${i.ageDays} days old`);
+    const items = (await seesTotalsOnly(ctx)) ? (w.reconcilingItems.length ? [`  ${w.reconcilingItems.length} in all. This role sees totals only.`] : []) : w.reconcilingItems.map((i) => `  ${i.date} ${i.amount} ${i.memo}, ${i.ageDays} days old`);
     return { text: [`Workpaper ${w.id}. ${paper(w)}`, `Rules: ${w.ruleIds.join(", ")} (${w.rulebookVersion}). Prepared by ${w.preparedBy}.`, items.length ? "Reconciling items:" : "No reconciling items.", ...items].join("\n"), facts: [] };
   },
 });
@@ -722,7 +726,7 @@ export async function runTool(def: ToolDef, ctx: ToolContext, rawArgs: unknown):
   const named = (rawArgs as { clientId?: unknown } | null)?.clientId;
   if (ctx.speaker && typeof named === "string" && !(await ctx.store.assigned(who.firmId, who.userId, named))) return no("You are not assigned to this client.");
   const parsed = def.input.safeParse(rawArgs);
-  if (!parsed.success) return { text: `The input was not valid: ${parsed.error.issues.map((i) => `${i.path.join(".")}: ${i.message}`).join("; ")}`, facts: [] };
+  if (!parsed.success) return { text: `The input was not valid: ${parsed.error.issues.map((i) => `${i.path.join(".")}: ${i.message}`).join("; ")}`, facts: [], invalid: true };
   return def.run(ctx, parsed.data);
 }
 

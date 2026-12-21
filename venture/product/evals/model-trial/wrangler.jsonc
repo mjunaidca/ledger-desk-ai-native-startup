@@ -1,0 +1,2 @@
+// Only for the trial: gives the Node provider Cloudflare's AI binding, with the login already on this computer. Never deployed.
+{ "name": "model-trial-not-deployed", "compatibility_date": "2026-12-01", "ai": { "binding": "AI", "remote": true } }

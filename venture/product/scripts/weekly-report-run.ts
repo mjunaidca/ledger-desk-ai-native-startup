@@ -4,6 +4,7 @@
 //   --json              the report as JSON instead of words
 import { readFileSync } from "node:fs";
 import pg from "pg";
+import { routingText, runRoutingReport } from "../src/usage/routing-report";
 import { bothReportsText, checkMonday, lastFullWeek, runWeeklyReports } from "../src/usage/weekly-report";
 
 const url = process.env.REPORT_URL;
@@ -12,11 +13,18 @@ const args = process.argv.slice(2);
 const at = args.indexOf("--week");
 const week = checkMonday(at >= 0 ? String(args[at + 1] ?? "") : lastFullWeek(new Date()));
 const sql = readFileSync("src/usage/weekly-report.sql", "utf8");
+// Step 29: --routing prints calls and cost by worker, model, kind of work and data stamp, and every hand-over, instead.
+const routing = readFileSync("src/usage/routing-report.sql", "utf8");
 const client = new pg.Client({ connectionString: url });
 await client.connect();
 try {
-  const r = await runWeeklyReports(client, sql, week);
-  console.log(args.includes("--json") ? JSON.stringify(r, null, 2) : bothReportsText(r));
+  if (args.includes("--routing")) {
+    const rows = await runRoutingReport(client, routing, week);
+    console.log(args.includes("--json") ? JSON.stringify(rows, null, 2) : routingText(week, rows));
+  } else {
+    const r = await runWeeklyReports(client, sql, week);
+    console.log(args.includes("--json") ? JSON.stringify(r, null, 2) : bothReportsText(r));
+  }
 } finally {
   await client.end();
 }

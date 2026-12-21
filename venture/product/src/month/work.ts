@@ -20,7 +20,7 @@ import type { CaseFile, Decision, Halt, MonthKey, PressMarks, NewCaseRecord, Tol
 import { matterIdFor, workflowIdFor } from "./ids";
 import { eventOf, type MonthLink, type MonthLinks } from "./links";
 import { may } from "../auth/roles";
-import { askedInstead } from "./prepare";
+import { askedInstead, NOT_PREPARED } from "./prepare";
 import { newest, signable } from "../approval/describe";
 import { monthSigned } from "../usage/outcome";
 
@@ -41,7 +41,7 @@ export interface DeskDeps {
   /** Entries already prepared for this client's month. */
   prepared: EntryInput[];
   /** Whether new work may begin: the stop switch, and for work that calls a model the budget too. */
-  mayWork(callsModel: boolean): { ok: true } | { ok: false; reason: "stopped" | "over_budget" };
+  mayWork(callsModel: boolean): { ok: true } | { ok: false; reason: "stopped" | "over_budget" | "paused" };
 }
 
 /** New work, which the stop switch holds back. Settling, reading a decision and ending a month are not new work. */
@@ -90,7 +90,7 @@ export class MonthDesk {
       const free = this.d.mayWork(step === "prepare-entries");
       // Finding out what became of an entry already sent is not new work. It comes before the stop.
       if (!free.ok && step === "post-entries" && (await this.view()).proposals.some(unsure)) return { unknown: true };
-      if (!free.ok) return halt("stopped", free.reason === "stopped" ? "The firm's stop switch is on." : "The firm's budget for the month is used up.");
+      if (!free.ok) return halt("stopped", free.reason === "stopped" ? "The firm's stop switch is on." : free.reason === "paused" ? "The worker's month work is paused. A reviewer can let it go on." : "The firm's budget for the month is used up.");
     }
     if (ON_THE_STARTERS_WORD.has(step) && !(await this.starterMayStill())) return halt("stopped", "The person who started this month can no longer do that in this firm. A reviewer can carry it on.");
     switch (step) {
@@ -224,7 +224,12 @@ export class MonthDesk {
     return { proposed };
   }
   private async notePreparation(said: string): Promise<Told> {
-    await this.note("prepare-entries", { kind: "claim", source: "worker", body: { step: "prepare-entries", said } });
+    // A try that failed is kept, but not as this step's record: started again by a reviewer, the preparation is done again.
+    if (said.startsWith(NOT_PREPARED)) {
+      const tries = (await this.records()).filter((r) => r.body.action === "resumed").length;
+      await this.note(`not-prepared:${tries}`, { kind: "claim", source: "worker", body: { action: "not-prepared", said } });
+    } else await this.note("prepare-entries", { kind: "claim", source: "worker", body: { step: "prepare-entries", said } });
+    if (said.startsWith(NOT_PREPARED)) return halt("stopped", `The month was not prepared. ${said.slice(NOT_PREPARED.length)}`);
     // A question is not work done: the month stops for a person and shows it, before any approval or signature.
     if (askedInstead(said)) return halt("stopped", `The month's worker asked a question instead of preparing the month: "${said.trim().slice(0, 500)}"`);
     return {};
@@ -542,7 +547,7 @@ export class MonthDesk {
   }
   async takesEntries(): Promise<{ ok: true } | { ok: false; say: string }> {
     const may = this.d.mayWork(true);
-    if (!may.ok) return { ok: false, say: may.reason === "stopped" ? "Not recorded: the firm's stop switch is on." : "Not recorded: the firm's budget for the month is used up." };
+    if (!may.ok) return { ok: false, say: may.reason === "stopped" ? "Not recorded: the firm's stop switch is on." : may.reason === "paused" ? "Not recorded: the worker's month work is paused." : "Not recorded: the firm's budget for the month is used up." };
     if ((await this.over()).over) return { ok: false, say: "Not recorded: This month is over. The reviewer must say how a finished month is corrected." };
     return { ok: true };
   }

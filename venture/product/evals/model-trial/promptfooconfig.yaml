@@ -1,0 +1,11 @@
+# Step 29's trial: does a cheaper open model categorize bank lines as well as Claude? Run it with run.sh, which sets the cap.
+description: Open model trial, made-up bank lines (step 6's golden set)
+prompts: ["Suggest a category for the bank line '{{bank_line}}' and say why."]
+providers:
+  - { id: "file://provider.ts", label: "Claude Sonnet 5.5 (today)", config: { model: claude-sonnet-5-5 } }
+  - { id: "file://provider.ts", label: "Claude Haiku 5.5 (cheapest Claude)", config: { model: claude-haiku-5-5 } }
+  - { id: "file://provider.ts", label: "GLM-4.7-Flash (open)", config: { model: "@cf/zai-org/glm-4.7-flash" } }
+  - { id: "file://provider.ts", label: "gpt-oss-20b (open)", config: { model: "@cf/openai/gpt-oss-20b" } }
+tests: file://cases.ts
+evaluateOptions: { maxConcurrency: 4, cache: false, repeat: 3 }
+sharing: false

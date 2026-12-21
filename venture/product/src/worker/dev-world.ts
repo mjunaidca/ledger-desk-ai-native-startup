@@ -5,7 +5,7 @@
 import { type BooksSeed, chooseAdapter, type ExportFile, fakeAdapter, nativeLedgerAdapter, spreadsheetExportAdapter } from "../dsor/adapters";
 import type { RecordsConnection } from "../db/records-connection";
 import type { DoorDeps } from "../dsor/door";
-import { postgresStore } from "../dsor/records/postgres-store";
+import { recordsStore } from "../platform/postgres-api-keys";
 import { type DoorStore, memoryStore, StoreUnavailable } from "../dsor/store";
 import { AdapterError, type AdapterName, type LedgerPort, type PostedEntry, type Proposal } from "../dsor/types";
 import type { MonthKey, SharedAnswer } from "../month/contract";
@@ -69,7 +69,7 @@ export function openStandIn(seeds: BooksSeed[], io: StandInStorage, records?: Re
   });
   return {
     // With a database connection the records live there, under its guards; nothing of them is kept here.
-    store: records ? postgresStore(records) : saving(store, () => io.save("store", store.dump())),
+    store: records ? recordsStore(records) : saving(store, () => io.save("store", store.dump())),
     recordsInDatabase: !!records,
     books: made,
     adapterFor: chooseAdapter({ fake: () => made, "spreadsheet-export": () => spreadsheetExportAdapter(exports), ...ownLedger(records) }),
@@ -107,7 +107,7 @@ export function sharedDevWorld(world: DevWorld, key: MonthKey, shared: Shared, r
     world,
     recordsInDatabase: !!records,
     // The proposal is made here and given its ID there, because a function cannot be part of the one atomic step.
-    store: records ? postgresStore(records) : (facade(store, { claimProposal: (scope: unknown, hash: unknown, make: (id: string) => Proposal) => store("claimProposal", [scope, hash, make("")]) }) as DoorStore),
+    store: records ? recordsStore(records) : (facade(store, { claimProposal: (scope: unknown, hash: unknown, make: (id: string) => Proposal) => store("claimProposal", [scope, hash, make("")]) }) as DoorStore),
     books: port("fake", true),
     adapterFor: chooseAdapter({ fake: () => port("fake", true), "spreadsheet-export": () => port("spreadsheet-export", false), ...ownLedger(records) }),
   };

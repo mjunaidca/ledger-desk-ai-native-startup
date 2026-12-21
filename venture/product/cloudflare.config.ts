@@ -85,6 +85,9 @@ export default defineConfig(({ mode }) => {
               // Workers AI (Whisper). The bucket is private: nothing in it has a public address.
               EVIDENCE: bindings.r2({ name: production ? "ledger-desk-prod-evidence" : "ledger-desk-staging-evidence" }),
               AI: bindings.ai(),
+              // Step 29: every model call goes through this AI Gateway, with its copies of questions and answers off. The
+              // gateway must exist before this is deployed: without it a real firm's call is refused, never sent around it.
+              AI_GATEWAY: bindings.text(production ? "ledger-desk-prod" : "ledger-desk-staging"),
             }
           : {}),
       },

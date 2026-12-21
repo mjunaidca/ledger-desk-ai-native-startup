@@ -597,3 +597,23 @@ Claude's view, from this step's files and messages.
 **In my words:**
 
 Assumed by Claude: the "Before" column is the state at the step-27 tag (`cd79884`); the test counts are those of 20 December 2026, before the Codex fixes.
+
+## Step 29: The worker platform (21 December 2026)
+
+Claude's view, from this step's files and messages. Built and tested on made-up data; not deployed yet.
+
+| | Before | After |
+| --- | --- | --- |
+| What the worker may do alone | The same code decided tool by tool | One worker, one rulebook, fewer keys when alone (my pick, after Claude argued against one set of keys) |
+| Which AI may see a client's data | Not written down | One page and a register: Anthropic, or an open model run by Cloudflare; a model gets a job only after passing its tests |
+| When a model is down | The request failed | Handed to another allowed model, or the work stops and says so |
+| How a firm's own software reaches its months | It could not | A key made by the owner, nine tools, and a signed message when a month is ready |
+| Pausing the AI | One stop for everything | Month work and chats paused apart |
+
+**Not changed yet:** no real firm. Nothing of this step is on staging or production.
+
+**In one line (Claude):** the second review found the worst fault, a month that could go on unprepared after a failure, and an old test had been passing because of it.
+
+**In my words:**
+
+Assumed by Claude: the "Before" column is the state at the step-28 tag (`f3663e6`).

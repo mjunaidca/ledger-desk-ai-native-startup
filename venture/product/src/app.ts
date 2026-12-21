@@ -33,19 +33,25 @@ import { channelRoutes } from "./channels/routes";
 import { type AuthPool, authPoolOver } from "./db/auth-connection";
 import { recordsOver } from "./db/records-connection";
 import { chooseAdapter, nativeLedgerAdapter } from "./dsor/adapters";
-import { r2Keep, telegramConnect, telegramMedia, telegramSend, whatsappMedia, whatsappSend, whisperTranscribe } from "./dsor/adapters/channels/messaging";
+import { voiceToWords } from "./platform/gateway";
+import { r2Keep, telegramConnect, telegramMedia, telegramSend, whatsappMedia, whatsappSend } from "./dsor/adapters/channels/messaging";
 import { createDoor } from "./dsor/door";
 import { touchedImports } from "./import/touched";
-import { postgresStore } from "./dsor/records/postgres-store";
+import { postgresKeyStore, recordsStore } from "./platform/postgres-api-keys";
 import { postgresFeedback } from "./feedback/postgres-feedback";
 import type { AccountBalance, Caller } from "./dsor/types";
+import { companyApi } from "./api/company";
+import { publicApi } from "./api/public";
+import type { Connection } from "./mcp/server";
+import { apiKeys } from "./platform/api-keys";
+import { KEY_USER, keyPerson } from "./platform/key-caller";
 import type { MonthKey } from "./month/contract";
 import { matterIdFor } from "./month/ids";
 import { startMonthAs, startMonthIn } from "./month/start";
 import { opensOn } from "./month/opens-on";
 import { postgresCaseFile } from "./ssor/postgres-case-file";
-import { transitionsOver } from "./mcp/transitions";
-import { hooksOf } from "./mcp/deliver-in";
+import { newestOver, transitionsOver } from "./mcp/transitions";
+import { hooksOf, readyHooksOf } from "./mcp/deliver-in";
 import { dropHooksOf } from "./mcp/webhooks";
 import { admittedRules } from "./rules/admitted";
 import type { CloseReply } from "./worker/contract";
@@ -61,6 +67,8 @@ type Handler = { handle(request: Request): Promise<Response | null> };
 export const CORE_SETTINGS = ["AUTH_DB", "RECORDS_DB", "BETTER_AUTH_SECRET", "LINK_SECRET", "APP_ORIGIN"] as const;
 /** A secret shorter than this is a placeholder, not a secret. */
 const MIN_SECRET = 32;
+/** Calls a company key may make in one minute (docs/platform-policy.md section 5). */
+const KEY_CALLS_A_MINUTE = 60;
 /** The WhatsApp Graph API version, a setting (the founder's pick D, 14 December 2026). */
 const DEFAULT_GRAPH_VERSION = "v27.0";
 
@@ -145,7 +153,7 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
       let later: Promise<unknown> | undefined;
       try {
         const auth: LedgerAuth = await keptAuth.get(authSettings, buildAuth);
-        const store = postgresStore(records);
+        const store = recordsStore(records);
         const caller = (headers: Headers) => resolveCaller(auth, headers, store);
         const assigned = (firmId: string, userId: string, clientId: string) => store.assigned(firmId, userId, clientId);
         const coordinator = (firmId: string): Coordinator => env.COORDINATOR.get(env.COORDINATOR.idFromName(`firm:${firmId}`));
@@ -236,7 +244,12 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
             const senders = new Map<string, string>();
             const kept = await store.documentsFor(firmId, c.clientId);
             const reportedBy = proposals.flatMap((p) => (p.reportedBy !== undefined ? [p.reportedBy] : []));
+            const software = new Map(reportedBy.some((id) => id.startsWith(KEY_USER)) ? (await keys.names(firmId)).map((k) => [`${KEY_USER}${k.id}`, `the firm's own software (key "${k.name}")`]) : []);
             for (const id of new Set([...kept.flatMap((d) => (d.sentBy ? [d.sentBy] : [])), ...reportedBy])) {
+              if (id.startsWith(KEY_USER)) {
+                senders.set(id, software.get(id) ?? "the firm's own software");
+                continue;
+              }
               const member = await store.member(firmId, id);
               const user = member?.kind === "human" ? await adapter.findOne<{ name: string }>({ model: "user", where: [{ field: "id", value: id }] }) : null;
               senders.set(id, user && member ? `${user.name} (${roleWords(member.roles)})` : member?.kind === "ai" ? "the AI preparer, from a message" : "someone no longer in the firm");
@@ -260,57 +273,81 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
           now: () => new Date(),
         });
 
-        // Step 21: the same seven tools, for a person who signed in through Claude, ChatGPT or another AI app.
-        const connector = connectorRoute({
-          auth,
-          store,
-          connection: (person, stands) => ({
-            // Step 24, item 5: the firm's own name, read from sign-in's records for the person's own firm.
-            firmName: async () => (await (await auth.$context).adapter.findOne<{ name: string }>({ model: "organization", where: [{ field: "id", value: person.firmId }] }))?.name ?? null,
-            person, stands, store, door, linkSecret, origin,
-            rulebookVersion: admittedRules().version,
-            now: () => new Date(),
-            desk: (clientId, month) => {
-              const co = coordinator(person.firmId);
-              return {
-                about: { firmId: person.firmId, clientId, month },
-                desk: { openLink: (key, id) => co.openLink(key, id), openPages: (key) => co.openPages(key), decidedPages: (key) => co.decidedPages(key), brief: (key) => co.brief(key), takesEntries: (key) => co.takesEntries(key), entryArrived: (key, id, cause) => co.entryArrived(key, id, cause) },
-              };
-            },
-            file: async (clientId, sha256) => {
-              const kept = await env.EVIDENCE?.get(`evidence/${person.firmId}/${clientId}/${sha256}`);
-              return kept ? new Uint8Array(await kept.arrayBuffer()) : null;
-            },
-            startMonth: (clientId, month) => startMonthAs({ store, start: (key, by) => startMonthIn(env, key, by) }, person, clientId, month),
-            // Step 23: the month's row in the case file is the task's status. Read in the person's own firm.
-            matter: async (clientId, month) => {
-              const m = await postgresCaseFile(records).matter({ firmId: person.firmId, clientId, month });
-              return m ? { state: m.state, startedAt: m.startedAt } : null;
-            },
-            // Step 23: events from the case file's month changes, and webhook subscriptions in the firm's coordinator.
-            transitions: transitionsOver(records, person.firmId),
-            hooks: hooksOf(coordinator(person.firmId)),
-            fetch: (url, init) => outboundFetch(url, init),
-            log: (line) => console.log(JSON.stringify(line)),
-            // Step 25: each tool call is one job in the firm's usage rows, kept by the person's own firm's coordinator.
-            usage: (u) => coordinator(person.firmId).recordUsage(person.firmId, u),
-            // Step 26, item 3: feedback items, each in the transaction's firm, which is the signed-in person's own.
-            feedback: postgresFeedback(records),
-            // Step 22: the firm is the person's own (the transaction's), the person is the signed-in one.
-            sampleMonth: (clientId) => sampleMonth(records, person.firmId, clientId),
-            addSample: async (which) => {
-              const r = await addSampleClient(records, person.firmId, person.userId, new Date(), which);
-              // Step 24: the second sample's made-up receipt, kept where every received document is kept; put again on each press (Codex finding 1).
-              if (r.ok && r.receipt) await env.EVIDENCE?.put(`evidence/${person.firmId}/${r.clientId}/${r.receipt.sha256}`, r.receipt.text, { httpMetadata: { contentType: r.receipt.mediaType } });
-              return r;
-            },
-            // Step 22: a reviewer's marks, in the firm's own coordinator; the firm is the object's own name.
-            drafts: {
-              get: (firmId, userId, clientId, month) => (coordinator(firmId) as unknown as FirmCoordinator).draftGet(firmId, userId, clientId, month),
-              change: (firmId, userId, clientId, month, change, waiting) => (coordinator(firmId) as unknown as FirmCoordinator).draftChange(firmId, userId, clientId, month, change, waiting),
-            },
-          }),
+        // One way into the shared tools for everyone outside our own chat: a person's AI app (step 21), and a firm's own
+        // software (step 29). The records answer for a key as they do for a person (src/platform/key-caller.ts).
+        const connectionFor = (person: Caller, stands?: () => Promise<boolean>): Connection => ({
+        // Step 24, item 5: the firm's own name, read from sign-in's records for the person's own firm.
+        firmName: async () => (await (await auth.$context).adapter.findOne<{ name: string }>({ model: "organization", where: [{ field: "id", value: person.firmId }] }))?.name ?? null,
+        person, ...(stands ? { stands } : {}), store, door, linkSecret, origin,
+        rulebookVersion: admittedRules().version,
+        now: () => new Date(),
+        desk: (clientId, month) => {
+          const co = coordinator(person.firmId);
+          return {
+            about: { firmId: person.firmId, clientId, month },
+            desk: { openLink: (key, id) => co.openLink(key, id), openPages: (key) => co.openPages(key), decidedPages: (key) => co.decidedPages(key), brief: (key) => co.brief(key), takesEntries: (key) => co.takesEntries(key), entryArrived: (key, id, cause) => co.entryArrived(key, id, cause) },
+          };
+        },
+        file: async (clientId, sha256) => {
+          const kept = await env.EVIDENCE?.get(`evidence/${person.firmId}/${clientId}/${sha256}`);
+          return kept ? new Uint8Array(await kept.arrayBuffer()) : null;
+        },
+        startMonth: (clientId, month) => startMonthAs({ store, start: (key, by) => startMonthIn(env, key, by) }, person, clientId, month),
+        // Step 23: the month's row in the case file is the task's status. Read in the person's own firm.
+        matter: async (clientId, month) => {
+          const m = await postgresCaseFile(records).matter({ firmId: person.firmId, clientId, month });
+          return m ? { state: m.state, startedAt: m.startedAt } : null;
+        },
+        // Step 23: events from the case file's month changes, and webhook subscriptions in the firm's coordinator.
+        transitions: transitionsOver(records, person.firmId),
+        hooks: hooksOf(coordinator(person.firmId)),
+        fetch: (url, init) => outboundFetch(url, init),
+        log: (line) => console.log(JSON.stringify(line)),
+        // Step 25: each tool call is one job in the firm's usage rows, kept by the person's own firm's coordinator.
+        usage: (u) => coordinator(person.firmId).recordUsage(person.firmId, u),
+        // Step 26, item 3: feedback items, each in the transaction's firm, which is the signed-in person's own.
+        feedback: postgresFeedback(records),
+        // Step 22: the firm is the person's own (the transaction's), the person is the signed-in one.
+        sampleMonth: (clientId) => sampleMonth(records, person.firmId, clientId),
+        addSample: async (which) => {
+          const r = await addSampleClient(records, person.firmId, person.userId, new Date(), which);
+          // Step 24: the second sample's made-up receipt, kept where every received document is kept; put again on each press (Codex finding 1).
+          if (r.ok && r.receipt) await env.EVIDENCE?.put(`evidence/${person.firmId}/${r.clientId}/${r.receipt.sha256}`, r.receipt.text, { httpMetadata: { contentType: r.receipt.mediaType } });
+          return r;
+        },
+        // Step 22: a reviewer's marks, in the firm's own coordinator; the firm is the object's own name.
+        drafts: {
+          get: (firmId, userId, clientId, month) => (coordinator(firmId) as unknown as FirmCoordinator).draftGet(firmId, userId, clientId, month),
+          change: (firmId, userId, clientId, month, change, waiting) => (coordinator(firmId) as unknown as FirmCoordinator).draftChange(firmId, userId, clientId, month, change, waiting),
+        },
         });
+        // Step 21: the same seven tools, for a person who signed in through Claude, ChatGPT or another AI app.
+        const connector = connectorRoute({ auth, store, connection: connectionFor });
+
+        // Step 29: company keys for a firm's own software (docs/platform-policy.md section 5). The calls of each key are
+        // counted in its own firm's coordinator.
+        const keys = apiKeys(postgresKeyStore(records, (firmId, id, minute) => coordinator(firmId).countKeyCall(firmId, id, minute)), () => Date.now(), KEY_CALLS_A_MINUTE);
+        const software = publicApi({
+          check: keys.check,
+          brief: (key) => coordinator(key.firmId).brief(key),
+          connection: (use) => connectionFor(keyPerson(use)),
+        });
+        const company = companyApi({
+          origin,
+          caller,
+          keys,
+          clients: async (firmId) => (await records.tx(firmId, (q) => q("SELECT client_id FROM door_clients WHERE firm_id = $1 ORDER BY client_id", [firmId]))).map((r) => String(r.client_id)),
+          stepUp,
+          hooks: (firmId) => {
+            const hooks = readyHooksOf(coordinator(firmId));
+            return { list: () => hooks.list(firmId), put: (h) => hooks.put(firmId, h), drop: (id) => hooks.drop(firmId, id) };
+          },
+          newest: newestOver(records),
+          fetch: (url, init) => outboundFetch(url, init),
+          now: () => Date.now(),
+          worker: (firmId) => ({ states: () => coordinator(firmId).workerStates(), set: (by, state, place) => coordinator(firmId).setWorker(by, state, place) }),
+        });
+        const allApi: Handler = { handle: async (request) => (await software.handle(request)) ?? (await company.handle(request)) ?? api.handle(request) };
 
         let routes: Handler | undefined;
         if (on.whatsapp || on.telegram) {
@@ -338,7 +375,7 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
                     throw off(channel);
                   },
                   keep: r2Keep(env.EVIDENCE!),
-                  transcribe: whisperTranscribe(env.AI!),
+                  transcribe: voiceToWords(env),
                   chat,
                   receive: receiveVia(door),
                   clientDocument: clientDocumentVia(door),
@@ -359,7 +396,7 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
           };
         }
 
-        return await composeApp({ auth, connector, api, page, ...(routes ? { channels: routes } : {}) }).handle(request);
+        return await composeApp({ auth, connector, api: allApi, page, ...(routes ? { channels: routes } : {}) }).handle(request);
       } finally {
         const close = async () => {
           await later?.catch(() => undefined);

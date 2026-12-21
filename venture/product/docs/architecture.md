@@ -310,6 +310,25 @@ Intuit's own QuickBooks Online MCP server (open source, runs locally) lists 142 
 - **Renewal.** A token lasts 15 minutes; a connection renews with a refresh token until it is removed or left unused for 30 days (the founder's decision, 15 December 2026). Our sign-in adds `offline_access` itself when an app asks for `ledger`, because ChatGPT asks only for what our resource metadata lists, and `offline_access` is kept out of that metadata as the MCP guidance says.
 - **Known limits.** A client kept as a spreadsheet export is not read from an AI app. A photo attached inside Claude or ChatGPT does not reach us. The "recorded twice" check needs a supplier on both lines; two lines without one are reported as "two lines fit", not as a duplicate. An answer given through an AI app is that app's record of what the person said, and is marked so.
 
+## The worker platform, as built in step 29 (21 December 2026, tested on made-up data, not deployed yet)
+
+The rules are in `platform-policy.md`; this says where each lives.
+
+| Part | Where | What it does |
+| --- | --- | --- |
+| Worker definition and contract | `src/platform/definitions.ts`, `contract.ts` | One versioned worker, two places (chat, month). Every tool call is checked against the place's list, client and month |
+| Control plane | `src/platform/control-plane.ts`, kept in the firm's coordinator | Gives out each piece of work, and pauses month work or chats. Asked again before each tool call |
+| Model register and router | `src/platform/models.ts`, `router.ts` | A model gets a job only if it may see the data and has passed that job's tests; then the cheapest first |
+| The door to models | `src/platform/gateway.ts` | Every call goes through Cloudflare AI Gateway and asks it to keep no question or answer |
+| Company keys | `src/platform/api-keys.ts`, `api-keys.sql` | Made by the owner with a passkey touch, stored as a hash, for named clients. The database refuses a key made by anyone else, or widened later |
+| Public API | `src/api/public.ts`, `docs/openapi.json` | The same tools as the chat and the connector, with a key in place of a person |
+| `close.ready` | `src/platform/webhook.ts` | Signed, retried with the same ID, looks back ten minutes for a change saved late |
+| Routing report | `src/usage/routing-report.ts` | `scripts/weekly-report.sh --routing` |
+
+**Order of a deploy:** the two database parts (`src/usage/routing.sql`, `src/platform/api-keys.sql`) and the gateway first, then the Worker. Without the gateway a real firm's worker says no model is available.
+
+**Known and left alone:** step 23's webhooks for AI apps read changes by position in the same way `close.ready` first did, so a month change saved late can be missed there.
+
 ## Boundaries the code must keep
 
 Checked by `npm run check:architecture`; each checked boundary has a test that breaks it on purpose (`scripts/check-architecture-breaks.mjs`). The script was written for version 2 and is updated in step 18 for B2's two levels.

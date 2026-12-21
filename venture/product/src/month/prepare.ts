@@ -11,6 +11,9 @@ import type { MonthKey } from "./contract";
 export const prepareFor = (key: Pick<MonthKey, "clientId" | "month">): string =>
   `Prepare the entries for client ${key.clientId} for the month ${key.month}. Read the books and the documents with your tools, draft what is missing, and say what you drafted.`;
 
+/** Step 29: put before the answer when the worker could not work at all, so the month stops instead of going on unprepared. */
+export const NOT_PREPARED = "Not prepared: ";
+
 /**
  * True when the worker ended its answer with a question. Nobody is there to answer it inside a month,
  * so the month stops and shows the question to a person rather than going on as if the work were done.

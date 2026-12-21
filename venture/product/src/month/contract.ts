@@ -160,14 +160,14 @@ export interface MonthBrief {
 
 export type StartResult =
   | { started: true; workflowId: string }
-  | { started: false; reason: "already_started" | "locked" | "stopped" | "over_budget"; workflowId?: string };
+  | { started: false; reason: "already_started" | "locked" | "stopped" | "over_budget" | "paused"; workflowId?: string };
 
 /** What startMonth needs from outside, so a test can stop it between any two of them. */
 export interface StartDeps {
   lock(key: MonthKey, holder: string): Promise<{ granted: boolean }>;
   /** Gives the lock back early. If it fails or is missing, the lock runs out by itself. */
   unlock?(key: MonthKey, holder: string): Promise<void>;
-  mayStart(): Promise<{ ok: true } | { ok: false; reason: "stopped" | "over_budget" }>;
+  mayStart(): Promise<{ ok: true } | { ok: false; reason: "stopped" | "over_budget" | "paused" }>;
   caseFile: Pick<CaseFile, "openMatter" | "matter" | "setState" | "append">;
   /** The person who started it, for the record (step 24, F-14). A scheduled or web-event start has none. */
   by?: string;
@@ -321,6 +321,15 @@ export interface Coordinator {
   resumeMonth(key: MonthKey, by: string): Promise<ResumeAnswer>;
   /** Whether a new month may start now: the switch is off and the month's budget is not used up. */
   mayStart(): Promise<{ ok: true } | { ok: false; reason: "stopped" | "over_budget" }>;
+  /** Step 29: the control plane's calls (src/platform/control-plane.ts). */
+  mayStartMonth(): Promise<{ ok: true } | { ok: false; reason: "stopped" | "over_budget" | "paused" }>;
+  setWorker(by: string, state: import("../platform/types").Lifecycle, place: import("../platform/types").Place | null, worker?: string): Promise<import("../platform/types").Decision>;
+  assignWork(firmId: string, ask: import("../platform/control-plane").AssignAsk): Promise<{ ok: true; assignment: import("../platform/types").Assignment } | { ok: false; reason: string }>;
+  mayAct(a: import("../platform/types").Assignment): Promise<import("../platform/types").Decision>;
+  refuseAction(a: import("../platform/types").Assignment, action: string, reason: string): Promise<void>;
+  /** For the founder's checks and tests: what the role contract refused, and every assignment given, oldest first. */
+  refusals(): Promise<import("../platform/coordinator-store").Refusal[]>;
+  assignmentsGiven(): Promise<import("../platform/types").Assignment[]>;
   status(): Promise<{ stopped: boolean; spentUsd: string; budgetUsd: string; locks: Array<{ clientId: string; month: string; holder: string }> }>;
   /** Adds to the month's spending. Refused once the firm's budget is reached. */
   charge(usd: string): Promise<{ allowed: boolean }>;

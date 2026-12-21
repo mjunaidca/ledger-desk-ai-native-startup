@@ -1,5 +1,6 @@
 import { type FormEvent, useEffect, useState } from "react";
 import { Months } from "@/components/months";
+import { CompanyApi, WorkerSwitch } from "@/components/company-api";
 import { Packages } from "@/components/packages";
 import { Reviewers } from "@/components/reviewers";
 import { Note, Shell } from "@/components/shell";
@@ -79,6 +80,8 @@ export function Home() {
       {me && hasRole(me.roles, "reviewer") ? <Packages key={me.firmId} /> : null}
       {activeFirm && !error ? <Months key={activeFirm} roles={me?.roles ?? []} /> : null}
       {me && hasRole(me.roles, "owner") ? <Reviewers key={me.firmId} roles={me.roles} /> : null}
+      {me && !hasRole(me.roles, "client") ? <WorkerSwitch key={`worker-${me.firmId}`} roles={me.roles} /> : null}
+      {me && hasRole(me.roles, "owner") ? <CompanyApi key={`software-${me.firmId}`} /> : null}
       {me && may(me.roles, "invite_member") ? <Invite /> : null}
       <nav className="grid gap-2 pt-2">
         <Button variant="outline" asChild><a href="/passkey">Your passkeys (needed to approve or sign)</a></Button>
