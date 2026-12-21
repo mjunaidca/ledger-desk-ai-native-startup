@@ -9,6 +9,8 @@ import type { Caller } from "../../src/dsor/types";
 import type { CloseWorker as CloseWorkerClass, ModelCall } from "../../src/worker/close-worker";
 import { CLIENT_2, REVIEWER } from "../kit";
 import { loaded, SCRIPT } from "../month-kit";
+/** Step 29: the router hands every request to Pi's recorded answers. */
+const RECORDED_ONLY = [{ id: "recorded-claude", host: "anthropic", status: "active", contextLimit: 1_000_000, priceIn: 0, priceOut: 0, dataClasses: ["personal"], passed: ["chat", "prepare_month"] }];
 
 const ASK = Object.keys(SCRIPT)[0]!;
 const MODEL = "claude-sonnet-5-5"; // $2 per million input tokens (src/prices.ts)
@@ -24,7 +26,7 @@ const staff = (firmId: string): Caller => ({ ...REVIEWER, firmId });
 async function asIfLive(stub: DurableObjectStub, _inputTokens: number) {
   await runInDurableObject(stub, async (o, state) => {
     state.storage.kv.put("live-model", MODEL);
-    state.storage.kv.put("live-model-set", true);
+    Object.assign(o, { registryRows: RECORDED_ONLY, providerOf: () => "recorded" });
     // Step 25: the meter moves when the model is asked (askAgain), as a real call would.
     (o as unknown as CloseWorkerClass).modelCalls = async () => state.storage.kv.get<ModelCall[]>("test-meter") ?? [];
   });

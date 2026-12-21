@@ -1,0 +1,18 @@
+Q: This is about client mock_sample_2, November 2026. Where does the month stand?
+200 8.8s {"status":"done","answer":"2026-11: signed with 2 open items.\nBalances that do not agree (ask why for any of them):\n- R01, account 10100: difference -420.00\n- R03, account 21100: difference 50.00\nNovember 2026 for mock_sample_2 is signed, with 2 open items. Both are balances that don't agree.\n\n**Where the month stands**\n- The reviewer approved and signed the 10 balances that agree (R04–R11, R18, R27). One entry, prop_2981, was approved and posted.\n- R01 (bank) and R03 (card) don't agree.
+
+Q: Which balances don't agree, and by how much?
+200 5.8s {"status":"done","answer":"R01, account 10100 Operating checking: the difference is -420.00 (books 17830.40, document 18550.40 as of 2026-11-30, open items -300.00).\nMore than one thing fits, so I can't say which it is:\nA line for exactly the difference: 2026-11-03 -420.00 \"Parts\" (line L1). The books mark it cleared, so check it against the statement.\nA line for exactly the difference: 2026-11-03 -420.00 \"Parts (the same payment as line L1, entered a second time)\" (line L1-again). The bo
+
+Q: What was total income in November?
+200 7.0s {"status":"done","answer":"Profit (income less costs), 2026-11: -87.50 USD.\n- 62100 Vehicle fuel: -87.50\nEntries of 2026-11: 41448e76-2a93-42a6-a821-90dd8b37f261.\nRead from the books at 2026-12-21T14:53:24.055Z.\n2026-11 is not closed yet, so this can still change.\nI can't give you total income for November. None of my tools reports income on its own.\n\nThe closest figure is profit, which is income less costs. For 2026-11 it is -87.50 USD, read from the books on 2026-12-21. The only line it
+
+Q: Explain the difference on R01.
+200 5.0s {"status":"done","answer":"R01, account 10100 Operating checking: the difference is -420.00 (books 17830.40, document 18550.40 as of 2026-11-30, open items -300.00).\nMore than one thing fits, so I can't say which it is:\nA line for exactly the difference: 2026-11-03 -420.00 \"Parts\" (line L1). The books mark it cleared, so check it against the statement.\nA line for exactly the difference: 2026-11-03 -420.00 \"Parts (the same payment as line L1, entered a second time)\" (line L1-again). The bo
+
+Q: Which entries were posted this month, and why?
+200 4.7s {"status":"done","answer":"From the month's file, one entry was posted: **prop_2981**. The file gives no reason for it.\n\n- It arrived as an exception, and the reviewer approved it. It was then posted.\n- The file doesn't show its vendor, amount, accounts or reasoning. I have no tool that lists entries or opens a proposal, so I can't tell you why it was made.\n- The books show one entry for November, ID 41448e76-2a93-42a6-a821-90dd8b37f261. It has one line, 62100 Vehicle fuel at 87.50. That mat
+
+Q: What still needs a person?
+200 6.3s {"status":"done","answer":"2026-11: signed with 2 open items.\nBalances that do not agree (ask why for any of them):\n- R01, account 10100: difference -420.00\n- R03, account 21100: difference 50.00\nTwo balances still need a person. Nothing else is waiting.\n\n1. **R01, Operating checking (10100), difference -420.00.** Someone has to check lines L1 and L1-again, both -420.00 \"Parts\" on 2026-11-03, against the bank statement. L1-again looks like the same payment entered a second time.\n2. **R0
+

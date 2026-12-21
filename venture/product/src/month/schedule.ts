@@ -84,7 +84,8 @@ export async function runSchedule(env: Env, at: Date): Promise<void> {
       }),
       nudgeWaitingFirms({
         firmIds,
-        waiting: async (firmId) => (await caseFile.waitingToSend(firmId)).length,
+        // A firm with a close.ready address is looked at every time: its receiver may have been down longer than the queue tries.
+        waiting: async (firmId) => (await caseFile.waitingToSend(firmId)).length || (await env.COORDINATOR.get(env.COORDINATOR.idFromName(`firm:${firmId}`)).readyList(firmId)).length,
         send: async (firmId) => void (await queue.send({ kind: "outbox-waiting", firmId })),
       }),
     ]);

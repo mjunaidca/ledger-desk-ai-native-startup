@@ -1,0 +1,75 @@
+ ✓ test/platform/platform.test.ts > a worker's life > takes work while active 1ms
+ × test/platform/platform.test.ts > a worker's life > suspended, it takes no assignment 6ms
+ × test/platform/platform.test.ts > a worker's life > suspended in one firm, it still works for another 1ms
+ × test/platform/platform.test.ts > a worker's life > paused only for months, its chats go on 0ms
+ × test/platform/platform.test.ts > a worker's life > suspended in the middle, work already given stops at its next action 0ms
+ × test/platform/platform.test.ts > a worker's life > retired is final 0ms
+ × test/platform/platform.test.ts > an assignment > of firm A never runs on firm B's worker or memory 0ms
+ × test/platform/platform.test.ts > an assignment > sent twice is one assignment with one correlation ID 1ms
+ × test/platform/platform.test.ts > an assignment > is charged to its own firm, worker and correlation ID, and to no other 0ms
+ ✓ test/platform/platform.test.ts > the role contract > allows every tool on the list of the place it works in 0ms
+ × test/platform/platform.test.ts > the role contract > alone in a month, refuses answer_question 1ms
+ × test/platform/platform.test.ts > the role contract > alone in a month, refuses start_month 0ms
+ × test/platform/platform.test.ts > the role contract > alone in a month, refuses ask_books 0ms
+ × test/platform/platform.test.ts > the role contract > alone in a month, refuses sign_workpaper 0ms
+ × test/platform/platform.test.ts > the role contract > alone in a month, refuses approval_links 0ms
+ × test/platform/platform.test.ts > the role contract > alone in a month, refuses a_tool_nobody_wrote 0ms
+ × test/platform/platform.test.ts > the role contract > in a chat, refuses reclassify_line 0ms
+ × test/platform/platform.test.ts > the role contract > in a chat, refuses sign_workpaper 1ms
+ × test/platform/platform.test.ts > the role contract > in a chat, refuses approval_links 0ms
+ × test/platform/platform.test.ts > the role contract > starts a month from a chat, never from inside a month 0ms
+ × test/platform/platform.test.ts > the role contract > alone in a month, refuses any other client or month 0ms
+ × test/platform/platform.test.ts > the model router > picks the cheapest model that may see the data and passed the tests, then the next one 0ms
+ × test/platform/platform.test.ts > the model router > never sends customer-financial data to a company we did not allow, even as the last fallback 1ms
+ × test/platform/platform.test.ts > the model router > never sends personal data to a company we did not allow, even as the last fallback 0ms
+ × test/platform/platform.test.ts > the model router > waits when every allowed model is down 0ms
+ × test/platform/platform.test.ts > the model router > waits rather than use an allowed model that has not passed this job's tests 0ms
+ × test/platform/platform.test.ts > the model router > skips a model the request does not fit in 0ms
+ × test/platform/platform.test.ts > the model router > gives mixed data the strictest stamp, and data with no stamp counts as personal 1ms
+ ✓ test/platform/keys-and-webhook.test.ts > a company key > reads its own firm's client 1ms
+ × test/platform/keys-and-webhook.test.ts > a company key > of firm A gets nothing from firm B, or from a client it does not name 5ms
+ × test/platform/keys-and-webhook.test.ts > a company key > nobody made is refused 0ms
+ × test/platform/keys-and-webhook.test.ts > a company key > cancelled is refused at once, and only its own firm can cancel it 1ms
+ × test/platform/keys-and-webhook.test.ts > a company key > of a viewer cannot draft; of a preparer can 0ms
+ × test/platform/keys-and-webhook.test.ts > a company key > cannot be made with the role reviewer 0ms
+ × test/platform/keys-and-webhook.test.ts > a company key > cannot be made with the role owner 0ms
+ × test/platform/keys-and-webhook.test.ts > a company key > cannot be made with the role admin 0ms
+ × test/platform/keys-and-webhook.test.ts > a company key > cannot be made with the role client 1ms
+ × test/platform/keys-and-webhook.test.ts > a company key > is made only by the firm's owner 0ms
+ × test/platform/keys-and-webhook.test.ts > a company key > is never kept as written 2ms
+ × test/platform/keys-and-webhook.test.ts > a company key > past its calls for the minute is told to wait, then works again 0ms
+ × test/platform/keys-and-webhook.test.ts > close.ready > is signed with the firm's own secret 7ms
+ × test/platform/keys-and-webhook.test.ts > close.ready > sent again after a lost answer, is acted on once 1ms
+ × test/platform/keys-and-webhook.test.ts > close.ready > names the client and month, and carries no amount 0ms
+⎯⎯⎯⎯⎯⎯ Failed Tests 40 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected { ok: true, firmId: 'firm-a', …(1) } to match object { ok: false, status: 403 }
+AssertionError: expected { ok: true, firmId: 'firm-a', …(1) } to match object { ok: false, status: 401 }
+AssertionError: expected true to be false // Object.is equality
+AssertionError: expected { ok: true, firmId: 'firm-a', …(1) } to match object { ok: false, status: 403 }
+AssertionError: expected true to be false // Object.is equality
+AssertionError: expected true to be false // Object.is equality
+AssertionError: expected '[{"id":"2bfb803e-66c8-4bc2-9f1b-718d0…' not to contain 'ldk_[made-up key, removed]…'
+AssertionError: expected { ok: true, firmId: 'firm-a', …(1) } to match object { ok: false, status: 429 }
+AssertionError: expected [ false ] to deeply equal [ true ]
+AssertionError: expected [ 2, 2 ] to deeply equal [ 2, 1 ]
+AssertionError: expected { type: 'close.ready', …(1) } to match object { type: 'close.ready', data: { …(2) } }
+AssertionError: expected true to be false // Object.is equality
+AssertionError: expected [ true, true ] to deeply equal [ false, true ]
+AssertionError: expected [ true, true ] to deeply equal [ false, true ]
+AssertionError: expected true to be false // Object.is equality
+AssertionError: expected true to be false // Object.is equality
+AssertionError: expected true to be false // Object.is equality
+AssertionError: expected 'f948457a-2f18-4f24-a904-993c9fd6999d' to be '78745b52-70d4-4ec6-bb8d-4e76e5266e76' // Object.is equality
+AssertionError: expected true to be false // Object.is equality
+AssertionError: expected true to be false // Object.is equality
+AssertionError: expected true to be false // Object.is equality
+AssertionError: expected [ true, true ] to deeply equal [ true, false ]
+AssertionError: expected true to be false // Object.is equality
+AssertionError: expected { kind: 'route', models: [ …(4) ] } to deeply equal { kind: 'route', models: [ …(2) ] }
+AssertionError: expected { kind: 'route', models: [ …(4) ] } to deeply equal { kind: 'route', …(1) }
+AssertionError: expected 'route' to be 'wait' // Object.is equality
+AssertionError: expected 'route' to be 'wait' // Object.is equality
+AssertionError: expected { kind: 'route', models: [ …(4) ] } to deeply equal { kind: 'route', …(1) }
+AssertionError: expected 'public' to be 'customer-financial' // Object.is equality
+ Test Files  2 failed (2)
+      Tests  40 failed | 3 passed (43)

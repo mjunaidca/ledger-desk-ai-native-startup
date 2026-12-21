@@ -1,0 +1,113 @@
+// Step 29: the owner's own page for company keys and webhook addresses, and pausing the worker. Better Auth runs for
+// real (memory adapter); the passkey is a stand-in that takes only a touch made for that person and that act.
+import { describe, expect, it } from "vitest";
+import { companyApi, makeKeyPurpose } from "../../src/api/company";
+import { resolveCaller } from "../../src/auth/tenant";
+import { memoryApiKeys } from "../../src/platform/api-keys";
+import type { ReadyHook } from "../../src/platform/webhook";
+import { type AuthWorld, authWorld, BASE } from "../tenant/auth-kit";
+
+type Person = Awaited<ReturnType<AuthWorld["person"]>>;
+async function setUp() {
+  const a = await authWorld();
+  const [olu, ana, pat, bri] = [await a.person("Olu"), await a.person("Ana"), await a.person("Pat"), await a.person("Bri")];
+  const firmA = await a.firm(olu.headers, "Firm A");
+  await a.join(olu.headers, firmA, ana, "reviewer");
+  await a.join(olu.headers, firmA, pat, "preparer");
+  const firmB = await a.firm(bri.headers, "Firm B");
+  const keys = memoryApiKeys(() => Date.now(), 60);
+  const hooks = new Map<string, ReadyHook[]>();
+  const worker: unknown[] = [];
+  let echoes = true;
+  const api = companyApi({
+    origin: BASE,
+    caller: (h) => resolveCaller(a.auth, h, a.store),
+    keys,
+    clients: async () => ["client-1", "client-2"],
+    stepUp: { begin: async (_u, purpose) => ({ ok: true, options: { challenge: purpose } as never }), finish: async (u, purpose, touch) => (touch === `touched:${u}:${purpose}` ? { ok: true } : { ok: false, reason: "not_verified" }) },
+    hooks: (firmId) => ({ list: async () => hooks.get(firmId) ?? [], put: async (h) => void hooks.set(firmId, [...(hooks.get(firmId) ?? []), h]), drop: async (id) => void hooks.set(firmId, (hooks.get(firmId) ?? []).filter((h) => h.id !== id)) }),
+    newest: async () => ({ at: "2026-12-01T00:00:00.000Z", matterId: "m", step: 3 }),
+    fetch: async (_u, init) => Response.json({ challenge: echoes ? (JSON.parse(String(init.body)) as { challenge: string }).challenge : "no" }),
+    now: () => Date.now(),
+    worker: (firmId) => ({ states: async () => ({ worker: "active", chat: "active", month: "active" }), set: async (by, state, place) => (worker.push([firmId, by, state, place]), { allow: true }) }),
+  });
+  const call = async (method: string, path: string, who: Person | null, body?: unknown, origin = BASE) => {
+    const headers = new Headers(method === "GET" ? {} : { origin });
+    if (who) headers.set("cookie", who.headers.get("cookie") ?? "");
+    const res = (await api.handle(new Request(`${BASE}${path}`, { method, headers, ...(body === undefined ? {} : { body: JSON.stringify(body) }) })))!;
+    return { status: res.status, body: (await res.json()) as Record<string, any> };
+  };
+  const ask = (who: Person, firmId: string, over = {}) => ({ name: "month-end script", scope: "viewer", clientIds: ["client-1"], touch: `touched:${who.userId}:${makeKeyPurpose(firmId)}`, ...over });
+  return { olu, ana, pat, bri, firmA, firmB, keys, call, ask, worker, quiet: () => void (echoes = false) };
+}
+
+describe("company keys on the owner's page", () => {
+  it("the owner makes one with a passkey touch, sees it once, and the list never shows it again", async () => {
+    const s = await setUp();
+    const made = await s.call("POST", "/api/v1/keys", s.olu, s.ask(s.olu, s.firmA));
+    expect(made.status).toBe(201);
+    expect(made.body.key).toMatch(/^ldk_/);
+    const list = await s.call("GET", "/api/v1/keys", s.olu);
+    expect(list.body).toMatchObject({ clients: ["client-1", "client-2"], keys: [{ id: made.body.id, name: "month-end script", scope: "viewer", clientIds: ["client-1"], cancelled: false }] });
+    expect(JSON.stringify(list.body)).not.toContain(made.body.key);
+    expect((await s.call("GET", "/api/v1/keys", s.bri)).body.keys).toEqual([]);
+    expect((await s.call("POST", `/api/v1/keys/${made.body.id}/cancel`, s.bri)).status).toBe(404);
+    expect((await s.call("POST", `/api/v1/keys/${made.body.id}/cancel`, s.olu)).status).toBe(200);
+    expect(await s.keys.check(made.body.key, { clientId: "client-1", tool: "month_status" })).toMatchObject({ status: 401 });
+  });
+  it("without the touch, or with a touch for another firm, no key is made", async () => {
+    const s = await setUp();
+    for (const touch of [undefined, `touched:${s.olu.userId}:${makeKeyPurpose(s.firmB)}`]) expect((await s.call("POST", "/api/v1/keys", s.olu, s.ask(s.olu, s.firmA, { touch }))).status).toBe(403);
+    expect(s.keys.rows()).toEqual([]);
+  });
+  it("nobody but the owner sees, makes or cancels one, and a press from another website does nothing", async () => {
+    const s = await setUp();
+    for (const who of [s.ana, s.pat]) {
+      expect((await s.call("GET", "/api/v1/keys", who)).status).toBe(403);
+      expect((await s.call("POST", "/api/v1/keys", who, s.ask(who, s.firmA))).status).toBe(403);
+      expect((await s.call("GET", "/api/v1/webhooks", who)).status).toBe(403);
+    }
+    expect((await s.call("GET", "/api/v1/keys", null)).status).toBe(401);
+    expect((await s.call("POST", "/api/v1/keys", s.olu, s.ask(s.olu, s.firmA), "https://elsewhere.example")).status).toBe(403);
+    expect(s.keys.rows()).toEqual([]);
+  });
+  it("a reviewer's scope is refused", async () => {
+    const s = await setUp();
+    expect((await s.call("POST", "/api/v1/keys", s.olu, s.ask(s.olu, s.firmA, { scope: "reviewer" }))).status).toBe(400);
+  });
+});
+
+describe("webhook addresses on the owner's page", () => {
+  it("keeps one that answers, shows its signing secret once, and starts from now", async () => {
+    const s = await setUp();
+    const made = await s.call("POST", "/api/v1/webhooks", s.olu, { url: "https://hooks.example.com/ledger" });
+    expect(made.status).toBe(201);
+    expect(made.body.secret).toMatch(/^whsec_/);
+    const list = await s.call("GET", "/api/v1/webhooks", s.olu);
+    expect(list.body.webhooks).toMatchObject([{ id: made.body.id, url: "https://hooks.example.com/ledger", event: "close.ready" }]);
+    expect(JSON.stringify(list.body)).not.toContain(made.body.secret);
+    expect((await s.call("GET", "/api/v1/webhooks", s.bri)).body.webhooks).toEqual([]);
+    expect((await s.call("POST", `/api/v1/webhooks/${made.body.id}/remove`, s.olu)).status).toBe(200);
+    expect((await s.call("GET", "/api/v1/webhooks", s.olu)).body.webhooks).toEqual([]);
+  });
+  it("refuses an address that does not answer the check, or one inside a network", async () => {
+    const s = await setUp();
+    for (const url of ["http://hooks.example.com/x", "https://127.0.0.1/x", "https://localhost/x", "https://ledger.test/x", "not an address"]) expect((await s.call("POST", "/api/v1/webhooks", s.olu, { url })).status, url).toBe(400);
+    s.quiet();
+    expect((await s.call("POST", "/api/v1/webhooks", s.olu, { url: "https://hooks.example.com/ledger" })).status).toBe(400);
+    expect((await s.call("GET", "/api/v1/webhooks", s.olu)).body.webhooks).toEqual([]);
+  });
+});
+
+describe("pausing the worker from the page", () => {
+  it("passes the session's firm and person on, and only the two moves a page may ask for", async () => {
+    const s = await setUp();
+    expect((await s.call("POST", "/api/v1/worker", s.pat, { place: "month", state: "suspended", firmId: s.firmB })).status).toBe(200);
+    expect(s.worker).toEqual([[s.firmA, s.pat.userId, "suspended", "month"]]);
+    expect((await s.call("POST", "/api/v1/worker", s.olu, { place: "month", state: "retired" })).status).toBe(400);
+    expect((await s.call("GET", "/api/v1/worker", s.pat)).body).toMatchObject({ month: "active" });
+    expect((await s.call("POST", "/api/v1/worker", null, { place: "month", state: "suspended" })).status).toBe(401);
+  });
+});
+
+// Assumed by Claude: who may pause or let the worker go on is the coordinator's to check (governed-worker.test.ts), so here it always says yes.

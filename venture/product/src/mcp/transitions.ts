@@ -31,3 +31,11 @@ export function transitionsOver(records: Pick<RecordsSql, "tx">, firmId: string)
 
 // Assumed by Claude:
 // - Two changes at the same instant are ordered by matter and step, so a position never skips one of them.
+
+/** Step 29: the firm's newest month change, where a new close.ready address starts listening. Null before the first. */
+export function newestOver(records: Pick<RecordsSql, "tx">) {
+  return async (firmId: string): Promise<Position | null> => {
+    const [r] = await records.tx(firmId, (q) => q("SELECT at, matter_id, step FROM matter_transitions WHERE firm_id = $1 ORDER BY at DESC, matter_id DESC, step DESC LIMIT 1", [firmId]));
+    return r ? { at: new Date(r.at as string).toISOString(), matterId: String(r.matter_id), step: Number(r.step) } : null;
+  };
+}

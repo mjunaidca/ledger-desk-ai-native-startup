@@ -16,9 +16,12 @@ export async function writeUsage(sql: Pick<RecordsSql, "tx">, firmId: string, b:
     }
     for (const c of b.calls) {
       await q(
-        `INSERT INTO usage (firm_id, call_id, correlation_id, job_kind, client_id, model, provider, tokens_in, tokens_out, cache_read_tokens, cache_write_tokens, cost, currency, budget_month, counted, called_at)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12::numeric, $13, $14, $15, $16::timestamptz) ON CONFLICT DO NOTHING`,
-        [firmId, c.callId, c.correlationId, c.jobKind, c.clientId, c.model, c.provider, c.tokensIn, c.tokensOut, c.cacheRead, c.cacheWrite, exact(c.cost), c.currency, c.budgetMonth, c.counted, c.calledAt],
+        `INSERT INTO usage (firm_id, call_id, correlation_id, job_kind, client_id, model, provider, tokens_in, tokens_out, cache_read_tokens, cache_write_tokens, cost, currency, budget_month, counted, called_at,
+                            worker, worker_version, activity, data_class, fallback_from, fallback_reason)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12::numeric, $13, $14, $15, $16::timestamptz, $17, $18, $19, $20, $21, $22) ON CONFLICT DO NOTHING`,
+        [firmId, c.callId, c.correlationId, c.jobKind, c.clientId, c.model, c.provider, c.tokensIn, c.tokensOut, c.cacheRead, c.cacheWrite, exact(c.cost), c.currency, c.budgetMonth, c.counted, c.calledAt,
+          // Step 29: who made the call, for what, over which data, and a hand-over with its reason (src/usage/routing.sql).
+          c.worker ?? null, c.workerVersion ?? null, c.activity ?? null, c.dataClass ?? null, c.fallbackFrom ?? null, c.fallbackReason ?? null],
       );
     }
     for (const e of b.entries) {

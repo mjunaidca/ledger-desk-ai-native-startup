@@ -19,6 +19,8 @@ For an accounting firm, one client company and one month: the worker prepares th
 - Never take a firm (company, tenant or organization) ID from input, a document, a message or the model; never trust a client ID the door has not checked against the person's assignments.
 - Never post to QuickBooks without a recorded approval that matches the exact entry; never post a balancing amount.
 - Never write to a client's spreadsheet.
+- Never call a model that holds a client's data except through `src/platform/gateway.ts`, and never give a model a job in `src/platform/models.ts` without the test result that supports it (`docs/platform-policy.md`).
+- Never open a tool to a company key that approves, signs, hands out an approval link or answers as a person.
 - Never let the AI approve or sign anything, close or lock a month, or record an expert's approval.
 - Never post into a month that is not open; corrections follow D3.17 on the reviewer's instruction.
 - Never let a workpaper built on a reported figure be signed. A spreadsheet export's figures are reported until the reviewer confirms the export is the client's books as of its date.

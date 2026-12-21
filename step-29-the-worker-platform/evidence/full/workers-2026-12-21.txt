@@ -1,0 +1,36 @@
+ RUN  v4.1.12 ~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product
+NOSENTRY SQLite alarm overdue, running despite AlarmManager mismatch; scheduledTime = 1797864877.433s; localAlarmTime = 1797864877.479s; currentTime = 1797864877.579902s; actorId = 3dac6994ee35d3a118a0cec6e0de45ecb333ba2168ef6e02f26fc224827b24c1
+NOSENTRY SQLite alarm overdue, running despite AlarmManager mismatch; scheduledTime = 1797864878.129s; localAlarmTime = 1797864878.166s; currentTime = 1797864878.251648s; actorId = c310c82601b00d2f9dd1a30fd0b02c4f0ef452c576fd8da264f775719ff365fb
+NOSENTRY SQLite alarm overdue, running despite AlarmManager mismatch; scheduledTime = 1797864878.336s; localAlarmTime = 1797864878.355s; currentTime = 1797864878.376424s; actorId = 7d90d4409666af6719de83eb184077d1ca1e9ef95c4d6562a45c29d53ef24e1d
+An RPC result was not disposed properly. One of the RPC calls you made expects you to call dispose() on the return value, but you didn't do so. You cannot rely on the garbage collector for this because it may take arbitrarily long before actually collecting unreachable objects.
+An RPC result was not disposed properly. One of the RPC calls you made expects you to call dispose() on the return value, but you didn't do so. You cannot rely on the garbage collector for this because it may take arbitrarily long before actually collecting unreachable objects.
+An RPC result was not disposed properly. One of the RPC calls you made expects you to call dispose() on the return value, but you didn't do so. You cannot rely on the garbage collector for this because it may take arbitrarily long before actually collecting unreachable objects.
+stack: 105db40ff
+stack: 105db40ff
+stack: 105db40ff
+stack: 105db40ff
+stack: 105db40ff
+stack: 105db40ff
+stack: 105db40ff
+stack: 105db40ff
+NOSENTRY SQLite alarm overdue, running despite AlarmManager mismatch; scheduledTime = 1797864901.029s; localAlarmTime = 1797864901.066s; currentTime = 1797864901.081084s; actorId = 9cbf2a48e74dbeb5f537c8918c66124e7842befa6f5412fb4bdf23961f2181d3
+An RPC result was not disposed properly. One of the RPC calls you made expects you to call dispose() on the return value, but you didn't do so. You cannot rely on the garbage collector for this because it may take arbitrarily long before actually collecting unreachable objects.
+stack: 1046d00ff
+stack: 1046d00ff
+stack: 1046d00ff
+NOSENTRY SQLite alarm overdue, running despite AlarmManager mismatch; scheduledTime = 1797864954.587s; localAlarmTime = 1797864954.876s; currentTime = 1797864955.632724s; actorId = b36d5d26072697786952e5d8b523283e44b62aa125768c5e2d2e68fd9a44ef08
+NOSENTRY SQLite alarm overdue, running despite AlarmManager mismatch; scheduledTime = 1797864972.596s; localAlarmTime = 1797864972.644s; currentTime = 1797864972.708872s; actorId = bd06f2d0128fdde6a2a70be6970664df515dccd94d5c471047f925cfd72898e6
+stack: 10205c0ff
+stack: 10205c0ff
+stack: 10205c0ff
+stack: 10205c0ff
+NOSENTRY SQLite alarm overdue, running despite AlarmManager mismatch; scheduledTime = 1797864984.738s; localAlarmTime = 1797864984.749s; currentTime = 1797864984.762745s; actorId = f34490f017092b71813dd315c213703f1cb4d8b7ab75018f5f15522d6af602b9
+stack: 10205c0ff
+stack: 10205c0ff
+NOSENTRY SQLite alarm overdue, running despite AlarmManager mismatch; scheduledTime = 1797864997.451s; localAlarmTime = 1797864997.459s; currentTime = 1797864997.459278s; actorId = 1fe72c69be7ad19f8268c72114f1d614dd9ad7db601f18073c6a7b5e03e039ec
+NOSENTRY SQLite alarm overdue, running despite AlarmManager mismatch; scheduledTime = 1797864998.379s; localAlarmTime = 1797864998.39s; currentTime = 1797864998.398144s; actorId = 1c45973d09f1a8827ff5080a8cd4aafeede8fa43c4c838d1644904744f977940
+ Test Files  108 passed (108)
+      Tests  1564 passed (1564)
+   Start at  19:54:17
+   Duration  169.40s (transform 33.55s, setup 0ms, import 736.49s, tests 277.68s, environment 19ms)
+exit 0

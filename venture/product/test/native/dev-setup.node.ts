@@ -72,6 +72,9 @@ describe("setting up a database for step 20", () => {
       "the feedback intake (step 26): added",
       // Step 26 (the founder's yes of 20 December 2026): bringing a client's month in as one package.
       "bringing a client's month in (step 26): added",
+      // Step 29: the routing report's columns, then company keys.
+      "who made each model call, and why it was handed over (step 29): added",
+      "company keys for the public API (step 29): added",
       made(d, NAMES.worker),
       made(d, NAMES.auth),
     ]);

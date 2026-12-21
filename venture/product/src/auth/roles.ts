@@ -73,6 +73,8 @@ export const CAN = {
   // package as the client's books. Defaults the founder may change; the door and the database check them again.
   import_month: ["owner", "admin", "preparer"],
   confirm_source: ["reviewer"],
+  // Step 29 (docs/platform-policy.md sections 5 and 6): company keys and webhook addresses for the firm's own software.
+  manage_company_api: ["owner"],
 } as const satisfies Record<string, readonly FirmRole[]>;
 
 export type Action = keyof typeof CAN;

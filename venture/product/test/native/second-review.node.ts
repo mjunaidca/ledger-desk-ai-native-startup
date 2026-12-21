@@ -69,7 +69,7 @@ describe("a month that was asked for and could not start", () => {
     const sent: unknown[] = [];
     const bindings = {
       RECORDS_DB: { connectionString: db.connectionStringFor("ledger_worker_second") },
-      COORDINATOR: { idFromName: (name: string) => name, get: () => ({ dueClients: async () => [] }) },
+      COORDINATOR: { idFromName: (name: string) => name, get: () => ({ readyList: async () => [], dueClients: async () => [] }) },
       MONTH_EVENTS: { sendBatch: async (m: Iterable<{ body: unknown }>) => void sent.push(...[...m].map((x) => x.body)), send: async () => undefined },
     };
     await runSchedule(bindings as unknown as Env, new Date("2027-01-05T12:00:00.000Z"));

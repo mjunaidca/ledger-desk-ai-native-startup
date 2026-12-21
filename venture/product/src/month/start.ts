@@ -94,7 +94,7 @@ export async function startMonthIn(env: Pick<Env, "COORDINATOR" | "MONTHLY_CLOSE
   try {
     const result = await startMonth(
       {
-        mayStart: () => co.mayStart(),
+        mayStart: () => co.mayStartMonth(),
         lock: (k, holder) => co.acquire(k.clientId, k.month, holder),
         unlock: (k, holder) => co.release(k.clientId, k.month, holder),
         caseFile,

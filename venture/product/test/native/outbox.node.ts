@@ -107,7 +107,7 @@ describe("the scheduled run picks up what was left unsent", () => {
     const sent: unknown[] = [];
     const bindings = {
       RECORDS_DB: { connectionString: db.connectionStringFor("ledger_worker_outbox") },
-      COORDINATOR: { idFromName: (name: string) => name, get: () => ({ dueClients: async () => { throw new Error("the schedule's other half is down"); } }) },
+      COORDINATOR: { idFromName: (name: string) => name, get: () => ({ readyList: async () => [], dueClients: async () => { throw new Error("the schedule's other half is down"); } }) },
       MONTH_EVENTS: { sendBatch: async () => undefined, send: async (m: unknown) => void sent.push(m) },
     };
     // The months that are due cannot be read. The announcements go all the same, and the run is reported as failed.

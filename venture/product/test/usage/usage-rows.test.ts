@@ -13,6 +13,8 @@ import { openItemsOf } from "../../src/month/end-state";
 import type { CloseWorker as CloseWorkerClass, ModelCall } from "../../src/worker/close-worker";
 import { CLIENT_1, MONTH, REVIEWER } from "../kit";
 import { ANSWERED, loaded, monthlyClose, SCRIPT } from "../month-kit";
+/** Step 29: the router hands every request to Pi's recorded answers. */
+const RECORDED_ONLY = [{ id: "recorded-claude", host: "anthropic", status: "active", contextLimit: 1_000_000, priceIn: 0, priceOut: 0, dataClasses: ["personal"], passed: ["chat", "prepare_month"] }];
 
 const ASK = Object.keys(SCRIPT)[0]!;
 const MODEL = "claude-sonnet-5-5"; // $2 per million input tokens (src/prices.ts)
@@ -313,7 +315,7 @@ describe("the firm's spending and its usage rows agree", () => {
     return runInDurableObject(stub, async (o, state) => {
       const w = o as unknown as { modelCalls(): Promise<ModelCall[]>; askNow(input: { text: string; requestId: string }): Promise<unknown>; ask: CloseWorkerClass["ask"] };
       state.storage.kv.put("live-model", MODEL);
-      state.storage.kv.put("live-model-set", true);
+      Object.assign(o, { registryRows: RECORDED_ONLY, providerOf: () => "recorded" });
       let asked = false;
       w.modelCalls = async (): Promise<ModelCall[]> =>
         plan.flatMap((c, i) => (asked || c.requestId !== requestId ? [{ callId: `metered-${i}`, requestId: c.requestId, model: MODEL, provider: "anthropic", input: c.input, output: 0, cacheRead: 0, cacheWrite: 0, at: "2026-12-05T09:00:00.000Z" }] : []));

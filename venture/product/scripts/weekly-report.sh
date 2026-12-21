@@ -3,6 +3,7 @@
 # job and the share of jobs accepted without correction. Read only, as the usage_reporter role.
 #   zsh scripts/weekly-report.sh                     the last full week (Monday to Monday, UTC)
 #   zsh scripts/weekly-report.sh --week 2026-12-07   the week starting that Monday
+#   zsh scripts/weekly-report.sh --routing           step 29: calls and cost by worker, model, work and data, and hand-overs
 #   zsh scripts/weekly-report.sh --json              the same, as JSON
 # The connection string is the database owner's (the role the migration made a member of usage_reporter). Give it in
 # REPORT_URL, or paste it when asked; it is never shown, written to a file or kept in your history.

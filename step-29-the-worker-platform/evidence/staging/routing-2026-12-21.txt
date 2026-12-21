@@ -1,0 +1,8 @@
+Routing report, week of 2026-12-21 (Monday to Monday, UTC). Sample clients and rehearsals are included.
+| Worker | Model | Work | Data | Calls | Tokens in | Tokens out | Cost |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| close v1 | claude-sonnet-5-5 | chat | personal | 17 | 159454 | 3206 | 0.088674 USD |
+| close v1 | claude-sonnet-5-5 | prepare_month | personal | 7 | 48524 | 2551 | 0.069757 USD |
+| not recorded | claude-sonnet-5-5 | not recorded | not recorded | 3 | 19936 | 1195 | 0.032680 USD |
+Total: 27 calls, 0.191111 USD
+Hand-overs: none.

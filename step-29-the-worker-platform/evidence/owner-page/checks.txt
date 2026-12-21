@@ -1,0 +1,12 @@
+PASS the owner sees the panel
+PASS the new key is shown once, to copy
+PASS it asked for the chosen client, read only, with a passkey touch and no firm
+PASS then it is gone from the page
+PASS an address is added and its signing secret shown once
+PASS a key can be cancelled
+PASS month work can be paused
+PASS and a reviewer lets it go on
+PASS a preparer may pause month work
+PASS a preparer sees no keys
+PASS and is told a reviewer lets it go on
+All passed.

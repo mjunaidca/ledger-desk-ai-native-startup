@@ -273,6 +273,19 @@ async function logged<T extends { failed: boolean }>(c: Connection, what: string
   }
 }
 
+/**
+ * Step 29: one shared tool for the public API (src/api/public.ts), run and counted exactly as the connector's are. The
+ * usage row's `what` is the tool's name after "api:", so the firm's software and its people's AI apps are told apart.
+ */
+export async function runForSoftware(c: Connection, def: ToolDef, args: Record<string, unknown>) {
+  const { result } = await logged(c, `api:${def.name}`, async (_id, job) => {
+    const r = await run(c, def, args, job);
+    return { failed: failed(r), result: r };
+  });
+  if (result.invalid) return { status: "invalid" as const, returned: result.text, notes: [], next: null };
+  return { status: failed(result) ? ("refused" as const) : ("ok" as const), returned: result.text, notes: result.facts.filter((f) => !f.unlessLater && !result.text.includes(f.say)).map((f) => f.say), next: result.next ?? null };
+}
+
 const MONTH_SCREEN = "ui://ledger-desk/month.html";
 const FIRM_SCREEN = "ui://ledger-desk/firm.html";
 /** Which tool shows which screen (step 22). A tool with no screen answers in text only. */

@@ -1,0 +1,38 @@
+
+ RUN  v4.1.12 ~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product
+
+ ❯ test/native/routing.node.ts (0 test)
+ ❯ test/native/api-keys.node.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/native/api-keys.node.ts [ test/native/api-keys.node.ts ]
+Error: Cannot find module '../../src/platform/postgres-api-keys' imported from ~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/test/native/api-keys.node.ts
+ ❯ test/native/api-keys.node.ts:8:1
+      6| import type { Caller } from "../../src/dsor/types";
+      7| import { apiKeys, hashKey } from "../../src/platform/api-keys";
+      8| import { postgresKeyStore } from "../../src/platform/postgres-api-keys…
+       | ^
+      9| import { firmSeed } from "../kit";
+     10| import { postgresStore } from "../../src/dsor/records/postgres-store";
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  test/native/routing.node.ts [ test/native/routing.node.ts ]
+Error: Cannot find module '../../src/usage/routing-report' imported from ~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/test/native/routing.node.ts
+ ❯ test/native/routing.node.ts:6:1
+      4| import { afterEach, describe, expect, it } from "vitest";
+      5| import { setUpDatabase } from "../../src/db/dev-setup";
+      6| import { routingText, runRoutingReport } from "../../src/usage/routing…
+       | ^
+      7| import { writeUsage } from "../../src/usage/postgres-usage";
+      8| import type { UsageBatch } from "../../src/usage/usage";
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  no tests
+   Start at  17:53:41
+   Duration  1.67s (transform 144ms, setup 0ms, import 0ms, tests 0ms, environment 0ms)
+

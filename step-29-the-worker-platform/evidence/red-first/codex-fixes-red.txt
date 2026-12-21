@@ -1,0 +1,291 @@
+
+ RUN  v4.1.12 ~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product
+
+
+ RUN  v4.1.12 ~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product
+
+ ❯ test/native/api-keys.node.ts (7 tests | 1 failed) 1897ms
+     × a key's clients are fixed when it is made: our own database user cannot add one later 238ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/native/api-keys.node.ts > company keys in the database > a key's clients are fixed when it is made: our own database user cannot add one later
+AssertionError: promise resolved "{ ok: false, …(1) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "error": "insert or update on table \"door_api_key_clients\" violates foreign key constraint \"door_api_key_clients_firm_id_client_id_fkey\"",
++   "ok": false,
+  }
+
+ ❯ test/native/api-keys.node.ts:56:149
+     54|     const a = await make("firm-a", "client-a");
+     55|     await d.ownerPool.query("INSERT INTO door_clients (firm_id, client…
+     56|     await expect(d.asAppOfFirm("INSERT INTO door_api_key_clients (firm…
+       |                                                                                                                                                     ^
+     57|   });
+     58|   it("an owner sees only their own firm's keys, and never a hash", asy…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (7)
+   Start at  18:28:09
+   Duration  3.76s (transform 293ms, setup 0ms, import 386ms, tests 1.90s, environment 0ms)
+
+ ❯ test/platform/public-api.test.ts (16 tests | 4 failed) 47ms
+     × gives a firm's software its finished month 14ms
+     × a viewer's key never gets the case file's own records, only where the month stands and its balances 2ms
+     × input the tool cannot take is an error of the call (400), not an answer 6ms
+     × a month whose change was saved late, with an earlier time, is still told, and nothing is told twice 0ms
+stdout | test/platform/routing-live.test.ts > the router in the worker > a month whose models are all down stops and says why, and never goes on as prepared
+{"event":"month_ask","firm":"firm-tmxxb8uje4","ms":15,"outcome":"done","correlation":"month-a231a63225ba5e4c48708e1cb5af193d"}
+
+stdout | test/platform/routing-live.test.ts > the router in the worker > a month whose models are all down stops and says why, and never goes on as prepared
+{"event":"month_ask","firm":"firm-tmxxb8uje4","ms":7,"outcome":"stopped","correlation":"month-a231a63225ba5e4c48708e1cb5af193d"}
+
+stdout | test/platform/routing-live.test.ts > the router in the worker > a month whose models are all down stops and says why, and never goes on as prepared
+{"event":"month_step","firm":"firm-tmxxb8uje4","step":"record-started","ms":1,"outcome":"ok","correlation":"month-a231a63225ba5e4c48708e1cb5af193d"}
+
+stdout | test/platform/routing-live.test.ts > the router in the worker > a month whose models are all down stops and says why, and never goes on as prepared
+{"event":"month_step","firm":"firm-tmxxb8uje4","step":"note-preparation","ms":1,"outcome":"halt:stopped","correlation":"month-a231a63225ba5e4c48708e1cb5af193d"}
+
+stdout | test/platform/routing-live.test.ts > the router in the worker > a month whose models are all down stops and says why, and never goes on as prepared
+{"event":"month_step","firm":"firm-tmxxb8uje4","step":"prepare-entries","ms":1,"outcome":"ok","correlation":"month-a231a63225ba5e4c48708e1cb5af193d"}
+
+stdout | test/platform/routing-live.test.ts > what was there before step 29 > a conversation already marked live by the old code goes through the router too
+{"event":"chat_turn","firm":"firm-tmxxb8ukx5","ms":16,"outcome":"done","correlation":"5824ff18-4c4a-4725-a0ab-0ce2c21c1f49"}
+
+stdout | test/platform/routing-live.test.ts > what was there before step 29 > a conversation already marked live by the old code goes through the router too
+{"event":"chat_turn","firm":"firm-tmxxb8ukx5","ms":10,"outcome":"done","correlation":"c7c57f7c-885b-48a2-b241-108454fcd815"}
+
+stdout | test/platform/routing-live.test.ts > what was there before step 29 > a run that ended without finishing is told as stopped, never as done
+{"event":"month_ask","firm":"firm-tmxxb8um96","ms":18,"outcome":"done","correlation":"month-34ffc72639330d66a132611ce55b6ae5"}
+
+stdout | test/platform/routing-live.test.ts > what was there before step 29 > a run that ended without finishing is told as stopped, never as done
+{"event":"month_ask","firm":"firm-tmxxb8um96","ms":3,"outcome":"done","correlation":"month-34ffc72639330d66a132611ce55b6ae5"}
+
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+ ❯ test/platform/routing-live.test.ts (18 tests | 4 failed) 747ms
+     × a month whose models are all down stops and says why, and never goes on as prepared 56ms
+     × a conversation already marked live by the old code goes through the router too 48ms
+     × a run that ended without finishing is told as stopped, never as done 39ms
+     × a voice note is not sent to a model when there is no gateway 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/platform/public-api.test.ts > the public API > gives a firm's software its finished month
+AssertionError: expected { status: 200, body: { …(4) } } to match object { status: 200, …(1) }
+(5 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "body": {
++     "facts": [
++       {
++         "body": {
++           "amount": "4242.42",
++           "note": "SECRET NOTE",
++         },
++         "kind": "claim",
++         "origin": "reported",
++       },
++     ],
++     "instructions": [],
++     "matter": {
+        "state": "finished",
++     },
++     "waitingFor": null,
+    },
+    "status": 200,
+  }
+
+ ❯ test/platform/public-api.test.ts:66:77
+     64|     const w = await world();
+     65|     const { key } = await w.make(FIRM_A, "viewer");
+     66|     expect(await w.call("GET", `/api/v1/months/${CLIENT_1}/${MONTH}`, …
+       |                                                                             ^
+     67|     expect(new Set(w.reached)).toEqual(new Set([FIRM_A]));
+     68|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  test/platform/public-api.test.ts > the public API > a viewer's key never gets the case file's own records, only where the month stands and its balances
+AssertionError: expected { matter: { state: 'finished' }, …(3) } to match object { clientId: 'client-1', …(4) }
+(5 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "balances": Any<String>,
+-   "clientId": "client-1",
+-   "month": "2026-11",
++   "facts": [
++     {
++       "body": {
++         "amount": "4242.42",
++         "note": "SECRET NOTE",
++       },
++       "kind": "claim",
++       "origin": "reported",
++     },
++   ],
++   "instructions": [],
++   "matter": {
+      "state": "finished",
+-   "status": StringContaining "2026-11",
++   },
++   "waitingFor": null,
+  }
+
+ ❯ test/platform/public-api.test.ts:74:23
+     72|       const { key } = await w.make(FIRM_A, scope);
+     73|       const r = await w.call("GET", `/api/v1/months/${CLIENT_1}/${MONT…
+     74|       expect(r!.body).toMatchObject({ clientId: CLIENT_1, month: MONTH…
+       |                       ^
+     75|       expect(JSON.stringify(r!.body)).not.toMatch(/SECRET NOTE|4242/);
+     76|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  test/platform/public-api.test.ts > the public API > input the tool cannot take is an error of the call (400), not an answer
+AssertionError: expected { status: 200, body: { …(4) } } to match object { status: 400, body: { …(1) } }
+(4 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "body": {
+-     "error": StringContaining "month",
++     "next": null,
++     "notes": [],
++     "returned": "The input was not valid: month: Invalid string: must match pattern /^\\d{4}-\\d{2}$/",
++     "status": "ok",
+    },
+-   "status": 400,
++   "status": 200,
+  }
+
+ ❯ test/platform/public-api.test.ts:83:112
+     81|     const w = await world();
+     82|     const { key } = await w.make(FIRM_A, "viewer");
+     83|     expect(await w.call("POST", "/api/v1/tools/month_status", key, { c…
+       |                                                                                                                ^
+     84|   });
+     85|   it("the same key gets nothing of another firm, whatever the call nam…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  test/platform/public-api.test.ts > close.ready, from the month's own changes > a month whose change was saved late, with an earlier time, is still told, and nothing is told twice
+AssertionError: expected [ 'client-1' ] to deeply equal [ 'client-1', 'client-2' ]
+
+- Expected
++ Received
+
+  [
+    "client-1",
+-   "client-2",
+  ]
+
+ ❯ test/platform/public-api.test.ts:210:17
+    208|     await round();
+    209|     await round();
+    210|     expect(got).toEqual([CLIENT_1, CLIENT_2]);
+       |                 ^
+    211|   });
+    212|   it("a new address hears nothing from before it was added, and a long…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  test/platform/routing-live.test.ts > the router in the worker > a month whose models are all down stops and says why, and never goes on as prepared
+AssertionError: expected true to be undefined
+
+- Expected:
+undefined
+
++ Received:
+true
+
+ ❯ test/platform/routing-live.test.ts:94:83
+     92|     expect(told.halt).toMatchObject({ state: "stopped", reason: expect…
+     93|     // Started again by a reviewer, the preparation is done again: a f…
+     94|     expect((await coordinator(l.key.firmId).work(l.key, "prepare-entri…
+       |                                                                                   ^
+     95|     await l.co.standIn("setState", [l.key, "stopped", new Date().toISO…
+     96|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  test/platform/routing-live.test.ts > what was there before step 29 > a conversation already marked live by the old code goes through the router too
+AssertionError: expected { status: 'done', …(1), …(1) } to match object { status: 'stopped' }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "status": "stopped",
++   "status": "done",
+  }
+
+ ❯ test/platform/routing-live.test.ts:105:37
+    103|     await runInDurableObject(c.stub, async (_o, state) => void state.s…
+    104|     const before = (await callsOf(l)).length;
+    105|     expect(await c.ask("hi", "q1")).toMatchObject({ status: "stopped" …
+       |                                     ^
+    106|     expect((await callsOf(l)).length).toBe(before);
+    107|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  test/platform/routing-live.test.ts > what was there before step 29 > a run that ended without finishing is told as stopped, never as done
+AssertionError: expected 'The worker could not answer.' to match /^Not prepared: /
+
+- Expected:
+/^Not prepared: /
+
++ Received:
+"The worker could not answer."
+
+ ❯ test/platform/routing-live.test.ts:112:75
+    110|     const c = await on(l, [row("recorded-claude")], "month");
+    111|     await runInDurableObject(c.stub, async (o) => void Object.assign(o…
+    112|     expect(await c.w.askForMonth(l.key, { text: "hi", requestId: "q1" …
+       |                                                                           ^
+    113|   });
+    114|   it("a voice note is not sent to a model when there is no gateway", a…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  test/platform/routing-live.test.ts > what was there before step 29 > a voice note is not sent to a model when there is no gateway
+TypeError: voiceToWords is not a function
+ ❯ test/platform/routing-live.test.ts:117:18
+    115|     let ran = 0;
+    116|     const ai = { run: async () => (ran++, { text: "hello" }) } as unkn…
+    117|     await expect(voiceToWords({ AI: ai } as Env)(new Uint8Array([1]), …
+       |                  ^
+    118|     expect(ran).toBe(0);
+    119|     expect(await voiceToWords({ AI: ai, AI_GATEWAY: "g" } as Env)(new …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  8 failed | 26 passed (34)
+   Start at  18:28:09
+   Duration  10.16s (transform 5.03s, setup 0ms, import 11.17s, tests 794ms, environment 0ms)
+

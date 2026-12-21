@@ -40,6 +40,9 @@ export const PARTS = [
   // Step 26 (the founder's yes of 20 December 2026): a client's month brought in as one checked package, by one
   // function, with each file's fingerprint, who and when. Its marker is the function the Worker may call.
   { name: "bringing a client's month in (step 26)", file: "src/import/schema.sql", marker: "SELECT to_regclass('public.door_import_files') IS NOT NULL AND has_function_privilege('ledger_app', 'public.import_client_month(text, text, jsonb, jsonb, jsonb)', 'EXECUTE') AS there" },
+  // Step 29: who made each model call, for what, over which data, and why it was handed over; then company keys.
+  { name: "who made each model call, and why it was handed over (step 29)", file: "src/usage/routing.sql", marker: "SELECT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'usage_fallback_has_reason') AS there" },
+  { name: "company keys for the public API (step 29)", file: "src/platform/api-keys.sql", marker: "SELECT CASE WHEN to_regprocedure('public.api_key_by_hash(text)') IS NULL THEN false ELSE has_function_privilege('ledger_app', 'public.api_key_by_hash(text)', 'EXECUTE') END AS there" },
 ] as const;
 
 /**

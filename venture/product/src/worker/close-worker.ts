@@ -17,7 +17,7 @@ import { DurableObject } from "cloudflare:workers";
 import { createModels } from "@earendil-works/pi-ai/models";
 import { fauxAssistantMessage, fauxProvider, fauxText, fauxToolCall, InMemoryCredentialStore } from "@earendil-works/pi-ai";
 import { anthropicProvider } from "@earendil-works/pi-ai/providers/anthropic";
-import { checkLiveModel } from "../prices";
+import { checkLiveModel, PRICES_PER_MTOK } from "../prices";
 import { createRegistry, defineExtension, GenerationTask, Harness, hook, type ToolRegistration } from "@earendil-works/pi-durable";
 import { PiHarness } from "agents/harness/pi";
 import { Lifecycle } from "agents/lifecycle";
@@ -26,18 +26,29 @@ import { type Meter, type RecordsConnection, recordsOver } from "../db/records-c
 import { admittedRules } from "../rules/admitted";
 import { createDoorAndSettler } from "../dsor/door";
 import type { Caller, Door } from "../dsor/types";
-import { type Fact, MONTH_TOOLS, PERSON_TOOLS, runTool, type ToolContext, type ToolResult } from "../tools/index";
+import { type Fact, runTool, type ToolContext, type ToolDef, type ToolResult, TOOLS } from "../tools/index";
+import { type Action, authorize } from "../platform/contract";
+import { DEFINITIONS } from "../platform/definitions";
+import { fitMessages, tokensOf } from "../platform/context";
+import { throughGateway } from "../platform/gateway";
+import { MODEL_REGISTRY } from "../platform/models";
+import { route } from "../platform/router";
+import type { Activity, Assignment, DataClass, ModelRow, Place } from "../platform/types";
 import { startMonthAs, startMonthIn } from "../month/start";
 import { proveMonth } from "../prove/prove";
 import type { CloseRecord, CloseReply, CloseScript, CloseWorker as CloseWorkerSurface, DevWorld } from "./contract";
 import { type DevState, openDevWorld, sharedDevWorld } from "./dev-world";
 import type { MonthKey, SharedAnswer } from "../month/contract";
+import { NOT_PREPARED } from "../month/prepare";
 import { aboutMonth } from "../month/for-person";
 import { documentBlocks } from "./document-blocks";
 import { CLOSE_INSTRUCTIONS } from "./instructions";
 import { type CallIn, costMicros, type EntryLink, type JobKind, type JobRow, logJob, monthJobId } from "../usage/usage";
 import { type FeedbackStore, memoryFeedback } from "../feedback/feedback";
 import { postgresFeedback } from "../feedback/postgres-feedback";
+
+/** A reply, and whether nothing was asked of the worker or no allowed model answered (step 29). */
+type Told = CloseReply & { notDone?: true };
 
 /** One model call, as Pi stored it in the transcript (step 25). */
 export interface ModelCall {
@@ -81,11 +92,16 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
       // Live runs: Claude through the key in the environment (never in code). Tests: the recorded provider only.
       const credentials = new InMemoryCredentialStore();
       // A real firm's month and chat (MONTH_MODEL=live) use the same key; LIVE_RUNS stays for the founder's own computer.
-      const key = this.env.LIVE_RUNS === "on" || this.env.MONTH_MODEL === "live" ? this.env.ANTHROPIC_API_KEY : undefined;
+      const onOwnComputer = this.env.LIVE_RUNS === "on";
+      const key = onOwnComputer || this.env.MONTH_MODEL === "live" ? this.env.ANTHROPIC_API_KEY : undefined;
       if (key) await credentials.modify("anthropic", async () => ({ type: "api_key", key }));
       const models = createModels({ credentials });
       models.setProvider(this.faux.provider);
-      if (key) models.setProvider(anthropicProvider());
+      // Step 29: a real firm's calls go through AI Gateway and no other way. Without the gateway there is no provider,
+      // so the worker says no model is available. Only the founder's own live runs, on made-up data, go direct.
+      if (key && this.env.AI && this.env.AI_GATEWAY) {
+        models.setProvider(throughGateway({ ai: this.env.AI, gateway: this.env.AI_GATEWAY, about: () => ({ job: this.jobNow ?? "unknown", worker: "close" }) }));
+      } else if (key && onOwnComputer) models.setProvider(anthropicProvider());
       return Harness.open(storage, instrument({ models, registry: this.registry }), context);
     },
     defaults: { model: { provider: "recorded", id: "recorded-claude" }, maxTurns: 8 },
@@ -167,8 +183,9 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
 
   private createRegistry() {
     const registry = createRegistry();
-    // The month's own worker has nobody to talk to, so it gets its own small set; every person gets the same seven.
-    const tools = (this.isMonthsOwn() ? MONTH_TOOLS : PERSON_TOOLS).map((def): ToolRegistration => ({
+    // Step 29: the tools are the ones the worker's definition lists for the place it works in (src/platform/definitions.ts).
+    // A tool that is not listed is not shown, and the contract refuses it below if it is called anyway.
+    const tools = toolsFor(this.place()).map((def): ToolRegistration => ({
       name: def.name,
       description: def.description,
       parameters: z.toJSONSchema(def.input) as object,
@@ -176,6 +193,14 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
       // door with a key saved by api.memo() before the call, so a rerun cannot post twice.
       replay: "safe",
       execute: async (args, api, context) => {
+        // Step 29: the role contract, before anything else, on every call.
+        const refused = await this.refusedByContract({ kind: "tool", name: def.name, ...namedIn(args) });
+        if (refused) {
+          // Kept as a call that never ran, so the reply tells the person in our own words, whatever the model says.
+          const callId = await api.memo<string>("attempt", crypto.randomUUID(), context);
+          this.ctx.storage.sql.exec("INSERT INTO tool_calls (call_id, seq, name, runs, finished, facts) VALUES (?, (SELECT coalesce(max(seq), 0) + 1 FROM tool_calls), ?, 0, 1, ?) ON CONFLICT DO NOTHING", callId, def.name, JSON.stringify([{ kind: "refused", say: refused.say }] satisfies Fact[]));
+          return { output: [{ type: "text", text: `${refused.say} Do not try it again; say what could not be done.` }], details: { callId } };
+        }
         const month = this.setting<MonthKey>("month");
         if (month && def.name === "start_month") return { output: [{ type: "text", text: "This month has already started. It proves, asks for approval and posts by itself; ask what needs you to see where it is." }] };
         // A conversation bound to one client's month (askAsIn) acts on that desk only, whatever the model names.
@@ -224,7 +249,7 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
           ...(running && !this.isMonthsOwn() ? { drafted: running.drafted } : {}),
           // C+: a person starts the month's Workflow from the chat; the role and assignment are read again first.
           feedback: this.feedback(),
-          ...(!month && this.env.MONTHLY_CLOSE ? { startMonth: (clientId: string, m: string) => startMonthAs({ store: w.store, start: (key, by) => startMonthIn(this.env, key, by) }, this.speaker() ?? w.world.conversationCaller, clientId, m) } : {}),
+          ...(!month && this.env.MONTHLY_CLOSE ? { startMonth: async (clientId: string, m: string) => (await this.refusedByContract({ kind: "process", name: "monthly-close" })) ? { started: false as const, reason: "not_allowed" as const } : startMonthAs({ store: w.store, start: (key, by) => startMonthIn(this.env, key, by) }, this.speaker() ?? w.world.conversationCaller, clientId, m) } : {}),
         };
         const result: ToolResult = await runTool(def, ctx, args);
         this.ctx.storage.kv.put(`result:${attemptId}`, result.text);
@@ -233,7 +258,7 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
       },
     }));
     registry.install({ name: "ledger-desk-close", sections: [{ key: "role", render: () => CLOSE_INSTRUCTIONS, tag: false }], tools } as never);
-    registry.install(defineExtension({ name: "ledger-desk-pdf", hooks: [hook(GenerationTask, { beforeProviderRequest: ({ model, payload }) => (model.api === "anthropic-messages" ? { payload: documentBlocks(payload) } : undefined) })] }));
+    registry.install(defineExtension({ name: "ledger-desk-pdf", hooks: [hook(GenerationTask, { beforeRequest: ({ messages }) => this.withinBudget(messages), beforeProviderRequest: ({ model, payload }) => (model.api === "anthropic-messages" ? { payload: documentBlocks(payload) } : undefined) })] }));
     return registry;
   }
 
@@ -242,6 +267,25 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
   /** The worker the month's Workflow asks. What it drafts is the month's own work, so nobody needs telling. */
   private isMonthsOwn(): boolean {
     return (this.ctx.id.name ?? "").startsWith("month:");
+  }
+  private place(): Place {
+    return this.isMonthsOwn() ? "month" : "chat";
+  }
+  /**
+   * Step 29: why the worker may not do this, if it may not. The work it is doing is the assignment the firm's
+   * coordinator gave it, kept here by our own code; the model's words only say what it asks for. With no assignment
+   * nothing is allowed. The coordinator is asked each time, so a worker paused in the middle stops at its next tool.
+   */
+  private async refusedByContract(action: Action): Promise<{ say: string } | undefined> {
+    const a = this.setting<Assignment>("assignment");
+    if (!a) return { say: "Refused: this work was not given to the worker. Nothing was done." };
+    const definition = DEFINITIONS.find((d) => d.worker === a.worker && d.version === a.version);
+    const co = this.coordinatorOf({ firmId: a.firmId, clientId: "", month: "" });
+    const d = !definition ? { allow: false as const, reason: "this version of the worker is not known" } : authorize(a, definition, action);
+    const now = d.allow ? await co.mayAct(a) : d;
+    if (now.allow) return undefined;
+    await co.refuseAction(a, action.name, now.reason);
+    return { say: `Refused: ${now.reason}. Nothing was done.` };
   }
   /** Why this month takes no entry from here, if it does not. */
   private async refusedByMonth(month: MonthKey, args: unknown): Promise<string | undefined> {
@@ -261,7 +305,8 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
       this.useLiveModelIfSet();
       this.ctx.storage.kv.put("dev-world", world);
     }
-    return (await this.ask(input)).answer;
+    const reply = await this.askAndSay(input);
+    return reply.notDone ? `${NOT_PREPARED}${reply.answer}` : reply.answer;
   }
 
   /**
@@ -303,6 +348,11 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
   }
 
   async ask(input: { text: string; requestId: string }): Promise<CloseReply> {
+    const { notDone: _ours, ...reply } = await this.askAndSay(input);
+    return reply;
+  }
+  /** As ask, and whether the worker could not work at all, which a month must know before it goes on (step 29). */
+  private async askAndSay(input: { text: string; requestId: string }): Promise<Told> {
     // Step 25: one request is one job, with one correlation ID on its usage rows and its log line.
     const job = await this.jobFor(input.requestId);
     const started = Date.now();
@@ -312,15 +362,24 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
     const owed = await this.sendUsage(input.requestId);
     if (owed) {
       line("not_counted");
-      return { status: "stopped", answer: "This firm's spending could not be counted just now, so nothing was done. Try again in a minute." };
+      return { status: "stopped", answer: "This firm's spending could not be counted just now, so nothing was done. Try again in a minute.", notDone: true };
     }
     const closed = await this.spendingClosed();
     if (closed) {
       line("budget_closed");
-      return { status: "stopped", answer: closed };
+      return { status: "stopped", answer: closed, notDone: true };
     }
-    await this.useLiveModelOnce();
-    let reply: CloseReply | undefined;
+    const firmId = this.firmOf();
+    if (firmId) {
+      // Step 29: the request is one assignment, with its job's own correlation ID.
+      const given = await this.coordinatorOf({ firmId, clientId: "", month: "" }).assignWork(firmId, { id: `${this.ctx.id.toString()}:${input.requestId}`, worker: "close", place: this.place(), clientId: job.clientId, month: job.month, correlationId: job.correlationId });
+      if (!given.ok) {
+        line("not_assigned");
+        return { status: "stopped", answer: `The worker is paused or cannot take this work (${given.reason}), so nothing was done. A reviewer can let it go on.`, notDone: true };
+      }
+      this.ctx.storage.kv.put("assignment", given.assignment);
+    }
+    let reply: Told | undefined;
     try {
       this.jobNow = job.correlationId;
       reply = await this.askNow(input);
@@ -409,8 +468,10 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
         callId: c.callId, correlationId: job.correlationId, jobKind: job.kind, clientId: job.clientId,
         model: c.model, provider: c.provider, tokensIn: c.input, tokensOut: c.output, cacheRead: c.cacheRead, cacheWrite: c.cacheWrite,
         // As before step 25: a conversation on a live model is charged at that model's price; recorded answers cost nothing.
-        costMicros: live ? costMicros(live, c).toString() : "0",
+        costMicros: live ? costMicros(c.model in PRICES_PER_MTOK ? c.model : live, c).toString() : "0",
         currency: "USD", calledAt: c.at,
+        ...this.workOf(job.kind),
+        ...this.handoverOf(c),
       });
     }
     // The entries this conversation's tool calls proposed, each linked to the job of the request that made the call.
@@ -434,6 +495,16 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
     for (const j of newJobs) this.ctx.storage.kv.put(`job:${j.requestId}`, { ...j.job, sent: true });
     return false;
   }
+  /** Step 29: the model that should have answered this call, when another one took over. */
+  private handoverOf(c: ModelCall): { fallbackFrom?: string; fallbackReason?: string } {
+    const h = c.requestId ? this.setting<{ model: string; reason: string }>(`handover:${c.requestId}:${c.model}`) : undefined;
+    return h ? { fallbackFrom: h.model, fallbackReason: h.reason } : {};
+  }
+  /** Step 29: what a call's row says about the work: its worker and version, the kind of work and the kind of data. */
+  private workOf(kind: JobKind): { worker: string; workerVersion: number; activity: Activity; dataClass: DataClass } {
+    const a = this.setting<Assignment>("assignment");
+    return { worker: a?.worker ?? "close", workerVersion: a?.version ?? DEFINITIONS.at(-1)!.version, activity: kind === "month_close" ? "prepare_month" : "chat", dataClass: WORK_DATA };
+  }
   /** In a chat, the door remembers which tool call proposed which entry, so the entry can be linked to the chat's job. */
   private drafting(door: Door, attemptId: string): Door {
     // The month's own job holds every entry of its month that no other job proposed, so its worker links nothing.
@@ -449,26 +520,36 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
     };
   }
 
-  private async askNow(input: { text: string; requestId: string }): Promise<CloseReply> {
-    // The request's ID is kept with its transcript entry, so its own tool calls can be found again
-    // after a restart. Pi reads the text as a user message either way.
-    await this.harness.submit(input.text, { operationId: input.requestId, entry: { kind: "app.request", data: { operationId: input.requestId } } });
-    const r = await this.harness.wait(input.requestId);
+  private async askNow(input: { text: string; requestId: string }): Promise<Told> {
+    this.tooLarge = false;
+    const r = await this.answered(input);
+    if (this.tooLarge) {
+      const before = (await this.factsOf(input.requestId)).map((f) => f.say);
+      return { status: "stopped", answer: [...before, "There is more to read here than the worker may take in at once, so it stopped rather than leave something out. Ask about fewer documents at a time."].join("\n"), notDone: true };
+    }
+    if (!r) {
+      const before = (await this.factsOf(input.requestId)).map((f) => f.say);
+      const none = "No AI model that may see this client's data is answering just now, so nothing was done. Try again in a few minutes.";
+      return { status: "stopped", answer: before.length ? [...before, "Then the AI model stopped answering, so the rest was not done."].join("\n") : none, notDone: true };
+    }
     const facts = await this.factsOf(input.requestId);
     const worst = (kind: Fact["kind"]) => facts.find((f) => f.kind === kind);
     // A note (a break, a question for a person) and a post the door reported change no status.
     const hard = facts.filter((f) => f.kind !== "note");
-    const status: CloseReply["status"] = worst("outcome_unknown") ? "outcome_unknown" : worst("waiting_approval") ? "waiting_approval" : hard.some((f) => !QUIET.has(f.kind)) ? "stopped" : "done";
+    // Pi ended the run without finishing it (too many turns, an error that is not the model's): never told as done.
+    const unfinished = r.status !== "done";
+    const told: CloseReply["status"] = worst("outcome_unknown") ? "outcome_unknown" : worst("waiting_approval") ? "waiting_approval" : hard.some((f) => !QUIET.has(f.kind)) ? "stopped" : "done";
+    const status = unfinished && told === "done" ? "stopped" : told;
     // The facts are written in code. When a tool reported any, they are the whole answer and the
     // model's own sentence is dropped: it cannot be checked, and it may say "sent" when nothing was.
     const modelText = r.status === "done" ? (r.text ?? "") : "";
     // Notes are always in the answer, and the model's sentence stays beside them when nothing else was reported.
     const keepModelText = hard.length === 0;
-    const answer = [...new Set(facts.map((f) => f.say)), ...(keepModelText && modelText ? [modelText, ...(CLAIMS_A_DECISION.test(modelText) ? [CANNOT_DECIDE] : [])] : [])].join("\n") || "The worker could not answer.";
+    const answer = [...new Set(facts.map((f) => f.say)), ...(keepModelText && modelText ? [modelText, ...(CLAIMS_A_DECISION.test(modelText) ? [CANNOT_DECIDE] : [])] : []), ...(unfinished ? ["The worker stopped before it finished."] : [])].join("\n") || "The worker could not answer.";
     const link = facts.find((f) => f.link && !f.proposalId && f.decision !== "sign")?.link;
     const sign = facts.find((f) => f.link && f.decision === "sign")?.link;
     const single = new Map(facts.filter((f) => f.link && f.proposalId).map((f) => [f.proposalId as string, f.link as string]));
-    return { status, answer, ...(link ? { approvalLink: link } : {}), ...(sign ? { signLink: sign } : {}), ...(single.size ? { exceptionLinks: [...single].map(([proposalId, l]) => ({ proposalId, link: l })) } : {}) };
+    return { status, answer, ...(unfinished ? { notDone: true as const } : {}), ...(link ? { approvalLink: link } : {}), ...(sign ? { signLink: sign } : {}), ...(single.size ? { exceptionLinks: [...single].map(([proposalId, l]) => ({ proposalId, link: l })) } : {}) };
   }
 
   async askAs(person: Caller, input: { text: string; requestId: string }): Promise<CloseReply> {
@@ -529,7 +610,7 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
   async record(): Promise<CloseRecord> {
     const pending = await this.harness.pending();
     const w = this.world();
-    const toolRuns = this.ctx.storage.sql.exec<Row>("SELECT name FROM tool_calls ORDER BY seq").toArray().map((r) => String(r.name));
+    const toolRuns = this.ctx.storage.sql.exec<Row>("SELECT name FROM tool_calls WHERE runs > 0 ORDER BY seq").toArray().map((r) => String(r.name));
     const answers = ((await this.harness.messages()) as unknown[]).filter(isFinalAnswer).length;
     return {
       posted: w.books.posted(),
@@ -568,6 +649,8 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
     if (this.env.LIVE_RUNS !== "on" || !this.env.ANTHROPIC_API_KEY) return { ok: false, reason: "Live runs are off: LIVE_RUNS is not on, or there is no key." };
     if (this.setting("dev-world")) return { ok: false, reason: "This conversation is already loaded." };
     this.ctx.storage.kv.put("live-model", checkLiveModel(model));
+    // An eval names the model it measures, so the router does not choose.
+    this.ctx.storage.kv.put("live-model-named", true);
     this.ctx.storage.kv.put("dev-world", world);
     const w = this.world();
     const refused = await this.loadFirm(world);
@@ -579,12 +662,74 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
     }
     return { ok: true };
   }
-  private async useLiveModelOnce(): Promise<void> {
-    const id = this.setting<string>("live-model");
-    if (!id || this.setting("live-model-set")) return;
+  // ---------- step 29: which model answers ----------
+
+  /** The register of models, and which of Pi's providers serves each. Fields, so a test can stand in made-up models. */
+  registryRows: readonly ModelRow[] = MODEL_REGISTRY;
+  providerOf = (m: ModelRow): string => (m.host === "anthropic" ? "anthropic" : "cloudflare-workers-ai");
+  contextBudget = (): number => DEFINITIONS.at(-1)!.places[this.place()].contextTokens;
+
+  /** True once the request being answered needed more than its budget. */
+  private tooLarge = false;
+  /** Leaves out what earlier requests' tools returned when a request would pass the assignment's budget. */
+  private withinBudget<M extends { role?: string; content?: unknown }>(messages: readonly M[]): { messages: M[] } {
+    const fit = fitMessages(messages, this.contextBudget());
+    if (fit.ok) return { messages: fit.messages };
+    // Nothing the work must read is cut in silence. Pi carries on when a hook throws, so the model is asked for one
+    // word instead, and askNow answers in our own words.
+    this.tooLarge = true;
+    return { messages: [{ role: "user", content: [{ type: "text", text: "Reply with the one word: stopped." }], timestamp: Date.now() } as unknown as M] };
+  }
+  /**
+   * Hands the request to the first model the policy allows, and to the next one when that fails. The transcript goes on
+   * as it is, so a tool that ran is not run again. Only the router's list is ever used: a model that may not see the
+   * data, or has not passed this job's tests, is not on it. Returns undefined when no allowed model answered.
+   */
+  private async answered(input: { text: string; requestId: string }): Promise<{ status: string; text?: string } | undefined> {
+    const send = async () => {
+      // The request's ID is kept with its transcript entry, so its own tool calls can be found again
+      // after a restart. Pi reads the text as a user message either way.
+      await this.harness.submit(input.text, { operationId: input.requestId, entry: { kind: "app.request", data: { operationId: input.requestId } } });
+      return this.harness.wait(input.requestId);
+    };
+    const live = this.setting<string>("live-model");
+    // Recorded answers in tests. A conversation from before step 29 is routed like any other.
+    if (!live) return send();
+    const named = this.setting("live-model-named") === true;
     const root = await this.harness.root();
-    await root.session.setModel({ provider: "anthropic", id });
-    this.ctx.storage.kv.put("live-model-set", true);
+    const activity: Activity = this.isMonthsOwn() ? "prepare_month" : "chat";
+    const tokens = Math.min(this.contextBudget(), tokensOf(await this.harness.messages()) + tokensOf(input.text)) + ANSWER_TOKENS;
+    const down: string[] = [];
+    let failed: { model: string; reason: string } | undefined;
+    for (;;) {
+      const r = named ? { kind: "route" as const, models: down.length ? [] : [live] } : route({ activity, dataClass: WORK_DATA, tokens, down }, this.registryRows);
+      const id = r.kind === "route" ? r.models[0] : undefined;
+      if (!id) {
+        const a = this.setting<Assignment>("assignment");
+        const why = `${r.kind === "wait" ? r.reason : "the model did not answer"}${failed ? ` (${failed.model}: ${failed.reason})` : ""}`;
+        if (a) await this.coordinatorOf({ firmId: a.firmId, clientId: "", month: "" }).refuseAction(a, "model", why);
+        return undefined;
+      }
+      const row = this.registryRows.find((m) => m.id === id);
+      await root.session.setModel({ provider: named || !row ? "anthropic" : this.providerOf(row), id });
+      // Kept before the call, so its usage row names the hand-over even if this object restarts in between.
+      if (failed) this.ctx.storage.kv.put(`handover:${input.requestId}:${id}`, failed);
+      let out = await send();
+      if (out.status !== "done" && MODEL_FAILED.has(out.reason ?? "")) {
+        // The request was tried already (just now by another model, or earlier when none was up): go on from where it is.
+        const again = (this.setting<number>(`tries:${input.requestId}`) ?? 0) + 1;
+        const first = again === 1 && down.length === 0;
+        this.ctx.storage.kv.put(`tries:${input.requestId}`, again);
+        if (!first) {
+          const operationId = `${input.requestId}:try-${again}`;
+          await this.harness.continue({ operationId });
+          out = await this.harness.wait(operationId);
+        }
+      }
+      if (this.tooLarge || out.status === "done" || !MODEL_FAILED.has(out.reason ?? "")) return out;
+      down.push(id);
+      failed = { model: id, reason: out.reason === "no_model" ? "not available" : "did not answer" };
+    }
   }
   /** Tokens of every model call in this conversation, as Pi stored them. */
   async usage(): Promise<{ model: string | undefined; calls: number; input: number; output: number; cacheRead: number; cacheWrite: number; records: "postgres" | "stand-in"; db: Meter }> {
@@ -621,6 +766,27 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
   async setClock(epochMs: number): Promise<void> {
     this.ctx.storage.kv.put("clock", epochMs);
   }
+}
+
+// ---------- step 29: the worker's definition ----------
+
+/** Both kinds of work read receipts and names, so both carry the strictest stamp (docs/platform-policy.md section 2). Set here, never by the model. */
+const WORK_DATA: DataClass = "personal";
+/** Room kept for an answer when a model's size is checked. */
+const ANSWER_TOKENS = 8_000;
+/** Pi's words for a run that ended because the model failed, after Pi's own retries. Anything else is not the model's fault. */
+const MODEL_FAILED = new Set(["model_error", "no_model"]);
+function toolsFor(place: Place): ToolDef[] {
+  return DEFINITIONS.at(-1)!.places[place].tools.map((name) => {
+    const def = TOOLS.find((t) => t.name === name);
+    if (!def) throw new Error(`the worker's definition names a tool that does not exist: ${name}`);
+    return def;
+  });
+}
+/** The client and month a tool call names, when it names them as words. */
+function namedIn(args: unknown): { clientId?: string; month?: string } {
+  const a = (args ?? {}) as { clientId?: unknown; month?: unknown };
+  return { ...(typeof a.clientId === "string" ? { clientId: a.clientId } : {}), ...(typeof a.month === "string" ? { month: a.month } : {}) };
 }
 
 // ---------- reading Pi's transcript ----------

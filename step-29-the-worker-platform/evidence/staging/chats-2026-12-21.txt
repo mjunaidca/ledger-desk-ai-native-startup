@@ -1,0 +1,18 @@
+Q: Where does November stand?
+200 3.6s {"status":"done","answer":"I need two details before I can check. Which client ID is this for? And which year is the November: 2024, 2025 or another? Once I have both, I'll look at where the month stands."}
+
+Q: Which balances don't agree, and by how much?
+200 2.2s {"status":"done","answer":"I can't answer that yet. I still need the client's ID and the year of the November you mean. Send me both and I'll check which balances don't agree and by how much. The figures will come from the tool, not from me."}
+
+Q: What was total income in November?
+200 2.3s {"status":"done","answer":"I still need the client ID and the year. Without them I can't look up November's income, and I won't guess either one. Please send both. Then I can pull the income figure from the books, along with where the month stands and which balances don't agree."}
+
+Q: Explain the difference on R01.
+200 2.6s {"status":"done","answer":"I can't explain the R01 bank difference yet. I still don't have the client ID or the year of the November you mean. Please send both. Then I'll run the check and give you what the tool reports. If it says the cause isn't known, I'll tell you that and won't offer a reason of my own."}
+
+Q: Which entries were posted this month, and why?
+200 3.0s {"status":"done","answer":"I can't answer that yet. I still need the client ID and the year of the November.\n\nI also don't post entries myself. Posting happens through the firm's own process after the reviewer approves. Once I have the client ID and year, I can show what the month holds and where it stands. That covers what is waiting and what the reviewer has been sent."}
+
+Q: What still needs a person?
+200 1.9s {"status":"done","answer":"I can answer that once I have two details. Which client ID is this for? And which year is the November? Send both and I'll check what in the month is waiting for a person."}
+

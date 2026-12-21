@@ -142,11 +142,11 @@ export function r2Keep(bucket: R2Bucket) {
 }
 
 export const WHISPER = "@cf/openai/whisper-large-v3-turbo";
-export function whisperTranscribe(ai: Ai) {
+export function whisperTranscribe(ai: Ai, options?: AiOptions) {
   return async (bytes: Uint8Array, _mimeType: string): Promise<string> => {
     let bin = "";
     for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
-    const out = (await (ai as unknown as { run(m: string, i: { audio: string }): Promise<{ text?: unknown }> }).run(WHISPER, { audio: btoa(bin) })) as { text?: unknown };
+    const out = (await (ai as unknown as { run(m: string, i: { audio: string }, o?: AiOptions): Promise<{ text?: unknown }> }).run(WHISPER, { audio: btoa(bin) }, options)) as { text?: unknown };
     return typeof out.text === "string" ? out.text.trim() : "";
   };
 }

@@ -60,6 +60,7 @@ async function setUp() {
     assigned: (f, u, c) => a.store.assigned(f, u, c),
     coordinator: () => ({ brief: unused, openPages: unused, stop: unused, status: unused }),
     opensOn: async () => ({ month: "2026-11", why: "last" }),
+    stopped: async () => [],
     myClients: unused,
     start: unused,
     previewChannel: unused,

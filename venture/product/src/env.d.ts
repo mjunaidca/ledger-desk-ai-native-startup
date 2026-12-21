@@ -45,6 +45,8 @@ interface LedgerDeskEnv {
   ANTHROPIC_API_KEY?: string;
   /** The model id for the close worker's live runs and a real firm's month, such as claude-sonnet-5-5. */
   LIVE_MODEL?: string;
+  /** Step 29: the AI Gateway every real model call goes through (src/platform/gateway.ts). Without it no real firm's call is made. */
+  AI_GATEWAY?: string;
   /** "on" only in .dev.vars, for cf dev on the founder's computer: lets the close worker load a made-up firm with a real model. */
   LIVE_RUNS?: string;
 }
