@@ -2,7 +2,7 @@
 // documents are made up; the tools, the door and the roles are the real ones.
 import { describe, expect, it } from "vitest";
 import { signLink as signLinkFor } from "../../src/approval/link";
-import { answerMcp, type Connection } from "../../src/mcp/server";
+import { answerMcp, MCP_BODY_MOST, type Connection } from "../../src/mcp/server";
 import { connectorRoute } from "../../src/mcp/route";
 import { MONTH_TOOLS, PERSON_TOOLS } from "../../src/tools/index";
 import { FIRM_TOOLS } from "../../src/tools/firm";
@@ -742,9 +742,37 @@ describe("a request body that is too large (step 28, A8)", () => {
     const res = await answerMcp(post(big(1_100_000)), f.connection(PREPARER));
     expect(res.status).toBe(413);
   });
+  // Codex review, 21 December 2026: a body that does not say its size was held in full before it was measured.
+  it("stops reading a body that does not say its size as soon as it passes the limit", async () => {
+    const f = await firm();
+    const CHUNK = 100_000;
+    const CHUNKS = 100; // 10 MB in all, ten times the limit
+    let pulled = 0;
+    let cancelled = false;
+    const body = new ReadableStream<Uint8Array>({
+      pull(c) { if (pulled === CHUNKS) return c.close(); pulled += 1; c.enqueue(new Uint8Array(CHUNK).fill(120)); },
+      cancel() { cancelled = true; },
+    });
+    const req = new Request(`${BASE}/mcp`, { method: "POST", headers: { "content-type": "application/json", accept: "application/json, text/event-stream", "mcp-protocol-version": "2025-11-25" }, body, duplex: "half" } as RequestInit);
+    expect(req.headers.get("content-length")).toBeNull();
+    const res = await answerMcp(req, f.connection(PREPARER));
+    expect(res.status).toBe(413);
+    expect(cancelled).toBe(true);
+    expect(pulled * CHUNK).toBeLessThanOrEqual(MCP_BODY_MOST + 3 * CHUNK); // the limit, plus what a stream reads ahead
+  });
+  it("a body that arrives in pieces and is within the limit still works", async () => {
+    const f = await firm();
+    const bytes = new TextEncoder().encode(JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list", params: {} }));
+    const body = new ReadableStream<Uint8Array>({ start(c) { for (let i = 0; i < bytes.length; i += 10) c.enqueue(bytes.slice(i, i + 10)); c.close(); } });
+    const res = await answerMcp(new Request(`${BASE}/mcp`, { method: "POST", headers: { "content-type": "application/json", accept: "application/json, text/event-stream", "mcp-protocol-version": "2025-11-25" }, body, duplex: "half" } as RequestInit), f.connection(PREPARER));
+    expect(res.status).toBe(200);
+    expect(await res.text()).toContain("what_needs_me");
+  });
   it("an ordinary call still works", async () => {
     const f = await firm();
     const { tools } = (await f.ask(PREPARER, "tools/list")).result;
     expect(tools.length).toBeGreaterThan(0);
   });
 });
+
+// Assumed by Claude (21 December 2026): `duplex: "half"` is there for Node, where these tests also run (test/native/); the Workers runtime ignores it.

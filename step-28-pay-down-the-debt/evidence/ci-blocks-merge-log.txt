@@ -1,0 +1,2 @@
+PR #1 https://github.com/mjunaidca/ledger-desk-ai-native-startup/pull/1 , run 50747593237 job 156596848287, read 2026-12-21T07:05:50Z. Boundary check step (B7):
+BROKEN   B7 AGENTS.md: has 2 "## Never" sections; keep exactly one

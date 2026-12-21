@@ -1,0 +1,18 @@
+First GitHub CI run on main (4d10e0c), run 50746656554, FAILED in "Ledger tests": https://github.com/mjunaidca/ledger-desk-ai-native-startup/actions/runs/50746656554
+Lines copied by Claude from the run's log page on 21 December 2026; the lines between them are left out ("...").
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 2 ⎯⎯⎯⎯⎯⎯⎯
+FAIL  test/native/entry-card.node.ts [ test/native/entry-card.node.ts ]
+Error: Cannot find module '../../web/node_modules/react' imported from /home/runner/work/ledger-desk-ai-native-startup/ledger-desk-ai-native-startup/venture/product/test/native/entry-card.node.ts
+...
+Serialized Error: { code: 'ERR_MODULE_NOT_FOUND' }
+...
+FAIL  test/native/signing-parts.node.ts [ test/native/signing-parts.node.ts ]
+Error: Cannot find module '../../web/node_modules/react' imported from /home/runner/work/ledger-desk-ai-native-startup/ledger-desk-ai-native-startup/venture/product/test/native/signing-parts.node.ts
+...
+Serialized Error: { code: 'ERR_MODULE_NOT_FOUND' }
+...
+Test Files  2 failed | 33 passed (35)
+Tests  642 passed (642)
+Start at  06:57:21
+Duration  60.82s (transform 1.52s, setup 0ms, import 4.62s, tests 129.27s, environment 3ms)

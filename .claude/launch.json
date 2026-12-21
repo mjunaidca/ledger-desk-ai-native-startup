@@ -12,6 +12,12 @@
       "runtimeExecutable": "python3",
       "runtimeArgs": ["-c", "import functools, http.server as h\nclass NoStore(h.SimpleHTTPRequestHandler):\n    def end_headers(self):\n        self.send_header('Cache-Control', 'no-store')\n        super().end_headers()\nh.ThreadingHTTPServer(('127.0.0.1', 8766), functools.partial(NoStore, directory='venture/toolkit/accountant-check/pages')).serve_forever()"],
       "port": 8766
+    },
+    {
+      "name": "month-run",
+      "runtimeExecutable": "venture/product/node_modules/.bin/tsx",
+      "runtimeArgs": ["venture/product/test/live/month-run/start.ts", "ep-empty-bread-awmtjw9r"],
+      "port": 8799
     }
   ]
 }

@@ -17,9 +17,9 @@ Step 28's prerequisite is step 27 "with a decision to launch". My step 27 verdic
 
 | Finding | Fix | Red first |
 | --- | --- | --- |
-| A1 no CI | `.github/workflows/product-ci.yml`: type check, boundary check, Workers tests (with the cross-tenant suite and the recorded eval), ledger tests on PostgreSQL 17, on every push and pull request | Not run on GitHub yet (waits for my push) |
+| A1 no CI | `.github/workflows/product-ci.yml`: type check, boundary check, Workers tests (with the cross-tenant suite and the recorded eval), ledger tests on PostgreSQL 17, on every push and pull request | First run on GitHub, 21 December 2026: failed in the ledger tests (see A12 again, below) |
 | A2 eval only live, recording stale | `test/tool-selection-recorded.test.ts` scores a recording with no key, and refuses it if the tools AI apps see have changed; fresh live run 19 of 20 | Failed on the 15 December recording; failed again when one word of `what_needs_me` was changed on purpose; passed when restored |
-| A3 retry hid its error | The retry warning names the error's kind and the start of its message | 2 tests red, then green |
+| A3 retry hid its error | The retry warning names the error's kind and the start of its message (changed on 21 December, see A3 again, below) | 2 tests red, then green |
 | A4 outage said "Not signed in" | A sign-in database that cannot be reached answers 503 | 2 tests red (got 401, 403), then green |
 | A5 in-place migration | `AGENTS.md` rule (expand, copy, contract) and boundary check B6; step 24's file named as history | Break test red, then green |
 | A6 silent schema drift | `src/db/sql-parts.lock.json` and B8: an applied SQL file cannot be edited | Break test red; real repo red until locked |
@@ -29,13 +29,19 @@ Step 28's prerequisite is step 27 "with a decision to launch". My step 27 verdic
 | A10 two Never lists | One list with every rule from both; stale lines removed; B7 | Break test red; real repo red until merged |
 | A11 `npm run eval` missing | Replaced with the live-eval command; B7 checks every named script exists | Real repo red, then green |
 | A12 suite tied to my Mac | CI installs PostgreSQL 17 and runs the ledger tests even when the Workers tests fail | The Mac run showed `npm test` skips all 657 ledger tests after one Workers failure; CI no longer does |
+| A3 again, after Codex review 21 Dec | The retry warning logs only the error's name and code, never its message, which can quote a customer's row | 3 tests red (a made-up customer's name was in the log), then green |
+| A8 again, after Codex review 21 Dec | A body that does not say its size is counted as it is read, and reading stops at the limit | 1 test red (the body was read to the end), then green |
+| A6 again, after Codex review 21 Dec | B8 also compares the lock with the base branch's, so an applied file and its lock line cannot change together | Break tests red, then green; the same edit passed the old check and failed the new one on a clone of this repo |
+| A2 again, after Codex review 21 Dec | The recording holds the words asked; a reworded request loses its old answer | 2 tests red, then green |
+| A12 again, after GitHub's first CI run 21 Dec | CI installs the web app too. The first run found a test tied to my Mac: two ledger test files use the web app's React, which the runner did not have | GitHub's run failed (`evidence/ci/first-run-failed-2026-12-21.txt`); the next run on GitHub is not done yet |
 
 - **Full checks on my Mac, 20 December 2026** (`evidence/full/`): type check clean; boundary check 26 of 26; Workers 1,452 of 1,452; ledger 657 of 657. No database migration was needed.
-- **Spend:** $0.45 on the model for the eval. The first run's score was not saved because a passing test's output is hidden without `--reporter=verbose`, so it ran twice; the command now says so.
+- **Full checks again after the Codex fixes, 21 December 2026** (`evidence/red-first/codex-fixes/full/`): type check clean; boundary check 30 of 30; Workers 1,459 of 1,459; ledger 659 of 659.
+- **Spend:** $0.45 on the model for the eval. The first run's score was not saved because a passing test's output is hidden without `--reporter=verbose`, so it ran twice; the command now says so. The Codex fixes cost $0 on the model: the words asked were added to the recording from the request file, which had not changed since 15 December.
 
 ## How CI blocks a merge to `main`
 
-The step asks that CI block merges to `main`. GitHub Free offers branch protection and rulesets for private repositories only on Pro or above (GitHub docs, read 20 December 2026). On 21 December 2026 I chose to push everything to my public fork (`mjunaidca/ledger-desk-ai-native-startup`) after a full privacy scan of the 68 unpushed commits, instead of paying for Pro or waiting until the end of the academy. On the public fork, a ruleset on `main` requires the `checks` status check, so a pull request whose checks fail cannot merge. Proof: `evidence/ci-blocks-merge.png`, a pull request with a guard broken on purpose that GitHub refuses to merge. Status: not done yet (waits for my push and the ruleset).
+The step asks that CI block merges to `main`. GitHub Free offers branch protection and rulesets for private repositories only on Pro or above (GitHub docs, read 20 December 2026). On 21 December 2026 I chose to push everything to my public fork (`mjunaidca/ledger-desk-ai-native-startup`) after a full privacy scan of the 68 unpushed commits, instead of paying for Pro or waiting until the end of the academy. On the public fork, a ruleset on `main` requires the `checks` status check, so a pull request whose checks fail cannot merge. Proof: `evidence/ci-blocks-merge.png`, a pull request with a guard broken on purpose that GitHub refuses to merge. Done on 21 December 2026: ruleset "main needs product checks" is active on `main`, requires `checks`, and has no bypass. [Pull request #1](https://github.com/mjunaidca/ledger-desk-ai-native-startup/pull/1) adds a second Never list on purpose; CI reported `BROKEN B7` (`evidence/ci-blocks-merge-log.txt`) and GitHub greyed out the merge button (`evidence/ci-blocks-merge.png`). The pull request stays unmerged and is closed after this step. Since the ruleset, every change to `main`, this step's last commit included, goes through a pull request with a green run.
 
 ## Practice questions
 
@@ -45,9 +51,24 @@ My answers: 1 C, 2 B and C, 3 B, 4 D, 5 A, 6 C, 7 B, 8 A, 9 D, 10 C.
 Score: 7/10 (scored by Claude from the answer key's letters).
 Missed: 1, 3 and 10, all Domain 4 (4.14 Production Readiness and Release Gates).
 
+## Second review (Codex)
+
+Codex reviewed the step headless and read-only on 21 December 2026 (`codex-review-2026-12-21-run2.md`): **6.5/10**. Its four code findings (A3 log text, A8 reading before refusing, A6 lock changed together with its file, A2 reworded request) were checked against the lines it cited, all held, and all four are fixed with a test that failed first (rows "again, after Codex review" above). Its other two findings were open work at the time (no GitHub run yet; empty NOTES sections), now done or waiting on my words.
+
 ## Gilsdorf grades (graded by Claude)
 
-Not done yet (at close, after the Codex review).
+One round, 21 December 2026, against the rubric, after the Codex fixes:
+
+| Rubric line | Grade | Evidence |
+| --- | --- | --- |
+| Real evidence (2) | 2 | Red-then-green logs for every fix (`evidence/red-first/`); GitHub's own runs, including the first one that failed; the refused pull request |
+| Builds what the step asks (2) | 2 | Audit, plan, sprint 1 (12 fixes plus 4 after Codex and 1 after CI), CI with the cross-tenant suite and the recorded eval, a ruleset that blocks merges, AGENTS.md decisions |
+| Tested and measured (2) | 2 if the fix pull request's run is green; 1.5 until then | Workers 1,459, ledger 659, boundary 30 on my Mac; eval 19 of 20 for $0.45 |
+| Honest reasoning (1) | 1 | Prerequisite deviation explained; no rejected findings, said so; triage first pick and Claude's argument logged |
+| Safety, isolation, privacy, spend (2) | 2 | Cross-tenant suite in CI; logs no longer carry error text; history scanned before going public; spend $0.45, logged |
+| NOTES in my own words (1) | 0.5 until my reflection lines and "what I would do differently" are in | Done when is mine |
+
+Expected: **9 to 9.5 of 10** once the fix pull request is green and my own lines are written; **8.5** now.
 
 ## What I would do differently
 
@@ -55,9 +76,12 @@ Not written yet.
 
 ## Assumed by Claude
 
+- An error's name and code never hold customer data.
+- Every SQL file locked on the base branch has already run in production.
 - "Ten times the load" is about ten firms; no load test was run.
 - The fixes need no change to production's database. Production is not redeployed in this step.
 - The tool-choice recording covers what an AI app sees from `/mcp` as a preparer; other roles see the same list.
+- The 20 December eval run asked the words in `tool-selection.jsonl` as committed on 15 December; that run did not print them itself.
 
 ## Reflection (my words)
 

@@ -121,8 +121,8 @@ export async function consumeMonthEvents(batch: MessageBatch<unknown>, env: Env)
       message.ack();
     } catch (e) {
       // Step 25: a message about one month carries that month's job ID; a firm's outbox or check is not one job.
-      // Step 28 (A3): the line names the cause, so a month that keeps failing can be diagnosed. Only the error's
-      // kind and the start of its message are kept, never the message body or a document.
+      // Step 28 (A3): the line names the kind of error, so a month that keeps failing can be diagnosed. Only the
+      // error's name and code are logged: its message can quote a customer's row (PostgreSQL's do).
       const say = `A month event could not be handled yet (${causeOf(e)}). It will be tried again.`;
       const about = read.data.kind === "export-arrived" ? read.data.event : read.data.kind === "outbox-waiting" || read.data.kind === "check-months" ? null : read.data;
       if (about) logJob(await monthJobId({ firmId: about.firmId, clientId: about.clientId, month: about.month }), { event: "month_event_retry", firm: about.firmId, say }, "warn");
@@ -132,13 +132,12 @@ export async function consumeMonthEvents(batch: MessageBatch<unknown>, env: Env)
   }
 }
 
-/** The error's name and code and the first 160 characters of its message, for a log line. */
+/** The error's name and code for a log line, such as `NeonDbError 23505`. Never its message. A name or code that is
+ *  not one plain word is left out, so nothing from a customer's data can ride along. */
 function causeOf(e: unknown): string {
-  const err = e as { name?: unknown; code?: unknown; message?: unknown } | null;
-  const name = typeof err?.name === "string" ? err.name : "Error";
-  const code = typeof err?.code === "string" ? ` ${err.code}` : "";
-  const message = typeof err?.message === "string" ? err.message.replace(/\s+/g, " ").slice(0, 160) : String(e).slice(0, 160);
-  return `${name}${code}: ${message}`;
+  const err = e as { name?: unknown; code?: unknown } | null | undefined;
+  const plain = (v: unknown) => (typeof v === "string" && /^[A-Za-z][A-Za-z0-9_.]{0,59}$|^[0-9A-Z]{5}$/.test(v) ? v : null);
+  return [plain(err?.name) ?? "Error", plain(err?.code)].filter(Boolean).join(" ");
 }
 
 async function arrived(event: ExportArrived, env: Env): Promise<void> {

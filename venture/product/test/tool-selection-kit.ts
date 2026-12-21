@@ -6,7 +6,7 @@ import { sha256Hex } from "../src/dsor/money";
 import { NOW, PREPARER, RULES, world } from "./kit";
 
 export type ToolRequest = { id: string; say: string; right: string[]; kind: string };
-export type Recording = { recordedAt: string; model: string; toolsFingerprint: string; costUsd: string; choices: Array<{ id: string; got: string }> };
+export type Recording = { recordedAt: string; model: string; toolsFingerprint: string; costUsd: string; choices: Array<{ id: string; asked: string; got: string }> };
 
 export const requestsOf = (jsonl: string): ToolRequest[] => jsonl.trim().split("\n").map((l) => JSON.parse(l) as ToolRequest);
 
@@ -25,9 +25,10 @@ export async function whatAppsSee(): Promise<{ instructions: string; tools: Arra
 
 export const fingerprintOf = (seen: { instructions: string; tools: unknown[] }) => sha256Hex(JSON.stringify(seen));
 
-/** The score: right answers out of all requests, counting only the first tool the model chose. */
+/** The score: right answers out of all requests, counting only the first tool the model chose. An answer counts
+ *  only for the exact words the model was asked, so a reworded request scores as missing until it is run again. */
 export const scoreOf = (requests: ToolRequest[], rec: Recording) =>
-  requests.filter((r) => r.right.includes(rec.choices.find((c) => c.id === r.id)?.got ?? "missing")).length;
+  requests.filter((r) => r.right.includes(rec.choices.find((c) => c.id === r.id && c.asked === r.say)?.got ?? "missing")).length;
 
 // Assumed by Claude: the instructions and tools/list are the same for every signed-in role that the eval uses (the
 // preparer), as in step 21's live run.

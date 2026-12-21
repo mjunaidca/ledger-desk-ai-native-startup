@@ -1,0 +1,147 @@
+
+ RUN  v4.1.12 ~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product
+
+ ❯ test/tool-selection-recorded.test.ts (5 tests | 2 failed) 160ms
+     × each choice was made for the words the request has today 13ms
+     × a reworded request does not count its old answer 2ms
+ ❯ test/month/events-retry.test.ts (5 tests | 3 failed) 55ms
+     × a month's event never logs the error's message, which can hold a customer's data 6ms
+     × a firm's check never logs the error's message, which can hold a customer's data 2ms
+     × a thrown text, or a name or code that is not a plain word, is not logged either 0ms
+ ❯ test/mcp/server.test.ts (62 tests | 1 failed) 891ms
+     × stops reading a body that does not say its size as soon as it passes the limit 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/tool-selection-recorded.test.ts > tool selection, from recorded answers (step 28, A2) > each choice was made for the words the request has today
+AssertionError: These requests changed since the recording. Run the live eval again (it spends money: ask the founder) and record it.: expected [ 't01', 't02', 't03', 't04', …(16) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "t01",
++   "t02",
++   "t03",
++   "t04",
++   "t05",
++   "t06",
++   "t07",
++   "t08",
++   "t09",
++   "t10",
++   "t11",
++   "t12",
++   "t13",
++   "t14",
++   "t15",
++   "t16",
++   "t17",
++   "t18",
++   "t19",
++   "t20",
++ ]
+
+ ❯ test/tool-selection-recorded.test.ts:26:143
+     24|   it("each choice was made for the words the request has today", () =>…
+     25|     const reworded = requests.filter((r) => rec.choices.find((c) => c.…
+     26|     expect(reworded, "These requests changed since the recording. Run …
+       |                                                                                                                                               ^
+     27|   });
+     28|   it("a reworded request does not count its old answer", () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  test/tool-selection-recorded.test.ts > tool selection, from recorded answers (step 28, A2) > a reworded request does not count its old answer
+AssertionError: expected 19 to be 18 // Object.is equality
+
+- Expected
++ Received
+
+- 18
++ 19
+
+ ❯ test/tool-selection-recorded.test.ts:31:35
+     29|     const answered = requests.find((r) => r.right.includes(rec.choices…
+     30|     const changed = requests.map((r) => (r.id === answered.id ? { ...r…
+     31|     expect(scoreOf(changed, rec)).toBe(scoreOf(requests, rec) - 1);
+       |                                   ^
+     32|   });
+     33|   it("scores at least 18 of 20", () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  test/mcp/server.test.ts > a request body that is too large (step 28, A8) > stops reading a body that does not say its size as soon as it passes the limit
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/mcp/server.test.ts:760:23
+    758|     const res = await answerMcp(req, f.connection(PREPARER));
+    759|     expect(res.status).toBe(413);
+    760|     expect(cancelled).toBe(true);
+       |                       ^
+    761|     expect(pulled * CHUNK).toBeLessThanOrEqual(MCP_BODY_MOST + 3 * CHU…
+    762|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  test/month/events-retry.test.ts > a month event that fails (step 28, A3) > a month's event never logs the error's message, which can hold a customer's data
+AssertionError: expected '{"event":"month_event_retry","firm":"…' not to contain 'Made Up Plumbing LLC'
+
+Expected: "Made Up Plumbing LLC"
+Received: "{"event":"month_event_retry","firm":"firm-a","say":"A month event could not be handled yet (NeonDbError 23505: duplicate key: (name)=(Made Up Plumbing LLC)). It will be tried again.","correlation":"month-d3655db22d6e762723c26c2efbf405b1"}"
+
+ ❯ test/month/events-retry.test.ts:39:26
+     37|       const { logged } = await fails(body, dbError());
+     38|       expect(logged).toMatch(/could not be handled yet/);
+     39|       expect(logged).not.toContain(CUSTOMER);
+       |                          ^
+     40|       expect(logged).not.toContain("duplicate key");
+     41|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  test/month/events-retry.test.ts > a month event that fails (step 28, A3) > a firm's check never logs the error's message, which can hold a customer's data
+AssertionError: expected 'A month event could not be handled ye…' not to contain 'Made Up Plumbing LLC'
+
+Expected: "Made Up Plumbing LLC"
+Received: "A month event could not be handled yet (NeonDbError 23505: duplicate key: (name)=(Made Up Plumbing LLC)). It will be tried again."
+
+ ❯ test/month/events-retry.test.ts:39:26
+     37|       const { logged } = await fails(body, dbError());
+     38|       expect(logged).toMatch(/could not be handled yet/);
+     39|       expect(logged).not.toContain(CUSTOMER);
+       |                          ^
+     40|       expect(logged).not.toContain("duplicate key");
+     41|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  test/month/events-retry.test.ts > a month event that fails (step 28, A3) > a thrown text, or a name or code that is not a plain word, is not logged either
+AssertionError: expected '{"event":"month_event_retry","firm":"…' not to contain 'Made Up Plumbing LLC'
+
+Expected: "Made Up Plumbing LLC"
+Received: "{"event":"month_event_retry","firm":"firm-a","say":"A month event could not be handled yet (Error: no row for Made Up Plumbing LLC). It will be tried again.","correlation":"month-d3655db22d6e762723c26c2efbf405b1"}"
+
+ ❯ test/month/events-retry.test.ts:48:26
+     46|       expect(done).toEqual(["retry"]);
+     47|       expect(logged).toMatch(/could not be handled yet/);
+     48|       expect(logged).not.toContain(CUSTOMER);
+       |                          ^
+     49|     }
+     50|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  3 failed (3)
+      Tests  6 failed | 66 passed (72)
+   Start at  12:01:34
+   Duration  17.82s (transform 12.34s, setup 0ms, import 37.03s, tests 1.11s, environment 0ms)
+
