@@ -33,7 +33,7 @@ Step 28's prerequisite is step 27 "with a decision to launch". My step 27 verdic
 | A8 again, after Codex review 21 Dec | A body that does not say its size is counted as it is read, and reading stops at the limit | 1 test red (the body was read to the end), then green |
 | A6 again, after Codex review 21 Dec | B8 also compares the lock with the base branch's, so an applied file and its lock line cannot change together | Break tests red, then green; the same edit passed the old check and failed the new one on a clone of this repo |
 | A2 again, after Codex review 21 Dec | The recording holds the words asked; a reworded request loses its old answer | 2 tests red, then green |
-| A12 again, after GitHub's first CI run 21 Dec | CI installs the web app too. The first run found a test tied to my Mac: two ledger test files use the web app's React, which the runner did not have | GitHub's run failed (`evidence/ci/first-run-failed-2026-12-21.txt`); the next run on GitHub is not done yet |
+| A12 again, after GitHub's first CI run 21 Dec | CI installs the web app too. The first run found a test tied to my Mac: two ledger test files use the web app's React, which the runner did not have | GitHub's run failed (`evidence/ci/first-run-failed-2026-12-21.txt`); the next run on GitHub, on pull request #2 (run 50752770309), was green (`evidence/ci/green-pr2-2026-12-21.txt`) |
 
 - **Full checks on my Mac, 20 December 2026** (`evidence/full/`): type check clean; boundary check 26 of 26; Workers 1,452 of 1,452; ledger 657 of 657. No database migration was needed.
 - **Full checks again after the Codex fixes, 21 December 2026** (`evidence/red-first/codex-fixes/full/`): type check clean; boundary check 30 of 30; Workers 1,459 of 1,459; ledger 659 of 659.
@@ -42,6 +42,14 @@ Step 28's prerequisite is step 27 "with a decision to launch". My step 27 verdic
 ## How CI blocks a merge to `main`
 
 The step asks that CI block merges to `main`. GitHub Free offers branch protection and rulesets for private repositories only on Pro or above (GitHub docs, read 20 December 2026). On 21 December 2026 I chose to push everything to my public fork (`mjunaidca/ledger-desk-ai-native-startup`) after a full privacy scan of the 68 unpushed commits, instead of paying for Pro or waiting until the end of the academy. On the public fork, a ruleset on `main` requires the `checks` status check, so a pull request whose checks fail cannot merge. Proof: `evidence/ci-blocks-merge.png`, a pull request with a guard broken on purpose that GitHub refuses to merge. Done on 21 December 2026: ruleset "main needs product checks" is active on `main`, requires `checks`, and has no bypass. [Pull request #1](https://github.com/mjunaidca/ledger-desk-ai-native-startup/pull/1) adds a second Never list on purpose; CI reported `BROKEN B7` (`evidence/ci-blocks-merge-log.txt`) and GitHub greyed out the merge button (`evidence/ci-blocks-merge.png`). The pull request stays unmerged and is closed after this step. Since the ruleset, every change to `main`, this step's last commit included, goes through a pull request with a green run.
+
+## Deployed after the merge
+
+On 21 December 2026, after pull request #2 was merged, commit `88dacd2` was deployed to staging (`89ba4244`) and then to production (`6493bb53`; the version to roll back to is `97239008`). No database part was needed. Outputs: [`deploy-2026-12-21-step-28/`](../venture/evidence/production/deploy-2026-12-21-step-28/).
+
+- **Staging, before production:** one made-up month signed, for $0.03268 ([`staging-e2e.txt`](../venture/evidence/production/deploy-2026-12-21-step-28/staging-e2e.txt)); red team 44 checks, 0 not as they should be ([`staging-redteam-tools.txt`](../venture/evidence/production/deploy-2026-12-21-step-28/staging-redteam-tools.txt)); signed in, a 900 kB request to `/mcp` got 200 and a 1.1 MB one got 413 ([`staging-413.txt`](../venture/evidence/production/deploy-2026-12-21-step-28/staging-413.txt)).
+- **Production:** `/mcp` without sign-in answers 401 ([`prod-smoke.txt`](../venture/evidence/production/deploy-2026-12-21-step-28/prod-smoke.txt)); cross-tenant suite 84 checks, 0 not as they should be ([`cross-tenant-2026-12-21.txt`](../venture/evidence/production/cross-tenant-2026-12-21.txt)); no errors in the 408 log entries read ([`prod-logs.txt`](../venture/evidence/production/deploy-2026-12-21-step-28/prod-logs.txt)).
+- **Not done on production:** no month was run and the 413 was not tried signed in; both were checked on staging only.
 
 ## Practice questions
 
@@ -91,7 +99,7 @@ Run the tests on a clean machine earlier, since GitHub found a test tied to my M
 - An error's name and code never hold customer data.
 - Every SQL file locked on the base branch has already run in production.
 - "Ten times the load" is about ten firms; no load test was run.
-- The fixes need no change to production's database. Production is not redeployed in this step.
+- The fixes need no change to production's database. Checked on 21 December 2026 by comparing the SQL files with commit `d9f75d4`, the one that records production version `97239008`; the production database itself was not queried.
 - The tool-choice recording covers what an AI app sees from `/mcp` as a preparer; other roles see the same list.
 - The 20 December eval run asked the words in `tool-selection.jsonl` as committed on 15 December; that run did not print them itself.
 

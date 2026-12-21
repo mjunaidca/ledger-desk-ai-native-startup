@@ -1,0 +1,5 @@
+ledger-desk-prod entries read: 408 of 415 in window
+versions { '6493bb53': 408 }
+outcomes { ok: 373, '-': 35 }
+levels { info: 373, '-': 35 }
+status { '200': 236, '401': 4, '403': 38, '404': 20, '-': 110 }

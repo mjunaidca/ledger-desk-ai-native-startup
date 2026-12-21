@@ -1,0 +1,11 @@
+/ 200
+/sign-in 200
+/mcp 401
+/.well-known/oauth-protected-resource 200
+/api/auth/ok 200
+/api/v1/clients/copperleaf/month 401
+/api/v1/clients/%E0%A4%A/month 400
+POST /approve/finish from another site 403
+HTTP/2 401 
+www-authenticate: Bearer resource_metadata="https://ledger-desk-prod.mr-junaid-ca.workers.dev/.well-known/oauth-protected-resource/mcp", scope="ledger"
+oversized, not signed in: 401

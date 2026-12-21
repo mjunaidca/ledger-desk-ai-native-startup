@@ -588,10 +588,12 @@ Claude's view, from this step's files and messages.
 | The rules every session reads | Two Never lists that differed | One list, plus rules against in-place table changes and edits to applied SQL, enforced by the boundary check |
 | Tests | 1441 Workers and 651 database | 1452 and 657, all passing on 20 December 2026 |
 
-**Not changed yet:** no real firm; production is not redeployed with these fixes.
+**Not changed yet:** no real firm.
+
+**Update, 21 December 2026:** production now runs these fixes. Commit `88dacd2` went to staging (`89ba4244`) and then to production (`6493bb53`, before it `97239008`); the cross-tenant suite on production passed 84 of 84 ([outputs](../evidence/production/deploy-2026-12-21-step-28/), [cross-tenant run](../evidence/production/cross-tenant-2026-12-21.txt)).
 
 **In one line (Claude):** my guess was that posting entries would break first. It was the best-guarded part; the risk was everything around it that nobody checked automatically.
 
 **In my words:**
 
-Assumed by Claude: the "Before" column is the state at the step-27 tag (`cd79884`).
+Assumed by Claude: the "Before" column is the state at the step-27 tag (`cd79884`); the test counts are those of 20 December 2026, before the Codex fixes.
