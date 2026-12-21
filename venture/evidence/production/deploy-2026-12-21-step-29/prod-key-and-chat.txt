@@ -1,0 +1,11 @@
+$ curl -H "Authorization: Bearer $KEY" https://ledger-desk-prod.mr-junaid-ca.workers.dev/api/v1/months/mock_sample_2/2026-11
+404 {"error":"This month has not started."}
+PASS a real key is known: a month or 'not started', never an error 500
+$ curl -H "Authorization: Bearer $KEY" https://ledger-desk-prod.mr-junaid-ca.workers.dev/api/v1/months/mock_sample/2026-11
+403 {"error":"This key is not for that client."}
+PASS the same key, another client: refused
+$ curl -H "Authorization: Bearer $KEY" https://ledger-desk-prod.mr-junaid-ca.workers.dev/api/v1/months/mock_sample_2/2026-11
+401 {"error":"This key is not known, or was cancelled."}
+PASS after the owner cancels it: refused
+chat: 200 {"status":"done","answer":"2026-11: not started.\nQuestions to answer:\n- line:L4: the line of 2026-11-03 for 87.50 (\"Card charge, no category\") sits in holding account 14900, which must be empty before the month can close. Which account does it belong to, and which document shows it?\n\nDocuments that arrived and were not looked at:\n- sample-fuel-receipt.txt (sha256 b6904be6f4798c51a04d6cd6423
+PASS one live chat answered, through the gateway
