@@ -1,6 +1,6 @@
 # Model trial: can a cheaper open model do one job? (step 29)
 
-**Status, 21 December 2026: run with my yes. No cheaper model did the job as well as Claude Sonnet, so none gets it. My decision is below.**
+**Status, 21 December 2026: run with my yes. No cheaper model did the job as well as Claude Sonnet, so none gets it. Claude Haiku was then tested on chat and gets no job yet. My decision is below.**
 
 ## The job
 
@@ -48,7 +48,24 @@ So point 3 of my "Done when" is not met as written: no open model did this job a
 
 ## My decision
 
-Not done yet.
+B, 21 December 2026: keep Claude Sonnet for the work it does now, and also test Claude Haiku on chat. *(Options and wording by Claude; the pick is mine. It was also what Claude suggested.)*
+
+## Then: Claude Haiku on chat's first step
+
+The 20 tool-choice requests from step 21, run three times on Haiku on 21 December 2026 for $0.0374. Sonnet's result is its recorded run of 20 December, on the same tools and words.
+
+| | Right tool | Cost of 20 requests |
+| --- | --- | --- |
+| Claude Sonnet 5.5, one run | 19 of 20 | $0.2401 |
+| Claude Haiku 5.5, three runs | 20, 19 and 20 of 20 | $0.0125 |
+
+- **On the score, Haiku is as good and about 19 times cheaper.** The one miss is the same request Sonnet missed.
+- **The score hides a fault.** Asked "How much did client-1 spend on fuel", Haiku picked the right tool and left out the word fuel in two of three runs, so it asked for all spending. Sonnet asked for fuel. The test counts only the tool's name, so it called both right.
+- **What it doesn't test:** the details given to the tool, the answer the person reads, and tricks hidden in a document. The list is also the one AI apps see through our connector, not our own chat's list.
+
+So Haiku holds no job in `src/platform/models.ts`. Before it could get chat, the test must also check those details, the answers and the attacks.
+
+Runs: [1](../../step-29-the-worker-platform/evidence/model-trial/haiku-chat-tools-run-1-2026-12-21.txt), [2](../../step-29-the-worker-platform/evidence/model-trial/haiku-chat-tools-run-2-2026-12-21.txt), [3](../../step-29-the-worker-platform/evidence/model-trial/haiku-chat-tools-run-3-2026-12-21.txt).
 
 ## Assumed by Claude
 

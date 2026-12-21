@@ -10,6 +10,7 @@
 | 2026-12-21 | My three fears were asked for after the build, not before. One of them still found a gap that Codex did not name: a stopped month was told to nobody. | |
 | 2026-12-21 | All tests passed, and the first real company key on staging still failed. The test had used a looser database connection than the real one. | |
 | 2026-12-21 | The open models cost about 15 times less a call, and far more once a person checks the wrong answers. | |
+| 2026-12-21 | A cheaper model scored 59 of 60 on our tool-choice test, but the test checks only the tool's name. Reading the answers showed it had left out the word fuel. | |
 
 ## Assumed by Claude
 

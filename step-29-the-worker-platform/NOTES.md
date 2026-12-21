@@ -84,7 +84,7 @@ One afternoon of made-up work, standing in for a week ([report](evidence/staging
 
 Hand-overs between models: none.
 
-**Proposed by Claude: no change yet.** The trial is the only test of cheaper models we have, and none passed. Chat costs the most, so the next thing to test is Claude Haiku on the 20 tool-choice cases. My decision: not done yet.
+**Routing change: refused for now.** I chose to keep Claude Sonnet and to test Claude Haiku on chat, our biggest cost (option B, 21 December 2026; the options and the suggestion were Claude's). Haiku picked the right tool 59 times out of 60, for about a nineteenth of the cost. But in two of three runs it left "fuel" out of a question about fuel, and our test did not notice, because it checks only the tool's name. So Haiku gets no job yet ([result](../venture/docs/model-trial.md)).
 
 ## Practice questions
 
@@ -94,9 +94,20 @@ My answers: 1 B, 2 C, 3 B, 4 A, 5 D, 6 B and D, 7 D, 8 D, 9 D, 10 B, 11 A.
 Practice: 6/11 (scored by Claude from the answer key's letters; question 6 needs both letters right).
 Missed: 3, 5, 7 and 9 (Domain 4, 4.12 Running Workers as a Platform with AI Gateway) and 6 (Domain 4, 4.8 The Product as an MCP Connector).
 
-## Gilsdorf grades
+## Gilsdorf grades (graded by Claude)
 
-Not done yet.
+One round, 21 December 2026, against the rubric, after the Codex fixes and the staging run:
+
+| Rubric line | Grade | Evidence |
+| --- | --- | --- |
+| Real evidence (2) | 2 | Staging: two months signed, the key's calls and answers with the failed first try kept, the gateway's own log. The first failing runs of the contract and the router were not saved |
+| Builds what the step asks (2) | 2 | Register, router, contract, routing report, API with keys and signed messages, model trial |
+| Tested and measured (2) | 1 | 1,564 Workers and 670 database tests pass, 27 of 27 broken guards noticed. The routing report covers one afternoon, not the week the step asks for. GitHub has not run the tests on this step yet |
+| Honest reasoning (1) | 1 | Point 3 of my "Done when" is written down as not met, and the cheaper model was refused although it scored well |
+| Safety, isolation, privacy, spend (2) | 2 | Each firm's key refused for the other; the gateway kept no question or answer; about $0.78 of the $2 I allowed was spent |
+| NOTES in my own words (1) | 0 | The reflection lines are not written yet |
+
+Total: **8 of 10**, or 9 once the reflection lines are in my own words.
 
 ## What I would do differently
 
