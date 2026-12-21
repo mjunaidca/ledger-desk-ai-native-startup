@@ -10,7 +10,7 @@
 
 ## What we did
 
-Written by Claude from this step's files. On staging since 21 December 2026; not on production.
+Written by Claude from this step's files. On staging and on production since 21 December 2026, with made-up firms only.
 
 | Part of the step | What there is now | Shown by |
 | --- | --- | --- |
@@ -72,6 +72,10 @@ Version `bd0118eb` (before it: `89ba4244`), one AI Gateway, and two database par
 - **What the gateway kept** of the first month's three calls: model, tokens, cost, time and the job number. Asked for the question and the answer of one call, Cloudflare said they are not available. The gateway's cost and our own count agree: $0.0314.
 - **Found, and older than this step:** a chat opened through the API on one client's month does not tell the worker which client and month it is, so it asks. No page uses that chat yet.
 
+## On production, 21 December 2026
+
+Released after the tag, with my yes: version `4c2e33f3` (before it: `6493bb53`). The database was backed up and the backup proven first. 84 cross-firm checks passed, a company key and one live chat worked in a made-up rehearsal firm, and the logs show no error ([record](../venture/evidence/production/deploy-2026-12-21-step-29/README.md)). No full month has run on production with this version.
+
 ## Routing report and routing change
 
 One afternoon of made-up work, standing in for a week ([report](evidence/staging/routing-2026-12-21.txt)):
@@ -103,7 +107,7 @@ One round, 21 December 2026, against the rubric, after the Codex fixes and the s
 | --- | --- | --- |
 | Real evidence (2) | 2 | Staging: two months signed, the key's calls and answers with the failed first try kept, the gateway's own log. The first failing runs of the contract and the router were not saved |
 | Builds what the step asks (2) | 2 | Register, router, contract, routing report, API with keys and signed messages, model trial |
-| Tested and measured (2) | 1 | 1,564 Workers and 670 database tests pass, 27 of 27 broken guards noticed. The routing report covers one afternoon, not the week the step asks for. GitHub has not run the tests on this step yet |
+| Tested and measured (2) | 1 | 1,564 Workers and 670 database tests pass, 27 of 27 broken guards noticed. The routing report covers one afternoon, not the week the step asks for. GitHub's tests passed on the merged commit `7d1f9df` (corrected after the tag; the grade is unchanged) |
 | Honest reasoning (1) | 1 | Point 3 of my "Done when" is written down as not met, and the cheaper model was refused although it scored well |
 | Safety, isolation, privacy, spend (2) | 2 | Each firm's key refused for the other; the gateway kept no question or answer; about $0.78 of the $2 I allowed was spent |
 | NOTES in my own words (1) | 0.5 | I joined the reflection from Claude's options, and approved interview answers Claude drafted |

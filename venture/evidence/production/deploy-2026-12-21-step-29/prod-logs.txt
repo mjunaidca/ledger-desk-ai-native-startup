@@ -1,0 +1,6 @@
+Worker logs of ledger-desk-prod, 21 December 2026, the 25 minutes around the release
+entries read: 574 of 574
+versions: 4c2e33f3: 574
+outcomes: ok 533, no outcome field 41
+levels: info 533, no level field 41 (no warning, no error)
+status: 200 322, 201 1, 401 5, 403 44, 404 32, no status 170

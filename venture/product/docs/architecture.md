@@ -310,7 +310,7 @@ Intuit's own QuickBooks Online MCP server (open source, runs locally) lists 142 
 - **Renewal.** A token lasts 15 minutes; a connection renews with a refresh token until it is removed or left unused for 30 days (the founder's decision, 15 December 2026). Our sign-in adds `offline_access` itself when an app asks for `ledger`, because ChatGPT asks only for what our resource metadata lists, and `offline_access` is kept out of that metadata as the MCP guidance says.
 - **Known limits.** A client kept as a spreadsheet export is not read from an AI app. A photo attached inside Claude or ChatGPT does not reach us. The "recorded twice" check needs a supplier on both lines; two lines without one are reported as "two lines fit", not as a duplicate. An answer given through an AI app is that app's record of what the person said, and is marked so.
 
-## The worker platform, as built in step 29 (21 December 2026, on staging with made-up data, not on production)
+## The worker platform, as built in step 29 (21 December 2026, on staging and production since 21 December 2026, made-up data only)
 
 The rules are in `platform-policy.md`; this says where each lives.
 

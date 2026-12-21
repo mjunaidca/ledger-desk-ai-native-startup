@@ -1,0 +1,23 @@
+== 1. Backup, proven by restoring it
+Branch: br-wandering-bar-awncvvrr, production.
+On the branch: 61 tables, 2331 rows (PostgreSQL 17.12 (48557119)).
+Backup: ~/ledger-desk-backups/production-br-wandering-bar-awncvvrr-2026-12-21T19-28-09-634Z.dump (outside the repo, readable by you only).
+node:internal/errors:986
+  const err = new Error(message);
+              ^
+Error: Command failed: /opt/homebrew/opt/postgresql@17/bin/initdb -D /var/folders/_0/wv4w42td4lx__lwt1fcm5tsw0000gn/T/ld-restore-bpRg0r/data -U postgres --auth=trust --no-sync
+    at genericNodeError (node:internal/errors:986:15)
+    at wrappedFn (node:internal/errors:540:14)
+    at checkExecSyncError (node:child_process:1010:11)
+    at execFileSync (node:child_process:1046:15)
+    at file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/scripts/backup-branch-run.mjs:64:3
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+  status: 1,
+  signal: null,
+  output: [ null, null, null ],
+  pid: 56552,
+  stdout: null,
+  stderr: null
+}
+Node.js v24.24.0
+Stopped after the backup. Nothing was tried or added.

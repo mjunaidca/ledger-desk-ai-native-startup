@@ -600,7 +600,7 @@ Assumed by Claude: the "Before" column is the state at the step-27 tag (`cd79884
 
 ## Step 29: The worker platform (21 December 2026)
 
-Claude's view, from this step's files and messages. On staging with made-up data; not on production.
+Claude's view, from this step's files and messages. On staging and production, with made-up data.
 
 | | Before | After |
 | --- | --- | --- |
@@ -610,7 +610,7 @@ Claude's view, from this step's files and messages. On staging with made-up data
 | How a firm's own software reaches its months | It could not | A key made by the owner, nine tools, and a signed message when a month is ready |
 | Pausing the AI | One stop for everything | Month work and chats paused apart |
 
-**Not changed yet:** no real firm, and nothing of this step on production. No cheaper model does any job yet.
+**Not changed yet:** no real firm. No cheaper model does any job yet.
 
 **In one line (Claude):** the second review found the worst fault, a month that could go on unprepared after a failure, and an old test had been passing because of it.
 
