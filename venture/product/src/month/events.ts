@@ -119,15 +119,26 @@ export async function consumeMonthEvents(batch: MessageBatch<unknown>, env: Env)
       else if (read.data.kind === "check-months") await check(read.data.firmId, env);
       else await due({ firmId: read.data.firmId, clientId: read.data.clientId, month: read.data.month }, env);
       message.ack();
-    } catch {
+    } catch (e) {
       // Step 25: a message about one month carries that month's job ID; a firm's outbox or check is not one job.
-      const say = "A month event could not be handled yet. It will be tried again.";
+      // Step 28 (A3): the line names the cause, so a month that keeps failing can be diagnosed. Only the error's
+      // kind and the start of its message are kept, never the message body or a document.
+      const say = `A month event could not be handled yet (${causeOf(e)}). It will be tried again.`;
       const about = read.data.kind === "export-arrived" ? read.data.event : read.data.kind === "outbox-waiting" || read.data.kind === "check-months" ? null : read.data;
       if (about) logJob(await monthJobId({ firmId: about.firmId, clientId: about.clientId, month: about.month }), { event: "month_event_retry", firm: about.firmId, say }, "warn");
       else console.warn(say);
       message.retry({ delaySeconds: RETRY_SECONDS });
     }
   }
+}
+
+/** The error's name and code and the first 160 characters of its message, for a log line. */
+function causeOf(e: unknown): string {
+  const err = e as { name?: unknown; code?: unknown; message?: unknown } | null;
+  const name = typeof err?.name === "string" ? err.name : "Error";
+  const code = typeof err?.code === "string" ? ` ${err.code}` : "";
+  const message = typeof err?.message === "string" ? err.message.replace(/\s+/g, " ").slice(0, 160) : String(e).slice(0, 160);
+  return `${name}${code}: ${message}`;
 }
 
 async function arrived(event: ExportArrived, env: Env): Promise<void> {

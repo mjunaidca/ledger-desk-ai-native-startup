@@ -1,0 +1,31 @@
+
+ RUN  v4.1.12 ~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product
+
+stdout | test/tool-selection-recorded.test.ts > tool selection, from recorded answers (step 28, A2) > the recording was made on today's tools
+{"event":"mcp-client","method":"initialize","protocol":"2025-11-25","client":"eval 1","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/tool-selection-recorded.test.ts > tool selection, from recorded answers (step 28, A2) > the recording was made on today's tools
+{"event":"mcp-client","method":"tools/list","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+ ❯ test/tool-selection-recorded.test.ts (3 tests | 1 failed) 82ms
+     × the recording was made on today's tools 72ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/tool-selection-recorded.test.ts > tool selection, from recorded answers (step 28, A2) > the recording was made on today's tools
+AssertionError: The tools or instructions changed since the recording. Run test/live/tool-selection.live.ts again (it spends money: ask the founder) and record it with scripts/record-tool-selection.mjs.: expected 'e357a56946f0cb6b2ebf682a81d87b177066a…' to be '0e0bdde51740f6205f507d8c0194ba27a0da9…' // Object.is equality
+
+Expected: "0e0bdde51740f6205f507d8c0194ba27a0da9488dca913604a5a8caa6fca5ceb"
+Received: "e357a56946f0cb6b2ebf682a81d87b177066a492ab10761f22cb962fc9385044"
+
+ ❯ test/tool-selection-recorded.test.ts:16:224
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  04:47:41
+   Duration  5.28s (transform 1.17s, setup 0ms, import 3.08s, tests 82ms, environment 0ms)
+

@@ -247,3 +247,16 @@ describe("the founder's weekly read, as the report role", () => {
     }
   });
 });
+
+// Step 28, debt audit A9: the list grew with every item ever given. It now returns at most FEEDBACK_LIST_MOST
+// items, newest first, so a screen that shows it reads a bounded number of rows.
+describe("the list is bounded (step 28, A9)", () => {
+  it("returns at most the limit, newest first", async () => {
+    const w = await db();
+    await w.setUp();
+    const store = postgresFeedback(w.d.records);
+    for (let i = 1; i <= 7; i++) await store.add(FIRM_A, { kind: "bug", correlationId: null, description: `Made-up item ${i}` });
+    const got = await store.list(FIRM_A, 5);
+    expect(got.map((x) => x.description)).toEqual(["Made-up item 7", "Made-up item 6", "Made-up item 5", "Made-up item 4", "Made-up item 3"]);
+  });
+});

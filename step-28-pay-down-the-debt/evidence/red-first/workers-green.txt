@@ -1,0 +1,31 @@
+
+ RUN  v4.1.12 ~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product
+
+stdout | test/tool-selection-recorded.test.ts > tool selection, from recorded answers (step 28, A2) > the recording was made on today's tools
+{"event":"mcp-client","method":"initialize","protocol":"2025-11-25","client":"eval 1","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/tool-selection-recorded.test.ts > tool selection, from recorded answers (step 28, A2) > the recording was made on today's tools
+{"event":"mcp-client","method":"tools/list","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+ ❯ test/tool-selection-recorded.test.ts (3 tests | 1 failed) 78ms
+     × the recording was made on today's tools 67ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/tool-selection-recorded.test.ts > tool selection, from recorded answers (step 28, A2) > the recording was made on today's tools
+AssertionError: The tools or instructions changed since the recording. Run test/live/tool-selection.live.ts again (it spends money: ask the founder) and record it with scripts/record-tool-selection.mjs.: expected 'not recorded: the 15 December run was…' to be 'e357a56946f0cb6b2ebf682a81d87b177066a…' // Object.is equality
+
+Expected: "e357a56946f0cb6b2ebf682a81d87b177066a492ab10761f22cb962fc9385044"
+Received: "not recorded: the 15 December run was made before fingerprints (step-21-your-product-as-an-mcp-connector/evidence/tool-selection/run-1.txt)"
+
+ ❯ test/tool-selection-recorded.test.ts:16:224
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  1 failed | 67 passed (68)
+   Start at  23:42:25
+   Duration  8.81s (transform 6.39s, setup 0ms, import 16.49s, tests 902ms, environment 0ms)
+

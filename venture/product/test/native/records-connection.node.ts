@@ -2,7 +2,7 @@
 // and what each transaction is allowed. Local Postgres only: it logs in with no password, which a
 // throwaway database allows and Neon does not. On Neon the same role is tried by the live run.
 import { afterEach, describe, expect, it } from "vitest";
-import { type Meter, recordsOver, WORKER_ROLE_SQL } from "../../src/db/records-connection";
+import { beginStatement, type Meter, recordsOver, WORKER_ROLE_SQL } from "../../src/db/records-connection";
 import { postgresStore } from "../../src/dsor/records/postgres-store";
 import { StoreUnavailable } from "../../src/dsor/store";
 import { openDevWorld } from "../../src/worker/dev-world";
@@ -113,5 +113,19 @@ describe.skipIf(!!process.env.LEDGER_TEST_DATABASE_URL)("the Worker's connection
     const down = recordsOver("postgresql://ledger_worker@127.0.0.1:1/nothing-here");
     await expect(postgresStore(down).member(FIRM_A, AI.userId)).rejects.toBeInstanceOf(StoreUnavailable);
     await down.close();
+  });
+});
+
+// Step 28, debt audit A7: the IDs are pasted into the SQL text, so the check belongs where they are pasted, not only
+// in the callers. A new path into a transaction that forgot the check would otherwise let a quote set another firm.
+describe("the first statement of a transaction (step 28, A7)", () => {
+  it("refuses a firm or client ID that is not plain, whoever calls it", () => {
+    const attack = "x', true), set_config('app.firm_id', 'other-firm";
+    expect(() => beginStatement(attack)).toThrow(/not plain/);
+    expect(() => beginStatement("firm-a", attack)).toThrow(/not plain/);
+  });
+  it("builds the statement for plain IDs, and for no firm", () => {
+    expect(beginStatement("firm-a", "client-1")).toContain("set_config('app.firm_id', 'firm-a', true)");
+    expect(beginStatement(null)).toContain("set_config('app.firm_id', '', true)");
   });
 });

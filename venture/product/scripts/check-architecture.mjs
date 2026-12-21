@@ -4,6 +4,7 @@
 // Drafted by Claude on 10 December 2026; see the "Assumed by Claude" note at the end.
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative, sep } from "node:path";
+import { createHash } from "node:crypto";
 
 const root = process.argv[2] ?? new URL("..", import.meta.url).pathname;
 const src = join(root, "src");
@@ -125,6 +126,51 @@ for (const f of walk(src, /\.sql$/)) {
     const fromMember = READS_MEMBER.test(statement) && /(?<![A-Za-z0-9_])"?role"?(?![A-Za-z0-9_])/i.test(statement);
     if (trigger || fromMember) report("B5", file, `reads Better Auth's member role outside auth_copy_member: "${statement.trim().replace(/\s+/g, " ").slice(0, 80)}"`);
   }
+}
+
+// Step 28 (debt audit, the founder's "all 12 now", 20 December 2026).
+// B6 (A5). Book lesson 19.6: a table in use is changed by expand, move, contract, never in place. A new SQL file
+// under src/ may not rename, drop or retype a column, or drop a table. The one file that did, before this rule,
+// is named in OLD_IN_PLACE with its reason.
+const OLD_IN_PLACE = { "src/dsor/records/roles-list.sql": "step 24, written before this rule (one firm, nothing else reading the column); kept as history" };
+const IN_PLACE = [/\bRENAME\s+COLUMN\b/i, /\bDROP\s+COLUMN\b/i, /\bALTER\s+COLUMN\s+\S+\s+(SET\s+DATA\s+)?TYPE\b/i, /\bDROP\s+TABLE\b/i];
+for (const f of walk(src, /\.sql$/)) {
+  const file = rel(f);
+  if (file in OLD_IN_PLACE) { allowed.push({ rule: "B6", file, message: OLD_IN_PLACE[file] }); continue; }
+  const sql = stripSqlComments(readFileSync(f, "utf8"));
+  for (const re of IN_PLACE) {
+    const m = re.exec(sql);
+    if (m) report("B6", file, `changes a table in place ("${m[0]}"); add a new column, copy, then drop in a later release (book lesson 19.6)`);
+  }
+}
+
+// B7 (A10, A11). AGENTS.md is what every session reads: one Never list, and every \`npm run\` it names exists.
+let agents = null;
+try { agents = readFileSync(join(root, "AGENTS.md"), "utf8"); } catch {}
+if (agents !== null) {
+  const nevers = agents.match(/^## Never\b.*$/gm) ?? [];
+  if (nevers.length !== 1) report("B7", "AGENTS.md", `has ${nevers.length} "## Never" sections; keep exactly one`);
+  let scripts = {};
+  try { scripts = JSON.parse(readFileSync(join(root, "package.json"), "utf8")).scripts ?? {}; } catch {}
+  for (const m of new Set([...agents.matchAll(/`npm run ([a-z0-9:_-]+)`/gi)].map((x) => x[1])))
+    if (!(m in scripts)) report("B7", "AGENTS.md", `names \`npm run ${m}\`, which package.json does not have`);
+}
+
+// B8 (A6). An SQL file that production already ran is never edited: production finds a part by a marker query
+// (src/db/dev-setup.ts), so an edited file would never reach it, and tests and production would drift apart.
+// Each SQL file's fingerprint is in src/db/sql-parts.lock.json. A change is a new file, added to the lock.
+const LOCK = "src/db/sql-parts.lock.json";
+let locked = null;
+try { locked = JSON.parse(readFileSync(join(root, LOCK), "utf8")).files ?? {}; } catch {}
+const sqlFiles = walk(src, /\.sql$/).map((f) => [rel(f), f]);
+if (locked === null) { if (sqlFiles.length) report("B8", LOCK, "is missing or unreadable; run node scripts/lock-sql.mjs to add the SQL files"); }
+else {
+  for (const [file, f] of sqlFiles) {
+    const hash = createHash("sha256").update(readFileSync(f)).digest("hex");
+    if (!(file in locked)) report("B8", file, "not in the lock; if it is a new part, run node scripts/lock-sql.mjs");
+    else if (locked[file] !== hash) report("B8", file, "changed after it was locked; put the change in a new SQL file instead");
+  }
+  for (const file of Object.keys(locked)) if (!sqlFiles.some(([x]) => x === file)) report("B8", file, "is in the lock but the file is gone");
 }
 
 for (const a of allowed) console.log(`allowed  ${a.rule} ${a.file}: ${a.message}`);

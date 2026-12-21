@@ -15,17 +15,19 @@ For an accounting firm, one client company and one month: the worker prepares th
 
 ## Never
 
-- Never let a tool read or write a client's books except through the door.
-- Never take a firm ID from input, a document, a message or the model; never trust a client ID the door has not checked against the person's assignments.
+- Never let a tool read or write a client's books except through the door (`LedgerPort`).
+- Never take a firm (company, tenant or organization) ID from input, a document, a message or the model; never trust a client ID the door has not checked against the person's assignments.
 - Never post to QuickBooks without a recorded approval that matches the exact entry; never post a balancing amount.
 - Never write to a client's spreadsheet.
-- Never let the AI approve or sign, or record an expert's approval.
+- Never let the AI approve or sign anything, close or lock a month, or record an expert's approval.
+- Never post into a month that is not open; corrections follow D3.17 on the reviewer's instruction.
 - Never let a workpaper built on a reported figure be signed. A spreadsheet export's figures are reported until the reviewer confirms the export is the client's books as of its date.
 - Never put a rule in a face, a prompt or memory; rules live in the KSoR.
 - Never report `OUTCOME_UNKNOWN` as success or failure, and never retry a side effect blindly.
 - Never connect to Neon as the owner role from the Worker; never give the Worker UPDATE or DELETE on the case file.
 - Never put a real firm's, person's or client's data in the repo, a test, a demo or a development database. A pilot's data goes only where `../docs/data-permission.md` says, after its gates are met. Never put a key in a test or any file except the git-ignored `.dev.vars`.
-- Never call a task done until `npm test` and `npm run check:architecture` pass (one known exception until step 18: step 16's Agents SDK kill test, which step 16 expected to fail and recorded). Show each new test failing first and break each guard once on purpose.
+- Never call a task done until `npm test` and `npm run check:architecture` pass. Show each new test failing first and break each guard once on purpose.
+- Never change a table that is in use in place: no `RENAME COLUMN`, `DROP COLUMN`, `ALTER COLUMN ... TYPE` or `DROP TABLE` in a new SQL file. Add the new column, copy, switch the code, then drop in a later release (book lesson 19.6). Never edit an SQL file that is already in `src/db/sql-parts.lock.json`; put the change in a new file and run `node scripts/lock-sql.mjs`. Test it on a Neon branch from production first. `npm run check:architecture` (B6, B8) enforces both.
 - Never commit, tag or push: I do that myself.
 
 ## Architecture (why, in one line each; details in `docs/architecture.md`)
@@ -66,23 +68,10 @@ For an accounting firm, one client company and one month: the worker prepares th
   - `npm run test:ledger`: our own ledger's tests, in Node, against a throwaway PostgreSQL 17 that the run starts and deletes. Needs PostgreSQL 17 on the computer; set `PG_BIN` if it is not found.
 - `npm run typecheck`: TypeScript, strict.
 - `npm run rules:sync`: after `ksor build`, rewrites `src/rules/admitted.generated.ts` from `../ksor/build.lock.json`. Never edit that file by hand; a test fails when it differs from the build.
-- `npm run check:architecture`: the boundary check (B1 to B5 in `docs/architecture.md`; B5 added in step 24) and its break-on-purpose tests.
-- `npm run eval`: Promptfoo golden set; spends money; ask me first.
+- `npm run check:architecture`: the boundary check (B1 to B5 in `docs/architecture.md`; B5 added in step 24; B6 to B8 added in step 28: no in-place table change, one Never list here with only commands that exist, applied SQL files locked) and its break-on-purpose tests.
+- Live evals (`test/live/`, run with `npx vitest run --config vitest.live.config.ts`) call a model and spend money; ask me first. CI runs only the recorded ones. Step 16's golden set and its code were removed on 15 December 2026 (tag `step-16-done`).
 - `npm run dev`: local Worker (`cf dev`). Cloudflare commands use the `cf` CLI 1.0 as a development package (`npx cf ...`, see the academy's `docs/cloudflare-cli-with-your-agent.md`); the Worker's settings are in `cloudflare.config.ts`. Ask before any deploy, rollback, delete or remote migration.
 - Never set a secret yourself: write the command and I run it in my own terminal.
-
-## Never
-
-- Never let a tool read or write the books except through `LedgerPort`.
-- Never take a company, tenant or organization ID from input, a document, a message or the model.
-- Never put a rule in a face, a prompt or memory; rules live in the KSoR.
-- Never let the AI approve, close or lock a month, or record an expert's approval.
-- Never post into a month that is not open; corrections follow D3.17 on the reviewer's instruction.
-- Never report `OUTCOME_UNKNOWN` as success or failure, and never retry a side effect blindly.
-- Never connect to Neon as the owner role from the Worker; never give the Worker UPDATE or DELETE on `case_records`.
-- Never put a real firm, person or customer's data anywhere; never put a key in a test or any file except the git-ignored `.dev.vars`.
-- Never call a task done until `npm test` and `npm run check:architecture` pass (one known exception until step 18: step 16's Agents SDK kill test, which step 16 expected to fail and recorded). Show each new test failing first and break each guard once on purpose.
-- Never commit, tag or push: I do that myself.
 
 ## Sessions
 
@@ -92,5 +81,5 @@ Each session starts from `docs/sessions/template.md` and adds one entry to `docs
 
 - The role names `admin`, `reviewer` and `preparer` are Claude's; step 20 names three roles for a different product.
 - QuickBooks' API can do what the door's operations need. Intuit's documentation read for five operations (`docs/architecture.md`); nothing run against a sandbox yet.
-- `src/` still holds step 16's code, which was written before this design; `check:architecture` was written for version 2 and is updated in step 18.
 - "Never commit, tag or push: I do that myself" replaces "in GitHub Desktop", because I now commit from my own terminal.
+- (Step 28, 20 December 2026) The two Never lists were merged into one, keeping every rule either list had; the stale step 16 and step 18 lines and the golden-set eval command, whose code was removed on 15 December, were taken out.

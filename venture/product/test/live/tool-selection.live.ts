@@ -1,14 +1,17 @@
 // Does a model pick the right tool from the connector's own list? (step 21) Twenty requests from
 // evals/tool-selection.jsonl. The model gets exactly what an AI app gets from /mcp: the server's instructions
 // and tools/list. Only the first choice is scored; no tool runs. It spends money, so `npm test` never runs it.
-//   LEDGER_LIVE_KEY=... npx vitest run --config vitest.live.config.ts test/live/tool-selection.live.ts
+//   LEDGER_LIVE_KEY=... npx vitest run --config vitest.live.config.ts test/live/tool-selection.live.ts --reporter=verbose
+// (step 28: without --reporter=verbose a passing test's printed lines, LIVETOOLRECORD included, are not shown)
 import { env } from "cloudflare:test";
 import { expect, it } from "vitest";
 import { answerMcp, type Connection } from "../../src/mcp/server";
 import { costUsd } from "../../src/prices";
 import { NOW, PREPARER, RULES, world } from "../kit";
+import { fingerprintOf } from "../tool-selection-kit";
 
 const E = env as unknown as { ANTHROPIC_API_KEY: string; LIVE_MODEL: string; LIVE_MAX_USD: string; TOOL_REQUESTS: string };
+const NOW_REAL = () => new Date().toISOString().slice(0, 10);
 const cases = E.TOOL_REQUESTS.trim().split("\n").map((l) => JSON.parse(l) as { id: string; say: string; right: string[]; kind: string });
 
 it(`${cases.length} requests on ${E.LIVE_MODEL}`, async () => {
@@ -23,6 +26,7 @@ it(`${cases.length} requests on ${E.LIVE_MODEL}`, async () => {
   const tools = (await ask("tools/list", {})).tools.map((t: any) => ({ name: t.name, description: t.description, input_schema: t.inputSchema }));
   let right = 0;
   let usd = 0;
+  const choices: Array<{ id: string; got: string }> = [];
   for (const c of cases) {
     if (usd >= Number(E.LIVE_MAX_USD)) throw new Error("stopped: the spending cap was reached");
     const res = await fetch("https://api.anthropic.com/v1/messages", { method: "POST", headers: { "content-type": "application/json", "x-api-key": E.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01" }, body: JSON.stringify({ model: E.LIVE_MODEL, max_tokens: 1500, system: instructions, tools, messages: [{ role: "user", content: c.say }] }) });
@@ -32,9 +36,13 @@ it(`${cases.length} requests on ${E.LIVE_MODEL}`, async () => {
     const call = out.content.find((b: any) => b.type === "tool_use");
     const ok = c.right.includes(call?.name ?? "none");
     right += Number(ok);
+    choices.push({ id: c.id, got: call?.name ?? "none" });
     console.log(`LIVETOOL ${JSON.stringify({ id: c.id, ok, got: call?.name ?? "none", right: c.right, input: call?.input, said: out.content.find((b: any) => b.type === "text")?.text?.slice(0, 220) })}`);
   }
   console.log(`LIVETOOLSCORE ${right} of ${cases.length}, ${usd.toFixed(4)} USD, ${E.LIVE_MODEL}`);
+  // Step 28 (A2): one line that scripts/record-tool-selection.mjs turns into evals/tool-selection.recorded.json.
+  const toolsFingerprint = await fingerprintOf({ instructions, tools: tools.map((t: any) => ({ name: t.name, description: t.description, input_schema: t.input_schema })) });
+  console.log(`LIVETOOLRECORD ${JSON.stringify({ recordedAt: NOW_REAL(), model: E.LIVE_MODEL, toolsFingerprint, costUsd: usd.toFixed(4), choices })}`);
   expect(cases.length).toBe(20);
 });
 

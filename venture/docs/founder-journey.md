@@ -575,3 +575,23 @@ Claude's view, from this step's files and messages. An interim verdict: no real 
 **In my words:**
 
 Assumed by Claude: the "Before" column is the state at the step-26 tag (`d9f75d4`).
+
+## Step 28: Pay down the debt (20 to 21 December 2026)
+
+Claude's view, from this step's files and messages.
+
+| | Before | After |
+| --- | --- | --- |
+| What we owe in the code | Not known | 12 findings with file, line and the risk at ten firms (`venture/product/docs/debt-audit.md`) |
+| What we chose to fix | Nothing chosen | All 12 now (my pick, against Claude's five-now argument), each with a test that failed first |
+| What checks a change | Whoever ran the tests, by hand, on my Mac | A CI workflow on every push: type check, boundary check, both test suites, the cross-tenant suite and the tool-choice eval with no key |
+| The rules every session reads | Two Never lists that differed | One list, plus rules against in-place table changes and edits to applied SQL, enforced by the boundary check |
+| Tests | 1441 Workers and 651 database | 1452 and 657, all passing on 20 December 2026 |
+
+**Not changed yet:** CI has not run on GitHub and the ruleset on `main` is not set (both wait for my push to the public fork); no real firm.
+
+**In one line (Claude):** my guess was that posting entries would break first. It was the best-guarded part; the risk was everything around it that nobody checked automatically.
+
+**In my words:**
+
+Assumed by Claude: the "Before" column is the state at the step-27 tag (`cd79884`).

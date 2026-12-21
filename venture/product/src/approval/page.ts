@@ -62,7 +62,7 @@ const MONTH_SAYS: Record<string, string> = {
 };
 const UNCONFIRMED = "Your firm's owner has not confirmed you as a reviewer yet. Ask them to check with you and confirm you on their home page.";
 const json = (status: number, body: unknown) => Response.json(body, { status, headers: { "cache-control": "no-store" } });
-const refuse = (status: 400 | 401 | 403 | 409, error: string) => json(status, { error });
+const refuse = (status: 400 | 401 | 403 | 409 | 503, error: string) => json(status, { error });
 
 async function sha256hex(text: string): Promise<string> {
   const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));

@@ -1,0 +1,89 @@
+{
+  "about": "The model's first tool choice for each request in tool-selection.jsonl, from one live run. test/tool-selection-recorded.test.ts scores it with no key, and refuses it when the tools have changed since. Re-record with a live run with --reporter=verbose (spends money; ask the founder first), then node scripts/record-tool-selection.mjs <the run's output file>.",
+  "recordedAt": "2026-12-20",
+  "model": "claude-sonnet-5-5",
+  "toolsFingerprint": "e357a56946f0cb6b2ebf682a81d87b177066a492ab10761f22cb962fc9385044",
+  "costUsd": "0.2401",
+  "choices": [
+    {
+      "id": "t01",
+      "got": "what_needs_me"
+    },
+    {
+      "id": "t02",
+      "got": "what_needs_me"
+    },
+    {
+      "id": "t03",
+      "got": "what_needs_me"
+    },
+    {
+      "id": "t04",
+      "got": "what_needs_me"
+    },
+    {
+      "id": "t05",
+      "got": "explain_balance"
+    },
+    {
+      "id": "t06",
+      "got": "explain_balance"
+    },
+    {
+      "id": "t07",
+      "got": "ask_books"
+    },
+    {
+      "id": "t08",
+      "got": "ask_books"
+    },
+    {
+      "id": "t09",
+      "got": "ask_books"
+    },
+    {
+      "id": "t10",
+      "got": "ask_books"
+    },
+    {
+      "id": "t11",
+      "got": "start_month"
+    },
+    {
+      "id": "t12",
+      "got": "start_month"
+    },
+    {
+      "id": "t13",
+      "got": "open_document"
+    },
+    {
+      "id": "t14",
+      "got": "open_document"
+    },
+    {
+      "id": "t15",
+      "got": "what_needs_me"
+    },
+    {
+      "id": "t16",
+      "got": "none"
+    },
+    {
+      "id": "t17",
+      "got": "none"
+    },
+    {
+      "id": "t18",
+      "got": "what_needs_me"
+    },
+    {
+      "id": "t19",
+      "got": "explain_balance"
+    },
+    {
+      "id": "t20",
+      "got": "what_needs_me"
+    }
+  ]
+}

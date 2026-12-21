@@ -2,7 +2,7 @@
 // with the firm set for it (src/db/records-connection.ts). No statement here names the firm: the database fills it in
 // from app.firm_id, and the wall refuses any row of another firm.
 import type { RecordsSql } from "../dsor/records/postgres-store";
-import type { FeedbackItem, FeedbackKind, FeedbackStore } from "./feedback";
+import { FEEDBACK_LIST_MOST, type FeedbackItem, type FeedbackKind, type FeedbackStore } from "./feedback";
 
 const iso = (v: unknown) => new Date(v as string | Date).toISOString();
 
@@ -21,8 +21,9 @@ export function postgresFeedback(sql: Pick<RecordsSql, "tx">): FeedbackStore {
       );
       return { id: String(r!.id), createdAt: iso(r!.created_at) };
     },
-    async list(firmId) {
-      const rows = await sql.tx(firmId, (q) => q("SELECT id::text AS id, firm_id, kind, correlation_id, description, created_at FROM feedback_items ORDER BY created_at, id"));
+    async list(firmId, most = FEEDBACK_LIST_MOST) {
+      const limit = Math.max(1, Math.min(Math.trunc(most), FEEDBACK_LIST_MOST));
+      const rows = await sql.tx(firmId, (q) => q("SELECT id::text AS id, firm_id, kind, correlation_id, description, created_at FROM feedback_items ORDER BY created_at DESC, id DESC LIMIT $1", [limit]));
       return rows.map((r): FeedbackItem => ({
         id: String(r.id),
         firmId: String(r.firm_id),

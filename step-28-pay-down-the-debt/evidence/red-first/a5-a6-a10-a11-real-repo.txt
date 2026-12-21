@@ -1,0 +1,6 @@
+Sun Dec 20 18:37:21 UTC 2026
+allowed  B6 src/dsor/records/roles-list.sql: step 24, applied to production on 19 December 2026 with one firm and no other Worker version running; kept as history
+BROKEN   B7 AGENTS.md: has 2 "## Never" sections; keep exactly one
+BROKEN   B7 AGENTS.md: names `npm run eval`, which package.json does not have
+BROKEN   B8 src/db/sql-parts.lock.json: is missing or unreadable; run node scripts/lock-sql.mjs to add the SQL files
+architecture check FAILED: 3 finding(s)

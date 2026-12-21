@@ -1,0 +1,168 @@
+
+ RUN  v4.1.12 ~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product
+
+ ❯ test/tenant/sign-in-outage.test.ts (3 tests | 2 failed) 22ms
+     × a session read that fails is 503 'could not be checked', not 401 'Not signed in' 17ms
+     × a membership read that fails is 503, not 'You are not a member of this firm' 1ms
+stdout | test/tool-selection-recorded.test.ts > tool selection, from recorded answers (step 28, A2) > the recording was made on today's tools
+{"event":"mcp-client","method":"initialize","protocol":"2025-11-25","client":"eval 1","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/tool-selection-recorded.test.ts > tool selection, from recorded answers (step 28, A2) > the recording was made on today's tools
+{"event":"mcp-client","method":"tools/list","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+ ❯ test/tool-selection-recorded.test.ts (3 tests | 1 failed) 91ms
+     × the recording was made on today's tools 77ms
+ ❯ test/month/events-retry.test.ts (2 tests | 2 failed) 30ms
+     × is tried again, and the warning names the cause 10ms
+     × a firm's check that fails names its cause too 19ms
+stdout | test/mcp/server.test.ts > a request body that is too large (step 28, A8) > is refused with 413 when it says it is too large
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > a request body that is too large (step 28, A8) > is refused with 413 when it is too large but does not say so
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+ ❯ test/mcp/server.test.ts (60 tests | 2 failed) 1113ms
+     × is refused with 413 when it says it is too large 18ms
+     × is refused with 413 when it is too large but does not say so 18ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/tool-selection-recorded.test.ts > tool selection, from recorded answers (step 28, A2) > the recording was made on today's tools
+AssertionError: The tools or instructions changed since the recording. Run test/live/tool-selection.live.ts again (it spends money: ask the founder) and record it with scripts/record-tool-selection.mjs.: expected 'not recorded: the 15 December run was…' to be 'e357a56946f0cb6b2ebf682a81d87b177066a…' // Object.is equality
+
+Expected: "e357a56946f0cb6b2ebf682a81d87b177066a492ab10761f22cb962fc9385044"
+Received: "not recorded: the 15 December run was made before fingerprints (step-21-your-product-as-an-mcp-connector/evidence/tool-selection/run-1.txt)"
+
+ ❯ test/tool-selection-recorded.test.ts:16:224
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  test/mcp/server.test.ts > a request body that is too large (step 28, A8) > is refused with 413 when it says it is too large
+AssertionError: expected 200 to be 413 // Object.is equality
+
+- Expected
++ Received
+
+- 413
++ 200
+
+ ❯ test/mcp/server.test.ts:738:24
+    736|     const body = big(1_100_000);
+    737|     const res = await answerMcp(post(body, { "content-length": String(…
+    738|     expect(res.status).toBe(413);
+       |                        ^
+    739|   });
+    740|   it("is refused with 413 when it is too large but does not say so", a…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  test/mcp/server.test.ts > a request body that is too large (step 28, A8) > is refused with 413 when it is too large but does not say so
+AssertionError: expected 200 to be 413 // Object.is equality
+
+- Expected
++ Received
+
+- 413
++ 200
+
+ ❯ test/mcp/server.test.ts:743:24
+    741|     const f = await firm();
+    742|     const res = await answerMcp(post(big(1_100_000)), f.connection(PRE…
+    743|     expect(res.status).toBe(413);
+       |                        ^
+    744|   });
+    745|   it("an ordinary call still works", async () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  test/month/events-retry.test.ts > a month event that fails (step 28, A3) > is tried again, and the warning names the cause
+AssertionError: expected '{"event":"month_event_retry","firm":"…' to match /coordinator unreachable/
+
+- Expected:
+/coordinator unreachable/
+
++ Received:
+"{\"event\":\"month_event_retry\",\"firm\":\"firm-a\",\"say\":\"A month event could not be handled yet. It will be tried again.\",\"correlation\":\"month-d3655db22d6e762723c26c2efbf405b1\"}"
+
+ ❯ test/month/events-retry.test.ts:21:31
+     19|     await consumeMonthEvents({ messages: [message] } as unknown as Mes…
+     20|     expect(done).toEqual(["retry"]);
+     21|     expect(warned.join("\n")).toMatch(/coordinator unreachable/);
+       |                               ^
+     22|   });
+     23|   it("a firm's check that fails names its cause too", async () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  test/month/events-retry.test.ts > a month event that fails (step 28, A3) > a firm's check that fails names its cause too
+AssertionError: expected 'A month event could not be handled ye…' to match /coordinator unreachable/
+
+- Expected:
+/coordinator unreachable/
+
++ Received:
+"A month event could not be handled yet. It will be tried again."
+
+ ❯ test/month/events-retry.test.ts:28:31
+     26|     const message = { id: "m", body: { kind: "check-months", firmId: F…
+     27|     await consumeMonthEvents({ messages: [message] } as unknown as Mes…
+     28|     expect(warned.join("\n")).toMatch(/coordinator unreachable/);
+       |                               ^
+     29|   });
+     30| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  test/tenant/sign-in-outage.test.ts > sign-in that cannot be checked (step 28, A4) > a session read that fails is 503 'could not be checked', not 401 'Not signed in'
+AssertionError: expected { ok: false, status: 401, …(1) } to match object { ok: false, status: 503 }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "ok": false,
+-   "status": 503,
++   "status": 401,
+  }
+
+ ❯ test/tenant/sign-in-outage.test.ts:15:15
+     13|     const auth = { api: { getSession: outage, getActiveMember: outage …
+     14|     const r = await resolveCaller(auth, new Headers({ cookie: "better-…
+     15|     expect(r).toMatchObject({ ok: false, status: 503 });
+       |               ^
+     16|     expect(r.ok ? "" : r.reason).not.toMatch(/Not signed in/);
+     17|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  test/tenant/sign-in-outage.test.ts > sign-in that cannot be checked (step 28, A4) > a membership read that fails is 503, not 'You are not a member of this firm'
+AssertionError: expected { ok: false, status: 403, …(1) } to match object { ok: false, status: 503 }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "ok": false,
+-   "status": 503,
++   "status": 403,
+  }
+
+ ❯ test/tenant/sign-in-outage.test.ts:22:15
+     20|     const auth = { api: { getSession: async () => session, getActiveMe…
+     21|     const r = await resolveCaller(auth, new Headers({ cookie: "better-…
+     22|     expect(r).toMatchObject({ ok: false, status: 503 });
+       |               ^
+     23|   });
+     24|   it("no session at all is still 401", async () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  4 failed (4)
+      Tests  7 failed | 61 passed (68)
+   Start at  23:41:53
+   Duration  13.86s (transform 11.26s, setup 0ms, import 27.05s, tests 1.26s, environment 0ms)
+

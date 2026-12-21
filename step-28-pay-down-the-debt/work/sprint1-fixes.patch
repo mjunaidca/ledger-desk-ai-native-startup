@@ -1,0 +1,193 @@
+diff -ru a/src/api/v1.ts b/src/api/v1.ts
+--- a/venture/product/src/api/v1.ts	2026-12-20 18:40:44.479002180 +0000
++++ b/venture/product/src/api/v1.ts	2026-12-20 18:40:44.520002180 +0000
+@@ -72,7 +72,7 @@
+   }
+ };
+ const json = (status: number, body: unknown) => Response.json(body, { status, headers: { "cache-control": "no-store" } });
+-const refuse = (status: 400 | 401 | 403 | 404 | 409 | 429, error: string) => json(status, { error });
++const refuse = (status: 400 | 401 | 403 | 404 | 409 | 429 | 503, error: string) => json(status, { error });
+ 
+ export function apiV1(deps: ApiDeps): { handle(request: Request): Promise<Response | null> } {
+   async function bodyOf(request: Request, limit = 64_000): Promise<Record<string, unknown> | Response> {
+diff -ru a/src/approval/page.ts b/src/approval/page.ts
+--- a/venture/product/src/approval/page.ts	2026-12-20 18:40:44.485002180 +0000
++++ b/venture/product/src/approval/page.ts	2026-12-20 18:40:44.520002180 +0000
+@@ -62,7 +62,7 @@
+ };
+ const UNCONFIRMED = "Your firm's owner has not confirmed you as a reviewer yet. Ask them to check with you and confirm you on their home page.";
+ const json = (status: number, body: unknown) => Response.json(body, { status, headers: { "cache-control": "no-store" } });
+-const refuse = (status: 400 | 401 | 403 | 409, error: string) => json(status, { error });
++const refuse = (status: 400 | 401 | 403 | 409 | 503, error: string) => json(status, { error });
+ 
+ async function sha256hex(text: string): Promise<string> {
+   const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+diff -ru a/src/auth/tenant.ts b/src/auth/tenant.ts
+--- a/venture/product/src/auth/tenant.ts	2026-12-20 18:40:44.474002180 +0000
++++ b/venture/product/src/auth/tenant.ts	2026-12-20 18:40:44.520002180 +0000
+@@ -11,9 +11,16 @@
+ import type { LedgerAuth } from "./auth";
+ import { rolesOf, sameRoles } from "./roles";
+ 
+-export type Resolved = { ok: true; caller: Caller } | { ok: false; status: 401 | 403; reason: string };
++export type Resolved = { ok: true; caller: Caller } | { ok: false; status: 401 | 403 | 503; reason: string };
+ 
+-const no = (status: 401 | 403, reason: string): Resolved => ({ ok: false, status, reason });
++const no = (status: 401 | 403 | 503, reason: string): Resolved => ({ ok: false, status, reason });
++// Step 28 (A4): when the sign-in records could not be reached, say that, not "Not signed in". Any other error still
++// counts as not signed in, as before, so a forged or broken cookie is refused the same way.
++const UNREACHABLE = "Sign-in could not be checked just now. Nothing was done; try again in a minute.";
++const unreachable = (e: unknown) => {
++  const code = String((e as { code?: unknown })?.code ?? "");
++  return /^(ECONN|ENOTFOUND|ETIMEDOUT|EPIPE|EAI_|57P0|08)/.test(code) || /Connection terminated|not queryable|timeout|socket|fetch failed/i.test(String((e as Error)?.message));
++};
+ 
+ export async function resolveCaller(auth: LedgerAuth, headers: Headers, store: DoorStore): Promise<Resolved> {
+   // Only the cookie (or, later, the bearer token) is passed on: nothing else in the request reaches sign-in.
+@@ -25,8 +32,8 @@
+   let session: Awaited<ReturnType<LedgerAuth["api"]["getSession"]>>;
+   try {
+     session = await auth.api.getSession({ headers: forAuth, query: { disableCookieCache: true } });
+-  } catch {
+-    return no(401, "Not signed in.");
++  } catch (e) {
++    return unreachable(e) ? no(503, UNREACHABLE) : no(401, "Not signed in.");
+   }
+   if (!session) return no(401, "Not signed in.");
+   const userId = session.user.id;
+@@ -37,7 +44,8 @@
+   let member: Awaited<ReturnType<LedgerAuth["api"]["getActiveMember"]>> | null;
+   try {
+     member = await auth.api.getActiveMember({ headers: forAuth });
+-  } catch {
++  } catch (e) {
++    if (unreachable(e)) return no(503, UNREACHABLE);
+     member = null;
+   }
+   if (!member || member.userId !== userId || member.organizationId !== firmId) return no(403, "You are not a member of this firm.");
+diff -ru a/src/db/records-connection.ts b/src/db/records-connection.ts
+--- a/venture/product/src/db/records-connection.ts	2026-12-20 18:40:44.464002180 +0000
++++ b/venture/product/src/db/records-connection.ts	2026-12-20 18:40:44.519002180 +0000
+@@ -39,6 +39,8 @@
+  * The IDs go into the SQL text (one round trip, not three), so this is where they must be plain.
+  */
+ export function beginStatement(firmId: string | null, clientId = ""): string {
++  // Step 28 (A7): checked here as well as in tx() and ledger.tx(), so no path into a transaction can skip it.
++  if ((firmId !== null && !FIRM_ID.test(firmId)) || (clientId !== "" && !FIRM_ID.test(clientId))) throw new Error("No transaction: a firm or client ID is not plain letters, digits, dash or underscore.");
+   return `BEGIN; SET LOCAL ROLE ledger_app; SELECT set_config('app.firm_id', '${firmId ?? ""}', true), set_config('app.client_id', '${clientId}', true)`;
+ }
+ 
+diff -ru a/src/feedback/feedback.ts b/src/feedback/feedback.ts
+--- a/venture/product/src/feedback/feedback.ts	2026-12-20 18:40:44.496002180 +0000
++++ b/venture/product/src/feedback/feedback.ts	2026-12-20 18:40:44.520002180 +0000
+@@ -14,6 +14,9 @@
+ /** The longest description, in characters. The database refuses a longer one too. */
+ export const DESCRIPTION_MAX = 500;
+ 
++/** Step 28 (A9): the most items a list returns, so a screen reads a bounded number of rows. */
++export const FEEDBACK_LIST_MOST = 200;
++
+ export interface FeedbackItem {
+   /** Made by the database. */
+   id: string;
+@@ -34,8 +37,8 @@
+   job(firmId: string, correlationId: string): Promise<{ clientId: string | null } | null>;
+   /** Keeps one item in the firm's name. The firm is the transaction's; the ID and the time are the database's. */
+   add(firmId: string, item: { kind: FeedbackKind; correlationId: string | null; description: string }): Promise<{ id: string; createdAt: string }>;
+-  /** The firm's own items, oldest first. Never another firm's. */
+-  list(firmId: string): Promise<FeedbackItem[]>;
++  /** The firm's own items, newest first, at most `most` of them (step 28, A9). Never another firm's. */
++  list(firmId: string, most?: number): Promise<FeedbackItem[]>;
+ }
+ 
+ // ----- contact details -----
+@@ -106,8 +109,8 @@
+       items.push(kept);
+       return { id: kept.id, createdAt: kept.createdAt };
+     },
+-    async list(firmId) {
+-      return items.filter((i) => i.firmId === firmId).map(copy);
++    async list(firmId, most = FEEDBACK_LIST_MOST) {
++      return items.filter((i) => i.firmId === firmId).reverse().slice(0, most).map(copy);
+     },
+     all: () => items.map(copy),
+   };
+diff -ru a/src/feedback/postgres-feedback.ts b/src/feedback/postgres-feedback.ts
+--- a/venture/product/src/feedback/postgres-feedback.ts	2026-12-20 18:40:44.501002180 +0000
++++ b/venture/product/src/feedback/postgres-feedback.ts	2026-12-20 18:40:51.071002183 +0000
+@@ -2,7 +2,7 @@
+ // with the firm set for it (src/db/records-connection.ts). No statement here names the firm: the database fills it in
+ // from app.firm_id, and the wall refuses any row of another firm.
+ import type { RecordsSql } from "../dsor/records/postgres-store";
+-import type { FeedbackItem, FeedbackKind, FeedbackStore } from "./feedback";
++import { FEEDBACK_LIST_MOST, type FeedbackItem, type FeedbackKind, type FeedbackStore } from "./feedback";
+ 
+ const iso = (v: unknown) => new Date(v as string | Date).toISOString();
+ 
+@@ -21,8 +21,9 @@
+       );
+       return { id: String(r!.id), createdAt: iso(r!.created_at) };
+     },
+-    async list(firmId) {
+-      const rows = await sql.tx(firmId, (q) => q("SELECT id::text AS id, firm_id, kind, correlation_id, description, created_at FROM feedback_items ORDER BY created_at, id"));
++    async list(firmId, most = FEEDBACK_LIST_MOST) {
++      const limit = Math.max(1, Math.min(Math.trunc(most), FEEDBACK_LIST_MOST));
++      const rows = await sql.tx(firmId, (q) => q("SELECT id::text AS id, firm_id, kind, correlation_id, description, created_at FROM feedback_items ORDER BY created_at DESC, id DESC LIMIT $1", [limit]));
+       return rows.map((r): FeedbackItem => ({
+         id: String(r.id),
+         firmId: String(r.firm_id),
+diff -ru a/src/mcp/server.ts b/src/mcp/server.ts
+--- a/venture/product/src/mcp/server.ts	2026-12-20 18:40:44.490002180 +0000
++++ b/venture/product/src/mcp/server.ts	2026-12-20 18:40:44.520002180 +0000
+@@ -615,7 +615,18 @@
+ }, { route: "/mcp" });
+ 
+ /** Answers one MCP request for a person whose sign-in was already checked. */
++/** Step 28 (A8): the most a request body may hold. Tools take IDs and short text; documents travel by fingerprint. */
++export const MCP_BODY_MOST = 1_000_000;
++
+ export async function answerMcp(request: Request, connection: Connection): Promise<Response> {
++  if (request.method === "POST") {
++    const tooLarge = () => new Response(JSON.stringify({ jsonrpc: "2.0", id: null, error: { code: -32600, message: "The request is too large." } }), { status: 413, headers: { "content-type": "application/json" } });
++    if (Number(request.headers.get("content-length") ?? 0) > MCP_BODY_MOST) return tooLarge();
++    // A body that does not say its size is read once, up to the limit, and passed on as read.
++    const bytes = new Uint8Array(await request.arrayBuffer());
++    if (bytes.byteLength > MCP_BODY_MOST) return tooLarge();
++    request = new Request(request, { body: bytes });
++  }
+   // Step 23: what each AI app says it speaks, so we learn which one gets tasks, events and the form. No content, no person.
+   if (request.method === "POST") await heard(request.clone()).catch(() => undefined);
+   return handler(request, {}, { props: { connection } } as unknown as ExecutionContext);
+diff -ru a/src/month/events.ts b/src/month/events.ts
+--- a/venture/product/src/month/events.ts	2026-12-20 18:40:44.469002180 +0000
++++ b/venture/product/src/month/events.ts	2026-12-20 18:40:44.519002180 +0000
+@@ -119,9 +119,11 @@
+       else if (read.data.kind === "check-months") await check(read.data.firmId, env);
+       else await due({ firmId: read.data.firmId, clientId: read.data.clientId, month: read.data.month }, env);
+       message.ack();
+-    } catch {
++    } catch (e) {
+       // Step 25: a message about one month carries that month's job ID; a firm's outbox or check is not one job.
+-      const say = "A month event could not be handled yet. It will be tried again.";
++      // Step 28 (A3): the line names the cause, so a month that keeps failing can be diagnosed. Only the error's
++      // kind and the start of its message are kept, never the message body or a document.
++      const say = `A month event could not be handled yet (${causeOf(e)}). It will be tried again.`;
+       const about = read.data.kind === "export-arrived" ? read.data.event : read.data.kind === "outbox-waiting" || read.data.kind === "check-months" ? null : read.data;
+       if (about) logJob(await monthJobId({ firmId: about.firmId, clientId: about.clientId, month: about.month }), { event: "month_event_retry", firm: about.firmId, say }, "warn");
+       else console.warn(say);
+@@ -130,6 +132,15 @@
+   }
+ }
+ 
++/** The error's name and code and the first 160 characters of its message, for a log line. */
++function causeOf(e: unknown): string {
++  const err = e as { name?: unknown; code?: unknown; message?: unknown } | null;
++  const name = typeof err?.name === "string" ? err.name : "Error";
++  const code = typeof err?.code === "string" ? ` ${err.code}` : "";
++  const message = typeof err?.message === "string" ? err.message.replace(/\s+/g, " ").slice(0, 160) : String(e).slice(0, 160);
++  return `${name}${code}: ${message}`;
++}
++
+ async function arrived(event: ExportArrived, env: Env): Promise<void> {
+   const { noted } = await coordinatorOf(env, event.firmId).noteArrival(event);
+   if (!noted) {

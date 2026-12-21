@@ -1,0 +1,73 @@
+# Step 28 (debt audit A1, A2, A12): the checks every push and pull request must pass, from recorded model answers,
+# with no key and no secret. Nothing here deploys, reaches Neon or calls a model.
+name: product checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: product-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: venture/product
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: venture/product/package-lock.json
+
+      # The ledger and cross-tenant tests start a throwaway PostgreSQL 17 (test/native/global-setup.mjs looks in
+      # /usr/lib/postgresql/17/bin). The runner has none, so it is installed from PostgreSQL's own apt repository.
+      - name: Install PostgreSQL 17
+        working-directory: .
+        run: |
+          sudo apt-get install -y postgresql-common
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
+          sudo apt-get install -y postgresql-17
+          /usr/lib/postgresql/17/bin/initdb --version
+
+      - name: Install
+        id: install
+        run: npm ci
+
+      - name: Type check
+        run: npm run typecheck
+
+      - name: Boundary check (B1 to B8) and its break-on-purpose tests
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npm run check:architecture
+
+      # Workers-runtime tests: the cross-tenant suite (test/tenant/, test/cross-client.test.ts) and the tool-selection
+      # eval from recorded answers (test/tool-selection-recorded.test.ts) are in this run.
+      - name: Workers tests
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npm run test:workers
+
+      # Our own ledger's tests in Node against PostgreSQL 17, with the cross-tenant ledger tests
+      # (test/native/cross-client-ledger.node.ts). Vitest fails when it finds no test files, so a skipped suite is red.
+      # Step 28 run on the Mac: `npm test` joins the two runs with &&, so one Workers failure skipped all 657 ledger
+      # tests. Here each run is its own step and this one runs even when the Workers tests failed; the job is still red.
+      - name: Ledger tests
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npm run test:ledger
+        env:
+          PG_BIN: /usr/lib/postgresql/17/bin
+
+# Assumed by Claude:
+# - The private repository's free Actions minutes cover a run of this length on each push; the first run's time is
+#   written in step 28's NOTES.
+# - GitHub Free cannot make this block a merge to main in a private repository (checked 20 December 2026); it blocks
+#   once the repository is public, as debt-plan.md says.

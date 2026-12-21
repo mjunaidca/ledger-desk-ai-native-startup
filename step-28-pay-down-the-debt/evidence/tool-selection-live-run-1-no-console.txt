@@ -1,0 +1,9 @@
+
+ RUN  v4.1.12 ~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  01:42:21
+   Duration  47.56s (transform 4.28s, setup 0ms, import 10.48s, tests 35.62s, environment 0ms)
+

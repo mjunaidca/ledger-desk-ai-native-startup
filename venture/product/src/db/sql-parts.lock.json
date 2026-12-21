@@ -1,0 +1,28 @@
+{
+  "about": "Fingerprints of the SQL files under src/. An applied file is never edited; see B8 in scripts/check-architecture.mjs.",
+  "files": {
+    "src/auth/connector-schema.generated.sql": "292cdf645fa0b12a003b7a6c4ce661599285073ad1be46a1e009dadce6b4b689",
+    "src/auth/connector.sql": "b60ad7dc3c6ba276ba91fd2f8271f3ac3a411223eec0fab7f83c1f484131c111",
+    "src/auth/postgres.sql": "8b4339d01dc249143d5c4d4c96ffc391626417aac10a0a97a9543135e61d6366",
+    "src/auth/schema.generated.sql": "1a071c172eccecd521f56426e8f1ed19575be3641f28998aa5b249a04ab2f15e",
+    "src/auth/step24-schema.generated.sql": "e241fabeb9084e69bf23afcaf8a4974fd5c43ba003ed9811da3a7f9615360bc2",
+    "src/auth/step24.sql": "51efb562b63b19dcc63147d9f7521c9bfd5a66a4eedc6998fbb45ce7bd49c311",
+    "src/channels/linking.sql": "aba358b112007a64d9635ea91457c42e0af9b36831887b5638a28ef5a874d3af",
+    "src/channels/schema.sql": "8d8f96bc3101b8499a218eb21706c22edf24bb675fa1ae868890dacf502dae9b",
+    "src/dsor/adapters/native/schema.sql": "c022658a8e882432bd74cf0f0f3a51eee4d9976616687a7bd36ed989a3800226",
+    "src/dsor/records/document-sender.sql": "c6e84c5c58d84be7e4fe46dfcde4012525b39f178a5352728b6d14e7d43dc73d",
+    "src/dsor/records/questions.sql": "3219bb4b8374655c88c3ad279a1c19caaf2bf4adeb7c4d63ffae76d78cc0b59b",
+    "src/dsor/records/roles-list.sql": "7ed1dc2c540fcbd9b8bce672977f9f4014af41c7d86c58d61326a43dba5eaae9",
+    "src/dsor/records/schema.sql": "78ea75ec5b0a5990c2c542f5dd335871d8158536cd7964148f0834f97fab4f44",
+    "src/feedback/schema.sql": "e0edd273824064f96b212090ddd752fb5d84beca83c567019ca5ee3bae5f53d7",
+    "src/import/schema.sql": "3425801c27bfd88ed76e066bfab0a0cd614fb1dad3a42cd51d355f7b0ed61555",
+    "src/sample/schema.sql": "ef5eb5738d9507a115005e283d5a84140b2555e904a89cb66a585f91107cfa3f",
+    "src/sample/second-sample.sql": "476cf3dc71988084d0078b47717caecff2cb4dac7d274893f9a4c869b0bea7da",
+    "src/sample/signed-in-user.sql": "13d6678601e90bd8a7a5d2dac9f24d238b332158f91efd9dbe73044a11c48a28",
+    "src/ssor/schema.sql": "70b0eb189ab115c8f613ed15821dab440d70b1d895d3bd5bb21bc56b25a19b09",
+    "src/usage/schema-2.sql": "a7912cb2b13d9e669b713499475bb1089dc0176dbc39d8ee53641ccf0c2c5fea",
+    "src/usage/schema-3.sql": "8a5ffc81b12f97076603972b99d90c37a16e97f93a799e403ec3a69d1a9b1792",
+    "src/usage/schema.sql": "fcc75c9be77b49ec1ae8cc563320026f450fec7068b5fda5b6933585de714844",
+    "src/usage/weekly-report.sql": "73b48ba70f0810d0a79c83a38fa8890afb5e09408d05994c5dd63472b38b6a86"
+  }
+}

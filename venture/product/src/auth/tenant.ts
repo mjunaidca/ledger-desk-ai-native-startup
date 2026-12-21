@@ -11,9 +11,16 @@ import type { Caller } from "../dsor/types";
 import type { LedgerAuth } from "./auth";
 import { rolesOf, sameRoles } from "./roles";
 
-export type Resolved = { ok: true; caller: Caller } | { ok: false; status: 401 | 403; reason: string };
+export type Resolved = { ok: true; caller: Caller } | { ok: false; status: 401 | 403 | 503; reason: string };
 
-const no = (status: 401 | 403, reason: string): Resolved => ({ ok: false, status, reason });
+const no = (status: 401 | 403 | 503, reason: string): Resolved => ({ ok: false, status, reason });
+// Step 28 (A4): when the sign-in records could not be reached, say that, not "Not signed in". Any other error still
+// counts as not signed in, as before, so a forged or broken cookie is refused the same way.
+const UNREACHABLE = "Sign-in could not be checked just now. Nothing was done; try again in a minute.";
+const unreachable = (e: unknown) => {
+  const code = String((e as { code?: unknown })?.code ?? "");
+  return /^(ECONN|ENOTFOUND|ETIMEDOUT|EPIPE|EAI_|57P0|08)/.test(code) || /Connection terminated|not queryable|timeout|socket|fetch failed/i.test(String((e as Error)?.message));
+};
 
 export async function resolveCaller(auth: LedgerAuth, headers: Headers, store: DoorStore): Promise<Resolved> {
   // Only the cookie (or, later, the bearer token) is passed on: nothing else in the request reaches sign-in.
@@ -25,8 +32,8 @@ export async function resolveCaller(auth: LedgerAuth, headers: Headers, store: D
   let session: Awaited<ReturnType<LedgerAuth["api"]["getSession"]>>;
   try {
     session = await auth.api.getSession({ headers: forAuth, query: { disableCookieCache: true } });
-  } catch {
-    return no(401, "Not signed in.");
+  } catch (e) {
+    return unreachable(e) ? no(503, UNREACHABLE) : no(401, "Not signed in.");
   }
   if (!session) return no(401, "Not signed in.");
   const userId = session.user.id;
@@ -37,7 +44,8 @@ export async function resolveCaller(auth: LedgerAuth, headers: Headers, store: D
   let member: Awaited<ReturnType<LedgerAuth["api"]["getActiveMember"]>> | null;
   try {
     member = await auth.api.getActiveMember({ headers: forAuth });
-  } catch {
+  } catch (e) {
+    if (unreachable(e)) return no(503, UNREACHABLE);
     member = null;
   }
   if (!member || member.userId !== userId || member.organizationId !== firmId) return no(403, "You are not a member of this firm.");

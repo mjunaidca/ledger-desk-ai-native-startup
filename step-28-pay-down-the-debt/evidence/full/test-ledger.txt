@@ -1,0 +1,14 @@
+
+> test:ledger
+> vitest run --config vitest.native.config.ts
+
+
+ RUN  v4.1.12 ~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product
+
+
+ Test Files  35 passed (35)
+      Tests  657 passed (657)
+   Start at  01:49:34
+   Duration  140.18s (transform 2.61s, setup 0ms, import 7.66s, tests 551.76s, environment 5ms)
+
+[vitest-pool]: Timeout terminating forks worker for test files ~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/test/native/door-records.node.ts.

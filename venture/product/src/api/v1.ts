@@ -72,7 +72,7 @@ const decoded = (part: string): string => {
   }
 };
 const json = (status: number, body: unknown) => Response.json(body, { status, headers: { "cache-control": "no-store" } });
-const refuse = (status: 400 | 401 | 403 | 404 | 409 | 429, error: string) => json(status, { error });
+const refuse = (status: 400 | 401 | 403 | 404 | 409 | 429 | 503, error: string) => json(status, { error });
 
 export function apiV1(deps: ApiDeps): { handle(request: Request): Promise<Response | null> } {
   async function bodyOf(request: Request, limit = 64_000): Promise<Record<string, unknown> | Response> {

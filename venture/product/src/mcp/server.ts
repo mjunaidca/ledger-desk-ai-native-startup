@@ -614,8 +614,19 @@ const handler = createMcpHandler(() => {
   return serverFor(c);
 }, { route: "/mcp" });
 
+/** Step 28 (A8): the most a request body may hold. Tools take IDs and short text; documents travel by fingerprint. */
+export const MCP_BODY_MOST = 1_000_000;
+
 /** Answers one MCP request for a person whose sign-in was already checked. */
 export async function answerMcp(request: Request, connection: Connection): Promise<Response> {
+  if (request.method === "POST") {
+    const tooLarge = () => new Response(JSON.stringify({ jsonrpc: "2.0", id: null, error: { code: -32600, message: "The request is too large." } }), { status: 413, headers: { "content-type": "application/json" } });
+    if (Number(request.headers.get("content-length") ?? 0) > MCP_BODY_MOST) return tooLarge();
+    // A body that does not say its size is read once, up to the limit, and passed on as read.
+    const bytes = new Uint8Array(await request.arrayBuffer());
+    if (bytes.byteLength > MCP_BODY_MOST) return tooLarge();
+    request = new Request(request, { body: bytes });
+  }
   // Step 23: what each AI app says it speaks, so we learn which one gets tasks, events and the form. No content, no person.
   if (request.method === "POST") await heard(request.clone()).catch(() => undefined);
   return handler(request, {}, { props: { connection } } as unknown as ExecutionContext);

@@ -1,0 +1,5 @@
+Sun Dec 20 18:37:48 UTC 2026
+allowed  B6 src/dsor/records/roles-list.sql: step 24, written before this rule (one firm, nothing else reading the column); kept as history
+architecture check passed (1 known exception(s))
+# pass 26
+# fail 0

@@ -7,10 +7,17 @@ import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
 
 const CHECK = new URL("./check-architecture.mjs", import.meta.url).pathname;
 function run(files) {
   const dir = mkdtempSync(join(tmpdir(), "arch-"));
+  // B8 (step 28): every SQL file under src/ must be in the lock. A test that brings its own lock keeps it; otherwise
+  // the files it writes are locked as they are, so each test checks only its own rule.
+  if (!("src/db/sql-parts.lock.json" in files)) {
+    const sql = Object.entries(files).filter(([p]) => p.startsWith("src/") && p.endsWith(".sql"));
+    files = { ...files, "src/db/sql-parts.lock.json": JSON.stringify({ files: Object.fromEntries(sql.map(([p, b]) => [p, createHash("sha256").update(b).digest("hex")])) }) };
+  }
   for (const [p, body] of Object.entries(files)) {
     mkdirSync(join(dir, p, ".."), { recursive: true });
     writeFileSync(join(dir, p), body);
@@ -123,6 +130,39 @@ test("B5: auth_copy_member may read NEW.role, and Better Auth's own table defini
     "src/auth/schema.generated.sql": `create table "member" ("id" text not null primary key, "role" text not null);\n`,
   });
   assert.equal(r.code, 0, r.out);
+});
+
+// Step 28 (debt audit A5, A6, A10, A11; the founder's "all 12 now", 20 December 2026).
+test("B6: a new SQL file that renames, drops or retypes a column fails", () => {
+  for (const body of ["ALTER TABLE door_firms RENAME COLUMN name TO title;\n", "ALTER TABLE door_firms DROP COLUMN name;\n", "ALTER TABLE door_firms ALTER COLUMN name TYPE varchar(40);\n", "DROP TABLE door_firms;\n"]) {
+    const r = run({ "src/dsor/records/later.sql": body });
+    assert.equal(r.code, 1, body); assert.match(r.out, /B6 src\/dsor\/records\/later\.sql/, body);
+  }
+});
+test("B6: adding a column with a default passes, and so does a comment that names RENAME COLUMN", () => {
+  const r = run({ "src/dsor/records/later.sql": "-- never RENAME COLUMN here\nALTER TABLE door_firms ADD COLUMN title text;\n" });
+  assert.equal(r.code, 0, r.out);
+});
+test("B7: AGENTS.md with two Never lists fails", () => {
+  const r = run({ "AGENTS.md": "# Rules\n\n## Never\n\n- one\n\n## Never\n\n- two\n", "package.json": "{\"scripts\":{}}" });
+  assert.equal(r.code, 1); assert.match(r.out, /B7 AGENTS\.md/);
+});
+test("B7: AGENTS.md naming an npm script that package.json lacks fails", () => {
+  const r = run({ "AGENTS.md": "# Rules\n\n## Never\n\n- one\n\nRun `npm run eval` first.\n", "package.json": "{\"scripts\":{\"test\":\"vitest\"}}" });
+  assert.equal(r.code, 1); assert.match(r.out, /B7 AGENTS\.md: names `npm run eval`/);
+});
+test("B7: one Never list and only scripts that exist passes", () => {
+  const r = run({ "AGENTS.md": "# Rules\n\n## Never\n\n- one\n\nRun `npm test` and `npm run check:architecture`.\n", "package.json": "{\"scripts\":{\"test\":\"x\",\"check:architecture\":\"y\"}}" });
+  assert.equal(r.code, 0, r.out);
+});
+test("B8: editing an SQL file after it was locked fails, and so does an SQL file that is not locked", () => {
+  const lock = (body) => JSON.stringify({ files: { "src/ssor/schema.sql": createHash("sha256").update(body).digest("hex") } });
+  const ok = run({ "src/ssor/schema.sql": "CREATE TABLE a (x int);\n", "src/db/sql-parts.lock.json": lock("CREATE TABLE a (x int);\n") });
+  assert.equal(ok.code, 0, ok.out);
+  const edited = run({ "src/ssor/schema.sql": "CREATE TABLE a (x int, y int);\n", "src/db/sql-parts.lock.json": lock("CREATE TABLE a (x int);\n") });
+  assert.equal(edited.code, 1); assert.match(edited.out, /B8 src\/ssor\/schema\.sql: changed after it was locked/);
+  const unlocked = run({ "src/ssor/schema.sql": "CREATE TABLE a (x int);\n", "src/ssor/later.sql": "CREATE TABLE b (x int);\n", "src/db/sql-parts.lock.json": lock("CREATE TABLE a (x int);\n") });
+  assert.equal(unlocked.code, 1); assert.match(unlocked.out, /B8 src\/ssor\/later\.sql: not in the lock/);
 });
 
 // Assumed by Claude:

@@ -1,0 +1,65 @@
+
+ RUN  v4.1.12 ~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product
+
+ ❯ test/native/records-connection.node.ts (11 tests | 1 failed) 2282ms
+     × refuses a firm or client ID that is not plain, whoever calls it 7ms
+ ❯ test/native/feedback.node.ts (20 tests | 1 failed) 5973ms
+     × returns at most the limit, newest first 273ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/native/feedback.node.ts > the list is bounded (step 28, A9) > returns at most the limit, newest first
+AssertionError: expected [ 'Made-up item 1', …(6) ] to deeply equal [ 'Made-up item 7', …(4) ]
+
+- Expected
++ Received
+
+  [
+-   "Made-up item 7",
+-   "Made-up item 6",
+-   "Made-up item 5",
+-   "Made-up item 4",
++   "Made-up item 1",
++   "Made-up item 2",
+    "Made-up item 3",
++   "Made-up item 4",
++   "Made-up item 5",
++   "Made-up item 6",
++   "Made-up item 7",
+  ]
+
+ ❯ test/native/feedback.node.ts:260:43
+    258|     for (let i = 1; i <= 7; i++) await store.add(FIRM_A, { kind: "bug"…
+    259|     const got = await store.list(FIRM_A, 5);
+    260|     expect(got.map((x) => x.description)).toEqual(["Made-up item 7", "…
+       |                                           ^
+    261|   });
+    262| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  test/native/records-connection.node.ts > the first statement of a transaction (step 28, A7) > refuses a firm or client ID that is not plain, whoever calls it
+AssertionError: expected [Function] to throw an error
+
+- Expected:
+null
+
++ Received:
+undefined
+
+ ❯ test/native/records-connection.node.ts:124:42
+    122|   it("refuses a firm or client ID that is not plain, whoever calls it"…
+    123|     const attack = "x', true), set_config('app.firm_id', 'other-firm";
+    124|     expect(() => beginStatement(attack)).toThrow(/not plain/);
+       |                                          ^
+    125|     expect(() => beginStatement("firm-a", attack)).toThrow(/not plain/…
+    126|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  2 failed | 29 passed (31)
+   Start at  23:42:08
+   Duration  7.87s (transform 430ms, setup 0ms, import 615ms, tests 8.26s, environment 1ms)
+

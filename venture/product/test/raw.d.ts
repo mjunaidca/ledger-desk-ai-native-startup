@@ -9,3 +9,12 @@ declare module "*.csv?raw" {
   const text: string;
   export default text;
 }
+// Step 28 (A2): the tool-selection requests and the recorded answers, read by test/tool-selection-recorded.test.ts.
+declare module "*.jsonl?raw" {
+  const text: string;
+  export default text;
+}
+declare module "*.json?raw" {
+  const text: string;
+  export default text;
+}

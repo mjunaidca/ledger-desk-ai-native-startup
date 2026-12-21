@@ -34,6 +34,16 @@ const notReached = (e: unknown) => {
   return /^(ECONN|ENOTFOUND|ETIMEDOUT|EPIPE|EAI_|57P0|08)/.test(code) || /Connection terminated|not queryable|timeout|socket/i.test(String((e as Error)?.message));
 };
 
+/**
+ * The first statement of every transaction: the app's role, and the firm and client set for this transaction only.
+ * The IDs go into the SQL text (one round trip, not three), so this is where they must be plain.
+ */
+export function beginStatement(firmId: string | null, clientId = ""): string {
+  // Step 28 (A7): checked here as well as in tx() and ledger.tx(), so no path into a transaction can skip it.
+  if ((firmId !== null && !FIRM_ID.test(firmId)) || (clientId !== "" && !FIRM_ID.test(clientId))) throw new Error("No transaction: a firm or client ID is not plain letters, digits, dash or underscore.");
+  return `BEGIN; SET LOCAL ROLE ledger_app; SELECT set_config('app.firm_id', '${firmId ?? ""}', true), set_config('app.client_id', '${clientId}', true)`;
+}
+
 export interface RecordsConnection extends RecordsSql {
   /** Every firm's ID and nothing else, for the schedule. The only read that is not inside one firm. */
   firmIds(): Promise<string[]>;
@@ -72,8 +82,8 @@ export function recordsOver(connectionString: string, meter?: Meter): RecordsCon
     if (meter) meter.transactions += 1;
     const run = async (text: string, params?: unknown[]) => { if (meter) meter.queries += 1; return (await c.query(text, params)).rows; };
     try {
-      // One round trip, not three. Both IDs were checked against FIRM_ID, so neither holds a quote.
-      await run(`BEGIN; SET LOCAL ROLE ledger_app; SELECT set_config('app.firm_id', '${firmId ?? ""}', true), set_config('app.client_id', '${clientId}', true)`);
+      // One round trip, not three.
+      await run(beginStatement(firmId, clientId));
       const out = (await fn(run)) as T;
       await run("COMMIT");
       return out;

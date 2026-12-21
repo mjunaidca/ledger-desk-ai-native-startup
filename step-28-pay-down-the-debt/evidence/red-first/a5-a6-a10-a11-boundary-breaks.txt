@@ -1,0 +1,29 @@
+Sun Dec 20 18:37:12 UTC 2026
+ok 1 - a clean layout passes
+ok 2 - B1: a tool that queries the database directly fails
+ok 3 - B1: a tool that skips the door and imports an adapter fails
+ok 4 - B2: a tool input that takes a company id fails
+ok 5 - B2: a connector input that takes an organization id fails
+ok 6 - B2: a tool input that takes a firm id fails (step 19, step 18 leftover 4)
+ok 7 - B2: a connector input that takes a firm_id fails (step 19, step 18 leftover 4)
+ok 8 - B3: a face that opens the database fails
+ok 9 - B3: calling QuickBooks outside an adapter fails
+ok 10 - B4: a key in source fails
+ok 11 - a comment that mentions companyId does not fail
+ok 12 - B5: a file that reads member.role directly fails
+ok 13 - B5: an MCP App screen that reads a role directly fails
+ok 14 - B5: reading role with ?., with brackets or by destructuring fails
+ok 15 - B5: filtering Better Auth's members on the role field fails
+ok 16 - B5: the web app reading me.role fails
+ok 17 - B5: the one reader may read it, and so may the argument of a rolesOf call
+ok 18 - B5: close-worker's three reads of a model message's role pass, and nothing else there does
+ok 19 - B5: SQL that reads Better Auth's member role outside auth_copy_member fails
+ok 20 - B5: auth_copy_member may read NEW.role, and Better Auth's own table definition passes
+not ok 21 - B6: a new SQL file that renames, drops or retypes a column fails
+ok 22 - B6: adding a column with a default passes, and so does a comment that names RENAME COLUMN
+not ok 23 - B7: AGENTS.md with two Never lists fails
+not ok 24 - B7: AGENTS.md naming an npm script that package.json lacks fails
+ok 25 - B7: one Never list and only scripts that exist passes
+not ok 26 - B8: editing an SQL file after it was locked fails, and so does an SQL file that is not locked
+# pass 22
+# fail 4

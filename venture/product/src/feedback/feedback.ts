@@ -14,6 +14,9 @@ export const CORRELATION_ID = /^[A-Za-z0-9_.:-]{1,200}$/;
 /** The longest description, in characters. The database refuses a longer one too. */
 export const DESCRIPTION_MAX = 500;
 
+/** Step 28 (A9): the most items a list returns, so a screen reads a bounded number of rows. */
+export const FEEDBACK_LIST_MOST = 200;
+
 export interface FeedbackItem {
   /** Made by the database. */
   id: string;
@@ -34,8 +37,8 @@ export interface FeedbackStore {
   job(firmId: string, correlationId: string): Promise<{ clientId: string | null } | null>;
   /** Keeps one item in the firm's name. The firm is the transaction's; the ID and the time are the database's. */
   add(firmId: string, item: { kind: FeedbackKind; correlationId: string | null; description: string }): Promise<{ id: string; createdAt: string }>;
-  /** The firm's own items, oldest first. Never another firm's. */
-  list(firmId: string): Promise<FeedbackItem[]>;
+  /** The firm's own items, newest first, at most `most` of them (step 28, A9). Never another firm's. */
+  list(firmId: string, most?: number): Promise<FeedbackItem[]>;
 }
 
 // ----- contact details -----
@@ -106,8 +109,8 @@ export function memoryFeedback(o: { jobs?: Array<{ firmId: string; correlationId
       items.push(kept);
       return { id: kept.id, createdAt: kept.createdAt };
     },
-    async list(firmId) {
-      return items.filter((i) => i.firmId === firmId).map(copy);
+    async list(firmId, most = FEEDBACK_LIST_MOST) {
+      return items.filter((i) => i.firmId === firmId).reverse().slice(0, most).map(copy);
     },
     all: () => items.map(copy),
   };

@@ -725,3 +725,26 @@ describe("step 25: each tool call is one job", () => {
 
 // Assumed by Claude (step 25):
 // - The usage sink here is an array; in the Worker it is the firm's coordinator (src/app.ts), tested in test/usage/.
+
+// Step 28, debt audit A8: /mcp reads the whole body, so a body over the limit is refused before it is read.
+describe("a request body that is too large (step 28, A8)", () => {
+  const big = (bytes: number) => JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "what_needs_me", arguments: { clientId: CLIENT_1, month: MONTH, pad: "x".repeat(bytes) } } });
+  const post = (body: string, headers: Record<string, string> = {}) =>
+    new Request(`${BASE}/mcp`, { method: "POST", headers: { "content-type": "application/json", accept: "application/json, text/event-stream", "mcp-protocol-version": "2025-11-25", ...headers }, body });
+  it("is refused with 413 when it says it is too large", async () => {
+    const f = await firm();
+    const body = big(1_100_000);
+    const res = await answerMcp(post(body, { "content-length": String(body.length) }), f.connection(PREPARER));
+    expect(res.status).toBe(413);
+  });
+  it("is refused with 413 when it is too large but does not say so", async () => {
+    const f = await firm();
+    const res = await answerMcp(post(big(1_100_000)), f.connection(PREPARER));
+    expect(res.status).toBe(413);
+  });
+  it("an ordinary call still works", async () => {
+    const f = await firm();
+    const { tools } = (await f.ask(PREPARER, "tools/list")).result;
+    expect(tools.length).toBeGreaterThan(0);
+  });
+});
