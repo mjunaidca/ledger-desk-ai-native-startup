@@ -59,6 +59,7 @@ For findings 1 to 5, 8, 9 and 10, a test failed first ([log](evidence/red-first/
 - **Point 3 of my "Done when" as written:** no open model did the job as well as Claude ([result](../venture/docs/model-trial.md)).
 - **A hand-over between models on staging:** none happened, so only the tests show it.
 - **A real week:** the report covers one afternoon of made-up work.
+- **My own defence of the policy:** I have not said it back in my own words yet. The one below is Claude's.
 - **A real firm:** 0.
 
 ## On staging, 21 December 2026
@@ -105,13 +106,60 @@ One round, 21 December 2026, against the rubric, after the Codex fixes and the s
 | Tested and measured (2) | 1 | 1,564 Workers and 670 database tests pass, 27 of 27 broken guards noticed. The routing report covers one afternoon, not the week the step asks for. GitHub has not run the tests on this step yet |
 | Honest reasoning (1) | 1 | Point 3 of my "Done when" is written down as not met, and the cheaper model was refused although it scored well |
 | Safety, isolation, privacy, spend (2) | 2 | Each firm's key refused for the other; the gateway kept no question or answer; about $0.78 of the $2 I allowed was spent |
-| NOTES in my own words (1) | 0 | The reflection lines are not written yet |
+| NOTES in my own words (1) | 0.5 | I joined the reflection from Claude's options, and approved interview answers Claude drafted |
 
-Total: **8 of 10**, or 9 once the reflection lines are in my own words.
+Total: **8.5 of 10**.
+
+## Close interview
+
+*(Answers drafted by Claude, reviewed and approved by me unchanged, 21 December 2026.)*
+
+1. **The problem:** a cheaper or broken model could do the books badly, and the firm would only find out when a client complains. Nobody could say which model did the work, what it cost, or stop it without stopping everything.
+2. **Who has it:** the reviewer who signs the month. They would see a month that never arrives, or entries that look right and are not. The owner would see it later, as a bill.
+3. **Why me:** I studied chartered accountancy and I build AI applications, so I can judge both the books and the software. A bigger company can build the same control. I have no proof yet that a firm would trust mine more.
+4. **What I don't know yet:** whether any firm wants the company key. Nobody has asked for it. I built it because the step asks for it.
+5. **What scares me:** our tests can pass while the real thing is broken. It happened twice in one day: the company key failed on staging, and Haiku left out "fuel" while scoring 20 of 20. Real books will be messier than our made-up ones.
+
+Claude's pushback on 3, still open: knowing both fields says why I can build it, not why a firm would choose me over a bigger company.
+
+**What we agree on**
+
+1. A firm must be able to see which model did the work and what it cost, and stop month work without stopping chats.
+2. Alone in a month, the worker holds fewer keys than in a chat.
+3. A model gets a job only after passing that job's tests, and a good score is not enough if the test misses what matters.
+4. Staging with the real connections finds faults that our tests do not.
+5. None of this has been shown to a real firm.
+
+**Three biggest unknowns**
+
+1. Whether any firm wants a company key.
+2. Why a firm would choose us over a bigger company.
+3. What a real client's books break that our made-up ones never did.
+
+## The policy, attacked and defended
+
+*(Both sides written by Claude: the attack as a careful firm, the defence as my co-founder, at my request, 21 December 2026. It is not my own defence.)*
+
+**The attack:** you send my client's bank lines and people's names to Anthropic, which can keep them for up to 30 days, sometimes longer. Cloudflare says it keeps nothing after a normal request. Why does Anthropic see personal data at all?
+
+**The defence: keep the policy.**
+
+1. **The work needs it.** A receipt or a bank line often carries a name, and the name is how it is matched. We have not tested removing names, so we can't say what it would break.
+2. **The model that keeps less did the work worse.** On our 90 test jobs the two open models on Cloudflare got 66 and 60 right, and Claude Sonnet got 90. A wrong entry in the books is a harm too.
+3. **The data goes to few places.** Only two companies are allowed. By their terms, neither trains on it by default. Our own gateway keeps no question or answer. Any other company is refused in code.
+4. **The firm decides before any real data.** It gets the names of these companies and their terms in writing, and gives permission first.
+
+**Where the attack is right:** 30 days at Anthropic is longer than nothing at Cloudflare, and we can't shorten it by our own code. Our privacy notice and our permission request also don't describe today's set-up yet. Both must be corrected before a real client's data arrives.
+
+**What we can promise a firm:** which companies' models may see its data; that alone in a month the worker can't approve, post or sign; and that when it can't finish, the home page tells the staff assigned to that client. Nobody gets an email or a message.
+
+**What would change it:** a firm that refuses Anthropic, either company changing its terms, or a cheaper or stricter model passing the same tests.
 
 ## What I would do differently
 
-*(mine to write)*
+*(From Claude's options, joined by me, 21 December 2026.)*
+
+I will name my three fears before the build, not after it, and test on staging earlier.
 
 ## Assumed by Claude
 
@@ -120,8 +168,8 @@ Total: **8 of 10**, or 9 once the reflection lines are in my own words.
 
 ## Reflection (my words)
 
-*(mine to write)*
+*(From Claude's options, joined by me, 21 December 2026; spelling fixed only.)*
 
-- What I learned:
-- What was hard and how I got past it:
-- What I will learn next on my own:
+- What I learned: I learned a test can pass while the real thing is broken, so I must try the real connection, and a good score means little if the test doesn't check what matters.
+- What was hard and how I got past it: The new ideas were confusing, so I asked for a whiteboard and an explanation before deciding. I wanted the same keys everywhere, and changed to fewer keys when the worker is alone after hearing the other side.
+- What I will learn next on my own: I will re-read the sections behind my 5 missed practice questions and answer all 5 right, by 28 December 2026.

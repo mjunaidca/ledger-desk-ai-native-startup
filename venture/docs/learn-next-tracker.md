@@ -75,6 +75,8 @@ Built by Claude on 4 December 2026 from the NOTES.md of steps 00 to 07. Status a
 | 26 | The first real engagement and its signed contract of success; the second firm the checklist asks for (to-do, written by Claude) | Step 26 NOTES, "Still waiting on people" | Before step 27's verdict | Not done yet |
 | 27 | "I will ask 5 firms why they would pay us over free QuickBooks in Claude by 10 January 2027." (picked by me from Claude's options) | Step 27 NOTES, "Reflection" | 10 January 2027 | Not done yet |
 | 28 | "I will read the other 45 catch lines and fix the ones that hide errors, by 4 January 2027." (picked by me from Claude's options) | Step 28 NOTES, "Reflection" | 4 January 2027 | Not done yet |
+| 29 | "I will re-read the sections behind my 5 missed practice questions and answer all 5 right, by 28 December 2026." (from Claude's options) | Step 29 NOTES, "Reflection" | 28 December 2026 | Not done yet |
+| 29 | Before any real client data: the privacy notice and the permission request must name Cloudflare's models and AI Gateway (to-do, written by Claude) | Step 29 NOTES, "The policy, attacked and defended" | Before the first real client | Not done yet |
 
 ## What I said I would do differently
 
@@ -99,6 +101,7 @@ These are habits, not tasks, so most can only be checked in a later step. Status
 | 19 | "I would run one full month much earlier, because it showed in one go what hundreds of tests had not." | Shown in step 26: a full imported month ran on staging right after the import was deployed, before production ([record](../evidence/production/deploy-2026-12-20-import/README.md)) |
 | 22 | "From now we will slow down to be fully clear on value props and then ship." | Not checked yet |
 | 21 | "For now I do A and B and C: start from the three questions before writing any tool; test inside ChatGPT on day one, not at the end; write the target scores before the build." | Partly shown in step 22: the screens were tested live in Claude in the first hour; ChatGPT first tried at 09:23 UTC, near the end, where it found a dark-theme fault (15 December 2026) |
+| 29 | "I will name my three fears before the build, not after it, and test on staging earlier." (from Claude's options) | Not checked yet: step 30 shows it |
 
 ## Tests carried forward to step 20 (from step 5's "Known gaps", 9 December 2026)
 

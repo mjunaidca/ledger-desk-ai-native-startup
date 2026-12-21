@@ -50,8 +50,8 @@ A company being allowed is not enough. A model does a job only after it passes t
 | --- | --- | --- |
 | Claude Sonnet 5.5 | Anthropic | Chat, and preparing a month |
 | Whisper large v3 turbo | Cloudflare | Turning voice notes into words |
-| Claude Haiku 5.5 | Anthropic | None yet: cost measured, answer quality not |
-| One open model | Cloudflare | None yet: the step's trial decides |
+| Claude Haiku 5.5 | Anthropic | None yet: 75 of 90 on bank lines; on chat it chose the right tool but dropped a detail |
+| gpt-oss-20b and GLM-4.7-Flash (open) | Cloudflare | None: 66 and 60 of 90 on bank lines ([trial](../../docs/model-trial.md)) |
 
 **When a model is down:** the work goes to another model only if that model is allowed for the stamp and has passed the same tests for that job. Otherwise the work waits and the firm's staff are told. A month whose worker did not finish stops and says so; started again, the preparation is done again. Being told means the home page shows it to the staff assigned to that client; no email or message is sent.
 
