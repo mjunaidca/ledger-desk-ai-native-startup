@@ -1,0 +1,24 @@
+GitHub CI on PR #2 (https://github.com/mjunaidca/ledger-desk-ai-native-startup/pull/2), head 6200f28, run 50752770309, read 2026-12-21T07:44:41Z: conclusion success
+  Set up job: success
+  Run actions/checkout@v5: success
+  Run actions/setup-node@v5: success
+  Install PostgreSQL 17: success
+  Install: success
+  Install the web app: success
+  Type check: success
+  Boundary check (B1 to B8) and its break-on-purpose tests: success
+  Workers tests (with the cross-tenant suite and the recorded tool-selection eval, no key): success
+  Ledger tests: success
+  Post Run actions/setup-node@v5: success
+  Post Run actions/checkout@v5: success
+  Complete job: success
+architecture check passed (1 known exception(s))
+stdout | test/tool-selection-recorded.test.ts > tool selection, from recorded answers (step 28, A2) > the recording was made on today's tools
+stdout | test/tool-selection-recorded.test.ts > tool selection, from recorded answers (step 28, A2) > the recording was made on today's tools
+stdout | test/tool-selection-recorded.test.ts > tool selection, from recorded answers (step 28, A2) > it covers every request, and each choice is a tool that exists or none
+stdout | test/tool-selection-recorded.test.ts > tool selection, from recorded answers (step 28, A2) > it covers every request, and each choice is a tool that exists or none
+ ✓ test/tool-selection-recorded.test.ts (5 tests) 60ms
+ Test Files  100 passed (100)
+      Tests  1459 passed (1459)
+ Test Files  35 passed (35)
+      Tests  659 passed (659)

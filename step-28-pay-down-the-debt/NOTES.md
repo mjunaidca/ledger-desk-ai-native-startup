@@ -63,16 +63,28 @@ One round, 21 December 2026, against the rubric, after the Codex fixes:
 | --- | --- | --- |
 | Real evidence (2) | 2 | Red-then-green logs for every fix (`evidence/red-first/`); GitHub's own runs, including the first one that failed; the refused pull request |
 | Builds what the step asks (2) | 2 | Audit, plan, sprint 1 (12 fixes plus 4 after Codex and 1 after CI), CI with the cross-tenant suite and the recorded eval, a ruleset that blocks merges, AGENTS.md decisions |
-| Tested and measured (2) | 2 if the fix pull request's run is green; 1.5 until then | Workers 1,459, ledger 659, boundary 30 on my Mac; eval 19 of 20 for $0.45 |
+| Tested and measured (2) | 2 | GitHub's run on pull request #2 (`6200f28`): all green, Workers 1,459, ledger 659, boundary check passed, recorded eval 5 tests (`evidence/ci/green-pr2-2026-12-21.txt`); live eval 19 of 20 for $0.45 |
 | Honest reasoning (1) | 1 | Prerequisite deviation explained; no rejected findings, said so; triage first pick and Claude's argument logged |
 | Safety, isolation, privacy, spend (2) | 2 | Cross-tenant suite in CI; logs no longer carry error text; history scanned before going public; spend $0.45, logged |
-| NOTES in my own words (1) | 0.5 until my reflection lines and "what I would do differently" are in | Done when is mine |
+| NOTES in my own words (1) | 0.5 | Done when is mine; interview, "differently" and reflection were picked from Claude's options, not written in my words |
 
-Expected: **9 to 9.5 of 10** once the fix pull request is green and my own lines are written; **8.5** now.
+Total: **9 of 10** (9.5 if the reflection lines were in my own words).
+
+## Close interview (my picks)
+
+*(Picked by me from Claude's options, 21 December 2026; joined with no words added.)*
+
+1. **The problem:** a real error gets hidden, like the retry warning that said nothing useful (A3); and a database outage looks like "not signed in", so the firm thinks it is their fault (A4).
+2. **Who has it:** me, the one person who fixes it at 2 am.
+3. **Why me:** I wrote the rules the product follows, so I can tell a broken rule from a bug.
+4. **What I don't know yet:** whether a real firm's data trips something the made-up firms never did.
+5. **What scares me:** customer data leaking into logs (A3, A8); and that I fix code but still have 0 real firms.
 
 ## What I would do differently
 
-Not written yet.
+*(Picked by me from Claude's options, 21 December 2026; joined with no words added.)*
+
+Run the tests on a clean machine earlier, since GitHub found a test tied to my Mac on its first run.
 
 ## Assumed by Claude
 
@@ -85,6 +97,8 @@ Not written yet.
 
 ## Reflection (my words)
 
-- What I learned: not written yet.
-- What was hard and how I got past it: not written yet.
-- What I will learn next on my own: not written yet.
+*(Picked by me from Claude's options, 21 December 2026; joined with no words added.)*
+
+- What I learned: a guard isn't real until I've seen it fail, and CI catches what my own machine hides.
+- What was hard and how I got past it: GitHub can't block merges on a free private repository, so I scanned the history and made the fork public; and a branch started from the wrong base made 350 conflicts, and I moved it back onto main.
+- What I will learn next on my own: I will read the other 45 catch lines and fix the ones that hide errors, by 4 January 2027.

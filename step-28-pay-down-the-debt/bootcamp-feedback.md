@@ -6,6 +6,7 @@
 | 2026-12-20 | The run caught a gap: `npm test` joins the two suites with `&&`, so one failing Workers test silently skipped all 657 ledger tests. CI runs them as separate steps. | |
 | 2026-12-20 | The paid tool-choice run cost $0.45, not $0.21: the first run's score was hidden because vitest drops a passing test's output without `--reporter=verbose`. | |
 | 2026-12-21 | The step asks CI to block merges; GitHub Free cannot do that for a private repository. First choice: set the block when the repository goes public at the end. Final choice, the same morning: push everything to the public fork now, after a full privacy scan of 68 commits and 127 screenshots (clean), then add a ruleset on `main`. | |
+| 2026-12-21 | Codex graded 6.5; its 4 code findings and GitHub's first failed run (a Mac-only test) were fixed red-first; ruleset on main proved by a refused pull request; a branch made from the upstream base showed 350 conflicts and was moved back onto main. | |
 
 ## Assumed by Claude
 
