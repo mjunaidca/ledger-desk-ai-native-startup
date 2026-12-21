@@ -250,7 +250,7 @@ Every class is work on one company, so every feature has a business reason. By d
 
 **Real people stay out of Git.** Roles, never names; anonymized interview notes (role, segment, size band, date); consent at the start of every conversation; recordings, raw notes and contact lists outside the repo. [Privacy and evidence](privacy-and-evidence.md) has the full rules.
 
-**After the academy: your own domain.** Once the whole worked example is done (step 51, then Parts II and III on Ledger Desk), or step 51 if you stop at Part I, you can make a [Domain Switch Fork](domain-switch-fork.md): copy your finished company and rewrite it, with your AI, for your own domain or a client's problem. It is outside the classes and not graded, but it is the point: **you never start your own startup from a blank page.**
+**After the academy: your own domain.** Once the whole worked example is done (step 51, then Parts II to IV on Ledger Desk), or step 51 if you stop at Part I, you can make a [Domain Switch Fork](domain-switch-fork.md): copy your finished company and rewrite it, with your AI, for your own domain or a client's problem. It is outside the classes and not graded, but it is the point: **you never start your own startup from a blank page.**
 
 **What you build, class by class:**
 
@@ -989,7 +989,7 @@ Each class below is a short entry: its steps, its job, what you do in class and 
 
 **In class:** Step 33 instructions 1 and 2: start the session, then choose the framework and map to it (your decision on the framework and the first three controls, written after the buyer role-play); step 34 instructions 1 to 3: write the client matrix and the eval set, with your decision on what blocks a release written first.
 
-**At home:** Step 33 instructions 3 to 7; step 34 instructions 4 to 7, the practice questions and `NOTES.md`. Plan about 15 to 17 hours at home ([budget](semester-edition.md#your-home-work-budget)).
+**At home:** Step 33 instructions 3 to 7; step 34 instructions 4 to 8, the practice questions and `NOTES.md`. Plan about 15 to 17 hours at home ([budget](semester-edition.md#your-home-work-budget)).
 
 **As an FDE:** The role-play partner is the reviewer an FDE meets on every regulated engagement: a client's compliance or IT lead. The controls you build first are the ones that unblock a client's procurement.
 
