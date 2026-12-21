@@ -23,6 +23,18 @@ Each fix follows the same order: a test that shows the problem and fails, the fi
 | 11 | A12 machine-bound suite | CI installs PostgreSQL 17, runs both suites, and fails if the ledger suite finds no tests | The CI run itself, shown failing once on a branch with a broken guard |
 | 12 | A1 no CI | `.github/workflows/product-ci.yml`: type check, boundary check, both suites (the cross-tenant suite is in them), recorded tool-choice eval, on every push and pull request | Shown failing once on purpose, then passing |
 
+### After Codex review 21 Dec
+
+Codex's two reviews (`step-28-pay-down-the-debt/codex-review-2026-12-21.md` and `-run2.md`) found four of these fixes weaker than this plan said, and GitHub's first CI run found a fifth problem. Each was fixed with a test that failed first.
+
+| Fix | What was wrong | What it does now |
+| --- | --- | --- |
+| A3 | The retry line logged the start of the error's message, which can quote a customer's row | It logs only the error's name and code, such as `NeonDbError 23505` |
+| A8 | A body that did not say its size was read in full, then refused | It is counted as it is read, and reading stops at 1,000,000 bytes |
+| A6 | An applied SQL file could be edited if its lock line was edited with it | B8 also compares the lock with the base branch's |
+| A2 | A reworded request kept its old recorded answer | The recording holds the words asked, and an answer counts only for those words |
+| A12 | GitHub's runner had no web app packages, so two ledger test files did not load | CI installs `web/` too |
+
 ## Sprint 2 (week of 4 January 2027): follow-ups the sprint 1 fixes leave
 
 - Read the other 45 `catch {` lines one by one (A3 read only the queue's). Any that hides a cause gets the same treatment.
@@ -42,4 +54,5 @@ Each fix follows the same order: a test that shows the problem and fails, the fi
 
 - Sprint dates are Claude's, picked so sprint 1 ends with this step.
 - Fixes A1 to A12 need no change to production's database, so no Neon branch test is needed in this sprint.
+- (21 December 2026) An error's name and code never hold a customer's data, and every SQL file locked on the base branch has been applied to production.
 - The fresh tool-choice run costs about what the 15 December run cost ($0.2111).

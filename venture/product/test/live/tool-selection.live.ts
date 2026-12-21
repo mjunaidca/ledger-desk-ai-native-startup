@@ -26,7 +26,7 @@ it(`${cases.length} requests on ${E.LIVE_MODEL}`, async () => {
   const tools = (await ask("tools/list", {})).tools.map((t: any) => ({ name: t.name, description: t.description, input_schema: t.inputSchema }));
   let right = 0;
   let usd = 0;
-  const choices: Array<{ id: string; got: string }> = [];
+  const choices: Array<{ id: string; asked: string; got: string }> = [];
   for (const c of cases) {
     if (usd >= Number(E.LIVE_MAX_USD)) throw new Error("stopped: the spending cap was reached");
     const res = await fetch("https://api.anthropic.com/v1/messages", { method: "POST", headers: { "content-type": "application/json", "x-api-key": E.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01" }, body: JSON.stringify({ model: E.LIVE_MODEL, max_tokens: 1500, system: instructions, tools, messages: [{ role: "user", content: c.say }] }) });
@@ -36,7 +36,7 @@ it(`${cases.length} requests on ${E.LIVE_MODEL}`, async () => {
     const call = out.content.find((b: any) => b.type === "tool_use");
     const ok = c.right.includes(call?.name ?? "none");
     right += Number(ok);
-    choices.push({ id: c.id, got: call?.name ?? "none" });
+    choices.push({ id: c.id, asked: c.say, got: call?.name ?? "none" });
     console.log(`LIVETOOL ${JSON.stringify({ id: c.id, ok, got: call?.name ?? "none", right: c.right, input: call?.input, said: out.content.find((b: any) => b.type === "text")?.text?.slice(0, 220) })}`);
   }
   console.log(`LIVETOOLSCORE ${right} of ${cases.length}, ${usd.toFixed(4)} USD, ${E.LIVE_MODEL}`);

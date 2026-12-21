@@ -1,0 +1,19 @@
+Applied file and its lock line edited together, in a clone of this repository.
+--- before the fix (4d10e0c's check)
+allowed  B6 src/dsor/records/roles-list.sql: step 24, written before this rule (one firm, nothing else reading the column); kept as history
+architecture check passed (1 known exception(s))
+exit 0
+--- after the fix, no pull request (base: where the branch left origin/main)
+note     B8 compared the lock with 4d10e0cef7c4b5fb5360d3b8f71d4ebfbcab8dd9
+note     B8 compared the lock with HEAD^1
+allowed  B6 src/dsor/records/roles-list.sql: step 24, written before this rule (one firm, nothing else reading the column); kept as history
+BROKEN   B8 src/channels/schema.sql: its lock line differs from the base (4d10e0cef7c4b5fb5360d3b8f71d4ebfbcab8dd9); put the change in a new SQL file instead
+BROKEN   B8 src/channels/schema.sql: its lock line differs from the base (HEAD^1); put the change in a new SQL file instead
+architecture check FAILED: 2 finding(s)
+exit 1
+--- after the fix, as in a pull request to main (GITHUB_BASE_REF=main)
+note     B8 compared the lock with origin/main
+allowed  B6 src/dsor/records/roles-list.sql: step 24, written before this rule (one firm, nothing else reading the column); kept as history
+BROKEN   B8 src/channels/schema.sql: its lock line differs from the base (origin/main); put the change in a new SQL file instead
+architecture check FAILED: 1 finding(s)
+exit 1

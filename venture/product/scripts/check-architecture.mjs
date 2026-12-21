@@ -5,8 +5,12 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import { createHash } from "node:crypto";
+import { spawnSync } from "node:child_process";
 
-const root = process.argv[2] ?? new URL("..", import.meta.url).pathname;
+const args = process.argv.slice(2);
+const at = args.indexOf("--base-lock"); // only the break-on-purpose tests hand over a base lock as a file
+const baseLockFile = at === -1 ? null : args.splice(at, 2)[1];
+const root = args[0] ?? new URL("..", import.meta.url).pathname;
 const src = join(root, "src");
 
 // Known exceptions, each with the step that removes it. Keep this list short.
@@ -173,6 +177,33 @@ else {
   for (const file of Object.keys(locked)) if (!sqlFiles.some(([x]) => x === file)) report("B8", file, "is in the lock but the file is gone");
 }
 
+// The lock alone cannot show that a file changed when its lock line changed with it (Codex review, 21 December 2026).
+// So each line on the base must still be here, unchanged. The base is the branch a pull request goes into, or else
+// where this branch left origin/main. When that is this very commit (a push to main), the commit before it is read too.
+function baseLocks() {
+  if (baseLockFile) return [["the base lock given", readFileSync(baseLockFile, "utf8")]];
+  const git = (...a) => { const r = spawnSync("git", a, { cwd: root, encoding: "utf8" }); return r.status === 0 ? r.stdout.trim() : null; };
+  const bases = [];
+  if (process.env.GITHUB_BASE_REF) bases.push(`origin/${process.env.GITHUB_BASE_REF}`);
+  else {
+    const left = git("merge-base", "HEAD", "origin/main");
+    if (left) bases.push(left);
+    if (left && left === git("rev-parse", "HEAD")) bases.push("HEAD^1");
+  }
+  return bases.map((b) => [b, git("show", `${b}:./${LOCK}`)]).filter(([, text]) => text !== null);
+}
+if (locked !== null) {
+  const bases = baseLocks();
+  if (bases.length === 0) console.log("note     B8 could not read a base lock; only this copy's files and lock were compared");
+  for (const [base, text] of bases) {
+    console.log(`note     B8 compared the lock with ${base}`);
+    for (const [file, hash] of Object.entries(JSON.parse(text).files ?? {})) {
+      if (!(file in locked)) report("B8", file, `its lock line is gone, but ${base} has it; an applied SQL file stays`);
+      else if (locked[file] !== hash) report("B8", file, `its lock line differs from the base (${base}); put the change in a new SQL file instead`);
+    }
+  }
+}
+
 for (const a of allowed) console.log(`allowed  ${a.rule} ${a.file}: ${a.message}`);
 for (const x of findings) console.log(`BROKEN   ${x.rule} ${x.file}: ${x.message}`);
 console.log(findings.length === 0 ? `architecture check passed (${allowed.length} known exception(s))` : `architecture check FAILED: ${findings.length} finding(s)`);
@@ -182,3 +213,4 @@ process.exitCode = findings.length === 0 ? 0 : 1;
 // - The folder names src/tools/, src/mcp/, src/db/ and src/dsor/adapters/ are the layout step 18 will build; if step 18 names them differently, this check moves with it.
 // - Matching imports and key names by pattern catches the common mistakes, not every one (a company ID passed under another name passes); the review rows B6 to B10 in docs/architecture.md cover the rest.
 // - (13 December 2026, step 19) A firm is the tenant since step 17, so firmId and firm_id are company keys too. A key that sits mid-line, such as `{ firmId: ctx.caller.firmId }` in a tool's code, is not flagged; only a key at the start of a line, as in an input schema, is.
+// - (21 December 2026) B8 treats every line in the base's lock as applied to production. It does not ask production, and a push of several commits straight to main is compared only with the commit before the last; the pull request rule on main covers that case.

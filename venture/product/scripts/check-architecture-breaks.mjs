@@ -10,7 +10,7 @@ import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 
 const CHECK = new URL("./check-architecture.mjs", import.meta.url).pathname;
-function run(files) {
+function run(files, { baseLock } = {}) {
   const dir = mkdtempSync(join(tmpdir(), "arch-"));
   // B8 (step 28): every SQL file under src/ must be in the lock. A test that brings its own lock keeps it; otherwise
   // the files it writes are locked as they are, so each test checks only its own rule.
@@ -22,7 +22,9 @@ function run(files) {
     mkdirSync(join(dir, p, ".."), { recursive: true });
     writeFileSync(join(dir, p), body);
   }
-  const r = spawnSync(process.execPath, [CHECK, dir], { encoding: "utf8" });
+  const args = [CHECK, dir];
+  if (baseLock !== undefined) { writeFileSync(join(dir, "base-lock.json"), baseLock); args.push("--base-lock", join(dir, "base-lock.json")); }
+  const r = spawnSync(process.execPath, args, { encoding: "utf8" });
   rmSync(dir, { recursive: true, force: true });
   return { code: r.status, out: r.stdout };
 }
@@ -164,6 +166,28 @@ test("B8: editing an SQL file after it was locked fails, and so does an SQL file
   const unlocked = run({ "src/ssor/schema.sql": "CREATE TABLE a (x int);\n", "src/ssor/later.sql": "CREATE TABLE b (x int);\n", "src/db/sql-parts.lock.json": lock("CREATE TABLE a (x int);\n") });
   assert.equal(unlocked.code, 1); assert.match(unlocked.out, /B8 src\/ssor\/later\.sql: not in the lock/);
 });
+// Codex review, 21 December 2026: a change to an applied SQL file passed when its lock line changed with it.
+const sha = (body) => createHash("sha256").update(body).digest("hex");
+const OLD_SQL = "CREATE TABLE a (x int);\n";
+const NEW_SQL = "CREATE TABLE a (x int, y int);\n";
+const lockOf = (files) => JSON.stringify({ files: Object.fromEntries(Object.entries(files).map(([p, b]) => [p, sha(b)])) });
+test("B8: editing an SQL file together with its lock line fails against the base branch's lock", () => {
+  const r = run({ "src/ssor/schema.sql": NEW_SQL, "src/db/sql-parts.lock.json": lockOf({ "src/ssor/schema.sql": NEW_SQL }) }, { baseLock: lockOf({ "src/ssor/schema.sql": OLD_SQL }) });
+  assert.equal(r.code, 1, r.out); assert.match(r.out, /B8 src\/ssor\/schema\.sql: its lock line differs from the base/);
+});
+test("B8: taking an SQL file and its lock line out together fails against the base branch's lock", () => {
+  const r = run({ "src/ssor/later.sql": NEW_SQL, "src/db/sql-parts.lock.json": lockOf({ "src/ssor/later.sql": NEW_SQL }) }, { baseLock: lockOf({ "src/ssor/schema.sql": OLD_SQL, "src/ssor/later.sql": NEW_SQL }) });
+  assert.equal(r.code, 1, r.out); assert.match(r.out, /B8 src\/ssor\/schema\.sql: its lock line is gone/);
+});
+test("B8: a new SQL file with its own new lock line passes against the base branch's lock", () => {
+  const r = run({ "src/ssor/schema.sql": OLD_SQL, "src/ssor/later.sql": NEW_SQL, "src/db/sql-parts.lock.json": lockOf({ "src/ssor/schema.sql": OLD_SQL, "src/ssor/later.sql": NEW_SQL }) }, { baseLock: lockOf({ "src/ssor/schema.sql": OLD_SQL }) });
+  assert.equal(r.code, 0, r.out); assert.match(r.out, /B8 compared the lock with/);
+});
+test("B8: with no base to read, it says so and checks this copy only", () => {
+  const r = run({ "src/ssor/schema.sql": OLD_SQL });
+  assert.equal(r.code, 0, r.out); assert.match(r.out, /B8 could not read a base lock/);
+});
 
 // Assumed by Claude:
+// - (21 December 2026) These tests hand the base lock over as a file (--base-lock); reading it from Git was tried on a clone of this repository (step 28's evidence/red-first/codex-fixes/).
 // - (13 December 2026, step 19) An input schema puts each key on its own line, as zod objects here do; the two firm-id tests rely on that.

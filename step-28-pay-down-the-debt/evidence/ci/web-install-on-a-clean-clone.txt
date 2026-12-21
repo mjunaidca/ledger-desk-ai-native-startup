@@ -1,0 +1,13 @@
+The CI fix tried on a clean clone on my Mac, 21 December 2026 (not a GitHub run).
+npm ci: exit 0
+--- before the web install
+ FAIL  test/native/entry-card.node.ts [ test/native/entry-card.node.ts ]
+Error: Cannot find module '../../web/node_modules/react' imported from /private/tmp/claude-501/s/524986982838/scratchpad/ci-clone/venture/product/test/native/entry-card.node.ts
+ FAIL  test/native/signing-parts.node.ts [ test/native/signing-parts.node.ts ]
+Error: Cannot find module '../../web/node_modules/react' imported from /private/tmp/claude-501/s/524986982838/scratchpad/ci-clone/venture/product/test/native/signing-parts.node.ts
+ Test Files  2 failed (2)
+      Tests  no tests
+npm ci --prefix web: exit 0
+--- after the web install
+ Test Files  2 passed (2)
+      Tests  15 passed (15)

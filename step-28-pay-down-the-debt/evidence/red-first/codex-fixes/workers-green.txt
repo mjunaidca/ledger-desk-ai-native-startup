@@ -1,0 +1,486 @@
+
+ RUN  v4.1.12 ~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product
+
+stdout | test/tool-selection-recorded.test.ts > tool selection, from recorded answers (step 28, A2) > the recording was made on today's tools
+{"event":"mcp-client","method":"initialize","protocol":"2025-11-25","client":"eval 1","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/tool-selection-recorded.test.ts > tool selection, from recorded answers (step 28, A2) > the recording was made on today's tools
+{"event":"mcp-client","method":"tools/list","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+ ✓ test/tool-selection-recorded.test.ts > tool selection, from recorded answers (step 28, A2) > the recording was made on today's tools 412ms
+stdout | test/tool-selection-recorded.test.ts > tool selection, from recorded answers (step 28, A2) > it covers every request, and each choice is a tool that exists or none
+{"event":"mcp-client","method":"initialize","protocol":"2025-11-25","client":"eval 1","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/tool-selection-recorded.test.ts > tool selection, from recorded answers (step 28, A2) > it covers every request, and each choice is a tool that exists or none
+{"event":"mcp-client","method":"tools/list","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+ ✓ test/tool-selection-recorded.test.ts > tool selection, from recorded answers (step 28, A2) > it covers every request, and each choice is a tool that exists or none 39ms
+ ✓ test/tool-selection-recorded.test.ts > tool selection, from recorded answers (step 28, A2) > each choice was made for the words the request has today 1ms
+ ✓ test/tool-selection-recorded.test.ts > tool selection, from recorded answers (step 28, A2) > a reworded request does not count its old answer 1ms
+ ✓ test/tool-selection-recorded.test.ts > tool selection, from recorded answers (step 28, A2) > scores at least 18 of 20 0ms
+stdout | test/mcp/server.test.ts > the same tools as our own chat > a preparer is offered the seven, word for word as the shared list has them, with honest hints
+{"event":"mcp-client","method":"tools/list","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > the same tools as our own chat > no tool for anyone takes a firm or a user, or approves, posts or signs
+{"event":"mcp-client","method":"tools/list","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > the same tools as our own chat > no tool for anyone takes a firm or a user, or approves, posts or signs
+{"event":"mcp-client","method":"tools/list","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > the same tools as our own chat > no tool for anyone takes a firm or a user, or approves, posts or signs
+{"event":"mcp-client","method":"tools/list","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > the same tools as our own chat > no tool for anyone takes a firm or a user, or approves, posts or signs
+{"event":"mcp-client","method":"tools/list","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+ ✓ test/mcp/server.test.ts > the same tools as our own chat > a preparer is offered the seven, word for word as the shared list has them, with honest hints 77ms
+ ✓ test/mcp/server.test.ts > the same tools as our own chat > no tool for anyone takes a firm or a user, or approves, posts or signs 31ms
+stdout | test/mcp/server.test.ts > the same tools as our own chat > each role sees only what it may use
+{"event":"mcp-client","method":"tools/list","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > the same tools as our own chat > each role sees only what it may use
+{"event":"mcp-client","method":"tools/list","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > the same tools as our own chat > each role sees only what it may use
+{"event":"mcp-client","method":"tools/list","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > the same tools as our own chat > each role sees only what it may use
+{"event":"mcp-client","method":"tools/list","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > the same tools as our own chat > says who the person is and which clients are theirs when it connects
+{"event":"mcp-client","method":"initialize","protocol":"2025-11-25","client":"sample 1","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > a call > opens the document as a picture, then drafts the entry as the client's AI, and tells the month
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > a call > opens the document as a picture, then drafts the entry as the client's AI, and tells the month
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > a call > opens the document as a picture, then drafts the entry as the client's AI, and tells the month
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > a call > a month that takes no entries refuses the draft and still answers a question about it
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > a call > a month that takes no entries refuses the draft and still answers a question about it
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > a call > the reviewer gets the approval and signing pages as links to our own site; a preparer gets no signing link
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > a call > the reviewer gets the approval and signing pages as links to our own site; a preparer gets no signing link
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+ ✓ test/mcp/server.test.ts > the same tools as our own chat > each role sees only what it may use 42ms
+ ✓ test/mcp/server.test.ts > the same tools as our own chat > says who the person is and which clients are theirs when it connects 4ms
+ ✓ test/mcp/server.test.ts > what a tool says about the others > a tool a person is given names no tool they were not given 1ms
+ ✓ test/mcp/server.test.ts > a call > opens the document as a picture, then drafts the entry as the client's AI, and tells the month 35ms
+ ✓ test/mcp/server.test.ts > a call > a month that takes no entries refuses the draft and still answers a question about it 7ms
+ ✓ test/mcp/server.test.ts > a call > the reviewer gets the approval and signing pages as links to our own site; a preparer gets no signing link 12ms
+stdout | test/mcp/server.test.ts > a call > each reviewer sees only the approval and signing links made out to them; another reviewer is told who is asked
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > a call > each reviewer sees only the approval and signing links made out to them; another reviewer is told who is asked
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > a call > a tool the role may not use is refused even when it is called by name
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > a call > a role that changed after the list was read is checked again in the records
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > a call > a client the person is not assigned to is refused, with the ones they have
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > a call > a client the person is not assigned to is refused, with the ones they have
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > a call > a wrong input says what was wrong
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > a call > a client with no AI preparer reads nothing
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > a call > words in a record that tell the model what to do come back as data, inside a fence they cannot close
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > a call > after a person's answer, the next step is Ledger Desk's own words and holds none of theirs
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > a call > logs the firm, the tool, the outcome and an ID, and nothing that was asked or answered
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > a call > logs the firm, the tool, the outcome and an ID, and nothing that was asked or answered
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > a call > when something breaks, the app gets an ID to report and none of the inside
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > the same receipt again > with the reason in other words is the entry that is already there, not a second one
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > the same receipt again > with the reason in other words is the entry that is already there, not a second one
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > pay, for a viewer, on every way in > no name, no single pay figure and no pay account shows anywhere; the firm's preparer sees them
+{"event":"mcp-client","method":"resources/read","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > pay, for a viewer, on every way in > no name, no single pay figure and no pay account shows anywhere; the firm's preparer sees them
+{"event":"mcp-client","method":"resources/read","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > pay, for a viewer, on every way in > no name, no single pay figure and no pay account shows anywhere; the firm's preparer sees them
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > pay, for a viewer, on every way in > no name, no single pay figure and no pay account shows anywhere; the firm's preparer sees them
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > pay, for a viewer, on every way in > no name, no single pay figure and no pay account shows anywhere; the firm's preparer sees them
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > pay, for a viewer, on every way in > no name, no single pay figure and no pay account shows anywhere; the firm's preparer sees them
+{"event":"mcp-client","method":"resources/read","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > pay, for a viewer, on every way in > no name, no single pay figure and no pay account shows anywhere; the firm's preparer sees them
+{"event":"mcp-client","method":"resources/read","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > pay, for a viewer, on every way in > no name, no single pay figure and no pay account shows anywhere; the firm's preparer sees them
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > pay, for a viewer, on every way in > no name, no single pay figure and no pay account shows anywhere; the firm's preparer sees them
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > pay, for a viewer, on every way in > no name, no single pay figure and no pay account shows anywhere; the firm's preparer sees them
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+ ✓ test/mcp/server.test.ts > a call > each reviewer sees only the approval and signing links made out to them; another reviewer is told who is asked 13ms
+ ✓ test/mcp/server.test.ts > a call > a tool the role may not use is refused even when it is called by name 6ms
+ ✓ test/mcp/server.test.ts > a call > a role that changed after the list was read is checked again in the records 6ms
+ ✓ test/mcp/server.test.ts > a call > a client the person is not assigned to is refused, with the ones they have 6ms
+ ✓ test/mcp/server.test.ts > a call > a wrong input says what was wrong 3ms
+ ✓ test/mcp/server.test.ts > a call > a client with no AI preparer reads nothing 2ms
+ ✓ test/mcp/server.test.ts > a call > words in a record that tell the model what to do come back as data, inside a fence they cannot close 5ms
+ ✓ test/mcp/server.test.ts > a call > after a person's answer, the next step is Ledger Desk's own words and holds none of theirs 4ms
+ ✓ test/mcp/server.test.ts > a call > logs the firm, the tool, the outcome and an ID, and nothing that was asked or answered 6ms
+ ✓ test/mcp/server.test.ts > a call > when something breaks, the app gets an ID to report and none of the inside 3ms
+ ✓ test/mcp/server.test.ts > the same receipt again > with the reason in other words is the entry that is already there, not a second one 11ms
+ ✓ test/mcp/server.test.ts > pay, for a viewer, on every way in > no name, no single pay figure and no pay account shows anywhere; the firm's preparer sees them 40ms
+stdout | test/mcp/server.test.ts > a voice note in an AI app > opens with the words that were kept beside it, as data; without them it says so
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > a voice note in an AI app > opens with the words that were kept beside it, as data; without them it says so
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > a voice note in an AI app > opens with the words that were kept beside it, as data; without them it says so
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > a voice note in an AI app > opens with the words that were kept beside it, as data; without them it says so
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > an answer that came through an AI app > is marked so, and a document it closed stays in the reviewer's sight
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > an answer that came through an AI app > is marked so, and a document it closed stays in the reviewer's sight
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > books that cannot be opened here > say so plainly instead of failing with an ID
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > the firm's front page and the sample client (step 22) > an admin with no client is offered the sample, in the screen's data and in the text every AI app reads
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > the firm's front page and the sample client (step 22) > F-16 (step 24): the sample keeps the month its books are for, whatever month it is now
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > the firm's front page and the sample client (step 22) > Codex finding 4: the second sample's card keeps its own books' month too, read for that client
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > the firm's front page and the sample client (step 22) > a preparer sees their own clients and no offer
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > the firm's front page and the sample client (step 22) > an admin adds it, and is told how to start; pressed again it says nothing changed
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > the firm's front page and the sample client (step 22) > an admin adds it, and is told how to start; pressed again it says nothing changed
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > the firm's front page and the sample client (step 22) > a preparer or viewer who calls it by name is refused, and nothing is added
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > the firm's front page and the sample client (step 22) > a preparer or viewer who calls it by name is refused, and nothing is added
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > the firm's front page and the sample client (step 22) > a preparer or viewer who calls it by name is refused, and nothing is added
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > the firm's front page and the sample client (step 22) > a preparer or viewer who calls it by name is refused, and nothing is added
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > the firm's front page and the sample client (step 22) > where the sample cannot be added, it is not offered
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > the firm's front page and the sample client (step 22) > both firm tools open the front page screen, and it holds no client data
+{"event":"mcp-client","method":"tools/list","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > the firm's front page and the sample client (step 22) > both firm tools open the front page screen, and it holds no client data
+{"event":"mcp-client","method":"resources/read","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+ ✓ test/mcp/server.test.ts > a voice note in an AI app > opens with the words that were kept beside it, as data; without them it says so 15ms
+ ✓ test/mcp/server.test.ts > an answer that came through an AI app > is marked so, and a document it closed stays in the reviewer's sight 8ms
+ ✓ test/mcp/server.test.ts > books that cannot be opened here > say so plainly instead of failing with an ID 5ms
+ ✓ test/mcp/server.test.ts > the firm's front page and the sample client (step 22) > an admin with no client is offered the sample, in the screen's data and in the text every AI app reads 4ms
+ ✓ test/mcp/server.test.ts > the firm's front page and the sample client (step 22) > F-16 (step 24): the sample keeps the month its books are for, whatever month it is now 10ms
+ ✓ test/mcp/server.test.ts > the firm's front page and the sample client (step 22) > Codex finding 4: the second sample's card keeps its own books' month too, read for that client 9ms
+ ✓ test/mcp/server.test.ts > the firm's front page and the sample client (step 22) > a preparer sees their own clients and no offer 5ms
+ ✓ test/mcp/server.test.ts > the firm's front page and the sample client (step 22) > an admin adds it, and is told how to start; pressed again it says nothing changed 11ms
+ ✓ test/mcp/server.test.ts > the firm's front page and the sample client (step 22) > a preparer or viewer who calls it by name is refused, and nothing is added 10ms
+ ✓ test/mcp/server.test.ts > the firm's front page and the sample client (step 22) > where the sample cannot be added, it is not offered 3ms
+ ✓ test/mcp/server.test.ts > the firm's front page and the sample client (step 22) > both firm tools open the front page screen, and it holds no client data 169ms
+stdout | test/mcp/server.test.ts > the month screen's data (step 22) > what_needs_me hands the screen the month as fields and the view to open on, and words from a document stay data
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > the month screen's data (step 22) > what_needs_me hands the screen the month as fields and the view to open on, and words from a document stay data
+{"event":"mcp-client","method":"tools/list","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > a half-finished review survives (step 22) > a reviewer's marks come back in a new conversation
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > a half-finished review survives (step 22) > a reviewer's marks come back in a new conversation
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+ ✓ test/mcp/server.test.ts > the month screen's data (step 22) > what_needs_me hands the screen the month as fields and the view to open on, and words from a document stay data 58ms
+ ✓ test/mcp/server.test.ts > a half-finished review survives (step 22) > a reviewer's marks come back in a new conversation 202ms
+stdout | test/mcp/server.test.ts > a half-finished review survives (step 22) > marks are the person's own: another reviewer sees none of them
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > a half-finished review survives (step 22) > marks are the person's own: another reviewer sees none of them
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > a half-finished review survives (step 22) > are kept under the firm and person of the session, whatever the input names
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > a half-finished review survives (step 22) > a mark for an entry that is not waiting is not kept
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > a half-finished review survives (step 22) > a mark for an entry that is not waiting is not kept
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > a half-finished review survives (step 22) > only a reviewer keeps marks: hidden from the others, and refused when called anyway
+{"event":"mcp-client","method":"tools/list","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > a half-finished review survives (step 22) > only a reviewer keeps marks: hidden from the others, and refused when called anyway
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > a half-finished review survives (step 22) > only a reviewer keeps marks: hidden from the others, and refused when called anyway
+{"event":"mcp-client","method":"tools/list","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > a half-finished review survives (step 22) > only a reviewer keeps marks: hidden from the others, and refused when called anyway
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > a half-finished review survives (step 22) > only a reviewer keeps marks: hidden from the others, and refused when called anyway
+{"event":"mcp-client","method":"tools/list","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > a half-finished review survives (step 22) > only a reviewer keeps marks: hidden from the others, and refused when called anyway
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > a half-finished review survives (step 22) > only a reviewer keeps marks: hidden from the others, and refused when called anyway
+{"event":"mcp-client","method":"tools/list","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > a half-finished review survives (step 22) > only a reviewer keeps marks: hidden from the others, and refused when called anyway
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+ ✓ test/mcp/server.test.ts > a half-finished review survives (step 22) > marks are the person's own: another reviewer sees none of them 15ms
+ ✓ test/mcp/server.test.ts > a half-finished review survives (step 22) > are kept under the firm and person of the session, whatever the input names 21ms
+ ✓ test/mcp/server.test.ts > a half-finished review survives (step 22) > a mark for an entry that is not waiting is not kept 27ms
+ ✓ test/mcp/server.test.ts > a half-finished review survives (step 22) > only a reviewer keeps marks: hidden from the others, and refused when called anyway 43ms
+stdout | test/mcp/server.test.ts > a half-finished review survives (step 22) > is for the screen only: the model is not shown the tool
+{"event":"mcp-client","method":"tools/list","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > a half-finished review survives (step 22) > a client of the firm the reviewer is not assigned to is refused at the door, in words, and nothing is written
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > a half-finished review survives (step 22) > each click sends only its own mark, so two screens open at once keep both (Codex review, 15 December 2026)
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > a half-finished review survives (step 22) > each click sends only its own mark, so two screens open at once keep both (Codex review, 15 December 2026)
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > a half-finished review survives (step 22) > each click sends only its own mark, so two screens open at once keep both (Codex review, 15 December 2026)
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > a half-finished review survives (step 22) > each click sends only its own mark, so two screens open at once keep both (Codex review, 15 December 2026)
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > a half-finished review survives (step 22) > each click sends only its own mark, so two screens open at once keep both (Codex review, 15 December 2026)
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > a half-finished review survives (step 22) > marks approve, post and record nothing in the books
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > resources and the prompt > lists only the person's own clients, and reads a chart and a report
+{"event":"mcp-client","method":"resources/list","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > resources and the prompt > lists only the person's own clients, and reads a chart and a report
+{"event":"mcp-client","method":"resources/read","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > resources and the prompt > lists only the person's own clients, and reads a chart and a report
+{"event":"mcp-client","method":"resources/read","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > resources and the prompt > another client's chart is refused, and a client contact has no chart at all
+{"event":"mcp-client","method":"resources/read","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > resources and the prompt > another client's chart is refused, and a client contact has no chart at all
+{"event":"mcp-client","method":"resources/read","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > resources and the prompt > another client's chart is refused, and a client contact has no chart at all
+{"event":"mcp-client","method":"resources/read","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+ ✓ test/mcp/server.test.ts > a half-finished review survives (step 22) > is for the screen only: the model is not shown the tool 17ms
+ ✓ test/mcp/server.test.ts > a half-finished review survives (step 22) > a client of the firm the reviewer is not assigned to is refused at the door, in words, and nothing is written 7ms
+ ✓ test/mcp/server.test.ts > a half-finished review survives (step 22) > each click sends only its own mark, so two screens open at once keep both (Codex review, 15 December 2026) 42ms
+ ✓ test/mcp/server.test.ts > a half-finished review survives (step 22) > marks approve, post and record nothing in the books 7ms
+ ✓ test/mcp/server.test.ts > resources and the prompt > lists only the person's own clients, and reads a chart and a report 16ms
+ ✓ test/mcp/server.test.ts > resources and the prompt > another client's chart is refused, and a client contact has no chart at all 20ms
+stdout | test/mcp/server.test.ts > resources and the prompt > one prompt prepares the month, and never asks the AI to approve
+{"event":"mcp-client","method":"prompts/list","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > resources and the prompt > one prompt prepares the month, and never asks the AI to approve
+{"event":"mcp-client","method":"prompts/get","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+ ✓ test/month/events-retry.test.ts > a month event that fails (step 28, A3) > a month's event is tried again, and the warning names the error's kind and code 19ms
+ ✓ test/month/events-retry.test.ts > a month event that fails (step 28, A3) > a month's event never logs the error's message, which can hold a customer's data 1ms
+ ✓ test/month/events-retry.test.ts > a month event that fails (step 28, A3) > a firm's check is tried again, and the warning names the error's kind and code 130ms
+ ✓ test/month/events-retry.test.ts > a month event that fails (step 28, A3) > a firm's check never logs the error's message, which can hold a customer's data 2ms
+ ✓ test/month/events-retry.test.ts > a month event that fails (step 28, A3) > a thrown text, or a name or code that is not a plain word, is not logged either 1ms
+stderr | test/mcp/server.test.ts > from the sign-in to the answer > company A, connected through an AI app, reaches nothing of company B through any tool or resource
+2026-12-21T07:05:58.318Z WARN [Better Auth]: Rate limiting could not determine a client IP and is falling back to a single shared per-path bucket. Ensure your runtime forwards a trusted client IP header, then set `advanced.ipAddress.ipAddressHeaders` or `advanced.ipAddress.trustedProxies` so the address can be resolved.
+
+stdout | test/mcp/server.test.ts > from the sign-in to the answer > company A, connected through an AI app, reaches nothing of company B through any tool or resource
+{"event":"mcp-client","method":"tools/list","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > from the sign-in to the answer > company A, connected through an AI app, reaches nothing of company B through any tool or resource
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > from the sign-in to the answer > company A, connected through an AI app, reaches nothing of company B through any tool or resource
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > from the sign-in to the answer > company A, connected through an AI app, reaches nothing of company B through any tool or resource
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > from the sign-in to the answer > company A, connected through an AI app, reaches nothing of company B through any tool or resource
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > from the sign-in to the answer > company A, connected through an AI app, reaches nothing of company B through any tool or resource
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > from the sign-in to the answer > company A, connected through an AI app, reaches nothing of company B through any tool or resource
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > from the sign-in to the answer > company A, connected through an AI app, reaches nothing of company B through any tool or resource
+{"event":"mcp-client","method":"resources/list","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > from the sign-in to the answer > company A, connected through an AI app, reaches nothing of company B through any tool or resource
+{"event":"mcp-client","method":"resources/read","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+ ✓ test/mcp/server.test.ts > resources and the prompt > one prompt prepares the month, and never asks the AI to approve 5ms
+ ✓ test/mcp/server.test.ts > from the sign-in to the answer > company A, connected through an AI app, reaches nothing of company B through any tool or resource 463ms
+stdout | test/mcp/server.test.ts > from the sign-in to the answer > a person in two firms: each connection reads its own firm's client, and never the other's
+{"event":"mcp-client","method":"resources/list","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > from the sign-in to the answer > a person in two firms: each connection reads its own firm's client, and never the other's
+{"event":"mcp-client","method":"resources/read","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > from the sign-in to the answer > a person in two firms: each connection reads its own firm's client, and never the other's
+{"event":"mcp-client","method":"resources/read","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > from the sign-in to the answer > a person in two firms: each connection reads its own firm's client, and never the other's
+{"event":"mcp-client","method":"resources/list","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > from the sign-in to the answer > a person in two firms: each connection reads its own firm's client, and never the other's
+{"event":"mcp-client","method":"resources/read","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > from the sign-in to the answer > a person in two firms: each connection reads its own firm's client, and never the other's
+{"event":"mcp-client","method":"resources/read","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+ ✓ test/mcp/server.test.ts > from the sign-in to the answer > a person in two firms: each connection reads its own firm's client, and never the other's 125ms
+stdout | test/mcp/server.test.ts > from the sign-in to the answer > the answer is complete when it is handed back, because the database is closed then; only POST is answered
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > signed in as: every answer names the role and the firm > a month tool, a firm tool and a refusal each carry the same line, before what was returned
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > signed in as: every answer names the role and the firm > a month tool, a firm tool and a refusal each carry the same line, before what was returned
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > signed in as: every answer names the role and the firm > a month tool, a firm tool and a refusal each carry the same line, before what was returned
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > signed in as: every answer names the role and the firm > what the role does not do says who does it
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > signed in as: every answer names the role and the firm > what the role does not do says who does it
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > signed in as: every answer names the role and the firm > a person with several roles is signed in as all of them, in words, and is told nothing they can do is someone else's
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > signed in as: every answer names the role and the firm > a person with several roles is signed in as all of them, in words, and is told nothing they can do is someone else's
+{"event":"mcp-client","method":"tools/list","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > signed in as: every answer names the role and the firm > a person with several roles is signed in as all of them, in words, and is told nothing they can do is someone else's
+{"event":"mcp-client","method":"tools/list","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > signed in as: every answer names the role and the firm > with no firm name to be had, it still names the role, and never another firm's
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > the second sample (step 24, 18 December 2026) > the sample button passes which sample on, and with nothing named it is the first, as before
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > the second sample (step 24, 18 December 2026) > the sample button passes which sample on, and with nothing named it is the first, as before
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > the second sample (step 24, 18 December 2026) > the sample button passes which sample on, and with nothing named it is the first, as before
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+ ✓ test/mcp/server.test.ts > from the sign-in to the answer > the answer is complete when it is handed back, because the database is closed then; only POST is answered 134ms
+ ✓ test/mcp/server.test.ts > from the sign-in to the answer > without a token nothing answers, not even the list of tools 24ms
+ ✓ test/mcp/server.test.ts > signed in as: every answer names the role and the firm > a month tool, a firm tool and a refusal each carry the same line, before what was returned 29ms
+ ✓ test/mcp/server.test.ts > signed in as: every answer names the role and the firm > what the role does not do says who does it 3ms
+ ✓ test/mcp/server.test.ts > signed in as: every answer names the role and the firm > a person with several roles is signed in as all of them, in words, and is told nothing they can do is someone else's 15ms
+ ✓ test/mcp/server.test.ts > signed in as: every answer names the role and the firm > with no firm name to be had, it still names the role, and never another firm's 1ms
+ ✓ test/mcp/server.test.ts > the second sample (step 24, 18 December 2026) > the sample button passes which sample on, and with nothing named it is the first, as before 7ms
+stdout | test/mcp/server.test.ts > step 25: each tool call is one job > writes one job row with the log line's ID, and links the entry it drafted to that job
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > step 25: each tool call is one job > a read is a job too, with nothing linked; a firm tool names no client
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > step 25: each tool call is one job > a read is a job too, with nothing linked; a firm tool names no client
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > step 25: each tool call is one job > a client the person is not assigned to is not written on the job
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > step 25: each tool call is one job > when the job cannot be kept, the call still answers, and the line saying so carries the call's ID
+{"event":"mcp-client","method":"tools/call","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > a request body that is too large (step 28, A8) > a body that arrives in pieces and is within the limit still works
+{"event":"mcp-client","method":"tools/list","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+stdout | test/mcp/server.test.ts > a request body that is too large (step 28, A8) > an ordinary call still works
+{"event":"mcp-client","method":"tools/list","protocol":"2025-11-25","client":"unknown","tasks":0,"events":0,"elicitation":"no"}
+
+ ✓ test/mcp/server.test.ts > step 25: each tool call is one job > writes one job row with the log line's ID, and links the entry it drafted to that job 3ms
+ ✓ test/mcp/server.test.ts > step 25: each tool call is one job > a read is a job too, with nothing linked; a firm tool names no client 5ms
+ ✓ test/mcp/server.test.ts > step 25: each tool call is one job > a client the person is not assigned to is not written on the job 1ms
+ ✓ test/mcp/server.test.ts > step 25: each tool call is one job > when the job cannot be kept, the call still answers, and the line saying so carries the call's ID 3ms
+ ✓ test/mcp/server.test.ts > a request body that is too large (step 28, A8) > is refused with 413 when it says it is too large 2ms
+ ✓ test/mcp/server.test.ts > a request body that is too large (step 28, A8) > is refused with 413 when it is too large but does not say so 4ms
+ ✓ test/mcp/server.test.ts > a request body that is too large (step 28, A8) > stops reading a body that does not say its size as soon as it passes the limit 3ms
+ ✓ test/mcp/server.test.ts > a request body that is too large (step 28, A8) > a body that arrives in pieces and is within the limit still works 5ms
+ ✓ test/mcp/server.test.ts > a request body that is too large (step 28, A8) > an ordinary call still works 4ms
+
+ Test Files  3 passed (3)
+      Tests  72 passed (72)
+   Start at  12:05:27
+   Duration  31.05s (transform 22.46s, setup 0ms, import 51.53s, tests 2.50s, environment 1ms)
+

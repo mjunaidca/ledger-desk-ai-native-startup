@@ -1,0 +1,126 @@
+✔ a clean layout passes (75.395709ms)
+✔ B1: a tool that queries the database directly fails (69.678ms)
+✔ B1: a tool that skips the door and imports an adapter fails (72.18775ms)
+✔ B2: a tool input that takes a company id fails (69.651333ms)
+✔ B2: a connector input that takes an organization id fails (72.682833ms)
+✔ B2: a tool input that takes a firm id fails (step 19, step 18 leftover 4) (75.99725ms)
+✔ B2: a connector input that takes a firm_id fails (step 19, step 18 leftover 4) (70.042209ms)
+✔ B3: a face that opens the database fails (74.400166ms)
+✔ B3: calling QuickBooks outside an adapter fails (70.351875ms)
+✔ B4: a key in source fails (68.936292ms)
+✔ a comment that mentions companyId does not fail (70.003209ms)
+✔ B5: a file that reads member.role directly fails (70.166542ms)
+✔ B5: an MCP App screen that reads a role directly fails (69.200417ms)
+✔ B5: reading role with ?., with brackets or by destructuring fails (211.472625ms)
+✔ B5: filtering Better Auth's members on the role field fails (69.025792ms)
+✔ B5: the web app reading me.role fails (72.238375ms)
+✔ B5: the one reader may read it, and so may the argument of a rolesOf call (69.385583ms)
+✔ B5: close-worker's three reads of a model message's role pass, and nothing else there does (215.434458ms)
+✔ B5: SQL that reads Better Auth's member role outside auth_copy_member fails (233.909625ms)
+✔ B5: auth_copy_member may read NEW.role, and Better Auth's own table definition passes (72.913833ms)
+✔ B6: a new SQL file that renames, drops or retypes a column fails (303.108333ms)
+✔ B6: adding a column with a default passes, and so does a comment that names RENAME COLUMN (79.257708ms)
+✔ B7: AGENTS.md with two Never lists fails (72.112541ms)
+✔ B7: AGENTS.md naming an npm script that package.json lacks fails (68.928375ms)
+✔ B7: one Never list and only scripts that exist passes (71.345708ms)
+✔ B8: editing an SQL file after it was locked fails, and so does an SQL file that is not locked (223.089042ms)
+✖ B8: editing an SQL file together with its lock line fails against the base branch's lock (74.866041ms)
+✖ B8: taking an SQL file and its lock line out together fails against the base branch's lock (70.130209ms)
+✖ B8: a new SQL file with its own new lock line passes against the base branch's lock (73.309333ms)
+✖ B8: with no base to read, it says so and checks this copy only (72.376958ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 26
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3086.541375
+
+✖ failing tests:
+
+test at scripts/check-architecture-breaks.mjs:174:1
+✖ B8: editing an SQL file together with its lock line fails against the base branch's lock (74.866041ms)
+  AssertionError [ERR_ASSERTION]: architecture check passed (0 known exception(s))
+  
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/scripts/check-architecture-breaks.mjs:176:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts/check-architecture-breaks.mjs:178:1
+✖ B8: taking an SQL file and its lock line out together fails against the base branch's lock (70.130209ms)
+  AssertionError [ERR_ASSERTION]: architecture check passed (0 known exception(s))
+  
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/scripts/check-architecture-breaks.mjs:180:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts/check-architecture-breaks.mjs:182:1
+✖ B8: a new SQL file with its own new lock line passes against the base branch's lock (73.309333ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /B8 compared the lock with/. Input:
+  
+  'architecture check passed (0 known exception(s))\n'
+  
+      at TestContext.<anonymous> (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/scripts/check-architecture-breaks.mjs:184:42)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'architecture check passed (0 known exception(s))\n',
+    expected: /B8 compared the lock with/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at scripts/check-architecture-breaks.mjs:186:1
+✖ B8: with no base to read, it says so and checks this copy only (72.376958ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /B8 could not read a base lock/. Input:
+  
+  'architecture check passed (0 known exception(s))\n'
+  
+      at TestContext.<anonymous> (file://~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/scripts/check-architecture-breaks.mjs:188:42)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'architecture check passed (0 known exception(s))\n',
+    expected: /B8 could not read a base lock/,
+    operator: 'match',
+    diff: 'simple'
+  }

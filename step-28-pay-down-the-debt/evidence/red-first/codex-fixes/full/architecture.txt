@@ -1,0 +1,46 @@
+
+> check:architecture
+> node scripts/check-architecture.mjs && node --test scripts/check-architecture-breaks.mjs
+
+note     B8 compared the lock with 4d10e0cef7c4b5fb5360d3b8f71d4ebfbcab8dd9
+note     B8 compared the lock with HEAD^1
+allowed  B6 src/dsor/records/roles-list.sql: step 24, written before this rule (one firm, nothing else reading the column); kept as history
+architecture check passed (1 known exception(s))
+✔ a clean layout passes (103.840958ms)
+✔ B1: a tool that queries the database directly fails (94.226083ms)
+✔ B1: a tool that skips the door and imports an adapter fails (96.793958ms)
+✔ B2: a tool input that takes a company id fails (100.467334ms)
+✔ B2: a connector input that takes an organization id fails (94.5275ms)
+✔ B2: a tool input that takes a firm id fails (step 19, step 18 leftover 4) (101.029625ms)
+✔ B2: a connector input that takes a firm_id fails (step 19, step 18 leftover 4) (115.499584ms)
+✔ B3: a face that opens the database fails (180.354083ms)
+✔ B3: calling QuickBooks outside an adapter fails (121.548542ms)
+✔ B4: a key in source fails (161.85075ms)
+✔ a comment that mentions companyId does not fail (308.610416ms)
+✔ B5: a file that reads member.role directly fails (288.518625ms)
+✔ B5: an MCP App screen that reads a role directly fails (475.689333ms)
+✔ B5: reading role with ?., with brackets or by destructuring fails (2934.275375ms)
+✔ B5: filtering Better Auth's members on the role field fails (286.126833ms)
+✔ B5: the web app reading me.role fails (252.032583ms)
+✔ B5: the one reader may read it, and so may the argument of a rolesOf call (177.538084ms)
+✔ B5: close-worker's three reads of a model message's role pass, and nothing else there does (967.405875ms)
+✔ B5: SQL that reads Better Auth's member role outside auth_copy_member fails (462.172208ms)
+✔ B5: auth_copy_member may read NEW.role, and Better Auth's own table definition passes (159.102833ms)
+✔ B6: a new SQL file that renames, drops or retypes a column fails (2023.943ms)
+✔ B6: adding a column with a default passes, and so does a comment that names RENAME COLUMN (205.603125ms)
+✔ B7: AGENTS.md with two Never lists fails (131.980125ms)
+✔ B7: AGENTS.md naming an npm script that package.json lacks fails (106.155666ms)
+✔ B7: one Never list and only scripts that exist passes (116.257667ms)
+✔ B8: editing an SQL file after it was locked fails, and so does an SQL file that is not locked (361.036667ms)
+✔ B8: editing an SQL file together with its lock line fails against the base branch's lock (110.725791ms)
+✔ B8: taking an SQL file and its lock line out together fails against the base branch's lock (118.390792ms)
+✔ B8: a new SQL file with its own new lock line passes against the base branch's lock (112.227834ms)
+✔ B8: with no base to read, it says so and checks this copy only (120.775709ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11007.79025

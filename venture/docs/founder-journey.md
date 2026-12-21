@@ -588,7 +588,7 @@ Claude's view, from this step's files and messages.
 | The rules every session reads | Two Never lists that differed | One list, plus rules against in-place table changes and edits to applied SQL, enforced by the boundary check |
 | Tests | 1441 Workers and 651 database | 1452 and 657, all passing on 20 December 2026 |
 
-**Not changed yet:** CI has not run on GitHub and the ruleset on `main` is not set (both wait for my push to the public fork); no real firm.
+**Not changed yet:** no real firm; production is not redeployed with these fixes.
 
 **In one line (Claude):** my guess was that posting entries would break first. It was the best-guarded part; the risk was everything around it that nobody checked automatically.
 

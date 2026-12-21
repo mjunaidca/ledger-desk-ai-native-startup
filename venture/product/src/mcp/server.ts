@@ -617,14 +617,36 @@ const handler = createMcpHandler(() => {
 /** Step 28 (A8): the most a request body may hold. Tools take IDs and short text; documents travel by fingerprint. */
 export const MCP_BODY_MOST = 1_000_000;
 
+/** The whole body, or null as soon as it passes `most` bytes; the rest is then never read. */
+async function readUpTo(body: ReadableStream<Uint8Array> | null, most: number): Promise<Uint8Array | null> {
+  if (!body) return new Uint8Array();
+  const reader = body.getReader();
+  const parts: Uint8Array[] = [];
+  let size = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.byteLength;
+    if (size > most) {
+      await reader.cancel().catch(() => undefined);
+      return null;
+    }
+    parts.push(value);
+  }
+  const all = new Uint8Array(size);
+  let at = 0;
+  for (const part of parts) { all.set(part, at); at += part.byteLength; }
+  return all;
+}
+
 /** Answers one MCP request for a person whose sign-in was already checked. */
 export async function answerMcp(request: Request, connection: Connection): Promise<Response> {
   if (request.method === "POST") {
     const tooLarge = () => new Response(JSON.stringify({ jsonrpc: "2.0", id: null, error: { code: -32600, message: "The request is too large." } }), { status: 413, headers: { "content-type": "application/json" } });
     if (Number(request.headers.get("content-length") ?? 0) > MCP_BODY_MOST) return tooLarge();
-    // A body that does not say its size is read once, up to the limit, and passed on as read.
-    const bytes = new Uint8Array(await request.arrayBuffer());
-    if (bytes.byteLength > MCP_BODY_MOST) return tooLarge();
+    // A body may not say its size, or say it wrong: it is counted as it is read, and reading stops at the limit.
+    const bytes = await readUpTo(request.body, MCP_BODY_MOST);
+    if (!bytes) return tooLarge();
     request = new Request(request, { body: bytes });
   }
   // Step 23: what each AI app says it speaks, so we learn which one gets tasks, events and the form. No content, no person.
