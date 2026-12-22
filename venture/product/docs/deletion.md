@@ -81,6 +81,8 @@ A firm's admin writes to our contact address (on the privacy notice sent to the 
 
 From the moment a firm's deletion is asked for, the app can read none of its rows. Until the proof stage deletes the organization, the firm still appears in the firm list of anyone who also belongs to another firm. Choosing it used to answer "Your membership is being updated. Try again in a moment.", which was not true. The founder chose to fix it (pick A). It now answers "This firm has left Ledger Desk and its records are being deleted. Choose another firm." on the web, and "... Connect again with another firm." to an AI app. The check uses `firm_leaving`, which already existed, so no new database file was needed. Tests: `test/tenant/tenant.test.ts` and `test/mcp/sign-in.test.ts`, in memory and again over Postgres (`test/native/auth-postgres.node.ts`); both failed first (`evidence/left-firm-message-fails-first.txt`). Live: staging version f51902ac and production version 706e9ebe (`evidence/*/left-firm-message-2026-12-22.txt`). The firm is still listed; hiding it from the list was not built.
 
+**Signing in again to a firm that left (22 December 2026).** A person of two firms can still choose the leaving firm until the proof stage removes it. The app refuses them, but their session points at it again. Each run now clears such pointers and records it as `auth:sweep:N`, in both stages.
+
 ## Assumed by Claude
 
 - "Within 30 days" starts on the day the firm asks for deletion after taking its export; when it starts is question 1 in `../../docs/privacy-notice.md`.

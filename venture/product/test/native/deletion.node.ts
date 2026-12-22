@@ -228,6 +228,44 @@ describe("deleting one conversation", () => {
   });
 });
 
+describe("a person of two firms who chooses the leaving firm again after sign-in was cleared", () => {
+  // Found on production, 22 December 2026: two sessions pointed at the firm again, and every later run said "Not finished".
+  const chooseAgain = (q: (t: string, p?: unknown[]) => Promise<Row[]>) => q(`UPDATE "session" SET "activeOrganizationId" = $1 WHERE id = 's-u-both'`, [A]);
+  const sessions = (q: (t: string, p?: unknown[]) => Promise<Row[]>) => q(`SELECT id, "activeOrganizationId" FROM "session" ORDER BY 1`);
+  const unpointed = [{ id: "s-u-b1", activeOrganizationId: null }, { id: "s-u-both", activeOrganizationId: null }];
+
+  it("content stage: the next run clears it, records it as its own line, and finishes", async () => {
+    const { q, db } = await world();
+    const run = await startRun(db, { firmId: A, stage: "content", askedBy: "founder", exportGivenAt: "2026-12-22T10:00:00Z" });
+    await runStage(db, A, "content");
+    await workerCleared(q, run);
+    const bBefore = await snapshot(q, B);
+    await chooseAgain(q);
+    const next = await runStage(db, A, "content");
+    expect(next.left).toEqual([]);
+    expect(next.finished).toBe(true);
+    expect(next.done).toEqual(["auth:sweep:1", "finished"]);
+    expect(await sessions(q)).toEqual(unpointed);
+    expect(await q("SELECT action, before_count, after_count FROM deletion_steps WHERE run_id = $1 AND store = 'auth:sweep:1'", [run])).toMatchObject([{ action: "deleted", before_count: expect.anything(), after_count: expect.anything() }]);
+    expect(await snapshot(q, B)).toEqual(bBefore);
+  });
+
+  it("proof stage: a firm chosen during the 30 days does not stop the last stage", async () => {
+    const { q, db } = await world();
+    const content = await startRun(db, { firmId: A, stage: "content", askedBy: "founder", exportGivenAt: "2026-12-22T10:00:00Z" });
+    await workerCleared(q, content);
+    expect((await runStage(db, A, "content")).finished).toBe(true);
+    await backdate(q, content);
+    await chooseAgain(q);
+    const proof = await startRun(db, { firmId: A, stage: "proof", askedBy: "founder" });
+    await workerCleared(q, proof);
+    const r = await runStage(db, A, "proof");
+    expect(r.left).toEqual([]);
+    expect(r.finished).toBe(true);
+    expect(await sessions(q)).toEqual(unpointed);
+  });
+});
+
 describe("deleting a firm: the proof stage, 30 days later", () => {
   it("is refused before the 30 days, then deletes every row left, the firm and its people who belong nowhere else", async () => {
     const { q, db } = await world();

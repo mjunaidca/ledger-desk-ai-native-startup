@@ -64,10 +64,10 @@ Codex read the step without Claude's grades on 22 December 2026 and found 14 thi
 - Backup proven (64 of 64), rehearsed, the two step 30 database parts added ([evidence](evidence/production/db-release-2026-12-22.txt)); deployed, then redeployed with fix A (version 706e9ebe).
 - A new made-up firm, "Made-up Deletion Test 30", was made with the rehearsal firm's made-up people and deleted: 95 rows in 11 tables before. The database part is done; Cloudflare waits for the 12:00 UTC run.
 - Rehearsal Firm 1 still works for both its people ([check](evidence/production/left-firm-message-2026-12-22.txt)).
+- **Deletion finished at 13:18 UTC, after the tag** ([run 3](evidence/production/delete-test-30-content-3.txt)): "Finished: every store checked, nothing left." The check at 12:50 UTC ([run 2](evidence/production/delete-test-30-content-2.txt)) had said "Not finished": the content was gone, but two sessions pointed at the firm again. The likely cause is our own check of the "has left" message, which signed in two people of two firms after sign-in was cleared. The app refuses them for that firm. The script cleared sign-in only once, so it could never finish, and the proof stage would have stopped the same way. Fixed with two tests that failed first ([evidence](evidence/sign-in-sweep-fails-first.txt)).
 
 ## What is not shown
 
-- **Production's deletion finished:** not yet; due after 12:00 UTC on 22 December.
 - **The proof stage on a live database:** it waits 30 days after the content stage.
 - **Deleting a real firm:** there is none (0 real firms).
 - **Provider copies:** Workers Logs, Workflows, Durable Object recovery, Neon history and Anthropic's own retention are the providers' figures, listed with their links in `deletion.md`, not tested by us.
@@ -99,6 +99,8 @@ One round, 22 December 2026, against the rubric, after the Codex fixes, fix A an
 | NOTES in my own words (1) | 0.5 | Reflection written on 22 December 2026, chosen and combined from Claude's options, so 0.5, not 1. Interview answers drafted by Claude and confirmed. |
 
 Total now: **8 of 10** (pass is 7). With production's Cloudflare part and CI done: up to 9.5.
+
+After the tag (22 December 2026): production's Cloudflare part is done and shown above, so Real evidence would be 2. The rest of this table was not graded again.
 
 ## Close interview
 
