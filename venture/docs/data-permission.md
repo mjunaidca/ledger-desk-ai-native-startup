@@ -37,7 +37,8 @@ No firm's or client's name, and no detail that identifies them, goes in this tab
 
 - The 30 days after a firm leaves was a draft figure until 16 December 2026, when I set it: "its 30 days to data del".
 - The request asks for the client's agreement as well as the firm's. That is the stricter default until a local adviser says what is required.
-- Two gates stand before any real data: written permission, and the deletion path of step 30 built and tested.
+- Two gates stand before any real data: written permission, and the deletion path of step 30 built and tested. (22 December 2026: built and tested in the code, `venture/product/docs/deletion.md`; not yet run on staging or production, so the gate is not passed yet.)
+- (22 December 2026) The founder's retention choice of 21 December keeps the record of who approved and signed for 30 days more, with private content erased; the table's "How long we keep it" still says the shorter promise and waits for the founder to confirm the new wording in `deletion.md`.
 - A firm's own duty to keep working papers may be longer than our retention; the export is how it keeps them. That duty differs by country and professional body and is not stated here.
 - The provider's terms are not read here.
 - The rulebook's D5.5 (audit trail and document retention) may set periods; they are not read into this page yet.

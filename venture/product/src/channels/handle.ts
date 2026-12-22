@@ -7,6 +7,7 @@
 //    saved beside it. Then the words go to the member's own conversation as data, never instructions.
 //    The client's own owner (role "client") sends documents to their one client; their words reach no tool.
 import { hasRole, may } from "../auth/roles";
+import { evidenceKey } from "../platform/evidence-key";
 import type { DoorStore } from "../dsor/store";
 import type { Caller } from "../dsor/types";
 import type { CloseReply } from "../worker/contract";
@@ -140,7 +141,7 @@ async function handleClaimed(deps: ChannelDeps, m: Inbound, reply: (text: string
     }
     const sha = await sha256hex(got.bytes);
     const mediaType = got.mimeType || m.media.mimeType;
-    const key = `evidence/${caller.firmId}/${clientId}/${sha}`;
+    const key = evidenceKey(caller.firmId, clientId, sha);
     await deps.keep(key, got.bytes, mediaType);
     doc = { name: m.media.name ?? `${m.media.kind}-${sha.slice(0, 12)}.${extension[mediaType] ?? "bin"}`, mediaType, sha256: sha, key };
     if (m.media.kind === "voice") {
@@ -176,3 +177,4 @@ async function handleClaimed(deps: ChannelDeps, m: Inbound, reply: (text: string
 // - A reply to a message always falls inside WhatsApp's 24-hour window, because it answers a message just received. Reminders after the window need approved templates, which nothing here sends yet.
 // - Files are kept under their firm, client and fingerprint, so the same receipt sent twice is kept once and the door's duplicate check sees it.
 // - A reply that fails after an earlier failure is not retried; the platform's own redelivery is a duplicate by design.
+// - Step 30 (22 December 2026): the file's path is made by src/platform/evidence-key.ts, which refuses an ID or name that could reach another firm's folder; the path itself did not change.

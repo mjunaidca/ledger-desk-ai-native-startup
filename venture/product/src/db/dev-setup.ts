@@ -43,6 +43,12 @@ export const PARTS = [
   // Step 29: who made each model call, for what, over which data, and why it was handed over; then company keys.
   { name: "who made each model call, and why it was handed over (step 29)", file: "src/usage/routing.sql", marker: "SELECT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'usage_fallback_has_reason') AS there" },
   { name: "company keys for the public API (step 29)", file: "src/platform/api-keys.sql", marker: "SELECT CASE WHEN to_regprocedure('public.api_key_by_hash(text)') IS NULL THEN false ELSE has_function_privilege('ledger_app', 'public.api_key_by_hash(text)', 'EXECUTE') END AS there" },
+  // Step 30: each client's own connection to an outside system, sealed, inside the firm's wall. Before the deletion part,
+  // which gives the eraser every firm table there is when it runs.
+  { name: "each client's own connections (step 30)", file: "src/dsor/connections.sql", marker: "SELECT to_regclass('public.door_client_connections') IS NOT NULL AS there" },
+  // Step 30 (the founder's choice of 21 December 2026): deleting a firm that leaves, in two stages, with a record of
+  // each store cleared. Its marker is the Worker's grant, the last thing it does.
+  { name: "deleting a firm that leaves (step 30)", file: "src/deletion/schema.sql", marker: "SELECT CASE WHEN to_regprocedure('public.deletion_cloud_done(uuid, text, text, bigint, bigint, text)') IS NULL THEN false ELSE has_function_privilege('ledger_app', 'public.deletion_cloud_done(uuid, text, text, bigint, bigint, text)', 'EXECUTE') END AS there" },
 ] as const;
 
 /**
@@ -101,3 +107,4 @@ export async function setUpDatabase(q: Q, read: (path: string) => string, passwo
 // - A part whose first table or function exists is complete, because each part is applied in one transaction.
 // - The founder's owner login on Neon may create roles (Neon's owner role has CREATEROLE through neon_superuser).
 // - Step 25: the usage part's marker is its last function, so a part found half there cannot read as there.
+// - Step 30 (22 December 2026): the connections part comes before the deletion part, so the eraser is given every firm table there is, that one included.

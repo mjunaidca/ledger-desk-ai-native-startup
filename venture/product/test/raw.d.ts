@@ -18,3 +18,11 @@ declare module "*.json?raw" {
   const text: string;
   export default text;
 }
+// Step 30: test/cross-tenant/coordinator.test.ts reads the coordinator's own source, to list its methods.
+declare module "*.ts?raw" {
+  const text: string;
+  export default text;
+}
+
+// Assumed by Claude:
+// - Step 30: a test reads coordinator.ts as text to list its public methods; nothing in src/ imports a file as text.

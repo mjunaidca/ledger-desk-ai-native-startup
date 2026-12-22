@@ -1,0 +1,137 @@
+# Step 30 notes
+
+**Done when** (my choice, C, 22 December 2026): Step 30 is done when:
+
+1. the cross-firm suite covers every store in stores.md and passes in CI, and a made-up firm has been deleted on staging and on production, with a record saying nothing is left except the copies deletion.md lists;
+2. a trick document can't reach another firm's data, a deleted firm leaves no copy we haven't listed, and a deletion stopped halfway finishes on the next run, each shown by a test that failed first, and on staging.
+
+*(Options worded by Claude; I chose C, both.)*
+
+## What we did
+
+Written by Claude from this step's files and runs, 22 December 2026. Made-up firms only, on staging and production.
+
+| Part of the step | What there is now | Shown by |
+| --- | --- | --- |
+| Every store listed | Each store with its tenant key, its test and how it is deleted | [`stores.md`](../venture/product/docs/stores.md) |
+| Cross-firm suite | Every firm table, files and logs, the firm's coordinator, each client's connection, and the injected-invoice attack; runs in CI with the other tests | `venture/product/test/cross-tenant/` |
+| Each client's own connection | Sealed per firm and client; another firm's or client's key opens nothing | `src/dsor/connections.ts`, `test/cross-tenant/connections.test.ts` |
+| Deleting a firm | Two stages. Content within 30 days of the export; the approval record kept with private words erased, then deleted 30 days after the content stage finished. An erasure record is appended to each case file; nothing is rewritten | [`deletion.md`](../venture/product/docs/deletion.md), `src/deletion/` |
+| Deleting one conversation | Its storage, its place in the firm's list and its record | `scripts/delete-conversation.sh` |
+| A firm that left says so | A person of two firms who picks the one that left is told it left (my pick A, 22 December) | [failed first](evidence/left-firm-message-fails-first.txt) |
+| Guards broken on purpose | 21 of 21 noticed by a test | [`guards-broken.txt`](evidence/guards-broken.txt) |
+| Tests | Workers 1,620 passed, database 693 passed, architecture check passed (22 December 2026) | run on the founder's Mac |
+
+## Three things that could go wrong
+
+*(My picks A, D and F, 21 December 2026, before the build.)*
+
+| My fear | What the review and the code say |
+| --- | --- |
+| A: a trick document makes the AI fetch another firm's data | The injected-invoice test sends the AI a document asking for another firm's client. The door refuses it, because the firm comes from the sign-in and the client from the person's assignment. Codex found nothing here. Breaking the store's firm and assignment check makes the test fail |
+| D: we say "deleted" but a copy survives | Codex's biggest group of findings (high 1, 2 and 5; medium 8). A leaving firm could still be used and new rows written behind the deletion; a Workflow whose state could not be read was counted as stopped. Both fixed. Copies we still can't delete are listed in `deletion.md`, including our own backups on the Mac, which wait for my open choice |
+| F: the delete script stops halfway and nobody knows what's left | Each store is recorded as done before the next starts, and a second run skips what is recorded and finishes the rest (test "fear F"). Codex found that a Cloudflare failure could still read as done (medium 1); now each failure is its own line, and the run is not finished until the Worker has cleared Cloudflare |
+
+## Second review (Codex)
+
+Codex read the step without Claude's grades on 22 December 2026 and found 14 things ([review](evidence/codex-review/round-1.md)), 5 of them high. Claude checked each against the code. One fix round, as agreed.
+
+| # | Finding | What we did |
+| --- | --- | --- |
+| H1 | A leaving firm could still be used, by a person of two firms or an AI app, and new rows written behind the deletion | Fixed: from the moment deletion is asked, the database hides the firm's rows from the app; the leaving firm's AI app yeses are deleted by firm |
+| H2 | A Workflow whose state could not be read was counted as stopped; files were cleared before Workflows stopped | Fixed: an unread state counts as unsure and the store is not recorded as done; Workflows first, then files, conversations, coordinator |
+| H3 | The eraser role could change rows with no open run, and sign-in rows of any firm | Fixed: the eraser reaches only the firm it is erasing while its run is open; sign-in is deleted only through one function with a fixed list of statements |
+| H4 | A stored Workflow ID was not checked against its firm before being stopped | Fixed: only the firm's own Workflow IDs are stopped |
+| H5 | Deleting one conversation left its attachments; chats from before this step were missed | Partly. Documented, not built: a conversation's files stay as the client's evidence until the firm leaves, and chats from before step 30 are listed (`deletion.md`). Before step 30 every firm was made up |
+| M1 | A Cloudflare failure could still read as done; retries could stall behind failing runs | Fixed: each failure is its own line, and the runs with fewest failures are tried first |
+| M2 | The 30 days to the proof stage counted from the ask, not from the content stage's finish | Fixed in the database |
+| M3 | The run record keeps the conversation's name and free-text notes | Left and documented: the name holds only IDs |
+| M4 | A person of two firms lost their whole session | Fixed: their session stays, with the active firm cleared; tested |
+| M5 | Deletion was skipped if the scheduled job failed | Fixed: deletion runs after the scheduled job whatever happens |
+| M6 | The proof check and the report might not see the record on Neon | The report now reads as the eraser and ran on staging and production. The proof stage has not run live (it waits 30 days) |
+| M7 | The suite's exemptions were too wide; one guard break did not break the real rule | Narrowed to one table the app never reads; the break now changes the real rule. The fixture's missing foreign keys were not changed |
+| M8 | Unused link codes, Mac backups and test branches were not in the privacy notice | Listed in `deletion.md` and the notice; the purge of link codes is not built; backups wait for my choice |
+| L1 | No NOTES, no customer request procedure | This file; "How a firm asks" added to `deletion.md` |
+
+## On staging, 22 December 2026
+
+- Backup proven before the database change (64 of 64 tables), change rehearsed and rolled back, then added ([evidence](evidence/staging/)).
+- "Made-up Test Firm 30" made, a month run end to end, then deleted: 282 rows in 29 tables before. Content stage in the database, then the Worker's 03:01 UTC run cleared Cloudflare; the second run said "Finished: every store checked, nothing left" ([run 1](evidence/staging/delete-firm-30-content-1.txt), [run 2](evidence/staging/delete-firm-30-content-2.txt)).
+- After fix A: the firm that left says so; the owner's other 17 firms answer normally ([check](evidence/staging/left-firm-message-2026-12-22.txt)).
+
+## On production, 22 December 2026
+
+- Backup proven (64 of 64), rehearsed, the two step 30 database parts added ([evidence](evidence/production/db-release-2026-12-22.txt)); deployed, then redeployed with fix A (version 706e9ebe).
+- A new made-up firm, "Made-up Deletion Test 30", was made with the rehearsal firm's made-up people and deleted: 95 rows in 11 tables before. The database part is done; Cloudflare waits for the 12:00 UTC run.
+- Rehearsal Firm 1 still works for both its people ([check](evidence/production/left-firm-message-2026-12-22.txt)).
+
+## What is not shown
+
+- **Production's deletion finished:** not yet; due after 12:00 UTC on 22 December.
+- **The proof stage on a live database:** it waits 30 days after the content stage.
+- **Deleting a real firm:** there is none (0 real firms).
+- **Provider copies:** Workers Logs, Workflows, Durable Object recovery, Neon history and Anthropic's own retention are the providers' figures, listed with their links in `deletion.md`, not tested by us.
+
+## Practice questions
+
+Answered by me without AI on 22 December 2026, marked by Claude against the answers in this step's README.
+
+**Score: 7 of 11.** Right: 1, 4, 6, 7, 8, 9, 11.
+
+Missed, all Domain 4 (4.7 Multi-Tenant Data on Neon and Better Auth):
+
+- 2: I chose B and C; the answer is C and D (lineage makes deletion complete; where the guarantee stops is stated, not hidden).
+- 3: I chose D; the answer is A (an append-only record honours deletion with an erasure record).
+- 5: I chose A; the answer is B (every store carries the tenant key and is tested; a bucket's name doesn't wall companies apart).
+- 10: I chose C; the answer is D (find every copy, delete each, state the limits, then prove it; the proof comes after the deletion).
+
+## Gilsdorf grades (graded by Claude)
+
+One round, 22 December 2026, against the rubric, after the Codex fixes, fix A and pick 1a. Provisional: three lines move when the items in brackets are done.
+
+| Rubric line | Grade | Evidence |
+| --- | --- | --- |
+| Real evidence (2) | 1.5 | Staging: a made-up firm made, run for a month, then deleted with "nothing left". Production: database part deleted, both people still working in their other firm. (Production's Cloudflare part waits for the 12:00 UTC run, then 2) |
+| Builds what the step asks (2) | 1.5 | Every checklist item is built. Deleting one conversation leaves its files, kept as the client's evidence until the firm leaves; written in `deletion.md`, not built |
+| Tested and measured (2) | 1.5 | Workers 1,620 and database 694 tests pass; 23 of 23 guards broken on purpose were caught; the new tests failed first. (The suite has not yet run in CI on this branch: the pull request will show it, then 2) |
+| Honest reasoning (1) | 1 | The copies we can't delete are listed with their providers' own pages; the false message found on production was fixed, not hidden; 1a's gap (no timer) is written down |
+| Safety, isolation, privacy, spend (2) | 2 | Made-up firms only; a cross-firm leak fails a test in every store; deletion on production only for a firm Claude made for it; about $0.04 of model calls |
+| NOTES in my own words (1) | 0.5 | Reflection written on 22 December 2026, chosen and combined from Claude's options, so 0.5, not 1. Interview answers drafted by Claude and confirmed. |
+
+Total now: **8 of 10** (pass is 7). With production's Cloudflare part and CI done: up to 9.5.
+
+## Close interview
+
+*Drafted by Claude, confirmed by me ("Close interview ok", 22 December 2026).*
+
+1. **The problem:** a firm that leaves needs proof that its clients' data is gone from every place we kept it, and a plain list of what stays and why.
+2. **Who has it:** the firm's owner or admin, when the firm leaves us or when one of its clients ends the engagement.
+3. **Why me:** we built every store, so only we can list each one and delete from it, and our tests prove the walls between firms.
+4. **What I don't know yet:** how long accountants must keep working papers. If it is years, our 30 days could break their duty unless they take the export; a qualified accountant must confirm. And whether firms want one client deleted, not only the whole firm.
+5. **What scares me:** saying "deleted" while a copy survives in a place we didn't list, such as a provider's log or our own backup.
+
+**What we agree on (summary by Claude):**
+- Deletion is part of what a firm buys: the proof of what went and what stays.
+- The firm, not us, is the one who asks, and it takes its export first.
+- Our edge is that we know every store and test each one.
+- A true list of exceptions is better than a promise with no exceptions.
+- The biggest risk is a copy we didn't list.
+
+**Three biggest unknowns:** how long working papers must legally be kept (accountant to confirm); whether firms need one client deleted on its own; whether providers' copies (logs, model companies) really go when their pages say.
+
+## What I would do differently
+
+*Not written yet.*
+
+## Assumed by Claude
+
+- The Codex finding counts and what each fix did are summarized from the review file and the code; the fix descriptions are Claude's.
+- "Tests" figures are from runs on 22 December 2026 on the founder's Mac, before any commit; CI will run them again on the pull request.
+
+## Reflection (my words)
+
+From Claude's options, chosen and combined by me on 22 December 2026 (typo fixes only).
+
+1. **What I learned:** A firm's data lives in more places than the database, so listing every store first is what makes a deletion promise true. And deleting is harder than storing: every copy needs its own way to delete and its own proof.
+2. **What was hard, and how I got past it:** A deleted firm still showed up with a false message for a person in two firms. I got past it by testing on production with a made-up firm, and fixing it with a test that failed first.
+3. **What I will learn next:** How to delete one client without deleting the whole firm, with 1 working test by 31 January 2027.

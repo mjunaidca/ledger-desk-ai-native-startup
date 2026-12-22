@@ -1,0 +1,116 @@
+# Every place a firm's data is kept or passes through
+
+Step 30, first draft, 21 December 2026, written by Claude from the code and the providers' pages. It lists facts. It chooses no retention period and builds nothing: those wait for my answers.
+
+**The company, in this product, is the accounting firm.** Each firm's clients are walled inside it by a second key. "Wall" says what stops a read across firms today. "Tested today" is about crossing firms, not about deletion. No store has a tested deletion yet.
+
+## 1. Neon Postgres: the firm's records (login `ledger_worker`)
+
+Every table here carries `firm_id` with forced row-level security. The Worker's role can add and read, and cannot change or delete the history.
+
+| Tables | What they hold | Key | How it could be deleted |
+| --- | --- | --- | --- |
+| `door_firms`, `door_members`, `door_clients`, `door_assignments` | The firm, its people by ID, its clients, who works on which | firm, client | Rows of the firm, by an owner-role script |
+| `door_decisions`, `door_proposals`, `door_keys`, `door_transitions`, `door_approvals`, `door_intents`, `door_intent_outcomes`, `door_confirmations` | The door's record: what was proposed, allowed, refused, approved and sent. `body` and `subject` hold client money and vendor names | firm; most also client | Append-only: private content erased and an erasure record added, not a rewritten history |
+| `door_documents`, `door_document_uses`, `door_workpapers`, `door_workpaper_marks` | Document names and fingerprints, workpapers, signatures | firm; most also client | As above |
+| `door_questions`, `door_question_answers` | Questions about the books and people's answers, in their own words | firm; questions also client | As above |
+| `door_imports`, `door_import_files` | Which files a client's month came from | firm; imports also client | As above |
+| `matters`, `matter_transitions`, `case_records`, `mismatches`, `outbox`, `web_events` | The case file (SSoR). `case_records.body` and `mismatches.detail` hold figures and text | firm; most also client | As above |
+| `ledger_accounts`, `ledger_periods`, `ledger_entries`, `ledger_lines`, `ledger_open_items`, `ledger_documents` | Our own ledger, for a client whose books are kept with us. Party and vendor names | firm, client | As above; these are the client's books, so the export comes first |
+| `door_api_keys`, `door_api_key_clients`, `door_api_key_ends` | Company keys (a hash, never the key), the clients each may read, who cancelled it (step 29) | firm | End every key, then rows of the firm |
+| `usage_jobs`, `usage`, `usage_job_entries`, `usage_outcomes`, `usage_months_signed`, `usage_nudges` | Cost, model, time and outcome of each job. `usage_jobs.what` is a short label | firm; most also client | Rows of the firm, or kept without the firm's ID |
+| `feedback_items` | What a person wrote to us about the product | firm | Rows of the firm |
+
+## 2. Neon Postgres: messaging
+
+| Table | What it holds | Key | How it could be deleted |
+| --- | --- | --- | --- |
+| `channel_links`, `channel_misses` | A person's WhatsApp or Telegram number and the firm member it belongs to | firm and person. The router may read all links, to find whose number is writing | Unlink the firm's numbers |
+| `channel_codes` | A number waiting to be linked, with a hash of its code | **None:** no firm is known yet | Replaced by the next code or used up. **Never cleared today** |
+| `channel_messages` | IDs of messages already handled, so none is handled twice | **None:** no firm, no content | **Never cleared today** |
+
+## 3. Neon Postgres: sign-in (Better Auth, login `ledger_auth_login`)
+
+The records login has no right to read these tables. There is no row-level rule by firm in them: the wall is the sign-in code and the separate login.
+
+| Tables | What they hold | Key | How it could be deleted |
+| --- | --- | --- | --- |
+| `organization`, `member`, `invitation` | The firm's name, who belongs to it, invited email addresses | firm | Better Auth's own calls or an owner-role script |
+| `user`, `account`, `passkey`, `session`, `reviewerCheck` | Names, emails, passkeys, open sessions | **Person, not firm:** one person can belong to two firms | Only when the person has no other firm |
+| `oauthClient`, `oauthConsent`, `oauthAccessToken`, `oauthRefreshToken` and the other AI-app tables | An AI app's sign-in for a person | **Person;** the firm is in `referenceId` where it is set | End the firm's tokens and consents |
+| `verification`, `rateLimit`, `jwks` | One-time codes, sign-in tries, our signing keys | **None** | The first two run out; the last holds no customer data |
+
+## 4. Cloudflare
+
+| Store | What it holds | Key | How it could be deleted |
+| --- | --- | --- | --- |
+| R2 bucket `ledger-desk-<place>-evidence` | Documents, receipts, voice notes and their words, import files | Path `evidence/<firm>/<client>/<sha256>` (imports one folder deeper) | List and delete everything under `evidence/<firm>/` |
+| Durable Object `CloseWorker`, one per conversation | The chat itself with the AI, tool calls, drafts not sent yet | Its name; a month's is `month:<Workflow ID>` | Clear the object's storage. Cloudflare can restore an object to [any point in the past 30 days](https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/) |
+| Durable Object `FirmCoordinator`, one per firm | Locks, the stop switch, spending, approval links, usage waiting to be sent, webhook addresses with their signing secrets, the worker's assignments, pauses and refusals (step 29) | Its name, `firm:<firm>` | As above |
+| Workflow `monthly-close` | The running month: its key and short answers from each step | ID `close-<firm>-<client>-<month>-<length>` | Stop it and remove it; a finished one is kept [3 days on the Free plan](https://developers.cloudflare.com/workflows/reference/limits/) |
+| Queue `month-events` and its failed queue | The firm's ID and which event is waiting | The firm's ID inside each message | Runs out by itself (24 hours on the Free plan, checked 13 December 2026) |
+| Worker logs | What happened, by job number. Some lines and web addresses name a firm or client by ID. By design no question, answer or document | **None that can be deleted by firm** | They run out: [at most 7 days](https://developers.cloudflare.com/workers/observability/logs/workers-logs/) |
+| AI Gateway log | Model, cost, time, job number and worker for each call. No question or answer | **None:** the job number leads to the firm only through our `usage` table | By job number, or it runs out. The page points to Workers Logs for new gateways; how long ours keeps them is **not checked yet** |
+| Caches | None used for customer data. The gateway is told to skip its cache on every call | Not needed | Nothing to delete |
+
+## 5. Ways in (they keep nothing themselves, but can cross firms)
+
+| Way in | Where the firm comes from |
+| --- | --- |
+| Web pages and the small API | The signed-in session |
+| MCP server, for Claude and ChatGPT | The app's token, tied to one person and firm |
+| Public API | The company key |
+| Approval and signing links | The signed link, checked again in the database |
+| WhatsApp and Telegram | The sender's linked number |
+| Our own `close.ready` message going out | The firm's coordinator holds the address |
+
+## 6. Copies outside our control
+
+| Place | What it holds | What we can do |
+| --- | --- | --- |
+| Anthropic, for every answer of the AI worker | The question, the books' figures sent with it, and the answer | Its page says API inputs and outputs are deleted [within 30 days](https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data), with exceptions: content flagged as a policy violation up to 2 years, and longer where the law needs it |
+| Cloudflare Workers AI (Whisper) | A voice note while it is turned into words | Terms not read again for this step |
+| WhatsApp and Telegram | The messages and files people sent there | We can't delete them |
+| Claude or ChatGPT, when a person uses our connector | What our tools answered in that person's chat | We can't delete it; the person can |
+| A firm's own software | What it read with its key | Outside our reach once read |
+| Neon's own history | The database as it was | Runs out: [6 hours on the Free plan](https://neon.com/docs/introduction/restore-window) |
+| **Our backup files on the founder's Mac** | Whole copies of production and staging, every firm together | **No key by firm and no end date today** |
+| The founder's Neon branches | Copies made for tests | Deleted by hand |
+
+## 7. A client's own connections
+
+- **The books:** a client is read through the adapter its own settings name: our own ledger, or a spreadsheet export. No adapter today holds a client's sign-in to an outside system. QuickBooks waits for step 45.
+- **Sign-ins to outside systems (step 30, ready before they are needed):** the table `door_client_connections`, one row per firm, client and system, under the firm's wall. The secret is sealed with the Worker's key `CONNECTIONS_KEY`, and the seal names the firm, client and system, so a sealed secret copied into another row does not open (`src/dsor/connections.ts`). A worker finds it only from its assignment. No row exists yet.
+- **Messaging:** one Telegram bot for everyone; the linked number says which firm. This is ours, not a client's connection.
+- **Webhooks:** each firm has its own address and signing secret, in its own coordinator.
+
+## 8. Flagged: no firm key, or no way to delete by firm
+
+1. `channel_codes` and `channel_messages`: no firm, and never cleared.
+2. Sign-in's person tables: keyed by person, so a leaving firm must not delete a person who also works for another firm.
+3. Worker logs and the AI Gateway log: no deletion by firm.
+4. Backup files: every firm in one file, with no end date.
+5. A client's own sign-in to an outside system: none exists yet, so the wall can only be tested with a made-up connection until step 45.
+
+## 9. Which test covers each store (step 30)
+
+| Store | Isolation test | Deletion test |
+| --- | --- | --- |
+| Every firm table in Postgres (sections 1 and 2) | `test/cross-tenant/every-table.node.ts`: every table filled for two firms, then read and written by every role with the other firm set, and with none | `test/native/deletion.node.ts` |
+| Sign-in tables (section 3) | `every-table.node.ts`: the app's role can't read them; the eraser reaches only the leaving firm's rows | `deletion.node.ts`: a person who also works for another firm keeps their sign-in |
+| R2 files | `test/cross-tenant/files-and-logs.test.ts`: every key is made by one helper, `firm-a` never reaches `firm-ab` | `test/deletion/cloud.test.ts` |
+| `CloseWorker` conversations | `test/deletion/cloud.test.ts`: another firm's name refuses | `test/deletion/cloud.test.ts` |
+| `FirmCoordinator` (webhooks, assignments, usage, links) | `test/cross-tenant/coordinator.test.ts`: every public method, called in another firm's name, refuses | `test/deletion/cloud.test.ts` |
+| Worker logs | `files-and-logs.test.ts`: a client's figures never reach a log line | They run out (section 4) |
+| AI Gateway log | No question or answer is sent to it (step 29's gateway test) | They run out, length not checked yet |
+| A client's own connections | `test/cross-tenant/connections.test.ts` and `test/native/connections.node.ts` | In the deletion plan, `door_client_connections` |
+| The AI fooled by a document | `test/cross-tenant/injected-invoice.test.ts`: twelve tools called with the other firm's IDs, every one refused | Not a store |
+
+## Assumed by Claude
+
+- (22 December 2026) Section 9's table lists the main test for each store; some stores are covered by more than one.
+
+- "Company" in the academy's text means our accounting firm; a firm's client is the second wall.
+- The provider pages were opened on 21 December 2026 and again on 22 December 2026 (Workers Logs 7 days, Workflows 3 days on Free, Durable Object restore 30 days, Neon Free 6 hours, Anthropic 30 days), except the queue's 24 hours (13 December 2026).
+- The list comes from reading the code, the SQL files and the settings. It was not compared with the live databases yet.
+- "By design no question, answer or document" in the logs is what the log lines in the code say; a test of it belongs to this step.

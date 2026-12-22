@@ -19,7 +19,7 @@ export type Connected = { ok: true; person: Caller; app: string; stands(): Promi
 
 const refuse = (say: string): Connected => ({ ok: false, response: Response.json({ jsonrpc: "2.0", error: { code: -32001, message: say }, id: null }, { status: 403 }) });
 
-export async function resolveConnector(auth: LedgerAuth, request: Request, store: Pick<DoorStore, "member">): Promise<Connected> {
+export async function resolveConnector(auth: LedgerAuth, request: Request, store: Pick<DoorStore, "member" | "leaving">): Promise<Connected> {
   // Only the token is looked at. A cookie that came along signs nobody in here.
   const forAuth = new Headers();
   const bearer = request.headers.get("authorization");
@@ -52,6 +52,8 @@ export async function resolveConnector(auth: LedgerAuth, request: Request, store
   const roles = member ? rolesOf(member.role) : [];
   if (!roles.length) return refuse("You are no longer in this firm. Connect again with a firm you belong to.");
   const door = await store.member(firmId, userId);
+  // Step 30: a firm whose deletion was asked for has its rows hidden from the app, so say so, truthfully.
+  if (!door && (await store.leaving(firmId))) return refuse("This firm has left Ledger Desk and its records are being deleted. Connect again with another firm.");
   if (!door || door.kind !== "human" || !sameRoles(door.roles, roles)) return refuse("Your membership is being updated. Try again in a moment.");
   return { ok: true, person: { userId, firmId, roles, kind: "human" }, app, stands };
 }

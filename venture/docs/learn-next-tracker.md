@@ -101,7 +101,8 @@ These are habits, not tasks, so most can only be checked in a later step. Status
 | 19 | "I would run one full month much earlier, because it showed in one go what hundreds of tests had not." | Shown in step 26: a full imported month ran on staging right after the import was deployed, before production ([record](../evidence/production/deploy-2026-12-20-import/README.md)) |
 | 22 | "From now we will slow down to be fully clear on value props and then ship." | Not checked yet |
 | 21 | "For now I do A and B and C: start from the three questions before writing any tool; test inside ChatGPT on day one, not at the end; write the target scores before the build." | Partly shown in step 22: the screens were tested live in Claude in the first hour; ChatGPT first tried at 09:23 UTC, near the end, where it found a dark-theme fault (15 December 2026) |
-| 29 | "I will name my three fears before the build, not after it, and test on staging earlier." (from Claude's options) | Not checked yet: step 30 shows it |
+| 29 | "I will name my three fears before the build, not after it, and test on staging earlier." (from Claude's options) | Shown in step 30: fears A, D and F were named on 21 December 2026 before the build ([NOTES, "Three things that could go wrong"](../../step-30-tenant-walls-and-deletion/NOTES.md)); staging was released and a made-up firm fully deleted there before production ([evidence](../../step-30-tenant-walls-and-deletion/evidence/staging/)) |
+| 30 | "How to delete one client without deleting the whole firm, with 1 working test by 31 January 2027." (from Claude's options) | Not done yet |
 
 ## Tests carried forward to step 20 (from step 5's "Known gaps", 9 December 2026)
 

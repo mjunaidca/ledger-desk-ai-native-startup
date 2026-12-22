@@ -168,3 +168,25 @@ describe("the role table", () => {
     expect(may(rolesOf("owner,reviewer"), "invite_member")).toBe(true);
   });
 });
+
+// Step 30 (founder's pick A, 22 December 2026): once a firm's deletion is asked for, the database hides its rows from the
+// app (firm_not_leaving), so the door has no member row. The message must say why, not "being updated".
+describe("a firm that has left", () => {
+  it("a person of two firms who chooses the firm that left is told it left, and still reaches their other firm", async () => {
+    const { w, ownerA, firmA, ownerB, firmB } = await twoFirms();
+    await w.join(ownerB.headers, firmB, ownerA, "reviewer");
+    await w.auth.api.setActiveOrganization({ headers: ownerA.headers, body: { organizationId: firmA } });
+    w.store.markLeaving(firmA);
+    const r = await resolveCaller(w.auth, ownerA.headers, w.store);
+    expect(r).toEqual({ ok: false, status: 403, reason: "This firm has left Ledger Desk and its records are being deleted. Choose another firm." });
+    await w.auth.api.setActiveOrganization({ headers: ownerA.headers, body: { organizationId: firmB } });
+    const s = await resolveCaller(w.auth, ownerA.headers, w.store);
+    expect(s.ok && s.caller.firmId).toBe(firmB);
+  });
+
+  it("a firm that has not left still gets the old message when the door's copy disagrees", async () => {
+    const { w, reviewerA, firmA } = await twoFirms();
+    await w.store.seed({ firmId: firmA, exceptionLimit: "1000.00", members: [], clients: [], assignments: [] });
+    expect(await resolveCaller(w.auth, reviewerA.headers, w.store)).toMatchObject({ ok: false, reason: "Your membership is being updated. Try again in a moment." });
+  });
+});

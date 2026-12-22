@@ -1,0 +1,8 @@
+     × a firm that has left: the connection is refused and says so 118ms
+     × a person of two firms who chooses the firm that left is told it left, and still reaches their other firm 221ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+Expected: "This firm has left Ledger Desk and its records are being deleted. Connect again with another firm."
+Received: "Your membership is being updated. Try again in a moment."
+- Expected
++ Received
+      Tests  2 failed | 73 passed (75)

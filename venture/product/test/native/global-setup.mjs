@@ -80,7 +80,8 @@ export default async function setup() {
   await template.query(readFileSync(new URL("../../src/ssor/schema.sql", import.meta.url), "utf8"));
   // The sample client's role is shared by every test database on this server; made once here so parallel set-ups find it (step 22).
   // Roles belong to the whole server, so two test files making the same one at the same moment collide (seen 16 December 2026).
-  for (const role of ["ledger_auth", "channel_router", "sample_maker"]) {
+  // Step 30: firm_eraser too, made by src/deletion/schema.sql in every test database that sets up the parts.
+  for (const role of ["ledger_auth", "channel_router", "sample_maker", "firm_eraser"]) {
     await template.query(`DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = '${role}') THEN CREATE ROLE ${role} NOLOGIN NOBYPASSRLS; END IF; END $$`);
   }
   await template.query("DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'ledger_auth_login') THEN CREATE ROLE ledger_auth_login LOGIN NOINHERIT; END IF; END $$");
@@ -97,3 +98,6 @@ export default async function setup() {
     }
   };
 }
+
+// Assumed by Claude:
+// - Step 30: firm_eraser is made once here, like the other shared roles, so parallel test files never race to make it.

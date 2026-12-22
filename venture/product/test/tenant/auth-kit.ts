@@ -20,7 +20,7 @@ export interface AuthWorld {
   auth: LedgerAuth;
   /** The records behind it, for a test that needs the sign-in with other settings. */
   database: AuthOptions["database"];
-  store: DoorStore & { dump(): unknown };
+  store: DoorStore & { dump(): unknown; markLeaving(firmId: string): void };
   /** Better Auth's member rows, read fresh. */
   members(): Promise<Row[]>;
   invitations: Array<{ email: string; invitationId: string; roles: FirmRole[] }>;
@@ -44,7 +44,7 @@ const cookieOf = (res: Response) => (res.headers.get("set-cookie") ?? "").split(
  */
 export interface AuthBackend {
   database: AuthOptions["database"];
-  store: DoorStore & { dump(): unknown };
+  store: DoorStore & { dump(): unknown; markLeaving(firmId: string): void };
   /** The firm's own setting that assigns a person to a client, done as the owner. */
   assign(firmId: string, userId: string, clientId: string): Promise<void>;
   /** Reads Better Auth's member rows, for tests that need a member's ID. */

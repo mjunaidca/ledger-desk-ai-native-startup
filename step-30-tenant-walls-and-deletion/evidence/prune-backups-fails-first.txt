@@ -1,0 +1,2 @@
+Error: Cannot find module '../../scripts/prune-backups.mjs' imported from /Users/mjs/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/test/native/prune-backups.node.ts
+      Tests  no tests

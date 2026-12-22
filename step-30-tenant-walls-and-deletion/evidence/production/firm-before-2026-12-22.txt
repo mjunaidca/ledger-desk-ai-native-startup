@@ -1,0 +1,6 @@
+firms named so: 1
+firm id: yqmQsSAiSywyRvqXrRl13sYhs1YKXeRW
+leaving: false run open: false
+firm rows by table (owner's view, which forced row security may hide): 95 in 11 tables
+door_assignments=8 door_clients=2 door_documents=1 door_firms=1 door_members=6 ledger_accounts=29 ledger_entries=4 ledger_lines=32 ledger_open_items=6 ledger_periods=4 usage_jobs=2
+sign-in: {"m":"4","i":"3","s":"4","alone":"0"}

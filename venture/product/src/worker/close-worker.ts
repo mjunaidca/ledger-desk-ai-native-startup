@@ -14,6 +14,8 @@
 // books. Its approve_batch and decide_exception tools, its own approval links, their deadlines and
 // its own reconciliation are gone: the month's Workflow does all of that (src/month/).
 import { DurableObject } from "cloudflare:workers";
+import { conversationOfFirm } from "../month/ids";
+import { evidenceKeyOrNull } from "../platform/evidence-key";
 import { createModels } from "@earendil-works/pi-ai/models";
 import { fauxAssistantMessage, fauxProvider, fauxText, fauxToolCall, InMemoryCredentialStore } from "@earendil-works/pi-ai";
 import { anthropicProvider } from "@earendil-works/pi-ai/providers/anthropic";
@@ -574,9 +576,9 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
   }
   /** A kept file of this conversation's firm: from the evidence store, or put here by a test. */
   private async keptFile(clientId: string, sha256: string): Promise<Uint8Array | null> {
-    const key = `evidence/${this.world().world.firm.firmId}/${clientId}/${sha256}`;
-    const kept = await this.env.EVIDENCE?.get(key);
-    return kept ? new Uint8Array(await kept.arrayBuffer()) : (this.setting<Uint8Array>(`file:${key}`) ?? null);
+    const key = evidenceKeyOrNull(this.world().world.firm.firmId, clientId, sha256);
+    const kept = key ? await this.env.EVIDENCE?.get(key) : null;
+    return kept ? new Uint8Array(await kept.arrayBuffer()) : key ? (this.setting<Uint8Array>(`file:${key}`) ?? null) : null;
   }
   /** Test-only: stands in for the evidence store. */
   async keepFile(key: string, bytes: Uint8Array): Promise<void> {
@@ -620,6 +622,19 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
       running: pending.length > 0,
       alarmAt: await this.ctx.storage.getAlarm(),
     };
+  }
+
+  /**
+   * Step 30: deletes this conversation, for a firm that leaves: the chat, tool calls, drafts not sent and its alarm.
+   * Only for the firm whose name the conversation carries. Answers how much is left, which must be 0.
+   */
+  async forget(firmId: string): Promise<{ left: number }> {
+    const name = this.ctx.id.name ?? "";
+    if (!conversationOfFirm(name, firmId)) throw new Error("This conversation belongs to another firm.");
+    await this.ctx.storage.deleteAlarm();
+    await this.ctx.storage.deleteAll();
+    const tables = this.ctx.storage.sql.exec<{ n: number }>("SELECT count(*) AS n FROM sqlite_master WHERE type = 'table' AND name NOT LIKE '\\_cf\\_%' ESCAPE '\\' AND name NOT LIKE 'sqlite\\_%' ESCAPE '\\'").one().n;
+    return { left: Number(tables) + [...this.ctx.storage.kv.list()].length };
   }
 
   // ---------- test-only controls ----------
@@ -853,3 +868,4 @@ function pickTurn(script: CloseScript, messages: readonly unknown[]) {
 //   stable, so the conversation's ID and the entry's ID name the call for good.
 // - The first request after step 25 marks calls made before it as sent: the old running total had charged them.
 // - Pi answers one request of a conversation at a time, so jobNow is the request being answered while askNow runs.
+// - Step 30 (22 December 2026): forget() clears the whole object, so it is called only for a conversation whose name is the firm's; a file kept in the conversation's own storage goes with it.

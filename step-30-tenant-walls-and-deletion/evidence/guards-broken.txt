@@ -1,0 +1,115 @@
+Step 30: each guard broken on purpose, 2026-12-22T06:01Z. The unbroken copy passed the same tests first.
+
+NOTICED  the firm's coordinator answers only its own firm
+         broken: src/month/coordinator.ts: if (firmId !== this.firmId()) throw new Error("This coordinator belongs to another firm.");
+         failing: the firm's coordinator object > draftGet, called on firm A's object in firm B's name, is refused
+         failing: the firm's coordinator object > draftChange, called on firm A's object in firm B's name, is refused
+         failing: the firm's coordinator object > hookPut, called on firm A's object in firm B's name, is refused
+         failing: the firm's coordinator object > hookGet, called on firm A's object in firm B's name, is refused
+         failing: the firm's coordinator object > hookDrop, called on firm A's object in firm B's name, is refused
+         failing: the firm's coordinator object > hookAdvance, called on firm A's object in firm B's name, is refused
+         failing: the firm's coordinator object > hookClaim, called on firm A's object in firm B's name, is refused
+         failing: the firm's coordinator object > hookRelease, called on firm A's object in firm B's name, is refused
+         failing: the firm's coordinator object > hookList, called on firm A's object in firm B's name, is refused
+         failing: the firm's coordinator object > readyPut, called on firm A's object in firm B's name, is refused
+         failing: the firm's coordinator object > readyList, called on firm A's object in firm B's name, is refused
+         failing: the firm's coordinator object > readyDrop, called on firm A's object in firm B's name, is refused
+         failing: the firm's coordinator object > readyAdvance, called on firm A's object in firm B's name, is refused
+         failing: the firm's coordinator object > countKeyCall, called on firm A's object in firm B's name, is refused
+         failing: the firm's coordinator object > noteConversation, called on firm A's object in firm B's name, is refused
+         failing: the firm's coordinator object > conversations, called on firm A's object in firm B's name, is refused
+         failing: the firm's coordinator object > dropConversation, called on firm A's object in firm B's name, is refused
+         failing: the firm's coordinator object > forget, called on firm A's object in firm B's name, is refused
+         failing: the firm's coordinator object > assignWork, called on firm A's object in firm B's name, is refused
+         failing: the firm's coordinator object > notify, called on firm A's object in firm B's name, is refused
+         failing: the firm's coordinator object > resumeMonth, called on firm A's object in firm B's name, is refused
+         failing: the firm's coordinator object > openLink, called on firm A's object in firm B's name, is refused
+         failing: the firm's coordinator object > openPages, called on firm A's object in firm B's name, is refused
+         failing: the firm's coordinator object > decidedPages, called on firm A's object in firm B's name, is refused
+         failing: the firm's coordinator object > brief, called on firm A's object in firm B's name, is refused
+         failing: the firm's coordinator object > takesEntries, called on firm A's object in firm B's name, is refused
+         failing: the firm's coordinator object > devWorld, called on firm A's object in firm B's name, is refused
+         failing: the firm's coordinator object > shared, called on firm A's object in firm B's name, is refused
+         failing: the firm's coordinator object > recordUsage, called on firm A's object in firm B's name, is refused
+         failing: the firm's coordinator object > work, called on firm A's object in firm B's name, is refused
+         failing: the firm's coordinator object > entryArrived, called on firm A's object in firm B's name, is refused
+         failing: clearing a leaving firm's Cloudflare stores > a conversation or coordinator of another firm can't be told to forget
+NOTICED  a stored file's path names only a real firm and client
+         broken: src/platform/evidence-key.ts: const PART = /^[A-Za-z0-9_-]{1,64}$/;
+         failing: R2: a stored file's name carries its firm and client > a name from input that could point into another firm's folder names no file at all
+NOTICED  firm-a never owns firm-a-x's months
+         broken: src/month/ids.ts: && Number(m[3]) === firmId.length
+         failing: whose conversation is it > a month's conversation belongs to the firm whose ID and length its Workflow ID carries
+NOTICED  the firm's months are stopped before its files are cleared, and only its own
+         broken: src/deletion/cloud.ts: const mine = run.workflowIds.filter((id) => conversationOfFirm(`month:${id}`, run.firmId));
+         failing: the firm's months still running > are stopped before anything else is cleared, and only the firm's own
+NOTICED  a Workflow whose state can't be read is not called stopped
+         broken: src/deletion/cloud.ts: if (now === "unknown") { unsure += 1; continue; }
+         failing: the firm's months still running > when Workflows can't be asked, or a month won't stop, nothing else is cleared and the run waits
+NOTICED  a client's connection opens only for its own firm and client
+         broken: src/dsor/connections.ts: v1|${firmId}|${clientId}|${provider}
+         failing: each client's own connection > firm B's sealed secret, copied into firm A's row, does not open
+         failing: each client's own connection > a store that hands back another firm's row is not believed
+NOTICED  a document can't make the AI reach another firm (the store keeps to the caller's firm and assignment)
+         broken: src/dsor/store.ts: const c = firms.get(firmId)?.clients.find((x) => x.clientId === clientId);
+         failing: the injected invoice (Chapter 35's story) > as firm A's undefined, a fully fooled AI app reaches nothing of firm B
+NOTICED  database: every firm table is walled by the firm set in the transaction
+         broken: src/dsor/records/schema.sql: USING (firm_id = current_setting('app.firm_id', true))
+         failing: no role reaches another firm's row, except the few listed with their reason > reading, with firm A set and with no firm set
+         failing: the eraser reaches only the firm it is erasing > erasing firm A, it reads, changes and deletes nothing of firm B, even with a run open for both
+         failing: the eraser reaches only the firm it is erasing > and with no firm named, it reaches no firm's rows at all
+NOTICED  database: the eraser reaches only the firm it is erasing (the second wall, under the table rules)
+         broken: src/deletion/schema.sql: AND firm = current_setting('app.erasing', true)
+         failing: the eraser reaches only the firm it is erasing > erasing firm A, it reads, changes and deletes nothing of firm B, even with a run open for both
+         failing: the eraser reaches only the firm it is erasing > and with no firm named, it reaches no firm's rows at all
+         failing: the guards still hold for everyone else > the eraser itself is refused for a firm with no open run, for TRUNCATE, and once the run is finished
+NOTICED  database: the eraser's table rule needs the firm it is erasing and its open run
+         broken: src/deletion/schema.sql: USING (erasing_this(firm_id)) WITH CHECK (erasing_this(firm_id))
+         failing: the eraser reaches only the firm it is erasing > erasing firm A, it reads, changes and deletes nothing of firm B, even with a run open for both
+         failing: the eraser reaches only the firm it is erasing > and with no firm named, it reaches no firm's rows at all
+         failing: the guards still hold for everyone else > the eraser itself is refused for a firm with no open run, for TRUNCATE, and once the run is finished
+         failing: deleting one conversation > opens no table to the eraser, names only the firm's own conversation, and finishes once the Worker has cleared it
+NOTICED  database: a leaving firm is locked to the Worker from the moment its deletion is asked
+         broken: src/deletion/schema.sql: USING (NOT firm_leaving(firm_id)) WITH CHECK (NOT firm_leaving(firm_id))
+         failing: the eraser reaches only the firm it is erasing > from the moment a firm's deletion is asked for, the Worker reaches none of its rows, in any table
+NOTICED  database: sign-in is deleted only for a firm whose run is open
+         broken: src/deletion/schema.sql: IF f IS NULL OR NOT firm_run_open(f) THEN
+         failing: the guards still hold for everyone else > the eraser itself is refused for a firm with no open run, for TRUNCATE, and once the run is finished
+NOTICED  database: a person of two firms keeps their session and their app's yes for the other firm
+         broken: src/deletion/schema.sql: WHEN 'auth:session' THEN
+         failing: deleting a firm: the content stage > deletes the clients' data, erases what the approvals keep, appends an erasure record, and leaves firm B exactly as it was
+NOTICED  database: the eraser stops once the firm's run is finished
+         broken: src/deletion/schema.sql: AND NOT EXISTS (SELECT 1 FROM deletion_steps s WHERE s.run_id = r.run_id AND s.store = 'finished'))
+         failing: the guards still hold for everyone else > the eraser itself is refused for a firm with no open run, for TRUNCATE, and once the run is finished
+NOTICED  database: the proof stage waits 30 days after the content stage finished
+         broken: src/deletion/schema.sql: AND s.done_at <= clock_timestamp() - interval '30 days'
+         failing: deleting a firm: the proof stage, 30 days later > is refused before the 30 days, then deletes every row left, the firm and its people who belong nowhere else
+NOTICED  database: the Worker records only Cloudflare's stores
+         broken: src/deletion/schema.sql: IF p_store NOT LIKE 'cloud%' THEN
+         failing: the guards still hold for everyone else > the Worker can't change the case file, can't become the eraser, and can record only a Cloudflare store
+NOTICED  a store already deleted is not done twice
+         broken: src/deletion/delete-firm.ts: if ((await stepsOf(c, runId)).has(store)) return false; // recorded by an earlier try: never done twice
+         failing: deleting a firm: the content stage > deletes the clients' data, erases what the approvals keep, appends an erasure record, and leaves firm B exactly as it was
+         failing: deleting a firm: the content stage > fear F: stopped after five stores, it leaves each one done and recorded or untouched, and the next run finishes the rest
+NOTICED  a person who also works for another firm keeps their sign-in
+         broken: src/deletion/schema.sql: 
+         failing: deleting a firm: the content stage > deletes the clients' data, erases what the approvals keep, appends an erasure record, and leaves firm B exactly as it was
+         failing: deleting a firm: the proof stage, 30 days later > is refused before the 30 days, then deletes every row left, the firm and its people who belong nowhere else
+NOTICED  the web page says a firm that left has left, not that the membership is being updated
+         broken: src/auth/tenant.ts: if (!door && (await store.leaving(firmId)))
+         failing: a firm that has left > a person of two firms who chooses the firm that left is told it left, and still reaches their other firm
+NOTICED  an AI app is told the firm left, not that the membership is being updated
+         broken: src/auth/connector.ts: if (!door && (await store.leaving(firmId)))
+         failing: on every call, again > a firm that has left: the connection is refused and says so
+NOTICED  our backups older than 30 days are deleted
+         broken: scripts/prune-backups.mjs: if (at < limit)
+         failing: our own backups older than 30 days are deleted > deletes only our backup files older than 30 days, and nothing else in the folder
+NOTICED  only our own backup files are deleted, nothing else in the folder
+         broken: scripts/prune-backups.mjs: const OURS = /^(?:(?:dev|production|staging)-.*\.dump|counts-.*\.txt)$/;
+         failing: our own backups older than 30 days are deleted > deletes only our backup files older than 30 days, and nothing else in the folder
+NOTICED  a run is finished only when the Worker has cleared Cloudflare
+         broken: src/deletion/delete-firm.ts: if (!check.cloud) report.waiting.push(
+         failing: deleting a firm: the content stage > deletes the clients' data, erases what the approvals keep, appends an erasure record, and leaves firm B exactly as it was
+
+23 of 23 broken guards were noticed.
+exit 0

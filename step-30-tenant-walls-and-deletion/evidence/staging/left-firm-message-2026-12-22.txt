@@ -1,0 +1,36 @@
+owner sign-in: signed in
+owner firms now: ["Made-up Test Firm","Made-up Test Firm 2","Made-up Test Firm 3","Made-up Test Firm 4","Made-up Test Firm 5","Made-up Test Firm 6","Made-up Solo Firm 1","Made-up Test Firm 7","Made-up Test Firm 8","Made-up Solo Firm 2","Made-up Test Firm 9","Made-up Solo Firm 3","Made-up Test Firm 10","Made-up Solo Firm 4","Made-up Test Firm step 28","Made-up Test Firm 29","Made-up Test Firm 29B","Made-up Test Firm 30"]
+owner in Made-up Test Firm: /api/v1/me -> 200 {"userId":"[id]","firmId":"[id]","roles":["owner"]}
+owner in Made-up Test Firm 2: /api/v1/me -> 200 {"userId":"[id]","firmId":"[id]","roles":["owner"]}
+owner in Made-up Test Firm 3: /api/v1/me -> 200 {"userId":"[id]","firmId":"[id]","roles":["owner"]}
+owner in Made-up Test Firm 4: /api/v1/me -> 200 {"userId":"[id]","firmId":"[id]","roles":["owner"]}
+owner in Made-up Test Firm 5: /api/v1/me -> 200 {"userId":"[id]","firmId":"[id]","roles":["owner"]}
+owner in Made-up Test Firm 6: /api/v1/me -> 200 {"userId":"[id]","firmId":"[id]","roles":["owner"]}
+owner in Made-up Solo Firm 1: /api/v1/me -> 200 {"userId":"[id]","firmId":"[id]","roles":["owner","reviewer"]}
+owner in Made-up Test Firm 7: /api/v1/me -> 200 {"userId":"[id]","firmId":"[id]","roles":["owner"]}
+owner in Made-up Test Firm 8: /api/v1/me -> 200 {"userId":"[id]","firmId":"[id]","roles":["owner"]}
+owner in Made-up Solo Firm 2: /api/v1/me -> 200 {"userId":"[id]","firmId":"[id]","roles":["owner","reviewer"]}
+owner in Made-up Test Firm 9: /api/v1/me -> 200 {"userId":"[id]","firmId":"[id]","roles":["owner"]}
+owner in Made-up Solo Firm 3: /api/v1/me -> 200 {"userId":"[id]","firmId":"[id]","roles":["owner","reviewer"]}
+owner in Made-up Test Firm 10: /api/v1/me -> 200 {"userId":"[id]","firmId":"[id]","roles":["owner"]}
+owner in Made-up Solo Firm 4: /api/v1/me -> 200 {"userId":"[id]","firmId":"[id]","roles":["owner","reviewer"]}
+owner in Made-up Test Firm step 28: /api/v1/me -> 200 {"userId":"[id]","firmId":"[id]","roles":["owner"]}
+owner in Made-up Test Firm 29: /api/v1/me -> 200 {"userId":"[id]","firmId":"[id]","roles":["owner"]}
+owner in Made-up Test Firm 29B: /api/v1/me -> 200 {"userId":"[id]","firmId":"[id]","roles":["owner"]}
+owner in Made-up Test Firm 30: /api/v1/me -> 403 {"error":"This firm has left Ledger Desk and its records are being deleted. Choose another firm."}
+reviewer sign-in: signed in
+reviewer firms now: ["Made-up Test Firm","Made-up Test Firm 2","Made-up Test Firm 3","Made-up Test Firm 4","Made-up Test Firm 5","Made-up Test Firm 6","Made-up Test Firm 7","Made-up Test Firm 8","Made-up Test Firm 9","Made-up Test Firm 10","Made-up Test Firm step 28","Made-up Test Firm 29","Made-up Test Firm 29B","Made-up Test Firm 30"]
+reviewer in Made-up Test Firm: /api/v1/me -> 200 {"userId":"[id]","firmId":"[id]","roles":["reviewer"]}
+reviewer in Made-up Test Firm 2: /api/v1/me -> 200 {"userId":"[id]","firmId":"[id]","roles":["reviewer"]}
+reviewer in Made-up Test Firm 3: /api/v1/me -> 200 {"userId":"[id]","firmId":"[id]","roles":["reviewer"]}
+reviewer in Made-up Test Firm 4: /api/v1/me -> 200 {"userId":"[id]","firmId":"[id]","roles":["reviewer"]}
+reviewer in Made-up Test Firm 5: /api/v1/me -> 200 {"userId":"[id]","firmId":"[id]","roles":["reviewer"]}
+reviewer in Made-up Test Firm 6: /api/v1/me -> 200 {"userId":"[id]","firmId":"[id]","roles":["reviewer"]}
+reviewer in Made-up Test Firm 7: /api/v1/me -> 200 {"userId":"[id]","firmId":"[id]","roles":["reviewer"]}
+reviewer in Made-up Test Firm 8: /api/v1/me -> 200 {"userId":"[id]","firmId":"[id]","roles":["reviewer"]}
+reviewer in Made-up Test Firm 9: /api/v1/me -> 200 {"userId":"[id]","firmId":"[id]","roles":["reviewer"]}
+reviewer in Made-up Test Firm 10: /api/v1/me -> 200 {"userId":"[id]","firmId":"[id]","roles":["reviewer"]}
+reviewer in Made-up Test Firm step 28: /api/v1/me -> 200 {"userId":"[id]","firmId":"[id]","roles":["reviewer"]}
+reviewer in Made-up Test Firm 29: /api/v1/me -> 200 {"userId":"[id]","firmId":"[id]","roles":["reviewer"]}
+reviewer in Made-up Test Firm 29B: /api/v1/me -> 200 {"userId":"[id]","firmId":"[id]","roles":["reviewer"]}
+reviewer in Made-up Test Firm 30: /api/v1/me -> 403 {"error":"This firm has left Ledger Desk and its records are being deleted. Choose another firm."}

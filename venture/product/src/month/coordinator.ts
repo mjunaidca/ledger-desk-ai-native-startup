@@ -10,6 +10,7 @@
 // and the stand-in records live here. Each client's books are opened by the adapter its settings name.
 // Until sign-in exists (step 20), only tests load a firm.
 import type { Hook } from "../mcp/webhooks";
+import { conversationOfFirm } from "./ids";
 import type { ReadyHook } from "../platform/webhook";
 import type { Position } from "../mcp/events";
 import { applyChange, draftKey, type Mark, type Marks } from "../needs/drafts";
@@ -187,6 +188,34 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
     if (!now || JSON.stringify(now.after ?? null) !== JSON.stringify(from ?? null)) return false;
     this.ctx.storage.kv.put(`ready:${id}`, { ...now, after: to, sent });
     return true;
+  }
+  // ----- Step 30: the firm's conversations, so that a firm that leaves can have every one deleted -----
+  /** A conversation of this firm, by its object's name. Kept once; noted before the conversation is first used. */
+  async noteConversation(firmId: string, name: string): Promise<void> {
+    this.own(firmId);
+    if (!conversationOfFirm(name, firmId)) throw new Error("A conversation is noted only under its own firm's name.");
+    this.ctx.storage.kv.put(`conversation:${name}`, 1);
+  }
+  /** A conversation deleted on its own (scripts/delete-conversation.ts): taken off the list once its object is empty. */
+  async dropConversation(firmId: string, name: string): Promise<void> {
+    this.own(firmId);
+    this.ctx.storage.kv.delete(`conversation:${name}`);
+  }
+  async conversations(firmId: string): Promise<string[]> {
+    this.own(firmId);
+    return [...this.ctx.storage.kv.list({ prefix: "conversation:" })].map(([k]) => k.slice("conversation:".length));
+  }
+  /**
+   * Deletes everything this object keeps for its firm: locks, the switch, spending, links, usage waiting to be sent,
+   * webhook addresses, assignments, drafts and the list of conversations. Answers how much is left, which must be 0.
+   * Called only by the deletion of a firm (src/deletion/cloud.ts), after the firm's own deletion run started.
+   */
+  async forget(firmId: string): Promise<{ left: number }> {
+    this.own(firmId);
+    await this.ctx.storage.deleteAlarm();
+    await this.ctx.storage.deleteAll();
+    const tables = this.ctx.storage.sql.exec<{ n: number }>("SELECT count(*) AS n FROM sqlite_master WHERE type = 'table' AND name NOT LIKE '\\_cf\\_%' ESCAPE '\\' AND name NOT LIKE 'sqlite\\_%' ESCAPE '\\'").one().n;
+    return { left: Number(tables) + [...this.ctx.storage.kv.list()].length };
   }
   /** Counts one call of a key in this minute. One row for each key, so nothing piles up. */
   async countKeyCall(firmId: string, keyId: string, minute: number): Promise<number> {
@@ -1018,6 +1047,8 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
 // - Activation (the founder's rule, 19 December 2026): a month handed over with a balance signed is a signed month, kept
 //   once per client and month. No test forces the hand-over's read to fail, so the second read is untested as a retry;
 //   it is safe to repeat because every row is kept once. It adds one more read decision to the door's record per month.
+// - Step 30 (22 December 2026): the list of conversations is kept here because every conversation of a firm already
+//   passes through the firm's name; a conversation opened before step 30 is not on it (docs/deletion.md).
 
 /** One entry link as the coordinator keeps it. A link kept before step 25's second part has no proposed time. */
 function entryOf(r: Row) {

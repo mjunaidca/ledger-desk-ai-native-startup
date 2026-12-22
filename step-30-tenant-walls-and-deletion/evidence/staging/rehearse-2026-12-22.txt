@@ -1,0 +1,7 @@
+Branch br-steep-glitter-aw94ew1n (dev): confirmed.
+each client's own connections (step 30): ran inside the transaction; its marker says there
+deleting a firm that leaves (step 30): ran inside the transaction; its marker says there
+Rolled back.
+each client's own connections (step 30): after the rollback, not there, as before
+deleting a firm that leaves (step 30): after the rollback, not there, as before
+No role was left behind.

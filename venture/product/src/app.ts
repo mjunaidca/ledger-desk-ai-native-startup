@@ -10,6 +10,7 @@
 // Each request gets its own connections, closed when it is answered. Nothing here decides who may do
 // what: the tenant module, the role table, the door and the coordinator do, as tested in their own files.
 import { holdingCheck } from "./prepare/reclassify";
+import { evidenceKey, evidenceKeyOrNull } from "./platform/evidence-key";
 import type { FirmCoordinator } from "./month/coordinator";
 import { addSampleClient, sampleMonth } from "./sample/add";
 import { apiV1 } from "./api/v1";
@@ -159,8 +160,11 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
         const assigned = (firmId: string, userId: string, clientId: string) => store.assigned(firmId, userId, clientId);
         const coordinator = (firmId: string): Coordinator => env.COORDINATOR.get(env.COORDINATOR.idFromName(`firm:${firmId}`));
         // A conversation is about one client's month; the worker binds it to that desk on first use (askAsIn).
-        const chat = (person: Caller, desk: { clientId: string; month: string }, conversation: string, input: { text: string; requestId: string }) =>
-          (env.CLOSE_WORKER.get(env.CLOSE_WORKER.idFromName(conversation)) as unknown as Chat).askAsIn(person, { firmId: person.firmId, ...desk }, input);
+        // Step 30: the firm's coordinator notes each conversation first, so a firm that leaves can have every one deleted.
+        const chat = async (person: Caller, desk: { clientId: string; month: string }, conversation: string, input: { text: string; requestId: string }) => {
+          await env.COORDINATOR.get(env.COORDINATOR.idFromName(`firm:${person.firmId}`)).noteConversation(person.firmId, conversation);
+          return (env.CLOSE_WORKER.get(env.CLOSE_WORKER.idFromName(conversation)) as unknown as Chat).askAsIn(person, { firmId: person.firmId, ...desk }, input);
+        };
         const channels = postgresChannelStore(records);
 
         const wa = on.whatsapp ? { token: env.WHATSAPP_TOKEN!, phoneNumberId: env.WHATSAPP_PHONE_NUMBER_ID!, version: env.WHATSAPP_GRAPH_VERSION || DEFAULT_GRAPH_VERSION, fetch: outboundFetch } : null;
@@ -205,7 +209,7 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
             keep: async (firmId, clientId, files) => {
               if (!env.EVIDENCE) throw new Error("No evidence store is bound on this Worker.");
               for (const f of files) {
-                await env.EVIDENCE.put(`evidence/${firmId}/${clientId}/imports/${f.sha256}`, f.text, { httpMetadata: { contentType: "text/csv" }, customMetadata: { name: f.name } });
+                await env.EVIDENCE.put(evidenceKey(firmId, clientId, `imports/${f.sha256}`), f.text, { httpMetadata: { contentType: "text/csv" }, customMetadata: { name: f.name } });
               }
             },
           }),
@@ -227,7 +231,8 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
           // Only a document this client of this firm received; its file is found by the session's firm, never by the address alone.
           document: async (firmId, clientId, sha256) => {
             if (!(await store.receivedDocument(firmId, clientId, sha256))) return null;
-            const kept = await env.EVIDENCE?.get(`evidence/${firmId}/${clientId}/${sha256}`);
+            const key = evidenceKeyOrNull(firmId, clientId, sha256);
+            const kept = key ? await env.EVIDENCE?.get(key) : null;
             return kept ? new Uint8Array(await kept.arrayBuffer()) : null;
           },
           // What the reviewer decides, read from the month's own records (stage 8k): balances, breaks left out, entries and the AI preparer's words.
@@ -291,7 +296,8 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
           };
         },
         file: async (clientId, sha256) => {
-          const kept = await env.EVIDENCE?.get(`evidence/${person.firmId}/${clientId}/${sha256}`);
+          const key = evidenceKeyOrNull(person.firmId, clientId, sha256);
+          const kept = key ? await env.EVIDENCE?.get(key) : null;
           return kept ? new Uint8Array(await kept.arrayBuffer()) : null;
         },
         startMonth: (clientId, month) => startMonthAs({ store, start: (key, by) => startMonthIn(env, key, by) }, person, clientId, month),
@@ -314,7 +320,7 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
         addSample: async (which) => {
           const r = await addSampleClient(records, person.firmId, person.userId, new Date(), which);
           // Step 24: the second sample's made-up receipt, kept where every received document is kept; put again on each press (Codex finding 1).
-          if (r.ok && r.receipt) await env.EVIDENCE?.put(`evidence/${person.firmId}/${r.clientId}/${r.receipt.sha256}`, r.receipt.text, { httpMetadata: { contentType: r.receipt.mediaType } });
+          if (r.ok && r.receipt) await env.EVIDENCE?.put(evidenceKey(person.firmId, r.clientId, r.receipt.sha256), r.receipt.text, { httpMetadata: { contentType: r.receipt.mediaType } });
           return r;
         },
         // Step 22: a reviewer's marks, in the firm's own coordinator; the firm is the object's own name.
@@ -417,3 +423,4 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
 // - A client's owner is assigned to exactly one client; with two or none, their documents are refused rather than guessed.
 // - The Worker's own fetch is used for WhatsApp and Telegram; Cloudflare's outbound limits were not checked here.
 // - Step 25: the connector's usage rows go to the signed-in person's own firm's coordinator, never to one named in input.
+// - Step 30 (22 December 2026): noting a conversation costs one call to the firm's coordinator before each chat answer; a failure there stops the answer, so no conversation exists that the firm's deletion cannot find.

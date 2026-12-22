@@ -21,6 +21,16 @@ export function matterIdFor(key: MonthKey): string {
  * dashes, which the IDs may hold too: "a-b" + "c" and "a" + "b-c" would read the same. The length
  * of the firm's ID at the end says where the firm stops, so two months never share a name.
  */
+/**
+ * Step 30: whether a conversation's object name is this firm's. A chat is `chat:<firm>:...` (an ID holds no colon); a
+ * month's is `month:<its Workflow ID>`, which ends with the firm ID's length, so firm-a never owns firm-a-x's months.
+ */
+export function conversationOfFirm(name: string, firmId: string): boolean {
+  if (name.startsWith(`chat:${firmId}:`)) return true;
+  const m = /^month:close-(.+)-(\d{4}-\d{2})-(\d+)$/.exec(name);
+  return Boolean(m && m[1]!.startsWith(`${firmId}-`) && Number(m[3]) === firmId.length);
+}
+
 export function workflowIdFor(key: MonthKey): string {
   const k = checked(key);
   const id = `close-${k.firmId}-${k.clientId}-${k.month}-${k.firmId.length}`;
@@ -46,3 +56,6 @@ export function monthOfWorkflowId(id: string): MonthKey | null {
     return null;
   }
 }
+
+// Assumed by Claude:
+// - Step 30 (22 December 2026): a month conversation's name ends with the firm ID's length, as its Workflow ID does, so the length tells firm-a's months from firm-a-x's.
