@@ -8,6 +8,7 @@
 | 2026-12-22 | All tests passed, then the first live run on production showed a person in two firms a false message for the firm that left. Fixed the same morning, with a test that failed first. | |
 | 2026-12-22 | The first production database release failed on the Mac's language setting, not on the database; the second try, with it fixed, worked. | |
 | 2026-12-22 | A Cloudflare store can only be cleared by the Worker itself, so a firm's deletion finishes at the next scheduled run, hours after the script. | |
+| 2026-12-22 | The last check on production found what no test had: two people of two firms still had sessions pointing at the deleted firm, and the script could never clear them. Fixed after the tag, with tests that failed first. | |
 
 ## Assumed by Claude
 

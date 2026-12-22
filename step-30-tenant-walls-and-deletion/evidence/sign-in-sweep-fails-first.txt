@@ -1,0 +1,10 @@
+# Before the fix: the two new tests, 22 December 2026
+     × content stage: the next run clears it, records it as its own line, and finishes 1376ms
+     × proof stage: a firm chosen during the 30 days does not stop the last stage 1846ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ 'sign-in: 1 way(s) in still there' ] to deeply equal []
+AssertionError: expected [ 'sign-in: 1 way(s) in still there' ] to deeply equal []
+      Tests  2 failed | 7 passed (9)
+
+# After the fix
+      Tests  9 passed (9)

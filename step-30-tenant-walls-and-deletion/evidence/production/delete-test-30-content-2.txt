@@ -1,0 +1,65 @@
+(node:1695) Warning: SECURITY WARNING: The SSL modes 'prefer', 'require', and 'verify-ca' are treated as aliases for 'verify-full'.
+In the next major version (pg-connection-string v3.0.0 and pg v9.0.0), these modes will adopt standard libpq semantics, which have weaker security guarantees.
+
+To prepare for this change:
+- If you want the current behavior, explicitly use 'sslmode=verify-full'
+- If you want libpq compatibility now, use 'uselibpqcompat=true&sslmode=require'
+
+See https://www.postgresql.org/docs/current/libpq-ssl.html for libpq SSL mode definitions.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Branch br-wandering-bar-awncvvrr: confirmed.
+Run 63427a53-683a-493f-bca2-aa6819a75f54 (content): 0 store(s) done now, 46 done before.
+  LEFT sign-in: 2 way(s) in still there
+Not finished. Run this again; each store is done once.
+The record of this firm's deletions (store | done | before | after | at UTC | note):
+  db:case_records | erased | 0 | 0 | 2026-12-22 04:25:22 | 
+  db:door_approvals | erased | 0 | 0 | 2026-12-22 04:25:24 | 
+  db:door_decisions | erased | 0 | 0 | 2026-12-22 04:25:27 | 
+  db:door_transitions | erased | 0 | 0 | 2026-12-22 04:25:29 | 
+  db:door_workpapers | erased | 0 | 0 | 2026-12-22 04:25:31 | 
+  db:door_proposals | erased | 0 | 0 | 2026-12-22 04:25:33 | 
+  db:door_clients | erased | 2 | 0 | 2026-12-22 04:25:35 | 
+  db:case_records:erasure | erased | 0 | 0 | 2026-12-22 04:25:36 | one erasure record appended to each matter
+  db:channel_links | deleted | 0 | 0 | 2026-12-22 04:25:39 | 
+  db:channel_misses | deleted | 0 | 0 | 2026-12-22 04:25:41 | 
+  db:door_api_key_clients | deleted | 0 | 0 | 2026-12-22 04:25:43 | 
+  db:door_api_key_ends | deleted | 0 | 0 | 2026-12-22 04:25:45 | 
+  db:door_client_connections | deleted | 0 | 0 | 2026-12-22 04:25:47 | 
+  db:door_document_uses | deleted | 0 | 0 | 2026-12-22 04:25:50 | 
+  db:door_import_files | deleted | 0 | 0 | 2026-12-22 04:25:52 | 
+  db:door_intent_outcomes | deleted | 0 | 0 | 2026-12-22 04:25:54 | 
+  db:door_keys | deleted | 0 | 0 | 2026-12-22 04:25:56 | 
+  db:door_question_answers | deleted | 0 | 0 | 2026-12-22 04:25:58 | 
+  db:feedback_items | deleted | 0 | 0 | 2026-12-22 04:26:01 | 
+  db:ledger_documents | deleted | 0 | 0 | 2026-12-22 04:26:03 | 
+  db:ledger_lines | deleted | 32 | 0 | 2026-12-22 04:26:05 | 
+  db:ledger_open_items | deleted | 6 | 0 | 2026-12-22 04:26:07 | 
+  db:outbox | deleted | 0 | 0 | 2026-12-22 04:26:09 | 
+  db:usage | deleted | 0 | 0 | 2026-12-22 04:26:11 | 
+  db:usage_job_entries | deleted | 0 | 0 | 2026-12-22 04:26:13 | 
+  db:usage_jobs | deleted | 2 | 0 | 2026-12-22 04:26:15 | 
+  db:usage_months_signed | deleted | 0 | 0 | 2026-12-22 04:26:17 | 
+  db:usage_nudges | deleted | 0 | 0 | 2026-12-22 04:26:19 | 
+  db:usage_outcomes | deleted | 0 | 0 | 2026-12-22 04:26:21 | 
+  db:web_events | deleted | 0 | 0 | 2026-12-22 04:26:23 | 
+  db:door_api_keys | deleted | 0 | 0 | 2026-12-22 04:26:25 | 
+  db:door_documents | deleted | 1 | 0 | 2026-12-22 04:26:28 | 
+  db:door_imports | deleted | 0 | 0 | 2026-12-22 04:26:30 | 
+  db:door_intents | deleted | 0 | 0 | 2026-12-22 04:26:32 | 
+  db:door_questions | deleted | 0 | 0 | 2026-12-22 04:26:34 | 
+  db:ledger_accounts | deleted | 29 | 0 | 2026-12-22 04:26:36 | 
+  db:ledger_entries | deleted | 4 | 0 | 2026-12-22 04:26:38 | 
+  db:mismatches | deleted | 0 | 0 | 2026-12-22 04:26:40 | 
+  db:ledger_periods | deleted | 4 | 0 | 2026-12-22 04:26:42 | 
+  auth:invitation | deleted | 3 | 0 | 2026-12-22 04:26:44 | 
+  auth:session | deleted | 0 | 0 | 2026-12-22 04:26:46 | 
+  auth:oauthConsent | deleted | 1 | 0 | 2026-12-22 04:26:47 | 
+  auth:oauthAccessToken | deleted | 0 | 0 | 2026-12-22 04:26:49 | 
+  auth:oauthRefreshToken | deleted | 0 | 0 | 2026-12-22 04:26:51 | 
+  auth:passkey | deleted | 0 | 0 | 2026-12-22 04:26:52 | 
+  auth:account | deleted | 0 | 0 | 2026-12-22 04:26:54 | 
+  cloud:workflows | deleted | 0 | 0 | 2026-12-22 12:00:38 | 0 still running were stopped
+  cloud:r2 | deleted | 1 | 0 | 2026-12-22 12:00:39 | 
+  cloud:conversations | deleted | 0 | 0 | 2026-12-22 12:00:39 | 
+  cloud:coordinator | deleted | 1 | 0 | 2026-12-22 12:00:39 | 
+  cloud | deleted | 4 | 0 | 2026-12-22 12:00:39 | Workflows, files, conversations and the firm's coordinator

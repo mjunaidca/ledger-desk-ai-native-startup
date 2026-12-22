@@ -147,13 +147,26 @@ export async function runStage(db: Db, firmId: string, stage: Stage, opts: { sto
 
   // 2. Sign-in, through the one database function that may touch it (deletion_sign_in): the fixed statements live
   // there, with the rule that a person who also belongs to another firm keeps every way in to that firm.
+  const CONTENT_SIGN_IN = ["auth:invitation", "auth:session", "auth:oauthConsent", "auth:oauthAccessToken", "auth:oauthRefreshToken", "auth:passkey", "auth:account"];
   const signIn = stage === "content"
-    ? ["auth:invitation", "auth:session", "auth:oauthConsent", "auth:oauthAccessToken", "auth:oauthRefreshToken", "auth:passkey", "auth:account"]
+    ? CONTENT_SIGN_IN
     : ["auth:reviewerCheck", "auth:user", "auth:member", "auth:organization"];
   for (const store of signIn) {
     if (!(await once(store, async (c) => {
       const n = Number((await c.query("SELECT deletion_sign_in($1) AS n", [store])).rows[0]!.n);
       return { action: "deleted", before: n, after: 0 };
+    }))) return report;
+  }
+
+  // 2a. The same for sign-in, in both stages: a person of two firms can still choose the leaving firm until the proof
+  // stage removes it, and their session points at it again. The app refuses them; this clears the pointer. One line a run.
+  const waysIn = async (c: Conn) => Number((await c.query("SELECT deletion_sign_in('check:content') AS n")).rows[0]!.n);
+  if ((await asEraser(db, firmId, waysIn)) > 0) {
+    const sweeps = await asEraser(db, firmId, async (c) => [...(await stepsOf(c, runId)).keys()].filter((k) => k.startsWith("auth:sweep:")).length);
+    if (!(await once(`auth:sweep:${sweeps + 1}`, async (c) => {
+      const before = await waysIn(c);
+      for (const store of CONTENT_SIGN_IN) await c.query("SELECT deletion_sign_in($1)", [store]);
+      return { action: "deleted", before, after: await waysIn(c), note: "ways in that came back after sign-in was cleared" };
     }))) return report;
   }
 
@@ -215,3 +228,5 @@ export async function runStage(db: Db, firmId: string, stage: Stage, opts: { sto
 // - The eraser is asked for one firm at a time; the walls (test/cross-tenant/every-table.node.ts) stop it reaching another.
 // - A person in two firms keeps their own sign-in; only their sessions in this firm end. In the proof stage their
 //   membership of this firm is deleted and their user row stays.
+// - Clearing sign-in again on a later run is safe: it only ends what points at the leaving firm, or belongs to people
+//   of no other firm.
