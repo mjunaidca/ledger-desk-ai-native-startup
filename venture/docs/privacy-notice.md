@@ -34,8 +34,8 @@ We do not sell data, show ads, or use one firm's or one client's data for anothe
 
 ## Who else handles it
 
-- **Anthropic** (the Claude model), which reads lines, documents and messages to do the work, through our own API account. Anthropic's privacy pages, read on 16 December 2026, say it does not use API inputs or outputs to train models by default, and deletes them within 30 days, with exceptions such as usage-policy enforcement, feedback and legal duties ([training](https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training), [retention](https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data)). We do not send feedback on customer data.
-- **Cloudflare**, which runs the service, keeps documents (R2), conversations and logs, and turns voice notes into words (Workers AI). Its Workers AI page, read on 19 December 2026, says it does not train AI models on that content and, for an ordinary request like ours, does not keep it once the answer is sent, with limited exceptions listed there ([data usage](https://developers.cloudflare.com/workers-ai/platform/data-usage/)).
+- **Anthropic** (the Claude model), which reads lines, documents and messages to do the work, through our own API account. Anthropic's privacy pages, read on 16 December 2026, say it does not use API inputs or outputs to train models by default, and deletes them within 30 days, with exceptions such as usage-policy enforcement, feedback and legal duties ([training](https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training), [retention](https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data)). We do not send feedback on customer data. Requests pass through Cloudflare's AI Gateway, which is set to keep no copy of them.
+- **Cloudflare**, which runs the service, keeps documents (R2), conversations and logs, and turns voice notes into words (Workers AI). It also runs our AI Gateway, which records the model, cost and time of each request, not its words. Its Workers AI page, read on 19 December 2026, says it does not train AI models on that content and, for an ordinary request like ours, does not keep it once the answer is sent, with limited exceptions listed there ([data usage](https://developers.cloudflare.com/workers-ai/platform/data-usage/)).
 - **Neon**, which runs the database.
 - **Meta (WhatsApp) and Telegram**, only for messages a person chooses to send us there. Each keeps its own copy under its own terms.
 - **Anthropic (Claude) or OpenAI (ChatGPT)**, when a person at the firm uses Ledger Desk inside their app. What our tools return is shown there, under the person's own account. Whether that company keeps it or trains on it depends on that account and its settings, not on us. During the pilot only these two apps can connect.
@@ -59,6 +59,10 @@ These services may keep or process data in countries other than the firm's. <!--
 - **A person** can unlink their WhatsApp number or Telegram account on Ledger Desk's own page. Ledger Desk then no longer treats messages from it as theirs; messages already received stay in the records.
 - **A person** can disconnect Claude or ChatGPT from Ledger Desk on our own page. The app's access ends at once; what it already showed stays in that app.
 - **The firm's owner, admins, reviewers and preparers** can stop all of Ledger Desk's work for the firm at once with its stop switch.
+
+## What we hide before an AI model reads it
+
+*(Added by Claude, 22 December 2026. Built, not live yet: remove this line when it is.)* In what a person types or says to us, and in receipts sent as text, we look for phone numbers, email and home addresses, account numbers and passwords, and hide them before Claude reads the words. Names stay, because the books need them. Photos, PDFs and the books themselves are not changed. If this check is not working, we refuse the message and say so. **It is one measured layer, not anonymization:** on made-up texts it had not seen before, it found 15 of 19 such details. Home addresses are missed most.
 
 ## What we don't promise
 

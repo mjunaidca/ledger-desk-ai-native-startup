@@ -39,6 +39,9 @@ import { r2Keep, telegramConnect, telegramMedia, telegramSend, whatsappMedia, wh
 import { createDoor } from "./dsor/door";
 import { touchedImports } from "./import/touched";
 import { postgresKeyStore, recordsStore } from "./platform/postgres-api-keys";
+import { checkedChat } from "./privacy/chat";
+import { cleaner } from "./privacy/clean";
+import { filterFrom } from "./privacy/filter";
 import { postgresFeedback } from "./feedback/postgres-feedback";
 import type { AccountBalance, Caller } from "./dsor/types";
 import { companyApi } from "./api/company";
@@ -165,6 +168,8 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
           await env.COORDINATOR.get(env.COORDINATOR.idFromName(`firm:${person.firmId}`)).noteConversation(person.firmId, conversation);
           return (env.CLOSE_WORKER.get(env.CLOSE_WORKER.idFromName(conversation)) as unknown as Chat).askAsIn(person, { firmId: person.firmId, ...desk }, input);
         };
+        // Step 31: what a person types is checked before it goes to the worker (docs/personal-data-flows.md).
+        const clean = cleaner(filterFrom(env));
         const channels = postgresChannelStore(records);
 
         const wa = on.whatsapp ? { token: env.WHATSAPP_TOKEN!, phoneNumberId: env.WHATSAPP_PHONE_NUMBER_ID!, version: env.WHATSAPP_GRAPH_VERSION || DEFAULT_GRAPH_VERSION, fetch: outboundFetch } : null;
@@ -199,7 +204,7 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
           confirmChannel: linking.confirm,
           myChannels: (person) => myLinks(channels, person),
           unlinkChannel: (person, id) => unlinkMine(channels, person, id),
-          chat,
+          chat: checkedChat(clean, chat),
           // Step 26: a client's month brought in as one package. The door below is made before any request reaches this.
           imports: touchedImports({
             door: { importMonth: (person, req) => door.importMonth(person, req), confirmSource: (person, req) => door.confirmSource(person, req) },
@@ -315,6 +320,7 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
         usage: (u) => coordinator(person.firmId).recordUsage(person.firmId, u),
         // Step 26, item 3: feedback items, each in the transaction's firm, which is the signed-in person's own.
         feedback: postgresFeedback(records),
+        clean,
         // Step 22: the firm is the person's own (the transaction's), the person is the signed-in one.
         sampleMonth: (clientId) => sampleMonth(records, person.firmId, clientId),
         addSample: async (which) => {
@@ -385,6 +391,7 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
                   keep: r2Keep(env.EVIDENCE!),
                   transcribe: voiceToWords(env),
                   chat,
+                  clean,
                   receive: receiveVia(door),
                   clientDocument: clientDocumentVia(door),
                   send: sendOn,

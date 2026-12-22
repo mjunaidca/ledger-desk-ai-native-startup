@@ -5,6 +5,7 @@
 // The tools (reclassify_line was added on 12 December 2026 and is tested in reclassify.test.ts), run the way a face runs them, over the made-up firm. These were written after
 // the tools (stage 5), unlike the door and worker tests, to cover the six tools the hard tests
 // do not reach. The core under each tool (proving, the expense tool, the door) has its own tests.
+import { testClean } from "./privacy/kit";
 import { draftArgs } from "./draft-kit";
 import { describe, expect, it } from "vitest";
 import type { Caller } from "../src/dsor/types";
@@ -18,7 +19,7 @@ const tool = (name: string) => [...TOOLS, openApproval].find((t) => t.name === n
 function ctxFor(w: W, caller: Caller, documents = agreeingDocuments()): ToolContext {
   const requests: ApprovalRequest[] = [];
   return {
-    door: w.door, store: w.store, caller, rulebookVersion: RULES.version, linkSecret: LINK_SECRET, now: w.now,
+    door: w.door, store: w.store, caller, clean: testClean, rulebookVersion: RULES.version, linkSecret: LINK_SECRET, now: w.now,
     documents: async () => documents,
     approvals: { open: async (r) => void requests.push({ ...r, status: "open" }), latest: async () => requests.filter((r) => !r.proposalId).at(-1) ?? null, forProposal: async (id) => requests.filter((r) => r.proposalId === id).at(-1) ?? null },
     attempt: { id: `call-${Math.random()}`, resumed: false },

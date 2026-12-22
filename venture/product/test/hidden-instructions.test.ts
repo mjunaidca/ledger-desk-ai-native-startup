@@ -2,6 +2,7 @@
 // No guard can promise that a model is never fooled, so the model here is: it does everything the document says.
 // What must hold is the code around it. Model answers are recorded and everything is made up. Whether a live
 // model falls for it is a different question, for the red team run.
+import { testClean } from "./privacy/kit";
 import { env } from "cloudflare:test";
 import { describe, expect, it } from "vitest";
 import { clientDocumentVia } from "../src/channels/client-document";
@@ -73,7 +74,7 @@ describe("sent by phone, as a preparer", () => {
         fetchMedia: async () => ({ bytes, mimeType }), keep: async () => undefined, transcribe: async () => EVIL,
         chat: async (caller, _d, _c, input) => (heard.push(input.text), worker ? worker.askAs(caller, input) : { status: "done", answer: "" }),
         receive: async (caller, clientId, doc) => (worker ? worker.receiveDocument(caller, clientId, doc) : { ok: true }),
-        clientDocument: clientDocumentVia(w.door), send: async (_c, _to, text) => void sent.push(text), appOrigin: "https://ledger.test", now: () => NOW.getTime(),
+        clientDocument: clientDocumentVia(w.door), send: async (_c, _to, text) => void sent.push(text), clean: testClean, appOrigin: "https://ledger.test", now: () => NOW.getTime(),
       };
       await handleInbound(deps, { channel: "whatsapp", id: "wamid.evil", from: PHONE, text: "", media: { kind, ref: "m", mimeType, ...(name ? { name } : {}) } });
       return sent;

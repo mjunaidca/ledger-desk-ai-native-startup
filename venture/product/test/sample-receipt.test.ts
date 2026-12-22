@@ -3,6 +3,7 @@
 // The receipt here is the second sample's own (src/sample/template.ts), as the app keeps it: src/app.ts puts its
 // words into the evidence store as text, so the bytes read back are those words in UTF-8. Written before the fix.
 // A text receipt's words are written by other people: data, never an instruction, fenced like every document's.
+import { testClean } from "./privacy/kit";
 import { describe, expect, it } from "vitest";
 import { fakeAdapter } from "../src/dsor/adapters";
 import { createDoor } from "../src/dsor/door";
@@ -27,7 +28,7 @@ async function setUp() {
 }
 async function open(bytes: Uint8Array | null, clientId = CLIENT_1) {
   const t = await setUp();
-  return openDocument({ door: t.door, store: t.store, file: async () => bytes }, AI, { clientId, month: MONTH, sha256: SHA });
+  return openDocument({ door: t.door, store: t.store, clean: testClean, file: async () => bytes }, AI, { clientId, month: MONTH, sha256: SHA });
 }
 /** The one fenced block in a text, and what is outside it. */
 function fenced(said: string) {
@@ -93,7 +94,7 @@ describe("a text receipt is data, under the same limits and refusals as a photo 
   it("is never fetched for a client outside the caller's reach", async () => {
     let asked = 0;
     const t = await setUp();
-    const r = await openDocument({ door: t.door, store: t.store, file: async () => { asked++; return KEPT; } }, AI, { clientId: CLIENT_2, month: MONTH, sha256: SHA });
+    const r = await openDocument({ door: t.door, store: t.store, clean: testClean, file: async () => { asked++; return KEPT; } }, AI, { clientId: CLIENT_2, month: MONTH, sha256: SHA });
     expect(r.ok).toBe(false);
     expect(asked).toBe(0);
   });

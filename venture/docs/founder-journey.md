@@ -637,3 +637,23 @@ Claude's view, from this step's files and messages. On staging and production, w
 **In my words:** Step 30 made "we delete your data" something I can prove, store by store. (from Claude's options)
 
 Assumed by Claude: the "Before" column is the state at the step-29 tag (`7d1f9df`).
+
+## Step 31: Keep personal data in its place (22 December 2026)
+
+Claude's view, from this step's files and messages. On the founder's Mac, with made-up data. Not on staging or production.
+
+| | Before | After |
+| --- | --- | --- |
+| Where personal data goes | Stores listed, paths not | 19 paths, each with my choice: pass, mask or refuse |
+| What Claude reads when a person types | Everything they wrote | Names stay; phones, emails, addresses, account numbers and passwords are looked for and hidden |
+| If the check stops | There was no check | The words are refused and the person is told why |
+| What we can say to a firm | "Personal data is filtered", which was not built | A measured layer, with its score: 15 of 19 on new texts, below my target of 90 in 100 |
+| Our log | Could print an error's own words | Prints only the kind of error for a failed message or deletion |
+
+**Not changed yet:** no real firm. It is not live, and it needs Cloudflare's paid plan first.
+
+**In one line (Claude):** thirty new texts taught more than the first 135: the score fell, and they showed the filter hiding an account code and an amount the books need.
+
+**In my words:** Step 31 made me question "is our data safe?", a question I can answer with a number, and helped me choose what each kind of text may carry, path by path. (partly from Claude's options; spelling fixed)
+
+Assumed by Claude: the "Before" column is the state at `e984a15`.

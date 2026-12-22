@@ -1,0 +1,8 @@
+Real filter running on this Mac, 22 December 2026:
+typed: {"ok":true,"text":"Paid Zorvane Quillbeck 450.00 in October to account [ACCOUNT_NUMBER], call [PRIVATE_PHONE] or [PRIVATE_EMAIL], at [PRIVATE_ADDRESS]. Password [SECRET]."}
+names_too: {"ok":true,"text":"Paid [PRIVATE_PERSON] 450.00 in October to account [ACCOUNT_NUMBER], call [PRIVATE_PHONE] or [PRIVATE_EMAIL], at [PRIVATE_ADDRESS]. Password [SECRET]."}
+{"event":"ready","ms":10890,"mb":1581}
+
+The same, with the filter stopped:
+typed: {"ok":false,"say":"These words were not passed on: the check that hides personal details is not answering, and nothing goes out unchecked. Nothing was done with them. Please send them again in a few minutes."}
+names_too: {"ok":false,"say":"These words were not passed on: the check that hides personal details is not answering, and nothing goes out unchecked. Nothing was done with them. Please send them again in a few minutes."}

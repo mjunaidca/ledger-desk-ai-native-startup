@@ -1,5 +1,6 @@
 // Step 21, job two: "what needs me for this client?" One list of what waits for a person, and the answer that
 // clears a question. Written before src/needs/. Everything is made up; no model runs here.
+import { testClean } from "./privacy/kit";
 import { beforeEach, describe, expect, it } from "vitest";
 import { whatNeedsMe } from "../src/needs/needs";
 import { proveMonth } from "../src/prove/prove";
@@ -17,7 +18,7 @@ beforeEach(async () => { w = await world(); });
 const use = (name: string, args: unknown, speaker: Caller | undefined = REVIEWER) => {
   const tool = TOOLS.find((t) => t.name === name);
   if (!tool) throw new Error(`no ${name}`);
-  const ctx = { door: w.door, store: w.store, caller: AI, speaker, rulebookVersion: RULES.version, linkSecret: LINK_SECRET, now: w.now, documents: async () => [], approvals: { open: async () => {}, latest: async () => null, forProposal: async () => null }, attempt: { id: `call-${Math.random()}`, resumed: false } } as unknown as ToolContext;
+  const ctx = { clean: testClean, door: w.door, store: w.store, caller: AI, speaker, rulebookVersion: RULES.version, linkSecret: LINK_SECRET, now: w.now, documents: async () => [], approvals: { open: async () => {}, latest: async () => null, forProposal: async () => null }, attempt: { id: `call-${Math.random()}`, resumed: false } } as unknown as ToolContext;
   return runTool(tool, ctx, args);
 };
 const needs = async (speaker?: Caller) => (await use("what_needs_me", M, speaker)).text;

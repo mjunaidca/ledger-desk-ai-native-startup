@@ -47,6 +47,10 @@ interface LedgerDeskEnv {
   LIVE_MODEL?: string;
   /** Step 29: the AI Gateway every real model call goes through (src/platform/gateway.ts). Without it no real firm's call is made. */
   AI_GATEWAY?: string;
+  /** Step 31: the privacy filter (privacy-filter/) as its own container beside the Worker. Without it, words people type are refused, never sent on unchecked. */
+  PRIVACY_FILTER?: Fetcher;
+  /** Step 31: only in .dev.vars, for cf dev: the filter running on this same computer, such as http://127.0.0.1:8080. */
+  PRIVACY_FILTER_URL?: string;
   /** "on" only in .dev.vars, for cf dev on the founder's computer: lets the close worker load a made-up firm with a real model. */
   LIVE_RUNS?: string;
 }

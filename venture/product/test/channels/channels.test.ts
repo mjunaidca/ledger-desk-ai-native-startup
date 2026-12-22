@@ -1,6 +1,7 @@
 // Step 20, stage 7: WhatsApp and Telegram. Written before the code. Everything here is made up: the
 // numbers, the people, the firms, the receipts. The platforms, the media download, the file store (R2)
 // and the speech-to-text model are stand-ins that record what they were asked; no network, no key.
+import { testClean } from "../privacy/kit";
 import { describe, expect, it } from "vitest";
 import { type ChannelDeps, handleInbound } from "../../src/channels/handle";
 import { type Inbound, parseTelegram, parseWhatsApp, verifyTelegram, verifyWhatsApp } from "../../src/channels/inbound";
@@ -67,6 +68,7 @@ async function setUp() {
       return { answer: "Thank you: the bill is with your accountant." };
     },
     send: async (channel, to, text) => void sent.push({ channel, to, text }),
+    clean: testClean,
     appOrigin: ORIGIN,
     now: () => now,
   };

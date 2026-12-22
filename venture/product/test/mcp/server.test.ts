@@ -1,5 +1,6 @@
 // Step 21: the connector itself, asked the way an AI app asks: JSON-RPC over /mcp. The books, people and
 // documents are made up; the tools, the door and the roles are the real ones.
+import { testClean } from "../privacy/kit";
 import { describe, expect, it } from "vitest";
 import { signLink as signLinkFor } from "../../src/approval/link";
 import { answerMcp, MCP_BODY_MOST, type Connection } from "../../src/mcp/server";
@@ -39,7 +40,7 @@ async function firm(over: Partial<Connection> = {}, opts: { noAi?: boolean; book
   const lines: Array<Record<string, string | number>> = [];
   const told: string[] = [];
   const connection = (person: Caller): Connection => ({
-    person, store, door, rulebookVersion: RULES.version, linkSecret: LINK_SECRET, origin: BASE, now: () => NOW,
+    clean: testClean, person, store, door, rulebookVersion: RULES.version, linkSecret: LINK_SECRET, origin: BASE, now: () => NOW,
     desk: (clientId, month) => ({ about: { firmId: FIRM_A, clientId, month }, desk: { openLink: async () => null, openPages: async () => [], brief: async () => null, takesEntries: async () => ({ ok: true }), entryArrived: async (_k, id) => { told.push(id); return "told"; } } }),
     file: async () => PNG,
     startMonth: async () => ({ started: false, reason: "not_allowed" }),

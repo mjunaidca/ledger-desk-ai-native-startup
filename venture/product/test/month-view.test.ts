@@ -1,5 +1,6 @@
 // Step 22: the month screen's data. what_needs_me carries, beside its text, the same month as fields the screen
 // can show, and says which view the person lands on (his pick B, 15 December 2026). Written before src/needs/view.ts.
+import { testClean } from "./privacy/kit";
 import { beforeEach, describe, expect, it } from "vitest";
 import type { Caller } from "../src/dsor/types";
 import { answerHere, capLists, LIST_MAX, landOn, notesFor, type MonthView } from "../src/needs/view";
@@ -15,13 +16,13 @@ beforeEach(async () => { w = await world(); });
 
 const needs = async (speaker: Caller = REVIEWER, viaApp = false) => {
   const tool = TOOLS.find((t) => t.name === "what_needs_me")!;
-  const ctx = { door: w.door, store: w.store, caller: AI, speaker, rulebookVersion: RULES.version, linkSecret: LINK_SECRET, now: w.now, documents: async () => [], approvals: { open: async () => {}, latest: async () => null, forProposal: async () => null }, attempt: { id: `call-${Math.random()}`, resumed: false }, viaApp } as unknown as ToolContext;
+  const ctx = { door: w.door, store: w.store, caller: AI, speaker, clean: testClean, rulebookVersion: RULES.version, linkSecret: LINK_SECRET, now: w.now, documents: async () => [], approvals: { open: async () => {}, latest: async () => null, forProposal: async () => null }, attempt: { id: `call-${Math.random()}`, resumed: false }, viaApp } as unknown as ToolContext;
   return (await runTool(tool, ctx, M)) as Awaited<ReturnType<typeof runTool>> & { month?: MonthView };
 };
 const ask = async () => {
   await w.store.saveDocument(FIRM_A, CLIENT_1, { name: "receipt.jpg", mediaType: "image/jpeg", sha256: SHA });
   const tool = TOOLS.find((t) => t.name === "draft_entry")!;
-  const ctx = { door: w.door, store: w.store, caller: AI, speaker: PREPARER, rulebookVersion: RULES.version, linkSecret: LINK_SECRET, now: w.now, documents: async () => [], approvals: { open: async () => {}, latest: async () => null, forProposal: async () => null }, attempt: { id: `call-${Math.random()}`, resumed: false } } as unknown as ToolContext;
+  const ctx = { door: w.door, store: w.store, caller: AI, speaker: PREPARER, clean: testClean, rulebookVersion: RULES.version, linkSecret: LINK_SECRET, now: w.now, documents: async () => [], approvals: { open: async () => {}, latest: async () => null, forProposal: async () => null }, attempt: { id: `call-${Math.random()}`, resumed: false } } as unknown as ToolContext;
   await runTool(tool, ctx, draftArgs(M, SHA, { ...READ, total: null }));
 };
 

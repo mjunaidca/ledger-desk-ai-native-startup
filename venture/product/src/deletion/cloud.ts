@@ -5,6 +5,7 @@
 // Each store is cleared, then looked at again, and recorded with how much there was and how much is left. A store
 // already recorded is not cleared again. If a store can't be cleared, the run records that and stops, so the script
 // says so instead of calling the firm deleted.
+import { errorKind } from "../privacy/clean";
 import { conversationOfFirm } from "../month/ids";
 import { firmPrefix } from "../platform/evidence-key";
 
@@ -111,7 +112,7 @@ export async function clearCloud(steps: CloudSteps, stores: CloudStores): Promis
     } catch (e) {
       // Recorded as a failed line, never as done; the run stays waiting and is tried on the next scheduled run.
       await steps.done(run.runId, `cloud:failed-${Date.now()}`, "could_not", 0, 0, "the Worker's clearing stopped with an error; see its log").catch(() => undefined);
-      console.warn(JSON.stringify({ event: "deletion_cloud_failed", run: run.runId, error: String((e as Error)?.message ?? e).slice(0, 200) }));
+      console.warn(JSON.stringify({ event: "deletion_cloud_failed", run: run.runId, error: errorKind(e) }));
     }
     report.push({ runId: run.runId, stores: did });
   }

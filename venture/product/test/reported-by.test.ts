@@ -6,6 +6,7 @@
 // (c) Every entry records who reported the fact behind it (reportedBy), taken from who is speaking or who sent the
 //     document, never from the tool's input.
 // Written before the code. Everything here is made up.
+import { testClean } from "./privacy/kit";
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
 import { fakeAdapter } from "../src/dsor/adapters";
@@ -40,7 +41,7 @@ async function firm() {
   const door = createDoor({ store, adapterFor: () => fake, rules: RULES, linkSecret: LINK_SECRET, now: () => NOW });
   /** A chat (speaker set: the person speaking, while the door acts as the AI) or the month's own worker (no speaker). */
   const ctx = (speaker?: Caller): ToolContext => ({
-    door, store, caller: AI, ...(speaker ? { speaker } : {}), rulebookVersion: RULES.version, linkSecret: LINK_SECRET, now: () => NOW,
+    clean: testClean, door, store, caller: AI, ...(speaker ? { speaker } : {}), rulebookVersion: RULES.version, linkSecret: LINK_SECRET, now: () => NOW,
     documents: async () => [],
     approvals: { open: async () => { throw new Error("never"); }, latest: async () => null, forProposal: async () => null },
     attempt: { id: `call-${Math.random()}`, resumed: false },

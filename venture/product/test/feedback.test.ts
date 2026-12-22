@@ -2,6 +2,7 @@
 // Written before src/tools/feedback.ts and src/feedback/feedback.ts, and seen failing first. The firm comes from the
 // sign-in, never from input; no item says who sent it; an email address or a phone number is refused; a job is named
 // only by an ID of the person's own firm (and, when it names a client, one they are assigned to). Everything is made up.
+import { testClean } from "./privacy/kit";
 import { env, runInDurableObject } from "cloudflare:test";
 import { describe, expect, it } from "vitest";
 import { contactIn, memoryFeedback } from "../src/feedback/feedback";
@@ -50,7 +51,7 @@ async function firms() {
     documents: async () => [],
     approvals: { open: async () => { throw new Error("never"); }, latest: async () => null, forProposal: async () => null },
     attempt: { id: `call-${crypto.randomUUID()}`, resumed: false },
-    feedback,
+    feedback, clean: testClean,
     ...over,
   });
   /** As the connector runs it: the signed-in person is both caller and speaker. */
@@ -226,7 +227,7 @@ describe("both faces offer it to staff, defined once", () => {
       file: async () => null,
       startMonth: async () => ({ started: false, reason: "not_allowed" }),
       log: (l) => void lines.push(l),
-      feedback: f.feedback,
+      feedback: f.feedback, clean: testClean,
     });
     const ask = async (person: Caller, method: string, params: object = {}) => {
       const res = await answerMcp(new Request(`${BASE}/mcp`, { method: "POST", headers: { "content-type": "application/json", accept: "application/json, text/event-stream", "mcp-protocol-version": "2025-11-25" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }) }), connection(person));

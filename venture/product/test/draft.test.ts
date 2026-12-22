@@ -1,5 +1,6 @@
 // Step 21, job one: the AI sees the document and drafts the whole entry; code checks it and decides nothing about
 // what the cost was. Written before src/draft/. Everything is made up; no model runs here.
+import { testClean } from "./privacy/kit";
 import { beforeEach, describe, expect, it } from "vitest";
 import { createDoor } from "../src/dsor/door";
 import { fakeAdapter } from "../src/dsor/adapters";
@@ -101,7 +102,7 @@ describe("draft_entry: the AI says what it is, code checks that it holds togethe
 
 describe("open_document: the AI sees the file, the client's accounts and the approved rules", () => {
   const open = (caller = AI, clientId = CLIENT_1, sha256 = SHA, bytes: Uint8Array | null = PNG) =>
-    openDocument({ ...t.deps, file: async () => bytes }, caller, { clientId, month: MONTH, sha256 });
+    openDocument({ ...t.deps, clean: testClean, file: async () => bytes }, caller, { clientId, month: MONTH, sha256 });
 
   it("gives the picture, the chart, the settings and each rule with its ID", async () => {
     const r = await open();
@@ -132,7 +133,7 @@ describe("open_document: the AI sees the file, the client's accounts and the app
   });
   it("never fetches the file of a client outside the caller's reach", async () => {
     let asked = 0;
-    await openDocument({ ...t.deps, file: async () => { asked++; return PNG; } }, AI, { clientId: CLIENT_2, month: MONTH, sha256: SHA });
+    await openDocument({ ...t.deps, clean: testClean, file: async () => { asked++; return PNG; } }, AI, { clientId: CLIENT_2, month: MONTH, sha256: SHA });
     expect(asked).toBe(0);
   });
 });

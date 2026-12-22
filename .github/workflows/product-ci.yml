@@ -33,6 +33,7 @@ jobs:
           cache-dependency-path: |
             venture/product/package-lock.json
             venture/product/web/package-lock.json
+            venture/product/privacy-filter/package-lock.json
 
       # The ledger and cross-tenant tests start a throwaway PostgreSQL 17 (test/native/global-setup.mjs looks in
       # /usr/lib/postgresql/17/bin). The runner has none, so it is installed from PostgreSQL's own apt repository.
@@ -66,6 +67,16 @@ jobs:
       - name: Workers tests (with the cross-tenant suite and the recorded tool-selection eval, no key)
         if: ${{ !cancelled() && steps.install.outcome == 'success' && steps.install-web.outcome == 'success' }}
         run: npm run test:workers
+
+      # Step 31: the planted-details suite (test/privacy/) is in the Workers run above, with a stand-in filter. Here the
+      # filter service's own tests run without the model's weights, and the pre-commit check proves it still finds details.
+      - name: Privacy filter service and the pre-commit check
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: |
+          npm ci --prefix privacy-filter --ignore-scripts
+          npm run typecheck --prefix privacy-filter
+          npm test --prefix privacy-filter
+          node ../toolkit/privacy-check/check.mts --test
 
       # Our own ledger's tests in Node against PostgreSQL 17, with the cross-tenant ledger tests
       # (test/native/cross-client-ledger.node.ts). Vitest fails when it finds no test files, so a skipped suite is red.
