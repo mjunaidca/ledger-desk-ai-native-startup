@@ -1,0 +1,41 @@
+├  Build
+│  Delegating to Wrangler
+◆  Build complete
+│
+├  Deploy
+│  🌀 Building list of assets...
+│  ✨ Read 5 files from the assets directory ~/Documents/code/mjunaidca/learn-ai-native-startup/venture/product/.cloudflare/output/v1/workers/default/assets
+│  🌀 Starting asset upload...
+│  No updated asset files to upload. Proceeding with deployment...
+│  Total Upload: 8417.65 KiB / gzip: 1738.30 KiB
+│  Worker Startup Time: 484 ms
+│  Your Worker has access to the following bindings:
+│  Binding                                                                    Resource                  
+│  env.CLOSE_WORKER (CloseWorker, defined in ledger-desk-prod)                Durable Object            
+│  env.COORDINATOR (FirmCoordinator, defined in ledger-desk-prod)             Durable Object            
+│  env.MONTHLY_CLOSE (MonthlyClose (defined in ledger-desk-prod))             Workflow                  
+│  env.MONTH_EVENTS (inherited)                                               Queue                     
+│  env.RECORDS_DB (9c56ede873c346be8cc09d6fcbb0b055)                          Hyperdrive Config         
+│  env.AUTH_DB (a716f3d00a1c4bb8b4176566c7d936bb)                             Hyperdrive Config         
+│  env.EVIDENCE (ledger-desk-prod-evidence)                                   R2 Bucket                 
+│  env.AI                                                                     AI                        
+│  env.APP_ORIGIN ("https://ledger-desk-prod.mr-junaid-ca...")                Environment Variable      
+│  env.MONTH_MODEL ("live")                                                   Environment Variable      
+│  env.MONTH_BUDGET_USD ("1.00")                                              Environment Variable      
+│  env.LIVE_MODEL ("claude-sonnet-5-5")                                       Environment Variable      
+│  env.AI_GATEWAY ("ledger-desk-prod")                                        Environment Variable      
+│  env.BETTER_AUTH_SECRET ("(hidden)")                                        Secret                    
+│  env.LINK_SECRET ("(hidden)")                                               Secret                    
+│  env.FIRM_OWNERS ("(hidden)")                                               Secret                    
+│  env.ANTHROPIC_API_KEY ("(hidden)")                                         Secret                    
+│
+│  Uploaded ledger-desk-prod (12.81 sec)
+│  Deployed ledger-desk-prod triggers (5.98 sec)
+│    https://ledger-desk-prod.mr-junaid-ca.workers.dev
+│    schedule: 0 12,18 * * *
+│    schedule: 0 3 * * *
+│    Producer for month-events-prod
+│    Consumer for month-events-prod
+│    workflow: monthly-close-prod
+│  Current Version ID: e1c6e9a3-ac5a-46a6-a629-cd28dde51fc6
+◆  Deploy complete

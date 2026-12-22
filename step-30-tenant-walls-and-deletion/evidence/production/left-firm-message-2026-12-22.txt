@@ -1,0 +1,8 @@
+owner sign-in: signed in
+owner firms now: ["Rehearsal Firm 1 (CA & CPA practice, AI-played)","Made-up Deletion Test 30"]
+owner in Rehearsal Firm 1 (CA & CPA practice, AI-played): /api/v1/me -> 200 {"userId":"[id]","firmId":"[id]","roles":["owner"]}
+owner in Made-up Deletion Test 30: /api/v1/me -> 403 {"error":"This firm has left Ledger Desk and its records are being deleted. Choose another firm."}
+reviewer sign-in: signed in
+reviewer firms now: ["Rehearsal Firm 1 (CA & CPA practice, AI-played)","Made-up Deletion Test 30"]
+reviewer in Rehearsal Firm 1 (CA & CPA practice, AI-played): /api/v1/me -> 200 {"userId":"[id]","firmId":"[id]","roles":["reviewer"]}
+reviewer in Made-up Deletion Test 30: /api/v1/me -> 403 {"error":"This firm has left Ledger Desk and its records are being deleted. Choose another firm."}

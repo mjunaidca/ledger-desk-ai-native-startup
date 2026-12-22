@@ -75,6 +75,9 @@ describe("setting up a database for step 20", () => {
       // Step 29: the routing report's columns, then company keys.
       "who made each model call, and why it was handed over (step 29): added",
       "company keys for the public API (step 29): added",
+      // Step 30: each client's own connections, then deleting a firm that leaves (after every firm table exists).
+      "each client's own connections (step 30): added",
+      "deleting a firm that leaves (step 30): added",
       made(d, NAMES.worker),
       made(d, NAMES.auth),
     ]);
@@ -133,3 +136,4 @@ describe("the two logins Hyperdrive will use", () => {
 // Assumed by Claude:
 // - The local throwaway Postgres trusts local logins, so the login tests check what each role may do, not the password itself; on Neon the password is what lets them in.
 // - Step 25: the throwaway database starts without the usage tables, as the dev branch does before step 25.
+// - Step 30: the throwaway database starts without step 30's two parts, as the dev branch does before step 30.

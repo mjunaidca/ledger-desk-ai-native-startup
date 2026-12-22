@@ -126,6 +126,18 @@ describe("on every call, again", () => {
     expect(r.ok).toBe(false);
     if (!r.ok) expect(r.response.status).toBe(403);
   });
+  // Step 30 (founder's pick A, 22 December 2026): the message says the firm left, not that the membership is being updated.
+  it("a firm that has left: the connection is refused and says so", async () => {
+    const { w, prep, firmId } = await firmOfTwo();
+    const { access } = await connect(w, prep.headers);
+    w.store.markLeaving(firmId);
+    const r = await resolveConnector(w.auth, call(access), w.store);
+    expect(r.ok).toBe(false);
+    if (!r.ok) {
+      expect(r.response.status).toBe(403);
+      expect(((await r.response.json()) as { error: { message: string } }).error.message).toBe("This firm has left Ledger Desk and its records are being deleted. Connect again with another firm.");
+    }
+  });
   it("a changed role counts at once, whatever the token was made with", async () => {
     const { w, owner, prep, firmId } = await firmOfTwo();
     const { access } = await connect(w, prep.headers);

@@ -141,6 +141,8 @@ export interface DoorStore {
   firm(firmId: string): Promise<{ exceptionLimit: string } | null>;
   /** The person's roles in our own records, read through rolesOf (src/auth/roles.ts). */
   member(firmId: string, userId: string): Promise<{ roles: Role[]; kind: "human" | "ai" } | null>;
+  /** Step 30: whether this firm's deletion has been asked for. Its rows are hidden from then on, so a missing member is explained. */
+  leaving(firmId: string): Promise<boolean>;
   client(firmId: string, clientId: string): Promise<{ adapter: AdapterName; knownVendors: string[]; mappingCheckAccounts: [string, string, string]; reconAccounts: Record<string, string>; holdingAccounts: string[]; formOnlyAccounts: string[]; matchWindowDays: number; rulebookSettings: Record<string, string>; knownFacts: string[] ; import?: ImportedFrom } | null>;
   /** The firm's clients that have a closing day, for the schedule. */
   closeDays(firmId: string): Promise<Array<{ clientId: string; closeDay: number }>>;
@@ -197,7 +199,7 @@ const copy = <T>(v: T): T => structuredClone(v);
 const plain = ({ firmId: _f, entryId: _e, file: _x, attemptId: _a, ...p }: StoredProposal): Proposal => copy(p);
 
 /** An in-memory store for tests. Records are copied in and out, so a caller cannot change what is stored. */
-export function memoryStore(saved?: unknown): DoorStore & { dump(): unknown } {
+export function memoryStore(saved?: unknown): DoorStore & { dump(): unknown; markLeaving(firmId: string): void } {
   // `saved` is an earlier dump(): the development worker keeps the store across a restart this way.
   const from = (saved ? copy(saved) : {}) as Partial<{ firms: Map<string, FirmSeed>; decisions: DecisionRecord[]; intents: IntentRecord[]; proposals: Map<string, StoredProposal>; keys: Map<string, { hash: string; proposalId: string }>; approvals: Map<string, Approval>; transitions: Array<{ proposalId: string; from: ProposalState; to: ProposalState; actor: string; cause: string }>; confirmed: Set<string>; documents: StoredDocument[]; questions: Array<SavedQuestion & { firmId: string }>; workpapers: Map<string, Workpaper & { firmId: string }>; seq: number }>;
   const firms = from.firms ?? new Map<string, FirmSeed>();
@@ -214,6 +216,8 @@ export function memoryStore(saved?: unknown): DoorStore & { dump(): unknown } {
   const questions = from.questions ?? [];
   const workpapers = from.workpapers ?? new Map<string, Workpaper & { firmId: string }>();
   let down = false;
+  // Test-only: firms whose deletion was asked for. As in Postgres (firm_not_leaving), their members can't be read.
+  const leaving = new Set<string>();
   let seq = from.seq ?? 0;
   const id = (prefix: string) => `${prefix}_${++seq}`;
   const write = () => {
@@ -254,7 +258,10 @@ export function memoryStore(saved?: unknown): DoorStore & { dump(): unknown } {
       const f = firms.get(firmId);
       return f ? { exceptionLimit: f.exceptionLimit } : null;
     },
+    markLeaving: (firmId) => void leaving.add(firmId),
+    leaving: async (firmId) => leaving.has(firmId),
     async member(firmId, userId) {
+      if (leaving.has(firmId)) return null;
       const m = firms.get(firmId)?.members.find((x) => x.userId === userId);
       return m ? { roles: rolesOf(m.roles), kind: m.kind } : null;
     },

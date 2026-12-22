@@ -85,7 +85,9 @@ describe("an app that cannot ask (2025 revision, or no elicitation): the person 
       expect(first.structuredContent.status).toBe("ok");
       expect(first.isError ?? false).toBe(false);
       // No code, in any spelling, that an AI could send back by itself.
-      expect(JSON.stringify([first.content, first.structuredContent])).not.toMatch(/goAheadCode|\b[0-9A-F]{8}\b/);
+      // The fence around returned text is random (8 hex characters), so it can be all digits by chance: take it out first.
+      const shown = JSON.stringify([first.content, first.structuredContent]).replace(/returned-[0-9a-f]{8}/g, "returned-fence");
+      expect(shown).not.toMatch(/goAheadCode|\b[0-9A-F]{8}\b/);
       for (const more of [{}, { goAheadCode: "00000000" }, { confirm: true }]) await call(more);
       expect(f.months.started).toEqual([]);
     });

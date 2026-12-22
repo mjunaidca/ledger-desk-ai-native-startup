@@ -1,0 +1,6 @@
+owner sign-in: signed in
+owner firms now: ["Rehearsal Firm 1 (CA & CPA practice, AI-played)","Made-up Deletion Test 30"]
+reviewer sign-in: signed in
+reviewer firms now: ["Rehearsal Firm 1 (CA & CPA practice, AI-played)","Made-up Deletion Test 30"]
+Made-up Deletion Test 30: /api/v1/me -> 403 {"error":"Your membership is being updated. Try again in a moment."}
+Rehearsal Firm 1 (CA & CPA practice, AI-played): /api/v1/me -> 200 {"userId":"[id]","firmId":"[id]","roles":["owner"]}

@@ -6,6 +6,7 @@
 // 4. Restores the dump into a throwaway local PostgreSQL 17, counts every table again, and compares.
 // 5. Deletes the throwaway database; keeps the dump. Prints names and counts only, never a row or a password.
 import { execFileSync, spawnSync } from "node:child_process";
+import { pruneBackups } from "./prune-backups.mjs";
 import { chmodSync, existsSync, mkdirSync, mkdtempSync, rmSync } from "node:fs";
 import { homedir, tmpdir } from "node:os";
 import { join } from "node:path";
@@ -54,6 +55,9 @@ const dump = spawnSync(bin("pg_dump"), ["-Fc", "--no-password", "-f", file], { e
 if (dump.status !== 0) throw new Error(`pg_dump failed: ${(dump.stderr || "").replace(/postgres(ql)?:\/\/\S+/g, "[connection string removed]").slice(0, 400)}`);
 chmodSync(file, 0o600);
 console.log(`Backup: ~/ledger-desk-backups/${file.split("/").pop()} (outside the repo, readable by you only).`);
+// Step 30 (founder's pick 1a): backups older than 30 days are deleted, so our own copies keep the deletion promise.
+const pruned = pruneBackups(dir, 30);
+console.log(`Older than 30 days, deleted: ${pruned.length ? pruned.join(", ") : "none"}.`);
 
 // The proof: restore into a throwaway local server and count again.
 const tmp = mkdtempSync(join(tmpdir(), "ld-restore-"));

@@ -124,6 +124,12 @@ export function postgresStore(sql: RecordsSql): DoorStore {
         const [m] = await q("SELECT roles, kind FROM door_members WHERE firm_id = $1 AND user_id = $2", [firmId, userId]);
         return m ? { roles: rolesOf(m.roles), kind: s(m.kind) as "human" | "ai" } : null;
       }),
+    // Step 30: firm_leaving (src/deletion/schema.sql) answers yes or no for the firm named, and nothing more.
+    leaving: (firmId) =>
+      sql.tx(firmId, async (q) => {
+        const [r] = await q("SELECT firm_leaving($1) AS leaving", [firmId]);
+        return r?.leaving === true;
+      }),
     client: (firmId, clientId) =>
       sql.tx(firmId, async (q) => {
         const [row] = await q("SELECT settings FROM door_clients WHERE firm_id = $1 AND client_id = $2", [firmId, clientId]);

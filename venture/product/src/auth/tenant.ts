@@ -56,6 +56,8 @@ export async function resolveCaller(auth: LedgerAuth, headers: Headers, store: D
 
   // The door's own records must say the same, or nothing runs.
   const door = await store.member(firmId, userId);
+  // Step 30: a firm whose deletion was asked for has its rows hidden from the app, so say so, truthfully.
+  if (!door && (await store.leaving(firmId))) return no(403, "This firm has left Ledger Desk and its records are being deleted. Choose another firm.");
   if (!door || door.kind !== "human" || !sameRoles(door.roles, roles)) return no(403, "Your membership is being updated. Try again in a moment.");
 
   return { ok: true, caller: { userId, firmId, roles, kind: "human" } };

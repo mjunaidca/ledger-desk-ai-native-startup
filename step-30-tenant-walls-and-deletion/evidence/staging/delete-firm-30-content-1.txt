@@ -1,0 +1,51 @@
+Branch br-steep-glitter-aw94ew1n: confirmed.
+Run f7117fa4-e413-4ac7-a0fb-90d23664b92b (content): 46 store(s) done now, 0 done before.
+  WAITING cloud: the Worker has not yet cleared the firm's files, objects and Workflows (it looks at each scheduled run: 03:00, 12:00 and 18:00 UTC)
+Not finished. Run this again; each store is done once.
+The record of this firm's deletions (store | done | before | after | at UTC | note):
+  db:case_records | erased | 24 | 0 | 2026-12-21 22:23:02 | 
+  db:door_approvals | erased | 1 | 0 | 2026-12-21 22:23:04 | 
+  db:door_decisions | erased | 108 | 0 | 2026-12-21 22:23:07 | 
+  db:door_transitions | erased | 3 | 0 | 2026-12-21 22:23:09 | 
+  db:door_workpapers | erased | 12 | 0 | 2026-12-21 22:23:11 | 
+  db:door_proposals | erased | 1 | 0 | 2026-12-21 22:23:13 | 
+  db:door_clients | erased | 2 | 0 | 2026-12-21 22:23:15 | 
+  db:case_records:erasure | erased | 0 | 1 | 2026-12-21 22:23:16 | one erasure record appended to each matter
+  db:channel_links | deleted | 0 | 0 | 2026-12-21 22:23:18 | 
+  db:channel_misses | deleted | 0 | 0 | 2026-12-21 22:23:20 | 
+  db:door_api_key_clients | deleted | 0 | 0 | 2026-12-21 22:23:23 | 
+  db:door_api_key_ends | deleted | 0 | 0 | 2026-12-21 22:23:25 | 
+  db:door_client_connections | deleted | 0 | 0 | 2026-12-21 22:23:28 | 
+  db:door_document_uses | deleted | 1 | 0 | 2026-12-21 22:23:30 | 
+  db:door_import_files | deleted | 0 | 0 | 2026-12-21 22:23:32 | 
+  db:door_intent_outcomes | deleted | 1 | 0 | 2026-12-21 22:23:34 | 
+  db:door_keys | deleted | 1 | 0 | 2026-12-21 22:23:36 | 
+  db:door_question_answers | deleted | 0 | 0 | 2026-12-21 22:23:38 | 
+  db:feedback_items | deleted | 0 | 0 | 2026-12-21 22:23:40 | 
+  db:ledger_documents | deleted | 0 | 0 | 2026-12-21 22:23:42 | 
+  db:ledger_lines | deleted | 34 | 0 | 2026-12-21 22:23:44 | 
+  db:ledger_open_items | deleted | 6 | 0 | 2026-12-21 22:23:46 | 
+  db:outbox | deleted | 2 | 0 | 2026-12-21 22:23:48 | 
+  db:usage | deleted | 4 | 0 | 2026-12-21 22:23:50 | 
+  db:usage_job_entries | deleted | 1 | 0 | 2026-12-21 22:23:53 | 
+  db:usage_jobs | deleted | 7 | 0 | 2026-12-21 22:23:55 | 
+  db:usage_months_signed | deleted | 1 | 0 | 2026-12-21 22:23:57 | 
+  db:usage_nudges | deleted | 0 | 0 | 2026-12-21 22:23:59 | 
+  db:usage_outcomes | deleted | 1 | 0 | 2026-12-21 22:24:01 | 
+  db:web_events | deleted | 0 | 0 | 2026-12-21 22:24:03 | 
+  db:door_api_keys | deleted | 0 | 0 | 2026-12-21 22:24:05 | 
+  db:door_documents | deleted | 2 | 0 | 2026-12-21 22:24:06 | 
+  db:door_imports | deleted | 0 | 0 | 2026-12-21 22:24:08 | 
+  db:door_intents | deleted | 1 | 0 | 2026-12-21 22:24:10 | 
+  db:door_questions | deleted | 0 | 0 | 2026-12-21 22:24:12 | 
+  db:ledger_accounts | deleted | 29 | 0 | 2026-12-21 22:24:14 | 
+  db:ledger_entries | deleted | 5 | 0 | 2026-12-21 22:24:16 | 
+  db:mismatches | deleted | 0 | 0 | 2026-12-21 22:24:18 | 
+  db:ledger_periods | deleted | 4 | 0 | 2026-12-21 22:24:21 | 
+  auth:invitation | deleted | 3 | 0 | 2026-12-21 22:24:22 | 
+  auth:session | deleted | 0 | 0 | 2026-12-21 22:24:24 | 
+  auth:oauthConsent | deleted | 2 | 0 | 2026-12-21 22:24:25 | 
+  auth:oauthAccessToken | deleted | 0 | 0 | 2026-12-21 22:24:26 | 
+  auth:oauthRefreshToken | deleted | 0 | 0 | 2026-12-21 22:24:28 | 
+  auth:passkey | deleted | 0 | 0 | 2026-12-21 22:24:30 | 
+  auth:account | deleted | 0 | 0 | 2026-12-21 22:24:31 | 

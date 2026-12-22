@@ -7,6 +7,8 @@ import { afterEach, describe, expect, it } from "vitest";
 import { createAuth } from "../../src/auth/auth";
 import { getMigrations } from "better-auth/db/migration";
 import { postgresStore } from "../../src/dsor/records/postgres-store";
+import { setUpDatabase } from "../../src/db/dev-setup";
+import { startRun } from "../../src/deletion/delete-firm";
 import type { AuthBackend } from "../tenant/auth-kit";
 import { BASE, SECRET } from "../tenant/auth-kit";
 import { freshLedger } from "./harness.mjs";
@@ -52,7 +54,17 @@ async function withSignIn() {
 
 (globalThis as { __authTestBackend?: () => Promise<AuthBackend> }).__authTestBackend = async () => {
   const { db, authPool } = await withSignIn();
-  const store = Object.assign(postgresStore(db.records), { dump: () => null });
+  // Step 30: every later part too, as production has them, so a firm can be marked as leaving the way production does it.
+  const q = (t: string, p?: unknown[]) => db.ownerPool.query(t, p).then((r: { rows: Record<string, unknown>[] }) => r.rows);
+  await setUpDatabase(q, (f) => readFileSync(path(`../../${f}`), "utf8"), {}, { worker: "ledger_worker", auth: "ledger_auth_login" });
+  const marking: Array<Promise<unknown>> = [];
+  const store = Object.assign(postgresStore(db.records), {
+    dump: () => null,
+    // A content run, started as the founder's script starts one: from then on firm_not_leaving hides the firm's rows.
+    markLeaving: (firmId: string) => void marking.push(startRun(db.ownerPool as never, { firmId, stage: "content", askedBy: "test", exportGivenAt: "2026-12-22T10:00:00Z" })),
+    leaving: async (firmId: string) => (await Promise.all(marking), postgresStore(db.records).leaving(firmId)),
+    member: async (firmId: string, userId: string) => (await Promise.all(marking), postgresStore(db.records).member(firmId, userId)),
+  });
   return {
     database: authPool,
     store,

@@ -11,10 +11,19 @@ import { CHECK_CRON, runCheck } from "./month/check";
 import { consumeMonthEvents, EVENT_PATH, receiveExportArrived } from "./month/events";
 import { runSchedule } from "./month/schedule";
 import { appFromEnv } from "./app";
+import { runDeletions } from "./deletion/run";
 
 export default {
   queue: (batch: MessageBatch<unknown>, env: Env): Promise<void> => consumeMonthEvents(batch, env),
-  scheduled: (controller: ScheduledController, env: Env): Promise<void> => (controller.cron === CHECK_CRON ? runCheck(env) : runSchedule(env, new Date(controller.scheduledTime))),
+  // Step 30: each scheduled run also clears what a leaving firm left in Cloudflare (Free allows no sixth cron).
+  scheduled: async (controller: ScheduledController, env: Env): Promise<void> => {
+    // The deletion runs even when the job before it fails.
+    try {
+      await (controller.cron === CHECK_CRON ? runCheck(env) : runSchedule(env, new Date(controller.scheduledTime)));
+    } finally {
+      await runDeletions(env);
+    }
+  },
 
   // The signed web event is open to anyone and believes only a firm's own signature. The customer door
   // (src/app.ts) answers its own paths when it is set up. Nothing else is served: step 16's /live routes are gone.
@@ -26,3 +35,6 @@ export default {
     return new Response("not found", { status: 404 });
   },
 } satisfies ExportedHandler<Env>;
+
+// Assumed by Claude:
+// - Step 30 (22 December 2026): the firm's Cloudflare deletion runs after each scheduled job, because the Free plan allows no sixth trigger; a failure in it is logged and never stops the job before it.

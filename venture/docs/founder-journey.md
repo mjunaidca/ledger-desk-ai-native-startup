@@ -617,3 +617,23 @@ Claude's view, from this step's files and messages. On staging and production, w
 **In my words:**
 
 Assumed by Claude: the "Before" column is the state at the step-28 tag (`f3663e6`).
+
+## Step 30: Tenant walls and deletion (21 to 22 December 2026)
+
+Claude's view, from this step's files and messages. On staging and production, with made-up firms.
+
+| | Before | After |
+| --- | --- | --- |
+| Where a firm's data lives | Known table by table, not written down | Every store listed with its firm key, its test and how it is deleted |
+| Proof the walls hold | Database tables tested; files, logs, coordinator and connections not | A cross-firm suite over every store, and a trick document that can't reach another firm |
+| A firm that leaves | No way to delete it | Two stages: content within 30 days after the export, the approval record 30 days later; each store recorded, a stopped run finishes next time |
+| A person in two firms | Not considered | Keeps their account and other firm; the one that left says so |
+| Our own backups | Kept with no end date | Deleted after 30 days (my pick 1a) |
+
+**Not changed yet:** no real firm. Deleting one client on its own is not built.
+
+**In one line (Claude):** the fault that mattered most was found on production with a made-up firm, not by the tests: a true deletion that showed a false message.
+
+**In my words:** Step 30 made "we delete your data" something I can prove, store by store. (from Claude's options)
+
+Assumed by Claude: the "Before" column is the state at the step-29 tag (`7d1f9df`).

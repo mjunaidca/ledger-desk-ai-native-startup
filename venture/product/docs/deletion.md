@@ -1,0 +1,92 @@
+# Deleting a firm that leaves, and one conversation (step 30)
+
+How Ledger Desk deletes what it holds for a firm, what it keeps and for how long, and the copies it cannot reach. The stores themselves are listed in `stores.md`; this page is the procedure and the promise.
+
+## The promise (the founder's choice, 21 December 2026; wording drafted by Claude, not yet confirmed by the founder)
+
+> When a firm leaves, it first takes an export of its workpapers, case files and approved entries. Within 30 days we delete its clients' figures, documents, chats and names. The record of who approved and signed what is kept, with everything private in it erased, for another 30 days, for the firm's admin; then it is deleted too. We confirm each stage in writing. This covers everything we hold, except the copies listed under "What stays elsewhere" below.
+
+The decision and the founder's first and final picks are in `../../docs/decision-log.md` (step 30 row). The founder's one-line reason is not given yet.
+
+## The two stages
+
+| Stage | When | What happens | Who runs it |
+| --- | --- | --- | --- |
+| **Content** | After the export is given, within 30 days of the firm leaving | Every firm table except the lineage is deleted. The lineage (firms, members, assignments, matters, approvals, decisions, signatures, workpaper marks) is kept with its private parts erased: proposals' subjects and bodies, approvals', decisions' and workpapers' bodies, transitions' causes and results, and case records' bodies all become `erased`. Each matter gets one new `erasure-` record saying so. Sign-in: invitations, sessions, app tokens, passkeys and accounts of people who work for no other firm are deleted, so nobody can sign in to the firm. In Cloudflare: every file under `evidence/<firm>/`, every conversation the firm opened, its months' Workflows still running, and the firm's coordinator object | The founder, with `scripts/delete-company.sh --stage content`; the Worker clears Cloudflare at its next scheduled run |
+| **Proof** | At least 30 days after the content stage finished | Everything left for the firm is deleted, the lineage too, then the firm's people (only those who work for no other firm), members and the organization | The founder, with `scripts/delete-company.sh --stage proof`. The database refuses it earlier (`TOO_EARLY`) |
+
+What remains after the proof stage: the two deletion tables' rows for that firm (`deletion_runs`, `deletion_steps`), which say which store was deleted, when, how many rows it had and how many were left. They hold the firm's ID and no client data. They are the written confirmation.
+
+## How a stage runs, and what happens when it stops halfway (fear F)
+
+1. `startRun` records the run once per firm and stage. Asking twice gives the same run. **From that moment the firm is locked:** a restrictive rule on every firm table (`firm_not_leaving`) lets no request, connector call or scheduled job of the Worker read or write any of its rows, so nothing new appears behind the deletion, and a person who also works for another firm reaches only that firm.
+2. Each store (one table, or one group of sign-in rows, or one Cloudflare store) is deleted or erased in its own transaction, and that same transaction writes the store's line in `deletion_steps`. A store is done and recorded together, or neither.
+3. A store already recorded is skipped. Run the script again after any stop and it goes on from where it stopped. No store is done twice: `deletion_steps` has one line per run and store, and refuses changes.
+4. A sweep: if any row reached a store after it was cleared (a request admitted in the moment before the lock), the store is cleared again and recorded as its own `db:sweep:N` line.
+5. The check at the end counts every table that should be empty, the ways to sign in, and whether the Worker has recorded the `cloud` line. Only when nothing is left does it write `finished`. Until then the script prints `LEFT` and `WAITING` lines.
+6. Once a run is finished, the eraser sees none of that firm's rows again.
+
+## The guards in the database
+
+- Only the role `firm_eraser` may delete from the case file, approvals or the lineage, and only for the firm named in `app.erasing`, and only while that firm has an open run (`erasing_this`, used by both the table rules and the append-only guards). The role cannot log in; the Worker's login cannot become it.
+- Sign-in's tables have no firm column, so the eraser has no right on them at all. Its one way in is `deletion_sign_in`, which takes the firm from `app.erasing`, needs its run open, and runs one of a fixed list of statements. A person who also works for another firm keeps their account, passkeys, sessions (which stop pointing at the firm that left) and their apps' yes for the other firm.
+- The Worker may only call two functions: one that lists runs waiting for Cloudflare, and one that records a store whose name starts with `cloud`. It cannot record a database store as deleted (`NOT_CLOUD`).
+- `TRUNCATE` stays refused on every guarded table, for everyone.
+- The deletion tables cannot be changed or deleted, by anyone but the owner.
+
+## One conversation
+
+`scripts/delete-conversation.sh --firm <firm> --branch <branch> --conversation <name>` records a run for that conversation alone. Files sent in that conversation (receipts, voice notes) are the client's evidence for its books, kept under the client, not the conversation, so they stay until the firm leaves; the deletion of one conversation deletes the conversation itself. The run's record keeps the conversation's name, which holds the person's, client's and month's IDs, never a name or figure. At its next scheduled run the Worker clears that conversation's object (its chat, tool calls and drafts not sent) and takes it off the firm's list; running the script again shows the run finished. It opens no table to the eraser and touches no other conversation; a name that is not the firm's own is refused both by the script and by the Worker.
+
+## The Worker's part, and when it runs
+
+Order: the firm's months still running are stopped first (only Workflow IDs that are the firm's own), then its files, then its conversations, then its coordinator. A store that can't be cleared, or a Workflow whose state can't be read, gets its own line named with the time (`cloud:r2:failed-<time>`), and nothing after it is cleared until a later run succeeds. A store cleared gets the store's own name. The scheduled job and the deletion are independent: the deletion runs even when the job before it fails, and runs that failed least are tried first.
+
+
+Cloudflare's Free plan allows five scheduled triggers per account, and staging and production already use four, so no new schedule was added. The Worker clears Cloudflare at the end of each existing scheduled run: 03:00, 12:00 and 18:00 UTC. A firm's deletion therefore takes up to about 15 hours longer than the script alone. Each Cloudflare store is cleared, listed again, and recorded with its counts; if it is not empty, it is recorded as `could_not` and the next run tries again.
+
+## What stays elsewhere (the exceptions in the promise)
+
+| Copy | How long | Source, opened 22 December 2026 |
+| --- | --- | --- |
+| Cloudflare's restore of a conversation or coordinator object | Up to 30 days after it was cleared | [Durable Objects, point-in-time recovery](https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/) |
+| A finished month's Workflow record (short answers, no documents) | 3 days on the Free plan | [Workflows limits](https://developers.cloudflare.com/workflows/reference/limits/) |
+| Worker logs (IDs, no client figures, tested) | At most 7 days | [Workers Logs](https://developers.cloudflare.com/workers/observability/logs/workers-logs/) |
+| AI Gateway log (model, cost, time, job number) | Not checked yet | Unverified, see below |
+| Neon's own history of the database | 6 hours on the Free plan | [Neon history window](https://neon.com/docs/postgres/backup-restore/history-window) |
+| Anthropic's copy of what the AI worker was asked and answered | Within 30 days, with exceptions such as flagged content | [Anthropic, how long we store data](https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data) |
+| WhatsApp and Telegram messages people sent | Their own terms; we can't delete them | Not opened for this step |
+| What our tools showed in a person's Claude or ChatGPT chat | That person's account; they can delete it | Not opened for this step |
+| **Our own backup files on the founder's Mac** (`~/ledger-desk-backups/`) | **30 days** from the day each was made (founder's pick 1a, 22 December 2026). Each new backup deletes the ones older than 30 days (`scripts/prune-backups.mjs`, tested). If no backup is made for a while, old files wait for the next one: no timer on the Mac is built | Ours |
+| **The founder's own Neon branches** made for tests | 30 days, deleted by hand, checked at each step's close (same pick) | Ours. Not checked by a test; Neon's tool was not reachable on 22 December |
+| A code sent to link a WhatsApp or Telegram number, not used | Kept after it expires; holds the number | Not a firm's data (no firm yet), but a person's number: a purge of expired codes is not built yet |
+| Conversations opened before step 30 | Their coordinator was not told about them, so the deletion does not find them, except each month's own conversation | Before step 30 no real firm existed: every firm on staging and production is made up |
+
+## Choices made by the founder
+
+1. **Backup files on the Mac and test branches:** (a) deleted once older than 30 days, so the promise holds for our own copies too. Chosen 22 December 2026 ("1a"); its cost is that we can't roll back further than 30 days. Reason: not given yet.
+2. **The retention choice:** Claude's reading of "b 30 adays admin cgannge ptromise" was confirmed on 22 December 2026 ("retention choice makes sense"). Reason: not given yet.
+
+## Unverified (a belief a decision rests on, and the step that checks it)
+
+- How long the AI Gateway keeps its log for our gateways. Step 31 or the next release that touches the gateway.
+- Whether any law makes us keep billing records past 30 days. Step 37 (get paid), when billing exists.
+- That Cloudflare deletes an object's past states once it has been cleared and 30 days pass. The page says restore reaches back 30 days; it does not say more.
+
+## How a firm asks
+
+A firm's admin writes to our contact address (on the privacy notice sent to the firm) asking for its export and then its deletion. The founder gives the export, runs the content stage with the date it was given, confirms in writing with the script's record, and runs the proof stage 30 days later. No page for asking exists yet.
+
+## What a person of two firms sees (found on production, fixed 22 December 2026)
+
+From the moment a firm's deletion is asked for, the app can read none of its rows. Until the proof stage deletes the organization, the firm still appears in the firm list of anyone who also belongs to another firm. Choosing it used to answer "Your membership is being updated. Try again in a moment.", which was not true. The founder chose to fix it (pick A). It now answers "This firm has left Ledger Desk and its records are being deleted. Choose another firm." on the web, and "... Connect again with another firm." to an AI app. The check uses `firm_leaving`, which already existed, so no new database file was needed. Tests: `test/tenant/tenant.test.ts` and `test/mcp/sign-in.test.ts`, in memory and again over Postgres (`test/native/auth-postgres.node.ts`); both failed first (`evidence/left-firm-message-fails-first.txt`). Live: staging version f51902ac and production version 706e9ebe (`evidence/*/left-firm-message-2026-12-22.txt`). The firm is still listed; hiding it from the list was not built.
+
+## Assumed by Claude
+
+- "Within 30 days" starts on the day the firm asks for deletion after taking its export; when it starts is question 1 in `../../docs/privacy-notice.md`.
+- The record of who approved and signed is kept 30 days for the firm's admin, as the founder chose; what the admin can read of it in that time is the lineage with private content erased, read through the founder on request. No page for it exists yet.
+- People who belong to another firm keep their sign-in and are only removed from the leaving firm.
+- (After Codex's review, 22 December 2026) The lock on a leaving firm starts when the run is recorded; a statement already running at that moment may still finish, which the sweep catches.
+- Three scheduled runs a day are often enough for a promise counted in days.
+- (22 December 2026) Showing the leaving firm in the list with a true message is enough until the proof stage removes it; hiding it would mean changing sign-in's own list call.
+- (22 December 2026) A backup made just before a firm is deleted can hold its data for up to 30 days after, and longer if no new backup is made; deleting on each backup, not on a timer, was judged enough while the founder backs up at every release.
