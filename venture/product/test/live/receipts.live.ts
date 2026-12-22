@@ -3,6 +3,7 @@
 // to the real close worker on a live model. This file measures and fails nothing: each case prints one
 // LIVERECEIPT line and the last prints the score. It spends money, so `npm test` never runs it.
 //   LEDGER_LIVE_KEY=... LEDGER_LIVE_MAX_USD=1 npx vitest run --config vitest.live.config.ts test/live/receipts.live.ts
+import { testClean } from "../privacy/kit";
 import { env, runInDurableObject } from "cloudflare:test";
 import { afterAll, describe, expect, it } from "vitest";
 import first from "../../evals/receipts/cases.json";
@@ -82,6 +83,7 @@ describe(`ten made-up receipts on a real model (${E.LIVE_MODEL})`, () => {
         receive: (caller, clientId, doc) => worker.receiveDocument(caller, clientId, doc),
         clientDocument: clientDocumentVia(w.door),
         send: async (_c, _to, text) => void replies.push(text),
+        clean: testClean,
         appOrigin: "https://ledger.test",
         now: () => SENT.getTime(),
       };

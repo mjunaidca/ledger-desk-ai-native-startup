@@ -42,7 +42,7 @@ const BREAKS = [
 ];
 
 const base = mkdtempSync(join(tmpdir(), "guards-30-"));
-const skip = new Set(["node_modules", ".wrangler", ".dev.vars", ".cloudflare"]);
+const skip = new Set(["node_modules", ".wrangler", ".dev.vars", ".cloudflare", "privacy-filter"]);
 const lane = (n) => {
   const dir = join(base, `lane-${n}`);
   cpSync(root, dir, { recursive: true, filter: (p) => !skip.has(p.slice(root.length).split("/")[0]) && !p.endsWith("/node_modules") && !p.startsWith(join(root, "web/node_modules")) });

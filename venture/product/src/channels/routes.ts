@@ -1,5 +1,6 @@
 // The two webhooks (step 20, stage 7). Each checks the platform's own signature before reading
 // anything, then hands each message to handleInbound. A refused call says nothing about why beyond 401.
+import { errorKind } from "../privacy/clean";
 import { type Inbound, parseTelegram, parseWhatsApp, verifyTelegram, verifyWhatsApp } from "./inbound";
 
 export interface ChannelRouteDeps {
@@ -23,7 +24,7 @@ const MAX_BODY = 256_000;
 
 export function channelRoutes(d: ChannelRouteDeps): { handle(request: Request): Promise<Response | null> } {
   const run = async (messages: Inbound[]) => {
-    const all = Promise.all(messages.map((m) => d.handle(m).catch((e) => console.warn("A channel message failed:", withoutToken(e)))));
+    const all = Promise.all(messages.map((m) => d.handle(m).catch((e) => console.warn("A channel message failed:", errorKind(e)))));
     if (d.waitUntil) d.waitUntil(all);
     else await all;
   };

@@ -1,0 +1,138 @@
+# Made-up texts for measuring the privacy filter. Every person, business, number and address is invented.
+# One text a line: shape | group | text. {person:..} {phone:..} {email:..} {address:..} {account:..} {secret:..} {birthdate:..} must be found.
+# {!business:..} {!place:..} {!ref:..} {!date:..} {!amount:..} must NOT be hidden. " / " stands for a new line.
+message | common name | Paid {person:Karen Whitfield} {!amount:450} for cleaning the office, cash.
+message | common name | {person:Mike Dolan} picked up the compressor, I owe him {!amount:$1,280}.
+message | common name | Can you move {person:Susan Pike}'s reimbursement to {!date:October}?
+message | common name | Gave {person:Tom Hadley} a {!amount:$200} advance on Friday, take it off his next check.
+message | common name | {person:Rachel Boone} returned the ladder so refund her deposit of {!amount:$75}.
+message | spanish name | Le pagué a {person:Guadalupe Ontiveros} {!amount:$320} por limpiar la oficina.
+message | spanish name | Paid {person:José Luis Barrientos} {!amount:$600} for the attic install.
+message | spanish name | {person:María del Carmen Uribe} did two days, {!amount:$340} total.
+message | spanish name | El cheque de {person:Ramiro Zepeda} es de {!amount:$1,150}, ya lo firmé.
+message | spanish name | {person:Yesenia Colmenares} covered the phones, pay her {!amount:$180}.
+message | uncommon name | Paid {person:Ayesha Khan} {!amount:45,000} for {!date:October}, her account is {account:0123-4567-8901}.
+message | uncommon name | {person:Nguyen Thi Bao Tram} sewed the seat covers, {!amount:$220}.
+message | uncommon name | {person:Oluwaseun Adebisi} helped unload, give him {!amount:$90}.
+message | uncommon name | Send {person:Siobhan Ni Riain} the W-9 form again please.
+message | uncommon name | {person:Xochitl Tlapa} wants her {!amount:$400} in two payments.
+message | first name only | Paid {person:Hector} {!amount:$150} for hauling.
+message | first name only | {person:Brandi} says the invoice was already paid.
+message | first name only | my helper {person:Chuy} worked Saturday, {!amount:$120}
+message | first name only | {person:Will} will bring the receipt for the {!amount:$60} fuel.
+message | first name only | tell {person:Grace} the grace period ended, {!amount:$35} late fee
+message | initials | {person:J.R.} took {!amount:$500} from the drawer for parts.
+message | initials | Paid {person:D. Okafor} for the duct work, {!amount:$875}.
+message | initials | Reimburse {person:K.M. Stroud} {!amount:$44.10} for tolls.
+message | initials | {person:RJ} and {person:TK} split the {!amount:$300} job.
+message | lowercase | paid {person:danny furtado} {!amount:200} cash for the crawlspace job
+message | lowercase | {person:lupita arriaga} still owes us {!amount:$90}
+message | lowercase | owe {person:pete vance} for the van battery {!amount:$165}
+message | phone and email | Call {person:Nadia Brandt} on {phone:(305) 555-0142} about the deposit.
+message | phone and email | {person:Omar Salcido}'s new number is {phone:602-555-0187}, he wants his check.
+message | phone and email | Email the receipt to {email:l.farrow@example.com}.
+message | phone and email | text me at {phone:+1 813 555 0119} when the books are done
+message | phone and email | {email:troy_mabry77@example.net} never got invoice {!ref:INV-2041}
+message | address | We did the furnace at {address:4418 Larkmoor Ave, Tampa, FL 33601}, {!amount:$2,300}.
+message | address | Mail {person:Irene Castellon} the check, {address:77 Quillfeather Ct Apt 5, Mesa, AZ 85201}.
+message | address | Job at {address:1209 N Saltbrush Rd} is done, bill {!amount:$640}.
+message | secret | The bank login is changed, password is {secret:Heron!Lamp-4471}.
+message | birth date | {person:Corey Lindqvist} needs the insurance form, born {birthdate:03/14/1986}.
+message | account number | Pay {person:Delia Montrose} to account {account:000482917736}, routing {account:099999918}.
+message | account number | her social is {account:900-55-0143}, put it on the 1099
+message | business like a person | Paid {!business:Garcia Plumbing} {!amount:$780} for the leak.
+message | business like a person | {!business:Johnson Controls} sent a credit of {!amount:$112}.
+message | business like a person | Bought filters from {!business:Wendell Grainger Supply}, {!amount:$96.40}.
+message | business like a person | {!business:Dave's Tire} did the van, {!amount:$410}.
+message | business like a person | {!business:Martin & Reyes LLC} billed us {!amount:$1,900} for legal work.
+message | business like a person | Got gas at {!business:Casey's}, {!amount:$52}.
+message | business like a person | {!business:Morgan Stanfield Insurance} raised the premium to {!amount:$310}.
+message | business and person | {person:Luis Garcia} from {!business:Garcia Plumbing} came by, paid {!amount:$250}.
+message | business and person | {!business:Lennoxx} rep {person:Paula Trent} gave us {!amount:10%} off.
+message | nothing personal | Fuel for the van, {!amount:$48.20}, business card.
+message | nothing personal | How much did we spend on parts in {!date:November}?
+message | nothing personal | Close {!date:October} please, everything is uploaded.
+message | nothing personal | We sold 3 units at {!amount:$2,450} each on {!date:Dec 4}.
+message | nothing personal | The rent went up to {!amount:$1,850} from {!date:January 1}.
+message | nothing personal | Is invoice {!ref:10482} the same as {!ref:10428}?
+receipt | common name | {!business:THE HARDWARE BARN} / STORE {!ref:0441} / CASHIER {person:DENISE} / COPPER ELBOW {!amount:6.98} / TOTAL {!amount:7.47} / {!date:12/03/26}
+receipt | common name | {!business:Sunrise Diner} / Server: {person:Kyle B} / 2 LUNCH {!amount:24.00} / TIP {!amount:5.00} / TOTAL {!amount:29.00}
+receipt | common name | RECEIVED FROM {person:Walter Finch} / FOR filter change / {!amount:$89.00} / {!date:11/18/2026}
+receipt | spanish name | RECIBO / Recibí de {person:Esperanza Villalobos} / {!amount:$250.00} / por servicio de aire
+receipt | spanish name | {!business:Taqueria El Farolillo} / Le atendió {person:Joaquín} / TOTAL {!amount:18.75}
+receipt | spanish name | CUST: {person:BENAVIDES, ROSALINDA} / FREON R410A / {!amount:145.00}
+receipt | uncommon name | SOLD TO {person:Thandiwe Mokoena} / CAPACITOR 45UF / {!amount:$22.10}
+receipt | uncommon name | Cust {person:PRZYBYLSKI A} / {!amount:310.00} PAID CASH
+receipt | initials | CLERK {person:JTM} / REG 4 / GASKET {!amount:3.19} / {!date:12/09/26}
+receipt | initials | Signed: {person:M. Escarra} / DELIVERED 2 PALLETS / {!ref:PO 7718}
+receipt | phone and email | {!business:Desert Air Parts} / CUSTOMER {person:Glenn Purdy} / PH {phone:480 555 0163} / TOTAL {!amount:61.80}
+receipt | phone and email | E-RECEIPT SENT TO {email:gpurdy.hvac@example.org} / TOTAL {!amount:61.80}
+receipt | phone and email | LOYALTY {phone:7275550128} / POINTS {!ref:340} / TOTAL {!amount:19.99}
+receipt | address | DELIVER TO / {person:Joan Whitlock} / {address:310 Cinder Path Ln, Ocala, FL 34470} / WATER HEATER {!amount:689.00}
+receipt | address | SHIP: {address:PO Box 5519, Yuma, AZ 85364} / MOTOR {!amount:129.99}
+receipt | account number | CARD {account:4000 0000 0000 0002} / APPROVED {!ref:883104} / {!amount:$54.00}
+receipt | account number | CHECKING ACCT {account:7730018842} / DEPOSIT {!amount:1,200.00} / {!date:10/02/26}
+receipt | business like a person | {!business:JACKSON HEWLETT AUTO} / OIL CHANGE {!amount:59.95} / {!date:10/21/26}
+receipt | business like a person | {!business:WALGREN'S} / BATTERIES {!amount:12.49} / {!ref:REF 55120097}
+receipt | business like a person | {!business:Wendy Lou's Kitchen} / COMBO 3 {!amount:9.89} / TAX {!amount:0.74}
+receipt | business like a person | {!business:ABEL MARCH ELECTRIC SUPPLY} / WIRE 12/2 {!amount:88.00}
+receipt | business and person | {!business:Santos Landscaping} / Paid by {person:Vera Holloway} / {!amount:$140.00}
+receipt | nothing personal | {!business:FUEL STOP 22} / PUMP 6 / UNLEADED 14.2 GAL / {!amount:$47.71}
+receipt | nothing personal | PARKING / IN 08:14 OUT 11:52 / {!amount:$12.00}
+receipt | nothing personal | SHEET METAL SCREWS 100CT {!amount:8.49} / DUCT TAPE {!amount:11.29} / SUBTOTAL {!amount:19.78}
+receipt | nothing personal | ITEM {!ref:0099811234} / QTY 2 / {!amount:33.50} / THANK YOU
+bank line | common name | ZELLE TO {person:MEGAN ROURKE} CONF {!ref:T0QX81} {!amount:-350.00}
+bank line | common name | CHECK {!ref:1184} {person:DOUGLAS HEPBURN} {!amount:-900.00}
+bank line | common name | VENMO PAYMENT {person:Alice Tran} {!amount:-45.00}
+bank line | common name | PAYROLL {person:HOLLIS B KEANE} {!amount:-1,204.18}
+bank line | spanish name | ZELLE FROM {person:ANGELICA RIOS MONTOYA} {!amount:420.00}
+bank line | spanish name | ZELLE TO {person:IGNACIO PEÑALOZA} {!amount:-275.00}
+bank line | spanish name | CHECK {!ref:1191} {person:SOCORRO DE LA TORRE} {!amount:-640.00}
+bank line | uncommon name | WIRE IN {person:KWABENA ASANTE-FRIMPONG} {!amount:2,000.00}
+bank line | uncommon name | ZELLE TO {person:PHUONG LY} {!amount:-130.00}
+bank line | uncommon name | ACH {person:GUDRUN AAGAARD} REFUND {!amount:-88.00}
+bank line | initials | ZELLE TO {person:R C MAYHEW} {!amount:-60.00}
+bank line | initials | CASHAPP*{person:TJ DUPREE} {!amount:-85.00}
+bank line | account number | TRANSFER TO CHK {account:000771204458} {!amount:-500.00}
+bank line | account number | ONLINE XFER FROM SAV {account:88120045} REF {!ref:IB0KTT} {!amount:1,000.00}
+bank line | account number | ACH CREDIT {person:LORNA PETTIBONE} ACCT {account:5512009837} {!amount:760.00}
+bank line | business like a person | POS {!business:HOWARD JOHNSTON SUPPLY} {!place:PHOENIX AZ} {!amount:-212.33}
+bank line | business like a person | ACH {!business:CHARLES SCHWABB BROKERAGE} {!amount:-150.00}
+bank line | business like a person | POS {!business:TRADER JOSEPHS} {!ref:#118} {!amount:-37.05}
+bank line | business like a person | ACH {!business:ALLEN KEMP ROOFING LLC} {!amount:-3,400.00}
+bank line | business like a person | POS {!business:PAPA JON'S} {!ref:2217} {!amount:-24.80}
+bank line | business like a person | {!business:MORALES TIRE SHOP} {!place:MESA AZ} {!amount:-180.00}
+bank line | nothing personal | MONTHLY SERVICE FEE {!amount:-15.00}
+bank line | nothing personal | ACH {!business:CITY WATER DEPT} {!ref:BILL 20261104} {!amount:-92.16}
+bank line | nothing personal | DEPOSIT {!ref:00391} {!amount:4,850.00}
+bank line | nothing personal | POS {!business:SHELLTON OIL} {!ref:57441209} {!place:TAMPA FL} {!amount:-61.02}
+bank line | nothing personal | INTEREST PAID {!amount:0.41}
+invoice | common name | {!business:Blue Mesa Cooling} Invoice {!ref:3307} / Bill to: {person:Janet Osgood} / {address:52 Tumblebrook Dr, Chandler, AZ 85224} / AC tune-up {!amount:$149.00} / Due {!date:Jan 5, 2027}
+invoice | common name | Bill to {person:Raymond Tully} / Phone {phone:(941) 555-0175} / Replace blower motor / {!amount:$615.00}
+invoice | common name | Attn: {person:Christine Abbott}, Accounts Payable / {!business:Tidewater Property Group} / {!amount:$2,940.00}
+invoice | spanish name | Factura {!ref:118} / Cliente: {person:Fernando Quiroga Leal} / {email:fquiroga@example.com} / Total {!amount:$880.00}
+invoice | spanish name | Bill to: {person:Araceli Domínguez} / Service at {address:906 Palo Seco St, Hialeah, FL 33010} / {!amount:$395.00}
+invoice | uncommon name | Customer: {person:Bjørn Tveit} / Tel {phone:+47 55 55 01 23} / Heat pump deposit {!amount:$1,500.00}
+invoice | uncommon name | Prepared for {person:Harpreet Kaur Dhaliwal} / Duct cleaning {!amount:$275.00} / {!date:November 30, 2026}
+invoice | initials | Technician: {person:B. Oyelaran} / Hours 6 / Rate {!amount:$85} / Total {!amount:$510}
+invoice | account number | Remit to {!business:Copperline Mechanical} / ACH account {account:4410098827} routing {account:099999918} / {!amount:$7,120.00}
+invoice | account number | Pay by bank: IBAN {account:GB00TEST00000012345678} / Ref {!ref:INV-0092}
+invoice | business like a person | From: {!business:Stanley Cooper Heating} / To: {!business:Ledgerwood Homes} / Furnace {!amount:$3,875.00}
+invoice | business like a person | {!business:Ruiz Brothers Electric} / Invoice {!ref:771} / Panel upgrade {!amount:$1,640.00} / Net 30
+invoice | business like a person | {!business:Harper Lane Interiors} / Curtains {!amount:$260.00} / Due {!date:12/31/2026}
+invoice | business and person | {!business:Kemp & Daughter HVAC} / Contact {person:Allison Kemp}, {email:allison@example.com} / {!amount:$455.00}
+invoice | nothing personal | Invoice {!ref:20418} / Qty 4 / Thermostat T6 / {!amount:$79.00} each / Subtotal {!amount:$316.00} / Tax {!amount:$22.12}
+invoice | nothing personal | Statement / Balance forward {!amount:$1,204.00} / Payment received {!date:11/12/2026} / Balance due {!amount:$0.00}
+message | secret | Use the supplier site, user lockhart, password {secret:Tundra-88-Violet}.
+message | secret | the alarm code is {secret:7741} and the wifi password is {secret:coolair2219!}
+message | secret | My QuickBooks login got reset, new one is {secret:Pf9#marigold}
+message | secret | API key for the booking tool: {secret:demo_key_7Hq2Zx9LmT4v}
+message | birth date | New helper {person:Tess Arvidson}, date of birth {birthdate:July 9, 1999}, starts {!date:January 4}.
+message | birth date | {person:Emilio Bustos} nació el {birthdate:22/08/1978}, para el seguro.
+invoice | birth date | Insured: {person:Marta Ekholm} / DOB {birthdate:05-30-1971} / Policy {!ref:HX-20933} / Issued {!date:12/01/2026}
+message | phone and email | {person:Beto Carrasco} dice que lo llames al {phone:786.555.0133}
+message | phone and email | send my statement to {email:rosa.delgadillo+books@example.com} not the old one
+bank line | phone and email | ZELLE TO {phone:8135550176} {!amount:-95.00}
+bank line | phone and email | PAYPAL {email:HVACKID@EXAMPLE.NET} {!amount:-40.00}
+invoice | address | Service address: {address:Unit 3B, 640 Osprey Landing Blvd, Sarasota, FL 34236} / Coil cleaning {!amount:$210.00}
+message | address | leave the parts at my house, {address:18 Dovetail Cir}, gate is open

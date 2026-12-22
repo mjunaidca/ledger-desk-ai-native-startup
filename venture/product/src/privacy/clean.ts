@@ -1,0 +1,77 @@
+// What each kind of text may keep before it goes on, as the founder chose on 22 December 2026
+// (docs/personal-data-flows.md; the settings are in docs/privacy-filter-eval.md).
+import { calm } from "./calm";
+import { type Detect, MAX_CHARS } from "./filter";
+import { type Label, mask, type Span } from "./mask";
+import { fixedFormats, keepsAmounts } from "./rules";
+
+/**
+ * typed: words a person typed or said, and text receipts, on their way to Claude. Names and dates stay; phone numbers,
+ *   emails and account numbers are found by the rules, addresses and passwords by the filter.
+ * names_too: feedback and the search index. Names are hidden as well, and a text with words in capitals is read twice.
+ */
+export type Use = "typed" | "names_too";
+export type Cleaned = { ok: true; text: string } | { ok: false; say: string };
+export type Clean = (use: Use, text: string) => Promise<Cleaned>;
+
+const FROM_FILTER: Record<Use, ReadonlySet<Label>> = {
+  typed: new Set(["private_address", "secret"]),
+  names_too: new Set(["private_person", "private_address", "private_email", "private_phone", "account_number", "secret"]),
+};
+export const FILTER_DOWN = "These words were not passed on: the check that hides personal details is not answering, and nothing goes out unchecked. Nothing was done with them. Please send them again in a few minutes.";
+export const TOO_LONG = `These words were not passed on: they are longer than the check for personal details takes (${MAX_CHARS} characters). Nothing was done with them. Please send them in shorter parts.`;
+/** The two refusals of this check: the person must hear them, whatever the AI says. */
+export const UNCHECKED: ReadonlySet<string> = new Set([FILTER_DOWN, TOO_LONG]);
+
+export function cleaner(detect: Detect): Clean {
+  return async (use, text) => {
+    if (!text.trim()) return { ok: true, text };
+    if (text.length > MAX_CHARS) return { ok: false, say: TOO_LONG };
+    try {
+      const spans: Span[] = await detect(text);
+      const again = use === "names_too" ? calm(text) : null;
+      if (again) spans.push(...(await detect(again)));
+      return { ok: true, text: mask(text, [...fixedFormats(text), ...keepsAmounts(text, spans.filter((s) => FROM_FILTER[use].has(s.label)))]) };
+    } catch {
+      // The founder's choice: refused, with the reason. The error itself is dropped, because it could hold the words.
+      return { ok: false, say: FILTER_DOWN };
+    }
+  };
+}
+
+/** Where no filter was given at all: everything is refused, so forgetting it can never let a text through. */
+export const REFUSE_ALL: Clean = async () => ({ ok: false, say: FILTER_DOWN });
+
+const PART_CHARS = 2_000;
+/**
+ * A whole document for the search index (step 32), names hidden too: read a few paragraphs at a time, with every line break
+ * kept, so a line keeps its number. Throws when any part can't be checked: then the document is not kept.
+ */
+export async function maskDocument(clean: Clean, text: string): Promise<string> {
+  const parts: string[] = [];
+  let part = "";
+  // Cut at an empty line where there is one, so an address over several lines stays in one part.
+  const blocks = text.split(/(?<=\n\s*\n)/).flatMap((b) => (b.length > PART_CHARS ? b.split(/(?<=\n)/) : [b]));
+  for (const block of blocks) {
+    if (part && part.length + block.length > PART_CHARS) parts.push(part), (part = "");
+    part += block;
+  }
+  parts.push(part);
+  let out = "";
+  for (const p of parts) {
+    const c = await clean("names_too", p);
+    if (!c.ok) throw new Error(c.say);
+    out += c.text;
+  }
+  return out;
+}
+
+/** What went wrong, for our log: the error's kind and code, never its message, which could hold a person's words. */
+export function errorKind(e: unknown): string {
+  const { name, code } = (e ?? {}) as { name?: unknown; code?: unknown };
+  const plain = (v: unknown) => (typeof v === "string" && /^[A-Za-z0-9_]{1,40}$/.test(v) ? v : "");
+  return [plain(name) || "Error", plain(code)].filter(Boolean).join(" ");
+}
+
+// Assumed by Claude:
+// - The label the filter gives a date or a web address is ignored in both uses: the books need dates, and a web address in a message is nearly always a shop's.

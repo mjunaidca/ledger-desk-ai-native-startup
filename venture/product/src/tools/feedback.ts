@@ -5,6 +5,7 @@
 // The firm is the signed-in person's own (the context's speaker, or the caller where nobody speaks), never the input's:
 // the input takes three fields and refuses any other. The item keeps no trace of who sent it.
 import { z } from "zod";
+import { REFUSE_ALL } from "../privacy/clean";
 import { contactIn, CORRELATION_ID, DESCRIPTION_MAX, FEEDBACK_KINDS } from "../feedback/feedback";
 import type { ToolDef, ToolResult } from "./index";
 
@@ -39,6 +40,9 @@ export const sendFeedbackTool: ToolDef<typeof Input> = {
     if (!ctx.feedback) return refused("feedback cannot be kept here.");
     const contact = contactIn(args.description);
     if (contact) return refused(`the words hold what looks like ${contact === "email" ? "an email address" : "a phone number"}. Feedback keeps no contact details: describe the problem only and send it again.`);
+    // Step 31: names, addresses and numbers are hidden before the item is kept, because the founder reads it.
+    const words = await (ctx.clean ?? REFUSE_ALL)("names_too", args.description);
+    if (!words.ok) return { text: words.say, facts: [{ kind: "refused", say: words.say }] };
     const correlationId = args.correlationId ?? null;
     if (correlationId) {
       // Read inside the firm's own wall. A job that names a client is the person's only while they are assigned to it,
@@ -47,7 +51,7 @@ export const sendFeedbackTool: ToolDef<typeof Input> = {
       const theirs = job !== null && (job.clientId === null || (await ctx.store.assigned(person.firmId, person.userId, job.clientId)));
       if (!theirs) return refused("there is no job with that ID in your firm that you can see. A job from the last few minutes may not be on record yet; send it again without the job ID, or with the right one.");
     }
-    const kept = await ctx.feedback.add(person.firmId, { kind: args.kind, correlationId, description: args.description });
+    const kept = await ctx.feedback.add(person.firmId, { kind: args.kind, correlationId, description: [...words.text].slice(0, DESCRIPTION_MAX).join("") });
     // Repeats none of the person's words, in case they hold a name the model left in.
     const say = `Recorded your ${args.kind} as feedback item ${kept.id}${correlationId ? `, about job ${correlationId}` : ""}, at ${kept.createdAt}. The founder reads every item once a week. The item does not say who sent it.`;
     return { text: say, facts: [{ kind: "note", say }] };

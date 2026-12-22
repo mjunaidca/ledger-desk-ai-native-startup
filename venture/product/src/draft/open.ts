@@ -1,5 +1,6 @@
 // open_document (step 21): shows the AI the kept file, with what it needs to judge it: the client's own accounts
 // and settings, and the approved rules for a purchase. Until step 21 the AI got only the file's name.
+import type { Clean } from "../privacy/clean";
 import type { DoorStore } from "../dsor/store";
 import type { AccountBalance, Caller, Door } from "../dsor/types";
 import { PURCHASE_RULES } from "../rules/purchase-rules.generated";
@@ -12,6 +13,8 @@ export interface OpenDeps {
   store: DoorStore;
   /** The kept file's bytes, or null when it is not there. A voice note's words are beside it, at its name with .txt. Called only after the door let the caller in. */
   file(clientId: string, sha256: string): Promise<Uint8Array | null>;
+  /** Step 31: hides personal details in a text receipt's or a voice note's words, or refuses. "pass" only for the person's own AI app (group 4). */
+  clean: Clean | "pass";
 }
 export type Opened = { ok: true; text: string; file?: { data: string; mimeType: string } } | { ok: false; say: string };
 
@@ -72,7 +75,10 @@ export async function openDocument(deps: OpenDeps, caller: Caller, r: { clientId
   if (!mimeType && !spoken && written === null) return no("This file is not a photo, a PDF, a text receipt or a voice note, so it cannot be shown.");
   if (written !== null && !written.trim()) return no("This text file has no words, so there is nothing to show. Ask for the receipt again.");
   const heard = spoken ? await deps.file(r.clientId, `${r.sha256}.txt`) : null;
-  const words = written ?? (heard ? new TextDecoder().decode(heard) : null);
+  const raw = written ?? (heard ? new TextDecoder().decode(heard) : null);
+  const checked = raw === null || deps.clean === "pass" ? null : await deps.clean("typed", raw);
+  if (checked && !checked.ok) return no(checked.say);
+  const words = checked ? checked.text : raw;
   const shown = words === null ? null : fenced(words);
   const client = await deps.store.client(caller.firmId, r.clientId);
   const settings = Object.entries(client?.rulebookSettings ?? {});

@@ -1,0 +1,6 @@
+      Tests  4 failed | 18 passed (22)
+ FAIL  test/privacy/rules.test.ts > the books keep working (found by the second set of texts, 22 December 2026) > a code from the client's chart stays: Did we book account 6100 for November?
+ FAIL  test/privacy/rules.test.ts > the books keep working (found by the second set of texts, 22 December 2026) > a code from the client's chart stays: Move it to account 51000
+ FAIL  test/privacy/rules.test.ts > the books keep working (found by the second set of texts, 22 December 2026) > a code from the client's chart stays: accounts 14900 and 51000
+ FAIL  test/privacy/rules.test.ts > the books keep working (found by the second set of texts, 22 December 2026) > an amount stays, even when the filter marks it as a password
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯

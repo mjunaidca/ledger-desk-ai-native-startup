@@ -3,6 +3,7 @@
 // note's text saved beside it". These tests run the real chat worker (a Durable Object) behind the
 // channel handler; only the model's answers are recorded, and the platform and file store are stand-ins.
 // Written before the client-document code. Everything is made up.
+import { testClean } from "../privacy/kit";
 import { draftArgs, type Reading } from "../draft-kit";
 import { env } from "cloudflare:test";
 import { describe, expect, it } from "vitest";
@@ -57,6 +58,7 @@ async function setUp(script: CloseScript) {
     receive: (caller, clientId, doc) => worker.receiveDocument(caller, clientId, doc),
     clientDocument: clientDocumentVia(w.door),
     send: async (_c, _to, text) => void sent.push(text),
+    clean: testClean,
     appOrigin: "https://ledger.test",
     now: () => NOW.getTime(),
   };

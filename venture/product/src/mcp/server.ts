@@ -14,6 +14,7 @@ import { aRoleWords, may, roleWords, yourRole } from "../auth/roles";
 import type { DoorStore } from "../dsor/store";
 import type { Caller, Door } from "../dsor/types";
 import type { EntryLink, UsageIn } from "../usage/usage";
+import type { Clean } from "../privacy/clean";
 import type { FeedbackStore } from "../feedback/feedback";
 import { aboutMonth, type MonthDesk } from "../month/for-person";
 import { listAccounts, listBreaks, PERSON_TOOLS, runTool, type ToolContext, type ToolDef, type ToolResult, whatNeedsMeTool } from "../tools/index";
@@ -66,6 +67,8 @@ export interface Connection {
   fetch?(url: string, init: RequestInit): Promise<Response>;
   /** Step 26, item 3: where send_feedback keeps an item, in the person's own firm. Absent: the tool says it cannot. */
   feedback?: FeedbackStore;
+  /** Step 31: as in ToolContext. Absent: an answer or a feedback item is refused. */
+  clean?: Clean;
 }
 
 const TITLES: Record<string, string> = {
@@ -118,7 +121,7 @@ const hex = async (text: string) => [...new Uint8Array(await crypto.subtle.diges
 /** Runs one shared tool for the person, as the client's own AI preparer, exactly as our chat does. */
 async function run(c: Connection, def: ToolDef, args: Record<string, unknown>, job: JobNote): Promise<ToolResult> {
   // Step 26: a tool that names no client (send_feedback) runs as the signed-in person, with no client's AI or month.
-  if (def.firmWide) return runTool(def, { ...personOnly(c), ...(c.feedback ? { feedback: c.feedback } : {}) }, args);
+  if (def.firmWide) return runTool(def, { ...personOnly(c), ...(c.feedback ? { feedback: c.feedback } : {}), ...(c.clean ? { clean: c.clean } : {}) }, args);
   const clientId = String(args.clientId ?? "");
   const month = String(args.month ?? args.to ?? "");
   // Step 25: the job names the client only once the person's assignment to it is read from the records, never from input alone.
@@ -157,6 +160,7 @@ async function run(c: Connection, def: ToolDef, args: Record<string, unknown>, j
     drafted: running.drafted,
     startMonth: c.startMonth,
     viaApp: true,
+    ...(c.clean ? { clean: c.clean } : {}),
     // The same call sent twice is one call: an AI app may send it again when an answer is lost.
     attempt: { id: `mcp-${await hex(JSON.stringify([c.person.userId, def.name, args]))}`, resumed: false },
   }, args);

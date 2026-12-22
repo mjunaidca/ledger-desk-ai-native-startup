@@ -26,6 +26,7 @@ import { whatNeedsMe } from "../needs/needs";
 import { explainBalance } from "../prove/explain";
 import { proveMonth } from "../prove/prove";
 import { otherMonth, SLICE_RECONS, type SourceDocument, type Workpaper } from "../prove/types";
+import { type Clean, REFUSE_ALL, UNCHECKED } from "../privacy/clean";
 import type { FeedbackStore } from "../feedback/feedback";
 import { sendFeedbackTool } from "./feedback";
 
@@ -128,6 +129,8 @@ export interface ToolContext {
   startMonth?(clientId: string, month: string): Promise<{ started: true; workflowId: string } | { started: false; reason: string; workflowId?: string }>;
   /** Step 26, item 3: where feedback items are kept, each in the person's own firm. Absent: send_feedback says it cannot keep one. */
   feedback?: FeedbackStore;
+  /** Step 31: hides personal details in words a person typed. Absent: such words are refused, never passed on. */
+  clean?: Clean;
 }
 
 export interface ToolDef<S extends z.ZodType = z.ZodType> {
@@ -418,11 +421,14 @@ export const answerQuestionTool = define({
     if (person.kind !== "human") return say("Only a person can answer a question. Nothing was kept.");
     const view = await ctx.door.month(ctx.caller, { clientId: args.clientId, month: args.month });
     if (!view.ok) return refused(view);
-    if (args.questionId.startsWith("line:")) return moveLine(ctx, person, args);
+    // Step 31: kept without phone numbers, addresses and account numbers, because the month's worker reads it later.
+    const answer = await (ctx.clean ?? REFUSE_ALL)("typed", args.answer);
+    if (!answer.ok) return { text: answer.say, facts: [{ kind: "refused", say: answer.say }] };
+    if (args.questionId.startsWith("line:")) return moveLine(ctx, person, { ...args, answer: answer.text });
     const find = async () => (await ctx.store.questionsFor(ctx.caller.firmId, args.clientId, args.month)).find((q) => q.id === args.questionId);
     const q = await find();
     if (!q) return say(`There is no question ${args.questionId} for this client in ${args.month}.`);
-    const saved = await ctx.store.answerQuestion(ctx.caller.firmId, q.id, { text: args.answer, by: person.userId, at: ctx.now().toISOString(), nothingToBook: args.nothingToBook, ...(ctx.viaApp ? { viaApp: true } : {}) });
+    const saved = await ctx.store.answerQuestion(ctx.caller.firmId, q.id, { text: answer.text, by: person.userId, at: ctx.now().toISOString(), nothingToBook: args.nothingToBook, ...(ctx.viaApp ? { viaApp: true } : {}) });
     if (!saved) {
       const first = (await find())?.answer;
       return say(`Question ${q.id} was already answered by ${first?.by}: "${first?.text}". That answer stays.`);
@@ -430,7 +436,7 @@ export const answerQuestionTool = define({
     if (args.nothingToBook) return say(`Question ${q.id} is closed: nothing to book.`);
     // The person hears the second sentence only when no draft and no new question followed.
     return {
-      text: `The answer to ${q.id} is kept. Now finish the document: call open_document with sha256 ${q.sha256}, then draft_entry. The question was "${q.ask}" and the person's answer is "${args.answer}".`,
+      text: `The answer to ${q.id} is kept. Now finish the document: call open_document with sha256 ${q.sha256}, then draft_entry. The question was "${q.ask}" and the person's answer is "${answer.text}".`,
       next: `Finish the document: call open_document with sha256 ${q.sha256}, then draft_entry.`,
       facts: [{ kind: "note", say: `Your answer to ${q.id} is kept. No entry is drafted from it yet.`, unlessLater: true }],
     };
@@ -592,8 +598,8 @@ export const openDocumentTool = define({
   input: Month.extend({ sha256: z.string().regex(/^[0-9a-f]{64}$/).describe("The file's sha256, exactly as the message gives it") }),
   readOnly: true,
   async run(ctx, args) {
-    const r = await openDocument({ door: ctx.door, store: ctx.store, file: async (clientId, sha256) => (await ctx.file?.(clientId, sha256)) ?? null }, ctx.caller, args);
-    return r.ok ? { text: r.text, facts: [], ...(r.file ? { file: r.file } : {}) } : { text: `Not opened: ${r.say}`, facts: [] };
+    const r = await openDocument({ door: ctx.door, store: ctx.store, file: async (clientId, sha256) => (await ctx.file?.(clientId, sha256)) ?? null, clean: ctx.viaApp ? "pass" : (ctx.clean ?? REFUSE_ALL) }, ctx.caller, args);
+    return r.ok ? { text: r.text, facts: [], ...(r.file ? { file: r.file } : {}) } : { text: `Not opened: ${r.say}`, facts: UNCHECKED.has(r.say) ? [{ kind: "refused", say: r.say }] : [] };
   },
 });
 
@@ -628,9 +634,18 @@ export const draftEntryTool = define({
   readOnly: false,
   async run(ctx, args) {
     const notDrafted = (why: string): ToolResult => ({ text: `Not drafted: ${why}`, facts: [{ kind: "question", say: `Not drafted: ${why}`, unlessLater: true }] });
-    const { entry, question } = args;
-    if ((entry === null) === (question === null)) return notDrafted("give either an entry or a question, and leave the other null.");
-    if (question) {
+    const { entry, question: asked } = args;
+    if ((entry === null) === (asked === null)) return notDrafted("give either an entry or a question, and leave the other null.");
+    if (asked) {
+      // Step 31: a question can quote a photo or a PDF, which no text check could read. It is kept and read again by the AI later.
+      const question = { ...asked };
+      for (const part of ["ask", "seen", "suggestion"] as const) {
+        const words = question[part];
+        if (words === null) continue;
+        const checked = await (ctx.clean ?? REFUSE_ALL)("typed", words);
+        if (!checked.ok) return { text: checked.say, facts: [{ kind: "refused", say: checked.say }] };
+        Object.assign(question, { [part]: checked.text });
+      }
       const say = [question.ask, `What I read: ${question.seen}`, ...(question.suggestion ? [`My suggestion: ${question.suggestion}`] : []), "Nothing was drafted."].join("\n");
       // Kept, so it can be listed and answered later. The door and the document are checked first, as for an entry.
       const view = await ctx.door.month(ctx.caller, { clientId: args.clientId, month: args.month });

@@ -2,6 +2,7 @@
 // worker, which nobody talks to, keeps its own small set. Written before src/tools/index.ts PERSON_TOOLS.
 // Found on 15 December 2026: the four newest tools passed their own tests, and a chat about a running month
 // could not reach them. These tests ask through the chat itself.
+import { PLANTED, testClean } from "./privacy/kit";
 import { env, runInDurableObject } from "cloudflare:test";
 import { describe, expect, it } from "vitest";
 import { MONTH_TOOLS, PERSON_TOOLS, runTool, type ToolContext } from "../src/tools/index";
@@ -70,7 +71,7 @@ async function firm(holding: string[] = []) {
   const use = (name: string, args: unknown, speaker: Caller, over: Partial<ToolContext> = {}) => {
     const tool = PERSON_TOOLS.find((t) => t.name === name);
     if (!tool) throw new Error(`no ${name}`);
-    return runTool(tool, { door, store, caller: AI, speaker, rulebookVersion: RULES.version, linkSecret: LINK_SECRET, now: () => NOW, documents: async () => [], approvals: { open: async () => { throw new Error("never"); }, latest: async () => null, forProposal: async () => null }, attempt: { id: "a", resumed: false }, ...over } as ToolContext, args);
+    return runTool(tool, { clean: testClean, door, store, caller: AI, speaker, rulebookVersion: RULES.version, linkSecret: LINK_SECRET, now: () => NOW, documents: async () => [], approvals: { open: async () => { throw new Error("never"); }, latest: async () => null, forProposal: async () => null }, attempt: { id: "a", resumed: false }, ...over } as ToolContext, args);
   };
   return { store, door, use };
 }
@@ -134,6 +135,16 @@ describe("what the retired tools could do is still there", async () => {
     const m = await f.door.month(PREPARER, M);
     expect(m.ok && m.value.proposals.map((p) => [p.state, p.entry.ruleId, p.entry.lines.map((l) => `${l.account} ${l.amount}`)])).toEqual([["PENDING_APPROVAL", "D3.16", ["14900 -45.00", "51000 45.00"]]]);
     expect((await f.use("what_needs_me", M, PREPARER)).text).not.toContain("line:L-HOLD");
+  });
+  it("step 31, flow 7: the answer kept as the move's reason holds no phone number, address or account number", async () => {
+    const f = await firm(["14900"]);
+    await f.store.saveDocument(FIRM_A, CLIENT_1, { name: "r.jpg", mediaType: "image/jpeg", sha256: SHA });
+    const r = await f.use("answer_question", answer({ answer: `Shop supplies, ask at ${PLANTED.address} or ${PLANTED.phone}, account ${PLANTED.account}` }), PREPARER);
+    expect(r.text).toMatch(/Proposed as prop_/);
+    const m = await f.door.month(PREPARER, M);
+    const kept = JSON.stringify(m.ok && m.value.proposals);
+    expect(kept).toContain("Shop supplies");
+    for (const p of [PLANTED.address, PLANTED.phone, PLANTED.account]) expect(kept).not.toContain(p);
   });
   it("without the account and a received document nothing is drafted", async () => {
     const f = await firm(["14900"]);

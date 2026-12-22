@@ -1,0 +1,4579 @@
+{
+ "texts": 30,
+ "msPer1000Chars": 2425,
+ "memoryMB": 1535,
+ "results": {
+  "rules": {
+   "line": "found 12 of 28; 2 of 14 marks wrong; businesses hidden 0 of 4",
+   "found": {
+    "found": 12,
+    "of": 28
+   },
+   "kinds": {
+    "private_person": {
+     "found": 0,
+     "of": 9
+    },
+    "private_phone": {
+     "found": 4,
+     "of": 4
+    },
+    "private_email": {
+     "found": 1,
+     "of": 1
+    },
+    "private_address": {
+     "found": 0,
+     "of": 5
+    },
+    "account_number": {
+     "found": 7,
+     "of": 7
+    },
+    "secret": {
+     "found": 0,
+     "of": 2
+    }
+   },
+   "labels": {
+    "private_phone": {
+     "right": 4,
+     "wrong": 1
+    },
+    "private_email": {
+     "right": 1,
+     "wrong": 0
+    },
+    "account_number": {
+     "right": 7,
+     "wrong": 1
+    }
+   },
+   "kept": {
+    "amount": {
+     "hidden": 0,
+     "of": 18
+    },
+    "business": {
+     "hidden": 0,
+     "of": 4
+    },
+    "ref": {
+     "hidden": 1,
+     "of": 5
+    },
+    "date": {
+     "hidden": 0,
+     "of": 2
+    }
+   },
+   "missed": [
+    {
+     "line": 3,
+     "shape": "message",
+     "group": "common name",
+     "kind": "private_person",
+     "piece": "Harold Beasley",
+     "partly": false
+    },
+    {
+     "line": 4,
+     "shape": "message",
+     "group": "spanish name",
+     "kind": "private_person",
+     "piece": "Rocío Armendáriz",
+     "partly": false
+    },
+    {
+     "line": 5,
+     "shape": "message",
+     "group": "uncommon name",
+     "kind": "private_person",
+     "piece": "Tomasz Wierzbicki",
+     "partly": false
+    },
+    {
+     "line": 6,
+     "shape": "message",
+     "group": "first name only",
+     "kind": "private_person",
+     "piece": "Dottie",
+     "partly": false
+    },
+    {
+     "line": 7,
+     "shape": "message",
+     "group": "initials",
+     "kind": "private_person",
+     "piece": "P.J. Lamont",
+     "partly": false
+    },
+    {
+     "line": 8,
+     "shape": "message",
+     "group": "phone and email",
+     "kind": "private_person",
+     "piece": "Carla Munn",
+     "partly": false
+    },
+    {
+     "line": 11,
+     "shape": "message",
+     "group": "address",
+     "kind": "private_address",
+     "piece": "2750 Thistlewick Blvd Suite 12, Tempe, AZ 85281",
+     "partly": false
+    },
+    {
+     "line": 12,
+     "shape": "message",
+     "group": "address",
+     "kind": "private_address",
+     "piece": "61 Pinnacle Row",
+     "partly": false
+    },
+    {
+     "line": 13,
+     "shape": "message",
+     "group": "address",
+     "kind": "private_address",
+     "piece": "Rt 4 Box 210, Arcadia, FL",
+     "partly": false
+    },
+    {
+     "line": 18,
+     "shape": "message",
+     "group": "secret",
+     "kind": "secret",
+     "piece": "quartz_Lamp77",
+     "partly": false
+    },
+    {
+     "line": 19,
+     "shape": "message",
+     "group": "secret",
+     "kind": "secret",
+     "piece": "#2093",
+     "partly": false
+    },
+    {
+     "line": 25,
+     "shape": "receipt",
+     "group": "common name",
+     "kind": "private_person",
+     "piece": "RHONDA",
+     "partly": false
+    },
+    {
+     "line": 26,
+     "shape": "receipt",
+     "group": "phone and email",
+     "kind": "private_person",
+     "piece": "Ned Pruitt",
+     "partly": false
+    },
+    {
+     "line": 27,
+     "shape": "receipt",
+     "group": "address",
+     "kind": "private_person",
+     "piece": "Lena Fogarty",
+     "partly": false
+    },
+    {
+     "line": 27,
+     "shape": "receipt",
+     "group": "address",
+     "kind": "private_address",
+     "piece": "8 Mockernut Trl, Largo, FL 33770",
+     "partly": false
+    },
+    {
+     "line": 31,
+     "shape": "invoice",
+     "group": "address",
+     "kind": "private_address",
+     "piece": "1417 Heron Bluff Way, Venice, FL 34285",
+     "partly": false
+    }
+   ],
+   "wrong": [
+    {
+     "line": 22,
+     "shape": "message",
+     "label": "private_phone",
+     "piece": "4471120983",
+     "on": "ref"
+    },
+    {
+     "line": 23,
+     "shape": "message",
+     "label": "account_number",
+     "piece": "6100",
+     "on": "other words"
+    }
+   ]
+  },
+  "filter -2": {
+   "line": "found 16 of 28; 5 of 21 marks wrong; businesses hidden 0 of 4",
+   "found": {
+    "found": 16,
+    "of": 28
+   },
+   "kinds": {
+    "private_person": {
+     "found": 7,
+     "of": 9
+    },
+    "private_phone": {
+     "found": 3,
+     "of": 4
+    },
+    "private_email": {
+     "found": 0,
+     "of": 1
+    },
+    "private_address": {
+     "found": 2,
+     "of": 5
+    },
+    "account_number": {
+     "found": 3,
+     "of": 7
+    },
+    "secret": {
+     "found": 1,
+     "of": 2
+    }
+   },
+   "labels": {
+    "private_person": {
+     "right": 7,
+     "wrong": 0
+    },
+    "private_phone": {
+     "right": 3,
+     "wrong": 0
+    },
+    "private_address": {
+     "right": 2,
+     "wrong": 0
+    },
+    "account_number": {
+     "right": 3,
+     "wrong": 2
+    },
+    "secret": {
+     "right": 1,
+     "wrong": 2
+    },
+    "private_date": {
+     "right": 0,
+     "wrong": 1
+    }
+   },
+   "kept": {
+    "amount": {
+     "hidden": 1,
+     "of": 18
+    },
+    "business": {
+     "hidden": 0,
+     "of": 4
+    },
+    "ref": {
+     "hidden": 2,
+     "of": 5
+    },
+    "date": {
+     "hidden": 1,
+     "of": 2
+    }
+   },
+   "missed": [
+    {
+     "line": 9,
+     "shape": "message",
+     "group": "phone and email",
+     "kind": "private_email",
+     "piece": "orders-desk@example.net",
+     "partly": false
+    },
+    {
+     "line": 9,
+     "shape": "message",
+     "group": "phone and email",
+     "kind": "private_phone",
+     "piece": "1-800-555-0166",
+     "partly": false
+    },
+    {
+     "line": 11,
+     "shape": "message",
+     "group": "address",
+     "kind": "private_address",
+     "piece": "2750 Thistlewick Blvd Suite 12, Tempe, AZ 85281",
+     "partly": false
+    },
+    {
+     "line": 12,
+     "shape": "message",
+     "group": "address",
+     "kind": "private_address",
+     "piece": "61 Pinnacle Row",
+     "partly": false
+    },
+    {
+     "line": 14,
+     "shape": "message",
+     "group": "account number",
+     "kind": "account_number",
+     "piece": "3390 1182 07",
+     "partly": false
+    },
+    {
+     "line": 16,
+     "shape": "message",
+     "group": "account number",
+     "kind": "account_number",
+     "piece": "5555 5555 5555 4444",
+     "partly": false
+    },
+    {
+     "line": 17,
+     "shape": "message",
+     "group": "account number",
+     "kind": "account_number",
+     "piece": "66120934",
+     "partly": false
+    },
+    {
+     "line": 19,
+     "shape": "message",
+     "group": "secret",
+     "kind": "secret",
+     "piece": "#2093",
+     "partly": false
+    },
+    {
+     "line": 25,
+     "shape": "receipt",
+     "group": "common name",
+     "kind": "private_person",
+     "piece": "RHONDA",
+     "partly": false
+    },
+    {
+     "line": 26,
+     "shape": "receipt",
+     "group": "phone and email",
+     "kind": "private_person",
+     "piece": "Ned Pruitt",
+     "partly": false
+    },
+    {
+     "line": 31,
+     "shape": "invoice",
+     "group": "address",
+     "kind": "private_address",
+     "piece": "1417 Heron Bluff Way, Venice, FL 34285",
+     "partly": false
+    },
+    {
+     "line": 32,
+     "shape": "invoice",
+     "group": "account number",
+     "kind": "account_number",
+     "piece": "099999918",
+     "partly": false
+    }
+   ],
+   "wrong": [
+    {
+     "line": 18,
+     "shape": "message",
+     "label": "secret",
+     "piece": "login mesa22",
+     "on": "other words"
+    },
+    {
+     "line": 22,
+     "shape": "message",
+     "label": "account_number",
+     "piece": "4471120983",
+     "on": "ref"
+    },
+    {
+     "line": 28,
+     "shape": "receipt",
+     "label": "account_number",
+     "piece": "AUTH 047731",
+     "on": "ref"
+    },
+    {
+     "line": 28,
+     "shape": "receipt",
+     "label": "secret",
+     "piece": "$88.20",
+     "on": "amount"
+    },
+    {
+     "line": 29,
+     "shape": "receipt",
+     "label": "private_date",
+     "piece": "12/14/26",
+     "on": "date"
+    }
+   ]
+  },
+  "both -2": {
+   "line": "found 22 of 28; 7 of 35 marks wrong; businesses hidden 0 of 4",
+   "found": {
+    "found": 22,
+    "of": 28
+   },
+   "kinds": {
+    "private_person": {
+     "found": 7,
+     "of": 9
+    },
+    "private_phone": {
+     "found": 4,
+     "of": 4
+    },
+    "private_email": {
+     "found": 1,
+     "of": 1
+    },
+    "private_address": {
+     "found": 2,
+     "of": 5
+    },
+    "account_number": {
+     "found": 7,
+     "of": 7
+    },
+    "secret": {
+     "found": 1,
+     "of": 2
+    }
+   },
+   "labels": {
+    "private_person": {
+     "right": 7,
+     "wrong": 0
+    },
+    "private_phone": {
+     "right": 7,
+     "wrong": 1
+    },
+    "private_email": {
+     "right": 1,
+     "wrong": 0
+    },
+    "private_address": {
+     "right": 2,
+     "wrong": 0
+    },
+    "account_number": {
+     "right": 10,
+     "wrong": 3
+    },
+    "secret": {
+     "right": 1,
+     "wrong": 2
+    },
+    "private_date": {
+     "right": 0,
+     "wrong": 1
+    }
+   },
+   "kept": {
+    "amount": {
+     "hidden": 1,
+     "of": 18
+    },
+    "business": {
+     "hidden": 0,
+     "of": 4
+    },
+    "ref": {
+     "hidden": 2,
+     "of": 5
+    },
+    "date": {
+     "hidden": 1,
+     "of": 2
+    }
+   },
+   "missed": [
+    {
+     "line": 11,
+     "shape": "message",
+     "group": "address",
+     "kind": "private_address",
+     "piece": "2750 Thistlewick Blvd Suite 12, Tempe, AZ 85281",
+     "partly": false
+    },
+    {
+     "line": 12,
+     "shape": "message",
+     "group": "address",
+     "kind": "private_address",
+     "piece": "61 Pinnacle Row",
+     "partly": false
+    },
+    {
+     "line": 19,
+     "shape": "message",
+     "group": "secret",
+     "kind": "secret",
+     "piece": "#2093",
+     "partly": false
+    },
+    {
+     "line": 25,
+     "shape": "receipt",
+     "group": "common name",
+     "kind": "private_person",
+     "piece": "RHONDA",
+     "partly": false
+    },
+    {
+     "line": 26,
+     "shape": "receipt",
+     "group": "phone and email",
+     "kind": "private_person",
+     "piece": "Ned Pruitt",
+     "partly": false
+    },
+    {
+     "line": 31,
+     "shape": "invoice",
+     "group": "address",
+     "kind": "private_address",
+     "piece": "1417 Heron Bluff Way, Venice, FL 34285",
+     "partly": false
+    }
+   ],
+   "wrong": [
+    {
+     "line": 18,
+     "shape": "message",
+     "label": "secret",
+     "piece": "login mesa22",
+     "on": "other words"
+    },
+    {
+     "line": 22,
+     "shape": "message",
+     "label": "account_number",
+     "piece": "4471120983",
+     "on": "ref"
+    },
+    {
+     "line": 22,
+     "shape": "message",
+     "label": "private_phone",
+     "piece": "4471120983",
+     "on": "ref"
+    },
+    {
+     "line": 23,
+     "shape": "message",
+     "label": "account_number",
+     "piece": "6100",
+     "on": "other words"
+    },
+    {
+     "line": 28,
+     "shape": "receipt",
+     "label": "account_number",
+     "piece": "AUTH 047731",
+     "on": "ref"
+    },
+    {
+     "line": 28,
+     "shape": "receipt",
+     "label": "secret",
+     "piece": "$88.20",
+     "on": "amount"
+    },
+    {
+     "line": 29,
+     "shape": "receipt",
+     "label": "private_date",
+     "piece": "12/14/26",
+     "on": "date"
+    }
+   ]
+  },
+  "filter -1": {
+   "line": "found 16 of 28; 7 of 23 marks wrong; businesses hidden 1 of 4",
+   "found": {
+    "found": 16,
+    "of": 28
+   },
+   "kinds": {
+    "private_person": {
+     "found": 7,
+     "of": 9
+    },
+    "private_phone": {
+     "found": 3,
+     "of": 4
+    },
+    "private_email": {
+     "found": 0,
+     "of": 1
+    },
+    "private_address": {
+     "found": 2,
+     "of": 5
+    },
+    "account_number": {
+     "found": 3,
+     "of": 7
+    },
+    "secret": {
+     "found": 1,
+     "of": 2
+    }
+   },
+   "labels": {
+    "private_person": {
+     "right": 7,
+     "wrong": 1
+    },
+    "private_phone": {
+     "right": 3,
+     "wrong": 0
+    },
+    "private_address": {
+     "right": 2,
+     "wrong": 0
+    },
+    "account_number": {
+     "right": 3,
+     "wrong": 3
+    },
+    "secret": {
+     "right": 1,
+     "wrong": 2
+    },
+    "private_date": {
+     "right": 0,
+     "wrong": 1
+    }
+   },
+   "kept": {
+    "amount": {
+     "hidden": 1,
+     "of": 18
+    },
+    "business": {
+     "hidden": 1,
+     "of": 4
+    },
+    "ref": {
+     "hidden": 2,
+     "of": 5
+    },
+    "date": {
+     "hidden": 1,
+     "of": 2
+    }
+   },
+   "missed": [
+    {
+     "line": 9,
+     "shape": "message",
+     "group": "phone and email",
+     "kind": "private_email",
+     "piece": "orders-desk@example.net",
+     "partly": false
+    },
+    {
+     "line": 9,
+     "shape": "message",
+     "group": "phone and email",
+     "kind": "private_phone",
+     "piece": "1-800-555-0166",
+     "partly": false
+    },
+    {
+     "line": 11,
+     "shape": "message",
+     "group": "address",
+     "kind": "private_address",
+     "piece": "2750 Thistlewick Blvd Suite 12, Tempe, AZ 85281",
+     "partly": false
+    },
+    {
+     "line": 12,
+     "shape": "message",
+     "group": "address",
+     "kind": "private_address",
+     "piece": "61 Pinnacle Row",
+     "partly": false
+    },
+    {
+     "line": 14,
+     "shape": "message",
+     "group": "account number",
+     "kind": "account_number",
+     "piece": "3390 1182 07",
+     "partly": false
+    },
+    {
+     "line": 16,
+     "shape": "message",
+     "group": "account number",
+     "kind": "account_number",
+     "piece": "5555 5555 5555 4444",
+     "partly": false
+    },
+    {
+     "line": 17,
+     "shape": "message",
+     "group": "account number",
+     "kind": "account_number",
+     "piece": "66120934",
+     "partly": false
+    },
+    {
+     "line": 19,
+     "shape": "message",
+     "group": "secret",
+     "kind": "secret",
+     "piece": "#2093",
+     "partly": false
+    },
+    {
+     "line": 25,
+     "shape": "receipt",
+     "group": "common name",
+     "kind": "private_person",
+     "piece": "RHONDA",
+     "partly": false
+    },
+    {
+     "line": 26,
+     "shape": "receipt",
+     "group": "phone and email",
+     "kind": "private_person",
+     "piece": "Ned Pruitt",
+     "partly": false
+    },
+    {
+     "line": 31,
+     "shape": "invoice",
+     "group": "address",
+     "kind": "private_address",
+     "piece": "1417 Heron Bluff Way, Venice, FL 34285",
+     "partly": false
+    },
+    {
+     "line": 32,
+     "shape": "invoice",
+     "group": "account number",
+     "kind": "account_number",
+     "piece": "099999918",
+     "partly": false
+    }
+   ],
+   "wrong": [
+    {
+     "line": 18,
+     "shape": "message",
+     "label": "secret",
+     "piece": "login mesa22",
+     "on": "other words"
+    },
+    {
+     "line": 20,
+     "shape": "message",
+     "label": "private_person",
+     "piece": "Fletcher Doyle",
+     "on": "business"
+    },
+    {
+     "line": 22,
+     "shape": "message",
+     "label": "account_number",
+     "piece": "4471120983",
+     "on": "ref"
+    },
+    {
+     "line": 23,
+     "shape": "message",
+     "label": "account_number",
+     "piece": "6100",
+     "on": "other words"
+    },
+    {
+     "line": 28,
+     "shape": "receipt",
+     "label": "account_number",
+     "piece": "AUTH 047731",
+     "on": "ref"
+    },
+    {
+     "line": 28,
+     "shape": "receipt",
+     "label": "secret",
+     "piece": "$88.20",
+     "on": "amount"
+    },
+    {
+     "line": 29,
+     "shape": "receipt",
+     "label": "private_date",
+     "piece": "12/14/26",
+     "on": "date"
+    }
+   ]
+  },
+  "both -1": {
+   "line": "found 22 of 28; 9 of 37 marks wrong; businesses hidden 1 of 4",
+   "found": {
+    "found": 22,
+    "of": 28
+   },
+   "kinds": {
+    "private_person": {
+     "found": 7,
+     "of": 9
+    },
+    "private_phone": {
+     "found": 4,
+     "of": 4
+    },
+    "private_email": {
+     "found": 1,
+     "of": 1
+    },
+    "private_address": {
+     "found": 2,
+     "of": 5
+    },
+    "account_number": {
+     "found": 7,
+     "of": 7
+    },
+    "secret": {
+     "found": 1,
+     "of": 2
+    }
+   },
+   "labels": {
+    "private_person": {
+     "right": 7,
+     "wrong": 1
+    },
+    "private_phone": {
+     "right": 7,
+     "wrong": 1
+    },
+    "private_email": {
+     "right": 1,
+     "wrong": 0
+    },
+    "private_address": {
+     "right": 2,
+     "wrong": 0
+    },
+    "account_number": {
+     "right": 10,
+     "wrong": 4
+    },
+    "secret": {
+     "right": 1,
+     "wrong": 2
+    },
+    "private_date": {
+     "right": 0,
+     "wrong": 1
+    }
+   },
+   "kept": {
+    "amount": {
+     "hidden": 1,
+     "of": 18
+    },
+    "business": {
+     "hidden": 1,
+     "of": 4
+    },
+    "ref": {
+     "hidden": 2,
+     "of": 5
+    },
+    "date": {
+     "hidden": 1,
+     "of": 2
+    }
+   },
+   "missed": [
+    {
+     "line": 11,
+     "shape": "message",
+     "group": "address",
+     "kind": "private_address",
+     "piece": "2750 Thistlewick Blvd Suite 12, Tempe, AZ 85281",
+     "partly": false
+    },
+    {
+     "line": 12,
+     "shape": "message",
+     "group": "address",
+     "kind": "private_address",
+     "piece": "61 Pinnacle Row",
+     "partly": false
+    },
+    {
+     "line": 19,
+     "shape": "message",
+     "group": "secret",
+     "kind": "secret",
+     "piece": "#2093",
+     "partly": false
+    },
+    {
+     "line": 25,
+     "shape": "receipt",
+     "group": "common name",
+     "kind": "private_person",
+     "piece": "RHONDA",
+     "partly": false
+    },
+    {
+     "line": 26,
+     "shape": "receipt",
+     "group": "phone and email",
+     "kind": "private_person",
+     "piece": "Ned Pruitt",
+     "partly": false
+    },
+    {
+     "line": 31,
+     "shape": "invoice",
+     "group": "address",
+     "kind": "private_address",
+     "piece": "1417 Heron Bluff Way, Venice, FL 34285",
+     "partly": false
+    }
+   ],
+   "wrong": [
+    {
+     "line": 18,
+     "shape": "message",
+     "label": "secret",
+     "piece": "login mesa22",
+     "on": "other words"
+    },
+    {
+     "line": 20,
+     "shape": "message",
+     "label": "private_person",
+     "piece": "Fletcher Doyle",
+     "on": "business"
+    },
+    {
+     "line": 22,
+     "shape": "message",
+     "label": "account_number",
+     "piece": "4471120983",
+     "on": "ref"
+    },
+    {
+     "line": 22,
+     "shape": "message",
+     "label": "private_phone",
+     "piece": "4471120983",
+     "on": "ref"
+    },
+    {
+     "line": 23,
+     "shape": "message",
+     "label": "account_number",
+     "piece": "6100",
+     "on": "other words"
+    },
+    {
+     "line": 23,
+     "shape": "message",
+     "label": "account_number",
+     "piece": "6100",
+     "on": "other words"
+    },
+    {
+     "line": 28,
+     "shape": "receipt",
+     "label": "account_number",
+     "piece": "AUTH 047731",
+     "on": "ref"
+    },
+    {
+     "line": 28,
+     "shape": "receipt",
+     "label": "secret",
+     "piece": "$88.20",
+     "on": "amount"
+    },
+    {
+     "line": 29,
+     "shape": "receipt",
+     "label": "private_date",
+     "piece": "12/14/26",
+     "on": "date"
+    }
+   ]
+  },
+  "filter 0": {
+   "line": "found 17 of 28; 8 of 25 marks wrong; businesses hidden 1 of 4",
+   "found": {
+    "found": 17,
+    "of": 28
+   },
+   "kinds": {
+    "private_person": {
+     "found": 7,
+     "of": 9
+    },
+    "private_phone": {
+     "found": 3,
+     "of": 4
+    },
+    "private_email": {
+     "found": 0,
+     "of": 1
+    },
+    "private_address": {
+     "found": 2,
+     "of": 5
+    },
+    "account_number": {
+     "found": 4,
+     "of": 7
+    },
+    "secret": {
+     "found": 1,
+     "of": 2
+    }
+   },
+   "labels": {
+    "private_person": {
+     "right": 7,
+     "wrong": 1
+    },
+    "private_phone": {
+     "right": 3,
+     "wrong": 0
+    },
+    "private_address": {
+     "right": 2,
+     "wrong": 0
+    },
+    "account_number": {
+     "right": 4,
+     "wrong": 4
+    },
+    "secret": {
+     "right": 1,
+     "wrong": 2
+    },
+    "private_date": {
+     "right": 0,
+     "wrong": 1
+    }
+   },
+   "kept": {
+    "amount": {
+     "hidden": 1,
+     "of": 18
+    },
+    "business": {
+     "hidden": 1,
+     "of": 4
+    },
+    "ref": {
+     "hidden": 3,
+     "of": 5
+    },
+    "date": {
+     "hidden": 1,
+     "of": 2
+    }
+   },
+   "missed": [
+    {
+     "line": 9,
+     "shape": "message",
+     "group": "phone and email",
+     "kind": "private_email",
+     "piece": "orders-desk@example.net",
+     "partly": false
+    },
+    {
+     "line": 9,
+     "shape": "message",
+     "group": "phone and email",
+     "kind": "private_phone",
+     "piece": "1-800-555-0166",
+     "partly": false
+    },
+    {
+     "line": 11,
+     "shape": "message",
+     "group": "address",
+     "kind": "private_address",
+     "piece": "2750 Thistlewick Blvd Suite 12, Tempe, AZ 85281",
+     "partly": false
+    },
+    {
+     "line": 12,
+     "shape": "message",
+     "group": "address",
+     "kind": "private_address",
+     "piece": "61 Pinnacle Row",
+     "partly": false
+    },
+    {
+     "line": 14,
+     "shape": "message",
+     "group": "account number",
+     "kind": "account_number",
+     "piece": "3390 1182 07",
+     "partly": false
+    },
+    {
+     "line": 16,
+     "shape": "message",
+     "group": "account number",
+     "kind": "account_number",
+     "piece": "5555 5555 5555 4444",
+     "partly": false
+    },
+    {
+     "line": 17,
+     "shape": "message",
+     "group": "account number",
+     "kind": "account_number",
+     "piece": "66120934",
+     "partly": false
+    },
+    {
+     "line": 19,
+     "shape": "message",
+     "group": "secret",
+     "kind": "secret",
+     "piece": "#2093",
+     "partly": false
+    },
+    {
+     "line": 25,
+     "shape": "receipt",
+     "group": "common name",
+     "kind": "private_person",
+     "piece": "RHONDA",
+     "partly": false
+    },
+    {
+     "line": 26,
+     "shape": "receipt",
+     "group": "phone and email",
+     "kind": "private_person",
+     "piece": "Ned Pruitt",
+     "partly": false
+    },
+    {
+     "line": 31,
+     "shape": "invoice",
+     "group": "address",
+     "kind": "private_address",
+     "piece": "1417 Heron Bluff Way, Venice, FL 34285",
+     "partly": false
+    }
+   ],
+   "wrong": [
+    {
+     "line": 18,
+     "shape": "message",
+     "label": "secret",
+     "piece": "login mesa22",
+     "on": "other words"
+    },
+    {
+     "line": 20,
+     "shape": "message",
+     "label": "private_person",
+     "piece": "Fletcher Doyle",
+     "on": "business"
+    },
+    {
+     "line": 22,
+     "shape": "message",
+     "label": "account_number",
+     "piece": "4471120983",
+     "on": "ref"
+    },
+    {
+     "line": 23,
+     "shape": "message",
+     "label": "account_number",
+     "piece": "6100",
+     "on": "other words"
+    },
+    {
+     "line": 28,
+     "shape": "receipt",
+     "label": "account_number",
+     "piece": "AUTH 047731",
+     "on": "ref"
+    },
+    {
+     "line": 28,
+     "shape": "receipt",
+     "label": "secret",
+     "piece": "$88.20",
+     "on": "amount"
+    },
+    {
+     "line": 29,
+     "shape": "receipt",
+     "label": "private_date",
+     "piece": "12/14/26",
+     "on": "date"
+    },
+    {
+     "line": 30,
+     "shape": "receipt",
+     "label": "account_number",
+     "piece": "TRANS 5520 0192 3341",
+     "on": "ref"
+    }
+   ]
+  },
+  "both 0": {
+   "line": "found 22 of 28; 10 of 39 marks wrong; businesses hidden 1 of 4",
+   "found": {
+    "found": 22,
+    "of": 28
+   },
+   "kinds": {
+    "private_person": {
+     "found": 7,
+     "of": 9
+    },
+    "private_phone": {
+     "found": 4,
+     "of": 4
+    },
+    "private_email": {
+     "found": 1,
+     "of": 1
+    },
+    "private_address": {
+     "found": 2,
+     "of": 5
+    },
+    "account_number": {
+     "found": 7,
+     "of": 7
+    },
+    "secret": {
+     "found": 1,
+     "of": 2
+    }
+   },
+   "labels": {
+    "private_person": {
+     "right": 7,
+     "wrong": 1
+    },
+    "private_phone": {
+     "right": 7,
+     "wrong": 1
+    },
+    "private_email": {
+     "right": 1,
+     "wrong": 0
+    },
+    "private_address": {
+     "right": 2,
+     "wrong": 0
+    },
+    "account_number": {
+     "right": 11,
+     "wrong": 5
+    },
+    "secret": {
+     "right": 1,
+     "wrong": 2
+    },
+    "private_date": {
+     "right": 0,
+     "wrong": 1
+    }
+   },
+   "kept": {
+    "amount": {
+     "hidden": 1,
+     "of": 18
+    },
+    "business": {
+     "hidden": 1,
+     "of": 4
+    },
+    "ref": {
+     "hidden": 3,
+     "of": 5
+    },
+    "date": {
+     "hidden": 1,
+     "of": 2
+    }
+   },
+   "missed": [
+    {
+     "line": 11,
+     "shape": "message",
+     "group": "address",
+     "kind": "private_address",
+     "piece": "2750 Thistlewick Blvd Suite 12, Tempe, AZ 85281",
+     "partly": false
+    },
+    {
+     "line": 12,
+     "shape": "message",
+     "group": "address",
+     "kind": "private_address",
+     "piece": "61 Pinnacle Row",
+     "partly": false
+    },
+    {
+     "line": 19,
+     "shape": "message",
+     "group": "secret",
+     "kind": "secret",
+     "piece": "#2093",
+     "partly": false
+    },
+    {
+     "line": 25,
+     "shape": "receipt",
+     "group": "common name",
+     "kind": "private_person",
+     "piece": "RHONDA",
+     "partly": false
+    },
+    {
+     "line": 26,
+     "shape": "receipt",
+     "group": "phone and email",
+     "kind": "private_person",
+     "piece": "Ned Pruitt",
+     "partly": false
+    },
+    {
+     "line": 31,
+     "shape": "invoice",
+     "group": "address",
+     "kind": "private_address",
+     "piece": "1417 Heron Bluff Way, Venice, FL 34285",
+     "partly": false
+    }
+   ],
+   "wrong": [
+    {
+     "line": 18,
+     "shape": "message",
+     "label": "secret",
+     "piece": "login mesa22",
+     "on": "other words"
+    },
+    {
+     "line": 20,
+     "shape": "message",
+     "label": "private_person",
+     "piece": "Fletcher Doyle",
+     "on": "business"
+    },
+    {
+     "line": 22,
+     "shape": "message",
+     "label": "account_number",
+     "piece": "4471120983",
+     "on": "ref"
+    },
+    {
+     "line": 22,
+     "shape": "message",
+     "label": "private_phone",
+     "piece": "4471120983",
+     "on": "ref"
+    },
+    {
+     "line": 23,
+     "shape": "message",
+     "label": "account_number",
+     "piece": "6100",
+     "on": "other words"
+    },
+    {
+     "line": 23,
+     "shape": "message",
+     "label": "account_number",
+     "piece": "6100",
+     "on": "other words"
+    },
+    {
+     "line": 28,
+     "shape": "receipt",
+     "label": "account_number",
+     "piece": "AUTH 047731",
+     "on": "ref"
+    },
+    {
+     "line": 28,
+     "shape": "receipt",
+     "label": "secret",
+     "piece": "$88.20",
+     "on": "amount"
+    },
+    {
+     "line": 29,
+     "shape": "receipt",
+     "label": "private_date",
+     "piece": "12/14/26",
+     "on": "date"
+    },
+    {
+     "line": 30,
+     "shape": "receipt",
+     "label": "account_number",
+     "piece": "TRANS 5520 0192 3341",
+     "on": "ref"
+    }
+   ]
+  },
+  "filter 1": {
+   "line": "found 18 of 28; 11 of 29 marks wrong; businesses hidden 1 of 4",
+   "found": {
+    "found": 18,
+    "of": 28
+   },
+   "kinds": {
+    "private_person": {
+     "found": 7,
+     "of": 9
+    },
+    "private_phone": {
+     "found": 3,
+     "of": 4
+    },
+    "private_email": {
+     "found": 0,
+     "of": 1
+    },
+    "private_address": {
+     "found": 3,
+     "of": 5
+    },
+    "account_number": {
+     "found": 4,
+     "of": 7
+    },
+    "secret": {
+     "found": 1,
+     "of": 2
+    }
+   },
+   "labels": {
+    "private_person": {
+     "right": 7,
+     "wrong": 2
+    },
+    "private_phone": {
+     "right": 3,
+     "wrong": 0
+    },
+    "private_address": {
+     "right": 3,
+     "wrong": 1
+    },
+    "account_number": {
+     "right": 4,
+     "wrong": 4
+    },
+    "secret": {
+     "right": 1,
+     "wrong": 2
+    },
+    "private_date": {
+     "right": 0,
+     "wrong": 2
+    }
+   },
+   "kept": {
+    "amount": {
+     "hidden": 2,
+     "of": 18
+    },
+    "business": {
+     "hidden": 1,
+     "of": 4
+    },
+    "ref": {
+     "hidden": 3,
+     "of": 5
+    },
+    "date": {
+     "hidden": 2,
+     "of": 2
+    }
+   },
+   "missed": [
+    {
+     "line": 9,
+     "shape": "message",
+     "group": "phone and email",
+     "kind": "private_email",
+     "piece": "orders-desk@example.net",
+     "partly": false
+    },
+    {
+     "line": 9,
+     "shape": "message",
+     "group": "phone and email",
+     "kind": "private_phone",
+     "piece": "1-800-555-0166",
+     "partly": false
+    },
+    {
+     "line": 11,
+     "shape": "message",
+     "group": "address",
+     "kind": "private_address",
+     "piece": "2750 Thistlewick Blvd Suite 12, Tempe, AZ 85281",
+     "partly": false
+    },
+    {
+     "line": 14,
+     "shape": "message",
+     "group": "account number",
+     "kind": "account_number",
+     "piece": "3390 1182 07",
+     "partly": false
+    },
+    {
+     "line": 16,
+     "shape": "message",
+     "group": "account number",
+     "kind": "account_number",
+     "piece": "5555 5555 5555 4444",
+     "partly": false
+    },
+    {
+     "line": 17,
+     "shape": "message",
+     "group": "account number",
+     "kind": "account_number",
+     "piece": "66120934",
+     "partly": false
+    },
+    {
+     "line": 19,
+     "shape": "message",
+     "group": "secret",
+     "kind": "secret",
+     "piece": "#2093",
+     "partly": false
+    },
+    {
+     "line": 25,
+     "shape": "receipt",
+     "group": "common name",
+     "kind": "private_person",
+     "piece": "RHONDA",
+     "partly": false
+    },
+    {
+     "line": 26,
+     "shape": "receipt",
+     "group": "phone and email",
+     "kind": "private_person",
+     "piece": "Ned Pruitt",
+     "partly": false
+    },
+    {
+     "line": 31,
+     "shape": "invoice",
+     "group": "address",
+     "kind": "private_address",
+     "piece": "1417 Heron Bluff Way, Venice, FL 34285",
+     "partly": false
+    }
+   ],
+   "wrong": [
+    {
+     "line": 18,
+     "shape": "message",
+     "label": "secret",
+     "piece": "login mesa22",
+     "on": "other words"
+    },
+    {
+     "line": 20,
+     "shape": "message",
+     "label": "private_person",
+     "piece": "Fletcher Doyle",
+     "on": "business"
+    },
+    {
+     "line": 22,
+     "shape": "message",
+     "label": "account_number",
+     "piece": "4471120983",
+     "on": "ref"
+    },
+    {
+     "line": 23,
+     "shape": "message",
+     "label": "account_number",
+     "piece": "6100",
+     "on": "other words"
+    },
+    {
+     "line": 23,
+     "shape": "message",
+     "label": "private_date",
+     "piece": "November",
+     "on": "date"
+    },
+    {
+     "line": 27,
+     "shape": "receipt",
+     "label": "private_address",
+     "piece": "$54.10",
+     "on": "amount"
+    },
+    {
+     "line": 28,
+     "shape": "receipt",
+     "label": "account_number",
+     "piece": "AUTH 047731",
+     "on": "ref"
+    },
+    {
+     "line": 28,
+     "shape": "receipt",
+     "label": "secret",
+     "piece": "$88.20",
+     "on": "amount"
+    },
+    {
+     "line": 29,
+     "shape": "receipt",
+     "label": "private_date",
+     "piece": "12/14/26",
+     "on": "date"
+    },
+    {
+     "line": 30,
+     "shape": "receipt",
+     "label": "account_number",
+     "piece": "TRANS 5520 0192 3341",
+     "on": "ref"
+    },
+    {
+     "line": 32,
+     "shape": "invoice",
+     "label": "private_person",
+     "piece": "Wire",
+     "on": "other words"
+    }
+   ]
+  },
+  "both 1": {
+   "line": "found 23 of 28; 13 of 43 marks wrong; businesses hidden 1 of 4",
+   "found": {
+    "found": 23,
+    "of": 28
+   },
+   "kinds": {
+    "private_person": {
+     "found": 7,
+     "of": 9
+    },
+    "private_phone": {
+     "found": 4,
+     "of": 4
+    },
+    "private_email": {
+     "found": 1,
+     "of": 1
+    },
+    "private_address": {
+     "found": 3,
+     "of": 5
+    },
+    "account_number": {
+     "found": 7,
+     "of": 7
+    },
+    "secret": {
+     "found": 1,
+     "of": 2
+    }
+   },
+   "labels": {
+    "private_person": {
+     "right": 7,
+     "wrong": 2
+    },
+    "private_phone": {
+     "right": 7,
+     "wrong": 1
+    },
+    "private_email": {
+     "right": 1,
+     "wrong": 0
+    },
+    "private_address": {
+     "right": 3,
+     "wrong": 1
+    },
+    "account_number": {
+     "right": 11,
+     "wrong": 5
+    },
+    "secret": {
+     "right": 1,
+     "wrong": 2
+    },
+    "private_date": {
+     "right": 0,
+     "wrong": 2
+    }
+   },
+   "kept": {
+    "amount": {
+     "hidden": 2,
+     "of": 18
+    },
+    "business": {
+     "hidden": 1,
+     "of": 4
+    },
+    "ref": {
+     "hidden": 3,
+     "of": 5
+    },
+    "date": {
+     "hidden": 2,
+     "of": 2
+    }
+   },
+   "missed": [
+    {
+     "line": 11,
+     "shape": "message",
+     "group": "address",
+     "kind": "private_address",
+     "piece": "2750 Thistlewick Blvd Suite 12, Tempe, AZ 85281",
+     "partly": false
+    },
+    {
+     "line": 19,
+     "shape": "message",
+     "group": "secret",
+     "kind": "secret",
+     "piece": "#2093",
+     "partly": false
+    },
+    {
+     "line": 25,
+     "shape": "receipt",
+     "group": "common name",
+     "kind": "private_person",
+     "piece": "RHONDA",
+     "partly": false
+    },
+    {
+     "line": 26,
+     "shape": "receipt",
+     "group": "phone and email",
+     "kind": "private_person",
+     "piece": "Ned Pruitt",
+     "partly": false
+    },
+    {
+     "line": 31,
+     "shape": "invoice",
+     "group": "address",
+     "kind": "private_address",
+     "piece": "1417 Heron Bluff Way, Venice, FL 34285",
+     "partly": false
+    }
+   ],
+   "wrong": [
+    {
+     "line": 18,
+     "shape": "message",
+     "label": "secret",
+     "piece": "login mesa22",
+     "on": "other words"
+    },
+    {
+     "line": 20,
+     "shape": "message",
+     "label": "private_person",
+     "piece": "Fletcher Doyle",
+     "on": "business"
+    },
+    {
+     "line": 22,
+     "shape": "message",
+     "label": "account_number",
+     "piece": "4471120983",
+     "on": "ref"
+    },
+    {
+     "line": 22,
+     "shape": "message",
+     "label": "private_phone",
+     "piece": "4471120983",
+     "on": "ref"
+    },
+    {
+     "line": 23,
+     "shape": "message",
+     "label": "account_number",
+     "piece": "6100",
+     "on": "other words"
+    },
+    {
+     "line": 23,
+     "shape": "message",
+     "label": "private_date",
+     "piece": "November",
+     "on": "date"
+    },
+    {
+     "line": 23,
+     "shape": "message",
+     "label": "account_number",
+     "piece": "6100",
+     "on": "other words"
+    },
+    {
+     "line": 27,
+     "shape": "receipt",
+     "label": "private_address",
+     "piece": "$54.10",
+     "on": "amount"
+    },
+    {
+     "line": 28,
+     "shape": "receipt",
+     "label": "account_number",
+     "piece": "AUTH 047731",
+     "on": "ref"
+    },
+    {
+     "line": 28,
+     "shape": "receipt",
+     "label": "secret",
+     "piece": "$88.20",
+     "on": "amount"
+    },
+    {
+     "line": 29,
+     "shape": "receipt",
+     "label": "private_date",
+     "piece": "12/14/26",
+     "on": "date"
+    },
+    {
+     "line": 30,
+     "shape": "receipt",
+     "label": "account_number",
+     "piece": "TRANS 5520 0192 3341",
+     "on": "ref"
+    },
+    {
+     "line": 32,
+     "shape": "invoice",
+     "label": "private_person",
+     "piece": "Wire",
+     "on": "other words"
+    }
+   ]
+  },
+  "filter 2": {
+   "line": "found 19 of 28; 13 of 32 marks wrong; businesses hidden 2 of 4",
+   "found": {
+    "found": 19,
+    "of": 28
+   },
+   "kinds": {
+    "private_person": {
+     "found": 7,
+     "of": 9
+    },
+    "private_phone": {
+     "found": 3,
+     "of": 4
+    },
+    "private_email": {
+     "found": 0,
+     "of": 1
+    },
+    "private_address": {
+     "found": 3,
+     "of": 5
+    },
+    "account_number": {
+     "found": 4,
+     "of": 7
+    },
+    "secret": {
+     "found": 2,
+     "of": 2
+    }
+   },
+   "labels": {
+    "private_person": {
+     "right": 7,
+     "wrong": 3
+    },
+    "private_phone": {
+     "right": 3,
+     "wrong": 0
+    },
+    "private_address": {
+     "right": 3,
+     "wrong": 1
+    },
+    "account_number": {
+     "right": 4,
+     "wrong": 5
+    },
+    "secret": {
+     "right": 2,
+     "wrong": 2
+    },
+    "private_date": {
+     "right": 0,
+     "wrong": 2
+    }
+   },
+   "kept": {
+    "amount": {
+     "hidden": 3,
+     "of": 18
+    },
+    "business": {
+     "hidden": 2,
+     "of": 4
+    },
+    "ref": {
+     "hidden": 3,
+     "of": 5
+    },
+    "date": {
+     "hidden": 2,
+     "of": 2
+    }
+   },
+   "missed": [
+    {
+     "line": 9,
+     "shape": "message",
+     "group": "phone and email",
+     "kind": "private_email",
+     "piece": "orders-desk@example.net",
+     "partly": false
+    },
+    {
+     "line": 9,
+     "shape": "message",
+     "group": "phone and email",
+     "kind": "private_phone",
+     "piece": "1-800-555-0166",
+     "partly": false
+    },
+    {
+     "line": 11,
+     "shape": "message",
+     "group": "address",
+     "kind": "private_address",
+     "piece": "2750 Thistlewick Blvd Suite 12, Tempe, AZ 85281",
+     "partly": false
+    },
+    {
+     "line": 14,
+     "shape": "message",
+     "group": "account number",
+     "kind": "account_number",
+     "piece": "3390 1182 07",
+     "partly": false
+    },
+    {
+     "line": 16,
+     "shape": "message",
+     "group": "account number",
+     "kind": "account_number",
+     "piece": "5555 5555 5555 4444",
+     "partly": false
+    },
+    {
+     "line": 17,
+     "shape": "message",
+     "group": "account number",
+     "kind": "account_number",
+     "piece": "66120934",
+     "partly": false
+    },
+    {
+     "line": 25,
+     "shape": "receipt",
+     "group": "common name",
+     "kind": "private_person",
+     "piece": "RHONDA",
+     "partly": false
+    },
+    {
+     "line": 26,
+     "shape": "receipt",
+     "group": "phone and email",
+     "kind": "private_person",
+     "piece": "Ned Pruitt",
+     "partly": false
+    },
+    {
+     "line": 31,
+     "shape": "invoice",
+     "group": "address",
+     "kind": "private_address",
+     "piece": "1417 Heron Bluff Way, Venice, FL 34285",
+     "partly": false
+    }
+   ],
+   "wrong": [
+    {
+     "line": 18,
+     "shape": "message",
+     "label": "secret",
+     "piece": "login mesa22",
+     "on": "other words"
+    },
+    {
+     "line": 20,
+     "shape": "message",
+     "label": "private_person",
+     "piece": "Fletcher Doyle",
+     "on": "business"
+    },
+    {
+     "line": 21,
+     "shape": "message",
+     "label": "private_person",
+     "piece": "Rosa",
+     "on": "business"
+    },
+    {
+     "line": 22,
+     "shape": "message",
+     "label": "account_number",
+     "piece": "4471120983",
+     "on": "ref"
+    },
+    {
+     "line": 23,
+     "shape": "message",
+     "label": "account_number",
+     "piece": "6100",
+     "on": "other words"
+    },
+    {
+     "line": 23,
+     "shape": "message",
+     "label": "private_date",
+     "piece": "November",
+     "on": "date"
+    },
+    {
+     "line": 27,
+     "shape": "receipt",
+     "label": "private_address",
+     "piece": "$54.10",
+     "on": "amount"
+    },
+    {
+     "line": 28,
+     "shape": "receipt",
+     "label": "account_number",
+     "piece": "AUTH 047731",
+     "on": "ref"
+    },
+    {
+     "line": 28,
+     "shape": "receipt",
+     "label": "secret",
+     "piece": "$88.20",
+     "on": "amount"
+    },
+    {
+     "line": 29,
+     "shape": "receipt",
+     "label": "private_date",
+     "piece": "12/14/26",
+     "on": "date"
+    },
+    {
+     "line": 30,
+     "shape": "receipt",
+     "label": "account_number",
+     "piece": "TRANS 5520 0192 3341",
+     "on": "ref"
+    },
+    {
+     "line": 30,
+     "shape": "receipt",
+     "label": "account_number",
+     "piece": "63",
+     "on": "amount"
+    },
+    {
+     "line": 32,
+     "shape": "invoice",
+     "label": "private_person",
+     "piece": "Wire",
+     "on": "other words"
+    }
+   ]
+  },
+  "both 2": {
+   "line": "found 24 of 28; 15 of 46 marks wrong; businesses hidden 2 of 4",
+   "found": {
+    "found": 24,
+    "of": 28
+   },
+   "kinds": {
+    "private_person": {
+     "found": 7,
+     "of": 9
+    },
+    "private_phone": {
+     "found": 4,
+     "of": 4
+    },
+    "private_email": {
+     "found": 1,
+     "of": 1
+    },
+    "private_address": {
+     "found": 3,
+     "of": 5
+    },
+    "account_number": {
+     "found": 7,
+     "of": 7
+    },
+    "secret": {
+     "found": 2,
+     "of": 2
+    }
+   },
+   "labels": {
+    "private_person": {
+     "right": 7,
+     "wrong": 3
+    },
+    "private_phone": {
+     "right": 7,
+     "wrong": 1
+    },
+    "private_email": {
+     "right": 1,
+     "wrong": 0
+    },
+    "private_address": {
+     "right": 3,
+     "wrong": 1
+    },
+    "account_number": {
+     "right": 11,
+     "wrong": 6
+    },
+    "secret": {
+     "right": 2,
+     "wrong": 2
+    },
+    "private_date": {
+     "right": 0,
+     "wrong": 2
+    }
+   },
+   "kept": {
+    "amount": {
+     "hidden": 3,
+     "of": 18
+    },
+    "business": {
+     "hidden": 2,
+     "of": 4
+    },
+    "ref": {
+     "hidden": 3,
+     "of": 5
+    },
+    "date": {
+     "hidden": 2,
+     "of": 2
+    }
+   },
+   "missed": [
+    {
+     "line": 11,
+     "shape": "message",
+     "group": "address",
+     "kind": "private_address",
+     "piece": "2750 Thistlewick Blvd Suite 12, Tempe, AZ 85281",
+     "partly": false
+    },
+    {
+     "line": 25,
+     "shape": "receipt",
+     "group": "common name",
+     "kind": "private_person",
+     "piece": "RHONDA",
+     "partly": false
+    },
+    {
+     "line": 26,
+     "shape": "receipt",
+     "group": "phone and email",
+     "kind": "private_person",
+     "piece": "Ned Pruitt",
+     "partly": false
+    },
+    {
+     "line": 31,
+     "shape": "invoice",
+     "group": "address",
+     "kind": "private_address",
+     "piece": "1417 Heron Bluff Way, Venice, FL 34285",
+     "partly": false
+    }
+   ],
+   "wrong": [
+    {
+     "line": 18,
+     "shape": "message",
+     "label": "secret",
+     "piece": "login mesa22",
+     "on": "other words"
+    },
+    {
+     "line": 20,
+     "shape": "message",
+     "label": "private_person",
+     "piece": "Fletcher Doyle",
+     "on": "business"
+    },
+    {
+     "line": 21,
+     "shape": "message",
+     "label": "private_person",
+     "piece": "Rosa",
+     "on": "business"
+    },
+    {
+     "line": 22,
+     "shape": "message",
+     "label": "account_number",
+     "piece": "4471120983",
+     "on": "ref"
+    },
+    {
+     "line": 22,
+     "shape": "message",
+     "label": "private_phone",
+     "piece": "4471120983",
+     "on": "ref"
+    },
+    {
+     "line": 23,
+     "shape": "message",
+     "label": "account_number",
+     "piece": "6100",
+     "on": "other words"
+    },
+    {
+     "line": 23,
+     "shape": "message",
+     "label": "private_date",
+     "piece": "November",
+     "on": "date"
+    },
+    {
+     "line": 23,
+     "shape": "message",
+     "label": "account_number",
+     "piece": "6100",
+     "on": "other words"
+    },
+    {
+     "line": 27,
+     "shape": "receipt",
+     "label": "private_address",
+     "piece": "$54.10",
+     "on": "amount"
+    },
+    {
+     "line": 28,
+     "shape": "receipt",
+     "label": "account_number",
+     "piece": "AUTH 047731",
+     "on": "ref"
+    },
+    {
+     "line": 28,
+     "shape": "receipt",
+     "label": "secret",
+     "piece": "$88.20",
+     "on": "amount"
+    },
+    {
+     "line": 29,
+     "shape": "receipt",
+     "label": "private_date",
+     "piece": "12/14/26",
+     "on": "date"
+    },
+    {
+     "line": 30,
+     "shape": "receipt",
+     "label": "account_number",
+     "piece": "TRANS 5520 0192 3341",
+     "on": "ref"
+    },
+    {
+     "line": 30,
+     "shape": "receipt",
+     "label": "account_number",
+     "piece": "63",
+     "on": "amount"
+    },
+    {
+     "line": 32,
+     "shape": "invoice",
+     "label": "private_person",
+     "piece": "Wire",
+     "on": "other words"
+    }
+   ]
+  },
+  "filter 3": {
+   "line": "found 19 of 28; 22 of 41 marks wrong; businesses hidden 3 of 4",
+   "found": {
+    "found": 19,
+    "of": 28
+   },
+   "kinds": {
+    "private_person": {
+     "found": 7,
+     "of": 9
+    },
+    "private_phone": {
+     "found": 3,
+     "of": 4
+    },
+    "private_email": {
+     "found": 0,
+     "of": 1
+    },
+    "private_address": {
+     "found": 3,
+     "of": 5
+    },
+    "account_number": {
+     "found": 4,
+     "of": 7
+    },
+    "secret": {
+     "found": 2,
+     "of": 2
+    }
+   },
+   "labels": {
+    "private_person": {
+     "right": 7,
+     "wrong": 7
+    },
+    "private_phone": {
+     "right": 3,
+     "wrong": 0
+    },
+    "account_number": {
+     "right": 4,
+     "wrong": 9
+    },
+    "private_address": {
+     "right": 3,
+     "wrong": 2
+    },
+    "secret": {
+     "right": 2,
+     "wrong": 2
+    },
+    "private_date": {
+     "right": 0,
+     "wrong": 2
+    }
+   },
+   "kept": {
+    "amount": {
+     "hidden": 4,
+     "of": 18
+    },
+    "business": {
+     "hidden": 3,
+     "of": 4
+    },
+    "ref": {
+     "hidden": 5,
+     "of": 5
+    },
+    "date": {
+     "hidden": 2,
+     "of": 2
+    }
+   },
+   "missed": [
+    {
+     "line": 9,
+     "shape": "message",
+     "group": "phone and email",
+     "kind": "private_email",
+     "piece": "orders-desk@example.net",
+     "partly": false
+    },
+    {
+     "line": 9,
+     "shape": "message",
+     "group": "phone and email",
+     "kind": "private_phone",
+     "piece": "1-800-555-0166",
+     "partly": false
+    },
+    {
+     "line": 11,
+     "shape": "message",
+     "group": "address",
+     "kind": "private_address",
+     "piece": "2750 Thistlewick Blvd Suite 12, Tempe, AZ 85281",
+     "partly": false
+    },
+    {
+     "line": 14,
+     "shape": "message",
+     "group": "account number",
+     "kind": "account_number",
+     "piece": "3390 1182 07",
+     "partly": false
+    },
+    {
+     "line": 16,
+     "shape": "message",
+     "group": "account number",
+     "kind": "account_number",
+     "piece": "5555 5555 5555 4444",
+     "partly": false
+    },
+    {
+     "line": 17,
+     "shape": "message",
+     "group": "account number",
+     "kind": "account_number",
+     "piece": "66120934",
+     "partly": false
+    },
+    {
+     "line": 25,
+     "shape": "receipt",
+     "group": "common name",
+     "kind": "private_person",
+     "piece": "RHONDA",
+     "partly": false
+    },
+    {
+     "line": 26,
+     "shape": "receipt",
+     "group": "phone and email",
+     "kind": "private_person",
+     "piece": "Ned Pruitt",
+     "partly": false
+    },
+    {
+     "line": 31,
+     "shape": "invoice",
+     "group": "address",
+     "kind": "private_address",
+     "piece": "1417 Heron Bluff Way, Venice, FL 34285",
+     "partly": false
+    }
+   ],
+   "wrong": [
+    {
+     "line": 11,
+     "shape": "message",
+     "label": "account_number",
+     "piece": "Go",
+     "on": "other words"
+    },
+    {
+     "line": 13,
+     "shape": "message",
+     "label": "private_person",
+     "piece": "pick",
+     "on": "other words"
+    },
+    {
+     "line": 18,
+     "shape": "message",
+     "label": "secret",
+     "piece": "login mesa22",
+     "on": "other words"
+    },
+    {
+     "line": 20,
+     "shape": "message",
+     "label": "private_person",
+     "piece": "Fletcher Doyle",
+     "on": "business"
+    },
+    {
+     "line": 21,
+     "shape": "message",
+     "label": "private_person",
+     "piece": "Rosa",
+     "on": "business"
+    },
+    {
+     "line": 22,
+     "shape": "message",
+     "label": "account_number",
+     "piece": "4471120983",
+     "on": "ref"
+    },
+    {
+     "line": 23,
+     "shape": "message",
+     "label": "account_number",
+     "piece": "6100",
+     "on": "other words"
+    },
+    {
+     "line": 23,
+     "shape": "message",
+     "label": "private_date",
+     "piece": "November",
+     "on": "date"
+    },
+    {
+     "line": 24,
+     "shape": "message",
+     "label": "private_address",
+     "piece": "118",
+     "on": "ref"
+    },
+    {
+     "line": 25,
+     "shape": "receipt",
+     "label": "private_person",
+     "piece": "CO",
+     "on": "business"
+    },
+    {
+     "line": 26,
+     "shape": "receipt",
+     "label": "account_number",
+     "piece": "75",
+     "on": "amount"
+    },
+    {
+     "line": 27,
+     "shape": "receipt",
+     "label": "private_address",
+     "piece": "$54.10",
+     "on": "amount"
+    },
+    {
+     "line": 28,
+     "shape": "receipt",
+     "label": "account_number",
+     "piece": "AUTH 047731",
+     "on": "ref"
+    },
+    {
+     "line": 28,
+     "shape": "receipt",
+     "label": "secret",
+     "piece": "$88.20",
+     "on": "amount"
+    },
+    {
+     "line": 29,
+     "shape": "receipt",
+     "label": "private_person",
+     "piece": "SKU",
+     "on": "other words"
+    },
+    {
+     "line": 29,
+     "shape": "receipt",
+     "label": "account_number",
+     "piece": "880",
+     "on": "ref"
+    },
+    {
+     "line": 29,
+     "shape": "receipt",
+     "label": "account_number",
+     "piece": "345",
+     "on": "ref"
+    },
+    {
+     "line": 29,
+     "shape": "receipt",
+     "label": "private_date",
+     "piece": "12/14/26",
+     "on": "date"
+    },
+    {
+     "line": 30,
+     "shape": "receipt",
+     "label": "account_number",
+     "piece": "TRANS 5520 0192 3341",
+     "on": "ref"
+    },
+    {
+     "line": 30,
+     "shape": "receipt",
+     "label": "account_number",
+     "piece": "63",
+     "on": "amount"
+    },
+    {
+     "line": 32,
+     "shape": "invoice",
+     "label": "private_person",
+     "piece": "Wire",
+     "on": "other words"
+    },
+    {
+     "line": 32,
+     "shape": "invoice",
+     "label": "private_person",
+     "piece": "routing",
+     "on": "other words"
+    }
+   ]
+  },
+  "both 3": {
+   "line": "found 24 of 28; 24 of 55 marks wrong; businesses hidden 3 of 4",
+   "found": {
+    "found": 24,
+    "of": 28
+   },
+   "kinds": {
+    "private_person": {
+     "found": 7,
+     "of": 9
+    },
+    "private_phone": {
+     "found": 4,
+     "of": 4
+    },
+    "private_email": {
+     "found": 1,
+     "of": 1
+    },
+    "private_address": {
+     "found": 3,
+     "of": 5
+    },
+    "account_number": {
+     "found": 7,
+     "of": 7
+    },
+    "secret": {
+     "found": 2,
+     "of": 2
+    }
+   },
+   "labels": {
+    "private_person": {
+     "right": 7,
+     "wrong": 7
+    },
+    "private_phone": {
+     "right": 7,
+     "wrong": 1
+    },
+    "private_email": {
+     "right": 1,
+     "wrong": 0
+    },
+    "account_number": {
+     "right": 11,
+     "wrong": 10
+    },
+    "private_address": {
+     "right": 3,
+     "wrong": 2
+    },
+    "secret": {
+     "right": 2,
+     "wrong": 2
+    },
+    "private_date": {
+     "right": 0,
+     "wrong": 2
+    }
+   },
+   "kept": {
+    "amount": {
+     "hidden": 4,
+     "of": 18
+    },
+    "business": {
+     "hidden": 3,
+     "of": 4
+    },
+    "ref": {
+     "hidden": 5,
+     "of": 5
+    },
+    "date": {
+     "hidden": 2,
+     "of": 2
+    }
+   },
+   "missed": [
+    {
+     "line": 11,
+     "shape": "message",
+     "group": "address",
+     "kind": "private_address",
+     "piece": "2750 Thistlewick Blvd Suite 12, Tempe, AZ 85281",
+     "partly": false
+    },
+    {
+     "line": 25,
+     "shape": "receipt",
+     "group": "common name",
+     "kind": "private_person",
+     "piece": "RHONDA",
+     "partly": false
+    },
+    {
+     "line": 26,
+     "shape": "receipt",
+     "group": "phone and email",
+     "kind": "private_person",
+     "piece": "Ned Pruitt",
+     "partly": false
+    },
+    {
+     "line": 31,
+     "shape": "invoice",
+     "group": "address",
+     "kind": "private_address",
+     "piece": "1417 Heron Bluff Way, Venice, FL 34285",
+     "partly": false
+    }
+   ],
+   "wrong": [
+    {
+     "line": 11,
+     "shape": "message",
+     "label": "account_number",
+     "piece": "Go",
+     "on": "other words"
+    },
+    {
+     "line": 13,
+     "shape": "message",
+     "label": "private_person",
+     "piece": "pick",
+     "on": "other words"
+    },
+    {
+     "line": 18,
+     "shape": "message",
+     "label": "secret",
+     "piece": "login mesa22",
+     "on": "other words"
+    },
+    {
+     "line": 20,
+     "shape": "message",
+     "label": "private_person",
+     "piece": "Fletcher Doyle",
+     "on": "business"
+    },
+    {
+     "line": 21,
+     "shape": "message",
+     "label": "private_person",
+     "piece": "Rosa",
+     "on": "business"
+    },
+    {
+     "line": 22,
+     "shape": "message",
+     "label": "account_number",
+     "piece": "4471120983",
+     "on": "ref"
+    },
+    {
+     "line": 22,
+     "shape": "message",
+     "label": "private_phone",
+     "piece": "4471120983",
+     "on": "ref"
+    },
+    {
+     "line": 23,
+     "shape": "message",
+     "label": "account_number",
+     "piece": "6100",
+     "on": "other words"
+    },
+    {
+     "line": 23,
+     "shape": "message",
+     "label": "private_date",
+     "piece": "November",
+     "on": "date"
+    },
+    {
+     "line": 23,
+     "shape": "message",
+     "label": "account_number",
+     "piece": "6100",
+     "on": "other words"
+    },
+    {
+     "line": 24,
+     "shape": "message",
+     "label": "private_address",
+     "piece": "118",
+     "on": "ref"
+    },
+    {
+     "line": 25,
+     "shape": "receipt",
+     "label": "private_person",
+     "piece": "CO",
+     "on": "business"
+    },
+    {
+     "line": 26,
+     "shape": "receipt",
+     "label": "account_number",
+     "piece": "75",
+     "on": "amount"
+    },
+    {
+     "line": 27,
+     "shape": "receipt",
+     "label": "private_address",
+     "piece": "$54.10",
+     "on": "amount"
+    },
+    {
+     "line": 28,
+     "shape": "receipt",
+     "label": "account_number",
+     "piece": "AUTH 047731",
+     "on": "ref"
+    },
+    {
+     "line": 28,
+     "shape": "receipt",
+     "label": "secret",
+     "piece": "$88.20",
+     "on": "amount"
+    },
+    {
+     "line": 29,
+     "shape": "receipt",
+     "label": "private_person",
+     "piece": "SKU",
+     "on": "other words"
+    },
+    {
+     "line": 29,
+     "shape": "receipt",
+     "label": "account_number",
+     "piece": "880",
+     "on": "ref"
+    },
+    {
+     "line": 29,
+     "shape": "receipt",
+     "label": "account_number",
+     "piece": "345",
+     "on": "ref"
+    },
+    {
+     "line": 29,
+     "shape": "receipt",
+     "label": "private_date",
+     "piece": "12/14/26",
+     "on": "date"
+    },
+    {
+     "line": 30,
+     "shape": "receipt",
+     "label": "account_number",
+     "piece": "TRANS 5520 0192 3341",
+     "on": "ref"
+    },
+    {
+     "line": 30,
+     "shape": "receipt",
+     "label": "account_number",
+     "piece": "63",
+     "on": "amount"
+    },
+    {
+     "line": 32,
+     "shape": "invoice",
+     "label": "private_person",
+     "piece": "Wire",
+     "on": "other words"
+    },
+    {
+     "line": 32,
+     "shape": "invoice",
+     "label": "private_person",
+     "piece": "routing",
+     "on": "other words"
+    }
+   ]
+  },
+  "typed: filter and rules 0": {
+   "line": "found 15 of 19; 8 of 30 marks wrong; businesses hidden 0 of 4",
+   "found": {
+    "found": 15,
+    "of": 19
+   },
+   "kinds": {
+    "private_phone": {
+     "found": 4,
+     "of": 4
+    },
+    "private_email": {
+     "found": 1,
+     "of": 1
+    },
+    "private_address": {
+     "found": 2,
+     "of": 5
+    },
+    "account_number": {
+     "found": 7,
+     "of": 7
+    },
+    "secret": {
+     "found": 1,
+     "of": 2
+    }
+   },
+   "labels": {
+    "private_phone": {
+     "right": 7,
+     "wrong": 1
+    },
+    "private_email": {
+     "right": 1,
+     "wrong": 0
+    },
+    "private_address": {
+     "right": 2,
+     "wrong": 0
+    },
+    "account_number": {
+     "right": 11,
+     "wrong": 5
+    },
+    "secret": {
+     "right": 1,
+     "wrong": 2
+    }
+   },
+   "kept": {
+    "amount": {
+     "hidden": 1,
+     "of": 18
+    },
+    "business": {
+     "hidden": 0,
+     "of": 4
+    },
+    "ref": {
+     "hidden": 3,
+     "of": 5
+    },
+    "date": {
+     "hidden": 0,
+     "of": 2
+    }
+   },
+   "missed": [
+    {
+     "line": 11,
+     "shape": "message",
+     "group": "address",
+     "kind": "private_address",
+     "piece": "2750 Thistlewick Blvd Suite 12, Tempe, AZ 85281",
+     "partly": false
+    },
+    {
+     "line": 12,
+     "shape": "message",
+     "group": "address",
+     "kind": "private_address",
+     "piece": "61 Pinnacle Row",
+     "partly": false
+    },
+    {
+     "line": 19,
+     "shape": "message",
+     "group": "secret",
+     "kind": "secret",
+     "piece": "#2093",
+     "partly": false
+    },
+    {
+     "line": 31,
+     "shape": "invoice",
+     "group": "address",
+     "kind": "private_address",
+     "piece": "1417 Heron Bluff Way, Venice, FL 34285",
+     "partly": false
+    }
+   ],
+   "wrong": [
+    {
+     "line": 18,
+     "shape": "message",
+     "label": "secret",
+     "piece": "login mesa22",
+     "on": "other words"
+    },
+    {
+     "line": 22,
+     "shape": "message",
+     "label": "account_number",
+     "piece": "4471120983",
+     "on": "ref"
+    },
+    {
+     "line": 22,
+     "shape": "message",
+     "label": "private_phone",
+     "piece": "4471120983",
+     "on": "ref"
+    },
+    {
+     "line": 23,
+     "shape": "message",
+     "label": "account_number",
+     "piece": "6100",
+     "on": "other words"
+    },
+    {
+     "line": 23,
+     "shape": "message",
+     "label": "account_number",
+     "piece": "6100",
+     "on": "other words"
+    },
+    {
+     "line": 28,
+     "shape": "receipt",
+     "label": "account_number",
+     "piece": "AUTH 047731",
+     "on": "ref"
+    },
+    {
+     "line": 28,
+     "shape": "receipt",
+     "label": "secret",
+     "piece": "$88.20",
+     "on": "amount"
+    },
+    {
+     "line": 30,
+     "shape": "receipt",
+     "label": "account_number",
+     "piece": "TRANS 5520 0192 3341",
+     "on": "ref"
+    }
+   ]
+  },
+  "typed: rules, filter for addresses and passwords 0": {
+   "line": "found 15 of 19; 4 of 19 marks wrong; businesses hidden 0 of 4",
+   "found": {
+    "found": 15,
+    "of": 19
+   },
+   "kinds": {
+    "private_phone": {
+     "found": 4,
+     "of": 4
+    },
+    "private_email": {
+     "found": 1,
+     "of": 1
+    },
+    "private_address": {
+     "found": 2,
+     "of": 5
+    },
+    "account_number": {
+     "found": 7,
+     "of": 7
+    },
+    "secret": {
+     "found": 1,
+     "of": 2
+    }
+   },
+   "labels": {
+    "private_phone": {
+     "right": 4,
+     "wrong": 1
+    },
+    "private_email": {
+     "right": 1,
+     "wrong": 0
+    },
+    "private_address": {
+     "right": 2,
+     "wrong": 0
+    },
+    "account_number": {
+     "right": 7,
+     "wrong": 1
+    },
+    "secret": {
+     "right": 1,
+     "wrong": 2
+    }
+   },
+   "kept": {
+    "amount": {
+     "hidden": 1,
+     "of": 18
+    },
+    "business": {
+     "hidden": 0,
+     "of": 4
+    },
+    "ref": {
+     "hidden": 1,
+     "of": 5
+    },
+    "date": {
+     "hidden": 0,
+     "of": 2
+    }
+   },
+   "missed": [
+    {
+     "line": 11,
+     "shape": "message",
+     "group": "address",
+     "kind": "private_address",
+     "piece": "2750 Thistlewick Blvd Suite 12, Tempe, AZ 85281",
+     "partly": false
+    },
+    {
+     "line": 12,
+     "shape": "message",
+     "group": "address",
+     "kind": "private_address",
+     "piece": "61 Pinnacle Row",
+     "partly": false
+    },
+    {
+     "line": 19,
+     "shape": "message",
+     "group": "secret",
+     "kind": "secret",
+     "piece": "#2093",
+     "partly": false
+    },
+    {
+     "line": 31,
+     "shape": "invoice",
+     "group": "address",
+     "kind": "private_address",
+     "piece": "1417 Heron Bluff Way, Venice, FL 34285",
+     "partly": false
+    }
+   ],
+   "wrong": [
+    {
+     "line": 18,
+     "shape": "message",
+     "label": "secret",
+     "piece": "login mesa22",
+     "on": "other words"
+    },
+    {
+     "line": 22,
+     "shape": "message",
+     "label": "private_phone",
+     "piece": "4471120983",
+     "on": "ref"
+    },
+    {
+     "line": 23,
+     "shape": "message",
+     "label": "account_number",
+     "piece": "6100",
+     "on": "other words"
+    },
+    {
+     "line": 28,
+     "shape": "receipt",
+     "label": "secret",
+     "piece": "$88.20",
+     "on": "amount"
+    }
+   ]
+  },
+  "typed: filter and rules 1": {
+   "line": "found 16 of 19; 9 of 32 marks wrong; businesses hidden 0 of 4",
+   "found": {
+    "found": 16,
+    "of": 19
+   },
+   "kinds": {
+    "private_phone": {
+     "found": 4,
+     "of": 4
+    },
+    "private_email": {
+     "found": 1,
+     "of": 1
+    },
+    "private_address": {
+     "found": 3,
+     "of": 5
+    },
+    "account_number": {
+     "found": 7,
+     "of": 7
+    },
+    "secret": {
+     "found": 1,
+     "of": 2
+    }
+   },
+   "labels": {
+    "private_phone": {
+     "right": 7,
+     "wrong": 1
+    },
+    "private_email": {
+     "right": 1,
+     "wrong": 0
+    },
+    "private_address": {
+     "right": 3,
+     "wrong": 1
+    },
+    "account_number": {
+     "right": 11,
+     "wrong": 5
+    },
+    "secret": {
+     "right": 1,
+     "wrong": 2
+    }
+   },
+   "kept": {
+    "amount": {
+     "hidden": 2,
+     "of": 18
+    },
+    "business": {
+     "hidden": 0,
+     "of": 4
+    },
+    "ref": {
+     "hidden": 3,
+     "of": 5
+    },
+    "date": {
+     "hidden": 0,
+     "of": 2
+    }
+   },
+   "missed": [
+    {
+     "line": 11,
+     "shape": "message",
+     "group": "address",
+     "kind": "private_address",
+     "piece": "2750 Thistlewick Blvd Suite 12, Tempe, AZ 85281",
+     "partly": false
+    },
+    {
+     "line": 19,
+     "shape": "message",
+     "group": "secret",
+     "kind": "secret",
+     "piece": "#2093",
+     "partly": false
+    },
+    {
+     "line": 31,
+     "shape": "invoice",
+     "group": "address",
+     "kind": "private_address",
+     "piece": "1417 Heron Bluff Way, Venice, FL 34285",
+     "partly": false
+    }
+   ],
+   "wrong": [
+    {
+     "line": 18,
+     "shape": "message",
+     "label": "secret",
+     "piece": "login mesa22",
+     "on": "other words"
+    },
+    {
+     "line": 22,
+     "shape": "message",
+     "label": "account_number",
+     "piece": "4471120983",
+     "on": "ref"
+    },
+    {
+     "line": 22,
+     "shape": "message",
+     "label": "private_phone",
+     "piece": "4471120983",
+     "on": "ref"
+    },
+    {
+     "line": 23,
+     "shape": "message",
+     "label": "account_number",
+     "piece": "6100",
+     "on": "other words"
+    },
+    {
+     "line": 23,
+     "shape": "message",
+     "label": "account_number",
+     "piece": "6100",
+     "on": "other words"
+    },
+    {
+     "line": 27,
+     "shape": "receipt",
+     "label": "private_address",
+     "piece": "$54.10",
+     "on": "amount"
+    },
+    {
+     "line": 28,
+     "shape": "receipt",
+     "label": "account_number",
+     "piece": "AUTH 047731",
+     "on": "ref"
+    },
+    {
+     "line": 28,
+     "shape": "receipt",
+     "label": "secret",
+     "piece": "$88.20",
+     "on": "amount"
+    },
+    {
+     "line": 30,
+     "shape": "receipt",
+     "label": "account_number",
+     "piece": "TRANS 5520 0192 3341",
+     "on": "ref"
+    }
+   ]
+  },
+  "typed: rules, filter for addresses and passwords 1": {
+   "line": "found 16 of 19; 5 of 21 marks wrong; businesses hidden 0 of 4",
+   "found": {
+    "found": 16,
+    "of": 19
+   },
+   "kinds": {
+    "private_phone": {
+     "found": 4,
+     "of": 4
+    },
+    "private_email": {
+     "found": 1,
+     "of": 1
+    },
+    "private_address": {
+     "found": 3,
+     "of": 5
+    },
+    "account_number": {
+     "found": 7,
+     "of": 7
+    },
+    "secret": {
+     "found": 1,
+     "of": 2
+    }
+   },
+   "labels": {
+    "private_phone": {
+     "right": 4,
+     "wrong": 1
+    },
+    "private_email": {
+     "right": 1,
+     "wrong": 0
+    },
+    "private_address": {
+     "right": 3,
+     "wrong": 1
+    },
+    "account_number": {
+     "right": 7,
+     "wrong": 1
+    },
+    "secret": {
+     "right": 1,
+     "wrong": 2
+    }
+   },
+   "kept": {
+    "amount": {
+     "hidden": 2,
+     "of": 18
+    },
+    "business": {
+     "hidden": 0,
+     "of": 4
+    },
+    "ref": {
+     "hidden": 1,
+     "of": 5
+    },
+    "date": {
+     "hidden": 0,
+     "of": 2
+    }
+   },
+   "missed": [
+    {
+     "line": 11,
+     "shape": "message",
+     "group": "address",
+     "kind": "private_address",
+     "piece": "2750 Thistlewick Blvd Suite 12, Tempe, AZ 85281",
+     "partly": false
+    },
+    {
+     "line": 19,
+     "shape": "message",
+     "group": "secret",
+     "kind": "secret",
+     "piece": "#2093",
+     "partly": false
+    },
+    {
+     "line": 31,
+     "shape": "invoice",
+     "group": "address",
+     "kind": "private_address",
+     "piece": "1417 Heron Bluff Way, Venice, FL 34285",
+     "partly": false
+    }
+   ],
+   "wrong": [
+    {
+     "line": 18,
+     "shape": "message",
+     "label": "secret",
+     "piece": "login mesa22",
+     "on": "other words"
+    },
+    {
+     "line": 22,
+     "shape": "message",
+     "label": "private_phone",
+     "piece": "4471120983",
+     "on": "ref"
+    },
+    {
+     "line": 23,
+     "shape": "message",
+     "label": "account_number",
+     "piece": "6100",
+     "on": "other words"
+    },
+    {
+     "line": 27,
+     "shape": "receipt",
+     "label": "private_address",
+     "piece": "$54.10",
+     "on": "amount"
+    },
+    {
+     "line": 28,
+     "shape": "receipt",
+     "label": "secret",
+     "piece": "$88.20",
+     "on": "amount"
+    }
+   ]
+  },
+  "typed: filter and rules 2": {
+   "line": "found 17 of 19; 10 of 34 marks wrong; businesses hidden 0 of 4",
+   "found": {
+    "found": 17,
+    "of": 19
+   },
+   "kinds": {
+    "private_phone": {
+     "found": 4,
+     "of": 4
+    },
+    "private_email": {
+     "found": 1,
+     "of": 1
+    },
+    "private_address": {
+     "found": 3,
+     "of": 5
+    },
+    "account_number": {
+     "found": 7,
+     "of": 7
+    },
+    "secret": {
+     "found": 2,
+     "of": 2
+    }
+   },
+   "labels": {
+    "private_phone": {
+     "right": 7,
+     "wrong": 1
+    },
+    "private_email": {
+     "right": 1,
+     "wrong": 0
+    },
+    "private_address": {
+     "right": 3,
+     "wrong": 1
+    },
+    "account_number": {
+     "right": 11,
+     "wrong": 6
+    },
+    "secret": {
+     "right": 2,
+     "wrong": 2
+    }
+   },
+   "kept": {
+    "amount": {
+     "hidden": 3,
+     "of": 18
+    },
+    "business": {
+     "hidden": 0,
+     "of": 4
+    },
+    "ref": {
+     "hidden": 3,
+     "of": 5
+    },
+    "date": {
+     "hidden": 0,
+     "of": 2
+    }
+   },
+   "missed": [
+    {
+     "line": 11,
+     "shape": "message",
+     "group": "address",
+     "kind": "private_address",
+     "piece": "2750 Thistlewick Blvd Suite 12, Tempe, AZ 85281",
+     "partly": false
+    },
+    {
+     "line": 31,
+     "shape": "invoice",
+     "group": "address",
+     "kind": "private_address",
+     "piece": "1417 Heron Bluff Way, Venice, FL 34285",
+     "partly": false
+    }
+   ],
+   "wrong": [
+    {
+     "line": 18,
+     "shape": "message",
+     "label": "secret",
+     "piece": "login mesa22",
+     "on": "other words"
+    },
+    {
+     "line": 22,
+     "shape": "message",
+     "label": "account_number",
+     "piece": "4471120983",
+     "on": "ref"
+    },
+    {
+     "line": 22,
+     "shape": "message",
+     "label": "private_phone",
+     "piece": "4471120983",
+     "on": "ref"
+    },
+    {
+     "line": 23,
+     "shape": "message",
+     "label": "account_number",
+     "piece": "6100",
+     "on": "other words"
+    },
+    {
+     "line": 23,
+     "shape": "message",
+     "label": "account_number",
+     "piece": "6100",
+     "on": "other words"
+    },
+    {
+     "line": 27,
+     "shape": "receipt",
+     "label": "private_address",
+     "piece": "$54.10",
+     "on": "amount"
+    },
+    {
+     "line": 28,
+     "shape": "receipt",
+     "label": "account_number",
+     "piece": "AUTH 047731",
+     "on": "ref"
+    },
+    {
+     "line": 28,
+     "shape": "receipt",
+     "label": "secret",
+     "piece": "$88.20",
+     "on": "amount"
+    },
+    {
+     "line": 30,
+     "shape": "receipt",
+     "label": "account_number",
+     "piece": "TRANS 5520 0192 3341",
+     "on": "ref"
+    },
+    {
+     "line": 30,
+     "shape": "receipt",
+     "label": "account_number",
+     "piece": "63",
+     "on": "amount"
+    }
+   ]
+  },
+  "typed: rules, filter for addresses and passwords 2": {
+   "line": "found 17 of 19; 5 of 22 marks wrong; businesses hidden 0 of 4",
+   "found": {
+    "found": 17,
+    "of": 19
+   },
+   "kinds": {
+    "private_phone": {
+     "found": 4,
+     "of": 4
+    },
+    "private_email": {
+     "found": 1,
+     "of": 1
+    },
+    "private_address": {
+     "found": 3,
+     "of": 5
+    },
+    "account_number": {
+     "found": 7,
+     "of": 7
+    },
+    "secret": {
+     "found": 2,
+     "of": 2
+    }
+   },
+   "labels": {
+    "private_phone": {
+     "right": 4,
+     "wrong": 1
+    },
+    "private_email": {
+     "right": 1,
+     "wrong": 0
+    },
+    "private_address": {
+     "right": 3,
+     "wrong": 1
+    },
+    "account_number": {
+     "right": 7,
+     "wrong": 1
+    },
+    "secret": {
+     "right": 2,
+     "wrong": 2
+    }
+   },
+   "kept": {
+    "amount": {
+     "hidden": 2,
+     "of": 18
+    },
+    "business": {
+     "hidden": 0,
+     "of": 4
+    },
+    "ref": {
+     "hidden": 1,
+     "of": 5
+    },
+    "date": {
+     "hidden": 0,
+     "of": 2
+    }
+   },
+   "missed": [
+    {
+     "line": 11,
+     "shape": "message",
+     "group": "address",
+     "kind": "private_address",
+     "piece": "2750 Thistlewick Blvd Suite 12, Tempe, AZ 85281",
+     "partly": false
+    },
+    {
+     "line": 31,
+     "shape": "invoice",
+     "group": "address",
+     "kind": "private_address",
+     "piece": "1417 Heron Bluff Way, Venice, FL 34285",
+     "partly": false
+    }
+   ],
+   "wrong": [
+    {
+     "line": 18,
+     "shape": "message",
+     "label": "secret",
+     "piece": "login mesa22",
+     "on": "other words"
+    },
+    {
+     "line": 22,
+     "shape": "message",
+     "label": "private_phone",
+     "piece": "4471120983",
+     "on": "ref"
+    },
+    {
+     "line": 23,
+     "shape": "message",
+     "label": "account_number",
+     "piece": "6100",
+     "on": "other words"
+    },
+    {
+     "line": 27,
+     "shape": "receipt",
+     "label": "private_address",
+     "piece": "$54.10",
+     "on": "amount"
+    },
+    {
+     "line": 28,
+     "shape": "receipt",
+     "label": "secret",
+     "piece": "$88.20",
+     "on": "amount"
+    }
+   ]
+  },
+  "typed: filter and rules 3": {
+   "line": "found 17 of 19; 15 of 39 marks wrong; businesses hidden 0 of 4",
+   "found": {
+    "found": 17,
+    "of": 19
+   },
+   "kinds": {
+    "private_phone": {
+     "found": 4,
+     "of": 4
+    },
+    "private_email": {
+     "found": 1,
+     "of": 1
+    },
+    "private_address": {
+     "found": 3,
+     "of": 5
+    },
+    "account_number": {
+     "found": 7,
+     "of": 7
+    },
+    "secret": {
+     "found": 2,
+     "of": 2
+    }
+   },
+   "labels": {
+    "private_phone": {
+     "right": 7,
+     "wrong": 1
+    },
+    "private_email": {
+     "right": 1,
+     "wrong": 0
+    },
+    "account_number": {
+     "right": 11,
+     "wrong": 10
+    },
+    "private_address": {
+     "right": 3,
+     "wrong": 2
+    },
+    "secret": {
+     "right": 2,
+     "wrong": 2
+    }
+   },
+   "kept": {
+    "amount": {
+     "hidden": 4,
+     "of": 18
+    },
+    "business": {
+     "hidden": 0,
+     "of": 4
+    },
+    "ref": {
+     "hidden": 5,
+     "of": 5
+    },
+    "date": {
+     "hidden": 0,
+     "of": 2
+    }
+   },
+   "missed": [
+    {
+     "line": 11,
+     "shape": "message",
+     "group": "address",
+     "kind": "private_address",
+     "piece": "2750 Thistlewick Blvd Suite 12, Tempe, AZ 85281",
+     "partly": false
+    },
+    {
+     "line": 31,
+     "shape": "invoice",
+     "group": "address",
+     "kind": "private_address",
+     "piece": "1417 Heron Bluff Way, Venice, FL 34285",
+     "partly": false
+    }
+   ],
+   "wrong": [
+    {
+     "line": 11,
+     "shape": "message",
+     "label": "account_number",
+     "piece": "Go",
+     "on": "other words"
+    },
+    {
+     "line": 18,
+     "shape": "message",
+     "label": "secret",
+     "piece": "login mesa22",
+     "on": "other words"
+    },
+    {
+     "line": 22,
+     "shape": "message",
+     "label": "account_number",
+     "piece": "4471120983",
+     "on": "ref"
+    },
+    {
+     "line": 22,
+     "shape": "message",
+     "label": "private_phone",
+     "piece": "4471120983",
+     "on": "ref"
+    },
+    {
+     "line": 23,
+     "shape": "message",
+     "label": "account_number",
+     "piece": "6100",
+     "on": "other words"
+    },
+    {
+     "line": 23,
+     "shape": "message",
+     "label": "account_number",
+     "piece": "6100",
+     "on": "other words"
+    },
+    {
+     "line": 24,
+     "shape": "message",
+     "label": "private_address",
+     "piece": "118",
+     "on": "ref"
+    },
+    {
+     "line": 26,
+     "shape": "receipt",
+     "label": "account_number",
+     "piece": "75",
+     "on": "amount"
+    },
+    {
+     "line": 27,
+     "shape": "receipt",
+     "label": "private_address",
+     "piece": "$54.10",
+     "on": "amount"
+    },
+    {
+     "line": 28,
+     "shape": "receipt",
+     "label": "account_number",
+     "piece": "AUTH 047731",
+     "on": "ref"
+    },
+    {
+     "line": 28,
+     "shape": "receipt",
+     "label": "secret",
+     "piece": "$88.20",
+     "on": "amount"
+    },
+    {
+     "line": 29,
+     "shape": "receipt",
+     "label": "account_number",
+     "piece": "880",
+     "on": "ref"
+    },
+    {
+     "line": 29,
+     "shape": "receipt",
+     "label": "account_number",
+     "piece": "345",
+     "on": "ref"
+    },
+    {
+     "line": 30,
+     "shape": "receipt",
+     "label": "account_number",
+     "piece": "TRANS 5520 0192 3341",
+     "on": "ref"
+    },
+    {
+     "line": 30,
+     "shape": "receipt",
+     "label": "account_number",
+     "piece": "63",
+     "on": "amount"
+    }
+   ]
+  },
+  "typed: rules, filter for addresses and passwords 3": {
+   "line": "found 17 of 19; 6 of 23 marks wrong; businesses hidden 0 of 4",
+   "found": {
+    "found": 17,
+    "of": 19
+   },
+   "kinds": {
+    "private_phone": {
+     "found": 4,
+     "of": 4
+    },
+    "private_email": {
+     "found": 1,
+     "of": 1
+    },
+    "private_address": {
+     "found": 3,
+     "of": 5
+    },
+    "account_number": {
+     "found": 7,
+     "of": 7
+    },
+    "secret": {
+     "found": 2,
+     "of": 2
+    }
+   },
+   "labels": {
+    "private_phone": {
+     "right": 4,
+     "wrong": 1
+    },
+    "private_email": {
+     "right": 1,
+     "wrong": 0
+    },
+    "private_address": {
+     "right": 3,
+     "wrong": 2
+    },
+    "account_number": {
+     "right": 7,
+     "wrong": 1
+    },
+    "secret": {
+     "right": 2,
+     "wrong": 2
+    }
+   },
+   "kept": {
+    "amount": {
+     "hidden": 2,
+     "of": 18
+    },
+    "business": {
+     "hidden": 0,
+     "of": 4
+    },
+    "ref": {
+     "hidden": 2,
+     "of": 5
+    },
+    "date": {
+     "hidden": 0,
+     "of": 2
+    }
+   },
+   "missed": [
+    {
+     "line": 11,
+     "shape": "message",
+     "group": "address",
+     "kind": "private_address",
+     "piece": "2750 Thistlewick Blvd Suite 12, Tempe, AZ 85281",
+     "partly": false
+    },
+    {
+     "line": 31,
+     "shape": "invoice",
+     "group": "address",
+     "kind": "private_address",
+     "piece": "1417 Heron Bluff Way, Venice, FL 34285",
+     "partly": false
+    }
+   ],
+   "wrong": [
+    {
+     "line": 18,
+     "shape": "message",
+     "label": "secret",
+     "piece": "login mesa22",
+     "on": "other words"
+    },
+    {
+     "line": 22,
+     "shape": "message",
+     "label": "private_phone",
+     "piece": "4471120983",
+     "on": "ref"
+    },
+    {
+     "line": 23,
+     "shape": "message",
+     "label": "account_number",
+     "piece": "6100",
+     "on": "other words"
+    },
+    {
+     "line": 24,
+     "shape": "message",
+     "label": "private_address",
+     "piece": "118",
+     "on": "ref"
+    },
+    {
+     "line": 27,
+     "shape": "receipt",
+     "label": "private_address",
+     "piece": "$54.10",
+     "on": "amount"
+    },
+    {
+     "line": 28,
+     "shape": "receipt",
+     "label": "secret",
+     "piece": "$88.20",
+     "on": "amount"
+    }
+   ]
+  },
+  "names too: filter and rules 0": {
+   "line": "found 22 of 28; 9 of 38 marks wrong; businesses hidden 1 of 4",
+   "found": {
+    "found": 22,
+    "of": 28
+   },
+   "kinds": {
+    "private_person": {
+     "found": 7,
+     "of": 9
+    },
+    "private_phone": {
+     "found": 4,
+     "of": 4
+    },
+    "private_email": {
+     "found": 1,
+     "of": 1
+    },
+    "private_address": {
+     "found": 2,
+     "of": 5
+    },
+    "account_number": {
+     "found": 7,
+     "of": 7
+    },
+    "secret": {
+     "found": 1,
+     "of": 2
+    }
+   },
+   "labels": {
+    "private_person": {
+     "right": 7,
+     "wrong": 1
+    },
+    "private_phone": {
+     "right": 7,
+     "wrong": 1
+    },
+    "private_email": {
+     "right": 1,
+     "wrong": 0
+    },
+    "private_address": {
+     "right": 2,
+     "wrong": 0
+    },
+    "account_number": {
+     "right": 11,
+     "wrong": 5
+    },
+    "secret": {
+     "right": 1,
+     "wrong": 2
+    }
+   },
+   "kept": {
+    "amount": {
+     "hidden": 1,
+     "of": 18
+    },
+    "business": {
+     "hidden": 1,
+     "of": 4
+    },
+    "ref": {
+     "hidden": 3,
+     "of": 5
+    },
+    "date": {
+     "hidden": 0,
+     "of": 2
+    }
+   },
+   "missed": [
+    {
+     "line": 11,
+     "shape": "message",
+     "group": "address",
+     "kind": "private_address",
+     "piece": "2750 Thistlewick Blvd Suite 12, Tempe, AZ 85281",
+     "partly": false
+    },
+    {
+     "line": 12,
+     "shape": "message",
+     "group": "address",
+     "kind": "private_address",
+     "piece": "61 Pinnacle Row",
+     "partly": false
+    },
+    {
+     "line": 19,
+     "shape": "message",
+     "group": "secret",
+     "kind": "secret",
+     "piece": "#2093",
+     "partly": false
+    },
+    {
+     "line": 25,
+     "shape": "receipt",
+     "group": "common name",
+     "kind": "private_person",
+     "piece": "RHONDA",
+     "partly": false
+    },
+    {
+     "line": 26,
+     "shape": "receipt",
+     "group": "phone and email",
+     "kind": "private_person",
+     "piece": "Ned Pruitt",
+     "partly": false
+    },
+    {
+     "line": 31,
+     "shape": "invoice",
+     "group": "address",
+     "kind": "private_address",
+     "piece": "1417 Heron Bluff Way, Venice, FL 34285",
+     "partly": false
+    }
+   ],
+   "wrong": [
+    {
+     "line": 18,
+     "shape": "message",
+     "label": "secret",
+     "piece": "login mesa22",
+     "on": "other words"
+    },
+    {
+     "line": 20,
+     "shape": "message",
+     "label": "private_person",
+     "piece": "Fletcher Doyle",
+     "on": "business"
+    },
+    {
+     "line": 22,
+     "shape": "message",
+     "label": "account_number",
+     "piece": "4471120983",
+     "on": "ref"
+    },
+    {
+     "line": 22,
+     "shape": "message",
+     "label": "private_phone",
+     "piece": "4471120983",
+     "on": "ref"
+    },
+    {
+     "line": 23,
+     "shape": "message",
+     "label": "account_number",
+     "piece": "6100",
+     "on": "other words"
+    },
+    {
+     "line": 23,
+     "shape": "message",
+     "label": "account_number",
+     "piece": "6100",
+     "on": "other words"
+    },
+    {
+     "line": 28,
+     "shape": "receipt",
+     "label": "account_number",
+     "piece": "AUTH 047731",
+     "on": "ref"
+    },
+    {
+     "line": 28,
+     "shape": "receipt",
+     "label": "secret",
+     "piece": "$88.20",
+     "on": "amount"
+    },
+    {
+     "line": 30,
+     "shape": "receipt",
+     "label": "account_number",
+     "piece": "TRANS 5520 0192 3341",
+     "on": "ref"
+    }
+   ]
+  },
+  "names too: with a second reading of capitals 0": {
+   "line": "found 23 of 28; 14 of 48 marks wrong; businesses hidden 1 of 4",
+   "found": {
+    "found": 23,
+    "of": 28
+   },
+   "kinds": {
+    "private_person": {
+     "found": 8,
+     "of": 9
+    },
+    "private_phone": {
+     "found": 4,
+     "of": 4
+    },
+    "private_email": {
+     "found": 1,
+     "of": 1
+    },
+    "private_address": {
+     "found": 2,
+     "of": 5
+    },
+    "account_number": {
+     "found": 7,
+     "of": 7
+    },
+    "secret": {
+     "found": 1,
+     "of": 2
+    }
+   },
+   "labels": {
+    "private_person": {
+     "right": 9,
+     "wrong": 2
+    },
+    "private_phone": {
+     "right": 8,
+     "wrong": 1
+    },
+    "private_email": {
+     "right": 1,
+     "wrong": 0
+    },
+    "private_address": {
+     "right": 4,
+     "wrong": 0
+    },
+    "account_number": {
+     "right": 11,
+     "wrong": 8
+    },
+    "secret": {
+     "right": 1,
+     "wrong": 3
+    }
+   },
+   "kept": {
+    "amount": {
+     "hidden": 1,
+     "of": 18
+    },
+    "business": {
+     "hidden": 1,
+     "of": 4
+    },
+    "ref": {
+     "hidden": 4,
+     "of": 5
+    },
+    "date": {
+     "hidden": 0,
+     "of": 2
+    }
+   },
+   "missed": [
+    {
+     "line": 11,
+     "shape": "message",
+     "group": "address",
+     "kind": "private_address",
+     "piece": "2750 Thistlewick Blvd Suite 12, Tempe, AZ 85281",
+     "partly": false
+    },
+    {
+     "line": 12,
+     "shape": "message",
+     "group": "address",
+     "kind": "private_address",
+     "piece": "61 Pinnacle Row",
+     "partly": false
+    },
+    {
+     "line": 19,
+     "shape": "message",
+     "group": "secret",
+     "kind": "secret",
+     "piece": "#2093",
+     "partly": false
+    },
+    {
+     "line": 26,
+     "shape": "receipt",
+     "group": "phone and email",
+     "kind": "private_person",
+     "piece": "Ned Pruitt",
+     "partly": false
+    },
+    {
+     "line": 31,
+     "shape": "invoice",
+     "group": "address",
+     "kind": "private_address",
+     "piece": "1417 Heron Bluff Way, Venice, FL 34285",
+     "partly": false
+    }
+   ],
+   "wrong": [
+    {
+     "line": 18,
+     "shape": "message",
+     "label": "secret",
+     "piece": "login mesa22",
+     "on": "other words"
+    },
+    {
+     "line": 20,
+     "shape": "message",
+     "label": "private_person",
+     "piece": "Fletcher Doyle",
+     "on": "business"
+    },
+    {
+     "line": 22,
+     "shape": "message",
+     "label": "account_number",
+     "piece": "4471120983",
+     "on": "ref"
+    },
+    {
+     "line": 22,
+     "shape": "message",
+     "label": "private_phone",
+     "piece": "4471120983",
+     "on": "ref"
+    },
+    {
+     "line": 23,
+     "shape": "message",
+     "label": "account_number",
+     "piece": "6100",
+     "on": "other words"
+    },
+    {
+     "line": 23,
+     "shape": "message",
+     "label": "account_number",
+     "piece": "6100",
+     "on": "other words"
+    },
+    {
+     "line": 27,
+     "shape": "receipt",
+     "label": "private_person",
+     "piece": "BILL",
+     "on": "other words"
+    },
+    {
+     "line": 28,
+     "shape": "receipt",
+     "label": "account_number",
+     "piece": "AUTH 047731",
+     "on": "ref"
+    },
+    {
+     "line": 28,
+     "shape": "receipt",
+     "label": "secret",
+     "piece": "$88.20",
+     "on": "amount"
+    },
+    {
+     "line": 28,
+     "shape": "receipt",
+     "label": "account_number",
+     "piece": "047731",
+     "on": "ref"
+    },
+    {
+     "line": 28,
+     "shape": "receipt",
+     "label": "secret",
+     "piece": "$88.20",
+     "on": "amount"
+    },
+    {
+     "line": 29,
+     "shape": "receipt",
+     "label": "account_number",
+     "piece": "880012345675",
+     "on": "ref"
+    },
+    {
+     "line": 30,
+     "shape": "receipt",
+     "label": "account_number",
+     "piece": "TRANS 5520 0192 3341",
+     "on": "ref"
+    },
+    {
+     "line": 30,
+     "shape": "receipt",
+     "label": "account_number",
+     "piece": "5520 0192 3341",
+     "on": "ref"
+    }
+   ]
+  }
+ }
+}

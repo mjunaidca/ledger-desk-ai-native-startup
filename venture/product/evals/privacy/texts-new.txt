@@ -1,0 +1,33 @@
+# A second set of made-up texts, written on 22 December 2026 after the first scores and before any run on them.
+# Same marks as texts.txt. After this set was scored, two faults it found were fixed (chart codes and amounts were hidden);
+# results-new-before-fix.json holds the scores from before, which are the fair ones.
+message | common name | {person:Harold Beasley} fixed the gate, I gave him {!amount:$130}.
+message | spanish name | {person:Rocío Armendáriz} limpió el taller, {!amount:$95}.
+message | uncommon name | Paid {person:Tomasz Wierzbicki} {!amount:$415} for the crane.
+message | first name only | {person:Dottie} needs her mileage, {!amount:$38.60}.
+message | initials | {person:P.J. Lamont} is owed {!amount:$700}.
+message | phone and email | New cell for {person:Carla Munn}: {phone:520 555 0108}. Old one is dead.
+message | phone and email | Reach the supplier at {email:orders-desk@example.net} or {phone:1-800-555-0166}
+message | phone and email | whatsapp me {phone:+52 55 5555 0147}
+message | address | Go to {address:2750 Thistlewick Blvd Suite 12, Tempe, AZ 85281} tomorrow.
+message | address | He moved to {address:61 Pinnacle Row}, send it there.
+message | address | pick up at {address:Rt 4 Box 210, Arcadia, FL}
+message | account number | Refund to checking {account:3390 1182 07} please.
+message | account number | My EIN is on the form, his SSN is {account:900-55-0177}.
+message | account number | Card on file ends, full number {account:5555 5555 5555 4444}.
+message | account number | put it in savings no. {account:66120934}
+message | secret | supplier portal: login mesa22, pass {secret:quartz_Lamp77}
+message | secret | gate code {secret:#2093}
+message | business like a person | {!business:Fletcher Doyle Roofing} wants {!amount:$2,200} up front.
+message | business like a person | Lunch at {!business:Rosa's}, {!amount:$31.15}.
+message | nothing personal | Order {!ref:4471120983} shipped, {!amount:$1,020.00}.
+message | nothing personal | Did we book account 6100 for {!date:November}?
+message | nothing personal | Job {!ref:2026-1187} took 14 hours at {!amount:$85}.
+receipt | common name | {!business:PIPE & VALVE CO} / SOLD BY {person:RHONDA} / TEE 1/2 {!amount:4.29} / TOTAL {!amount:4.61}
+receipt | phone and email | {!business:Cactus Tool Rental} / Renter {person:Ned Pruitt} / Cell {phone:(928)555-0121} / DEPOSIT {!amount:75.00}
+receipt | address | BILL TO {person:Lena Fogarty} / {address:8 Mockernut Trl, Largo, FL 33770} / {!amount:$54.10}
+receipt | account number | VISA {account:4111 1111 1111 1111} / AUTH {!ref:047731} / {!amount:$88.20}
+receipt | nothing personal | SKU {!ref:880012345675} / FILTER 20X25 / {!amount:18.97} / {!date:12/14/26}
+receipt | nothing personal | TRANS {!ref:5520 0192 3341} / TOTAL {!amount:63.09}
+invoice | address | Ship to: {address:1417 Heron Bluff Way, Venice, FL 34285} / Compressor {!amount:$1,310.00}
+invoice | account number | Wire to account no: {account:20991187345} / routing no. {account:099999918} / {!amount:$5,000.00}

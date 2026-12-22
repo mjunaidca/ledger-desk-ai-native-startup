@@ -1,5 +1,6 @@
 // Step 30: the scheduled runs' part in deleting a firm that leaves (src/deletion/cloud.ts), with this Worker's own
 // bindings and its own database connection (the app's role, through two functions only).
+import { errorKind } from "../privacy/clean";
 import { recordsOver } from "../db/records-connection";
 import type { CloseWorker } from "../worker/close-worker";
 import { clearCloud, cloudStepsOver } from "./cloud";
@@ -18,7 +19,7 @@ export async function runDeletions(env: Env): Promise<void> {
     for (const d of done) console.log(JSON.stringify({ event: "deletion_cloud", run: d.runId, stores: d.stores }));
   } catch (e) {
     // The database or a binding was not reached: nothing is recorded, and the next scheduled run tries again.
-    console.warn(JSON.stringify({ event: "deletion_cloud_skipped", error: String((e as Error)?.message ?? e).slice(0, 200) }));
+    console.warn(JSON.stringify({ event: "deletion_cloud_skipped", error: errorKind(e) }));
   } finally {
     await sql.close();
   }

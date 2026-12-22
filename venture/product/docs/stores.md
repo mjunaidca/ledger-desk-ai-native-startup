@@ -106,6 +106,8 @@ The records login has no right to read these tables. There is no row-level rule 
 | A client's own connections | `test/cross-tenant/connections.test.ts` and `test/native/connections.node.ts` | In the deletion plan, `door_client_connections` |
 | The AI fooled by a document | `test/cross-tenant/injected-invoice.test.ts`: twelve tools called with the other firm's IDs, every one refused | Not a store |
 
+**The privacy filter (step 31) keeps nothing.** It reads one text at a time in memory and logs only an error's name. We chose to hide details for good, so there is no table of real values to wall, delete or let run out.
+
 ## Assumed by Claude
 
 - (22 December 2026) Section 9's table lists the main test for each store; some stores are covered by more than one.

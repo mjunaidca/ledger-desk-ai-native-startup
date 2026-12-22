@@ -43,6 +43,8 @@ import { type DevState, openDevWorld, sharedDevWorld } from "./dev-world";
 import type { MonthKey, SharedAnswer } from "../month/contract";
 import { NOT_PREPARED } from "../month/prepare";
 import { aboutMonth } from "../month/for-person";
+import { cleaner } from "../privacy/clean";
+import { filterFrom } from "../privacy/filter";
 import { documentBlocks } from "./document-blocks";
 import { CLOSE_INSTRUCTIONS } from "./instructions";
 import { type CallIn, costMicros, type EntryLink, type JobKind, type JobRow, logJob, monthJobId } from "../usage/usage";
@@ -251,6 +253,7 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
           ...(running && !this.isMonthsOwn() ? { drafted: running.drafted } : {}),
           // C+: a person starts the month's Workflow from the chat; the role and assignment are read again first.
           feedback: this.feedback(),
+          clean: cleaner(filterFrom(this.env)),
           ...(!month && this.env.MONTHLY_CLOSE ? { startMonth: async (clientId: string, m: string) => (await this.refusedByContract({ kind: "process", name: "monthly-close" })) ? { started: false as const, reason: "not_allowed" as const } : startMonthAs({ store: w.store, start: (key, by) => startMonthIn(this.env, key, by) }, this.speaker() ?? w.world.conversationCaller, clientId, m) } : {}),
         };
         const result: ToolResult = await runTool(def, ctx, args);
