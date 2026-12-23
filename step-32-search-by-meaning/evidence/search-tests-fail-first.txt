@@ -1,0 +1,99 @@
+
+ RUN  v4.1.12 ~/Documents/code/mjunaidca/learn-ai-native-startup/.claude/worktrees/step-32/venture/product
+
+ ❯ test/search/search.node.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/search/search.node.ts [ test/search/search.node.ts ]
+Error: Cannot find module '../../src/search/embed' imported from ~/Documents/code/mjunaidca/learn-ai-native-startup/.claude/worktrees/step-32/venture/product/test/search/search.node.ts
+ ❯ test/search/search.node.ts:8:1
+      6| import { afterEach, describe, expect, it } from "vitest";
+      7| import { setUpDatabase } from "../../src/db/dev-setup";
+      8| import { testEmbedder, type Embedder } from "../../src/search/embed";
+       | ^
+      9| import { ingestDocument, type Ingest } from "../../src/search/ingest";
+     10| import { publishKnowledge } from "../../src/search/knowledge";
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  15:48:02
+   Duration  1.84s (transform 65ms, setup 0ms, import 0ms, tests 0ms, environment 0ms)
+
+
+Second check, tests run before its code existed (22 December 2026):
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  test/search/search.node.ts > the second check: does the line answer the question? > a line close in meaning that doesn't answer is not shown, and is counted as a n
+ FAIL  test/search/search.node.ts > the second check: does the line answer the question? > only the lines it says yes to are shown
+ FAIL  test/search/search.node.ts > the second check: does the line answer the question? > it is given the question and this client's lines only, and is not called when n
+ FAIL  test/search/search.node.ts > the second check: does the line answer the question? > when it fails or gives too few answers, the search fails: never shown unchecked
+      Tests  4 failed | 22 passed (26)
+ FAIL  test/search-check.test.ts [ test/search-check.test.ts ]
+Error: Cannot find module '../src/search/check' imported from ~/Documents/code/mjunaidca/learn-ai-native-startup/.claude/worktrees/step-32/venture/product/test/search-check.test.ts
+      Tests  no tests
+ FAIL  test/search-check-model.test.ts [ test/search-check-model.test.ts ]
+Error: Cannot find module '../src/search/check-model' imported from ~/Documents/code/mjunaidca/learn-ai-native-startup/.claude/worktrees/step-32/ventur
+      Tests  no tests
+
+Joining step 31's masking, tests run before the code (22 December 2026):
+      Tests  5 failed | 26 passed (31)
+ FAIL  test/document-upload.test.ts > masking is ready only where a filter is set up
+ FAIL  test/document-upload.test.ts > search is off where the gateway, the key or the live setting is missing
+ FAIL  test/search-tool.test.ts > search_documents > a question loses phones, addresses, account numbers, emails and passwords before the search sees it, and keeps names (the founder's choice, 22 Dece
+ FAIL  test/search-tool.test.ts > search_documents > no filter was given: nothing is searched, and the person is told why
+ FAIL  test/search-tool.test.ts > search_documents > the filter is stopped: nothing is searched, and the person is told why
+
+Tests for Codex's findings, run before the fixes (22 December 2026):
+      Tests  18 failed | 24 passed (42)
+      Tests  29 failed | 13 passed (42)
+ FAIL  test/document-upload.test.ts > starting the work > work that errored is started again when the same upload is sent again
+ FAIL  test/document-upload.test.ts > starting the work > work that is complete is left alone
+ FAIL  test/document-upload.test.ts > starting the work > work that is queued is left alone
+ FAIL  test/document-upload.test.ts > starting the work > work that is running is left alone
+ FAIL  test/document-upload.test.ts > starting the work > work that terminated is started again when the same upload is sent again
+ FAIL  test/document-upload.test.ts > taking a document > a bad key is refused, and nothing is kept
+ FAIL  test/document-upload.test.ts > taking a document > a bad press ID is refused, and nothing is kept
+ FAIL  test/document-upload.test.ts > taking a document > a document's name that holds a person's name is refused: the name is kept as it is
+ FAIL  test/document-upload.test.ts > taking a document > keeps the file in the client's own folder first, then starts the work, and says it is not searchable yet
+ FAIL  test/document-upload.test.ts > taking a document > no text is refused, and nothing is kept
+ FAIL  test/document-upload.test.ts > taking a document > no title is refused, and nothing is kept
+ FAIL  test/document-upload.test.ts > taking a document > the same press twice is one piece of work; another press of the same text is another; other text under the same press is not lost
+ FAIL  test/document-upload.test.ts > taking a document > too much text is refused, and nothing is kept
+ FAIL  test/document-upload.test.ts > taking a document > two firms or two clients with the same document and press are two pieces of work
+ FAIL  test/document-upload.test.ts > taking a document > when the check for personal details does not answer, nothing is kept and the person is told
+ FAIL  test/document-upload.test.ts > the work > reads the client's own file and hands it on with its name and title
+ FAIL  test/search-embed-spend.test.ts [ test/search-embed-spend.test.ts ]
+ FAIL  test/search-tool.test.ts > search_documents > a phone or account number only the filter sees is hidden in a question too; a chart code, an amount and a name stay (Codex)
+ FAIL  test/search-tool.test.ts > search_documents > when our expert's rules were never loaded, silence says so
+ FAIL  test/search/search.node.ts > a firm that is leaving gets no new document, also from work that had already started, and its lines are found no more
+ FAIL  test/search/search.node.ts > bringing a document in > a new version replaces the old one in search, and the old one is kept (fear D)
+ FAIL  test/search/search.node.ts > bringing a document in > an older upload that finishes after a newer one never answers (fear D, found by Codex)
+ FAIL  test/search/search.node.ts > bringing a document in > an upload that changed nothing, sent again after a newer policy, does not bring the old one back; nor does a slow one between the
+ FAIL  test/search/search.node.ts > bringing a document in > eight different uploads of one document at once: versions in a row, every upload on record, the last one sent answers
+ FAIL  test/search/search.node.ts > bringing a document in > numbers from another model are never compared: the search says so
+ FAIL  test/search/search.node.ts > bringing a document in > only what the privacy step returns is embedded and kept; when it fails, nothing is
+ FAIL  test/search/search.node.ts > bringing a document in > the same text uploaded again as the current version adds nothing
+ FAIL  test/search/search.node.ts > bringing a document in > the same upload sent twice is one document, also when both arrive at once
+ FAIL  test/search/search.node.ts > bringing a document in > when embedding fails, nothing of the document is kept, and the old version still answers
+ FAIL  test/search/search.node.ts > cite or stay silent > a client with no documents gets silence, not an error
+ FAIL  test/search/search.node.ts > cite or stay silent > a question the documents don't answer gets silence, with no line at all
+ FAIL  test/search/search.node.ts > cite or stay silent > a supplier's code finds its own line, and a code the documents don't hold finds nothing
+ FAIL  test/search/search.node.ts > cite or stay silent > every result names its document, version and line, with the words of that line
+ FAIL  test/search/search.node.ts > cite or stay silent > says when our expert's rules were never loaded, so silence is not taken for having looked at them
+ FAIL  test/search/search.node.ts > the expert's approved rules > a draft is never found, nor a file whose words are not the ones approved
+ FAIL  test/search/search.node.ts > the expert's approved rules > a rule and the client's own policy that both answer are both shown, each with its source
+ FAIL  test/search/search.node.ts > the expert's approved rules > a rule the next build no longer admits is gone from search
+ FAIL  test/search/search.node.ts > the expert's approved rules > are found for every firm, cited with the rule and its version, and say whose words they are
+ FAIL  test/search/search.node.ts > the expert's approved rules > no request can write them
+ FAIL  test/search/search.node.ts > the second check: does the line answer the question? > a line close in meaning that doesn't answer is not shown, and is counted as a near miss
+ FAIL  test/search/search.node.ts > the second check: does the line answer the question? > it is given the question and this client's lines only, and is not called when no line is close
+ FAIL  test/search/search.node.ts > the second check: does the line answer the question? > only the lines it says yes to are shown
+ FAIL  test/search/search.node.ts > the second check: does the line answer the question? > when it fails or gives too few answers, the search fails: never shown unchecked, never 'not covered
+ FAIL  test/search/search.node.ts > the walls > a statement with no company filter still sees only the transaction's own client
+ FAIL  test/search/search.node.ts > the walls > another firm's passage is never returned, even when it is the closest there is
+ FAIL  test/search/search.node.ts > the walls > documents and passages carry firm and client, under forced row-level security
+ FAIL  test/search/search.node.ts > the walls > nor is another client's of the same firm
+ FAIL  test/search/search.node.ts > the walls > the app cannot write a passage in another firm's name, change one or delete one

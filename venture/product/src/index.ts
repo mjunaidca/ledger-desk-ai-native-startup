@@ -6,6 +6,10 @@ export { CloseWorker } from "./worker/close-worker";
 export { FirmCoordinator } from "./month/coordinator";
 // One client's month (step 19): the order of the work and the waits, as a Workflow.
 export { MonthlyClose } from "./month/monthly-close";
+// Step 32: makes an uploaded document searchable, in the background.
+export { DocumentIngest } from "./search/document-ingest";
+// Step 31's privacy filter, in its own container (step 32 puts it on staging).
+export { PrivacyFilter } from "./privacy/filter-container";
 
 import { CHECK_CRON, runCheck } from "./month/check";
 import { consumeMonthEvents, EVENT_PATH, receiveExportArrived } from "./month/events";

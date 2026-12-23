@@ -66,6 +66,10 @@ export const CONTENT_STAGE: Record<string, Action> = {
   usage_months_signed: "delete",
   usage_nudges: "delete",
   feedback_items: "delete",
+  // Step 32: the client's documents given to us to search, and their passages and embeddings.
+  documents: "delete",
+  document_uploads: "delete",
+  passages: "delete",
 };
 
 /** The tables a deletion never touches: the record of the deletion itself. */

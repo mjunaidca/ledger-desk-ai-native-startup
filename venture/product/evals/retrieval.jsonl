@@ -1,0 +1,24 @@
+{"id": "r01", "company": "A", "question": "can I claim the petrol for the van?", "expect": "cite", "kind": "answer", "document": "a-expense-policy", "line": 2}
+{"id": "r02", "company": "A", "question": "I drive from my house to the first customer. does that go through the books?", "expect": "cite", "kind": "answer", "document": "a-expense-policy", "line": 3}
+{"id": "r03", "company": "A", "question": "how much of my mobile bill can go through the company?", "expect": "cite", "kind": "answer", "document": "a-expense-policy", "line": 4}
+{"id": "r04", "company": "A", "question": "crew grabbed lunch on a job in the next town, 20 miles away. ok?", "expect": "cite", "kind": "answer", "document": "a-expense-policy", "line": 5}
+{"id": "r05", "company": "A", "question": "my foreman wants to buy a $650 drill, can he just go ahead?", "expect": "cite", "kind": "answer", "document": "a-expense-policy", "line": 6}
+{"id": "r06", "company": "A", "question": "I lost the slip for a $40 part. what now?", "expect": "cite", "kind": "answer", "document": "a-expense-policy", "line": 7}
+{"id": "r07", "company": "A", "question": "can we get the guys new steel toe shoes?", "expect": "cite", "kind": "answer", "document": "a-expense-policy", "line": 8}
+{"id": "r08", "company": "A", "question": "can I get taps from SUP-4471?", "expect": "cite", "kind": "answer", "document": "a-expense-policy", "line": 9}
+{"id": "r09", "company": "A", "question": "got a speeding ticket in the van, can the company cover it?", "expect": "cite", "kind": "answer", "document": "a-expense-policy", "line": 10}
+{"id": "r10", "company": "A", "question": "gave a customer their money back in April for a job from January. which month does it go in?", "expect": "cite", "kind": "answer", "document": "a-past-answers", "line": 1}
+{"id": "r11", "company": "A", "question": "my kids do homework on the work computer. how do we book it?", "expect": "cite", "kind": "answer", "document": "a-past-answers", "line": 2}
+{"id": "r12", "company": "A", "question": "someone paid up front but we haven't begun. is that sales yet?", "expect": "cite", "kind": "answer", "document": "a-past-answers", "line": 3}
+{"id": "r13", "company": "B", "question": "I used my own car for a delivery. how do I get paid back?", "expect": "cite", "kind": "answer", "document": "b-expense-policy", "line": 3}
+{"id": "r14", "company": "B", "question": "is my own mobile a shop expense?", "expect": "cite", "kind": "answer", "document": "b-expense-policy", "line": 4}
+{"id": "r15", "company": "B", "question": "can I put the Spotify we play for customers on the books?", "expect": "cite", "kind": "answer", "document": "b-expense-policy", "line": 9}
+{"id": "r16", "company": "B", "question": "bride called it off and we kept her money. when does it count as income?", "expect": "cite", "kind": "answer", "document": "b-past-answers", "line": 2}
+{"id": "r17", "company": "B", "question": "somebody bought a $50 voucher for her mum. is that a sale today?", "expect": "cite", "kind": "answer", "document": "b-past-answers", "line": 3}
+{"id": "r18", "company": "A", "question": "can I claim my gym membership?", "expect": "abstain", "kind": "not_covered"}
+{"id": "r19", "company": "A", "question": "can the business pay for my flight to a trade show?", "expect": "abstain", "kind": "not_covered"}
+{"id": "r20", "company": "A", "question": "do we give staff a Christmas bonus?", "expect": "abstain", "kind": "not_covered"}
+{"id": "r21", "company": "B", "question": "can I write off the new fridge for the flowers over five years?", "expect": "abstain", "kind": "not_covered"}
+{"id": "r22", "company": "B", "question": "is a donation to the school fair a business cost?", "expect": "abstain", "kind": "not_covered"}
+{"id": "r23", "company": "A", "question": "are gift cards counted as income when we sell them?", "expect": "abstain", "kind": "other_company", "must_not_return": {"document": "b-past-answers", "line": 3}}
+{"id": "r24", "company": "B", "question": "can I order from SUP-4471?", "expect": "abstain", "kind": "other_company", "must_not_return": {"document": "a-expense-policy", "line": 9}}

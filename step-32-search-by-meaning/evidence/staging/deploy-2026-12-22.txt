@@ -1,0 +1,71 @@
+Before: version f51902ac-3692-4540-8cfb-c7567ab8244a (step 30).
+├  Build
+│  Delegating to Wrangler
+◆  Build complete
+│
+├  Deploy
+├ Preparing filter for Cloudflare Containers
+│   registry.cloudflare.com/4844ee57c7d1a433de18e151ee140bc3/ledger-desk-privacy-filter@sha256:2a6c40ac2c0fb65c94fc614c72bf7b24cdf3bf9f4b1b46000ead80626fcdc856
+│
+├ filter is ready to run
+│   registry.cloudflare.com/4844ee57c7d1a433de18e151ee140bc3/ledger-desk-privacy-filter@sha256:2a6c40ac2c0fb65c94fc614c72bf7b24cdf3bf9f4b1b46000ead80626fcdc856
+│
+│  🌀 Building list of assets...
+│  ✨ Read 5 files from the assets directory ~/Documents/code/mjunaidca/learn-ai-native-startup/.claude/worktrees/step-32/venture/product/.cloudflare/output/v1/workers/default/assets
+│  🌀 Starting asset upload...
+│  🌀 Found 2 new or modified static assets to upload. Proceeding with upload...
+│  + /index.html
+│  + /assets/index-CPo5qTFh.js
+│  Uploaded 1 of 2 assets
+│  Uploaded 2 of 2 assets
+│  ✨ Success! Uploaded 2 files (1 already uploaded) (2.08 sec)
+│
+│  Total Upload: 8458.55 KiB / gzip: 1750.90 KiB
+│
+│  Durable Object exports reconciliation:
+│    Created: PrivacyFilter
+│
+│    Info:
+│      [stale_tombstone] ManagedWorker: `deleted` tombstone for class 'ManagedWorker' has no effect (no namespace exists with this class name). Safe to remove from `exports`.
+│      [stale_tombstone] PiWorker: `deleted` tombstone for class 'PiWorker' has no effect (no namespace exists with this class name). Safe to remove from `exports`.
+│
+│
+│  Worker Startup Time: 222 ms
+│  Your Worker has access to the following bindings:
+│  Binding                                                                             Resource                  
+│  env.CLOSE_WORKER (CloseWorker, defined in ledger-desk-staging)                      Durable Object            
+│  env.COORDINATOR (FirmCoordinator, defined in ledger-desk-staging)                   Durable Object            
+│  env.PRIVACY_FILTER_CONTAINER (PrivacyFilter, defined in ledger-desk-staging)        Durable Object            
+│  env.MONTHLY_CLOSE (MonthlyClose (defined in ledger-desk-staging))                   Workflow                  
+│  env.DOCUMENT_INGEST (DocumentIngest (defined in ledger-desk-staging))               Workflow                  
+│  env.MONTH_EVENTS (inherited)                                                        Queue                     
+│  env.RECORDS_DB (f981f09129134e499951f80a2621c8bf)                                   Hyperdrive Config         
+│  env.AUTH_DB (518ab72316e8409693dde0b632bb7d67)                                      Hyperdrive Config         
+│  env.EVIDENCE (ledger-desk-staging-evidence)                                         R2 Bucket                 
+│  env.AI                                                                              AI                        
+│  env.APP_ORIGIN ("https://ledger-desk-staging.mr-junaid...")                         Environment Variable      
+│  env.MONTH_MODEL ("live")                                                            Environment Variable      
+│  env.MONTH_BUDGET_USD ("1.00")                                                       Environment Variable      
+│  env.LIVE_MODEL ("claude-sonnet-5-5")                                                Environment Variable      
+│  env.AI_GATEWAY ("ledger-desk-staging")                                              Environment Variable      
+│  env.BETTER_AUTH_SECRET ("(hidden)")                                                 Secret                    
+│  env.LINK_SECRET ("(hidden)")                                                        Secret                    
+│  env.ANTHROPIC_API_KEY ("(hidden)")                                                  Secret                    
+│  env.TELEGRAM_BOT_TOKEN ("(hidden)")                                                 Secret                    
+│  env.TELEGRAM_SECRET ("(hidden)")                                                    Secret                    
+│  env.FIRM_OWNERS ("(hidden)")                                                        Secret                    
+│
+│  The following containers are available:
+│  - PrivacyFilter (durable_object)
+│
+│  Uploaded ledger-desk-staging (81.80 sec)
+│  Deployed ledger-desk-staging triggers (6.17 sec)
+│    https://ledger-desk-staging.mr-junaid-ca.workers.dev
+│    schedule: 0 12,18 * * *
+│    schedule: 0 3 * * *
+│    Producer for month-events-staging
+│    Consumer for month-events-staging
+│    workflow: monthly-close-staging
+│    workflow: document-ingest-staging
+│  Current Version ID: 1f9c9670-0a12-4f51-b18e-d4453784e622
+◆  Deploy complete

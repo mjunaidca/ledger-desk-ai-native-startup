@@ -7,6 +7,7 @@
 //   GET  /api/v1/spending   (owner or admin: this month's AI cost and budget, step 24)
 //   GET  /api/v1/clients                                  the clients this person is assigned to
 //   GET  /api/v1/clients/:clientId/month                  the month to open this client on (step 26)
+//   POST /api/v1/clients/:clientId/documents              gives one of the client's documents to the search (step 32)
 //   GET  /api/v1/months/:clientId/:month                  where the month stands
 //   POST /api/v1/months/:clientId/:month/start            starts the month's Workflow (C+)
 //   GET  /api/v1/months/:clientId/:month/approval-links   the month's own link, as the page's address
@@ -24,6 +25,7 @@ import type { MonthBrief, MonthKey } from "../month/contract";
 import type { OpensOn } from "../month/opens-on";
 import type { StoppedMonth } from "../month/stopped-month";
 import type { CloseReply } from "../worker/contract";
+import { MOST_TEXT, type Received, type Upload } from "../search/upload";
 
 export interface ApiDeps {
   /** This Worker's own origin. A press with a cookie from anywhere else is refused. */
@@ -58,6 +60,8 @@ export interface ApiDeps {
   chat(caller: Caller, desk: { clientId: string; month: string }, conversation: string, input: { text: string; requestId: string }): Promise<CloseReply>;
   /** Step 26: bringing a client's month in as a package, and confirming it (src/import/touched.ts). Unset: no such route. */
   imports?: Pick<TouchedImports, "bringIn" | "show" | "confirm">;
+  /** Step 32: takes one of the client's documents for the search (src/search/upload.ts). Unset: no such route. */
+  addDocument?(caller: Caller, clientId: string, upload: Upload): Promise<Received>;
 }
 
 /** Step 26: a package is up to 256,000 bytes of files (src/import/package.ts); JSON adds a little to that. */
@@ -123,6 +127,7 @@ export function apiV1(deps: ApiDeps): { handle(request: Request): Promise<Respon
         : method === "POST" && parts.length === 1 && parts[0] === "imports" && deps.imports ? "import"
         : method === "GET" && parts.length === 2 && parts[0] === "imports" && deps.imports ? "import_show"
         : method === "POST" && parts.length === 3 && parts[0] === "imports" && parts[2] === "confirm" && deps.imports ? "import_confirm"
+        : method === "POST" && parts.length === 3 && parts[0] === "clients" && parts[2] === "documents" && deps.addDocument ? "add_document"
         : null;
       if (!route) return refuse(404, "No such route.");
       // A cookie travels with a press from any website; only our own pages may press.
@@ -220,6 +225,20 @@ export function apiV1(deps: ApiDeps): { handle(request: Request): Promise<Respon
         if (typeof month !== "string" || !MONTH.test(month) || typeof fingerprint !== "string" || !/^sha256:[0-9a-f]{64}$/.test(fingerprint)) return refuse(400, "Name the month as YYYY-MM and the package's fingerprint. Nothing was confirmed.");
         const r = await imports.confirm(caller, { clientId, month, fingerprint, touch });
         return r.ok ? json(200, { confirmed: true, fingerprint: r.value.fingerprint }) : doorSays(r);
+      }
+
+      if (route === "add_document" && deps.addDocument) {
+        const clientId = decoded(parts[1] ?? "");
+        if (!ID.test(clientId)) return refuse(400, "Name a client.");
+        const no = await allowed(caller, "add_document", clientId);
+        if (no) return no;
+        // JSON writes some characters longer than they are.
+        const body = await bodyOf(request, MOST_TEXT * 2);
+        if (body instanceof Response) return body;
+        const { uploadId, name, title, text } = body;
+        if (typeof uploadId !== "string" || typeof name !== "string" || typeof title !== "string" || typeof text !== "string") return refuse(400, "Send an uploadId, the document's name, its title and its text. Nothing was kept.");
+        const r = await deps.addDocument(caller, clientId, { pressId: uploadId, key: name, title, text });
+        return r.ok ? json(202, { received: true, say: r.say }) : refuse(r.status, r.say);
       }
 
       if (route === "chat") {

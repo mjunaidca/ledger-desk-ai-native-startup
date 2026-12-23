@@ -1,5 +1,5 @@
-# The privacy filter as a Cloudflare Container beside the Worker. WRITTEN, NOT BUILT OR RUN YET: Containers need the Workers
-# Paid plan. Run ./fetch-weights.sh first, so the weights (about 917 MB) are in the image and nothing is downloaded at start.
+# The privacy filter as a Cloudflare Container beside the Worker. Built and run on the founder's Mac on 22 December
+# 2026, and on staging since that day (built and pushed by scripts/push-privacy-filter.sh). Run ./fetch-weights.sh first, so the weights (about 917 MB) are in the image and nothing is downloaded at start.
 FROM node:24-slim
 WORKDIR /app
 COPY package.json package-lock.json ./

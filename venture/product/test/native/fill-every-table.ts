@@ -17,6 +17,8 @@ function valueFor(col: { name: string; type: string }, firm: string, n: number):
   if (t === "date") return "'2026-11-01'";
   if (t.startsWith("timestamp")) return "now()";
   if (t === "jsonb" || t === "json") return `'{"words": "Bluefin Marine owes 4471.18"}'`;
+  // Step 32: an embedding, any 1,024 numbers.
+  if (t.startsWith("vector")) return "array_fill(1::real, ARRAY[1024])::vector";
   if (t === "bytea") return "'\\x00'";
   return `'xt-${firm}-${col.name}-${n}'`;
 }

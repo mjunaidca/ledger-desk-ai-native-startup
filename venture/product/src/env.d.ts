@@ -5,6 +5,8 @@ interface LedgerDeskEnv {
   COORDINATOR: DurableObjectNamespace<import("./month/coordinator").FirmCoordinator>;
   /** One client's month as a Workflow. Optional, so that code without it says so instead of failing oddly. */
   MONTHLY_CLOSE?: Workflow<import("./month/contract").MonthKey>;
+  /** Step 32: makes one uploaded document searchable. Without it no document is taken. */
+  DOCUMENT_INGEST?: Workflow<import("./search/upload").DocumentKey>;
   /** What arrived for a client's month, between the route that accepts it and the consumer that does the work. */
   MONTH_EVENTS?: Queue<import("./month/events").MonthMessage>;
   /** The door's records in Postgres, through Hyperdrive. Without it the Worker uses the stand-in in its own storage. */
@@ -49,6 +51,8 @@ interface LedgerDeskEnv {
   AI_GATEWAY?: string;
   /** Step 31: the privacy filter (privacy-filter/) as its own container beside the Worker. Without it, words people type are refused, never sent on unchecked. */
   PRIVACY_FILTER?: Fetcher;
+  /** Step 32: the same filter in its Cloudflare container, one for every firm (src/privacy/filter-container.ts). */
+  PRIVACY_FILTER_CONTAINER?: DurableObjectNamespace<import("./privacy/filter-container").PrivacyFilter>;
   /** Step 31: only in .dev.vars, for cf dev: the filter running on this same computer, such as http://127.0.0.1:8080. */
   PRIVACY_FILTER_URL?: string;
   /** "on" only in .dev.vars, for cf dev on the founder's computer: lets the close worker load a made-up firm with a real model. */

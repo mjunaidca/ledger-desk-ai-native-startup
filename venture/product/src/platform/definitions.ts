@@ -19,8 +19,14 @@ export const CLOSE_WORKER_V1: WorkerDefinition = {
     },
   },
 };
+/** Step 32: the same worker, with search_documents in its chat. */
+export const CLOSE_WORKER_V2: WorkerDefinition = {
+  ...CLOSE_WORKER_V1,
+  version: 2,
+  places: { ...CLOSE_WORKER_V1.places, chat: { ...CLOSE_WORKER_V1.places.chat, tools: ["what_needs_me", "open_document", "draft_entry", "answer_question", "explain_balance", "ask_books", "start_month", "send_feedback", "search_documents"] } },
+};
 /** Every version ever used stays here: work already given keeps the version it was given. Newest last. */
-export const DEFINITIONS: readonly WorkerDefinition[] = [CLOSE_WORKER_V1];
+export const DEFINITIONS: readonly WorkerDefinition[] = [CLOSE_WORKER_V1, CLOSE_WORKER_V2];
 
 // Assumed by Claude: the two token budgets, set well above what the fifty jobs of step 16 and the live months used.
 // Definitions live in code, not in a table, so a change to a worker's keys is a reviewed diff with

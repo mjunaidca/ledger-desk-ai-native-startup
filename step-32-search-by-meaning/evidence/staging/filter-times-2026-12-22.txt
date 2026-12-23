@@ -1,0 +1,9 @@
+The privacy filter on Cloudflare (staging, standard-1: half a processor, 4 GiB, 8 GB), 22 December 2026, and the uploads. Output of scripts/staging-search.mjs, first run. That run then waited on a wrong word in the script and was stopped; the answers are in search-answers-2026-12-22.txt.
+wake 1: 503 in 18051 ms, the check is not answering yet
+wake 2: 503 in 16920 ms, the check is not answering yet
+wake 3: 400 in 2666 ms
+20 messages of 77 characters, one at a time, there and back: middle 2101 ms, slowest 3087 ms, all: 2037, 2711, 2153, 3087, 2045, 2082, 2209, 2064, 2195, 2046, 2074, 2098, 2067, 2218, 2597, 2101, 2618, 1977, 1904, 2526. The made-up detail was missed 0 times.
+upload a-expense-policy to mock_sample: 202 in 2616 ms {"received":true,"say":"The document was received. It is not searchable yet: that takes a minute or two."}
+upload a-past-answers to mock_sample: 202 in 1984 ms {"received":true,"say":"The document was received. It is not searchable yet: that takes a minute or two."}
+upload b-expense-policy to mock_sample_2: 202 in 1751 ms {"received":true,"say":"The document was received. It is not searchable yet: that takes a minute or two."}
+upload b-past-answers to mock_sample_2: 202 in 12098 ms {"received":true,"say":"The document was received. It is not searchable yet: that takes a minute or two."}

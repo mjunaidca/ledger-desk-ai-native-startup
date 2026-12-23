@@ -18,7 +18,7 @@ export { workflowIdFor };
  * (developers.cloudflare.com/workflows/build/workers-api/, read 13 December 2026): anything else is
  * a real failure and goes to the caller.
  */
-export async function createOnce(workflow: Pick<Workflow<MonthKey>, "create">, id: string, params: MonthKey): Promise<{ created: boolean }> {
+export async function createOnce<P>(workflow: Pick<Workflow<P>, "create">, id: string, params: P): Promise<{ created: boolean }> {
   try {
     await workflow.create({ id, params });
     return { created: true };

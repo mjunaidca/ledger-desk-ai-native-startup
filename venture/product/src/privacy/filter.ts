@@ -17,8 +17,11 @@ const Answer = z.strictObject({
   })),
 });
 export type Detect = (text: string) => Promise<Span[]>;
-interface FilterEnv {
-  PRIVACY_FILTER?: { fetch(url: string, init: RequestInit): Promise<Response> };
+interface Reached { fetch(url: string, init: RequestInit): Promise<Response> }
+export interface FilterEnv {
+  PRIVACY_FILTER?: Reached;
+  /** One container for every firm, reached by its fixed name. */
+  PRIVACY_FILTER_CONTAINER?: { getByName(name: string): Reached };
   PRIVACY_FILTER_URL?: string;
 }
 
@@ -29,13 +32,17 @@ const onThisComputer = (url: string) => {
   return u.origin;
 };
 
+/** Whether any filter is set up here. */
+export const hasFilter = (env: FilterEnv) => Boolean(env.PRIVACY_FILTER || env.PRIVACY_FILTER_CONTAINER || env.PRIVACY_FILTER_URL);
+
 export function filterFrom(env: FilterEnv): Detect {
   return async (text) => {
     if (text.length > MAX_CHARS) throw new Error("The text is longer than the filter takes.");
     // A redirect is never followed: it could carry the words to another address.
     const init = { method: "POST", redirect: "manual" as const, headers: { "content-type": "application/json" }, body: JSON.stringify({ text, strictness: 0 }), signal: AbortSignal.timeout(Math.min(waitMs(text), 120_000)) };
-    const r = env.PRIVACY_FILTER
-      ? await env.PRIVACY_FILTER.fetch("http://privacy-filter/detect", init)
+    const beside = env.PRIVACY_FILTER ?? env.PRIVACY_FILTER_CONTAINER?.getByName("filter");
+    const r = beside
+      ? await beside.fetch("http://privacy-filter/detect", init)
       : env.PRIVACY_FILTER_URL
         ? await fetch(`${onThisComputer(env.PRIVACY_FILTER_URL)}/detect`, init)
         : undefined;

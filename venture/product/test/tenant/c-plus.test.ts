@@ -50,7 +50,7 @@ const refusedByRole = (text: string) => /you cannot do this: (a|an) [a-z ]+ does
 describe("C+: the chat has no tool that writes to the books", () => {
   it("the chat's tools are the ones that read, draft, start a month or hand out a link: no approve_batch, decide_exception or open_approval", () => {
     // Step 26: send_feedback keeps an item for the founder and writes nothing to the books (test/feedback.test.ts).
-    expect(TOOLS.map((t) => t.name).sort()).toEqual(["answer_question", "approval_links", "ask_books", "ask_month", "draft_entry", "explain_balance", "get_workpaper", "list_accounts", "list_breaks", "month_status", "open_document", "reclassify_line", "send_feedback", "sign_workpaper", "start_month", "what_needs_me"]);
+    expect(TOOLS.map((t) => t.name).sort()).toEqual(["answer_question", "approval_links", "ask_books", "ask_month", "draft_entry", "explain_balance", "get_workpaper", "list_accounts", "list_breaks", "month_status", "open_document", "reclassify_line", "search_documents", "send_feedback", "sign_workpaper", "start_month", "what_needs_me"]);
   });
 
   it("start_month in a chat proves nothing itself: it asks the month's Workflow to start, once, and says so", async () => {

@@ -29,6 +29,8 @@ import { otherMonth, SLICE_RECONS, type SourceDocument, type Workpaper } from ".
 import { type Clean, REFUSE_ALL, UNCHECKED } from "../privacy/clean";
 import type { FeedbackStore } from "../feedback/feedback";
 import { sendFeedbackTool } from "./feedback";
+import type { SearchResult } from "../search/search";
+import { searchDocumentsTool } from "./search";
 
 /** How long a reviewer has to follow an approval link. A draft number: the firm's own rule replaces it. */
 export const APPROVAL_REQUEST_TTL_MS = 7 * 24 * 60 * 60 * 1000;
@@ -131,6 +133,8 @@ export interface ToolContext {
   feedback?: FeedbackStore;
   /** Step 31: hides personal details in words a person typed. Absent: such words are refused, never passed on. */
   clean?: Clean;
+  /** Step 32: search by meaning, inside one firm and client. Absent: search_documents says it cannot search. */
+  search?(firmId: string, clientId: string, question: string): Promise<SearchResult>;
 }
 
 export interface ToolDef<S extends z.ZodType = z.ZodType> {
@@ -715,9 +719,9 @@ export const reclassifyLineTool = define({
 
 /**
  * What a person's assistant is given, in our chat and through the connector (the founder's seven, 14 December 2026),
- * and since step 26 send_feedback (item 3 of the founder's brief, 19 December 2026). None posts, approves or signs.
+ * and since step 26 send_feedback (item 3 of the founder's brief, 19 December 2026), and step 32 search_documents. None posts, approves or signs.
  */
-export const PERSON_TOOLS: ToolDef[] = [whatNeedsMeTool, openDocumentTool, draftEntryTool, answerQuestionTool, explainBalanceTool, askBooksTool, startMonth, sendFeedbackTool] as ToolDef[];
+export const PERSON_TOOLS: ToolDef[] = [whatNeedsMeTool, openDocumentTool, draftEntryTool, answerQuestionTool, explainBalanceTool, askBooksTool, startMonth, sendFeedbackTool, searchDocumentsTool] as ToolDef[];
 /** What the month's own worker is given: reading and drafting, with nobody to ask. */
 export const MONTH_TOOLS: ToolDef[] = [monthStatus, listBreaks, listAccounts, getWorkpaper, explainBalanceTool, openDocumentTool, draftEntryTool, reclassifyLineTool] as ToolDef[];
 /** Every tool there is, for the role table's tests. ask_month, approval_links and sign_workpaper are given to no AI since step 21. */

@@ -42,7 +42,8 @@ jobs:
         run: |
           sudo apt-get install -y postgresql-common
           sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
-          sudo apt-get install -y postgresql-17
+          # Step 32: pgvector, for search by meaning (src/search/schema.sql).
+          sudo apt-get install -y postgresql-17 postgresql-17-pgvector
           /usr/lib/postgresql/17/bin/initdb --version
 
       - name: Install

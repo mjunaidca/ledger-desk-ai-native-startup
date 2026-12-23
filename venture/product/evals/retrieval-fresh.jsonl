@@ -1,0 +1,20 @@
+{"id": "f01", "company": "A", "question": "tolls on the way to a job, who pays?", "expect": "cite", "document": "a-expense-policy", "line": 2}
+{"id": "f02", "company": "A", "question": "home internet, do we book all of it?", "expect": "cite", "document": "a-expense-policy", "line": 4}
+{"id": "f03", "company": "A", "question": "job is 90 miles out, what can the crew spend on dinner?", "expect": "cite", "document": "a-expense-policy", "line": 5}
+{"id": "f04", "company": "A", "question": "can a crew lead pick up a $120 wrench without asking?", "expect": "cite", "document": "a-expense-policy", "line": 6}
+{"id": "f05", "company": "A", "question": "new safety glasses for everyone, what's the limit?", "expect": "cite", "document": "a-expense-policy", "line": 8}
+{"id": "f06", "company": "A", "question": "we paid a customer back this week for last month's work. is that last month's?", "expect": "cite", "document": "a-past-answers", "line": 1}
+{"id": "f07", "company": "A", "question": "customer sent a down payment, crew starts next week. income now?", "expect": "cite", "document": "a-past-answers", "line": 3}
+{"id": "f08", "company": "B", "question": "I bought ribbon for $6, do I still need the slip?", "expect": "cite", "document": "b-expense-policy", "line": 7}
+{"id": "f09", "company": "B", "question": "can I feed the girls on Mother's Day weekend?", "expect": "cite", "document": "b-expense-policy", "line": 5}
+{"id": "f10", "company": "B", "question": "made a trial bouquet for a couple, what kind of cost is that?", "expect": "cite", "document": "b-expense-policy", "line": 6}
+{"id": "f11", "company": "B", "question": "roses from SUP-2090 will come to $1,400. can I just order?", "expect": "cite", "document": "b-expense-policy", "line": 8}
+{"id": "f12", "company": "B", "question": "we binned a lot of old stock on Friday, do I write each bunch down?", "expect": "cite", "document": "b-past-answers", "line": 1}
+{"id": "f13", "company": "A", "question": "can I put my truck loan payments through?", "expect": "abstain"}
+{"id": "f14", "company": "A", "question": "how much do we pay an apprentice per hour?", "expect": "abstain"}
+{"id": "f15", "company": "A", "question": "someone stole tools from the van. how do I record it?", "expect": "abstain"}
+{"id": "f16", "company": "A", "question": "are shop music subscriptions ok?", "expect": "abstain"}
+{"id": "f17", "company": "A", "question": "who pays for wedding samples?", "expect": "abstain"}
+{"id": "f18", "company": "B", "question": "can the shop pay a parking ticket?", "expect": "abstain"}
+{"id": "f19", "company": "B", "question": "is my home internet a shop cost?", "expect": "abstain"}
+{"id": "f20", "company": "B", "question": "do we charge sales tax on delivery?", "expect": "abstain"}

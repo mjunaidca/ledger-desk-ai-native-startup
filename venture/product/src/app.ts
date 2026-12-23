@@ -43,6 +43,9 @@ import { checkedChat } from "./privacy/chat";
 import { cleaner } from "./privacy/clean";
 import { filterFrom } from "./privacy/filter";
 import { postgresFeedback } from "./feedback/postgres-feedback";
+import { searchIn } from "./search/in-worker";
+import { maskingFor } from "./search/masking";
+import { receiveDocument, startIngest } from "./search/upload";
 import type { AccountBalance, Caller } from "./dsor/types";
 import { companyApi } from "./api/company";
 import { publicApi } from "./api/public";
@@ -206,6 +209,22 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
           unlinkChannel: (person, id) => unlinkMine(channels, person, id),
           chat: checkedChat(clean, chat),
           // Step 26: a client's month brought in as one package. The door below is made before any request reaches this.
+          // Step 32: a client's document for the search: the file kept first, then the Workflow. The firm is the session's.
+          addDocument: async (caller, clientId, upload) => {
+            const { EVIDENCE: bucket, DOCUMENT_INGEST: ingest } = env;
+            if (!bucket || !ingest) return { ok: false, status: 503, say: "Documents can't be taken here. Nothing was kept." };
+            return receiveDocument(
+              {
+                privacy: maskingFor(env),
+                mayStart: () => coordinator(caller.firmId).mayStart(),
+                now: () => new Date(),
+                keep: async (name, text, meta) => void (await bucket.put(name, text, { httpMetadata: { contentType: "text/plain; charset=utf-8" }, customMetadata: meta })),
+                start: async (id, params) => startIngest(ingest, id, params),
+              },
+              { firmId: caller.firmId, clientId, by: caller.userId },
+              upload,
+            );
+          },
           imports: touchedImports({
             door: { importMonth: (person, req) => door.importMonth(person, req), confirmSource: (person, req) => door.confirmSource(person, req) },
             store,
@@ -321,6 +340,8 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
         // Step 26, item 3: feedback items, each in the transaction's firm, which is the signed-in person's own.
         feedback: postgresFeedback(records),
         clean,
+        // Step 32: search by meaning; the walls are set to the firm and client of each call.
+        search: searchIn(env, records, (firmId) => coordinator(firmId)),
         // Step 22: the firm is the person's own (the transaction's), the person is the signed-in one.
         sampleMonth: (clientId) => sampleMonth(records, person.firmId, clientId),
         addSample: async (which) => {

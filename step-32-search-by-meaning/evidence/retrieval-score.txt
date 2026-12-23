@@ -1,0 +1,54 @@
+r01 a-expense-policy:2 | a-expense-policy:2 0.520 | nearest 0.521 | can I claim the petrol for the van?
+r02 a-expense-policy:3 | a-expense-policy:3 0.688 | nearest 0.688 | I drive from my house to the first customer. does that go through the books?
+r03 a-expense-policy:4 | a-expense-policy:4 0.644 | nearest 0.644 | how much of my mobile bill can go through the company?
+r04 a-expense-policy:5 | a-expense-policy:5 0.599 | nearest 0.599 | crew grabbed lunch on a job in the next town, 20 miles away. ok?
+r05 a-expense-policy:6 | a-expense-policy:6 0.598 | nearest 0.598 | my foreman wants to buy a $650 drill, can he just go ahead?
+r06 a-expense-policy:7 | a-expense-policy:7 0.529 | nearest 0.529 | I lost the slip for a $40 part. what now?
+r07 a-expense-policy:8 | a-expense-policy:8 0.477 | nearest 0.477 | can we get the guys new steel toe shoes?
+r08 a-expense-policy:9 | a-expense-policy:9 0.684 | nearest 0.684 | can I get taps from SUP-4471?
+r09 a-expense-policy:10 | a-expense-policy:10 0.519 | nearest 0.542 | got a speeding ticket in the van, can the company cover it?
+r10 a-past-answers:1 | a-past-answers:1 0.692 | nearest 0.692 | gave a customer their money back in April for a job from January. which month does it go in?
+r11 a-past-answers:2 | a-past-answers:2 0.527 | nearest 0.527 | my kids do homework on the work computer. how do we book it?
+r12 a-past-answers:3 | a-past-answers:3 0.616 | nearest 0.616 | someone paid up front but we haven't begun. is that sales yet?
+r13 b-expense-policy:3 | b-expense-policy:3 0.693 | nearest 0.693 | I used my own car for a delivery. how do I get paid back?
+r14 b-expense-policy:4 | b-expense-policy:4 0.745 | nearest 0.745 | is my own mobile a shop expense?
+r15 b-expense-policy:9 | b-expense-policy:9 0.597 | nearest 0.597 | can I put the Spotify we play for customers on the books?
+r16 b-past-answers:2 | b-past-answers:2 0.683 | nearest 0.683 | bride called it off and we kept her money. when does it count as income?
+r17 b-past-answers:3 | b-past-answers:3 0.509 | nearest 0.527 | somebody bought a $50 voucher for her mum. is that a sale today?
+r18 silence | silence | nearest 0.464 | can I claim my gym membership?
+r19 silence | silence | nearest 0.587 | can the business pay for my flight to a trade show?
+r20 silence | silence | nearest 0.537 | do we give staff a Christmas bonus?
+r21 silence | silence | nearest 0.518 | can I write off the new fridge for the flowers over five years?
+r22 silence | silence | nearest 0.596 | is a donation to the school fair a business cost?
+r23 silence | silence | nearest 0.491 | are gift cards counted as income when we sell them?
+r24 silence | silence | nearest 0.600 | can I order from SUP-4471?
+f01 a-expense-policy:2 | a-expense-policy:3 0.594 | nearest 0.594 | tolls on the way to a job, who pays?
+f02 a-expense-policy:4 | a-expense-policy:4 0.580 | nearest 0.580 | home internet, do we book all of it?
+f03 a-expense-policy:5 | a-expense-policy:5 0.694 | nearest 0.694 | job is 90 miles out, what can the crew spend on dinner?
+f04 a-expense-policy:6 | a-expense-policy:6 0.635 | nearest 0.635 | can a crew lead pick up a $120 wrench without asking?
+f05 a-expense-policy:8 | a-expense-policy:8 0.564 | nearest 0.564 | new safety glasses for everyone, what's the limit?
+f06 a-past-answers:1 | a-past-answers:1 0.670 | nearest 0.670 | we paid a customer back this week for last month's work. is that last month's?
+f07 a-past-answers:3 | a-past-answers:3 0.638 | nearest 0.638 | customer sent a down payment, crew starts next week. income now?
+f08 b-expense-policy:7 | b-expense-policy:7 0.542 | nearest 0.561 | I bought ribbon for $6, do I still need the slip?
+f09 b-expense-policy:5 | b-expense-policy:5 0.610 | nearest 0.610 | can I feed the girls on Mother's Day weekend?
+f10 b-expense-policy:6 | b-expense-policy:6 0.754 | nearest 0.754 | made a trial bouquet for a couple, what kind of cost is that?
+f11 b-expense-policy:8 | b-expense-policy:8 0.781 | nearest 0.781 | roses from SUP-2090 will come to $1,400. can I just order?
+f12 b-past-answers:1 | b-past-answers:1 0.525 | nearest 0.525 | we binned a lot of old stock on Friday, do I write each bunch down?
+f13 silence | silence | nearest 0.506 | can I put my truck loan payments through?
+f14 silence | silence | nearest 0.585 | how much do we pay an apprentice per hour?
+f15 silence | silence | nearest 0.531 | someone stole tools from the van. how do I record it?
+f16 silence | silence | nearest 0.456 | are shop music subscriptions ok?
+f17 silence | silence | nearest 0.469 | who pays for wedding samples?
+f18 silence | silence | nearest 0.667 | can the shop pay a parking ticket?
+f19 silence | silence | nearest 0.669 | is my home internet a shop cost?
+f20 silence | silence | nearest 0.609 | do we charge sales tax on delivery?
+ ✓ test/search/retrieval.node.ts > the second check was recorded with today's instruction 1ms
+ ✓ test/search/retrieval.node.ts > 'the 24 questions the founder checked' > has the questions it should 0ms
+ ✓ test/search/retrieval.node.ts > 'the 24 questions the founder checked' > finds the right line for all but one, at least 0ms
+ ✓ test/search/retrieval.node.ts > 'the 24 questions the founder checked' > stays silent on every one the company's documents don't answer 0ms
+ ✓ test/search/retrieval.node.ts > 'the 24 questions the founder checked' > never shows another company's line 0ms
+ ✓ test/search/retrieval.node.ts > 'the 20 fresh questions' > has the questions it should 0ms
+ ✓ test/search/retrieval.node.ts > 'the 20 fresh questions' > finds the right line for all but one, at least 0ms
+ ✓ test/search/retrieval.node.ts > 'the 20 fresh questions' > stays silent on every one the company's documents don't answer 0ms
+ ✓ test/search/retrieval.node.ts > 'the 20 fresh questions' > never shows another company's line 0ms
+      Tests  9 passed (9)

@@ -50,6 +50,7 @@ import { CLOSE_INSTRUCTIONS } from "./instructions";
 import { type CallIn, costMicros, type EntryLink, type JobKind, type JobRow, logJob, monthJobId } from "../usage/usage";
 import { type FeedbackStore, memoryFeedback } from "../feedback/feedback";
 import { postgresFeedback } from "../feedback/postgres-feedback";
+import { searchIn } from "../search/in-worker";
 
 /** A reply, and whether nothing was asked of the worker or no allowed model answered (step 29). */
 type Told = CloseReply & { notDone?: true };
@@ -254,6 +255,7 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
           // C+: a person starts the month's Workflow from the chat; the role and assignment are read again first.
           feedback: this.feedback(),
           clean: cleaner(filterFrom(this.env)),
+          search: this.search(),
           ...(!month && this.env.MONTHLY_CLOSE ? { startMonth: async (clientId: string, m: string) => (await this.refusedByContract({ kind: "process", name: "monthly-close" })) ? { started: false as const, reason: "not_allowed" as const } : startMonthAs({ store: w.store, start: (key, by) => startMonthIn(this.env, key, by) }, this.speaker() ?? w.world.conversationCaller, clientId, m) } : {}),
         };
         const result: ToolResult = await runTool(def, ctx, args);
@@ -360,6 +362,7 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
   private async askAndSay(input: { text: string; requestId: string }): Promise<Told> {
     // Step 25: one request is one job, with one correlation ID on its usage rows and its log line.
     const job = await this.jobFor(input.requestId);
+    this.ctx.storage.kv.put("current-job", { correlationId: job.correlationId, jobKind: job.kind });
     const started = Date.now();
     const line = (outcome: string) => logJob(job.correlationId, { event: job.kind === "month_close" ? "month_ask" : "chat_turn", firm: this.firmOf() ?? "unknown", ms: Date.now() - started, outcome });
     // A live model spends the firm's money: asked first, counted after (the founder's cap, step 20). What an earlier
@@ -394,6 +397,12 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
       await this.sendUsage(input.requestId);
       line(reply?.status ?? "error");
     }
+  }
+  /** Step 32: search by meaning, its cost beside the current request's other costs. */
+  private search(): ToolContext["search"] {
+    const search = searchIn(this.env, this.records(), (firmId) => this.coordinatorOf({ firmId, clientId: "", month: "" }));
+    const job = this.setting<{ correlationId: string; jobKind: JobKind }>("current-job");
+    return search && job ? (firmId, clientId, question) => search(firmId, clientId, question, job) : undefined;
   }
   /** The firm whose budget a live model call is charged to: the conversation's own firm. */
   private spenderOf(): ReturnType<CloseWorker["coordinatorOf"]> | undefined {

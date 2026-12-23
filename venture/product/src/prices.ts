@@ -5,6 +5,8 @@
 export const PRICES_PER_MTOK: Record<string, { input: number; output: number; cacheRead: number; cacheWrite: number }> = {
   "claude-sonnet-5-5": { input: 2, output: 10, cacheRead: 0.1, cacheWrite: 2.5 },
   "claude-haiku-5-5": { input: 0.1, output: 0.5, cacheRead: 0.01, cacheWrite: 0.125 },
+  // Step 32's embeddings model: https://developers.cloudflare.com/workers-ai/platform/pricing/, read 22 December 2026.
+  "@cf/baai/bge-m3": { input: 0.012, output: 0, cacheRead: 0, cacheWrite: 0 },
 };
 /** Claude Managed Agents session runtime, US dollars per active session-hour (same page, same check). */
 export const MANAGED_SESSION_HOUR_USD = 0.08;

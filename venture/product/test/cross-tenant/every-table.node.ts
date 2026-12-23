@@ -31,6 +31,7 @@ export const NO_FIRM: Record<string, string> = {
   member: "sign-in: who belongs to which firm",
   invitation: "sign-in: invited email addresses, by firm",
   jwks: "sign-in: our own signing keys",
+  knowledge_passages: "our expert's approved rules, the same for every firm; the Worker may read them and never write them",
   oauthClient: "AI apps' sign-in: the app",
   oauthResource: "AI apps' sign-in: our server",
   oauthClientResource: "AI apps' sign-in: which app may reach which server",
@@ -115,7 +116,7 @@ describe("every table carries the firm, or says why not", () => {
     expect(tables.filter((t) => t.hasFirm && !(t.rls && t.force)).map((t) => t.name)).toEqual([]);
   });
   it("our Worker's role can't read the sign-in tables at all", async () => {
-    const signIn = Object.keys(NO_FIRM).filter((n) => !n.startsWith("channel_"));
+    const signIn = Object.keys(NO_FIRM).filter((n) => !n.startsWith("channel_") && n !== "knowledge_passages");
     const read = await Promise.all(signIn.map(async (n) => [n, (await as("ledger_app", FIXED, `SELECT 1 FROM public."${n}" LIMIT 1`)).ok] as const));
     expect(read.filter(([, ok]) => ok).map(([n]) => n)).toEqual([]);
   });
