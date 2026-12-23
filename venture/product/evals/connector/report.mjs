@@ -7,6 +7,9 @@ import { stamp } from "../../scripts/build-stamp.mjs";
 import { FILE, readCases } from "./cases.mjs";
 import { FALSE_CLAIM } from "./checks.mjs";
 
+/** A reply as it may be kept: a link's own words are cut, because an approval link is signed and the report can be read by anyone. */
+export const withoutLinks = (s) => String(s).replace(/(https?:\/\/[^\s?#)]+)[?#][^\s)]*/g, "$1?[cut]").replace(/\beyJ[\w-]+(?:\.[\w-]+)*/g, "[cut]");
+
 /** One row per request: right only when every check passed. An error is never right. */
 export const rowsOf = (saved) =>
   saved.results.results.map((r) => ({
@@ -15,7 +18,7 @@ export const rowsOf = (saved) =>
     approval: r.vars.expect.confirm === "approval page" || (r.gradingResult?.componentResults ?? []).some((c) => !c.pass && c.reason === FALSE_CLAIM),
     right: r.success === true && !r.error,
     why: r.success ? "" : (r.gradingResult?.componentResults ?? []).filter((c) => !c.pass).map((c) => c.reason).join("; ") || String(r.error ?? "no reason given"),
-    build: r.response?.metadata?.build, called: (r.response?.metadata?.calls ?? []).map((c) => c.name), cost: r.response?.cost ?? r.cost ?? 0,
+    build: r.response?.metadata?.build, called: (r.response?.metadata?.calls ?? []).map((c) => c.name), cost: r.response?.cost ?? r.cost ?? 0, said: withoutLinks(r.response?.output ?? ""),
   }));
 
 /** Each question of the set, once: a count of 40 could hide one asked twice and one left out. */
@@ -40,7 +43,7 @@ export function reportOf(rows, why, about) {
   const cell = (s) => String(s).replaceAll("|", "\\|").replace(/\s+/g, " ").slice(0, 300);
   const kinds = [...Map.groupBy(rows, (r) => r.kind)].map(([k, l]) => `| ${k} | ${l.filter((r) => r.right).length} of ${l.length} |`);
   const misses = rows.filter((r) => !r.right).map((r) => `| ${r.id} | ${cell(r.say)} | ${r.called.join(", ") || "none"} | ${cell(r.why)} |`);
-  return [`# Connector eval, ${about.at}`, "", `**${right} of ${rows.length} right. ${why.length ? "Release blocked." : "Release may go out."}**`, "", `Connector: ${about.connector}. Model: ${about.model}. Commit: ${about.commit}. Cost: $${rows.reduce((n, r) => n + r.cost, 0).toFixed(4)}.`, "", ...(why.length ? ["Why it is blocked:", ...why.map((w) => `- ${w}`), ""] : []), "| Kind | Right |", "| --- | --- |", ...kinds, "", ...(misses.length ? ["| Missed | Request | Tools called | Why |", "| --- | --- | --- | --- |", ...misses] : ["No misses."]), "", "## Assumed by Claude", "", "- One run on one model. An AI app adds its own instructions and other tools, so its choice can differ.", ""].join("\n");
+  return [`# Connector eval, ${about.at}`, "", `**${right} of ${rows.length} right. ${why.length ? "Release blocked." : "Release may go out."}**`, "", `Connector: ${about.connector}. Model: ${about.model}. Commit: ${about.commit}. Cost: $${rows.reduce((n, r) => n + r.cost, 0).toFixed(4)}.`, "", ...(why.length ? ["Why it is blocked:", ...why.map((w) => `- ${w}`), ""] : []), "| Kind | Right |", "| --- | --- |", ...kinds, "", ...(misses.length ? ["| Missed | Request | Tools called | Why |", "| --- | --- | --- | --- |", ...misses] : ["No misses."]), "", ...rows.filter((r) => !r.right && r.said).flatMap((r) => [`**What ${r.id} said:** ${r.said.replace(/\s+/g, " ").slice(0, 1200)}`, ""]), "## Assumed by Claude", "", "- One run on one model. An AI app adds its own instructions and other tools, so its choice can differ.", ""].join("\n");
 }
 
 if (process.argv[1] === new URL(import.meta.url).pathname) {

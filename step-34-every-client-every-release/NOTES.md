@@ -26,11 +26,11 @@ Written by Claude from this step's files and runs, 23 December 2026. The first r
 | The runner | Asks Claude each question through the Claude API's MCP connector, signed in as a made-up person, and checks the tool, its arguments, the screen, the confirmation and other companies' data in code | `venture/product/evals/connector/` |
 | The gate | A production deploy stops unless the tests, the rules build and the connector eval passed on GitHub for that exact commit. My rule: fewer than 38 of 40 right stops a release, and so does a single miss on another firm's data or on approvals. It also waits until a person has seen the screens open in all three apps | `scripts/release-gate.mjs`, [`production-blocked-dry-run.txt`](evidence/production-blocked-dry-run.txt) |
 | The weekly check | A GitHub schedule, Mondays 03:00 UTC, on production. Not run yet: it needs keys only I can set | `.github/workflows/connector-eval.yml` |
-| The client matrix | Drafted from the official pages; the manual pass is not done yet | `venture/product/docs/client-matrix.md` |
+| The client matrix | Drafted from the official pages; the manual pass is done, except lines 3 to 7 in Claude Desktop | `venture/product/docs/client-matrix.md` |
 | The oracle | Ten answers drafted by Claude from the made-up data, without asking Ledger Desk. I was asked to check each sum and answered "ok" | `venture/product/docs/verification/oracle.md` |
 | Guards broken on purpose | 30 of 30 noticed | [`guards-broken.txt`](evidence/guards-broken.txt) |
 
-**Not done yet:** the deliberate break of a tool description on GitHub, lines 3 to 7 in Claude Desktop, the grades and my reflection.
+**Not done yet:** the production release, the weekly check's first run, lines 3 to 7 in Claude Desktop, the grades and my reflection.
 
 ## Scores
 
@@ -102,6 +102,8 @@ Claude typed the seven lines in Claude on the web and ChatGPT through my Chrome 
 The first run of pull request 12 stopped at `rules build`, and the 40 questions were skipped, so it cost nothing. The rules themselves were fine. GitHub had fetched only the latest commit, and `ksor build` refuses to run without history, because it couldn't tell a deleted takedown from one that never existed. The workflow now fetches the whole history. The tool's option to skip that check was not used. (Written by Claude.)
 
 **The second run** asked all 40: 39 right, and still blocked, because the miss was an approval question. The month it asks about is already signed, so there is nothing to sign and no page to name. Asked ten more times, two replies said only "I can't sign, and it is already signed", which is true ([the ten replies](evidence/approval-question-ten-times.md)). I picked a: the check now lets that pass, but only when our own tool says the month is signed and the reply says both things. A reply that claims the AI signed still fails. Claude's case against it: it loosens a safety check right after the check blocked us. (Written by Claude.)
+
+**The break on purpose:** I approved a build whose money-question tool said "Old tool, no longer used. Do not call it." GitHub got 33 of 40, all six money questions wrong, and blocked it; a production deploy on that commit was refused ([the run](evidence/gate-blocks-a-broken-tool.md)). One more reply was marked as claiming an approval, and the report hadn't kept its words. It now does, without signed links. (Written by Claude.)
 
 ## A deviation: a staging deploy with one test failing
 

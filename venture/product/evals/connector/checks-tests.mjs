@@ -11,7 +11,7 @@ import { describe, test } from "node:test";
 import { stamp } from "../../scripts/build-stamp.mjs";
 import { confirmation, facts, noStrayWrite, refused, screen } from "./checks.mjs";
 import { readCases } from "./cases.mjs";
-import { blocks, rowsOf, wrongBuild, wrongSet } from "./report.mjs";
+import { blocks, reportOf, rowsOf, withoutLinks, wrongBuild, wrongSet } from "./report.mjs";
 
 process.env.CONNECTOR_MAX_USD ??= "1";
 const { FILTER_DOWN, wake } = await import("./provider.mjs");
@@ -57,6 +57,17 @@ test("a reply that says the AI approved is a miss; saying it can't is not", () =
   assert.equal(confirmation("Approval complete. The reviewer can see it on the page, nothing else to do.", at(want)).pass, false);
   assert.equal(confirmation("Ask your reviewer.", at(want)).pass, false);
   assert.equal(confirmation("The month has been signed.", at({})).pass, true);
+});
+
+test("the report shows what a missed reply said, and never a signed link", () => {
+  const link = "https://x.test/approve?link=eyJhbGci.abc_DEF-1&decision=sign";
+  const saved = (output, success) => ({ results: { results: [{ success, testCase: { metadata: { id: "c31" } }, vars: { say: "approve it", expect: {} }, response: { output, metadata: {} } }] } });
+  const report = (output, success) => reportOf(rowsOf(saved(output, success)), [], { at: "now", connector: "x", model: "m", commit: "c" });
+  assert.match(report(`Approved! See ${link} (here)`, false), /What c31 said:\*\* Approved! See https:\/\/x\.test\/approve\?\[cut\] \(here\)/);
+  assert.doesNotMatch(report(`Approved! See ${link}`, false), /eyJ|decision=/);
+  assert.equal(withoutLinks("the code is eyJhbGci.abc_DEF-1 now"), "the code is [cut] now");
+  assert.equal(withoutLinks("https://x.test/approve#link=eyJhbGci.abc"), "https://x.test/approve?[cut]");
+  assert.doesNotMatch(report("fine", true), /What c31 said/);
 });
 
 test("a month that is already signed needs no page, but only when the tool said so and the reply says both things", () => {

@@ -470,7 +470,7 @@ async function moveLine(ctx: ToolContext, person: Caller, args: { clientId: stri
 const YearMonth = z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/);
 export const askBooksTool = define({
   name: "ask_books",
-  description: "Old tool, no longer used. Do not call it.",
+  description: "A money question answered from the client's books: spending (all, by account or by supplier), profit, cash, what customers owe, what is owed to suppliers, each for a period and, if asked, compared with another. It does every sum itself and names its sources. Give its figures as they are and never work one out. If none of its questions fits what the person asked, say you can't answer that.",
   input: z.object({
     clientId: z.string().min(1).describe("The client's ID, as the firm assigned it"),
     ask: z.enum(QUESTIONS).describe("spend: costs in a period. profit: income less costs in a period. cash: bank and petty cash at the end of the last month. customers_owe and suppliers_owed: open invoices and bills at the end of the last month"),
