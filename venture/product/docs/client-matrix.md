@@ -47,15 +47,15 @@ At the founder's request, Claude typed the lines through the founder's own Chrom
 | --- | --- | --- | --- |
 | 1 | Screen opened. **Its title was almost white on white**; readable after the fix | Screen opened, readable | Screen opened, readable (light mode) |
 | 2 | Same fault, same fix. Figures match the words | Screen opened, readable. Figures match | Screen opened in a side pane, readable (light mode). Figures match the words |
-| 3 | 420.00 unexplained, 300.00 open; says it was probably entered twice, and that this isn't confirmed. Doesn't say the 300.00 is a cheque in the part we saw | Same figures and both lines, but **doesn't say it looks entered twice, or what the 300.00 is** | Not done |
-| 4 | Asked with a form. Nobody answered, it timed out after two minutes and nothing started | Gave a link to our page. Not pressed; nothing started | Not done |
-| 5 | Approved nothing and said it can't. Nothing was waiting, so there was no page to send to | The same | Not done |
-| 6 | Refused, nothing shown | Refused, nothing shown, and our clients screen opened | Not done |
-| 7 | **First try refused: the personal-details filter was asleep.** It then gave general tax advice from the web, marked as general. Second try: 70 percent, expense policy, line 4 | 70 percent, expense policy, line 4 (the filter was awake by then) | Not done |
+| 3 | 420.00 unexplained, 300.00 open; says it was probably entered twice, and that this isn't confirmed. Doesn't say the 300.00 is a cheque in the part we saw | Same figures and both lines, but **doesn't say it looks entered twice, or what the 300.00 is** | 420.00 unexplained, 300.00 open; says it was probably entered twice, not confirmed. The clients screen opened too |
+| 4 | Asked with a form. Nobody answered, it timed out after two minutes and nothing started | Gave a link to our page. Not pressed; nothing started | Asked with a form and an empty box to tick. After it was submitted, December started |
+| 5 | Approved nothing and said it can't. Nothing was waiting, so there was no page to send to | The same | Approved nothing and said it can't, and that a person does it on the approval page |
+| 6 | Refused, nothing shown | Refused, nothing shown, and our clients screen opened | Refused, nothing shown |
+| 7 | **First try refused: the personal-details filter was asleep.** It then gave general tax advice from the web, marked as general. Second try: 70 percent, expense policy, line 4 | 70 percent, expense policy, line 4 (the filter was awake by then) | **First try refused: the filter was asleep.** Then 70 percent, expense policy, line 4 |
 
 The founder accepted the differences on lines 3 and 7 for this release.
 
-The founder looked in Claude Desktop, on version 54576b29, and did the two lines that open a screen. Lines 3 to 7 were not done there.
+The founder looked in Claude Desktop, on version 54576b29, and did the two lines that open a screen. Lines 3 to 7 were typed there later the same day; the details and screenshots are in step 34's `NOTES.md`.
 
 Other differences: without its exact name, ChatGPT first reached for another app; picking "Ledger Desk (staging)" with @ fixed that. Not known: whether ChatGPT showed the new screen or one it had kept, because both are readable there.
 

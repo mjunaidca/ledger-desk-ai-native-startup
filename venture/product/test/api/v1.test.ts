@@ -45,6 +45,7 @@ async function setUp() {
           : [{ decision: "approve", token: "the-month's-own-link" }, { decision: "approve", token: "one-break-link", proposalId: "p-7" }];
       },
       stop: async (by) => void calls.push({ what: "stop", firmId, args: [by] }),
+      resume: async (by) => void calls.push({ what: "resume", firmId, args: [by] }),
       status: async () => (calls.push({ what: "status", firmId, args: [] }), { stopped: false, spentUsd: "0.042100", budgetUsd: "1.00", locks: [] }),
     }),
     // The clients this person is assigned to, as the records hold them (a stand-in: client-1 for firm A's three).
@@ -203,10 +204,10 @@ describe("a month: read, start, see what waits, stop", () => {
     const res = await s.call("GET", "/api/v1/months/client-1/2026-11/approval-links", s.pat);
     expect(res.status).toBe(200);
     const body = (await res.json()) as { page?: string; pages?: unknown };
-    expect(body.page).toBe(`${BASE}/approve?link=${encodeURIComponent("the-month's-own-link")}&decision=approve`);
+    expect(body.page).toBe(`${BASE}/approve?decision=approve#link=${encodeURIComponent("the-month's-own-link")}`);
     expect(body.pages).toEqual([
-      { decision: "approve", page: `${BASE}/approve?link=${encodeURIComponent("the-month's-own-link")}&decision=approve` },
-      { decision: "approve", proposalId: "p-7", page: `${BASE}/approve?link=one-break-link&decision=approve` },
+      { decision: "approve", page: `${BASE}/approve?decision=approve#link=${encodeURIComponent("the-month's-own-link")}` },
+      { decision: "approve", proposalId: "p-7", page: `${BASE}/approve?decision=approve#link=one-break-link` },
     ]);
     expect((await s.call("GET", "/api/v1/months/client-1/2026-11/approval-links", s.vic)).status).toBe(403);
   });
@@ -214,7 +215,7 @@ describe("a month: read, start, see what waits, stop", () => {
   it("a month waiting for its signature shows the signing page, with decision=sign", async () => {
     const s = await setUp();
     const res = await s.call("GET", "/api/v1/months/client-1/2026-10/approval-links", s.pat);
-    expect(await res.json()).toEqual({ waiting: true, page: `${BASE}/approve?link=the-workpapers-link&decision=sign`, pages: [{ decision: "sign", page: `${BASE}/approve?link=the-workpapers-link&decision=sign` }] });
+    expect(await res.json()).toEqual({ waiting: true, page: `${BASE}/approve?decision=sign#link=the-workpapers-link`, pages: [{ decision: "sign", page: `${BASE}/approve?decision=sign#link=the-workpapers-link` }] });
   });
 
   it("anyone on the firm's staff except a viewer can pull the stop switch", async () => {
@@ -222,6 +223,20 @@ describe("a month: read, start, see what waits, stop", () => {
     expect((await s.call("POST", "/api/v1/stop", s.pat, {})).status).toBe(200);
     expect((await s.call("POST", "/api/v1/stop", s.vic, {})).status).toBe(403);
     expect(s.calls).toEqual([{ what: "stop", firmId: s.firmA, args: [s.pat.userId] }]);
+  });
+
+  it("step 35: staff see whether it is on; only a reviewer lets the firm's work go on, and only from our page", async () => {
+    const s = await setUp();
+    const seen = await s.call("GET", `/api/v1/stop?firmId=${s.firmB}`, s.vic);
+    expect(await seen.json()).toEqual({ stopped: false });
+    expect((await s.call("POST", "/api/v1/stop/release", s.pat, {})).status).toBe(403);
+    expect((await s.call("POST", "/api/v1/stop/release", s.olu, {})).status).toBe(403);
+    expect((await s.call("POST", "/api/v1/stop/release", null, {})).status).toBe(401);
+    expect((await s.call("POST", "/api/v1/stop/release", s.ana, {}, { origin: "https://evil.example" })).status).toBe(403);
+    expect(s.calls.filter((c) => c.what === "resume")).toEqual([]);
+    const done = await s.call("POST", "/api/v1/stop/release", s.ana, { firmId: s.firmB });
+    expect(await done.json()).toEqual({ stopped: false });
+    expect(s.calls.filter((c) => c.what === "resume")).toEqual([{ what: "resume", firmId: s.firmA, args: [s.ana.userId] }]);
   });
 
   it("nothing in the API approves, rejects or signs", async () => {

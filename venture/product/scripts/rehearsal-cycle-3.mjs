@@ -106,7 +106,7 @@ try {
       if (await solo.page.locator('textarea[id^="outcome-"]').count()) {
         const past = await solo.page.evaluate(async () => {
           const q = new URLSearchParams(location.search);
-          const body = { link: q.get("link"), decision: q.get("decision") };
+          const body = { link: new URLSearchParams(location.hash.slice(1)).get("link") ?? q.get("link"), decision: q.get("decision") };
           const post = async (step, extra) => { const r = await fetch(`/approve/${step}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...body, ...extra }) }); return { status: r.status, body: await r.json() }; };
           const begun = await post("begin", {});
           const publicKey = PublicKeyCredential.parseRequestOptionsFromJSON(begun.body.options);

@@ -43,6 +43,10 @@
 
 See [the companies we use](subprocessors.md).
 
+## Is it working right now?
+
+Our status page says whether Ledger Desk is working, and carries our notices: <https://ledger-desk-staging-status.mr-junaid-ca.workers.dev>. **This one watches staging.** Production's own page and address come with step 35's production release, and replace this link.
+
 ## What we don't have yet
 
 - A SOC 2 report ([where we stand](framework-review.md)), or a security test by an outside company

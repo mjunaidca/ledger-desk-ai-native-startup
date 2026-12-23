@@ -1,0 +1,30 @@
+  - import "../../src/privacy/clean" without a file extension (test/privacy/kit.ts:2:37). Add the file extension
+  - import "./calm" without a file extension (src/privacy/clean.ts:3:22). Add the file extension
+  - import "./filter" without a file extension (src/privacy/clean.ts:4:40). Add the file extension
+  - import "./mask" without a file extension (src/privacy/clean.ts:5:45). Add the file extension
+  - import "./rules" without a file extension (src/privacy/clean.ts:6:44). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+ RUN  v4.1.12 ~/Documents/code/mjunaidca/learn-ai-native-startup/.claude/worktrees/step-35/venture/product
+ ❯ test/api/v1.test.ts (33 tests | 1 failed) 26594ms
+     × step 35: staff see whether it is on; only a reviewer lets the firm's work go on, and only from our page 1949ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  test/api/v1.test.ts > a month: read, start, see what waits, stop > step 35: staff see whether it is on; only a reviewer lets the firm's work go on, and only from our page
+AssertionError: expected { error: 'No such route.' } to deeply equal { stopped: false }
+- Expected
++ Received
+  {
+-   "stopped": false,
++   "error": "No such route.",
+  }
+ ❯ test/api/v1.test.ts:231:31
+    229|     const s = await setUp();
+    230|     const seen = await s.call("GET", `/api/v1/stop?firmId=${s.firmB}`,…
+    231|     expect(await seen.json()).toEqual({ stopped: false });
+       |                               ^
+    232|     expect((await s.call("POST", "/api/v1/stop/release", s.pat, {})).s…
+    233|     expect((await s.call("POST", "/api/v1/stop/release", s.olu, {})).s…
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 32 passed (33)
+   Start at  11:41:30
+   Duration  59.72s (transform 11.68s, setup 0ms, import 18.57s, tests 26.59s, environment 0ms)

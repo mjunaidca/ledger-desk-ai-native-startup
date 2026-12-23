@@ -1,0 +1,22 @@
+Load test 2: 5 made-up firms, 10 client months started at once, 50 questions, 100 reads.
+Model cost: likely $1.08, at most $3.17 by the dearest figures measured. No new questions start once $2.00 could be passed; each firm's own $1.00 budget is the wall behind that, $5.00 for all.
++  11.0s firm 1: signed in, mock_sample 2026-11, mock_sample_2 2026-11
++  40.7s firm 2: signed in, mock_sample 2026-11, mock_sample_2 2026-11
++  69.0s firm 3: signed in, mock_sample 2026-11, mock_sample_2 2026-11
++  96.8s firm 4: signed in, mock_sample 2026-11, mock_sample_2 2026-11
++ 125.5s firm 5: signed in, mock_sample 2026-11, mock_sample_2 2026-11
++ 156.9s spent before: $0.0000
++ 156.9s 0. one question after a quiet spell
++ 198.8s after a quiet spell: {"refused":0,"ms":41873,"ok":true,"why":null}
++ 198.8s 1. ten months, at the same moment
++ 201.2s starts: {"asked":10,"ok":10,"middle":2017,"p95":2212,"slowest":2212,"why":{}}
++ 205.9s 2. ten questions, at the same moment
++ 236.8s burst: {"asked":10,"ok":10,"middle":17776,"p95":30933,"slowest":30933,"why":{}}
++ 236.8s 3. the other questions, five at a time
++ 399.7s questions: {"asked":39,"ok":39,"middle":11720,"p95":17528,"slowest":17686,"why":{}}
++ 399.7s start to a person: {"asked":10,"ok":10,"middle":27579,"p95":54311,"slowest":54311,"why":{}}
++ 399.7s 4. a hundred reads, at the same moment, half of them naming another firm in the address
++ 401.5s reads: {"asked":100,"ok":100,"middle":970,"p95":1432,"slowest":1689,"why":{}}
++ 404.7s model cost: $0.417765. Another firm's data: none seen.
+Saved: step-35-production-ready/evidence/load/run-2-2026-12-23T1633.json
+Everything held.

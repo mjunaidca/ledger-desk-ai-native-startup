@@ -1,0 +1,25 @@
+Job month-36f54b9e0951b4f9c162448c0a8a34e9 on staging: trace 36f54b9e0951b4f9c162448c0a8a34e9
+
++     0.0s     529 ms  ok     workflow    workflow_step  firm=I5BnZDuTynisaqUnOwqfTiEyE3aHzntp step=record-started
++     0.0s     459 ms  ok     coordinator month_step  firm=I5BnZDuTynisaqUnOwqfTiEyE3aHzntp step=record-started outcome=ok
++     0.6s    1658 ms  ok     workflow    workflow_step  firm=I5BnZDuTynisaqUnOwqfTiEyE3aHzntp step=read-books
++     0.6s    1624 ms  ok     coordinator month_step  firm=I5BnZDuTynisaqUnOwqfTiEyE3aHzntp step=read-books outcome=ok
++     2.3s    2592 ms  ok     coordinator month_step  firm=I5BnZDuTynisaqUnOwqfTiEyE3aHzntp step=prove-balances outcome=ok
++     2.3s    2618 ms  ok     workflow    workflow_step  firm=I5BnZDuTynisaqUnOwqfTiEyE3aHzntp step=prove-balances
++     4.9s     167 ms  ok     coordinator month_step  firm=I5BnZDuTynisaqUnOwqfTiEyE3aHzntp step=prepare-entries outcome=halt:stopped
++     4.9s     198 ms  ok     workflow    workflow_step  firm=I5BnZDuTynisaqUnOwqfTiEyE3aHzntp step=prepare-entries
++     5.2s     339 ms  ok     coordinator month_step  firm=I5BnZDuTynisaqUnOwqfTiEyE3aHzntp step=end-month outcome=ok
++     5.2s    1636 ms  ok     workflow    workflow_step  firm=I5BnZDuTynisaqUnOwqfTiEyE3aHzntp step=end-month
++    36.2s     368 ms  ok     coordinator month_step  firm=I5BnZDuTynisaqUnOwqfTiEyE3aHzntp step=record-started outcome=ok
++    36.7s     415 ms  ok     coordinator month_step  firm=I5BnZDuTynisaqUnOwqfTiEyE3aHzntp step=read-books outcome=ok
++    37.2s     395 ms  ok     coordinator month_step  firm=I5BnZDuTynisaqUnOwqfTiEyE3aHzntp step=prove-balances outcome=ok
++    37.6s     391 ms  ok     coordinator month_step  firm=I5BnZDuTynisaqUnOwqfTiEyE3aHzntp step=prepare-entries outcome=ok
++    38.4s   10030 ms  ok     worker      month_ask  firm=I5BnZDuTynisaqUnOwqfTiEyE3aHzntp outcome=done
++    38.5s    1135 ms  ok     gateway     model_call  worker=close gateway_log=01a2a3cc-4e08-77d9-bf6b-cbb57f101e5c status_code=200
++    41.7s     552 ms  ok     gateway     model_call  worker=close gateway_log=01a2a3cc-5a6e-760c-b832-faaf9251ec7d status_code=200
++    43.7s     731 ms  ok     gateway     model_call  worker=close gateway_log=01a2a3cc-6229-77dd-a77d-4a0ca313f740 status_code=200
++    48.5s     255 ms  ok     coordinator month_step  firm=I5BnZDuTynisaqUnOwqfTiEyE3aHzntp step=note-preparation outcome=ok
++    48.8s    1617 ms  ok     coordinator month_step  firm=I5BnZDuTynisaqUnOwqfTiEyE3aHzntp step=open-approval outcome=ok
++    50.5s    2276 ms  ok     coordinator month_step  firm=I5BnZDuTynisaqUnOwqfTiEyE3aHzntp step=post-entries outcome=ok
+
+OpenTelemetry file: .wrangler/tmp/traces/month-36f54b9e0951b4f9c162448c0a8a34e9.otlp.json

@@ -143,7 +143,7 @@ describe("a call", () => {
     const link = { ...M, payloadHashes: {}, token: tok, expiresAt: NOW.getTime() + 60_000, status: "open" as const };
     const f = await firm({ desk: (clientId, month) => ({ about: { firmId: FIRM_A, clientId, month }, desk: { openLink: async (_k, id) => (id ? null : link), openPages: async () => [{ decision: "sign", token: signMe }], brief: async () => null, takesEntries: async () => ({ ok: true }), entryArrived: async () => "told" } }) });
     const r = await call(f, REVIEWER, "what_needs_me", M);
-    expect(r.structuredContent.links.map((l: any) => l.url)).toEqual([`${BASE}/approve?link=${encodeURIComponent(tok)}&decision=approve`, `${BASE}/approve?link=${encodeURIComponent(signMe)}&decision=sign`]);
+    expect(r.structuredContent.links.map((l: any) => l.url)).toEqual([`${BASE}/approve?decision=approve#link=${encodeURIComponent(tok)}`, `${BASE}/approve?decision=sign#link=${encodeURIComponent(signMe)}`]);
     const p = await call(f, PREPARER, "what_needs_me", M);
     expect(JSON.stringify(p)).not.toContain(signMe);
   });
@@ -157,7 +157,7 @@ describe("a call", () => {
     const link = { ...M, payloadHashes: {}, token: batch, expiresAt: NOW.getTime() + 60_000, status: "open" as const };
     const f = await firm({ desk: (clientId, month) => ({ about: { firmId: FIRM_A, clientId, month }, desk: { openLink: async (_k, id) => (id ? null : link), openPages: async () => [{ decision: "sign", token: sign }], brief: async () => null, takesEntries: async () => ({ ok: true }), entryArrived: async () => "told" } }) });
     const mine = await call(f, REVIEWER, "what_needs_me", M);
-    expect(mine.structuredContent.links.map((l: any) => l.url)).toEqual([`${BASE}/approve?link=${encodeURIComponent(batch)}&decision=approve`, `${BASE}/approve?link=${encodeURIComponent(sign)}&decision=sign`]);
+    expect(mine.structuredContent.links.map((l: any) => l.url)).toEqual([`${BASE}/approve?decision=approve#link=${encodeURIComponent(batch)}`, `${BASE}/approve?decision=sign#link=${encodeURIComponent(sign)}`]);
     const other = await call(f, REVIEWER_2, "what_needs_me", M);
     expect(JSON.stringify(other)).not.toContain(batch);
     expect(JSON.stringify(other)).not.toContain(sign);

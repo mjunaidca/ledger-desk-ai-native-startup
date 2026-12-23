@@ -216,7 +216,7 @@ function pageFor(mode: "approve" | "resume"): Response {
     headers: {
       "content-type": "text/html; charset=utf-8",
       "cache-control": "no-store",
-      // The link is in the address: it must not leak to another site.
+      // The link is in the address, after the #, where no server sees it; one sent before step 35 is before it, and must not leak to another site.
       "referrer-policy": "no-referrer",
       "content-security-policy": `default-src 'none'; script-src 'nonce-${nonce}'; style-src 'nonce-${nonce}'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`,
       "x-content-type-options": "nosniff",

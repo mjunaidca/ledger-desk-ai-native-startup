@@ -2,6 +2,7 @@
 // their own passkey touched for that very act; and carries on a stopped month the same way. Written
 // before the code. Better Auth runs for real (memory adapter); the passkeys are software keys made in
 // the test (test/tenant/soft-passkey.ts); the month's coordinator is a stand-in that records calls.
+import { approvalUrl, bodyFrom as fromAddress } from "../../src/approval/press-flow";
 import { describe, expect, it } from "vitest";
 import { afterRefusal, decisionWords, SAYS } from "../../src/approval/press-flow";
 import { type LinkClaims, signLink } from "../../src/approval/link";
@@ -448,5 +449,19 @@ describe("step 26: what happens to each open item goes with the signature", () =
     const res = await s.act(s.ana, "/approve", { link: await s.link(sign), decision: "sign" });
     expect(res.status).toBe(409);
     expect(((await res.json()) as { error: string }).error).toBe("An open item has no written outcome, so nothing was signed. Open the signing page again from your home page and write what happens to each one.");
+  });
+});
+
+describe("the link's place in the address (step 35, from Codex's review)", () => {
+  it("never sends the token to a server or its logs: it is after the #, and the page reads it there", () => {
+    const token = "a.b/c+d=&#?";
+    const url = new URL(approvalUrl("https://ledger.example", token, "sign"));
+    // Everything a browser sends in the request, and so everything a log can keep.
+    expect(url.pathname + url.search).toBe("/approve?decision=sign");
+    expect(fromAddress("approve", url)).toEqual({ link: token, decision: "sign" });
+  });
+  it("still opens a link sent before the change", () => {
+    expect(fromAddress("approve", new URL("https://ledger.example/approve?link=old%2F1&decision=approve"))).toEqual({ link: "old/1", decision: "approve" });
+    expect(fromAddress("resume", new URL("https://ledger.example/resume?client=c1&month=2026-11"))).toEqual({ clientId: "c1", month: "2026-11" });
   });
 });

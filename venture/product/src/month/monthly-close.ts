@@ -11,6 +11,7 @@ import type { CloseWorker } from "../worker/contract";
 import type { Halt, MonthKey, Told, Wait, WorkInput, WorkStep } from "./contract";
 import { workflowIdFor } from "./ids";
 import { nudgeOutbox } from "./outbox";
+import { inSpan } from "../trace/span";
 import { monthJobId } from "../usage/usage";
 import { prepareFor } from "./prepare";
 
@@ -34,7 +35,9 @@ export class MonthlyClose extends WorkflowEntrypoint<Env, MonthKey> {
     const job = await monthJobId(key);
     const ns = this.env.COORDINATOR;
     // Opened anew for every call: a connection to an object that died stays broken, and a retry over it would fail too.
-    const work = async (name: WorkStep, input: WorkInput = {}): Promise<Told> => ({ ...(await ns.get(ns.idFromName(`firm:${key.firmId}`)).work(key, name, input)) });
+    const work = async (name: WorkStep, input: WorkInput = {}): Promise<Told> =>
+      // Step 35: the call as the Workflow saw it, beside the coordinator's own span: a gap between them is time spent waiting to be let in.
+      inSpan({ correlation: job, part: "workflow", name: "workflow_step", attributes: { firm: key.firmId, step: name } }, async () => ({ ...(await ns.get(ns.idFromName(`firm:${key.firmId}`)).work(key, name, input)) }));
 
     const begun = await step.do("record-started", () => work("record-started"));
     if (begun.over) return;

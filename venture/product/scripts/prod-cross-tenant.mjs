@@ -6,6 +6,7 @@
 // It never names, reads or guesses any firm but the two rehearsal firms: the "other firm" in every probe is the other
 // rehearsal firm, whose ID is read from its own owner's session. No model calls, so it spends nothing. The only write
 // it could make is a refused one (an invitation or a feedback item in the other firm's name); none is expected.
+import { onlyTheirFirms } from "./own-firms.mjs";
 import { BASE, closeBrowser, person, signInOrUp, signInRetries, TARGET, useFirm } from "./staging-people.mjs";
 
 if (TARGET !== "production") throw new Error("Set LD_TARGET=production: this suite is for production's rehearsal firms. Nothing was run.");
@@ -83,7 +84,7 @@ try {
 
       // Sign-in's firm calls.
       const list = json(await p.api("/api/auth/organization/list"));
-      check(who, "the firm list shows only their own firm", Array.isArray(list) && list.length === 1 && list[0].id === mine.id, Array.isArray(list) ? `${list.length} firm(s)` : "no list");
+      check(who, "the firm list shows only firms they belong to, never the other firm", onlyTheirFirms(list, mine, other), Array.isArray(list) ? list.map((f) => (f.id === mine.id ? "their own" : f.id === other.id ? "THE OTHER FIRM" : f.name)).join(", ") : "no list");
       const active = await p.api("/api/auth/organization/set-active", { method: "POST", body: JSON.stringify({ organizationId: other.id }) });
       // Found on production, 19 December 2026: a refused switch leaves the session with no active firm at all (closed,
       // not open), so the person must choose their own again. The other firm must never be the active one.

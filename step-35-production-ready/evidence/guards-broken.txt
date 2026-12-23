@@ -1,0 +1,38 @@
+ok     an error's message stays out: a span > says error and rethrows, without the error's message
+ok     another job's lines stay out: the OpenTelemetry file > holds every span of one job under one root, by part, and leaves other jobs out
+ok     a span holds no words: a span > drops words, whichever attribute they are put in, and an attribute nobody listed
+ok     (nothing broken): all tests pass
+ok     a late month is counted: the health check > counts a month that started and has not reached the reviewer in time, in every firm
+ok     an unknown outcome is counted: the health check > counts an entry that nobody knows arrived
+ok     the firm's own stop is no alarm: the health check > counts a month the worker failed to prepare in the last day, and not one the firm itself stopped
+ok     never well when it could not look: the health check > says which part is down, and is never well when it could not look
+ok     the front door is asked: what the status page finds > is down when the front door does not answer, whatever the health check says
+ok     a notice is escaped: the page > shows the newest notice first and escapes it
+ok     the public page gives no number: what the status page finds > says that some months are affected, and never how many
+ok     an unreadable page is an alert: the outside check > raises an alert for what lasts, also when the page itself is gone or unreadable
+ok     a hiccup is no alert: the outside check > is quiet when the page says working, and when a hiccup is over a minute later
+ok     the load test's cap: the load test's plan > starts no wave that could pass the cap | the load test's plan > keeps room for work that is still running or gave no answer
+ok     a hanging check is given up: what the status page finds > gives up on a health check that hangs
+ok     room for work still running: the load test's plan > keeps room for work that is still running or gave no answer
+ok     another firm's code word: the load test's plan > finds another firm's code word in an answer, whatever the words around it
+ok     a load that did not hold is told: the load test's plan > is complete only when everything asked was tried and all of it held
+ok     no promise without looking: what the status page finds > promises nothing about the books or the months when it could not look
+ok     a question that may have cost money is not sent again: the load test's plan > measures how long people are refused after a quiet spell, apart from the rush
+ok     another firm in an answer is found: the load test's plan > finds another firm in an answer, by its ID or by a record's owner
+ok     a changed month is found by the restore drill: finds the same picture twice, and every kind of difference
+ok     a missing table is found by the restore drill: finds the same picture twice, and every kind of difference
+ok     one look at a time: many people opening the page at once > one look at a time: the others get the last one while it is fresh enough
+ok     only a reviewer lets the work go on: a month: read, start, see what waits, stop > step 35: staff see whether it is on; only a reviewer lets the firm's work go on, and only from our page
+
+Two more, run by themselves later the same day:
+ok     an approval link's token stays out of the request: never sends the token to a server or its logs
+ok     a month that never reached a person is a broken promise: measures the three promises
+
+One more, after step 34's release:
+ok     the production suite notices a firm that is not theirs: fails on any firm that is not theirs, whatever its name
+
+Two more, after the first load test:
+ok     questions asked at one moment wait their turn: ten questions at one moment all get their turn
+ok     a phone message is told in time: a phone message waits less
+
+29 of 29 breaks noticed by a test.

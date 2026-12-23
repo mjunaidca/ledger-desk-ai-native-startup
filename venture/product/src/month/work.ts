@@ -20,7 +20,7 @@ import type { CaseFile, Decision, Halt, MonthKey, PressMarks, NewCaseRecord, Tol
 import { matterIdFor, workflowIdFor } from "./ids";
 import { eventOf, type MonthLink, type MonthLinks } from "./links";
 import { may } from "../auth/roles";
-import { askedInstead, NOT_PREPARED } from "./prepare";
+import { ASKED_SAY, askedInstead, NOT_PREPARED, NOT_PREPARED_SAY } from "./prepare";
 import { newest, signable } from "../approval/describe";
 import { monthSigned } from "../usage/outcome";
 
@@ -229,9 +229,9 @@ export class MonthDesk {
       const tries = (await this.records()).filter((r) => r.body.action === "resumed").length;
       await this.note(`not-prepared:${tries}`, { kind: "claim", source: "worker", body: { action: "not-prepared", said } });
     } else await this.note("prepare-entries", { kind: "claim", source: "worker", body: { step: "prepare-entries", said } });
-    if (said.startsWith(NOT_PREPARED)) return halt("stopped", `The month was not prepared. ${said.slice(NOT_PREPARED.length)}`);
+    if (said.startsWith(NOT_PREPARED)) return halt("stopped", `${NOT_PREPARED_SAY} ${said.slice(NOT_PREPARED.length)}`);
     // A question is not work done: the month stops for a person and shows it, before any approval or signature.
-    if (askedInstead(said)) return halt("stopped", `The month's worker asked a question instead of preparing the month: "${said.trim().slice(0, 500)}"`);
+    if (askedInstead(said)) return halt("stopped", `${ASKED_SAY}: "${said.trim().slice(0, 500)}"`);
     return {};
   }
 

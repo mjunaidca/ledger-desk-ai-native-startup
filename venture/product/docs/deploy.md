@@ -86,6 +86,8 @@ If production goes wrong after a deploy, put the version before it back (the fou
 npx cf workers deployments create --worker ledger-desk-prod --strategy percentage --versions '[{"version_id":"<VERSION BEFORE>","percentage":100}]'
 ```
 
+**How far back.** Cloudflare refuses a rollback past a release that added, renamed or removed a Durable Object class ([its rule](https://developers.cloudflare.com/workers/versions-and-deployments/rollbacks/), read 23 December 2026). Production's version `93d8249d` (23 December 2026) added the privacy filter's class, so it is the oldest one we can go back to, and there is nothing to go back to until a newer release exists. Before a deploy that changes a class, say so to the founder: from then on the only way is forward, a fix and a new release.
+
 A rollback changes the code only. Database parts stay, which is why every part only adds. A month that started on the new code goes on in its Workflow on the old code, so check `month_status` for each month started since the deploy.
 
 ## Secrets (the founder sets them; never in a chat or a tracked file)

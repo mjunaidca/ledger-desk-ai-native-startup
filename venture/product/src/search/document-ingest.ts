@@ -3,6 +3,7 @@ import { WorkflowEntrypoint, type WorkflowEvent, type WorkflowStep } from "cloud
 import { NonRetryableError } from "cloudflare:workflows";
 import { recordsOver } from "../db/records-connection";
 import { embeddingsThroughGateway } from "../platform/gateway";
+import { inSpan } from "../trace/span";
 import { countedEmbedder } from "./embed-spend";
 import { ingestDocument } from "./ingest";
 import { maskingFor } from "./masking";
@@ -12,9 +13,9 @@ export class DocumentIngest extends WorkflowEntrypoint<Env, DocumentKey> {
   async run(event: Readonly<WorkflowEvent<DocumentKey>>, step: WorkflowStep): Promise<void> {
     const p = event.payload;
     if (event.instanceId !== `doc-${p.uploadId}`) throw new NonRetryableError("This Workflow's ID is not its upload's.");
-    await step.do("make-searchable", { retries: { limit: 5, delay: "30 seconds", backoff: "exponential" }, timeout: "30 minutes" }, async () => {
+    await step.do("make-searchable", { retries: { limit: 5, delay: "30 seconds", backoff: "exponential" }, timeout: "30 minutes" }, () => inSpan({ correlation: event.instanceId, part: "ingest", name: "document_ingest", attributes: { firm: p.firmId } }, async () => {
       const url = this.env.RECORDS_DB?.connectionString;
-      const model = embeddingsThroughGateway(this.env);
+      const model = embeddingsThroughGateway(this.env, event.instanceId);
       const privacy = maskingFor(this.env);
       if (!url || !model || !privacy || !this.env.EVIDENCE) throw new NonRetryableError("The records, the model, the masking or the file store is not set up.");
       const bucket = this.env.EVIDENCE;
@@ -33,7 +34,7 @@ export class DocumentIngest extends WorkflowEntrypoint<Env, DocumentKey> {
       } finally {
         await records.close();
       }
-    });
+    }));
   }
 }
 

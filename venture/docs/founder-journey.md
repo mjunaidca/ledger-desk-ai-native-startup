@@ -718,3 +718,25 @@ Claude's view, from this step's files and messages. On staging and production, w
 **In my words:** Step 34 showed me that passing tests aren't the same as a person looking: seven typed lines found what 2,500 tests missed. (picked by me from Claude's options)
 
 Assumed by Claude: the "Before" column is the state at `fca9c06`.
+
+## Step 35: Production ready (23 December 2026)
+
+Claude's view, from this step's files and messages. On staging, with made-up firms.
+
+| | Before | After |
+| --- | --- | --- |
+| Ten months started together | Never tried | All ten reached a person, the slowest in 61 seconds |
+| Ten questions at the same moment | Never tried | First run 6 of 10 answered; after the fix 10 of 10 |
+| A month goes wrong at night | The firm would tell us | An outside check every 15 minutes, a status page, and one query that names the month |
+| Following one job | Reading logs by hand | One command shows every step of it, in order |
+| Our backup | Taken, never compared table by table on Neon | Restored to a new branch: 67 tables and 2,474 rows match |
+| What we promise a firm | Nothing written | Accurate, then the agreed price, then 4 hours |
+| If I can't be reached | Only I know what to do | A runbook that an AI has followed; a person hasn't yet |
+
+**Not changed yet:** no real firm, no second person with access, no practice with a real person, and production still runs step 34's version.
+
+**In one line (Claude):** the first thing to break at ten times the load was the check that protects personal details, and it broke safely.
+
+**In my words:** Step 35 showed me that "it works" and "it works for ten at once" are two different claims, and that a backup, a guide and a promise are only real after someone has used them. (joined by me from Claude's options)
+
+Assumed by Claude: the "Before" column is the state at `eca96a9`.

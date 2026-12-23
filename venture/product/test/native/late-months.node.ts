@@ -1,0 +1,58 @@
+// Step 35, after the runbook's rehearsal: "some months are late" names no firm, so the runbook has one query that does.
+import { readFileSync } from "node:fs";
+import { afterAll, beforeAll, expect, it } from "vitest";
+import { setUpDatabase } from "../../src/db/dev-setup";
+import { monthJobId } from "../../src/usage/usage";
+import { workflowIdFor } from "../../src/month/ids";
+import { freshLedger } from "./harness.mjs";
+
+const read = (p: string) => readFileSync(decodeURIComponent(new URL(`../../${p}`, import.meta.url).pathname), "utf8");
+let d: Awaited<ReturnType<typeof freshLedger>>;
+let c: Awaited<ReturnType<typeof d.ownerPool.connect>>;
+beforeAll(async () => {
+  d = await freshLedger();
+  c = await d.ownerPool.connect();
+  const q = (t: string, p?: unknown[]) => c.query(t, p).then((r: { rows: Array<Record<string, unknown>> }) => r.rows);
+  await setUpDatabase(q, read, {}, { worker: `t_lw_${process.pid}`, auth: `t_la_${process.pid}` });
+  await q(`INSERT INTO "organization" ("id", "name", "slug", "createdAt") VALUES ('firm-a', 'Made-up Firm A', 'a', now()), ('firm-b', 'Made-up Firm B', 'b', now())`);
+  await q("ALTER TABLE matters DISABLE TRIGGER USER");
+  await q("ALTER TABLE matter_transitions DISABLE TRIGGER USER");
+  const add = async (firmId: string, month: string, minutes: number, states: string[]) => {
+    const id = `${firmId}:${month}`;
+    await q("INSERT INTO matters (matter_id, firm_id, client_id, month, workflow_id, state, started_at) VALUES ($1, $2, 'rosa', $3, $4, 'starting', now() - $5 * interval '1 minute')", [id, firmId, month, workflowIdFor({ firmId, clientId: "rosa", month }), minutes]);
+    for (const [i, to] of states.entries()) await q("INSERT INTO matter_transitions (matter_id, step, firm_id, from_state, to_state, at) VALUES ($1, $2, $3, 'starting', $4, now() - $5 * interval '1 minute')", [id, i + 1, firmId, to, minutes]);
+  };
+  await add("firm-a", "2026-01", 45, ["started"]);
+  await add("firm-a", "2026-02", 5, ["started"]);
+  await add("firm-a", "2026-03", 500, ["started", "waiting_approval"]);
+  await add("firm-b", "2026-01", 60, []);
+  await add("firm-b", "2026-02", 2, ["started", "stopped"]);
+});
+afterAll(async () => { c.release(); await d.close(); });
+
+it("names every stuck month with its firm and job number, and no month that is well", async () => {
+  const { rows } = await c.query(read("docs/late-months.sql"));
+  expect(rows.map((r: Record<string, unknown>) => [r.firm, r.month, r.state])).toEqual([
+    ["Made-up Firm B", "2026-02", "stopped"],
+    ["Made-up Firm A", "2026-01", "started"],
+    ["Made-up Firm B", "2026-01", "starting"],
+  ]);
+  expect(rows[1].job_number).toBe(await monthJobId({ firmId: "firm-a", clientId: "rosa", month: "2026-01" }));
+});
+
+it("measures the three promises, and a month that never reached a person is a broken one, not a missing one", async () => {
+  const job = await monthJobId({ firmId: "firm-a", clientId: "rosa", month: "2026-03" });
+  await c.query("ALTER TABLE usage DISABLE TRIGGER USER");
+  await c.query("ALTER TABLE usage_outcomes DISABLE TRIGGER USER");
+  await c.query(`INSERT INTO usage (firm_id, call_id, correlation_id, job_kind, client_id, model, provider, tokens_in, tokens_out, cache_read_tokens, cache_write_tokens, cost, currency, budget_month, counted, called_at)
+    VALUES ('firm-a', 'c1', $1, 'month_close', 'rosa', 'm', 'p', 1, 1, 0, 0, 0.75, 'USD', '2026-12', true, now()), ('firm-a', 'c2', $1, 'month_close', 'rosa', 'm', 'p', 1, 1, 0, 0, 0.5, 'USD', '2026-12', true, now())`, [job]);
+  await c.query("INSERT INTO usage_outcomes (firm_id, correlation_id, client_id, outcome, entries, corrected_entries, decided_at, rule, outcome_key) VALUES ('firm-a', $1, 'rosa', 'corrected', 5, 2, now(), 'r', 'k1')", [job]);
+  // Firm A's third month waits for approval since the moment it was started; this one took five hours.
+  await c.query("INSERT INTO matters (matter_id, firm_id, client_id, month, workflow_id, state, started_at) VALUES ('late', 'firm-b', 'rosa', '2026-05', 'wf-late', 'starting', now() - interval '6 hours'), ('never', 'firm-b', 'rosa', '2026-06', 'wf-never', 'starting', now() - interval '6 hours'), ('ours', 'firm-b', 'mock_sample_2', '2026-06', 'wf-ours', 'starting', now() - interval '1 minute')");
+  await c.query("INSERT INTO matter_transitions (matter_id, step, firm_id, from_state, to_state, at) VALUES ('late', 1, 'firm-b', 'started', 'waiting_approval', now() - interval '1 hour')");
+  const { rows } = await c.query(read("docs/service-levels.sql"));
+  expect(rows).toEqual([
+    { whose: "firms' clients", months_started: "7", entries_decided: "5", accepted_as_proposed: "3", dearest_month_ai_usd: "1.2500", months_over_1_usd: "1", with_a_person_in_4_hours: "1", later_or_never: "2", slowest_minutes: "300.0" },
+    { whose: "our own samples", months_started: "1", entries_decided: null, accepted_as_proposed: null, dearest_month_ai_usd: "0.0000", months_over_1_usd: "0", with_a_person_in_4_hours: "0", later_or_never: "0", slowest_minutes: null },
+  ]);
+});

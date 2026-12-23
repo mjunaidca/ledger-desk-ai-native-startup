@@ -1,0 +1,15 @@
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  test/health/status-page.test.ts [ test/health/status-page.test.ts ]
+Error: Cannot find module '../../status/src/page' imported from ~/Documents/code/mjunaidca/learn-ai-native-startup/.claude/worktrees/step-35/venture/product/test/health/status-page.test.ts
+ ❯ maybeHandleRunRequest node_modules/@cloudflare/vitest-plugin/src/worker/durable-objects.ts:226:17
+ ❯ __VITEST_POOL_WORKERS_RUNNER_DURABLE_OBJECT__.fetch ../../../../../../../../../../../bundle/index.mjs:1120:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  no tests
+   Start at  12:03:16
+   Duration  5.20s (transform 124ms, setup 0ms, import 0ms, tests 0ms, environment 0ms)
+

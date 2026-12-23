@@ -45,6 +45,7 @@ import { coordinatorPlaneStore, type Refusal } from "../platform/coordinator-sto
 import { DEFINITIONS } from "../platform/definitions";
 import type { Assignment, Decision, Lifecycle, Place } from "../platform/types";
 import { type CallRow, isSampleClient, logJob, microsToDecimal, monthJobId, type MonthSignedRow, type UsageBatch, type UsageIn } from "../usage/usage";
+import { inSpan, recordSpan } from "../trace/span";
 
 /** What the month says when a real client is not set up to run (stage 8b). */
 const NOT_READY = {
@@ -817,14 +818,18 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
   async work(key: MonthKey, step: WorkStep, input?: WorkInput): Promise<Told> {
     const job = await monthJobId(key);
     const started = Date.now();
+    const span = (status: "ok" | "error", outcome: string) => recordSpan({ correlation: job, part: "coordinator", name: "month_step", start: started, end: Date.now(), status, attributes: { firm: key.firmId, step, outcome } });
     let told: Told;
     try {
       told = await this.workNow(key, step, input);
     } catch (e) {
+      span("error", "error");
       logJob(job, { event: "month_step", firm: key.firmId, step, ms: Date.now() - started, outcome: "error" }, "warn");
       throw e;
     }
-    logJob(job, { event: "month_step", firm: key.firmId, step, ms: Date.now() - started, outcome: told.halt ? `halt:${told.halt.state}` : told.over ? "over" : "ok" });
+    const outcome = told.halt ? `halt:${told.halt.state}` : told.over ? "over" : "ok";
+    logJob(job, { event: "month_step", firm: key.firmId, step, ms: Date.now() - started, outcome });
+    span("ok", outcome);
     // Step 25: who started the month and the entries it proposed are for the usage rows here, never for the Workflow.
     const { startedBy, proposed, ...forTheWorkflow } = told;
     if (step === "record-started" && !told.over && !told.halt) await this.monthJobStarted(key, job, startedBy);
@@ -856,7 +861,12 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
     const known = this.links.byToken(token);
     if (!known) return { ok: false, reason: "unknown_link" };
     const key = { firmId: this.firmId(), clientId: known.clientId, month: known.month };
-    const r = await this.inTurn(() => this.atDesk(key, (desk) => desk.follow(this.links.byToken(token) ?? known, decision, marks)));
+    // Step 35: a person's approval, rejection or signature is a span of the month's own trace, never with the link itself.
+    const r = await inSpan({ correlation: await monthJobId(key), part: "coordinator", name: "month_link", attributes: { firm: key.firmId, step: decision } }, async (span) => {
+      const done = await this.inTurn(() => this.atDesk(key, (desk) => desk.follow(this.links.byToken(token) ?? known, decision, marks)));
+      span.set({ outcome: done.ok ? "ok" : "refused" });
+      return done;
+    });
     if (r.wake) await this.wake(key, known);
     return r.ok ? { ok: true } : { ok: false, ...(r.reason ? { reason: r.reason } : {}) };
   }

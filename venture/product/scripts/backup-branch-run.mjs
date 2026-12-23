@@ -59,6 +59,9 @@ console.log(`Backup: ~/ledger-desk-backups/${file.split("/").pop()} (outside the
 const pruned = pruneBackups(dir, 30);
 console.log(`Older than 30 days, deleted: ${pruned.length ? pruned.join(", ") : "none"}.`);
 
+// PostgreSQL will not start on a Mac from a shell with no language set, as Claude's has (step 34's release, 23 December 2026).
+process.env.LC_ALL ||= "en_US.UTF-8";
+
 // The proof: restore into a throwaway local server and count again.
 const tmp = mkdtempSync(join(tmpdir(), "ld-restore-"));
 const port = String(55000 + Math.floor(Math.random() * 4000));

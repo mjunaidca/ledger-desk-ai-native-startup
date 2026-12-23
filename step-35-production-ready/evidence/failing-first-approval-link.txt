@@ -1,0 +1,23 @@
+      Tests  11 failed | 187 passed (198)
+ FAIL  test/api/v1.test.ts > a month: read, start, see what waits, stop > a month waiting for its signature shows the signing page, with decision=sign
+ FAIL  test/api/v1.test.ts > a month: read, start, see what waits, stop > the month's own approval link is shown as the page's address; the API opens none
+ FAIL  test/approval/page.test.ts > the link's place in the address (step 35, from Codex's review) > never sends the token to a server or its logs: it is after the #, and the page reads it there
+ FAIL  test/approval/page.test.ts > the link's place in the address (step 35, from Codex's review) > still opens a link sent before the change
+ FAIL  test/channels/reply.test.ts > an answer on a phone > gives each page the reviewer can act on
+ FAIL  test/channels/reply.test.ts > an answer on a phone > reaches the reviewer through the channel itself
+ FAIL  test/long-work/tasks.test.ts > a month as a task > a month waiting for the reviewer stays working and gives our own approval page's address in its status, never a form
+ FAIL  test/long-work/who-is-asked.test.ts > a month that waits for a signature, after start_month in an app that knows tasks > tells the reviewer it is made out to, with no input request: sign the workpapers on our own page, with the passkey, at this address
+ FAIL  test/long-work/who-is-asked.test.ts > a month that waits for approval asks the same way > the reviewer it is made out to is told to approve or reject on our own page; a preparer is told who decides
+ FAIL  test/mcp/server.test.ts > a call > each reviewer sees only the approval and signing links made out to them; another reviewer is told who is asked
+ FAIL  test/mcp/server.test.ts > a call > the reviewer gets the approval and signing pages as links to our own site; a preparer gets no signing link
+AssertionError: expected 'Two things wait.\n\nApprove or reject…' to contain 'https://ledger.test/approve?decision=…'
+AssertionError: expected 'Waiting for your decision: approve or…' to contain '/approve?decision=approve#link=eyJjbG…'
+AssertionError: expected 'Waiting for your decision: approve or…' to contain 'https://ledger.test/approve?decision=…'
+AssertionError: expected 'Waiting for your signature: sign this…' to contain 'https://ledger.test/approve?decision=…'
+AssertionError: expected 'https://ledger.test/approve?link=the-…' to be 'https://ledger.test/approve?decision=…' // Object.is equality
+AssertionError: expected [ Array(1) ] to deeply equal [ Array(1) ]
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+AssertionError: expected { waiting: true, …(2) } to deeply equal { waiting: true, …(2) }
+TypeError: approvalUrl is not a function
+TypeError: q.get is not a function
+⎯⎯⎯⎯⎯⎯ Failed Tests 11 ⎯⎯⎯⎯⎯⎯⎯

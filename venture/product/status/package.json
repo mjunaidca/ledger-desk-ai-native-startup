@@ -1,0 +1,10 @@
+{
+  "name": "ledger-desk-status",
+  "private": true,
+  "type": "module",
+  "description": "Step 35: the status page. It uses the product folder's own node_modules, so nothing is installed here.",
+  "devDependencies": {
+    "cf": "^1.0.0",
+    "wrangler": "^4.171.1"
+  }
+}

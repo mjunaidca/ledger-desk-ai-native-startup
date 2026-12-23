@@ -1,0 +1,8 @@
+      Tests  3 failed | 1 passed (4)
+   × a phone message waits less, because Cloudflare cuts its work off after 30 seconds and the person would hear nothing 2ms
+   × ten questions at one moment all get their turn 12ms
+   × the first message after a quiet spell waits for the filter to wake 1ms
+ FAIL  test/privacy/in-line.test.ts > a phone message waits less, because Cloudflare cuts its work off after 30 seconds and the person would hear nothing
+ FAIL  test/privacy/in-line.test.ts > ten questions at one moment all get their turn
+ FAIL  test/privacy/in-line.test.ts > the first message after a quiet spell waits for the filter to wake
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯

@@ -180,6 +180,7 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
         };
         // Step 31: what a person types is checked before it goes to the worker (docs/personal-data-flows.md).
         const clean = cleaner(filterFrom(env));
+        const cleanForPhone = cleaner(filterFrom(env, { phone: true }));
         const channels = postgresChannelStore(records);
 
         const wa = on.whatsapp ? { token: env.WHATSAPP_TOKEN!, phoneNumberId: env.WHATSAPP_PHONE_NUMBER_ID!, version: env.WHATSAPP_GRAPH_VERSION || DEFAULT_GRAPH_VERSION, fetch: outboundFetch } : null;
@@ -207,7 +208,7 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
           stopped: (firmId, clientIds, withReason) => stoppedMonths({ now: () => new Date(), caseFile: postgresCaseFile(records) }, firmId, clientIds, withReason),
           coordinator: (firmId) => {
             const co = coordinator(firmId);
-            return { brief: (key: MonthKey) => co.brief(key), openPages: (key: MonthKey) => co.openPages(key), stop: async (by: string) => { await co.stop(by); await noteAfter(firmId, { who: by, what: "stopped" }); }, status: () => co.status() };
+            return { brief: (key: MonthKey) => co.brief(key), openPages: (key: MonthKey) => co.openPages(key), stop: async (by: string) => { await co.stop(by); await noteAfter(firmId, { who: by, what: "stopped" }); }, resume: async (by: string) => { await co.resume(by); await noteAfter(firmId, { who: by, what: "worker_changed", about: "stop switch off, the work goes on" }); }, status: () => co.status() };
           },
           start: (person, clientId, month) => startMonthAs({ store, start: (key, by) => startMonthIn(env, key, by) }, person, clientId, month),
           previewChannel: linking.preview,
@@ -438,7 +439,7 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
                   keep: r2Keep(env.EVIDENCE!),
                   transcribe: voiceToWords(env),
                   chat,
-                  clean,
+                  clean: cleanForPhone,
                   receive: receiveVia(door),
                   clientDocument: clientDocumentVia(door),
                   send: sendOn,

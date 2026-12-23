@@ -1,0 +1,98 @@
+├  Build
+│  Delegating to Wrangler
+[custom build] Running: npm --prefix web run build && node scripts/build-stamp.mjs web/dist/build.txt
+[custom build] 
+[custom build] > build
+[custom build] > vite build
+[custom build] 
+[custom build] 
+[custom build] vite v8.4.2 building client environment for production...
+[custom build] 
+[custom build] transforming...
+[custom build] 
+[custom build] ✓ 255 modules transformed.
+[custom build] 
+[custom build] rendering chunks...
+[custom build] 
+[custom build] computing gzip size...
+[custom build] 
+[custom build] dist/index.html                   0.39 kB │ gzip:   0.26 kB
+[custom build] dist/assets/index-BpmK__i4.css   27.20 kB │ gzip:   5.90 kB
+[custom build] dist/assets/index-C1qvaRbX.js   364.62 kB │ gzip: 113.16 kB
+[custom build] 
+[custom build] 
+[custom build] ✓ built in 491ms
+[custom build] 
+◆  Build complete
+│
+├  Deploy
+├ Preparing filter for Cloudflare Containers
+│   registry.cloudflare.com/4844ee57c7d1a433de18e151ee140bc3/ledger-desk-privacy-filter@sha256:2a6c40ac2c0fb65c94fc614c72bf7b24cdf3bf9f4b1b46000ead80626fcdc856
+│
+├ filter is ready to run
+│   registry.cloudflare.com/4844ee57c7d1a433de18e151ee140bc3/ledger-desk-privacy-filter@sha256:2a6c40ac2c0fb65c94fc614c72bf7b24cdf3bf9f4b1b46000ead80626fcdc856
+│
+│  🌀 Building list of assets...
+│  ✨ Read 6 files from the assets directory ~/Documents/code/mjunaidca/learn-ai-native-startup/.claude/worktrees/step-35/venture/product/.cloudflare/output/v1/workers/default/assets
+│  🌀 Starting asset upload...
+│  🌀 Found 3 new or modified static assets to upload. Proceeding with upload...
+│  + /build.txt
+│  + /index.html
+│  + /assets/index-C1qvaRbX.js
+│  Uploaded 1 of 3 assets
+│  Uploaded 2 of 3 assets
+│  Uploaded 3 of 3 assets
+│  ✨ Success! Uploaded 3 files (1 already uploaded) (2.11 sec)
+│
+│  Total Upload: 8483.45 KiB / gzip: 1758.00 KiB
+│
+│  Durable Object exports reconciliation:
+│
+│    Info:
+│      [stale_tombstone] FakeManagedAgents: `deleted` tombstone for class 'FakeManagedAgents' has no effect (no namespace exists with this class name). Safe to remove from `exports`.
+│      [stale_tombstone] ManagedWorker: `deleted` tombstone for class 'ManagedWorker' has no effect (no namespace exists with this class name). Safe to remove from `exports`.
+│      [stale_tombstone] PiWorker: `deleted` tombstone for class 'PiWorker' has no effect (no namespace exists with this class name). Safe to remove from `exports`.
+│
+│    Safe to remove from `exports`: FakeManagedAgents, ManagedWorker, PiWorker
+│
+│  Worker Startup Time: 692 ms
+│  Your Worker has access to the following bindings:
+│  Binding                                                                             Resource                  
+│  env.CLOSE_WORKER (CloseWorker, defined in ledger-desk-staging)                      Durable Object            
+│  env.COORDINATOR (FirmCoordinator, defined in ledger-desk-staging)                   Durable Object            
+│  env.PRIVACY_FILTER_CONTAINER (PrivacyFilter, defined in ledger-desk-staging)        Durable Object            
+│  env.MONTHLY_CLOSE (MonthlyClose (defined in ledger-desk-staging))                   Workflow                  
+│  env.DOCUMENT_INGEST (DocumentIngest (defined in ledger-desk-staging))               Workflow                  
+│  env.MONTH_EVENTS (inherited)                                                        Queue                     
+│  env.RECORDS_DB (f981f09129134e499951f80a2621c8bf)                                   Hyperdrive Config         
+│  env.AUTH_DB (518ab72316e8409693dde0b632bb7d67)                                      Hyperdrive Config         
+│  env.EVIDENCE (ledger-desk-staging-evidence)                                         R2 Bucket                 
+│  env.AI                                                                              AI                        
+│  env.APP_ORIGIN ("https://ledger-desk-staging.mr-junaid...")                         Environment Variable      
+│  env.MONTH_MODEL ("live")                                                            Environment Variable      
+│  env.MONTH_BUDGET_USD ("1.00")                                                       Environment Variable      
+│  env.LIVE_MODEL ("claude-sonnet-5-5")                                                Environment Variable      
+│  env.AI_GATEWAY ("ledger-desk-staging")                                              Environment Variable      
+│  env.BETTER_AUTH_SECRET ("(hidden)")                                                 Secret                    
+│  env.LINK_SECRET ("(hidden)")                                                        Secret                    
+│  env.ANTHROPIC_API_KEY ("(hidden)")                                                  Secret                    
+│  env.TELEGRAM_BOT_TOKEN ("(hidden)")                                                 Secret                    
+│  env.TELEGRAM_SECRET ("(hidden)")                                                    Secret                    
+│  env.FIRM_OWNERS ("(hidden)")                                                        Secret                    
+│
+│  The following containers are available:
+│  - PrivacyFilter (durable_object)
+│
+│  Uploaded ledger-desk-staging (17.36 sec)
+│  Deployed ledger-desk-staging triggers (5.46 sec)
+│    https://ledger-desk-staging.mr-junaid-ca.workers.dev
+│    schedule: 0 12,18 * * *
+│    schedule: 0 3 * * *
+│    Producer for month-events-staging
+│    Consumer for month-events-staging
+│    workflow: monthly-close-staging
+│    workflow: document-ingest-staging
+│  Current Version ID: 90cbb6b8-99c4-4a37-b9f3-1b3c28d883e5
+◆  Deploy complete
+exit 0
+Version before this deploy: 9dd3d06a-7268-404a-9e4c-2a6f4a9efee4
