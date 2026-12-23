@@ -3,6 +3,7 @@
 // the same ones our own chat uses. The person and firm come from the sign-in (src/auth/connector.ts), never
 // from a call. Nothing is kept between calls: a new server is made for each request.
 // Read 15 December 2026: developers.cloudflare.com/agents/model-context-protocol (createMcpHandler).
+import { approvalUrl } from "../approval/press-flow";
 import { openItemsOf, selfSignedOf, signedWith } from "../month/end-state";
 import { createMcpHandler, getMcpAuthContext } from "agents/mcp/server";
 import { RESOURCE_MIME_TYPE, registerAppResource } from "@modelcontextprotocol/ext-apps/server";
@@ -13,7 +14,8 @@ import { z } from "zod";
 import { aRoleWords, may, roleWords, yourRole } from "../auth/roles";
 import type { DoorStore } from "../dsor/store";
 import type { Caller, Door } from "../dsor/types";
-import type { EntryLink, UsageIn } from "../usage/usage";
+import { type EntryLink, monthJobId, type UsageIn } from "../usage/usage";
+import { recordSpan } from "../trace/span";
 import type { Clean } from "../privacy/clean";
 import type { FeedbackStore } from "../feedback/feedback";
 import { aboutMonth, type MonthDesk } from "../month/for-person";
@@ -215,7 +217,7 @@ function shown(c: Connection, r: ToolResult & { firm?: FirmView }): Shown {
     returned: r.text,
     tell_the_person: r.facts.filter((f) => !f.unlessLater && !r.text.includes(f.say)).map((f) => f.say),
     next: r.next ?? null,
-    links: r.facts.flatMap((f) => (f.link ? [{ say: f.say, url: `${c.origin}/approve?link=${encodeURIComponent(f.link)}&decision=${f.decision ?? "approve"}` }] : [])),
+    links: r.facts.flatMap((f) => (f.link ? [{ say: f.say, url: approvalUrl(c.origin, f.link, f.decision ?? "approve") }] : [])),
   };
 }
 
@@ -254,9 +256,15 @@ async function logged<T extends { failed: boolean }>(c: Connection, what: string
   const started = Date.now();
   const startedAt = c.now().toISOString();
   const job: JobNote = { correlationId: id, clientId: null, month: null, entries: [] };
-  const line = (outcome: string) => c.log({ event: "mcp_call", firm: c.person.firmId, tool: what, correlation: id, outcome, ms: Date.now() - started });
+  const line = (outcome: string) => {
+    c.log({ event: "mcp_call", firm: c.person.firmId, tool: what, correlation: id, outcome, ms: Date.now() - started });
+    // Step 35: the call's span. A call about a month names that month's own job, so one trace leads to the other.
+    recordSpan({ correlation: id, part: "mcp", name: "mcp_call", start: started, end: Date.now(), status: outcome === "error" ? "error" : "ok", attributes: { firm: c.person.firmId, tool: what.toLowerCase(), outcome, month_job: monthJob } });
+  };
+  let monthJob: string | undefined;
   // Step 25: the call is one job. Kept even when the call failed; a job that could not be kept never fails the call.
   const keep = async () => {
+    if (job.clientId && job.month) monthJob = await monthJobId({ firmId: c.person.firmId, clientId: job.clientId, month: job.month });
     if (!c.usage || NOT_A_JOB.test(what)) return;
     try {
       await c.usage({ jobs: [{ correlationId: id, kind: "mcp_call", clientId: job.clientId, month: job.month, what, startedAt }], calls: [], entries: job.entries });

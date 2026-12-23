@@ -1,5 +1,6 @@
 // What a phone shows of an answer (step 21): plain words, because Telegram and WhatsApp print Markdown's marks
 // as they are, and the pages the reviewer can act on. Each page asks for their sign-in and passkey.
+import { approvalUrl } from "../approval/press-flow";
 import type { CloseReply } from "../worker/contract";
 
 /** The shorter of the two apps' limits for one message. */
@@ -16,7 +17,7 @@ const plain = (s: string) =>
     .replace(/`([^`\n]+)`/g, "$1");
 
 export function forPhone(r: CloseReply, origin: string): string {
-  const page = (link: string, decision: "approve" | "sign") => `${origin}/approve?link=${encodeURIComponent(link)}&decision=${decision}`;
+  const page = (link: string, decision: "approve" | "sign") => approvalUrl(origin, link, decision);
   const links = [
     ...(r.approvalLink ? [`Approve or reject the batch: ${page(r.approvalLink, "approve")}`] : []),
     ...(r.exceptionLinks ?? []).map((e) => `Decide entry ${e.proposalId}: ${page(e.link, "approve")}`),

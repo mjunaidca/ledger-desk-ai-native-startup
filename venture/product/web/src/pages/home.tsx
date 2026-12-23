@@ -1,7 +1,7 @@
 import { type FormEvent, useEffect, useState } from "react";
 import { Months } from "@/components/months";
 import { StoppedMonths } from "@/components/stopped-months";
-import { CompanyApi, WorkerSwitch } from "@/components/company-api";
+import { CompanyApi, StopSwitch, WorkerSwitch } from "@/components/company-api";
 import { Controls } from "@/components/controls";
 import { Packages } from "@/components/packages";
 import { Reviewers } from "@/components/reviewers";
@@ -83,6 +83,7 @@ export function Home() {
       {me && hasRole(me.roles, "reviewer") ? <Packages key={me.firmId} /> : null}
       {activeFirm && !error ? <Months key={activeFirm} roles={me?.roles ?? []} /> : null}
       {me && hasRole(me.roles, "owner") ? <Reviewers key={me.firmId} roles={me.roles} /> : null}
+      {me && !hasRole(me.roles, "client") ? <StopSwitch key={`stop-${me.firmId}`} roles={me.roles} /> : null}
       {me && !hasRole(me.roles, "client") ? <WorkerSwitch key={`worker-${me.firmId}`} roles={me.roles} /> : null}
       {me && hasRole(me.roles, "owner") ? <CompanyApi key={`software-${me.firmId}`} /> : null}
       {me && may(me.roles, "read_activity") ? <Controls key={`controls-${me.firmId}`} me={me.userId} firmId={me.firmId} /> : null}

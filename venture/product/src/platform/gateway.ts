@@ -5,6 +5,7 @@ import { type AiBinding, CLOUDFLARE_GATEWAY_BINDING_AUTH_SENTINEL, createAiBindi
 import { anthropicProvider } from "@earendil-works/pi-ai/providers/anthropic";
 import { whisperTranscribe } from "../dsor/adapters/channels/messaging";
 import type { Provider } from "@earendil-works/pi-ai/models";
+import { inSpan, newSpanId, traceIdOf } from "../trace/span";
 import { BGE_THRESHOLD, bgeM3, type Embedder } from "../search/embed";
 
 /** What the gateway may keep beside a call. Never a firm's or a person's name, or anything they said. */
@@ -15,6 +16,12 @@ export interface AboutCall {
 export const GATEWAY_ROOT = "https://workers-binding.ai/ai-gateway/gateways/";
 /** Sent with every call: keep no copy of what was asked or answered. */
 const NO_COPIES = { "cf-aig-collect-log-payload": "false", "cf-aig-skip-cache": "true" };
+/** Step 35: the job's trace ID, so the gateway's own record of the call can be matched to the job's trace. */
+const traceFor = (about: AboutCall) => {
+  const trace = traceIdOf(about.job ?? "");
+  const spanId = newSpanId();
+  return { spanId, headers: trace ? { "cf-aig-otel-trace-id": trace, "cf-aig-otel-parent-span-id": spanId } : {} };
+};
 const headersFor = (about: AboutCall) => ({ ...NO_COPIES, "cf-aig-metadata": JSON.stringify(about) });
 
 export function gatewayFetch(ai: AiBinding, about: () => AboutCall): typeof fetch {
@@ -23,8 +30,15 @@ export function gatewayFetch(ai: AiBinding, about: () => AboutCall): typeof fetc
     const url = input instanceof Request ? input.url : String(input);
     if (!url.startsWith(GATEWAY_ROOT)) throw new Error("A model call must go through our gateway. This one was not sent.");
     const headers = new Headers(init?.headers ?? (input instanceof Request ? input.headers : undefined));
-    for (const [k, v] of Object.entries(headersFor(about()))) headers.set(k, v);
-    return send(input, { ...init, headers });
+    const now = about();
+    const { spanId, headers: trace } = traceFor(now);
+    for (const [k, v] of Object.entries({ ...headersFor(now), ...trace })) headers.set(k, v);
+    // Step 35: the time until the model starts to answer. The tokens and the cost are on the job's usage rows.
+    return inSpan({ correlation: now.job ?? "", part: "gateway", name: "model_call", spanId, attributes: { worker: now.worker } }, async (span) => {
+      const r = await send(input, { ...init, headers });
+      span.set({ status_code: r.status, gateway_log: r.headers.get("cf-aig-log-id") ?? undefined });
+      return r;
+    });
   };
 }
 
@@ -58,10 +72,11 @@ export function voiceToWords(env: Pick<Env, "AI" | "AI_GATEWAY">): (bytes: Uint8
 }
 
 /** Step 32: the embeddings model, under the same rules. None without the gateway: a client's words go to no model around it. */
-export function embeddingsThroughGateway(env: Pick<Env, "AI" | "AI_GATEWAY">): Embedder | undefined {
+export function embeddingsThroughGateway(env: Pick<Env, "AI" | "AI_GATEWAY">, job?: string): Embedder | undefined {
   const { AI: ai, AI_GATEWAY: gateway } = env;
   if (!ai || !gateway) return undefined;
-  return bgeM3((model, input) => ai.run(model as Parameters<Ai["run"]>[0], input as never, runOptions(gateway, { worker: "search" })), BGE_THRESHOLD);
+  const about: AboutCall = { worker: "search", ...(job ? { job } : {}) };
+  return bgeM3((model, input) => inSpan({ correlation: job ?? "", part: "gateway", name: "model_call", attributes: { worker: "search", model } }, () => ai.run(model as Parameters<Ai["run"]>[0], input as never, runOptions(gateway, about))), BGE_THRESHOLD);
 }
 
 // Assumed by Claude:

@@ -66,7 +66,7 @@ describe("a month as a task", () => {
     f.months.pages.set(`${CLIENT_1}:${MONTH}`, [{ decision: "approve", token }]);
     const t = (await f.ask(REVIEWER, "tasks/get", { taskId: HANDLE })).result;
     expect([t.status, t.inputRequests]).toEqual(["working", undefined]);
-    expect(t.statusMessage).toContain(`/approve?link=${encodeURIComponent(token)}&decision=approve`);
+    expect(t.statusMessage).toContain(`/approve?decision=approve#link=${encodeURIComponent(token)}`);
     expect(JSON.stringify(t)).not.toContain('"form"');
     expect(JSON.stringify(t)).not.toContain("elicitation");
   });

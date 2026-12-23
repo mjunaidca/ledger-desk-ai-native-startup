@@ -5,6 +5,7 @@
 // Read 16 December 2026: modelcontextprotocol.io/extensions/tasks/overview and the client support matrix.
 // @modelcontextprotocol/server 2.4.0 has the task types but no task runtime, so tasks/get, tasks/update and
 // tasks/cancel are answered here.
+import { approvalUrl } from "../approval/press-flow";
 import { readLink } from "../approval/link";
 import { signedWith } from "../month/end-state";
 import type { MatterState, MonthKey } from "../month/contract";
@@ -152,7 +153,7 @@ export async function pagesOf(open: Array<{ decision: "approve" | "sign"; token:
   return Promise.all(
     open.map(async (p) => {
       const read = await readLink(p.token, linkSecret);
-      return { decision: p.decision, url: `${origin}/approve?link=${encodeURIComponent(p.token)}&decision=${p.decision}`, for: read.ok ? read.claims.reviewerId : null };
+      return { decision: p.decision, url: approvalUrl(origin, p.token, p.decision), for: read.ok ? read.claims.reviewerId : null };
     }),
   );
 }

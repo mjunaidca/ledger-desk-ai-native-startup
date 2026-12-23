@@ -28,7 +28,7 @@
 | 20 | Are backups made and tested? | **Part.** The release steps ask for a backup and a proved restore first; last done on 23 December 2026. Not on a timer | [`deploy.md`](../../product/docs/deploy.md); [the last one](../../../step-34-every-client-every-release/evidence/production/db-release-2026-12-23.txt) |
 | 21 | Which country is our data in? | **Gap.** Not settled, so we promise nothing | [`subprocessors.md`](subprocessors.md) |
 | 22 | Can we get our data out? | **Gap.** No export button; it is done by hand on request | [`privacy-notice.md`](../privacy-notice.md) |
-| 23 | Is there a public status page? | **Gap.** Being built in step 35, not live | Step 35 |
+| 23 | Is there a public status page? | **On staging only:** <https://ledger-desk-staging-status.mr-junaid-ca.workers.dev>. Production's own page comes with step 35's production release | Step 35 |
 | 24 | Do you have insurance, and staff background checks? | **Gap.** Nothing recorded. One founder, no staff | Nothing yet |
 
 **Counted:** 24 questions, 10 of them gaps (3, 6, 10, 17, 18, 19, 21, 22, 23, 24).

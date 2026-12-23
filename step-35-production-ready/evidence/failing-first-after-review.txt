@@ -1,0 +1,9 @@
+     × keeps room for work that is still running or gave no answer 20ms
+     × finds another firm's code word in an answer, whatever the words around it 1ms
+     × is complete only when everything asked was tried and nearly all of it held 0ms
+     × counts a month whose worker asked a question instead of doing the work 5ms
+     × promises nothing about the books or the months when it could not look 3ms
+     × one look at a time: the others get the last one while it is fresh enough 1ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  3 failed | 1 passed (4)
+      Tests  6 failed | 19 passed (25)

@@ -169,4 +169,37 @@ export function WorkerSwitch({ roles }: { roles: readonly FirmRole[] }) {
   );
 }
 
+/**
+ * Step 35: the firm's stop switch. It holds back all of the AI's new work in the firm, chats included; a post whose
+ * outcome is not known is still settled. Until step 35 it had no button, so a runbook could not send anyone to it.
+ */
+export function StopSwitch({ roles }: { roles: readonly FirmRole[] }) {
+  const [stopped, setStopped] = useState<boolean | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  useEffect(() => void api<{ stopped: boolean }>("/api/v1/stop").then((r) => (r.ok ? setStopped(r.data.stopped) : setError("We could not check the stop switch. Reload the page."))), []);
+  const mayPress = stopped ? hasRole(roles, "reviewer") : may(roles, "stop_switch_on");
+  async function press() {
+    setBusy(true);
+    setError(null);
+    const r = await api<{ stopped: boolean }>(stopped ? "/api/v1/stop/release" : "/api/v1/stop", { method: "POST", body: {} });
+    setBusy(false);
+    if (r.ok) setStopped(r.data.stopped);
+    else setError(r.error);
+  }
+  return (
+    <div className="space-y-2 rounded-md border p-3">
+      <p className="text-sm font-medium">{stopped === null ? "Stop switch" : stopped ? "Ledger Desk is stopped for your firm" : "Stop switch: off"}</p>
+      <p className="text-sm text-muted-foreground">
+        {stopped
+          ? `The AI starts no new work, in months or chats. ${mayPress ? "Letting it go on does not restart a month that stopped: carry each one on from the list above." : "A reviewer can let it go on."}`
+          : "Stopping holds back all of the AI's new work in your firm, months and chats. Nothing in the books is undone."}
+      </p>
+      <Note text={error} tone="error" />
+      {stopped !== null && mayPress ? <Button size="sm" variant={stopped ? "outline" : "destructive"} disabled={busy} onClick={() => void press()}>{stopped ? "Let the work go on" : "Stop all AI work"}</Button> : null}
+    </div>
+  );
+}
+
+// Assumed by Claude: the stop switch asks for no passkey touch, so that stopping is quick; only a reviewer lets it go on.
 // Assumed by Claude: one passkey touch for each key is little to ask, because a key works until it is cancelled.

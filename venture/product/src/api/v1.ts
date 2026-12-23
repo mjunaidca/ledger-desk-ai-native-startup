@@ -11,11 +11,13 @@
 //   GET  /api/v1/months/:clientId/:month                  where the month stands
 //   POST /api/v1/months/:clientId/:month/start            starts the month's Workflow (C+)
 //   GET  /api/v1/months/:clientId/:month/approval-links   the month's own link, as the page's address
-//   POST /api/v1/stop                                     the firm's stop switch
+//   GET  /api/v1/stop, POST /api/v1/stop                  the firm's stop switch: how it stands, and pulling it
+//   POST /api/v1/stop/release                             a reviewer lets the firm's work go on (step 35)
 //   POST /api/v1/chat                                     a message to the person's own conversation about one client's month
 //   POST /api/v1/channels/confirm                         shows which number a code is for; with that number, links it to this person
 //   GET  /api/v1/channels                                 this person's own linked numbers (the end of each)
 //   POST /api/v1/channels/unlink                          removes one of this person's own numbers
+import { approvalUrl } from "../approval/press-flow";
 import type { TouchOptions } from "../channels/link-touch";
 import { type Action, may } from "../auth/roles";
 import type { Resolved } from "../auth/tenant";
@@ -44,6 +46,7 @@ export interface ApiDeps {
     /** The open links the month waits on, each with the decision its page takes (sign for the workpapers). */
     openPages(key: MonthKey): Promise<Array<{ decision: "approve" | "sign"; token: string; proposalId?: string }>>;
     stop(by: string): Promise<void>;
+    resume(by: string): Promise<void>;
     /** Step 24: what the firm's AI work has cost this month, its budget and whether it is stopped. */
     status(): Promise<{ stopped: boolean; spentUsd: string; budgetUsd: string }>;
   };
@@ -120,6 +123,8 @@ export function apiV1(deps: ApiDeps): { handle(request: Request): Promise<Respon
         : method === "POST" && parts.length === 4 && parts[0] === "months" && parts[3] === "start" ? "start"
         : method === "GET" && parts.length === 4 && parts[0] === "months" && parts[3] === "approval-links" ? "links"
         : method === "POST" && parts.length === 1 && parts[0] === "stop" ? "stop"
+        : method === "GET" && parts.length === 1 && parts[0] === "stop" ? "stop_show"
+        : method === "POST" && parts.length === 2 && parts[0] === "stop" && parts[1] === "release" ? "stop_release"
         : method === "POST" && parts.length === 1 && parts[0] === "chat" ? "chat"
         : method === "POST" && parts.length === 2 && parts[0] === "channels" && parts[1] === "confirm" ? "confirm"
         : method === "GET" && parts.length === 1 && parts[0] === "channels" ? "channels"
@@ -167,6 +172,18 @@ export function apiV1(deps: ApiDeps): { handle(request: Request): Promise<Respon
         if (no) return no;
         await deps.coordinator(caller.firmId).stop(caller.userId);
         return json(200, { stopped: true });
+      }
+      if (route === "stop_show") {
+        const no = await allowed(caller, "get_job_status");
+        if (no) return no;
+        return json(200, { stopped: (await deps.coordinator(caller.firmId).status()).stopped });
+      }
+      if (route === "stop_release") {
+        // Step 35: until now nothing in the product could switch it off again. The coordinator reads the role once more.
+        const no = await allowed(caller, "resume_month");
+        if (no) return no;
+        await deps.coordinator(caller.firmId).resume(caller.userId);
+        return json(200, { stopped: false });
       }
 
       // A person's own numbers: no role is asked, so someone whose role changed can still remove a lost phone.
@@ -278,7 +295,7 @@ export function apiV1(deps: ApiDeps): { handle(request: Request): Promise<Respon
       if (no) return no;
       const open = await deps.coordinator(caller.firmId).openPages(key);
       if (!open.length) return json(200, { waiting: false });
-      const pages = open.map((l) => ({ decision: l.decision, ...(l.proposalId ? { proposalId: l.proposalId } : {}), page: `${deps.origin}/approve?link=${encodeURIComponent(l.token)}&decision=${l.decision}` }));
+      const pages = open.map((l) => ({ decision: l.decision, ...(l.proposalId ? { proposalId: l.proposalId } : {}), page: approvalUrl(deps.origin, l.token, l.decision) }));
       return json(200, { waiting: true, page: pages[0]!.page, pages });
     },
   };

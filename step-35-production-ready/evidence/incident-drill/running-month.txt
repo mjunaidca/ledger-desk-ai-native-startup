@@ -1,0 +1,8 @@
+16:46:00 UTC  the browser is open, signed in as the made-up firm's reviewer
+16:46:09 UTC  press "Stop all AI work"
+16:46:19 UTC  reload
+16:46:29 UTC  press "Let the work go on"
+16:46:31 UTC  press "Carry on 2026-11 for mock_sample"
+16:46:38 UTC  press "Confirm with your passkey"
+16:47:10 UTC  home
+16:47:45 UTC  end

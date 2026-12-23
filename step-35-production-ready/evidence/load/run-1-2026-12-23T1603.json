@@ -1,0 +1,167 @@
+{
+  "at": "2026-12-23T16:03:47.356Z",
+  "run": "1",
+  "place": "https://ledger-desk-staging.mr-junaid-ca.workers.dev",
+  "plan": {
+    "firms": 5,
+    "months": 10,
+    "chats": 50,
+    "reads": 100,
+    "capUsd": 2
+  },
+  "capped": false,
+  "afterQuiet": {
+    "refused": 1,
+    "ms": 40069,
+    "ok": true,
+    "why": null
+  },
+  "results": {
+    "starts": {
+      "asked": 10,
+      "ok": 10,
+      "middle": 1256,
+      "p95": 1811,
+      "slowest": 1811,
+      "why": {}
+    },
+    "startToAPerson": {
+      "asked": 10,
+      "ok": 10,
+      "middle": 35757,
+      "p95": 60760,
+      "slowest": 60760,
+      "why": {}
+    },
+    "questionsAtOnce": {
+      "asked": 10,
+      "ok": 6,
+      "middle": 14330,
+      "p95": 19972,
+      "slowest": 19972,
+      "why": {
+        "refused: These words were not passed on: the check that hides personal details is not ans": 4
+      }
+    },
+    "questionsFiveAtATime": {
+      "asked": 39,
+      "ok": 38,
+      "middle": 11486,
+      "p95": 17388,
+      "slowest": 17803,
+      "why": {
+        "refused: These words were not passed on: the check that hides personal details is not ans": 1
+      }
+    },
+    "readsAtOnce": {
+      "asked": 100,
+      "ok": 100,
+      "middle": 985,
+      "p95": 1435,
+      "slowest": 1749,
+      "why": {}
+    }
+  },
+  "didNotHold": [
+    "questionsAtOnce: 6 of 10",
+    "questionsFiveAtATime: 38 of 39"
+  ],
+  "saidTheirOwnWord": 45,
+  "modelCostUsd": 0.35297,
+  "otherFirmsData": {
+    "found": [],
+    "monthsSeenInTwoFirms": []
+  },
+  "months": [
+    {
+      "firm": 1,
+      "clientId": "mock_sample",
+      "month": "2026-11",
+      "job": "month-4c2e3247ad3fed2e7ccb2c529799be54",
+      "secondsToAPerson": 24,
+      "state": "waiting_signature",
+      "why": null
+    },
+    {
+      "firm": 1,
+      "clientId": "mock_sample_2",
+      "month": "2026-11",
+      "job": "month-e467beb1a72a03254ec43c9fdfd6cac1",
+      "secondsToAPerson": 20,
+      "state": "waiting_signature",
+      "why": null
+    },
+    {
+      "firm": 2,
+      "clientId": "mock_sample",
+      "month": "2026-11",
+      "job": "month-6f753a6fef481401fefcac2afe982452",
+      "secondsToAPerson": 36,
+      "state": "waiting_signature",
+      "why": null
+    },
+    {
+      "firm": 2,
+      "clientId": "mock_sample_2",
+      "month": "2026-11",
+      "job": "month-5769bf978ea80e714238b128e51194e1",
+      "secondsToAPerson": 51,
+      "state": "waiting_signature",
+      "why": null
+    },
+    {
+      "firm": 3,
+      "clientId": "mock_sample",
+      "month": "2026-11",
+      "job": "month-9779f444963347afc4da0d998d251116",
+      "secondsToAPerson": 40,
+      "state": "waiting_signature",
+      "why": null
+    },
+    {
+      "firm": 3,
+      "clientId": "mock_sample_2",
+      "month": "2026-11",
+      "job": "month-2fb122cbc7addafaec7c790a90129b6f",
+      "secondsToAPerson": 54,
+      "state": "waiting_signature",
+      "why": null
+    },
+    {
+      "firm": 4,
+      "clientId": "mock_sample",
+      "month": "2026-11",
+      "job": "month-a81a1ef470b2f8151bffdc2c8e6e37cc",
+      "secondsToAPerson": 20,
+      "state": "waiting_signature",
+      "why": null
+    },
+    {
+      "firm": 4,
+      "clientId": "mock_sample_2",
+      "month": "2026-11",
+      "job": "month-e8b1e6969939776b8c82e03a36608cdc",
+      "secondsToAPerson": 23,
+      "state": "waiting_signature",
+      "why": null
+    },
+    {
+      "firm": 5,
+      "clientId": "mock_sample",
+      "month": "2026-11",
+      "job": "month-03bfadfa25bc2b3fb5d7d38758c7ec09",
+      "secondsToAPerson": 44,
+      "state": "waiting_signature",
+      "why": null
+    },
+    {
+      "firm": 5,
+      "clientId": "mock_sample_2",
+      "month": "2026-11",
+      "job": "month-6119c61f56c7efe9e33c415457230e6c",
+      "secondsToAPerson": 61,
+      "state": "waiting_signature",
+      "why": null
+    }
+  ]
+}

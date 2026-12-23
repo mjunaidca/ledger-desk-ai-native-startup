@@ -13,6 +13,9 @@ export const prepareFor = (key: Pick<MonthKey, "clientId" | "month">): string =>
 
 /** Step 29: put before the answer when the worker could not work at all, so the month stops instead of going on unprepared. */
 export const NOT_PREPARED = "Not prepared: ";
+/** How a stopped month says it to people (work.ts); the health check of step 35 counts these. */
+export const NOT_PREPARED_SAY = "The month was not prepared.";
+export const ASKED_SAY = "The month's worker asked a question instead of preparing the month";
 
 /**
  * True when the worker ended its answer with a question. Nobody is there to answer it inside a month,

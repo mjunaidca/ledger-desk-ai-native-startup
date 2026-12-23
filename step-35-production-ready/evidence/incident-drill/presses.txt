@@ -1,0 +1,13 @@
+16:38:39 UTC  the browser is open, signed in as the made-up firm's reviewer
+16:38:41 UTC  look
+16:39:08 UTC  look
+16:39:15 UTC  press "Stop all AI work"
+16:39:18 UTC  reload
+16:39:30 UTC  press "Check"
+16:39:32 UTC  press "Open the signing page"
+16:39:40 UTC  press "mock_sample Open the signing page"
+16:39:40 UTC  press "mock_sample Check"
+16:41:21 UTC  home
+16:41:31 UTC  press "Let the work go on"
+16:41:33 UTC  reload
+16:42:12 UTC  end

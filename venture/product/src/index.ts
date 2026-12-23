@@ -11,6 +11,9 @@ export { DocumentIngest } from "./search/document-ingest";
 // Step 31's privacy filter, in its own container (step 32 puts it on staging).
 export { PrivacyFilter } from "./privacy/filter-container";
 
+// Step 35: what the status page asks, reached only by a binding (src/health/entry.ts).
+export { Health } from "./health/entry";
+
 import { CHECK_CRON, runCheck } from "./month/check";
 import { consumeMonthEvents, EVENT_PATH, receiveExportArrived } from "./month/events";
 import { runSchedule } from "./month/schedule";

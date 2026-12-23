@@ -9,6 +9,7 @@ import type { Caller } from "../../src/dsor/types";
 import type { MonthKey } from "../../src/month/contract";
 import { startMonthIn, workflowIdFor } from "../../src/month/start";
 import { monthJobId, type CallRow, type UsageBatch } from "../../src/usage/usage";
+import { toOtlp } from "../../src/trace/otlp";
 import { openItemsOf } from "../../src/month/end-state";
 import type { CloseWorker as CloseWorkerClass, ModelCall } from "../../src/worker/close-worker";
 import { CLIENT_1, MONTH, REVIEWER } from "../kit";
@@ -133,6 +134,14 @@ describe("a month close is one job", () => {
       await l.co.followLink(link, "approve");
       await instance.waitForStepResult({ name: "post-entries" });
     });
+    // Step 35: the same lines give one trace: the Workflow's calls, the coordinator's work, the worker's and the person's approval.
+    const file = toOtlp(lines, job)!;
+    expect(file.resourceSpans.map((r) => r.resource.attributes[0]!.value.stringValue).sort()).toEqual(["ledger-desk.coordinator", "ledger-desk.job", "ledger-desk.worker", "ledger-desk.workflow"]);
+    const spans = file.resourceSpans.flatMap((r) => r.scopeSpans[0]!.spans);
+    expect(new Set(spans.map((x) => x.traceId)).size).toBe(1);
+    expect(spans.map((x) => x.name)).toContain("month_link");
+    // The link is a secret: no line holds it.
+    expect(lines.join("\n")).not.toContain((await l.co.inspect(CLIENT_1, MONTH)).links.batch!);
     // One line for each step at least: recorded, read, proved, prepared, asked, posted.
     expect(lines.length).toBeGreaterThanOrEqual(6);
     for (const line of lines) expect(line).toContain(job);

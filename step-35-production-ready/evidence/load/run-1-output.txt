@@ -1,0 +1,22 @@
+Load test 1: 5 made-up firms, 10 client months started at once, 50 questions, 100 reads.
+Model cost: likely $1.08, at most $3.17 by the dearest figures measured. No new questions start once $2.00 could be passed; each firm's own $1.00 budget is the wall behind that, $5.00 for all.
++   5.7s firm 1: signed in, mock_sample 2026-11, mock_sample_2 2026-11
++  33.8s firm 2: signed in, mock_sample 2026-11, mock_sample_2 2026-11
++  61.7s firm 3: signed in, mock_sample 2026-11, mock_sample_2 2026-11
++  89.3s firm 4: signed in, mock_sample 2026-11, mock_sample_2 2026-11
++ 117.3s firm 5: signed in, mock_sample 2026-11, mock_sample_2 2026-11
++ 147.7s spent before: $0.0000
++ 147.7s 0. one question after a quiet spell
++ 187.8s after a quiet spell: {"refused":1,"ms":40069,"ok":true,"why":null}
++ 187.8s 1. ten months, at the same moment
++ 189.6s starts: {"asked":10,"ok":10,"middle":1256,"p95":1811,"slowest":1811,"why":{}}
++ 192.7s 2. ten questions, at the same moment
++ 212.7s burst: {"asked":10,"ok":6,"middle":14330,"p95":19972,"slowest":19972,"why":{"refused: These words were not passed on: the check that hides personal details is not ans":4}}
++ 212.7s 3. the other questions, five at a time
++ 368.7s questions: {"asked":39,"ok":38,"middle":11486,"p95":17388,"slowest":17803,"why":{"refused: These words were not passed on: the check that hides personal details is not ans":1}}
++ 368.7s start to a person: {"asked":10,"ok":10,"middle":35757,"p95":60760,"slowest":60760,"why":{}}
++ 368.7s 4. a hundred reads, at the same moment, half of them naming another firm in the address
++ 370.4s reads: {"asked":100,"ok":100,"middle":985,"p95":1435,"slowest":1749,"why":{}}
++ 373.6s model cost: $0.35297. Another firm's data: none seen.
+Saved: step-35-production-ready/evidence/load/run-1-2026-12-23T1603.json
+Did not hold: questionsAtOnce: 6 of 10; questionsFiveAtATime: 38 of 39.

@@ -49,6 +49,7 @@ import { filterFrom } from "../privacy/filter";
 import { documentBlocks } from "./document-blocks";
 import { CLOSE_INSTRUCTIONS } from "./instructions";
 import { type CallIn, costMicros, type EntryLink, type JobKind, type JobRow, logJob, monthJobId } from "../usage/usage";
+import { recordSpan } from "../trace/span";
 import { type FeedbackStore, memoryFeedback } from "../feedback/feedback";
 import { postgresFeedback } from "../feedback/postgres-feedback";
 import { searchIn } from "../search/in-worker";
@@ -365,7 +366,12 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
     const job = await this.jobFor(input.requestId);
     this.ctx.storage.kv.put("current-job", { correlationId: job.correlationId, jobKind: job.kind });
     const started = Date.now();
-    const line = (outcome: string) => logJob(job.correlationId, { event: job.kind === "month_close" ? "month_ask" : "chat_turn", firm: this.firmOf() ?? "unknown", ms: Date.now() - started, outcome });
+    const line = (outcome: string) => {
+      const name = job.kind === "month_close" ? "month_ask" : "chat_turn";
+      const firm = this.firmOf() ?? "unknown";
+      logJob(job.correlationId, { event: name, firm, ms: Date.now() - started, outcome });
+      recordSpan({ correlation: job.correlationId, part: "worker", name, start: started, end: Date.now(), status: outcome === "error" ? "error" : "ok", attributes: { firm, outcome } });
+    };
     // A live model spends the firm's money: asked first, counted after (the founder's cap, step 20). What an earlier
     // request spent and could not yet be counted is counted before this one may start.
     const owed = await this.sendUsage(input.requestId);

@@ -1,0 +1,34 @@
+# Step 35: the outside look at Ledger Desk. It opens the public status page every 15 minutes and fails when a customer would
+# feel something: a month late, an entry whose outcome is unknown, or no answer. GitHub mails a failed scheduled run to the
+# person who last changed the schedule below, so this is the alert. It holds no key and reads nothing private.
+name: status watch
+
+on:
+  schedule:
+    # Not at the start of the hour, when GitHub is busiest and may drop a run.
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: status-watch
+  cancel-in-progress: true
+
+jobs:
+  look:
+    # Off until the founder sets the repository variable STATUS_URL to the status page's address.
+    if: vars.STATUS_URL != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - name: Ask the status page
+        env:
+          STATUS_URL: ${{ vars.STATUS_URL }}
+        run: node venture/product/status/watch.mjs
+
+# Assumed by Claude:
+# - GitHub may start a scheduled run late, and turns the schedule off after 60 days without activity in a public repository
+#   (docs.github.com, "Events that trigger workflows", read 23 December 2026). The runbook's monthly check covers both.

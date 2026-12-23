@@ -14,7 +14,7 @@ import { SaidNote, SigningParts } from "./Signing";
 import { type ChallengeOptions, passkeyRequest, touchOf } from "./passkey";
 
 const mode: "approve" | "resume" = location.pathname.startsWith("/resume") ? "resume" : "approve";
-const body = bodyFrom(mode, new URLSearchParams(location.search));
+const body = bodyFrom(mode, location);
 /** On a link page, the decision this passkey confirms, said in the heading and on the button. */
 const words = mode === "approve" ? decisionWords(body.decision ?? null) : { heading: "", button: "Confirm with your passkey" };
 const strong = "inline-flex min-h-11 items-center rounded-lg bg-zinc-900 px-4 text-sm font-semibold text-white disabled:opacity-50";

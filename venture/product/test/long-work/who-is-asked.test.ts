@@ -43,7 +43,7 @@ describe("a month that waits for a signature, after start_month in an app that k
     // No input request, so no app labels it "a question for you".
     expect([t.status, t.inputRequests]).toEqual(["working", undefined]);
     expect(t.statusMessage).toMatch(/^Waiting for your signature/);
-    expect(t.statusMessage).toContain(`${BASE}/approve?link=${encodeURIComponent(token)}&decision=sign`);
+    expect(t.statusMessage).toContain(`${BASE}/approve?decision=sign#link=${encodeURIComponent(token)}`);
     expect(t.statusMessage).toMatch(/workpapers/);
     expect(t.statusMessage).toMatch(/Ledger Desk's own/);
     expect(t.statusMessage).toMatch(/passkey/);
@@ -87,7 +87,7 @@ describe("a month that waits for approval asks the same way", () => {
     const { f, token } = await waiting("waiting_approval");
     const r = (await f.ask(REVIEWER, "tasks/get", { taskId: HANDLE })).result;
     expect([r.status, r.inputRequests]).toEqual(["working", undefined]);
-    expect(r.statusMessage).toContain(`${BASE}/approve?link=${encodeURIComponent(token)}&decision=approve`);
+    expect(r.statusMessage).toContain(`${BASE}/approve?decision=approve#link=${encodeURIComponent(token)}`);
     expect(r.statusMessage).toMatch(/^Waiting for your decision: approve or reject/);
     expect(words(r)).not.toMatch(/question|answer/i);
     const p = (await f.ask(PREPARER, "tasks/get", { taskId: HANDLE })).result;

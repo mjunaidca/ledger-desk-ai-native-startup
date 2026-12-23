@@ -1,0 +1,16 @@
+Job month-4c2e3247ad3fed2e7ccb2c529799be54 on staging: trace 4c2e3247ad3fed2e7ccb2c529799be54
+
++     0.0s      71 ms  ok     coordinator month_step  firm=RFiZ08mVzjAsZap46Q65JWx6l0AqgxOZ step=record-started outcome=ok
++     0.1s     463 ms  ok     coordinator month_step  firm=RFiZ08mVzjAsZap46Q65JWx6l0AqgxOZ step=read-books outcome=ok
++     0.6s     641 ms  ok     coordinator month_step  firm=RFiZ08mVzjAsZap46Q65JWx6l0AqgxOZ step=prove-balances outcome=ok
++     1.3s      99 ms  ok     coordinator month_step  firm=RFiZ08mVzjAsZap46Q65JWx6l0AqgxOZ step=prepare-entries outcome=ok
++     2.2s   14830 ms  ok     worker      month_ask  firm=RFiZ08mVzjAsZap46Q65JWx6l0AqgxOZ outcome=done
++     2.3s     686 ms  ok     gateway     model_call  worker=close gateway_log=01a2a3a7-e408-75bc-b212-dac9bc3ae330 status_code=200
++     5.5s     675 ms  ok     gateway     model_call  worker=close gateway_log=01a2a3a7-eff9-7231-a135-c38b0c1f8123 status_code=200
++    10.3s     826 ms  ok     gateway     model_call  worker=close gateway_log=01a2a3a8-02c3-7005-a4ed-4ab30573ced3 status_code=200
++    17.0s      66 ms  ok     coordinator month_step  firm=RFiZ08mVzjAsZap46Q65JWx6l0AqgxOZ step=note-preparation outcome=ok
++    17.1s     407 ms  ok     coordinator month_step  firm=RFiZ08mVzjAsZap46Q65JWx6l0AqgxOZ step=open-approval outcome=ok
++    17.6s     419 ms  ok     coordinator month_step  firm=RFiZ08mVzjAsZap46Q65JWx6l0AqgxOZ step=post-entries outcome=ok
++    18.0s    2044 ms  ok     coordinator month_step  firm=RFiZ08mVzjAsZap46Q65JWx6l0AqgxOZ step=open-signature outcome=ok
+
+OpenTelemetry file: .wrangler/tmp/traces/month-4c2e3247ad3fed2e7ccb2c529799be54.otlp.json
