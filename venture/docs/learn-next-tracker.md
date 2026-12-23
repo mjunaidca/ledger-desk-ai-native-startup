@@ -106,6 +106,7 @@ These are habits, not tasks, so most can only be checked in a later step. Status
 | 31 | "How fast and costly the filter is on Cloudflare: 20 timed messages by 30 December 2026." | Done on 22 December 2026, in step 32: 20 messages timed on staging, middle 2.1 seconds, slowest 3.1 ([raw times](../../step-32-search-by-meaning/evidence/staging/filter-times-2026-12-22.txt)); costs worked out from Cloudflare's prices ([evaluation](../product/docs/privacy-filter-eval.md)) |
 | 32 | "Ask some real firms whether they have a written expense policy, by 31 December 2026." | Not done yet |
 | 33 | "I will check Ledger Desk against 10 GDPR duties and list the gaps by 30 January 2027." (reworded by Claude from "comply for gdpr by 30th jan 27", taken by me) | Not done yet |
+| 34 | "By 15 January 2027 I will list 10 jobs firms do at month end that our 40 questions never ask about." (picked by me from Claude's options) | Not done yet |
 
 ## Tests carried forward to step 20 (from step 5's "Known gaps", 9 December 2026)
 

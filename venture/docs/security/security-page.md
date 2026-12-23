@@ -1,26 +1,26 @@
 # How Ledger Desk protects a firm's data
 
-*Drafted by Claude, confirmed by the founder on 23 December 2026; not published. Ledger Desk has no certification and no outside security test. No firm is a customer yet; every test used made-up companies. "Built, not live" means it passes its tests and runs on our own test service, with made-up firms, and is not in the service customers use yet.*
+*Drafted by Claude, confirmed by the founder on 23 December 2026; the lines about what is live were updated by Claude after step 34's release and confirmed by the founder the same day. Not published. Ledger Desk has no certification and no outside security test. No firm is a customer yet; every test used made-up companies. "Built, not live" means it passes its tests and runs on our own test service, with made-up firms, and is not in the service customers use yet.*
 
 ## A wall between firms
 
 - The database refuses to return a row that belongs to another firm, whatever the program asks. The firm comes from the person's sign-in, never from anything typed.
 - Inside a firm, people see only the clients they are assigned to.
-- Two sets of tests try to cross between firms. One goes through every database table and runs on every change, on a test database. The other asks the live service as made-up firms: 84 requests on 21 December 2026, and none got through. Neither proves that a leak is impossible.
+- Two sets of tests try to cross between firms. One goes through every database table and runs on every change, on a test database. The other asks the live service as made-up firms: 84 requests on 21 December 2026, and none got through; asked again on 23 December 2026, none reached the other firm. Neither proves that a leak is impossible.
 
 ## Nothing is posted without a person's approval
 
 - The AI prepares; a reviewer who prepared none of that month's entries approves and signs, with a touch of their own passkey.
 - The approval must match the exact entry. The decision is written down before anything happens, refusals too.
 
-## The owner can see who did what *(built, not live)*
+## The owner can see who did what
 
 - The firm's owner, and nobody else in the firm, can see who started working in the firm, role changes, approvals, company keys, deleted conversations, document openings and searches, including those made through Claude, ChatGPT or our chat.
-- Each month a new list of who can reach which client waits on the owner's home page, to confirm or correct. We send no message about it.
+- Each month a new list of who can reach which client waits on the owner's home page, to confirm or correct. We send no message about it. *(The first list is due on 24 December 2026.)*
 - Nobody can edit or remove a row in it. Rows go only after seven years, or when the firm leaves.
 - **What it does not show:** failed sign-ins, a sign-in where no firm was chosen, which apps asked to be told of a month's changes (that lasts a day at most), the internet address or device used, and Ledger Desk's founder reading the database directly.
 
-## Data is not kept for longer than needed *(clean-up by age: built, not live)*
+## Data is not kept for longer than needed *(clean-up by age: first run due on 24 December 2026)*
 
 - The activity log is kept for up to seven years while a firm is a customer, and deleted when it leaves, with the approval record.
 - Expired codes, sessions and invitations are deleted every day.
@@ -35,7 +35,7 @@
 
 ## Personal details
 
-- Before the AI reads a typed or spoken message or a text receipt, a filter looks for phone numbers, emails, addresses, account numbers and passwords and hides them. *(On our test service, not live.)*
+- Before the AI reads a typed or spoken message or a text receipt, a filter looks for phone numbers, emails, addresses, account numbers and passwords and hides them.
 - **It misses some.** On 30 new made-up texts, with the settings used for typed text, it found 15 of the 19 such details (79%), below our own target of 90%. It found every phone number, email and account number, and missed 3 of 5 addresses. (On the texts it was tuned on: 40 of 43, 93%.) It is not anonymization and not a guarantee. [How we measured it](../../product/docs/privacy-filter-eval.md)
 - It does not hide names, and it does not look inside photos, PDFs or the books.
 

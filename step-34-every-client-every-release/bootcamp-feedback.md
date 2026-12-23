@@ -11,6 +11,11 @@
 | 2026-12-23 | Claude deployed to staging before reading that one test had failed. Testing and deploying are now separate steps | |
 | 2026-12-23 | Codex's second look found six faults in code Claude had written the same day. One could have shown a viewer someone's pay | |
 | 2026-12-23 | Typing seven lines into the real apps found what 2,519 passing tests had not: titles nobody could read in dark mode, and a first document search that is refused while the filter wakes | |
+| 2026-12-23 | On GitHub, one approval question blocked the release although the reply was true. We loosened the check for that one case, and Codex then found three false replies the loosened check would have passed | |
+| 2026-12-23 | A tool description broken on purpose got 33 of 40 and was blocked, by GitHub and by the production deploy | |
+| 2026-12-23 | Claude said a production release could be undone in a minute. It can't, because it adds a new kind of storage object. Corrected before the deploy | |
+| 2026-12-23 | An isolation check failed on production because it expected one firm per person, and step 30 had added a second made-up firm. No data crossed | |
+| 2026-12-23 | The checklist asks for a practice score "out of ten", and the step has eleven questions | |
 
 ## Assumed by Claude
 

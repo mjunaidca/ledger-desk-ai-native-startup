@@ -697,3 +697,24 @@ Claude's view, from this step's files and messages. On staging with made-up firm
 **In my words:** Step 33 showed me that trust comes from proof, not from a badge, and made "who touched our client's data?" a question a firm's owner can answer alone. (joined by me from Claude's options)
 
 Assumed by Claude: the "Before" column is the state at `0e90566`.
+
+## Step 34: Every client, every release (23 December 2026)
+
+Claude's view, from this step's files and messages. On staging and production, with made-up firms.
+
+| | Before | After |
+| --- | --- | --- |
+| Does Claude still pick our tools? | Checked by hand, now and then | 40 questions, asked as a busy person types, run by GitHub on every change |
+| What stops a bad release | The tests | The tests, the rules build, the 40 questions, and the screens seen in all three apps |
+| A tool broken on purpose | Nobody had tried | 33 of 40, blocked, and a production deploy refused |
+| Our screens in Claude's dark mode | Titles almost white on white, and no test noticed | Readable in 16 light and dark looks |
+| What production has | Step 30's version | Steps 31 to 34: hidden personal details, document search, the owner's log, readable screens |
+| What ChatGPT does with the same words | Not written down | Seven lines compared with Claude's, with the differences noted |
+
+**Not changed yet:** no real firm. GitHub's own weekly run on production is due on 28 December. The first document search after a quiet spell is refused while the filter wakes.
+
+**In one line (Claude):** 2,519 passing tests had missed a title nobody could read, and typing seven lines into the real apps found it.
+
+**In my words:** Step 34 showed me that passing tests aren't the same as a person looking: seven typed lines found what 2,500 tests missed. (picked by me from Claude's options)
+
+Assumed by Claude: the "Before" column is the state at `fca9c06`.
