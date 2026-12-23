@@ -28,12 +28,15 @@ export interface CompanyApiDeps {
   clients(firmId: string): Promise<string[]>;
   stepUp: Pick<StepUp, "begin" | "finish">;
   hooks(firmId: string): { list(): Promise<ReadyHook[]>; put(h: ReadyHook): Promise<void>; drop(id: string): Promise<void> };
+  /** Step 33: keeps in the firm's log who added or removed an address: its host only, never the whole address or the secret. */
+  noted(firmId: string, who: string, what: "webhook_added" | "webhook_removed", about: string): Promise<void>;
   /** The firm's newest month change, so a new address hears only what comes after it. */
   newest(firmId: string): Promise<Position | null>;
   fetch(url: string, init: RequestInit): Promise<Response>;
   now(): number;
   worker(firmId: string): { states(): Promise<{ worker: Lifecycle; chat: Lifecycle; month: Lifecycle }>; set(by: string, state: Lifecycle, place: Place | null): Promise<Decision> };
 }
+const hostOf = (url: string) => new URL(url).hostname.slice(0, 200);
 const json = (status: number, body: unknown) => Response.json(body, { status, headers: { "cache-control": "no-store" } });
 const refuse = (status: number, error: string) => json(status, { error });
 
@@ -109,8 +112,10 @@ export function companyApi(d: CompanyApiDeps): { handle(request: Request): Promi
       const hooks = d.hooks(caller.firmId);
       if (get) return json(200, { webhooks: (await hooks.list()).map((h) => ({ id: h.id, url: h.url, event: "close.ready", madeAt: h.madeAt })) });
       if (id) {
-        if (!(await hooks.list()).some((h) => h.id === id)) return refuse(404, "Your firm has no such address.");
+        const gone = (await hooks.list()).find((h) => h.id === id);
+        if (!gone) return refuse(404, "Your firm has no such address.");
         await hooks.drop(id);
+        await d.noted(caller.firmId, caller.userId, "webhook_removed", hostOf(gone.url));
         return json(200, { removed: true });
       }
       const { url } = await bodyOf(request);
@@ -120,6 +125,11 @@ export function companyApi(d: CompanyApiDeps): { handle(request: Request): Promi
       if (!(await answers(d, url, secret))) return refuse(400, 'This address did not answer our check. It must answer our post {"type":"verification","challenge":"..."} with the same challenge. Nothing was added.');
       const start = await d.newest(caller.firmId);
       const hook: ReadyHook = { id: crypto.randomUUID(), url, secret, by: caller.userId, madeAt: new Date(d.now()).toISOString(), after: start, start };
+      try {
+        await d.noted(caller.firmId, caller.userId, "webhook_added", hostOf(url));
+      } catch {
+        return refuse(503, "This could not be kept in your firm's activity log, so nothing was added. Try again.");
+      }
       await hooks.put(hook);
       return json(201, { id: hook.id, secret });
     },

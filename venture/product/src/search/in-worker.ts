@@ -1,4 +1,5 @@
 // Step 32: the search as the Worker runs it: the records behind the walls, and the embeddings model through our gateway.
+import { activityLog } from "../controls/records";
 import type { RecordsConnection } from "../db/records-connection";
 import { embeddingsThroughGateway } from "../platform/gateway";
 import type { AiBinding } from "@earendil-works/pi-ai/api/cloudflare-ai-binding";
@@ -11,15 +12,17 @@ import { searchDocuments, type SearchResult } from "./search";
 /** The private log of the founder's final pick (22 December 2026): how searches go over time, so drift shows. Numbers only. */
 export const logLine = (r: SearchResult) => JSON.stringify({ event: "search", outcome: r.outcome, shown: r.passages.length, nearMisses: r.nearMisses, nearest: r.nearest === null ? null : Math.round(r.nearest * 100) / 100 });
 
-export type Search = (firmId: string, clientId: string, question: string, job: { correlationId: string; jobKind: JobKind }) => Promise<SearchResult>;
+export type Search = (firmId: string, clientId: string, question: string, job: { correlationId: string; jobKind: JobKind }, by: string) => Promise<SearchResult>;
 
 /** Undefined where there is no database, no model, no gateway or no key: the tool then says it can't search. The question comes cleaned (src/tools/search.ts). */
-export function searchIn(env: Pick<Env, "AI" | "AI_GATEWAY" | "MONTH_MODEL" | "ANTHROPIC_API_KEY">, records: Pick<RecordsConnection, "ledger"> | undefined, spend: (firmId: string) => SpendDesk): Search | undefined {
+export function searchIn(env: Pick<Env, "AI" | "AI_GATEWAY" | "MONTH_MODEL" | "ANTHROPIC_API_KEY">, records: Pick<RecordsConnection, "ledger" | "tx"> | undefined, spend: (firmId: string) => SpendDesk): Search | undefined {
   const embedder = embeddingsThroughGateway(env);
   const { AI: ai, AI_GATEWAY: gateway, ANTHROPIC_API_KEY: key } = env;
   // As for every other call to Claude: only where MONTH_MODEL is "live".
   if (!records || !embedder || !ai || !gateway || !key || env.MONTH_MODEL !== "live") return undefined;
-  return async (firmId, clientId, question, job) => {
+  return async (firmId, clientId, question, job, by) => {
+    // Step 33: who searched which client's documents, kept first. The question itself is not kept. No record, no search.
+    await activityLog(records).note(firmId, { who: by, what: "searched", clientId });
     const desk = spend(firmId);
     const now = () => new Date();
     const counted = countedEmbedder(embedder, { spend: desk, firmId, job: { ...job, clientId }, now });

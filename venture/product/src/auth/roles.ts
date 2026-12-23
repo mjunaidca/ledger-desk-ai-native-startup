@@ -79,6 +79,8 @@ export const CAN = {
   confirm_source: ["reviewer"],
   // Step 29 (docs/platform-policy.md sections 5 and 6): company keys and webhook addresses for the firm's own software.
   manage_company_api: ["owner"],
+  // Step 33 (its README asks for it): the activity log and the monthly access list. The database checks the owner again.
+  read_activity: ["owner"],
 } as const satisfies Record<string, readonly FirmRole[]>;
 
 export type Action = keyof typeof CAN;

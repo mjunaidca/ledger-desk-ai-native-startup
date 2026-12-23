@@ -26,6 +26,8 @@ What remains after the proof stage: the two deletion tables' rows for that firm 
 5. The check at the end counts every table that should be empty, the ways to sign in, and whether the Worker has recorded the `cloud` line. Only when nothing is left does it write `finished`. Until then the script prints `LEFT` and `WAITING` lines.
 6. Once a run is finished, the eraser sees none of that firm's rows again.
 
+The activity log and the access lists (step 33) are kept at the content stage and deleted at the proof stage, with the record of who approved and signed.
+
 ## The guards in the database
 
 - Only the role `firm_eraser` may delete from the case file, approvals or the lineage, and only for the firm named in `app.erasing`, and only while that firm has an open run (`erasing_this`, used by both the table rules and the append-only guards). The role cannot log in; the Worker's login cannot become it.
@@ -59,7 +61,8 @@ Cloudflare's Free plan allows five scheduled triggers per account, and staging a
 | What our tools showed in a person's Claude or ChatGPT chat | That person's account; they can delete it | Not opened for this step |
 | **Our own backup files on the founder's Mac** (`~/ledger-desk-backups/`) | **30 days** from the day each was made (founder's pick 1a, 22 December 2026). Each new backup deletes the ones older than 30 days (`scripts/prune-backups.mjs`, tested). If no backup is made for a while, old files wait for the next one: no timer on the Mac is built | Ours |
 | **The founder's own Neon branches** made for tests | 30 days, deleted by hand, checked at each step's close (same pick) | Ours. Not checked by a test; Neon's tool was not reachable on 22 December |
-| A code sent to link a WhatsApp or Telegram number, not used | Kept after it expires; holds the number | Not a firm's data (no firm yet), but a person's number: a purge of expired codes is not built yet |
+| A code sent to link a WhatsApp or Telegram number, not used | Deleted 1 day after it expires (step 33, `retention.md`; built, not live yet) | Not a firm's data (no firm yet), but a person's number |
+| **Neon's own backups** | 30 days, by its own page (found 23 December 2026; not in this list before) | [Neon compliance page](https://neon.com/docs/security/compliance) |
 | Conversations opened before step 30 | Their coordinator was not told about them, so the deletion does not find them, except each month's own conversation | Before step 30 no real firm existed: every firm on staging and production is made up |
 
 ## Choices made by the founder

@@ -18,6 +18,8 @@ async function setUp() {
   const keys = memoryApiKeys(() => Date.now(), 60);
   const hooks = new Map<string, ReadyHook[]>();
   const worker: unknown[] = [];
+  const noted: string[] = [];
+  let logDown = false;
   let echoes = true;
   const api = companyApi({
     origin: BASE,
@@ -25,10 +27,11 @@ async function setUp() {
     keys,
     clients: async () => ["client-1", "client-2"],
     stepUp: { begin: async (_u, purpose) => ({ ok: true, options: { challenge: purpose } as never }), finish: async (u, purpose, touch) => (touch === `touched:${u}:${purpose}` ? { ok: true } : { ok: false, reason: "not_verified" }) },
-    hooks: (firmId) => ({ list: async () => hooks.get(firmId) ?? [], put: async (h) => void hooks.set(firmId, [...(hooks.get(firmId) ?? []), h]), drop: async (id) => void hooks.set(firmId, (hooks.get(firmId) ?? []).filter((h) => h.id !== id)) }),
+    hooks: (firmId) => ({ list: async () => hooks.get(firmId) ?? [], put: async (h) => void hooks.set(firmId, [...(hooks.get(firmId) ?? []), h]), drop: async (id: string) => void hooks.set(firmId, (hooks.get(firmId) ?? []).filter((h) => h.id !== id)) }),
     newest: async () => ({ at: "2026-12-01T00:00:00.000Z", matterId: "m", step: 3 }),
     fetch: async (_u, init) => Response.json({ challenge: echoes ? (JSON.parse(String(init.body)) as { challenge: string }).challenge : "no" }),
     now: () => Date.now(),
+    noted: async (firmId, who, what, about) => { if (logDown && what === "webhook_added") throw new Error("the log is down"); noted.push([firmId, who, what, about].join("/")); },
     worker: (firmId) => ({ states: async () => ({ worker: "active", chat: "active", month: "active" }), set: async (by, state, place) => (worker.push([firmId, by, state, place]), { allow: true }) }),
   });
   const call = async (method: string, path: string, who: Person | null, body?: unknown, origin = BASE) => {
@@ -38,7 +41,7 @@ async function setUp() {
     return { status: res.status, body: (await res.json()) as Record<string, any> };
   };
   const ask = (who: Person, firmId: string, over = {}) => ({ name: "month-end script", scope: "viewer", clientIds: ["client-1"], touch: `touched:${who.userId}:${makeKeyPurpose(firmId)}`, ...over });
-  return { olu, ana, pat, bri, firmA, firmB, keys, call, ask, worker, quiet: () => void (echoes = false) };
+  return { olu, ana, pat, bri, firmA, firmB, keys, call, ask, worker, noted, quiet: () => void (echoes = false), logDown: () => void (logDown = true) };
 }
 
 describe("company keys on the owner's page", () => {
@@ -88,6 +91,15 @@ describe("webhook addresses on the owner's page", () => {
     expect(JSON.stringify(list.body)).not.toContain(made.body.secret);
     expect((await s.call("GET", "/api/v1/webhooks", s.bri)).body.webhooks).toEqual([]);
     expect((await s.call("POST", `/api/v1/webhooks/${made.body.id}/remove`, s.olu)).status).toBe(200);
+    expect((await s.call("GET", "/api/v1/webhooks", s.olu)).body.webhooks).toEqual([]);
+  });
+  it("keeps who added or removed an address in the firm's log, by its host only, and adds none when that can't be kept (step 33)", async () => {
+    const s = await setUp();
+    const made = await s.call("POST", "/api/v1/webhooks", s.olu, { url: "https://hooks.example.com/ledger?token=hidden" });
+    await s.call("POST", `/api/v1/webhooks/${made.body.id}/remove`, s.olu);
+    expect(s.noted).toEqual([`${s.firmA}/${s.olu.userId}/webhook_added/hooks.example.com`, `${s.firmA}/${s.olu.userId}/webhook_removed/hooks.example.com`]);
+    s.logDown();
+    expect((await s.call("POST", "/api/v1/webhooks", s.olu, { url: "https://hooks.example.com/two" })).status).toBe(503);
     expect((await s.call("GET", "/api/v1/webhooks", s.olu)).body.webhooks).toEqual([]);
   });
   it("refuses an address that does not answer the check, or one inside a network", async () => {

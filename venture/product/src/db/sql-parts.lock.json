@@ -9,6 +9,7 @@
     "src/auth/step24.sql": "51efb562b63b19dcc63147d9f7521c9bfd5a66a4eedc6998fbb45ce7bd49c311",
     "src/channels/linking.sql": "aba358b112007a64d9635ea91457c42e0af9b36831887b5638a28ef5a874d3af",
     "src/channels/schema.sql": "8d8f96bc3101b8499a218eb21706c22edf24bb675fa1ae868890dacf502dae9b",
+    "src/controls/schema.sql": "51c46fc9c184d71eca4d2956129354d5fb6f5b547c22202d973a46b0dc145315",
     "src/deletion/schema.sql": "45036c2bc18ee0877c00ad215fa3a362ede26fe105a6f8c950e7377b1eeda6b0",
     "src/dsor/adapters/native/schema.sql": "c022658a8e882432bd74cf0f0f3a51eee4d9976616687a7bd36ed989a3800226",
     "src/dsor/connections.sql": "78f7803f5ebdc8e1a454bc678dff9e530f1f55527e6d60b590c809f67d26245f",

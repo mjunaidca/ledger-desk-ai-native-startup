@@ -45,6 +45,8 @@ export interface ApprovalPageDeps {
   stillOpen?(firmId: string, month: Pick<MonthKey, "clientId" | "month">, token: string): Promise<boolean>;
   /** A kept document's bytes, or null when this client of this firm never received it (step 24, F-20). */
   document(firmId: string, clientId: string, sha256: string): Promise<Uint8Array | null>;
+  /** Step 33: keeps who opened which document in the firm's log, before it is shown. When it throws, nothing is shown. */
+  looked(firmId: string, userId: string, clientId: string, sha256: string): Promise<void>;
   /** What the link decides, in words: the entries, the breaks left out and the reconciling items; for signing, also in the page's parts. */
   describe(firmId: string, claims: LinkClaims): Promise<{ title: string; lines: string[]; entries?: EntryItem[]; clientId?: string; signing?: Signing }>;
 }
@@ -166,6 +168,11 @@ export function approvalPage(deps: ApprovalPageDeps): { handle(request: Request)
     const ogg = bytes?.[0] === 0x4f && bytes[1] === 0x67 && bytes[2] === 0x67 && bytes[3] === 0x53;
     const kind = bytes ? (ogg ? "audio/ogg" : kindOf(bytes)) : null;
     if (!bytes || !kind) return json(404, { error: "That document is not on record for this client, or cannot be shown." });
+    try {
+      await deps.looked(firmId, userId, clientId, sha256);
+    } catch {
+      return refuse(503, "Opening this document could not be recorded just now, so it was not shown. Try again in a minute.");
+    }
     return new Response(bytes as Uint8Array<ArrayBuffer>, {
       headers: {
         "content-type": kind,

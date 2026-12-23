@@ -1,0 +1,50 @@
+Staging's database, 23 December 2026 (step 33)
+Branch: br-steep-glitter-aw94ew1n, the dev branch (staging's database).
+On the branch: 71 tables, 11803 rows (PostgreSQL 17.12 (2db63eac)).
+Backup: ~/ledger-desk-backups/dev-br-steep-glitter-aw94ew1n-2026-12-23T09-54-22-393Z.dump (outside the repo, readable by you only).
+Older than 30 days, deleted: none.
+Restored locally: 71 tables, 11803 rows; 554 lines of Neon's own column setting left out; 124 other statements refused, such as: role "…" does not exist.
+Every table matches (71 of 71). The backup is proven.
+backup exit 0
+
+Branch br-steep-glitter-aw94ew1n (dev): confirmed.
+the activity log, the access list and the clean-up (step 33): ran inside the transaction; its marker says there
+Rolled back.
+the activity log, the access list and the clean-up (step 33): after the rollback, not there, as before
+No role was left behind.
+rehearsal exit 0
+
+
+
+Dev branch br-steep-glitter-aw94ew1n: confirmed.
+our own ledger: already there
+the door's records: already there
+the worker's questions: already there
+the case file: already there
+sign-in's tables (Better Auth): already there
+the walls between sign-in and the records: already there
+the AI apps' sign-in tables (Better Auth): already there
+the wall around the AI apps' sign-in tables: already there
+WhatsApp and Telegram links: already there
+the sample client button (step 22): already there
+the sample client button, for the signed-in person only (step 24): already there
+removing a linked number (step 24): already there
+who sent a document (step 24): already there
+the second sample client, with work in its month (step 24): already there
+sign-in tries and confirmed reviewers (step 24): already there
+the wall around those two: already there
+roles as a list (step 24): already there
+usage rows and the weekly report (step 25): already there
+students' and friends' firms, nudges, who started a month and when an entry was proposed (step 25): already there
+rehearsal firms (step 26): already there
+the feedback intake (step 26): already there
+bringing a client's month in (step 26): already there
+who made each model call, and why it was handed over (step 29): already there
+company keys for the public API (step 29): already there
+each client's own connections (step 30): already there
+deleting a firm that leaves (step 30): already there
+search by meaning (step 32): already there
+the activity log, the access list and the clean-up (step 33): added
+login ledger_worker: already there; password not changed
+login ledger_auth_login: already there; password not changed
+add exit 0

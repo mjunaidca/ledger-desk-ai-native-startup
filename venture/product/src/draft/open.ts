@@ -12,7 +12,9 @@ export interface OpenDeps {
   door: Door;
   store: DoorStore;
   /** The kept file's bytes, or null when it is not there. A voice note's words are beside it, at its name with .txt. Called only after the door let the caller in. */
-  file(clientId: string, sha256: string): Promise<Uint8Array | null>;
+  /** Step 33: `by` is who opens it, for the firm's log; null for the words beside a voice note already opened. */
+  file(clientId: string, sha256: string, by: string | null): Promise<Uint8Array | null>;
+  by: string;
   /** Step 31: hides personal details in a text receipt's or a voice note's words, or refuses. "pass" only for the person's own AI app (group 4). */
   clean: Clean | "pass";
 }
@@ -64,7 +66,7 @@ export async function openDocument(deps: OpenDeps, caller: Caller, r: { clientId
   const read = await deps.door.read(caller, { clientId: r.clientId, month: r.month, what: "trial_balance" });
   if (!read.ok) return no(read.message);
   if (!(await deps.store.receivedDocument(caller.firmId, r.clientId, r.sha256))) return no("No document with that fingerprint was received for this client.");
-  const bytes = await deps.file(r.clientId, r.sha256);
+  const bytes = await deps.file(r.clientId, r.sha256, deps.by);
   if (!bytes) return no("The file is on record but could not be fetched. Ask for it to be sent again.");
   if (bytes.byteLength > MAX_SHOWN_BYTES) return no("The file is too large to open here. Ask for a photo of it, or a smaller file.");
   const mimeType = kindOf(bytes);
@@ -74,7 +76,7 @@ export async function openDocument(deps: OpenDeps, caller: Caller, r: { clientId
   const written = mimeType || spoken ? null : wordsOf(bytes);
   if (!mimeType && !spoken && written === null) return no("This file is not a photo, a PDF, a text receipt or a voice note, so it cannot be shown.");
   if (written !== null && !written.trim()) return no("This text file has no words, so there is nothing to show. Ask for the receipt again.");
-  const heard = spoken ? await deps.file(r.clientId, `${r.sha256}.txt`) : null;
+  const heard = spoken ? await deps.file(r.clientId, `${r.sha256}.txt`, null) : null;
   const raw = written ?? (heard ? new TextDecoder().decode(heard) : null);
   const checked = raw === null || deps.clean === "pass" ? null : await deps.clean("typed", raw);
   if (checked && !checked.ok) return no(checked.say);

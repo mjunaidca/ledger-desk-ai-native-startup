@@ -21,6 +21,10 @@ const GUARDED = new Map<string, keyof typeof ACTS>([
   ["/organization/remove-member", "people"],
 ]);
 
+/** Step 33: who pressed to change a role or remove a person, kept before sign-in does it (src/controls/schema.sql, activity_asked). */
+export type Asked = (i: { firmId: string; who: string; what: "ask_change_role" | "ask_remove_member"; memberId: string }) => Promise<void>;
+const ASKS: Record<string, "ask_change_role" | "ask_remove_member"> = { "/organization/update-member-role": "ask_change_role", "/organization/remove-member": "ask_remove_member" };
+
 /** The step-up over the sign-in records of the request being answered. */
 export function stepUpOf(context: unknown, baseURL: string) {
   const { origin, hostname } = new URL(baseURL);
@@ -43,7 +47,7 @@ const Begin = z.union([
   z.object({ for: z.literal("review-myself") }),
 ]);
 
-export function passkeyGuard(baseURL: string) {
+export function passkeyGuard(baseURL: string, asked?: Asked) {
   return {
     id: "passkey-guard",
     endpoints: {
@@ -72,6 +76,12 @@ export function passkeyGuard(baseURL: string) {
             if (!proof || !(await stepUp.finish(session.user.id, ACTS[act], proof)).ok) {
               throw new APIError("FORBIDDEN", { code: "PASSKEY_TOUCH_NEEDED", message: "Touch a passkey you already have first. Nothing was changed." });
             }
+            // If this cannot be kept it throws, and the change does not happen.
+            const what = ASKS[ctx.path ?? ""];
+            if (!what || !asked) return;
+            const body = (ctx.body ?? {}) as { organizationId?: unknown; memberId?: unknown; memberIdOrEmail?: unknown };
+            const firmId = String(body.organizationId ?? (session.session as { activeOrganizationId?: string | null }).activeOrganizationId ?? "");
+            await asked({ firmId, who: session.user.id, what, memberId: String(body.memberId ?? body.memberIdOrEmail ?? "") });
           }),
         },
       ],

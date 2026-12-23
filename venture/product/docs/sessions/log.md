@@ -2,6 +2,18 @@
 
 Newest entry first. Each entry follows `template.md`.
 
+## 2026-12-23, step 33: activity log, access list, clean-up (Claude Code)
+
+- **Goal:** the controls a firm's security questionnaire asks about, and honest answers to it.
+- **Done when:** a firm's owner can see who did what and confirm who has access; no other firm can see any of it, shown by a test; every security answer points to proof or is marked as a gap.
+- **Tests:** 1,755 Workers tests, 755 Postgres tests and 30 architecture tests pass. 26 guards broken, all caught. On staging: 20 live checks, one whole month, 44 attack tries, 0 wrong.
+- **In scope:** `src/controls/`, `src/api/controls.ts`, the owner's page, notes before a document is shown, `venture/docs/security/`.
+- **Not in scope:** production, an export tool, an incident plan, a second step at sign-in, commits.
+- **Schema change:** one new part, `src/controls/schema.sql`; on staging since 23 December 2026.
+- **Decisions:** SOC 2; the log up to seven years while a customer; refuse a document when the log is down (the founder, in the decision log).
+- **Open questions:** whether a law asks for another period.
+- **Not checked:** the 03:00 run on staging by itself, due 24 December 2026.
+
 ## 2026-12-13, step 19, stage 18: the same cost at the same moment (Claude Code)
 
 - **Goal:** close the gap between the door's last look at the books and its post, for clients on our own ledger.
