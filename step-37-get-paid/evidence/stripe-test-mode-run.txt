@@ -1,0 +1,16 @@
+The whole billing flow on Stripe's test mode, 23 December 2026. Two made-up firms, no real money.
+Command: npx vitest run --config vitest.stripe.config.ts (test/billing/whole-flow.stripe.ts). It passed.
+Between 16 s and 543 s the run waited for the payment. Claude paid with Stripe's published test card in the founder's Chrome.
+An earlier run stopped at the payment line because the bill was not paid in time.
+
+   0.0 s  Two made-up firms agreed to the price: $25, $37 above 200 transactions, $0.25 for each above 400
+   0.1 s  Signed: 3 months at the first firm (the first is free, one has 410 transactions, one has 90), 2 at the other
+  14.0 s  Stripe made one bill for each firm: $64.50 ($37.00 + 10 x $0.25 + $25.00) and $25.00
+  15.4 s  The daily run ran again: nothing new was sent to Stripe
+  16.1 s  Pretending it is 15 days past the due date: a new month is refused
+  16.1 s  Waiting for the bill to be paid on Stripe's page
+ 543.4 s  Paid with a test card on Stripe's page. The next daily run saw it, and a new month may start again
+ 547.3 s  One month disputed and upheld: Stripe keeps $39.50 as credit. The run after that added nothing
+ 553.2 s  Next month's bill of $37.00 was paid from the credit, so the firm owes nothing and $2.50 of credit is left
+
+Assumed by Claude: None.

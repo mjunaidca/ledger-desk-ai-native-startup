@@ -1,0 +1,15 @@
+      5| import { setUpDatabase } from "../../src/db/dev-setup";
+      6| import { recordsOver, WORKER_ROLE_SQL } from "../../src/db/records-con…
+      7| import { billingGate } from "../../src/billing/gate";
+       | ^
+      8| import { decideDispute } from "../../src/billing/decide";
+      9| import { billFirm } from "../../src/billing/run";
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  21:26:11
+   Duration  39.43s (transform 1.56s, setup 0ms, import 0ms, tests 0ms, environment 0ms)
+

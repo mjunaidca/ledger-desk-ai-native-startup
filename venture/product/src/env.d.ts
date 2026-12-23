@@ -55,6 +55,11 @@ interface LedgerDeskEnv {
   PRIVACY_FILTER_CONTAINER?: DurableObjectNamespace<import("./privacy/filter-container").PrivacyFilter>;
   /** Step 31: only in .dev.vars, for cf dev: the filter running on this same computer, such as http://127.0.0.1:8080. */
   PRIVACY_FILTER_URL?: string;
+  /** Step 37: "on" turns on the paid check, the daily bills and Stripe's messages. "off" or not set: nothing is charged or checked. Anything else is an error. */
+  BILLING?: string;
+  /** Step 37: Stripe's test key (sk_test_ or rk_test_; any other is refused) and its webhook's secret. Worker secrets. */
+  STRIPE_SECRET_KEY?: string;
+  STRIPE_WEBHOOK_SECRET?: string;
   /** "on" only in .dev.vars, for cf dev on the founder's computer: lets the close worker load a made-up firm with a real model. */
   LIVE_RUNS?: string;
 }

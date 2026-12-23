@@ -1,0 +1,95 @@
+caught      sample months are kept off bills
+              failed: a signed month is charged once; a rejected month, which is never signed, and a sample month are not
+caught      only the first signed month is free
+              failed: a signed month is charged once; a rejected month, which is never signed, and a sample month are not
+              failed: the first signed month is free, and stays the only free one
+              failed: up to 200 transactions is $25, above 200 is $37, and the 401st and on cost 0.25 each
+              failed: the same run again, and two runs at the same moment, charge once
+              failed: Stripe did the charge but the answer was lost, and Stripe has since forgotten the key: found, not sent again
+              failed: Stripe did the bill but the answer was lost, and Stripe has since forgotten the key: found, not sent again
+              failed: Stripe did the bill's last step but the answer was lost, and Stripe has since forgotten the key: found, not sent again
+              failed: Stripe did the customer but the answer was lost, and Stripe has since forgotten the key: found, not sent again
+              failed: Stripe did the price but the answer was lost, and Stripe has since forgotten the key: found, not sent again
+              failed: Stripe could not be reached: nothing is lost, the next run sends it
+              failed: one bill a month for all the months signed, due in 14 days, and one firm's work never on another's
+              failed: a month signed early on the 1st waits for its own bill, it does not join last month's
+              failed: a signature that reached us late gets its own line on its own month's bill, whatever else is waiting
+              failed: a month with extra transactions is two lines, each at a price kept at Stripe
+caught      nothing is charged before a price is agreed
+              failed: nothing is charged to a firm that has not agreed to a price
+caught      look for what an earlier try made before making it
+              failed: Stripe did the charge but the answer was lost, and Stripe has since forgotten the key: found, not sent again
+              failed: Stripe did the bill but the answer was lost, and Stripe has since forgotten the key: found, not sent again
+              failed: Stripe did the customer but the answer was lost, and Stripe has since forgotten the key: found, not sent again
+              failed: Stripe did the price but the answer was lost, and Stripe has since forgotten the key: found, not sent again
+caught      each firm has its own customer at Stripe
+              failed: one bill a month for all the months signed, due in 14 days, and one firm's work never on another's
+              failed: a month signed early on the 1st waits for its own bill, it does not join last month's
+              failed: a signature that reached us late gets its own line on its own month's bill, whatever else is waiting
+              failed: a month with extra transactions is two lines, each at a price kept at Stripe
+caught      a draft must add up to our charges
+              failed: a draft that does not add up to our own charges is not sent
+caught      this month's charges wait for last month's bill
+              failed: one bill a month for all the months signed, due in 14 days, and one firm's work never on another's
+              failed: a month signed early on the 1st waits for its own bill, it does not join last month's
+              failed: a signature that reached us late gets its own line on its own month's bill, whatever else is waiting
+caught      test keys only
+              failed: a live key is refused: test mode only
+caught      a late payer starts no new month
+              failed: new months stop 14 days after the due date, not before, and start again once the bill is paid
+              failed: sits in the one start that a person, an AI app, a firm's software and the schedule all use
+caught      a second client month needs an agreed price
+              failed: without a plan a firm may start one client month, and that same one again, but not a second
+              failed: two first months started at the same moment without a plan: one starts; asking alone takes nothing
+caught      of two free starts at once, one gets it
+              failed: two first months started at the same moment without a plan: one starts; asking alone takes nothing
+caught      asking alone takes no free start
+              failed: two first months started at the same moment without a plan: one starts; asking alone takes nothing
+caught      a mistyped setting is an error
+              failed: a mistyped setting or a missing key starts nothing, instead of charging nobody
+caught      no key, no new month
+              failed: a mistyped setting or a missing key starts nothing, instead of charging nobody
+caught      a credit is split between what is owed and what was paid
+              failed: upheld on a paid bill: credited in full, once
+              failed: upheld on a partly paid bill: what is still owed goes down first, the rest is kept as credit
+caught      a line goes on its own month's bill
+              failed: the same run again, and two runs at the same moment, charge once
+              failed: Stripe did the charge but the answer was lost, and Stripe has since forgotten the key: found, not sent again
+              failed: Stripe did the bill but the answer was lost, and Stripe has since forgotten the key: found, not sent again
+              failed: Stripe did the bill's last step but the answer was lost, and Stripe has since forgotten the key: found, not sent again
+              failed: Stripe did the customer but the answer was lost, and Stripe has since forgotten the key: found, not sent again
+              failed: Stripe did the price but the answer was lost, and Stripe has since forgotten the key: found, not sent again
+              failed: Stripe could not be reached: nothing is lost, the next run sends it
+              failed: one bill a month for all the months signed, due in 14 days, and one firm's work never on another's
+              failed: a month signed early on the 1st waits for its own bill, it does not join last month's
+              failed: a signature that reached us late gets its own line on its own month's bill, whatever else is waiting
+              failed: a month with extra transactions is two lines, each at a price kept at Stripe
+              failed: a client's ID never goes to Stripe
+caught      every part of the offer is agreed to
+              failed: refuses an admin, a stranger, another site's press, another firm's page and an old price, and writes nothing
+caught      the bigger size has its own price
+              failed: up to 200 transactions is $25, above 200 is $37, and the 401st and on cost 0.25 each
+              failed: with two sizes, a bigger month costs the bigger price from its limit on, and is kept as agreed
+              failed: a month with extra transactions is two lines, each at a price kept at Stripe
+caught      the one start asks the paid check
+              failed: sits in the one start that a person, an AI app, a firm's software and the schedule all use
+caught      only an upheld dispute is credited
+              failed: upheld on a paid bill: credited in full, once
+              failed: upheld on a still unpaid bill: credited in full, once
+              failed: refused: nothing is credited
+caught      a dispute has 30 days
+              failed: only within 30 days of signing, only the firm's own month, and only the founder decides
+caught      only the founder decides a dispute
+              failed: only within 30 days of signing, only the firm's own month, and only the founder decides
+caught      a refusal always says why
+              failed: lists a dispute, takes one decision, and refuses a second
+caught      only a message Stripe signed is read
+              failed: a signed one makes us read the bill from Stripe; a forged, changed or old one does nothing
+caught      an AI app is sent to our page, and no month starts
+              failed: an app that can open an address is asked to open our billing page, never for a card, and nothing starts
+              failed: once opened and still not paid, it says so with the address, and does not ask in a ring
+              failed: 2025 revision: the same address in words, and nothing starts
+              failed: no elicitation: the same address in words, and nothing starts
+caught      only the owner agrees to a price
+              failed: refuses an admin, a stranger, another site's press, another firm's page and an old price, and writes nothing
+26 of 26 guards caught when broken.

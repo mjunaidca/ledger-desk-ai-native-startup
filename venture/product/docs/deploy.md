@@ -100,6 +100,10 @@ A rollback changes the code only. Database parts stay, which is why every part o
 
 Production has no Telegram or WhatsApp yet: without their secrets those doors stay shut.
 
+### Billing's settings (step 37)
+
+`BILLING` is `on` or `off`; nothing set means off, and any other word is an error. `on` also needs two secrets, `STRIPE_SECRET_KEY` (a **test** key; a live one is refused) and `STRIPE_WEBHOOK_SECRET`. Without the key no new month starts. Billing is not switched on anywhere yet.
+
 ## Assumed by Claude
 
 - Production keeps staging's budget ($1.00 a firm a month) and model (`claude-sonnet-5-5`), as the founder kept them for staging.

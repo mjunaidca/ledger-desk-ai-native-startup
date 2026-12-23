@@ -760,4 +760,22 @@ Claude's view, from this step's files and messages. On production's rehearsal fi
 
 **In my words:** Step 36 showed me that the cost I feared most, AI, is cents, and the cost I ignored, people's time, is the one to measure. (picked by me from Claude's options)
 
-Assumed by Claude: the "Before" column is the state at `1636059`.
+## Step 37: Get paid (23 December 2026)
+
+Claude's view, from this step's files and messages. On this branch only, with made-up firms. Billing is switched off on staging and production.
+
+| | Before | After |
+| --- | --- | --- |
+| What a firm pays | A guess of $25 a file | $25 for a signed client month up to 200 transactions, $37 above, $0.25 for each above 400. The first is free |
+| Who counts the work | Usage rows, never billed | One charge for each signed month, made from those rows |
+| A firm that doesn't pay | Nothing happened | New months stop 14 days after the due date; it can still read, and finish what it started |
+| A firm that says a month is wrong | No way to say so | It disputes on its page, I decide, and it reads my answer |
+| Paperwork | None | Order form, terms, renewal and payments from abroad. No lawyer has read them |
+
+**Not changed yet:** no real firm has paid or agreed to pay. The flow ran on Stripe's test mode with made-up firms and a test card, and Stripe doesn't list Pakistan.
+
+**In one line (Claude):** every test passed on the first version, and an outside review still found seven ways to charge a firm wrongly or not at all.
+
+**In my words:** Step 37 showed me that charging correctly is harder than charging, and a wrong bill costs more than a late one. (picked by me from Claude's options)
+
+Assumed by Claude: the "Before" column is the state at `33e2a1a`.

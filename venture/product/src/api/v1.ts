@@ -18,6 +18,7 @@
 //   GET  /api/v1/channels                                 this person's own linked numbers (the end of each)
 //   POST /api/v1/channels/unlink                          removes one of this person's own numbers
 import { approvalUrl } from "../approval/press-flow";
+import { billingPage, NOT_PAID } from "../billing/gate";
 import type { TouchOptions } from "../channels/link-touch";
 import { type Action, may } from "../auth/roles";
 import type { Resolved } from "../auth/tenant";
@@ -82,7 +83,7 @@ const decoded = (part: string): string => {
   }
 };
 const json = (status: number, body: unknown) => Response.json(body, { status, headers: { "cache-control": "no-store" } });
-const refuse = (status: 400 | 401 | 403 | 404 | 409 | 429 | 503, error: string) => json(status, { error });
+const refuse = (status: 400 | 401 | 402 | 403 | 404 | 409 | 429 | 503, error: string) => json(status, { error });
 
 export function apiV1(deps: ApiDeps): { handle(request: Request): Promise<Response | null> } {
   async function bodyOf(request: Request, limit = 64_000): Promise<Record<string, unknown> | Response> {
@@ -288,6 +289,8 @@ export function apiV1(deps: ApiDeps): { handle(request: Request): Promise<Respon
         if (no) return no;
         const r = await deps.start(caller, clientId, month);
         if (!r.started && r.reason === "source_not_confirmed") return refuse(409, "The month did not start: its package is not yet confirmed by the client's reviewer. Nothing was started.");
+        // Step 37: 402, with where the owner pays.
+        if (!r.started && (r.reason === "unpaid" || r.reason === "needs_plan")) return refuse(402, `The month did not start. ${NOT_PAID[r.reason]} The page: ${billingPage(deps.origin, caller.firmId)}`);
         return r.started ? json(202, r) : refuse(r.reason === "not_allowed" ? 403 : 409, `The month did not start: ${r.reason}.`);
       }
       // route === "links"

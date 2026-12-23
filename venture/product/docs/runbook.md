@@ -147,6 +147,15 @@ Treat a report as true until it is shown to be false.
 
 **Tell customers.** A wrong entry in one firm: whoever took the call tells that firm, by phone or in writing, within the hour, with the second text under "Tell customers". Data seen across firms: both firms, by phone, by the founder, the same day. The law may give a deadline in hours for telling an authority: ask a qualified adviser the same day. Nothing here is legal advice.
 
+## Incident 6: a bill is missing, wrong, or a firm that paid can't start a month (step 37)
+
+1. Look in the Worker's logs for `billing_firm_failed` or an error that names `BILLING`. The daily run is at 03:00 UTC and tries again by itself the next day. Running it twice never charges twice.
+2. **A firm paid but new months are still refused:** the next daily run reads the bill again from Stripe. To wait less, send the bill's last event again from Stripe's dashboard.
+3. **"A draft bill does not add up to its charges":** somebody changed the draft in Stripe. Nothing was sent. Delete the extra line in Stripe, never one of ours.
+4. **A firm says a month is wrong:** its owner disputes it on the billing page. Only the founder decides: `zsh scripts/billing-dispute.sh list`, then `uphold` or `refuse`.
+5. **Never void a bill in Stripe to correct it.** The product reads a void bill as cancelled for good: its months are not billed again, and a credit for one of them is never made. Uphold a dispute instead.
+6. **Stop all billing:** set `BILLING` to `off` and deploy, with the founder's go-ahead. No bill is made and no month is refused for one. Months signed meanwhile by a firm that agreed to a price are billed when it is on again.
+
 ## Tell customers
 
 1. **The status page's notice.** Add a line at the top of `status/notices.json`, then ask Claude Code to publish it, with the founder's yes:

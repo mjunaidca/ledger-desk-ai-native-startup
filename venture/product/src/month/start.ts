@@ -1,6 +1,7 @@
 // Starting one client's month, so that it starts once. Four things can go wrong on the way: two
 // starts at the same moment, a crash between any two steps, a second start long afterwards, and an
 // engine that cannot be reached. The lock answers the first, the case file's row the rest.
+import { mayBill } from "../billing/in-worker";
 import { recordsOver } from "../db/records-connection";
 import { postgresCaseFile } from "../ssor/postgres-case-file";
 import type { CaseFile, MonthKey, StartDeps, StartResult } from "./contract";
@@ -78,7 +79,7 @@ export async function startMonthAs(
 }
 
 /** The same start with this Worker's own bindings: the firm's coordinator, its case file and the Workflow. */
-export async function startMonthIn(env: Pick<Env, "COORDINATOR" | "MONTHLY_CLOSE" | "RECORDS_DB" | "MONTH_EVENTS">, key: MonthKey, by?: string): Promise<StartResult> {
+export async function startMonthIn(env: Pick<Env, "COORDINATOR" | "MONTHLY_CLOSE" | "RECORDS_DB" | "MONTH_EVENTS" | "BILLING" | "STRIPE_SECRET_KEY">, key: MonthKey, by?: string): Promise<StartResult> {
   const workflow = env.MONTHLY_CLOSE;
   if (!workflow) throw new Error("MONTHLY_CLOSE is not bound, so no month can be started.");
   const co = env.COORDINATOR.get(env.COORDINATOR.idFromName(`firm:${key.firmId}`));
@@ -94,7 +95,11 @@ export async function startMonthIn(env: Pick<Env, "COORDINATOR" | "MONTHLY_CLOSE
   try {
     const result = await startMonth(
       {
-        mayStart: () => co.mayStartMonth(),
+        // Step 37: the firm's own switches first, then whether it has paid.
+        mayStart: async () => {
+          const may = await co.mayStartMonth();
+          return may.ok ? mayBill(env, sql, key) : may;
+        },
         lock: (k, holder) => co.acquire(k.clientId, k.month, holder),
         unlock: (k, holder) => co.release(k.clientId, k.month, holder),
         caseFile,

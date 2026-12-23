@@ -19,6 +19,7 @@ export function screenSources() {
     // now fails when a screen reaches a file under src/ that is not listed here).
     path.join(product, "src/approval/signing.ts"),
     path.join(product, "src/auth/roles.ts"),
+    path.join(product, "src/billing/types.ts"),
     path.join(product, "src/controls/types.ts"),
     path.join(product, "src/controls/words.ts"),
     path.join(product, "src/dsor/money.ts"),

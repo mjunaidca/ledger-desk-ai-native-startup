@@ -1,0 +1,114 @@
+# Step 37 notes
+
+**Done when:** I can show one test firm go from agreeing to the price to a credit after a dispute in under 10 minutes, with no payment inside a chat.
+
+*(Worded by Claude, picked by me on 23 December 2026 after the run. **Met:** it took 9 minutes 13 seconds, about 9 of them waiting for the payment.)*
+
+My first words, 23 December 2026: "Done when I can show one test firm go from ___ to ___ in under ___ minutes, with no payment inside a chat."
+
+## Before the build
+
+**My first pick** (23 December 2026): a price per person at the firm. **Claude's argument:** our cost follows client files, not people; the sums are in the [decision log](../venture/docs/decision-log.md). **My final pick:** a price for each client month the reviewer signs, with everyone at the firm free. My reason, spelling fixed only: "we undercharge, our business model makes it confusing for firms to calculate value".
+
+**What could go wrong:** *(Three fears picked by me from Claude's five on 23 December 2026, **after** the build, so they did not shape it. The step's method asks for them before.)*
+
+| My fear | What the reviews and the runs found |
+| --- | --- |
+| A firm is charged twice, or for a rejected month | Codex found two ways to charge wrongly: two months on one bill, and two free months. Both fixed. On Stripe, running the daily job again added nothing. A rejected month has no charge |
+| A firm that paid is locked out | **Partly open.** After the payment, the firm could start a month only once the next daily check ran. Stripe's own message should do it at once, but that has not been tried with Stripe. Until it is, a late firm that pays could wait up to a day |
+| A firm sees another firm's bill | Not found. Each firm has its own Stripe customer, a test covers it, and that test fails when the guard is broken |
+
+## What there is now
+
+Written by Claude from this step's files and runs, 23 December 2026. **Billing is switched off on staging and production, and no real firm has agreed to a price.**
+
+| Part of the step | What there is now | Shown by |
+| --- | --- | --- |
+| Price | $25 for a signed client month up to 200 transactions, $37 above, $0.25 for each one above 400. The first signed month is free | [`pricing.md`](../venture/docs/pricing.md), `venture/product/src/billing/rules.ts` |
+| Charging | One charge for each signed month, taken from the usage rows. A rejected month has no row to charge | `src/billing/store.ts`, `test/billing/billing.node.ts` |
+| Never twice | Our own reference for everything made at Stripe, looked for before it is made again | `src/billing/run.ts` |
+| The paid check | On the server, in the one place that starts a month, for the website, the API, AI apps, the schedule and the chat | `src/month/start.ts`, `test/billing/paid-check.node.ts` |
+| Paying outside the chat | An AI app is sent to our billing page. The bill is paid on Stripe's page | `src/api/billing.ts`, `web/src/pages/billing.tsx`, [screens](evidence/screens/) |
+| Disputes | The owner disputes on the page, I decide with a script, and an upheld one is credited in full | `scripts/billing-dispute.sh` |
+| Paperwork | Order form, terms, renewal and payments from abroad. A lawyer has not read them | `venture/docs/` |
+| The whole flow on Stripe's test mode | It ran on 23 December 2026 with two made-up firms: bills of $64.50 and $25.00, a late firm stopped, the bill paid on Stripe's page with a test card, one month disputed and credited in full ($39.50), and the next bill of $37.00 paid from that credit. 553 seconds, 527 of them waiting for the payment | [`stripe-test-mode-run.txt`](evidence/stripe-test-mode-run.txt), [the paid bill](evidence/screens/stripe-bill-paid.jpg) |
+| Guards broken on purpose | 26 of 26 noticed, each by a test | [`break-guards.txt`](evidence/break-guards.txt) |
+
+**Second review (Codex):** two rounds. What was done about each finding, and what was not: [`what-we-did.md`](evidence/codex-review/what-we-did.md).
+
+**Full test run with step 36 in, 23 December 2026 (evening, UTC):** 1,863 of 1,863 Workers tests passed in one run. All 801 database tests passed, run in two halves (530 and 271), after one test that starts the dispute script six times had first run out of its 30 seconds; its limit is now 120. 30 of 30 architecture checks passed. The 26 guards were broken before step 36 came in; no billing code changed after that, only one comment.
+
+## Not done yet
+
+- Stripe's own messages (the webhook) reaching us from Stripe. The test-mode run saw the payment through the daily check instead; the webhook is tested with messages we signed ourselves.
+- The sign-up page and the billing page in that run. It called the same code the page calls, but nobody clicked through our own pages.
+- A lawyer's reading of the terms.
+- Billing on staging. It needs the database part added first and Stripe's two test secrets.
+
+## What I would do differently
+
+*(Drafted by Claude, confirmed by me on 23 December 2026: "approved".)* Run one real bill through Stripe's test mode in the first hour. We tested against a stand-in for Stripe all day and learned only at the end that it matched.
+
+## Self-grade against the rubric (by Claude, before the close)
+
+| Rubric line | Points | Evidence, and what is missing |
+| --- | --- | --- |
+| Real evidence, 2 | 1 | A real run on Stripe's test mode, with a bill paid on Stripe's own page. The firms are made up, and nobody has paid or agreed to pay |
+| Builds what the step asks, 2 | 1.5 | Every part of the checklist is there. Billing is switched off on staging and production, and Stripe's own messages have not reached us yet |
+| Tested and measured, 2 | 2 | Every test passes, 26 of 26 broken guards noticed, the whole flow run and timed |
+| Honest reasoning, 1 | 1 | My first pick, Claude's argument and my change are in the decision log, with "not given" where I gave no reason |
+| Safety, isolation, privacy, spend, 2 | 1.5 | Test keys only, no card details touch us, one firm's use never reaches another's bill. Not every way in is tested with an unpaid firm, and a wrong but well-formed key still lets months start |
+| NOTES in my own words, 1 | 0.5 | My first pick and its reason are my words; the rest are picks from Claude's options, and my fears came after the build |
+| **Total** | **7.5** | A pass at 7 |
+
+Codex's last grade was 3, with a projection of 7 once the Stripe run, these notes and my reasons exist. Codex has not reviewed the fixes made after it.
+
+## A customer disputes a bill
+
+Claude played the customer: "Your worker put a $1,900 repair in the wrong account. Our reviewer missed it and signed. We won't pay for that month."
+
+**My answer** *(picked by me from Claude's three)*: "You're right, it was in the wrong account. That month is credited in full, and the rest of the bill stays due."
+
+**Claude's reading:** the customer is likely to stay, and the rule holds: one month is credited and the rest stays due. Two things are missing. Our own terms say I read the workpapers and the signed record before deciding, and this answer agrees first. And the credit is for our $25 or $37, not the $1,900: the wrong entry is still in the client's books until the firm's reviewer corrects it, so the answer should say that.
+
+## Closing interview, 23 December 2026
+
+Claude's five questions. The answers are my picks from options worded by Claude.
+
+1. *What problem does this billing solve?* "Firms pay only for work they accept."
+   Claude's pushback: they accept by signing, and the example above was signed and wrong. The 30-day dispute is what makes this true.
+2. *Who has it?* "Small firms that can't predict their bill."
+   Claude's pushback: no firm has said so. This is a belief, not evidence.
+3. *Why you?* "I read and decide every dispute myself."
+   Claude's pushback: that works for a few firms, not for hundreds, and I am also the one who loses the money.
+4. *What don't you know yet?* "Whether any firm will pay $25 or $37."
+5. *What scares you?* "A wrong bill loses a firm's trust."
+
+**What we agree on** *(summary by Claude)*
+
+1. A firm pays for a signed client month, never for a person or a rejected month.
+2. A signed month can still be wrong, so the dispute and the credit are part of the price.
+3. Payment happens on Stripe's page, never in a chat.
+4. The flow works in test mode with made-up firms, and that says nothing about whether a firm will pay.
+5. Billing stays off until I turn it on.
+
+**The three biggest unknowns:** whether any firm will pay $25 or $37; whether small firms really struggle to predict their bill; and through which company I can legally receive the money.
+
+## Practice questions
+
+Practice: 8 of 10 (Domain 7), 23 December 2026.
+
+Missed: 4 (I chose A and B; the key is A and D) and 10 (C; D). Both are Domain 7, Unit Economics, Pricing and Growth (7.1).
+
+## Assumed by Claude
+
+- My reply "Closing a for each" means the first option for all five interview questions.
+- My reply "6 approved" covers "What I would do differently" as drafted.
+
+## Reflection
+
+*(23 December 2026. Picked by me from options worded by Claude.)*
+
+1. **What I learned:** Charging for each person hides our real cost, which follows client files.
+2. **What was hard, and how I got past it:** A price a firm can work out itself. I got past it by charging only for signed months.
+3. **What I will learn next:** By 15 January 2027, I will show the price to 3 firms and ask each to work out its own bill.

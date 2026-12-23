@@ -81,6 +81,8 @@ export const CAN = {
   manage_company_api: ["owner"],
   // Step 33 (its README asks for it): the activity log and the monthly access list. The database checks the owner again.
   read_activity: ["owner"],
+  // Step 37: the firm's price, bills and disputes.
+  manage_billing: ["owner"],
 } as const satisfies Record<string, readonly FirmRole[]>;
 
 export type Action = keyof typeof CAN;

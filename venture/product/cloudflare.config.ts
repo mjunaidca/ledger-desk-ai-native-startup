@@ -105,6 +105,8 @@ export default defineConfig(({ mode }) => {
               AI: bindings.ai(),
               // Step 29: every model call goes through this AI Gateway, with its copies of questions and answers off. The
               // gateway must exist before this is deployed: without it a real firm's call is refused, never sent around it.
+              // Step 37: said out loud in every place. "on" also needs Stripe's two test secrets (docs/deploy.md).
+              BILLING: bindings.text("off"),
               AI_GATEWAY: bindings.text(production ? "ledger-desk-prod" : "ledger-desk-staging"),
             }
           : {}),

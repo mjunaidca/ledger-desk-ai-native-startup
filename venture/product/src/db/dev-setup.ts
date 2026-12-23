@@ -56,6 +56,8 @@ export const PARTS = [
   { name: "the activity log, the access list and the clean-up (step 33)", file: "src/controls/schema.sql", marker: "SELECT to_regprocedure('public.retention_run()') IS NOT NULL AS there" },
   // Step 36: a row for each run of the contribution statement, which reads every firm's usage rows.
   { name: "who ran the contribution statement (step 36)", file: "src/usage/report-runs.sql", marker: "SELECT CASE WHEN to_regclass('public.report_runs') IS NULL THEN false ELSE has_column_privilege('usage_reporter', 'public.report_runs', 'scope', 'INSERT') END AS there" },
+  // Step 37: billing. After the signed months it charges for and the deletion part, whose rules its tables carry themselves.
+  { name: "billing (step 37)", file: "src/billing/schema.sql", marker: "SELECT CASE WHEN to_regclass('public.billing_dispute_decisions') IS NULL THEN false ELSE has_table_privilege('ledger_app', 'public.billing_dispute_decisions', 'SELECT') END AS there" },
 ] as const;
 
 /**
