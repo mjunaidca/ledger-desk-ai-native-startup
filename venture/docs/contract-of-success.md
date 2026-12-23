@@ -21,7 +21,7 @@
 The sponsor confirms on the end date whether item 1 was reached. The firm's own reviewer signs each month. Ledger Desk never signs for the firm.
 
 ## 4. Price after the pilot
-The pilot is free. "If month one is signed, we pay **$25 per client file** for month two." Sponsor agrees: yes / no / not yet (a "no" is useful evidence too).
+The pilot is free. "If month one is signed, we pay **$25 for each client file with up to 200 transactions in the month, and $37 for each bigger one, plus $0.25 for each transaction above 400,** for month two." Sponsor agrees: yes / no / not yet (a "no" is useful evidence too).
 
 ## 5. Data and safety
 - The firm's client data stays in Ledger Desk's production system. It never goes into Git, a demo, or another firm's view.
@@ -35,7 +35,7 @@ The firm sends bugs, requests and confusions through the feedback form. The foun
 **Signed (sponsor, role):** ________ **Date:** ____  **Signed (Ledger Desk founder):** ________ **Date:** ____
 
 ## Assumed by Claude
-- The $25 price, the 14-day window and the 31 January 2027 end date come from `metrics.md` (fb8740d, per the coordinator's handoff). I read the step 25 draft copy in the project folder, not that commit.
+- The $25 price (two prices by size since 23 December 2026, step 36), the 14-day window and the 31 January 2027 end date come from `metrics.md` (fb8740d, per the coordinator's handoff). I read the step 25 draft copy in the project folder, not that commit.
 - The review-time row is my addition, so each firm states its own baseline. Delete it if you don't want it.
 - "Delete on request, confirmed in writing" assumes step 24's pilot terms say the same thing. Check before sending.
 - This is not legal advice. The step 24 list still has a lawyer read pending.

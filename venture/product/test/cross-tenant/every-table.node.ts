@@ -33,6 +33,7 @@ export const NO_FIRM: Record<string, string> = {
   jwks: "sign-in: our own signing keys",
   knowledge_passages: "our expert's approved rules, the same for every firm; the Worker may read them and never write them",
   retention_runs: "each clean-up run: counts of rows by table, no firm and no content; the Worker can't read it",
+  report_runs: "each run of our contribution statement: when, by which login, which month; no firm and no content; the Worker can't read it",
   oauthClient: "AI apps' sign-in: the app",
   oauthResource: "AI apps' sign-in: our server",
   oauthClientResource: "AI apps' sign-in: which app may reach which server",

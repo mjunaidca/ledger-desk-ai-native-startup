@@ -52,6 +52,8 @@ At 100 transactions: $113.59 and $177.64. At 800: $199.34 and $263.39 (calculate
 
 ## Accounting practices (second buyer, step 9)
 
+> **Changed on 23 December 2026 (step 36, my pick):** $25 a month for a client file with up to 200 transactions, and **$37** for a bigger one. Each transaction above 400 still adds $0.25, so 520 cost $67 (my pick the same day, in step 37). The reasons and the 70 percent floor are in [`unit-economics.md`](unit-economics.md). The $25 figures in the rest of this page, and the sums made from them in `market.md`, are step 13's and are left as they were.
+
 A practice pays **$25 a client file a month for up to 400 transactions, then $0.25 for each extra one** (my pick on a card, 10:21 UTC, 7 December 2026; **guessed** until practices are interviewed). The practice checks the work itself, so we spend no review time; we spend about 5 minutes a month on its questions (**guessed**).
 
 | Transactions in the file | Practice pays | Our cost | Contribution I per file |

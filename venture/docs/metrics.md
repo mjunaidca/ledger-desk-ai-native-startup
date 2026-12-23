@@ -16,7 +16,7 @@ Pilot: free, 2 to 3 firms, ending **31 January 2027**.
 | Activation | The firm's first client month is prepared, approved and signed by its reviewer on our page. A month "signed with N open items" counts, and so does a self-confirmed reviewer's signature (both decided in step 24). The statements matching is the step before, not the target. | 2 reviewers sign their first month within 14 days of starting | A firm signs up and never starts a month. A reviewer signs in under 2 minutes, which is a rubber stamp (review minutes are in the usage rows). |
 | Retention, Day 7 | The firm records entries again in its second week, counted from the firm's first month-end week, not its sign-up date (change A): week 1 is the last 7 days of the month of its first job, week 2 the 7 days after | 2 firms | Entries only in the first days, then nothing. |
 | Retention, Day 30 | The firm starts month two without a nudge from us | 2 firms | Month two started only after we chased them. Praise without a month two. |
-| Revenue | A free pilot, plus a written line from the firm: "if month one is signed, we pay $25 per client file for month two" ($25 is step 13's guessed practice price) | 1 firm signs that line | Free use counted as demand. A token payment reported as revenue. |
+| Revenue | A free pilot, plus a written line from the firm: "if month one is signed, we pay $25 for each client file with up to 200 transactions, and $37 for each bigger one, for month two" (guessed prices, set in step 36 on 23 December 2026; it was $25 for every file) | 1 firm signs that line | Free use counted as demand. A token payment reported as revenue. |
 | Referral | A firm introduces a decision maker at another firm by name, and that person replies or books a call | 1 referral that meets this rule | A name passed on that goes nowhere. |
 
 ## Counted, but watched
@@ -43,7 +43,7 @@ After 14 days with no activity from an activated firm, I ask one question by han
 
 - Targets 1 to 6 are the first option in each list from the 11:16 UTC message. You accepted them all with "make sense now finalize" at 11:17 UTC, without choosing one by one.
 - Day 7 = entries again in week 2 and Day 30 = month two started without a nudge, from your "B done".
-- $25 per client file is step 13's guessed price, not a quote.
+- $25 and $37 per client file are guessed prices (steps 13 and 36), not quotes.
 - This file replaces the 19 December skeleton from the Mac session; its activation notes (open items, self-confirmed reviewer) are kept.
 - The 2-minute rubber-stamp line is a guess; the expert sets the real minimum.
 - The "change course" lines are Claude's suggestions, placed because you asked for no empty lines.

@@ -54,6 +54,8 @@ export const PARTS = [
   { name: "search by meaning (step 32)", file: "src/search/schema.sql", marker: "SELECT CASE WHEN to_regclass('public.knowledge_passages') IS NULL THEN false ELSE has_table_privilege('ledger_app', 'public.knowledge_passages', 'SELECT') END AS there" },
   // Step 33: the activity log, the monthly access list and the clean-up. Last: it reads and guards tables of the parts above.
   { name: "the activity log, the access list and the clean-up (step 33)", file: "src/controls/schema.sql", marker: "SELECT to_regprocedure('public.retention_run()') IS NOT NULL AS there" },
+  // Step 36: a row for each run of the contribution statement, which reads every firm's usage rows.
+  { name: "who ran the contribution statement (step 36)", file: "src/usage/report-runs.sql", marker: "SELECT CASE WHEN to_regclass('public.report_runs') IS NULL THEN false ELSE has_column_privilege('usage_reporter', 'public.report_runs', 'scope', 'INSERT') END AS there" },
 ] as const;
 
 /**
