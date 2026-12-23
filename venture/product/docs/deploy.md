@@ -76,7 +76,7 @@ Then, at once:
 
 ## The privacy filter's image (since step 32)
 
-`cloudflare.config.ts` names the filter's image by its digest, so a deploy never builds it and never runs an image nobody chose. When `privacy-filter/` changes: `colima start`, then `zsh scripts/push-privacy-filter.sh <date>` (over ten minutes on this Mac, the founder's yes first), then put the digest it prints in `cloudflare.config.ts`. The container is on staging only. Production needs its own entry there, and the founder's yes. Until then production must not be given step 31's code, because without the filter it refuses every typed message.
+`cloudflare.config.ts` names the filter's image by its digest, so a deploy never builds it and never runs an image nobody chose. When `privacy-filter/` changes: `colima start`, then `zsh scripts/push-privacy-filter.sh <date>` (over ten minutes on this Mac, the founder's yes first), then put the digest it prints in `cloudflare.config.ts`. Staging and production each have their own container from the same image (production's setting since step 34, 23 December 2026). Production must never be given step 31's code without it, because then it refuses every typed message. The first production deploy with it also needs the database parts of steps 32 and 33 and the search passages loaded.
 
 ## Rollback
 
