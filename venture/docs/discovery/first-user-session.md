@@ -78,7 +78,7 @@ Only after the session, and only if they want to go on. One line agreed on each 
 | Retail | "Which accounts does a shop need that a contractor doesn't?" | Our rules are for trades contractors. Stock, product sales and cost of goods sold don't fit yet |
 | Country | "Where are your clients, and which tax and accounting rules apply?" | Our rules follow US accounting |
 | What we call it | "What does your professional body let you say about AI-prepared work?" | Claude's suggestion: "Prepared by AI, reviewed and signed by a chartered accountant" |
-| Money | "The page says $25 per client file from month two. Yes, no, or not yet?" | A guess from step 13. Their answer in writing is what counts |
+| Money | "From month two it is $25 for each client file with up to 200 transactions a month, and $37 for each bigger one. Yes, no, or not yet?" | A guess from step 13. Their answer in writing is what counts |
 | The page itself | "One client, one month, what success means. Can you sign this?" | [contract-of-success.md](../contract-of-success.md). A lawyer reads the terms first |
 
 **I don't promise:** a date for WhatsApp, their branding, retail or tax rules, or anything with a real client's data.

@@ -740,3 +740,24 @@ Claude's view, from this step's files and messages. On staging, with made-up fir
 **In my words:** Step 35 showed me that "it works" and "it works for ten at once" are two different claims, and that a backup, a guide and a promise are only real after someone has used them. (joined by me from Claude's options)
 
 Assumed by Claude: the "Before" column is the state at `eca96a9`.
+
+## Step 36: Know your numbers (23 December 2026)
+
+Claude's view, from this step's files and messages. On production's rehearsal firms and a made-up month.
+
+| | Before | After |
+| --- | --- | --- |
+| What a client month costs us in AI | A guess, $4.26 | $0.033 to $0.046 on small made-up books, and production's total agrees with the bill |
+| Where our AI money goes | Not looked at | $0.23 on production, almost all the rest on building and testing |
+| Lowest margin I accept | Not set | 70 percent |
+| Price of a client file | $25 for every file | $25 up to 200 transactions, $37 above |
+| The firm's checking time | Mixed up with our costs | Its own line beside our margin, and the first cost to work on |
+| A cost nobody measured | Easy to read as zero | Shown as "not measured", with no contribution |
+
+**Not changed yet:** no real firm, so no contribution, CAC, LTV or payback. Nobody records our support time or the minutes a firm spends checking.
+
+**In one line (Claude):** the cost we argued about most, AI, was the smallest one we could measure, and the two that may matter most are people's time, which nobody measures.
+
+**In my words:** Step 36 showed me that the cost I feared most, AI, is cents, and the cost I ignored, people's time, is the one to measure. (picked by me from Claude's options)
+
+Assumed by Claude: the "Before" column is the state at `1636059`.

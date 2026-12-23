@@ -25,6 +25,8 @@
     "src/sample/signed-in-user.sql": "13d6678601e90bd8a7a5d2dac9f24d238b332158f91efd9dbe73044a11c48a28",
     "src/search/schema.sql": "cbfe163d05ace53c3f3bccf8abf306b2fd0b822010f8293efc6ac35f125ac8b6",
     "src/ssor/schema.sql": "70b0eb189ab115c8f613ed15821dab440d70b1d895d3bd5bb21bc56b25a19b09",
+    "src/usage/contribution.sql": "f1c750a6e1393084cbc0833962faf21a1ca8cea281aadcfd6cbc7fdde467816d",
+    "src/usage/report-runs.sql": "f44775c0991ac76408a9110aa95fc32315f4dfbb94505418deadc81f25a69f60",
     "src/usage/routing-report.sql": "af01663a5192d0a10c535c8765466442f8973990f0e2dfa01c760d13d7dda60a",
     "src/usage/routing.sql": "6b93296519826cbb327e6ea83b55fce51f26df479342b57b475ea785117587e3",
     "src/usage/schema-2.sql": "a7912cb2b13d9e669b713499475bb1089dc0176dbc39d8ee53641ccf0c2c5fea",
