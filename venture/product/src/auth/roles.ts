@@ -69,6 +69,10 @@ export const CAN = {
   // Step 26, item 3 of the founder's brief (19 December 2026): one feedback item for the founder. A default the founder
   // may change: the firm's staff, not the client's own contact; the tool itself refuses the AI's service identity.
   send_feedback: STAFF,
+  // Step 32: the lines of a client's own documents and our approved rules that answer a question. Default: as ask_books.
+  search_documents: STAFF,
+  // Step 32: a document given to the search changes what everyone is told, so not a preparer. A default the founder may change.
+  add_document: ["owner", "admin", "reviewer"],
   // Step 26 (the founder's yes of 20 December 2026): bringing a client's month in as a package, and confirming that
   // package as the client's books. Defaults the founder may change; the door and the database check them again.
   import_month: ["owner", "admin", "preparer"],

@@ -47,6 +47,8 @@ describe("the register of models", () => {
     expect(may("chat")).toEqual(["claude-sonnet-5-5"]);
     expect(may("prepare_month")).toEqual(["claude-sonnet-5-5"]);
     expect(may("voice_to_words")).toEqual(["@cf/openai/whisper-large-v3-turbo"]);
+    // Step 32: the document search's second check, and nothing else.
+    expect(may("check_answer")).toEqual(["claude-haiku-5-5"]);
   });
   it("no model of a company whose terms are unread is on it", () => {
     expect(MODEL_REGISTRY.filter((m) => m.host === "other")).toEqual([]);

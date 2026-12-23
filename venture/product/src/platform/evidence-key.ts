@@ -3,7 +3,7 @@
 // can only name its own firm's files, and deleting a firm is deleting that prefix. The firm always comes from the
 // signed-in caller or the month's own record, never from a tool's input.
 const PART = /^[A-Za-z0-9_-]{1,64}$/;
-const NAME = /^(imports\/)?[0-9a-f]{64}(\.txt)?$/;
+const NAME = /^(imports\/|documents\/)?[0-9a-f]{64}(\.txt)?$/;
 
 /** The key of one kept file. A part that could reach outside the firm's own folder is refused. */
 export function evidenceKey(firmId: string, clientId: string, name: string): string {

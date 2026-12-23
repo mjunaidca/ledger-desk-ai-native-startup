@@ -1,0 +1,18 @@
+Each check on the filter's container broken on purpose, 22 December 2026. A failing test means it was noticed.
+
+Broken: the container may reach the internet
+      Tests  1 failed | 3 passed (4)
+ FAIL  test/privacy/filter-container.test.ts > a sleeping filter is started with no internet, and told to sleep again when quiet
+
+Broken: a filter that is awake is started again
+      Tests  1 failed | 3 passed (4)
+ FAIL  test/privacy/filter-container.test.ts > a filter that is already awake is not started a second time
+
+Broken: it does not wait for the model to load
+      Tests  2 failed | 2 passed (4)
+ FAIL  test/privacy/filter-container.test.ts > a filter that never loads, or has no image, is an error
+ FAIL  test/privacy/filter-container.test.ts > it waits until the model is loaded, not only until something answers
+
+Broken: a filter that never starts is not an error
+      Tests  1 failed | 3 passed (4)
+ FAIL  test/privacy/filter-container.test.ts > a filter that never loads, or has no image, is an error

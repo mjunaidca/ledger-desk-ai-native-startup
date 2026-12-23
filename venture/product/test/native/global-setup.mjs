@@ -85,6 +85,11 @@ export default async function setup() {
     await template.query(`DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = '${role}') THEN CREATE ROLE ${role} NOLOGIN NOBYPASSRLS; END IF; END $$`);
   }
   await template.query("DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'ledger_auth_login') THEN CREATE ROLE ledger_auth_login LOGIN NOINHERIT; END IF; END $$");
+  // Step 32: roles belong to the whole server, not to one test database. Two test files setting up their databases at the
+  // same moment both found a role missing and both made it, and one failed. They are made here once, before any test.
+  for (const role of ["ledger_auth", "sample_maker", "channel_router", "import_maker", "usage_reporter", "api_key_finder", "firm_eraser"]) {
+    await template.query(`DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = '${role}') THEN CREATE ROLE ${role} NOLOGIN NOBYPASSRLS; END IF; END $$`);
+  }
   // For breaking a guard on purpose: extra SQL run after the schema, so its test can be shown failing.
   if (process.env.LEDGER_TEST_BREAK) await template.query(process.env.LEDGER_TEST_BREAK);
   await template.end();

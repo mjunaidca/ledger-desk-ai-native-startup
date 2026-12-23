@@ -8,8 +8,8 @@ const price = (id: string) => ({ priceIn: PRICES_PER_MTOK[id]!.input, priceOut: 
 
 export const MODEL_REGISTRY: readonly ModelRow[] = [
   { id: "claude-sonnet-5-5", host: "anthropic", status: "active", contextLimit: 1_000_000, ...price("claude-sonnet-5-5"), dataClasses: ALL, passed: ["chat", "prepare_month"] },
-  // Its cost was measured in step 16 and its answers were not, so it has no job.
-  { id: "claude-haiku-5-5", host: "anthropic", status: "active", contextLimit: 100_000, ...price("claude-haiku-5-5"), dataClasses: ALL, passed: [] },
+  // Step 32: only the search's second check. Passed on 22 December 2026: 28 of 29 lines found, silent on 15 of 15 (evals/retrieval-checks.json).
+  { id: "claude-haiku-5-5", host: "anthropic", status: "active", contextLimit: 100_000, ...price("claude-haiku-5-5"), dataClasses: ALL, passed: ["check_answer"] },
   // Priced by the minute of sound, not by tokens, so it has no token price here. The only model for its job.
   { id: "@cf/openai/whisper-large-v3-turbo", host: "cloudflare", status: "active", contextLimit: 1_000_000, priceIn: 0, priceOut: 0, dataClasses: ALL, passed: ["voice_to_words"] },
 ];

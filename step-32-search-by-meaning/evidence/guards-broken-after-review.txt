@@ -1,0 +1,39 @@
+All breaks, by scripts/break-guards-32.mjs after Codex's review (22 December 2026). Each break counts only when the test written for it fails.
+
+ok     (nothing broken): all tests pass
+ok     forced row-level security: the walls > documents and passages carry firm and client, under forced row-level security
+ok     the firm and client wall: the walls > a statement with no company filter still sees only the transaction's own client
+ok     the wall on writing: the walls > the app cannot write a passage in another firm's name, change one or delete one
+ok     the app can't change or delete: the walls > the app cannot write a passage in another firm's name, change one or delete one
+ok     a leaving firm takes no document: a firm that is leaving gets no new document, also from work that had already started, and its lines are found no more
+ok     silence below the threshold: the walls > another firm's passage is never returned, even when it is the closest there is | cite or stay silent > a question the documents don't answer gets silence, with no line at all | cite or stay silent > says when our expert's rules were never loaded, so silence is not taken for having looked at them | the second check: does the line answer the question? > a line close in meaning that doesn't answer is not shown, and is counted as a near miss | the second check: does the line answer the question? > it is given the question and this client's lines only, and is not called when no line is close
+ok     a line that doesn't answer is not shown: the second check: does the line answer the question? > a line close in meaning that doesn't answer is not shown, and is counted as a near miss | the second check: does the line answer the question? > only the lines it says yes to are shown
+ok     an answer for every line: the second check: does the line answer the question? > when it fails or gives too few answers, the search fails: never shown unchecked, never 'not covered'
+ok     a code must be in the line: cite or stay silent > a supplier's code finds its own line, and a code the documents don't hold finds nothing
+ok     the same upload is one document: bringing a document in > the same upload sent twice is one document, also when both arrive at once | bringing a document in > the same text uploaded again as the current version adds nothing | bringing a document in > an upload that changed nothing, sent again after a newer policy, does not bring the old one back; nor does a slow one between them
+ok     only the newest version: bringing a document in > eight different uploads of one document at once: versions in a row, every upload on record, the last one sent answers | bringing a document in > a new version replaces the old one in search, and the old one is kept (fear D) | bringing a document in > an upload that changed nothing, sent again after a newer policy, does not bring the old one back; nor does a slow one between them
+ok     one upload at a time: bringing a document in > the same upload sent twice is one document, also when both arrive at once | bringing a document in > eight different uploads of one document at once: versions in a row, every upload on record, the last one sent answers
+ok     the privacy step comes first: no planted detail, the name included, is in either table, in what a model is sent, or in the log; amounts and line numbers stay | bringing a document in > only what the privacy step returns is embedded and kept; when it fails, nothing is
+ok     two models are never compared: bringing a document in > numbers from another model are never compared: the search says so
+ok     a draft rule is left out: the expert's approved rules > a draft is never found, nor a file whose words are not the ones approved
+ok     a slow older upload is put aside: bringing a document in > eight different uploads of one document at once: versions in a row, every upload on record, the last one sent answers | bringing a document in > an older upload that finishes after a newer one never answers (fear D, found by Codex) | bringing a document in > an upload that changed nothing, sent again after a newer policy, does not bring the old one back; nor does a slow one between them
+ok     the rule is the approved text: the expert's approved rules > a draft is never found, nor a file whose words are not the ones approved
+ok     no request writes the rules: the expert's approved rules > no request can write them
+ok     a dropped rule is gone: the expert's approved rules > a rule the next build no longer admits is gone from search
+ok     the firm may spend, asked before the embeddings: a firm that is stopped: nothing is sent | a firm that is over_budget: nothing is sent
+ok     an upload that changed nothing is on record: bringing a document in > an upload that changed nothing, sent again after a newer policy, does not bring the old one back; nor does a slow one between them
+ok     rules never loaded are owned up to: cite or stay silent > says when our expert's rules were never loaded, so silence is not taken for having looked at them
+ok     the title is masked: no planted detail, the name included, is in either table, in what a model is sent, or in the log; amounts and line numbers stay
+ok     the embeddings' cost is counted: asks whether the firm may spend, counts the cost, then calls | the smallest question still costs something
+ok     the second check's cost is counted: the second check's model > asks whether the firm may spend, calls Haiku through the gateway, counts the cost, then answers | the second check's model > an answer cut short is an error, and what it cost is still counted
+ok     the firm may spend, asked before the second check: the second check's model > a firm that is stopped: nothing is sent | the second check's model > a firm that is over_budget: nothing is sent
+ok     an answer cut short is refused: the second check's model > an answer cut short is an error, and what it cost is still counted
+ok     a phone only the filter sees: search_documents > a phone or account number only the filter sees is hidden in a question too; a chart code, an amount and a name stay (Codex)
+ok     no filter, no search: search_documents > no filter was given: nothing is searched, and the person is told why
+ok     a question is cleaned first: search_documents > a question loses phones, addresses, account numbers, emails and passwords before the search sees it, and keeps names (the founder's choice, 22 December 2026) | search_documents > a phone or account number only the filter sees is hidden in a question too; a chart code, an amount and a name stay (Codex)
+ok     no filter, no document: taking a document > while masking is not set up, nothing is kept and nothing starts
+ok     a document's name holds no personal detail: taking a document > a document's name that holds a person's name is refused: the name is kept as it is
+ok     a stopped firm's upload is refused: taking a document > a firm that is stopped: refused, and nothing is kept | taking a document > a firm that is over_budget: refused, and nothing is kept
+ok     failed work starts again: starting the work > work that errored is started again when the same upload is sent again | starting the work > work that terminated is started again when the same upload is sent again
+
+34 of 34 breaks noticed by a test.

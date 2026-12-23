@@ -103,7 +103,7 @@ describe("the contract on every tool call", () => {
     await script(m.stub, "peek", "month_status", { clientId: "client-2", month: l.key.month });
     expect(await m.ask("peek", "q1")).toContain("another client");
     expect(await m.runs()).toEqual([]);
-    expect(await l.co.refusals()).toMatchObject([{ worker: "close", version: 1, place: "month", action: "month_status", reason: expect.stringContaining("another client") }]);
+    expect(await l.co.refusals()).toMatchObject([{ worker: "close", version: 2, place: "month", action: "month_status", reason: expect.stringContaining("another client") }]);
   });
   it("a tool on the list runs and leaves no refusal", async () => {
     const l = await loaded();
@@ -136,7 +136,7 @@ describe("whose work and whose cost", () => {
     await c.ask("needs", "q1");
     const { calls, jobs } = await l.co.usageRows();
     expect(calls.length).toBeGreaterThan(0);
-    for (const call of calls) expect(call).toMatchObject({ worker: "close", workerVersion: 1, activity: "chat", dataClass: "personal" });
+    for (const call of calls) expect(call).toMatchObject({ worker: "close", workerVersion: 2, activity: "chat", dataClass: "personal" });
     const given = await l.co.assignmentsGiven();
     expect(given.map((a) => a.correlationId).sort()).toEqual(jobs.map((j) => j.correlationId).sort());
     expect(new Set(given.map((a) => a.firmId))).toEqual(new Set([l.key.firmId]));

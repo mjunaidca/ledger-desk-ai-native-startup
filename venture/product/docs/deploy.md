@@ -70,6 +70,10 @@ Then, at once:
 - The sign-in page, the MCP address (`/mcp`) and `/.well-known/` answer.
 - The logs for the first minutes.
 
+## The privacy filter's image (since step 32)
+
+`cloudflare.config.ts` names the filter's image by its digest, so a deploy never builds it and never runs an image nobody chose. When `privacy-filter/` changes: `colima start`, then `zsh scripts/push-privacy-filter.sh <date>` (over ten minutes on this Mac, the founder's yes first), then put the digest it prints in `cloudflare.config.ts`. The container is on staging only. Production needs its own entry there, and the founder's yes. Until then production must not be given step 31's code, because without the filter it refuses every typed message.
+
 ## Rollback
 
 If production goes wrong after a deploy, put the version before it back (the founder's yes, then Claude runs it; the ID is in step 3 or 5's saved output):

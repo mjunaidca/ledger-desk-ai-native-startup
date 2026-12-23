@@ -9,19 +9,25 @@ import { fixedFormats, keepsAmounts } from "./rules";
  * typed: words a person typed or said, and text receipts, on their way to Claude. Names and dates stay; phone numbers,
  *   emails and account numbers are found by the rules, addresses and passwords by the filter.
  * names_too: feedback and the search index. Names are hidden as well, and a text with words in capitals is read twice.
+ * question: a search question (step 32). Names stay; phones, emails and account numbers the filter sees are hidden as well as
+ *   those the rules find, because no figure is read from a question.
  */
-export type Use = "typed" | "names_too";
+export type Use = "typed" | "names_too" | "question";
 export type Cleaned = { ok: true; text: string } | { ok: false; say: string };
 export type Clean = (use: Use, text: string) => Promise<Cleaned>;
 
 const FROM_FILTER: Record<Use, ReadonlySet<Label>> = {
   typed: new Set(["private_address", "secret"]),
+  question: new Set(["private_address", "private_email", "private_phone", "account_number", "secret"]),
   names_too: new Set(["private_person", "private_address", "private_email", "private_phone", "account_number", "secret"]),
 };
 export const FILTER_DOWN = "These words were not passed on: the check that hides personal details is not answering, and nothing goes out unchecked. Nothing was done with them. Please send them again in a few minutes.";
 export const TOO_LONG = `These words were not passed on: they are longer than the check for personal details takes (${MAX_CHARS} characters). Nothing was done with them. Please send them in shorter parts.`;
 /** The two refusals of this check: the person must hear them, whatever the AI says. */
 export const UNCHECKED: ReadonlySet<string> = new Set([FILTER_DOWN, TOO_LONG]);
+
+/** Four or five digits alone are a code from the client's chart (51000), as in rules.ts. */
+const chartCode = (text: string, s: Span) => s.label === "account_number" && /^\s*\d{4,5}\s*$/.test(text.slice(s.start, s.end));
 
 export function cleaner(detect: Detect): Clean {
   return async (use, text) => {
@@ -31,7 +37,8 @@ export function cleaner(detect: Detect): Clean {
       const spans: Span[] = await detect(text);
       const again = use === "names_too" ? calm(text) : null;
       if (again) spans.push(...(await detect(again)));
-      return { ok: true, text: mask(text, [...fixedFormats(text), ...keepsAmounts(text, spans.filter((s) => FROM_FILTER[use].has(s.label)))]) };
+      const seen = spans.filter((s) => FROM_FILTER[use].has(s.label) && !(use === "question" && chartCode(text, s)));
+      return { ok: true, text: mask(text, [...fixedFormats(text), ...keepsAmounts(text, seen)]) };
     } catch {
       // The founder's choice: refused, with the reason. The error itself is dropped, because it could hold the words.
       return { ok: false, say: FILTER_DOWN };

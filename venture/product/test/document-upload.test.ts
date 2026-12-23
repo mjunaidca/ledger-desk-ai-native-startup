@@ -1,0 +1,164 @@
+// Step 32: giving a client's document to the search. Written before src/search/upload.ts. The press answers at once; the
+// work runs in a Workflow that is safe to run again. The database part is tested in test/search/search.node.ts.
+import { describe, expect, it } from "vitest";
+import { type ApiDeps, apiV1 } from "../src/api/v1";
+import { may, type FirmRole } from "../src/auth/roles";
+import { evidenceKey } from "../src/platform/evidence-key";
+import { searchIn } from "../src/search/in-worker";
+import { maskingFor } from "../src/search/masking";
+import { ingestUploaded, receiveDocument, startIngest, type DocumentKey, type UploadDeps } from "../src/search/upload";
+
+const WHERE = { firmId: "firm-a", clientId: "client-1", by: "u-reviewer" };
+const DOC = { pressId: "press-1", key: "expense-policy", title: "Expense policy", text: "Van fuel is a business cost.\n" };
+
+function setUp(over: Partial<UploadDeps> = {}) {
+  const kept = new Map<string, { text: string; meta: Record<string, string> }>();
+  const started = new Map<string, DocumentKey>();
+  const order: string[] = [];
+  const deps: UploadDeps = {
+    privacy: async (t) => t.replace("zelda", "[PRIVATE_PERSON]"),
+    mayStart: async () => ({ ok: true }),
+    now: () => new Date("2026-12-22T09:00:00.000Z"),
+    keep: async (name, text, meta) => { order.push("keep"); kept.set(name, { text, meta }); },
+    start: async (id, params) => { order.push("start"); if (started.has(id)) return; started.set(id, params); },
+    ...over,
+  };
+  return { deps, kept, started, order };
+}
+
+describe("taking a document", () => {
+  it("keeps the file in the client's own folder first, then starts the work, and says it is not searchable yet", async () => {
+    const s = setUp();
+    const r = await receiveDocument(s.deps, WHERE, DOC);
+    expect(r).toMatchObject({ ok: true, say: expect.stringMatching(/not searchable yet/i) });
+    expect(s.order).toEqual(["keep", "start"]);
+    expect([...s.kept.keys()][0]).toMatch(/^evidence\/firm-a\/client-1\/documents\/[0-9a-f]{64}$/);
+  });
+  it("the Workflow is given IDs only: none of the document's words or its title (Cloudflare keeps them for days)", async () => {
+    const s = setUp();
+    await receiveDocument(s.deps, WHERE, DOC);
+    expect(JSON.stringify([...s.started])).not.toMatch(/fuel|Expense policy/);
+  });
+  it("the same press twice is one piece of work; another press of the same text is another; other text under the same press is not lost", async () => {
+    const s = setUp();
+    await receiveDocument(s.deps, WHERE, DOC);
+    await receiveDocument(s.deps, WHERE, DOC);
+    expect(s.started.size).toBe(1);
+    await receiveDocument(s.deps, WHERE, { ...DOC, pressId: "press-2" });
+    await receiveDocument(s.deps, WHERE, { ...DOC, text: "Van fuel is personal.\n" });
+    expect(s.started.size).toBe(3);
+  });
+  it("two firms or two clients with the same document and press are two pieces of work", async () => {
+    const s = setUp();
+    for (const w of [WHERE, { ...WHERE, firmId: "firm-b" }, { ...WHERE, clientId: "client-2" }]) await receiveDocument(s.deps, w, DOC);
+    expect(s.started.size).toBe(3);
+  });
+  it("while masking is not set up, nothing is kept and nothing starts", async () => {
+    const s = setUp({ privacy: undefined });
+    expect(await receiveDocument(s.deps, WHERE, DOC)).toMatchObject({ ok: false, status: 503, say: expect.stringMatching(/is not set up/) });
+    expect(s.order).toEqual([]);
+  });
+  it("when the check for personal details does not answer, nothing is kept and the person is told", async () => {
+    const s = setUp({ privacy: async () => { throw new Error("down"); } });
+    expect(await receiveDocument(s.deps, WHERE, DOC)).toMatchObject({ ok: false, status: 503, say: expect.stringMatching(/not answering.*Nothing was kept/) });
+    expect(s.order).toEqual([]);
+  });
+  it("a document's name that holds a person's name is refused: the name is kept as it is", async () => {
+    const s = setUp();
+    expect(await receiveDocument(s.deps, WHERE, { ...DOC, key: "zelda-loan" })).toMatchObject({ ok: false, status: 400, say: expect.stringMatching(/personal detail/) });
+    expect(s.order).toEqual([]);
+  });
+  it.each(["stopped" as const, "over_budget" as const])("a firm that is %s: refused, and nothing is kept", async (reason) => {
+    const s = setUp({ mayStart: async () => ({ ok: false, reason }) });
+    expect(await receiveDocument(s.deps, WHERE, DOC)).toMatchObject({ ok: false, status: 503 });
+    expect(s.order).toEqual([]);
+  });
+  it.each([["no text", { text: "  \n" }], ["too much text", { text: "a".repeat(60_001) }], ["a bad key", { key: "../x" }], ["no title", { title: " " }], ["a bad press ID", { pressId: "a b" }]])("%s is refused, and nothing is kept", async (_n, over) => {
+    const s = setUp();
+    expect(await receiveDocument(s.deps, WHERE, { ...DOC, ...over })).toMatchObject({ ok: false, status: 400 });
+    expect(s.order).toEqual([]);
+  });
+});
+
+describe("the work", () => {
+  const sha = "a".repeat(64);
+  const params: DocumentKey = { firmId: "firm-a", clientId: "client-1", uploadId: "u1", sha256: sha, receivedAt: "2026-12-22T09:00:00.000Z" };
+  it("reads the client's own file and hands it on with its name and title", async () => {
+    const got: unknown[] = [];
+    const r = await ingestUploaded({ file: async (k) => (k === evidenceKey("firm-a", "client-1", `documents/${sha}`) ? { text: DOC.text, meta: { key: DOC.key, title: DOC.title } } : null), ingest: async (...a) => { got.push(a); return { documentId: "d", version: 1, added: true }; } }, params);
+    expect(got).toEqual([[{ firmId: "firm-a", clientId: "client-1" }, { uploadId: "u1", receivedAt: "2026-12-22T09:00:00.000Z", key: DOC.key, title: DOC.title, text: DOC.text }]]);
+    // What the step returns is kept by Cloudflare for days: numbers and IDs only.
+    expect(r).toEqual({ documentId: "d", version: 1, added: true });
+  });
+  it("a file that is gone (the firm left) ends the work without an error to retry", async () => {
+    expect(await ingestUploaded({ file: async () => null, ingest: async () => { throw new Error("never"); } }, params)).toEqual({ gone: true });
+  });
+});
+
+it("who may add a document: owner, admin and reviewer", () => {
+  expect((["owner", "admin", "reviewer", "preparer", "viewer", "client"] as FirmRole[]).filter((r) => may([r], "add_document" as never))).toEqual(["owner", "admin", "reviewer"]);
+});
+
+describe("POST /api/v1/clients/:clientId/documents", () => {
+  const press = async (roles: FirmRole[], over: { clientId?: string; origin?: string; body?: object } = {}) => {
+    const taken: unknown[] = [];
+    const api = apiV1({
+      origin: "https://desk.test",
+      caller: async () => ({ ok: true, caller: { userId: "u1", firmId: "firm-a", roles, kind: "human" } }),
+      assigned: async (firm: string, _user: string, client: string) => firm === "firm-a" && client === "client-1",
+      addDocument: async (caller: { firmId: string }, clientId: string, upload: unknown) => { taken.push([caller.firmId, clientId, upload]); return { ok: true, uploadId: "x", say: "received" }; },
+    } as unknown as ApiDeps);
+    const r = await api.handle(new Request(`https://desk.test/api/v1/clients/${over.clientId ?? "client-1"}/documents`, { method: "POST", headers: { origin: over.origin ?? "https://desk.test" }, body: JSON.stringify(over.body ?? { uploadId: "press-1", name: "expense-policy", title: "Expense policy", text: "Words.", firmId: "firm-b" }) }));
+    return { status: r!.status, taken };
+  };
+  it("a reviewer of the client: received, for the session's own firm whatever the body names", async () => {
+    const r = await press(["reviewer"]);
+    expect(r.status).toBe(202);
+    expect(r.taken).toEqual([["firm-a", "client-1", { pressId: "press-1", key: "expense-policy", title: "Expense policy", text: "Words." }]]);
+  });
+  it.each([
+    ["a preparer", ["preparer"] as FirmRole[], {}, 403],
+    ["a client the person is not assigned to", ["reviewer"] as FirmRole[], { clientId: "client-2" }, 403],
+    ["a press from another website", ["reviewer"] as FirmRole[], { origin: "https://evil.test" }, 403],
+    ["a body with no text", ["reviewer"] as FirmRole[], { body: { uploadId: "p" } }, 400],
+  ])("%s: refused, and nothing is taken", async (_n, roles, over, status) => {
+    const r = await press(roles, over);
+    expect(r.status).toBe(status);
+    expect(r.taken).toEqual([]);
+  });
+});
+
+it("masking is ready only where a filter is set up", async () => {
+  expect(maskingFor({})).toBeUndefined();
+  const asked: string[] = [];
+  const filter = { fetch: async (_u: string, init: RequestInit) => { asked.push((JSON.parse(String(init.body)) as { text: string }).text); return Response.json({ spans: [{ label: "private_person", start: 0, end: 3, score: 1 }] }); } };
+  expect(await maskingFor({ PRIVACY_FILTER_CONTAINER: { getByName: () => filter } } as unknown as Env)!("Zed pays.\n")).not.toContain("Zed");
+  expect(asked).toEqual(["Zed pays.\n"]);
+});
+it("search is off where the gateway, the key or the live setting is missing", () => {
+  const env = { AI: {}, AI_GATEWAY: "g", ANTHROPIC_API_KEY: "k", MONTH_MODEL: "live" } as unknown as Env;
+  const on = (e: Env) => Boolean(searchIn(e, { ledger: {} as never }, () => ({}) as never));
+  expect(on(env)).toBe(true);
+  for (const missing of ["AI", "AI_GATEWAY", "ANTHROPIC_API_KEY", "MONTH_MODEL"]) expect(on({ ...env, [missing]: undefined } as unknown as Env), missing).toBe(false);
+});
+
+describe("starting the work", () => {
+  const params: DocumentKey = { firmId: "f", clientId: "c", uploadId: "u", sha256: "a".repeat(64), receivedAt: "2026-12-22T09:00:00.000Z" };
+  const workflow = (status: string, exists = true) => {
+    const did: string[] = [];
+    return { did, w: {
+      create: async () => { did.push("create"); if (exists) throw new Error("(instance.already_exists) taken"); },
+      get: async () => ({ status: async () => ({ status }), restart: async () => { did.push("restart"); } }),
+    } as unknown as Workflow<DocumentKey> };
+  };
+  it.each(["errored", "terminated"])("work that %s is started again when the same upload is sent again", async (status) => {
+    const { w, did } = workflow(status);
+    await startIngest(w, "doc-u", params);
+    expect(did).toEqual(["create", "restart"]);
+  });
+  it.each(["running", "queued", "complete"])("work that is %s is left alone", async (status) => {
+    const { w, did } = workflow(status);
+    await startIngest(w, "doc-u", params);
+    expect(did).toEqual(["create"]);
+  });
+});

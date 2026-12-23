@@ -1,0 +1,265 @@
+{
+ "model": "claude-haiku-5-5",
+ "recorded": "2026-12-22",
+ "instruction": "e1cbba3f871f15a5ecd1ad6e628030a8c25d77b07e9bfb0ab6630d5e7fc1c1b7",
+ "costUsd": "0.0044",
+ "answers": {
+  "4ea9c1de5f6d27429119536de24b3a2e22bd0194d98b6f7ec334533782a64759": [
+   false,
+   true,
+   false,
+   false,
+   false
+  ],
+  "1615e2256d7267e85baf957b7057f981074bd9078fad59a85c8c52b5c578e187": [
+   true,
+   false,
+   false,
+   false,
+   false
+  ],
+  "a9fe4aad94cab478ade63159578239b18f01f48450e3def9c0cbdc4e769dc18e": [
+   true,
+   false,
+   false,
+   false,
+   false
+  ],
+  "f08ed5d14ef60bda5de9540f58a6616ee1d572a0ab51752b4f5fd2c4e53e2554": [
+   true,
+   false,
+   false
+  ],
+  "5064e15cda035798884c375e5b5ca33b23ea177e52f8a31b80ae3b219c3e2532": [
+   true,
+   false,
+   false,
+   false,
+   false
+  ],
+  "f4c2edc05d4390e17271d637954de3a391c6cd5589607c2e04b7123874af9987": [
+   true,
+   false,
+   false,
+   false,
+   false
+  ],
+  "03fa1b65273e3c2263a135f3b0e761a06f9081c48d88b8380667bacdbc98968e": [
+   true,
+   false
+  ],
+  "f0d2b275d1e9a5b67d456e2c59f08856080c818baa67e8a765b13d4ef7008a60": [
+   true
+  ],
+  "3d8706d8dc5c80215b29df4fec7b17aca3d42315f0be1b9f50578bd19e230268": [
+   false,
+   true,
+   false,
+   false,
+   false
+  ],
+  "59a7d435698c278b5d25db165a5c1de171a13167bfa545d031c59709848aa1e5": [
+   true,
+   false,
+   false
+  ],
+  "ea2bcd75438a6651ca9c70eec935d7d280fba05a96e2e48a55ab0e2b818175ee": [
+   true,
+   false,
+   false,
+   false,
+   false
+  ],
+  "645cdd366db0b10a942ccc34db30501df0dfd07573e456ef388279f8cda387e8": [
+   false,
+   false,
+   false,
+   true,
+   false
+  ],
+  "6ec7672f493e4e2980f1077eb0bd4e32e6bb84d59beb4f81bcf269fd849ebd71": [
+   true,
+   false,
+   false,
+   false,
+   false
+  ],
+  "7fd5735218cfbc4835211dff7f940a6c50f6fa55fc3ac5e99e6e2b9635d437b9": [
+   true,
+   false,
+   false,
+   false,
+   false
+  ],
+  "1fae740c2922aa217d538e2efe016830b12ee97d0a0e3c906b332ffe3fee6a1b": [
+   true,
+   false,
+   false,
+   false,
+   false
+  ],
+  "6871bdb18f69025add92c8a2cfa963dd15e32794126d73bd107387b4da347c39": [
+   true,
+   false,
+   false,
+   false,
+   false
+  ],
+  "4037c86a49a3262707fa6fb21122566210762dfe440a4c3136c6fe99ca28bca1": [
+   true,
+   false,
+   false,
+   false,
+   false
+  ],
+  "eaee47938946f35a0228253089ac414a286720e892272c852387245230f2f98f": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "bc051510075195169e009d0f49fac8e91c8e63737d38dc4635b3f7d8bc39414e": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  "ca86ab73247e4de22b5c02d0d2f7d3011fb1a7d3bda6b4660036d59f16b0cb41": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  "2ee08e1a0f5bc01e25dae41fae979d7a086b74752557751ea9a2e56749ed04f8": [
+   false,
+   false
+  ],
+  "d22674d6833cfd4e4b68e442f99e721fc0543bb9cf6b38b78b9e44bf1bb45c78": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  "c96c5dcbe5b33aca11cd061c7a7a328277d75adc48976aa772a5eceffde05d48": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  "b4f0ce227171baa60658088f0d0f96425d22d849a36118399a01b1eecb464cf0": [
+   true,
+   false,
+   false,
+   false,
+   false
+  ],
+  "f810cbdc0f8c0cc18f2d64589e50b6b5071fc4ebf91d74130217aef29b0e16aa": [
+   true,
+   false,
+   false
+  ],
+  "b4c3870e797f72618b6ba97ade6ea59f48854591e9d02438bb5447959526ffa1": [
+   true,
+   false,
+   false,
+   false,
+   false
+  ],
+  "5e4e6b14367c6cb0198ae78f6dc9e9a8f47e71cf1e27dfbb0d32aa36d84a78ae": [
+   true,
+   false
+  ],
+  "a0e0ba4a5c98df6379dfc65148a4ef9d097b3d7b4bec8ea96547994d616d2d37": [
+   true
+  ],
+  "cb4d631d8cea10ee0511c490478205ba70d4a4273a33866dee01041a1e8f4091": [
+   true,
+   false,
+   false,
+   false,
+   false
+  ],
+  "4b935b5e0cb62ba3005c0912148f8cf4dca5353ea66532c6e88a063603dbac62": [
+   true,
+   false,
+   false,
+   false,
+   false
+  ],
+  "e25b822dd0307c6a16294da976f4f6a33c5679362d2e53ccd07aa4d015a0f9f0": [
+   false,
+   true,
+   false,
+   false,
+   false
+  ],
+  "61848a6adc3f6f17f135979b728b96e841ee47f6419be8f1c2ed2538a95faa1f": [
+   true
+  ],
+  "8f71f5b6f3daeb4d63e167a30c85321d5b3bbd6564e7ba23f085d5876d952e0a": [
+   true,
+   false,
+   false,
+   false,
+   false
+  ],
+  "5a1fa53ef80eee2bd58ea5f35990a75aa002bdcd46167e001263130e007de13d": [
+   true
+  ],
+  "eca4dd3b3b766ad3b041bbdd0d94e5172bf45fa6b34aba999cd21f871a39e7b0": [
+   true,
+   false
+  ],
+  "d35547a5f78b83e7bc300ee0639cb35ad53bd6985c56f8490370e30c65576b90": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  "55538bdbe7bf441b80752c8a8b444824c585d4b1929a7c7f1d247e5f950c62a2": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  "d8f34c8539c5f98cb84a6fee2a71cbfc89b7e0cc3ee824cbe608bfdd26a7fc47": [
+   false,
+   false,
+   false
+  ],
+  "d4807d4fe3c3f4939ff3dac134618fb263929fef7b1f76c2d41873e2e4f402b8": [
+   false,
+   false
+  ],
+  "4b2cc833f9f62f4f8ce94592b2be910811363ee399a58161b2d3c0f1e1143ab5": [
+   false
+  ],
+  "d6e2a0c807c2ca8c6a444281f1c165b13cd7283cb59bd8331784ef01b63bb90c": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  "b8b8f0d429d6cae7a532401b71d25eb01d69dc05ced15a45de61b1dd0277e80f": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  "0328c86e81ec4e769480dec492b83f4e8538634b25d6bef195914acbf910d8de": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ }
+}

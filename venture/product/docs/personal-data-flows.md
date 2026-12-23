@@ -80,6 +80,7 @@ Names stay in every flow here, so nothing has to be put back later, and no table
 | The search index (search by meaning): **mask**, my choice for group 7. `maskDocument` in `src/privacy/clean.ts` hides names too and keeps every line's number; when it can't check a part, the document is not kept | Step 32 |
 | The uploaded original of an indexed document, kept unmasked in R2 (`evidence/<firm>/<client>/documents/`): as flow 4's files | Step 32 |
 | A person's search question, sent to the embeddings model (bge-m3 on Cloudflare): **mask all but names** (my choice, 22 December 2026: "hide phones, addresses and account numbers but keep names"); if the filter is down, refuse with the reason | Step 32 |
+| The second check of a search: the cleaned question and up to ten lines (five masked ones from the client's documents, five from our approved rules) go to Claude Haiku 5.5 through our AI Gateway, to say which lines answer. Same cleaning as the row above; if the filter is down, nothing is sent | Step 32 |
 | The worker's memory | Step 43 |
 
 Each gets a row and an action before it is built.

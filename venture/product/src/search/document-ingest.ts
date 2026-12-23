@@ -1,0 +1,41 @@
+// Step 32: the Workflow that makes an uploaded document searchable. One step, run again by Cloudflare when it fails.
+import { WorkflowEntrypoint, type WorkflowEvent, type WorkflowStep } from "cloudflare:workers";
+import { NonRetryableError } from "cloudflare:workflows";
+import { recordsOver } from "../db/records-connection";
+import { embeddingsThroughGateway } from "../platform/gateway";
+import { countedEmbedder } from "./embed-spend";
+import { ingestDocument } from "./ingest";
+import { maskingFor } from "./masking";
+import { type DocumentKey, ingestUploaded } from "./upload";
+
+export class DocumentIngest extends WorkflowEntrypoint<Env, DocumentKey> {
+  async run(event: Readonly<WorkflowEvent<DocumentKey>>, step: WorkflowStep): Promise<void> {
+    const p = event.payload;
+    if (event.instanceId !== `doc-${p.uploadId}`) throw new NonRetryableError("This Workflow's ID is not its upload's.");
+    await step.do("make-searchable", { retries: { limit: 5, delay: "30 seconds", backoff: "exponential" }, timeout: "30 minutes" }, async () => {
+      const url = this.env.RECORDS_DB?.connectionString;
+      const model = embeddingsThroughGateway(this.env);
+      const privacy = maskingFor(this.env);
+      if (!url || !model || !privacy || !this.env.EVIDENCE) throw new NonRetryableError("The records, the model, the masking or the file store is not set up.");
+      const bucket = this.env.EVIDENCE;
+      const co = this.env.COORDINATOR.get(this.env.COORDINATOR.idFromName(`firm:${p.firmId}`));
+      const embedder = countedEmbedder(model, { spend: { mayStart: () => co.mayStart(), recordUsage: (f, u) => co.recordUsage(f, u) }, firmId: p.firmId, job: { correlationId: event.instanceId, jobKind: "document_ingest", clientId: p.clientId }, now: () => new Date() });
+      const records = recordsOver(url);
+      try {
+        const r = await ingestUploaded(
+          {
+            file: async (name) => { const kept = await bucket.get(name); return kept ? { text: await kept.text(), meta: kept.customMetadata ?? {} } : null; },
+            ingest: (books, doc) => ingestDocument({ sql: records.ledger, embedder, privacy }, books, doc),
+          },
+          p,
+        );
+        return { ...r };
+      } finally {
+        await records.close();
+      }
+    });
+  }
+}
+
+// Assumed by Claude:
+// - The error of a failed step is kept by Cloudflare for days. ingestDocument's own messages hold counts, never the document's words.

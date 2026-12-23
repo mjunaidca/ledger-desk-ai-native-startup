@@ -15,6 +15,7 @@ The connector at `https://ledger-desk-staging.mr-junaid-ca.workers.dev/mcp` offe
 | `explain_balance` | "Why doesn't the bank agree?" | Reads | Guessing: when two lines fit, it says it can't tell which; when the statement is the wrong month, it says so |
 | `ask_books` | Spend, profit, cash, what customers owe, compared with another period | Reads | Adding up anything itself outside the books; drafts are not counted as booked |
 | `start_month` | Start one client's monthly close | Starts the month's Workflow | Posting; a month already started is not started twice |
+| `search_documents` (step 32, not on staging yet) | "What does the policy say about phone bills?" | Reads | Showing a line that isn't close enough: it says the documents don't answer and offers to ask the reviewer; choosing between the client's policy and our approved rule |
 
 ## How we know they work
 

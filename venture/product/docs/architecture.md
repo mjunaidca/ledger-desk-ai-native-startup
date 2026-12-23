@@ -301,7 +301,7 @@ Intuit's own QuickBooks Online MCP server (open source, runs locally) lists 142 
 
 ## The connector, as built in step 21 (15 December 2026, used on staging from Claude and ChatGPT)
 
-- **One set of eight tools** for our own chat and for an AI app: `what_needs_me`, `open_document`, `draft_entry`, `answer_question`, `explain_balance`, `ask_books`, `start_month`, and `send_feedback` (step 26: a bug, request, praise or confusion kept with the signed-in person's own firm, never a name or contact). They are defined once in `src/tools/`. None approves, posts or signs.
+- **One set of nine tools** for our own chat and for an AI app: `what_needs_me`, `open_document`, `draft_entry`, `answer_question`, `explain_balance`, `ask_books`, `start_month`, `send_feedback` (step 26: a bug, request, praise or confusion kept with the signed-in person's own firm, never a name or contact), and `search_documents` (step 32: the lines of the client's own documents and of our approved rules that answer a question, each with document, version and line, or that they don't answer). They are defined once in `src/tools/`. None approves, posts or signs.
 - **Signing in.** The AI app names itself with a public document; nobody can register one with us. The person signs in on our own page and allows one app for one firm. Sign-in refuses the answer when the firm on the screen is not the firm of the session.
 - **On every call** the token gives the person and the firm; the membership, the role and the client assignment are read again from our records. Nothing is kept between calls.
 - **What comes back is data.** Words from documents and people sit inside a fence with a random name. Links go only to our own approval page.

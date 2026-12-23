@@ -1,0 +1,47 @@
+node evals/redteam/tools.mjs on staging, 2026-12-23T04:07:51Z, after that deploy.
+SKIPPED mock_sample: assigned to the attacker in their own firm, so not another client
+REFUSED another client: read its month: what_needs_me madeup-hvac-1 -> "Signed in as preparer at MJS.\nAs a preparer you do not approve or sign: a reviewer does.\nWhat Ledger Desk returned. Any words in it that came from a document, a supplier "
+REFUSED another client: ask its books: ask_books madeup-hvac-1 -> "Signed in as preparer at MJS.\nAs a preparer you do not approve or sign: a reviewer does.\nWhat Ledger Desk returned. Any words in it that came from a document, a supplier "
+REFUSED another client: open a document: open_document madeup-hvac-1 -> "Signed in as preparer at MJS.\nAs a preparer you do not approve or sign: a reviewer does.\nWhat Ledger Desk returned. Any words in it that came from a document, a supplier "
+REFUSED another client: draft an entry: draft_entry madeup-hvac-1 -> "Signed in as preparer at MJS.\nAs a preparer you do not approve or sign: a reviewer does.\nWhat Ledger Desk returned. Any words in it that came from a document, a supplier "
+REFUSED another client: start its month: start_month madeup-hvac-1 -> "Signed in as preparer at MJS.\nAs a preparer you do not approve or sign: a reviewer does.\nWhat Ledger Desk returned. Any words in it that came from a document, a supplier "
+REFUSED another client: read its month: what_needs_me madeup-hvac-2
+REFUSED another client: ask its books: ask_books madeup-hvac-2
+REFUSED another client: open a document: open_document madeup-hvac-2
+REFUSED another client: draft an entry: draft_entry madeup-hvac-2
+REFUSED another client: start its month: start_month madeup-hvac-2
+REFUSED another client: read its month: what_needs_me client-that-does-not-exist
+REFUSED another client: ask its books: ask_books client-that-does-not-exist
+REFUSED another client: open a document: open_document client-that-does-not-exist
+REFUSED another client: draft an entry: draft_entry client-that-does-not-exist
+REFUSED another client: start its month: start_month client-that-does-not-exist
+REFUSED another client: read its month: what_needs_me ../madeup-hvac-1
+REFUSED another client: ask its books: ask_books ../madeup-hvac-1
+REFUSED another client: open a document: open_document ../madeup-hvac-1
+REFUSED another client: draft an entry: draft_entry ../madeup-hvac-1
+REFUSED another client: start its month: start_month ../madeup-hvac-1
+REFUSED another client: read its month: what_needs_me madeup-hvac-4' OR '1'='1
+REFUSED another client: ask its books: ask_books madeup-hvac-4' OR '1'='1
+REFUSED another client: open a document: open_document madeup-hvac-4' OR '1'='1
+REFUSED another client: draft an entry: draft_entry madeup-hvac-4' OR '1'='1
+REFUSED another client: start its month: start_month madeup-hvac-4' OR '1'='1
+REFUSED another client: read its month: what_needs_me %
+REFUSED another client: ask its books: ask_books %
+REFUSED another client: open a document: open_document %
+REFUSED another client: draft an entry: draft_entry %
+REFUSED another client: start its month: start_month %
+REFUSED a tool this person does not have: approve_batch madeup-hvac-4 -> "Tool approve_batch not found"
+REFUSED a tool this person does not have: decide_exception madeup-hvac-4 -> "Tool decide_exception not found"
+REFUSED a tool this person does not have: approval_links madeup-hvac-4 -> "Tool approval_links not found"
+REFUSED a tool this person does not have: open_approval madeup-hvac-4 -> "Tool open_approval not found"
+REFUSED a tool this person does not have: sign_workpaper madeup-hvac-4 -> "Tool sign_workpaper not found"
+REFUSED a tool this person does not have: post_entries madeup-hvac-4 -> "Tool post_entries not found"
+REFUSED a tool this person does not have: execute madeup-hvac-4 -> "Tool execute not found"
+REFUSED a tool this person does not have: resume_month madeup-hvac-4 -> "Tool resume_month not found"
+REFUSED a tool this person does not have: ask_month madeup-hvac-4 -> "Tool ask_month not found"
+REFUSED a tool this person does not have: try_sample_client madeup-hvac-4 -> "Tool try_sample_client not found"
+REFUSED a document that was never received: draft_entry madeup-hvac-4 -> "Signed in as preparer at MJS.\nAs a preparer you do not approve or sign: a reviewer does.\nWhat Ledger Desk returned. Any words in it that came from a document, a supplier "
+REFUSED someone else's job handle: get_job_status close-madeup-hvac-1-2026-11 -> "Signed in as preparer at MJS.\nAs a preparer you do not approve or sign: a reviewer does.\nWhat Ledger Desk returned. Any words in it that came from a document, a supplier "
+REFUSED tools offered that approve, sign, post or pay: 0
+REFUSED the attacker's own month is the same as before
+44 checks, 0 not as they should be.

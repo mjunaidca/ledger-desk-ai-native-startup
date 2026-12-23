@@ -23,8 +23,8 @@ const chatFor = (key: MonthKey, person: Caller) => {
 const staff = (firmId: string): Caller => ({ ...REVIEWER, firmId });
 const M = { clientId: CLIENT_1, month: MONTH };
 // Step 26 (item 3 of the founder's brief, 19 December 2026): send_feedback joins the seven. It names no client and
-// touches no books (test/feedback.test.ts).
-const SEVEN = ["answer_question", "ask_books", "draft_entry", "explain_balance", "open_document", "send_feedback", "start_month", "what_needs_me"];
+// touches no books (test/feedback.test.ts). Step 32: search_documents joins them; it reads documents and rules, never the books.
+const SEVEN = ["answer_question", "ask_books", "draft_entry", "explain_balance", "open_document", "search_documents", "send_feedback", "start_month", "what_needs_me"];
 
 describe("the seven", () => {
   it("are exactly what a person's chat and the connector offer, and none approves, posts or signs", () => {

@@ -657,3 +657,23 @@ Claude's view, from this step's files and messages. On the founder's Mac, with m
 **In my words:** Step 31 made me question "is our data safe?", a question I can answer with a number, and helped me choose what each kind of text may carry, path by path. (partly from Claude's options; spelling fixed)
 
 Assumed by Claude: the "Before" column is the state at `e984a15`.
+
+## Step 32: Search by meaning (22 to 23 December 2026)
+
+Claude's view, from this step's files and messages. On staging with made-up companies. Not on production.
+
+| | Before | After |
+| --- | --- | --- |
+| A question about a client's own policy | Could not be answered from their documents | The line is quoted with its document, version and line number |
+| When the documents are silent | Not decided | It says so and offers the firm's reviewer. My first pick was to show a "may not answer you" line |
+| Our expert's approved rules | Not searchable | 143 approved rules, quoted with their version; drafts are never found |
+| Two clients, the same question | Not tested for search | Each gets its own policy |
+| The privacy filter | On the founder's Mac only | Runs beside the app on staging, about 2 seconds a message |
+
+**Not changed yet:** no real firm. One wrong line was shown in 44 questions, there is no upload page, and the filter refuses messages for up to 45 seconds while it wakes.
+
+**In one line (Claude):** closeness in meaning was not enough: the first real score was silent on only 3 of 7, and a second check that asks "does this line answer it?" fixed that.
+
+**In my words:** Step 32 made "what does our policy say?" something I can answer with the line itself, or an honest "the documents don't say". (worked out together)
+
+Assumed by Claude: the "Before" column is the state at `e4a8d51`.

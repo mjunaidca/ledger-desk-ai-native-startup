@@ -184,7 +184,10 @@ The worker's 10 golden questions and 20 tool-choice questions went through the r
 ## Time, memory and cost
 
 - **On the founder's Mac:** 2.3 seconds for each 1,000 characters when the Mac was quiet, 14 seconds when it was busy; a typed question took about 0.7 seconds. The model took 10.9 seconds to load. Memory: at most 1.9 GB.
-- **On Cloudflare: not measured**, because Containers need the Workers Paid plan. The size to start with is `standard-1` (half a processor, 4 GiB of memory, 8 GB of disk): `basic` has 1 GiB, less than the model needs. `privacy-filter/Dockerfile` is written and has not been built.
+- **On Cloudflare (staging, `standard-1`: half a processor, 4 GiB of memory, 8 GB of disk), 22 December 2026:** 20 messages of 77 characters, one at a time, there and back from the founder's Mac: middle 2.1 seconds, slowest 3.1. The made-up detail was caught 20 of 20 times. The raw times are in `step-32-search-by-meaning/evidence/staging/filter-times-2026-12-22.txt`. Memory used on Cloudflare was not read; on a Mac with the same limits it was about 1.5 GiB.
+- **Known problem: waking.** After ten quiet minutes the filter sleeps. The next message is refused while it wakes, about 45 seconds the first time and about 35 the second (23 December). Keeping it awake all month would cost about $28 (below). That choice is the founder's and is not made.
+- **Known problem: many at once.** Nine messages sent together on staging were too many: four were refused because the check did not answer in time. Three at a time all passed (23 December 2026). A larger instance or a second one would raise this; neither is chosen.
+- **Cost on Cloudflare, worked out from those times and [Cloudflare's prices](https://developers.cloudflare.com/containers/pricing/) (opened 23 December 2026), not read from a bill:** an awake hour costs $0.038 for memory ($0.036) and disk ($0.002), and at most $0.036 more if the processor is busy all hour. A message sent while it is awake costs about $0.00004. One lone message that wakes it, with the ten quiet minutes after it, costs about $0.007. The $5 plan includes 25 GiB-hours of memory a month, about 6 awake hours.
 - **Cost for 1,000 messages of about 100 characters, an estimate from the Mac's speed and [Cloudflare's prices](https://developers.cloudflare.com/containers/pricing/) (opened 22 December 2026):** about $0.03 if they arrive together, and up to about $6.40 if each one wakes the container and it stays awake ten minutes. The plan itself is $5 a month and includes some use.
 
 | Part | Arriving together | Each waking it for 10 minutes |
@@ -202,5 +205,5 @@ The worker's 10 golden questions and 20 tool-choice questions went through the r
 - Half a name hidden counts as missed. A piece counts as found under any label.
 - Claude wrote the texts and then the rules, so the rules' perfect score is likely too kind. The 30 new texts tested that.
 - One set of 135 texts is small: one address more or less moves that line by 11 points.
-- The time was measured on a busy Mac with 8 GB of memory, so it says little about Cloudflare. The Container's own time, memory and cost are not measured, because the account is on the free plan.
+- The time was measured on a busy Mac with 8 GB of memory, so it says little about Cloudflare. The Container's times on Cloudflare include the network from the founder's Mac, so the filter alone is faster. Its cost is worked out from prices, not read from a bill.
 - "Typed" rows leave names and dates alone, as the founder chose for typed text. "Names too" rows also hide names, and leave dates and web addresses alone.

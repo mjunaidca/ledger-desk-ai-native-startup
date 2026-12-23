@@ -49,6 +49,9 @@ export const PARTS = [
   // Step 30 (the founder's choice of 21 December 2026): deleting a firm that leaves, in two stages, with a record of
   // each store cleared. Its marker is the Worker's grant, the last thing it does.
   { name: "deleting a firm that leaves (step 30)", file: "src/deletion/schema.sql", marker: "SELECT CASE WHEN to_regprocedure('public.deletion_cloud_done(uuid, text, text, bigint, bigint, text)') IS NULL THEN false ELSE has_function_privilege('ledger_app', 'public.deletion_cloud_done(uuid, text, text, bigint, bigint, text)', 'EXECUTE') END AS there" },
+  // Step 32: search by meaning. After the deletion part, whose loop has already run where it is live: the two firm tables
+  // here carry the eraser's rules themselves. Its marker is its last grant.
+  { name: "search by meaning (step 32)", file: "src/search/schema.sql", marker: "SELECT CASE WHEN to_regclass('public.knowledge_passages') IS NULL THEN false ELSE has_table_privilege('ledger_app', 'public.knowledge_passages', 'SELECT') END AS there" },
 ] as const;
 
 /**

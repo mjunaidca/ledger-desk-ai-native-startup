@@ -1,7 +1,7 @@
 // Step 29: the words of the platform policy (docs/platform-policy.md) as types. The policy decides; this only names.
 export type DataClass = "public" | "customer-financial" | "personal";
 /** One kind of work a model does. Each has its own tests a model must pass before it may do it. */
-export type Activity = "chat" | "prepare_month" | "voice_to_words" | "categorize_bank_line";
+export type Activity = "chat" | "prepare_month" | "voice_to_words" | "categorize_bank_line" | "check_answer" | "embed";
 /** Where the one worker is working: with a person, or alone in a month. */
 export type Place = "chat" | "month";
 export type Lifecycle = "active" | "suspended" | "retired";
@@ -39,4 +39,4 @@ export interface ModelRow {
 }
 export type Route = { kind: "route"; models: string[] } | { kind: "wait"; reason: string };
 
-// Assumed by Claude: the four activities. "categorize_bank_line" is the open model trial's; nothing in the product asks for it yet.
+// Assumed by Claude: the first four activities. "check_answer" (step 32) is the search's second check and "embed" its embeddings model, which no register row chooses: stored numbers fit one model only. "categorize_bank_line" is the open model trial's; nothing in the product asks for it yet.

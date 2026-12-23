@@ -39,7 +39,8 @@ export interface CallIn {
   /** The conversation's object and Pi's transcript entry: the same call twice is one row. */
   callId: string;
   correlationId: string;
-  jobKind: JobKind;
+  /** Making a document searchable (step 32) costs money but is no job of a person's: it has calls and no job row. */
+  jobKind: JobKind | "document_ingest";
   clientId: string | null;
   model: string;
   provider: string;

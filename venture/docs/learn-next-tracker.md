@@ -103,6 +103,8 @@ These are habits, not tasks, so most can only be checked in a later step. Status
 | 21 | "For now I do A and B and C: start from the three questions before writing any tool; test inside ChatGPT on day one, not at the end; write the target scores before the build." | Partly shown in step 22: the screens were tested live in Claude in the first hour; ChatGPT first tried at 09:23 UTC, near the end, where it found a dark-theme fault (15 December 2026) |
 | 29 | "I will name my three fears before the build, not after it, and test on staging earlier." (from Claude's options) | Shown in step 30: fears A, D and F were named on 21 December 2026 before the build ([NOTES, "Three things that could go wrong"](../../step-30-tenant-walls-and-deletion/NOTES.md)); staging was released and a made-up firm fully deleted there before production ([evidence](../../step-30-tenant-walls-and-deletion/evidence/staging/)) |
 | 30 | "How to delete one client without deleting the whole firm, with 1 working test by 31 January 2027." (from Claude's options) | Not done yet |
+| 31 | "How fast and costly the filter is on Cloudflare: 20 timed messages by 30 December 2026." | Done on 22 December 2026, in step 32: 20 messages timed on staging, middle 2.1 seconds, slowest 3.1 ([raw times](../../step-32-search-by-meaning/evidence/staging/filter-times-2026-12-22.txt)); costs worked out from Cloudflare's prices ([evaluation](../product/docs/privacy-filter-eval.md)) |
+| 32 | "Ask some real firms whether they have a written expense policy, by 31 December 2026." | Not done yet |
 
 ## Tests carried forward to step 20 (from step 5's "Known gaps", 9 December 2026)
 

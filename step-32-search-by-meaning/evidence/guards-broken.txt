@@ -1,0 +1,33 @@
+ok     (nothing broken): all tests pass
+ok     forced row-level security: the walls > documents and passages carry firm and client, under forced row-level security
+ok     the firm and client wall: the walls > a statement with no company filter still sees only the transaction's own client
+ok     the wall on writing: the walls > the app cannot write a passage in another firm's name, change one or delete one
+ok     a leaving firm takes no document: a firm that is leaving gets no new document, also from work that had already started, and its lines are found no more
+ok     the app can't change or delete: the walls > the app cannot write a passage in another firm's name, change one or delete one
+ok     a line that doesn't answer is not shown: the second check: does the line answer the question? > a line close in meaning that doesn't answer is not shown, and is counted as a near miss | the second check: does the line answer the question? > only the lines it says yes to are shown
+ok     silence below the threshold: the walls > another firm's passage is never returned, even when it is the closest there is | cite or stay silent > a question the documents don't answer gets silence, with no line at all | the second check: does the line answer the question? > a line close in meaning that doesn't answer is not shown, and is counted as a near miss | the second check: does the line answer the question? > it is given the question and this client's lines only, and is not called when no line is close
+ok     an answer for every line: the second check: does the line answer the question? > when it fails or gives too few answers, the search fails: never shown unchecked, never 'not covered'
+ok     a code must be in the line: cite or stay silent > a supplier's code finds its own line, and a code the documents don't hold finds nothing
+ok     only the newest version: bringing a document in > a new version replaces the old one in search, and the old one is kept (fear D)
+ok     the same upload is one document: bringing a document in > the same upload sent twice is one document, also when both arrive at once | bringing a document in > the same text uploaded again as the current version adds nothing
+ok     one upload at a time: bringing a document in > eight different uploads of one document at once become versions 1 to 8, and none is lost
+ok     a draft rule is left out: the expert's approved rules > a draft is never found, nor a file whose words are not the ones approved
+ok     the privacy step comes first: bringing a document in > only what the privacy step returns is embedded and kept; when it fails, nothing is
+ok     two models are never compared: bringing a document in > numbers from another model are never compared: the search says so
+ok     a dropped rule is gone: the expert's approved rules > a rule the next build no longer admits is gone from search
+ok     the rule is the approved text: the expert's approved rules > a draft is never found, nor a file whose words are not the ones approved
+ok     no request writes the rules: the expert's approved rules > no request can write them
+
+18 of 18 breaks noticed by a test.
+
+The second check's model (22 December 2026), broken by hand one at a time:
+asks before spending:       Tests  2 failed | 6 passed (8)|a firm that is over_budget: nothing is sent|a firm that is stopped: nothing is sent|
+only a model that passed:       Tests  1 failed | 7 passed (8)|no model has passed this job's test: nothing is sent|
+an answer cut short is refused:       Tests  1 failed | 7 passed (8)|an answer cut short is an error, and what it cost is still counted|
+the cost is counted:       Tests  2 failed | 6 passed (8)|an answer cut short is an error, and what it cost is still counted|asks whether the firm may spend, calls Haiku through the gateway, counts the cost, then answers|
+
+Joining step 31's masking (22 December 2026), broken by hand one at a time:
+a question is cleaned first:       Tests  1 failed | 10 passed (11)| FAIL  test/search-tool.test.ts > search_documents > a question loses phones, addresses, account numbers, emails and passwords before the search sees |
+no filter means no search:       Tests  1 failed | 10 passed (11)| FAIL  test/search-tool.test.ts > search_documents > no filter was given: nothing is searched, and the person is told why|
+the text is masked before it is kept:       Tests  1 failed | 1 passed (2)| FAIL  test/search/planted.node.ts > no planted detail, the name included, is in either table, in what a model is sent, or in the log; amounts and line numbers stay|
+the title is masked before it is kept:       Tests  1 failed | 1 passed (2)| FAIL  test/search/planted.node.ts > no planted detail, the name included, is in either table, in what a model is sent, or in the log; amounts and line numbers stay|

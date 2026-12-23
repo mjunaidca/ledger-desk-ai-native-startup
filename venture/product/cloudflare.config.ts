@@ -1,4 +1,4 @@
-import { bindings, defineConfig, exports, triggers } from "cf/config";
+import { bindings, defineConfig, defineContainer, exports, triggers } from "cf/config";
 
 // Ledger Desk product Worker. Ported from wrangler.jsonc with `cf migrate` on 10 December 2026.
 // Secrets are not in this file: keys stay in the git-ignored .dev.vars, and on Cloudflare they are set
@@ -43,7 +43,20 @@ export default defineConfig(({ mode }) => {
   const suffix = production ? "-prod" : live ? "-staging" : "";
   const queue = `month-events${suffix}`;
   const workflow = `monthly-close${suffix}`;
+  const ingest = `document-ingest${suffix}`;
+  // Steps 31 and 32: the privacy filter in its own container (needs Workers Paid). On staging only until the founder approves
+  // production. No SSH into it, and it has no internet (src/privacy/filter-container.ts).
+  const filter = mode === "staging"
+    ? defineContainer({
+        name: "ledger-desk-staging-privacy-filter",
+        schedulingPolicy: "durable-object",
+        // Built from privacy-filter/Dockerfile and pushed by scripts/push-privacy-filter.sh, which prints this digest (tag 2026-12-22).
+        images: { filter: { reference: "registry.cloudflare.com/4844ee57c7d1a433de18e151ee140bc3/ledger-desk-privacy-filter@sha256:2a6c40ac2c0fb65c94fc614c72bf7b24cdf3bf9f4b1b46000ead80626fcdc856" } },
+        ssh: { enabled: false },
+      })
+    : undefined;
   return {
+    ...(filter ? { containers: [filter] } : {}),
     worker: {
       name: WORKER,
       compatibilityDate: "2026-12-01",
@@ -69,7 +82,9 @@ export default defineConfig(({ mode }) => {
         CLOSE_WORKER: bindings.durableObject({ worker: WORKER, exportName: "CloseWorker" }),
         COORDINATOR: bindings.durableObject({ worker: WORKER, exportName: "FirmCoordinator" }),
         MONTHLY_CLOSE: bindings.workflow({ name: workflow, worker: WORKER, exportName: "MonthlyClose" }),
+        DOCUMENT_INGEST: bindings.workflow({ name: ingest, worker: WORKER, exportName: "DocumentIngest" }),
         MONTH_EVENTS: bindings.queue({ name: queue }),
+        ...(filter ? { PRIVACY_FILTER_CONTAINER: bindings.durableObject({ worker: WORKER, exportName: "PrivacyFilter" }) } : {}),
         ...(live
           ? {
               RECORDS_DB: bindings.hyperdrive({ id: TARGET.records }),
@@ -107,6 +122,8 @@ export default defineConfig(({ mode }) => {
         CloseWorker: exports.durableObject({ storage: "sqlite" }),
         FirmCoordinator: exports.durableObject({ storage: "sqlite" }),
         MonthlyClose: exports.workflow({ name: workflow }),
+        DocumentIngest: exports.workflow({ name: ingest }),
+        ...(filter ? { PrivacyFilter: exports.durableObject({ storage: "sqlite", container: filter }) } : {}),
         // Step 16's OpenAI comparison worker, removed on 14 December 2026 (code in the tag step-16-done). The live
         // ledger-desk-dev Worker of 10 December still has the class, so its next deploy needs this line to retire it.
         // The new staging Worker never had it.

@@ -20,6 +20,8 @@ Every table here carries `firm_id` with forced row-level security. The Worker's 
 | `door_api_keys`, `door_api_key_clients`, `door_api_key_ends` | Company keys (a hash, never the key), the clients each may read, who cancelled it (step 29) | firm | End every key, then rows of the firm |
 | `usage_jobs`, `usage`, `usage_job_entries`, `usage_outcomes`, `usage_months_signed`, `usage_nudges` | Cost, model, time and outcome of each job. `usage_jobs.what` is a short label | firm; most also client | Rows of the firm, or kept without the firm's ID |
 | `feedback_items` | What a person wrote to us about the product | firm | Rows of the firm |
+| `documents`, `document_uploads`, `passages` (step 32, not on staging or production yet) | A client's documents we answer from, cut into lines, masked, with each line's embedding | firm, client | Rows of the firm |
+| `knowledge_passages` (step 32) | Our expert's approved rules, the same for every firm. No customer data; no request can write it | None, on purpose | Not needed |
 
 ## 2. Neon Postgres: messaging
 
@@ -44,10 +46,11 @@ The records login has no right to read these tables. There is no row-level rule 
 
 | Store | What it holds | Key | How it could be deleted |
 | --- | --- | --- | --- |
-| R2 bucket `ledger-desk-<place>-evidence` | Documents, receipts, voice notes and their words, import files | Path `evidence/<firm>/<client>/<sha256>` (imports one folder deeper) | List and delete everything under `evidence/<firm>/` |
+| R2 bucket `ledger-desk-<place>-evidence` | Documents, receipts, voice notes and their words, import files | Path `evidence/<firm>/<client>/<sha256>` (imports, and step 32's documents for the search as they were sent, unmasked, one folder deeper) | List and delete everything under `evidence/<firm>/` |
 | Durable Object `CloseWorker`, one per conversation | The chat itself with the AI, tool calls, drafts not sent yet | Its name; a month's is `month:<Workflow ID>` | Clear the object's storage. Cloudflare can restore an object to [any point in the past 30 days](https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/) |
 | Durable Object `FirmCoordinator`, one per firm | Locks, the stop switch, spending, approval links, usage waiting to be sent, webhook addresses with their signing secrets, the worker's assignments, pauses and refusals (step 29) | Its name, `firm:<firm>` | As above |
 | Workflow `monthly-close` | The running month: its key and short answers from each step | ID `close-<firm>-<client>-<month>-<length>` | Stop it and remove it; a finished one is kept [3 days on the Free plan](https://developers.cloudflare.com/workflows/reference/limits/) |
+| Workflow `document-ingest` (step 32) | One upload being made searchable: the firm's and client's IDs and a fingerprint, never the document's words | ID `doc-<fingerprint of the upload>` | Not stopped when a firm leaves: its file is gone, and the database refuses its rows. A finished one runs out as above |
 | Queue `month-events` and its failed queue | The firm's ID and which event is waiting | The firm's ID inside each message | Runs out by itself (24 hours on the Free plan, checked 13 December 2026) |
 | Worker logs | What happened, by job number. Some lines and web addresses name a firm or client by ID. By design no question, answer or document | **None that can be deleted by firm** | They run out: [at most 7 days](https://developers.cloudflare.com/workers/observability/logs/workers-logs/) |
 | AI Gateway log | Model, cost, time, job number and worker for each call. No question or answer | **None:** the job number leads to the firm only through our `usage` table | By job number, or it runs out. The page points to Workers Logs for new gateways; how long ours keeps them is **not checked yet** |
@@ -112,6 +115,7 @@ The records login has no right to read these tables. There is no row-level rule 
 
 - (22 December 2026) Section 9's table lists the main test for each store; some stores are covered by more than one.
 
+- (Step 32, 22 December 2026) A document's Workflow still running when its firm leaves can write nothing: `firm_not_leaving` refuses the rows (`test/search/search.node.ts`).
 - "Company" in the academy's text means our accounting firm; a firm's client is the second wall.
 - The provider pages were opened on 21 December 2026 and again on 22 December 2026 (Workers Logs 7 days, Workflows 3 days on Free, Durable Object restore 30 days, Neon Free 6 hours, Anthropic 30 days), except the queue's 24 hours (13 December 2026).
 - The list comes from reading the code, the SQL files and the settings. It was not compared with the live databases yet.

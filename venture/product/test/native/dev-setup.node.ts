@@ -78,6 +78,7 @@ describe("setting up a database for step 20", () => {
       // Step 30: each client's own connections, then deleting a firm that leaves (after every firm table exists).
       "each client's own connections (step 30): added",
       "deleting a firm that leaves (step 30): added",
+      "search by meaning (step 32): added",
       made(d, NAMES.worker),
       made(d, NAMES.auth),
     ]);
