@@ -48,6 +48,8 @@ import { maskingFor } from "./search/masking";
 import { receiveDocument, startIngest } from "./search/upload";
 import type { AccountBalance, Caller } from "./dsor/types";
 import { companyApi } from "./api/company";
+import { controlsApi } from "./api/controls";
+import { accessReviews, activityLog, type Noted, notedFile } from "./controls/records";
 import { publicApi } from "./api/public";
 import type { Connection } from "./mcp/server";
 import { apiKeys } from "./platform/api-keys";
@@ -146,6 +148,8 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
       secret: authSecret,
       baseURL: origin,
       firmOwners: ownersFrom(env.FIRM_OWNERS),
+      // Step 33: over sign-in's own connection, whose role may write only these two kinds.
+      asked: async (i) => void (await authScope.current().pool.query("SELECT activity_asked($1, $2, $3, $4)", [i.firmId, i.who, i.what, i.memberId])),
       // The env of the request that ends the connection, never of the one that built Better Auth.
       stopNotices: (firmId, userId) => {
         const e = authScope.current().env;
@@ -163,6 +167,9 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
         const auth: LedgerAuth = await keptAuth.get(authSettings, buildAuth);
         const store = recordsStore(records);
         const caller = (headers: Headers) => resolveCaller(auth, headers, store);
+        const activity = activityLog(records);
+        // Pausing or stopping the work is never held up by the log: it is done first, and a failure to keep it is told to us.
+        const noteAfter = (firmId: string, n: Noted) => activity.note(firmId, n).catch(() => console.error(JSON.stringify({ event: "activity_not_kept", what: n.what })));
         const assigned = (firmId: string, userId: string, clientId: string) => store.assigned(firmId, userId, clientId);
         const coordinator = (firmId: string): Coordinator => env.COORDINATOR.get(env.COORDINATOR.idFromName(`firm:${firmId}`));
         // A conversation is about one client's month; the worker binds it to that desk on first use (askAsIn).
@@ -200,7 +207,7 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
           stopped: (firmId, clientIds, withReason) => stoppedMonths({ now: () => new Date(), caseFile: postgresCaseFile(records) }, firmId, clientIds, withReason),
           coordinator: (firmId) => {
             const co = coordinator(firmId);
-            return { brief: (key: MonthKey) => co.brief(key), openPages: (key: MonthKey) => co.openPages(key), stop: (by: string) => co.stop(by), status: () => co.status() };
+            return { brief: (key: MonthKey) => co.brief(key), openPages: (key: MonthKey) => co.openPages(key), stop: async (by: string) => { await co.stop(by); await noteAfter(firmId, { who: by, what: "stopped" }); }, status: () => co.status() };
           },
           start: (person, clientId, month) => startMonthAs({ store, start: (key, by) => startMonthIn(env, key, by) }, person, clientId, month),
           previewChannel: linking.preview,
@@ -259,6 +266,7 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
             const kept = key ? await env.EVIDENCE?.get(key) : null;
             return kept ? new Uint8Array(await kept.arrayBuffer()) : null;
           },
+          looked: (firmId, userId, clientId, sha256) => activity.note(firmId, { who: userId, what: "opened_document", clientId, about: sha256 }),
           // What the reviewer decides, read from the month's own records (stage 8k): balances, breaks left out, entries and the AI preparer's words.
           describe: async (firmId, c) => {
             const key = { firmId, clientId: c.clientId, month: c.month };
@@ -319,11 +327,11 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
             desk: { openLink: (key, id) => co.openLink(key, id), openPages: (key) => co.openPages(key), decidedPages: (key) => co.decidedPages(key), brief: (key) => co.brief(key), takesEntries: (key) => co.takesEntries(key), entryArrived: (key, id, cause) => co.entryArrived(key, id, cause) },
           };
         },
-        file: async (clientId, sha256) => {
+        file: notedFile(person.firmId, activity.note, async (clientId, sha256) => {
           const key = evidenceKeyOrNull(person.firmId, clientId, sha256);
           const kept = key ? await env.EVIDENCE?.get(key) : null;
           return kept ? new Uint8Array(await kept.arrayBuffer()) : null;
-        },
+        }),
         startMonth: (clientId, month) => startMonthAs({ store, start: (key, by) => startMonthIn(env, key, by) }, person, clientId, month),
         // Step 23: the month's row in the case file is the task's status. Read in the person's own firm.
         matter: async (clientId, month) => {
@@ -380,9 +388,27 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
           newest: newestOver(records),
           fetch: (url, init) => outboundFetch(url, init),
           now: () => Date.now(),
-          worker: (firmId) => ({ states: () => coordinator(firmId).workerStates(), set: (by, state, place) => coordinator(firmId).setWorker(by, state, place) }),
+          // Step 33: an address is added only once that is kept. Removing one only takes access away, so it never waits.
+          noted: (firmId, who, what, about) => (what === "webhook_added" ? activity.note : noteAfter)(firmId, { who, what, about }),
+          worker: (firmId) => ({ states: () => coordinator(firmId).workerStates(), set: async (by, state, place) => {
+            const r = await coordinator(firmId).setWorker(by, state, place);
+            if (r.allow) await noteAfter(firmId, { who: by, what: "worker_changed", about: `${place ?? "all"}: ${state}` });
+            return r;
+          } }),
         });
-        const allApi: Handler = { handle: async (request) => (await software.handle(request)) ?? (await company.handle(request)) ?? api.handle(request) };
+        // Step 33: the owner's activity log and access list. Names come from sign-in, for the people in the answer only.
+        const controls = controlsApi({
+          origin,
+          caller,
+          log: activity,
+          reviews: accessReviews(records),
+          names: async (_firmId, ids) => {
+            if (!ids.length) return {};
+            const users = await (await auth.$context).adapter.findMany<{ id: string; name: string }>({ model: "user", where: [{ field: "id", value: ids, operator: "in" }], limit: ids.length });
+            return Object.fromEntries(users.map((u) => [u.id, u.name]));
+          },
+        });
+        const allApi: Handler = { handle: async (request) => (await software.handle(request)) ?? (await company.handle(request)) ?? (await controls.handle(request)) ?? api.handle(request) };
 
         let routes: Handler | undefined;
         if (on.whatsapp || on.telegram) {

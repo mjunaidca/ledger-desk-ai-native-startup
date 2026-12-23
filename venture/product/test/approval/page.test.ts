@@ -44,6 +44,7 @@ async function setUp(over: Partial<ApprovalPageDeps> = {}) {
   const calls: Array<{ what: string; args: unknown[] }> = [];
   const files = new Map<string, Uint8Array>();
   const read: string[] = [];
+  const looked: string[] = [];
   let now = NOW;
   const deps: ApprovalPageDeps = {
     origin: BASE,
@@ -57,6 +58,7 @@ async function setUp(over: Partial<ApprovalPageDeps> = {}) {
       read.push([firmId, clientId, sha256].join("/"));
       return files.get(`${firmId}/${clientId}/${sha256}`) ?? null;
     },
+    looked: async (...args) => void looked.push(args.join("/")),
     follow: async (...args) => {
       calls.push({ what: "follow", args });
       return { ok: true };
@@ -87,7 +89,7 @@ async function setUp(over: Partial<ApprovalPageDeps> = {}) {
     const m = (await a.members()).find((x) => x.userId === who.userId && x.organizationId === firmA);
     await a.auth.api.updateMemberRole({ headers: olu.headers, body: { memberId: String(m?.id), role: role as never, organizationId: firmA } });
   };
-  return { a, olu, ana, cy, pat, bo, firmA, firmB, keys, calls, files, read, page, link, post, act, demote, later: (ms: number) => void (now += ms) };
+  return { a, olu, ana, cy, pat, bo, firmA, firmB, keys, calls, files, read, looked, page, link, post, act, demote, later: (ms: number) => void (now += ms) };
 }
 
 describe("the page says which decision the passkey confirms (Codex review, 15 December 2026)", () => {
@@ -155,6 +157,20 @@ describe("F-20 (step 24): the reviewer opens the receipt itself", () => {
     expect(res.headers.get("cache-control")).toBe("no-store");
     expect(res.headers.get("content-security-policy")).toMatch(/default-src 'none'/);
     expect(new Uint8Array(await res.arrayBuffer())).toEqual(PNG);
+  });
+
+  it("keeps who looked before the file is shown, and shows nothing when that cannot be kept (step 33)", async () => {
+    const s = await setUp();
+    s.files.set(`${s.firmA}/client-1/${SHA}`, PNG);
+    expect((await open(s, s.ana, `client=client-1&sha256=${"b".repeat(64)}`)).status).toBe(404);
+    expect(s.looked).toEqual([]);
+    expect((await open(s, s.ana)).status).toBe(200);
+    expect(s.looked).toEqual([`${s.firmA}/${s.ana.userId}/client-1/${SHA}`]);
+    const down = await setUp({ looked: async () => { throw new Error("the log is down"); } });
+    down.files.set(`${down.firmA}/client-1/${SHA}`, PNG);
+    const res = await open(down, down.ana);
+    expect(res.status).toBe(503);
+    expect(await res.text()).toMatch(/could not be recorded/);
   });
 
   it("refuses someone signed out, not assigned, in a role that may not, or in another firm, before the file is read", async () => {

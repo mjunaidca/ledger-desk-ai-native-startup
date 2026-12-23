@@ -41,7 +41,7 @@ export interface Connection {
   now(): Date;
   /** The firm's coordinator, for the month named. */
   desk(clientId: string, month: string): { desk: MonthDesk; about: { clientId: string; month: string; firmId: string } };
-  file(clientId: string, sha256: string): Promise<Uint8Array | null>;
+  file(clientId: string, sha256: string, by: string | null): Promise<Uint8Array | null>;
   startMonth: NonNullable<ToolContext["startMonth"]>;
   /** One line for each call: the firm, the tool, how it ended and an ID. Never what was asked or answered. */
   log(line: Record<string, string | number>): void;
@@ -162,7 +162,7 @@ async function run(c: Connection, def: ToolDef, args: Record<string, unknown>, j
     monthState: running.monthState,
     drafted: running.drafted,
     startMonth: c.startMonth,
-    ...(c.search ? { search: (f: string, cl: string, q: string) => c.search!(f, cl, q, { correlationId: job.correlationId, jobKind: "mcp_call" }) } : {}),
+    ...(c.search ? { search: (f: string, cl: string, q: string, by: string) => c.search!(f, cl, q, { correlationId: job.correlationId, jobKind: "mcp_call" }, by) } : {}),
     viaApp: true,
     ...(c.clean ? { clean: c.clean } : {}),
     // The same call sent twice is one call: an AI app may send it again when an answer is lost.

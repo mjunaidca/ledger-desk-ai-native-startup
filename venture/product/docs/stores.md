@@ -23,13 +23,15 @@ Every table here carries `firm_id` with forced row-level security. The Worker's 
 | `documents`, `document_uploads`, `passages` (step 32, not on staging or production yet) | A client's documents we answer from, cut into lines, masked, with each line's embedding | firm, client | Rows of the firm |
 | `knowledge_passages` (step 32) | Our expert's approved rules, the same for every firm. No customer data; no request can write it | None, on purpose | Not needed |
 
+**Added in step 33 (`src/controls/schema.sql`):** `activity_log` (who did what: IDs, fingerprints and role names, never a name or a question), `access_reviews` (each month's list of who can reach what) and `access_review_confirmations` (the owner's yes). Keyed by firm; the app's own role can't read them. They go at the proof stage, with the approvals. `retention_runs` holds only counts of what each clean-up deleted, and names no firm.
+
 ## 2. Neon Postgres: messaging
 
 | Table | What it holds | Key | How it could be deleted |
 | --- | --- | --- | --- |
 | `channel_links`, `channel_misses` | A person's WhatsApp or Telegram number and the firm member it belongs to | firm and person. The router may read all links, to find whose number is writing | Unlink the firm's numbers |
-| `channel_codes` | A number waiting to be linked, with a hash of its code | **None:** no firm is known yet | Replaced by the next code or used up. **Never cleared today** |
-| `channel_messages` | IDs of messages already handled, so none is handled twice | **None:** no firm, no content | **Never cleared today** |
+| `channel_codes` | A number waiting to be linked, with a hash of its code | **None:** no firm is known yet | Replaced by the next code or used up; otherwise cleared 1 day after it expires (step 33, `retention.md`) |
+| `channel_messages` | IDs of messages already handled, so none is handled twice | **None:** no firm, no content | Cleared after 30 days (step 33) |
 
 ## 3. Neon Postgres: sign-in (Better Auth, login `ledger_auth_login`)
 
@@ -89,7 +91,7 @@ The records login has no right to read these tables. There is no row-level rule 
 
 ## 8. Flagged: no firm key, or no way to delete by firm
 
-1. `channel_codes` and `channel_messages`: no firm, and never cleared.
+1. `channel_codes` and `channel_messages`: no firm. Cleared by age since step 33 (`retention.md`); built, not live yet.
 2. Sign-in's person tables: keyed by person, so a leaving firm must not delete a person who also works for another firm.
 3. Worker logs and the AI Gateway log: no deletion by firm.
 4. Backup files: every firm in one file, with no end date.

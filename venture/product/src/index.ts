@@ -15,6 +15,7 @@ import { CHECK_CRON, runCheck } from "./month/check";
 import { consumeMonthEvents, EVENT_PATH, receiveExportArrived } from "./month/events";
 import { runSchedule } from "./month/schedule";
 import { appFromEnv } from "./app";
+import { runControls } from "./controls/run";
 import { runDeletions } from "./deletion/run";
 
 export default {
@@ -26,6 +27,8 @@ export default {
       await (controller.cron === CHECK_CRON ? runCheck(env) : runSchedule(env, new Date(controller.scheduledTime)));
     } finally {
       await runDeletions(env);
+      // Step 33: once a day, each firm's monthly access list and the clean-up of expired data.
+      if (controller.cron === CHECK_CRON) await runControls(env);
     }
   },
 

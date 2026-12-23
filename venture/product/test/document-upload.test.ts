@@ -137,9 +137,21 @@ it("masking is ready only where a filter is set up", async () => {
 });
 it("search is off where the gateway, the key or the live setting is missing", () => {
   const env = { AI: {}, AI_GATEWAY: "g", ANTHROPIC_API_KEY: "k", MONTH_MODEL: "live" } as unknown as Env;
-  const on = (e: Env) => Boolean(searchIn(e, { ledger: {} as never }, () => ({}) as never));
+  const on = (e: Env) => Boolean(searchIn(e, { ledger: {} as never, tx: {} as never }, () => ({}) as never));
   expect(on(env)).toBe(true);
   for (const missing of ["AI", "AI_GATEWAY", "ANTHROPIC_API_KEY", "MONTH_MODEL"]) expect(on({ ...env, [missing]: undefined } as unknown as Env), missing).toBe(false);
+});
+
+it("a search is kept in the firm's log before anything is looked at, and is not made when it can't be (step 33)", async () => {
+  const env = { AI: {}, AI_GATEWAY: "g", ANTHROPIC_API_KEY: "k", MONTH_MODEL: "live" } as unknown as Env;
+  const did: string[] = [];
+  const records = {
+    tx: async (firmId: string, fn: (q: (t: string, p?: unknown[]) => Promise<never[]>) => Promise<unknown>) => fn(async (_t, p) => { did.push(`${firmId}: ${JSON.stringify(p)}`); throw new Error("the log is down"); }),
+    ledger: { tx: async () => void did.push("looked") },
+  };
+  const search = searchIn(env, records as never, () => { did.push("spend"); return {} as never; })!;
+  await expect(search("firm-a", "client-1", "lunch", { correlationId: "c", jobKind: "mcp_call" }, "u-1")).rejects.toThrow(/log is down/);
+  expect(did).toEqual(['firm-a: ["u-1","searched","client-1",null]']);
 });
 
 describe("starting the work", () => {

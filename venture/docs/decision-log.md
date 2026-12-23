@@ -770,3 +770,14 @@ Assumed by Claude (10 December 2026, about 15:36 UTC, the five step 12 rows date
 ### Assumed by Claude (step 32)
 
 - The wording of the options and the "what would change it" column are Claude's; my quoted reason has its spelling fixed only.
+| 2026-12-23 | Step 33: the framework we prepare for is SOC 2 | SOC 2; the FTC Safeguards Rule; GDPR; another country's law | Me. First pick: "maybe SOC 2". Claude argued for the Safeguards Rule: SOC 2 needs a paid outside examination that no firm has asked for, and the Rule already names tax preparation firms. Final pick: SOC 2 | "We need to earn firms' trust, and this ensures we safeguard customer data properly. Will help closing deals" (my words) | `venture/docs/security/framework-review.md`. No interview mentions SOC 2 | Firms we talk to never asking for it, or asking about the Safeguards Rule instead |
+| 2026-12-23 | Step 33: the activity log is kept up to seven years while a firm is a customer, then deleted when it leaves | While a customer; 12 months; seven years | Me. First pick: seven years. Claude showed that it breaks the promise to delete after a firm leaves, and proposed this. Final pick: yes | Not given | `venture/product/docs/retention.md` | A law or professional rule asking for another period |
+| 2026-12-23 | Step 33: the monthly access list is shown on the owner's page, with a Confirm button | On the page; by email | Me: the page, which was also Claude's pick | Not given | `venture/product/web/src/components/controls.tsx` | Owners not opening it |
+| 2026-12-23 | Step 33: a second step at sign-in is added later, by email | Not asked as a choice; I said it in answer to a question | Me | "We will add email later" | `venture/docs/security/framework-review.md`, fix 3 | A firm asking for it before a pilot |
+| 2026-12-23 | Step 33: when the activity log can't be written, a document is not shown | Refuse; show it anyway | Me: refuse. Claude had built it that way and made the case for both sides first, at my request; its pick was refuse | "Your reasoning is sensible, I would have said the same" | `venture/product/src/approval/page.ts`; its test in `venture/product/test/approval/page.test.ts` | A reviewer blocked by a log fault while the rest of the site works |
+| 2026-12-23 | Step 33: the security documents and the time limits are confirmed; the four gaps that lose deals are the password alone, no incident plan, no outside examination and no export button | Rank the four, or treat all as deal-losing | Me: "all". Claude suggests an order (password, incident plan, export, outside examination); not decided | Not given | `step-33-security-and-compliance-as-product/NOTES.md`; `venture/docs/security/` | The first real questionnaire from a firm |
+
+### Assumed by Claude (step 33)
+
+- "Add email later" is read as a second step at sign-in by email, not as emailing the monthly list.
+- The "what would change it" column is Claude's; my quoted words have their spelling fixed only.

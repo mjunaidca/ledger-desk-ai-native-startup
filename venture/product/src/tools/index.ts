@@ -109,8 +109,8 @@ export interface ToolContext {
   now(): Date;
   /** The outside documents on file for the month. */
   documents(clientId: string, month: string): Promise<SourceDocument[]>;
-  /** A kept file's bytes, for the caller's own firm. Absent where no files are kept. */
-  file?(clientId: string, sha256: string): Promise<Uint8Array | null>;
+  /** A kept file's bytes, for the caller's own firm. Absent where no files are kept. Step 33: `by` opens it, kept in the firm's log first. */
+  file?(clientId: string, sha256: string, by: string | null): Promise<Uint8Array | null>;
   approvals: ApprovalRequests;
   /** The month's open link for signing its balances, when the month waits for that. */
   signLink?(clientId: string, month: string): Promise<string | null>;
@@ -133,8 +133,8 @@ export interface ToolContext {
   feedback?: FeedbackStore;
   /** Step 31: hides personal details in words a person typed. Absent: such words are refused, never passed on. */
   clean?: Clean;
-  /** Step 32: search by meaning, inside one firm and client. Absent: search_documents says it cannot search. */
-  search?(firmId: string, clientId: string, question: string): Promise<SearchResult>;
+  /** Step 32: search by meaning, inside one firm and client. Absent: search_documents says it cannot search. Step 33: `by` is the person asking, for the firm's log. */
+  search?(firmId: string, clientId: string, question: string, by: string): Promise<SearchResult>;
 }
 
 export interface ToolDef<S extends z.ZodType = z.ZodType> {
@@ -602,7 +602,7 @@ export const openDocumentTool = define({
   input: Month.extend({ sha256: z.string().regex(/^[0-9a-f]{64}$/).describe("The file's sha256, exactly as the message gives it") }),
   readOnly: true,
   async run(ctx, args) {
-    const r = await openDocument({ door: ctx.door, store: ctx.store, file: async (clientId, sha256) => (await ctx.file?.(clientId, sha256)) ?? null, clean: ctx.viaApp ? "pass" : (ctx.clean ?? REFUSE_ALL) }, ctx.caller, args);
+    const r = await openDocument({ door: ctx.door, store: ctx.store, by: (ctx.speaker ?? ctx.caller).userId, file: async (clientId, sha256, by) => (await ctx.file?.(clientId, sha256, by)) ?? null, clean: ctx.viaApp ? "pass" : (ctx.clean ?? REFUSE_ALL) }, ctx.caller, args);
     return r.ok ? { text: r.text, facts: [], ...(r.file ? { file: r.file } : {}) } : { text: `Not opened: ${r.say}`, facts: UNCHECKED.has(r.say) ? [{ kind: "refused", say: r.say }] : [] };
   },
 });

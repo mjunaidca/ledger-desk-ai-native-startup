@@ -170,7 +170,7 @@ describe("the filter is stopped: each path refuses and says why", () => {
     const w = await world();
     const sha256 = "b".repeat(64);
     await w.store.saveDocument(FIRM_A, CLIENT_1, { name: "r.txt", mediaType: "text/plain", sha256 });
-    expect(await openDocument({ door: w.door, store: w.store, file: async () => new TextEncoder().encode(NOTE), clean: stoppedClean }, AI, { clientId: CLIENT_1, month: MONTH, sha256 })).toEqual({ ok: false, say: FILTER_DOWN });
+    expect(await openDocument({ by: "u-test", door: w.door, store: w.store, file: async () => new TextEncoder().encode(NOTE), clean: stoppedClean }, AI, { clientId: CLIENT_1, month: MONTH, sha256 })).toEqual({ ok: false, say: FILTER_DOWN });
   });
   it.each([["stopped", stoppedClean], ["never given", undefined]])("an answer and feedback (filter %s)", async (_n, clean) => {
     const t = await tools(clean);

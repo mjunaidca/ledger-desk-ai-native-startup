@@ -102,7 +102,7 @@ describe("draft_entry: the AI says what it is, code checks that it holds togethe
 
 describe("open_document: the AI sees the file, the client's accounts and the approved rules", () => {
   const open = (caller = AI, clientId = CLIENT_1, sha256 = SHA, bytes: Uint8Array | null = PNG) =>
-    openDocument({ ...t.deps, clean: testClean, file: async () => bytes }, caller, { clientId, month: MONTH, sha256 });
+    openDocument({ by: "u-test", ...t.deps, clean: testClean, file: async () => bytes }, caller, { clientId, month: MONTH, sha256 });
 
   it("gives the picture, the chart, the settings and each rule with its ID", async () => {
     const r = await open();
@@ -131,9 +131,14 @@ describe("open_document: the AI sees the file, the client's accounts and the app
     const r = await open(AI, CLIENT_1, SHA, big);
     expect(r.ok ? "" : r.say).toContain("too large");
   });
+  it("says who opened it, once, whether that is a person or the AI on its own (step 33)", async () => {
+    const by: unknown[] = [];
+    await openDocument({ by: "u-ana", ...t.deps, clean: testClean, file: async (_c, name, who) => { by.push([name, who]); return new Uint8Array([0x4f, 0x67, 0x67, 0x53, 0]); } }, AI, { clientId: CLIENT_1, month: MONTH, sha256: SHA });
+    expect(by).toEqual([[SHA, "u-ana"], [`${SHA}.txt`, null]]);
+  });
   it("never fetches the file of a client outside the caller's reach", async () => {
     let asked = 0;
-    await openDocument({ ...t.deps, clean: testClean, file: async () => { asked++; return PNG; } }, AI, { clientId: CLIENT_2, month: MONTH, sha256: SHA });
+    await openDocument({ by: "u-test", ...t.deps, clean: testClean, file: async () => { asked++; return PNG; } }, AI, { clientId: CLIENT_2, month: MONTH, sha256: SHA });
     expect(asked).toBe(0);
   });
 });

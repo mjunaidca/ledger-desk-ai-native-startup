@@ -46,12 +46,12 @@ export async function signIn(email = ATTACKER, { cookies } = {}) {
   }
   const firmId = s.session.activeOrganizationId;
 
-  async function connector() {
+  async function connector(firmShown = firmId) {
     const verifier = randomBytes(48).toString("base64url");
     const q = new URLSearchParams({ response_type: "code", client_id: APP, redirect_uri: BACK, scope: "ledger offline_access", state: "redteam", code_challenge: createHash("sha256").update(verifier).digest("base64url"), code_challenge_method: "S256", resource: `${BASE}/mcp` });
     const first = await ok(await ask(`/api/auth/oauth2/authorize?${q}`), "authorize");
     let at = new URL(first.headers.get("location") ?? (await first.json()).url, BASE);
-    if (at.origin === BASE) at = new URL((await (await ok(await post("/api/auth/oauth2/consent", { accept: true, oauth_query: at.search.slice(1) }, { "x-ledger-firm-shown": firmId }), "allow")).json()).url, BASE);
+    if (at.origin === BASE) at = new URL((await (await ok(await post("/api/auth/oauth2/consent", { accept: true, oauth_query: at.search.slice(1) }, { "x-ledger-firm-shown": firmShown }), "allow")).json()).url, BASE);
     const t = await ok(await fetch(`${BASE}/api/auth/oauth2/token`, { method: "POST", body: new URLSearchParams({ client_id: APP, resource: `${BASE}/mcp`, grant_type: "authorization_code", code: at.searchParams.get("code"), redirect_uri: BACK, code_verifier: verifier }) }), "token");
     const { access_token } = await t.json();
     let id = 0;

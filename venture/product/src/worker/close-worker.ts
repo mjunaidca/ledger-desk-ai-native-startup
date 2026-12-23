@@ -13,6 +13,7 @@
 // Step 20, main decision C+ (14 December 2026): the chat drives the month and never writes to the
 // books. Its approve_batch and decide_exception tools, its own approval links, their deadlines and
 // its own reconciliation are gone: the month's Workflow does all of that (src/month/).
+import { activityLog, notedFile } from "../controls/records";
 import { DurableObject } from "cloudflare:workers";
 import { conversationOfFirm } from "../month/ids";
 import { evidenceKeyOrNull } from "../platform/evidence-key";
@@ -241,7 +242,7 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
           linkSecret: w.world.linkSecret,
           now: () => this.now(),
           documents: async (clientId, month) => w.world.documents.filter(() => clientId === w.world.books.books.clientId && month === w.world.books.month),
-          file: (clientId, sha256) => this.keptFile(clientId, sha256),
+          file: (clientId, sha256, by) => this.openedFile(clientId, sha256, by),
           // C+: the chat shows the month's own links and opens none.
           approvals: running?.approvals ?? {
             open: async () => { throw new Error("The chat opens no approval link: the month's Workflow does."); },
@@ -402,7 +403,7 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
   private search(): ToolContext["search"] {
     const search = searchIn(this.env, this.records(), (firmId) => this.coordinatorOf({ firmId, clientId: "", month: "" }));
     const job = this.setting<{ correlationId: string; jobKind: JobKind }>("current-job");
-    return search && job ? (firmId, clientId, question) => search(firmId, clientId, question, job) : undefined;
+    return search && job ? (firmId, clientId, question, by) => search(firmId, clientId, question, job, by) : undefined;
   }
   /** The firm whose budget a live model call is charged to: the conversation's own firm. */
   private spenderOf(): ReturnType<CloseWorker["coordinatorOf"]> | undefined {
@@ -591,6 +592,12 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
     const key = evidenceKeyOrNull(this.world().world.firm.firmId, clientId, sha256);
     const kept = key ? await this.env.EVIDENCE?.get(key) : null;
     return kept ? new Uint8Array(await kept.arrayBuffer()) : key ? (this.setting<Uint8Array>(`file:${key}`) ?? null) : null;
+  }
+  /** Step 33: the same file, opened by someone: kept in the firm's log first. Without a database there is no log and no real firm. */
+  private openedFile(clientId: string, sha256: string, by: string | null): Promise<Uint8Array | null> {
+    const records = this.records();
+    if (!records) return this.keptFile(clientId, sha256);
+    return notedFile(this.world().world.firm.firmId, activityLog(records).note, (c, s) => this.keptFile(c, s))(clientId, sha256, by);
   }
   /** Test-only: stands in for the evidence store. */
   async keepFile(key: string, bytes: Uint8Array): Promise<void> {

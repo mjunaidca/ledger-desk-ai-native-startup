@@ -677,3 +677,23 @@ Claude's view, from this step's files and messages. On staging with made-up comp
 **In my words:** Step 32 made "what does our policy say?" something I can answer with the line itself, or an honest "the documents don't say". (worked out together)
 
 Assumed by Claude: the "Before" column is the state at `e4a8d51`.
+
+## Step 33: Security and compliance as product (23 December 2026)
+
+Claude's view, from this step's files and messages. On staging with made-up firms. Not on production.
+
+| | Before | After |
+| --- | --- | --- |
+| Who did what in a firm | In separate records, no page for the owner | One page for the owner: sign-ins to the firm, role changes, approvals, documents opened, searches |
+| Who can reach which client | Nobody was asked | A list each month for the owner to confirm |
+| Expired codes, sessions and invitations | Kept | Deleted by a daily job. A test checks each limit |
+| A buyer's security questions | No written answers | 24 answers, each with proof or marked as a gap; 10 are gaps |
+| SOC 2 | Not looked at | 35 criteria mapped: 0 fully met, 27 in part, 8 gaps. My pick; Claude argued for the Safeguards Rule |
+
+**Not changed yet:** no real firm, and no certification. A password alone still signs a person in, and there is no plan for a security incident.
+
+**In one line (Claude):** every test passed, and the second review still found all three of the founder's fears in the code and the documents.
+
+**In my words:** Step 33 showed me that trust comes from proof, not from a badge, and made "who touched our client's data?" a question a firm's owner can answer alone. (joined by me from Claude's options)
+
+Assumed by Claude: the "Before" column is the state at `0e90566`.

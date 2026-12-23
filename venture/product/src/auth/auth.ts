@@ -17,7 +17,7 @@ import { clientDocumentFetch } from "./client-document";
 import { FIRM_CLAIM, FIRM_SHOWN, SCOPE, YES_CLAIM } from "./connector";
 import { connectedApps, knownApp, type StopNotices } from "./known-apps";
 import { inviteOnly } from "./invite-only";
-import { passkeyGuard } from "./passkey-guard";
+import { type Asked, passkeyGuard } from "./passkey-guard";
 import { reviewerCheck } from "./reviewer-check";
 import { signInLimit } from "./sign-in-limit";
 import { FIRM_ROLES, type FirmRole, rolesOf } from "./roles";
@@ -65,6 +65,8 @@ export interface AuthOptions {
   knownApp?(id: unknown): boolean;
   /** Called for each of a person's firms when they disconnect their AI apps. */
   stopNotices?: StopNotices;
+  /** Step 33: keeps who pressed before a role changes or a person is removed. */
+  asked?: Asked;
   /** Reads the public document an AI app names itself with (step 21). Tests give their own. */
   clientDocument?(input: RequestInfo | URL, init?: RequestInit): Promise<Response>;
 }
@@ -143,7 +145,7 @@ export function createAuth(o: AuthOptions) {
       // Step 24 (F-21): only the AI apps we know, and a way to end every connection.
       connectedApps(o.knownApp ?? knownApp, o.stopNotices),
       // Step 24 (F-01, F-19): who is in the firm changes only with a passkey touch; and once a person has a passkey, adding or deleting one needs a touch of it.
-      passkeyGuard(o.baseURL),
+      passkeyGuard(o.baseURL, o.asked),
       // Step 21: AI apps sign a person in here and get a token for /mcp only. Read 15 December 2026:
       // better-auth.com/docs/plugins/mcp, claude.com/docs/connectors/building/authentication and
       // developers.openai.com/plugins/build/auth. Both apps name themselves with a public document, so open

@@ -25,6 +25,8 @@ npm --prefix web run typecheck
 
 `npm test` includes the cross-tenant suite: `test/tenant/`, `test/cross-client.test.ts` and `test/native/cross-client-ledger.node.ts`, plus each table's own firm-wall test (`test/native/usage-rows.node.ts`, `rehearsal.node.ts`, the feedback intake's). If any test fails, stop here.
 
+**Before each release, check the security documents (step 33).** Does this change affect `venture/docs/security/security-page.md`, `subprocessors.md` or `questionnaire.md`? A new supplier, a new kind of data, a new place it is kept, a changed time limit, a gap closed or opened: update them in the same release, or write "no change" in the release's evidence.
+
 ## 2. Database parts, if the release adds one
 
 A part is one file in `src/db/dev-setup.ts`'s `PARTS`, applied in one transaction. Parts only add (a table, a column, a grant), so the release before still runs on them.

@@ -52,6 +52,8 @@ export const PARTS = [
   // Step 32: search by meaning. After the deletion part, whose loop has already run where it is live: the two firm tables
   // here carry the eraser's rules themselves. Its marker is its last grant.
   { name: "search by meaning (step 32)", file: "src/search/schema.sql", marker: "SELECT CASE WHEN to_regclass('public.knowledge_passages') IS NULL THEN false ELSE has_table_privilege('ledger_app', 'public.knowledge_passages', 'SELECT') END AS there" },
+  // Step 33: the activity log, the monthly access list and the clean-up. Last: it reads and guards tables of the parts above.
+  { name: "the activity log, the access list and the clean-up (step 33)", file: "src/controls/schema.sql", marker: "SELECT to_regprocedure('public.retention_run()') IS NOT NULL AS there" },
 ] as const;
 
 /**

@@ -1,0 +1,48 @@
+// Step 33: once a day, inside the 03:00 run: each firm's access list for the month, if it has none yet, then the
+// clean-up of expired data. Both can run twice with no harm: a list is made once a month, and what is gone is gone.
+import { recordsOver } from "../db/records-connection";
+import { errorKind } from "../privacy/clean";
+import { accessReviews, cleanUp } from "./records";
+
+export interface ControlsDeps {
+  firmIds(): Promise<string[]>;
+  make(firmId: string): Promise<boolean>;
+  clean(): Promise<Record<string, number>>;
+}
+
+export async function controlsFor(d: ControlsDeps): Promise<void> {
+  let made = 0;
+  let failed = 0;
+  try {
+    for (const firmId of await d.firmIds()) {
+      try {
+        if (await d.make(firmId)) made += 1;
+      } catch {
+        failed += 1;
+      }
+    }
+  } catch (e) {
+    console.warn(JSON.stringify({ event: "access_lists_skipped", error: errorKind(e) }));
+  }
+  if (failed) console.warn(JSON.stringify({ event: "access_lists", made, failed }));
+  else console.log(JSON.stringify({ event: "access_lists", made }));
+  try {
+    console.log(JSON.stringify({ event: "clean_up", counts: await d.clean() }));
+  } catch (e) {
+    console.warn(JSON.stringify({ event: "clean_up_skipped", error: errorKind(e) }));
+  }
+}
+
+export async function runControls(env: Pick<Env, "RECORDS_DB">): Promise<void> {
+  const url = env.RECORDS_DB?.connectionString;
+  if (!url) return;
+  const sql = recordsOver(url);
+  try {
+    await controlsFor({ firmIds: () => sql.firmIds(), make: accessReviews(sql).make, clean: () => cleanUp(sql) });
+  } finally {
+    await sql.close();
+  }
+}
+
+// Assumed by Claude:
+// - A firm made after the month began gets its first list at the next 03:00 run, not on the first of the next month.

@@ -32,6 +32,7 @@ export const NO_FIRM: Record<string, string> = {
   invitation: "sign-in: invited email addresses, by firm",
   jwks: "sign-in: our own signing keys",
   knowledge_passages: "our expert's approved rules, the same for every firm; the Worker may read them and never write them",
+  retention_runs: "each clean-up run: counts of rows by table, no firm and no content; the Worker can't read it",
   oauthClient: "AI apps' sign-in: the app",
   oauthResource: "AI apps' sign-in: our server",
   oauthClientResource: "AI apps' sign-in: which app may reach which server",
@@ -49,6 +50,7 @@ export const CROSSES: Record<string, string> = {
   api_key_finder: "finds a company key by its hash before the firm is known; used only inside api_key_by_hash()",
   firm_eraser: "lists the firms that are leaving (deletion_runs and deletion_steps hold no client data); it reaches a firm's own rows only while erasing that firm",
   usage_reporter: "our own weekly usage and routing report across firms, run by the founder, never by the Worker",
+  retention_cleaner: "deletes expired rows of every firm; used only inside retention_run(), and its walls show it expired rows only",
   channel_router: "finds which member a WhatsApp or Telegram number belongs to; used only inside channel_link_of()",
 };
 
@@ -128,6 +130,9 @@ const FIXED = "xt-firm-a";
 /** Tables the app's role does not read at all, so it can't be shown reading its own rows there. */
 const APP_NEVER_READS: Record<string, string> = {
   usage_nudges: "written and read only by our own report's role, never by the app",
+  activity_log: "step 33: written and read only through functions that check the firm's owner",
+  access_reviews: "step 33: read only through a function that checks the firm's owner",
+  access_review_confirmations: "step 33: read only through a function that checks the firm's owner",
 };
 /** Reads firm A's own rows of a table as the app, with the client set too where the table has the second wall. */
 async function ownRows(t: string) {

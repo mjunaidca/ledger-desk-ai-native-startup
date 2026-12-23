@@ -37,7 +37,7 @@ export const searchDocumentsTool: ToolDef<typeof Input> = {
     if (!question.ok) return { text: question.say, facts: [{ kind: "refused", say: question.say }] };
     let r;
     try {
-      r = await ctx.search(ctx.caller.firmId, args.clientId, question.text);
+      r = await ctx.search(ctx.caller.firmId, args.clientId, question.text, (ctx.speaker ?? ctx.caller).userId);
     } catch {
       // Never "not covered": nothing was looked at.
       return stopped("Ledger Desk could not search the documents just now, so it can't say whether they answer this. Try again in a few minutes.");

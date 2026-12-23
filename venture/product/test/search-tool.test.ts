@@ -16,18 +16,25 @@ const mine: Passage = { source: "client_document", document: "expense-policy", t
 const rule: Passage = { source: "approved_rule", document: "C5.2", title: "Phone and internet", version: "0123456789ab", line: 12, quote: "Split the phone bill by use.", similarity: 0.69 };
 const found = (...passages: Passage[]): SearchResult => ({ outcome: "found", passages, twoSources: new Set(passages.map((p) => p.source)).size > 1, nearest: 0.71, nearMisses: 0, rulesLoaded: true });
 
+/** Step 33: who each search was made by, for the firm's log. */
+const askedBy: string[] = [];
 async function ask(result: SearchResult | Error, args: unknown = { clientId: CLIENT_1, question: "phone bill?" }, speaker: Caller = PREPARER, clean: Clean | null = testClean) {
   const store = memoryStore();
   const seed = firmSeed(FIRM_A);
   await store.seed({ ...seed, members: [...seed.members, ...[VIEWER, CONTACT].map((p) => ({ userId: p.userId, roles: [...p.roles], kind: "human" as const }))], assignments: [...seed.assignments, ...[VIEWER, CONTACT].map((p) => ({ userId: p.userId, clientId: CLIENT_1 }))] });
   const asked: unknown[] = [];
   const tool = PERSON_TOOLS.find((t) => (t.name as string) === "search_documents")!;
-  const search = async (firmId: string, clientId: string, question: string) => { asked.push([firmId, clientId, question]); if (result instanceof Error) throw result; return result; };
+  const search = async (firmId: string, clientId: string, question: string, by: string) => { asked.push([firmId, clientId, question]); askedBy.push(by); if (result instanceof Error) throw result; return result; };
   const r = await runTool(tool, { store, caller: AI, speaker, search, ...(clean ? { clean } : {}) } as unknown as ToolContext, args);
   return { r, asked, said: r.facts.map((f) => f.say).join("\n") };
 }
 
 describe("search_documents", () => {
+  it("names the person speaking to the search, not the AI that searches for them (step 33)", async () => {
+    askedBy.length = 0;
+    await ask(found(mine));
+    expect(askedBy).toEqual([PREPARER.userId]);
+  });
   it("is offered to a person in both faces, only reads, and is not the month's own worker's", () => {
     const tool = PERSON_TOOLS.find((t) => (t.name as string) === "search_documents");
     expect(tool?.readOnly).toBe(true);

@@ -70,6 +70,11 @@ export const CONTENT_STAGE: Record<string, Action> = {
   documents: "delete",
   document_uploads: "delete",
   passages: "delete",
+  // Step 33: who did what, and the owner's access lists: person IDs, client IDs and times, no names and no figures. Kept
+  // with the approval proof and deleted with it, 30 days later.
+  activity_log: "keep",
+  access_reviews: "keep",
+  access_review_confirmations: "keep",
 };
 
 /** The tables a deletion never touches: the record of the deletion itself. */
