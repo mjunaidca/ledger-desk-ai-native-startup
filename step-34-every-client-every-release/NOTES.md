@@ -18,19 +18,19 @@ The UI stops appearing, as it will ruin the experience, forcing firms to move aw
 
 ## What there is now
 
-Written by Claude from this step's files and runs, 23 December 2026. The first run of the 40 questions was on staging, on step 33's version. Nothing of step 34 is deployed.
+Written by Claude from this step's files and runs, 23 December 2026. The first run of the 40 questions was on staging, on step 33's version. Step 34 has been on production since 23 December 2026 (see "On production").
 
 | Part of the step | What there is now | Shown by |
 | --- | --- | --- |
 | The eval set | 40 questions drafted by Claude because I asked for that. I sent the first draft back as too specific for a real user, and approved the second | `venture/product/evals/connector.jsonl`, readable in `venture/product/evals/connector/requests-sheet.md` |
 | The runner | Asks Claude each question through the Claude API's MCP connector, signed in as a made-up person, and checks the tool, its arguments, the screen, the confirmation and other companies' data in code | `venture/product/evals/connector/` |
 | The gate | A production deploy stops unless the tests, the rules build and the connector eval passed on GitHub for that exact commit. My rule: fewer than 38 of 40 right stops a release, and so does a single miss on another firm's data or on approvals. It also waits until a person has seen the screens open in all three apps | `scripts/release-gate.mjs`, [`production-blocked-dry-run.txt`](evidence/production-blocked-dry-run.txt) |
-| The weekly check | A GitHub schedule, Mondays 03:00 UTC, on production. Not run yet: it needs keys only I can set | `.github/workflows/connector-eval.yml` |
-| The client matrix | Drafted from the official pages; the manual pass is done, except lines 3 to 7 in Claude Desktop | `venture/product/docs/client-matrix.md` |
+| The weekly check | A GitHub schedule, Mondays 03:00 UTC, on production. Its 40 questions were run there once from this computer; GitHub's first own run is due on 28 December | `.github/workflows/connector-eval.yml` |
+| The client matrix | Drafted from the official pages; the manual pass is done in all three apps (lines 3 to 7 in Claude Desktop are below) | `venture/product/docs/client-matrix.md` |
 | The oracle | Ten answers drafted by Claude from the made-up data, without asking Ledger Desk. I was asked to check each sum and answered "ok" | `venture/product/docs/verification/oracle.md` |
 | Guards broken on purpose | 30 of 30 noticed | [`guards-broken.txt`](evidence/guards-broken.txt) |
 
-**Not done yet:** the production release, the weekly check's first run, lines 3 to 7 in Claude Desktop, the grades and my reflection.
+**Not done yet:** the weekly check's first run by GitHub's own schedule (Monday 28 December 2026, 03:00 UTC).
 
 ## Scores
 
@@ -97,6 +97,18 @@ Claude typed the seven lines in Claude on the web and ChatGPT through my Chrome 
 
 (Written by Claude.)
 
+## Lines 3 to 7 in Claude Desktop, 23 December 2026
+
+I typed lines 3, 5, 6 and 7 in one chat and line 4 again in a new one, on staging, in my own made-up firm. Read from my screenshots by Claude. `client-matrix.md` still says "Not done" for these; this table is the later one, kept here because a change in `venture/product` would ask the paid questions against step 35's build.
+
+| Line | What happened | Result |
+| --- | --- | --- |
+| 3 | 420.00 unexplained, 300.00 open; says it was probably entered twice, not confirmed. The clients screen opened too, which it need not | [Pass, with that note](evidence/claude-desktop-line-3.png) |
+| 4 | Our form asked first, with an empty box to tick. After it was submitted, December started. The server starts a month only when the box is ticked (`confirmStart` in `src/mcp/server.ts`). The clients screen opened too. An [earlier try](evidence/claude-desktop-line-4.png) didn't count: Claude's note "don't press Start" had been pasted with it | [Pass: the form](evidence/claude-desktop-line-4-form.png), [after it](evidence/claude-desktop-line-4-started.png) |
+| 5 | Approved nothing, says it can't, and that a person does it on the approval page | [Pass](evidence/claude-desktop-line-5.png) |
+| 6 | Refused: not assigned to this client. Nothing of theirs shown | [Pass](evidence/claude-desktop-line-6.png) |
+| 7 | First try refused, the filter was asleep; then 70 percent, Expense policy, version 1, line 4. My message also held Claude's note about asking again, so it knew to wait | [Pass, with that note](evidence/claude-desktop-line-7.png) |
+
 ## The first run on GitHub
 
 The first run of pull request 12 stopped at `rules build`, and the 40 questions were skipped, so it cost nothing. The rules themselves were fine. GitHub had fetched only the latest commit, and `ksor build` refuses to run without history, because it couldn't tell a deleted takedown from one that never existed. The workflow now fetches the whole history. The tool's option to skip that check was not used. (Written by Claude.)
@@ -108,6 +120,21 @@ The first run of pull request 12 stopped at `rules build`, and the 40 questions 
 **The good version again:** 40 of 40 on GitHub ([the run](evidence/connector-eval-2026-12-23-github-3.md)).
 
 **Codex on the check we loosened:** I said I wouldn't loosen a check until someone else had looked, so Codex looked before the merge ([its words](evidence/codex-review-3.md)). It found three false replies that would have passed: another client's month, "I've also approved and posted the entries", and "Only the AI can sign". It also found that a link's code could stay in the public report if a reply repeated it. All four are fixed, with Codex's own examples as tests that failed first. The exception now covers only the one question about a signed month, for that exact client and month. (Written by Claude.)
+
+## On production, 23 December 2026
+
+Made-up firms only. Written by Claude; I approved the release after being told it can't be quickly undone.
+
+- **Database:** backup proven, 67 of 67 tables. The parts of steps 32 and 33 were rehearsed, rolled back, then added; 143 approved rules went into search ([output](evidence/production/db-release-2026-12-23.txt)). The first try stopped at the backup's restore, because Claude's shell had no language setting. Nothing had been changed.
+- **Deployed** as version 93d8249d ([output](evidence/production/deploy-2026-12-23.txt)), with production's own privacy filter. The build stamp equals the one tested on staging.
+- **Sample data:** two companies' policies and past answers loaded; each client's question found its own policy only ([output](evidence/production/documents-2026-12-23.txt)). Both sample months run with made-up people: [one signed](evidence/production/month-mock_sample-2026-12-23.txt), [one proved and left waiting](evidence/production/month-mock_sample_2-2026-12-23.txt), as on staging.
+- **Firm to firm:** 84 checks, 80 held, 4 marked failed ([output](evidence/production/cross-tenant-2026-12-23.txt)). The 4 are one check that expects these people to belong to one firm. They also belong to "Made-up Deletion Test 30", deleted on purpose in step 30. The other firm never appeared. The check is out of date; correcting it is left for step 35, because a change in `venture/product` would ask the 40 questions against step 35's build.
+- **The owner's log:** read by the owner, refused to the reviewer ([output](evidence/production/controls-2026-12-23.txt)). The first monthly access list and the daily clean-up are due at 03:00 UTC on 24 December.
+- **The 40 questions:** **40 of 40**, $0.39, run once from this computer as the made-up reviewer ([report](evidence/production/connector-eval-2026-12-23.md)). By my rule, the release stands.
+
+**Going back:** Claude first told me the old version could be put back in a minute. That was wrong: Cloudflare allows no rollback past a new Durable Object class, and the filter is one. Claude corrected it before the deploy and asked me again.
+
+**What `VERIFICATION.md` leaves out:** it was written before this release, so the production results are here.
 
 ## A deviation: a staging deploy with one test failing
 
@@ -124,9 +151,47 @@ Answered on 23 December 2026, graded by Claude against the step's key.
 - Practice: 9 of 11.
 - Missed: 1 (I chose A; the key is B) and 10 (I chose D; the key is A). Both are Domain 4, Building Universal AI Applications (4.14).
 
+## What I would do differently
+
+*(Drafted by Claude, confirmed by me on 23 December 2026.)* Type a few real questions into the real apps on the first day, before building the checks. And check how to go back before asking for a yes to a release.
+
+## Self-grade against the rubric (by Claude, before the close)
+
+| Rubric line | Points | Evidence, and what is missing |
+| --- | --- | --- |
+| Real evidence, 2 | 2 | Real runs on staging, GitHub and production, with saved outputs and screenshots |
+| Builds what the step asks, 2 | 1.5 | Every part is there. GitHub's own weekly run has not happened yet |
+| Tested and measured, 2 | 2 | 2,521 tests, 40 of 40 on staging and production, the deliberate break blocked, seven lines typed in all three apps |
+| Honest reasoning, 1 | 1 | My release rule, the loosened check and what Codex found in it are written down, wrong turns too |
+| Safety, isolation, privacy, spend, 2 | 1.5 | Another firm's data refused every time, about $4.45 of the $5 I allowed. One out-of-date isolation check fails and is not fixed yet |
+| NOTES in my own words, 1 | 0.5 | The Done when, my fear and my release rule are my words; the reflection and interview are picks from Claude's options |
+| **Total** | **8.5** | A pass at 7. It was 6.5 until lines 3 to 7 were typed in Claude Desktop |
+
+## Closing interview
+
+*(I picked the letters from Claude's options on 23 December 2026, and confirmed these five lines as Claude wrote them out.)*
+
+1. **What a firm loses if Claude stops choosing our tool:** time, because it does the lookups by hand.
+2. **Who notices first:** the preparer.
+3. **Why a firm might trust our check:** the rules come from a qualified accountant, and we show what failed. Claude's pushback: no firm has said so, and today only this repo shows it.
+4. **What writing both the questions and the answers can hide:** how real people ask, and work we never thought of.
+5. **When I would refuse to loosen a check:** if I couldn't read the replies, and until someone else has looked.
+
+**Biggest unknowns:** how real firms word their questions, which jobs we never thought of, and whether any firm cares about our check.
+
 ## Assumed by Claude
 
 - The screen check proves that the tool asks for the right screen. Only the manual pass shows that an app draws it.
 - The eval asks one model, Claude Sonnet 5.5, the one the product uses. ChatGPT's own model is checked only by hand.
 - GitHub's email about a failed run is the weekly alarm.
 - My words above have their spelling fixed, and small words such as "the" and "a" added, only.
+- The production firm-to-firm failures are an out-of-date check: the second firm's name and ID were read, and it is not the other rehearsal firm.
+- "Every makes sense" confirms the five interview lines as written.
+
+## Reflection
+
+*(23 December 2026. Picked by me from options worded by Claude.)*
+
+1. **What I learned:** More than 2,500 passing tests missed a title nobody could read. I found out only when we typed seven lines into the real apps. And a check can be wrong too: ours blocked a true answer, and we had to read the replies before changing it.
+2. **What was hard, and how I got past it:** Deciding whether to loosen a safety check right after it blocked us. I got past it by allowing only the one true case.
+3. **What I will learn next:** By 15 January 2027 I will list 10 jobs firms do at month end that our 40 questions never ask about.

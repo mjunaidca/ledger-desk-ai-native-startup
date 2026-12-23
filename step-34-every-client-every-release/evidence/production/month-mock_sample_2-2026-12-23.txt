@@ -1,0 +1,40 @@
++   0s Ledger Desk, https://ledger-desk-prod.mr-junaid-ca.workers.dev, client mock_sample_2, month 2026-11
++   8s firm: Rehearsal Firm 1 (CA & CPA practice, AI-played)
++   9s spent before the run: $0.090297 of a $1.00 budget
++   9s PASS the owner cannot start a month (403 Your role cannot do this.)
++  10s PASS the preparer starts the month (202 {"started":true,"workflowId":"close-svLFhXiXgKPBnPCMFUk8Hf7TjMLyeFFj-mock_sample_2-2026-11-32"})
++  12s month: started / waiting for nothing
++  43s month: waiting_signature / waiting for signature
++  50s answered line:L4: "The line of 2026-11-03 for 87.50 sits in holding account 14900. Which account do" -> Proposed as prop_622, waiting for the reviewer's own approval. Nothing is posted until then.
++  60s month: waiting_approval / waiting for approval
++  67s PASS the preparer cannot approve with the reviewer's link (LEDGER DESK Nothing to decide on this page This link was made for another reviewer. Approve with your passkey)
++  81s PASS the reviewer approves with a passkey touch, and the case file says so (1 items, by the reviewer)
++  85s PASS the same approval a second time does nothing (LEDGER DESK Nothing to decide on this page This link was already used, or the month has moved on. There is nothing more to do here; the home page shows the mont)
++  96s month: waiting_signature / waiting for signature
++  98s left here on purpose: proved, and waiting for the reviewer to sign
++  98s PASS the month is proved and waits for the signature
++  98s entries approved in this run: true
++  98s case file, in order:
++  98s   observed episode: {"by":"WjD8R1hsxlzTgVFNChTqhHG5Q82Ss4jT","action":"started-by"}
++  98s   reported claim: {"asOf":"2026-11-30","recon":"R01","account":"10100","balance":"18550.40","document":"sample-R01","pulledAt":"2026-11-30T10:00:00.000Z","fingerprint":"sha256:sa
++  98s   reported claim: {"asOf":"2026-11-30","recon":"R03","account":"21100","balance":"-990.10","document":"sample-R03","pulledAt":"2026-11-30T10:00:00.000Z","fingerprint":"sha256:sam
++  98s   reported claim: {"asOf":"2026-11-30","recon":"R04","account":"27100","balance":"-9000.00","document":"sample-R04","pulledAt":"2026-11-30T10:00:00.000Z","fingerprint":"sha256:sa
++  98s   reported claim: {"asOf":"2026-11-30","recon":"R05","account":"14100","balance":"310.25","document":"sample-R05","pulledAt":"2026-11-30T10:00:00.000Z","fingerprint":"sha256:samp
++  98s   reported claim: {"asOf":"2026-11-30","recon":"R06","account":"14200","balance":"500.00","document":"sample-R06","pulledAt":"2026-11-30T10:00:00.000Z","fingerprint":"sha256:samp
++  98s   reported claim: {"asOf":"2026-11-30","recon":"R07","account":"14000","balance":"0.00","document":"sample-R07","pulledAt":"2026-11-30T10:00:00.000Z","fingerprint":"sha256:sample
++  98s   reported claim: {"asOf":"2026-11-30","recon":"R08","account":"23100","balance":"-1200.00","document":"sample-R08","pulledAt":"2026-11-30T10:00:00.000Z","fingerprint":"sha256:sa
++  98s   reported claim: {"asOf":"2026-11-30","recon":"R09","account":"24100","balance":"-388.15","document":"sample-R09","pulledAt":"2026-11-30T10:00:00.000Z","fingerprint":"sha256:sam
++  98s   reported claim: {"asOf":"2026-11-30","recon":"R10","account":"11000","balance":"6400.00","document":"sample-R10","pulledAt":"2026-11-30T10:00:00.000Z","fingerprint":"sha256:sam
++  98s   reported claim: {"asOf":"2026-11-30","recon":"R11","account":"20000","balance":"-2150.00","document":"sample-R11","pulledAt":"2026-11-30T10:00:00.000Z","fingerprint":"sha256:sa
++  98s   reported claim: {"asOf":"2026-11-30","recon":"R18","account":"39000","balance":"0.00","document":"sample-R18","pulledAt":"2026-11-30T10:00:00.000Z","fingerprint":"sha256:sample
++  98s   reported claim: {"asOf":"2026-11-30","recon":"R27","account":"journal-register","balance":"0.00","document":"sample-R27","pulledAt":"2026-11-30T10:00:00.000Z","fingerprint":"sh
++  98s   observed episode: {"step":"read-books","readAt":"2026-12-23T14:57:30.355Z","adapter":"native-postgres","figures":"observed","accounts":15,"fingerprint":"sha256:dee99a31703d0cfe26
++  98s   observed episode: {"open":[{"recon":"R01","status":"break","account":"10100","difference":"-420.00"},{"recon":"R03","status":"break","account":"21100","difference":"50.00"}],"ste
++  98s   inferred claim: {"said":"Not agreed: R01 account 10100: books 17830.40 (observed, read 2026-12-23T14:57:30.957Z), document 18550.40 as of 2026-11-30 (observed, pulled 2026-11-3
++  98s   reported claim: {"action":"entry-arrived","proposalId":"prop_622"}
++  98s   observed episode: {"batch":[],"action":"approval-requested","exceptions":["prop_622"]}
++  98s   confirmed episode: {"by":"TPaGr9WoTjtXsh3UArOtOyF5c7R4zinG","what":"exception","items":["prop_622"],"action":"approved"}
++  98s   observed decision: {"action":"post","proposalId":"prop_622","payloadHash":"sha256:95e5f00b6f4f1526da150d63055b529ca492937936a70abefae061dd1cb1f7cb"}
++  98s   observed episode: {"action":"posted","proposalId":"prop_622"}
++  98s spent after the run: $0.115581; this run's model calls cost $0.025284 (the firm's own count, at the model's list price)
++  99s all passed, in 99 s

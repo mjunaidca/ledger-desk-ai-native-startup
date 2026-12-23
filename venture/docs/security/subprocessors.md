@@ -4,7 +4,7 @@
 
 ## Used for every firm
 
-Two of Cloudflare's jobs below, the numbers behind search and the privacy filter's container, run on our test service only today.
+All of Cloudflare's jobs below run on the live service. The numbers behind search and the privacy filter's container joined it on 23 December 2026, with made-up firms only.
 
 | Company | What it does for us | What it sees | Terms and security pages |
 | --- | --- | --- | --- |

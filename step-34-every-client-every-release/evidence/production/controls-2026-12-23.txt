@@ -1,0 +1,9 @@
+ok    the owner reads /api/v1/activity: 200, 9934 characters, rows: 50
+      kinds: entered; searched; decide_exception; read; month; sign_workpaper; key_cancelled; key_made
+ok    no email address in it
+ok    the reviewer gets nothing from it: 403
+ok    the owner reads /api/v1/access: 200, 70 characters, list made: false
+      kinds: 
+ok    no email address in it
+ok    the reviewer gets nothing from it: 403
+0 wrong

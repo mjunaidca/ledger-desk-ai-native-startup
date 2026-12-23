@@ -1,0 +1,92 @@
+Wed Dec 23 14:54:32 UTC 2026
+├  Build
+│  Delegating to Wrangler
+All checks passed on 21052f6.
+[custom build] Running: npm --prefix web run build && node scripts/build-stamp.mjs web/dist/build.txt
+[custom build] 
+[custom build] > build
+[custom build] > vite build
+[custom build] 
+[custom build] 
+[custom build] vite v8.4.2 building client environment for production...
+[custom build] 
+[custom build] transforming...
+[custom build] 
+[custom build] ✓ 255 modules transformed.
+[custom build] 
+[custom build] rendering chunks...
+[custom build] 
+[custom build] computing gzip size...
+[custom build] 
+[custom build] dist/index.html                   0.39 kB │ gzip:   0.26 kB
+[custom build] dist/assets/index-BpmK__i4.css   27.20 kB │ gzip:   5.90 kB
+[custom build] dist/assets/index-B48Xq9On.js   363.32 kB │ gzip: 112.88 kB
+[custom build] 
+[custom build] 
+[custom build] ✓ built in 173ms
+[custom build] 
+All checks passed on 21052f6.
+◆  Build complete
+│
+├  Deploy
+├ Preparing filter for Cloudflare Containers
+│   registry.cloudflare.com/4844ee57c7d1a433de18e151ee140bc3/ledger-desk-privacy-filter@sha256:2a6c40ac2c0fb65c94fc614c72bf7b24cdf3bf9f4b1b46000ead80626fcdc856
+│
+├ filter is ready to run
+│   registry.cloudflare.com/4844ee57c7d1a433de18e151ee140bc3/ledger-desk-privacy-filter@sha256:2a6c40ac2c0fb65c94fc614c72bf7b24cdf3bf9f4b1b46000ead80626fcdc856
+│
+│  🌀 Building list of assets...
+│  ✨ Read 6 files from the assets directory ~/Documents/code/mjunaidca/learn-ai-native-startup/.claude/worktrees/step-34/venture/product/.cloudflare/output/v1/workers/default/assets
+│  🌀 Starting asset upload...
+│  🌀 Found 4 new or modified static assets to upload. Proceeding with upload...
+│  + /build.txt
+│  + /assets/index-B48Xq9On.js
+│  + /index.html
+│  + /assets/index-BpmK__i4.css
+│  Uploaded 1 of 4 assets
+│  Uploaded 2 of 4 assets
+│  Uploaded 4 of 4 assets
+│  ✨ Success! Uploaded 4 files (1.77 sec)
+│
+│  Total Upload: 8475.18 KiB / gzip: 1755.55 KiB
+│
+│  Durable Object exports reconciliation:
+│    Created: PrivacyFilter
+│
+│  Worker Startup Time: 453 ms
+│  Your Worker has access to the following bindings:
+│  Binding                                                                          Resource                  
+│  env.CLOSE_WORKER (CloseWorker, defined in ledger-desk-prod)                      Durable Object            
+│  env.COORDINATOR (FirmCoordinator, defined in ledger-desk-prod)                   Durable Object            
+│  env.PRIVACY_FILTER_CONTAINER (PrivacyFilter, defined in ledger-desk-prod)        Durable Object            
+│  env.MONTHLY_CLOSE (MonthlyClose (defined in ledger-desk-prod))                   Workflow                  
+│  env.DOCUMENT_INGEST (DocumentIngest (defined in ledger-desk-prod))               Workflow                  
+│  env.MONTH_EVENTS (inherited)                                                     Queue                     
+│  env.RECORDS_DB (9c56ede873c346be8cc09d6fcbb0b055)                                Hyperdrive Config         
+│  env.AUTH_DB (a716f3d00a1c4bb8b4176566c7d936bb)                                   Hyperdrive Config         
+│  env.EVIDENCE (ledger-desk-prod-evidence)                                         R2 Bucket                 
+│  env.AI                                                                           AI                        
+│  env.APP_ORIGIN ("https://ledger-desk-prod.mr-junaid-ca...")                      Environment Variable      
+│  env.MONTH_MODEL ("live")                                                         Environment Variable      
+│  env.MONTH_BUDGET_USD ("1.00")                                                    Environment Variable      
+│  env.LIVE_MODEL ("claude-sonnet-5-5")                                             Environment Variable      
+│  env.AI_GATEWAY ("ledger-desk-prod")                                              Environment Variable      
+│  env.BETTER_AUTH_SECRET ("(hidden)")                                              Secret                    
+│  env.LINK_SECRET ("(hidden)")                                                     Secret                    
+│  env.FIRM_OWNERS ("(hidden)")                                                     Secret                    
+│  env.ANTHROPIC_API_KEY ("(hidden)")                                               Secret                    
+│
+│  The following containers are available:
+│  - PrivacyFilter (durable_object)
+│
+│  Uploaded ledger-desk-prod (25.00 sec)
+│  Deployed ledger-desk-prod triggers (5.34 sec)
+│    https://ledger-desk-prod.mr-junaid-ca.workers.dev
+│    schedule: 0 12,18 * * *
+│    schedule: 0 3 * * *
+│    Producer for month-events-prod
+│    Consumer for month-events-prod
+│    workflow: monthly-close-prod
+│    workflow: document-ingest-prod
+│  Current Version ID: 93d8249d-760a-4626-8f5c-ab496aef60e2
+◆  Deploy complete

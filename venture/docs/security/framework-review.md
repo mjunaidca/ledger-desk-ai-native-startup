@@ -1,6 +1,6 @@
 # SOC 2: where Ledger Desk stands
 
-*Drafted by Claude, confirmed by the founder on 23 December 2026. The framework is the founder's pick. **This is preparation. It is not a SOC 2 report, not a certification and not a legal opinion.** Nobody outside Ledger Desk has examined us, and we must not tell a buyer that we "have" SOC 2 or are "compliant".*
+*Drafted by Claude, confirmed by the founder on 23 December 2026. The framework is the founder's pick. **This is preparation. It is not a SOC 2 report, not a certification and not a legal opinion.** Step 33's controls went into the live service later that day, with step 34's release; "built, not live" below was written before that. Nobody outside Ledger Desk has examined us, and we must not tell a buyer that we "have" SOC 2 or are "compliant".*
 
 ## What SOC 2 is
 
