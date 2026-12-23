@@ -781,3 +781,25 @@ Assumed by Claude (10 December 2026, about 15:36 UTC, the five step 12 rows date
 
 - "Add email later" is read as a second step at sign-in by email, not as emailing the monthly list.
 - The "what would change it" column is Claude's; my quoted words have their spelling fixed only.
+
+
+## 23 December 2026: step 34, every client, every release
+
+| Date | Decision | Options considered | Who decided | Why | Evidence | What would change it |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-23 | Step 34 main decision, what stops a release. First pick: the UI and the tools not getting called. **Final pick: fewer than 38 of 40 right stops it, and so does a single miss on another firm's data or on approvals.** Claude's three points are added, so a person must also have seen the screens open in each app | For the first pick I gave one option, not two. For the final pick: a, any miss; b, this; c, fewer than 36, with the same two never-miss rules; d, my first pick with a number | Me, both picks; the options were worded by Claude. Claude argued that it is silent on another company's data and false approvals, gives no number of misses, and that this test can't see whether a screen is drawn | No reason given for this pick; on the failure that loses a firm I said the UI not appearing "will ruin the experience". Final pick: Claude's points "make sense" | `step-34-every-client-every-release/NOTES.md`; `venture/product/evals/connector/gate.json`; `venture/product/scripts/release-gate.mjs` | The score of the first real runs |
+| 2026-12-23 | Step 34: production gets the privacy filter and the merged updates, and the scheduled check then covers search too. The filter is left to sleep when quiet | a, release both to production first; b, leave the search questions out of the scheduled check for now | Me: a. Claude had picked b | "So it runs as step requires and costs nothing as it's not awake" | `venture/product/docs/privacy-filter-eval.md` (costs) | Real firms being refused while the filter wakes |
+| 2026-12-23 | Step 34: up to $5 for test runs with the real model | Not a choice between options | Me | Not given | The run reports | The $5 being spent |
+| 2026-12-23 | Step 34: how to fix the four misses of the first real run | Per miss: the tool's words, our code, or the expected answer. a, all four as Claude proposed; b, some of them differently | Me: a ("fix"), accepting Claude's proposal | Not given | `step-34-every-client-every-release/evidence/connector-eval-2026-12-23-first.md` | The next run missing the same questions |
+| 2026-12-23 | Step 34: oracle answer 8 names the fuel supplier and the product does not | a, the product is right to say only what the books hold, and we note the gap; b, add the supplier to the sample's books | Me: a, which was also Claude's pick | "a looks sensible" | `step-34-every-client-every-release/evidence/oracle-tools-2026-12-23.md` | A real firm's books holding a supplier that the answer leaves out |
+| 2026-12-23 | Step 34: which browser looks at the product | Claude in Chrome; Playwright; Chrome DevTools for agents | Me, for the AI apps: "use claude in chrome where needed". Claude had already used Playwright for our own pages and the colour check | Not given | `venture/product/docs/client-matrix.md`, `venture/product/docs/verification/browser/` | A page that Claude in Chrome may not open, as with the Start form |
+| 2026-12-23 | Step 34: the first document search after ten quiet minutes is refused while the filter wakes | a, leave it for this release; b, wake the filter as soon as someone asks anything; c, keep it awake, about $28 a month | Me: a, which was also Claude's pick | "No real firm uses it yet" (Claude's reason, which I kept) | `venture/product/docs/client-matrix.md`, line 7 | A real firm being refused |
+| 2026-12-23 | Step 34: ChatGPT gives the bank figures without saying the 420.00 looks entered twice | a, count it as a pass and note it; b, make the tool's wording clearer and retest | Me: a, which was also Claude's pick | "Nothing in it is wrong" (Claude's reason, which I kept) | `venture/product/docs/client-matrix.md`, line 3 | A person missing a payment entered twice because of it |
+
+### Assumed by Claude (step 34 rows)
+
+- "UI and tools not getting called?" was read as my first pick for what stops a release.
+- My quoted reasons have their spelling fixed only.
+- "Add your points to stop release" was read as adding all three, so the look inside each app became part of the gate.
+- "fix" was read as option a, all four fixes as proposed.
+- Oracle answer 8 was picked before Claude found that the sample's own loader drops the supplier and the date. Claude told the founder afterwards, and left the pick as it was.

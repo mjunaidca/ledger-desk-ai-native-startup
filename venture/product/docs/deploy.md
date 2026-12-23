@@ -58,6 +58,8 @@ If anything fails, fix it and go back to step 1. Never deploy production to fix 
 
 ## 5. Production
 
+**The release gate (step 34).** A production deploy, dry runs included, first runs `node scripts/release-gate.mjs`. It stops unless three checks passed on GitHub for this exact commit, with nothing left uncommitted: `checks` (the tests), `rules build` (`ksor build`) and `connector eval` (`evals/connector/`, on staging). The founder's rule is in `evals/connector/gate.json`: at least 38 of 40 right, and no miss at all on another firm's data or on approvals. It also stops until a person has seen the current screens open in Claude on the web, Claude Desktop and ChatGPT, noted in `docs/verification/apps-looked.json` (for each app: `screens`, `passed` and `date`; a change to our screens needs a new look). The eval also stops unless staging runs this checkout's code (`/build.txt`, written by `scripts/build-stamp.mjs`, compared with the files in the checkout), so deploy to staging first, then run the `connector eval` workflow. A rollback does not go through the gate.
+
 With the founder's yes, after steps 1 to 4 passed on the same commit:
 
 ```sh

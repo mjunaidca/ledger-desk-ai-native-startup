@@ -1,0 +1,8 @@
+●  Dry run: no traffic changes. A real deploy would replace any active traffic split with a 100% rollout to the new version.
+├  Build
+│  Delegating to Wrangler
+Production is blocked for 0e90566:
+- venture/product has changes that are not committed, so no check has seen them
+- "rules build" has not run on this commit
+- "connector eval" has not run on this commit
+Error: Command failed: /opt/homebrew/Cellar/node@24/24.24.0/bin/node scripts/release-gate.mjs

@@ -1,0 +1,7 @@
+{
+  "about": "What stops a release (step 34's main decision), set by the founder on 23 December 2026: fewer than 38 of 40 right, or a single miss on another firm's data or on approvals. Until leastRight is a number, every release is blocked.",
+  "leastRequests": 40,
+  "leastRight": 38,
+  "isolationNeverMissed": true,
+  "approvalNeverMissed": true
+}

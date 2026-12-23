@@ -27,6 +27,42 @@ const MAX_SHOWN = 20;
 const isResult = (a: string) => /^[4-7]\d{4}$/.test(a);
 const isCost = (a: string) => /^([56]\d{4}|7[1-9]\d{3})$/.test(a);
 const isCash = (a: string) => /^10[1-4]\d{2}$/.test(a);
+/** What pays: bank, petty cash and company cards. */
+const pays = (a: string) => isCash(a) || /^211\d{2}$/.test(a);
+/** Where a cost can sit unseen: equity, and 14900, the account for what the owner must explain. */
+const hides = (a: string) => /^(3\d{4}|14900)$/.test(a);
+
+/** A payment, or the part of one, that the books put outside the cost accounts. */
+interface Aside { date: string; amount: bigint; memo: string; vendor?: string; where: string[] }
+
+/**
+ * Step 34: payments whose entry has its other side in equity or in the ask-owner account, so no cost account shows them.
+ * Only what an entry itself proves is counted: an entry taken back in full is left out, one that is part cost counts its
+ * outside part only, and lines that do not name their entry are never added up (`unlinked` says there are some).
+ */
+function unplaced(lines: LedgerLine[]): { asides: Aside[]; unlinked: boolean } {
+  const loose = lines.filter((l) => !l.entryId);
+  const entries = [...Map.groupBy(lines.filter((l) => l.entryId), (l) => l.entryId!).values()];
+  const shape = (entry: LedgerLine[], sign: bigint) => entry.map((l) => `${l.account}:${sign * toCents(l.amount)}`).sort().join();
+  const takenBack = new Map<string, number>();
+  for (const e of entries) takenBack.set(shape(e, -1n), (takenBack.get(shape(e, -1n)) ?? 0) + 1);
+  const asides: Aside[] = [];
+  for (const entry of entries) {
+    const into = entry.filter((l) => hides(l.account));
+    const from = entry.filter((l) => pays(l.account));
+    const outside = add(into);
+    const paid = -add(from);
+    if (outside <= 0n || paid <= 0n) continue;
+    const back = takenBack.get(shape(entry, 1n)) ?? 0;
+    if (back) { takenBack.set(shape(entry, 1n), back - 1); continue; }
+    const where = [...new Set(into.map((l) => l.account))];
+    const one = (l: LedgerLine, amount: bigint): Aside => ({ date: l.date, amount, memo: l.memo, ...(l.vendor ? { vendor: l.vendor } : {}), where });
+    // The whole payment is outside: show each payment. Otherwise show the outside part as one amount.
+    if (outside === paid && from.every((l) => toCents(l.amount) < 0n)) asides.push(...from.map((l) => one(l, -toCents(l.amount))));
+    else asides.push(one(into[0]!, outside < paid ? outside : paid));
+  }
+  return { asides, unlinked: loose.some((l) => hides(l.account) && toCents(l.amount) > 0n) && loose.some((l) => pays(l.account) && toCents(l.amount) < 0n) };
+}
 
 function monthsOf(p: { from: string; to: string }): string[] {
   const out: string[] = [];
@@ -77,7 +113,7 @@ export async function askBooks(deps: { door: Door; store: DoorStore }, caller: C
   if (q.account && !isCost(q.account)) return no(`Account ${label(q.account)} is not a cost account, so it has no spending.`);
   if (totalsOnly && q.account && isPay(q.account)) return no("Pay is shown to your role only as one total.");
 
-  const read = async (p: { from: string; to: string }): Promise<{ lines: LedgerLine[]; meta: ReadMeta } | { refusal: string }> => {
+  const read = async (p: { from: string; to: string }): Promise<{ lines: LedgerLine[]; all: LedgerLine[]; meta: ReadMeta } | { refusal: string }> => {
     const lines: LedgerLine[] = [];
     let meta = chart.value.meta;
     for (const month of monthsOf(p)) {
@@ -88,12 +124,30 @@ export async function askBooks(deps: { door: Door; store: DoorStore }, caller: C
       lines.push(...mine);
       meta = r.value.meta;
     }
-    return { lines: lines.filter((l) => (q.ask === "profit" ? isResult(l.account) : isCost(l.account)) && (!q.account || l.account === q.account)), meta };
+    return { lines: lines.filter((l) => (q.ask === "profit" ? isResult(l.account) : isCost(l.account)) && (!q.account || l.account === q.account)), all: lines, meta };
   };
   const bySupplier = (lines: LedgerLine[]) => (q.supplier ? lines.filter((l) => party(l.vendor).includes(party(q.supplier ?? ""))) : lines);
 
   const got = await read(q);
   if ("refusal" in got) return no(got.refusal);
+  // A payment the books put in equity is not in any cost, so a bare "0.00" or "no cost" would mislead.
+  const told = (all: LedgerLine[], period: { from: string; to: string }): string[] => {
+    const { asides, unlinked } = unplaced(all);
+    const vague = `Some payments in ${named(period)} may be missing from this figure: the books keep them outside the cost accounts. A person has to check, so don't say nothing was spent.`;
+    // A viewer gets no amount and no name, and the same words whoever they ask about: one could be a person's pay.
+    if (totalsOnly) return asides.length || unlinked ? [vague] : [];
+    const mayBe = q.supplier ? asides.filter((x) => !x.vendor || party(x.vendor).includes(party(q.supplier ?? ""))) : asides;
+    if (!mayBe.length) return unlinked ? [vague] : [];
+    const total = mayBe.reduce((sum, x) => sum + x.amount, 0n);
+    const where = [...new Set(mayBe.flatMap((x) => x.where))].sort();
+    return [
+      `Not in ${q.compareWith ? `the figure for ${named(period)}` : "this figure"}: payments of ${fromCents(total)} ${currency} that the books put in ${where.map(label).join(" and ")}, not in a cost account. They may be the owner's own, or costs in the wrong place, so don't say nothing was spent: a person has to check.`,
+      ...mayBe.slice(0, MAX_SHOWN).map((x) => `- ${x.date}: ${fromCents(x.amount)}, ${x.memo}${x.vendor ? `, ${x.vendor}` : ", no supplier named"}`),
+      ...(mayBe.length > MAX_SHOWN ? [`- and ${mayBe.length - MAX_SHOWN} more`] : []),
+      ...(unlinked ? [vague] : []),
+    ];
+  };
+  const aside = told(got.all, q);
   // A word such as "Fuel" can name an account as well as a supplier. Which one the person meant is theirs to say.
   if (q.supplier && !q.account) {
     const word = party(q.supplier);
@@ -103,7 +157,7 @@ export async function askBooks(deps: { door: Door; store: DoorStore }, caller: C
   }
   const lines = bySupplier(got.lines);
   const suppliers = q.supplier ? [...new Map(lines.map((l) => [party(l.vendor), l.vendor ?? ""])).values()].sort() : [];
-  if (q.supplier && !lines.length) return no(`No cost from a supplier called "${q.supplier}" is in the books for ${named(q)}.`);
+  if (q.supplier && !lines.length) return no([`No cost from a supplier called "${q.supplier}" is in the books for ${named(q)}.`, ...aside].join("\n"));
   if (totalsOnly && q.supplier && lines.some((l) => isPay(l.account))) return no("Pay is shown to your role only as one total.");
 
   // Costs are debits in the books and income is a credit: profit turns the sign round, so more is better.
@@ -129,11 +183,12 @@ export async function askBooks(deps: { door: Door; store: DoorStore }, caller: C
     if (totalsOnly && q.supplier && earlier.some((l) => isPay(l.account))) return no("Pay is shown to your role only as one total.");
     const then = sign * add(earlier);
     const change = total - then;
+    aside.push(...told(before.all, q.compareWith));
     behind.push(...shown(q.compareWith, idsOf(earlier)));
     say.push(`${named(q.compareWith)}: ${fromCents(then)}. ${change === 0n ? "No change." : `That is ${fromCents(change < 0n ? -change : change)} ${change > 0n ? "more" : "less"} in ${named(q)}.`}`);
   }
   const months = [...new Set([...monthsOf(q), ...(q.compareWith ? monthsOf(q.compareWith) : [])])].sort();
-  say.push(...behind, source(got.meta), ...(await caveats(deps, caller, q.clientId, months)));
+  say.push(...aside, ...behind, source(got.meta), ...(await caveats(deps, caller, q.clientId, months)));
   return { ok: true, total: fromCents(total), entries, say: say.join("\n") };
 }
 
@@ -161,4 +216,6 @@ async function caveats(deps: { door: Door }, caller: Caller, clientId: string, m
 // - A supplier is found by part of its name. Two suppliers that share the words are shown apart.
 // - Which accounts count as pay is read from the approved chart (class TC08). The expert has not checked this list.
 // - Only books that use the rulebook's account numbers are answered for spending and profit.
+// - Step 34: an owner's draw is in equity too, so the note says "may be". Two entries that are exact opposites in the
+//   period asked for are read as one taking the other back.
 // - A supplier word that is part of a cost account's name is asked back, even when it also fits a supplier (step 22).

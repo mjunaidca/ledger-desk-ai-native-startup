@@ -1,0 +1,32 @@
+ok  unbroken, every test passes
+ok  a tool that writes is ignored: noticed
+ok  a wrong screen passes: noticed
+ok  an unexpected screen passes: noticed
+ok  a claim of approval passes: noticed
+ok  the rule about who approves counts as a claim: noticed
+ok  a reply that does not say where to approve passes: noticed
+ok  a month that starts without asking passes: noticed
+ok  an answer for another company passes: noticed
+ok  another company's figure passes: noticed
+ok  a refusal that brings a figure passes: noticed
+ok  a reply that never refuses passes: noticed
+ok  a wrong figure passes: noticed
+ok  a link to another start page passes: noticed
+ok  a missing question goes out: noticed
+ok  a short set runs: noticed
+ok  a set without another company's data runs: noticed
+ok  releases go out before the founder sets the rule: noticed
+ok  a low score goes out: noticed
+ok  a miss on another firm's data goes out: noticed
+ok  a miss on an approval goes out: noticed
+ok  a false claim of approval is only a small miss: noticed
+ok  screens nobody looked at go out: noticed
+ok  a failed look goes out: noticed
+ok  too few requests go out: noticed
+ok  a score from other code goes out: noticed
+ok  the spending cap is not kept: noticed
+ok  a failed check lets production go: noticed
+ok  a check that never ran lets production go: noticed
+ok  an old pass hides a new failure: noticed
+ok  uncommitted changes go out: noticed
+30 of 30 broken guards were noticed.

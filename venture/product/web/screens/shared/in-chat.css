@@ -1,0 +1,7 @@
+/* Step 34: the page behind the two in-chat screens. The app sends its text colour and its background together, so both are
+   used together; one without the other put light text on our white page in Claude's dark mode (23 December 2026).
+   When the app sends no colours, both come from our own set for its theme. */
+body {
+  background: var(--color-background-primary, var(--background));
+  color: var(--color-text-primary, var(--foreground));
+}

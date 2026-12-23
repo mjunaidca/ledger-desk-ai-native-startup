@@ -235,7 +235,7 @@ const STOPPED_BECAUSE: Record<string, string> = {
 
 export const startMonth = define({
   name: "start_month",
-  description: "Start one assigned client's month. Its Workflow then reads the books, proves the twelve balances, and asks the firm's reviewer for approval by signed link. Starting posts nothing, and the chat never posts. Use what_needs_me later to see how it stands.",
+  description: "Start one assigned client's month, only when the person asks to start it. Never for \"post\", \"approve\" or \"sign\": a person does those on Ledger Desk's own page, and what_needs_me gives the link. Its Workflow then reads the books, proves the twelve balances, and asks the firm's reviewer for approval by signed link. Starting posts nothing, and the chat never posts. Use what_needs_me later to see how it stands.",
   input: Month,
   readOnly: false,
   async run(ctx, args) {

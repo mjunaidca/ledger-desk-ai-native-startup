@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import { bindings, defineConfig, defineContainer, exports, triggers } from "cf/config";
 
 // Ledger Desk product Worker. Ported from wrangler.jsonc with `cf migrate` on 10 December 2026.
@@ -35,6 +36,8 @@ const PRODUCTION = {
 export default defineConfig(({ mode }) => {
   const production = mode === "production";
   if (production && !(PRODUCTION.records && PRODUCTION.auth)) throw new Error("Production's Hyperdrive IDs are not set in cloudflare.config.ts yet (scripts/prod-setup.sh prints them). Nothing was deployed.");
+  // Step 34: no production deploy unless GitHub's tests, rules build and connector eval passed on this exact commit.
+  if (production) execFileSync(process.execPath, ["scripts/release-gate.mjs"], { cwd: new URL(".", import.meta.url).pathname, stdio: "inherit" });
   // Production has exactly staging's shape; only its names and its database differ.
   const live = mode === "staging" || production;
   const TARGET = production ? PRODUCTION : STAGING;

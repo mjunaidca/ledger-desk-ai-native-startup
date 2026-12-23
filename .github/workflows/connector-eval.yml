@@ -1,0 +1,85 @@
+# Step 34: does the connector still work the way a person at a firm needs, asked through a real model?
+# - Every change to the product or the rules: the rules build, the eval's own tests, then the eval set on STAGING.
+# - Every Monday: the eval set on PRODUCTION as a made-up rehearsal firm, so a change in a model or an app shows up.
+# A production deploy needs "rules build" and "connector eval" green on its commit (venture/product/scripts/release-gate.mjs).
+# It spends money on the Claude API: CONNECTOR_MAX_USD is the most one run may spend.
+name: connector eval
+
+on:
+  push:
+    branches: [main]
+    paths: [venture/product/**, venture/ksor/**, .github/workflows/connector-eval.yml]
+  pull_request:
+    paths: [venture/product/**, venture/ksor/**, .github/workflows/connector-eval.yml]
+  workflow_dispatch:
+  schedule:
+    - cron: "0 3 * * 1" # Mondays, 03:00 UTC
+
+permissions:
+  contents: read
+
+jobs:
+  rules:
+    name: rules build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults: { run: { working-directory: venture/ksor } }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24, cache: npm, cache-dependency-path: venture/ksor/package-lock.json }
+      - run: npm ci --ignore-scripts
+      # The build fails on a malformed or unapproved rule. Its ID must also be the committed one, so a rule that changed
+      # without a new build never reaches the worker or the search.
+      - name: ksor build
+        run: |
+          id() { node -p 'JSON.parse(require("fs").readFileSync("build.lock.json", "utf8")).build_id'; }
+          kept="$(id)"
+          npx ksor build
+          [ "$kept" = "$(id)" ] || { echo "The rules changed and build.lock.json was not built again and committed."; exit 1; }
+
+  eval:
+    # The weekly run has its own name, so a pass on production never stands in for a miss on staging in the release gate.
+    name: ${{ github.event_name == 'schedule' && 'weekly production eval' || 'connector eval' }}
+    needs: rules
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    # A pull request from someone else's fork gets no keys, so it is not run there.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    # One run at a time on each connector: the privacy filter refused some of nine messages sent at once (step 32).
+    concurrency: { group: "connector-${{ github.event_name == 'schedule' && 'production' || 'staging' }}" }
+    defaults: { run: { working-directory: venture/product } }
+    env:
+      LD_TARGET: ${{ github.event_name == 'schedule' && 'production' || 'staging' }}
+      CONNECTOR_MAX_USD: "1.5"
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24, cache: npm, cache-dependency-path: venture/product/package-lock.json }
+      - run: npm ci
+      - name: The eval's own tests (no key)
+        run: npm run test:connector-eval
+      - name: Ask the connector
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          EVAL_ACCOUNTS: ${{ github.event_name == 'schedule' && secrets.EVAL_ACCOUNTS_PRODUCTION || secrets.EVAL_ACCOUNTS_STAGING }}
+        run: |
+          [ -n "$ANTHROPIC_API_KEY" ] && [ -n "$EVAL_ACCOUNTS" ] || { echo "The keys are not set in the repository's secrets."; exit 1; }
+          # The account is JSON, so its password is hidden from the log on its own too.
+          node -e 'for (const a of Object.values(JSON.parse(process.env.EVAL_ACCOUNTS))) console.log("::add-mask::" + a.password)'
+          umask 077
+          printf '%s' "$EVAL_ACCOUNTS" > ".$([ "$LD_TARGET" = production ] && echo prod || echo staging)-test-accounts.json"
+          # Promptfoo ends with an error when any request misses; whether a miss blocks is the report's question.
+          bash evals/connector/run.sh "$RUNNER_TEMP/run.json" || true
+      - name: Report, and stop the release if it must be
+        run: node evals/connector/report.mjs "$RUNNER_TEMP/run.json" "$RUNNER_TEMP/report.md"
+      - if: always()
+        run: cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY" || true
+      - if: always()
+        uses: actions/upload-artifact@v5
+        with: { name: connector-eval-report, path: "${{ runner.temp }}/report.md", if-no-files-found: ignore }
+
+# Assumed by Claude:
+# - GitHub emails the owner when a scheduled run fails; that is the weekly alarm.
+# - The report holds only made-up firms' answers, so it may be public with the repository.
+# - Mondays 03:00 UTC is Claude's pick; the step asks only for "weekly".

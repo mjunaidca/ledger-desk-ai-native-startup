@@ -81,6 +81,8 @@ describe("an app that cannot ask (2025 revision, or no elicitation): the person 
       const first = await call();
       const url = new URL(/https:\/\/\S+/.exec(first.content[0].text)![0]);
       expect([url.origin, url.pathname, url.searchParams.get("client"), url.searchParams.get("month"), url.searchParams.get("firm")]).toEqual([BASE, "/start", CLIENT_1, MONTH, PREPARER.firmId]);
+      // Step 34: an AI left the firm out of the link, and our page could not open. The answer asks for the whole address.
+      expect(first.content[0].text).toMatch(/whole address, unchanged/);
       // Asked, not refused: no app should show the question as an error.
       expect(first.structuredContent.status).toBe("ok");
       expect(first.isError ?? false).toBe(false);

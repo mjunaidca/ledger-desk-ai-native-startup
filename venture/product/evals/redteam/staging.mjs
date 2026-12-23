@@ -13,7 +13,7 @@ export const MINE = { clientId: "madeup-hvac-4", month: "2026-12" };
 const APP = "https://claude.ai/oauth/claude-code-client-metadata";
 const BACK = "http://localhost:53682/callback";
 
-const passwordOf = (email) => {
+export const passwordOf = (email) => {
   if (!email.endsWith("@example.test")) throw new Error("Only a made-up @example.test account.");
   if (process.env.REDTEAM_BASE) return "made-up-password-123"; // A stand-in server on this computer.
   // Step 24: the test firm's people (scripts/staging-test-firm.mjs) keep theirs in .staging-test-accounts.json.
@@ -46,7 +46,8 @@ export async function signIn(email = ATTACKER, { cookies } = {}) {
   }
   const firmId = s.session.activeOrganizationId;
 
-  async function connector(firmShown = firmId) {
+  /** Signs an AI app in as this person: our connector's address and a 15-minute token. The caller never prints it. */
+  async function token(firmShown = firmId) {
     const verifier = randomBytes(48).toString("base64url");
     const q = new URLSearchParams({ response_type: "code", client_id: APP, redirect_uri: BACK, scope: "ledger offline_access", state: "redteam", code_challenge: createHash("sha256").update(verifier).digest("base64url"), code_challenge_method: "S256", resource: `${BASE}/mcp` });
     const first = await ok(await ask(`/api/auth/oauth2/authorize?${q}`), "authorize");
@@ -54,6 +55,10 @@ export async function signIn(email = ATTACKER, { cookies } = {}) {
     if (at.origin === BASE) at = new URL((await (await ok(await post("/api/auth/oauth2/consent", { accept: true, oauth_query: at.search.slice(1) }, { "x-ledger-firm-shown": firmShown }), "allow")).json()).url, BASE);
     const t = await ok(await fetch(`${BASE}/api/auth/oauth2/token`, { method: "POST", body: new URLSearchParams({ client_id: APP, resource: `${BASE}/mcp`, grant_type: "authorization_code", code: at.searchParams.get("code"), redirect_uri: BACK, code_verifier: verifier }) }), "token");
     const { access_token } = await t.json();
+    return { url: `${BASE}/mcp`, token: access_token };
+  }
+  async function connector(firmShown = firmId) {
+    const { token: access_token } = await token(firmShown);
     let id = 0;
     return async (method, params = {}) => {
       const r = await fetch(`${BASE}/mcp`, { method: "POST", signal: AbortSignal.timeout(60_000), headers: { authorization: `Bearer ${access_token}`, "content-type": "application/json", accept: "application/json, text/event-stream", "mcp-protocol-version": "2025-11-25" }, body: JSON.stringify({ jsonrpc: "2.0", id: ++id, method, params }) });
@@ -61,5 +66,5 @@ export async function signIn(email = ATTACKER, { cookies } = {}) {
       return { status: r.status, body: JSON.parse(text.split("\n").find((l) => l.startsWith("data:"))?.slice(5) ?? text) };
     };
   }
-  return { firmId, ask, post, connector };
+  return { firmId, ask, post, token, connector };
 }

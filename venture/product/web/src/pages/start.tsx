@@ -38,6 +38,8 @@ export function Start() {
 
   if (session.isPending || !session.data || firms.isPending) return <Shell title="Loading…"><p className="text-sm text-muted-foreground">Checking your sign-in.</p></Shell>;
   if (!good) return <Shell title="Start a month"><Note text="This address names no client and month. Open the link from your chat again." tone="error" /></Shell>;
+  // Step 34: an AI app left the firm out of the link, and the page wrongly said the month was another firm's.
+  if (!q.get("firm")) return <Shell title="Start a month"><Note text="This link is incomplete: it does not say which firm it is for. Ask for the Start link again in your chat, or start the month from the home page." tone="error" /><Button variant="outline" asChild><a href="/">Home</a></Button></Shell>;
   if (!here) return <Shell title="Start a month"><Note text="This month belongs to another firm than the one you are working in. Switch firm on the home page, then open the link again." tone="error" /><Button variant="outline" asChild><a href="/">Home</a></Button></Shell>;
   return (
     <Shell title={`Start ${month} for ${client}?`} description={`Firm: ${firms.data?.find((f) => f.id === active)?.name ?? active}.`}>

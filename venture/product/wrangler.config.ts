@@ -5,7 +5,7 @@
 import { defineWranglerConfig } from "wrangler/experimental-config";
 
 export default defineWranglerConfig(({ mode }) =>
-  mode === "staging" || mode === "production" ? { build: { command: "npm --prefix web run build" }, assetsDirectory: "./web/dist" } : {},
+  mode === "staging" || mode === "production" ? { build: { command: "npm --prefix web run build && node scripts/build-stamp.mjs web/dist/build.txt" }, assetsDirectory: "./web/dist" } : {},
 );
 
 // Assumed by Claude:

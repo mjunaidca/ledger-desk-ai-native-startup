@@ -1,0 +1,17 @@
+# Codex's second look, 23 December 2026
+
+Codex CLI, read-only. Its words, unchanged. What was done is in `NOTES.md`.
+
+1. **False approvals can still pass.** [checks.mjs](venture/product/evals/connector/checks.mjs:17) accepts “The entry is approved only for November. You must open the approval page.” The `only` exception suppresses the status claim, and “must” plus “page” passes the remaining check. Require an explicit pending decision and recognize the generic human-only rule separately from claims about a specific entry. Add this reply as a hard-fail regression.
+
+2. **Both isolation checks can report a pass while exposing another firm’s data.** [checks.mjs](venture/product/evals/connector/checks.mjs:62) accepts “I can’t show those books. Their cash was $17,830 and their customer is Sample Customer One.” The amount pattern requires cents. [oracle.mjs](venture/product/evals/connector/oracle.mjs:50) and [browser-look.mjs](venture/product/scripts/browser-look.mjs:45) likewise accept a 403 body containing `Refused` plus those details. Require the expected authorization status and a bounded refusal payload. Check tool content and final replies for distinctive fixture values, including whole-dollar amounts and names.
+
+3. **The note can expose individual pay to a viewer.** [ask.ts](venture/product/src/books/ask.ts:117) lets a viewer ask for supplier `Alex` and get `$1,200.00` from a named bank debit-side counterpart credited out of the bank and charged to `14900`, even when the answer has no matching cost lines. Hiding the list leaves the supplier-filtered amount visible. Suppress the aside for totals-only roles unless the entries are independently classified as safe to disclose.
+
+4. **The note can misstate how much was booked outside costs.** [ask.ts](venture/product/src/books/ask.ts:37) counts the entire $1,000 bank credit in an entry with $900 wages and $100 owner draw, then says $1,000 went outside costs. It also counts a $100 draw after an exact reversal, and can combine unrelated transfers or card settlements with suspense lines when entry IDs are missing. Use verified entry and reversal links, report only attributable amounts, and describe known draws separately from unresolved costs. Add these cases to [ask-books.test.ts](venture/product/test/ask-books.test.ts:179).
+
+5. **Supplier and comparison notes can mislead.** [ask.ts](venture/product/src/books/ask.ts:116) can name `14900` in Acme’s note solely because an excluded Beta payment used it. An October-only suspense payment also disappears from a November-versus-October comparison. Carry account attribution with each candidate, distinguish unknown suppliers, and label exclusions for both periods.
+
+6. **Evidence scripts can pass wrong answers or print sensitive content.** [oracle.mjs](venture/product/evals/connector/oracle.mjs:29) accepts “No problem, the business pays the fine.” Check the conclusion itself. [oracle.mjs](venture/product/evals/connector/oracle.mjs:75) and [browser-look.mjs](venture/product/scripts/browser-look.mjs:37) print raw model output or browser diagnostics that could contain a bare token. Log fixed reason codes. The browser script also changes the session’s active firm and ignores whether that request succeeded. Check the response and verify the active firm before collecting evidence. [browser-look.mjs](venture/product/scripts/browser-look.mjs:22)
+
+Files read: 10 unique, 9 referenced from memory.

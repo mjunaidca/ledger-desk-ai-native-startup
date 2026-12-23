@@ -1,0 +1,20 @@
+{
+  "Claude on the web": {
+    "screens": "585def60b95865d2",
+    "passed": true,
+    "looked": "2026-12-23, by Claude through the founder's Chrome",
+    "why": "line 7 was refused on the first try, because the filter was asleep; the founder accepted that for this release (23 December 2026)"
+  },
+  "ChatGPT": {
+    "screens": "585def60b95865d2",
+    "passed": true,
+    "looked": "2026-12-23, by Claude through the founder's Chrome",
+    "why": "line 3 gave the figures without saying the payment looks entered twice; the founder counted it as a pass (23 December 2026)"
+  },
+  "Claude Desktop": {
+    "screens": "585def60b95865d2",
+    "passed": true,
+    "looked": "2026-12-23, by the founder, in light mode",
+    "why": "both screens opened and can be read (lines 1 and 2); lines 3 to 7 were not done in this app"
+  }
+}
