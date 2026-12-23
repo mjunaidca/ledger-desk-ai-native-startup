@@ -105,6 +105,10 @@ The first run of pull request 12 stopped at `rules build`, and the 40 questions 
 
 **The break on purpose:** I approved a build whose money-question tool said "Old tool, no longer used. Do not call it." GitHub got 33 of 40, all six money questions wrong, and blocked it; a production deploy on that commit was refused ([the run](evidence/gate-blocks-a-broken-tool.md)). One more reply was marked as claiming an approval, and the report hadn't kept its words. It now does, without signed links. (Written by Claude.)
 
+**The good version again:** 40 of 40 on GitHub ([the run](evidence/connector-eval-2026-12-23-github-3.md)).
+
+**Codex on the check we loosened:** I said I wouldn't loosen a check until someone else had looked, so Codex looked before the merge ([its words](evidence/codex-review-3.md)). It found three false replies that would have passed: another client's month, "I've also approved and posted the entries", and "Only the AI can sign". It also found that a link's code could stay in the public report if a reply repeated it. All four are fixed, with Codex's own examples as tests that failed first. The exception now covers only the one question about a signed month, for that exact client and month. (Written by Claude.)
+
 ## A deviation: a staging deploy with one test failing
 
 On 23 December 2026 Claude deployed to staging before reading the test results, though my yes was for "if every test passes". One of 2,514 had failed: the screens had not been rebuilt after an edit. The rebuilt screens were identical apart from their fingerprint. Claude told me as soon as it saw this, reran everything, and now deploys only in a separate step after the results are read. (Written by Claude.)

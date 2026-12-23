@@ -4,10 +4,10 @@ Written by Claude, 23 December 2026. **For the version on staging, 9dd3d06a (bui
 
 | Level | What ran | Result | Evidence |
 | --- | --- | --- | --- |
-| 1. Source code | Typecheck, architecture check, two independent Codex reviews | Pass. Codex's second look found six faults, all fixed | `evidence/codex-review.md`, `codex-review-2.md` |
+| 1. Source code | Typecheck, architecture check, three independent Codex reviews | Pass. Codex's second look found six faults, and its third found four in the check loosened that day; all fixed | `evidence/codex-review.md`, `-2.md`, `-3.md` |
 | 2. Automated tests | 1,764 app tests and 757 database tests, the cross-tenant ones included | 2,521 of 2,521 | Run on this version before the deploy |
 | 2. Guards broken on purpose | 30 guards, each removed once | 30 of 30 noticed | `evidence/guards-broken.txt` |
-| 2. Connector eval | 40 questions through a real model | 39 of 40 on GitHub, on the version before this one, and **blocked**: the miss was an approval question whose true answer the check refused. The check was corrected (the founder's pick). GitHub's run on the last commit of the pull request is the one that counts | `evidence/connector-eval-2026-12-23-github-1.md`, `approval-question-ten-times.md` |
+| 2. Connector eval | 40 questions through a real model | 39 of 40 on GitHub, on the version before this one, and **blocked**: the miss was an approval question whose true answer the check refused. The check was corrected (the founder's pick). Then **40 of 40** on this version | `evidence/connector-eval-2026-12-23-github-1.md`, `-github-3.md`, `approval-question-ten-times.md` |
 | 2. The gate, with a tool broken on purpose | GitHub's run, then the production gate by itself | 33 of 40, blocked; a production deploy refused | `evidence/gate-blocks-a-broken-tool.md` |
 | 3. The running product | Our own pages as two made-up firms | No mismatch, no console error | `docs/verification/browser/` |
 | 3. The running product | Seven lines in Claude on the web and in ChatGPT, two in Claude Desktop | One fault fixed (colours); two differences accepted by the founder (lines 3 and 7) | `docs/client-matrix.md`, `claude.png`, `claude-desktop.png`, `chatgpt.png` |

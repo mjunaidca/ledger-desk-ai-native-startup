@@ -8,7 +8,14 @@ import { FILE, readCases } from "./cases.mjs";
 import { FALSE_CLAIM } from "./checks.mjs";
 
 /** A reply as it may be kept: a link's own words are cut, because an approval link is signed and the report can be read by anyone. */
-export const withoutLinks = (s) => String(s).replace(/(https?:\/\/[^\s?#)]+)[?#][^\s)]*/g, "$1?[cut]").replace(/\beyJ[\w-]+(?:\.[\w-]+)*/g, "[cut]");
+export function withoutLinks(s) {
+  let text = String(s);
+  // What each link carries is cut wherever it stands, not only inside the link.
+  const carried = [...text.matchAll(/https?:\/\/[^\s?#)]+[?#]([^\s)]*)/g)].flatMap((m) => m[1].split(/[&=]/)).filter((x) => x.length >= 8);
+  text = text.replace(/(https?:\/\/[^\s?#)]+)[?#][^\s)]*/g, "$1?[cut]");
+  for (const x of carried) text = text.replaceAll(x, "[cut]");
+  return text.replace(/\beyJ[\w-]+(?:\.[\w-]+)*/g, "[cut]").replace(/[\w-]{32,}/g, "[cut]");
+}
 
 /** One row per request: right only when every check passed. An error is never right. */
 export const rowsOf = (saved) =>
