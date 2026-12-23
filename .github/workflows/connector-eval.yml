@@ -26,6 +26,8 @@ jobs:
     defaults: { run: { working-directory: venture/ksor } }
     steps:
       - uses: actions/checkout@v5
+        # The whole history: without it, ksor can't tell a deleted takedown from one that never existed, and refuses to build.
+        with: { fetch-depth: 0 }
       - uses: actions/setup-node@v5
         with: { node-version: 24, cache: npm, cache-dependency-path: venture/ksor/package-lock.json }
       - run: npm ci --ignore-scripts

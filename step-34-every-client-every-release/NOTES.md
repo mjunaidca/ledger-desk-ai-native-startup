@@ -97,6 +97,10 @@ Claude typed the seven lines in Claude on the web and ChatGPT through my Chrome 
 
 (Written by Claude.)
 
+## The first run on GitHub
+
+The first run of pull request 12 stopped at `rules build`, and the 40 questions were skipped, so it cost nothing. The rules themselves were fine. GitHub had fetched only the latest commit, and `ksor build` refuses to run without history, because it couldn't tell a deleted takedown from one that never existed. The workflow now fetches the whole history. The tool's option to skip that check was not used. (Written by Claude.)
+
 ## A deviation: a staging deploy with one test failing
 
 On 23 December 2026 Claude deployed to staging before reading the test results, though my yes was for "if every test passes". One of 2,514 had failed: the screens had not been rebuilt after an edit. The rebuilt screens were identical apart from their fingerprint. Claude told me as soon as it saw this, reran everything, and now deploys only in a separate step after the results are read. (Written by Claude.)
