@@ -52,7 +52,7 @@ const sampleLine = (month: string) => `Try Ledger Desk with a sample client: ${S
 export const myClientsTool = {
   name: "my_clients" as const,
   title: "My clients",
-  description: "The signed-in person's clients at their firm, each with the month to look at. Use it first, or for \"which clients are mine?\" and \"where do I start?\". Reads only.",
+  description: "The signed-in person's clients at their firm, each with the month to look at. Use it for \"which clients are mine?\" and \"where do I start?\", or when you can't tell which client is meant. It opens the clients screen, so don't use it when the person named a client whose ID you have. Reads only.",
   readOnly: true,
   async run(ctx: FirmContext): Promise<ToolResult & { firm?: FirmView }> {
     const r = await roles(ctx);

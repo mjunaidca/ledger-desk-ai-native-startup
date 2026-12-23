@@ -7,6 +7,7 @@ import { useApp, useHostStyles } from "@modelcontextprotocol/ext-apps/react";
 import { StrictMode, useState } from "react";
 import { createRoot } from "react-dom/client";
 import "../../src/index.css";
+import "../shared/in-chat.css";
 import { hasRole } from "../../../src/auth/roles";
 import { answerWay, notesFor, type MonthView } from "../../../src/needs/view";
 import { EntryCard } from "../shared/EntryCard";
@@ -17,10 +18,10 @@ type Month = MonthView;
 interface Shown { signed_in_as?: string; your_role?: string; status: "ok" | "refused"; returned: string; links: Array<{ say: string; url: string }>; month?: Month }
 const isShown = (x: unknown): x is Shown => typeof x === "object" && x !== null && typeof (x as Shown).returned === "string";
 
-const card = "rounded-xl border border-[var(--color-border-primary,#e4e4e7)] p-4";
-const strong = "inline-flex min-h-11 items-center rounded-lg bg-[var(--color-text-primary,#18181b)] px-4 text-sm font-semibold text-[var(--color-background-primary,#fff)] disabled:opacity-50";
-const quiet = "inline-flex min-h-11 items-center rounded-lg border border-[var(--color-border-primary,#d4d4d8)] px-4 text-sm font-medium disabled:opacity-50";
-const muted = "text-[var(--color-text-secondary,#52525b)]";
+const card = "rounded-xl border border-[var(--color-border-primary,var(--border))] p-4";
+const strong = "inline-flex min-h-11 items-center rounded-lg bg-[var(--color-text-primary,var(--foreground))] px-4 text-sm font-semibold text-[var(--color-background-primary,var(--background))] disabled:opacity-50";
+const quiet = "inline-flex min-h-11 items-center rounded-lg border border-[var(--color-border-primary,var(--border))] px-4 text-sm font-medium disabled:opacity-50";
+const muted = "text-[var(--color-text-secondary,var(--quiet-text))]";
 const chip = (tone: "warn") => `inline-flex rounded-full px-2 py-0.5 text-xs font-semibold ${tone === "warn" ? "bg-amber-100 text-amber-900" : ""}`;
 const monthName = (m: string) => { const [y, mo] = m.split("-").map(Number); return y && mo ? new Date(Date.UTC(y, mo - 1, 1)).toLocaleString("en", { month: "long", year: "numeric", timeZone: "UTC" }) : m; };
 
@@ -97,7 +98,7 @@ function MonthScreen() {
       </header>
       <nav aria-label="Parts of the month" className="flex flex-wrap gap-2">
         {strip.map((s) => (
-          <button key={s.to} type="button" aria-pressed={at === s.to} onClick={() => setView(s.to)} className={`${quiet} ${at === s.to ? "border-[var(--color-text-primary,#18181b)]" : ""}`}>
+          <button key={s.to} type="button" aria-pressed={at === s.to} onClick={() => setView(s.to)} className={`${quiet} ${at === s.to ? "border-[var(--color-text-primary,var(--foreground))]" : ""}`}>
             <span className="mr-1 font-semibold">{s.n}</span> {s.label}
           </button>
         ))}
@@ -125,7 +126,7 @@ function MonthScreen() {
                 {q.suggestion ? <button type="button" className={strong} disabled={busy === q.id} onClick={() => answer(q, `Yes: ${q.suggestion}`)}>Use the suggestion</button> : null}
                 <label className="flex min-w-0 flex-1 flex-col gap-1 text-xs">
                   <span className={muted}>Or answer in your words</span>
-                  <input className="min-h-11 rounded-lg border border-[var(--color-border-primary,#d4d4d8)] bg-transparent px-3 text-sm" value={other[q.id] ?? ""} onChange={(e) => setOther({ ...other, [q.id]: e.target.value })} maxLength={1000} />
+                  <input className="min-h-11 rounded-lg border border-[var(--color-border-primary,var(--border))] bg-transparent px-3 text-sm" value={other[q.id] ?? ""} onChange={(e) => setOther({ ...other, [q.id]: e.target.value })} maxLength={1000} />
                 </label>
                 <button type="button" className={quiet} disabled={busy === q.id || !(other[q.id] ?? "").trim()} onClick={() => answer(q, other[q.id] ?? "")}>Save my answer</button>
               </div>

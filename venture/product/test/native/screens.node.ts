@@ -49,6 +49,18 @@ describe("each screen", () => {
     expect(page).toMatch(/<SaidNote said=\{said\}/);
     expect(page).toMatch(/lines\.filter\(\(l\) => !isSaidLine\(l\)\)/);
   });
+  // Step 34: in Claude's dark mode the titles were almost white on white (23 December 2026). scripts/screens-readable.mjs
+  // measures it in a real browser; this holds the rule in every test run.
+  it.each(screens.filter((n) => n !== OWN_PAGE))("%s takes its text and its background from the same place, and fixes neither", (n) => {
+    expect(main(n)).toMatch(/import "\.\.\/shared\/in-chat\.css"/);
+    expect(source(n)).not.toMatch(/,\s*#[0-9a-f]{3,8}\)/i);
+    // A coloured text always brings its own background; a pale background always brings its own text.
+    for (const c of source(n).match(/["`][^"`\n]*(?:text-(?:amber|zinc|emerald)-\d+|bg-(?:amber|zinc|emerald)-\d+(?!\/|\d))[^"`\n]*["`]/g) ?? []) expect(c, c).toMatch(/(?=.*\bbg-\w+-\d)(?=.*\btext-\w+-\d)/);
+    const css = readFileSync(join(dir, "shared/in-chat.css"), "utf8");
+    expect(css).toMatch(/background: var\(--color-background-primary, var\(--background\)\)/);
+    expect(css).toMatch(/color: var\(--color-text-primary, var\(--foreground\)\)/);
+    expect(readFileSync(join(dir, "../src/index.css"), "utf8")).toMatch(/\.dark, \[data-theme="dark"\] \{/);
+  });
   it.each(screens)("%s fits the size budget of 512 KB, so the chat does not wait on it", (n) => {
     expect(new TextEncoder().encode(SCREENS[n]).length).toBeLessThan(512 * 1024);
   });

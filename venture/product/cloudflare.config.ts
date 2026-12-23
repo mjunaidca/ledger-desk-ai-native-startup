@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import { bindings, defineConfig, defineContainer, exports, triggers } from "cf/config";
 
 // Ledger Desk product Worker. Ported from wrangler.jsonc with `cf migrate` on 10 December 2026.
@@ -35,6 +36,8 @@ const PRODUCTION = {
 export default defineConfig(({ mode }) => {
   const production = mode === "production";
   if (production && !(PRODUCTION.records && PRODUCTION.auth)) throw new Error("Production's Hyperdrive IDs are not set in cloudflare.config.ts yet (scripts/prod-setup.sh prints them). Nothing was deployed.");
+  // Step 34: no production deploy unless GitHub's tests, rules build and connector eval passed on this exact commit.
+  if (production) execFileSync(process.execPath, ["scripts/release-gate.mjs"], { cwd: new URL(".", import.meta.url).pathname, stdio: "inherit" });
   // Production has exactly staging's shape; only its names and its database differ.
   const live = mode === "staging" || production;
   const TARGET = production ? PRODUCTION : STAGING;
@@ -44,11 +47,11 @@ export default defineConfig(({ mode }) => {
   const queue = `month-events${suffix}`;
   const workflow = `monthly-close${suffix}`;
   const ingest = `document-ingest${suffix}`;
-  // Steps 31 and 32: the privacy filter in its own container (needs Workers Paid). On staging only until the founder approves
-  // production. No SSH into it, and it has no internet (src/privacy/filter-container.ts).
-  const filter = mode === "staging"
+  // Steps 31 and 32: the privacy filter in its own container (needs Workers Paid). Staging and production each have their own, from
+  // the same image; production's since step 34 (the founder's pick, 23 December 2026). It sleeps when quiet. No SSH into it, and it has no internet (src/privacy/filter-container.ts).
+  const filter = live
     ? defineContainer({
-        name: "ledger-desk-staging-privacy-filter",
+        name: production ? "ledger-desk-prod-privacy-filter" : "ledger-desk-staging-privacy-filter",
         schedulingPolicy: "durable-object",
         // Built from privacy-filter/Dockerfile and pushed by scripts/push-privacy-filter.sh, which prints this digest (tag 2026-12-22).
         images: { filter: { reference: "registry.cloudflare.com/4844ee57c7d1a433de18e151ee140bc3/ledger-desk-privacy-filter@sha256:2a6c40ac2c0fb65c94fc614c72bf7b24cdf3bf9f4b1b46000ead80626fcdc856" } },

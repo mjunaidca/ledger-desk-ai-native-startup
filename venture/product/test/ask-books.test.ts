@@ -174,6 +174,78 @@ describe("it says what it is not sure of, and abstains rather than guess", () =>
   });
 });
 
+// Step 34, from the first real run of the connector eval: the sample's fuel was paid from the bank and the books put it in
+// equity, and the person was told "the books show no spending at all".
+describe("payments the books keep out of the cost accounts are told, never left out in silence", () => {
+  const sample = (): LedgerLine[] => [
+    { id: "L1", entryId: "M1", date: "2026-11-03", account: "10100", amount: "-420.00", memo: "Parts" },
+    { id: "L2", entryId: "M1", date: "2026-11-14", account: "10100", amount: "-88.15", memo: "Fuel", vendor: "Sample Fuel Stop" },
+    { id: "L9", entryId: "M1", date: "2026-11-03", account: "33000", amount: "508.15", memo: "Balancing line" },
+  ];
+  it("spending and profit name the payments, their total and where they are", async () => {
+    await setUp(sample());
+    for (const q of ["spend", "profit"] as const) {
+      const { say, total } = await ask({ ask: q });
+      expect(total).toBe("0.00");
+      for (const words of ["508.15", "33000", "2026-11-14: 88.15, Fuel", "2026-11-03: 420.00, Parts", "a person has to check"]) expect(say, q).toContain(words);
+    }
+  });
+  it("one supplier: payments to that name, and payments with no name, but nobody else's", async () => {
+    await setUp([...sample(), ...pair("2026-11-05", "33000", "70.00", "Other", "Made-up Tools")]);
+    const r = await askBooks({ door, store }, AI, { clientId: CLIENT_1, ...NOV, ask: "spend", account: null, supplier: "Sample Fuel Stop", compareWith: null }, ["reviewer"]);
+    expect(r.say).toContain("88.15, Fuel");
+    expect(r.say).toContain("420.00, Parts, no supplier named");
+    expect(r.say).not.toContain("70.00");
+  });
+  // Codex's second look, 23 December 2026: a viewer who named a person could read that person's pay from the note.
+  it("a viewer is told the figure may be incomplete, with no amount and no name, whoever they ask about", async () => {
+    await setUp([...sample(), ...pair("2026-11-05", "14900", "1200.00", "To explain", "Alex")]);
+    const { say } = await ask({ ask: "spend" }, "viewer");
+    expect(say).toMatch(/may be missing from this figure/);
+    const alex = await askBooks({ door, store }, AI, { clientId: CLIENT_1, ...NOV, ask: "spend", account: null, supplier: "Alex", compareWith: null }, ["viewer"]);
+    const nobody = await askBooks({ door, store }, AI, { clientId: CLIENT_1, ...NOV, ask: "spend", account: null, supplier: "Zed", compareWith: null }, ["viewer"]);
+    for (const s of [say, alex.say]) for (const hidden of ["1200", "508.15", "1708", "Fuel", "14900"]) expect(s).not.toContain(hidden);
+    expect(alex.say.replace("Alex", "Zed")).toBe(nobody.say);
+  });
+  it("an entry that is part cost and part draw counts only the part outside the cost accounts", async () => {
+    await setUp([
+      { id: "p1", entryId: "P", date: "2026-11-10", account: "61200", amount: "900.00", memo: "Wages" },
+      { id: "p2", entryId: "P", date: "2026-11-10", account: "33000", amount: "100.00", memo: "Draw" },
+      { id: "p3", entryId: "P", date: "2026-11-10", account: "10100", amount: "-1000.00", memo: "Pay run" },
+    ]);
+    const { say } = await ask({ ask: "spend" });
+    expect(say).toContain("payments of 100.00 USD");
+    expect(say).toContain("100.00, Draw");
+    expect(say).not.toContain("1000.00");
+  });
+  it("a payment taken back in full is not counted, and money moved between accounts never is", async () => {
+    await setUp([...pair("2026-11-06", "33000", "100.00", "Draw"), ...pair("2026-11-07", "33000", "-100.00", "Draw, taken back"), ...pair("2026-11-08", "10400", "50.00", "Petty cash")]);
+    expect((await ask({ ask: "spend" })).say).not.toMatch(/Not in this figure/);
+  });
+  it("lines that do not say which entry they belong to are never added up", async () => {
+    await setUp(sample().map(({ entryId: _, ...l }) => l));
+    const { say } = await ask({ ask: "spend" });
+    expect(say).toMatch(/may be missing from this figure/);
+    expect(say).not.toContain("508.15");
+  });
+  it("only the accounts of the payments shown are named", async () => {
+    await setUp([...pair("2026-11-05", "33000", "70.00", "Tools", "Acme"), ...pair("2026-11-06", "14900", "80.00", "To explain", "Beta")]);
+    const r = await askBooks({ door, store }, AI, { clientId: CLIENT_1, ...NOV, ask: "spend", account: null, supplier: "Acme", compareWith: null }, ["reviewer"]);
+    expect(r.say).toContain("33000");
+    expect(r.say).not.toContain("14900");
+  });
+  it("a comparison says it for each period", async () => {
+    await setUp([...LINES(), ...pair("2026-10-20", "14900", "60.00", "To explain")]);
+    const { say } = await ask({ ask: "spend", compareWith: { from: "2026-10", to: "2026-10" } });
+    expect(say).toMatch(/Not in the figure for 2026-10: payments of 60\.00 USD/);
+    expect(say).not.toMatch(/Not in the figure for 2026-11/);
+  });
+  it("books whose costs are in the cost accounts, a bill paid and a loan payment say nothing of it", async () => {
+    await setUp([...LINES(), ...pair("2026-11-06", "20000", "55.00", "Bill paid"), ...pair("2026-11-07", "27100", "66.00", "Loan")]);
+    expect((await ask({ ask: "spend" })).say).not.toMatch(/Not in this figure/);
+  });
+});
+
 describe("the role decides what is shown", () => {
   it("a viewer sees totals and no entry, and pay is one figure with no account and no name", async () => {
     const r = await ask({ ask: "spend" }, "viewer");

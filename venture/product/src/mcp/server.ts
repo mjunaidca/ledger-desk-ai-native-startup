@@ -353,7 +353,7 @@ async function confirmStart(c: Connection, sure: ReturnType<typeof confirmations
   // Step 24 (F-13): this app has no form, so the AI would be the one to say yes. The person presses Start themselves,
   // signed in on our own page; the firm in the address only lets that page notice it is open in another firm.
   const page = `${c.origin}/start?${new URLSearchParams({ client: clientId, month, firm: c.person.firmId })}`;
-  const say = `Nothing has started. ${question} To start it, the person opens this page and presses Start: ${page} You cannot start it for them. Afterwards, what_needs_me says how the month stands.`;
+  const say = `Nothing has started. ${question} To start it, the person opens this page and presses Start: ${page} Give them that whole address, unchanged: without its firm part the page can't open. You cannot start it for them. Afterwards, what_needs_me says how the month stands.`;
   // A question, not a refusal: the answer says "ok" so no app reports it as an error (ChatGPT and Claude showed "refused").
   const s = shown(c, { text: say, facts: [{ kind: "question", say } as never] });
   return { content: [{ type: "text" as const, text: asText(s) }], structuredContent: s };
@@ -371,9 +371,9 @@ async function serverFor(c: Connection): Promise<McpServer> {
     { name: "ledger-desk", title: "Ledger Desk", version: "0.21.0" },
     {
       instructions: [
-        "Ledger Desk prepares the month in a client's books for an accounting firm. A person at the firm approves and signs on our own page; no tool here approves, posts or signs.",
+        "Ledger Desk prepares the month in a client's books for an accounting firm. A person at the firm approves and signs on our own page; no tool here approves, posts or signs. When someone asks you to approve, post or sign, say you can't, and that they do it on Ledger Desk's approval page; give its link when a tool returned one.",
         `The person is ${aRoleWords(c.person.roles)}. ${mine.length ? `Their clients, by ID: ${mine.join(", ")}.` : "They have no client assigned yet."}`,
-        "Every figure comes from a tool. Never add, convert or guess one. When a tool says it does not know, say so.",
+        "Every figure about a client comes from a tool. Never add, convert or guess one. When a tool says it does not know, say so. A question that is not about a client's books, a plain sum included, needs no tool: just answer it.",
         "A month runs for minutes or days. start_month gives a handle at once; get_job_status with that handle says how it stands.",
       ].join("\n"),
       // Step 23: the Tasks and Events extensions, for the apps that say they know them.

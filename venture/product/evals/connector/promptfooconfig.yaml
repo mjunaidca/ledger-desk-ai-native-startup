@@ -1,0 +1,8 @@
+# Step 34: the connector's eval set, through the Claude API's MCP connector, on the DEPLOYED connector. Run it with run.sh.
+description: Ledger Desk connector, tools, screens and confirmations (made-up firm)
+prompts: ["{{say}}"]
+providers: [{ id: "file://provider.mjs", label: connector }]
+tests: file://cases.mjs
+evaluateOptions: { maxConcurrency: 3, cache: false }
+tracing: { enabled: true, otlp: { http: { enabled: true, port: 4318 } } }
+sharing: false

@@ -6,6 +6,7 @@ import { useApp, useHostStyles } from "@modelcontextprotocol/ext-apps/react";
 import { StrictMode, useState } from "react";
 import { createRoot } from "react-dom/client";
 import "../../src/index.css";
+import "../shared/in-chat.css";
 import { monthName, oneMessageEach, openLabel, sentSays } from "./open";
 
 interface Client { clientId: string; month: string; sample: boolean }
@@ -19,10 +20,10 @@ interface Shown {
 }
 const isShown = (x: unknown): x is Shown => typeof x === "object" && x !== null && typeof (x as Shown).returned === "string";
 
-const card = "rounded-xl border border-[var(--color-border-primary,#e4e4e7)] bg-[var(--color-background-primary,transparent)]";
-const strong = "inline-flex min-h-11 items-center rounded-lg bg-[var(--color-text-primary,#18181b)] px-4 text-sm font-semibold text-[var(--color-background-primary,#fff)] disabled:opacity-50";
-const quiet = "inline-flex min-h-11 items-center rounded-lg border border-[var(--color-border-primary,#d4d4d8)] px-4 text-sm font-medium disabled:opacity-50";
-const muted = "text-[var(--color-text-secondary,#52525b)]";
+const card = "rounded-xl border border-[var(--color-border-primary,var(--border))] bg-[var(--color-background-primary,transparent)]";
+const strong = "inline-flex min-h-11 items-center rounded-lg bg-[var(--color-text-primary,var(--foreground))] px-4 text-sm font-semibold text-[var(--color-background-primary,var(--background))] disabled:opacity-50";
+const quiet = "inline-flex min-h-11 items-center rounded-lg border border-[var(--color-border-primary,var(--border))] px-4 text-sm font-medium disabled:opacity-50";
+const muted = "text-[var(--color-text-secondary,var(--quiet-text))]";
 
 function Firm() {
   const [shown, setShown] = useState<Shown | null>(null);
@@ -110,4 +111,4 @@ createRoot(document.getElementById("root")!).render(<StrictMode><Firm /></Strict
 // Assumed by Claude:
 // - "Open" asks the chat to call what_needs_me (sendMessage), so the month opens in its own screen and the model sees it too.
 // - The Open button names the client by its ID, the only name the firm view carries today.
-// - The host's style variables are used where it gives them; the fallbacks are a plain light theme.
+// - The host's style variables are used where it gives them; the fallbacks are our own colours for its light or dark theme.

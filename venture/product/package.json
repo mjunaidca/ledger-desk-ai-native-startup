@@ -13,6 +13,7 @@
     "check:architecture": "node scripts/check-architecture.mjs && node --test scripts/check-architecture-breaks.mjs",
     "test:workers": "vitest run",
     "test:ledger": "vitest run --config vitest.native.config.ts",
+    "test:connector-eval": "node --test evals/connector/checks-tests.mjs scripts/release-gate-tests.mjs",
     "build:screens": "node scripts/build-screens.mjs"
   },
   "dependencies": {
