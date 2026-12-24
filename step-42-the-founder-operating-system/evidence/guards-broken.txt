@@ -1,0 +1,74 @@
+ok  (nothing broken)
+      green
+ok  rehearsal firms are counted
+      RED: match the ones worked out by hand, with rehearsals and samples in none of them
+ok  our sample clients are counted
+      RED: match the ones worked out by hand, with rehearsals and samples in none of them
+ok  a late month counts as on time
+      RED: match the ones worked out by hand, with rehearsals and samples in none of them
+ok  an old outcome counts, not the newest
+      RED: match the ones worked out by hand, with rehearsals and samples in none of them
+ok  the next Monday's work falls in this week
+      RED: match the ones worked out by hand, with rehearsals and samples in none of them
+ok  a week can be reported before it ends
+      RED: refuses a week that isn't over, and a day that isn't a Monday
+ok  a kept brief can be changed
+      RED: a kept brief can't be changed or deleted, not even by the owner
+ok  the product can read the kept briefs
+      RED: the product's own login still reads nothing across firms, and can't touch the kept briefs
+ok  the product can read every firm's months
+      RED: the product's own login still reads nothing across firms, and can't touch the kept briefs
+ok  the brief's role can read which month it was
+      RED: the brief's role can't read a month's number, a case record, an entry, a document or a person; a kept brief can't be changed or deleted, not even by the owner
+ok  a firm's ID gets into the brief
+      RED: match the ones worked out by hand, with rehearsals and samples in none of them; what is kept and what is sent name no firm, client or job
+ok  two runs at once can both send
+      RED: two runs that overlap for certain: the second waits for the first, keeps its brief and may not send
+ok  two runs at once clash over the brief itself
+      RED: goes once, though the schedule fires twice at the same moment and again the next day; two runs that overlap for certain: the second waits for the first, keeps its brief and may not send
+ok  a message that may have arrived is sent again
+      RED: an old try's end, said again late, can't close a newer try; a message whose fate nobody knows is not sent again
+ok  a sent brief is sent again
+      RED: goes once, though the schedule fires twice at the same moment and again the next day; an old try's end, said again late, can't close a newer try; sends the brief to the founder's chat, once in a week of daily runs
+ok  an old try's end closes a newer one
+      RED: an old try's end, said again late, can't close a newer try
+ok  a second try sends new words
+      RED: a refused message is tried again the next day, with the same numbers
+ok  a lost brief is forgotten the next week
+      RED: a message whose fate nobody knows is not sent again
+ok  a month that moved a minute ago isn't late
+      RED: a month is late from its start, even if it moved a minute ago; one a person has had is late from its last move
+ok  jobs are counted, not entries
+      RED: match the ones worked out by hand, with rehearsals and samples in none of them
+ok  a refused message is never tried again
+      RED: a refused message is tried again the next day, with the same numbers
+ok  Telegram's own fault counts as a no
+      RED: takes Telegram's no as not delivered, and its own fault as nobody knows
+ok  a missing setting doesn't turn it off
+      RED: is off when either setting is missing, and makes nothing
+ok  a brief that can't be made is silent
+      RED: says that the brief could not be made when the database can't be read
+ok  the fault line can come twice
+      RED: says that the brief could not be made when the database can't be read
+ok  a fault on a Tuesday is told as a missing brief
+      RED: says that the brief could not be made when the database can't be read
+ok  a week with no row is forgotten
+      RED: a message whose fate nobody knows is not sent again
+ok  staging's brief looks like the real one
+      RED: says it is a test copy anywhere but production
+ok  a missing figure counts as a move
+      RED: names the number that moved most, and never calls a missing figure a move
+ok  an empty week isn't named
+      RED: a week with nothing in it says so, and gives no cost or share
+ok  a cost nobody has shows as a number
+      RED: a week with nothing in it says so, and gives no cost or share
+ok  an old funnel looks fresh
+      RED: says when the hand-counted funnel is old
+
+32 guards broken, 0 not caught
+
+== broken on purpose: the first failed job stops the rest
+     × its own time also runs the bills and the founder's weekly brief; one failing hides neither, and no other time runs them (step 42) 31ms
+     × a job that fails first stops none after it (step 42) 0ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  2 failed | 20 passed (22)

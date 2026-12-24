@@ -1,0 +1,40 @@
+Step 42 on staging, 24 December 2026 (UTC). Production was not touched. The founder's yes: "For 42 yes and yes" and "Yes use it", the same day.
+
+== 1. Tests on this code
+In the cloud, from the patch of this step on d645ba7: types fine, architecture 30 of 30, Workers tests 1,984 of 1,984, database tests 892 of 892. Reported by the cloud run; its log is not kept here. The privacy filter's own checks were not in that run.
+33 guards broken on purpose, 33 caught (guards-broken.txt).
+
+== 2. Backup, 11:08
+On the branch: 88 tables, 22428 rows (PostgreSQL 17.12 (2db63eac)).
+Backup: ~/ledger-desk-backups/dev-br-steep-glitter-aw94ew1n-2026-12-24T11-08-36-050Z.dump (outside the repo, readable by you only).
+Restored locally: 88 tables, 22428 rows; 658 lines of Neon's own column setting left out; 170 other statements refused, such as: role "…" does not exist.
+Every table matches (88 of 88). The backup is proven.
+
+== 3. Rehearsal in a transaction that was rolled back
+Branch br-steep-glitter-aw94ew1n (dev): confirmed.
+the founder's weekly brief (step 42): ran inside the transaction; its marker says there
+Rolled back.
+the founder's weekly brief (step 42): after the rollback, not there, as before
+No role was left behind.
+
+== 4. Database part, 12:03
+the founder's weekly brief (step 42): added
+
+== 5. Deploy, 12:04
+Version before: d4caeec5 (step 40)
+│  env.BRIEF_FROM ("staging")                                                          Environment Variable      
+│  env.BRIEF_TELEGRAM_CHAT ("(hidden)")                                                Secret                    
+│    schedule: 0 12,18 * * *
+│    schedule: 0 3 * * *
+│  Current Version ID: ea8aee04-8823-4914-a316-6aede9263879
+
+== 6. Checks, 12:07
+The build stamp on staging equals this code's: deb8372e013953cbf0c996aea6629e7e
+The front page and /support answer 200.
+The brief's three functions can be run by the product's own role and not by the sign-in login.
+The brief for 14 to 20 December was counted once on staging's database and rolled back: 13 months started, 6 signed, 4 stopped, 5 firms activated. All made up.
+Not done: the scheduled run itself. The first one is due at 03:00 UTC on 25 December. Nothing has been sent to Telegram.
+
+Assumed by Claude:
+- "Version before" is taken from step 40's notes, not read from Cloudflare.
+- 0 entries decided in that week is right, because the product only began keeping that count in step 36.

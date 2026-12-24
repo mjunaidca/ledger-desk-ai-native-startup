@@ -917,3 +917,20 @@ Assumed by Claude (10 December 2026, about 15:36 UTC, the five step 12 rows date
 
 - The founder's message chooses cold email, because it is the channel whose sends are already done.
 - "B" covers stopping the step's tests and leaving it untagged for now, not dropping trades owners as buyers.
+
+## Step 42 (24 December 2026)
+
+| Date | Decision | Options considered | Who decided | Why | Evidence | What would change it |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-24 | The audit is built from 10 to 23 December, rebuilt from dated records and labelled so | Keep a live log to 7 January (Claude's pick); rebuild from records (chosen); a simulated log (mine, dropped after Claude refused it) | Me ("why not take the option B") | The next two weeks are holidays, and I come back to it after 15 January 2027 | `step-42-the-founder-operating-system/time-log-rebuilt.md` | Live days after 15 January that look different |
+| 2026-12-24 | The cadence, spec template, bug triage and brief spec are approved | Approve; change | Claude's drafts, which I accepted ("Reviewed and approvng all temps") | Not given yet | `venture/docs/operations/` | A first real report or feature they don't fit |
+| 2026-12-24 | The brief comes on Telegram; a sprint is one week; a report of a wrong figure is severity 1 | Telegram, a private page, email; one week, two weeks, one step; severity 1 or 2 | Claude's suggestions, which I accepted ("your picks for eah are good") | Not given yet | `venture/docs/operations/` | Not given yet |
+
+| 2026-12-24 | The audit is approved: Claude decides small product choices that pass its four tests, and lists them on Friday | Approve with that rule (chosen); approve, but I still decide every product choice; change it | Claude's sort, which I accepted ("1a"), after Claude argued that it may hand over the learning too | Not given yet | `venture/docs/operations/founder-audit.md` | A wrong call on the Friday list |
+| 2026-12-24 | **Launch gate: go on to Scale, with growth not met** | Stay in Launch and run introductions; go on to Scale (chosen); stay in Launch and keep learning | Me ("2b"), from options worded by Claude, who recommended none | The product is ahead of the selling, and firms are hard to reach over the holidays | `venture/docs/launch-gate.md` | No real firm has started a month by 30 January 2027 |
+
+**Where this differs from the project's rule:** I asked Claude to draft the audit's sort before I made my own, and to word the gate's options.
+
+### Assumed by Claude (step 42)
+
+- "Your picks" covers only what Claude had marked as a pick, and the bug triage changes shown in the same message.
