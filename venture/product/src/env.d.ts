@@ -38,6 +38,10 @@ interface LedgerDeskEnv {
   /** Telegram Bot API: on only when both are set (plus EVIDENCE and AI). */
   TELEGRAM_BOT_TOKEN?: string;
   TELEGRAM_SECRET?: string;
+  /** Step 42: the founder's own chat with the bot, a Worker secret. Without it the weekly brief is off. */
+  BRIEF_TELEGRAM_CHAT?: string;
+  /** Step 42: "production" only there. Anywhere else the brief says that its firms are made up. */
+  BRIEF_FROM?: string;
   /** Where every received file is kept as evidence (R2). */
   EVIDENCE?: R2Bucket;
   /** Workers AI, for a voice note's words (Whisper). */

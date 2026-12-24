@@ -20,29 +20,37 @@ import { consumeMonthEvents, EVENT_PATH, receiveExportArrived } from "./month/ev
 import { runSchedule } from "./month/schedule";
 import { appFromEnv } from "./app";
 import { receiveStripe, runBilling } from "./billing/in-worker";
+import { runWeeklyBrief } from "./brief/run";
 import { STRIPE_PATH } from "./billing/webhook";
 import { runControls } from "./controls/run";
 import { runDeletions } from "./deletion/run";
+
+/** Runs every job in turn, whatever the ones before it did, and then fails with every failure named (step 42). */
+async function everyJob(jobs: Array<() => Promise<unknown>>): Promise<void> {
+  const failed: unknown[] = [];
+  for (const job of jobs) {
+    try {
+      await job();
+    } catch (e) {
+      failed.push(e);
+    }
+  }
+  if (failed.length === 1) throw failed[0];
+  if (failed.length > 1) throw new AggregateError(failed, `${failed.length} scheduled jobs failed: ${failed.map((e) => (e instanceof Error ? e.message : "unknown")).join(" | ")}`);
+}
 
 export default {
   queue: (batch: MessageBatch<unknown>, env: Env): Promise<void> => consumeMonthEvents(batch, env),
   // Step 30: each scheduled run also clears what a leaving firm left in Cloudflare (Free allows no sixth cron).
   scheduled: async (controller: ScheduledController, env: Env): Promise<void> => {
-    // The deletion runs even when the job before it fails.
-    try {
-      await (controller.cron === CHECK_CRON ? runCheck(env) : runSchedule(env, new Date(controller.scheduledTime)));
-    } finally {
-      await runDeletions(env);
-      // Step 33: once a day, each firm's monthly access list and the clean-up of expired data.
-      if (controller.cron === CHECK_CRON) {
-        try {
-          await runControls(env);
-        } finally {
-          // Step 37: once a day, each firm's charges, bill and credits.
-          await runBilling(env);
-        }
-      }
-    }
+    const at = new Date(controller.scheduledTime);
+    const daily = controller.cron === CHECK_CRON;
+    await everyJob([
+      () => (daily ? runCheck(env) : runSchedule(env, at)),
+      () => runDeletions(env),
+      // Once a day: step 33's access lists and clean-up of expired data, step 37's bills, step 42's weekly brief for the founder.
+      ...(daily ? [() => runControls(env), () => runBilling(env), () => runWeeklyBrief(env, at)] : []),
+    ]);
   },
 
   // The signed web event is open to anyone and believes only a firm's own signature. The customer door
