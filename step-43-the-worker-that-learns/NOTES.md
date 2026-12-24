@@ -34,6 +34,7 @@ Missed: questions 3, 4 and 10, all Domain 4, Building Universal AI Applications 
 
 **What it can't do yet**
 
+- **Learning has not been seen working on staging.** The code is there since 24 December 2026 ([release](evidence/staging/release-2026-12-24.txt)) and an ordinary made-up month still passes, but no experience job, dream or suggestion has been watched there. It is not on production.
 - No one can approve a lesson yet. The database has the approval, but only for a role that no login of ours holds, because nothing yet proves that the reviewer said yes. Step 44 must add the page that records it. There is no page to write a held-out case either. A client with no held-out cases gets no lessons.
 - Haiku (proposing) and Sonnet (judging) are registered, so once this is released, dreams start by themselves every week. A model is asked only for a client with three months of answers, so today that costs nothing.
 - A model is paid once for one piece of work. If its answer is lost, or it gives none, that work waits a week.

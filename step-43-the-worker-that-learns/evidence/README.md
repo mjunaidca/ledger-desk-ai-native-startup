@@ -15,6 +15,9 @@
 | After 12:30 | `codex-review.md`: Codex's review of commit `f591e37` (reviewed as `148ae0a`, before the commit was remade under the founder's name; the files are the same), 5 out of 10. The fixes that followed changed `src/learning/` and the two-firm run itself, so the run was repeated once more. Done below |
 | 12:50:05 | `two-firms-run-5-after-codex.json`: the same run, once, on commit `8525681`. Same gate results, and each firm found its own approved lessons. Cost $0.0123. **This is the run of record** |
 | After 12:30 | `guards-broken-third-run.txt`: every guard broken again, the new ones included |
+| About 13:31 | [`staging/release-2026-12-24.txt`](staging/release-2026-12-24.txt): commit `e19e6c1` released to staging, version `8ca6f763`. A made-up firm's month ran from start to signature and every check passed, for $0.037 of AI. **It does not show learning**, see below |
+
+**What the staging release does not show.** Nobody has seen the nightly experience job, a dream or a lesson suggestion run on staging. The month above is an ordinary month and uses none of them. What this step shows of learning comes from the tests and from the two-firm runs, not from the deployed product.
 
 **Out of order:** the step says `learning-rules.md` is committed before the first dream. It was not: the trial and runs 1 and 2 came first. The rules' text has not changed since it was staged, but only the founder's machine shows that, so a reader can't check it. These runs are kept as early evidence and must not be presented as the run after the commit. Run 3 came after the commit, so a reader can check it. It does not undo the order: Claude had already seen these made-up firms' candidates. The learning code itself was not committed yet when run 3 ran; if that code changes, the run must be repeated.
 
@@ -23,3 +26,4 @@
 ## Assumed by Claude
 
 - The trial's time is from its results file, which was written at the end of the run (11:46).
+- The staging run's time is from the case file's first read of the books (13:31:11). Spaces at the ends of lines were removed from the record; nothing else was changed.
