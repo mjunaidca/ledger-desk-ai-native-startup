@@ -1,0 +1,32 @@
+Step 37 on staging, 23 December 2026 (UTC). Billing is off there. Production was not touched.
+
+== 1. Backup, 21:24
+Branch: br-steep-glitter-aw94ew1n, the dev branch (staging's database).
+On the branch: 75 tables, 18833 rows (PostgreSQL 17.12 (2db63eac)).
+Backup: ~/ledger-desk-backups/dev-br-steep-glitter-aw94ew1n-2026-12-23T21-24-51-257Z.dump (outside the repo, readable by you only).
+Older than 30 days, deleted: none.
+Restored locally: 75 tables, 18833 rows; 574 lines of Neon's own column setting left out; 140 other statements refused, such as: role "…" does not exist.
+Every table matches (75 of 75). The backup is proven.
+
+== 2. Rehearsal in a transaction that was rolled back
+75 tables before, 84 with both new parts, 75 after the rollback.
+
+== 3. Database parts, 21:26
+Dev branch br-steep-glitter-aw94ew1n: confirmed.
+sign-in tries and confirmed reviewers (step 24): already there
+who ran the contribution statement (step 36): added
+billing (step 37): added
+
+== 4. Deploy of 0732c5d, 21:27
+Version before: 885abbc1-a28a-4a86-a3d2-afe2ee7247b7 (step 35's status page fix, not merged then; staging lost that fix with this deploy)
+│  env.BILLING ("off")                                                                 Environment Variable      
+│    schedule: 0 12,18 * * *
+│    schedule: 0 3 * * *
+│  Current Version ID: ae60b0cc-e0f5-434f-b7c8-2183f5041fe4
+
+== 5. Checks, 24 December 01:55
+The build stamp on staging (/build.txt) equals this commit's: 92ec652a5e9b56f7a69a0722fac876c6
+The billing page answers 200. A message to the Stripe address gets 404, as it should while billing is off.
+Not done: a client month closed from start to end on staging after this deploy. It costs up to $1.00 of AI.
+
+Assumed by Claude: None.

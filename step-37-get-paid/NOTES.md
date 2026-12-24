@@ -43,7 +43,7 @@ Written by Claude from this step's files and runs, 23 December 2026. **Billing i
 - Stripe's own messages (the webhook) reaching us from Stripe. The test-mode run saw the payment through the daily check instead; the webhook is tested with messages we signed ourselves.
 - The sign-up page and the billing page in that run. It called the same code the page calls, but nobody clicked through our own pages.
 - A lawyer's reading of the terms.
-- Billing on staging. It needs the database part added first and Stripe's two test secrets.
+- Billing switched on anywhere. Staging has the tables and the code since 23 December 2026, with billing off ([evidence](evidence/staging-release.txt)); switching it on needs Stripe's two test secrets.
 
 ## What I would do differently
 
