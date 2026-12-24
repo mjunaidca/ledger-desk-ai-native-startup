@@ -6,6 +6,7 @@
 import type { RecordsConnection } from "../db/records-connection";
 import type { BooksRef } from "../dsor/types";
 import { sha256Hex } from "../search/hash";
+import { askOnce } from "./ask-once";
 import { type Answer, type Ask, jsonIn, matches, wordsOf } from "./words";
 
 export interface DreamDeps { sql: Pick<RecordsConnection, "learning">; ask(p: Ask): Promise<Answer> }
@@ -92,7 +93,7 @@ export async function runDream(deps: DreamDeps, books: BooksRef, o: { dreamId: s
   let refused = 0;
   let good: Good[] = [];
   if (jobs.length >= JOBS_NEEDED) {
-    answer = await deps.ask(dreamAsks(items, jobs));
+    answer = await askOnce(deps.sql, "lesson_dreamer", books, `dream:${o.dreamId}`, () => deps.ask(dreamAsks(items, jobs)));
     ({ good, refused } = await sift(items, answer.text));
   }
   return deps.sql.learning.tx<Dreamt>("lesson_dreamer", books, async (q) => {

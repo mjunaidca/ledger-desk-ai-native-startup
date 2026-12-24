@@ -3,6 +3,7 @@
 import { readFileSync } from "node:fs";
 import { LEARNING_ROLES_SQL, setUpDatabase } from "../../src/db/dev-setup";
 import { recordsOver, WORKER_ROLE_SQL } from "../../src/db/records-connection";
+import type { LedgerSql } from "../../src/dsor/adapters/native-postgres";
 import type { BooksRef } from "../../src/dsor/types";
 import { type MonthFacts, recordExperience } from "../../src/learning/experience";
 import { sha256Hex } from "../../src/search/hash";
@@ -17,6 +18,25 @@ export const MONTHS = ["2026-06", "2026-07", "2026-08", "2026-09", "2026-10"] as
 
 const read = (p: string) => readFileSync(decodeURIComponent(new URL(`../../${p}`, import.meta.url).pathname), "utf8");
 let n = 0;
+/** A stand-in for step 44's page: the owner of this throwaway database takes the approver's role for one transaction. */
+const approverOver = (pool: { connect(): Promise<{ query(t: string, p?: unknown[]): Promise<{ rows: Row[] }>; release(): void }> }): LedgerSql => ({
+  tx: async (books, fn) => {
+    const c = await pool.connect();
+    try {
+      await c.query("BEGIN");
+      await c.query("SELECT set_config('app.firm_id', $1, true), set_config('app.client_id', $2, true)", [books.firmId, books.clientId]);
+      await c.query("SET LOCAL ROLE lesson_approver");
+      const out = await fn(async (t, p) => (await c.query(t, p as unknown[])).rows as never);
+      await c.query("COMMIT");
+      return out;
+    } catch (e) {
+      await c.query("ROLLBACK");
+      throw e;
+    } finally {
+      c.release();
+    }
+  },
+});
 export async function world() {
   const d = await freshLedger();
   const q = (t: string, p?: unknown[]): Promise<Row[]> => d.ownerPool.query(t, p).then((r: { rows: Row[] }) => r.rows);
@@ -36,7 +56,7 @@ export async function world() {
       for (const u of ["rev", "prep", "ai"]) await q("INSERT INTO door_assignments (firm_id, user_id, client_id) VALUES ($1, $2, $3)", [f, `${u}-${f}`, c]);
     }
   }
-  return { d, q, sql, login, close: async () => { await sql.close(); await q(`DROP ROLE IF EXISTS ${login}`).catch(() => undefined); await d.close(); } };
+  return { d, q, sql, login, approver: approverOver(d.ownerPool), close: async () => { await sql.close(); await q(`DROP ROLE IF EXISTS ${login}`).catch(() => undefined); await d.close(); } };
 }
 export type World = Awaited<ReturnType<typeof world>>;
 
@@ -49,8 +69,8 @@ export const facts = (books: BooksRef, month: string, items: Item[], over: Parti
 export const keep = (w: World, books: BooksRef, f: MonthFacts) => recordExperience({ sql: w.sql.ledger, clean: testClean }, books, f);
 
 /** One held-out or visible case, put in by the owner as a person would write the set. */
-export async function addCase(w: World, books: BooksRef, id: string, split: "visible" | "held_out", about: string, words: string, expected: string | null) {
-  await w.q("INSERT INTO lesson_cases (firm_id, client_id, set_version, case_id, split, about, words, expected_account, written_by) VALUES ($1, $2, 1, $3, $4, $5, $6, $7, 'rev')", [books.firmId, books.clientId, id, split, about, words, expected]);
+export async function addCase(w: World, books: BooksRef, id: string, split: "visible" | "held_out", about: string, words: string, expected: string | null, set = 1) {
+  await w.q("INSERT INTO lesson_cases (firm_id, client_id, set_version, case_id, split, about, words, expected_account, written_by) VALUES ($1, $2, $8, $3, $4, $5, $6, $7, 'rev')", [books.firmId, books.clientId, id, split, about, words, expected, set]);
 }
 /** Everything in a table, as one fingerprint: "byte for byte the same". */
 export const printOf = async (w: World, table: string) => sha256Hex(JSON.stringify((await w.q(`SELECT to_jsonb(t)::text AS r FROM ${table} t ORDER BY 1`)).map((r) => r.r)));

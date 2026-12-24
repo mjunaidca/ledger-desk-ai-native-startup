@@ -63,7 +63,7 @@ export const PARTS = [
   // Step 42: the founder's weekly brief. It reads the firm record, the case file and the usage tables.
   { name: "the founder's weekly brief (step 42)", file: "src/brief/schema.sql", marker: "SELECT CASE WHEN to_regprocedure('public.weekly_brief_ended(date, integer, text)') IS NULL THEN false ELSE has_function_privilege('ledger_app', 'public.weekly_brief_ended(date, integer, text)', 'EXECUTE') END AS there" },
   // Step 43: experience, candidates, the gate's reports and memory. After the activity log, search and the deletion part, whose functions it uses.
-  { name: "the worker that learns (step 43)", file: "src/learning/schema.sql", marker: "SELECT CASE WHEN to_regprocedure('public.lesson_revoke(text, uuid)') IS NULL THEN false ELSE has_function_privilege('ledger_app', 'public.lesson_revoke(text, uuid)', 'EXECUTE') END AS there" },
+  { name: "the worker that learns (step 43)", file: "src/learning/schema.sql", marker: "SELECT CASE WHEN to_regprocedure('public.lesson_revoke(text, uuid)') IS NULL THEN false ELSE has_function_privilege('lesson_approver', 'public.lesson_revoke(text, uuid)', 'EXECUTE') END AS there" },
 ] as const;
 
 /** Step 43: the Worker's login may step into the dream's and the gate's roles too, one at a time, as into the app's. */

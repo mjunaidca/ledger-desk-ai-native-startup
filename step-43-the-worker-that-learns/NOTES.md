@@ -34,8 +34,9 @@ Missed: questions 3, 4 and 10, all Domain 4, Building Universal AI Applications 
 
 **What it can't do yet**
 
-- No page to approve a lesson or to write a held-out case. Both exist only in the database until step 44. A client with no held-out cases gets no lessons.
+- No one can approve a lesson yet. The database has the approval, but only for a role that no login of ours holds, because nothing yet proves that the reviewer said yes. Step 44 must add the page that records it. There is no page to write a held-out case either. A client with no held-out cases gets no lessons.
 - Haiku (proposing) and Sonnet (judging) are registered, so once this is released, dreams start by themselves every week. A model is asked only for a client with three months of answers, so today that costs nothing.
+- A model is paid once for one piece of work. If its answer is lost, or it gives none, that work waits a week.
 - Only moving a line out of a holding account counts as an answer. What a person types in chat does not.
 - A lesson the judge refused can be proposed again with one more month or fewer words, and nobody is told it was refused before. The approval page of step 44 should show that.
 - **Known fault, older than this step and left out of it:** after a reviewer rejects a move, the same person (or the worker itself) can't propose that line again, and the message wrongly says one is still waiting. Someone else can. It is in `src/prepare/reclassify.ts`, from before this step.
@@ -48,7 +49,7 @@ Missed: questions 3, 4 and 10, all Domain 4, Building Universal AI Applications 
 
 **The order, plainly.** The step wants `learning-rules.md` in Git before the first dream. That did not happen: a model trial and two early runs came first, while the rules were only staged. I then committed the rules (`d8f1e9f`, text unchanged) and a fresh run followed. The fresh run does not undo the first order. The true order is in `evidence/README.md`.
 
-**This is run 4, the one that counts.** Run 3, the first after the commit, was made obsolete when the review found faults in the learning code. Run 4 repeats it on the fixed code, with the same results.
+**This run must be repeated once more.** It is run 4, on the code after the first review. Codex's review then led to more fixes, so run 5 will be the one that counts. It also checks that each firm finds its own lessons, which run 4 did not.
 
 **Run 4** (Haiku proposes, Sonnet judges, $0.0145 for both firms)
 
@@ -83,11 +84,26 @@ One more florist proposal was refused by our code before the gate. The dream lef
 
 ## The review and the checks *(written by Claude)*
 
-- **Review.** Codex could not run in the cloud, so a second Claude that had not seen the build read the code. A Codex review is **not done yet**. It found no way for one firm or client to reach another's lessons, and 14 other points. It graded the code before the fixes: correctness 5, safety 7, clarity 7.
+- **Review.** Codex could not run in the cloud, so a second Claude that had not seen the build read the code first. It found no way for one firm or client to reach another's lessons, and 14 other points. It graded the code before the fixes: correctness 5, safety 7, clarity 7.
 - **The worst one.** Hidden names are kept as marks such as `[PRIVATE_PERSON]`, and the code read a mark as ordinary words. Payments to three different people could have become one lesson. Fixed in the code and in the database.
 - **Also fixed.** A lesson whose test failed to run was never tried again. A test case that only repeated a past line counted as proof. A slow or broken filter could hold up the worker's question.
-- **Guards broken on purpose:** 52 of 52 noticed by a test. The first time it was 32 of 35.
-- **Tests, in the cloud:** together with steps 40 and 42, all 2,940 pass (950 on a real test database, 1,990 in the Workers runtime), and so do the 30 architecture checks. The failures on my Mac came from its load and one missing install, not from the code.
+- **Codex's review** followed on my Mac, on the code after those fixes: **5 out of 10**, below the pass mark, with ten findings and again no leak between firms. Its text is in [evidence/codex-review.md](evidence/codex-review.md). It graded the code before the fixes below, and was not run again.
+
+| Codex's finding | What we did |
+| --- | --- |
+| 1. An approval names a reviewer, and nothing proves they said yes | **Fixed by closing it.** Nothing in the running product can approve a lesson until step 44 records a signed-in reviewer's own yes |
+| 2. A supplier's word, such as "priority", in three suppliers' lines can become a lesson | **Not fixed in code.** We can't tell a supplier's name from any other word. The judge sees the lines and is told to refuse such words, and the reviewer reads them. A test plants the word and shows that the judge's no stops it; it does not show that a real judge always says no |
+| 3. A lesson could pass without fixing anything | **Fixed.** At least one new case must be wrong or empty before it and right after it. Still open: two names for one supplier in the test cases can hide a case the lesson misses |
+| 4. The gate tried every lesson, the live search only the closest eight | **Fixed.** Lessons that don't name the line are left out before the closest eight are taken. Still open: if we change the embeddings model, old lessons say nothing until they are approved again |
+| 5. A pass stayed valid after the cases or other lessons changed | **Fixed.** The code checks run again before an approval, and the database refuses an old pass |
+| 6. A retry could pay a model twice | **Fixed.** The claim is saved before the model is asked |
+| 7. The judge's words were kept unmasked | **Fixed.** They are masked, or dropped when the filter can't check them |
+| 8. The two-firm run could pass with an empty memory | **Fixed.** Each firm must find its own lessons |
+| 9. A case that differs from a past line only in its number counts as new. A case that can't be run is tried again, while my rules say it counts as failed | **Not changed.** A supplier's next real line differs only in its number. A case that can't be checked still never passes; trying again next week only stops one bad night from ending a good lesson. My rules' file stays as I committed it |
+| 10. Dreams came before the rules' commit, and Claude's picks before mine | **Can't be repaired.** Both are written down where they happened |
+
+- **Guards broken on purpose:** 65 of 65 noticed by a test. The first time it was 32 of 35.
+- **Tests, in the cloud:** together with steps 40 and 42, all 2,949 pass (959 on a real test database, 1,990 in the Workers runtime), and so do the 30 architecture checks. The failures on my Mac came from its load and one missing install, not from the code.
 
 ## Reflection
 

@@ -6,17 +6,20 @@
 --   dreams               each run of the dream, once
 --   lesson_candidates    what a dream proposed. Never changed. The evidence rules are checked as it is written
 --   lesson_cases         the client's own cases. The dream can't see the held-out ones
---   lesson_gate_reports  the gate's one answer for a candidate. The pass bar is a constraint
+--   lesson_gate_reports  the gate's answers for a candidate: a pass is tried again when what it was tried on changed. The pass bar is a constraint
+--   lesson_asks          each paid question to a model, written before it is asked, so a retry can't pay twice
 --   memory               approved lessons, one row per version. Only lesson_approve and lesson_revoke write it
 --
 -- - Every table is behind both walls, firm and client, forced.
 -- - The dream and the gate each have a role of their own, not the app's: neither can write memory.
+-- - Approving and taking back belong to lesson_approver, which no login of ours holds: the functions are told who said yes and
+--   can't see it for themselves. Step 44 gives the role out together with a page that records the signed-in reviewer's own yes.
 -- Run last (src/db/dev-setup.ts PARTS): it needs the activity log's and the deletion part's functions, and pgvector.
 
 DO $$
 DECLARE r text;
 BEGIN
-  FOREACH r IN ARRAY ARRAY['lesson_dreamer', 'lesson_gate', 'lesson_keeper'] LOOP
+  FOREACH r IN ARRAY ARRAY['lesson_dreamer', 'lesson_gate', 'lesson_keeper', 'lesson_approver'] LOOP
     BEGIN
       EXECUTE format('CREATE ROLE %I NOLOGIN NOBYPASSRLS', r);
     EXCEPTION WHEN duplicate_object OR unique_violation THEN NULL;
@@ -119,12 +122,16 @@ CREATE TABLE lesson_gate_reports (
   firm_id        text NOT NULL,
   client_id      text NOT NULL,
   candidate_id   uuid NOT NULL,
+  -- 1, then one more each time a pass was tried again because the cases or the lessons in use had changed.
+  try            integer NOT NULL DEFAULT 1 CHECK (try > 0),
   set_version    integer NOT NULL,
   -- The lessons already in use that the candidate was tried beside, by ID and version.
   baseline       text[] NOT NULL DEFAULT '{}',
   cases          integer NOT NULL CHECK (cases >= 0),
   targets        integer NOT NULL CHECK (targets >= 0),
   targets_right  integer NOT NULL CHECK (targets_right BETWEEN 0 AND targets),
+  -- Targets that were not right before the lesson, are right with it, and are no line the dream could read.
+  fixed          integer NOT NULL CHECK (fixed BETWEEN 0 AND targets_right),
   broken         text[] NOT NULL,
   proposer_model text NOT NULL,
   -- Null: the code checks failed, so no judge was asked.
@@ -134,12 +141,22 @@ CREATE TABLE lesson_gate_reports (
   cost_micros    bigint NOT NULL DEFAULT 0,
   result         text NOT NULL CHECK (result IN ('passed', 'rejected')),
   at             timestamptz NOT NULL DEFAULT clock_timestamp(),
-  -- One answer for a candidate: it is not tried again until it passes.
-  PRIMARY KEY (firm_id, client_id, candidate_id),
+  -- A no is final (lesson_gate_order, below): a candidate is not tried again until it passes.
+  PRIMARY KEY (firm_id, client_id, candidate_id, try),
   FOREIGN KEY (firm_id, client_id, candidate_id, proposer_model) REFERENCES lesson_candidates (firm_id, client_id, candidate_id, proposer_model),
   CONSTRAINT judge_is_not_the_author CHECK (judge_model IS DISTINCT FROM proposer_model),
   -- The founder's bar: every target case fixed, none broken, and another model's yes.
-  CONSTRAINT pass_bar CHECK (result = 'rejected' OR (targets > 0 AND targets_right = targets AND cardinality(broken) = 0 AND judge_model IS NOT NULL AND judge_ok IS TRUE))
+  CONSTRAINT pass_bar CHECK (result = 'rejected' OR (fixed > 0 AND targets_right = targets AND cardinality(broken) = 0 AND judge_model IS NOT NULL AND judge_ok IS TRUE))
+);
+
+CREATE TABLE lesson_asks (
+  firm_id   text NOT NULL,
+  client_id text NOT NULL,
+  -- The work a model is asked to do: one dream, or one candidate's judge in one week.
+  ask_key   text NOT NULL CHECK (length(ask_key) BETWEEN 1 AND 200),
+  at        timestamptz NOT NULL DEFAULT clock_timestamp(),
+  PRIMARY KEY (firm_id, client_id, ask_key),
+  FOREIGN KEY (firm_id, client_id) REFERENCES door_clients (firm_id, client_id)
 );
 
 CREATE TABLE memory (
@@ -158,13 +175,15 @@ CREATE TABLE memory (
   embedded_sha256 text NOT NULL,
   -- Where it came from: the candidate, and the jobs it was proposed from.
   candidate_id    uuid NOT NULL,
+  -- The try of the gate that this approval rests on.
+  gate_try        integer NOT NULL,
   evidence_jobs   text[] NOT NULL,
   changed_by      text NOT NULL,
   at              timestamptz NOT NULL DEFAULT clock_timestamp(),
   valid_until     timestamptz NOT NULL,
   PRIMARY KEY (firm_id, client_id, memory_id, version),
   UNIQUE (firm_id, client_id, candidate_id, version),
-  FOREIGN KEY (firm_id, client_id, candidate_id) REFERENCES lesson_gate_reports (firm_id, client_id, candidate_id),
+  FOREIGN KEY (firm_id, client_id, candidate_id, gate_try) REFERENCES lesson_gate_reports (firm_id, client_id, candidate_id, try),
   CONSTRAINT memory_embedding_matches CHECK (embedded_sha256 = encode(sha256(convert_to(lesson, 'UTF8')), 'hex'))
 );
 
@@ -172,7 +191,7 @@ CREATE TABLE memory (
 DO $$
 DECLARE t text;
 BEGIN
-  FOREACH t IN ARRAY ARRAY['experience', 'experience_items', 'dreams', 'lesson_candidates', 'lesson_cases', 'lesson_gate_reports', 'memory'] LOOP
+  FOREACH t IN ARRAY ARRAY['experience', 'experience_items', 'dreams', 'lesson_candidates', 'lesson_cases', 'lesson_gate_reports', 'lesson_asks', 'memory'] LOOP
     EXECUTE format('ALTER TABLE %I ENABLE ROW LEVEL SECURITY', t);
     EXECUTE format('ALTER TABLE %I FORCE ROW LEVEL SECURITY', t);
     EXECUTE format($p$CREATE POLICY two_walls ON %I FOR ALL TO ledger_app, lesson_dreamer, lesson_gate, lesson_keeper
@@ -196,7 +215,8 @@ GRANT SELECT ON experience, experience_items, memory, lesson_cases TO lesson_dre
 GRANT SELECT, INSERT ON dreams, lesson_candidates TO lesson_dreamer;
 GRANT SELECT ON lesson_candidates, lesson_cases, memory, experience, experience_items TO lesson_gate;
 GRANT SELECT, INSERT ON lesson_gate_reports TO lesson_gate;
-GRANT SELECT ON lesson_candidates, lesson_gate_reports, experience, experience_items, door_members, door_assignments TO lesson_keeper;
+GRANT SELECT, INSERT ON lesson_asks TO lesson_dreamer, lesson_gate;
+GRANT SELECT ON lesson_candidates, lesson_gate_reports, lesson_cases, experience, experience_items, door_members, door_assignments TO lesson_keeper;
 GRANT SELECT, INSERT ON memory TO lesson_keeper;
 
 -- ----- the evidence rules -----
@@ -228,6 +248,31 @@ BEGIN
 END $$;
 CREATE TRIGGER lesson_candidates_evidence BEFORE INSERT ON lesson_candidates FOR EACH ROW EXECUTE FUNCTION lesson_check_evidence();
 
+-- ----- what stands now, and whether a pass still holds -----
+-- The lessons in use: the newest version is verified, in date, and no finished month kept since shows the opposite.
+-- Reads as the caller. The search (src/learning/memory.ts), the gate and the approval all use this one definition.
+CREATE FUNCTION lesson_standing() RETURNS SETOF memory LANGUAGE sql STABLE AS $$
+  SELECT m.* FROM memory m
+  WHERE m.status = 'verified' AND m.valid_until > now()
+    AND m.version = (SELECT max(v.version) FROM memory v WHERE v.firm_id = m.firm_id AND v.client_id = m.client_id AND v.memory_id = m.memory_id)
+    AND NOT lesson_contradicted(m.match_words, m.to_account)
+$$;
+-- Whether a candidate's newest report was made on today's cases, beside today's lessons.
+CREATE FUNCTION lesson_report_current(p_candidate uuid) RETURNS boolean LANGUAGE sql STABLE AS $$
+  SELECT r.set_version = (SELECT max(set_version) FROM lesson_cases)
+     AND r.cases = (SELECT count(*) FROM lesson_cases c WHERE c.split = 'held_out' AND c.set_version = r.set_version)
+     AND r.baseline = (SELECT coalesce(array_agg(s.memory_id || ':' || s.version ORDER BY s.memory_id), '{}') FROM lesson_standing() s)
+  FROM lesson_gate_reports r WHERE r.candidate_id = p_candidate ORDER BY r.try DESC LIMIT 1
+$$;
+CREATE FUNCTION lesson_gate_order() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+  IF EXISTS (SELECT 1 FROM lesson_gate_reports r WHERE r.firm_id = NEW.firm_id AND r.client_id = NEW.client_id AND r.candidate_id = NEW.candidate_id AND r.result = 'rejected') THEN
+    RAISE EXCEPTION 'LESSON_REJECTED: a rejected lesson is not tried again' USING ERRCODE = 'check_violation';
+  END IF;
+  RETURN NEW;
+END $$;
+CREATE TRIGGER lesson_gate_reports_order BEFORE INSERT ON lesson_gate_reports FOR EACH ROW EXECUTE FUNCTION lesson_gate_order();
+
 -- ----- the only two ways into memory: a reviewer of this client -----
 CREATE FUNCTION lesson_person(p_who text) RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public, pg_temp AS $$
   SELECT EXISTS (SELECT 1 FROM door_members m JOIN door_assignments a ON a.firm_id = m.firm_id AND a.user_id = m.user_id
@@ -237,19 +282,22 @@ $$;
 
 CREATE FUNCTION lesson_approve(p_who text, p_candidate uuid, p_embedding text, p_model text, p_sha text) RETURNS uuid
   LANGUAGE plpgsql SECURITY DEFINER SET search_path = public, pg_temp AS $$
-DECLARE f text := current_setting('app.firm_id', true); c text := current_setting('app.client_id', true); k lesson_candidates; had uuid; state text;
+DECLARE f text := current_setting('app.firm_id', true); c text := current_setting('app.client_id', true); k lesson_candidates; had uuid; state text; t integer;
 BEGIN
   IF NOT lesson_person(p_who) THEN RAISE EXCEPTION 'LESSON_NOT_ALLOWED: only a reviewer who works on this client approves a lesson' USING ERRCODE = 'insufficient_privilege'; END IF;
-  PERFORM pg_advisory_xact_lock(hashtextextended('lesson:' || f || ':' || c || ':' || p_candidate, 43));
+  -- One change to a client's lessons at a time: each approval is weighed against the lessons the one before it left.
+  PERFORM pg_advisory_xact_lock(hashtextextended('lessons:' || f || ':' || c, 43));
   SELECT m.memory_id, m.status INTO had, state FROM memory m WHERE m.candidate_id = p_candidate ORDER BY m.version DESC LIMIT 1;
   IF state = 'revoked' THEN RAISE EXCEPTION 'LESSON_REVOKED: a reviewer took this lesson back' USING ERRCODE = 'check_violation'; END IF;
   IF had IS NOT NULL THEN RETURN had; END IF;
-  SELECT x.* INTO k FROM lesson_candidates x JOIN lesson_gate_reports r USING (firm_id, client_id, candidate_id) WHERE x.candidate_id = p_candidate AND r.result = 'passed';
+  SELECT max(r.try) INTO t FROM lesson_gate_reports r WHERE r.candidate_id = p_candidate;
+  SELECT x.* INTO k FROM lesson_candidates x JOIN lesson_gate_reports r USING (firm_id, client_id, candidate_id) WHERE x.candidate_id = p_candidate AND r.try = t AND r.result = 'passed';
   IF k IS NULL THEN RAISE EXCEPTION 'LESSON_NOT_PASSED: this lesson has not passed its test' USING ERRCODE = 'check_violation'; END IF;
+  IF lesson_report_current(p_candidate) IS NOT TRUE THEN RAISE EXCEPTION 'LESSON_STALE: the cases or the lessons in use changed after this lesson passed' USING ERRCODE = 'check_violation'; END IF;
   -- Something may have been answered since the gate ran.
   IF lesson_contradicted(k.match_words, k.to_account) THEN RAISE EXCEPTION 'LESSON_EVIDENCE: a reviewer''s answer now shows the opposite' USING ERRCODE = 'check_violation'; END IF;
-  INSERT INTO memory (firm_id, client_id, memory_id, version, status, lesson, match_words, to_account, embedding, embedding_model, embedded_sha256, candidate_id, evidence_jobs, changed_by, valid_until)
-    VALUES (f, c, gen_random_uuid(), 1, 'verified', k.lesson, k.match_words, k.to_account, p_embedding::vector, p_model, p_sha, p_candidate, k.evidence_jobs, p_who, now() + interval '12 months')
+  INSERT INTO memory (firm_id, client_id, memory_id, version, status, lesson, match_words, to_account, embedding, embedding_model, embedded_sha256, candidate_id, gate_try, evidence_jobs, changed_by, valid_until)
+    VALUES (f, c, gen_random_uuid(), 1, 'verified', k.lesson, k.match_words, k.to_account, p_embedding::vector, p_model, p_sha, p_candidate, t, k.evidence_jobs, p_who, now() + interval '12 months')
     RETURNING memory_id INTO had;
   RETURN had;
 END $$;
@@ -258,7 +306,7 @@ CREATE FUNCTION lesson_revoke(p_who text, p_memory uuid) RETURNS text LANGUAGE p
 DECLARE m memory;
 BEGIN
   IF NOT lesson_person(p_who) THEN RAISE EXCEPTION 'LESSON_NOT_ALLOWED: only a reviewer who works on this client takes a lesson back' USING ERRCODE = 'insufficient_privilege'; END IF;
-  PERFORM pg_advisory_xact_lock(hashtextextended('memory:' || p_memory, 43));
+  PERFORM pg_advisory_xact_lock(hashtextextended('lessons:' || current_setting('app.firm_id', true) || ':' || current_setting('app.client_id', true), 43));
   SELECT x.* INTO m FROM memory x WHERE x.memory_id = p_memory ORDER BY x.version DESC LIMIT 1;
   IF m IS NULL THEN RETURN 'missing'; END IF;
   IF m.status = 'revoked' THEN RETURN 'already'; END IF;
@@ -282,8 +330,8 @@ REVOKE CREATE ON SCHEMA public FROM lesson_keeper;
 ALTER TABLE usage DROP CONSTRAINT usage_job_kind_check;
 ALTER TABLE usage ADD CONSTRAINT usage_job_kind_check CHECK (job_kind IN ('month_close', 'chat_turn', 'mcp_call', 'document_ingest', 'dream'));
 -- The last statement is the part's marker (src/db/dev-setup.ts).
-GRANT EXECUTE ON FUNCTION lesson_approve(text, uuid, text, text, text), lesson_revoke(text, uuid) TO ledger_app;
+GRANT EXECUTE ON FUNCTION lesson_approve(text, uuid, text, text, text), lesson_revoke(text, uuid) TO lesson_approver;
 
 -- Assumed by Claude:
--- - A lesson stops after 12 months, or once a finished month in which a reviewer answered the opposite is kept, which is the night after that month ends (findLessons, src/learning/memory.ts). The founder chose neither number nor rule; both answer the third worry, an old lesson that stays.
+-- - A lesson stops after 12 months, or once a finished month in which a reviewer answered the opposite is kept, which is the night after that month ends (lesson_standing). The founder chose neither number nor rule; both answer the third worry, an old lesson that stays.
 -- - The held-out cases are put in by the owner's own script, because a person writes them. No page for that exists yet.

@@ -91,6 +91,7 @@ export const CONTENT_STAGE: Record<string, Action> = {
   lesson_candidates: "delete",
   lesson_cases: "delete",
   lesson_gate_reports: "delete",
+  lesson_asks: "delete",
   memory: "delete",
   // Step 33: who did what, and the owner's access lists: person IDs, client IDs and times, no names and no figures. Kept
   // with the approval proof and deleted with it, 30 days later.

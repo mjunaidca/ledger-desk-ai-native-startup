@@ -136,6 +136,7 @@ const APP_NEVER_READS: Record<string, string> = {
   usage_nudges: "written and read only by our own report's role, never by the app",
   activity_log: "step 33: written and read only through functions that check the firm's owner",
   lesson_cases: "step 43: the cases a lesson is tried on; read only by the gate's role, and the dream's for the visible ones, never by the app",
+  lesson_asks: "step 43: that a model was asked; written and read only by the dream's and the gate's roles, never by the app",
   access_reviews: "step 33: read only through a function that checks the firm's owner",
   access_review_confirmations: "step 33: read only through a function that checks the firm's owner",
 };

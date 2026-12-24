@@ -41,7 +41,7 @@ export class Dream extends WorkflowEntrypoint<Env, DreamWeek> {
         const books = { firmId, clientId };
         return step.do(`gate ${id}`, TRIES, () => withRecords(async (sql) => {
           const author = (await sql.learning.tx<Array<{ proposer_model: unknown }>>("lesson_gate", books, (q) => q("SELECT proposer_model FROM lesson_candidates WHERE candidate_id = $1::uuid", [id]) as never))[0]?.proposer_model;
-          const r = await runGate({ sql, clean, judge: (p) => ask("judge_lesson", { ...books, correlationId }, p, String(author)) }, books, id);
+          const r = await runGate({ sql, clean, judge: (p) => ask("judge_lesson", { ...books, correlationId }, p, String(author)) }, books, id, `week-${week}`);
           return { result: r.result, targets: r.targets, broken: r.broken.length };
         }));
       },

@@ -11,6 +11,8 @@
 | 2026-12-24 | A second reader found what 42 passing tests had not: the mark that hides a name was read as a word, so three strangers could look like one supplier. | |
 | 2026-12-24 | Three broken guards went unnoticed because the tests were loose, not because the guards were. "It was refused" is a weak test; "it was refused for this reason" is a strong one. | |
 | 2026-12-24 | Fixing the code after the proof run means the proof run no longer proves it. Review first, then run. | |
+| 2026-12-24 | Codex gave 5 out of 10 after a first review had already led to 13 fixes. It asked a different question: not "does the check work?" but "what does the check never look at?" | |
+| 2026-12-24 | "The database checks that this person may approve" is not "this person approved". Until a page can prove the second, the safest approval is none. | |
 
 ## Assumed by Claude
 
