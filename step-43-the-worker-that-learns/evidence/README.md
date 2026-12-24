@@ -16,6 +16,13 @@
 | 12:50:05 | `two-firms-run-5-after-codex.json`: the same run, once, on commit `8525681`. Same gate results, and each firm found its own approved lessons. Cost $0.0123. **This is the run of record** |
 | After 12:30 | `guards-broken-third-run.txt`: every guard broken again, the new ones included |
 | About 13:31 | [`staging/release-2026-12-24.txt`](staging/release-2026-12-24.txt): commit `e19e6c1` released to staging, version `8ca6f763`. A made-up firm's month ran from start to signature and every check passed, for $0.037 of AI. **It does not show learning**, see below |
+| 13:47 | The connector check on this step's pull request scored 37 of 40, one under the bar of 38. Main had missed the same three requests before this step (`31d0779`), so the fault was older |
+| 13:58 | The founder approved up to $2.00 to test a fix |
+| 18:05 to 18:10 | [`connector-fix/`](connector-fix/): the fix on staging, version `6e1be938`, build stamp `d9fd8ac9`. First tool choice 19 of 20, dashboard questions 18 of 20, connector questions 40 of 40. Cost $1.17 |
+
+**A fix that is not part of learning.** Asked for the fuel spend, the AI sent an account code that client's chart doesn't have, and our refusal named no account that it does have. `ask_books` now takes a kind of cost by its name, and otherwise lists the client's own cost accounts. A request that names no client and no month is now sent to `my_clients` first, because the AI had looked at December, not yet started, and said nothing was waiting. The 40 questions, their expected answers and the bar were not changed. It is in this step's pull request because the check blocked it.
+
+**Deviation in the test runs.** Claude's plan gave the dashboard questions a $0.40 limit. That can't work with three requests at once, so the guard stopped that run after two questions, both right. The other 18 were asked once, one at a time, under a higher limit. No question that had been answered was asked again. The whole test stayed under the $2.00 approved.
 
 **What the staging release does not show.** Nobody has seen the nightly experience job, a dream or a lesson suggestion run on staging. The month above is an ordinary month and uses none of them. What this step shows of learning comes from the tests and from the two-firm runs, not from the deployed product.
 
@@ -27,3 +34,4 @@
 
 - The trial's time is from its results file, which was written at the end of the run (11:46).
 - The staging run's time is from the case file's first read of the books (13:31:11). Spaces at the ends of lines were removed from the record; nothing else was changed.
+- The $1.17 and the version number are the Mac session's report; the three run files give $0.4061, $0.3079 and $0.4533, which add up to it. Each set of questions was asked once, on one model.

@@ -33,11 +33,11 @@ const LINES = () => {
 };
 let store: DoorStore;
 let door: Door;
-async function setUp(lines = LINES()) {
+async function setUp(lines = LINES(), chart: ReadonlyArray<readonly [string, string, string]> = CHART) {
   store = memoryStore();
   const seed = firmSeed(FIRM_A);
   await store.seed({ ...seed, members: [...seed.members, { userId: VIEWER.userId, roles: ["viewer"], kind: "human" }], assignments: [...seed.assignments, { userId: VIEWER.userId, clientId: CLIENT_1 }] });
-  const fake = fakeAdapter([{ ...booksSeed({ firmId: FIRM_A, clientId: CLIENT_1 }), accounts: CHART.map(([account, name, balance]) => ({ account, name, balance, currency: "USD" })), lines }]);
+  const fake = fakeAdapter([{ ...booksSeed({ firmId: FIRM_A, clientId: CLIENT_1 }), accounts: chart.map(([account, name, balance]) => ({ account, name, balance, currency: "USD" })), lines }]);
   door = createDoor({ store, adapterFor: () => fake, rules: RULES, linkSecret: LINK_SECRET, now: () => NOW });
 }
 beforeEach(() => setUp());
@@ -146,6 +146,56 @@ describe("it says what it is not sure of, and abstains rather than guess", () =>
     expect(r.ok).toBe(false);
     for (const words of ["62100 Vehicle fuel", "Sample Fuel Stop"]) expect(r.say).toContain(words);
     expect(r.say).not.toMatch(/\d+\.\d\d/);
+  });
+  // 24 December 2026, from the connector eval: asked for one kind of cost, the AI sent the approved chart's code, which that
+  // client's own chart did not have. The refusal named no account, so nobody could ask again with the right one.
+  const spendOn = (account: string, role: "reviewer" | "viewer" = "reviewer") => askBooks({ door, store }, AI, { clientId: CLIENT_1, ...NOV, ask: "spend", account, supplier: null, compareWith: null }, [role]);
+  it("an account the chart does not have: names the cost accounts it does have, and gives no figure", async () => {
+    const r = await spendOn("63100");
+    expect(r.ok).toBe(false);
+    for (const words of ["63100 is not on this client's chart", "62100 Vehicle fuel", "51100 Job materials", "71100 Interest expense"]) expect(r.say).toContain(words);
+    for (const notCost of ["10100", "40200", "20000"]) expect(r.say).not.toContain(notCost);
+    expect(r.say).not.toMatch(/\d+\.\d\d/);
+  });
+  it("a kind of cost in words is answered when one cost account has that name, and the answer names the account", async () => {
+    const r = await spendOn("  FUEL ");
+    expect(r.ok && r.total).toBe("99.35");
+    expect(r.say).toContain("62100 Vehicle fuel");
+  });
+  it("words that fit two cost accounts are asked back, and words that fit none get the list; no figure either way", async () => {
+    await setUp(LINES(), [...CHART, ["62200", "Fuel surcharges", "0.00"]]);
+    const two = await spendOn("fuel");
+    expect(two.ok).toBe(false);
+    expect(two.say).toMatch(/fits 2 cost accounts/);
+    for (const words of ["62100 Vehicle fuel", "62200 Fuel surcharges"]) expect(two.say).toContain(words);
+    const none = await spendOn("rent");
+    expect(none.ok).toBe(false);
+    expect(none.say).toMatch(/No cost account on this client's chart is called "rent"/);
+    expect(none.say).toContain("62100 Vehicle fuel");
+    for (const r of [two, none]) expect(r.say).not.toMatch(/\d+\.\d\d/);
+  });
+  it("letters inside another word are not a match: ice is not Office wages", async () => {
+    const r = await spendOn("ice");
+    expect(r.ok).toBe(false);
+    expect(r.say).toMatch(/No cost account on this client's chart is called "ice"/);
+  });
+  it("an account sent back just as the list wrote it, code and name, is answered", async () => {
+    const r = await spendOn("62100 Vehicle fuel");
+    expect(r.ok && r.total).toBe("99.35");
+  });
+  it("an account that is not a cost is never matched by its name", async () => {
+    for (const words of ["checking", "revenue"]) expect((await spendOn(words)).ok, words).toBe(false);
+  });
+  it("a viewer is told of no pay account, by code or by name", async () => {
+    for (const asked of ["99999", "wages", "office"]) {
+      const r = await spendOn(asked, "viewer");
+      expect(r.ok, asked).toBe(false);
+      expect(r.say, asked).not.toMatch(/61200|Office wages/);
+      expect(r.say, asked).toContain("62100 Vehicle fuel");
+      // The list is short for this role, so the reply says whose list it is, and never that the chart has no such account.
+      expect(r.say, asked).toContain("The cost accounts shown to your role are:");
+      expect(r.say, asked).not.toContain("on this client's chart is called");
+    }
   });
   it("a supplier's own name that fits no account is still answered", async () => {
     expect((await ask({ ask: "spend", supplier: "Sample Fuel Stop" })).total).toBe("64.20");

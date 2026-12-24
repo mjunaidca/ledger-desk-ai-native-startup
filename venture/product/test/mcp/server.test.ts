@@ -116,6 +116,14 @@ describe("what Claude's directory asks of a tool (step 40)", () => {
       }
     }
   });
+  // 24 December 2026, from the connector eval: "I" with no client named was sent to the dashboard, which was asked for today's
+  // month and answered that nothing waits, while the month before was open.
+  it("a request that names no client and no month is sent to my_clients for the month, and no description claims it", async () => {
+    const f = await firm();
+    expect((await f.ask(PREPARER, "initialize", init)).result.instructions).toMatch(/names no client and no month[^.]*call my_clients first/);
+    const board = (await f.ask(PREPARER, "tools/list")).result.tools.find((t: any) => t.name === "show_dashboard");
+    expect(board.description).not.toContain('"I"');
+  });
   it("the guidance is in the server's instructions, and names only tools the person has", async () => {
     const f = await firm();
     for (const p of [PREPARER, REVIEWER, VIEWER, CLIENT_OWNER, ADMIN]) {

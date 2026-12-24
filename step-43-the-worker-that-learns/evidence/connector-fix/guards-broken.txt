@@ -1,0 +1,30 @@
+== pay accounts are named to a viewer
+     × a viewer is told of no pay account, by code or by name 5ms
+      Tests  1 failed | 42 passed (43)
+== accounts that are not costs are matched and listed
+     × an account the chart does not have: names the cost accounts it does have, and gives no figure 8ms
+      Tests  1 failed | 42 passed (43)
+== the first of several names is taken
+     × words that fit two cost accounts are asked back, and words that fit none get the list; no figure either way 9ms
+      Tests  1 failed | 42 passed (43)
+== the client's accounts are not listed
+     × an account the chart does not have: names the cost accounts it does have, and gives no figure 7ms
+     × words that fit two cost accounts are asked back, and words that fit none get the list; no figure either way 1ms
+     × a viewer is told of no pay account, by code or by name 1ms
+      Tests  3 failed | 40 passed (43)
+== letters inside a word count as a match
+     × letters inside another word are not a match: ice is not Office wages 8ms
+      Tests  1 failed | 42 passed (43)
+== an account sent back as code and name is not known
+     × an account sent back just as the list wrote it, code and name, is answered 5ms
+      Tests  1 failed | 42 passed (43)
+== a shorter list is not said to be shorter
+     × a viewer is told of no pay account, by code or by name 9ms
+      Tests  1 failed | 42 passed (43)
+== the guidance no longer sends a request with no client to my_clients
+     × a request that names no client and no month is sent to my_clients for the month, and no description claims it 7ms
+      Tests  1 failed | 64 passed (65)
+
+## Assumed by Claude
+
+- Each guard was broken alone, on commit 9458664 plus the fix, 24 December 2026. Only the test file that covers it was run.

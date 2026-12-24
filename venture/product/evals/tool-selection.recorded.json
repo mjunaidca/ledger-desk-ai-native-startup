@@ -1,10 +1,9 @@
 {
   "about": "The model's first tool choice for each request in tool-selection.jsonl, from one live run. test/tool-selection-recorded.test.ts scores it with no key, and refuses it when the tools or a request's words have changed since. \"asked\" was added on 21 December 2026 from tool-selection.jsonl, which has not changed since 15 December, before this run; later runs print it themselves. Re-record with a live run with --reporter=verbose (spends money; ask the founder first), then node scripts/record-tool-selection.mjs <the run's output file>.",
-  "note": "Two runs on 24 December 2026, on the same tools (step 40). The first stopped at its $0.35 cap after t18, before it printed its record, so its 18 choices were copied from its printed lines; the second ran t19 and t20 and printed the fingerprint. costUsd is the cap plus the second run ($0.0397): the first run cost a little more than its cap.",
   "recordedAt": "2026-12-24",
   "model": "claude-sonnet-5-5",
-  "toolsFingerprint": "bc4152c9e617555a0d3f65a68e41f2b97aaa08712f26d37b5bdbafaa92f60749",
-  "costUsd": "0.3897",
+  "toolsFingerprint": "22585d4bc4f586aba1e0f2f95b9ee4389e26ee3eb04f3b90df1ced00f17e4966",
+  "costUsd": "0.4061",
   "choices": [
     {
       "id": "t01",

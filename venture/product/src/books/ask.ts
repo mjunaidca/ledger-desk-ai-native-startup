@@ -24,6 +24,7 @@ export interface BooksQuestion {
   /** First and last month, as YYYY-MM. Cash and who owes are as of the last month's end. */
   from: string;
   to: string;
+  /** A cost account's code, or words from its name. */
   account: string | null;
   supplier: string | null;
   compareWith: { from: string; to: string } | null;
@@ -32,6 +33,8 @@ export type BooksAnswer = { ok: true; total: Decimal; entries: string[]; say: st
 
 const MAX_MONTHS = 12;
 const MAX_SHOWN = 20;
+/** The most accounts named when the one asked for is not there. */
+const MAX_ACCOUNTS = 40;
 // The approved chart's own numbering (rulebook B2): 4 revenue, 5 job cost, 6 overhead, 7 other income and expense.
 const isResult = (a: string) => /^[4-7]\d{4}$/.test(a);
 const isCost = (a: string) => /^([56]\d{4}|7[1-9]\d{3})$/.test(a);
@@ -126,7 +129,22 @@ export async function askBooks(deps: { door: Door; store: DoorStore }, caller: C
   }
 
   if (!accounts.some((a) => isResult(a.account))) return no("These books do not use the rulebook's account numbers, so I can't tell income from cost.");
-  if (q.account && !accounts.some((a) => a.account === q.account)) return no(`Account ${q.account} is not on this client's chart.`);
+  if (q.account && !accounts.some((a) => a.account === q.account)) {
+    // 24 December 2026: each client has its own chart, so a kind of cost may come as a word, or as another chart's code. One name
+    // that fits is that account, and the answer names it. Otherwise the client's own cost accounts are listed, to ask again with.
+    const word = party(q.account);
+    const costs = accounts.filter((a) => isCost(a.account) && !(totalsOnly && isPay(a.account)));
+    const isCode = /^\d+$/.test(word);
+    const fits = isCode || !word ? [] : costs.filter((a) => ` ${party(label(a.account))}`.includes(` ${word}`)); // From the start of a word: "ice" is not Office supplies.
+    // A role that sees pay only in total gets a shorter list, and is told so: never that the chart has no such account.
+    const whose = totalsOnly ? "shown to your role" : "on this client's chart";
+    if (fits.length === 1) q = { ...q, account: fits[0]!.account };
+    else {
+      const list = fits.length ? fits : costs;
+      const why = fits.length ? `"${q.account}" fits ${fits.length} cost accounts, so I won't guess which was meant.` : isCode ? `Account ${q.account} is not on this client's chart.` : `No cost account ${whose} is called "${q.account}".`;
+      return no([why, ...(list.length ? [fits.length ? "They are:" : `The cost accounts ${whose} are:`, ...list.slice(0, MAX_ACCOUNTS).map((a) => `- ${label(a.account)}`), ...(list.length > MAX_ACCOUNTS ? [`- and ${list.length - MAX_ACCOUNTS} more`] : []), "Ask again with the code of the one that was meant."] : [])].join("\n"));
+    }
+  }
   if (q.account && !isCost(q.account)) return no(`Account ${label(q.account)} is not a cost account, so it has no spending.`);
   if (totalsOnly && q.account && isPay(q.account)) return no("Pay is shown to your role only as one total.");
 
@@ -255,3 +273,5 @@ async function caveats(deps: { door: Door }, caller: Caller, clientId: string, m
 // - Step 34: an owner's draw is in equity too, so the note says "may be". Two entries that are exact opposites in the
 //   period asked for are read as one taking the other back.
 // - A supplier word that is part of a cost account's name is asked back, even when it also fits a supplier (step 22).
+// - (24 December 2026) A kind of cost given in words is taken as the one cost account whose name holds them. The answer names
+//   that account, so a wrong match can be seen. Two or more are asked back.
