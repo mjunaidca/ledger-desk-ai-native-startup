@@ -44,7 +44,7 @@ The step also asks me to commit my channel choice before Claude argues. Claude h
 
 ## Not done yet
 
-I stopped the step here on 24 December 2026. It is not tagged, because its three-experiment test has not passed.
+I stopped the step here on 24 December 2026. **Its three-experiment test has not passed.** I first left it untagged, then chose to tag it as it is, below the pass mark by both grades above. My own rule is no tag until the tests pass; this is an exception to it.
 
 - A fair repeat of experiment 04, with a new address at another mail provider
 - A real reply, call or customer from this channel
