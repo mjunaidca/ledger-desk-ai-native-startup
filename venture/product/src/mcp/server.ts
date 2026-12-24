@@ -4,6 +4,8 @@
 // from a call. Nothing is kept between calls: a new server is made for each request.
 // Read 15 December 2026: developers.cloudflare.com/agents/model-context-protocol (createMcpHandler).
 import { approvalUrl } from "../approval/press-flow";
+import { billingPage, NOT_PAID } from "../billing/gate";
+import type { BillingAnswer } from "../billing/rules";
 import { openItemsOf, selfSignedOf, signedWith } from "../month/end-state";
 import { createMcpHandler, getMcpAuthContext } from "agents/mcp/server";
 import { RESOURCE_MIME_TYPE, registerAppResource } from "@modelcontextprotocol/ext-apps/server";
@@ -45,6 +47,8 @@ export interface Connection {
   desk(clientId: string, month: string): { desk: MonthDesk; about: { clientId: string; month: string; firmId: string } };
   file(clientId: string, sha256: string, by: string | null): Promise<Uint8Array | null>;
   startMonth: NonNullable<ToolContext["startMonth"]>;
+  /** Step 37: whether this month may start by the firm's bills. The start itself asks again. Absent: not asked here. */
+  billing?(clientId: string, month: string): Promise<BillingAnswer>;
   /** One line for each call: the firm, the tool, how it ended and an ID. Never what was asked or answered. */
   log(line: Record<string, string | number>): void;
   /**
@@ -350,6 +354,17 @@ async function confirmStart(c: Connection, sure: ReturnType<typeof confirmations
   // Nothing to confirm for a month that is not this person's to start: the tool itself answers that, as before.
   if (!may(c.person.roles, "start_month") || !(await c.store.assigned(c.person.firmId, c.person.userId, clientId))) return null;
   if (c.matter && (await c.matter(clientId, month))) return null;
+  // Step 37: said before "are you sure?", so nobody says yes to a month that will not start. No price is agreed and nothing
+  // is paid in a chat: an app that can open an address for the person is asked to; every app gets the same address in words.
+  const bill = (await c.billing?.(clientId, month)) ?? { ok: true as const };
+  if (!bill.ok) {
+    const url = billingPage(c.origin, c.person.firmId);
+    const can = (ctx.mcpReq.envelope as Record<string, { elicitation?: { url?: unknown } }> | undefined)?.["io.modelcontextprotocol/clientCapabilities"]?.elicitation?.url;
+    if (can && ctx.mcpReq.inputResponses?.billing === undefined) return inputRequired({ inputRequests: { billing: inputRequired.elicitUrl({ message: NOT_PAID[bill.reason], url }) } });
+    const say = `The month did not start. ${NOT_PAID[bill.reason]} The page: ${url} Give that whole address, unchanged. Never ask for a card or bank number here.`;
+    const s = shown(c, { text: say, facts: [{ kind: "stopped", say }] });
+    return { content: [{ type: "text" as const, text: asText(s) }], structuredContent: s };
+  }
   const b: Binding = { firm: c.person.firmId, userId: c.person.userId, tool: "start_month", args: { clientId, month } };
   const question = `Start ${month} for client ${clientId}? Ledger Desk will read the books, draft entries and use the model, within the firm's budget. Nothing is posted until a reviewer approves on Ledger Desk's page.`;
   const caps = (ctx.mcpReq.envelope as Record<string, { elicitation?: { form?: unknown } }> | undefined)?.["io.modelcontextprotocol/clientCapabilities"];

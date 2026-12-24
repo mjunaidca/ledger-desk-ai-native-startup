@@ -24,6 +24,7 @@ All of Cloudflare's jobs below run on the live service. The numbers behind searc
 
 - **An address the firm's owner gives us** to be told when a month is ready, or one an AI app gives to follow a month. We send it which month changed and how. The firm or the app chooses who runs it, so we can't name them here.
 - **The privacy filter (OpenAI's open model).** We run it ourselves in a container on Cloudflare, so nothing goes to OpenAI. Cloudflare, which hosts the container, is listed above.
+- **Stripe (bills and payments), not used for any firm yet.** Step 37 built billing and it is switched off on the live service. Stripe has only seen made-up firms, in its test mode. Once billing is on, Stripe moves into the first table: it would see the firm's billing email, our code for the firm, the months charged and the amounts, and the card details the firm types on Stripe's own page. It would not see a client's name or books. Its [data processing terms](https://stripe.com/legal/dpa) are not read yet. *(Added by Claude on 23 December 2026, step 37.)*
 - **Intuit (QuickBooks).** Ledger Desk does not connect to a client's QuickBooks today. If that changes, this page changes first.
 
 ## Not known yet

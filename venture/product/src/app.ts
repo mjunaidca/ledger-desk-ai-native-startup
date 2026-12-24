@@ -47,6 +47,9 @@ import { searchIn } from "./search/in-worker";
 import { maskingFor } from "./search/masking";
 import { receiveDocument, startIngest } from "./search/upload";
 import type { AccountBalance, Caller } from "./dsor/types";
+import { billingApi } from "./api/billing";
+import { billingOn, mayBill } from "./billing/in-worker";
+import { billingStore } from "./billing/store";
 import { companyApi } from "./api/company";
 import { controlsApi } from "./api/controls";
 import { accessReviews, activityLog, type Noted, notedFile } from "./controls/records";
@@ -334,6 +337,7 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
           return kept ? new Uint8Array(await kept.arrayBuffer()) : null;
         }),
         startMonth: (clientId, month) => startMonthAs({ store, start: (key, by) => startMonthIn(env, key, by) }, person, clientId, month),
+        billing: (clientId, month) => mayBill(env, records, { firmId: person.firmId, clientId, month }, "ask"),
         // Step 23: the month's row in the case file is the task's status. Read in the person's own firm.
         matter: async (clientId, month) => {
           const m = await postgresCaseFile(records).matter({ firmId: person.firmId, clientId, month });
@@ -409,7 +413,16 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
             return Object.fromEntries(users.map((u) => [u.id, u.name]));
           },
         });
-        const allApi: Handler = { handle: async (request) => (await software.handle(request)) ?? (await company.handle(request)) ?? (await controls.handle(request)) ?? api.handle(request) };
+        // Step 37: the owner's billing page. The bill goes to the address the owner signs in with.
+        const billing = billingApi({
+          origin,
+          on: billingOn(env),
+          caller,
+          store: billingStore(records),
+          emailOf: async (id) => (await (await auth.$context).adapter.findOne<{ email: string }>({ model: "user", where: [{ field: "id", value: id }] }))?.email ?? null,
+          now: () => new Date(),
+        });
+        const allApi: Handler = { handle: async (request) => (await software.handle(request)) ?? (await company.handle(request)) ?? (await controls.handle(request)) ?? (await billing.handle(request)) ?? api.handle(request) };
 
         let routes: Handler | undefined;
         if (on.whatsapp || on.telegram) {

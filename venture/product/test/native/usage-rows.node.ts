@@ -141,7 +141,8 @@ describe("only ever added to", () => {
   it("not even the owner can change, delete or empty a table", async () => {
     const { q } = await twoFirms();
     for (const t of TABLES) {
-      for (const text of [`UPDATE ${t} SET firm_id = firm_id`, `DELETE FROM ${t}`, `TRUNCATE ${t}`]) {
+      // CASCADE since step 37: billing points at the signed months, and Postgres refuses a plain TRUNCATE before our own guard.
+      for (const text of [`UPDATE ${t} SET firm_id = firm_id`, `DELETE FROM ${t}`, `TRUNCATE ${t} CASCADE`]) {
         expect(await q(text).then(() => "changed", (e: Error) => e.message), text).toMatch(/IMMUTABLE/);
       }
     }

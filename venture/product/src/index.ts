@@ -18,6 +18,8 @@ import { CHECK_CRON, runCheck } from "./month/check";
 import { consumeMonthEvents, EVENT_PATH, receiveExportArrived } from "./month/events";
 import { runSchedule } from "./month/schedule";
 import { appFromEnv } from "./app";
+import { receiveStripe, runBilling } from "./billing/in-worker";
+import { STRIPE_PATH } from "./billing/webhook";
 import { runControls } from "./controls/run";
 import { runDeletions } from "./deletion/run";
 
@@ -31,7 +33,14 @@ export default {
     } finally {
       await runDeletions(env);
       // Step 33: once a day, each firm's monthly access list and the clean-up of expired data.
-      if (controller.cron === CHECK_CRON) await runControls(env);
+      if (controller.cron === CHECK_CRON) {
+        try {
+          await runControls(env);
+        } finally {
+          // Step 37: once a day, each firm's charges, bill and credits.
+          await runBilling(env);
+        }
+      }
     }
   },
 
@@ -39,6 +48,7 @@ export default {
   // (src/app.ts) answers its own paths when it is set up. Nothing else is served: step 16's /live routes are gone.
   async fetch(request: Request, env: Env, ctx?: ExecutionContext): Promise<Response> {
     if (new URL(request.url).pathname === EVENT_PATH) return receiveExportArrived(request, env);
+    if (new URL(request.url).pathname === STRIPE_PATH) return receiveStripe(request, env);
     // Step 20: sign-in, the approval page, /api/v1 and the channels, only when their settings are all there.
     const door = await appFromEnv(env, ctx ?? { waitUntil: (p) => void p })?.handle(request);
     if (door) return door;

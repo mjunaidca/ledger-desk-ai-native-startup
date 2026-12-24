@@ -86,6 +86,11 @@ From the moment a firm's deletion is asked for, the app can read none of its row
 
 **Signing in again to a firm that left (22 December 2026).** A person of two firms can still choose the leaving firm until the proof stage removes it. The app refuses them, but their session points at it again. Each run now clears such pointers and records it as `auth:sweep:N`, in both stages.
 
+## Billing (step 37, 23 December 2026)
+
+- Our billing rows go with the firm's other rows. **Unverified:** whether a law makes us keep records of bills, and for how long. A lawyer or accountant answers before the first real bill.
+- **Not done yet:** Stripe keeps its own copy of the firm's bills and the owner's email. Nothing here deletes it, or stops a bill already sent.
+
 ## Assumed by Claude
 
 - "Within 30 days" starts on the day the firm asks for deletion after taking its export; when it starts is question 1 in `../../docs/privacy-notice.md`.

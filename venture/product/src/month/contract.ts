@@ -160,14 +160,15 @@ export interface MonthBrief {
 
 export type StartResult =
   | { started: true; workflowId: string }
-  | { started: false; reason: "already_started" | "locked" | "stopped" | "over_budget" | "paused"; workflowId?: string };
+  | { started: false; reason: "already_started" | "locked" | "stopped" | "over_budget" | "paused" | "unpaid" | "needs_plan"; workflowId?: string };
 
 /** What startMonth needs from outside, so a test can stop it between any two of them. */
 export interface StartDeps {
   lock(key: MonthKey, holder: string): Promise<{ granted: boolean }>;
   /** Gives the lock back early. If it fails or is missing, the lock runs out by itself. */
   unlock?(key: MonthKey, holder: string): Promise<void>;
-  mayStart(): Promise<{ ok: true } | { ok: false; reason: "stopped" | "over_budget" | "paused" }>;
+  /** Step 37 adds the paid check: "unpaid" (a bill long past due) and "needs_plan" (the free month is used). */
+  mayStart(): Promise<{ ok: true } | { ok: false; reason: "stopped" | "over_budget" | "paused" | "unpaid" | "needs_plan" }>;
   caseFile: Pick<CaseFile, "openMatter" | "matter" | "setState" | "append">;
   /** The person who started it, for the record (step 24, F-14). A scheduled or web-event start has none. */
   by?: string;

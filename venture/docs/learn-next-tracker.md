@@ -109,6 +109,7 @@ These are habits, not tasks, so most can only be checked in a later step. Status
 | 34 | "By 15 January 2027 I will list 10 jobs firms do at month end that our 40 questions never ask about." (picked by me from Claude's options) | Not done yet |
 | 35 | "I will read 5 traces myself and explain each one out loud by 5 January 2027." (picked by me from Claude's options) | Not done yet |
 | 36 | "By 15 January 2027, I will ask 3 firms how many minutes they spend checking one client's month." (picked by me from Claude's options) | Not done yet |
+| 37 | "By 15 January 2027, I will show the price to 3 firms and ask each to work out its own bill." (picked by me from Claude's options) | Not done yet |
 
 ## Tests carried forward to step 20 (from step 5's "Known gaps", 9 December 2026)
 
