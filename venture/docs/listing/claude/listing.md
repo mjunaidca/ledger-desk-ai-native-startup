@@ -1,6 +1,6 @@
 # Claude listing package
 
-*Drafted by Claude, 24 December 2026, not yet confirmed by the founder. Rules and gaps: [rules.md](rules.md). Not submitted.*
+*Drafted by Claude, confirmed by me on 24 December 2026. Rules and gaps: [rules.md](rules.md). Not submitted.*
 
 ## What goes in the form
 
