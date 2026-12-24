@@ -1,6 +1,6 @@
 # Codex review of step 43, 24 December 2026
 
-One pass by Codex, read-only, on the corrected code (the code of commit 148ae0a). Its own words below. It ran no tests. Findings are not fixed in this file.
+One pass by Codex, read-only, on the corrected code (the code of commit f591e37, reviewed as 148ae0a before the commit was remade under the founder's name; the files are the same). Its own words below. It ran no tests. Findings are not fixed in this file.
 
 ## Findings
 

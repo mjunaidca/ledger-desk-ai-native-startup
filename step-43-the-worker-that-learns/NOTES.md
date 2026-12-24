@@ -49,9 +49,9 @@ Missed: questions 3, 4 and 10, all Domain 4, Building Universal AI Applications 
 
 **The order, plainly.** The step wants `learning-rules.md` in Git before the first dream. That did not happen: a model trial and two early runs came first, while the rules were only staged. I then committed the rules (`d8f1e9f`, text unchanged) and a fresh run followed. The fresh run does not undo the first order. The true order is in `evidence/README.md`.
 
-**This run must be repeated once more.** It is run 4, on the code after the first review. Codex's review then led to more fixes, so run 5 will be the one that counts. It also checks that each firm finds its own lessons, which run 4 did not.
+**This is run 5, the one that counts.** It ran once, on commit `8525681`, after the fixes that followed Codex's review. Runs 3 and 4 gave the same results on earlier code. Run 5 also checks that each firm finds its own approved lessons, and all six were found.
 
-**Run 4** (Haiku proposes, Sonnet judges, $0.0145 for both firms)
+**Run 5** (Haiku proposes, Sonnet judges, $0.0123 for both firms)
 
 | Made-up firm | Lesson | Evidence | Gate |
 | --- | --- | --- | --- |
@@ -63,7 +63,7 @@ Missed: questions 3, 4 and 10, all Domain 4, Building Universal AI Applications 
 | Florist | Hollin stems to 51000 | 5 months | Passed |
 | Florist | Varrow to 62300 | 3 months | Passed |
 
-One more florist proposal was refused by our code before the gate. The dream left the memory unchanged in both firms. Each firm was asked about the other's 7 or 9 test lines, and no lesson crossed. These made-up lines hold no hidden names, so this run does not show that fault fixed; the learning tests do. All model runs of this step together cost $0.146.
+One more florist proposal was refused by our code before the gate. The dream left the memory unchanged in both firms. Each firm was asked about the other's 7 or 9 test lines, and no lesson crossed. These made-up lines hold no hidden names, so this run does not show that fault fixed; the learning tests do. All model runs of this step together cost $0.158.
 
 **The two early runs, before the commit**
 
