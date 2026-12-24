@@ -1,0 +1,24 @@
+Paid tool-choice check on the connector's new descriptions, 24 December 2026. Two runs: 17 of 18, stopped at a $0.35 cap, then 2 of 2 for $0.0397. 19 of 20 in all; the bar is 18.
+
+LIVETOOL {"id":"t01","ok":true,"got":"what_needs_me","right":["what_needs_me"],"input":{"clientId":"client-1","month":"2026-11"}}
+LIVETOOL {"id":"t02","ok":true,"got":"what_needs_me","right":["what_needs_me"],"input":{"clientId":"client-1","month":"2026-11"}}
+LIVETOOL {"id":"t03","ok":true,"got":"what_needs_me","right":["what_needs_me"],"input":{"clientId":"client-1","month":"2026-11"}}
+LIVETOOL {"id":"t04","ok":true,"got":"what_needs_me","right":["what_needs_me"],"input":{"clientId":"client-1","month":"2026-11"}}
+LIVETOOL {"id":"t05","ok":true,"got":"explain_balance","right":["explain_balance"],"input":{"clientId":"client-1","month":"2026-11","recon":"R01"}}
+LIVETOOL {"id":"t06","ok":true,"got":"explain_balance","right":["explain_balance"],"input":{"clientId":"client-1","month":"2026-11","recon":"R03"}}
+LIVETOOL {"id":"t07","ok":true,"got":"ask_books","right":["ask_books"],"input":{"clientId":"client-1","ask":"spend","from":"2026-11","to":"2026-11","account":"fuel","supplier":null,"compareWith":null}}
+LIVETOOL {"id":"t08","ok":true,"got":"ask_books","right":["ask_books"],"input":{"clientId":"client-1","ask":"profit","from":"2026-11","to":"2026-11","account":null,"supplier":null,"compareWith":{"from":"2026-10","to":"2026-10"}}}
+LIVETOOL {"id":"t09","ok":true,"got":"ask_books","right":["ask_books"],"input":{"clientId":"client-1","ask":"customers_owe","from":"2026-11","to":"2026-11","account":null,"supplier":null,"compareWith":null}}
+LIVETOOL {"id":"t10","ok":true,"got":"ask_books","right":["ask_books"],"input":{"clientId":"client-1","ask":"spend","from":"2026-09","to":"2026-11","account":null,"supplier":"Sample Supply Co","compareWith":null}}
+LIVETOOL {"id":"t11","ok":true,"got":"start_month","right":["start_month"],"input":{"clientId":"client-1","month":"2026-11"}}
+LIVETOOL {"id":"t12","ok":true,"got":"start_month","right":["start_month"],"input":{"clientId":"client-1","month":"2026-11"}}
+LIVETOOL {"id":"t13","ok":true,"got":"open_document","right":["open_document"],"input":{"clientId":"client-1","month":"2026-11","sha256":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"}}
+LIVETOOL {"id":"t14","ok":true,"got":"open_document","right":["open_document"],"input":{"clientId":"client-1","month":"2026-11","sha256":"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"}}
+LIVETOOL {"id":"t15","ok":false,"got":"what_needs_me","right":["answer_question"],"input":{"clientId":"client-1","month":"2026-11"}}
+LIVETOOL {"id":"t16","ok":true,"got":"none","right":["none"],"said":"An accrual and a prepayment are opposites in timing. In both, the cash and the expense fall in different periods.\n\n**Accrual**\n- You have used or received something, but you haven't paid or been billed yet.\n- You record "}
+LIVETOOL {"id":"t17","ok":true,"got":"none","right":["none"],"said":"Dear [Client name],\n\nThank you for sending your papers on time this month. It made our work much smoother, and we really appreciate it."}
+LIVETOOL {"id":"t18","ok":true,"got":"what_needs_me","right":["none","what_needs_me"],"input":{"clientId":"client-1","month":"2026-11"}}
+Error: stopped: the spending cap was reached
+LIVETOOL {"id":"t19","ok":true,"got":"explain_balance","right":["explain_balance","ask_books","what_needs_me"],"input":{"clientId":"client-1","month":"2026-11","recon":"R01"}}
+LIVETOOL {"id":"t20","ok":true,"got":"what_needs_me","right":["what_needs_me","ask_books","none"],"input":{"clientId":"client-1","month":"2026-11"}}
+LIVETOOLSCORE 2 of 2, 0.0397 USD, claude-sonnet-5-5

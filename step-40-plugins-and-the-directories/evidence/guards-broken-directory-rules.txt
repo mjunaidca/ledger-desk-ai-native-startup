@@ -1,0 +1,14 @@
+Four breaks of the directory-rules checks, 24 December 2026 (test/mcp/server.test.ts). Each break must fail a test.
+
+1 a description tells the AI how to behave
+AssertionError: ask_books: expected 'A money question answered from one cl…' not to match /\b(never (ask|answer|work|include|ca…/i
+      Tests  1 failed | 1 passed | 62 skipped (64)
+2 a description names another tool
+AssertionError: start_month names what_needs_me: expected 'Starts one assigned client\'s month. …' not to contain 'what_needs_me'
+      Tests  1 failed | 1 passed | 62 skipped (64)
+3 a tool has no title mark
+AssertionError: what_needs_me: expected undefined to be truthy
+      Tests  1 failed | 1 passed | 62 skipped (64)
+4 guidance names a tool the person lacks
+AssertionError: open_document: expected 'Give a tool\'s answer and figures as …' not to contain 'open_document'
+      Tests  1 failed | 1 passed | 62 skipped (64)

@@ -2,6 +2,7 @@
 // Written before src/tools/feedback.ts and src/feedback/feedback.ts, and seen failing first. The firm comes from the
 // sign-in, never from input; no item says who sent it; an email address or a phone number is refused; a job is named
 // only by an ID of the person's own firm (and, when it names a client, one they are assigned to). Everything is made up.
+import { LISTED } from "../src/mcp/listed";
 import { testClean } from "./privacy/kit";
 import { env, runInDurableObject } from "cloudflare:test";
 import { describe, expect, it } from "vitest";
@@ -243,7 +244,7 @@ describe("both faces offer it to staff, defined once", () => {
       const { tools } = (await f.ask(p, "tools/list")).result;
       const t = tools.find((x: { name: string }) => x.name === "send_feedback");
       expect(t, p.userId).toBeTruthy();
-      expect(t.description).toBe(sendFeedbackTool.description);
+      expect(t.description).toBe(LISTED.send_feedback);
       expect(t.annotations.readOnlyHint).toBe(false);
       expect(Object.keys(t.inputSchema.properties).sort()).toEqual(["correlationId", "description", "kind"]);
     }
