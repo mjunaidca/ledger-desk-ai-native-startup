@@ -9,6 +9,15 @@ import type { FirmRole } from "../auth/roles";
 import { isPay, totalsOnly as onlyTotals } from "./pay";
 
 export const QUESTIONS = ["spend", "profit", "cash", "customers_owe", "suppliers_owed"] as const;
+/** Step 38: the same answer as fields, for a screen part. `notes` is what a reader must know; `behind` names the entries. */
+export interface BooksFigure {
+  total: Decimal; currency: string; compared: Decimal | null; behind: string[]; notes: string[];
+  /** The one of `notes` that says when the books were read. */
+  source: string;
+  /** Spending only: each cost account's part, and each supplier's, largest first. `suppliers` is null for a role that may see no name. */
+  groups?: { costs: Group[]; suppliers: Group[] | null; unnamed: Decimal };
+}
+export interface Group { label: string; amount: Decimal }
 export interface BooksQuestion {
   clientId: string;
   ask: (typeof QUESTIONS)[number];
@@ -19,7 +28,7 @@ export interface BooksQuestion {
   supplier: string | null;
   compareWith: { from: string; to: string } | null;
 }
-export type BooksAnswer = { ok: true; total: Decimal; entries: string[]; say: string } | { ok: false; say: string };
+export type BooksAnswer = { ok: true; total: Decimal; entries: string[]; say: string; figure: BooksFigure } | { ok: false; say: string };
 
 const MAX_MONTHS = 12;
 const MAX_SHOWN = 20;
@@ -89,29 +98,39 @@ export async function askBooks(deps: { door: Door; store: DoorStore }, caller: C
   const chart = await deps.door.read(caller, { clientId: q.clientId, month: q.to, what: "trial_balance" });
   if (!chart.ok) return no(chart.message);
   const accounts = chart.value.data as AccountBalance[];
-  const currency = accounts[0]?.currency ?? "";
+  let currency = accounts[0]?.currency ?? "";
+  /** Step 38 (Codex, 24 December 2026): the currency of the accounts a figure is made of. False when they differ. */
+  const inOne = (of: AccountBalance[]) => { currency = of[0]?.currency ?? currency; return new Set(of.map((a) => a.currency)).size < 2; };
+  const MIXED = "The accounts behind this figure are in more than one currency, so I won't add them up.";
   const label = (code: string) => `${code} ${accounts.find((a) => a.account === code)?.name ?? ""}`.trim();
   const source = (m: ReadMeta) => `Read from the books at ${m.observedAt}${m.origin === "reported" || m.origin === "inferred" ? ", from an export the firm was given, not yet confirmed" : ""}.`;
 
   if (q.ask === "cash") {
     const cash = accounts.filter((a) => isCash(a.account));
     if (!cash.length) return no("No account in these books is numbered as a bank or cash account in the rulebook's chart, so I can't say.");
+    if (!inOne(cash)) return no(MIXED);
     const total = fromCents(sumCents(cash.map((a) => a.balance)));
-    return { ok: true, total, entries: [], say: [`Cash at the end of ${q.to}: ${total} ${currency}.`, ...cash.map((a) => `- ${label(a.account)}: ${a.balance}`), "This is the balance in the books, not the bank's own figure.", source(chart.value.meta), ...(await caveats(deps, caller, q.clientId, [q.to]))].join("\n") };
+    const notes = ["This is the balance in the books, not the bank's own figure.", source(chart.value.meta), ...(await caveats(deps, caller, q.clientId, [q.to]))];
+    return { ok: true, total, entries: [], figure: { total, currency, compared: null, behind: [], notes, source: source(chart.value.meta) }, say: [`Cash at the end of ${q.to}: ${total} ${currency}.`, ...cash.map((a) => `- ${label(a.account)}: ${a.balance}`), ...notes].join("\n") };
   }
   if (q.ask === "customers_owe" || q.ask === "suppliers_owed") {
     const ours = q.ask === "customers_owe";
+    // The list of open bills names no currency of its own, so the books must have only one.
+    if (!inOne(accounts)) return no(MIXED);
     const r = await deps.door.read(caller, { clientId: q.clientId, month: q.to, what: ours ? "aging_receivable" : "aging_payable" });
     if (!r.ok) return no(r.message);
     const rows = r.value.data as AgingRow[];
     const total = fromCents(sumCents(rows.map((x) => x.amount)));
-    return { ok: true, total, entries: [], say: [`${ours ? "Customers owe" : "Owed to suppliers"} at the end of ${q.to}: ${total} ${currency}.`, ...rows.slice(0, MAX_SHOWN).map((x) => `- ${x.party}: ${x.amount}, ${x.ageDays} days old`), ...(rows.length > MAX_SHOWN ? [`- and ${rows.length - MAX_SHOWN} more`] : []), `From the list of open ${ours ? "invoices" : "bills"}.`, source(r.value.meta), ...(await caveats(deps, caller, q.clientId, [q.to]))].join("\n") };
+    const notes = [`From the list of open ${ours ? "invoices" : "bills"}.`, source(r.value.meta), ...(await caveats(deps, caller, q.clientId, [q.to]))];
+    return { ok: true, total, entries: [], figure: { total, currency, compared: null, behind: [], notes, source: source(r.value.meta) }, say: [`${ours ? "Customers owe" : "Owed to suppliers"} at the end of ${q.to}: ${total} ${currency}.`, ...rows.slice(0, MAX_SHOWN).map((x) => `- ${x.party}: ${x.amount}, ${x.ageDays} days old`), ...(rows.length > MAX_SHOWN ? [`- and ${rows.length - MAX_SHOWN} more`] : []), ...notes].join("\n") };
   }
 
   if (!accounts.some((a) => isResult(a.account))) return no("These books do not use the rulebook's account numbers, so I can't tell income from cost.");
   if (q.account && !accounts.some((a) => a.account === q.account)) return no(`Account ${q.account} is not on this client's chart.`);
   if (q.account && !isCost(q.account)) return no(`Account ${label(q.account)} is not a cost account, so it has no spending.`);
   if (totalsOnly && q.account && isPay(q.account)) return no("Pay is shown to your role only as one total.");
+
+  if (!inOne(accounts.filter((a) => (q.ask === "profit" ? isResult(a.account) : isCost(a.account)) && (!q.account || a.account === q.account)))) return no(MIXED);
 
   const read = async (p: { from: string; to: string }): Promise<{ lines: LedgerLine[]; all: LedgerLine[]; meta: ReadMeta } | { refusal: string }> => {
     const lines: LedgerLine[] = [];
@@ -171,11 +190,13 @@ export async function askBooks(deps: { door: Door; store: DoorStore }, caller: C
   const idsOf = (some: LedgerLine[]) => (totalsOnly ? [] : [...new Set(some.map((l) => l.entryId ?? l.id))]);
   const entries = idsOf(lines);
   const what = q.ask === "profit" ? "Profit (income less costs)" : `Spending${q.account ? ` on ${label(q.account)}` : ""}${q.supplier ? ` with "${q.supplier}"` : ""}`;
+  const costs = q.ask === "spend" && suppliers.length < 2 ? ranked([...groups].map(([name, v]) => ({ label: name, lines: v }))) : null;
   const say = [`${what}, ${named(q)}: ${fromCents(total)} ${currency}.`];
   if (suppliers.length > 1) say.push(`That name fits ${suppliers.length} suppliers, shown apart:`);
   say.push(...[...groups].sort(([a], [b]) => a.localeCompare(b)).map(([k, v]) => `- ${k}: ${fromCents(sign * add(v))}`));
   const shown = (p: { from: string; to: string }, ids: string[]) => (ids.length ? [`Entries of ${named(p)}: ${ids.slice(0, MAX_SHOWN).join(", ")}${ids.length > MAX_SHOWN ? ` and ${ids.length - MAX_SHOWN} more` : ""}.`] : []);
   const behind = [...shown(q, entries)];
+  let compared: Decimal | null = null;
   if (q.compareWith) {
     const before = await read(q.compareWith);
     if ("refusal" in before) return no(before.refusal);
@@ -183,13 +204,28 @@ export async function askBooks(deps: { door: Door; store: DoorStore }, caller: C
     if (totalsOnly && q.supplier && earlier.some((l) => isPay(l.account))) return no("Pay is shown to your role only as one total.");
     const then = sign * add(earlier);
     const change = total - then;
+    compared = fromCents(then);
     aside.push(...told(before.all, q.compareWith));
     behind.push(...shown(q.compareWith, idsOf(earlier)));
     say.push(`${named(q.compareWith)}: ${fromCents(then)}. ${change === 0n ? "No change." : `That is ${fromCents(change < 0n ? -change : change)} ${change > 0n ? "more" : "less"} in ${named(q)}.`}`);
   }
   const months = [...new Set([...monthsOf(q), ...(q.compareWith ? monthsOf(q.compareWith) : [])])].sort();
-  say.push(...aside, ...behind, source(got.meta), ...(await caveats(deps, caller, q.clientId, months)));
-  return { ok: true, total: fromCents(total), entries, say: say.join("\n") };
+  const [from, open] = [source(got.meta), await caveats(deps, caller, q.clientId, months)];
+  say.push(...aside, ...behind, from, ...open);
+  return { ok: true, total: fromCents(total), entries, figure: { total: fromCents(total), currency, compared, behind, notes: [...aside, from, ...open], source: from, ...(costs ? { groups: { costs, ...suppliersOf(lines, totalsOnly) } } : {}) }, say: say.join("\n") };
+}
+
+const ranked = (groups: Array<{ label: string; lines: LedgerLine[] }>): Group[] =>
+  groups.map((g) => ({ label: g.label, cents: add(g.lines) })).sort((a, b) => (a.cents === b.cents ? a.label.localeCompare(b.label) : a.cents < b.cents ? 1 : -1)).map((g) => ({ label: g.label, amount: fromCents(g.cents) }));
+
+/** Step 38: spending by supplier. One supplier is one name, whatever its capitals and spaces; two spellings stay two. */
+function suppliersOf(lines: LedgerLine[], totalsOnly: boolean): { suppliers: Group[] | null; unnamed: Decimal } {
+  // A role that sees totals only gets no name: one could be a person who is paid.
+  if (totalsOnly) return { suppliers: null, unnamed: "0.00" };
+  const by = Map.groupBy(lines, (l) => party(l.vendor));
+  const unnamed = fromCents(add(by.get("") ?? []));
+  by.delete("");
+  return { suppliers: ranked([...by.values()].map((v) => ({ label: v[0]!.vendor!.trim().replace(/\s+/g, " "), lines: v }))), unnamed };
 }
 
 /** What a reader must know before relying on the figure. */

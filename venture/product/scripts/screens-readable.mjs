@@ -7,6 +7,7 @@ import { execSync } from "node:child_process";
 import { mkdirSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
+import { EXAMPLES } from "../test/dashboard/examples.mjs";
 
 /** The least contrast that ordinary text needs (WCAG 2, level AA). */
 const LEAST = 4.5;
@@ -33,7 +34,7 @@ const month = (land) => ({
   },
 });
 const firm = { status: "ok", returned: "made up", signed_in_as: "Signed in as owner at Made-up Firm.", firm: { view: "clients", offerSample: true, clients: [{ clientId: "made_up", month: "2026-11", sample: true }] } };
-const CASES = [["firm", "firm", firm], ...["tasks", "review", "progress"].map((v) => ["month", v, month(v)])];
+const CASES = [["firm", "firm", firm], ...["tasks", "review", "progress"].map((v) => ["month", v, month(v)]), ["dashboard", "parts", { status: "ok", returned: "made up", signed_in_as: "Signed in as reviewer at Made-up Firm.", dashboard: { view: "dashboard", asOf: "2026-12-05T09:00:00.000Z", parts: EXAMPLES } }]];
 
 /** Runs in the screen: every piece of text, with its contrast against the colours behind it. */
 function measure() {

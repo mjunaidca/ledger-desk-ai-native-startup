@@ -1,0 +1,24 @@
+Step 38 on staging, 24 December 2026, 10:15 local (05:15 UTC). Yes given by Muhammad in the step's thread at 05:10 UTC. Production was not touched.
+
+Version before: ae60b0cc-e0f5-434f-b7c8-2183f5041fe4 (step 37)
+Version now:    60e88ded-c9c9-439a-b61e-8e56c1ac0d67
+Build stamp on staging (/build.txt) equals this checkout's: 4ef75bc6c04b21dd6f762ee091b17aa7
+Billing: off. No database change.
+
+Status page (step 35's fix): "down" at 05:14:00 UTC, before the deploy; "working" at 05:15:31, after it.
+node status/watch.mjs with STATUS_URL set to that page: "working", exit 0.
+
+Free checks after the deploy: staging-dashboard.txt (every dashboard part, two firms) and staging-oracle.txt (the tools' answers against the oracle).
+
+Time, asked straight from the tools, three times each, as a preparer with three clients:
+  one client's month (what_needs_me):  3.0 to 4.4 seconds
+  status board, one client:            3.1 to 5.7 seconds
+  status board, all three clients:     6.0 to 6.3 seconds (6.5 in staging-dashboard.txt)
+The board reads four clients at once, so twenty clients would take about 28 seconds (5 rounds of 5.7). That is worked out, not measured: no made-up person has twenty clients.
+
+Second deploy, 11:15 local (06:15 UTC), yes given at 06:14 UTC: only show_dashboard's description changed.
+Version now: 92dae693-6603-4606-bc44-8852802804f1. Build stamp equals this checkout's: c1a84f336852c2d063a2173e3f4b5d26
+Status page at 06:18:48: "working". staging-dashboard.txt was made again on this version: all as they should be.
+
+Assumed by Claude:
+- Each round of four clients takes as long as the slowest single client did here.

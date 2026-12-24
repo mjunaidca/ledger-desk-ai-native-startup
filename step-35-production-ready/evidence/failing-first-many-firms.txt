@@ -1,0 +1,16 @@
+      Tests  7 failed | 2 passed (9)
+     × counts a month that started and has not reached the reviewer in time, in every firm 2ms
+     × counts a month the worker failed to prepare in the last day, and not one the firm itself stopped 2ms
+     × counts a month whose worker asked a question instead of doing the work 3ms
+     × counts an entry that nobody knows arrived 2ms
+     × is well when every month waits for a person or moved a moment ago 51ms
+     × looks at many firms side by side, and misses none 1ms
+     × says which part is down, and is never well when it could not look 1ms
+ FAIL  test/health/health.test.ts > the health check > counts a month that started and has not reached the reviewer in time, in every firm
+ FAIL  test/health/health.test.ts > the health check > counts a month the worker failed to prepare in the last day, and not one the firm itself stopped
+ FAIL  test/health/health.test.ts > the health check > counts a month whose worker asked a question instead of doing the work
+ FAIL  test/health/health.test.ts > the health check > counts an entry that nobody knows arrived
+ FAIL  test/health/health.test.ts > the health check > is well when every month waits for a person or moved a moment ago
+ FAIL  test/health/health.test.ts > the health check > looks at many firms side by side, and misses none
+ FAIL  test/health/health.test.ts > the health check > says which part is down, and is never well when it could not look
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯

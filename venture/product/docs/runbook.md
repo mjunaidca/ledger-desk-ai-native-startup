@@ -196,7 +196,8 @@ The founder writes what happened, when each thing was noticed, and one change to
 
 ## Every month
 
-- Run the outside check by hand once (GitHub, Actions, "status watch", Run workflow). GitHub turns a schedule off after 60 days with no activity in a public repository.
+- Open GitHub, Actions, "status watch", and see that scheduled runs from today are listed. If there are none, no alert mail can come: turn the workflow on there. GitHub disables schedules in a fork by default, and after 60 days with no activity in a public repository.
+- Run the outside check by hand once on the same page (Run workflow).
 - Take a Neon snapshot or run `scripts/backup-branch.sh`, and see that the newest file is recent.
 
 ## Assumed by Claude

@@ -1,0 +1,74 @@
+ok         nothing removed: every test passes
+caught     a client that is not theirs is no longer refused by the dashboard
+             - an accountant sees only the clients they serve, with null and by name
+             - another firm's client is refused in the same words as one that does not exist
+             - one refused client refuses the whole screen, so nothing looks complete
+caught     a client that is not theirs is dropped in silence instead of refusing the screen
+             - an accountant sees only the clients they serve, with null and by name
+             - another firm's client is refused in the same words as one that does not exist
+             - one refused client refuses the whole screen, so nothing looks complete
+caught     the role is read from the sign-in, not our records
+             - a role taken away since sign-in is refused, read from our records on the call
+caught     a person with no client gets an empty board
+             - a person with no client is told so, not shown an empty board
+caught     the shared tools stop checking the person's assignment AND the dashboard does too
+             - an accountant sees only the clients they serve, with null and by name
+             - another firm's client is refused in the same words as one that does not exist
+             - one refused client refuses the whole screen, so nothing looks complete
+             - a click on an item is a checked call: what_needs_me for a client that is not theirs is refused
+caught     extra fields from the model are let through
+             - refuses a figure sent by the model
+caught     any words are taken as the data to show
+             - refuses data that is not on the part's list
+caught     a cost with a figure that has none is ignored
+             - a cost asked with a figure that has none is refused, never ignored
+caught     long periods across clients are allowed
+             - refuses a period that ends before it starts, and more than a quarter across clients
+caught     a client that could not be read shows as zero
+             - a client whose books cannot be read stays on the screen with the reason, never as zero and never left out
+caught     two currencies are ranked together
+             - clients in two currencies are not ranked or drawn against each other
+caught     the note that a month is still open is lost
+             - one figure is the same as ask_books gives, with its source
+caught     a list is cut without saying so
+             - a month with a thousand documents stays within 128 KB, with the true count
+caught     a list is not cut at all
+             - a month with a thousand documents stays within 128 KB, with the true count
+caught     the text answer leaves out the notes
+             - the text answer holds every client, figure, change, item, problem and note on the screen
+caught     a viewer gets the suppliers' names
+             - a viewer gets no supplier's name, and pay only as one total
+caught     one supplier written two ways is two rows
+             - puts one supplier written two ways on one row, takes refunds off, and says what names no supplier
+caught     spending that names no supplier is left out in silence
+             - puts one supplier written two ways on one row, takes refunds off, and says what names no supplier
+caught     the ranking hides that there are more
+             - shows the ten largest and says how much the rest come to
+caught     the warning about a supplier's spelling is lost
+             - warns that a supplier with two different names shows as two
+caught     a month that could not be read shows as zero in the trend
+             - a month that cannot be read stays in its place with the reason, never as zero and never left out
+caught     a loss is drawn as a small gain
+             - a loss shows its amount and draws no bar
+caught     a trend may be a single month
+             - refuses one month and more than twelve
+caught     a count without every client is called complete
+             - a count that leaves a client out never says it is of all
+caught     no client read shows as zero open
+             - when no client could be read, the count is not known, never zero
+caught     cash carries the first account's currency
+             - accounts in two currencies are never added together
+caught     a late month's unconfirmed source is lost in a trend
+             - a trend keeps the warning of a month whose source is not confirmed
+caught     months in two currencies are drawn together
+             - a trend whose months are in two currencies draws no bars
+caught     a row carries every payment behind its warning
+             - rows of several clients keep the warning and leave the list of payments out
+caught     new documents look as if they belong to the month
+             - says that new documents are counted whatever month they belong to
+caught     a screen of any size is sent, with notes of any length
+             - a screen too big to send is refused and says what to ask instead
+caught     the screen's file is not served
+             - the tool is linked to its screen, only reads, and changes nothing
+
+32 of 32 caught.

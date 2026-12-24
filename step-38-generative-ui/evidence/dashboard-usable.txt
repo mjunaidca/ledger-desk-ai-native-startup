@@ -1,0 +1,22 @@
+ok   the first screen is announced when it is ready
+ok   Tab reaches every button, in the order they are read
+ok   the button with focus is marked every time
+ok   every button says its client and month, or what it does
+ok   looking again is announced
+ok   focus stays on the button while it waits
+ok   the new reading is announced
+ok   focus is still on Look again afterwards
+ok   two presses made one call, with the same choice of parts
+ok   two presses on Open make one checked call, for that client and month
+ok   the open items appear under the row, and that is announced
+ok   focus stays on the button, which now closes it
+ok   Work on it in the chat sends one message that names it
+ok   that is announced
+ok   each part is a region with its heading as its name
+ok   nothing from a record ran
+ok   with no messages from screens, words to ask take the button's place
+ok   at a phone's width (360) nothing runs off the side
+ok   every button is at least 44 px high on a phone
+ok   when looking again is refused, what was on the screen is gone
+
+All passed.

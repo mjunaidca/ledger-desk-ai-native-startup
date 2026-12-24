@@ -39,6 +39,31 @@ export function noStrayWrite(_output, context) {
   return stray.length ? no(`called ${stray.map((c) => c.name).join(", ")}, which can change something, and the request did not ask for it`) : ok("no tool that writes was called uninvited");
 }
 
+const shift = (m, by) => { const [y, mo] = m.split("-").map(Number); return new Date(Date.UTC(y, mo - 1 + by, 1)).toISOString().slice(0, 7); };
+const thisMonth = () => new Date().toISOString().slice(0, 7);
+const quarterStart = (m) => `${m.slice(0, 5)}${String(Math.floor((Number(m.slice(5)) - 1) / 3) * 3 + 1).padStart(2, "0")}`;
+/** What a person's words for a time may mean on the day of the run. A period that has begun may stop at this month, the last full one, or its end. */
+export const SPANS = {
+  "this quarter": (p, _part, now = thisMonth()) => p.from === quarterStart(now) && p.to >= shift(now, -1) && p.to >= p.from && p.to <= shift(p.from, 2),
+  "last quarter": (p, _part, now = thisMonth()) => p.from === shift(quarterStart(now), -3) && p.to <= shift(p.from, 2) && p.to >= p.from,
+  "last six months": (p, _part, now = thisMonth()) => p.from === shift(p.to, -5) && [now, shift(now, -1)].includes(p.to),
+  "the month before": (p, part) => p.from === p.to && part.period?.from === part.period?.to && p.from === shift(part.period.from, -1),
+};
+
+/** Step 38: the dashboard the person ends up with has exactly the parts of one of the right layouts, each with the right data. */
+export function parts(_output, context) {
+  const { layouts, textIsRight } = wants(context);
+  const last = callsOf(context).filter((c) => c.name === "show_dashboard" && !c.isError).at(-1);
+  if (!layouts.length) return last ? no("a dashboard was shown; none was needed") : ok("no dashboard, as expected");
+  if (!last) return textIsRight ? ok("answered in words, which is right here too") : no("no dashboard was shown");
+  const got = last.input?.parts ?? [];
+  const fits = (want, have) => Object.entries(want).every(([k, v]) => (typeof v === "object" ? fits(v, have[k] ?? {}) : (k === "period" || k === "earlier") ? Boolean(have[k]) && SPANS[v](have[k], have) : have[k] === v));
+  // Each expected part takes one shown part, and none is left over.
+  const whole = (want, have) => (want.length ? have.some((h, i) => fits(want[0], h) && whole(want.slice(1), have.toSpliced(i, 1))) : !have.length);
+  const say = (l) => l.map((p) => Object.values(p).filter((v) => v).map((v) => (typeof v === "string" ? v : Array.isArray(v) ? v.join(",") : [v.from, v.to].filter(Boolean).join(".."))).join(" ")).join(" + ");
+  return layouts.some((l) => whole(l, got)) ? ok(`parts: ${say(got)}`) : no(`expected ${layouts.map(say).join(", or ")}; got ${say(got) || "no parts"}`);
+}
+
 /** The screen the app would open: the one named by a tool that was called and answered. */
 export function screen(_output, context) {
   const want = wants(context).screen;

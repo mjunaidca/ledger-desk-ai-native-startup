@@ -13,10 +13,10 @@ function world(months: Array<{ m: Matter; movedAt: string; reason?: string }>, o
     now: () => NOW,
     signIn: async () => undefined,
     firmIds: async () => ["firm-a", "firm-b"],
-    caseFile: {
+    caseFiles: [{
       monthsToCheck: async (firmId) => months.filter((x) => x.m.firmId === firmId).map((x) => ({ matter: x.m, movedAt: x.movedAt })),
       records: async (_f, id) => stoppedFor(months.find((x) => x.m.id === id)?.reason ?? ""),
-    },
+    }],
     ...over,
   };
 }
@@ -29,6 +29,31 @@ describe("the health check", () => {
   it("counts a month that started and has not reached the reviewer in time, in every firm", async () => {
     const h = await healthNow(world([{ m: matter("firm-a", "2026-12", "started"), movedAt: ago(LATE_MS) }, { m: matter("firm-b", "2026-12", "starting"), movedAt: ago(LATE_MS) }]));
     expect(h).toMatchObject({ ok: false, late: 2 });
+  });
+  it("looks at many firms side by side, and misses none", async () => {
+    // Staging had 32 firms on 23 December 2026: one after another took over 20 seconds, and the page said "down".
+    const firms = Array.from({ length: 40 }, (_, i) => `firm-${i}`);
+    let busy = 0, most = 0;
+    const asked: string[] = [];
+    const lane = () => ({
+      monthsToCheck: async (firmId: string) => {
+        asked.push(firmId);
+        most = Math.max(most, ++busy);
+        await new Promise((r) => setTimeout(r, 2));
+        busy -= 1;
+        return [{ matter: matter(firmId, "2026-12", "started"), movedAt: ago(LATE_MS) }];
+      },
+      records: async () => [],
+    });
+    const h = await healthNow(world([], { firmIds: async () => firms, caseFiles: Array.from({ length: 5 }, lane) }));
+    expect(h.late).toBe(40);
+    expect([...asked].sort()).toEqual([...firms].sort());
+    expect(most).toBe(5);
+  });
+  it("is never well when one of the side by side looks fails", async () => {
+    const well = { monthsToCheck: async () => [], records: async () => [] };
+    const broken = { ...well, monthsToCheck: async () => { throw new Error("gone"); } };
+    expect(await healthNow(world([], { caseFiles: [well, broken] }))).toMatchObject({ ok: false, records: "down" });
   });
   it("counts an entry that nobody knows arrived", async () => {
     expect(await healthNow(world([{ m: matter("firm-a", "2026-12", "outcome_unknown"), movedAt: ago(LATE_MS) }]))).toMatchObject({ ok: false, unknown: 1 });
@@ -51,7 +76,7 @@ describe("the health check", () => {
     expect(await healthNow(world([], { signIn: down }))).toMatchObject({ ok: false, signIn: "down", records: "ok" });
     expect(await healthNow(world([], { firmIds: down }))).toMatchObject({ ok: false, records: "down" });
     const one = world([]);
-    one.caseFile.monthsToCheck = async (firmId) => (firmId === "firm-b" ? down() : []);
+    one.caseFiles[0]!.monthsToCheck = async (firmId) => (firmId === "firm-b" ? down() : []);
     expect(await healthNow(one)).toMatchObject({ ok: false, records: "down" });
   });
   it("holds only counts and states: no firm, client, month or reason", async () => {

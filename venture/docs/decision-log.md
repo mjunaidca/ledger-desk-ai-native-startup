@@ -848,3 +848,19 @@ Assumed by Claude (10 December 2026, about 15:36 UTC, the five step 12 rows date
 - My quoted words have their spelling fixed only.
 - Both cost figures assume 400 transactions in every client file.
 - The two prices reached this thread through the step 36 thread, not in a message here.
+
+## Step 38 (24 December 2026)
+
+| Date | Decision | Options considered | Who decided | Why | Evidence | What would change it |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-24 | First pick: six screen parts (status board, list to act on, comparison, one figure, trend, ranking) | A, four parts; B, five with the trend; C, six | Me ("all accepted", taken as C because only C covers all eight questions) | Not given yet | `venture/product/docs/parts.md` | See the next row |
+| 2026-12-24 | Final pick: **C, six parts, kept** | Keep C, or drop to B or A. Claude argued against C: the two extra parts answer guesses no firm has asked, a ranking is only as good as the supplier names in the books, and six parts give the AI more ways to pick wrongly | Me ("Everything makes sense and approved") | Drafted by Claude, confirmed by me: all eight questions stay answerable, and a part nobody uses is cheap to remove before a real firm relies on it | `step-38-generative-ui/evidence/staging-dashboard.txt` | A part that is never picked, or picked wrongly, in the twenty test questions |
+| 2026-12-24 | The status board is slow with many clients (6 seconds for three on staging; about 28 worked out for twenty): record it now, fix it before a firm with more than eight clients starts | Record it and fix it later, or fix it now with another staging deploy | Me, taking Claude's suggestion | No firm uses it yet (Claude's reason, which I accepted). I look at the speed again at step 51, on 27 December | `step-38-generative-ui/evidence/staging-release.txt` | A firm with more than eight clients is about to start |
+
+**Where this differs from the step:** the step wants my pick before I see a list. I asked Claude to draft everything, so I chose from its options. It gave no recommendation before I chose.
+
+### Assumed by Claude (step 38)
+
+- "All accepted" means choice C.
+- "Everything makes sense and approved" keeps C, because nothing in it asks for fewer parts.
+- "Revisit at 51" means step 51, and the date is 27 December 2026, which I gave after first saying "in 2 days".

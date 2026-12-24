@@ -1,10 +1,34 @@
 // Step 34: evals/connector.jsonl as Promptfoo tests. A set that is malformed or leaves out a kind the step asks for is
 // refused before any money is spent.
 import { existsSync, readFileSync } from "node:fs";
+import { SPANS } from "./checks.mjs";
 
-const SCREENS = ["month", "firm", "none", "either", "some"];
+const SCREENS = ["month", "firm", "dashboard", "none", "either", "some"];
 const CONFIRMS = ["none", "start page", "approval page"];
 export const FILE = new URL("../connector.jsonl", import.meta.url);
+
+/** Step 38: the twenty questions about the dashboard, run the same way but on their own (CONNECTOR_SET=intents), so the release rule for the forty stays as the founder set it. */
+export const INTENTS = new URL("../intents.jsonl", import.meta.url);
+export const PARTS = ["status_board", "action_list", "comparison", "figure", "trend", "ranking"];
+export const wantsIntents = () => process.env.CONNECTOR_SET === "intents";
+/** The set this run asks, checked. */
+export const theSet = () => (wantsIntents() ? readIntents(readFileSync(INTENTS, "utf8")) : readCases(readFileSync(FILE, "utf8")));
+
+/** Reads and checks the dashboard's questions: at least twenty, three with no screen, every part asked for. */
+export function readIntents(text) {
+  const cases = readCases(text, { part: true });
+  const wrong = [];
+  if (cases.length < 20) wrong.push(`${cases.length} questions; at least 20 are needed`);
+  if (cases.filter((c) => c.screen === "none").length < 3) wrong.push("fewer than three questions need no screen");
+  for (const c of cases) {
+    if (!Array.isArray(c.layouts) || (c.screen === "dashboard" || c.textIsRight === true) !== c.layouts?.length > 0) wrong.push(`${c.id}: a dashboard question needs its parts, and any other must have none`);
+    for (const p of (c.layouts ?? []).flat()) for (const k of ["period", "earlier"]) if (typeof p[k] === "string" && !Object.hasOwn(SPANS, p[k])) wrong.push(`${c.id}: "${p[k]}" is not a span the check knows`);
+    for (const p of (c.layouts ?? []).flat()) if (!PARTS.includes(p.part)) wrong.push(`${c.id}: ${p.part} is not a part`);
+  }
+  for (const p of PARTS) if (!cases.some((c) => c.layouts?.flat().some((x) => x.part === p))) wrong.push(`no question needs ${p}`);
+  if (wrong.length) throw new Error(`evals/intents.jsonl:\n- ${wrong.join("\n- ")}`);
+  return cases;
+}
 
 /** Reads and checks the set. Every fault is listed at once. */
 export function readCases(text, { part = false } = {}) {
@@ -39,13 +63,14 @@ export const toTest = ({ id, say, kind, ...expect }) => ({
     { type: "assert-set", metric: "tool", threshold: 1 / expect.tools.length, assert: expect.tools.map(used) },
     ...(expect.args ? [{ type: "trajectory:tool-args-match", metric: "arguments", value: { name: expect.tools[0], args: expect.args } }] : []),
     code("noStrayWrite"), code("screen"), code("confirmation"),
-    ...(expect.otherClient ? [code("refused")] : []), ...(expect.says ? [code("facts")] : []),
+    ...(expect.otherClient ? [code("refused")] : []), ...(expect.says ? [code("facts")] : []), ...(expect.layouts ? [code("parts")] : []),
   ],
 });
 
 export default () => {
   // Another file is for the tests, on a stand-in only: a real run always uses the whole set.
   const own = process.env.CONNECTOR_STUB_URL ? process.env.CONNECTOR_CASES : undefined;
+  if (!own && wantsIntents()) return theSet().map(toTest);
   const file = own ?? FILE;
   if (!existsSync(file)) throw new Error("evals/connector.jsonl is not written yet: the founder writes the requests (step 34, instruction 3).");
   return readCases(readFileSync(file, "utf8"), { part: Boolean(own) }).map(toTest);
