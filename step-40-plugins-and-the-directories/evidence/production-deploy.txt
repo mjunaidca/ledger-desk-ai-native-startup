@@ -1,0 +1,90 @@
+├  Build
+│  Delegating to Wrangler
+All checks passed on a9c2c03.
+[custom build] Running: npm --prefix web run build && node scripts/build-stamp.mjs web/dist/build.tx
+[custom build]
+[custom build] > build
+[custom build] > vite build
+[custom build]
+[custom build]
+[custom build] vite v8.4.2 building client environment for production...
+[custom build]
+[custom build] transforming...
+[custom build]
+[custom build] ✓ 257 modules transformed.
+[custom build]
+[custom build] rendering chunks...
+[custom build]
+[custom build] computing gzip size...
+[custom build]
+[custom build] dist/index.html                   0.39 kB │ gzip:   0.26 kB
+[custom build] dist/assets/index-c8iYRu0b.css   27.98 kB │ gzip:   6.04 kB
+[custom build] dist/assets/index-BZon1cdi.js   377.86 kB │ gzip: 116.49 kB
+[custom build]
+[custom build]
+[custom build] ✓ built in 302ms
+[custom build]
+All checks passed on a9c2c03.
+◆  Build complete
+│
+├  Deploy
+├ Preparing filter for Cloudflare Containers
+│   registry.cloudflare.com/4844ee57c7d1a433de18e151ee140bc3/ledger-desk-privacy-filter@sha256:2a6c40ac2c0fb65c94fc614c72bf7b24cdf3bf9f4b1b46000ead80626fcdc856
+│
+├ filter is ready to run
+│   registry.cloudflare.com/4844ee57c7d1a433de18e151ee140bc3/ledger-desk-privacy-filter@sha256:2a6c40ac2c0fb65c94fc614c72bf7b24cdf3bf9f4b1b46000ead80626fcdc856
+│
+│  🌀 Building list of assets...
+│  ✨ Read 11 files from the assets directory ~/Documents/code/mjunaidca/learn-ai-native-startup/.claude/worktrees/step-40/venture/product/.cloudflare/output/v1/workers/default/assets
+│  🌀 Starting asset upload...
+│  🌀 Found 9 new or modified static assets to upload. Proceeding with upload...
+│  + /build.tx
+│  + /terms.html
+│  + /privacy.html
+│  + /index.html
+│  + /support.html
+│  + /assets/index-c8iYRu0b.css
+│  + /public-pages.css
+│  + /how-it-works.html
+│  + /assets/index-BZon1cdi.js
+│  Uploaded 3 of 9 assets
+│  Uploaded 6 of 9 assets
+│  Uploaded 9 of 9 assets
+│  ✨ Success! Uploaded 9 files (1.90 sec)
+│
+│  Total Upload: 9080.90 KiB / gzip: 1925.13 KiB
+│  Worker Startup Time: 251 ms
+│  Your Worker has access to the following bindings:
+│  Binding                                                                          Resource
+│  env.CLOSE_WORKER (CloseWorker, defined in ledger-desk-prod)                      Durable Objec
+│  env.COORDINATOR (FirmCoordinator, defined in ledger-desk-prod)                   Durable Objec
+│  env.PRIVACY_FILTER_CONTAINER (PrivacyFilter, defined in ledger-desk-prod)        Durable Objec
+│  env.MONTHLY_CLOSE (MonthlyClose (defined in ledger-desk-prod))                   Workflow
+│  env.DOCUMENT_INGEST (DocumentIngest (defined in ledger-desk-prod))               Workflow
+│  env.MONTH_EVENTS (inherited)                                                     Queue
+│  env.RECORDS_DB (9c56ede873c346be8cc09d6fcbb0b055)                                Hyperdrive Config
+│  env.AUTH_DB (a716f3d00a1c4bb8b4176566c7d936bb)                                   Hyperdrive Config
+│  env.EVIDENCE (ledger-desk-prod-evidence)                                         R2 Bucke
+│  env.AI                                                                           AI
+│  env.APP_ORIGIN ("https://ledger-desk-prod.mr-junaid-ca...")                      Environment Variable
+│  env.MONTH_MODEL ("live")                                                         Environment Variable
+│  env.MONTH_BUDGET_USD ("1.00")                                                    Environment Variable
+│  env.LIVE_MODEL ("claude-sonnet-5-5")                                             Environment Variable
+│  env.BILLING ("off")                                                              Environment Variable
+│  env.OPEN_SIGN_UP ("on")                                                          Environment Variable
+│  env.AI_GATEWAY ("ledger-desk-prod")                                              Environment Variable
+│
+│  The following containers are available:
+│  - PrivacyFilter (durable_object)
+│
+│  Uploaded ledger-desk-prod (31.60 sec)
+│  Deployed ledger-desk-prod triggers (7.45 sec)
+│    https://ledger-desk-prod.mr-junaid-ca.workers.dev
+│    schedule: 0 12,18 * * *
+│    schedule: 0 3 * * *
+│    Producer for month-events-prod
+│    Consumer for month-events-prod
+│    workflow: monthly-close-prod
+│    workflow: document-ingest-prod
+│  Current Version ID: 837e3bbc-7781-454e-928b-6ce369315b2c
+◆  Deploy complete

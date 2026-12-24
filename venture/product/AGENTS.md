@@ -34,7 +34,7 @@ For an accounting firm, one client company and one month: the worker prepares th
 
 ## Architecture (why, in one line each; details in `docs/architecture.md`)
 
-- **One core, two faces, one Worker.** Both faces call the same tools in `src/tools/`; a tool is defined once (description, Zod schema, role, code). No face decides anything. Why: a copy in one face drifts.
+- **One core, two faces, one Worker.** Both faces call the same tools in `src/tools/`; a tool is defined once (description, Zod schema, role, code). No face decides anything. Why: a copy in one face drifts. One exception (step 40): the connector shows its own descriptions, from `src/mcp/listed.ts`, because Claude's directory allows no instructions in them; a test fails if a listed tool has none or breaks that rule.
 - **Two levels of company.** The firm is the company (the session's active organization), for sign-in and billing. Each client is walled inside it by a second database rule, and staff are assigned to clients. Why: mixing two clients' books inside one firm is the failure a firm would not forgive.
 - **The firm comes from the signed-in session, never from input.** A signed link carries the firm, client, month and fingerprint signed by us and is checked again in the database; the scheduled run acts as the client's service identity, created from an assignment record. A client is named only by an ID the door checks against the person's assignments in the database, on every call.
 - **Roles: `admin`, `reviewer`, `preparer`** in the firm; the AI acts as a service identity for one client, never as a person. The reviewer of a month prepared no entry in that month (rulebook 0.3.1), and the AI is always the preparer of what it proposes.

@@ -1,5 +1,6 @@
 // Step 21: the connector itself, asked the way an AI app asks: JSON-RPC over /mcp. The books, people and
 // documents are made up; the tools, the door and the roles are the real ones.
+import { LISTED } from "../../src/mcp/listed";
 import { testClean } from "../privacy/kit";
 import { describe, expect, it } from "vitest";
 import { signLink as signLinkFor } from "../../src/approval/link";
@@ -61,13 +62,14 @@ async function rpc(send: (r: Request) => Promise<Response | null>, method: strin
 const init = { protocolVersion: "2025-11-25", capabilities: {}, clientInfo: { name: "sample", version: "1" } };
 
 describe("the same tools as our own chat", () => {
-  it("a preparer is offered the seven, word for word as the shared list has them, with honest hints", async () => {
+  it("a preparer is offered the shared list's tools, in the directory's wording, with a title and honest hints", async () => {
     const f = await firm();
     const { tools } = (await f.ask(PREPARER, "tools/list")).result;
     expect(tools.map((t: any) => t.name).sort()).toEqual([...PERSON_TOOLS.map((t) => t.name), "my_clients", "show_dashboard"].sort());
     for (const t of tools) {
       const def = [...PERSON_TOOLS, ...FIRM_TOOLS, showDashboardTool].find((d) => d.name === t.name)!;
-      expect(t.description).toBe(def.description);
+      expect(t.description).toBe(LISTED[t.name]);
+      expect(t.annotations.title, t.name).toBe(t.title);
       expect(t.annotations.readOnlyHint, t.name).toBe(def.readOnly);
       expect(t.title).toBeTruthy();
       expect(t.outputSchema).toBeTruthy();
@@ -99,6 +101,31 @@ describe("the same tools as our own chat", () => {
     expect(r.instructions).toContain(CLIENT_1);
     expect(r.instructions).toContain("preparer");
     expect(r.instructions).not.toContain(CLIENT_2);
+  });
+});
+
+describe("what Claude's directory asks of a tool (step 40)", () => {
+  it("every tool of every role has a title mark, and its description tells the AI nothing about its behaviour or other tools", async () => {
+    const f = await firm();
+    const names = new Set<string>([...Object.keys(LISTED), "get_job_status", "save_review_marks"]);
+    for (const p of [PREPARER, REVIEWER, VIEWER, CLIENT_OWNER, ADMIN]) {
+      for (const t of (await f.ask(p, "tools/list")).result.tools) {
+        expect(t.annotations.title, t.name).toBeTruthy();
+        for (const n of names) if (n !== t.name) expect(t.description, `${t.name} names ${n}`).not.toContain(n);
+        expect(t.description, t.name).not.toMatch(/\b(never (ask|answer|work|include|call|for)|don't use|answer only|say (you|that|so)|pass on|give (its|a|an|either)|pick|call it|instead of calling|you )\b/i);
+      }
+    }
+  });
+  it("the guidance is in the server's instructions, and names only tools the person has", async () => {
+    const f = await firm();
+    for (const p of [PREPARER, REVIEWER, VIEWER, CLIENT_OWNER, ADMIN]) {
+      const says = (await f.ask(p, "initialize", init)).result.instructions as string;
+      const given = (await f.ask(p, "tools/list")).result.tools.map((t: any) => t.name);
+      const guide = says.split("\n").at(-1)!;
+      expect(guide).toContain("figures as they are");
+      for (const n of Object.keys(LISTED)) if (!given.includes(n)) expect(guide, n).not.toContain(n);
+    }
+    expect((await f.ask(PREPARER, "initialize", init)).result.instructions).toContain("Never answer one of the worker's questions yourself");
   });
 });
 

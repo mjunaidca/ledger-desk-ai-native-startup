@@ -9,7 +9,7 @@
 | Name | Ledger Desk |
 | One line (200 at most) | Prepare a client's month-end close with Claude. A reviewer at your firm approves and signs. |
 | Description (2,000 at most) | See below |
-| Categories | Finance; Productivity *(check the names the form offers)* |
+| Categories | Financial Services; Productivity |
 | Server address | `https://ledger-desk-prod.mr-junaid-ca.workers.dev/mcp` |
 | Instructions | `https://ledger-desk-prod.mr-junaid-ca.workers.dev/how-it-works` |
 | Privacy | `https://ledger-desk-prod.mr-junaid-ca.workers.dev/privacy` |
@@ -56,5 +56,6 @@ Only asked for by email, for "Verified" review. Use the reviewer account describ
 
 ## Assumed by Claude
 
-- The category names; the form wasn't opened.
+- The form was filled in on 24 December 2026 with this text. "Ledger Desk" was given as the author and company name, because no company name was chosen.
+- "No" to personal health data and to sponsored content, "We own the API", and "Read and write".
 - "Doesn't connect to QuickBooks today" is worth saying in the listing, because a visitor may expect it.

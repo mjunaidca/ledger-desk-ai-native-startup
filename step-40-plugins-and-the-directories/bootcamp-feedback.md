@@ -11,6 +11,7 @@
 | 2026-12-24 | Taking a guard out showed a test that passed for the wrong reason: a different check gave the same refusal | |
 | 2026-12-24 | On staging, a made-up stranger went from sign-up to a signed month in 190 seconds, for $0.03 of AI. The setup skill saw by itself that the person was not a reviewer yet | |
 | 2026-12-24 | Claude Code read a plugin's new version from a local folder before any update. So an update can only be proven from GitHub | |
+| 2026-12-24 | Claude's form asks for a yes that tool descriptions hold no instructions to the AI. Ours did. Claude had marked that rule "not reviewed" and released anyway, so a second release is needed | |
 
 ## Assumed by Claude
 
