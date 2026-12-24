@@ -800,3 +800,25 @@ Claude's view, from this step's files and messages; confirmed by me on 24 Decemb
 **In my words:** Before this step, a bookkeeper had to write in chat. Now the AI picks from six approved parts, and our server fills in every figure.
 
 Assumed by Claude: the "Before" column is the state at `1a876e1`.
+
+## Step 39: Skills over MCP (24 December 2026)
+
+Claude's view, from this step's files and messages; not confirmed by me yet. On staging since 24 December 2026, not on production.
+
+| | Before | After |
+| --- | --- | --- |
+| How a firm's AI app knows our way of working | It guesses from the tools' names | It can load a one-page guide, once our expert approves it |
+| A firm's own rules | Told to the AI again in every chat | Typed once on a page; the owner approves the exact words |
+| One client's rules | Nowhere to keep them apart | Only staff who work on that client get them |
+| Rules that turn out wrong | Nothing to take back | The owner takes them back, and no older version returns |
+| Who in a firm may connect an AI app | Every member | Every member, until the owner chooses roles |
+
+**Not changed yet:** Claude Code's normal window loads a firm's rules, but Codex and scripted Claude Code answer without them and don't say so, our expert has not approved the guide, so no firm gets it, and no real firm has typed a rule.
+
+**In one line (Claude):** serving a skill was the small part; deciding who may approve it, get it and take it back was the work.
+
+**In my words:** Before this step, a firm had to explain its rules to the AI in every chat. Now it types them once, and only the words its owner approves reach the AI.
+
+*(Picked by me from two sentences worded by Claude, 24 December 2026.)*
+
+Assumed by Claude: the "Before" column is the state at `67a2ea5`.

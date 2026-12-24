@@ -5,6 +5,7 @@ import { requireMcpAuth } from "@better-auth/mcp";
 import type { DoorStore } from "../dsor/store";
 import type { Caller } from "../dsor/types";
 import type { LedgerAuth } from "./auth";
+import { mayConnect, NOT_LET_IN } from "./connect-rule";
 import { rolesOf, sameRoles } from "./roles";
 
 /** The token's own name for the firm. Written when the person presses Allow. */
@@ -19,7 +20,7 @@ export type Connected = { ok: true; person: Caller; app: string; stands(): Promi
 
 const refuse = (say: string): Connected => ({ ok: false, response: Response.json({ jsonrpc: "2.0", error: { code: -32001, message: say }, id: null }, { status: 403 }) });
 
-export async function resolveConnector(auth: LedgerAuth, request: Request, store: Pick<DoorStore, "member" | "leaving">): Promise<Connected> {
+export async function resolveConnector(auth: LedgerAuth, request: Request, store: Pick<DoorStore, "member" | "leaving" | "connectRule">): Promise<Connected> {
   // Only the token is looked at. A cookie that came along signs nobody in here.
   const forAuth = new Headers();
   const bearer = request.headers.get("authorization");
@@ -55,6 +56,8 @@ export async function resolveConnector(auth: LedgerAuth, request: Request, store
   // Step 30: a firm whose deletion was asked for has its rows hidden from the app, so say so, truthfully.
   if (!door && (await store.leaving(firmId))) return refuse("This firm has left Ledger Desk and its records are being deleted. Connect again with another firm.");
   if (!door || door.kind !== "human" || !sameRoles(door.roles, roles)) return refuse("Your membership is being updated. Try again in a moment.");
+  // Step 39: asked on every call, so a change counts at once for someone already connected.
+  if (!mayConnect(await store.connectRule(firmId), roles)) return refuse(NOT_LET_IN);
   return { ok: true, person: { userId, firmId, roles, kind: "human" }, app, stands };
 }
 

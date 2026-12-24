@@ -2,6 +2,7 @@
 // In tests they are in memory (below). In the product they are Neon tables under forced row-level
 // security, where the same guards are database rules. The door reads authority from here,
 // never from what the caller claims.
+import type { ConnectRule } from "../auth/connect-rule";
 import { hasRole, rolesOf } from "../auth/roles";
 import { DEFAULT_MATCH_WINDOW_DAYS, LIVE } from "./duplicates";
 import type { AdapterName, DecisionRecord, DocumentInput, IntentRecord, Proposal, ProposalState, Role } from "./types";
@@ -143,6 +144,8 @@ export interface DoorStore {
   member(firmId: string, userId: string): Promise<{ roles: Role[]; kind: "human" | "ai" } | null>;
   /** Step 30: whether this firm's deletion has been asked for. Its rows are hidden from then on, so a missing member is explained. */
   leaving(firmId: string): Promise<boolean>;
+  /** Step 39: the roles the firm's owner lets connect an AI app, or null when the owner has not chosen. */
+  connectRule(firmId: string): Promise<ConnectRule>;
   client(firmId: string, clientId: string): Promise<{ adapter: AdapterName; knownVendors: string[]; mappingCheckAccounts: [string, string, string]; reconAccounts: Record<string, string>; holdingAccounts: string[]; formOnlyAccounts: string[]; matchWindowDays: number; rulebookSettings: Record<string, string>; knownFacts: string[] ; import?: ImportedFrom } | null>;
   /** The firm's clients that have a closing day, for the schedule. */
   closeDays(firmId: string): Promise<Array<{ clientId: string; closeDay: number }>>;
@@ -260,6 +263,7 @@ export function memoryStore(saved?: unknown): DoorStore & { dump(): unknown; mar
     },
     markLeaving: (firmId) => void leaving.add(firmId),
     leaving: async (firmId) => leaving.has(firmId),
+    connectRule: async () => null,
     async member(firmId, userId) {
       if (leaving.has(firmId)) return null;
       const m = firms.get(firmId)?.members.find((x) => x.userId === userId);

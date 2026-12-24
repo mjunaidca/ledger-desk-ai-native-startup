@@ -2,6 +2,19 @@
 
 Newest entry first. Each entry follows `template.md`.
 
+## 2026-12-23 and 24, step 39: a method and a firm's own rules, served to AI apps (Claude Code)
+
+- **Goal:** let an AI app load our way of preparing a month and each firm's own rules, with someone answerable for every word.
+- **Done when:** in `step-39-skills-over-mcp/NOTES.md`, accepted by the founder.
+- **Tests:** 1,950 Workers tests, 857 database tests and 30 architecture tests pass with step 38 in. 25 guards broken in a copy, all caught. On staging: 18 live checks, none failed, and Claude Code gave each of two made-up firms its own rule.
+- **In scope:** `src/skills/`, `src/api/skills.ts`, `src/auth/connect-rule.ts`, the owner's page, `venture/skills/`.
+- **Not in scope:** production, an expert's approval, commits.
+- **With the founder's yes, 24 December:** one staging deploy (`d4bc9139`). No paid tool-choice recording, because no tool's words changed.
+- **Schema change:** one new part, `src/skills/schema.sql`, four tables; on staging since 24 December 2026.
+- **Decisions:** in the decision log, step 39.
+- **Open questions:** what to do for AI apps that can't load skills; Codex and `claude -p` answered without the firm's rules and didn't say so.
+- **Not checked:** the guide in an AI app (no expert has approved it), Claude Desktop, ChatGPT, a real firm.
+
 ## 2026-12-23 and 24, step 38: screens the AI lays out from approved parts (Claude Code)
 
 - **Goal:** answer a question no fixed screen answers, without letting the AI draw or supply anything itself.

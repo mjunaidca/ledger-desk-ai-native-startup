@@ -1,0 +1,36 @@
+Step 39, tests written before the code. Run on 24 December 2026 with: npx vitest run test/skills
+The 5 that pass test only the standard package (standard-extension.test.ts), not our product.
+
+ ✓ test/skills/standard-extension.test.ts > the standard Skills extension in the Workers runtime > is announced to the AI app
+ ✓ test/skills/standard-extension.test.ts > the standard Skills extension in the Workers runtime > lists a skill with a fingerprint for every file, and reads it
+ ✓ test/skills/standard-extension.test.ts > the standard Skills extension in the Workers runtime > is private when we say nothing, on the list, one skill and a file
+ ✓ test/skills/standard-extension.test.ts > the standard Skills extension in the Workers runtime > one setting covers every answer: 'public' would mark them all public
+ ✓ test/skills/standard-extension.test.ts > the standard Skills extension in the Workers runtime > a skill it does not serve is refused, not answered empty
+ × test/skills/served-skills.test.ts > who is given which skill > a person gets the shared skill, their firm's, and those of the clients they are assigned to
+   → skills/list was refused: Method not found
+ × test/skills/served-skills.test.ts > who is given which skill > another firm's skill is refused by address, in the same words as one that does not exist
+   → the given combination of arguments (undefined and string) is invalid for this assertion. You can use an array, a map, an object, a set, a string, or a weakset instead of a string
+ × test/skills/served-skills.test.ts > who is given which skill > naming another firm in the request changes nothing
+   → Target cannot be null or undefined.
+ × test/skills/served-skills.test.ts > who is given which skill > a client's skill is refused to a colleague who is not assigned to that client
+   → the given combination of arguments (undefined and string) is invalid for this assertion. You can use an array, a map, an object, a set, a string, or a weakset instead of a string
+ × test/skills/served-skills.test.ts > no shared cache > every answer that depends on the person is private: the list, one skill, and a file
+   → skills/list: expected undefined to be 'private' // Object.is equality
+ × test/skills/served-skills.test.ts > only an approved version is served > a draft is never listed or read, and the approved version before it still is
+   → skills/list was refused: Method not found
+ × test/skills/served-skills.test.ts > only an approved version is served > files that changed after the approval are not served under it
+   → skills/list was refused: Method not found
+ × test/skills/served-skills.test.ts > approving a version > the firm's owner approves, and the audit log says who, which version and which files
+   → Not built yet (step 39).
+ × test/skills/served-skills.test.ts > approving a version > anyone else is refused, and the refusal is in the log: a reviewer, another firm's owner, the AI
+   → Not built yet (step 39).
+ × test/skills/served-skills.test.ts > approving a version > an owner cannot approve the shared skill: that is our expert's
+   → Not built yet (step 39).
+ × test/skills/served-skills.test.ts > approving a version > files that changed while the owner was reading are refused
+   → Not built yet (step 39).
+ × test/skills/who-may-connect.test.ts > the firm's owner decides who may connect > someone the owner has not allowed cannot connect, even by pressing Allow
+   → expected 'rWq6ujHfi7hm5vLeNSdFWq48JboQW9U8' to be null
+ × test/skills/who-may-connect.test.ts > the firm's owner decides who may connect > someone connected before the owner changed the rule is refused on their next call
+   → expected true to be false // Object.is equality
+ Test Files  2 failed | 1 passed (3)
+      Tests  13 failed | 5 passed (18)

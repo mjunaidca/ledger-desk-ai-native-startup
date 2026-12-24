@@ -5,6 +5,7 @@
 // Nothing is updated. An entry's state is its last transition; an intent's outcome, a document's
 // use and a workpaper's signature are each a row written once.
 import { loadImport } from "../../import/load";
+import { connectRuleFrom } from "../../auth/connect-rule";
 import { rolesOf } from "../../auth/roles";
 import { DEFAULT_MATCH_WINDOW_DAYS, LIVE } from "../duplicates";
 import { type Approval, checkCloseDays, type ClaimResult, type DoorStore, type FirmSeed, type SavedQuestion, type StoredDocument, type StoredProposal, StoreUnavailable } from "../store";
@@ -130,6 +131,7 @@ export function postgresStore(sql: RecordsSql): DoorStore {
         const [r] = await q("SELECT firm_leaving($1) AS leaving", [firmId]);
         return r?.leaving === true;
       }),
+    connectRule: (firmId) => sql.tx(firmId, async (q) => connectRuleFrom((await q("SELECT connect_rule_of($1) AS roles", [firmId]))[0]?.roles)),
     client: (firmId, clientId) =>
       sql.tx(firmId, async (q) => {
         const [row] = await q("SELECT settings FROM door_clients WHERE firm_id = $1 AND client_id = $2", [firmId, clientId]);

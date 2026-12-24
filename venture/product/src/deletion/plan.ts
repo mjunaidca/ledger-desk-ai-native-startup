@@ -68,6 +68,11 @@ export const CONTENT_STAGE: Record<string, Action> = {
   billing_invoice_states: "delete",
   billing_disputes: "delete",
   billing_dispute_decisions: "delete",
+  // Step 39: the firm's own words about its clients, and its choice of who may connect. Who approved what stays in the log.
+  firm_skills: "delete",
+  firm_skill_approvals: "delete",
+  firm_skill_withdrawals: "delete",
+  firm_connect_rules: "delete",
   usage_jobs: "delete",
   usage: "delete",
   usage_job_entries: "delete",

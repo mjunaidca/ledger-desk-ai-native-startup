@@ -25,6 +25,7 @@
     "src/sample/second-sample.sql": "476cf3dc71988084d0078b47717caecff2cb4dac7d274893f9a4c869b0bea7da",
     "src/sample/signed-in-user.sql": "13d6678601e90bd8a7a5d2dac9f24d238b332158f91efd9dbe73044a11c48a28",
     "src/search/schema.sql": "cbfe163d05ace53c3f3bccf8abf306b2fd0b822010f8293efc6ac35f125ac8b6",
+    "src/skills/schema.sql": "26689e4936a1005d1b07b3992d8a90b4ea8484f633940fc7e20ff252a8bc2e7a",
     "src/ssor/schema.sql": "70b0eb189ab115c8f613ed15821dab440d70b1d895d3bd5bb21bc56b25a19b09",
     "src/usage/contribution.sql": "f1c750a6e1393084cbc0833962faf21a1ca8cea281aadcfd6cbc7fdde467816d",
     "src/usage/report-runs.sql": "f44775c0991ac76408a9110aa95fc32315f4dfbb94505418deadc81f25a69f60",
