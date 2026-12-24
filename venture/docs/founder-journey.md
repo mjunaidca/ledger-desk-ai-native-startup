@@ -838,6 +838,8 @@ Claude's view, from this step's files and messages.
 
 **In one line (Claude):** sending can be repeated, and that is not the same as a channel that works.
 
-**In my words:**
+**In my words:** Before this step, I thought sending a lot of emails was outreach. Now I know that 117 owners and 0 replies is not a channel, and that my real conversations came from people I know.
+
+*(Picked by me from two options worded by Claude, 24 December 2026.)*
 
 Assumed by Claude: the "Before" column is the state at `67a2ea5`.
