@@ -58,6 +58,8 @@ export const PARTS = [
   { name: "who ran the contribution statement (step 36)", file: "src/usage/report-runs.sql", marker: "SELECT CASE WHEN to_regclass('public.report_runs') IS NULL THEN false ELSE has_column_privilege('usage_reporter', 'public.report_runs', 'scope', 'INSERT') END AS there" },
   // Step 37: billing. After the signed months it charges for and the deletion part, whose rules its tables carry themselves.
   { name: "billing (step 37)", file: "src/billing/schema.sql", marker: "SELECT CASE WHEN to_regclass('public.billing_dispute_decisions') IS NULL THEN false ELSE has_table_privilege('ledger_app', 'public.billing_dispute_decisions', 'SELECT') END AS there" },
+  // Step 39: the firm's own skills and who may connect an AI app. After the activity log, whose kinds it adds to.
+  { name: "the firm's skills and who may connect (step 39)", file: "src/skills/schema.sql", marker: "SELECT CASE WHEN to_regprocedure('public.connect_rule_of(text)') IS NULL THEN false ELSE has_function_privilege('ledger_app', 'public.connect_rule_of(text)', 'EXECUTE') END AS there" },
 ] as const;
 
 /**

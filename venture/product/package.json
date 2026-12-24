@@ -10,6 +10,7 @@
     "test": "vitest run && vitest run --config vitest.native.config.ts",
     "typecheck": "tsc --noEmit",
     "rules:sync": "node scripts/sync-rules.mjs",
+    "skills:sync": "node scripts/sync-skills.mjs",
     "check:architecture": "node scripts/check-architecture.mjs && node --test scripts/check-architecture-breaks.mjs",
     "test:workers": "vitest run",
     "test:ledger": "vitest run --config vitest.native.config.ts",

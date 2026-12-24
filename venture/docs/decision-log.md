@@ -865,6 +865,18 @@ Assumed by Claude (10 December 2026, about 15:36 UTC, the five step 12 rows date
 - "Everything makes sense and approved" keeps C, because nothing in it asks for fewer parts.
 - "Revisit at 51" means step 51, and the date is 27 December 2026, which I gave after first saying "in 2 days".
 
+## Step 39: skills over MCP
+
+| Date | Decision | Options considered | Who decided | Why | Evidence | What would change it |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-24 | Step 39 main decision, how much of our method a firm's AI app gets: **the order of work, what never to do, and rule numbers** | a, this; b, also the wording of the rules met every month; c, every approved rule in full | The co-founder's suggestion I accepted ("yes"). I asked for Claude's picks before making a first pick of my own | My reason (drafted by Claude, confirmed by me): A firm's AI needs the right order and clear limits more than our full rulebook, and a short page is easier for the expert to check and for us to keep correct. Claude's: a wrong order or an early "finished" is what it expects to go wrong most, and one page can fix that. Claude's argument against it: an AI that sees only a rule number may guess what the rule means | `venture/product/docs/skills-over-mcp.md`. No firm has tried it | In the live tries the AI gives a wrong reason for a rule, or people keep asking what a number means |
+| 2026-12-24 | A client's own rules are typed by the firm on a page, and the firm's owner approves the exact words | Typed on a page; taken from the client's policy document | The co-founder's suggestion I accepted ("yes") | Claude's: the owner sees the exact words the AI will follow | The same file | Firms say typing is too much work |
+| 2026-12-24 | Every member may connect an AI app until the firm's owner limits it by role | Everyone; nobody until the owner chooses | The co-founder's suggestion I accepted ("yes") | Claude's: members were invited, and each still sees only what their role and clients allow | The same file | A firm asks for it closed at first |
+
+### Assumed by Claude (step 39 rows)
+
+- "yes to your drafts" was read as yes to all three picks and to the three worries sent with them.
+
 ## Step 41 (24 December 2026)
 
 | Date | Decision | Options considered | Who decided | Why | Evidence | What would change it |

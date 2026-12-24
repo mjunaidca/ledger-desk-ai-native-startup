@@ -1,0 +1,21 @@
+# Step 39 on staging, 24 December 2026, version d4bc9139. Made-up people and firms. node scripts/staging-skills.mjs
+# A first run stopped because the page had not loaded in 20 seconds; the page opened when tried again, and this is the next run.
+
+PASS the owner's page opens on the running product
+PASS our own guide is a draft, so it is not in the list (list: empty)
+PASS a draft is saved
+PASS the draft's words reach no AI app
+PASS without a passkey touch the owner approves nothing (answer 403)
+PASS the owner approves with a passkey touch on the page
+PASS the reviewer's AI app now lists the firm's rules (firm-rules)
+PASS and reads the exact words
+PASS both answers say private (private, private)
+PASS the same person's AI app, connected for another firm, gets neither
+PASS the owner bars reviewers
+PASS the reviewer's app, connected before, is refused at once (answer 403)
+PASS and can't connect again (authorize: 403)
+PASS the owner lets everyone in again
+PASS the reviewer's app works again without a new sign-in
+PASS the owner takes the rules back
+PASS no AI app gets them any more
+PASS the owner's log has the approval and the taking back

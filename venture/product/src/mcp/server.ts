@@ -20,6 +20,8 @@ import { type EntryLink, monthJobId, type UsageIn } from "../usage/usage";
 import { recordSpan } from "../trace/span";
 import type { Clean } from "../privacy/clean";
 import type { FeedbackStore } from "../feedback/feedback";
+import type { SkillReader } from "../skills/contract";
+import { skillsExtension } from "../skills/serve";
 import { aboutMonth, type MonthDesk } from "../month/for-person";
 import { askBooksTool, listAccounts, listBreaks, PERSON_TOOLS, runTool, type ToolContext, type ToolDef, type ToolResult, whatNeedsMeTool } from "../tools/index";
 import { FIRM_TOOLS, type FirmView } from "../tools/firm";
@@ -79,6 +81,8 @@ export interface Connection {
   clean?: Clean;
   /** Step 32: search by meaning in the person's own firm. Absent: search_documents says it cannot search. */
   search?: import("../search/in-worker").Search;
+  /** Step 39: the skills this person's AI app may load. Absent: the Skills extension is not offered. */
+  skills?: SkillReader;
 }
 
 const TITLES: Record<string, string> = {
@@ -600,6 +604,7 @@ async function serverFor(c: Connection): Promise<McpServer> {
     );
   }
   if (c.transitions) registerEvents(server, c, c.transitions, mine);
+  if (c.skills) skillsExtension({ person: c.person, mine, reader: c.skills, log: c.log }).attach(server);
   return server;
 }
 

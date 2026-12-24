@@ -1,0 +1,4 @@
+{
+  "about": "The skills every firm's AI app is served, once our expert has approved the exact files. `approved` stays null until the expert approves in their own words; then it holds { by, at, fingerprint }. See venture/product/docs/skills-over-mcp.md. Assumed by Claude: this file's layout.",
+  "skills": [{ "name": "ledger-desk-month-close", "version": 1, "folder": "ledger-desk-month-close", "approved": null }]
+}

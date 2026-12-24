@@ -1,5 +1,7 @@
 // Step 23: webhook delivery with this Worker's own bindings. Run by the queue consumer whenever a firm's month
 // changes (the same "outbox-waiting" nudge), and by the scheduled run, so no tool call ever waits on a post.
+import { mayConnect } from "../auth/connect-rule";
+import type { DoorStore } from "../dsor/store";
 import { recordsOver } from "../db/records-connection";
 import { recordsStore } from "../platform/postgres-api-keys";
 import { transitionsOver } from "./transitions";
@@ -12,6 +14,12 @@ export const hooksOf = (co: unknown): HookStore => {
   return { put: (f, x) => h.hookPut(f, x), get: (f, id) => h.hookGet(f, id), drop: (f, id) => h.hookDrop(f, id), list: (f) => h.hookList(f), advance: (f, id, from, to) => h.hookAdvance(f, id, from, to), claim: (f, id, holder, now, until) => h.hookClaim(f, id, holder, now, until), release: (f, id, holder) => h.hookRelease(f, id, holder) };
 };
 
+/** Step 39: an AI app's subscription outlives its connection, so the owner's connect rule is asked again before each round. */
+export async function mayStillHear(store: Pick<DoorStore, "member" | "connectRule">, firmId: string, userId: string) {
+  const m = await store.member(firmId, userId);
+  return m && m.kind === "human" && mayConnect(await store.connectRule(firmId), m.roles) ? m : null;
+}
+
 export async function deliverHooksIn(env: Pick<Env, "COORDINATOR" | "RECORDS_DB">, firmId: string): Promise<void> {
   if (!env.RECORDS_DB) return;
   const sql = recordsOver(env.RECORDS_DB.connectionString);
@@ -23,8 +31,8 @@ export async function deliverHooksIn(env: Pick<Env, "COORDINATOR" | "RECORDS_DB"
       now: () => Date.now(),
       transitions: (after) => transitionsOver(sql, firmId)(after, 200),
       person: async (userId) => {
-        const m = await store.member(firmId, userId);
-        if (!m || m.kind !== "human") return null;
+        const m = await mayStillHear(store, firmId, userId);
+        if (!m) return null;
         const rows = await sql.tx(firmId, (q) => q("SELECT client_id FROM door_assignments WHERE firm_id = $1 AND user_id = $2", [firmId, userId]));
         return { roles: m.roles, clients: rows.map((x) => String(x.client_id)) };
       },
