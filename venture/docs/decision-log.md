@@ -917,3 +917,19 @@ Assumed by Claude (10 December 2026, about 15:36 UTC, the five step 12 rows date
 
 - The founder's message chooses cold email, because it is the channel whose sends are already done.
 - "B" covers stopping the step's tests and leaving it untagged for now, not dropping trades owners as buyers.
+
+
+## Step 43: the worker that learns (24 December 2026)
+
+| Date | Decision | Options considered | Who decided | Why | Evidence | What would change it |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-24 | Main decision: when the worker notices a pattern, it may suggest the answer and show the past months behind it. It never files it silently, and the reviewer still approves | Only ask a better question; suggest with the evidence (chosen); file it by itself after enough clean months | The co-founder's suggestion I accepted ("agree") | Claude's: a person's yes stays on every entry. Weak spot: reviewers may start clicking yes without looking. My own reason: not given yet | `venture/product/docs/learning-rules.md` | Not given yet |
+| 2026-12-24 | A lesson reaches only the client it came from | That client (chosen); the firm's other clients after the firm approves; every firm after our expert approves | The co-founder's suggestion I accepted ("agree") | Claude's: one client's facts in another's books is the mistake a firm won't forgive. Cost: it learns more slowly | The same file | Not given yet |
+| 2026-12-24 | Three separate jobs must show it, with none showing the opposite; a document, a supplier, a chat message or the worker's guess never counts alone | 2, 3 (chosen) or 5 jobs; any mix of the four sources | The co-founder's suggestion I accepted ("agree") | Claude's: a reviewer's recorded answer is the only one a person stands behind | The same file | Not given yet |
+| 2026-12-24 | A lesson passes only if it fixes its target cases and breaks none, and then a reviewer of that client approves it | Fixes and breaks none (chosen); a better average | The co-founder's suggestion I accepted ("agree") | Claude's: an average can hide one broken case | The same file | Not given yet |
+
+**Where this differs from the step:** the step wants my choice made before my AI argues. I asked Claude for its best picks first, so its suggestions came before mine.
+
+### Assumed by Claude (step 43)
+
+- "agree" covers all six picks in Claude's message, including the three things that could go wrong.
