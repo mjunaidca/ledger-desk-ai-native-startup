@@ -1,6 +1,6 @@
-**Done when** (my choice from three wordings Claude offered, 24 December 2026): Done when the plugin installs and both commands work for a made-up firm, an unpaid firm gets no paid work in 10 of 10 tries, and both directories have our submission.
+**Done when** (my pick from three endings Claude offered, 24 December 2026): Done when the plugin installs and both commands work for a made-up firm, an unpaid firm gets no paid work in 10 of 10 tries, and a screenshot shows that Claude's form accepted our submission. I will submit to ChatGPT by 31 January 2027, because OpenAI refuses trial or demo plugins, and today a stranger can only use our made-up client.
 
-*My first wording, the same day: "Package skills, commands and a connector as a versioned plugin. Prepare a listing package that meets each directory's rules on design, privacy and testing. Take a customer through setup, administrator approval and an update. And keep the paid value on your server."*
+*I changed this sentence on 24 December. It asked for both directories before. The earlier wordings are in this file's Git history.*
 
 # Step 40 notes
 
@@ -33,7 +33,7 @@
 | Listing texts, customer setup | Drafted: [Claude](../venture/docs/listing/claude/listing.md), [ChatGPT](../venture/docs/listing/chatgpt/listing.md), [setup](../venture/docs/customer-setup.md). Walked through on staging in part. No screenshots or video yet |
 | Second review | Codex gave 4 out of 10. [What it found](evidence/codex-review/round-1.md) and [what we did](evidence/codex-review/what-we-did.md) |
 | Billing on production | Off. Until it is on, an unpaid firm is refused in tests only, so the 10 of 10 in my "Done when" can't be shown live |
-| Submitted | No. The Claude form was filled in on 24 December and not sent: it asks me to confirm that our tool descriptions hold no instructions to the AI, and the live ones do. [The fix](../venture/docs/listing/claude/rules.md) is built and has to go live first. My "Done when" counts our submission, not their approval: "we just submit, not wait to be approved" (24 December, spelling fixed only). Claude goes first; the sentence asks for ChatGPT too |
+| Submitted | No. The Claude form was filled in on 24 December and not sent: it asks me to confirm that our tool descriptions hold no instructions to the AI, and the live ones do. [The fix](../venture/docs/listing/claude/rules.md) is built and has to go live first. My "Done when" counts our submission, not their approval: "we just submit, not wait to be approved" (24 December, spelling fixed only). Claude goes first; ChatGPT is due by 31 January 2027 |
 | How to submit to ChatGPT | [Step by step](../venture/docs/listing/chatgpt/how-to-submit.md) |
 
 **Staging:** version `d4caeec5` since 24 December 2026, with step 39 and the contact form. Two made-up messages sent at the same moment both arrived, and one sent from another website was refused. Earlier the same day it was `f2315347`. The version before it was `d4bc9139` (step 39). The screens inside the AI apps are byte for byte step 38's, so step 38's looks in the three apps were carried over, not repeated.

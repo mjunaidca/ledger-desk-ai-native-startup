@@ -7,6 +7,8 @@ interface LedgerDeskEnv {
   MONTHLY_CLOSE?: Workflow<import("./month/contract").MonthKey>;
   /** Step 32: makes one uploaded document searchable. Without it no document is taken. */
   DOCUMENT_INGEST?: Workflow<import("./search/upload").DocumentKey>;
+  /** Step 43: a firm's weekly dream, which proposes lessons and tries them. Without it none is started. */
+  DREAM?: Workflow<import("./learning/nightly").DreamWeek>;
   /** What arrived for a client's month, between the route that accepts it and the consumer that does the work. */
   MONTH_EVENTS?: Queue<import("./month/events").MonthMessage>;
   /** The door's records in Postgres, through Hyperdrive. Without it the Worker uses the stand-in in its own storage. */

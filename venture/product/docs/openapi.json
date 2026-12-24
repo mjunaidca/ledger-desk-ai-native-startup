@@ -1146,13 +1146,13 @@
                     "anyOf": [
                       {
                         "type": "string",
-                        "maxLength": 20
+                        "maxLength": 60
                       },
                       {
                         "type": "null"
                       }
                     ],
-                    "description": "For spend: one account code from the client's chart, or null for all"
+                    "description": "For spend: one kind of cost, by its account code or by a word from the account's name, or null for all"
                   },
                   "supplier": {
                     "anyOf": [
@@ -1165,7 +1165,7 @@
                         "type": "null"
                       }
                     ],
-                    "description": "For spend: a supplier's name or part of it, or null for all. Not an account: when the person names a kind of cost (fuel, materials, rent), put that account's code in account and leave this null"
+                    "description": "For spend: a supplier's name or part of it, or null for all. Not an account: when the person names a kind of cost (fuel, materials, rent), put it in account and leave this null"
                   },
                   "compareWith": {
                     "anyOf": [

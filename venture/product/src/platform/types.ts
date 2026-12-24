@@ -1,7 +1,7 @@
 // Step 29: the words of the platform policy (docs/platform-policy.md) as types. The policy decides; this only names.
 export type DataClass = "public" | "customer-financial" | "personal";
 /** One kind of work a model does. Each has its own tests a model must pass before it may do it. */
-export type Activity = "chat" | "prepare_month" | "voice_to_words" | "categorize_bank_line" | "check_answer" | "embed";
+export type Activity = "chat" | "prepare_month" | "voice_to_words" | "categorize_bank_line" | "check_answer" | "embed" | "dream" | "judge_lesson";
 /** Where the one worker is working: with a person, or alone in a month. */
 export type Place = "chat" | "month";
 export type Lifecycle = "active" | "suspended" | "retired";

@@ -47,6 +47,7 @@ export default defineConfig(({ mode }) => {
   const queue = `month-events${suffix}`;
   const workflow = `monthly-close${suffix}`;
   const ingest = `document-ingest${suffix}`;
+  const dream = `dream${suffix}`;
   // Steps 31 and 32: the privacy filter in its own container (needs Workers Paid). Staging and production each have their own, from
   // the same image; production's since step 34 (the founder's pick, 23 December 2026). It sleeps when quiet. No SSH into it, and it has no internet (src/privacy/filter-container.ts).
   const filter = live
@@ -86,6 +87,7 @@ export default defineConfig(({ mode }) => {
         COORDINATOR: bindings.durableObject({ worker: WORKER, exportName: "FirmCoordinator" }),
         MONTHLY_CLOSE: bindings.workflow({ name: workflow, worker: WORKER, exportName: "MonthlyClose" }),
         DOCUMENT_INGEST: bindings.workflow({ name: ingest, worker: WORKER, exportName: "DocumentIngest" }),
+        DREAM: bindings.workflow({ name: dream, worker: WORKER, exportName: "Dream" }),
         MONTH_EVENTS: bindings.queue({ name: queue }),
         ...(filter ? { PRIVACY_FILTER_CONTAINER: bindings.durableObject({ worker: WORKER, exportName: "PrivacyFilter" }) } : {}),
         ...(live
@@ -133,6 +135,7 @@ export default defineConfig(({ mode }) => {
         FirmCoordinator: exports.durableObject({ storage: "sqlite" }),
         MonthlyClose: exports.workflow({ name: workflow }),
         DocumentIngest: exports.workflow({ name: ingest }),
+        Dream: exports.workflow({ name: dream }),
         ...(filter ? { PrivacyFilter: exports.durableObject({ storage: "sqlite", container: filter }) } : {}),
         // Step 16's OpenAI comparison worker, removed on 14 December 2026 (code in the tag step-16-done). The live
         // ledger-desk-dev Worker of 10 December still has the class, so its next deploy needs this line to retire it.

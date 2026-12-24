@@ -39,6 +39,10 @@ import { eventFrom, signedBy } from "./events";
 import { monthBefore } from "./schedule";
 import { eventOf, type MonthLink, MonthLinks } from "./links";
 import { MonthDesk } from "./work";
+import { recordExperience } from "../learning/experience";
+import { suggesterIn } from "../learning/in-worker";
+import { cleaner } from "../privacy/clean";
+import { filterFrom, hasFilter } from "../privacy/filter";
 import { realFirmWorld } from "./real-firm";
 import { jobOutcomes } from "../usage/outcome";
 import { writeUsage } from "../usage/postgres-usage";
@@ -713,6 +717,20 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
       await this.monthOutcomes(key, await monthJobId(key));
     }
   }
+  /** Step 43: the 03:00 run keeps an ended month's experience. Its words pass the privacy filter first, or nothing is kept. */
+  async keepExperience(key: MonthKey): Promise<"kept" | "already" | "not_over"> {
+    this.own(key.firmId);
+    const url = this.env.RECORDS_DB?.connectionString;
+    if (!url || !hasFilter(this.env)) throw new Error("Experience needs the records database and the privacy filter.");
+    const facts = await this.atDesk(key, (desk) => desk.experienceFacts());
+    if (!facts) return "not_over";
+    const sql = recordsOver(url);
+    try {
+      return await recordExperience({ sql: sql.ledger, clean: cleaner(filterFrom(this.env)) }, key, facts);
+    } finally {
+      await sql.close();
+    }
+  }
   /** An entry carries no time of its own, so the first check to see it unasked starts its hour. */
   private waitingEntries(m: MonthKey, ids: string[]): WaitingEntry[] {
     const asked = new Set(this.links.all(m.clientId, m.month).filter((l) => l.status === "open").flatMap((l) => Object.keys(l.payloadHashes)));
@@ -790,6 +808,7 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
     const caseFile = sql ? postgresCaseFile(sql) : this.standInCaseFile();
     const now = () => new Date(this.now());
     const rules = admittedRules();
+    const lessons = sql ? suggesterIn(this.env, sql, () => this) : undefined;
     try {
       return await use(
         new MonthDesk(key, {
@@ -797,6 +816,7 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
           store, caseFile, links: this.links, ai: world.ai, reviewer: world.reviewer, rulebookVersion: rules.version, linkSecret: world.linkSecret, now,
           documents: world.documents[key.clientId] ?? [],
           prepared: world.prepared[key.clientId] ?? [],
+          ...(lessons ? { lessons } : {}),
           mayWork: (callsModel) => {
             if (this.stopped()) return { ok: false, reason: "stopped" };
             if (this.monthsPaused()) return { ok: false, reason: "paused" };

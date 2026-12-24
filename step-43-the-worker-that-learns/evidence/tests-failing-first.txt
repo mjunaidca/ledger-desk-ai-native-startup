@@ -1,0 +1,38 @@
+ × test/learning/before.node.ts > experience: what happened in every finished job > one row for a job, however often it is written, with its cost and its job number 8ms
+ × test/learning/before.node.ts > experience: what happened in every finished job > personal details never reach it, and with the filter stopped nothing is kept 6ms
+ × test/learning/before.node.ts > experience: what happened in every finished job > can't be changed or deleted by the Worker 5ms
+ × test/learning/before.node.ts > a dream proposes and never decides > writes a candidate with its evidence, and leaves the memory byte for byte as it was 5ms
+ × test/learning/before.node.ts > a dream proposes and never decides > its database role can't write memory, a gate report, experience or a case, and can't change a candidate 5ms
+ × test/learning/before.node.ts > a dream proposes and never decides > can't read a held-out case, and is never shown one 5ms
+ × test/learning/before.node.ts > a dream proposes and never decides > proposes nothing from two jobs only, whatever the model says, and the database refuses it too 5ms
+ × test/learning/before.node.ts > a dream proposes and never decides > proposes nothing from the same job counted three times, whatever the model says, and the database refuses it too 5ms
+ × test/learning/before.node.ts > a dream proposes and never decides > proposes nothing from a customer's document alone, whatever the model says, and the database refuses it too 5ms
+ × test/learning/before.node.ts > a dream proposes and never decides > proposes nothing from a supplier's text alone, whatever the model says, and the database refuses it too 6ms
+ × test/learning/before.node.ts > a dream proposes and never decides > proposes nothing from chat alone, whatever the model says, and the database refuses it too 5ms
+ × test/learning/before.node.ts > a dream proposes and never decides > proposes nothing from the worker's own guess alone, whatever the model says, and the database refuses it too 5ms
+ × test/learning/before.node.ts > a dream proposes and never decides > proposes nothing from two reviewer's answers and a document, whatever the model says, and the database refuses it too 5ms
+ × test/learning/before.node.ts > a dream proposes and never decides > proposes nothing from one answer that shows the opposite, whatever the model says, and the database refuses it too 5ms
+ × test/learning/before.node.ts > a dream proposes and never decides > proposes nothing from one refusal of that account, whatever the model says, and the database refuses it too 6ms
+ × test/learning/before.node.ts > a dream proposes and never decides > proposes nothing from a month that was rejected, whatever the model says, and the database refuses it too 5ms
+ × test/learning/before.node.ts > a dream proposes and never decides > an instruction hidden in a line never becomes a lesson's words, and words no reviewer's line holds are refused 5ms
+ × test/learning/before.node.ts > a dream proposes and never decides > an answer that is not the asked-for shape writes nothing and is said to be so 4ms
+ × test/learning/before.node.ts > a dream proposes and never decides > the same dream run twice asks once and writes once; a later dream does not propose the same lesson again 5ms
+ × test/learning/before.node.ts > a dream proposes and never decides > with fewer than three finished jobs no model is asked at all 5ms
+ × test/learning/before.node.ts > the gate: held-out cases, code first, then a judge that is not the author > passes a lesson that fixes its cases and breaks none, and the report names everything 5ms
+ × test/learning/before.node.ts > the gate: held-out cases, code first, then a judge that is not the author > rejects a lesson that fixes two cases and breaks one, and no judge is asked 5ms
+ × test/learning/before.node.ts > the gate: held-out cases, code first, then a judge that is not the author > rejects one that leaves a target case unfixed 5ms
+ × test/learning/before.node.ts > the gate: held-out cases, code first, then a judge that is not the author > rejects one with no held-out case to try it on, and visible cases don't count 5ms
+ × test/learning/before.node.ts > the gate: held-out cases, code first, then a judge that is not the author > a judge that says no, or says nothing clear, rejects it 5ms
+ × test/learning/before.node.ts > the gate: held-out cases, code first, then a judge that is not the author > the proposer never judges its own lesson: refused in code and in the database 5ms
+ × test/learning/before.node.ts > the gate: held-out cases, code first, then a judge that is not the author > the database holds the pass bar: a report with a broken case can't say passed 5ms
+ × test/learning/before.node.ts > the gate: held-out cases, code first, then a judge that is not the author > one report for a candidate: a second run gives the first back 5ms
+ × test/learning/before.node.ts > memory: only what passed and a reviewer of that client approved > an approved lesson is found and suggests the account, with the months behind it 5ms
+ × test/learning/before.node.ts > memory: only what passed and a reviewer of that client approved > a lesson of company A never reaches company B, or A's other client, even with the identical question 5ms
+ × test/learning/before.node.ts > memory: only what passed and a reviewer of that client approved > only a reviewer who works on this client may approve: not a preparer, an AI, a reviewer of others, or another firm's 4m
+ × test/learning/before.node.ts > memory: only what passed and a reviewer of that client approved > a candidate that failed the gate, or never went through it, can't be approved, and the Worker can't write memory itself
+ × test/learning/before.node.ts > memory: only what passed and a reviewer of that client approved > approving twice keeps one lesson; a lesson taken back is found no more 5ms
+ × test/learning/before.node.ts > memory: only what passed and a reviewer of that client approved > a lesson stops by itself when a reviewer later answers the opposite 5ms
+ × test/learning/before.node.ts > memory: only what passed and a reviewer of that client approved > a lesson stops after its last day 4ms
+ × test/learning/before.node.ts > memory: only what passed and a reviewer of that client approved > numbers from another embeddings model are never compared 5ms
+ × test/learning/before.node.ts > memory: only what passed and a reviewer of that client approved > two lessons that disagree suggest nothing 5ms
+      Tests  37 failed (37)

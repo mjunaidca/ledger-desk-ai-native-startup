@@ -1,0 +1,12 @@
+#!/bin/zsh
+# Step 43's paid trial, $1.00 at most. Run only with the founder's yes. The key is read from .dev.vars and not shown.
+#   zsh run.sh <results.json> [full path of the folder with .dev.vars]     every case, three times, on both models
+#   DREAM_DRY=1 zsh run.sh <results.json>                 no model is called and nothing is spent
+cd "$(dirname "$0")" || exit 1
+OUT="${1:?Name the results file}"; VARS="${2:-../..}/.dev.vars"
+if [ "$DREAM_DRY" != 1 ]; then export ANTHROPIC_API_KEY="$(sed -n 's/^ANTHROPIC_API_KEY=//p' "$VARS" | tr -d '"')"
+  [ -n "$ANTHROPIC_API_KEY" ] || { echo "No key in $VARS. Give the folder as a full path. Nothing was run."; exit 1; }
+fi
+export DREAM_MAX_USD="${DREAM_MAX_USD:-1}" PROMPTFOO_DISABLE_TELEMETRY=1
+npx promptfoo eval -c promptfooconfig.yaml --no-cache -o "$OUT"
+unset ANTHROPIC_API_KEY

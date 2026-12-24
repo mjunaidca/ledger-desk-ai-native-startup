@@ -8,6 +8,8 @@ export { FirmCoordinator } from "./month/coordinator";
 export { MonthlyClose } from "./month/monthly-close";
 // Step 32: makes an uploaded document searchable, in the background.
 export { DocumentIngest } from "./search/document-ingest";
+// Step 43: a firm's weekly dream, which proposes lessons and tries them on held-out cases.
+export { Dream } from "./learning/dream-workflow";
 // Step 31's privacy filter, in its own container (step 32 puts it on staging).
 export { PrivacyFilter } from "./privacy/filter-container";
 
@@ -24,6 +26,7 @@ import { runWeeklyBrief } from "./brief/run";
 import { STRIPE_PATH } from "./billing/webhook";
 import { runControls } from "./controls/run";
 import { runDeletions } from "./deletion/run";
+import { runLearning } from "./learning/in-worker";
 
 /** Runs every job in turn, whatever the ones before it did, and then fails with every failure named (step 42). */
 async function everyJob(jobs: Array<() => Promise<unknown>>): Promise<void> {
@@ -48,8 +51,9 @@ export default {
     await everyJob([
       () => (daily ? runCheck(env) : runSchedule(env, at)),
       () => runDeletions(env),
-      // Once a day: step 33's access lists and clean-up of expired data, step 37's bills, step 42's weekly brief for the founder.
-      ...(daily ? [() => runControls(env), () => runBilling(env), () => runWeeklyBrief(env, at)] : []),
+      // Once a day: step 33's access lists and clean-up of expired data, step 37's bills, step 42's weekly brief for the founder,
+      // step 43's experience from ended months and each firm's dream for the week.
+      ...(daily ? [() => runControls(env), () => runBilling(env), () => runWeeklyBrief(env, at), () => runLearning(env)] : []),
     ]);
   },
 

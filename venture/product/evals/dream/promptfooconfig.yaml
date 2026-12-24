@@ -1,0 +1,9 @@
+# Step 43's qualifying trial: which model may dream, and which may judge? Run it with run.sh, which sets the cap.
+description: Dream and judge trial, two made-up clients and seven made-up lessons
+prompts: ["{{job}} {{n}}"]
+providers:
+  - { id: "file://provider.ts", label: "Claude Sonnet 5.5", config: { model: claude-sonnet-5-5 } }
+  - { id: "file://provider.ts", label: "Claude Haiku 5.5", config: { model: claude-haiku-5-5 } }
+tests: file://cases.ts
+evaluateOptions: { maxConcurrency: 4, cache: false, repeat: 3 }
+sharing: false

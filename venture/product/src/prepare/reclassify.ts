@@ -9,6 +9,7 @@ import { LIVE } from "../dsor/duplicates";
 import { fromCents, toCents } from "../dsor/money";
 import type { DoorStore } from "../dsor/store";
 import type { AccountBalance, Caller, DocumentInput, Door, EntryInput, LedgerLine, Proposal } from "../dsor/types";
+import type { Suggester } from "../learning/suggest";
 import { type OpenQuestion, openQuestionsOf } from "../month/end-state";
 
 export interface MisfiledLine {
@@ -17,16 +18,23 @@ export interface MisfiledLine {
   account: string;
   amount: string;
   memo: string;
+  /** Step 43: where the reviewer put such lines in past months, when a lesson says so. Only ever a suggestion. */
+  suggestion?: string;
 }
 
 export interface ReclassifyDeps {
   door: Door;
   store: DoorStore;
   rulebookVersion: string;
+  /** Step 43: approved lessons for the client's lines. Absent: lines are asked about without a suggestion. */
+  suggest?: Suggester;
 }
 
 export const RECLASSIFICATION_RULE = "D3.16";
-const memoStart = (lineId: string) => `Reclassify line ${lineId}: `;
+const MEMO_START = "Reclassify line ";
+const memoStart = (lineId: string) => `${MEMO_START}${lineId}: `;
+/** Step 43: whether a memo is one this file wrote for a move, so it holds the reason a person typed. */
+export const isMoveMemo = (memo: string) => memo.startsWith(MEMO_START);
 
 /** An invoice number as the books' memos write it. Other words in a memo say too little to look up. */
 const INVOICE = /\bINV-\d+\b/gi;
@@ -55,8 +63,11 @@ export function alsoNamed(line: LedgerLine, lines: LedgerLine[]): string {
     .join("");
 }
 
+/** Step 43: a line's words for a lesson: the supplier the books name, and the memo. */
+export const wordsOfLine = (l: Pick<LedgerLine, "vendor" | "memo">) => [l.vendor, l.memo].filter(Boolean).join(" ").trim();
+
 /** The month's lines that sit in one of this client's holding accounts, and a question for a person about each. */
-export async function findMisfiled(deps: Pick<ReclassifyDeps, "door" | "store">, caller: Caller, req: { clientId: string; month: string }): Promise<{ lines: MisfiledLine[]; questions: string[] }> {
+export async function findMisfiled(deps: Pick<ReclassifyDeps, "door" | "store" | "suggest">, caller: Caller, req: { clientId: string; month: string }): Promise<{ lines: MisfiledLine[]; questions: string[] }> {
   const holding = (await deps.store.client(caller.firmId, req.clientId))?.holdingAccounts ?? [];
   if (holding.length === 0) return { lines: [], questions: [] };
   // The door checks the caller's assignment to this client before anything is read.
@@ -75,10 +86,11 @@ export async function findMisfiled(deps: Pick<ReclassifyDeps, "door" | "store">,
   const ownLine = (l: LedgerLine) => Boolean(l.entryId && postedEntries.has(l.entryId));
   const all = read.value.data as LedgerLine[];
   const inHolding = all.filter((l) => holding.includes(l.account) && !movedIds.has(l.id) && !ownLine(l));
-  const lines = inHolding.map((l) => ({ lineId: l.id, date: l.date, account: l.account, amount: l.amount, memo: l.memo }));
+  const said = await deps.suggest?.({ firmId: caller.firmId, clientId: req.clientId }, inHolding.map((l) => ({ lineId: l.id, words: wordsOfLine(l) })));
+  const lines = inHolding.map((l) => ({ lineId: l.id, date: l.date, account: l.account, amount: l.amount, memo: l.memo, ...(said?.has(l.id) ? { suggestion: said.get(l.id)! } : {}) }));
   return {
     lines,
-    questions: lines.map((l, i) => `Line ${l.lineId} of ${l.date} for ${l.amount} ("${l.memo}") sits in holding account ${l.account}, which must be empty before the month can close. Which account does it belong to, and which document shows it?${alsoNamed(inHolding[i]!, all)}`),
+    questions: lines.map((l, i) => `Line ${l.lineId} of ${l.date} for ${l.amount} ("${l.memo}") sits in holding account ${l.account}, which must be empty before the month can close. Which account does it belong to, and which document shows it?${alsoNamed(inHolding[i]!, all)}${l.suggestion ? ` ${l.suggestion}` : ""}`),
   };
 }
 
@@ -100,7 +112,7 @@ export interface HoldingCheck {
  * signing page and the month screen (Codex's second review, 18 December 2026). A holding account is held when a line
  * of this month in it is unplaced, when its balance is not zero, or when it could not be checked.
  */
-export async function holdingCheck(deps: Pick<ReclassifyDeps, "door" | "store">, caller: Caller, req: { clientId: string; month: string }): Promise<HoldingCheck> {
+export async function holdingCheck(deps: Pick<ReclassifyDeps, "door" | "store" | "suggest">, caller: Caller, req: { clientId: string; month: string }): Promise<HoldingCheck> {
   const holding = (await deps.store.client(caller.firmId, req.clientId))?.holdingAccounts ?? [];
   const found = await findMisfiled(deps, caller, req);
   if (holding.length === 0) return { questions: [], notEmpty: [], held: new Set(), found };

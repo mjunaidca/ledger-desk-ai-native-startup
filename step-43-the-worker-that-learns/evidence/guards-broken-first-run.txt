@@ -1,0 +1,62 @@
+ok     (nothing broken): all tests pass
+ok     the firm and client wall: a dream proposes and never decides > writes a candidate with its evidence, and leaves the memory byte for byte as it was | memory: only what passed and a reviewer of that client approved > a lesson of company A never reaches company B, or A's other client, even with the identical question | the question about a line carries the suggestion for this client only, and nothing is proposed or posted from it
+ok     the dream can't write memory: a dream proposes and never decides > its database role can't write memory, a gate report, experience or a case, and can't change a candidate
+ok     the app can't write memory: memory: only what passed and a reviewer of that client approved > a candidate that failed the gate, or never went through it, can't be approved, and the Worker can't write memory itself
+ok     held-out cases are out of the dream's sight: a dream proposes and never decides > can't read a held-out case, and is never shown one
+MISSED experience can't be changed: 
+ RUN  v4.1.12 break-43-9dP1AH/venture/product
+
+
+ Test Files  2 passed (2)
+      Tests  42 passed (42)
+   Start at  16:32:09
+   Duration  101.48s (transform 64.76s, setup 0ms, import 70.03s, tests 25.37s, environment 0ms)
+
+
+ok     three jobs, in the database: a dream proposes and never decides > proposes nothing from two jobs only, whatever the model says, and the database refuses it too | a dream proposes and never decides > proposes nothing from the same job counted three times, whatever the model says, and the database refuses it too | a dream proposes and never decides > proposes nothing from a customer's document alone, whatever the model says, and the database refuses it too | a dream proposes and never decides > proposes nothing from a supplier's text alone, whatever the model says, and the database refuses it too | a dream proposes and never decides > proposes nothing from chat alone, whatever the model says, and the database refuses it too | a dream proposes and never decides > proposes nothing from the worker's own guess alone, whatever the model says, and the database refuses it too | a dream proposes and never decides > proposes nothing from two reviewer's answers and a document, whatever the model says, and the database refuses it too | a dream proposes and never decides > proposes nothing from a month that was rejected, whatever the model says, and the database refuses it too
+ok     three jobs, in code: a dream proposes and never decides > proposes nothing from two jobs only, whatever the model says, and the database refuses it too | a dream proposes and never decides > proposes nothing from the same job counted three times, whatever the model says, and the database refuses it too | a dream proposes and never decides > proposes nothing from two reviewer's answers and a document, whatever the model says, and the database refuses it too | a dream proposes and never decides > proposes nothing from a month that was rejected, whatever the model says, and the database refuses it too | a dream proposes and never decides > with fewer than three finished jobs no model is asked at all
+ok     only a reviewer's word counts, in code: a dream proposes and never decides > proposes nothing from a supplier's text alone, whatever the model says, and the database refuses it too | a dream proposes and never decides > proposes nothing from chat alone, whatever the model says, and the database refuses it too | a dream proposes and never decides > proposes nothing from the worker's own guess alone, whatever the model says, and the database refuses it too | a dream proposes and never decides > proposes nothing from two reviewer's answers and a document, whatever the model says, and the database refuses it too
+MISSED one opposite answer stops it, in code: ~/Documents/code/mjunaidca/learn-ai-native-startup/.claude/worktrees/step-43/venture/product/node_modules/vite/dist/node/chunks/node.js:8581:51
+ ❯ loadAndTransform ~/Documents/code/mjunaidca/learn-ai-native-startup/.claude/worktrees/step-43/venture/product/node_modules/vite/dist/node/chunks/node.js:19126:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ok     only a reviewer's word counts, in the database: a dream proposes and never decides > proposes nothing from a supplier's text alone, whatever the model says, and the database refuses it too | a dream proposes and never decides > proposes nothing from chat alone, whatever the model says, and the database refuses it too | a dream proposes and never decides > proposes nothing from the worker's own guess alone, whatever the model says, and the database refuses it too | a dream proposes and never decides > proposes nothing from two reviewer's answers and a document, whatever the model says, and the database refuses it too
+ok     a lesson's words are ours: a dream proposes and never decides > writes a candidate with its evidence, and leaves the memory byte for byte as it was | a dream proposes and never decides > an instruction hidden in a line never becomes a lesson's words, and words no reviewer's line holds are refused
+MISSED one opposite answer stops it, in the database: 
+ RUN  v4.1.12 break-43-oFWAqG/venture/product
+
+
+ Test Files  2 passed (2)
+      Tests  42 passed (42)
+   Start at  16:35:43
+   Duration  41.83s (transform 3.03s, setup 0ms, import 5.37s, tests 25.66s, environment 0ms)
+
+
+ok     a dream runs once: a dream proposes and never decides > the same dream run twice asks once and writes once; a later dream does not propose the same lesson again
+ok     a lesson that breaks a case fails: the gate: held-out cases, code first, then a judge that is not the author > rejects a lesson that fixes two cases and breaks one, and no judge is asked
+ok     every target must be fixed: the gate: held-out cases, code first, then a judge that is not the author > rejects one that leaves a target case unfixed
+ok     no case, no pass: the gate: held-out cases, code first, then a judge that is not the author > rejects one with no held-out case to try it on, and visible cases don't count | memory: only what passed and a reviewer of that client approved > a candidate that failed the gate, or never went through it, can't be approved, and the Worker can't write memory itself
+ok     only a clear yes is a yes: the gate: held-out cases, code first, then a judge that is not the author > a judge that says no, or says nothing clear, rejects it
+ok     the author never judges, in code: the gate: held-out cases, code first, then a judge that is not the author > the proposer never judges its own lesson: refused in code and in the database
+ok     the author never judges, in the database: the gate: held-out cases, code first, then a judge that is not the author > the proposer never judges its own lesson: refused in code and in the database
+ok     the pass bar, in the database: the gate: held-out cases, code first, then a judge that is not the author > the database holds the pass bar: a report with a broken case can't say passed
+ok     only this client's reviewer approves: memory: only what passed and a reviewer of that client approved > only a reviewer who works on this client may approve: not a preparer, an AI, a reviewer of others, or another firm's
+ok     a later opposite answer stops a lesson: memory: only what passed and a reviewer of that client approved > a lesson stops by itself when a reviewer later answers the opposite
+ok     only a passed lesson is approved: memory: only what passed and a reviewer of that client approved > a candidate that failed the gate, or never went through it, can't be approved, and the Worker can't write memory itself
+ok     a lesson has a last day: memory: only what passed and a reviewer of that client approved > a lesson stops after its last day
+ok     a lesson taken back is gone: memory: only what passed and a reviewer of that client approved > approving twice keeps one lesson; a lesson taken back is found no more
+ok     two embeddings models are never compared: memory: only what passed and a reviewer of that client approved > numbers from another embeddings model are never compared
+ok     two lessons that disagree say nothing: memory: only what passed and a reviewer of that client approved > two lessons that disagree suggest nothing
+ok     the privacy step comes first: experience: what happened in every finished job > personal details never reach it, and with the filter stopped nothing is kept
+ok     the filter stopped, nothing kept: experience: what happened in every finished job > personal details never reach it, and with the filter stopped nothing is kept
+ok     a job is written once: experience: what happened in every finished job > one row for a job, however often it is written, with its cost and its job number
+ok     a posted move needs an approval on record: a month's evidence is a posted move a person approved, or one they refused; nothing else in it counts
+ok     an untested model is never called: no dream starts until one model has passed the dream's test and another one the judge's | a model that passed neither test is never called
+ok     a judge is another model: no dream starts until one model has passed the dream's test and another one the judge's
+ok     a client with no lessons costs nothing: the question about a line carries the suggestion for this client only, and nothing is proposed or posted from it
+ok     a failure never stops the question: the question about a line carries the suggestion for this client only, and nothing is proposed or posted from it
+
+32 of 35 breaks noticed by a test.
+done

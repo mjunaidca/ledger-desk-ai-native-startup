@@ -7,8 +7,8 @@
 import { type Settler, SETTLING, workpaperHash } from "../dsor/door";
 import { signLink, verifyLink } from "../approval/link";
 import { fingerprintOf } from "../dsor/money";
-import type { DoorStore } from "../dsor/store";
-import type { Caller, Door, DoorErr, EntryInput, Proposal } from "../dsor/types";
+import type { Approval, DoorStore } from "../dsor/store";
+import type { Caller, Door, DoorErr, EntryInput, LedgerLine, Proposal } from "../dsor/types";
 import { findMisfiled, type HoldingCheck, holdingCheck } from "../prepare/reclassify";
 import { unanswered as unansweredItems } from "../approval/outcomes";
 import { countOpen, handOverItems, itemsToAnswer, openKey } from "./end-state";
@@ -22,6 +22,9 @@ import { eventOf, type MonthLink, type MonthLinks } from "./links";
 import { may } from "../auth/roles";
 import { ASKED_SAY, askedInstead, NOT_PREPARED, NOT_PREPARED_SAY } from "./prepare";
 import { newest, signable } from "../approval/describe";
+import { itemsFrom, type MonthFacts } from "../learning/experience";
+import type { Suggester } from "../learning/suggest";
+import { monthJobId } from "../usage/usage";
 import { monthSigned } from "../usage/outcome";
 
 export interface DeskDeps {
@@ -29,6 +32,8 @@ export interface DeskDeps {
   settler: Settler;
   store: DoorStore;
   caseFile: CaseFile;
+  /** Step 43: approved lessons, used only where the month first asks about its lines. */
+  lessons?: Suggester;
   links: MonthLinks;
   /** The client's service identity: it reads, prepares and sends approved entries. */
   ai: Caller;
@@ -167,6 +172,31 @@ export class MonthDesk {
     };
   }
 
+  /** Step 43: what this month leaves as experience, read through the door like any other read. Null while it is not over. */
+  async experienceFacts(): Promise<MonthFacts | null> {
+    const matter = await this.d.caseFile.matter(this.key);
+    if (!matter || (matter.state !== "finished" && matter.state !== "rejected" && matter.state !== "expired")) return null;
+    const view = await this.view();
+    const lines = await this.d.door.read(this.d.ai, { ...this.scope, what: "ledger_lines" });
+    if (!lines.ok) throw new Error(lines.message);
+    const approvals = new Map<string, Approval>();
+    const entries = new Map<string, string>();
+    for (const p of view.proposals) {
+      const a = await this.d.store.approval(this.key.firmId, p.id);
+      if (a) approvals.set(p.id, a);
+      const entryId = (await this.d.store.proposal(this.key.firmId, p.id))?.entryId;
+      if (entryId) entries.set(p.id, entryId);
+    }
+    const last = (await this.records()).at(-1);
+    const count = (state: Proposal["state"]) => view.proposals.filter((p) => p.state === state).length;
+    return {
+      jobId: this.matterId, month: this.key.month, outcome: matter.state, correlationId: await monthJobId(this.key), finishedAt: last?.occurredAt ?? this.at(),
+      inputs: { rulebookVersion: this.d.rulebookVersion, documents: this.d.documents.length, prepared: this.d.prepared.length },
+      output: { proposals: view.proposals.map((p) => p.id), posted: count("COMMITTED"), rejected: count("REJECTED"), workpapers: view.workpapers.map((w) => w.id) },
+      items: itemsFrom(this.key.month, view.proposals, lines.value.data as LedgerLine[], approvals, entries),
+    };
+  }
+
   // ----- starting, reading, proving, preparing -----
 
   private async recordStarted(): Promise<Told> {
@@ -203,7 +233,7 @@ export class MonthDesk {
     if (await this.noted("prove-balances")) return {};
     const proved = await this.prove();
     if (proved.stopped) return this.refused({ code: proved.stopped.code as DoorErr["code"], message: proved.stopped.reason });
-    const misfiled = await findMisfiled(this.d, this.d.ai, this.scope);
+    const misfiled = await findMisfiled({ ...this.d, ...(this.d.lessons ? { suggest: this.d.lessons } : {}) }, this.d.ai, this.scope);
     const view = await this.view();
     await this.note("prove-balances", {
       kind: "episode", source: "door", evidence: [view.decisionId],

@@ -1,6 +1,6 @@
 # Companies that handle customer data for Ledger Desk
 
-*Drafted by Claude, confirmed by the founder on 23 December 2026. No firm is a customer yet. Each company's claims are its own, read on 23 December 2026 and not checked by us; the notes are in `step-33-security-and-compliance-as-product/evidence/supplier-pages-2026-12-23.md`. Not legal advice.*
+*Drafted by Claude, confirmed by the founder on 23 December 2026; the learning lines (step 43) were added by Claude on 24 December 2026. No firm is a customer yet. Each company's claims are its own, read on 23 December 2026 and not checked by us; the notes are in `step-33-security-and-compliance-as-product/evidence/supplier-pages-2026-12-23.md`. Not legal advice.*
 
 ## Used for every firm
 
@@ -12,13 +12,21 @@ All of Cloudflare's jobs below run on the live service. The numbers behind searc
 | **Neon** (its parent is Databricks) | Runs the database | Books as we read them, case files, approvals, people's names and emails | [Compliance page](https://neon.com/docs/security/compliance), [data processing terms](https://neon.com/pdf/DPA.pdf) (opened, **not read**: the file's text could not be extracted) |
 | **Anthropic** | The Claude models that read, match and draft | The lines, documents and messages needed for one piece of work | [Trust page](https://trust.anthropic.com/), [commercial terms](https://www.anthropic.com/legal/commercial-terms), [data processing terms](https://www.anthropic.com/legal/data-processing-addendum), [how long it keeps data](https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data) |
 
+**Learning from finished months (step 43, not in the live service yet) adds no new company.** It adds this to what three of them see:
+
+| Company | What it sees for learning |
+| --- | --- |
+| **Neon** | Keeps the words of the lines a reviewer placed, with personal details looked for and hidden first, the accounts chosen, the proposed and approved lessons, and the client's test cases as a person typed them |
+| **Anthropic** | Once a week, for a client with three finished months: those words, with the details hidden, and the accounts. Claude Haiku 5.5 proposes lessons from at most the last 24 finished months. Claude Sonnet 5.5 checks each one against up to 30 lines from any finished month. It never gets the client's test cases |
+| **Cloudflare** | Runs the weekly job, and keeps its IDs and counts, no line's words, for a few days. Its privacy filter container reads the words before they are hidden. Its model makes the numbers that match a line to an approved lesson, from words with the details hidden, and only for a client that has one |
+
 ## Only when a person chooses to use them
 
 | Company | When | What it sees | Pages |
 | --- | --- | --- | --- |
 | **Meta (WhatsApp)** | A person links their number and writes to us there | The messages and files they send, and our answers | [Processing terms](https://www.whatsapp.com/legal/business-data-processing-terms) |
 | **Telegram** | The same, on Telegram | The same | [Privacy page](https://telegram.org/privacy) |
-| **Anthropic (Claude)** or **OpenAI (ChatGPT)** | A person connects Ledger Desk to their own account there | What our tools show in that chat. It is kept under that person's own account and settings, not ours | [Anthropic](https://trust.anthropic.com/), [OpenAI](https://trust.openai.com/) |
+| **Anthropic (Claude)** or **OpenAI (ChatGPT)** | A person connects Ledger Desk to their own account there | What our tools show in that chat, a suggestion from an approved lesson included. It is kept under that person's own account and settings, not ours | [Anthropic](https://trust.anthropic.com/), [OpenAI](https://trust.openai.com/) |
 
 ## Not on this list, and why
 
@@ -36,4 +44,5 @@ All of Cloudflare's jobs below run on the live service. The numbers behind searc
 ## Assumed by Claude
 
 - "Handles customer data" includes Cloudflare for everything, because all traffic passes through it.
+- Learning needs no new reading of the companies' terms: the same companies do the same kind of work on the same kind of data.
 - The pages were read by a helper agent. Each is opened again before this page is shown to a customer.

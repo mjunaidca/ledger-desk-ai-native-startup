@@ -52,7 +52,7 @@ Cloudflare's Free plan allows five scheduled triggers per account, and staging a
 | Copy | How long | Source, opened 22 December 2026 |
 | --- | --- | --- |
 | Cloudflare's restore of a conversation or coordinator object | Up to 30 days after it was cleared | [Durable Objects, point-in-time recovery](https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/) |
-| A finished month's Workflow record (short answers, no documents) | 3 days on the Free plan | [Workflows limits](https://developers.cloudflare.com/workflows/reference/limits/) |
+| A finished month's Workflow record (short answers, no documents), and a finished weekly learning run's (step 43: IDs and counts) | 3 days on the Free plan | [Workflows limits](https://developers.cloudflare.com/workflows/reference/limits/) |
 | Worker logs (IDs, no client figures, tested) | At most 7 days | [Workers Logs](https://developers.cloudflare.com/workers/observability/logs/workers-logs/) |
 | AI Gateway log (model, cost, time, job number) | Not checked yet | Unverified, see below |
 | Neon's own history of the database | 6 hours on the Free plan | [Neon history window](https://neon.com/docs/postgres/backup-restore/history-window) |
@@ -86,6 +86,12 @@ From the moment a firm's deletion is asked for, the app can read none of its row
 
 **Signing in again to a firm that left (22 December 2026).** A person of two firms can still choose the leaving firm until the proof stage removes it. The app refuses them, but their session points at it again. Each run now clears such pointers and records it as `auth:sweep:N`, in both stages.
 
+## What the worker learned (step 43, 24 December 2026)
+
+- **Deletion covers it.** All eight tables (`experience`, `experience_items`, `dreams`, `lesson_candidates`, `lesson_cases`, `lesson_gate_reports`, `lesson_asks`, `memory`) are deleted at the content stage. The tests fill every one for two firms, delete one firm and find none of its rows left. Who approved a lesson goes at that stage too, not 30 days later with the approvals.
+- **The export does not cover it.** The promise above names workpapers, case files and approved entries. There is no export tool, so the copy is made by hand, and nothing says to add the lessons. Whether a leaving firm gets them is the founder's decision.
+- **Not stopped:** the Worker's part stops the firm's running months, not a weekly learning run already going. From the moment the deletion is asked for, the database shows that run none of the firm's rows and takes none from it. It can't ask a model anything new either, because the note it must save before each question is refused. A question already sent is still answered, and the answer is not kept. Until the proof stage, a new run may also start each week for the firm; it finds no clients and does nothing.
+
 ## Billing (step 37, 23 December 2026)
 
 - Our billing rows go with the firm's other rows. **Unverified:** whether a law makes us keep records of bills, and for how long. A lawyer or accountant answers before the first real bill.
@@ -98,5 +104,6 @@ From the moment a firm's deletion is asked for, the app can read none of its row
 - People who belong to another firm keep their sign-in and are only removed from the leaving firm.
 - (After Codex's review, 22 December 2026) The lock on a leaving firm starts when the run is recorded; a statement already running at that moment may still finish, which the sweep catches.
 - Three scheduled runs a day are often enough for a promise counted in days.
+- (24 December 2026) The learning run's lines are read from the code; no test starts a deletion while a learning run is going.
 - (22 December 2026) Showing the leaving firm in the list with a true message is enough until the proof stage removes it; hiding it would mean changing sign-in's own list call.
 - (22 December 2026) A backup made just before a firm is deleted can hold its data for up to 30 days after, and longer if no new backup is made; deleting on each backup, not on a timer, was judged enough while the founder backs up at every release.

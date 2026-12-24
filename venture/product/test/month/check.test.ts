@@ -221,7 +221,10 @@ describe("the schedule of the check", () => {
     const app = worker as unknown as { scheduled(c: ScheduledController, e: Env, x: ExecutionContext): Promise<void> };
     const bindings = { ...(env as Env), get RECORDS_DB(): never { throw new Error("the binding is broken"); }, TELEGRAM_BOT_TOKEN: "test-token", BRIEF_TELEGRAM_CHAT: "42" } as unknown as Env;
     const run = app.scheduled(createScheduledController({ scheduledTime: NOW, cron: CHECK_CRON }), bindings, createExecutionContext());
-    // The check, the deletion, the access lists and the brief each reached the broken binding; the bills are off.
-    await expect(run).rejects.toThrow(/4 scheduled jobs failed/);
+    // The check, the deletion, the access lists, the brief and step 43's learning each reached the broken binding; the bills are off.
+    await expect(run).rejects.toThrow(/5 scheduled jobs failed/);
+    // Step 43: the learning runs once a day only. At every other time just the month's start and the deletion do.
+    const other = app.scheduled(createScheduledController({ scheduledTime: NOW, cron: "0 12,18 * * *" }), bindings, createExecutionContext());
+    await expect(other).rejects.toThrow(/2 scheduled jobs failed/);
   });
 });

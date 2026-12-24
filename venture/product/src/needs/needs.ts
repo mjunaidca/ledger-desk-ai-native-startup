@@ -4,6 +4,7 @@ import { signable } from "../approval/describe";
 import { describeDuplicates } from "../dsor/duplicates";
 import type { DoorStore, SavedQuestion } from "../dsor/store";
 import type { Caller, Door, DoorErr, Proposal } from "../dsor/types";
+import type { Suggester } from "../learning/suggest";
 import { holdingCheck } from "../prepare/reclassify";
 import { otherMonth, type Workpaper } from "../prove/types";
 import { entryItem, type MonthView } from "./view";
@@ -17,7 +18,7 @@ function openQuestions(questions: SavedQuestion[], used: Set<string>): SavedQues
   return [...newest.values()].filter((q) => !used.has(q.sha256) && !q.answer?.nothingToBook);
 }
 
-export async function whatNeedsMe(deps: { door: Door; store: DoorStore }, caller: Caller, on: { clientId: string; month: string }, countsOnly = false): Promise<{ ok: true; say: string; view: Omit<MonthView, "view" | "clientId" | "month" | "stage" | "land" | "roles" | "totalsOnly" | "asOf" | "links"> } | DoorErr> {
+export async function whatNeedsMe(deps: { door: Door; store: DoorStore; suggest?: Suggester }, caller: Caller, on: { clientId: string; month: string }, countsOnly = false): Promise<{ ok: true; say: string; view: Omit<MonthView, "view" | "clientId" | "month" | "stage" | "land" | "roles" | "totalsOnly" | "asOf" | "links"> } | DoorErr> {
   // The door first: nothing is looked up for a client the caller may not see.
   const month = await deps.door.month(caller, on);
   if (!month.ok) return month;
@@ -51,7 +52,7 @@ export async function whatNeedsMe(deps: { door: Door; store: DoorStore }, caller
     ...part("Not known whether these reached the books (it is being checked; do not post them again):", unsure.map(entry)),
     ...part("Questions to answer:", [
       ...open.filter((q) => !q.answer).map((q) => `${q.id}: ${q.ask} Read from the document: ${q.seen}${q.suggestion ? ` Suggested: ${q.suggestion}` : ""}`),
-      ...misfiled.lines.filter((l) => !moving.has(l.lineId)).map((l) => `line:${l.lineId}: the line of ${l.date} for ${l.amount} ("${l.memo}") sits in holding account ${l.account}, which must be empty before the month can close. Which account does it belong to, and which document shows it?`),
+      ...misfiled.lines.filter((l) => !moving.has(l.lineId)).map((l) => `line:${l.lineId}: the line of ${l.date} for ${l.amount} ("${l.memo}") sits in holding account ${l.account}, which must be empty before the month can close. Which account does it belong to, and which document shows it?${l.suggestion ? ` ${l.suggestion}` : ""}`),
       ...(misfiled.lines.length ? [] : misfiled.questions),
     ]),
     ...part("Answered, but not drafted yet:", open.filter((q) => q.answer).map((q) => `${q.id}: ${q.ask} Answer${q.answer?.viaApp ? ", as written down by an AI app" : ""}: "${q.answer?.text}". The document's sha256 is ${q.sha256}.`)),

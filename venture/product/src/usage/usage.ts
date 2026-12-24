@@ -40,7 +40,7 @@ export interface CallIn {
   callId: string;
   correlationId: string;
   /** Making a document searchable (step 32) costs money but is no job of a person's: it has calls and no job row. */
-  jobKind: JobKind | "document_ingest";
+  jobKind: JobKind | "document_ingest" | "dream";
   clientId: string | null;
   model: string;
   provider: string;
