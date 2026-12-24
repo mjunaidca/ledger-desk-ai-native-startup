@@ -37,13 +37,14 @@ jobs:
 
       # The ledger and cross-tenant tests start a throwaway PostgreSQL 17 (test/native/global-setup.mjs looks in
       # /usr/lib/postgresql/17/bin). The runner has none, so it is installed from PostgreSQL's own apt repository.
-      - name: Install PostgreSQL 17
+      - name: Install PostgreSQL 17 and zsh
         working-directory: .
         run: |
           sudo apt-get install -y postgresql-common
           sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
           # Step 32: pgvector, for search by meaning (src/search/schema.sql).
-          sudo apt-get install -y postgresql-17 postgresql-17-pgvector
+          # Step 37: zsh, because the dispute test runs the founder's own script (test/billing/dispute-script.node.ts).
+          sudo apt-get install -y postgresql-17 postgresql-17-pgvector zsh
           /usr/lib/postgresql/17/bin/initdb --version
 
       - name: Install
@@ -92,3 +93,4 @@ jobs:
 # Assumed by Claude:
 # - The fork is public since 21 December 2026, so a ruleset on main can require this job. This file alone blocks nothing.
 # - The web app is installed only for the two ledger tests that use its React; its own build is not checked here.
+# - Step 37: GitHub's runner has no zsh. The test failed there and in a Linux container without zsh, and passed in it with zsh.
