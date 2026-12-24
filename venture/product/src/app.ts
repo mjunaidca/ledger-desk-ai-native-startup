@@ -24,6 +24,8 @@ import { confirmedPasskeys, reviewerConfirmation } from "./auth/reviewer-check";
 import { roleWords } from "./auth/roles";
 import { resolveCaller } from "./auth/tenant";
 import { connectorRoute } from "./mcp/route";
+import { connectRuleFrom } from "./auth/connect-rule";
+import { skillStore } from "./skills/store";
 import { clientDocumentVia, receiveVia } from "./channels/client-document";
 import { handleInbound } from "./channels/handle";
 import type { Channel } from "./channels/inbound";
@@ -48,6 +50,7 @@ import { maskingFor } from "./search/masking";
 import { receiveDocument, startIngest } from "./search/upload";
 import type { AccountBalance, Caller } from "./dsor/types";
 import { billingApi } from "./api/billing";
+import { skillsApi } from "./api/skills";
 import { billingOn, mayBill } from "./billing/in-worker";
 import { billingStore } from "./billing/store";
 import { companyApi } from "./api/company";
@@ -153,6 +156,7 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
       firmOwners: ownersFrom(env.FIRM_OWNERS),
       // Step 33: over sign-in's own connection, whose role may write only these two kinds.
       asked: async (i) => void (await authScope.current().pool.query("SELECT activity_asked($1, $2, $3, $4)", [i.firmId, i.who, i.what, i.memberId])),
+      connectRule: async (firmId) => connectRuleFrom((await authScope.current().pool.query("SELECT connect_rule_of($1) AS roles", [firmId])).rows[0]?.roles),
       // The env of the request that ends the connection, never of the one that built Better Auth.
       stopNotices: (firmId, userId) => {
         const e = authScope.current().env;
@@ -355,6 +359,7 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
         clean,
         // Step 32: search by meaning; the walls are set to the firm and client of each call.
         search: searchIn(env, records, (firmId) => coordinator(firmId)),
+        skills: skillStore(records),
         // Step 22: the firm is the person's own (the transaction's), the person is the signed-in one.
         sampleMonth: (clientId) => sampleMonth(records, person.firmId, clientId),
         addSample: async (which) => {
@@ -422,7 +427,9 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
           emailOf: async (id) => (await (await auth.$context).adapter.findOne<{ email: string }>({ model: "user", where: [{ field: "id", value: id }] }))?.email ?? null,
           now: () => new Date(),
         });
-        const allApi: Handler = { handle: async (request) => (await software.handle(request)) ?? (await company.handle(request)) ?? (await controls.handle(request)) ?? (await billing.handle(request)) ?? api.handle(request) };
+        // Step 39: the owner approves the firm's skills and chooses who may connect an AI app.
+        const skills = skillsApi({ origin, caller, store: skillStore(records), connectRule: store.connectRule, stepUp, clients: async (firmId, userId, all) => (all ? (await records.tx(firmId, (q) => q("SELECT client_id FROM door_clients WHERE firm_id = $1 ORDER BY client_id", [firmId]))).map((r) => String(r.client_id)) : store.clientsOf(firmId, userId)) });
+        const allApi: Handler = { handle: async (request) => (await software.handle(request)) ?? (await company.handle(request)) ?? (await controls.handle(request)) ?? (await billing.handle(request)) ?? (await skills.handle(request)) ?? api.handle(request) };
 
         let routes: Handler | undefined;
         if (on.whatsapp || on.telegram) {

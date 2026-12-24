@@ -85,6 +85,12 @@ export const CAN = {
   read_activity: ["owner"],
   // Step 37: the firm's price, bills and disputes.
   manage_billing: ["owner"],
+  // Step 39: a skill is the firm's own method, so the client's contact gets none. Approving one, and who may connect an
+  // AI app, are the owner's (the step's README).
+  load_skills: STAFF,
+  // Typing a draft. A reviewer does so only for the clients they work on (src/skills/schema.sql checks it).
+  write_skill: ["owner", "admin", "reviewer"],
+  manage_skills: ["owner"],
 } as const satisfies Record<string, readonly FirmRole[]>;
 
 export type Action = keyof typeof CAN;

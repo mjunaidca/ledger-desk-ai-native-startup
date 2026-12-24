@@ -1,0 +1,19 @@
+Full tests, 2026-12-24T07:52Z, the uncommitted step 39 files on 67a2ea5
+
+$ npx vitest run   (exit 0)
+      Tests  1950 passed (1950)
+ Test Files  138 passed (138)
+
+$ npx vitest run --config vitest.native.config.ts --shard=1/6 to 6/6, one after another, 08:00Z
+  part 1 of 6 (exit 0): Tests 96 passed (96);
+  part 2 of 6 (exit 0): Tests 233 passed (233);
+  part 3 of 6 (exit 0): Tests 221 passed (221);
+  part 4 of 6 (exit 0): Tests 84 passed (84);
+  part 5 of 6 (exit 0): Tests 138 passed (138);
+  part 6 of 6 (exit 0): Tests 85 passed (85);
+  passed in all: 857
+
+Run in six parts because this computer's disk was nearly full. Two earlier runs in one go failed with "No space left on device" (07:52Z beside the Workers suite, then alone). No code changed between the runs.
+
+$ npm run check:architecture   (exit 0)
+architecture check passed (1 known exception(s))

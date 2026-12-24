@@ -14,6 +14,7 @@ import { APIError, createAuthMiddleware } from "better-auth/api";
 import { jwt, organization } from "better-auth/plugins";
 import { createAccessControl } from "better-auth/plugins/access";
 import { clientDocumentFetch } from "./client-document";
+import { type ConnectRule, mayConnect, NOT_LET_IN } from "./connect-rule";
 import { FIRM_CLAIM, FIRM_SHOWN, SCOPE, YES_CLAIM } from "./connector";
 import { connectedApps, knownApp, type StopNotices } from "./known-apps";
 import { inviteOnly } from "./invite-only";
@@ -63,6 +64,8 @@ export interface AuthOptions {
   firmOwners?: readonly string[];
   /** Which AI apps may connect; Claude and ChatGPT when left out (step 24, F-21). Tests name their made-up one. */
   knownApp?(id: unknown): boolean;
+  /** Step 39: whom the firm's owner lets connect an AI app. Asked at sign-in here, and on every call in src/auth/connector.ts. */
+  connectRule?(firmId: string): Promise<ConnectRule>;
   /** Called for each of a person's firms when they disconnect their AI apps. */
   stopNotices?: StopNotices;
   /** Step 33: keeps who pressed before a role changes or a person is removed. */
@@ -164,7 +167,14 @@ export function createAuth(o: AuthOptions) {
         postLogin: {
           page: "/connect/firm",
           shouldRedirect: ({ session }) => !activeFirm(session),
-          consentReferenceId: ({ session }) => firmToConnect(session),
+          consentReferenceId: async ({ session, user }) => {
+            const firm = firmToConnect(session);
+            if (!firm || !o.connectRule) return firm;
+            const adapter = (await tryGetCurrentAuthEndpointContext())?.context.adapter;
+            const member = await adapter?.findOne<{ role: string }>({ model: "member", where: [{ field: "userId", value: user.id }, { field: "organizationId", value: firm }] });
+            if (!mayConnect(await o.connectRule(firm), rolesOf(member?.role))) throw new APIError("FORBIDDEN", { code: "NOT_LET_IN", message: NOT_LET_IN });
+            return firm;
+          },
         },
         // Better Auth does not say here which app asks, so the token names every yes of this person in this firm;
         // the connector then looks for this app's own among them (step 24, F-25).

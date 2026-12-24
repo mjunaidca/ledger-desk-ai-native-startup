@@ -1,0 +1,53 @@
+caught  another firm's skill, checked again in the server
+        by: a person gets the shared skill, their firm's, and those of the clients they are assigned to
+caught  a client's skill only for its people, in the server
+        by: a person gets the shared skill, their firm's, and those of the clients they are assigned to
+caught  only an approval of these exact files
+        by: a person gets the shared skill, their firm's, and those of the clients they are assigned to
+caught  the client's contact gets no skill
+        by: the client's own contact is given no skill of the firm, nor ours
+caught  private caching
+        by: every answer that depends on the person is private: the list, one skill, and a file
+caught  the firm's name can't stand in for ours
+        by: a firm's skill can't stand in for ours by taking its name, and one broken skill doesn't hide the rest
+caught  only the owner approves, in the code
+        by: anyone else is refused, and the refusal is in the log: a reviewer, another firm's owner, the AI
+caught  the text on the screen is the text approved
+        by: files that changed while the owner was reading are refused
+caught  the connect rule at sign-in
+        by: someone the owner has not allowed cannot connect, even by pressing Allow
+caught  the connect rule on every call
+        by: someone connected before the owner changed the rule is refused on their next call
+caught  a passkey touch to approve
+        by: without a passkey touch nothing is approved and no rule is changed
+caught  the page's firm is the session's firm
+        by: a press from another site, or for a firm the person has moved away from, does nothing
+caught  a reviewer writes only for their own clients
+        by: a reviewer sees and writes only what is about their own clients, and a preparer nothing
+caught  a reviewer sees only their own clients' rules
+        by: a reviewer sees and writes only what is about their own clients, and a preparer nothing
+caught  typed words can't change the file's header
+        by: the typed words reach the file unchanged, and can't change its header
+caught  a touch is for one change only
+        by: a touch asked for one change allows that change only, and once
+caught  no hint that another client's draft exists
+        by: someone who may not approve is told the same whether or not there is such a version
+caught  the connect rule for apps that already listen
+        by: an AI app that already listens for a firm's months stops hearing them when its person's role is taken out
+caught  a stale yes to rules taken back
+        by: a stale yes does nothing: not to a version taken back, nor to one older than the approved one
+caught  the client wall in the query
+        by: a draft is served to nobody; the approved version is, to its firm and its client's people only
+caught  a skill taken back
+        by: a skill taken back stops at once, and no older version returns in its place
+caught  only the owner approves, in the database
+        by: only the owner approves, a refusal is kept, and pressing twice approves once
+caught  a name keeps its client
+        by: what the page writes fits the database's rules, and two clients whose names come out the same are kept apart
+caught  one version at a time
+        by: a writer who waited is checked again after the wait, so one who lost the role meanwhile writes nothing
+
+caught  the owner's newest choice counts
+        by: nothing chosen lets every member; the owner's newest choice counts, for their firm only
+
+25 of 25 guards caught when taken out (the last one in a run of its own).

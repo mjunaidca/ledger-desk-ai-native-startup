@@ -59,6 +59,7 @@ export function ConnectAllow() {
     const out = (await res.json().catch(() => ({}))) as { url?: string; code?: string };
     if (res.ok && out.url) return location.assign(out.url);
     setBusy(false);
+    if (out.code === "NOT_LET_IN") return setError("Your firm's owner has not let your role connect an AI app. Nothing was connected. Ask them to change it.");
     if (out.code === "FIRM_CHANGED") return setError("You moved to another firm in another tab. Nothing was connected. Reload this page to see which firm it is for now.");
     setError("This request has run out or was changed. Nothing was connected. Start again from the AI app.");
   }
