@@ -52,9 +52,9 @@ export interface AuthBackend {
 }
 const backend = (): (() => Promise<AuthBackend>) | undefined => (globalThis as { __authTestBackend?: () => Promise<AuthBackend> }).__authTestBackend;
 
-export async function authWorld(): Promise<AuthWorld> {
+export async function authWorld(o: { openSignUp?: { on: boolean } } = {}): Promise<AuthWorld> {
   const make = backend();
-  if (make) return overBackend(await make());
+  if (make) return overBackend(await make(), o);
   const db: Record<string, Row[]> = { user: [], session: [], account: [], verification: [], organization: [], member: [], invitation: [], passkey: [], rateLimit: [], reviewerCheck: [], jwks: [], oauthClient: [], oauthAccessToken: [], oauthRefreshToken: [], oauthConsent: [], oauthResource: [], oauthClientResource: [], oauthClientAssertion: [] };
   const store = memoryStore();
   const invitations: AuthWorld["invitations"] = [];
@@ -75,7 +75,7 @@ export async function authWorld(): Promise<AuthWorld> {
     knownApp: (id) => id === APP_ID,
     secret: SECRET,
     baseURL: BASE,
-    firmOwners: [FIRM_OWNER],
+    firmOwners: [FIRM_OWNER], ...o,
     membership: { changed: copy },
     clientDocument,
     sendInvitation: async (i) => void invitations.push({ email: i.email, invitationId: i.invitationId, roles: i.roles }),
@@ -119,9 +119,9 @@ export async function authWorld(): Promise<AuthWorld> {
 
 const cookie = (res: Response) => (res.headers.get("set-cookie") ?? "").split(";")[0] ?? "";
 
-async function overBackend(b: AuthBackend): Promise<AuthWorld> {
+async function overBackend(b: AuthBackend, o: { openSignUp?: { on: boolean } } = {}): Promise<AuthWorld> {
   const invitations: AuthWorld["invitations"] = [];
-  const auth = createAuth({ database: b.database, knownApp: (id) => id === APP_ID, secret: SECRET, baseURL: BASE, firmOwners: [FIRM_OWNER], clientDocument, sendInvitation: async (i) => void invitations.push({ email: i.email, invitationId: i.invitationId, roles: i.roles }) });
+  const auth = createAuth({ database: b.database, knownApp: (id) => id === APP_ID, secret: SECRET, baseURL: BASE, firmOwners: [FIRM_OWNER], ...o, clientDocument, sendInvitation: async (i) => void invitations.push({ email: i.email, invitationId: i.invitationId, roles: i.roles }) });
   let n = 0;
   const signIn = async (email: string) => {
     const res = await auth.api.signInEmail({ body: { email, password: PASSWORD }, asResponse: true });

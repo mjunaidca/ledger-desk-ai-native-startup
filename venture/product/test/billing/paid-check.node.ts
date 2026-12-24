@@ -39,6 +39,19 @@ describe("the paid check", () => {
     await w.accept(A);
     expect(await w.gate(A, "client-2", "2026-11", "2026-12-01T00:00:00Z")).toEqual({ ok: true });
   });
+  it("step 40: nothing is drafted for a month before it starts, unless the firm has a plan in good standing; a sample and a started month always are", async () => {
+    const w = await late();
+    const at = "2027-01-15T00:00:00Z";
+    const draft = (firm: string, clientId: string, now = at) => billingGate({ on: true, store: w.store, now: () => new Date(now) }, { firmId: firm, clientId, month: "2026-11" }, "draft");
+    expect(await draft(A, "client-3")).toEqual({ ok: false, reason: "unpaid" });
+    expect(await draft(A, "client-3", "2026-12-20T00:00:00Z")).toEqual({ ok: true });
+    // No plan: the free month is still theirs to start, and trying to draft took nothing.
+    for (const c of ["client-1", "client-2", "client-3"]) expect(await draft(B, c)).toEqual({ ok: false, reason: "needs_plan" });
+    expect(await draft(B, "mock_sample")).toEqual({ ok: true });
+    expect(await w.gate(B, "client-2", "2026-11", at)).toEqual({ ok: true });
+    await w.q("INSERT INTO matters (firm_id, client_id, month, matter_id, workflow_id, state, started_at) VALUES ($1, 'client-2', '2026-11', 'm-9', 'w-9', 'starting', now())", [B]);
+    expect(await draft(B, "client-2")).toEqual({ ok: true });
+  });
   it("two first months started at the same moment without a plan: one starts; asking alone takes nothing", async () => {
     const w = await world();
     const ask = (client: string) => billingGate({ on: true, store: w.store, now: () => new Date() }, { firmId: A, clientId: client, month: "2026-11" }, "ask");

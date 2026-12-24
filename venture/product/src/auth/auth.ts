@@ -62,6 +62,8 @@ export interface AuthOptions {
   membership?: MembershipCopy;
   /** Emails that may open an account and a firm with no invitation (step 24, F-23). None when left out. */
   firmOwners?: readonly string[];
+  /** Step 40: anyone may open an account and one firm. Closed when left out. */
+  openSignUp?: { on: boolean };
   /** Which AI apps may connect; Claude and ChatGPT when left out (step 24, F-21). Tests name their made-up one. */
   knownApp?(id: unknown): boolean;
   /** Step 39: whom the firm's owner lets connect an AI app. Asked at sign-in here, and on every call in src/auth/connector.ts. */
@@ -143,7 +145,7 @@ export function createAuth(o: AuthOptions) {
       passkey({ rpName: "Ledger Desk" }),
       signInLimit(),
       // Step 24 (F-17, F-23): no open sign-up, and the owner confirms each reviewer before they decide anything.
-      inviteOnly(o.firmOwners ?? []),
+      inviteOnly(o.firmOwners ?? [], o.openSignUp),
       reviewerCheck(o.baseURL, changed),
       // Step 24 (F-21): only the AI apps we know, and a way to end every connection.
       connectedApps(o.knownApp ?? knownApp, o.stopNotices),

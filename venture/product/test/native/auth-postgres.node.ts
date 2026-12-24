@@ -6,6 +6,7 @@ import pg from "pg";
 import { afterEach, describe, expect, it } from "vitest";
 import { createAuth } from "../../src/auth/auth";
 import { getMigrations } from "better-auth/db/migration";
+import { FULL_TODAY, NEW_FIRMS_A_DAY, OPENING, whyNoFirm } from "../../src/auth/open-sign-up";
 import { postgresStore } from "../../src/dsor/records/postgres-store";
 import { setUpDatabase } from "../../src/db/dev-setup";
 import { startRun } from "../../src/deletion/delete-firm";
@@ -138,5 +139,21 @@ describe("sign-in's tables in Postgres", () => {
     await expect(authPool.query('INSERT INTO "member" (id, "organizationId", "userId", role, "createdAt") VALUES ($1, $2, $3, $4, $5)', ["m-1", "firm-y", "u-1", "superuser", now])).rejects.toThrow();
     expect((await authPool.query('SELECT * FROM "member" WHERE id = $1', ["m-1"])).rows).toEqual([]);
     expect(await db.asOwner("SELECT * FROM door_members WHERE firm_id = 'firm-y'")).toEqual([]);
+  });
+});
+
+describe("step 40: opening a firm, many at the same moment", () => {
+  it("one person gets one place, and a day has no more places than its number", async () => {
+    const { db } = await withSignIn();
+    const { adapter } = await createAuth({ database: db.ownerPool, secret: SECRET, baseURL: BASE }).$context;
+    const now = Date.now();
+    const mine = await Promise.all(Array.from({ length: 5 }, () => whyNoFirm(adapter, "one-person", now)));
+    expect(mine.filter((x) => x === null)).toHaveLength(1);
+    expect(mine.filter((x) => x === OPENING)).toHaveLength(4);
+    const all = await Promise.all(Array.from({ length: NEW_FIRMS_A_DAY + 5 }, (_, i) => whyNoFirm(adapter, `person-${i}`, now)));
+    expect(all.filter((x) => x === null)).toHaveLength(NEW_FIRMS_A_DAY - 1);
+    expect(all.filter((x) => x === FULL_TODAY)).toHaveLength(6);
+    // A try that failed: the same person may ask again after a minute, on a day with places left.
+    expect(await whyNoFirm(adapter, "one-person", now + 24 * 60 * 60 * 1000)).toBeNull();
   });
 });

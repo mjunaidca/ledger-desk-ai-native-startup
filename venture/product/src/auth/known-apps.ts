@@ -15,6 +15,8 @@ const EXACT = new Set(["https://claude.ai/oauth/mcp-oauth-client-metadata", "htt
 const CHATGPT_OF_ONE_CONNECTION = /^https:\/\/chatgpt\.com\/oauth\/[A-Za-z0-9_-]{1,128}\/client\.json$/;
 
 /** Compared as plain text: an address written in any other way is not one of these. */
+/** Step 40: the connection is ChatGPT's, by the document it signed in with. Never by the name an app gives itself in a call. */
+export const isChatGpt = (id: unknown): boolean => typeof id === "string" && id.startsWith("https://chatgpt.com/");
 export const knownApp = (id: unknown): boolean => typeof id === "string" && !/\s/.test(id) && (EXACT.has(id) || CHATGPT_OF_ONE_CONNECTION.test(id));
 
 /** Ends the notices an AI app asked for in this person's name, in one firm (mcp/webhooks.ts). */

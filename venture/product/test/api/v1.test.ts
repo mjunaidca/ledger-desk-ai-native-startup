@@ -29,6 +29,7 @@ async function setUp() {
 
   const calls: Array<{ what: string; firmId: string; args: unknown[] }> = [];
   const deps: ApiDeps = {
+    mayBring: async () => true,
     origin: BASE,
     caller: (h) => resolveCaller(a.auth, h, a.store),
     assigned: (f, u, c) => a.store.assigned(f, u, c),

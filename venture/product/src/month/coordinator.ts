@@ -16,6 +16,8 @@ import type { Position } from "../mcp/events";
 import { applyChange, draftKey, type Mark, type Marks } from "../needs/drafts";
 import type { ApprovalRequest } from "../tools/index";
 import { DurableObject } from "cloudflare:workers";
+import { paidEntries } from "../billing/gate";
+import { billingOn, mayBill } from "../billing/in-worker";
 import { recordsOver } from "../db/records-connection";
 import { recordsStore } from "../platform/postgres-api-keys";
 import { nativeLedgerAdapter } from "../dsor/adapters";
@@ -921,8 +923,21 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
     this.own(key.firmId);
     return this.withCaseFile(async (c) => ((await c.matter(key)) ? briefFor(c, key) : null));
   }
-  async takesEntries(key: MonthKey) {
-    return this.atDesk(key, (desk) => desk.takesEntries());
+  /** On its own so a test can give each of its answers. */
+  protected draftBill(sql: ReturnType<typeof recordsOver> | undefined, key: MonthKey) {
+    return mayBill(this.env, sql, key, "draft");
+  }
+  async takesEntries(key: MonthKey): Promise<{ ok: true } | { ok: false; say: string }> {
+    const r = await this.atDesk(key, (desk) => desk.takesEntries());
+    if (!r.ok || !billingOn(this.env)) return r;
+    // Step 40: work drafted for a month that never started would be free. Asked here, where every chat and app comes through.
+    const url = this.env.RECORDS_DB?.connectionString;
+    const sql = url ? recordsOver(url) : undefined;
+    try {
+      return paidEntries(await this.draftBill(sql, key));
+    } finally {
+      await sql?.close();
+    }
   }
   /** `cause`: the job (a chat turn, an MCP call) whose entry this is, so its log line names both (step 25). */
   async entryArrived(key: MonthKey, proposalId: string, cause?: string): Promise<"told" | "waiting" | "too_late"> {

@@ -4,7 +4,7 @@
 // from a call. Nothing is kept between calls: a new server is made for each request.
 // Read 15 December 2026: developers.cloudflare.com/agents/model-context-protocol (createMcpHandler).
 import { approvalUrl } from "../approval/press-flow";
-import { billingPage, NOT_PAID } from "../billing/gate";
+import { billingPage, NOT_IN_PLAN, NOT_PAID } from "../billing/gate";
 import type { BillingAnswer } from "../billing/rules";
 import { openItemsOf, selfSignedOf, signedWith } from "../month/end-state";
 import { createMcpHandler, getMcpAuthContext } from "agents/mcp/server";
@@ -53,6 +53,8 @@ export interface Connection {
   startMonth: NonNullable<ToolContext["startMonth"]>;
   /** Step 37: whether this month may start by the firm's bills. The start itself asks again. Absent: not asked here. */
   billing?(clientId: string, month: string): Promise<BillingAnswer>;
+  /** Step 40: this app's rules forbid sending a person to a page that sells (src/billing/gate.ts). */
+  noPayPage?: boolean;
   /** One line for each call: the firm, the tool, how it ended and an ID. Never what was asked or answered. */
   log(line: Record<string, string | number>): void;
   /**
@@ -175,7 +177,8 @@ async function run(c: Connection, def: ToolDef, args: Record<string, unknown>, j
     brief: running.brief,
     monthState: running.monthState,
     drafted: running.drafted,
-    startMonth: c.startMonth,
+    // A bill can turn late between the question and the start, so the start's own answer follows the app's rule too.
+    startMonth: c.noPayPage ? async (clientId, month) => { const r = await c.startMonth(clientId, month); return !r.started && (r.reason === "unpaid" || r.reason === "needs_plan") ? { ...r, reason: "not_in_plan" } : r; } : c.startMonth,
     ...(c.search ? { search: (f: string, cl: string, q: string, by: string) => c.search!(f, cl, q, { correlationId: job.correlationId, jobKind: "mcp_call" }, by) } : {}),
     viaApp: true,
     ...(c.clean ? { clean: c.clean } : {}),
@@ -367,6 +370,10 @@ async function confirmStart(c: Connection, sure: ReturnType<typeof confirmations
   // Step 37: said before "are you sure?", so nobody says yes to a month that will not start. No price is agreed and nothing
   // is paid in a chat: an app that can open an address for the person is asked to; every app gets the same address in words.
   const bill = (await c.billing?.(clientId, month)) ?? { ok: true as const };
+  if (!bill.ok && c.noPayPage) {
+    const s = shown(c, { text: NOT_IN_PLAN, facts: [{ kind: "stopped", say: NOT_IN_PLAN }] });
+    return { content: [{ type: "text" as const, text: asText(s) }], structuredContent: s };
+  }
   if (!bill.ok) {
     const url = billingPage(c.origin, c.person.firmId);
     const can = (ctx.mcpReq.envelope as Record<string, { elicitation?: { url?: unknown } }> | undefined)?.["io.modelcontextprotocol/clientCapabilities"]?.elicitation?.url;

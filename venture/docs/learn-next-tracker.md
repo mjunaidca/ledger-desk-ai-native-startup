@@ -112,6 +112,7 @@ These are habits, not tasks, so most can only be checked in a later step. Status
 | 37 | "By 15 January 2027, I will show the price to 3 firms and ask each to work out its own bill." (picked by me from Claude's options) | Not done yet |
 | 38 | "On 27 December I will learn why the board takes 6 seconds for 3 clients, and bring it under 3." (picked by me from Claude's options) | Not done yet |
 | 39 | "By 31 December I will try the guide in 2 AI apps and write down what each one did." (drafted by Claude, confirmed by me) | Not done yet |
+| 40 | "By 10 January 2027 I will watch 3 people try the setup skill and note where each one stops." (picked by me from Claude's options) | Not done yet |
 
 ## Tests carried forward to step 20 (from step 5's "Known gaps", 9 December 2026)
 

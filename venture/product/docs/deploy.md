@@ -100,6 +100,20 @@ A rollback changes the code only. Database parts stay, which is why every part o
 
 Production has no Telegram or WhatsApp yet: without their secrets those doors stay shut.
 
+### The support page's messages (step 40)
+
+- The form on `/support` keeps each message in the environment's evidence bucket under `support/<day>/`. Nobody is told when one arrives: read them with `node scripts/support-inbox.mjs staging` (or `production`).
+- The privacy page says they are deleted after 90 days. A rule on the bucket does it, set once per bucket before the page goes live: `npx wrangler r2 bucket lifecycle add <bucket> support-90-days support/ --expire-days 90`. Set on staging on 24 December 2026; **not set on production yet**.
+
+### Open sign-up's settings (step 40)
+
+- `OPEN_SIGN_UP` is `on` or `off`, in `cloudflare.config.ts`. Only the exact word `on` opens it. It is on for staging since 24 December 2026 and off on production until the founder says yes.
+- `APPROVED_FIRMS` is a secret: the IDs of firms that may bring in real books, documents or a phone, with commas between. Set it the way `FIRM_OWNERS` is set. While sign-up is closed, a firm whose owner is in `FIRM_OWNERS` needs no entry. Once `OPEN_SIGN_UP` is `on`, only the IDs count, because anyone could type an owner's email.
+- **Before `OPEN_SIGN_UP` goes `on`:** put the ID of every firm that already brings in books into `APPROVED_FIRMS`.
+- **Check before the first release of this step:** the rule holds with sign-up off too. A firm already on the service whose owner is no longer in `FIRM_OWNERS` needs its ID in `APPROVED_FIRMS`, or its imports, documents and phone links stop.
+- `OPENAI_APPS_CHALLENGE` is the word OpenAI's portal shows. We serve it at `/.well-known/openai-apps-challenge`. With no word set, that address is not found.
+- At most 20 new firms open in a day (`NEW_FIRMS_A_DAY`). Each firm's AI work stays under `MONTH_BUDGET_USD`.
+
 ### Billing's settings (step 37)
 
 `BILLING` is `on` or `off`; nothing set means off, and any other word is an error. `on` also needs two secrets, `STRIPE_SECRET_KEY` (a **test** key; a live one is refused) and `STRIPE_WEBHOOK_SECRET`. Without the key no new month starts. Billing is not switched on anywhere yet.

@@ -1,5 +1,6 @@
 // Step 37: the owner's billing page, and what an AI app is told when a month may not start. Better Auth runs for real
 // (memory adapter); billing's own rules are tested in Postgres (test/billing/).
+import { isChatGpt } from "../../src/auth/known-apps";
 import { describe, expect, it } from "vitest";
 import { billingApi } from "../../src/api/billing";
 import { resolveCaller } from "../../src/auth/tenant";
@@ -88,6 +89,29 @@ describe("a month that may not start by the firm's bills, asked from an AI app",
       expect(f.months.started).toEqual([]);
     });
   }
+  // Step 40: ChatGPT's rules forbid sending a person from the app to a page that sells.
+  for (const reason of ["unpaid", "needs_plan"] as const) for (const [name, era, caps] of [["asks", NEW, FULL], ["can't ask", NEW, PLAIN], ["2025 revision", OLD, FULL]] as const) {
+    it(`in ChatGPT (${reason}, ${name}): refused with no page, no address and no price, and nothing starts`, async () => {
+      const f = await longWorkFirm({ billing: async () => ({ ok: false, reason }) });
+      const r = (await rpc({ ...f.connection(PREPARER), noPayPage: true }, "tools/call", { name: "start_month", arguments: M }, era, caps)).result;
+      expect(r.inputRequests).toBeUndefined();
+      expect(r.content[0].text).toContain("plan does not cover a new month");
+      expect(JSON.stringify(r)).not.toMatch(/billing|https?:|\$\d|pay/i);
+      expect(f.months.started).toEqual([]);
+    });
+  }
+  it("in ChatGPT, a bill that turns late just before the start is told the same way", async () => {
+    const f = await longWorkFirm({ billing: async () => ({ ok: true }) });
+    const c = { ...f.connection(PREPARER), noPayPage: true, startMonth: async () => ({ started: false as const, reason: "unpaid" }) };
+    const asked = (await rpc(c, "tools/call", { name: "start_month", arguments: M }, NEW, FULL)).result;
+    const r = (await rpc(c, "tools/call", { name: "start_month", arguments: M, requestState: asked.requestState, inputResponses: { confirm: { action: "accept", content: { confirm: true } } } }, NEW, FULL)).result;
+    expect(JSON.stringify(r)).toContain("plan does not cover a new month");
+    expect(JSON.stringify(r)).not.toMatch(/billing/i);
+  });
+  it("which app it is comes from the sign-in, and only ChatGPT's own documents count", () => {
+    expect(["https://chatgpt.com/oauth/client.json", "https://chatgpt.com/oauth/abc/client.json"].every(isChatGpt)).toBe(true);
+    expect(["https://claude.ai/oauth/mcp-oauth-client-metadata", "https://chatgpt.com.example.test/x", undefined].some(isChatGpt)).toBe(false);
+  });
   it("a month already started still answers with its handle, and a paid firm is asked to confirm as before", async () => {
     const f = await longWorkFirm({ billing: async () => ({ ok: false, reason: "unpaid" }) });
     f.months.rows.set(`${CLIENT_1}:${MONTH}`, { state: "started", startedAt: "2026-12-01T00:00:00Z" });

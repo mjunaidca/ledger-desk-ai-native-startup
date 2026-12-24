@@ -4,6 +4,7 @@
 // account from deciding anything.
 import type { BetterAuthPlugin } from "better-auth";
 import { APIError, createAuthMiddleware, getSessionFromCtx } from "better-auth/api";
+import { type OpenSignUp, whyNoFirm } from "./open-sign-up";
 import { hasRole, rolesOf } from "./roles";
 
 /** The invitation's ID, sent with the sign-up. */
@@ -13,7 +14,8 @@ const clean = (email: unknown) => (typeof email === "string" ? email.trim().toLo
 /** The named firm owners, from one setting with commas between the emails. */
 export const ownersFrom = (setting: string | undefined): string[] => (setting ?? "").split(",").map(clean).filter(Boolean);
 
-export function inviteOnly(firmOwners: readonly string[]) {
+/** Step 40: with sign-up open, an account needs no invitation and each person may open one firm. */
+export function inviteOnly(firmOwners: readonly string[], open?: Pick<OpenSignUp, "on">) {
   const named = new Set(firmOwners.map(clean).filter(Boolean));
   return {
     id: "invite-only",
@@ -25,7 +27,7 @@ export function inviteOnly(firmOwners: readonly string[]) {
             // Only tests make accounts without a request.
             if (!ctx.request) return;
             const email = clean((ctx.body as { email?: unknown } | undefined)?.email);
-            if (named.has(email)) return;
+            if (named.has(email) || open?.on) return;
             const id = ctx.headers?.get(INVITATION);
             const inv = id && id.length <= 100 ? await ctx.context.adapter.findOne<Record<string, unknown>>({ model: "invitation", where: [{ field: "id", value: id }] }) : null;
             if (inv && email && clean(inv.email) === email && inv.status === "pending" && new Date(inv.expiresAt as string | Date).getTime() > Date.now()) return;
@@ -38,6 +40,11 @@ export function inviteOnly(firmOwners: readonly string[]) {
           handler: createAuthMiddleware(async (ctx) => {
             if (!ctx.request) return;
             const session = await getSessionFromCtx(ctx, { disableCookieCache: true });
+            if (session && open?.on && !named.has(clean(session.user.email))) {
+              const why = await whyNoFirm(ctx.context.adapter, session.user.id);
+              if (why) throw new APIError("FORBIDDEN", { code: "NO_NEW_FIRM", message: why });
+              return;
+            }
             if (!session || !named.has(clean(session.user.email))) throw new APIError("FORBIDDEN", { code: "NOT_A_FIRM_OWNER", message: "New firms are opened by Ledger Desk during the pilot. Ask your firm to invite you." });
           }),
         },

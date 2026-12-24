@@ -37,6 +37,7 @@ async function setUp() {
   const kept: string[] = [];
   const asked: string[] = [];
   let r2Down = false;
+  const approved = { yes: true };
   const imports = touchedImports({
     door,
     store: a.store,
@@ -55,6 +56,7 @@ async function setUp() {
     throw new Error("not used by these tests");
   };
   const deps: ApiDeps = {
+    mayBring: async () => approved.yes,
     origin: BASE,
     caller: (h) => resolveCaller(a.auth, h, a.store),
     assigned: (f, u, c) => a.store.assigned(f, u, c),
@@ -80,7 +82,7 @@ async function setUp() {
   };
   const pkg = (over: Record<string, unknown> = {}) => ({ clientId: "copperleaf", clientName: "Copperleaf Supply (synthetic)", month: MONTH, reviewerUserId: ana.userId, files: COPPERLEAF, ...over });
   const fingerprint = `sha256:${checked.checked.packageSha256}`;
-  return { a, olu, ana, pat, vic, bo, firmA, firmB, call, pkg, fingerprint, kept, asked, down: () => void (r2Down = true) };
+  return { a, olu, ana, pat, vic, bo, firmA, firmB, call, pkg, fingerprint, kept, asked, approved, down: () => void (r2Down = true) };
 }
 
 describe("POST /api/v1/imports", () => {
@@ -105,6 +107,18 @@ describe("POST /api/v1/imports", () => {
     expect((await w.call("POST", "/api/v1/imports", w.pat, w.pkg(), { origin: "https://elsewhere.example" })).status).toBe(403);
     expect(w.kept).toEqual([]);
     expect(await w.a.store.client(w.firmA, "copperleaf")).toBeNull();
+  });
+
+  it("step 40: a firm that is only trying Ledger Desk brings in no real books, and no file of its is kept", async () => {
+    const w = await setUp();
+    w.approved.yes = false;
+    const res = await w.call("POST", "/api/v1/imports", w.pat, w.pkg());
+    expect([res.status, ((await res.json()) as { error: string }).error]).toEqual([403, expect.stringMatching(/made-up client/)]);
+    expect(w.kept).toEqual([]);
+    expect(await w.a.store.client(w.firmA, "copperleaf")).toBeNull();
+    // Nor a phone: the stand-in channel throws if it is ever reached.
+    const phone = await w.call("POST", "/api/v1/channels/confirm", w.pat, { channel: "telegram", code: "123456" });
+    expect([phone.status, ((await phone.json()) as { error: string }).error]).toEqual([403, expect.stringMatching(/approved the firm/)]);
   });
 
   it("risk (b): firm B's preparer cannot name firm A's reviewer, and a firm in the body changes nothing", async () => {

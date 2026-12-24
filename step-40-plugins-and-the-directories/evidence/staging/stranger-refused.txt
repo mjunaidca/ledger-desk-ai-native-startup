@@ -1,0 +1,2 @@
+PASS a second firm is refused (403 {"code":"NO_NEW_FIRM","message":"You already own a firm in Ledger Desk. One person opens one firm."})
+PASS real books are refused (403 {"error":"This firm is trying Ledger Desk on the made-up client. Real books open once Ledger Desk has approved the firm. Nothing was brought in."})

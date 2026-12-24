@@ -14,6 +14,7 @@ export { PrivacyFilter } from "./privacy/filter-container";
 // Step 35: what the status page asks, reached only by a binding (src/health/entry.ts).
 export { Health } from "./health/entry";
 
+import { CONTACT_PATH, receiveContact } from "./support/contact";
 import { CHECK_CRON, runCheck } from "./month/check";
 import { consumeMonthEvents, EVENT_PATH, receiveExportArrived } from "./month/events";
 import { runSchedule } from "./month/schedule";
@@ -49,6 +50,7 @@ export default {
   async fetch(request: Request, env: Env, ctx?: ExecutionContext): Promise<Response> {
     if (new URL(request.url).pathname === EVENT_PATH) return receiveExportArrived(request, env);
     if (new URL(request.url).pathname === STRIPE_PATH) return receiveStripe(request, env);
+    if (new URL(request.url).pathname === CONTACT_PATH) return receiveContact(request, env.EVIDENCE);
     // Step 20: sign-in, the approval page, /api/v1 and the channels, only when their settings are all there.
     const door = await appFromEnv(env, ctx ?? { waitUntil: (p) => void p })?.handle(request);
     if (door) return door;

@@ -39,7 +39,7 @@ export function SignIn() {
   }
 
   return (
-    <Shell title={mode === "in" ? "Sign in" : "Create your account"} description={mode === "in" ? "For staff of a firm and client owners who were invited." : invitation() ? "Use the email your invitation was sent to." : "By invitation only. Open the invitation link your firm sent you first."}>
+    <Shell title={mode === "in" ? "Sign in" : "Create your account"} description={mode === "in" ? "For accounting firms, their staff and the client owners they invite." : invitation() ? "Use the email your invitation was sent to." : "If your firm invited you, open its invitation link first. Without one, you can open a firm and try the made-up client while sign-up is open."}>
       <form className="space-y-4" onSubmit={submit}>
         {mode === "up" ? (
           <div className="space-y-2">
@@ -57,6 +57,7 @@ export function SignIn() {
           {mode === "up" ? <p className="text-xs text-muted-foreground">At least 12 characters.</p> : null}
         </div>
         <Note text={error} tone="error" />
+        {mode === "up" ? <p className="text-xs text-muted-foreground">Read the <a className="underline" href="/terms">terms</a> and the <a className="underline" href="/privacy">privacy notice</a> first. Use made-up details only until your firm is approved.</p> : null}
         <Button type="submit" className="w-full" disabled={busy}>
           {mode === "in" ? "Sign in" : "Create account"}
         </Button>

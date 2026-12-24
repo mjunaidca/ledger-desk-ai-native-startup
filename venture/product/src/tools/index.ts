@@ -4,7 +4,7 @@
 // and it decides nothing: authority is the door's. Who may use a tool is one table, src/auth/roles.ts.
 // Step 20 (main decision C+, 14 December 2026): the chat drives the month and only the month's
 // Workflow writes to the books, so no tool here posts, approves, signs or signs a link for a batch.
-import { NOT_PAID } from "../billing/gate";
+import { NOT_IN_PLAN, NOT_PAID } from "../billing/gate";
 import { openItemsOf, selfSignedOf, signedWith } from "../month/end-state";
 import { nextStep, type MonthState } from "../needs/next-step";
 import { capLists, landOn, type MonthView } from "../needs/view";
@@ -233,6 +233,7 @@ const STOPPED_BECAUSE: Record<string, string> = {
   over_budget: "The firm's budget for the month is spent, so no new month starts.",
   paused: "The worker's month work is paused in this firm, so no month starts until a reviewer lets it go on.",
   ...NOT_PAID,
+  not_in_plan: NOT_IN_PLAN,
   locked: "Someone is starting this month at this very moment. Ask again in a minute.",
   source_not_confirmed: "This month was brought in as a package, and the client's reviewer has not yet confirmed it as the client's books. It starts once they confirm it on Ledger Desk's home page.",
 };

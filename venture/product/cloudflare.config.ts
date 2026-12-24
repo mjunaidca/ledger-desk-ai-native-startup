@@ -73,7 +73,7 @@ export default defineConfig(({ mode }) => {
         ? {
             assets: {
               notFoundHandling: "single-page-application" as const,
-              runWorkerFirst: ["/api/*", "/mcp", "/.well-known/*", "/approve", "/approve/*", "/resume", "/resume/*", "/channels/*", "/events/*", "/live/*"],
+              runWorkerFirst: ["/api/*", "/mcp", "/.well-known/*", "/approve", "/approve/*", "/resume", "/resume/*", "/channels/*", "/events/*", "/live/*", "/contact"],
             },
             // Run near a US region: Telegram looks unreachable from Cloudflare's Karachi location (connect hung there, 14 December 2026).
             placement: { region: "aws:us-east-1" },
@@ -107,6 +107,9 @@ export default defineConfig(({ mode }) => {
               // gateway must exist before this is deployed: without it a real firm's call is refused, never sent around it.
               // Step 37: said out loud in every place. "on" also needs Stripe's two test secrets (docs/deploy.md).
               BILLING: bindings.text("off"),
+              // Step 40: "on" lets anyone open an account and one firm, for the made-up client only (src/auth/open-sign-up.ts).
+              // On for staging since 24 December 2026, with the founder's yes. Production waits for its own yes.
+              OPEN_SIGN_UP: bindings.text(production ? "off" : "on"),
               AI_GATEWAY: bindings.text(production ? "ledger-desk-prod" : "ledger-desk-staging"),
             }
           : {}),

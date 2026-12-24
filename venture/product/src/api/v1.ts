@@ -17,6 +17,7 @@
 //   POST /api/v1/channels/confirm                         shows which number a code is for; with that number, links it to this person
 //   GET  /api/v1/channels                                 this person's own linked numbers (the end of each)
 //   POST /api/v1/channels/unlink                          removes one of this person's own numbers
+import { NO_REAL_PAPERS, NOT_APPROVED } from "../auth/open-sign-up";
 import { approvalUrl } from "../approval/press-flow";
 import { billingPage, NOT_PAID } from "../billing/gate";
 import type { TouchOptions } from "../channels/link-touch";
@@ -54,6 +55,8 @@ export interface ApiDeps {
   /** Starts the month's Workflow as this person (startMonthAs reads the role and assignment again). */
   start(caller: Caller, clientId: string, month: string): Promise<{ started: true; workflowId: string } | { started: false; reason: string; workflowId?: string }>;
   /** Which number a code is for; links nothing (step 24, F-02). */
+  /** Step 40: may this firm bring in real books, documents or a phone (src/auth/open-sign-up.ts)? Asked before any of them is read. */
+  mayBring(firmId: string): Promise<boolean>;
   previewChannel(caller: Caller, channel: "whatsapp" | "telegram", code: string): Promise<{ ok: true; number: string; touch?: TouchOptions } | { ok: false; reason: string }>;
   /** The person's own linked numbers, and removing one (step 24, F-03). */
   myChannels(caller: Caller): Promise<Array<{ id: string; channel: "whatsapp" | "telegram"; number: string }>>;
@@ -203,6 +206,7 @@ export function apiV1(deps: ApiDeps): { handle(request: Request): Promise<Respon
         if ((channel !== "whatsapp" && channel !== "telegram") || typeof code !== "string" || code.length > 20 || (number !== undefined && (typeof number !== "string" || number.length > 20))) return refuse(400, "Name the channel (whatsapp or telegram) and the code you were sent.");
         const no = await allowed(caller, "link_channel");
         if (no) return no;
+        if (!(await deps.mayBring(caller.firmId))) return refuse(403, NO_REAL_PAPERS);
         const r: { ok: true; number?: string; touch?: TouchOptions } | { ok: false; reason: string } = number === undefined ? await deps.previewChannel(caller, channel, code) : await deps.confirmChannel(caller, channel, code, number, body.touch);
         if (r.ok) return json(200, r.number ? { linked: false, number: r.number, ...(r.touch ? { touch: r.touch } : {}) } : { linked: true });
         if (r.reason === "touch_needed") return refuse(403, "Touch your passkey to link this number. Nothing was linked.");
@@ -217,6 +221,7 @@ export function apiV1(deps: ApiDeps): { handle(request: Request): Promise<Respon
         if (route === "import") {
           const no = await allowed(caller, "import_month");
           if (no) return no;
+          if (!(await deps.mayBring(caller.firmId))) return refuse(403, NOT_APPROVED);
           const body = await bodyOf(request, IMPORT_BODY_LIMIT);
           if (body instanceof Response) return body;
           const { clientId, clientName, month, reviewerUserId, files } = body;
@@ -250,6 +255,7 @@ export function apiV1(deps: ApiDeps): { handle(request: Request): Promise<Respon
         if (!ID.test(clientId)) return refuse(400, "Name a client.");
         const no = await allowed(caller, "add_document", clientId);
         if (no) return no;
+        if (!(await deps.mayBring(caller.firmId))) return refuse(403, NO_REAL_PAPERS);
         // JSON writes some characters longer than they are.
         const body = await bodyOf(request, MOST_TEXT * 2);
         if (body instanceof Response) return body;

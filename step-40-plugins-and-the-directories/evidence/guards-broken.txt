@@ -1,0 +1,55 @@
+caught  only the exact word on opens sign-up
+        by: only the exact word on opens it
+caught  closed sign-up needs an invitation
+        by: a stranger gets no account: no invitation, a made-up one, or someone else's
+caught  one person opens one firm
+        by: a stranger opens an account and one firm, not two
+caught  a day's limit on new firms
+        by: stops at the day's number of new firms
+caught  two tries at the same moment get one place
+        by: one person gets one place, and a day has no more places than its number
+caught  a typed owner's email approves no firm once sign-up is open
+        by: a firm whose owner we named goes on as before while sign-up is closed; once it is open, only the firm's ID counts
+caught  the free month is not spent by drafting
+        by: step 40: nothing is drafted for a month before it starts, unless the firm has a plan in good standing; a sample and a started month always are
+caught  the coordinator passes the check's no on
+        by: with billing on, no entry is taken when the check can't be made; with it off, entries are taken as before
+caught  a firm not approved brings in no real books
+        by: a stranger's firm may not bring in books until its own ID is approved; another firm's approval doesn't help
+caught  another firm's approval doesn't count
+        by: a stranger's firm may not bring in books until its own ID is approved; another firm's approval doesn't help
+caught  books are refused at the API
+        by: step 40: a firm that is only trying Ledger Desk brings in no real books, and no file of its is kept
+caught  a phone is refused at the API
+        by: step 40: a firm that is only trying Ledger Desk brings in no real books, and no file of its is kept
+caught  a document is refused at the API
+        by: step 40: a firm we have not approved: refused, and nothing is taken
+caught  ChatGPT gets no billing page when asked to start
+        by: in ChatGPT (unpaid, asks): refused with no page, no address and no price, and nothing starts
+caught  nor when the bill turns late at the start
+        by: in ChatGPT, a bill that turns late just before the start is told the same way
+caught  the connector itself says which app is ChatGPT
+        by: ChatGPT's connection gets no billing page; Claude's does, whatever the call says about itself
+caught  the plugin points only at our production connector
+        by: has one server, our production connector, and no header or key
+caught  no free drafting for a month that may not start
+        by: an unpaid firm: ten rounds of every tool start no month and draft nothing; it is told where to pay, except in ChatGPT
+caught  the firm's coordinator asks the paid check before a draft
+        by: with billing on, no entry is taken when the check can't be made; with it off, entries are taken as before
+caught  a late firm starts no month
+        by: an unpaid firm: ten rounds of every tool start no month and draft nothing; it is told where to pay, except in ChatGPT
+caught  the setup skill waits for a yes
+        by: its setup skill names only real tools, starts nothing unasked, and approves nothing
+caught  the plugin holds no price
+        by: shows no price, no email and nothing shaped like a key
+
+22 of 22 guards caught when taken out.
+
+(24 December 2026. "One person opens one firm" was run again by itself. Its pattern was out of date in the first run; in the second run no test failed, because another check gave the same refusal, so the test was made to read the sentence. The other 21 are from the first run.)
+
+The contact form's guards, run by themselves the same day, 5 of 5 caught:
+caught  a contact message from another website is refused
+caught  two contact messages never take one place
+caught  a day's limit on contact messages
+caught  a far too long contact message is not read whole (no test failed at first; a test that counts what is read was added)
+caught  the hidden field stops a program
