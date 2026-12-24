@@ -207,4 +207,21 @@ describe("the schedule of the check", () => {
     await app.scheduled(createScheduledController({ scheduledTime: NOW, cron: "0 12,18 * * *" }), bindings, createExecutionContext());
     expect(warn.mock.calls.flat().join(" ")).toContain("started nothing");
   });
+  it("its own time also runs the bills and the founder's weekly brief; one failing hides neither, and no other time runs them (step 42)", async () => {
+    vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    const app = worker as unknown as { scheduled(c: ScheduledController, e: Env, x: ExecutionContext): Promise<void> };
+    // Both are on with no database, so each says so in its own words.
+    const bindings = { ...(env as Env), RECORDS_DB: undefined, BILLING: "on", STRIPE_SECRET_KEY: undefined, TELEGRAM_BOT_TOKEN: "test-token", BRIEF_TELEGRAM_CHAT: "42" } as unknown as Env;
+    const run = app.scheduled(createScheduledController({ scheduledTime: NOW, cron: CHECK_CRON }), bindings, createExecutionContext());
+    await expect(run).rejects.toThrow(/2 scheduled jobs failed: .*no bill.*weekly brief/);
+    await app.scheduled(createScheduledController({ scheduledTime: NOW, cron: "0 12,18 * * *" }), bindings, createExecutionContext());
+  });
+  it("a job that fails first stops none after it (step 42)", async () => {
+    vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    const app = worker as unknown as { scheduled(c: ScheduledController, e: Env, x: ExecutionContext): Promise<void> };
+    const bindings = { ...(env as Env), get RECORDS_DB(): never { throw new Error("the binding is broken"); }, TELEGRAM_BOT_TOKEN: "test-token", BRIEF_TELEGRAM_CHAT: "42" } as unknown as Env;
+    const run = app.scheduled(createScheduledController({ scheduledTime: NOW, cron: CHECK_CRON }), bindings, createExecutionContext());
+    // The check, the deletion, the access lists and the brief each reached the broken binding; the bills are off.
+    await expect(run).rejects.toThrow(/4 scheduled jobs failed/);
+  });
 });

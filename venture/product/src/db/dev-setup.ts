@@ -60,6 +60,8 @@ export const PARTS = [
   { name: "billing (step 37)", file: "src/billing/schema.sql", marker: "SELECT CASE WHEN to_regclass('public.billing_dispute_decisions') IS NULL THEN false ELSE has_table_privilege('ledger_app', 'public.billing_dispute_decisions', 'SELECT') END AS there" },
   // Step 39: the firm's own skills and who may connect an AI app. After the activity log, whose kinds it adds to.
   { name: "the firm's skills and who may connect (step 39)", file: "src/skills/schema.sql", marker: "SELECT CASE WHEN to_regprocedure('public.connect_rule_of(text)') IS NULL THEN false ELSE has_function_privilege('ledger_app', 'public.connect_rule_of(text)', 'EXECUTE') END AS there" },
+  // Step 42: the founder's weekly brief. Last: it reads the firm record, the case file and the usage tables.
+  { name: "the founder's weekly brief (step 42)", file: "src/brief/schema.sql", marker: "SELECT CASE WHEN to_regprocedure('public.weekly_brief_ended(date, integer, text)') IS NULL THEN false ELSE has_function_privilege('ledger_app', 'public.weekly_brief_ended(date, integer, text)', 'EXECUTE') END AS there" },
 ] as const;
 
 /**

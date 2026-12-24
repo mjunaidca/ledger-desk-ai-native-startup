@@ -114,6 +114,14 @@ Production has no Telegram or WhatsApp yet: without their secrets those doors st
 - `OPENAI_APPS_CHALLENGE` is the word OpenAI's portal shows. We serve it at `/.well-known/openai-apps-challenge`. With no word set, that address is not found.
 - At most 20 new firms open in a day (`NEW_FIRMS_A_DAY`). Each firm's AI work stays under `MONTH_BUDGET_USD`.
 
+### The founder's weekly brief (step 42)
+
+- It goes to the founder's own Telegram chat, by the first 03:00 UTC run after a week ends (Monday, 08:00 in Karachi). It is off unless both secrets are set: `TELEGRAM_BOT_TOKEN` and `BRIEF_TELEGRAM_CHAT`. Any other person's chat must never be put there.
+- On staging, `node scripts/staging-brief-chat.mjs` saves the chat without showing it. Production has neither secret, so production sends no brief.
+- `BRIEF_FROM` is set in `cloudflare.config.ts`. Anything but `production` makes the brief start with "TEST COPY".
+- It needs its database part first (section 2). Without the part, the run fails, and on a Monday the founder gets a line saying so.
+- **To stop it:** remove `BRIEF_TELEGRAM_CHAT` and deploy. The other daily jobs go on.
+
 ### Billing's settings (step 37)
 
 `BILLING` is `on` or `off`; nothing set means off, and any other word is an error. `on` also needs two secrets, `STRIPE_SECRET_KEY` (a **test** key; a live one is refused) and `STRIPE_WEBHOOK_SECRET`. Without the key no new month starts. Billing is not switched on anywhere yet.
