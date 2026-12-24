@@ -108,8 +108,8 @@ export default defineConfig(({ mode }) => {
               // Step 37: said out loud in every place. "on" also needs Stripe's two test secrets (docs/deploy.md).
               BILLING: bindings.text("off"),
               // Step 40: "on" lets anyone open an account and one firm, for the made-up client only (src/auth/open-sign-up.ts).
-              // On for staging since 24 December 2026, with the founder's yes. Production waits for its own yes.
-              OPEN_SIGN_UP: bindings.text(production ? "off" : "on"),
+              // On for both with the founder's yes, 24 December 2026 ("get it all live"). No firm is approved for real books yet.
+              OPEN_SIGN_UP: bindings.text("on"),
               AI_GATEWAY: bindings.text(production ? "ledger-desk-prod" : "ledger-desk-staging"),
             }
           : {}),

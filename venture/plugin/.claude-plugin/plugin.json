@@ -4,5 +4,6 @@
   "version": "0.1.0",
   "description": "See where each client's month-end close stands and what still needs a person, from Ledger Desk's own records. A reviewer at your firm approves and signs on Ledger Desk's page, never in the chat.",
   "author": { "name": "Ledger Desk" },
-  "license": "MIT"
+  "license": "MIT",
+  "privacyPolicyUrl": "https://ledger-desk-prod.mr-junaid-ca.workers.dev/privacy"
 }
