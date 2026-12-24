@@ -864,3 +864,15 @@ Assumed by Claude (10 December 2026, about 15:36 UTC, the five step 12 rows date
 - "All accepted" means choice C.
 - "Everything makes sense and approved" keeps C, because nothing in it asks for fewer parts.
 - "Revisit at 51" means step 51, and the date is 27 December 2026, which I gave after first saying "in 2 days".
+
+## Step 41 (24 December 2026)
+
+| Date | Decision | Options considered | Who decided | Why | Evidence | What would change it |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-24 | The channel for this step is cold email, judged on the December sends. No emails go out today | Cold email plus one new follow-up test; warm introductions with three new batches; cold email on what was already sent (chosen) | Me ("proceed so no emails today, we have done and that is evidence", spelling fixed) | My picks from reasons worded by Claude: fast reach (132 firms in two days), repeatable without using up my contacts, and already done, so I could ship | `venture/evidence/channel/`; `venture/docs/funnel.md` | Not given yet |
+
+**Where this differs from the step:** the step wants my choice committed before my AI compares channels. Claude had already shown me the evidence and two options.
+
+### Assumed by Claude (step 41)
+
+- The founder's message chooses cold email, because it is the channel whose sends are already done.
