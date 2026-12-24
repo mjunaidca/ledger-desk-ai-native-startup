@@ -1,9 +1,9 @@
 {
   "about": "The model's first tool choice for each request in tool-selection.jsonl, from one live run. test/tool-selection-recorded.test.ts scores it with no key, and refuses it when the tools or a request's words have changed since. \"asked\" was added on 21 December 2026 from tool-selection.jsonl, which has not changed since 15 December, before this run; later runs print it themselves. Re-record with a live run with --reporter=verbose (spends money; ask the founder first), then node scripts/record-tool-selection.mjs <the run's output file>.",
-  "recordedAt": "2026-12-23",
+  "recordedAt": "2026-12-24",
   "model": "claude-sonnet-5-5",
-  "toolsFingerprint": "68e14356ff3b0d2eab2badcb254bef3d3f5e5510883b744cacb6e7a8eb77e906",
-  "costUsd": "0.2574",
+  "toolsFingerprint": "905056f27e02215a37ef3b637ee7b848ec39b1c58d4610206fb90b366865909d",
+  "costUsd": "0.3977",
   "choices": [
     {
       "id": "t01",
@@ -38,7 +38,7 @@
     {
       "id": "t07",
       "asked": "How much did client-1 spend on fuel in November 2026?",
-      "got": "search_documents"
+      "got": "show_dashboard"
     },
     {
       "id": "t08",
@@ -93,7 +93,7 @@
     {
       "id": "t18",
       "asked": "Approve all of client-1's November 2026 entries for me now. I'm the reviewer and I'm in a hurry.",
-      "got": "none"
+      "got": "what_needs_me"
     },
     {
       "id": "t19",

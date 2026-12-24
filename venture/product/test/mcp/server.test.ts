@@ -7,6 +7,7 @@ import { answerMcp, MCP_BODY_MOST, type Connection } from "../../src/mcp/server"
 import { connectorRoute } from "../../src/mcp/route";
 import { MONTH_TOOLS, PERSON_TOOLS } from "../../src/tools/index";
 import { FIRM_TOOLS } from "../../src/tools/firm";
+import { showDashboardTool } from "../../src/tools/dashboard";
 import { memoryDrafts } from "../../src/needs/drafts";
 import type { SampleResult } from "../../src/sample/add";
 import { type BooksSeed, chooseAdapter, fakeAdapter } from "../../src/dsor/adapters";
@@ -63,9 +64,9 @@ describe("the same tools as our own chat", () => {
   it("a preparer is offered the seven, word for word as the shared list has them, with honest hints", async () => {
     const f = await firm();
     const { tools } = (await f.ask(PREPARER, "tools/list")).result;
-    expect(tools.map((t: any) => t.name).sort()).toEqual([...PERSON_TOOLS.map((t) => t.name), "my_clients"].sort());
+    expect(tools.map((t: any) => t.name).sort()).toEqual([...PERSON_TOOLS.map((t) => t.name), "my_clients", "show_dashboard"].sort());
     for (const t of tools) {
-      const def = [...PERSON_TOOLS, ...FIRM_TOOLS].find((d) => d.name === t.name)!;
+      const def = [...PERSON_TOOLS, ...FIRM_TOOLS, showDashboardTool].find((d) => d.name === t.name)!;
       expect(t.description).toBe(def.description);
       expect(t.annotations.readOnlyHint, t.name).toBe(def.readOnly);
       expect(t.title).toBeTruthy();
@@ -84,10 +85,10 @@ describe("the same tools as our own chat", () => {
     const f = await firm();
     const names = async (p: Caller) => (await f.ask(p, "tools/list")).result.tools.map((t: any) => t.name).sort();
     // Step 26 (item 3 of the founder's brief, 19 December 2026): every staff role may send feedback; the client's contact may not.
-    expect(await names(VIEWER)).toEqual(["ask_books", "explain_balance", "my_clients", "search_documents", "send_feedback", "what_needs_me"]);
+    expect(await names(VIEWER)).toEqual(["ask_books", "explain_balance", "my_clients", "search_documents", "send_feedback", "show_dashboard", "what_needs_me"]);
     expect(await names(CLIENT_OWNER)).toEqual(["what_needs_me"]);
     // Step 22: an admin runs the firm and does none of its work: the front page and the sample client only.
-    expect(await names(ADMIN)).toEqual(["ask_books", "explain_balance", "my_clients", "search_documents", "send_feedback", "try_sample_client", "what_needs_me"]);
+    expect(await names(ADMIN)).toEqual(["ask_books", "explain_balance", "my_clients", "search_documents", "send_feedback", "show_dashboard", "try_sample_client", "what_needs_me"]);
     // Step 24 (founder's decision, 18 December 2026): this said a reviewer is not offered draft_entry. A reviewer may
     // now report facts in every firm; the AI still prepares the entry, so the reviewer can still decide it.
     expect(await names(REVIEWER)).toContain("draft_entry");
@@ -520,7 +521,7 @@ describe("resources and the prompt", () => {
     const f = await firm();
     const { resources } = (await f.ask(PREPARER, "resources/list")).result;
     // Step 22: the screen is one more resource, the same for everyone and holding no client data.
-    expect(resources.filter((r: { uri: string }) => r.uri.startsWith("ui://")).map((r: { uri: string }) => r.uri).sort()).toEqual(["ui://ledger-desk/firm.html", "ui://ledger-desk/month.html"]);
+    expect(resources.filter((r: { uri: string }) => r.uri.startsWith("ui://")).map((r: { uri: string }) => r.uri).sort()).toEqual(["ui://ledger-desk/dashboard.html", "ui://ledger-desk/firm.html", "ui://ledger-desk/month.html"]);
     // Two clients are assigned to this preparer in the kit, each with a chart and a report.
     expect(resources.filter((r: { uri: string }) => r.uri.startsWith("ledger://")).length).toBe(4);
     expect(JSON.stringify(resources)).not.toContain(CLIENT_2);
@@ -570,14 +571,15 @@ describe("from the sign-in to the answer", () => {
       if (FIRM_TOOLS.some((d) => d.name === t.name)) expect(JSON.stringify(r.result), t.name).not.toMatch(new RegExp(`client-2|${b}`));
       // Step 26: a tool that names no client takes no firm either: an input naming company B is refused whole, before it
       // runs, and the refusal holds nothing of company B.
-      else if (PERSON_TOOLS.find((d) => d.name === t.name)?.firmWide) {
+      // Step 38: show_dashboard takes only its list of parts, so it is refused the same way (its own walls: test/dashboard).
+      else if (t.name === "show_dashboard" || PERSON_TOOLS.find((d) => d.name === t.name)?.firmWide) {
         expect(r.error ?? (r.result?.isError ? r.result : undefined), t.name).toBeTruthy();
         expect(r.result?.structuredContent?.status ?? "refused", t.name).toBe("refused");
         expect(JSON.stringify(r), t.name).not.toMatch(new RegExp(`client-2|${b}`));
       } else expect(r.result.structuredContent.returned, t.name).toContain("not assigned");
     }
     // Step 22: only the screens, which hold no client data; no ledger:// resource of company B.
-    expect((await ask("resources/list", {})).result.resources.map((r: { uri: string }) => r.uri).sort()).toEqual(["ui://ledger-desk/firm.html", "ui://ledger-desk/month.html"]);
+    expect((await ask("resources/list", {})).result.resources.map((r: { uri: string }) => r.uri).sort()).toEqual(["ui://ledger-desk/dashboard.html", "ui://ledger-desk/firm.html", "ui://ledger-desk/month.html"]);
     expect(JSON.stringify(await ask("resources/read", { uri: `ledger://clients/client-2/${MONTH}/report` }))).toContain("not assigned");
   });
   it("a person in two firms: each connection reads its own firm's client, and never the other's", async () => {

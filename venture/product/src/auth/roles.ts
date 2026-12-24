@@ -60,6 +60,8 @@ export const CAN = {
   // The firm's front page in an AI app (step 22): which clients are mine, and a made-up one to try.
   my_clients: STAFF,
   try_sample_client: ["owner", "admin"],
+  // Step 38: a screen across the person's own clients. Staff only, as ask_books and what each part reads.
+  show_dashboard: STAFF,
   // Step 22: the month screen keeps a reviewer's marks; the screen only, never the model.
   save_review_marks: ["reviewer"],
   // Step 23: how a started month stands, by its handle. Staff only; a client contact asks what_needs_me.

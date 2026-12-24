@@ -1,0 +1,37 @@
+# show_dashboard on staging, 2026-12-24T06:18:55.606Z
+
+## As the test firm's reviewer
+
+2 client IDs seen in my_clients.
+
+| Screen | As it should be | Milliseconds | Note |
+| --- | --- | --- | --- |
+| status board, all clients | yes | 1745 | 1681 characters of text, with a screen |
+| action list, all clients | yes | 1533 | 990 characters of text, with a screen |
+| comparison of clients | yes | 1328 | 1522 characters of text, with a screen |
+| comparison of periods | yes | 1053 | 1130 characters of text, with a screen |
+| figure, fuel | yes | 518 | 575 characters of text, with a screen |
+| trend, three months | yes | 1665 | 1141 characters of text, with a screen |
+| ranking of costs | yes | 729 | 1063 characters of text, with a screen |
+| four parts at once | yes | 4134 | 3915 characters of text, with a screen |
+| another firm's client beside an own one | yes | 358 | the whole screen should be refused, with no figure |
+| a part that does not exist | yes | 291 | should be refused |
+
+## As a preparer at another made-up firm
+
+3 client IDs seen in my_clients.
+
+| Screen | As it should be | Milliseconds | Note |
+| --- | --- | --- | --- |
+| status board, all clients | yes | 6094 | 1657 characters of text, with a screen |
+| action list, all clients | yes | 4999 | 2594 characters of text, with a screen |
+| comparison of clients | yes | 1859 | 1699 characters of text, with a screen |
+| comparison of periods | yes | 1040 | 1175 characters of text, with a screen |
+| figure, fuel | yes | 626 | 620 characters of text, with a screen |
+| trend, three months | yes | 2034 | 1186 characters of text, with a screen |
+| ranking of costs | yes | 835 | 1108 characters of text, with a screen |
+| four parts at once | yes | 9200 | 5582 characters of text, with a screen |
+| another firm's client beside an own one | yes | 443 | the whole screen should be refused, with no figure |
+| a part that does not exist | yes | 303 | should be refused |
+
+All as they should be.

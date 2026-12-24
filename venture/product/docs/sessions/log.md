@@ -2,6 +2,20 @@
 
 Newest entry first. Each entry follows `template.md`.
 
+## 2026-12-23 and 24, step 38: screens the AI lays out from approved parts (Claude Code)
+
+- **Goal:** answer a question no fixed screen answers, without letting the AI draw or supply anything itself.
+- **Done when:** in `step-38-generative-ui/NOTES.md`, three lines the founder accepted.
+- **Tests:** all 1,917 Workers tests and all 842 database tests pass on the final code. 32 guards broken in a copy, all caught, before the join. Twenty dashboard questions with a real model: 14, then 17 after one tool description was reworded (bar 17).
+- **In scope:** `src/dashboard/`, `src/tools/dashboard.ts`, `web/screens/dashboard/`, `web/screens/shared/Parts.tsx`, `evals/intents.jsonl`, the currency of `ask_books`.
+- **Not in scope:** production, commits.
+- **With the founder's yes, 24 December:** the tool-choice recording twice ($0.40 each, 19 then 18 of 20), the twenty questions twice ($0.30 and $0.28) and two staging deploys (`60e88ded`, `92dae693`).
+- **Carried along:** step 35's fix for the status page (four firms side by side), built and tested in step 35's thread.
+- **Schema change:** none.
+- **Decisions:** six parts, first pick by the founder; kept as the final pick.
+- **Open questions:** speed with many clients: about 28 seconds for twenty, worked out from three.
+- **Not checked:** Claude, ChatGPT and a real screen reader; a person with twenty clients.
+
 ## 2026-12-23, step 33: activity log, access list, clean-up (Claude Code)
 
 - **Goal:** the controls a firm's security questionnaire asks about, and honest answers to it.

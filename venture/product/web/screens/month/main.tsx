@@ -11,6 +11,8 @@ import "../shared/in-chat.css";
 import { hasRole } from "../../../src/auth/roles";
 import { answerWay, notesFor, type MonthView } from "../../../src/needs/view";
 import { EntryCard } from "../shared/EntryCard";
+import { leftOf } from "../../../src/dashboard/view";
+import { ItemRows, StatusRows } from "../shared/Parts";
 
 type View = MonthView["land"];
 type Question = MonthView["questions"][number];
@@ -164,13 +166,9 @@ function MonthScreen() {
 
       {at === "progress" ? (
         <section className="flex flex-col gap-2" aria-label="Where the month stands">
-          {m.breaks.map((b) => (
-            <article key={b.recon} className={`${card} flex flex-col gap-1`}>
-              <div className="flex justify-between gap-3"><h2 className="m-0 text-base font-semibold">{b.recon} · account {b.account}</h2>{b.difference ? <span className="font-semibold tabular-nums">{b.difference} apart</span> : null}</div>
-              <p className={`m-0 ${muted}`}>{b.note} Ledger Desk never posts a balancing amount.</p>
-            </article>
-          ))}
-          {m.counts.toSign ? <p className="m-0">{m.counts.toSign} balances agree and wait to be signed.</p> : null}
+          {/* Step 38: drawn with the dashboard's own parts, so one month looks the same here and on the board. */}
+          <StatusRows rows={[{ clientId: m.clientId, stage: m.stage, next: null, counts: m.counts, left: leftOf(m.counts), job: null, problem: null }]} />
+          <ItemRows showClient={false} items={m.breaks.map((b) => ({ clientId: m.clientId, kind: "apart" as const, text: `${b.recon}, account ${b.account}. ${b.note} Ledger Desk never posts a balancing amount.`, amount: b.difference ? `${b.difference} apart` : null }))} />
         </section>
       ) : null}
       <p className={`m-0 text-xs ${muted}`}>Nothing is approved, posted or signed on this screen.</p>

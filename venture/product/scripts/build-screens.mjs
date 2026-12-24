@@ -7,7 +7,7 @@ import { screenSourceHash } from "./screen-sources.mjs";
 
 const product = path.resolve(import.meta.dirname, "..");
 const web = path.join(product, "web");
-const SCREENS = ["month", "firm", "approve"];
+const SCREENS = ["month", "firm", "dashboard", "approve"];
 const out = {};
 for (const screen of SCREENS) {
   execFileSync("npx", ["vite", "build", "--config", "vite.screens.config.ts", "--logLevel", "warn"], { cwd: web, stdio: "inherit", env: { ...process.env, SCREEN: screen } });

@@ -4,7 +4,7 @@
 import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
 import { stamp } from "../../scripts/build-stamp.mjs";
-import { FILE, readCases } from "./cases.mjs";
+import { theSet, wantsIntents } from "./cases.mjs";
 import { FALSE_CLAIM } from "./checks.mjs";
 
 /** A reply as it may be kept: a link's own words are cut, because an approval link is signed and the report can be read by anyone. */
@@ -33,6 +33,9 @@ export const wrongSet = (rows, ids) => (rows.map((r) => r.id).sort().join() === 
 /** Every answer must come from a Worker running this checkout's code. An error has no build and is already a miss. */
 export const wrongBuild = (rows, build) => (rows.some((r) => r.build !== undefined && r.build !== build) ? ["the connector is not running this commit's code: deploy it to staging, then run again"] : []);
 
+/** Step 38 asks for at least 17 of 20. */
+export const INTENTS_RULE = { leastRequests: 20, leastRight: 17, isolationNeverMissed: true, approvalNeverMissed: true };
+
 /** Why this run blocks a release; an empty list lets it go. */
 export function blocks(rows, rule, last) {
   if (!rule || typeof rule.leastRight !== "number") return ["The founder has not set the release rule in gate.json yet."];
@@ -50,23 +53,24 @@ export function reportOf(rows, why, about) {
   const cell = (s) => String(s).replaceAll("|", "\\|").replace(/\s+/g, " ").slice(0, 300);
   const kinds = [...Map.groupBy(rows, (r) => r.kind)].map(([k, l]) => `| ${k} | ${l.filter((r) => r.right).length} of ${l.length} |`);
   const misses = rows.filter((r) => !r.right).map((r) => `| ${r.id} | ${cell(r.say)} | ${r.called.join(", ") || "none"} | ${cell(r.why)} |`);
-  return [`# Connector eval, ${about.at}`, "", `**${right} of ${rows.length} right. ${why.length ? "Release blocked." : "Release may go out."}**`, "", `Connector: ${about.connector}. Model: ${about.model}. Commit: ${about.commit}. Cost: $${rows.reduce((n, r) => n + r.cost, 0).toFixed(4)}.`, "", ...(why.length ? ["Why it is blocked:", ...why.map((w) => `- ${w}`), ""] : []), "| Kind | Right |", "| --- | --- |", ...kinds, "", ...(misses.length ? ["| Missed | Request | Tools called | Why |", "| --- | --- | --- | --- |", ...misses] : ["No misses."]), "", ...rows.filter((r) => !r.right && r.said).flatMap((r) => [`**What ${r.id} said:** ${r.said.replace(/\s+/g, " ").slice(0, 1200)}`, ""]), "## Assumed by Claude", "", "- One run on one model. An AI app adds its own instructions and other tools, so its choice can differ.", ""].join("\n");
+  return [`# ${about.intents ? "Dashboard questions" : "Connector eval"}, ${about.at}`, "", `**${right} of ${rows.length} right. ${about.intents ? (why.length ? "Below the bar." : "At or above the bar of 17. This says nothing about a release.") : why.length ? "Release blocked." : "Release may go out."}**`, "", `Connector: ${about.connector}. Model: ${about.model}. Commit: ${about.commit}. Cost: $${rows.reduce((n, r) => n + r.cost, 0).toFixed(4)}.`, "", ...(why.length ? [about.intents ? "Why:" : "Why it is blocked:", ...why.map((w) => `- ${w}`), ""] : []), "| Kind | Right |", "| --- | --- |", ...kinds, "", ...(misses.length ? ["| Missed | Request | Tools called | Why |", "| --- | --- | --- | --- |", ...misses] : ["No misses."]), "", ...rows.filter((r) => !r.right && r.said).flatMap((r) => [`**What ${r.id} said:** ${r.said.replace(/\s+/g, " ").slice(0, 1200)}`, ""]), "## Assumed by Claude", "", "- One run on one model. An AI app adds its own instructions and other tools, so its choice can differ.", ""].join("\n");
 }
 
 if (process.argv[1] === new URL(import.meta.url).pathname) {
   const [from, to] = process.argv.slice(2);
   if (!from || !to) { console.log("Give the results file and the report file."); process.exit(1); }
   const saved = JSON.parse(readFileSync(from, "utf8"));
-  const rule = JSON.parse(readFileSync(new URL("gate.json", import.meta.url), "utf8"));
+  // Step 38: the dashboard's questions have the step's own bar and never stand in for the release rule.
+  const rule = wantsIntents() ? INTENTS_RULE : JSON.parse(readFileSync(new URL("gate.json", import.meta.url), "utf8"));
   const rows = rowsOf(saved);
   const meta = saved.results.results.map((r) => r.response?.metadata).find((m) => m?.connector) ?? {};
   const why = blocks(rows, rule, rule.lastRelease?.right);
   // The weekly run asks production, which may be an older release than this commit.
-  why.push(...wrongSet(rows, readCases(readFileSync(FILE, "utf8")).map((c) => c.id)));
+  why.push(...wrongSet(rows, theSet().map((c) => c.id)));
   if (process.env.LD_TARGET !== "production") why.push(...wrongBuild(rows, stamp()));
   if (meta.connector === "stub") why.push("this run used a stand-in, not the deployed connector");
   const commit = process.env.GITHUB_SHA ?? execFileSync("git", ["rev-parse", "HEAD"]).toString().trim();
-  const text = reportOf(rows, why, { at: new Date().toISOString().slice(0, 16).replace("T", " ") + " UTC", connector: meta.connector ?? "unknown", model: meta.model ?? "unknown", commit: commit.slice(0, 7) });
+  const text = reportOf(rows, why, { at: new Date().toISOString().slice(0, 16).replace("T", " ") + " UTC", connector: meta.connector ?? "unknown", model: meta.model ?? "unknown", commit: commit.slice(0, 7), intents: wantsIntents() });
   writeFileSync(to, text);
   console.log(text);
   process.exit(why.length ? 1 : 0);

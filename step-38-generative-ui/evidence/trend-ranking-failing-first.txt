@@ -1,0 +1,25 @@
+     × has one row per month in the order of time, each the same as ask_books gives 3ms
+     × a month that cannot be read stays in its place with the reason, never as zero and never left out 1ms
+     × marks each month that is still open, and says once where the figures come from 1ms
+     × a loss shows its amount and draws no bar 2ms
+     × puts one supplier written two ways on one row, takes refunds off, and says what names no supplier 1ms
+     × its total is the figure ask_books gives for the same question 1ms
+     × warns that a supplier with two different names shows as two 1ms
+     × shows the ten largest and says how much the rest come to 10ms
+     × ranks the costs by account 1ms
+     × a viewer gets no supplier's name, and pay only as one total 1ms
+     × a ranking the books cannot answer gives the reason and no rows 1ms
+     × the text answer holds every client, figure, change, item, problem and note on the screen 3ms
+TypeError: Cannot read properties of undefined (reading 'dashboard')
+TypeError: Cannot read properties of undefined (reading 'dashboard')
+TypeError: Cannot read properties of undefined (reading 'dashboard')
+TypeError: Cannot read properties of undefined (reading 'dashboard')
+TypeError: Cannot read properties of undefined (reading 'dashboard')
+TypeError: Cannot read properties of undefined (reading 'dashboard')
+TypeError: Cannot read properties of undefined (reading 'dashboard')
+TypeError: Cannot read properties of undefined (reading 'dashboard')
+TypeError: Cannot read properties of undefined (reading 'dashboard')
+TypeError: Cannot read properties of undefined (reading 'dashboard')
+TypeError: Cannot read properties of undefined (reading 'dashboard')
+TypeError: Cannot read properties of undefined (reading 'dashboard')
+      Tests  12 failed | 31 passed (43)

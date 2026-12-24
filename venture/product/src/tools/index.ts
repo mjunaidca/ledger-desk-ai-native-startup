@@ -21,7 +21,7 @@ import type { AccountBalance, Caller, Door, DoorErr, Proposal } from "../dsor/ty
 import { draftEntry } from "../draft/entry";
 import { openDocument } from "../draft/open";
 import { type Action, aRoleWords, hasRole, may, whoMay } from "../auth/roles";
-import { askBooks, QUESTIONS } from "../books/ask";
+import { askBooks, type BooksFigure, QUESTIONS } from "../books/ask";
 import { totalsOnly, withoutPay } from "../books/pay";
 import { whatNeedsMe } from "../needs/needs";
 import { explainBalance } from "../prove/explain";
@@ -65,6 +65,8 @@ export interface ToolResult {
   text: string;
   /** The same month as fields, for a screen (step 22). Never read by the model as instructions. */
   month?: MonthView;
+  /** Step 38: ask_books' answer as fields, for a screen part. Absent when the books cannot answer. */
+  books?: BooksFigure;
   facts: Fact[];
   /** The product's own next step for the model. Kept apart from text that may hold a stranger's words. */
   next?: string;
@@ -489,7 +491,7 @@ export const askBooksTool = define({
     const member = await ctx.store.member(who.firmId, who.userId);
     if (!member) return { text: "This person is not a member of the firm.", facts: [{ kind: "refused", say: "This person is not a member of the firm." }] };
     const r = await askBooks({ door: ctx.door, store: ctx.store }, ctx.caller, args, member.roles);
-    return { text: r.say, facts: [{ kind: "note", say: r.say }] };
+    return { text: r.say, facts: [{ kind: "note", say: r.say }], ...(r.ok ? { books: r.figure } : {}) };
   },
 });
 

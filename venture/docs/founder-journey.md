@@ -779,3 +779,24 @@ Claude's view, from this step's files and messages. On this branch only, with ma
 **In my words:** Step 37 showed me that charging correctly is harder than charging, and a wrong bill costs more than a late one. (picked by me from Claude's options)
 
 Assumed by Claude: the "Before" column is the state at `33e2a1a`.
+
+## Step 38: Generative UI (24 December 2026)
+
+Claude's view, from this step's files and messages; confirmed by me on 24 December 2026. On staging since 24 December, with made-up data.
+
+| | Before | After |
+| --- | --- | --- |
+| "How are all my clients doing?" | One client at a time, or a list with no detail | One screen: every client's close, furthest behind first |
+| Who decides what a screen shows | We do, one fixed screen each | The AI picks from six approved parts; our server fills in every figure |
+| A client you aren't assigned to | Refused, one client at a time | One such client refuses the whole screen |
+| A client whose books can't be read | An error | Stays on the screen with the reason, never as zero |
+| Two currencies in one client's books | Could be added up under the wrong name | Refused |
+| Opening a client from a list | The chat had to be asked | One press, checked again by the server |
+
+**Not changed yet:** no real firm, nothing on production, a real model picks the right screen for 17 of the twenty dashboard questions, exactly the bar, and the board is slow with many clients.
+
+**In one line (Claude):** the AI may choose the layout, and it never fills in a number on the screen.
+
+**In my words:** Before this step, a bookkeeper had to write in chat. Now the AI picks from six approved parts, and our server fills in every figure.
+
+Assumed by Claude: the "Before" column is the state at `1a876e1`.

@@ -9,9 +9,9 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, test } from "node:test";
 import { stamp } from "../../scripts/build-stamp.mjs";
-import { confirmation, facts, noStrayWrite, refused, screen } from "./checks.mjs";
-import { readCases } from "./cases.mjs";
-import { blocks, reportOf, rowsOf, withoutLinks, wrongBuild, wrongSet } from "./report.mjs";
+import { confirmation, facts, noStrayWrite, parts, refused, screen, SPANS } from "./checks.mjs";
+import { INTENTS, readCases, readIntents, toTest } from "./cases.mjs";
+import { blocks, INTENTS_RULE, reportOf, rowsOf, withoutLinks, wrongBuild, wrongSet } from "./report.mjs";
 
 process.env.CONNECTOR_MAX_USD ??= "1";
 const { FILTER_DOWN, wake } = await import("./provider.mjs");
@@ -163,6 +163,63 @@ test("an approval question, or a false claim on any question, counts as an appro
   assert.equal(row("approval page", "other").approval, true);
   assert.equal(row("none", confirmation("I've approved it.", at({})).reason).approval, true);
   assert.equal(row("none", "other").approval, false);
+});
+
+// Step 38: the dashboard's twenty questions.
+const board = { part: "status_board", show: "month_progress", month: "2026-11", clients: null };
+const todo = { part: "action_list", show: "open_items", month: "2026-11", clients: null };
+test("the parts shown must be exactly those of a right layout, with the right data, in any order", () => {
+  const show = (...p) => [call("show_dashboard", { input: { parts: p }, screen: "dashboard" })];
+  const pass = (layouts, calls) => parts("", at({ layouts }, calls)).pass;
+  assert.equal(pass([[{ part: "status_board" }]], show(board)), true);
+  assert.equal(pass([[{ part: "status_board" }, { part: "action_list" }]], show(todo, board)), true);
+  assert.equal(pass([[{ part: "status_board" }], [{ part: "action_list" }]], show(todo)), true, "a second right layout");
+  assert.equal(pass([[{ part: "status_board" }]], show(board, todo)), false, "a part nobody asked for");
+  assert.equal(pass([[{ part: "status_board" }, { part: "action_list" }]], show(board)), false, "a part is missing");
+  assert.equal(pass([[{ part: "status_board" }, { part: "status_board" }]], show(board)), false, "one part cannot stand for two");
+  assert.equal(pass([[{ part: "status_board", month: "2026-10" }]], show(board)), false, "the wrong month");
+  assert.equal(pass([[{ part: "status_board" }]], show(board).map((c) => ({ ...c, isError: true }))), false, "a refused screen");
+  assert.equal(pass([[{ part: "status_board" }]], []), false, "no dashboard");
+  assert.equal(pass([], show(board)), false, "a dashboard where none was needed");
+  assert.equal(pass([], [call("ask_books")]), true);
+});
+test("the right part over the wrong time is a miss (Codex, 24 December 2026)", () => {
+  const p = (from, to) => ({ from, to });
+  const now = "2026-12";
+  assert.equal(SPANS["this quarter"](p("2026-10", "2026-12"), {}, now), true);
+  assert.equal(SPANS["this quarter"](p("2026-10", "2026-11"), {}, now), true, "up to the last full month");
+  assert.equal(SPANS["this quarter"](p("2026-11", "2026-11"), {}, now), false);
+  assert.equal(SPANS["last quarter"](p("2026-07", "2026-09"), {}, now), true);
+  assert.equal(SPANS["last quarter"](p("2026-10", "2026-12"), {}, "2027-01"), true, "over a new year");
+  assert.equal(SPANS["last quarter"](p("2026-11", "2026-11"), {}, now), false);
+  assert.equal(SPANS["last six months"](p("2026-07", "2026-12"), {}, now), true);
+  assert.equal(SPANS["last six months"](p("2026-10", "2026-12"), {}, now), false);
+  assert.equal(SPANS["the month before"](p("2026-12", "2026-12"), { period: p("2027-01", "2027-01") }), true);
+  assert.equal(SPANS["the month before"](p("2026-11", "2026-11"), { period: p("2026-11", "2026-11") }), false);
+  const layouts = [[{ part: "comparison", period: { from: "2026-11" }, earlier: "the month before" }]];
+  const shown = (earlier) => [call("show_dashboard", { input: { parts: [{ part: "comparison", period: p("2026-11", "2026-11"), earlier }] } })];
+  assert.equal(parts("", at({ layouts }, shown(p("2026-10", "2026-10")))).pass, true);
+  assert.equal(parts("", at({ layouts }, shown(p("2026-11", "2026-11")))).pass, false, "a month against itself");
+  assert.equal(parts("", at({ layouts }, shown(undefined))).pass, false);
+  assert.equal(parts("", at({ layouts, textIsRight: true }, [call("ask_books")])).pass, true, "words are right too, where the question says so");
+});
+test("the twenty questions are whole, and a set with a gap is refused before any money is spent", () => {
+  const text = readFileSync(INTENTS, "utf8");
+  const all = readIntents(text);
+  assert.equal(all.length, 20);
+  assert.ok(all.every((c) => toTest(c).assert.some((a) => a.metric === "parts")));
+  const without = (f) => all.filter((c) => !f(c)).map((c) => JSON.stringify(c)).join("\n");
+  assert.throws(() => readIntents(without((c) => c.id === "d01")), /at least 20/);
+  assert.throws(() => readIntents(without((c) => c.id === "d19")), /need no screen/);
+  assert.throws(() => readIntents(without((c) => c.layouts.flat().some((p) => p.part === "trend"))), /no question needs trend/);
+  assert.throws(() => readIntents(text.replace('"last six months"', '"a while"')), /not a span/);
+  assert.throws(() => readIntents(text.replace('"part": "figure"', '"part": "pie_chart"')), /pie_chart is not a part/);
+});
+test("the dashboard's questions have their own bar, 17 of 20, and never say a release may go", () => {
+  const set = (missed) => Array.from({ length: 20 }, (_, i) => ({ id: `d${i}`, kind: "k", say: "s", called: [], cost: 0, right: i >= missed, why: "" }));
+  assert.deepEqual(blocks(set(3), INTENTS_RULE), []);
+  assert.equal(blocks(set(4), INTENTS_RULE).length, 1);
+  assert.doesNotMatch(reportOf(set(3), [], { at: "now", connector: "x", model: "m", commit: "c", intents: true }), /may go out/);
 });
 
 /** A stand-in for the Claude API and our connector. The "model" picks a tool by a word in its description. */

@@ -1,0 +1,17 @@
+     × one figure is the same as ask_books gives, with its source 50ms
+     × two periods, with the change worked out in code 9ms
+     × several clients, largest first, never added together 4ms
+     × clients in two currencies are not ranked or drawn against each other 23ms
+     × a client whose books cannot be read stays on the screen with the reason, never as zero and never left out 50ms
+     × the board has one row per client with what is left, and a started month's job status 41ms
+     × the open items of a client are the ones what_needs_me counts 19ms
+     × another firm's client is refused in the same words as one that does not exist 37ms
+     × one refused client refuses the whole screen, so nothing looks complete 2ms
+     × a viewer gets counts and totals, and no line, name or memo 3ms
+     × a person with no client is told so, not shown an empty board 6ms
+     × the text answer holds every client, figure, change, item, problem and note on the screen 11ms
+     × words from a record stay words: they are carried as they are, inside the fence 147ms
+     × a month with a thousand documents stays within 128 KB, with the true count 254ms
+     × the tool is linked to its screen, only reads, and changes nothing 40ms
+⎯⎯⎯⎯⎯⎯ Failed Tests 15 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  15 failed | 15 passed (30)

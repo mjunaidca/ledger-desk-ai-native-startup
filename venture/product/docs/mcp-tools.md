@@ -16,6 +16,7 @@ The connector at `https://ledger-desk-staging.mr-junaid-ca.workers.dev/mcp` offe
 | `ask_books` | Spend, profit, cash, what customers owe, compared with another period | Reads | Adding up anything itself outside the books; drafts are not counted as booked |
 | `start_month` | Start one client's monthly close | Starts the month's Workflow | Posting; a month already started is not started twice |
 | `search_documents` (step 32, not on staging yet) | "What does the policy say about phone bills?" | Reads | Showing a line that isn't close enough: it says the documents don't answer and offers to ask the reviewer; choosing between the client's policy and our approved rule |
+| `show_dashboard` (step 38, on staging) | "How are all my clients doing?", "who has the least cash?", "what has fuel looked like for six months?" | Reads | Any part or data not on its fixed lists; a figure, title or word sent by the AI; the whole screen when one client named isn't yours; adding clients together; a supplier's name for a viewer |
 
 ## How we know they work
 
@@ -26,4 +27,5 @@ The connector at `https://ledger-desk-staging.mr-junaid-ca.workers.dev/mcp` offe
 ## Assumed by Claude
 
 - The "reads or writes" column is taken from each tool's `readOnly` flag and description in `src/tools/index.ts`.
+- (Step 38, 24 December 2026) The `show_dashboard` row is drafted by Claude, confirmed by me. The parts are in [`parts.md`](parts.md).
 - `start_month` not starting a month twice comes from its description and tests in earlier steps; I did not re-run that test alone today.
