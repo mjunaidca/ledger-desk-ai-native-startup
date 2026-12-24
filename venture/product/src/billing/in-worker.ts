@@ -19,7 +19,7 @@ export function billingOn(env: Pick<Env, "BILLING">): boolean {
   throw new Error('BILLING must be "on" or "off".');
 }
 
-export async function mayBill(env: Pick<Env, "BILLING" | "STRIPE_SECRET_KEY">, sql: RecordsConnection | undefined, key: MonthKey, why: "start" | "ask" = "start"): Promise<BillingAnswer> {
+export async function mayBill(env: Pick<Env, "BILLING" | "STRIPE_SECRET_KEY">, sql: RecordsConnection | undefined, key: MonthKey, why: "start" | "ask" | "draft" = "start"): Promise<BillingAnswer> {
   if (!billingOn(env)) return { ok: true };
   // On without the key no bill is ever made, so no month starts for nothing.
   if (!env.STRIPE_SECRET_KEY) throw new Error("BILLING is on without STRIPE_SECRET_KEY, so no month can be billed.");

@@ -40,6 +40,7 @@ import { voiceToWords } from "./platform/gateway";
 import { r2Keep, telegramConnect, telegramMedia, telegramSend, whatsappMedia, whatsappSend } from "./dsor/adapters/channels/messaging";
 import { createDoor } from "./dsor/door";
 import { touchedImports } from "./import/touched";
+import { challengeAnswer, mayBringBooks, openSignUpFrom } from "./auth/open-sign-up";
 import { postgresKeyStore, recordsStore } from "./platform/postgres-api-keys";
 import { checkedChat } from "./privacy/chat";
 import { cleaner } from "./privacy/clean";
@@ -147,13 +148,15 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
   const linkSecret = env.LINK_SECRET;
   const on = channelsOn(env);
   // What the kept Better Auth was built with. Another secret, origin or owner list builds a new one.
-  const authSettings = JSON.stringify([origin, authSecret, env.FIRM_OWNERS ?? ""]);
+  const openSignUp = openSignUpFrom(env, ownersFrom(env.FIRM_OWNERS));
+  const authSettings = JSON.stringify([origin, authSecret, env.FIRM_OWNERS ?? "", openSignUp.on]);
   const buildAuth = (): LedgerAuth =>
     createAuth({
       database: requestPool(authScope, (s) => s.pool) as never,
       secret: authSecret,
       baseURL: origin,
       firmOwners: ownersFrom(env.FIRM_OWNERS),
+      openSignUp,
       // Step 33: over sign-in's own connection, whose role may write only these two kinds.
       asked: async (i) => void (await authScope.current().pool.query("SELECT activity_asked($1, $2, $3, $4)", [i.firmId, i.who, i.what, i.memberId])),
       connectRule: async (firmId) => connectRuleFrom((await authScope.current().pool.query("SELECT connect_rule_of($1) AS roles", [firmId])).rows[0]?.roles),
@@ -218,6 +221,7 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
             return { brief: (key: MonthKey) => co.brief(key), openPages: (key: MonthKey) => co.openPages(key), stop: async (by: string) => { await co.stop(by); await noteAfter(firmId, { who: by, what: "stopped" }); }, resume: async (by: string) => { await co.resume(by); await noteAfter(firmId, { who: by, what: "worker_changed", about: "stop switch off, the work goes on" }); }, status: () => co.status() };
           },
           start: (person, clientId, month) => startMonthAs({ store, start: (key, by) => startMonthIn(env, key, by) }, person, clientId, month),
+          mayBring: (firmId) => mayBringBooks(auth, openSignUp, firmId),
           previewChannel: linking.preview,
           confirmChannel: linking.confirm,
           myChannels: (person) => myLinks(channels, person),
@@ -489,7 +493,7 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
       }
     },
   };
-  return { handle: (request) => authScope.run({ pool: authPoolOver(authUrl), env }, () => answer.handle(request)) };
+  return { handle: async (request) => challengeAnswer(request, env.OPENAI_APPS_CHALLENGE) ?? authScope.run({ pool: authPoolOver(authUrl), env }, () => answer.handle(request)) };
 }
 
 // Assumed by Claude

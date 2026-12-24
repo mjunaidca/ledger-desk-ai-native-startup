@@ -100,10 +100,11 @@ it("who may add a document: owner, admin and reviewer", () => {
 });
 
 describe("POST /api/v1/clients/:clientId/documents", () => {
-  const press = async (roles: FirmRole[], over: { clientId?: string; origin?: string; body?: object } = {}) => {
+  const press = async (roles: FirmRole[], over: { clientId?: string; origin?: string; body?: object; approved?: boolean } = {}) => {
     const taken: unknown[] = [];
     const api = apiV1({
       origin: "https://desk.test",
+      mayBring: async () => over.approved ?? true,
       caller: async () => ({ ok: true, caller: { userId: "u1", firmId: "firm-a", roles, kind: "human" } }),
       assigned: async (firm: string, _user: string, client: string) => firm === "firm-a" && client === "client-1",
       addDocument: async (caller: { firmId: string }, clientId: string, upload: unknown) => { taken.push([caller.firmId, clientId, upload]); return { ok: true, uploadId: "x", say: "received" }; },
@@ -120,6 +121,7 @@ describe("POST /api/v1/clients/:clientId/documents", () => {
     ["a preparer", ["preparer"] as FirmRole[], {}, 403],
     ["a client the person is not assigned to", ["reviewer"] as FirmRole[], { clientId: "client-2" }, 403],
     ["a press from another website", ["reviewer"] as FirmRole[], { origin: "https://evil.test" }, 403],
+    ["step 40: a firm we have not approved", ["reviewer"] as FirmRole[], { approved: false }, 403],
     ["a body with no text", ["reviewer"] as FirmRole[], { body: { uploadId: "p" } }, 400],
   ])("%s: refused, and nothing is taken", async (_n, roles, over, status) => {
     const r = await press(roles, over);

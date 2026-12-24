@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "ledger-desk": {
+      "type": "http",
+      "url": "https://ledger-desk-prod.mr-junaid-ca.workers.dev/mcp"
+    }
+  }
+}

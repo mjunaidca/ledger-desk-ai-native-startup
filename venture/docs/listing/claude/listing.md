@@ -1,0 +1,60 @@
+# Claude listing package
+
+*Drafted by Claude, 24 December 2026, not yet confirmed by the founder. Rules and gaps: [rules.md](rules.md). Not submitted.*
+
+## What goes in the form
+
+| Field | Text |
+| --- | --- |
+| Name | Ledger Desk |
+| One line (200 at most) | Prepare a client's month-end close with Claude. A reviewer at your firm approves and signs. |
+| Description (2,000 at most) | See below |
+| Categories | Finance; Productivity *(check the names the form offers)* |
+| Server address | `https://ledger-desk-prod.mr-junaid-ca.workers.dev/mcp` |
+| Instructions | `https://ledger-desk-prod.mr-junaid-ca.workers.dev/how-it-works` |
+| Privacy | `https://ledger-desk-prod.mr-junaid-ca.workers.dev/privacy` |
+| Terms | `https://ledger-desk-prod.mr-junaid-ca.workers.dev/terms` |
+| Support | `https://ledger-desk-prod.mr-junaid-ca.workers.dev/support`, which has a contact form |
+| Icon | [`../../../plugin/.claude-plugin/icon.png`](../../../plugin/.claude-plugin/icon.png) |
+
+**Description**
+
+> Ledger Desk prepares a client's month-end close for an accounting firm. It compares the books with outside statements, drafts the entries that are missing and asks about what it can't settle.
+>
+> In Claude you can ask where each client's month stands, see what is waiting for a person, answer open questions and ask why a balance doesn't agree. Figures come from Ledger Desk's records, not from the chat.
+>
+> A person stays in charge. Ledger Desk never approves, posts or signs from the chat. A reviewer at the firm does that on Ledger Desk's own page, with a passkey.
+>
+> A new firm starts with a made-up client, so you can see a whole month without real books. Real books open after Ledger Desk has approved the firm.
+>
+> It doesn't give tax or legal advice, and it doesn't connect to QuickBooks today.
+
+## Example prompts
+
+1. "Add the second sample client."
+2. "Which clients do I have, and what needs me?"
+3. "Why don't the bank and the books agree?"
+4. "How much was spent on fuel?"
+
+## Screenshots to take (PNG, 1000 px wide or more, the answer only)
+
+| | Prompt | What it shows |
+| --- | --- | --- |
+| 1 | "What needs me?" | The month screen with open items |
+| 2 | "Show me the dashboard" | The dashboard for the made-up client |
+| 3 | "Why don't the bank and the books agree?" | The explanation with its figures |
+
+Take them on production, in a made-up firm, after the release.
+
+## Privacy and data use, in short
+
+From the [privacy page](../../../product/web/public/privacy.html) and the [list of companies that handle data](../../security/subprocessors.md): sign-in details, what is typed and answered, approvals and a record of who did what. Handled by Cloudflare, Neon and Anthropic. Not sold, no ads, not shared between firms.
+
+## Test account
+
+Only asked for by email, for "Verified" review. Use the reviewer account described in [the ChatGPT package](../chatgpt/listing.md#reviewer-account).
+
+## Assumed by Claude
+
+- The category names; the form wasn't opened.
+- "Doesn't connect to QuickBooks today" is worth saying in the listing, because a visitor may expect it.

@@ -22,6 +22,12 @@ interface LedgerDeskEnv {
   APP_ORIGIN?: string;
   /** Step 24: emails that may open an account and a firm with no invitation, with commas between. A Worker secret: they are personal details. */
   FIRM_OWNERS?: string;
+  /** Step 40: "on" lets anyone open an account and one firm, for the made-up client only. Anything else is closed. */
+  OPEN_SIGN_UP?: string;
+  /** Step 40: the firms that may bring in real books, by firm ID, with commas between. */
+  APPROVED_FIRMS?: string;
+  /** Step 40: the word OpenAI gives us to show that we run this address. */
+  OPENAI_APPS_CHALLENGE?: string;
   /** WhatsApp Cloud API: on only when all four are set (plus EVIDENCE and AI). */
   WHATSAPP_TOKEN?: string;
   WHATSAPP_PHONE_NUMBER_ID?: string;

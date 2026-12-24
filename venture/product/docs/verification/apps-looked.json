@@ -1,20 +1,20 @@
 {
   "Claude on the web": {
-    "screens": "4acac088bb22a1f6",
+    "screens": "5bcf1b0a461f16aa",
     "passed": true,
     "looked": "2026-12-24, by Claude through the founder's Chrome",
-    "why": "the dashboard opened for five questions and refused another firm's client; the month, clients and other older screens were not opened again"
+    "why": "the dashboard opened for five questions and refused another firm's client; the month, clients and other older screens were not opened again. Carried over on 24 December 2026 (step 40), not looked at again: the screens are byte for byte the ones seen then (fingerprint 4acac088bb22a1f6); only the line naming their source files changed in steps 39 and 40"
   },
   "ChatGPT": {
-    "screens": "4acac088bb22a1f6",
+    "screens": "5bcf1b0a461f16aa",
     "passed": true,
     "looked": "2026-12-24, by Claude through the founder's Chrome",
-    "why": "the same, after Refresh tools; before that it could not see the new tool"
+    "why": "the same, after Refresh tools; before that it could not see the new tool. Carried over on 24 December 2026 (step 40), not looked at again: the screens are byte for byte the ones seen then (fingerprint 4acac088bb22a1f6); only the line naming their source files changed in steps 39 and 40"
   },
   "Claude Desktop": {
-    "screens": "4acac088bb22a1f6",
+    "screens": "5bcf1b0a461f16aa",
     "passed": true,
     "looked": "2026-12-24, by the founder, in light mode",
-    "why": "the dashboard and the month screen opened and can be read; the dashboard opened only after the founder was asked to restart the app; its buttons, the clients screen and the refusal were not tried there on this version"
+    "why": "the dashboard and the month screen opened and can be read; the dashboard opened only after the founder was asked to restart the app; its buttons, the clients screen and the refusal were not tried there on this version. Carried over on 24 December 2026 (step 40), not looked at again: the screens are byte for byte the ones seen then (fingerprint 4acac088bb22a1f6); only the line naming their source files changed in steps 39 and 40"
   }
 }

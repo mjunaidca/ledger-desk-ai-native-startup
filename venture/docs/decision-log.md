@@ -877,6 +877,32 @@ Assumed by Claude (10 December 2026, about 15:36 UTC, the five step 12 rows date
 
 - "yes to your drafts" was read as yes to all three picks and to the three worries sent with them.
 
+## Step 40: plugins and the directories (24 December 2026)
+
+| Date | Decision | Options considered | Who decided | Why | Evidence | What would change it |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-24 | **Main decision, first pick:** list in Claude and ChatGPT as soon as the packages are ready, and make the public pages too | A) both, once ready; B) Claude first; C) prepare both, submit once a stranger can sign up and the public pages exist; D) no directory yet | Me. Claude showed the four options and what blocks a listing, with no recommendation | Not given yet as a reason; I added "this means we make all public pages as well" | `venture/docs/listing/` | See the final pick below |
+| 2026-12-24 | What stays free: the sample client and a firm's first signed month, unchanged | Only the sample; the sample and the first month; something else | Me | Not given | `venture/docs/pricing.md` | A real firm's use |
+| 2026-12-24 | **Main decision, final pick: A, kept.** "we submit now and that is all" | A, or a later submission. Claude argued against A | Me | No separate reason given | `venture/docs/listing/` | A refusal, or a rule I can't meet |
+| 2026-12-24 | How a stranger gets in: anyone may open an account and one firm, with the made-up client only. Real books open after I approve the firm | A) this; other ways offered in the thread | Me | Not given | `venture/product/src/auth/open-sign-up.ts` and its tests. Switched off until I say yes | Abuse, cost, or OpenAI's rule against demo plugins |
+| 2026-12-24 | Stay on the workers.dev address | Buy our own domain first; B) stay | Me | Not given | `venture/docs/listing/claude/rules.md` | A directory refuses the address |
+| 2026-12-24 | When a firm must pay, ChatGPT is told only that the plan doesn't cover a new month. Claude still gets the billing page's address | The same words for both | An outside rule (OpenAI 5.1), built by Claude | OpenAI forbids a link to a page that sells | `venture/product/test/api/billing.test.ts` | OpenAI changes the rule |
+| 2026-12-24 | Submit to Claude only for now. ChatGPT stays wanted: "Thinking to submit to both (or at least know how to submit to ChatGPT) but do for Claude only" | Both now; Claude only now; neither | Me. This changes when, not the main pick | OpenAI's rule 1.2 against trial or demo plugins, and an identity check I haven't done, were in front of me; I gave no separate reason | [`how-to-submit.md`](listing/chatgpt/how-to-submit.md) | A firm can use real books without waiting for my approval, or OpenAI says our kind of first use is fine |
+| 2026-12-24 | Publish the privacy and terms pages for the made-up client only, without a lawyer yet: "b as this is how it happens" | A) a lawyer reads them first; B) this | Me | How companies usually start, in my view | `venture/product/web/public/privacy.html`, `terms.html` | The first real books: a lawyer reads the firm's notice and terms before that |
+| 2026-12-24 | The public support address | A new address; an existing one | **Not decided.** I have no new address yet | | `node scripts/listing-ready.mjs` stops the public pages until there is one | An address exists |
+| 2026-12-24 | A `get-started` skill in the plugin walks a new person through one whole month on the made-up client | Commands only; this | My idea; Claude wrote it | "a skill runs on its own, maybe configure or something, that tells to walk through and do all" | `venture/plugin/skills/get-started/SKILL.md`; not tried in Claude yet | The walk-through |
+| 2026-12-24 | Nothing is drafted for a month before it starts, unless the firm has a plan in good standing. A firm on its free month starts the month first | Leave it: approving needs a started month anyway; refuse it | Claude's fix for a gap its own test plan and Codex's review found. **For me to confirm** | Reading documents and drafting is the paid work, and it was free for any number of months | `venture/product/test/billing/every-tool.node.ts`, `paid-check.node.ts` | Firms say they need to send papers before the first month starts |
+| 2026-12-24 | Once open sign-up is on, only a firm's ID on our list lets it bring in real books. A typed owner's email no longer counts | Keep counting named owners' emails; IDs only | Claude's fix after Codex's review. **For me to confirm** | We send no email, so an email proves nothing | `venture/product/test/tenant/open-sign-up.test.ts` | We start checking emails |
+| 2026-12-24 | How strangers reach us | An email address made for support; a public page with a form | Me | "you can add an html page on url make it public and add?" | `product/src/support/contact.ts` | More messages than I can read by hand, or a directory that insists on an email |
+| 2026-12-24 | Submit to Claude now and release to production with open sign-up on. ChatGPT gets a later date, still to be set | a) Submit to Claude, then tag; b) tag with no submission | Me, after asking whether to skip both | "go ahead and submit on Claude then and get it all live and finalized quickly" | `product/cloudflare.config.ts` | A problem on production, or Claude's form asks for something we can't honestly give |
+
+### Assumed by Claude (step 40)
+
+- "we submit now and that is all" keeps option A as final.
+- Spelling was fixed in my quoted words, nothing else.
+- 20 new firms a day, and one firm per person, are Claude's numbers.
+- A firm not yet approved also can't send documents or link a phone. The pick named real books only.
+
 ## Step 41 (24 December 2026)
 
 | Date | Decision | Options considered | Who decided | Why | Evidence | What would change it |
