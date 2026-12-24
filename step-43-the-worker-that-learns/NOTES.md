@@ -38,7 +38,7 @@ Missed: questions 3, 4 and 10, all Domain 4, Building Universal AI Applications 
 - Haiku (proposing) and Sonnet (judging) are registered, so once this is released, dreams start by themselves every week. A model is asked only for a client with three months of answers, so today that costs nothing.
 - Only moving a line out of a holding account counts as an answer. What a person types in chat does not.
 - A lesson the judge refused can be proposed again with one more month or fewer words, and nobody is told it was refused before. The approval page of step 44 should show that.
-- An existing fault, found here and not fixed: after a reviewer rejects a move, the same person (or the worker itself) can't propose that line again, and the message wrongly says one is still waiting. Someone else can. It is in `src/prepare/reclassify.ts`, from before this step.
+- **Known fault, older than this step and left out of it:** after a reviewer rejects a move, the same person (or the worker itself) can't propose that line again, and the message wrongly says one is still waiting. Someone else can. It is in `src/prepare/reclassify.ts`, from before this step.
 - A supplier named after a person gets no lesson, because names are hidden and a hidden name is not a word.
 - Everything so far is proven on made-up months. No real client has a finished month to learn from.
 
@@ -48,9 +48,9 @@ Missed: questions 3, 4 and 10, all Domain 4, Building Universal AI Applications 
 
 **The order, plainly.** The step wants `learning-rules.md` in Git before the first dream. That did not happen: a model trial and two early runs came first, while the rules were only staged. I then committed the rules (`d8f1e9f`, text unchanged) and a fresh run followed. The fresh run does not undo the first order. The true order is in `evidence/README.md`.
 
-**This run must be repeated.** The review found faults in the learning code, and fixing them changed how it behaves. The table shows the code as it was before those fixes.
+**This is run 4, the one that counts.** Run 3, the first after the commit, was made obsolete when the review found faults in the learning code. Run 4 repeats it on the fixed code, with the same results.
 
-**The run after the commit** (Haiku proposes, Sonnet judges, $0.0142 for both firms)
+**Run 4** (Haiku proposes, Sonnet judges, $0.0145 for both firms)
 
 | Made-up firm | Lesson | Evidence | Gate |
 | --- | --- | --- | --- |
@@ -62,7 +62,7 @@ Missed: questions 3, 4 and 10, all Domain 4, Building Universal AI Applications 
 | Florist | Hollin stems to 51000 | 5 months | Passed |
 | Florist | Varrow to 62300 | 3 months | Passed |
 
-One more florist proposal was refused by our code before the gate. The dream left the memory unchanged in both firms. Each firm was asked about the other's 7 or 9 test lines, and no lesson crossed.
+One more florist proposal was refused by our code before the gate. The dream left the memory unchanged in both firms. Each firm was asked about the other's 7 or 9 test lines, and no lesson crossed. These made-up lines hold no hidden names, so this run does not show that fault fixed; the learning tests do. All model runs of this step together cost $0.146.
 
 **The two early runs, before the commit**
 
@@ -87,7 +87,7 @@ One more florist proposal was refused by our code before the gate. The dream lef
 - **The worst one.** Hidden names are kept as marks such as `[PRIVATE_PERSON]`, and the code read a mark as ordinary words. Payments to three different people could have become one lesson. Fixed in the code and in the database.
 - **Also fixed.** A lesson whose test failed to run was never tried again. A test case that only repeated a past line counted as proof. A slow or broken filter could hold up the worker's question.
 - **Guards broken on purpose:** 52 of 52 noticed by a test. The first time it was 32 of 35.
-- **Tests, in the cloud:** all 2,909 pass (923 on a real test database, 1,986 in the Workers runtime), and so do the 30 architecture checks. The failures on my Mac came from its load and one missing install, not from the code.
+- **Tests, in the cloud:** together with steps 40 and 42, all 2,940 pass (950 on a real test database, 1,990 in the Workers runtime), and so do the 30 architecture checks. The failures on my Mac came from its load and one missing install, not from the code.
 
 ## Reflection
 

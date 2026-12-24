@@ -1,6 +1,6 @@
 // The connector (step 21): the product inside Claude, ChatGPT and any other AI app that speaks MCP. It is a
-// face and decides nothing. The seven tools, their descriptions, inputs, roles and code come from src/tools/,
-// the same ones our own chat uses. The person and firm come from the sign-in (src/auth/connector.ts), never
+// face and decides nothing. The tools, their inputs, roles and code come from src/tools/, the same
+// ones our own chat uses; the descriptions an AI app reads are in listed.ts (step 40). The person and firm come from the sign-in (src/auth/connector.ts), never
 // from a call. Nothing is kept between calls: a new server is made for each request.
 // Read 15 December 2026: developers.cloudflare.com/agents/model-context-protocol (createMcpHandler).
 import { approvalUrl } from "../approval/press-flow";
@@ -11,6 +11,7 @@ import { createMcpHandler, getMcpAuthContext } from "agents/mcp/server";
 import { RESOURCE_MIME_TYPE, registerAppResource } from "@modelcontextprotocol/ext-apps/server";
 import { acceptedContent, inputRequired, McpServer, ProtocolError, ResourceTemplate } from "@modelcontextprotocol/server";
 import { type Binding, confirmations } from "./confirm";
+import { guideFor, LISTED } from "./listed";
 import { SCREENS } from "./screens.generated";
 import { z } from "zod";
 import { aRoleWords, may, roleWords, yourRole } from "../auth/roles";
@@ -418,6 +419,7 @@ async function serverFor(c: Connection): Promise<McpServer> {
         `The person is ${aRoleWords(c.person.roles)}. ${mine.length ? `Their clients, by ID: ${mine.join(", ")}.` : "They have no client assigned yet."}`,
         "Every figure about a client comes from a tool. Never add, convert or guess one. When a tool says it does not know, say so. A question that is not about a client's books, a plain sum included, needs no tool: just answer it.",
         "A month runs for minutes or days. start_month gives a handle at once; get_job_status with that handle says how it stands.",
+        guideFor((tool) => may(c.person.roles, tool as never)),
       ].join("\n"),
       // Step 23: the Tasks and Events extensions, for the apps that say they know them.
       capabilities: { extensions: { [TASKS]: {}, [EVENTS]: {} } } as never,
@@ -430,7 +432,7 @@ async function serverFor(c: Connection): Promise<McpServer> {
   for (const def of PERSON_TOOLS.filter((t) => may(c.person.roles, t.name))) {
     server.registerTool(
       def.name,
-      { title: TITLES[def.name] ?? def.name, description: def.description, inputSchema: def.input as z.ZodObject, outputSchema: Output, annotations: { readOnlyHint: def.readOnly, destructiveHint: false, idempotentHint: true, openWorldHint: false }, ...(SCREEN_OF[def.name] ? { _meta: { ui: { resourceUri: SCREEN_OF[def.name] }, "ui/resourceUri": SCREEN_OF[def.name] } } : {}) },
+      { title: TITLES[def.name] ?? def.name, description: LISTED[def.name] ?? def.description, inputSchema: def.input as z.ZodObject, outputSchema: Output, annotations: { title: TITLES[def.name] ?? def.name, readOnlyHint: def.readOnly, destructiveHint: false, idempotentHint: true, openWorldHint: false }, ...(SCREEN_OF[def.name] ? { _meta: { ui: { resourceUri: SCREEN_OF[def.name] }, "ui/resourceUri": SCREEN_OF[def.name] } } : {}) },
       (args: Record<string, unknown>, ctx) =>
         logged(c, def.name, async (correlation, usageJob) => {
           if (def.name === "start_month") {
@@ -458,7 +460,7 @@ async function serverFor(c: Connection): Promise<McpServer> {
     server.registerTool(
       def.name,
       // Step 24: the sample button names which sample; the other firm tool takes nothing.
-      { title: def.title, description: def.description, inputSchema: def.name === "try_sample_client" ? z.object({ which: z.enum(["first", "second"]).optional().describe('"second" for the sample whose month has an entry to approve') }) : z.object({}), outputSchema: Output, annotations: { readOnlyHint: def.readOnly, destructiveHint: false, idempotentHint: true, openWorldHint: false }, ...screenMeta(def.name) },
+      { title: def.title, description: LISTED[def.name] ?? def.description, inputSchema: def.name === "try_sample_client" ? z.object({ which: z.enum(["first", "second"]).optional().describe('"second" for the sample whose month has an entry to approve') }) : z.object({}), outputSchema: Output, annotations: { title: def.title, readOnlyHint: def.readOnly, destructiveHint: false, idempotentHint: true, openWorldHint: false }, ...screenMeta(def.name) },
       (args: { which?: "first" | "second" }) =>
         logged(c, def.name, async (correlation) => {
           const r = await def.run({ person: c.person, store: c.store, now: c.now, ...(c.addSample ? { addSample: c.addSample } : {}), ...(c.sampleMonth ? { sampleMonth: c.sampleMonth } : {}) }, { ...(args?.which ? { which: args.which } : {}) });
@@ -474,7 +476,7 @@ async function serverFor(c: Connection): Promise<McpServer> {
     const def = showDashboardTool;
     server.registerTool(
       def.name,
-      { title: def.title, description: def.description, inputSchema: def.input, outputSchema: Output, annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }, ...screenMeta(def.name) },
+      { title: def.title, description: LISTED[def.name] ?? def.description, inputSchema: def.input, outputSchema: Output, annotations: { title: def.title, readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }, ...screenMeta(def.name) },
       (args) =>
         logged(c, def.name, async (correlation, job) => {
           // The usage row names a client only when the whole screen is about one.
@@ -507,7 +509,7 @@ async function serverFor(c: Connection): Promise<McpServer> {
         description: "Keeps the marks this click changed (ok, q, or none to clear) among the reviewer's own Looks right and Question it marks on the month screen, so the review can be finished later. Approves, posts and signs nothing.",
         inputSchema: z.object({ clientId: z.string().min(1).max(100), month: z.string().regex(/^\d{4}-\d{2}$/), marks: z.record(z.string().max(100), z.enum(["ok", "q", "none"])).refine((m) => Object.keys(m).length <= 500, "Too many marks.") }),
         outputSchema: Output,
-        annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+        annotations: { title: "Keep my review marks", readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
         _meta: { ui: { visibility: ["app"] } },
       },
       (args) =>
@@ -573,7 +575,7 @@ async function serverFor(c: Connection): Promise<McpServer> {
         description: "How one month's work stands, from the handle start_month gave: working, waiting for the reviewer on Ledger Desk's approval page, finished, or ended with a reason. It never approves, posts or signs.",
         inputSchema: z.object({ jobId: z.string().min(1).max(200).describe("The handle start_month gave") }),
         outputSchema: Output.extend({ job: z.object({ taskId: z.string(), status: z.string(), statusMessage: z.string() }).optional() }),
-        annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+        annotations: { title: "How is the month going?", readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
       },
       (args) =>
         logged(c, "get_job_status", async (correlation) => {

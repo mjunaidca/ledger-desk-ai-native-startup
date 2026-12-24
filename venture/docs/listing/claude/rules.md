@@ -11,15 +11,15 @@ A connector and a plugin are two separate submissions. A connector is scanned au
 | Rule | Ledger Desk today | State |
 | --- | --- | --- |
 | Reached over HTTPS, with OAuth sign-in | Yes | Meets |
-| Every tool has a title and a read-only or destructive mark | Every tool registered in `src/mcp/server.ts` has them. Whether "not destructive" is right for each writing tool is still to be checked one by one | Check |
-| Tool descriptions say what the tool does and don't steer Claude beyond it | Not reviewed against this rule. Some answers also carry instructions, such as "Before you reply…" | Check |
-| Every tool answers when called properly, with clear errors | Tested. The sleeping personal-details check, which refused a first question, was changed in step 35; production does not have that yet | After the release |
+| Every tool has a title and a read-only or destructive mark | The form (24 December) read 12 tools and asked for a title mark on each: the title was there, but not inside the marks (`annotations.title`). Added on a branch, not live yet. Whether "not destructive" is right for each writing tool is still to be checked one by one | **Fixed, not live** |
+| Tool descriptions say what the tool does and don't steer Claude beyond it | The live ones break the form's box: "Tool descriptions contain no instructions about model behavior, other tools…". Ours said, for example, "never work one out" and "use what_needs_me". The connector now has its own wording (`src/mcp/listed.ts`), with the guidance moved to the server's instructions. Not live yet. Answers still carry instructions, such as "Before you reply…"; the form's box is about descriptions | **Fixed, not live** |
+| Every tool answers when called properly, with clear errors | Tested. The sleeping personal-details check, which refused a first question, was changed in step 35 and is on production since 24 December. Not every tool was run on production inside Claude, so the form's optional "Self-tested" box is left empty | Check |
 | Doesn't move money | It doesn't. Bills are paid on Stripe's page | Meets |
 | The server's address matches the service | `ledger-desk-prod.mr-junaid-ca.workers.dev`. Not our own domain | **Gap** |
-| Public privacy policy | Written for the made-up client; not live | Waits for the release |
-| Support contact | The support page has a contact form; no email address is shown | Ready on staging; if the form insists on an email, the founder types it there |
-| Public instructions | [`how-it-works.html`](../../../product/web/public/how-it-works.html) is written; not live | Waits for the release |
-| 3 to 5 PNG screenshots, 1000 px wide or more, answer only, each with its prompt | We have screenshots, not cut this way | To make |
+| Public privacy policy | Live, for the made-up client only | Meets |
+| Support contact | The support page is live, with a contact form; the listing form took its address | Meets |
+| Public instructions | [`how-it-works.html`](../../../product/web/public/how-it-works.html) is live | Meets |
+| 3 to 5 PNG screenshots, 1000 px wide or more, answer only, each with its prompt | The form had no place for screenshots on 24 December. Production's made-up client in my sign-in, Copperleaf, has no started November to show | Not asked for by the form |
 | At least three working example prompts | Can come from step 34's questions | To make |
 | A test account with sample data (asked for by email, only for "Verified" review) | The two sample clients exist. No reviewer account | To make |
 | Submitted from a paid Claude plan | The founder has one | Meets |

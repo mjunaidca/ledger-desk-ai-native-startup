@@ -895,6 +895,7 @@ Assumed by Claude (10 December 2026, about 15:36 UTC, the five step 12 rows date
 | 2026-12-24 | Once open sign-up is on, only a firm's ID on our list lets it bring in real books. A typed owner's email no longer counts | Keep counting named owners' emails; IDs only | Claude's fix after Codex's review. **For me to confirm** | We send no email, so an email proves nothing | `venture/product/test/tenant/open-sign-up.test.ts` | We start checking emails |
 | 2026-12-24 | How strangers reach us | An email address made for support; a public page with a form | Me | "you can add an html page on url make it public and add?" | `product/src/support/contact.ts` | More messages than I can read by hand, or a directory that insists on an email |
 | 2026-12-24 | Submit to Claude now and release to production with open sign-up on. ChatGPT gets a later date, still to be set | a) Submit to Claude, then tag; b) tag with no submission | Me, after asking whether to skip both | "go ahead and submit on Claude then and get it all live and finalized quickly" | `product/cloudflare.config.ts` | A problem on production, or Claude's form asks for something we can't honestly give |
+| 2026-12-24 | The connector shows AI apps its own tool descriptions, with the guidance for the AI moved to the server's instructions. Our own chat keeps its wording | Change the shared wording for both faces; tick the form's box as it is; this | Claude's fix, while I was away. **For me to confirm** | Claude's form asks me to confirm that descriptions hold no instructions about the AI's behaviour or other tools. Ours did, so ticking it would have been untrue. The chat's evals were run on the old wording | `venture/product/src/mcp/listed.ts`, `test/mcp/server.test.ts`, `venture/docs/listing/claude/rules.md`. The tool-choice eval on the new wording: 19 of 20 (`step-40-plugins-and-the-directories/evidence/tool-choice-new-wording.txt`) | The tool-choice eval drops below its bar |
 
 ### Assumed by Claude (step 40)
 
@@ -918,6 +919,22 @@ Assumed by Claude (10 December 2026, about 15:36 UTC, the five step 12 rows date
 - The founder's message chooses cold email, because it is the channel whose sends are already done.
 - "B" covers stopping the step's tests and leaving it untagged for now, not dropping trades owners as buyers.
 
+## Step 42 (24 December 2026)
+
+| Date | Decision | Options considered | Who decided | Why | Evidence | What would change it |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-24 | The audit is built from 10 to 23 December, rebuilt from dated records and labelled so | Keep a live log to 7 January (Claude's pick); rebuild from records (chosen); a simulated log (mine, dropped after Claude refused it) | Me ("why not take the option B") | The next two weeks are holidays, and I come back to it after 15 January 2027 | `step-42-the-founder-operating-system/time-log-rebuilt.md` | Live days after 15 January that look different |
+| 2026-12-24 | The cadence, spec template, bug triage and brief spec are approved | Approve; change | Claude's drafts, which I accepted ("Reviewed and approvng all temps") | Not given yet | `venture/docs/operations/` | A first real report or feature they don't fit |
+| 2026-12-24 | The brief comes on Telegram; a sprint is one week; a report of a wrong figure is severity 1 | Telegram, a private page, email; one week, two weeks, one step; severity 1 or 2 | Claude's suggestions, which I accepted ("your picks for eah are good") | Not given yet | `venture/docs/operations/` | Not given yet |
+
+| 2026-12-24 | The audit is approved: Claude decides small product choices that pass its four tests, and lists them on Friday | Approve with that rule (chosen); approve, but I still decide every product choice; change it | Claude's sort, which I accepted ("1a"), after Claude argued that it may hand over the learning too | Not given yet | `venture/docs/operations/founder-audit.md` | A wrong call on the Friday list |
+| 2026-12-24 | **Launch gate: go on to Scale, with growth not met** | Stay in Launch and run introductions; go on to Scale (chosen); stay in Launch and keep learning | Me ("2b"), from options worded by Claude, who recommended none | The product is ahead of the selling, and firms are hard to reach over the holidays | `venture/docs/launch-gate.md` | No real firm has started a month by 30 January 2027 |
+
+**Where this differs from the project's rule:** I asked Claude to draft the audit's sort before I made my own, and to word the gate's options.
+
+### Assumed by Claude (step 42)
+
+- "Your picks" covers only what Claude had marked as a pick, and the bug triage changes shown in the same message.
 
 ## Step 43: the worker that learns (24 December 2026)
 

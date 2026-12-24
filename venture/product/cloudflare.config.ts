@@ -109,6 +109,8 @@ export default defineConfig(({ mode }) => {
               // gateway must exist before this is deployed: without it a real firm's call is refused, never sent around it.
               // Step 37: said out loud in every place. "on" also needs Stripe's two test secrets (docs/deploy.md).
               BILLING: bindings.text("off"),
+              // Step 42: anywhere but production, the founder's weekly brief says that its firms are made up.
+              BRIEF_FROM: bindings.text(production ? "production" : "staging"),
               // Step 40: "on" lets anyone open an account and one firm, for the made-up client only (src/auth/open-sign-up.ts).
               // On for both with the founder's yes, 24 December 2026 ("get it all live"). No firm is approved for real books yet.
               OPEN_SIGN_UP: bindings.text("on"),

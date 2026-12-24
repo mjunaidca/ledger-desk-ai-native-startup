@@ -8,6 +8,7 @@
     "src/auth/step24-schema.generated.sql": "e241fabeb9084e69bf23afcaf8a4974fd5c43ba003ed9811da3a7f9615360bc2",
     "src/auth/step24.sql": "51efb562b63b19dcc63147d9f7521c9bfd5a66a4eedc6998fbb45ce7bd49c311",
     "src/billing/schema.sql": "c904242047e1d002e21b8816bad401a8e12306593ebb3778bf60da8b251bb25d",
+    "src/brief/schema.sql": "0e1c746769a68c55e12351ce1953f9a80e205934b1c0f0c4665fbabc91c9e372",
     "src/channels/linking.sql": "aba358b112007a64d9635ea91457c42e0af9b36831887b5638a28ef5a874d3af",
     "src/channels/schema.sql": "8d8f96bc3101b8499a218eb21706c22edf24bb675fa1ae868890dacf502dae9b",
     "src/controls/schema.sql": "51c46fc9c184d71eca4d2956129354d5fb6f5b547c22202d973a46b0dc145315",

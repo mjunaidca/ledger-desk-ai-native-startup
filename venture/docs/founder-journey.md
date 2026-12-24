@@ -867,6 +867,25 @@ Claude's view, from this step's files and messages.
 
 Assumed by Claude: the "Before" column is the state at `67a2ea5`.
 
+## Step 42: The Founder Operating System (24 December 2026)
+
+Claude's view, from this step's files and messages.
+
+| | Before | After |
+| --- | --- | --- |
+| How the founder learns how the company is doing | By asking, or by reading files | A brief of the week's numbers, counted by code, sent to their phone |
+| Who decides what | 291 decisions logged in two weeks, small and large in the same way | Small choices that can be undone in a day go to Claude, with a list every Friday |
+| What happens when someone reports a wrong figure | Judged each time | Severity 1, by a written rule |
+| Whether to go on to Scale | Not asked | Yes, with growth recorded as not met, and back to Launch if nothing works by 30 January 2027 |
+
+**Not changed yet:** no customer, no reply from a stranger, no live time log, and no brief on production.
+
+**In one line (Claude):** the rules are written down now; whether they hold without the founder is not shown yet.
+
+**In my words:**
+
+Assumed by Claude: the "Before" column is the state at `6ecc486`.
+
 ## Step 43: The Worker That Learns (24 December 2026)
 
 Claude's view, from this step's files and messages. Not closed yet.

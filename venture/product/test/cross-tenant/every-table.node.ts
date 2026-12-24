@@ -34,6 +34,8 @@ export const NO_FIRM: Record<string, string> = {
   knowledge_passages: "our expert's approved rules, the same for every firm; the Worker may read them and never write them",
   retention_runs: "each clean-up run: counts of rows by table, no firm and no content; the Worker can't read it",
   report_runs: "each run of our contribution statement: when, by which login, which month; no firm and no content; the Worker can't read it",
+  weekly_briefs: "our own weekly brief: counts and dollars across firms, no firm and no content; the Worker can't read it",
+  weekly_brief_sends: "when each weekly brief was sent: no firm and no content; the Worker can't read it",
   oauthClient: "AI apps' sign-in: the app",
   oauthResource: "AI apps' sign-in: our server",
   oauthClientResource: "AI apps' sign-in: which app may reach which server",
@@ -52,6 +54,7 @@ export const CROSSES: Record<string, string> = {
   firm_eraser: "lists the firms that are leaving (deletion_runs and deletion_steps hold no client data); it reaches a firm's own rows only while erasing that firm",
   usage_reporter: "our own weekly usage and routing report across firms, run by the founder, never by the Worker",
   retention_cleaner: "deletes expired rows of every firm; used only inside retention_run(), and its walls show it expired rows only",
+  brief_reader: "counts for our own weekly brief across firms; used only inside weekly_brief(), which gives back totals and no firm",
   channel_router: "finds which member a WhatsApp or Telegram number belongs to; used only inside channel_link_of()",
 };
 

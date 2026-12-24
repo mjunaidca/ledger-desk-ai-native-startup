@@ -31,6 +31,8 @@ Every table here carries `firm_id` with forced row-level security. The Worker's 
 
 **Added in step 33 (`src/controls/schema.sql`):** `activity_log` (who did what: IDs, fingerprints and role names, never a name or a question), `access_reviews` (each month's list of who can reach what) and `access_review_confirmations` (the owner's yes). Keyed by firm; the app's own role can't read them. They go at the proof stage, with the approvals. `retention_runs` holds only counts of what each clean-up deleted, and names no firm.
 
+**Added in step 42 (`src/brief/schema.sql`), on no real database yet:** `weekly_briefs` (one row for each week: counts and dollars across firms) and `weekly_brief_sends` (when each was sent). No firm and no content, so a firm that leaves has nothing in them to delete.
+
 **Added in step 36 (`src/usage/report-runs.sql`):** `report_runs` (each run of our contribution statement: when, by which login, which month and whether for pilots or rehearsals). No firm and no content, so a firm that leaves has nothing in it to delete.
 
 ## 2. Neon Postgres: messaging

@@ -9,8 +9,9 @@
 | 11:50 | `two-firms-run-1-...json` and `two-firms-run-2-...json`: one dream and one gate for each made-up firm, once with each pair of models. Cost $0.0282 |
 | 11:57:03 | The founder committed the rules: `d8f1e9f`, the same blob `476ad13`, so the text had not changed since it was staged |
 | 11:58:12 | `two-firms-run-3-after-commit.json`: a fresh dream and gate for each firm, Haiku proposing and Sonnet judging. Cost $0.0142. It was the run of record until the code changed (below) |
-| After 12:00 | A review found faults in the learning code, and the fixes changed how it behaves. **Run 3 shows the earlier code, so the run must be repeated.** Not done yet |
+| After 12:00 | A review found faults in the learning code, and the fixes changed how it behaves. **Run 3 shows the earlier code, so the run must be repeated.** Done below |
 | After 12:00 | `guards-broken-second-run.txt`: every guard broken again on the fixed code |
+| 12:23:54 | `two-firms-run-4-after-review.json`: the same run on the fixed code, with the same results. Cost $0.0145. **This is the run of record.** The fixed code was not committed on this Mac when it ran; its `src/learning` folder has Git tree ID `2d071ab8a02a849de957d45dabf971c6fe5ac2ce`, to compare with the commit |
 
 **Out of order:** the step says `learning-rules.md` is committed before the first dream. It was not: the trial and runs 1 and 2 came first. The rules' text has not changed since it was staged, but only the founder's machine shows that, so a reader can't check it. These runs are kept as early evidence and must not be presented as the run after the commit. Run 3 came after the commit, so a reader can check it. It does not undo the order: Claude had already seen these made-up firms' candidates. The learning code itself was not committed yet when run 3 ran; if that code changes, the run must be repeated.
 
