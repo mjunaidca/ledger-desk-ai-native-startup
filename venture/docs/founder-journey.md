@@ -866,3 +866,22 @@ Claude's view, from this step's files and messages.
 *(Picked by me from two options worded by Claude, 24 December 2026.)*
 
 Assumed by Claude: the "Before" column is the state at `67a2ea5`.
+
+## Step 43: The Worker That Learns (24 December 2026)
+
+Claude's view, from this step's files and messages. Not closed yet.
+
+| | Before | After |
+| --- | --- | --- |
+| What a reviewer's correction is worth | It fixes one line, once | It is kept, masked, and three months of the same answer can become a suggestion |
+| Who writes the worker's memory | There was no memory | Only a reviewer's approval, after a gate. The dream can't |
+| What may teach the worker | Not decided | Only a reviewer's own answers. A document, a supplier or a chat counts for nothing |
+| Where a lesson may go | Not decided | The client it came from, and nowhere else |
+
+**Not changed yet:** dreams have run on made-up firms only; it is on no server, there is no page to approve a lesson, and no real client has a month to learn from.
+
+**In one line (Claude):** the worker can now learn, and the work was in deciding what it must not learn from.
+
+**In my words:**
+
+Assumed by Claude: the "Before" column is the state at `d645ba7`.

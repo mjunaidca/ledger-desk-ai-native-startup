@@ -81,6 +81,8 @@ export interface Connection {
   feedback?: FeedbackStore;
   /** Step 31: as in ToolContext. Absent: an answer or a feedback item is refused. */
   clean?: Clean;
+  /** Step 43: approved lessons, shown as a suggestion beside a question about a line. */
+  suggest?: import("../learning/suggest").Suggester;
   /** Step 32: search by meaning in the person's own firm. Absent: search_documents says it cannot search. */
   search?: import("../search/in-worker").Search;
   /** Step 39: the skills this person's AI app may load. Absent: the Skills extension is not offered. */
@@ -182,6 +184,7 @@ async function run(c: Connection, def: ToolDef, args: Record<string, unknown>, j
     ...(c.search ? { search: (f: string, cl: string, q: string, by: string) => c.search!(f, cl, q, { correlationId: job.correlationId, jobKind: "mcp_call" }, by) } : {}),
     viaApp: true,
     ...(c.clean ? { clean: c.clean } : {}),
+    ...(c.suggest ? { suggest: c.suggest } : {}),
     // The same call sent twice is one call: an AI app may send it again when an answer is lost.
     attempt: { id: `mcp-${await hex(JSON.stringify([c.person.userId, def.name, args]))}`, resumed: false },
   }, args);

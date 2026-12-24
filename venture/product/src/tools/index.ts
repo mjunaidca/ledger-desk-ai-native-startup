@@ -27,6 +27,7 @@ import { whatNeedsMe } from "../needs/needs";
 import { explainBalance } from "../prove/explain";
 import { proveMonth } from "../prove/prove";
 import { otherMonth, SLICE_RECONS, type SourceDocument, type Workpaper } from "../prove/types";
+import type { Suggester } from "../learning/suggest";
 import { type Clean, REFUSE_ALL, UNCHECKED } from "../privacy/clean";
 import type { FeedbackStore } from "../feedback/feedback";
 import { sendFeedbackTool } from "./feedback";
@@ -134,6 +135,8 @@ export interface ToolContext {
   startMonth?(clientId: string, month: string): Promise<{ started: true; workflowId: string } | { started: false; reason: string; workflowId?: string }>;
   /** Step 26, item 3: where feedback items are kept, each in the person's own firm. Absent: send_feedback says it cannot keep one. */
   feedback?: FeedbackStore;
+  /** Step 43: approved lessons, shown as a suggestion beside a question about a line. */
+  suggest?: Suggester;
   /** Step 31: hides personal details in words a person typed. Absent: such words are refused, never passed on. */
   clean?: Clean;
   /** Step 32: search by meaning, inside one firm and client. Absent: search_documents says it cannot search. Step 33: `by` is the person asking, for the firm's log. */
@@ -214,7 +217,7 @@ export async function proveAndReport(ctx: ToolContext, args: { clientId: string;
   if (!view.ok) return refused(view);
   const waiting = view.value.proposals.filter((p) => p.state === "PENDING_APPROVAL");
   // Lines in a holding account are asked about. The worker proposes nothing for them by itself.
-  const misfiled = await findMisfiled({ door: ctx.door, store: ctx.store }, ctx.caller, args);
+  const misfiled = await findMisfiled({ door: ctx.door, store: ctx.store, ...(ctx.suggest ? { suggest: ctx.suggest } : {}) }, ctx.caller, args);
   return {
     text: [
       `${plural(proved.workpapers.length, "workpaper")} prepared; ${plural(proved.breaks.length, "balance does", "balances do")} not agree.`,
@@ -394,7 +397,7 @@ export const whatNeedsMeTool = define({
     // The client's own contact hears where the month stands, and no figure or question of the firm's.
     if (hasRole(roles, "client")) return { text: stands, facts: [{ kind: "note", say: stands }] };
     const counts = await seesTotalsOnly(ctx);
-    const r = await whatNeedsMe({ door: ctx.door, store: ctx.store }, ctx.caller, args, counts);
+    const r = await whatNeedsMe({ door: ctx.door, store: ctx.store, ...(ctx.suggest ? { suggest: ctx.suggest } : {}) }, ctx.caller, args, counts);
     if (!r.ok) return refused(r);
     const month: MonthView = capLists({ view: "month", clientId: args.clientId, month: args.month, stage: stage(proposals, workpapers, Boolean(brief), next, ended), ...(next ? { next: next.say } : {}), land: landOn(roles, r.view.counts), roles: [...roles], totalsOnly: counts, asOf: ctx.now().toISOString(), links: 0, ...r.view });
     // Our own chat has no screen. In another company's AI app the month may also show as a screen, which already says all of it.

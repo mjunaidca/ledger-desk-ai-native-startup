@@ -25,6 +25,10 @@ export const WORKER_ROLE_SQL = [
   "GRANT ledger_app TO ledger_worker WITH INHERIT FALSE, SET TRUE",
 ] as const;
 
+/** Step 43: the dream's and the gate's own roles. Neither can write memory, and neither is the app's (src/learning/schema.sql). */
+export type LearningRole = "lesson_dreamer" | "lesson_gate";
+const LEARNING_ROLES: ReadonlySet<string> = new Set<LearningRole>(["lesson_dreamer", "lesson_gate"]);
+
 export interface Meter { transactions: number; queries: number; ms: number; connections?: number }
 
 const FIRM_ID = /^[A-Za-z0-9_-]{1,64}$/;
@@ -38,10 +42,10 @@ const notReached = (e: unknown) => {
  * The first statement of every transaction: the app's role, and the firm and client set for this transaction only.
  * The IDs go into the SQL text (one round trip, not three), so this is where they must be plain.
  */
-export function beginStatement(firmId: string | null, clientId = ""): string {
+export function beginStatement(firmId: string | null, clientId = "", role: "ledger_app" | LearningRole = "ledger_app"): string {
   // Step 28 (A7): checked here as well as in tx() and ledger.tx(), so no path into a transaction can skip it.
   if ((firmId !== null && !FIRM_ID.test(firmId)) || (clientId !== "" && !FIRM_ID.test(clientId))) throw new Error("No transaction: a firm or client ID is not plain letters, digits, dash or underscore.");
-  return `BEGIN; SET LOCAL ROLE ledger_app; SELECT set_config('app.firm_id', '${firmId ?? ""}', true), set_config('app.client_id', '${clientId}', true)`;
+  return `BEGIN; SET LOCAL ROLE ${role}; SELECT set_config('app.firm_id', '${firmId ?? ""}', true), set_config('app.client_id', '${clientId}', true)`;
 }
 
 export interface RecordsConnection extends RecordsSql {
@@ -54,6 +58,8 @@ export interface RecordsConnection extends RecordsSql {
   noFirm<T>(fn: Parameters<RecordsSql["tx"]>[1]): Promise<T>;
   /** Our own ledger, for a client kept there: the same role and turn, with the client set as well as the firm. */
   ledger: LedgerSql;
+  /** Step 43: one transaction as the dream's or the gate's role, for one firm's client. */
+  learning: { tx<T>(role: LearningRole, books: BooksRef, fn: Parameters<RecordsSql["tx"]>[1]): Promise<T> };
   close(): Promise<void>;
 }
 
@@ -76,14 +82,14 @@ export function recordsOver(connectionString: string, meter?: Meter): RecordsCon
   }
 
   /** With no firm, the wall shows the transaction no row of any firm. */
-  async function one<T>(firmId: string | null, fn: Parameters<RecordsSql["tx"]>[1], clientId = ""): Promise<T> {
+  async function one<T>(firmId: string | null, fn: Parameters<RecordsSql["tx"]>[1], clientId = "", role?: LearningRole): Promise<T> {
     const started = Date.now();
     const c = await connected();
     if (meter) meter.transactions += 1;
     const run = async (text: string, params?: unknown[]) => { if (meter) meter.queries += 1; return (await c.query(text, params)).rows; };
     try {
       // One round trip, not three.
-      await run(beginStatement(firmId, clientId));
+      await run(beginStatement(firmId, clientId, role));
       const out = (await fn(run)) as T;
       await run("COMMIT");
       return out;
@@ -97,8 +103,8 @@ export function recordsOver(connectionString: string, meter?: Meter): RecordsCon
     }
   }
 
-  function inTurn<T>(firmId: string | null, fn: Parameters<RecordsSql["tx"]>[1], clientId?: string): Promise<T> {
-    const next = last.then(() => one<T>(firmId, fn, clientId), () => one<T>(firmId, fn, clientId));
+  function inTurn<T>(firmId: string | null, fn: Parameters<RecordsSql["tx"]>[1], clientId?: string, role?: LearningRole): Promise<T> {
+    const next = last.then(() => one<T>(firmId, fn, clientId, role), () => one<T>(firmId, fn, clientId, role));
     last = next.catch(() => undefined);
     return next;
   }
@@ -114,6 +120,13 @@ export function recordsOver(connectionString: string, meter?: Meter): RecordsCon
       tx<T>({ firmId, clientId }: BooksRef, fn: Parameters<RecordsSql["tx"]>[1]): Promise<T> {
         if (![firmId, clientId].every((x) => typeof x === "string" && FIRM_ID.test(x))) return Promise.reject(new Error("No ledger transaction without a firm and a client: the firm or client ID is missing or is not plain letters, digits, dash or underscore."));
         return inTurn<T>(firmId, fn, clientId);
+      },
+    },
+    learning: {
+      tx<T>(role: LearningRole, { firmId, clientId }: BooksRef, fn: Parameters<RecordsSql["tx"]>[1]): Promise<T> {
+        if (!LEARNING_ROLES.has(role)) return Promise.reject(new Error("No learning transaction: this is not the dream's or the gate's role."));
+        if (![firmId, clientId].every((x) => typeof x === "string" && FIRM_ID.test(x))) return Promise.reject(new Error("No learning transaction without a firm and a client."));
+        return inTurn<T>(firmId, fn, clientId, role);
       },
     },
     async close() {

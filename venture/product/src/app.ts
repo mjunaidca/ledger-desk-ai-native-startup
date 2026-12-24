@@ -46,6 +46,7 @@ import { checkedChat } from "./privacy/chat";
 import { cleaner } from "./privacy/clean";
 import { filterFrom } from "./privacy/filter";
 import { postgresFeedback } from "./feedback/postgres-feedback";
+import { suggesterIn } from "./learning/in-worker";
 import { searchIn } from "./search/in-worker";
 import { maskingFor } from "./search/masking";
 import { receiveDocument, startIngest } from "./search/upload";
@@ -182,6 +183,8 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
         const noteAfter = (firmId: string, n: Noted) => activity.note(firmId, n).catch(() => console.error(JSON.stringify({ event: "activity_not_kept", what: n.what })));
         const assigned = (firmId: string, userId: string, clientId: string) => store.assigned(firmId, userId, clientId);
         const coordinator = (firmId: string): Coordinator => env.COORDINATOR.get(env.COORDINATOR.idFromName(`firm:${firmId}`));
+        // Step 43: approved lessons, for a question about a line.
+        const lessons = suggesterIn(env, records, (firmId) => coordinator(firmId));
         // A conversation is about one client's month; the worker binds it to that desk on first use (askAsIn).
         // Step 30: the firm's coordinator notes each conversation first, so a firm that leaves can have every one deleted.
         const chat = async (person: Caller, desk: { clientId: string; month: string }, conversation: string, input: { text: string; requestId: string }) => {
@@ -309,7 +312,7 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
             const books = await door.read({ userId: c.reviewerId, firmId, roles: ["reviewer"], kind: "human" }, { clientId: c.clientId, month: c.month, what: "trial_balance" });
             const accounts = books.ok ? Object.fromEntries((books.value.data as AccountBalance[]).map((a) => [a.account, a.name])) : {};
             // The founder's decision (18 December 2026): a holding account with an open question is not signed; the page shows the questions.
-            const check = await holdingCheck({ door, store }, { userId: c.reviewerId, firmId, roles: ["reviewer"], kind: "human" }, { clientId: c.clientId, month: c.month });
+            const check = await holdingCheck({ door, store, ...(lessons ? { suggest: lessons } : {}) }, { userId: c.reviewerId, firmId, roles: ["reviewer"], kind: "human" }, { clientId: c.clientId, month: c.month });
             const holding = { openQuestions: check.questions, held: [...check.held], notEmpty: check.notEmpty, ...(check.notChecked ? { holdingNotChecked: check.notChecked } : {}) };
             return describeLink(c, { workpapers, proposals, accounts, ...holding, reporters, documents: kept.map((d) => ({ documentId: d.documentId, name: d.name, sha256: d.sha256, from: d.sentBy ? senders.get(d.sentBy)! : null })), ...(said !== undefined ? { said } : {}) });
           },
@@ -363,6 +366,7 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
         clean,
         // Step 32: search by meaning; the walls are set to the firm and client of each call.
         search: searchIn(env, records, (firmId) => coordinator(firmId)),
+        ...(lessons ? { suggest: lessons } : {}),
         skills: skillStore(records),
         // Step 22: the firm is the person's own (the transaction's), the person is the signed-in one.
         sampleMonth: (clientId) => sampleMonth(records, person.firmId, clientId),

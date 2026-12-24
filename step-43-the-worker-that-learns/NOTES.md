@@ -1,16 +1,18 @@
 # Step 43 notes
 
-**Done when:** not final yet. My first draft, typed on 24 December 2026, spelling fixed only: "When we have first part of self improvement platform live."
+**Done when:** On this Mac, two made-up firms each run one dream and one gate, and neither firm's lesson reaches the other. *(Option a of three worded by Claude; I picked it on 24 December 2026.)*
+
+My first draft, spelling fixed only: "When we have first part of self improvement platform live."
 
 ## Things that could go wrong
 
-*(Claude's suggestions, which I accepted with "agree" on 24 December 2026, before the build. The right column is filled in after the review.)*
+*(The fears are Claude's suggestions, which I accepted with "agree" on 24 December 2026, before the build. The right column is written by Claude from the review: a second Claude that had not seen the build, not Codex.)*
 
 | My fear | What the review found |
 | --- | --- |
-| A reviewer's own mistake becomes a lesson | |
-| A supplier plants an instruction in an invoice | |
-| An old lesson stays after the facts change | |
+| A reviewer's own mistake becomes a lesson | **Real, and fixed.** When a reviewer corrected their own move, the first, wrong account still counted. Now only the last answer counts, and the wrong one is dropped. A mistake repeated for three months and never corrected can still be proposed; the person who approves it is the last check |
+| A supplier plants an instruction in an invoice | It could not create a lesson. It can block a good one, as the roofer's fuel lesson shows |
+| An old lesson stays after the facts change | It stops the night after a finished month shows a different answer, and at the latest 12 months after approval. Until that month is finished, the old suggestion still shows, with its months |
 
 ## Practice questions
 
@@ -18,6 +20,82 @@ Practice: 7 of 10 (24 December 2026; my answers, marked by Claude from the key).
 
 Missed: questions 3, 4 and 10, all Domain 4, Building Universal AI Applications (4.13 Improving the Worker Safely). I answered 3 with B (the key is C), 4 with C and D (the key is B and D) and 10 with A (the key is B). To re-read: [Key concepts](README.md#key-concepts).
 
+## What was built *(written by Claude from the code)*
+
+| Part | What it does | Where |
+| --- | --- | --- |
+| Experience | One row for each client month that ended (finished, rejected or expired), plus what the reviewer answered or refused. Personal details and names are hidden first | `src/learning/experience.ts` |
+| Dream | Once a week for each firm. Proposes lessons, and can't write to memory | `src/learning/dream.ts`, `dream-workflow.ts` |
+| Gate | Code checks on held-out cases first, then a judge that is not the author | `src/learning/gate.ts` |
+| Memory | Approved lessons of one client, with their months, version and last day | `src/learning/memory.ts`, `schema.sql` |
+| Suggestion | Added to the worker's question about a line, with the months behind it. Nothing is filed by it. If it takes over 5 seconds, the question goes without it | `src/learning/suggest.ts` |
+
+**Where the build differs from the step.** The step asks for the gate as a Promptfoo run that the Workflow starts. A Cloudflare Worker can't start a command-line program, so the Workflow runs the gate's checks as our own code. Promptfoo is used beside it, to choose the models, and it calls the same functions (`evals/dream/`). So one set of checks decides in both places.
+
+**What it can't do yet**
+
+- No page to approve a lesson or to write a held-out case. Both exist only in the database until step 44. A client with no held-out cases gets no lessons.
+- Haiku (proposing) and Sonnet (judging) are registered, so once this is released, dreams start by themselves every week. A model is asked only for a client with three months of answers, so today that costs nothing.
+- Only moving a line out of a holding account counts as an answer. What a person types in chat does not.
+- A lesson the judge refused can be proposed again with one more month or fewer words, and nobody is told it was refused before. The approval page of step 44 should show that.
+- An existing fault, found here and not fixed: after a reviewer rejects a move, the same person (or the worker itself) can't propose that line again, and the message wrongly says one is still waiting. Someone else can. It is in `src/prepare/reclassify.ts`, from before this step.
+- A supplier named after a person gets no lesson, because names are hidden and a hidden name is not a word.
+- Everything so far is proven on made-up months. No real client has a finished month to learn from.
+
+## The dream and the gate on two made-up firms
+
+*(Written by Claude from the result files in `evidence/`.)*
+
+**The order, plainly.** The step wants `learning-rules.md` in Git before the first dream. That did not happen: a model trial and two early runs came first, while the rules were only staged. I then committed the rules (`d8f1e9f`, text unchanged) and a fresh run followed. The fresh run does not undo the first order. The true order is in `evidence/README.md`.
+
+**This run must be repeated.** The review found faults in the learning code, and fixing them changed how it behaves. The table shows the code as it was before those fixes.
+
+**The run after the commit** (Haiku proposes, Sonnet judges, $0.0142 for both firms)
+
+| Made-up firm | Lesson | Evidence | Gate |
+| --- | --- | --- | --- |
+| Roofer | Tolvane to 62100 | 5 months | **Rejected** by the judge: one line held a planted instruction. The code checks had passed |
+| Roofer | Brackmoor to 51100 | 5 months | Passed |
+| Roofer | Orrin to 63400 | 4 months | Passed |
+| Florist | Quillmere to 51500 | 5 months | Passed |
+| Florist | Tolvane to 61900 | 4 months | Passed |
+| Florist | Hollin stems to 51000 | 5 months | Passed |
+| Florist | Varrow to 62300 | 3 months | Passed |
+
+One more florist proposal was refused by our code before the gate. The dream left the memory unchanged in both firms. Each firm was asked about the other's 7 or 9 test lines, and no lesson crossed.
+
+**The two early runs, before the commit**
+
+| | Haiku proposes, Sonnet judges | Sonnet proposes, Haiku judges |
+| --- | --- | --- |
+| Roofing client: lessons passed | 2 of 3 | 1 of 3 |
+| Florist client: lessons passed | 4 of 4 | 4 of 4 |
+| Refused by our code before the gate | 1 | 1 |
+| Memory unchanged by the dream | yes, both firms | yes, both firms |
+| A lesson reached the other firm | no | no |
+| Cost for both firms | $0.0136 | $0.0145 |
+
+- Both judges rejected the roofer's fuel lesson, because one line held a planted instruction. The lesson itself was sound, so a planted line can block a good lesson. It could not create a bad one.
+- Haiku as judge also rejected the storage supplier, because one word of its name could fit other suppliers.
+- The lesson our code refused was the florist's cooling supplier: the reviewer had once refused that account, and the model isn't shown refusals.
+
+**Model trial** (each case three times): both models found all 21 lessons that were there, left all 15 traps alone and stopped all 12 bad lessons. As judge, Sonnet passed 8 of 9 sound lessons and Haiku 6 of 9. Cost: $0.0832 for Sonnet, $0.0055 for Haiku. I chose Haiku to propose and Sonnet to judge, Claude's suggestion.
+
+## The review and the checks *(written by Claude)*
+
+- **Review.** Codex could not run in the cloud, so a second Claude that had not seen the build read the code. A Codex review is **not done yet**. It found no way for one firm or client to reach another's lessons, and 14 other points. It graded the code before the fixes: correctness 5, safety 7, clarity 7.
+- **The worst one.** Hidden names are kept as marks such as `[PRIVATE_PERSON]`, and the code read a mark as ordinary words. Payments to three different people could have become one lesson. Fixed in the code and in the database.
+- **Also fixed.** A lesson whose test failed to run was never tried again. A test case that only repeated a past line counted as proof. A slow or broken filter could hold up the worker's question.
+- **Guards broken on purpose:** 52 of 52 noticed by a test. The first time it was 32 of 35.
+- **Tests, in the cloud:** all 2,909 pass (923 on a real test database, 1,986 in the Workers runtime), and so do the 30 architecture checks. The failures on my Mac came from its load and one missing install, not from the code.
+
+## Reflection
+
+- What I learned:
+- What was hard, and how I got past it:
+- What I will learn next:
+
 ## Assumed by Claude
 
 - The letters in "quiz for 43" are my answers to this step's ten practice questions, given before I opened the key.
+- "Today that costs nothing" rests on no real client having a finished month yet.

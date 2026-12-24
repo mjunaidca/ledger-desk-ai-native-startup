@@ -83,6 +83,7 @@ describe("setting up a database for step 20", () => {
       "who ran the contribution statement (step 36): added",
       "billing (step 37): added",
       "the firm's skills and who may connect (step 39): added",
+      "the worker that learns (step 43): added",
       made(d, NAMES.worker),
       made(d, NAMES.auth),
     ]);

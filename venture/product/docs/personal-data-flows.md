@@ -81,7 +81,11 @@ Names stay in every flow here, so nothing has to be put back later, and no table
 | The uploaded original of an indexed document, kept unmasked in R2 (`evidence/<firm>/<client>/documents/`): as flow 4's files | Step 32 |
 | A person's search question, sent to the embeddings model (bge-m3 on Cloudflare): **mask all but names** (my choice, 22 December 2026: "hide phones, addresses and account numbers but keep names"); if the filter is down, refuse with the reason | Step 32 |
 | The second check of a search: the cleaned question and up to ten lines (five masked ones from the client's documents, five from our approved rules) go to Claude Haiku 5.5 through our AI Gateway, to say which lines answer. Same cleaning as the row above; if the filter is down, nothing is sent | Step 32 |
-| The worker's memory | Step 43 |
+| The worker's experience (`experience`, `experience_items`): the words of a line a reviewer placed. **Mask, names too** (`names_too`, as the search index): built in step 43, on no server yet. If the filter is down, nothing is kept that night and the next night tries again | Step 43 |
+| The worker's memory (`lesson_candidates`, `memory`): a sentence our own code writes from masked words, an account number and months. Never a model's or a line's own text | Step 43 |
+| The dream and its judge: the masked words and accounts of a client's recent answers go to Claude through our AI Gateway. Haiku 5.5 proposes and Sonnet 5.5 judges (my choice, 24 December 2026). Built, on no server yet; once it is released this is sent once a week, only for a client with three finished months. A hidden name is never read as a word. If the filter is down, no dream starts | Step 43 |
+| A line's words, looked up among a client's lessons (embeddings model, Cloudflare): masked first, names too, and only when that client has a lesson. If the filter is down, the line is asked about without a suggestion | Step 43 |
+| A client's own test cases (`lesson_cases`): a person writes the words, and they are **stored as written**. They are masked, names too, before the gate tries them or a model sees them. If the filter is down, that lesson waits for next week | Step 43 |
 
 Each gets a row and an action before it is built.
 

@@ -8,6 +8,8 @@ export { FirmCoordinator } from "./month/coordinator";
 export { MonthlyClose } from "./month/monthly-close";
 // Step 32: makes an uploaded document searchable, in the background.
 export { DocumentIngest } from "./search/document-ingest";
+// Step 43: a firm's weekly dream, which proposes lessons and tries them on held-out cases.
+export { Dream } from "./learning/dream-workflow";
 // Step 31's privacy filter, in its own container (step 32 puts it on staging).
 export { PrivacyFilter } from "./privacy/filter-container";
 
@@ -23,6 +25,7 @@ import { receiveStripe, runBilling } from "./billing/in-worker";
 import { STRIPE_PATH } from "./billing/webhook";
 import { runControls } from "./controls/run";
 import { runDeletions } from "./deletion/run";
+import { runLearning } from "./learning/in-worker";
 
 export default {
   queue: (batch: MessageBatch<unknown>, env: Env): Promise<void> => consumeMonthEvents(batch, env),
@@ -39,7 +42,12 @@ export default {
           await runControls(env);
         } finally {
           // Step 37: once a day, each firm's charges, bill and credits.
-          await runBilling(env);
+          try {
+            await runBilling(env);
+          } finally {
+            // Step 43: once a day, the ended months' experience, and each firm's dream for the week.
+            await runLearning(env);
+          }
         }
       }
     }

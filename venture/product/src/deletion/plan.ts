@@ -84,6 +84,14 @@ export const CONTENT_STAGE: Record<string, Action> = {
   documents: "delete",
   document_uploads: "delete",
   passages: "delete",
+  // Step 43: what the worker saw and learned about this firm's clients goes with the rest.
+  experience: "delete",
+  experience_items: "delete",
+  dreams: "delete",
+  lesson_candidates: "delete",
+  lesson_cases: "delete",
+  lesson_gate_reports: "delete",
+  memory: "delete",
   // Step 33: who did what, and the owner's access lists: person IDs, client IDs and times, no names and no figures. Kept
   // with the approval proof and deleted with it, 30 days later.
   activity_log: "keep",

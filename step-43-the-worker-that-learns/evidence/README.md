@@ -1,0 +1,21 @@
+# Evidence, in its true order (24 December 2026, UTC)
+
+| Time | What happened |
+| --- | --- |
+| Before the build | The rules were written, accepted by the founder and staged (Git blob `476ad13a50964aace82a5746066be371c52f323f`). **They were not committed** |
+| Before the build | `tests-failing-first.txt`: 37 learning tests, all failing |
+| 11:38 | The founder approved the spend and wrote "commit is later" |
+| About 11:44 | `model-trial-1144utc.json`: the first time any model proposed a lesson. Cost $0.0887 |
+| 11:50 | `two-firms-run-1-...json` and `two-firms-run-2-...json`: one dream and one gate for each made-up firm, once with each pair of models. Cost $0.0282 |
+| 11:57:03 | The founder committed the rules: `d8f1e9f`, the same blob `476ad13`, so the text had not changed since it was staged |
+| 11:58:12 | `two-firms-run-3-after-commit.json`: a fresh dream and gate for each firm, Haiku proposing and Sonnet judging. Cost $0.0142. It was the run of record until the code changed (below) |
+| After 12:00 | A review found faults in the learning code, and the fixes changed how it behaves. **Run 3 shows the earlier code, so the run must be repeated.** Not done yet |
+| After 12:00 | `guards-broken-second-run.txt`: every guard broken again on the fixed code |
+
+**Out of order:** the step says `learning-rules.md` is committed before the first dream. It was not: the trial and runs 1 and 2 came first. The rules' text has not changed since it was staged, but only the founder's machine shows that, so a reader can't check it. These runs are kept as early evidence and must not be presented as the run after the commit. Run 3 came after the commit, so a reader can check it. It does not undo the order: Claude had already seen these made-up firms' candidates. The learning code itself was not committed yet when run 3 ran; if that code changes, the run must be repeated.
+
+`guards-broken-first-run.txt`: 32 of 35 broken guards were noticed by a test. Three were not: one test accepted the wrong error message, one break did not even compile, and one was hidden behind another check. The tests were fixed, and `guards-broken-second-run.txt` shows 52 of 52 noticed.
+
+## Assumed by Claude
+
+- The trial's time is from its results file, which was written at the end of the run (11:46).

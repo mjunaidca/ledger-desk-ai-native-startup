@@ -37,6 +37,7 @@ const NAMING_A_FIRM: Record<string, unknown[]> = {
   notify: [B, { id: "n-1", topic: "close.ready", clientId: CLIENT_1, month: MONTH }],
   resumeMonth: [KEY_B, "u-1"],
   work: [KEY_B, "prepare"],
+  keepExperience: [KEY_B],
   openLink: [KEY_B],
   openPages: [KEY_B],
   decidedPages: [KEY_B],

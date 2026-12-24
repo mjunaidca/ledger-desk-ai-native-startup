@@ -60,6 +60,14 @@ export const PARTS = [
   { name: "billing (step 37)", file: "src/billing/schema.sql", marker: "SELECT CASE WHEN to_regclass('public.billing_dispute_decisions') IS NULL THEN false ELSE has_table_privilege('ledger_app', 'public.billing_dispute_decisions', 'SELECT') END AS there" },
   // Step 39: the firm's own skills and who may connect an AI app. After the activity log, whose kinds it adds to.
   { name: "the firm's skills and who may connect (step 39)", file: "src/skills/schema.sql", marker: "SELECT CASE WHEN to_regprocedure('public.connect_rule_of(text)') IS NULL THEN false ELSE has_function_privilege('ledger_app', 'public.connect_rule_of(text)', 'EXECUTE') END AS there" },
+  // Step 43: experience, candidates, the gate's reports and memory. After the activity log, search and the deletion part, whose functions it uses.
+  { name: "the worker that learns (step 43)", file: "src/learning/schema.sql", marker: "SELECT CASE WHEN to_regprocedure('public.lesson_revoke(text, uuid)') IS NULL THEN false ELSE has_function_privilege('ledger_app', 'public.lesson_revoke(text, uuid)', 'EXECUTE') END AS there" },
+] as const;
+
+/** Step 43: the Worker's login may step into the dream's and the gate's roles too, one at a time, as into the app's. */
+export const LEARNING_ROLES_SQL = [
+  "GRANT lesson_dreamer TO ledger_worker WITH INHERIT FALSE, SET TRUE",
+  "GRANT lesson_gate TO ledger_worker WITH INHERIT FALSE, SET TRUE",
 ] as const;
 
 /**
@@ -110,6 +118,10 @@ export async function setUpDatabase(q: Q, read: (path: string) => string, passwo
     const stmt = (await q("SELECT format(replace($1, '$PASSWORD', '%L'), $2::text) AS s", [create, password]))[0]?.s;
     await q(`${String(stmt)}; ${grant}`);
     report.push(`login ${role}: added`);
+  }
+  // Also for a login made before step 43. Giving a right it already has changes nothing.
+  if ((await q("SELECT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = $1) AS there", [names.worker]))[0]?.there === true) {
+    for (const x of LEARNING_ROLES_SQL) await q(x.replace("ledger_worker", names.worker));
   }
   return report;
 }
