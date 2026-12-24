@@ -800,3 +800,22 @@ Claude's view, from this step's files and messages; confirmed by me on 24 Decemb
 **In my words:** Before this step, a bookkeeper had to write in chat. Now the AI picks from six approved parts, and our server fills in every figure.
 
 Assumed by Claude: the "Before" column is the state at `1a876e1`.
+
+## Step 41: A Repeatable Channel (24 December 2026)
+
+Claude's view, from this step's files and messages.
+
+| | Before | After |
+| --- | --- | --- |
+| What cold email gave us | A sent count and "0 replies" spread over several files | One funnel: 117 owners reached, 0 replies, 0 customers |
+| Whether it is a channel | Not decided | Not repeatable so far |
+| What it cost | Not recorded | About $25 of the founder's time, by their estimate. No cost per customer, because there is no customer |
+| Whether our emails reach an inbox | Never checked | 3 of 3 did, in a mailbox that already knew the sender |
+
+**Not changed yet:** no reply, call or customer from cold email. Every real talk still came from people the founder knows.
+
+**In one line (Claude):** sending can be repeated, and that is not the same as a channel that works.
+
+**In my words:**
+
+Assumed by Claude: the "Before" column is the state at `67a2ea5`.

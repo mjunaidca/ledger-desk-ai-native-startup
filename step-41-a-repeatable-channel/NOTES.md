@@ -6,10 +6,10 @@
 
 *Written by Claude, 24 December 2026.*
 
-We judged cold email on the December sends instead of sending anything new: 117 trades owners reached, 0 replies, 0 customers. I asked whether AI simulations could fill the gap; they are not used anywhere in this step.
+We judged cold email on the December sends and sent nothing new to any firm: 117 trades owners reached, 0 replies, 0 customers. I asked whether AI simulations could fill the gap; they are not used anywhere in this step.
 
 - [The channel](../venture/docs/channel.md)
-- Experiments [01](../venture/evidence/channel/experiment-01.md), [02](../venture/evidence/channel/experiment-02.md), [03](../venture/evidence/channel/experiment-03.md), and [04, planned and not run](../venture/evidence/channel/experiment-04.md)
+- Experiments [01](../venture/evidence/channel/experiment-01.md), [02](../venture/evidence/channel/experiment-02.md), [03](../venture/evidence/channel/experiment-03.md), and [04, three test emails to myself](../venture/evidence/channel/experiment-04.md)
 - [The funnel and cost per customer](../venture/docs/funnel.md)
 
 ## My view of this step
@@ -24,16 +24,41 @@ Missed: 1 (I chose A; the key is B), Domain 7, Unit Economics, Pricing and Growt
 
 ## Where this differs from the step
 
-The step asks for three experiments, each with a hypothesis written before it ran, over four to six weeks. We have two that meet that, B and C, both smaller than planned and sent over two days. Message A's rule came after 39 of its 47 firms had been messaged. The plan for all three was written on 7 December, for step 12, and these pages were written on 24 December. **So the step's first test is not met** until experiment 04 is run with a prediction committed first.
+The step asks for three experiments, each with a hypothesis written before it ran, over four to six weeks. Three had a rule or prediction first: B, C and 04. Each is weak: B and C reached 37 and 33 firms, not 50, and 04 tested delivery to a mailbox that already knew the sender, not whether anyone buys. Message A's rule came after 39 of its 47 firms had been messaged. The plan for all three was written on 7 December, for step 12, and these pages were written on 24 December. It is reported and not counted. All of this ran over days, not weeks.
 
 The step also asks me to commit my channel choice before Claude argues. Claude had already shown me the evidence and two options.
 
+## Grades (24 December 2026)
+
+| Rubric line | Points | Claude | Codex ([its review](evidence/codex-review.md)) | Why, from Claude |
+| --- | --- | --- | --- | --- |
+| Real evidence | 2 | 1.5 | 2 | 132 real firms reached, with a tracker. The 0 replies is the founder's own count |
+| Builds what the step asks | 2 | 1.25 | 1 | Every page exists; follow-ups were never sent and the outreach is paused |
+| Tested and measured | 2 | 0.5 | 0 | Each test with a rule first is weak: two too small, one too easy |
+| Honest reasoning | 1 | 1 | 1 | The gaps are stated where the grader looks |
+| Safety, isolation, privacy and spend | 2 | 1.5 | 1 | Nothing private in Git. On 8 December the 15 practice emails went before a promised page check had finished |
+| NOTES in my own words | 1 | 0.5 | 0 | The reflection is my picks from Claude's wording |
+| **Total** | **10** | **6.25** | **5** | **Below the pass mark of 7** |
+
+**Codex and I disagree on one thing.** I say the step's work was already done. Codex says that is false, because the three experiments were not each planned first and run at full size.
+
 ## Not done yet
 
-- Experiment 04: my prediction is written, the test is not run
-- Independent review and grades
-- What I would do differently, and my three reflection lines
+- A fair repeat of experiment 04, with a new address at another mail provider
+- A real reply, call or customer from this channel
+
+## What I would do differently
+
+*(My pick from options worded by Claude, 24 December 2026.)* I would check that my emails reach the inbox before sending 132 of them.
 
 ## Assumed by Claude
 
 - The founder wants the step written up from what exists, with the gaps shown.
+
+## Reflection
+
+*(My picks from options worded by Claude, built mostly from what I had said, 24 December 2026.)*
+
+- **What I learned:** Sending is easy to repeat, but 132 messages and 0 replies is not a channel. Every real conversation I had came from people I know, not from cold email.
+- **What was hard, and how I got past it:** Getting 0 replies was hard. I reported it as it is instead of filling the gap with AI simulations.
+- **What I will learn next:** By 10 January 2027 I will phone 10 firms from my list and write down what each one says.

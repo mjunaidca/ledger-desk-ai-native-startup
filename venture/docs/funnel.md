@@ -12,7 +12,7 @@
 | Pilot | 0 | None | 0 |
 | Paying | 0 | None | 0 |
 
-One of the 117 was reached by contact form, the rest by email. The practices got a different email with no pass mark set in advance, so they are not one of the experiments.
+One of the 117 was reached by contact form, the rest by email. These are firms, not emails: bounced and repeated sends are not counted. The practices got a different email with no pass mark set in advance, so they are not one of the experiments.
 
 **The leak is at the first stage.** With 0 of 117, the true reply rate is probably below about 2.5 percent (95 percent bound: 1 - 0.05^(1/117)).
 
@@ -37,7 +37,7 @@ So the known spend is about **$25 of time for 0 customers**. It is probably low:
 
 ## Is it repeatable?
 
-**No, on this evidence.** The sending can be repeated; the result was nothing. First check whether the emails reach the inbox ([experiment 04](../evidence/channel/experiment-04.md)). If they do, change the buyer or the channel before writing another message.
+**No, on this evidence.** The sending can be repeated; the result was nothing. Three test emails did reach an inbox, but one that already knew the sender ([experiment 04](../evidence/channel/experiment-04.md)), so whether strangers saw the December emails is still unknown. Before any restart, repeat that check with a new address at another provider. If those arrive too, change the buyer or the channel before writing another message.
 
 ## Assumed by Claude
 
