@@ -32,7 +32,7 @@ Missed: 6, 9 and 10, all Domain 4, objective 4.13, Improving the Worker Safely. 
 | A company's release only on its own jobs | Built and tested, for the firm and for each client |
 | One typed tool that calls no model | Built and tested, **and switched off**. It counts how past lines were filed, and the AI may ask it up to 3 times in a run. I approved its specification, `venture/product/docs/typed-tools/count-filings.md`. It passes its own golden set of known answers without a model (`evidence/count-tool-golden-set.txt`). I decided to leave it off, without the paid comparison |
 | The golden set before and after the worker uses the tool | Not done, and not planned. The worker doesn't use the tool. The comparison's clients all have invented supplier names, which would hide the fault staging showed, and a better one costs up to $3.00. This is a gap against the step, which wants the worker to use its typed tool |
-| `learning-report.md` | Written, and almost every number in it is "not measured yet" |
+| `learning-report.md` | Written. On made-up books it has a before and after for the right account beside a question (0 and 81 of 84 lines) and the cost of three staging months. The autonomy rate and cost on real assignments are "not measured yet". A lesson can't raise that rate today, because it reaches the reviewer and not the AI worker, and the report says why |
 | On staging | Released on 25 December 2026 without the counting tool. **On the third try an approved lesson came back as the right suggestion in the open month** (`evidence/staging-third/README.md`). Everything in it was made up, and the reviewer was a script. **On the last version I approved a lesson with my own passkey and saw it come back on my own screen** (`evidence/staging-try-out/README.md`). The first time the gate refused both proposals (`evidence/staging/README.md`). The second time the gate, the judge and the reviewer said yes, and the release check stopped it (`evidence/staging-second/README.md`) |
 | On production | Live since 25 December 2026, 13:29 UTC: https://ledger-desk-prod.mr-junaid-ca.workers.dev (`evidence/production/README.md`). 84 of 84 checks between firms held. No firm has learning numbers there, so nothing learns yet, and approving a lesson was not tried there |
 
@@ -261,6 +261,14 @@ Get the second review before the first staging try, not after the third.
 
 ## Reflection
 
+- What I learned: The governance so we are allowing to dream and learn in guide flow
+- What was hard, and how I got past it: Too many clicks and bad ui and not knowing and what is actually happening and too many steps
+- What I will learn next: Does it continuously add value dreaming lessons by 10 Jan
+
+*(My own words, 25 December 2026. Claude fixed the spelling only.)*
+
+The three lines I picked earlier:
+
 - What I learned: A test with easy names proves little. Staging found in one try what thousands of tests had missed. And code that works is no reason to switch it on. It has to show that it helps.
 - What was hard, and how I got past it: The first showing failed. We found the cause and fixed it, and didn't make the judge softer.
 - What I will learn next: By 5 January 2027 I will take 20 real-looking bank lines with ordinary shop names and see how many the worker gets right.
@@ -269,6 +277,7 @@ Get the second review before the first staging try, not after the third.
 
 ## Assumed by Claude
 
+- "10 jam" in my reflection means 10 January 2027.
 - My "c looks best now" on 25 December answers what I would do differently.
 - Before production, the look at our screens inside the three AI apps was carried over, not repeated: the four screens are byte for byte the ones already on production (`venture/product/docs/verification/apps-looked.json`).
 - A job is one client's month, as in step 43.
