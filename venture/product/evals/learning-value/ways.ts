@@ -27,15 +27,22 @@ export function plainRule(past: readonly Line[][]): Way {
   };
 }
 
+const bits = (t: string) => { const w = [...new Set(useful(t).filter((x) => x.length > 2))].sort(); return [...w, ...w.flatMap((a, i) => w.slice(i + 1).map((b) => `${a} ${b}`))]; };
 /** Any word or pair of words that went to one account in three months, and never to another. */
 export function wordCounting(past: readonly Line[][]): Way {
-  const bits = (t: string) => { const w = [...new Set(useful(t).filter((x) => x.length > 2))].sort(); return [...w, ...w.flatMap((a, i) => w.slice(i + 1).map((b) => `${a} ${b}`))]; };
   const seen = new Map<string, { accounts: Set<string>; months: Set<number> }>();
   past.forEach((month, m) => month.forEach((l) => bits(l.words).forEach((b) => { const s = seen.get(b) ?? { accounts: new Set(), months: new Set() }; s.accounts.add(l.filed); s.months.add(m); seen.set(b, s); })));
   return (words) => {
     const said = new Set(bits(words).flatMap((b) => { const s = seen.get(b); return s && s.accounts.size === 1 && s.months.size >= MONTHS_NEEDED ? [...s.accounts] : []; }));
     return said.size === 1 ? [...said][0]! : null;
   };
+}
+
+/** Word counting as a proposer: the same finds, put as proposals for the product's checks, the best supported first. */
+export function countedProposals(past: readonly Line[][]): Array<{ match: string[]; account: string }> {
+  const seen = new Map<string, { accounts: Set<string>; months: Set<number> }>();
+  past.forEach((month, m) => month.forEach((l) => bits(l.words).forEach((b) => { const s = seen.get(b) ?? { accounts: new Set(), months: new Set() }; s.accounts.add(l.filed); s.months.add(m); seen.set(b, s); })));
+  return [...seen].filter(([, s]) => s.accounts.size === 1 && s.months.size >= MONTHS_NEEDED).sort((a, b) => b[1].months.size - a[1].months.size || a[0].localeCompare(b[0])).map(([b, s]) => ({ match: b.split(" "), account: [...s.accounts][0]! }));
 }
 
 export const monthName = (m: number) => `2026-0${m}`;
@@ -46,7 +53,7 @@ export function perfectAnswer(c: Client, past: readonly Line[][]): string {
   const months = (l: { match: string[]; account: string }) => past.filter((m) => m.some((x) => x.filed === l.account && l.match.every((w) => wordsOf(x.words).includes(w)))).length;
   return JSON.stringify({ lessons: lessons.sort((a, b) => months(b) - months(a)) });
 }
-const PROPOSALS_READ = 20;
+export const PROPOSALS_READ = 20;
 
 /** The product's evidence check, gate checks and suggestion, with the perfect proposer. A lesson the evidence now speaks against is gone, as in the database. */
 export async function lessons(c: Client, past: readonly Line[][]): Promise<{ way: Way; approved: Lesson[] }> {
