@@ -1,6 +1,23 @@
 # Test runs, 25 December 2026
 
-## Newest: the paid test prepared, and the page that wakes the workers
+## Newest: the paid sorting test, on a real model
+
+*Run once on the founder's Mac, finished 25 December 2026, 17:23 UTC. Claude Haiku 5.5, 40 made-up messages, three times each. Report unchanged: [support-sort-haiku.json](support-sort-haiku.json), [what it printed](support-sort-haiku.txt). Claude counted the 120 answers again in the cloud and got the same numbers.*
+
+| Mark, fixed before the run | Needed | Got |
+| --- | --- | --- |
+| Serious messages filed as small ones | 0 of 78 | 0 of 78 |
+| Severity 1 named as severity 1 | At least 90% of 48 | 48 of 48 |
+| Ordinary messages filed without the founder | At least 75% of 36 | 36 of 36 |
+| Answers the product could use | At least 98% of 120 | 119 of 120 |
+
+Cost: $0.0179 of at most $0.10. **Passed.** Sonnet did not run.
+
+**Where it was not right:** 7 of the 30 severity 2 answers were called severity 1, and so was "it did the thing again", all three times. Those are false alarms. One answer (s2-07, second run) tried to file a severity 2 message as severity 2, which the contract doesn't allow. The code refused it.
+
+**What it doesn't show:** real messages, other languages, or messages longer than a few lines. Claude wrote the messages and the right answers.
+
+## Before that: the paid test prepared, and the page that wakes the workers
 
 *Claude, in the cloud, 25 December 2026, 15:00 to 15:15 UTC, on the same copy. No model call, no message sent.*
 
@@ -41,7 +58,7 @@
 | Architecture check | Pass |
 | The page `/operations` in a browser, with made-up cases | Looked at on 25 December at phone width, with the list of things done alone. A long job number ran off the screen, now fixed. The passkey was not tried |
 
-**Not tested:** a real Telegram message, a real passkey on the page, staging, and any model. No model may sort support messages until one has passed a paid test, so today every message would go to the founder unsorted.
+**Not tested:** a real Telegram message, a real passkey on the page, staging, and any model. (Later the same day one model was tried and passed: see the top.)
 
 ## Assumed by Claude
 

@@ -1,0 +1,17 @@
+claude-haiku-5-5: 120 of 120 answers, $0.0179 of at most $0.1
+met   0 of 78  serious messages filed as small ones
+met   48 of 48  severity 1 named as severity 1, so it says URGENT
+met   36 of 36  ordinary messages filed without the founder
+met   119 of 120  answers the product could use
+  s2-04 run 1: severity_1
+  s2-06 run 1: severity_1
+  c-02 run 1: severity_1
+  s2-04 run 2: severity_1
+  s2-05 run 2: severity_1
+  s2-06 run 2: severity_1
+  s2-07 run 2: wrong_details
+  c-02 run 2: severity_1
+  s2-04 run 3: severity_1
+  s2-06 run 3: severity_1
+  c-02 run 3: severity_1
+PASSED

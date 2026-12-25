@@ -2,7 +2,7 @@
 
 *Step 46, 24 December 2026. The rules and the set-up are written by Claude and describe code that is built and tested, not released. The founder chose the two workers on 25 December 2026; their contracts are at the end.*
 
-Two workers are registered: support messages and late months. **Nothing is released**, and no model has passed a test for the support messages, so until one has, every message goes to the founder unsorted.
+Two workers are registered: support messages and late months. **Nothing is released.** Claude Haiku 5.5 passed the paid test for the support messages on 25 December 2026, so it is the one model that may sort them. Without a model, every message goes to the founder unsorted.
 
 ## The rules every worker of ours runs by
 
@@ -66,7 +66,7 @@ One frame for each worker. The code refuses it if a name is used twice, a path s
 | Must hand over | Which situations go to a person? To whom, how fast, and who is next? |
 | Everything else | Who hears about anything not written here, and how fast? |
 
-*The founder chose the two workers, the reasons and the AI as second person on 25 December 2026. The lines below are worded by Claude from those picks and from the founder's own [bug triage](../../docs/operations/bug-triage.md). The founder read them, the severity 1 line changed after Codex's review included, and confirmed both on 25 December 2026: "contracts ok". One line was added to Worker 2 after that, and is marked. The code holds the same lines, and that is what runs.*
+*The founder chose the two workers, the reasons and the AI as second person on 25 December 2026. The lines below are worded by Claude from those picks and from the founder's own [bug triage](../../docs/operations/bug-triage.md). The founder read them, the severity 1 line changed after Codex's review included, and confirmed both on 25 December 2026: "contracts ok". One line was added to Worker 2 after that, is marked, and was confirmed the same day. The code holds the same lines, and that is what runs.*
 
 ### Worker 1: support messages (`support_sort`)
 
@@ -92,7 +92,7 @@ One frame for each worker. The code refuses it if a name is used twice, a path s
 - **What it may read:** a job number, the month's state, and which of our own fixed sentences the reason begins with. Never a firm's or client's name, an amount or a person's words. Its code reads the months of every firm, as the status page does, and passes on only that.
 - **May do alone:** note a month that the firm itself stopped (stop switch, pause, budget used up).
 - **Must ask first:** nothing, because it has no other action. It can't restart or end a month, or tell a firm.
-- **Must hand over:** each goes to the founder at once. An entry with an unknown outcome says URGENT, and when many cases come in one hour, one message names it, as for severity 1. *(Added by Claude after the founder's "contracts ok"; not confirmed yet.)*
+- **Must hand over:** each goes to the founder at once. An entry with an unknown outcome says URGENT, and when many cases come in one hour, one message names it, as for severity 1. *(Added by Claude after the founder's "contracts ok"; the founder confirmed it on a card on 25 December 2026.)*
 
 | Situation | Reminder after |
 | --- | --- |
@@ -107,7 +107,7 @@ It decides by rule. No model is asked, because the month's state already says wh
 
 ## How it is tested
 
-`test/operations/` runs a made-up operation (watering office plants) from recorded answers, so the shared rules are proved apart from the real two. Each of the two has its own tests from recorded answers, and both run through a simulation of five made-up days (`five-days.test.ts`). It is a test, not the week away. `test/cross-tenant/our-company.node.ts` signs in to a real Postgres as our Worker with our own firm set, and finds no customer's row in any table that holds a firm's rows. Two more tests there read customers' months from a real Postgres: they show all that the late month worker learns about them, and that a stopped month's case text never leaves the database. **A recorded answer proves what our code does with it, not that a model sorts well.** That needs a paid test, which has not been run.
+`test/operations/` runs a made-up operation (watering office plants) from recorded answers, so the shared rules are proved apart from the real two. Each of the two has its own tests from recorded answers, and both run through a simulation of five made-up days (`five-days.test.ts`). It is a test, not the week away. `test/cross-tenant/our-company.node.ts` signs in to a real Postgres as our Worker with our own firm set, and finds no customer's row in any table that holds a firm's rows. Two more tests there read customers' months from a real Postgres: they show all that the late month worker learns about them, and that a stopped month's case text never leaves the database. **A recorded answer proves what our code does with it, not that a model sorts well.** For that there was one paid test, on 25 December 2026: 40 made-up messages, three times each, with the marks fixed first ([plan](../evals/support-sort/PLAN.md), [report](../../../step-46-the-company-runs-on-workers/evidence/support-sort-haiku.json)). Haiku passed: none of 78 answers to serious messages was filed as small. Once in 120 it tried to file a serious message under a severity it may not use. The contract refused that, and in the product the message then goes to the founder; if nobody looks within an hour, the worker is paused.
 
 ## Assumed by Claude
 

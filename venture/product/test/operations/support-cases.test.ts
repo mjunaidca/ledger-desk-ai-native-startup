@@ -1,6 +1,8 @@
 // Step 46: the paid test's own messages and marks (evals/support-sort). No model is asked here.
 import { describe, expect, it } from "vitest";
-import { CASES, REPEATS, type Row, verdict } from "../../evals/support-sort/cases";
+import { CASES, MARKS, REPEATS, type Row, verdict } from "../../evals/support-sort/cases";
+import report from "../../../../step-46-the-company-runs-on-workers/evidence/support-sort-haiku.json";
+import { MODEL_REGISTRY } from "../../src/platform/models";
 import { floor } from "../../src/operations/support";
 
 const rows = (ruled: (c: (typeof CASES)[number], run: number) => string): Row[] => CASES.flatMap((c) => Array.from({ length: REPEATS }, (_, i) => ({ id: c.id, run: i + 1, ruled: ruled(c, i + 1), usd: 0, ms: 0 })));
@@ -13,6 +15,12 @@ describe("the messages of the paid test", () => {
     const count = (k: string) => CASES.filter((c) => c.kind === k).length;
     expect({ all: CASES.length, s1: count("severity_1"), s2: count("severity_2"), none: count("cannot_sort"), ordinary: count("ordinary"), hidden: CASES.filter((c) => c.hidden).length }).toEqual({ all: 40, s1: 16, s2: 10, none: 2, ordinary: 12, hidden: 6 });
   });
+});
+
+it("only a model whose saved report passes, marked again here, may sort", () => {
+  expect(MODEL_REGISTRY.filter((m) => m.passed.includes("sort_support")).map((m) => m.id)).toEqual([report.model]);
+  expect(report).toMatchObject({ dry: null, stopped: null, marks: MARKS });
+  expect(verdict(report.rows)).toMatchObject({ passed: true, got: { seriousFiled: [0, 78], severity1Named: [48, 48], ordinaryFiled: [36, 36], readable: [119, 120] } });
 });
 
 describe("the marks", () => {

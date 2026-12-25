@@ -120,11 +120,11 @@ describe("the model behind it", () => {
   const spend = (over: object = {}) => ({ mayStart: async () => ({ ok: true as const }), recordUsage: vi.fn(async () => ({ allowed: true, month: "2026-12" })), ...over });
   const reply = (over: object = {}) => ({ id: "m1", stop_reason: "end_turn", content: [{ type: "text", text: FILE(4, "idea") }], usage: { input_tokens: 700, output_tokens: 40 }, ...over });
   const setting = (r: object, status = 200) => { const run = vi.fn(async () => Response.json(r, { status })); return { run, env: { AI: { gateway: () => ({ run }), run }, AI_GATEWAY: "g", ANTHROPIC_API_KEY: "test-only", MONTH_MODEL: "live" } as unknown as Env }; };
-  const passed = MODEL_REGISTRY.map((m) => ({ ...m, passed: [...m.passed, ...(m.id === "claude-haiku-5-5" ? (["sort_support"] as const) : [])] }));
+  const passed = MODEL_REGISTRY;
+  const none = MODEL_REGISTRY.map((m) => ({ ...m, passed: m.passed.filter((a) => a !== "sort_support") }));
 
   it("is nobody until one has passed the test for it, so nothing is sent and nothing is spent", () => {
-    expect(MODEL_REGISTRY.filter((m) => m.passed.includes("sort_support"))).toEqual([]);
-    expect(sorterIn(setting(reply()).env, { firmId: "us", spend: spend(), registry: MODEL_REGISTRY, now: () => START })).toBeUndefined();
+    expect(sorterIn(setting(reply()).env, { firmId: "us", spend: spend(), registry: none, now: () => START })).toBeUndefined();
     expect(sorterIn({ ...setting(reply()).env, MONTH_MODEL: "recorded" } as Env, { firmId: "us", spend: spend(), registry: passed, now: () => START })).toBeUndefined();
   });
   it("asks our own firm's budget first", async () => {

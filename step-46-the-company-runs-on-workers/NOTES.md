@@ -12,8 +12,8 @@ Done when: Both workers run a 5 days simulations
 | --- | --- |
 | Bottleneck map | Drafted by Claude ([map](../venture/docs/operations/bottleneck-map.md)); not reviewed by the founder yet |
 | Main decision: which two operations | The founder's, 25 December 2026. First pick all five; Claude argued for two; final pick support messages and late months |
-| The two workers | Built, tested from recorded answers. **Not released, and no model has been tried on the support messages** |
-| Their role contracts | Worded by Claude from the founder's picks, in [internal-workers.md](../venture/product/docs/internal-workers.md). The founder read them and confirmed both on 25 December 2026: "contracts ok". One line was added to Worker 2 afterwards and is not confirmed yet: an entry with an unknown outcome says URGENT |
+| The two workers | Built, tested from recorded answers. Claude Haiku 5.5 passed the paid test of sorting support messages on 25 December 2026 ([result](evidence/test-runs.md)). **Not released** |
+| Their role contracts | Worded by Claude from the founder's picks, in [internal-workers.md](../venture/product/docs/internal-workers.md). The founder read them and confirmed both on 25 December 2026: "contracts ok". One line was added to Worker 2 afterwards, and the founder confirmed it on a card the same day: an entry with an unknown outcome says URGENT |
 | Second person | An AI, by the founder's choice, against Claude's argument. It reminds and pauses, and can't approve. **There is no second human** |
 | Five-day simulation | Run with made-up messages, recorded answers and a sped-up clock ([log](evidence/five-day-simulation.md)). It is not the week away |
 | Week away | Booked for 11 to 15 January 2027. Nothing of it has happened |
@@ -25,7 +25,7 @@ Done when: Both workers run a 5 days simulations
 
 | Worry | What is there against it | What is left |
 | --- | --- | --- |
-| A serious message is sorted as a small one | The worker can't file severity 1 or 2. Our own list of words makes a message serious before any model is asked | A serious message in words the list doesn't know rests on the model, which is not tried yet |
+| A serious message is sorted as a small one | The worker can't file severity 1 or 2. Our own list of words makes a message serious before any model is asked | A serious message in words the list doesn't know rests on the model. In the test it filed none of 78 such answers as small, on 26 made-up messages. Real ones can differ, so the founder's Friday look at the filed list stays |
 | The alert goes out, but nobody answers | Two reminders, then named in the daily line. A worker that went wrong is paused | Nobody else can act. The case waits for the founder |
 | The worker stops, and the silence is taken for a quiet week | One line every day, also when nothing happened. It says since when a worker could not look | Somebody has to notice that the line didn't come |
 | So many alerts that people stop reading them | At most five an hour, then one that says there are more, and one that names every further severity 1. At most three for each case in its first week | In the simulation 18 cases still made 51 messages in five days |
@@ -64,9 +64,10 @@ Done when: Both workers run a 5 days simulations
 | A paused worker would still have asked the model | The pause is checked first, and again right before the model |
 | The record said that the AI let a worker go on, though a person's answer did | It names the person |
 
-**Not fixed, because it can't be shown without a model or a person:**
+**What is left:**
 
-- Once a model is allowed to sort, a serious message in words our list doesn't know could still be filed as a small one. The paid test is ready and has both kinds, with its marks fixed first ([plan](../venture/product/evals/support-sort/PLAN.md)). It has not run.
+- A serious message in words our list doesn't know could still be filed as a small one. The paid test, with its marks fixed first ([plan](../venture/product/evals/support-sort/PLAN.md)), found no such case in 78 answers. It can't show that there will never be one.
+- Once in 120 answers the model tried to file a serious message under a severity it may not use. The code refused it. In the product the message then goes to the founder, and the worker is paused if nobody looks within an hour.
 - The page shows a case's number, not the message itself. The founder reads the message with `scripts/support-inbox.mjs` on the Mac.
 
 ## What this step cost
@@ -75,9 +76,9 @@ Done when: Both workers run a 5 days simulations
 
 | What | Cost | Source |
 | --- | --- | --- |
-| Calls to AI models | $0.00 | None was made: the tests and the simulation use recorded answers ([test runs](evidence/test-runs.md)) |
-| The paid test of sorting messages | Not run. At most $0.60 | [Its plan](../venture/product/evals/support-sort/PLAN.md) |
-| **Recorded in all** | **$0.00** | The sum of the rows above |
+| The paid test of sorting messages | $0.0179 | [Its report](evidence/support-sort-haiku.json), counted from the tokens and the prices in `src/prices.ts`, not from a bill |
+| Other calls to AI models | $0.00 | None was made: the tests and the simulation use recorded answers ([test runs](evidence/test-runs.md)) |
+| **Recorded in all** | **$0.0179** | The sum of the rows above |
 | Building with Claude, and Codex's review | Not recorded | Done inside my subscriptions |
 | Hosting, database and GitHub | Not recorded | Not split by step. Nothing of this step is released |
 

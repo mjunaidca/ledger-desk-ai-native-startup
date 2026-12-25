@@ -1,6 +1,8 @@
 # The paid test: may a model sort the support messages?
 
-*Step 46. Written by Claude on 25 December 2026, before any run. Not run yet, and it needs the founder's yes to the price. The marks below don't change after a run.*
+*Step 46. Written by Claude on 25 December 2026, before any run. The marks below don't change after a run.*
+
+**Result, added after the run:** Claude Haiku 5.5 passed on 25 December 2026, 17:23 UTC, for $0.0179 ([report](../../../../step-46-the-company-runs-on-workers/evidence/support-sort-haiku.json)). Sonnet did not run. The rest of this page is as it was before the run.
 
 **Why:** the support worker is built, but the register of models lets no model do this job. Until one has passed, every message goes to the founder unsorted. That is safe, and it isn't a worker taking work off them.
 
