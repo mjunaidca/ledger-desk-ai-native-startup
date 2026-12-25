@@ -74,6 +74,23 @@ The two older tests passed: 21 of 21 patterns and 15 of 15 traps, and step 43's 
 - **The two older tests are not repeated.** They passed on these same instructions.
 - **It runs once.** If it is unclear again, or "not fixed", the new instructions don't go to staging, and the reason is found before anything else is paid for.
 
+## The second run: fixed
+
+It ran once, on 25 December 2026 at 07:05 UTC, on commit `f6aed6d`. All 12 clients finished, no call failed, and it cost $0.3682. The report is `names-report-2.json`.
+
+| Mark | Old instructions | New | Met? |
+| --- | --- | --- | --- |
+| 1. Ordinary-named suppliers with the right suggestion, at least 80% | 11 of 72 (15.3%) | 66 of 72 (91.7%) | Yes |
+| 2. At least 15 points more | | 76.4 points more | Yes |
+| 3. No more strangers with a wrong suggestion | 4 of 72 | 2 of 72 | Yes |
+| 4. Invented-name suppliers | 12 of 12 | 12 of 12 | Yes |
+
+**What it doesn't fix.**
+
+- **The first AI sometimes ignores the new instruction.** For client 54000 it answered with single words almost throughout and did no better than before: 3 of 6. The other three misses are in 54011 (2) and 54003 (1). In the first run one client of nine went the same way. The judge refused all six lessons behind these misses, so those suppliers get no suggestion rather than a wrong one. Five of the six were a single ordinary word. The sixth, "golden plumbing", was two words of a three-word name.
+- **The judge isn't a sure stop.** In client 54000 it let "lakeside" and "sunset" through and refused "liberty", "valley" and "harbor". Those two lessons gave both of the wrong suggestions to strangers: Lakeside Furniture House and Sunset Paper Works. A reviewer still approves each lesson and each entry.
+- A rule in our code could close both: refuse a lesson of one word when the supplier's lines share more of a name. It isn't built or tested.
+
 ## Assumed by Claude
 
 - The marks are Claude's. The founder may change them before the run, not after.

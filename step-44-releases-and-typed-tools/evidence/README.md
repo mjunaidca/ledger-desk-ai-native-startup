@@ -14,7 +14,8 @@ Everything here comes from made-up firms. All of it ran on a throwaway test data
 | `count-tests-failing-first.txt` | The counting tool's tests against an empty tool: 18 fail, as they should. These were written before the code |
 | `tool-comparison-steps.md` | How the counting tool's comparison would run. **On hold, not run** |
 | `step-43-guards-third-time.txt` | Step 43's guards with the counting tool added: 65 of 65 noticed |
-| `names-test-steps.md` | How the new instructions are tested against the old on ordinary supplier names. The first run was unclear, because it reached its money limit with 9 of 12 clients done |
+| `names-test-steps.md` | How the new instructions are tested against the old on ordinary supplier names. The first run was unclear, because it reached its money limit with 9 of 12 clients done. The second said "fixed" (`venture/product/evals/learning-value/names-report-2.json`) |
+| `staging-second-steps.md` | The second showing on staging, with what counts as a pass. Written before it ran |
 | `names-test/` | The first run's two older tests, both passed. The comparison itself is `venture/product/evals/learning-value/names-report.json` |
 | `staging-steps.md` | How step 44 goes to staging, and how one lesson is shown there. Written before it ran |
 | `staging/` | What happened on staging, 25 December 2026. The release works. **The lesson was not shown:** the gate refused both proposals, one as too general and one for lack of a test case |

@@ -102,7 +102,7 @@ Only after the showing above has passed. The founder's "Done when" asks for it. 
    node -e 'const f=process.argv[1];console.log(parseInt(require("node:crypto").createHash("sha256").update(`${f}|1|close:${f}:mock_sample_2:2026-11`).digest("hex").slice(0,8),16)%10000)' <the founder's staging firm ID>
    ```
 
-2. Steps 5.1, 5.2 and 5.4 on that firm. `staging-lesson.sh` refuses, and changes nothing, if `mock_sample_2`'s month was already opened there. Between 5.2 and 5.4 the founder does the first step below. The learning run costs about one cent.
+2. Steps 5.1, 5.2 (with 0.20 in place of the 1 before the last number) and 5.4 on that firm. `staging-lesson.sh` refuses, and changes nothing, if `mock_sample_2`'s month was already opened there. Between 5.2 and 5.4 the founder does the first step below. The learning run costs about one cent.
 
 **The founder, about five minutes, on `https://ledger-desk-staging.mr-junaid-ca.workers.dev`:**
 
@@ -114,7 +114,7 @@ Only after the showing above has passed. The founder's "Done when" asks for it. 
 
 ## What counts as a pass, written before the second showing
 
-The first showing failed and stays in `staging/`. A second one runs only after the new instructions pass their own test (`names-test-steps.md`), on a fresh made-up firm and after a new release. It goes in `staging-second/`.
+**The steps are in `staging-second-steps.md`.** The first showing failed and stays in `staging/`. A second one runs only after the new instructions pass their own test (`names-test-steps.md`), on a fresh made-up firm and after a new release. It goes in `staging-second/`.
 
 **Pass** needs all of these:
 

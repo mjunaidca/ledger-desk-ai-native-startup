@@ -26,7 +26,7 @@ The rehearsal figure is from `step-36-know-your-numbers/evidence/december-rehear
 | 4, as run 1, after the first review | $0.000866 | $0.013642 | $0.014508 |
 | 5, as run 1, on the code after Codex's review | $0.000822 | $0.011432 | $0.012254 |
 
-From `step-43-the-worker-that-learns/evidence/two-firms-run-1` to `5`. Trying the models before that cost $0.0887 ($0.0832 for Sonnet, $0.0055 for Haiku). In runs 3 to 5, one firm's dream with its three or four gates cost $0.0058 to $0.0087. Building and testing step 44 called no model. Its first showing on staging cost $0.002304, for one made-up firm's dream and one judgement. Both proposals were refused.
+From `step-43-the-worker-that-learns/evidence/two-firms-run-1` to `5`. Trying the models before that cost $0.0887 ($0.0832 for Sonnet, $0.0055 for Haiku). In runs 3 to 5, one firm's dream with its three or four gates cost $0.0058 to $0.0087. Building and testing step 44 called no model. Its first showing on staging cost $0.002304, for one made-up firm's dream and one judgement. Both proposals were refused. Testing the changed instructions then cost $0.7045: $0.3363 for a first run that stopped early and $0.3682 for the second.
 
 ## Did learning pay for itself?
 
