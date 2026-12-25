@@ -22,6 +22,7 @@
     "src/dsor/records/schema.sql": "78ea75ec5b0a5990c2c542f5dd335871d8158536cd7964148f0834f97fab4f44",
     "src/feedback/schema.sql": "e0edd273824064f96b212090ddd752fb5d84beca83c567019ca5ee3bae5f53d7",
     "src/import/schema.sql": "3425801c27bfd88ed76e066bfab0a0cd614fb1dad3a42cd51d355f7b0ed61555",
+    "src/learning/cut-names.sql": "9a110bf35ef98bae1d346c427b605ab21b4b13ca0ff976c83ba1948ca41f9b69",
     "src/learning/schema.sql": "8018012efd2ad2194feb052c938fc00c0d7d9fd37f5547e9c848bca0b649d817",
     "src/platform/api-keys.sql": "d622e808f6c30f13990a8e5f866d27d1e2b663dbfd8e7bb5efb58fc0d2d1b162",
     "src/sample/schema.sql": "ef5eb5738d9507a115005e283d5a84140b2555e904a89cb66a585f91107cfa3f",

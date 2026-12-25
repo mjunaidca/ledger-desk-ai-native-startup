@@ -8,7 +8,7 @@ import { runGate, type GateDeps } from "../../src/learning/gate";
 import { approveLesson, revokeLesson } from "../../src/learning/approve";
 import { findLessons, suggest } from "../../src/learning/memory";
 import { learnThisWeek, waitingForGate } from "../../src/learning/week";
-import { wordsOf } from "../../src/learning/words";
+import { matches, wordsOf } from "../../src/learning/words";
 import { PLANTED, stoppedClean, testClean } from "../privacy/kit";
 import { A, A2, addCase, B, facts, keep, MONTHS, printOf, said, type World, world } from "./kit";
 
@@ -346,6 +346,28 @@ describe("memory: only what passed and a reviewer of that client approved", () =
     await learnt();
     await keep(w, A, facts(A, MONTHS[4], [said("Tolvane Fuel", "61000")]));
     expect(await lessons()).toEqual([]);
+  });
+  it("a name the bank cut short still gets its suggestion, and one that is only alike does not", async () => {
+    await learnt();
+    expect(suggest(await lessons(A, "TOLVANE FUEL"), "TOLVANE FUEL")?.account).toBe("52000");
+    for (const words of ["CARD 4410 TOLVA FUEL MESA AZ", "Tolvanes Fuel"]) expect(suggest(await lessons(A, words), words)?.account, words).toBe("52000");
+    // A cut to three letters, both words cut, or another name: none of them names the supplier for certain.
+    for (const words of ["TOL FUEL", "TOLVA FUELS", "Tolverane Fuel", "Fuel surcharge"]) expect(suggest(await lessons(A, words), words), words).toBeNull();
+  });
+  it("an opposite answer about a name the bank cut short stops the lesson", async () => {
+    await learnt();
+    await keep(w, A, facts(A, MONTHS[4], [said("TOLVA FUEL MESA AZ", "61000")]));
+    expect(await lessons()).toEqual([]);
+  });
+  it("months with the name cut short count as evidence", async () => {
+    for (const [i, words] of ["Tolvane Fuel", "TOLVA FUEL", "TOLVANE FUEL 22"].entries()) await keep(w, A, facts(A, MONTHS[i]!, [said(words, "52000")]));
+    expect((await dream()).candidates).toHaveLength(1);
+  });
+  it("the code and the database agree on names cut short", async () => {
+    for (const [words, match] of [["TOLVA FUEL", ["tolvane", "fuel"]], ["TOLVA FUELS", ["tolvane", "fuel"]], ["TOL FUEL", ["tolvane", "fuel"]], ["Tolvane", ["tolv"]], ["Unit 14421 storage", ["1442", "storage"]], ["Orrin Vale", ["orri", "vale"]], ["[PRIVATE_PERSON] fuel", ["pers", "fuel"]], ["x_y Tolv%", ["tolvane", "x"]], ["", ["fuel"]]] as Array<[string, string[]]>) {
+      const [r] = await w.q("SELECT lesson_matches($1, $2::text[]) AS yes", [words, match]);
+      expect(r!.yes, `${words} / ${match.join(" ")}`).toBe(matches(words, match));
+    }
   });
   it("a lesson stops after its last day", async () => {
     await learnt();

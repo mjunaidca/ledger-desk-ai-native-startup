@@ -15,7 +15,8 @@ import { lessons, monthName, perfectAnswer, plainRule, type Way, wordCounting } 
 
 const CLIENTS = 200;
 const FIRST_SCORED = 4;
-const SEED = { tidy: 43_000, messy: 44_000 } as const;
+/** VALUE_FRESH=1: clients nobody looked at while the fix was made (PLAN-FIX.md). */
+const SEED = process.env.VALUE_FRESH === "1" ? { tidy: 45_000, messy: 46_000 } : { tidy: 43_000, messy: 44_000 };
 const WAYS = ["plain rule", "word counting", "lessons at their best"] as const;
 type Name = (typeof WAYS)[number];
 interface Tally { lines: number; right: number; wrong: number; silent: number }

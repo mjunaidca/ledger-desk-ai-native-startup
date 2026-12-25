@@ -11,9 +11,19 @@ const MONTHS_NEEDED = 3;
 const GENERAL = new Set("payment card purchase store pos debit credit ach withdrawal checkcard visa online transfer bill pay deposit fee".split(" "));
 const useful = (text: string) => wordsOf(text).filter((w) => w.length > 1 && !/\d/.test(w) && !GENERAL.has(w));
 
+/** For the run after the fix: the longest earlier word that this one starts, or that starts it, so the plain ways get the same help with cut names as the lessons. */
+const HELP = process.env.VALUE_CUT_NAMES !== "0";
+function whole(past: readonly Line[][]): (w: string) => string {
+  if (!HELP) return (w) => w;
+  const known = [...new Set(past.flat().flatMap((l) => useful(l.words)))].filter((w) => /^[a-z]{4,}$/.test(w)).sort((a, b) => b.length - a.length);
+  const memo = new Map<string, string>();
+  return (w) => { let k = memo.get(w); if (k === undefined) { k = w.length < 4 ? w : (known.find((x) => x.startsWith(w) || w.startsWith(x)) ?? w); memo.set(w, k); } return k; };
+}
+
 /** Same first two words, same account in each of the last three months that had them. */
 export function plainRule(past: readonly Line[][]): Way {
-  const key = (t: string) => useful(t).slice(0, 2).join(" ");
+  const full = whole(past);
+  const key = (t: string) => useful(t).slice(0, 2).map(full).join(" ");
   const seen = new Map<string, Array<Set<string>>>();
   for (const month of past) {
     const here = new Map<string, Set<string>>();
@@ -27,21 +37,23 @@ export function plainRule(past: readonly Line[][]): Way {
   };
 }
 
-const bits = (t: string) => { const w = [...new Set(useful(t).filter((x) => x.length > 2))].sort(); return [...w, ...w.flatMap((a, i) => w.slice(i + 1).map((b) => `${a} ${b}`))]; };
+const bits = (t: string, full: (w: string) => string) => { const w = [...new Set(useful(t).filter((x) => x.length > 2).map(full))].sort(); return [...w, ...w.flatMap((a, i) => w.slice(i + 1).map((b) => `${a} ${b}`))]; };
 /** Any word or pair of words that went to one account in three months, and never to another. */
 export function wordCounting(past: readonly Line[][]): Way {
+  const full = whole(past);
   const seen = new Map<string, { accounts: Set<string>; months: Set<number> }>();
-  past.forEach((month, m) => month.forEach((l) => bits(l.words).forEach((b) => { const s = seen.get(b) ?? { accounts: new Set(), months: new Set() }; s.accounts.add(l.filed); s.months.add(m); seen.set(b, s); })));
+  past.forEach((month, m) => month.forEach((l) => bits(l.words, full).forEach((b) => { const s = seen.get(b) ?? { accounts: new Set(), months: new Set() }; s.accounts.add(l.filed); s.months.add(m); seen.set(b, s); })));
   return (words) => {
-    const said = new Set(bits(words).flatMap((b) => { const s = seen.get(b); return s && s.accounts.size === 1 && s.months.size >= MONTHS_NEEDED ? [...s.accounts] : []; }));
+    const said = new Set(bits(words, full).flatMap((b) => { const s = seen.get(b); return s && s.accounts.size === 1 && s.months.size >= MONTHS_NEEDED ? [...s.accounts] : []; }));
     return said.size === 1 ? [...said][0]! : null;
   };
 }
 
 /** Word counting as a proposer: the same finds, put as proposals for the product's checks, the best supported first. */
 export function countedProposals(past: readonly Line[][]): Array<{ match: string[]; account: string }> {
+  const full = whole(past);
   const seen = new Map<string, { accounts: Set<string>; months: Set<number> }>();
-  past.forEach((month, m) => month.forEach((l) => bits(l.words).forEach((b) => { const s = seen.get(b) ?? { accounts: new Set(), months: new Set() }; s.accounts.add(l.filed); s.months.add(m); seen.set(b, s); })));
+  past.forEach((month, m) => month.forEach((l) => bits(l.words, full).forEach((b) => { const s = seen.get(b) ?? { accounts: new Set(), months: new Set() }; s.accounts.add(l.filed); s.months.add(m); seen.set(b, s); })));
   return [...seen].filter(([, s]) => s.accounts.size === 1 && s.months.size >= MONTHS_NEEDED).sort((a, b) => b[1].months.size - a[1].months.size || a[0].localeCompare(b[0])).map(([b, s]) => ({ match: b.split(" "), account: [...s.accounts][0]! }));
 }
 

@@ -14,7 +14,8 @@ import { countedProposals, lessons, monthName, perfectAnswer, plainRule, PROPOSA
 
 const CLIENTS = 20;
 const FIRST_SCORED = 4;
-const SEED = { tidy: 43_000, messy: 44_000 } as const;
+/** VALUE_FRESH=1: clients nobody looked at while the fix was made (PLAN-FIX.md). */
+const SEED = process.env.VALUE_FRESH === "1" ? { tidy: 45_000, messy: 46_000 } : { tidy: 43_000, messy: 44_000 };
 const AUTHOR = "claude-haiku-5-5";
 const JUDGE = "claude-sonnet-5-5";
 const AT_ONCE = 5;
