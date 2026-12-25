@@ -76,6 +76,19 @@ The step asks for the half-finished review to be kept in a Durable Object named 
 
 None of my three risks named the money risk Codex found first: a reviewer approving lines they cannot see.
 
+## What this step cost
+
+*(Written by Claude, 25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
+
+| What | Cost | Source |
+| --- | --- | --- |
+| Model calls | No paid model calls | this step's `NOTES.md`, grade table |
+| Other calls to AI models and paid services | Not recorded | Nothing in this step's files gives a figure |
+| Building with Claude, and Codex's reviews | Not recorded | Done inside my subscriptions |
+| Hosting, database and GitHub | Not recorded | Not split by step |
+
+Assumed by Claude for this part: a figure the notes call "about" is kept as written, and a cost that no file records is left as "not recorded".
+
 ## Self-grade against the rubric (Claude's grade, one Gilsdorf round, 15 December 2026, 09:25 UTC, for me to confirm or change)
 
 | Part | Grade | Why |

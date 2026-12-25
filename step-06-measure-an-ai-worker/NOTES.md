@@ -37,6 +37,19 @@ A second, independent Codex review after the fixes graded the step against the r
 - Then we discussed mixing cases and how to make it difficult to solve.
 - Then we chose the model and saw eval results.
 
+## What this step cost
+
+*(Written by Claude, 25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
+
+| What | Cost | Source |
+| --- | --- | --- |
+| All eval runs on both models, with the full rerun after Codex's second review | about $0.70 | this step's `NOTES.md`: "about $0.70 spent across all runs" |
+| **Recorded in all** | **about $0.70** | The row above |
+| Building with Claude, and Codex's reviews | Not recorded | Done inside my subscriptions |
+| Hosting, database and GitHub | Not recorded | Not split by step |
+
+Assumed by Claude for this part: a figure the notes call "about" is kept as written, and a cost that no file records is left as "not recorded".
+
 ## Gilsdorf grades (Claude's, 4 Dec 2026, after three rounds, before Defence 1)
 
 | Area | Round 1 | Round 3 | Evidence |

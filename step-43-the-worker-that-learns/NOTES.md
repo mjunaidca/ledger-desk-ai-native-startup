@@ -148,6 +148,21 @@ One more florist proposal was refused by our code before the gate. The dream lef
 
 Also not built: a recurring way of working drafted as a document for the expert to approve (`venture/ksor/`).
 
+## What this step cost
+
+*(Written by Claude, 25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
+
+| What | Cost | Source |
+| --- | --- | --- |
+| All model runs of the step's learning | $0.158 | this step's `NOTES.md` |
+| The value test | $1.23 | this step's `NOTES.md`, grade table |
+| GitHub's connector check, three runs on 25 December | $1.54 | this step's `NOTES.md`, grade table |
+| **Recorded in all** | **$2.93** | The sum of the rows above |
+| Building with Claude, and Codex's reviews | Not recorded | Done inside my subscriptions |
+| Hosting, database and GitHub | Not recorded | Not split by step |
+
+Assumed by Claude for this part: a figure the notes call "about" is kept as written, and a cost that no file records is left as "not recorded".
+
 ## Self-grade against the rubric
 
 *(Graded by Claude, 25 December 2026, after a lesson was seen on staging. Before that it was 7.)*

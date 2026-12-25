@@ -61,6 +61,18 @@ Saved as work in progress, not tagged. To do before 19 December 2026:
 
 Codex found two things none of my risks covered: targets moving after the results (the Done when and the target profile), and claims without links.
 
+## What this step cost
+
+*(Written by Claude, 25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
+
+| What | Cost | Source |
+| --- | --- | --- |
+| Calls to AI models and other paid services | Not recorded | Nothing in this step's files gives a figure |
+| Building with Claude, and Codex's reviews | Not recorded | Done inside my subscriptions |
+| Hosting, database and GitHub | Not recorded | Not split by step |
+
+Assumed by Claude for this part: a figure the notes call "about" is kept as written, and a cost that no file records is left as "not recorded".
+
 ## Gilsdorf grades (Claude's, 11 December 2026, after the Codex fixes, before my open items)
 
 | Row (SUBMITTING section 9) | Grade | Why |

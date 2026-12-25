@@ -99,6 +99,19 @@ Logged in `venture/evidence/pilots/iteration-log.md`. No real pilot's cycle has 
 
 `venture/evidence/pilots/week-01.md`. Written by Claude at my request, not by me first as the step asks. Its section "What mattered most to me" was worked out together by me and my AI co-founder, and reviewed and approved by me.
 
+## What this step cost
+
+*(Written by Claude, 25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
+
+| What | Cost | Source |
+| --- | --- | --- |
+| Four months on production | $0.149963 | this step's `NOTES.md`, grade table |
+| **Recorded in all** | **$0.149963** | The row above |
+| Building with Claude, and Codex's reviews | Not recorded | Done inside my subscriptions |
+| Hosting, database and GitHub | Not recorded | Not split by step |
+
+Assumed by Claude for this part: a figure the notes call "about" is kept as written, and a cost that no file records is left as "not recorded".
+
 ## Self-grade against the rubric (Claude's, 20 December 2026; round 4, after all three cycles and my approved answers)
 
 Gilsdorf round 1: 4 out of 10. Round 2: 4.5 out of 10. Gilsdorf round 3: 6 out of 10. Gilsdorf round 4: 6.5 out of 10, after I approved the wording of my answers.

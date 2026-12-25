@@ -117,6 +117,19 @@ Cloudflare made `cf` 1.0 its recommended CLI on 8 December 2026, and the academy
   - It is still live. To delete it, run `npx cf workers delete ledger-desk-dev` from `venture/product`; that is my call to make.
 - **Local state moved.** `cf dev` keeps its local Durable Object state in `.cloudflare/state`, not `.wrangler/state`, so conversations stored locally on 8 December under Wrangler are not seen by `cf dev`. They are still in `.wrangler/state`, which nothing deletes.
 
+## What this step cost
+
+*(Written by Claude, 25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
+
+| What | Cost | Source |
+| --- | --- | --- |
+| Three foundations run live, two killed mid-run, and the economy model scored twice | about $0.13 | this step's `NOTES.md`: "About $0.13 spent in all" |
+| **Recorded in all** | **about $0.13** | The row above |
+| Building with Claude, and Codex's reviews | Not recorded | Done inside my subscriptions |
+| Hosting, database and GitHub | Not recorded | Not split by step |
+
+Assumed by Claude for this part: a figure the notes call "about" is kept as written, and a cost that no file records is left as "not recorded".
+
 ## Gilsdorf grades (graded by Claude, 8 December 2026, 10:08 UTC, read and confirmed by me at 10:48 UTC, against SUBMITTING.md section 9)
 
 | Part | Before Codex | Codex | Now | Evidence |

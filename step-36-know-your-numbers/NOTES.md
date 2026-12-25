@@ -70,6 +70,19 @@ Missed: 1 (I chose D; the key is B), 2 (A; D), 5 (D; C), 6 (C; B), 9 (C; D) and 
 
 Start recording minutes worked, ours and the firm's, before building the report. They may be the biggest costs, and the report can't show them.
 
+## What this step cost
+
+*(Written by Claude, 25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
+
+| What | Cost | Source |
+| --- | --- | --- |
+| The bills for 1 to 23 December, the whole account and not this step | Anthropic $13.87, Cloudflare $5.00, Neon $0.00 | `venture/docs/unit-economics.md`, read on the providers' pages on 23 December 2026 |
+| Other calls to AI models and paid services | Not recorded | Nothing in this step's files gives a figure |
+| Building with Claude, and Codex's reviews | Not recorded | Done inside my subscriptions |
+| Hosting, database and GitHub | Not recorded | Not split by step |
+
+Assumed by Claude for this part: a figure the notes call "about" is kept as written, and a cost that no file records is left as "not recorded".
+
 ## Closing interview, 23 December 2026
 
 Claude asked as an investor. The answers are my picks from options worded by Claude. They are the same letters as the example in Claude's message; Claude asked me to check that they are what I think, and I then confirmed all the drafts.

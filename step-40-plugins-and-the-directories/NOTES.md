@@ -47,6 +47,18 @@ Practice: 7 of 11 (1 B, C · 2 D · 3 B · 4 C · 5 D · 6 A · 7 B · 8 A · 9 
 
 Missed, all Domain 4 (4.11): 1 (the answer is A, C), 9 (D), 10 (C) and 11 (A). Re-read Key concepts and What you will build.
 
+## What this step cost
+
+*(Written by Claude, 25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
+
+| What | Cost | Source |
+| --- | --- | --- |
+| Calls to AI models and other paid services | Not recorded | Nothing in this step's files gives a figure |
+| Building with Claude, and Codex's reviews | Not recorded | Done inside my subscriptions |
+| Hosting, database and GitHub | Not recorded | Not split by step |
+
+Assumed by Claude for this part: a figure the notes call "about" is kept as written, and a cost that no file records is left as "not recorded".
+
 ## Closing interview, 25 December 2026
 
 *No real firm has used Ledger Desk, so each answer is a belief.*

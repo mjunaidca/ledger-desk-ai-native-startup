@@ -126,6 +126,18 @@ Codex graded the prop 5 out of 10. It reviewed an earlier version of the page. W
 
 *Re-run by Claude on 25 December 2026, 07:47 UTC, in Claude's cloud shell on commit f09aebf (after the tag, so it is not part of what was tagged):* `node --test venture/prototype/cash-note.test.mjs` 22 of 22 pass (Node 22.24.0); `node venture/prototype/browser-check.mjs` 10 passed, 0 failed. The browser check is still not run on my Mac.
 
+## What this step cost
+
+*(Written by Claude, 25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
+
+| What | Cost | Source |
+| --- | --- | --- |
+| Calls to AI models and other paid services | Not recorded | Nothing in this step's files gives a figure |
+| Building with Claude, and Codex's reviews | Not recorded | Done inside my subscriptions |
+| Hosting, database and GitHub | Not recorded | Not split by step |
+
+Assumed by Claude for this part: a figure the notes call "about" is kept as written, and a cost that no file records is left as "not recorded".
+
 ## Gilsdorf grades (Claude's, 11 December 2026, before the second Codex review)
 
 | Row (SUBMITTING section 9) | Grade | Why |

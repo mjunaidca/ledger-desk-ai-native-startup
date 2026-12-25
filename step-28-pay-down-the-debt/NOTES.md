@@ -63,6 +63,19 @@ Missed: 1, 3 and 10, all Domain 4 (4.14 Production Readiness and Release Gates).
 
 Codex reviewed the step headless and read-only on 21 December 2026 (`codex-review-2026-12-21-run2.md`): **6.5/10**. Its four code findings (A3 log text, A8 reading before refusing, A6 lock changed together with its file, A2 reworded request) were checked against the lines it cited, all held, and all four are fixed with a test that failed first (rows "again, after Codex review" above). Its other two findings were open work at the time (no GitHub run yet; empty NOTES sections), now done or waiting on my words.
 
+## What this step cost
+
+*(Written by Claude, 25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
+
+| What | Cost | Source |
+| --- | --- | --- |
+| The eval, run twice because the first score was not saved | $0.45 | this step's `NOTES.md`, "Spend" |
+| **Recorded in all** | **$0.45** | The row above |
+| Building with Claude, and Codex's reviews | Not recorded | Done inside my subscriptions |
+| Hosting, database and GitHub | Not recorded | Not split by step |
+
+Assumed by Claude for this part: a figure the notes call "about" is kept as written, and a cost that no file records is left as "not recorded".
+
 ## Gilsdorf grades (graded by Claude)
 
 One round, 21 December 2026, against the rubric, after the Codex fixes:

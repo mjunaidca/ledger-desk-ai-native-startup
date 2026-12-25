@@ -41,6 +41,18 @@ Codex also found what I didn't pick: the brief could have been sent twice. That 
 Practice: 10 of 10 (1 B, 2 A, 3 C, 4 C D, 5 D, 6 B, 7 A, 8 B, 9 D, 10 C), answered 24 December 2026, marked by Claude from the README's key
 Missed: none
 
+## What this step cost
+
+*(Written by Claude, 25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
+
+| What | Cost | Source |
+| --- | --- | --- |
+| Calls to AI models and other paid services | Not recorded | Nothing in this step's files gives a figure |
+| Building with Claude, and Codex's reviews | Not recorded | Done inside my subscriptions |
+| Hosting, database and GitHub | Not recorded | Not split by step |
+
+Assumed by Claude for this part: a figure the notes call "about" is kept as written, and a cost that no file records is left as "not recorded".
+
 ## Assumed by Claude
 
 - None.

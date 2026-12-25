@@ -74,6 +74,18 @@ Cloudflare made `cf` 1.0 its recommended CLI on 8 December 2026, and the academy
 - **Nothing broke that worked before.** The 2 Worker tests pass. `test/wall.test.ts` can't run, because `.dev.vars` and the Neon database were deleted at cleanup; it failed the same way before the port. The wall tests' proof is still the final run in `evidence/final-test-run.txt`.
 - **Not done:** no real deploy, because the toolkit Worker was deleted at cleanup. Nothing at Cloudflare or Neon changed.
 
+## What this step cost
+
+*(Written by Claude, 25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
+
+| What | Cost | Source |
+| --- | --- | --- |
+| Cloudflare, Workers Free plan | $0.00 | this step's `NOTES.md`, "Spend" |
+| Neon, Free plan | $0.00 | this step's `NOTES.md`, "Spend" |
+| Claude | Covered by my Max plan; no API key was used | this step's `NOTES.md`, "Spend" |
+
+Assumed by Claude for this part: a figure the notes call "about" is kept as written, and a cost that no file records is left as "not recorded".
+
 ## Gilsdorf grades
 Claude's review and a second, independent review are in `review.md` (both 7.0/10 before my own parts).
 

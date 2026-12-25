@@ -167,6 +167,18 @@ Six problems showed up only live (the stand-in tests had passed):
 
 Still open (leftovers): the cash voice note credits accounts payable (20000), the code's default, not cash; `/link` says "Choose a firm first" until the home page picks the firm; the bot shows `**` marks; the worker reads captions and voice words, not what is inside an image or PDF. Tests after the fixes: 798 Workers and 284 database tests pass in the cloud copy.
 
+## What this step cost
+
+*(Written by Claude, 25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
+
+| What | Cost | Source |
+| --- | --- | --- |
+| Calls to AI models and other paid services | Not recorded | Nothing in this step's files gives a figure |
+| Building with Claude, and Codex's reviews | Not recorded | Done inside my subscriptions |
+| Hosting, database and GitHub | Not recorded | Not split by step |
+
+Assumed by Claude for this part: a figure the notes call "about" is kept as written, and a cost that no file records is left as "not recorded".
+
 ## Independent review and Gilsdorf round (14 December 2026, 15:55 UTC)
 
 A second, separate AI reviewer (a fresh Claude agent; the Codex CLI is not signed in where Claude works) read the code, NOTES and evidence after the live test. **8 of 10, no automatic fail**: evidence 2, builds 1.5 (Mac run not yet done), tested 1.5, honest 1, safety 1.5, own words 0.5. The first review (stage 8l) was 7 of 10.

@@ -56,6 +56,18 @@ That is the 132 in the tracker: 80 on 7 December and 52 on 8 December. Every one
 
 The outreach sheet's own view on 11 December ([screenshot](evidence/lead-status-dashboard-2026-12-11.webp), a claude.ai artifact in my project): 89 of 200 heating and air firms reached, 132 sent, 0 replies and 0 calls booked. It counts the outreach sheet only. The five talks came by warm introduction and are in the repo tracker (L-001 to L-004 and C-001), so its "Interviews held" shows 0. `#REF!` in its next-step column is a formula error in the sheet. Every email sent has its Gmail message ID in the sheet, and the outreach is paused, not stopped: on restart it continues from where it paused (as I reported on 11 December 2026).
 
+## What this step cost
+
+*(Written by Claude, 25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
+
+| What | Cost | Source |
+| --- | --- | --- |
+| Calls to AI models and other paid services | Not recorded | Nothing in this step's files gives a figure |
+| Building with Claude, and Codex's reviews | Not recorded | Done inside my subscriptions |
+| Hosting, database and GitHub | Not recorded | Not split by step |
+
+Assumed by Claude for this part: a figure the notes call "about" is kept as written, and a cost that no file records is left as "not recorded".
+
 ## Gilsdorf grades (11 December 2026, a mid-step check)
 
 | Rubric line (points) | Claude, 08:13 UTC | Codex, 08:29 UTC ([its review](evidence/codex-review-2026-12-11.md)) | Claude, after the fixes | Codex, after the fixes, 08:43 UTC ([its review](evidence/codex-review-2026-12-11-after-fixes.md)) | Claude, after the close and my answers, 11:26 UTC |

@@ -68,6 +68,19 @@ My answers: 1 C, 2 B, 3 A, 4 D, 5 C, 6 A and B, 7 D, 8 B, 9 A, 10 D, 11 left bla
 
 For now I do A and B and C: start from the three questions before writing any tool; test inside ChatGPT on day one, not at the end; write the target scores before the build.
 
+## What this step cost
+
+*(Written by Claude, 25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
+
+| What | Cost | Source |
+| --- | --- | --- |
+| The connector's live runs and tool-choice checks | about $1.80 | this step's `NOTES.md`, grade table: "about $1.80 of the $3 limit" |
+| **Recorded in all** | **about $1.80** | The row above |
+| Building with Claude, and Codex's reviews | Not recorded | Done inside my subscriptions |
+| Hosting, database and GitHub | Not recorded | Not split by step |
+
+Assumed by Claude for this part: a figure the notes call "about" is kept as written, and a cost that no file records is left as "not recorded".
+
 ## Gilsdorf round: self-grade against the rubric (Claude's grade, 15 December 2026, 01:35 UTC, for me to confirm or change)
 
 | Part | Grade | Why |

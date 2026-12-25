@@ -87,6 +87,18 @@ Not taken: after failing test 2 I chose to stop testing and do the whole toolkit
 
 **I start at step:** 1. I do the whole Founder's Toolkit (steps 1 to 6); I can move faster through step 2 because I passed test 5.
 
+## What this step cost
+
+*(Written by Claude, 25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
+
+| What | Cost | Source |
+| --- | --- | --- |
+| Calls to AI models and other paid services | Not recorded | Nothing in this step's files gives a figure |
+| Building with Claude, and Codex's reviews | Not recorded | Done inside my subscriptions |
+| Hosting, database and GitHub | Not recorded | Not split by step |
+
+Assumed by Claude for this part: a figure the notes call "about" is kept as written, and a cost that no file records is left as "not recorded".
+
 ## Assumed by Claude
 
 - 25 December 2026: the line under toolkit test 3 comes from reading the fork's tags that day; nothing else in this file was changed.

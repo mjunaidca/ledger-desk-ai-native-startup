@@ -541,6 +541,19 @@ A second AI has not graded Stages 9 and 10. What is left for 9 or 10 is mine: th
 - **Not done:** my own five-mistakes finding, a second AI's review of Stages 9 and 10, and any deploy (the README does not ask for one).
 - **Five decisions of mine, made in chat on 13 December 2026 after the close:** leftovers 4, 8, 9 and 13 above, each with a row in `venture/docs/decision-log.md`.
 
+## What this step cost
+
+*(Written by Claude, 25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
+
+| What | Cost | Source |
+| --- | --- | --- |
+| Tests | No model call: recorded answers only | this step's `NOTES.md` |
+| Other calls to AI models and paid services | Not recorded | Nothing in this step's files gives a figure |
+| Building with Claude, and Codex's reviews | Not recorded | Done inside my subscriptions |
+| Hosting, database and GitHub | Not recorded | Not split by step |
+
+Assumed by Claude for this part: a figure the notes call "about" is kept as written, and a cost that no file records is left as "not recorded".
+
 ## Assumed by Claude (25 December 2026)
 
 - "Closed" in the table of later steps means the step's own notes and evidence say so and the code on main matches; no test was run again for that table.

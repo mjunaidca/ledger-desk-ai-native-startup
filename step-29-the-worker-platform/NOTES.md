@@ -105,6 +105,19 @@ My answers: 1 B, 2 C, 3 B, 4 A, 5 D, 6 B and D, 7 D, 8 D, 9 D, 10 B, 11 A.
 Practice: 6/11 (scored by Claude from the answer key's letters; question 6 needs both letters right).
 Missed: 3, 5, 7 and 9 (Domain 4, 4.12 Running Workers as a Platform with AI Gateway) and 6 (Domain 4, 4.8 The Product as an MCP Connector).
 
+## What this step cost
+
+*(Written by Claude, 25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
+
+| What | Cost | Source |
+| --- | --- | --- |
+| The step's model calls through the gateway | about $0.78 | this step's `NOTES.md`, grade table: "about $0.78 of the $2 I allowed" |
+| **Recorded in all** | **about $0.78** | The row above |
+| Building with Claude, and Codex's reviews | Not recorded | Done inside my subscriptions |
+| Hosting, database and GitHub | Not recorded | Not split by step |
+
+Assumed by Claude for this part: a figure the notes call "about" is kept as written, and a cost that no file records is left as "not recorded".
+
 ## Gilsdorf grades (graded by Claude)
 
 One round, 21 December 2026, against the rubric, after the Codex fixes and the staging run:

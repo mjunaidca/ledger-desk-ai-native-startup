@@ -23,6 +23,18 @@ Steps 28 to 51 on Ledger Desk while the pilot runs to 31 January 2027 (SUBMITTIN
 Practice: 6/11, answered alone, 19 December 2026.
 Missed: 1, 3, 6, 10, 11 (all Domain 6, 6.2).
 
+## What this step cost
+
+*(Written by Claude, 25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
+
+| What | Cost | Source |
+| --- | --- | --- |
+| Calls to AI models and other paid services | Not recorded | Nothing in this step's files gives a figure |
+| Building with Claude, and Codex's reviews | Not recorded | Done inside my subscriptions |
+| Hosting, database and GitHub | Not recorded | Not split by step |
+
+Assumed by Claude for this part: a figure the notes call "about" is kept as written, and a cost that no file records is left as "not recorded".
+
 ## Gilsdorf grades (graded by Claude)
 
 | Round | Numbers real and against targets set in advance | Case against weighed fairly | Decision follows from the evidence |
