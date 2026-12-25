@@ -2,9 +2,9 @@
 
 *Written up together on 11 December 2026 from what I reported in chat that day. The five sessions were part of the same informal talks as the step 12 interviews, on the evening of 10 December 2026, so the people and the privacy rules are the same as in those files. Consent for the sessions was verbal: each person agreed, in the talk, to be shown the prop and to my writing down what they did without names ("its verbal consent", my answer on 11 December 2026). No session was recorded, and my notes have no exact words, so the quotes below are my report of what was said. Both props use made-up data only.*
 
-**Correction, 25 December 2026** (my answer that day to "did you watch at least two of the five sessions live?": "I sent the link and they told me afterwards"; this paragraph was added by Claude, and everything written on 11 December is kept as it was). None of the five sessions was watched live. I sent each person the link, and what stands under "Did" below is what that person told me afterwards, not something I saw. Every "Did" line is therefore a self-report. My answer named no session, so it is read as all five.
+**Correction, 25 December 2026** (my answer that day to "did you watch at least two of the five sessions live?": "I sent the link and they told me afterwards"; this paragraph was added by Claude, and everything written on 11 December is kept as it was). My two accounts of these sessions differ. On 11 December I said the CAs "just kept watching the screen and quit", which reads as seen. On 25 December I said "I sent the link and they told me afterwards". This is not settled, and I chose on 25 December to leave it so. Because it is not settled, no session is counted as watched live, and each "Did" line below may be what the person told me afterwards. My answer of 25 December named no session.
 
-**What in this file does not agree with that answer, left as written and not reconciled:**
+**What in this file does not agree with the 25 December answer, left as written and not reconciled:**
 
 1. The paragraph above says each person "agreed, in the talk, to be shown the prop", which reads as shown during the talk.
 2. My words of 11 December, "just kept watching the screen and quit", and S-03's line "stared at it, at the Next button and the options", read as things seen.
@@ -65,9 +65,9 @@ Two of the four people in S-02 to S-05 are CA interns (CA finalists), not qualif
 
 Step 14 asks for five sessions with people from the target profile, recorded as behaviour. These are five sessions; none is with an HVAC owner or office manager (my Done when). From 11 December 2026 local accounting firms are one of my target profiles (`venture/docs/discovery/target-profile.md`), decided after these sessions were held. Behaviour is in my notes for all five: S-01 used the navigation easily, and none of the four CAs used the approve page: each looked at it and stopped. Whether these count, and how the step closes, is my decision.
 
-**25 December 2026, after my answer "I sent the link and they told me afterwards":** "recorded as behaviour" here means behaviour as each person reported it afterwards. None was observed. My own decision of 7 December, at least 2 of the 5 watched live (decision log), was not met: 0 of 5.
+**25 December 2026, after my answer "I sent the link and they told me afterwards":** my two accounts differ and are not settled (see the correction at the top), so "recorded as behaviour" can't be taken as behaviour I saw. My own decision of 7 December, at least 2 of the 5 watched live (decision log), is not shown as met: no session is counted as watched.
 
 ## Assumed by Claude
 
-- (25 December 2026) One letter was given for the question, with no session named, so the answer is read as covering all five sessions.
+- (25 December 2026) Neither account is taken as the true one. Counting no session as watched is the cautious reading while the two differ.
 - (25 December 2026) The three points listed as not agreeing are Claude's reading of the 11 December wording; I was not asked about each one.
