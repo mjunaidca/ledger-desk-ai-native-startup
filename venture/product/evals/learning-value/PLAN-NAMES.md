@@ -1,6 +1,6 @@
 # Can the dream name a supplier with an ordinary name? The plan, written before the run
 
-25 December 2026. Not run yet. The founder said yes to at most $0.65 at 06:40 UTC, before the run.
+25 December 2026. The founder said yes to at most $0.65 at 06:40 UTC, before the run. **It ran once, at 06:58 UTC, and its verdict is "unclear".** Everything down to "What it can't show" is as it was before that run. The second run's plan is at the end.
 
 ## Why
 
@@ -47,6 +47,32 @@ Each script stops before a call that could pass its limit.
 ## What it can't show
 
 The names and the books are made up, and simpler than real ones. How often a real reviewer agrees stays unknown.
+
+## The first run: unclear
+
+It stopped at its $0.40 limit with 9 of the 12 clients finished, and the marks call that "unclear". The fault is in the plan and not in the instructions: a judgement cost $0.0022 on average, not $0.0016, and the script also keeps about $0.08 free for the most the next call could cost. So it stopped at $0.3194. The report is `names-report.json` and stays as it is.
+
+What the 9 finished clients showed, which decides nothing by itself:
+
+| | Old instructions | New |
+| --- | --- | --- |
+| Ordinary-named suppliers with the right suggestion | 4 of 54 | 49 of 54 |
+| Strangers given a wrong suggestion | 2 of 54 | 0 of 54 |
+| Invented-name suppliers with the right suggestion | 9 of 9 | 9 of 9 |
+| Lessons the judge refused | 48 | 5 |
+
+All five refusals under the new instructions are single ordinary words again, such as "heritage". Four of them are for one client. So the first AI doesn't always follow the new instruction, and the judge still stops it when it doesn't.
+
+The two older tests passed: 21 of 21 patterns and 15 of 15 traps, and step 43's two made-up firms with 6 of 7 lessons through the gate. A third count in the model test, "proposes only what the evidence supports", was 3 of 6. It was 3 of 6 in step 43's trial too, for both models, on the same client. Our evidence check refuses the extra proposal both times. All three reports together cost $0.3363.
+
+## The second run, written before it runs
+
+- **12 new made-up clients** (seeds 54000 on), again half tidy and half messy. Nobody has looked at them.
+- **The same** instructions, models, checks and scoring as the first run. Nothing was changed after seeing its results.
+- **The same four marks.** Its verdict stands alone: the first run's 9 clients are not added to it.
+- **At most $0.60,** which the founder allowed at 06:59 UTC. The dearest finished client cost $0.033, so 12 as dear cost $0.40, and with the $0.08 kept free that is $0.48. Claude expects about $0.35.
+- **The two older tests are not repeated.** They passed on these same instructions.
+- **It runs once.** If it is unclear again, or "not fixed", the new instructions don't go to staging, and the reason is found before anything else is paid for.
 
 ## Assumed by Claude
 

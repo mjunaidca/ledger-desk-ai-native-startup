@@ -1,6 +1,6 @@
 // Step 44: does the dream name a supplier that has an ordinary name? The instructions before and after the fix, on made-up clients
 // nobody has looked at, with the product's own evidence check, test cases, judge and suggestion. PLAN-NAMES.md holds the marks.
-//   DREAM_MAX_USD=0.40 VALUE_REPORT=<new file> npx vitest run --config evals/learning-value/names.config.ts     needs ANTHROPIC_API_KEY
+//   DREAM_MAX_USD=0.60 VALUE_REPORT=<new file> npx vitest run --config evals/learning-value/names.config.ts     needs ANTHROPIC_API_KEY
 //   DREAM_DRY=1 DREAM_MAX_USD=1 VALUE_REPORT=<new file> ...                                                     asks no model
 import { existsSync, writeFileSync } from "node:fs";
 import { expect, it } from "vitest";
@@ -14,8 +14,8 @@ import { PROMPT_BEFORE } from "./prompt-before";
 
 const CLIENTS = 12;
 const DRY = process.env.DREAM_DRY === "1";
-/** Nobody has looked at these. The dry run has clients of its own. */
-const SEED = DRY ? 93_000 : 53_000;
+/** Nobody has looked at these. The dry run has clients of its own. The first run used 53000 on and is never run again. */
+const SEED = DRY ? 93_000 : 54_000;
 const AUTHOR = "claude-haiku-5-5";
 const JUDGE = "claude-sonnet-5-5";
 const WAYS = ["before", "after"] as const;
