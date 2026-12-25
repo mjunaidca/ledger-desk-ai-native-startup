@@ -1,0 +1,29 @@
+The weekly brief's first scheduled run, 25 December 2026 (UTC), on staging. Read at 03:07 from staging's database, read only.
+
+03:00     the daily schedule (08:00 in Karachi)
+03:01:13  the brief for 14 to 20 December is made; the send is claimed (try 1, "sending")
+03:01:14  Telegram accepted it (try 1 ended as "sent")
+
+Nobody started it. What was sent, after a first line saying "TEST COPY. Every firm in it is made up.":
+
+Ledger Desk, week of 2026-12-14 to 2026-12-20
+
+Moved most: there is no brief for the week before to compare with
+Over a limit: 
+- Months: 4 stopped (runbook, incident 1)
+- Months: 4 not with a person within the promised 4 hours
+
+Activated firms so far: 5
+Client months signed: 6
+With a person within 4 hours: 9 of 13 started
+AI cost per signed month: $0.0248
+Accepted without correction: no entry was decided
+Contribution per month: not measured, because nobody records support minutes yet
+
+Cold email, counted by hand on 2026-12-24: 117 reached, 0 replied, 0 calls, 0 pilots, 0 paying
+Left out: 0 rehearsal firms, and our own sample clients
+
+Not shown here: that the founder saw it on their phone. "Sent" means Telegram accepted it. As of 25 December 2026 the founder has not checked, and chose not to test Telegram for now.
+
+Assumed by Claude:
+- The first line is taken from the code; the database keeps the words without it.
