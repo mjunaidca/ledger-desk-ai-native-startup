@@ -47,7 +47,9 @@ Every proposal goes through the same checks as today: three agreeing months, the
 
 Before it goes live, three ways run on made-up clients nobody has looked at, behind the same checks: the AI with the tool, the AI alone, and counting alone. The marks are saved before the run. It also counts how often the AI skips the tool.
 
-The marks are in `evals/learning-value/PLAN-TOOL.md`, written before the run.
+The marks are in `evals/learning-value/PLAN-TOOL.md`, written before the run. **On 25 December 2026 the founder decided to leave the tool off without that comparison.**
+
+**Its own golden set** is in `evals/count-filings/`: the suppliers and traps of step 43's trial, which are older than the tool, and six questions worked out by hand. It runs in Promptfoo, calls no model and needs no key. All 20 checks pass, each run twice, and it fails when the tool counts two months as enough or ignores another account. It shows that the counts are right, not that they help the AI.
 
 ## Claude's picks, not confirmed by the founder yet
 

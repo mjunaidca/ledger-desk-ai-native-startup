@@ -50,7 +50,7 @@ One of five parts has a number, so there is no answer yet.
 | --- | --- | --- |
 | Autonomy rate and cost before | The weekly report (`scripts/weekly-report.sh`) over real months, before the first release | A pilot firm's finished months |
 | The same after a release | The canary's own comparison: `zsh scripts/release.sh status <firm ID>` | A lesson, so at least three finished months of one client, and then the founder's number of jobs on each side |
-| The same after the typed tool | The golden set before and after, then the weekly report | The comparison in `evals/learning-value/PLAN-TOOL.md` (on hold, with the reason in that file), and then the tool in use |
+| The same after the typed tool | The golden set before and after, then the weekly report | A new comparison with ordinary supplier names, and then the tool in use. The founder decided on 25 December 2026 to leave the tool off, so neither is planned |
 
 **How long a canary takes.** At a share of one job in ten, 3 jobs on the new release need about 30 client months. A firm with 10 clients gets there in about 3 months, and a firm with one client in about 30. This is arithmetic, not a measurement. It is also why a release belongs to a firm and not to one client.
 

@@ -907,7 +907,7 @@ Assumed by Claude: the "Before" column is the state at `d645ba7`.
 
 ## Step 44: Releases and Typed Tools (24 December 2026)
 
-Claude's view, from this step's files. Not closed yet.
+Claude's view, from this step's files, last changed on 25 December 2026. Not closed yet.
 
 | | Before | After |
 | --- | --- | --- |
@@ -915,8 +915,10 @@ Claude's view, from this step's files. Not closed yet.
 | How a bad lesson is noticed | A finished month shows a different answer | Also by comparing a share of jobs with the rest |
 | Going back | Take lessons back one by one | One command, or by itself when a stop rule holds |
 | What learning may cost | No limit of its own | A monthly budget, and nothing is spent until the founder sets it |
+| Who does the counting | Only the AI | Plain code can too. It is built and switched off, by the founder's choice |
+| What our tests were like | Suppliers with invented names, which one word can name | Ordinary names too, after staging showed what the tests had hidden |
 
-**Not changed yet:** no typed tool, no numbers set, no real client's month, and it is on no server.
+**Not changed yet:** the counting tool is not in use, no real firm has a learning budget set, no real client has a month to learn from, and no lesson has been seen working on staging.
 
 **In one line (Claude):** the worker can now be wrong in a small place first, and most of what would prove it helps is not measured yet.
 

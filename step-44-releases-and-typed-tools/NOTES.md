@@ -29,8 +29,8 @@ Practice: 7 of 10 (25 December 2026; my answers, marked by Claude from the key).
 | No release promoted that fails step 31's planted details | Built and tested |
 | A learning budget with stop rules | Built and tested. I set $1.50 for each firm a month, and a trial on 1 job in 10. The other numbers are Claude's picks and I haven't confirmed them. No firm has any numbers set yet, so nothing dreams |
 | A company's release only on its own jobs | Built and tested, for the firm and for each client |
-| One typed tool that calls no model | Built and tested, **and switched off**. It counts how past lines were filed, and the AI may ask it up to 3 times in a run. I approved its specification, `venture/product/docs/typed-tools/count-filings.md`. It goes on only if it helps the AI in a comparison, which hasn't run and is on hold |
-| The golden set before and after | Not done yet. The plan is written (`venture/product/evals/learning-value/PLAN-TOOL.md`) and I said yes to at most $2.10, but it is on hold: its clients all have invented supplier names, which would hide the fault staging showed |
+| One typed tool that calls no model | Built and tested, **and switched off**. It counts how past lines were filed, and the AI may ask it up to 3 times in a run. I approved its specification, `venture/product/docs/typed-tools/count-filings.md`. It passes its own golden set of known answers without a model (`evidence/count-tool-golden-set.txt`). I decided to leave it off, without the paid comparison |
+| The golden set before and after the worker uses the tool | Not done, and not planned. The worker doesn't use the tool. The comparison's clients all have invented supplier names, which would hide the fault staging showed, and a better one costs up to $3.00. This is a gap against the step, which wants the worker to use its typed tool |
 | `learning-report.md` | Written, and almost every number in it is "not measured yet" |
 | On staging | Released on 25 December 2026 without the counting tool. **No lesson has been seen working there yet**: the gate refused both proposals (`evidence/staging/README.md`) |
 | On production | Not yet |

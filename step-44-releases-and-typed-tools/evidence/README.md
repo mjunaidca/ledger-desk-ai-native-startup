@@ -15,6 +15,7 @@ Everything here comes from made-up firms. All of it ran on a throwaway test data
 | `tool-comparison-steps.md` | How the counting tool's comparison would run. **On hold, not run** |
 | `step-43-guards-third-time.txt` | Step 43's guards with the counting tool added: 65 of 65 noticed |
 | `names-test-steps.md` | How the new instructions are tested against the old on ordinary supplier names. The first run was unclear, because it reached its money limit with 9 of 12 clients done. The second said "fixed" (`venture/product/evals/learning-value/names-report-2.json`) |
+| `count-tool-golden-set.txt` | The counting tool's own golden set in Promptfoo, with no model and no key, and the same set with the tool broken in two ways |
 | `whole-name-tests-failing-first.txt` | The rule for one-word names: 6 of its first 11 tests fail before it is written |
 | `whole-name-replay.txt` | The rule tried on the answers saved by both names tests and by step 43's value test. No model was asked |
 | `guards-whole-name.txt` | Each guard of that rule broken on purpose |

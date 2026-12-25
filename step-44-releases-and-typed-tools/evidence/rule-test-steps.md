@@ -1,6 +1,6 @@
 # How the test of the one-word rule runs
 
-Written by Claude on 25 December 2026. **Not run yet. It spends the founder's money, $0.50 at most, and needs their yes first.** The marks are in `venture/product/evals/learning-value/PLAN-RULE.md` and were pushed before the run. It touches no server and no live database, and every client is made up.
+Written by Claude on 25 December 2026. **Not run yet. It spends the founder's money, $0.50 at most, which they allowed at 07:23 UTC.** The marks are in `venture/product/evals/learning-value/PLAN-RULE.md` and were pushed before the run. It touches no server and no live database, and every client is made up.
 
 From `venture/product` on the founder's Mac, in `zsh`, on the commit that holds this file. The key is read from `.dev.vars` and is not shown.
 

@@ -17,6 +17,7 @@
 | 2026-12-25 | Before spending anything, the comparison ran against a stand-in for the AI on this machine. It showed that the questions, the limit of three and the money limit all work, so the paid run shouldn't be lost to a fault in the script. | |
 | 2026-12-25 | On staging the gate refused both lessons. One of our instructions asks for the fewest words, and another refuses words that are too general. All our test suppliers had invented names, so no test could show that the two disagree. | |
 | 2026-12-25 | The first idea for one-word lessons was to refuse them. Trying it for free on saved answers showed it would stop 2 wrong suggestions and lose 21 right ones. Reading the whole name off the lines stops the same 2 and loses none there. | |
+| 2026-12-25 | Reading the step's own checklist before closing showed a missing piece: the typed tool had unit tests but no Promptfoo golden set. It cost nothing to add, because the tool calls no model. | |
 
 ## Assumed by Claude
 

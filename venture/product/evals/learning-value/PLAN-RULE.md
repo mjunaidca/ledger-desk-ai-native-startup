@@ -1,6 +1,6 @@
 # Does reading the whole name help, with a real judge? The plan, written before the run
 
-25 December 2026. **Not run yet, and not paid for.** It needs the founder's yes to at most $0.50.
+25 December 2026. **Not run yet.** The founder said yes to at most $0.50 at 07:23 UTC, after these marks were pushed.
 
 ## Why
 
