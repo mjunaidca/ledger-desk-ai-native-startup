@@ -25,7 +25,7 @@ export interface DeliveryDeps {
   markSent(outboxId: string): Promise<boolean>;
 }
 
-/** Some rows still wait. The name and code reach the queue's log line, which leaves this message out (causeOf in events.ts). */
+/** Some rows still wait. The name and code reach the queue's log line, which leaves this message out (errorKind in privacy/clean.ts). */
 class StillWaiting extends Error {
   constructor(name: "NotDelivered" | "NotMarkedSent", cause: unknown, message: string) {
     super(message);

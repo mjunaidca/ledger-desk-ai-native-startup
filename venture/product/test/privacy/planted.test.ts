@@ -149,6 +149,14 @@ describe("planted details never go on", () => {
     none(lines, [PLANTED.person]);
     expect(errorKind(Object.assign(new Error(NOTE), { code: "23505" }))).toBe("Error 23505");
   });
+  it("flow 12: a word in an error's name or code reaches our log only when it is on our list of kinds", () => {
+    const kind = (name: string, code?: string) => errorKind(Object.assign(new Error(NOTE), { name, code }));
+    expect(kind("NeonDbError", "40001")).toBe("NeonDbError 40001");
+    expect(kind("Quillbeck", "Fennimarsh")).toBe("unlisted error, unlisted code");
+    expect(kind("Error", "OspreyVault5518")).toBe("Error, unlisted code");
+    expect(kind("Quillbeck")).toBe("unlisted error");
+    expect([errorKind("Quillbeck"), errorKind(undefined)]).toEqual(["Error", "Error"]);
+  });
 });
 
 describe("the filter is stopped: each path refuses and says why", () => {

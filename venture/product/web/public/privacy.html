@@ -30,7 +30,7 @@
 <p>Ledger Desk keeps what your reviewers answer when they correct a line. From those answers it can propose a short lesson for that client. A lesson is used only after a person at your firm approves it, only for that client, and never for another firm.</p>
 <h2>Who else handles it</h2>
 <ul>
-<li><strong>Cloudflare</strong> runs the service and keeps its files, conversations and logs. It also runs two AI models for us: one turns a voice note into words, and one lets documents and rules be searched by meaning. Every request to an AI model passes through Cloudflare's AI Gateway, which is set to keep no copy of the words.</li>
+<li><strong>Cloudflare</strong> runs the service and keeps its files, conversations and logs. It also runs two AI models for us: one turns a voice note into words, and one lets documents, our rules and a client's lessons be searched by meaning. Every request to Claude and to these two models passes through Cloudflare's AI Gateway, which is set to keep no copy of the words. A third model looks for personal details to hide. It runs inside our own service on Cloudflare, not through that gateway, and it misses some.</li>
 <li><strong>Neon</strong> runs the database.</li>
 <li><strong>Anthropic</strong> provides the Claude models that read and draft, through our own account and Cloudflare's AI Gateway.</li>
 <li><strong>Anthropic (Claude) or OpenAI (ChatGPT)</strong>, when you use Ledger Desk inside their app. What our tools return is shown there and kept under your own account and settings with them.</li>

@@ -361,6 +361,55 @@ describe("memory: only what passed and a reviewer of that client approved", () =
     await expect(approveLesson({ sql: w.sql, clean: testClean, embedder: testEmbedder() }, A, { candidateId: candidates[0]!, by: "rev-learn-a" })).rejects.toThrow(/now shows the opposite/);
     expect(await count("memory")).toBe(0);
   });
+  // Codex's second look, 25 December 2026: the yes was refused, but only after the lesson's words had gone to the embeddings model.
+  describe("a lesson that may not be kept is never sent to the embeddings model", () => {
+    const sees: Clean = cleaner(async (text) => { const start = text.startsWith("Lines that name") ? text.indexOf("tolvane") : -1; return start < 0 ? [] : [{ label: "private_person", start, end: start + 7 }]; });
+    const watched = () => {
+      const sent: string[] = [];
+      const approve = (candidateId: string, clean = testClean) => approveLesson({ sql: w.sql, clean, embedder: { ...testEmbedder(), embed: async (t) => { sent.push(...t); return testEmbedder().embed(t); } } }, A, { candidateId, by: "rev-learn-a" });
+      return { sent, approve };
+    };
+    const passed = async () => {
+      await fuelMonths();
+      await heldOut();
+      const id = (await dream()).candidates[0]!;
+      expect((await gate(id)).result).toBe("passed");
+      return id;
+    };
+    it("the test before the yes finds a name in it", async () => {
+      const { sent, approve } = watched();
+      const id = await passed();
+      await addCase(w, A, "h9", "held_out", "other", "Quillmere Paper 2", null);
+      await expect(approve(id, sees)).rejects.toThrow(/LESSON_NOT_PASSED/);
+      expect([sent, await count("memory")]).toEqual([[], 0]);
+    });
+    it("its pass still holds, and today's filter finds a name the older one missed", async () => {
+      const { sent, approve } = watched();
+      await expect(approve(await passed(), sees)).rejects.toThrow(/LESSON_UNCLEAN/);
+      expect([sent, await count("memory")]).toEqual([[], 0]);
+    });
+    it("the filter is down", async () => {
+      const { sent, approve } = watched();
+      await expect(approve(await passed(), stoppedClean)).rejects.toThrow();
+      expect([sent, await count("memory")]).toEqual([[], 0]);
+    });
+    it("it was never tested, or it is known already, also when it was taken back", async () => {
+      const { sent, approve } = watched();
+      await fuelMonths();
+      await expect(approve((await dream()).candidates[0]!)).rejects.toThrow(/LESSON_NOT_PASSED/);
+      await heldOut();
+      const id = (await w.q("SELECT candidate_id::text AS id FROM lesson_candidates"))[0]!.id as string;
+      expect((await gate(id)).result).toBe("passed");
+      const memoryId = await approve(id);
+      expect(sent).toHaveLength(1);
+      expect(await approve(id)).toBe(memoryId);
+      // It is in use, so it is not tried again beside itself either.
+      expect(await count("lesson_gate_reports")).toBe(1);
+      await revokeLesson({ sql: w.sql }, A, { memoryId, by: "rev-learn-a" });
+      await expect(approve(id)).rejects.toThrow(/LESSON_REVOKED/);
+      expect(sent).toHaveLength(1);
+    });
+  });
   it("a lesson stops by itself when a reviewer later answers the opposite", async () => {
     await learnt();
     await keep(w, A, facts(A, MONTHS[4], [said("Tolvane Fuel", "61000")]));

@@ -88,8 +88,12 @@ describe("one firm's check", () => {
       current: async (m) => m,
       workflow: async (id) => { if (id !== "w2") throw Object.assign(new Error("a customer's row"), { name: "NeonDbError", code: "23505" }); return "errored"; },
     });
-    // The kind of error is told, by name and code, and never its message.
+    // The kind of error is told, by name and code, and never its message. The queue's own line keeps only this error's name, so the kinds are logged here.
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
     await expect(checkFirm(d)).rejects.toThrow(/1 of 2.*Kinds of error: NeonDbError 23505\.$/);
+    const said = warn.mock.calls.flat().join(" ");
+    warn.mockRestore();
+    expect(JSON.parse(said)).toEqual({ event: "months_not_checked", failed: 1, months: 2, error: "NeonDbError 23505" });
     expect(recorded).toEqual([expect.objectContaining({ what: "workflow_ended", clientId: "client-2" })]);
   });
   it("a web event that was accepted and never reached the case file", async () => {
@@ -195,7 +199,7 @@ describe("the schedule of the check", () => {
   it("queues one message for each firm, a hundred at a time, and one lost batch does not stop the rest", async () => {
     const firms = Array.from({ length: 230 }, (_, i) => `firm-${i}`);
     const sizes: number[] = [];
-    await expect(queueChecks({ firmIds: async () => firms, send: async (m) => { sizes.push(m.length); if (sizes.length === 2) throw Object.assign(new Error("lost"), { name: "QueueError" }); } })).rejects.toThrow(/100 of 230.*Kinds of error: QueueError\.$/);
+    await expect(queueChecks({ firmIds: async () => firms, send: async (m) => { sizes.push(m.length); if (sizes.length === 2) throw Object.assign(new Error("lost"), { name: "TimeoutError" }); } })).rejects.toThrow(/100 of 230.*Kinds of error: TimeoutError\.$/);
     expect(sizes).toEqual([100, 100, 30]);
   });
   it("its own time runs the check and not the month's start; every other time runs the start", async () => {

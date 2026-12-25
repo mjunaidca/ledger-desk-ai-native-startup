@@ -97,6 +97,8 @@ export async function checkFirm(deps: CheckDeps): Promise<{ recorded: number }> 
   }
   await keep((await deps.lostEvents()).map(({ eventId, clientId, month }) => ({ clientId, month, what: "event_not_recorded", detail: eventId, key: `event|${eventId}` })));
   await keep(((await deps.neverOpened?.()) ?? []).map(({ clientId, month }) => ({ clientId, month, what: "never_opened", detail: "", key: `never_opened|${clientId}|${month}` })));
+  // The queue logs only this error's name (events.ts), so what kinds they were is logged here.
+  if (failed > 0) console.warn(JSON.stringify({ event: "months_not_checked", failed, months: months.length, error: [...kinds].join("; ") }));
   if (failed > 0) throw new Error(`The check could not finish ${failed} of ${months.length} months. Nothing is recorded about them. Kinds of error: ${[...kinds].join(", ")}.`);
   return { recorded };
 }

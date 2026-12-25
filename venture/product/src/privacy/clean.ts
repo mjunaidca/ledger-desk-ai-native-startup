@@ -86,12 +86,25 @@ export async function maskDocument(clean: Clean, text: string): Promise<string> 
   return out;
 }
 
-/** What went wrong, for our log: the error's kind and code, never its message, which could hold a person's words. */
+/** The kinds of error we know, by the names and codes that JavaScript, Cloudflare, Neon, PostgreSQL and our own code give them. */
+const NAMES = new Set(["Error", "TypeError", "RangeError", "SyntaxError", "ReferenceError", "AggregateError", "AbortError", "TimeoutError", "NetworkError", "DataCloneError",
+  "error", "DatabaseError", "NeonDbError", "ZodError", "APIError", "WorkflowTimeoutError", "InferenceUpstreamError",
+  "AdapterError", "StoreUnavailable", "StripeRefused", "NotDelivered", "NotMarkedSent"]);
+const CODES = new Set(["ECONNREFUSED", "ECONNRESET", "ENOTFOUND", "EAI_AGAIN", "ETIMEDOUT", "EPIPE",
+  "08000", "08003", "08006", "22001", "22003", "22007", "22008", "22023", "22P02", "23502", "23503", "23505", "23514", "23P01", "25006", "25P02", "25P03", "28000", "28P01",
+  "40001", "40P01", "42501", "42601", "42703", "42804", "42883", "42P01", "42P10", "53100", "53200", "53300", "53400", "54000", "55000", "55P03", "57014", "57P01", "57P02", "57P03", "57P05",
+  "58000", "58030", "P0001", "P0002", "XX000",
+  "ACCESS_REVOKED", "TIMEOUT", "READ_ONLY", "UNBALANCED", "IMMUTABLE", "PERIOD_CLOSED", "MAPPING_MISMATCH", "WRONG_EXPORT", "NOT_CONNECTED", "SAME_COST", "NOT_FOUND"]);
+
+/** What went wrong, for our log: the error's kind and code, never its message, which could hold a person's words. A name or code
+ *  that is not on our lists could hold one too, so the log says only that it is not. An outer error may carry the inner one's name as its code. */
 export function errorKind(e: unknown): string {
   const { name, code } = (e ?? {}) as { name?: unknown; code?: unknown };
-  const plain = (v: unknown) => (typeof v === "string" && /^[A-Za-z0-9_]{1,40}$/.test(v) ? v : "");
-  return [plain(name) || "Error", plain(code)].filter(Boolean).join(" ");
+  const kind = typeof name !== "string" || !name ? "Error" : NAMES.has(name) ? name : "unlisted error";
+  if (typeof code !== "string" || !code) return kind;
+  return CODES.has(code) || NAMES.has(code) ? `${kind} ${code}` : `${kind}, unlisted code`;
 }
 
 // Assumed by Claude:
 // - The label the filter gives a date or a web address is ignored in both uses: the books need dates, and a web address in a message is nearly always a shop's.
+// - A log line that says "unlisted" is worth less when we look for a fault, and is the price of never logging a word we don't know.

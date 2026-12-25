@@ -258,12 +258,14 @@ describe("the roles that may cross firms are never the Worker's", () => {
 async function copyOfB(role: string, table: string): Promise<string> {
   const row = (await q(`SELECT * FROM public."${table}" WHERE firm_id = 'xt-firm-b' LIMIT 1`))[0];
   if (!row) return "no row";
+  // A column the database works out itself takes no value from anyone.
+  const cols = (await q("SELECT string_agg(quote_ident(attname), ', ' ORDER BY attnum) AS c FROM pg_attribute WHERE attrelid = $1::regclass AND attnum > 0 AND NOT attisdropped AND attgenerated = ''", [`public."${table}"`]))[0]!.c;
   const c = await d.ownerPool.connect();
   try {
     await c.query("BEGIN");
     await c.query(role === WORKER ? `SET LOCAL SESSION AUTHORIZATION "${role}"` : `SET LOCAL ROLE "${role}"`);
     await c.query("SELECT set_config('app.firm_id', $1, true)", [FIXED]);
-    await c.query(`INSERT INTO public."${table}" SELECT * FROM json_populate_record(NULL::public."${table}", $1::json)`, [JSON.stringify(row)]);
+    await c.query(`INSERT INTO public."${table}" (${cols}) SELECT ${cols} FROM json_populate_record(NULL::public."${table}", $1::json)`, [JSON.stringify(row)]);
     await c.query("ROLLBACK");
     return "written";
   } catch (e) {

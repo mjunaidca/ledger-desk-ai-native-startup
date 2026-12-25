@@ -6,6 +6,7 @@ import type { Clean } from "../privacy/clean";
 import { type Embedder, vectorText } from "../search/embed";
 import { sha256Hex } from "../search/hash";
 import { runGate } from "./gate";
+import { hiddenIn } from "./read-back";
 
 export interface ApproveDeps { sql: Pick<RecordsConnection, "ledger" | "learning">; embedder: Embedder; clean: Clean }
 
@@ -13,16 +14,27 @@ export interface ApproveDeps { sql: Pick<RecordsConnection, "ledger" | "learning
 export async function approveLesson(deps: ApproveDeps, books: BooksRef, o: { candidateId: string; yes: string }): Promise<string> {
   const [c] = await deps.sql.ledger.tx(books, (q) => q("SELECT lesson, EXISTS (SELECT 1 FROM lesson_gate_reports r WHERE r.candidate_id = c.candidate_id) AS tested, EXISTS (SELECT 1 FROM memory m WHERE m.candidate_id = c.candidate_id) AS known FROM lesson_candidates c WHERE candidate_id = $1::uuid", [o.candidateId]));
   if (!c) throw new Error("LESSON_NOT_PASSED: there is no such lesson for this client.");
-  // The cases or the other lessons may have changed since it passed, so the code checks run again first. No model is asked.
-  if (c.tested && !c.known) await runGate({ sql: deps.sql, clean: deps.clean, judge: () => Promise.reject(new Error("No judge is asked at an approval.")) }, books, o.candidateId, "approval");
   const lesson = String(c.lesson);
-  const [v] = await deps.embedder.embed([lesson]);
-  const sha = await sha256Hex(lesson);
-  return deps.sql.ledger.tx(books, async (q) => String((await q("SELECT lesson_approve_signed($1::uuid, $2::uuid, $3, $4, $5)::text AS id", [o.yes, o.candidateId, vectorText(v!), deps.embedder.model, sha]))[0]!.id));
+  const wanted = c.tested && !c.known && (await mayBeKept(deps, books, o.candidateId, lesson));
+  // Only a lesson that is about to be kept goes to the embeddings model. Any other goes to the database without a vector: it refuses
+  // with its own reason, or names the lesson it has already. It keeps none without a vector.
+  const [v] = wanted ? await deps.embedder.embed([lesson]) : [];
+  const [vector, model, sha] = v ? [vectorText(v), deps.embedder.model, await sha256Hex(lesson)] : [null, null, null];
+  return deps.sql.ledger.tx(books, async (q) => String((await q("SELECT lesson_approve_signed($1::uuid, $2::uuid, $3, $4, $5)::text AS id", [o.yes, o.candidateId, vector, model, sha]))[0]!.id));
+}
+
+/** Whether it passes today. The cases, the other lessons and the filter itself may have changed since it passed. No model is asked. */
+async function mayBeKept(deps: ApproveDeps, books: BooksRef, candidateId: string, lesson: string): Promise<boolean> {
+  const { result } = await runGate({ sql: deps.sql, clean: deps.clean, judge: () => Promise.reject(new Error("No judge is asked at an approval.")) }, books, candidateId, "approval");
+  if (result !== "passed") return false;
+  // A pass that still holds is not tried again, so the filter that read the lesson then may be an older one.
+  const hidden = await hiddenIn(deps.clean, lesson).catch(() => { throw new Error("LESSON_NOT_CHECKED: the privacy filter could not read this lesson"); });
+  if (hidden.length) throw new Error("LESSON_UNCLEAN: the privacy filter found something in this lesson");
+  return true;
 }
 
 export const revokeLesson = (deps: { sql: Pick<RecordsConnection, "ledger"> }, books: BooksRef, o: { memoryId: string; yes: string }): Promise<string> =>
   deps.sql.ledger.tx(books, async (q) => String((await q("SELECT lesson_revoke_signed($1::uuid, $2::uuid) AS said", [o.yes, o.memoryId]))[0]!.said));
 
 // Assumed by Claude:
-// - None.
+// - A lesson that passed under an older filter and that today's filter would change is refused at the yes. No new report is written, so the page still offers it.

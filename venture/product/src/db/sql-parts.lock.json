@@ -24,6 +24,7 @@
     "src/import/schema.sql": "3425801c27bfd88ed76e066bfab0a0cd614fb1dad3a42cd51d355f7b0ed61555",
     "src/learning/cut-names.sql": "9a110bf35ef98bae1d346c427b605ab21b4b13ca0ff976c83ba1948ca41f9b69",
     "src/learning/newer-months.sql": "445026ef66721d5a8e7daa7899cc80a5b82e3d983c86b336bbb32283a3321e48",
+    "src/learning/release-fixes-2.sql": "10643312ec135f5b5867b9fc88e8b50f2e7541597b8ebc9d9dee9aeba9eaf98d",
     "src/learning/release-fixes.sql": "e0864035a26a5d3fe4e82a698d88cb91d4792b078f44e026ef9b1965cc3515a4",
     "src/learning/release-why.sql": "e83390c4d7f92d336ba9f2539826466b92a436a03020974ba111d8e6dc4616c4",
     "src/learning/releases.sql": "206dbed616c069bedfd509d533d6a0e64babfd230c5c0473f6e40ab54886f974",
