@@ -18,6 +18,7 @@ Everything here comes from made-up firms. All of it ran on a throwaway test data
 | `whole-name-tests-failing-first.txt` | The rule for one-word names: 6 of its first 11 tests fail before it is written |
 | `whole-name-replay.txt` | The rule tried on the answers saved by both names tests and by step 43's value test. No model was asked |
 | `guards-whole-name.txt` | Each guard of that rule broken on purpose |
+| `rule-test-steps.md` | How a small paid test of that rule would run. Not run yet |
 | `staging-second-steps.md` | The second showing on staging, with what counts as a pass. Written before it ran |
 | `names-test/` | The first run's two older tests, both passed. The comparison itself is `venture/product/evals/learning-value/names-report.json` |
 | `staging-steps.md` | How step 44 goes to staging, and how one lesson is shown there. Written before it ran |
