@@ -17,7 +17,7 @@ My first draft, spelling fixed only: "When we have first part of self improvemen
 
 **Still not proven or not done**
 
-- No lesson has been proposed, judged, approved or shown on staging or production. Every firm in production's nightly run is made up.
+- No lesson has been approved or shown on staging or production. On 25 December step 44's learning run on staging proposed two for a made-up firm, and the gate refused both. The judge called "fuel" too general for the supplier Sample Fuel Stop. No test case was about the other, "supply". [My value test could not have shown this](evidence/value-test/README.md#the-real-ai): all its suppliers have invented names. Every firm in production's nightly run is made up.
 - When a bank shortens a supplier's name, production still misses the lesson and can keep an old suggestion. The value test found this. The fix is built and measured. I chose to release it with step 44.
 - On production, one wrong answer by a reviewer still blocks a supplier's lesson for good. I changed that rule on 25 December ([version 2](../venture/product/docs/learning-rules.md)): a lesson may return after three newer months agree. It is built and measured, and goes live with step 44 too. The gain was 3 points where the mark asked for 4, so it counts as unclear; by month 9 it was 7 points.
 - Codex has not read the code since its fixes.
