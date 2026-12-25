@@ -25,6 +25,7 @@
 | 2026-12-25 | Codex read the step and said stop the merge, 4 out of 10, after 113 of 113 broken guards had been noticed. Every guard we had thought of worked. The faults were in what happens next: a check that fails after it passed, and a way back while another release is on trial. | |
 | 2026-12-25 | Our test of two people starting a trial at the same moment had never reached the database. It accepted any refusal. The same mistake was in this log the day before. | |
 | 2026-12-25 | Codex read the fixes and said hold. Most of the eight new points came from asking what happens when two things meet at the same moment, which our tests almost never do. Two connections, with one held open until the database says the other is waiting, showed two of them really happening. | |
+| 2026-12-25 | The founder tried it on staging. The lesson came back, and in ten minutes they found two things that our tests and three showings by script had not: the page doesn't name the firm, and a refusal doesn't say which reason holds. | |
 
 ## Assumed by Claude
 

@@ -32,7 +32,7 @@ Practice: 7 of 10 (25 December 2026; my answers, marked by Claude from the key).
 | One typed tool that calls no model | Built and tested, **and switched off**. It counts how past lines were filed, and the AI may ask it up to 3 times in a run. I approved its specification, `venture/product/docs/typed-tools/count-filings.md`. It passes its own golden set of known answers without a model (`evidence/count-tool-golden-set.txt`). I decided to leave it off, without the paid comparison |
 | The golden set before and after the worker uses the tool | Not done, and not planned. The worker doesn't use the tool. The comparison's clients all have invented supplier names, which would hide the fault staging showed, and a better one costs up to $3.00. This is a gap against the step, which wants the worker to use its typed tool |
 | `learning-report.md` | Written, and almost every number in it is "not measured yet" |
-| On staging | Released on 25 December 2026 without the counting tool. **On the third try an approved lesson came back as the right suggestion in the open month** (`evidence/staging-third/README.md`). Everything in it was made up, and the reviewer was a script. I haven't seen it on my own screen yet, which my "Done when" asks for. The first time the gate refused both proposals (`evidence/staging/README.md`). The second time the gate, the judge and the reviewer said yes, and the release check stopped it (`evidence/staging-second/README.md`) |
+| On staging | Released on 25 December 2026 without the counting tool. **On the third try an approved lesson came back as the right suggestion in the open month** (`evidence/staging-third/README.md`). Everything in it was made up, and the reviewer was a script. **On the last version I approved a lesson with my own passkey and saw it come back on my own screen** (`evidence/staging-try-out/README.md`). The first time the gate refused both proposals (`evidence/staging/README.md`). The second time the gate, the judge and the reviewer said yes, and the release check stopped it (`evidence/staging-second/README.md`) |
 | On production | Not yet |
 
 ## What was built *(written by Claude from the code)*
@@ -58,7 +58,8 @@ The shared layer (our code, rules, instructions and models) is written into each
 
 ## What it can't do yet
 
-- The page was tried in a real browser with made-up answers. It has not run against a real server and a real passkey yet.
+- The page ran once against the staging server with my own passkey, on a made-up firm. No real firm has used it.
+- The page doesn't say which firm it is about, so I couldn't check that I was in the right one. And when it refuses a release, it lists three possible reasons and not the one that holds. Both are fixed in the separate change that follows this step.
 - The passkey's signature is still checked by our server, not by the database. The database checks that the session is open, that the passkey belongs to that person, and that the yes is for exactly this. Someone who took over our server's code and both of its database logins could still write a false yes. Someone who had only the records login could not.
 - A test case can't be taken out again on the page, so a wrong one needs us. The page refuses an account the client's months never used, which catches most typing mistakes.
 - A new test case is checked against the release in use the next night, not at once.
@@ -102,7 +103,7 @@ On step 43's version `848c92c`, whose files are the same as main at `47d497d`, i
 | With the rule for one-word names added | 2,051 Worker tests and 1,033 database tests passed. Its 8 guards broken on purpose: 8 noticed (`evidence/guards-whole-name.txt`) |
 | With the changed privacy check of a lesson | 2,059 Worker tests and 1,035 database tests passed. Two of the database tests needed a new line and a new screen stamp first, and were run again alone. Its 11 guards broken on purpose: 11 noticed (`evidence/guards-hidden.txt`) |
 | The reviewer's page in a real browser again, with a lesson the privacy check refused | 10 of 10, with made-up answers |
-| Staging | Passed on the third showing, all three marks on its first learning run (`evidence/staging-third/README.md`). The first two were stopped (below) |
+| Staging | Passed on the third showing, all three marks on its first learning run (`evidence/staging-third/README.md`). The first two were stopped (below). The last version passed the usual checks too, and my own try-out (`evidence/staging-try-out/README.md`) |
 | The second AI review (Codex) | Done: 4 out of 10 on the version before. What was fixed and what is open is in `evidence/codex-review.md` |
 | The fixed version | 2,062 Worker tests, 1,042 database tests, the type check and the architecture check (30) passed. 146 guards broken on purpose: 145 noticed, and the last one after its break was aimed at the changed line (`evidence/guards-codex-fixes.txt`). The page in a real browser: 11 of 11, with made-up answers |
 | The version after Codex's second look | 2,062 Worker tests, 1,052 database tests, the type check and the architecture check passed. All 156 guards were noticed when broken, six of them only after the check itself was corrected (`evidence/guards-codex-fixes.txt`). The page in a real browser: 13 of 13, with made-up answers. The database part also went in as an owner without full rights, as on Neon. |
@@ -166,6 +167,25 @@ Codex then read the fixes and said **hold**, with eight smaller points. Two of t
 
 **The rule:** no real firm's learning numbers are set on production until the database part that fixes these three is in. It is written as a separate change for the release right after this step.
 
+### My own try-out on staging
+
+*(Written by Claude from my screenshots and the run's records, 25 December 2026. The firm, its client and its months are made up. I pressed every button.)*
+
+| What I did | What came back |
+| --- | --- |
+| Added a test case: a line of Sample Fuel Stop belongs in 62100 | Kept. The learning run then proposed one lesson for $0.001724. My case came out wrong without the lesson and right with it |
+| Approved the lesson with my passkey | "Approved. It is used once it is in a release." |
+| Put it in a release and started the trial | Release 1 passed its check, and the trial started |
+| Pressed "Use release 1 for every month" too early | Refused, because the trial had no finished month. Nothing was changed |
+| Asked Claude what needs me in November | **The line for 41.30 shows "Suggested: the reviewer filed lines like this to 62100 in 2026-08, 2026-09, 2026-10."** Nothing is filed until a reviewer approves it |
+| Started November, answered line L4, and approved the entry with my passkey | 87.50 moved from 14900 to 62100. The page said "Done. The month has your decision", and no entry waited any more |
+
+This is what my "Done when" asks for. It shows that the path works, not that a lesson helps a real firm.
+
+The last row closes an item that steps 24 and 26 left open: approving an entry with my real passkey. The same passkey on a second device is still not done.
+
+**I reported the fact and then approved the entry, both as reviewer.** That is allowed on purpose. I decided it on 18 December 2026, so that a firm of one person can work (`venture/docs/decision-log.md`). Ledger Desk's AI prepares the entry, and the approval page names who reported the fact. Whether reporting counts as preparing is still a question for the expert. Claude's view: a firm with two people should be able to forbid it with a setting, so that the second person approves. That setting is not built.
+
 ### Known gap
 
 A supplier that moves to another account can come back as a new lesson after three agreeing months (rules version 2). If a reviewer's older test case still names the old account, that lesson fails its test every time, and the page has no way to correct the case. Until it does, such a lesson is never offered. Nothing wrong is suggested.
@@ -200,9 +220,22 @@ Claude's pushback: that works for one firm and stops working at about ten, and n
 
 ## Gilsdorf grades
 
-Not done yet. The step is not finished.
+*(Written by Claude.)* **Claude: 7 out of 10. Codex: 4 out of 10** on the version before its findings were fixed, and "hold" on the last one, without a new number (`evidence/codex-review.md`).
+
+| Rubric | Claude | Why |
+| --- | --- | --- |
+| Real evidence, 2 | 1.5 | It ran on staging and I saw it myself. Every firm and month is made up |
+| Builds what the step asks, 2 | 1.5 | Releases, trial, way back and budget work. The typed tool is built, and the worker doesn't use it |
+| Tested and measured, 2 | 1.5 | Every guard was broken on purpose. The learning report is almost all "not measured yet" |
+| Honest reasoning, 1 | 1 | Two failed showings and the open points are written down |
+| Safety, isolation, privacy and spend, 2 | 1 | The walls held and little was spent. Codex's last three points are fixed only in the next change |
+| NOTES in my own words, 1 | 0.5 | I picked my lines from options Claude worded |
 
 ## What I would do differently
+
+Get the second review before the first staging try, not after the third.
+
+*(Picked by me from Claude's options, 25 December 2026.)*
 
 ## Reflection
 
@@ -214,5 +247,6 @@ Not done yet. The step is not finished.
 
 ## Assumed by Claude
 
+- My "c looks best now" on 25 December answers what I would do differently.
 - A job is one client's month, as in step 43.
 - "My measures" for a worse canary are corrections, review minutes, cost and critical errors. I set how much worse is too much.

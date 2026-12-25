@@ -1,6 +1,6 @@
 # Evidence for step 44
 
-Everything here comes from made-up firms. All of it ran on a throwaway test database in the cloud with no model called, except the two `staging` folders, which are from the live staging service, and the paid tests of the names and of the one-word rule.
+Everything here comes from made-up firms. All of it ran on a throwaway test database in the cloud with no model called, except the `staging` folders, which are from the live staging service, and the paid tests of the names and of the one-word rule.
 
 | File | What it shows |
 | --- | --- |
@@ -34,6 +34,8 @@ Everything here comes from made-up firms. All of it ran on a throwaway test data
 | `names-test/` | The first run's two older tests, both passed. The comparison itself is `venture/product/evals/learning-value/names-report.json` |
 | `staging-steps.md` | How step 44 goes to staging, and how one lesson is shown there. Written before it ran |
 | `staging/` | What happened on staging, 25 December 2026. The release works. **The lesson was not shown:** the gate refused both proposals, one as too general and one for lack of a test case |
+| `try-out-steps.md` | The steps of the founder's own try-out, with what counts as a pass. Written before it ran |
+| `staging-try-out/` | What happened, 25 December 2026. **The founder approved the lesson with their own passkey and saw it come back as the suggestion.** Eleven screenshots and the run's records |
 | `canary-made-up-firm.txt` | What a canary shows for three made-up firms: one that does as well, one that does worse and goes back by itself, one with too few jobs |
 | `lessons-page-being-tried.png` | The reviewer's page in a real browser while a release is being tried. Its answers are made up by `venture/product/scripts/lessons-page-check.mjs`; no server was asked |
 | `lessons-page-test-case.png` | The same page with the form for a new test case, with made-up answers too |
