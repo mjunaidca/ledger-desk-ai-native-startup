@@ -15,14 +15,16 @@ export function OperationsPage() {
   const session = auth.useSession();
   const [cases, setCases] = useState<Case[] | null>(null);
   const [filed, setFiled] = useState<Filed[]>([]);
+  const [faults, setFaults] = useState<string[]>([]);
   const [note, setNote] = useState<{ text: string; tone: "info" | "error" } | null>(null);
   const [busy, setBusy] = useState(false);
 
   async function load() {
-    const r = await api<{ cases: Case[]; filed: Filed[] }>("/api/v1/operations");
+    const r = await api<{ cases: Case[]; filed: Filed[]; faults: string[] }>("/api/v1/operations");
     if (!r.ok) return setCases(null), setNote({ text: r.error, tone: "error" });
     setCases(r.data.cases);
     setFiled(r.data.filed);
+    setFaults(r.data.faults);
   }
   useEffect(() => {
     if (session.isPending) return;
@@ -55,6 +57,7 @@ export function OperationsPage() {
   return (
     <Shell title="Our workers' cases" description="What our own workers could not or may not do alone.">
       <Note text={note?.text ?? null} tone={note?.tone} />
+      <Note text={faults.length ? `Our workers can't take any work: ${faults.join("; ")}. Nothing they find reaches you until this is put right.` : null} tone="error" />
       {cases?.length === 0 ? <p className="text-sm text-muted-foreground">No cases yet.</p> : null}
       {cases?.map((c) => (
         <div key={c.n} className="space-y-2 rounded-md border p-3 text-sm">

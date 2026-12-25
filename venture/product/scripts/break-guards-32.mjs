@@ -36,12 +36,12 @@ const BREAKS = [
   ["the firm may spend, asked before the second check", /nothing is sent/i, [[S + "check-model.ts", "if (!may.ok)", "if (false as boolean && !may.ok)"]], "test/search-check-model.test.ts"],
   ["the second check's cost is counted", /counts the cost/i, [[S + "check-model.ts", "await o.spend.recordUsage(", "await (async (..._: unknown[]) => undefined)("]], "test/search-check-model.test.ts"],
   ["an answer cut short is refused", /cut short/i, [[S + "check-model.ts", 'if (out.stop_reason !== "end_turn")', "if (false as boolean)"]], "test/search-check-model.test.ts"],
-  ["a question is cleaned first", /loses phones/i, [["src/tools/search.ts", "args.clientId, question.text)", "args.clientId, args.question)"]], "test/search-tool.test.ts"],
+  ["a question is cleaned first", /loses phones/i, [["src/tools/search.ts", "args.clientId, question.text, ", "args.clientId, args.question, "]], "test/search-tool.test.ts"],
   ["no filter, no search", /no filter was given/i, [["src/tools/search.ts", "(ctx.clean ?? REFUSE_ALL)", '(ctx.clean ?? (async (_u: string, text: string) => ({ ok: true as const, text, say: "" })))']], "test/search-tool.test.ts"],
   ["a phone only the filter sees", /only the filter sees/i, [["src/privacy/clean.ts", 'question: new Set(["private_address", "private_email", "private_phone", "account_number", "secret"])', 'question: new Set(["private_address", "secret"])']], "test/search-tool.test.ts"],
   ["no filter, no document", /masking is not set up/i, [[S + "upload.ts", "if (!deps.privacy) return", "if (false as boolean) return"]], "test/document-upload.test.ts"],
   ["a document's name holds no personal detail", /holds a person's name/i, [[S + "upload.ts", "if (masked !== words)", "if (false as boolean)"]], "test/document-upload.test.ts"],
-  ["a stopped firm's upload is refused", /a firm that is/i, [[S + "upload.ts", "if (!may.ok)", "if (false as boolean && !may.ok)"]], "test/document-upload.test.ts"],
+  ["a stopped firm's upload is refused", /a firm that is/i, [[S + "upload.ts", "if (!free.ok)", "if (false as boolean && !free.ok)"]], "test/document-upload.test.ts"],
   ["failed work starts again", /started again/i, [[S + "upload.ts", "await there.restart()", "return"]], "test/document-upload.test.ts"],
 ];
 

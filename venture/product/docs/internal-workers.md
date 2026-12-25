@@ -19,10 +19,11 @@ Two workers are registered: support messages and late months. **Nothing is relea
 | **A role that can't be reached is not waited for.** No address: the worker takes no work. A refused message: tried again, and the second role hears at half the time. Nobody knows whether it arrived: the second hears at once | `desk.ts` |
 | **The AI second person can remind and pause, and nothing else.** It has no role on the platform, so it can't approve, refuse or close a case. It pauses a worker only when that worker went wrong and nobody looked in time. A person's answer to that case ends the pause; a pause that a person made is never lifted by it | `desk.ts` |
 | **A paused worker hides nothing.** What it can't take goes to the founder as it is, and what our own words call severity 1 stays severity 1. No model is asked while it is paused | `support.ts`, `late-months.ts`, `desk.ts` |
-| **Not too many messages.** At most five about cases in an hour, then one that says there are more on the page. **Severity 1 is never only on the page:** past the five, one message names every such case | `desk.ts` |
+| **Not too many messages.** At most five about cases in an hour, then one that says there are more on the page. **What a contract calls urgent is never only on the page** (severity 1, and an entry with an unknown outcome): past the five, one message names every such case | `desk.ts` |
 | **A message is not lost, and doesn't repeat for ever.** Each is kept before it is sent. If nobody knows whether it arrived, it comes once more. A repeated case says "Reminder"; the daily line and the messages about more cases say that an earlier one may not have arrived | `notes.ts`, `desk.ts` |
 | **Silence means something is wrong.** One line every day after 03:00 UTC, also when nothing happened, with the last time each worker could look | `desk.ts`, `look.ts` |
-| **It wakes itself.** Our own firm's object looks for new work every half hour. The daily check at 03:00 UTC starts it, and starts it again if a wake-up was lost | `look.ts`, `coordinator.ts` |
+| **A worker that can tell nobody says so.** If a person has no address, what it finds doesn't count as seen, the look counts as failed, and the page and the daily line say that it can take no work | `support.ts`, `late-months.ts`, `desk.ts` |
+| **It wakes itself.** Our own firm's object looks for new work every half hour. Opening `/operations` or the daily check at 03:00 UTC starts it, and starts it again if a wake-up was lost | `look.ts`, `coordinator.ts` |
 | **Pausing holds it.** The stop switch or a pause holds every action. A yes that couldn't be used for a day becomes a new case | `desk.ts` |
 | **Messages carry our own words only**: a case number, the reason, the time and a link. Never what a customer or the worker wrote | `desk.ts` |
 
@@ -65,7 +66,7 @@ One frame for each worker. The code refuses it if a name is used twice, a path s
 | Must hand over | Which situations go to a person? To whom, how fast, and who is next? |
 | Everything else | Who hears about anything not written here, and how fast? |
 
-*The founder chose the two workers, the reasons and the AI as second person on 25 December 2026. The lines below are worded by Claude from those picks and from the founder's own [bug triage](../../docs/operations/bug-triage.md). The founder read them, the severity 1 line changed after Codex's review included, and confirmed both on 25 December 2026: "contracts ok". The code holds the same lines, and that is what runs.*
+*The founder chose the two workers, the reasons and the AI as second person on 25 December 2026. The lines below are worded by Claude from those picks and from the founder's own [bug triage](../../docs/operations/bug-triage.md). The founder read them, the severity 1 line changed after Codex's review included, and confirmed both on 25 December 2026: "contracts ok". One line was added to Worker 2 after that, and is marked. The code holds the same lines, and that is what runs.*
 
 ### Worker 1: support messages (`support_sort`)
 
@@ -83,7 +84,7 @@ One frame for each worker. The code refuses it if a name is used twice, a path s
 
 - **Everything else:** the founder, reminder after 60 minutes. If nobody has looked by then, the worker is paused.
 
-**Two rules before any model is asked.** Words such as "wrong", "twice", "another firm" or "not approved" make a message severity 1. And if the model or the privacy check is down for an hour, the founder gets the message unsorted.
+**Two rules before any model is asked.** Words such as "wrong", "twice", "another firm" or "not approved" make a message severity 1. So do "not right", "before I approved", and an error in the books. And if the model or the privacy check is down for an hour, the founder gets the message unsorted.
 
 ### Worker 2: late months (`late_months`)
 
@@ -91,7 +92,7 @@ One frame for each worker. The code refuses it if a name is used twice, a path s
 - **What it may read:** a job number, the month's state, and which of our own fixed sentences the reason begins with. Never a firm's or client's name, an amount or a person's words. Its code reads the months of every firm, as the status page does, and passes on only that.
 - **May do alone:** note a month that the firm itself stopped (stop switch, pause, budget used up).
 - **Must ask first:** nothing, because it has no other action. It can't restart or end a month, or tell a firm.
-- **Must hand over:** each goes to the founder at once.
+- **Must hand over:** each goes to the founder at once. An entry with an unknown outcome says URGENT, and when many cases come in one hour, one message names it, as for severity 1. *(Added by Claude after the founder's "contracts ok"; not confirmed yet.)*
 
 | Situation | Reminder after |
 | --- | --- |

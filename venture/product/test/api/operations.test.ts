@@ -15,7 +15,7 @@ async function setUp() {
     caller: (h) => resolveCaller(a.auth, h, a.store),
     isOurFirm: async (f) => f === us,
     stepUp: { begin: async (_u, purpose) => ({ ok: true, options: { challenge: purpose } as never }), finish: async (u, purpose, touch) => (touch === `${u}:${purpose}` ? { ok: true } : { ok: false, reason: "not_verified" }) },
-    desk: (firmId) => ({ cases: async () => [], filed: async () => [], answer: async (u, n, answer) => (answers.push([firmId, u, n, answer]), { ok: true, state: answer, act: null }) }),
+    desk: (firmId) => ({ cases: async () => [], filed: async () => [], faults: async () => [], answer: async (u, n, answer) => (answers.push([firmId, u, n, answer]), { ok: true, state: answer, act: null }) }),
   });
   const call = async (method: string, path: string, who: typeof olu | null, body?: unknown, origin = BASE) => {
     const headers = new Headers(method === "GET" ? {} : { origin });

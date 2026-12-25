@@ -14,6 +14,7 @@ export type Facts = { marked: boolean; clients: number } | null;
 /** Holds the ID of the firm our workers started in. Moving them means that a person deletes this by hand. */
 export const STARTED_IN = "operations/our-firm";
 type Bucket = Pick<R2Bucket, "get" | "put">;
+type Kept = Pick<R2Bucket, "get" | "put" | "delete">;
 
 export const factsFrom = (records: Pick<RecordsConnection, "tx">, firmId: string): Promise<Facts> =>
   records.tx(firmId, async (q) => {
@@ -44,7 +45,7 @@ const SAY: Record<WhyNot, string> = {
 };
 
 /** The daily check that the desk is on where it should be. Silence is right only where our workers were never started. */
-export async function tellIfOff(env: { COMPANY_FIRM?: string; EVIDENCE?: Bucket }, d: { now: Date; ask(firmId: string): Promise<Ours>; send?: (text: string) => Promise<void> }): Promise<"never_started" | "on" | WhyNot> {
+export async function tellIfOff(env: { COMPANY_FIRM?: string; EVIDENCE?: Kept }, d: { now: Date; ask(firmId: string): Promise<Ours>; send?: (text: string) => Promise<void> }): Promise<"never_started" | "on" | WhyNot> {
   const firmId = env.COMPANY_FIRM;
   if (!firmId && !(await env.EVIDENCE?.get(STARTED_IN))) return "never_started";
   const r: Ours = firmId ? await d.ask(firmId) : { ok: false, why: "no_setting" };
@@ -52,7 +53,15 @@ export async function tellIfOff(env: { COMPANY_FIRM?: string; EVIDENCE?: Bucket 
   console.error(JSON.stringify({ event: "company_workers_off", why: r.why }));
   const day = d.now.toISOString().slice(0, 10);
   // Once a day, though the daily run may come twice. With nowhere to keep that, it is sent.
-  if (!env.EVIDENCE || (await env.EVIDENCE.put(`operations/off-${day}`, r.why, { onlyIf: new Headers({ "if-none-match": "*" }) }))) await d.send?.(`Ledger Desk: OUR OWN WORKERS ARE OFF. ${SAY[r.why]} Nobody sorts support messages or watches for late months until this is put right.`);
+  const told = `operations/off-${day}`;
+  if (env.EVIDENCE && !(await env.EVIDENCE.put(told, r.why, { onlyIf: new Headers({ "if-none-match": "*" }) }))) return r.why;
+  try {
+    await d.send?.(`Ledger Desk: OUR OWN WORKERS ARE OFF. ${SAY[r.why]} Nobody sorts support messages or watches for late months until this is put right.`);
+  } catch (e) {
+    // It may not have arrived, so the day is free again: the next run says it. Twice is better than never.
+    await env.EVIDENCE?.delete(told);
+    throw e;
+  }
   return r.why;
 }
 

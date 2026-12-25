@@ -143,7 +143,7 @@ export function operationsDesk(d: DeskDeps) {
         return event(Number(r.n), "passed_on", String(next));
       }
       const missed = Number(r.due) <= now;
-      if (missed && passes === 1) event(Number(r.n), "missed");
+      if (missed && !one("SELECT 1 AS n FROM operation_events WHERE case_n = ? AND what = 'missed'", r.n!)) event(Number(r.n), "missed");
       event(Number(r.n), "reminded", "assistant");
       // The worker itself went wrong and no person has looked: it stops here until one does.
       if (!missed || !(OWN_REASONS as readonly unknown[]).includes(r.reason)) return;
@@ -247,16 +247,18 @@ export function operationsDesk(d: DeskDeps) {
   }
   function dailyText(now: number): string {
     const count = (q: string, ...p: SqlStorageValue[]) => Number(one(q, ...p)!.n);
-    const lines = d.workers.map(({ operation: o }) => {
+    const lines = d.workers.map(({ operation: o, acts }) => {
       const alone = count("SELECT count(*) AS n FROM operation_acts a JOIN operation_work w ON w.id = a.id WHERE w.worker = ? AND a.state = 'done' AND a.at > ?", o.worker, now - DAY);
       const cases = count("SELECT count(*) AS n FROM operation_cases c JOIN operation_work w ON w.id = c.id WHERE w.worker = ? AND c.opened > ?", o.worker, now - DAY);
       const at = one("SELECT at FROM operation_looks WHERE worker = ?", o.worker)?.at;
       const looked = at === undefined ? "IT HAS NEVER BEEN ABLE TO LOOK." : now - Number(at) >= LOOK_LOST ? `IT HAS NOT BEEN ABLE TO LOOK SINCE ${time(Number(at))}.` : `Last look ${time(Number(at))}.`;
       const paused = count("SELECT count(*) AS n FROM operation_pauses WHERE worker = ?", o.worker) ? " PAUSED until you handle its case." : "";
-      return `${o.job}: ${alone} done alone, ${cases} for you. ${looked}${paused}`;
+      const faults = faultsOf({ operation: o, acts }, d.reachable);
+      return `${o.job}: ${alone} done alone, ${cases} for you. ${looked}${paused}${faults.length ? ` IT CAN'T TAKE ANY WORK: ${faults.join("; ")}.` : ""}`;
     });
     const open = count("SELECT count(*) AS n FROM operation_cases WHERE state = 'open'");
-    const late = sql.exec<Row>("SELECT n, reason FROM operation_cases WHERE state = 'open' AND passes > 0 ORDER BY n").toArray();
+    // The urgent ones first, so that "and more" never hides one.
+    const late = sql.exec<Row>("SELECT n, id, reason FROM operation_cases WHERE state = 'open' AND passes > 0 ORDER BY n").toArray().sort((a, b) => Number(urgent(b)) - Number(urgent(a)));
     const named = late.slice(0, 10).map((r) => `case ${Number(r.n)} ${words(String(r.reason))}`).join(", ");
     return `Ledger Desk, our own workers, the last 24 hours.\n${lines.join("\n")}\nOpen cases: ${open}, of which ${late.length} past their time${late.length ? ` (${named}${late.length > 10 ? ", and more" : ""})` : ""}.\nThis comes every day. If it doesn't, the workers have stopped.\n${d.origin}/operations`;
   }

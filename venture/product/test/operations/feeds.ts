@@ -28,6 +28,7 @@ export function store(kept = new Map<string, string>()) {
   const it = {
     kept, down: false,
     get: async (key: string) => { if (it.down) throw new Error("the store is down"); const t = kept.get(key); return t === undefined ? null : { text: async () => t, json: async () => JSON.parse(t) as unknown }; },
+    delete: async (key: string) => { if (it.down) throw new Error("the store is down"); kept.delete(key); },
     put: async (key: string, text: string, o?: { onlyIf?: Headers }) => { if (it.down) throw new Error("the store is down"); if (o?.onlyIf?.get("if-none-match") === "*" && kept.has(key)) return null; kept.set(key, text); return { key }; },
   };
   return it;

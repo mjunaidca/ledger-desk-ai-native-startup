@@ -39,20 +39,21 @@
 
 ### The rehearsal
 
-**Not done yet; ready to run.** The founder said yes on 25 December 2026 to one run on staging, up to $1. `product/scripts/cut-off-rehearsal.mjs` starts a made-up firm in the app, cuts the app off with our own switch, and has the month end on our own pages. What tests already show, which is less than a rehearsal:
+**Done once on staging, 25 December 2026** ([output](../../step-45-your-moat/evidence/cut-off-rehearsal/run-2026-12-25.txt)). A made-up firm of one added a client in the app. Then our own switch cut the app off, and it stayed refused to the end. **The month started, was signed and finished on our own pages, in under two minutes, for $0.03 of AI.** The run stands for the platform refusing us. It didn't rehearse losing the listing, or a real firm.
 
-- A client on the native ledger runs a whole month with no QuickBooks setting present (`product/test/month/`).
-- A client whose QuickBooks is cut off is refused as "connect it again", with nothing posted (`product/test/quickbooks/`).
+| Without Claude's app, a person | Can they, on our pages? | How we know |
+| --- | --- | --- |
+| Starts a month, signs it, ends it | **Yes** | The run |
+| Approves an entry | Yes, on the same kind of page | Tests and earlier runs. This month had no entry to approve |
+| Adds a client | **No.** The home page has no button for it, and the sample is added only by the app's tool. A client's books can be brought in through our API, which needs someone technical | Read in the code. The run's STUCK line is printed every time, so it proves nothing by itself |
+| Sees the month's open question | Yes, on the signing page, as an open item with a box for what will be done about it | The run: all three boxes were filled there |
+| Answers it, so that an entry is made | **No.** Our own chat can take the answer, but no page of ours opens it. WhatsApp could, once it is live | Read in the code, not tried |
 
-**What reading our own code already shows,** before the run:
+**What broke, in one line:** a person can end the month by handing an open question over in writing, but nobody can answer it into the books. This month was signed with three open items: two balances that didn't agree (-420.00 and 50.00) and the question about a card charge of 87.50. **Nobody answered that question.** The script typed the words for all three on the signing page ([read from staging afterwards](../../step-45-your-moat/evidence/cut-off-rehearsal/README.md)).
 
-| Without Claude's app, a person | Can they, on our pages? |
-| --- | --- |
-| Starts a month, approves entries, signs | Yes |
-| Adds a client | **We found no button for it** on the home page |
-| Sees the month's question and answers it | **No.** Our own chat can take the answer, but no page of ours opens it. WhatsApp could, once it is live |
+*Correction: before the run Claude wrote here that such a month would wait for ever. That was wrong. A month never stops for a question; it is signed with the question handed over.*
 
-So the table above is too kind when it says the product still runs: a month with a question in it would wait for ever. A page that shows the question and takes the answer is the first thing to build before we rely on being cut off safely.
+**To build before we rely on this:** a way to add a client, and a place to answer a question, on our own pages.
 
 ### The main model provider
 
@@ -61,13 +62,15 @@ So the table above is too kind when it says the product still runs: a month with
 | Who is it? | Anthropic: Claude Sonnet 5.5 does the chat and the month |
 | Is there a second model allowed to do that work? | **No.** Haiku 5.5 is allowed two small jobs, the second check in search and drafting lessons, but not the chat or the month ([the register](../product/src/platform/models.ts)). It is Anthropic's too |
 | Have others been tried? | Yes, on one small job ([model trial](model-trial.md)): Sonnet 90 of 90, Haiku 75, gpt-oss-20b 66, GLM-4.7-Flash 60 |
-| Could we switch tomorrow? | The code can route to another model, but none has passed. If Anthropic cut us off, new months would stop. Signed ones stay readable |
+| Could we switch tomorrow? | No. The code can route to another model, but none has passed, and a model that reads only text can't read our papers. If Anthropic cut us off, new months would stop. Signed ones stay readable |
 
-So **we depend on one provider.** A second model from another company, GLM-5.3 by Z.ai run by Cloudflare, is ready to answer the 30 newest AI-written cases once, up to $3; the founder said yes on 25 December 2026 ([marks fixed before the run](../product/docs/edge-cases.md#the-same-30-cases-on-a-model-that-isnt-claude)). Passing would make it worth testing further. It would not let it do real work.
+So **we depend on one provider.** 
+
+**Tried once on 25 December 2026, and nothing was shown.** Our worker ran the 30 newest AI-written cases on GLM-5.3, by Z.ai: 8 right, 17 wrong, 5 without an answer ([result](../../step-45-your-moat/evidence/second-model/README.md)). The model never saw a paper, because our worker hands PDFs over in a form only Claude takes. **So the dependence is deeper than we had written:** we can't switch until our worker can give a paper to another model.
 
 ## Assumed by Claude
 
-- What a person can do without the app was read from the code on 25 December 2026, not tried yet.
+- Ending the person's app connections stands for the platform shutting us out.
 - "Biggest platform" is a choice between Claude's directory and QuickBooks, because no customer has come from either.
 - The connector's submission to Claude's directory was being prepared on 24 December; this page doesn't rely on it having happened.
 - The app partner footer applies to listing in Intuit's store. Whether it also covers private apps is not known.

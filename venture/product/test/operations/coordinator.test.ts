@@ -16,6 +16,7 @@ interface Ops {
   operationOurs(f: string): Promise<{ ok: boolean; why?: string }>;
   operationTake(f: string, w: string, i: string, a: string): Promise<Taken>;
   operationCases(f: string): Promise<Case[]>;
+  operationFaults(f: string): Promise<string[]>;
   operationAnswer(f: string, u: string, n: number, a: Answer): Promise<Answered>;
   setWorker(by: string, s: Lifecycle, p: Place | null, w?: string): Promise<Decision>;
   setClock(ms: number): Promise<void>;
@@ -72,6 +73,21 @@ describe("our own firm's coordinator", () => {
     await co.checkMonths();
     expect(sent.map((s) => s.chat)).toEqual(["2", "1"]);
   });
+  it("starts looking when a person opens the page, and does not put off a wake-up that is already set", async () => {
+    const { co, firmId } = await firm(CHATS);
+    const alarm = () => runInDurableObject(co, (_o, s) => s.storage.getAlarm());
+    expect(await alarm()).toBeNull();
+    await co.operationCases(firmId);
+    const first = await alarm();
+    expect(first).not.toBeNull();
+    await co.operationCases(firmId);
+    expect(await alarm()).toBe(first);
+  });
+  it("does not wake a firm that is not ours when its page is asked for", async () => {
+    const { co, firmId } = await firm(CHATS, false);
+    expect(await why(co.operationCases(firmId))).toContain("no company workers");
+    expect(await runInDurableObject(co, (_o, s) => s.storage.getAlarm())).toBeNull();
+  });
   it("reads the person's role from the firm's records: the founder may, a stranger and an AI may not", async () => {
     const { co, firmId } = await firm(CHATS);
     await co.operationTake(firmId, "sample_plants", "i-1", BUY);
@@ -108,7 +124,7 @@ describe("our own firm's coordinator", () => {
 
 describe("a wrong COMPANY_FIRM", () => {
   const closed = async (co: Ops & DurableObjectStub, firmId: string, reason: string) => {
-    for (const p of [co.operationTake(firmId, "sample_plants", "i-1", WATER), co.operationCases(firmId), co.operationAnswer(firmId, "u-founder", 1, "approved")]) expect(await why(p)).toContain("no company workers");
+    for (const p of [co.operationTake(firmId, "sample_plants", "i-1", WATER), co.operationCases(firmId), co.operationFaults(firmId), co.operationAnswer(firmId, "u-founder", 1, "approved")]) expect(await why(p)).toContain("no company workers");
     expect(await co.operationOurs(firmId)).toEqual({ ok: false, why: reason });
     expect(await co.assignWork(firmId, { id: "x", worker: "sample_plants", place: "operation", clientId: null, month: null })).toEqual({ ok: false, reason: "there is no such worker" });
     expect(await co.setWorker("u-founder", "suspended", null, "sample_plants")).toMatchObject({ allow: false });
@@ -178,7 +194,7 @@ describe("a wrong COMPANY_FIRM", () => {
 describe("a customer's firm", () => {
   it("has no company desk, no such worker, and no alarm, whatever it asks", async () => {
     const { co, firmId } = await firm(CHATS, false);
-    for (const p of [co.operationTake(firmId, "sample_plants", "i-1", WATER), co.operationCases(firmId), co.operationAnswer(firmId, "u-founder", 1, "approved")]) expect(await why(p)).toContain("no company workers");
+    for (const p of [co.operationTake(firmId, "sample_plants", "i-1", WATER), co.operationCases(firmId), co.operationFaults(firmId), co.operationAnswer(firmId, "u-founder", 1, "approved")]) expect(await why(p)).toContain("no company workers");
     expect(await co.assignWork(firmId, { id: "x", worker: "sample_plants", place: "operation", clientId: null, month: null })).toEqual({ ok: false, reason: "there is no such worker" });
     expect(await co.setWorker("u-founder", "suspended", null, "sample_plants")).toMatchObject({ allow: false });
     await co.checkMonths();
@@ -189,6 +205,7 @@ describe("a customer's firm", () => {
     const [us, them] = [await firm(CHATS), await firm(CHATS, false)];
     expect(await why(us.co.operationTake(them.firmId, "sample_plants", "i-1", WATER))).toContain("another firm");
     expect(await why(us.co.operationCases(them.firmId))).toContain("another firm");
+    expect(await why(us.co.operationFaults(them.firmId))).toContain("another firm");
   });
 });
 // Assumed by Claude: Telegram's answer is a stand-in; no message leaves the computer.

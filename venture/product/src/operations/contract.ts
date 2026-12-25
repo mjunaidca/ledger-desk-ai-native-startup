@@ -40,6 +40,11 @@ export interface Act {
 }
 /** Thrown by an action when it is certain that nothing was done. Any other error means nobody knows. */
 export class NotDone extends Error {}
+/** Thrown by a look when work was found that nobody could be told about, so that the look never counts as a good one. */
+export class NoCase extends Error {
+  override name = "NoCase";
+  constructor(many: number) { super(`${many} found, and no case could be opened: there is no address for the person.`); }
+}
 
 export interface Registered {
   operation: Operation;

@@ -133,4 +133,17 @@ describe("the model behind it", () => {
     expect(s.run).not.toHaveBeenCalled();
   });
 });
+
+it("a message that nobody could be told about makes the look fail, so it is found again", () => world(async (w) => {
+  box.put(new Date(START).toISOString().slice(0, 10), "I can see a client that isn't ours", START);
+  await expect(lookAtSupport(deps(() => START), w.desk)).rejects.toThrow(/no case could be opened/);
+  expect(w.desk.cases()).toEqual([]);
+}, [supportSort], START, []));
+
+// A second reading, 25 December 2026: plain reports of wrong books that our own words did not catch.
+it.each(["Our March figures aren't right", "The books contain an error: 4,310 should be 431", "Entries posted before I approved them", "payment was posted 2x", "It was posted 2 times"])("our own words call it serious: %s", (m) => expect(JSON.parse(floor(m)!)).toEqual({ next: "hand_over", case: "severity_1" }));
+
+it.each(["There is an error in our March figures", "The bank account balance has an error"])("an error in the books is serious: %s", (m) => expect(floor(m)).toContain("severity_1"));
+it.each(["I get an error when I open the help page", "There is a typing error on the help page", "Error 503 since lunch"])("an error that is not in the books is left to the model, so URGENT keeps its meaning: %s", (m) => expect(floor(m)).toBeNull());
+
 // Assumed by Claude: a recorded answer proves what our code does with it, not that a model would sort this way. That needs a paid test.

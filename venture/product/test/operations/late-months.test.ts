@@ -56,4 +56,23 @@ it("while it is paused, a stuck month still reaches the founder", () => world(as
   await lookAtMonths(months([month({})], () => START).deps, w.desk);
   expect(w.desk.cases()).toMatchObject([{ reason: "month_late", holder: "founder" }]);
 }, [lateMonths], START, ["founder"]));
+
+// A second reading, 25 December 2026: twelve late months and then an unknown outcome left the last one only on the page for a week.
+it("an entry with an unknown outcome is told at once, behind a flood of late months, and named first in the daily line", () => world(async (w) => {
+  const list = Array.from({ length: 12 }, (_, i) => month({ clientId: `c${i}` }));
+  await lookAtMonths(months(list, () => START).deps, w.desk);
+  await lookAtMonths(months([month({ clientId: "last", state: "outcome_unknown" })], () => START).deps, w.desk);
+  await w.desk.tick();
+  expect(w.sent.at(-1)).toContain("URGENT. Ledger Desk, case 13.");
+  w.at(18 * 60); await w.desk.tick(); await w.desk.daily();
+  expect(w.sent.at(-1)).toContain("13 past their time (case 13 entry outcome unknown, case 1 month late,");
+}, [lateMonths], START, ["founder"]));
+
+it("a look that found a stuck month and could tell nobody does not count, and the daily line says why", () => world(async (w) => {
+  await expect(lookAtMonths(months([month({})], () => START).deps, w.desk)).rejects.toThrow(/no case could be opened/);
+  expect(w.desk.cases()).toEqual([]);
+  w.at(18 * 60); await w.desk.daily();
+  expect(w.sent.at(-1)).toMatch(/IT CAN'T TAKE ANY WORK: .*there is no address for that role/);
+}, [lateMonths], START, []));
+
 // Assumed by Claude: the case file is a stand-in here; the real one is read in test/cross-tenant/our-company.node.ts.

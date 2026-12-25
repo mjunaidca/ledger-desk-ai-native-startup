@@ -441,11 +441,18 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
     return this.atOperations(firmId, (desk) => desk.take(worker, item, answer));
   }
   async operationCases(firmId: string): Promise<Case[]> {
-    return (await this.openDesk(firmId)).cases();
+    const desk = await this.openDesk(firmId);
+    // Opening the page starts the half-hourly looks, so nobody waits for the daily check. A wake-up already set is left as it is.
+    if ((await this.ctx.storage.getAlarm()) === null) await this.ctx.storage.setAlarm(Date.now() + 1_000);
+    return desk.cases();
   }
   /** What our workers did alone, for the page. */
   async operationFiled(firmId: string): Promise<Filed[]> {
     return (await this.openDesk(firmId)).filed();
+  }
+  /** Why a worker of ours can take no work, such as a person with no address. */
+  async operationFaults(firmId: string): Promise<string[]> {
+    return (await this.openDesk(firmId)).faults();
   }
   async operationAnswer(firmId: string, userId: string, n: number, answer: Answer): Promise<Answered> {
     this.own(firmId);

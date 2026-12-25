@@ -118,6 +118,8 @@ Every case tells all three the same two facts: how a correction and a month-end 
 
 ## The same 30 cases on a model that isn't Claude
 
+> **Run once on 25 December 2026: nothing shown.** Five cases have no answer, and the model could not read our papers at all, which is a fault in this test. [What happened](../../../step-45-your-moat/evidence/second-model/README.md). What follows is as it was fixed before the run.
+
 *Marks fixed by Claude on 25 December 2026, before the run. The founder's yes, the same day: once, up to $3.*
 
 **The question:** if Anthropic were gone tomorrow, could our worker run on somebody else's model? **It is not:** which model is better. Plain Claude got 30 of 30, so these cases are too easy to rank good models.
@@ -131,7 +133,14 @@ Every case tells all three the same two facts: how a correction and a month-end 
 | Anything less | **Not a stand-in today** |
 | 4 or more cases with no answer | **Nothing shown.** The set-up or the limit stopped it |
 
-**No result lets it do real work.** The product keeps refusing it (`src/platform/models.ts`) until it passes the tests every model must pass. The three-way test's score stays as it is, and this run is printed beside it.
+**If the run doesn't finish** *(decided at 14:42 UTC on 25 December 2026, while it was running and before any answer was seen; only its speed was known, 6 cases in 11 minutes)*:
+
+- A case with no answer, or never reached, is **not right**. The marks stay on all 30, so at most 3 can be missing for a pass.
+- The result is written as "right, wrong, no answer, not reached", never as a share of the cases that were answered.
+- It is not run again, continued or given more time. Being too slow to finish is part of the result.
+- Its speed is reported beside the score: minutes for each case.
+
+**No result lets it do real work.** The product keeps refusing it (`src/platform/models.ts`) until it passes the tests every model must pass. The three-way test's score stays as it is.
 
 ## What our worker can be tested on
 

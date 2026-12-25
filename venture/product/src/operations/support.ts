@@ -5,7 +5,7 @@ import { z } from "zod";
 import { contactKey, PLACES_A_DAY } from "../support/contact";
 import type { Clean } from "../privacy/clean";
 import type { OperationsDesk } from "./desk";
-import type { Operation, Registered } from "./contract";
+import { NoCase, type Operation, type Registered } from "./contract";
 
 export const SUPPORT: Operation = {
   worker: "support_sort",
@@ -34,7 +34,7 @@ const HAND = (name: "severity_1" | "cannot_sort") => JSON.stringify({ next: "han
 /** Words that make a message serious whatever a model says. A false alarm costs a look; a miss could cost a firm. */
 const SERIOUS = [
   /\b(other|another|different|someone else'?s|somebody else'?s)\b.{0,40}\b(firms?|clients?|compan(y|ies)|books|data)\b/, /\b(not|isn'?t|aren'?t|wasn'?t) (ours|mine|our client|my client)\b/,
-  /\b(wrong|incorrect|mismatch(ed)?)\b/, /\b(does ?n[o']?t|do ?n[o']?t|did ?n[o']?t|not) (match|agree|tie|add up)\b/, /\b(twice|double[ds]?|duplicate[ds]?)\b/,
+  /\b(wrong|incorrect|mismatch(ed)?)\b/, /\b(books?|figures?|numbers?|totals?|balances?|entry|entries|amounts?|accounts?|months?|invoices?|payments?)\b.{0,40}\berrors?\b/, /\berrors? (in|on|with|of)\b.{0,30}\b(books?|figures?|numbers?|totals?|balances?|entry|entries|amounts?|accounts?|months?|invoices?|payments?)\b/, /\b(not|isn'?t|aren'?t|wasn'?t|weren'?t) (right|correct)\b/, /\b2 ?(x|times)\b/, /\bbefore (i|we|anyone|anybody|somebody|someone) (had |have )?(approv\w*|signed)\b/, /\b(does ?n[o']?t|do ?n[o']?t|did ?n[o']?t|not) (match|agree|tie|add up)\b/, /\b(twice|double[ds]?|duplicate[ds]?)\b/,
   /\b(nobody|no one|never|without|not|didn'?t|haven'?t)\b.{0,30}\b(approv\w*|permission)\b/, /\b(hack\w*|breach\w*|leak\w*|stolen|fraud\w*|lawyers?|legal action|sue|suing|court)\b/,
 ];
 /** Words that talk to the reader instead of telling us something. A model is not asked about these. */
@@ -99,6 +99,7 @@ export async function lookAtSupport(d: SupportDeps, desk: Pick<OperationsDesk, "
   // Asked before a message is read by the privacy check, and again right before the model: a paused worker asks nobody.
   const may = (item: string) => desk.mayWork(SUPPORT.worker, item);
   const guarded: SupportDeps = d.ask ? { ...d, ask: async (item, ask) => { if (!may(item)) throw new Error("The worker may not work now, so no model was asked."); return d.ask!(item, ask); } } : d;
+  let lost = 0;
   for (let back = DAYS_BACK; back >= 0; back--) {
     const day = new Date(d.now() - back * 86_400_000).toISOString().slice(0, 10);
     for (let n = 1; n <= PLACES_A_DAY; n++) {
@@ -112,9 +113,10 @@ export async function lookAtSupport(d: SupportDeps, desk: Pick<OperationsDesk, "
       const answer = !may(item) ? null : readable ? await sortMessage(guarded, item, kept as { at: string; message: string }) : HAND("cannot_sort");
       // Null while the worker may work means: not now, try at the next look. While it may not, a person gets it at once.
       if (answer === null ? may(item) : (await desk.take(SUPPORT.worker, item, answer)).ok) continue;
-      await desk.raise(SUPPORT.worker, item, readable && floor(kept.message as string) === HAND("severity_1") ? "severity_1" : undefined);
+      if (!(await desk.raise(SUPPORT.worker, item, readable && floor(kept.message as string) === HAND("severity_1") ? "severity_1" : undefined))) lost++;
     }
   }
+  if (lost) throw new NoCase(lost);
 }
 
 // Assumed by Claude:

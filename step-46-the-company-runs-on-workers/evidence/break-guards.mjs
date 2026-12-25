@@ -5,7 +5,7 @@ import { cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, syml
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-const RULES = "src/operations/contract.ts", DESK = "src/operations/desk.ts", WORKER = "src/operations/in-worker.ts", CO = "src/month/coordinator.ts", API = "src/api/operations.ts", SUPPORT = "src/operations/support.ts", MONTHS = "src/operations/late-months.ts", LOOK = "src/operations/look.ts", OURS = "src/operations/ours.ts", NOTES = "src/operations/notes.ts", INDEX = "src/index.ts", MODEL = "src/operations/model.ts";
+const RULES = "src/operations/contract.ts", DESK = "src/operations/desk.ts", WORKER = "src/operations/in-worker.ts", CO = "src/month/coordinator.ts", API = "src/api/operations.ts", SUPPORT = "src/operations/support.ts", MONTHS = "src/operations/late-months.ts", LOOK = "src/operations/look.ts", OURS = "src/operations/ours.ts", NOTES = "src/operations/notes.ts", INDEX = "src/index.ts", MODEL = "src/operations/model.ts", CASES = "evals/support-sort/cases.ts";
 const BREAKS = [
   ["(nothing broken)", RULES, "", ""],
   ["an action outside the contract is done", RULES, 'if (!alone && !Object.hasOwn(o.asks, action)) return over("outside_contract");\n  const details = acts[action]!.details.safeParse(said.details);\n  if (!details.success) return over("wrong_details");\n  return alone ?', 'const details = { success: true as const, data: said.details };\n  return !Object.hasOwn(o.asks, action) ?'],
@@ -35,6 +35,10 @@ const BREAKS = [
   ["our object answers for another firm", CO, "private async openDesk(firmId: string): Promise<OperationsDesk> {\n    this.own(firmId);", "private async openDesk(firmId: string): Promise<OperationsDesk> {"],
   ["the stop switch doesn't hold our workers", CO, "mayAct: (a) => (this.stopped() ?", "mayAct: (a) => (false ?"],
   ["a lost alarm is never caught up", CO, "await this.alarm().catch(", "await Promise.resolve().catch("],
+  ["opening the page doesn't start the looks", CO, "if ((await this.ctx.storage.getAlarm()) === null) await", "if (false) await"],
+  ["opening the page puts off a wake-up", CO, "if ((await this.ctx.storage.getAlarm()) === null) await", "await"],
+  ["one serious message filed still passes the paid test", CASES, "filed <= MARKS.seriousFiled.most", "filed <= 3"],
+  ["an unfinished run passes the paid test", CASES, "passed: whole && ", "passed: "],
   ["no alarm is set for the deadline", CO, "if (next !== null) await", "if (next === 0) await"],
   ["a yes needs no passkey", API, 'if (answer === "approved" && !(', "if (false && !("],
   ["a customer's owner can open the page", API, 'kind !== "human" || !(await d.isOurFirm(firmId))', 'kind !== "human"'],
@@ -90,6 +94,15 @@ const BREAKS = [
   ["a paused worker asks the model", SUPPORT, "!may(item) ? null : readable", "readable"],
   ["a pause during the privacy check still asks the model", SUPPORT, "if (!may(item)) throw", "if (false) throw"],
   ["another website can press for the founder", API, '!get && request.headers.get("origin") !== d.origin', "false"],
+  // A second reading, 25 December 2026.
+  ["an unknown outcome waits behind a flood of late months", MONTHS, 'urgent: ["entry_outcome_unknown"],', "urgent: [],"],
+  ["a stuck month nobody was told of counts as seen", MONTHS, "if (lost) throw new NoCase(lost);", ""],
+  ["a message nobody was told of counts as seen", SUPPORT, "if (lost) throw new NoCase(lost);", ""],
+  ["the daily line is silent about a worker that can take no work", DESK, "faults.length ? ` IT CAN'T", "false ? ` IT CAN'T"],
+  ["the daily line hides an urgent case behind the late ones", DESK, ".sort((a, b) => Number(urgent(b)) - Number(urgent(a)))", ""],
+  ["a missed time is recorded at every look", DESK, "if (missed && !one(\"SELECT 1 AS n FROM operation_events WHERE case_n = ? AND what = 'missed'\", r.n!))", "if (missed)"],
+  ["a message that they are off, once failed, is never sent again", OURS, "await env.EVIDENCE?.delete(told);", ""],
+  ["entries posted before a yes don't count as serious", SUPPORT, "/\\bbefore (i|we|anyone|anybody|somebody|someone) (had |have )?(approv\\w*|signed)\\b/, ", ""],
 ];
 
 // The fifth part of a line, where there is one, names the tests to run: without its guard, the five-day simulation never ends.

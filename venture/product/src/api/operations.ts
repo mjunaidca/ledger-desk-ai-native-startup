@@ -17,7 +17,7 @@ export interface OperationsApiDeps {
   /** Asked of our own records on each request, never only of a setting. */
   isOurFirm(firmId: string): Promise<boolean>;
   stepUp: Pick<StepUp, "begin" | "finish">;
-  desk(firmId: string): { cases(): Promise<Case[]>; filed(): Promise<Filed[]>; answer(userId: string, n: number, answer: Answer): Promise<Answered> };
+  desk(firmId: string): { cases(): Promise<Case[]>; filed(): Promise<Filed[]>; faults(): Promise<string[]>; answer(userId: string, n: number, answer: Answer): Promise<Answered> };
 }
 const json = (status: number, body: unknown) => Response.json(body, { status, headers: { "cache-control": "no-store" } });
 const refuse = (status: number, error: string) => json(status, { error });
@@ -35,7 +35,7 @@ export function operationsApi(d: OperationsApiDeps): { handle(request: Request):
       const { firmId, userId, kind } = who.caller;
       if (kind !== "human" || !(await d.isOurFirm(firmId))) return refuse(404, "No such route.");
       const desk = d.desk(firmId);
-      if (get) return json(200, { cases: await desk.cases(), filed: await desk.filed() });
+      if (get) return json(200, { cases: await desk.cases(), filed: await desk.filed(), faults: await desk.faults() });
 
       const n = Number(m[1]);
       if (m[2]) {

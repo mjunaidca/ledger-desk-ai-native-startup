@@ -37,6 +37,7 @@ const NAMING_A_FIRM: Record<string, unknown[]> = {
   operationTake: [B, "sample_plants", "i-1", "{}"],
   operationCases: [B],
   operationFiled: [B],
+  operationFaults: [B],
   operationOurs: [B],
   operationAnswer: [B, "u-1", 1, "handled"],
   notify: [B, { id: "n-1", topic: "close.ready", clientId: CLIENT_1, month: MONTH }],

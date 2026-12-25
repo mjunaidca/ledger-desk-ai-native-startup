@@ -9,7 +9,8 @@ import type { SpendDesk } from "../search/check-model";
 import { costMicros, logJob } from "../usage/usage";
 import { SUPPORT, type SortAsk } from "./support";
 
-const MOST_OUT = 3000;
+/** The most one answer may be, here and in the paid test (evals/support-sort). */
+export const MOST_OUT = 3000;
 interface Out { id: string; stop_reason: string; content: Array<{ type: string; text?: string }>; usage: { input_tokens: number; output_tokens: number; cache_read_input_tokens?: number; cache_creation_input_tokens?: number } }
 
 /** Undefined where no model may do this, so that nothing is ever sent to one that was not tested. */

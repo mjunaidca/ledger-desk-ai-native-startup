@@ -165,6 +165,13 @@ describe("when an AI is the second person", () => {
     expect(w.sent.at(-1)).toContain("Open cases: 1, of which 1 past their time (case 1 sick plant).");
     expect(happened(w.desk.cases()[0]!).slice(0, 5)).toEqual(["opened:founder", "told:founder", "missed", "reminded:assistant", "told:founder"]);
   }));
+  it.each(["refused", "unknown"] as const)("a missed time is on record once, also when the first message was %s", (how) => solo(async (w) => {
+    w.mail.founder = how;
+    await w.desk.take("sample_plants", "i-1", SICK);
+    w.mail = {};
+    for (const m of [5, 15, 30, 31, 45, 60, 61, 90, 120, 8 * 1440, 16 * 1440]) { w.at(m); await w.desk.tick(); }
+    expect(w.desk.cases()[0]!.events.filter((e) => e.what === "missed")).toHaveLength(1);
+  }));
   it("it can never approve, refuse or handle a case, whatever roles it was given and however late it is", () => solo(async (w) => {
     await w.desk.take("sample_plants", "i-1", BUY);
     await w.desk.take("sample_plants", "i-2", SICK);

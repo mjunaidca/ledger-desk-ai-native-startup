@@ -9,7 +9,7 @@ import type { CaseFile } from "../month/contract";
 import { ASKED_SAY, NOT_PREPARED_SAY } from "../month/prepare";
 import { postgresCaseFile } from "../ssor/postgres-case-file";
 import { monthJobId } from "../usage/usage";
-import type { Operation, Registered } from "./contract";
+import { NoCase, type Operation, type Registered } from "./contract";
 import type { OperationsDesk } from "./desk";
 
 export const LATE_MONTHS: Operation = {
@@ -25,6 +25,8 @@ export const LATE_MONTHS: Operation = {
     month_not_prepared: { to: "founder", minutes: 60, then: "assistant" },
     month_stopped: { to: "founder", minutes: 60, then: "assistant" },
   },
+  // Months tend to come late in bunches, and then this one must not wait on the page behind them.
+  urgent: ["entry_outcome_unknown"],
   otherwise: { to: "founder", minutes: 60, then: "assistant" },
 };
 const WHY = ["stop_switch", "paused", "budget"] as const;
@@ -99,11 +101,13 @@ export async function signals(d: MonthsDeps): Promise<Signal[]> {
 }
 
 export async function lookAtMonths(d: MonthsDeps, desk: Pick<OperationsDesk, "known" | "take" | "raise">): Promise<void> {
+  let lost = 0;
   for (const s of await signals(d)) {
     if (desk.known(LATE_MONTHS.worker, s.item)) continue;
     const answer = answerFor(s);
-    if (!(await desk.take(LATE_MONTHS.worker, s.item, answer)).ok) await desk.raise(LATE_MONTHS.worker, s.item, (JSON.parse(answer) as { case?: string }).case);
+    if (!(await desk.take(LATE_MONTHS.worker, s.item, answer)).ok && !(await desk.raise(LATE_MONTHS.worker, s.item, (JSON.parse(answer) as { case?: string }).case))) lost++;
   }
+  if (lost) throw new NoCase(lost);
 }
 
 // Assumed by Claude:

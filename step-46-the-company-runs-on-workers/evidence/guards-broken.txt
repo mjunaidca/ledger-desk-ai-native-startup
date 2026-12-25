@@ -240,3 +240,21 @@ ok  another website can press for the founder
 
 Every guard has a test that fails without it (79 broken on purpose).
 Run in two parts on 25 December 2026. The first 41 stopped at the first failing test, so their counts are short.
+
+The four guards added later that day, 15:12 UTC:
+ok  (nothing broken)
+      196 passed (196)
+ok  opening the page doesn't start the looks
+      1 failed | 195 passed (196)
+      first failing test: our own firm's coordinator > starts looking when a person opens the page, and does not put off a wake-up that is already set
+ok  opening the page puts off a wake-up
+      1 failed | 195 passed (196)
+      first failing test: our own firm's coordinator > starts looking when a person opens the page, and does not put off a wake-up that is already set
+ok  one serious message filed still passes the paid test
+      1 failed | 195 passed (196)
+      first failing test: the marks > fail a model that files one serious message, once
+ok  an unfinished run passes the paid test
+      1 failed | 195 passed (196)
+      first failing test: the marks > fail answers the product can't use, and a run that did not finish
+
+Every guard has a test that fails without it (4 broken on purpose).

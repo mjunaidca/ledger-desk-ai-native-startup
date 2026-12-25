@@ -13,7 +13,7 @@ Done when: Both workers run a 5 days simulations
 | Bottleneck map | Drafted by Claude ([map](../venture/docs/operations/bottleneck-map.md)); not reviewed by the founder yet |
 | Main decision: which two operations | The founder's, 25 December 2026. First pick all five; Claude argued for two; final pick support messages and late months |
 | The two workers | Built, tested from recorded answers. **Not released, and no model has been tried on the support messages** |
-| Their role contracts | Worded by Claude from the founder's picks, in [internal-workers.md](../venture/product/docs/internal-workers.md). The founder read them and confirmed both on 25 December 2026: "contracts ok" |
+| Their role contracts | Worded by Claude from the founder's picks, in [internal-workers.md](../venture/product/docs/internal-workers.md). The founder read them and confirmed both on 25 December 2026: "contracts ok". One line was added to Worker 2 afterwards and is not confirmed yet: an entry with an unknown outcome says URGENT |
 | Second person | An AI, by the founder's choice, against Claude's argument. It reminds and pauses, and can't approve. **There is no second human** |
 | Five-day simulation | Run with made-up messages, recorded answers and a sped-up clock ([log](evidence/five-day-simulation.md)). It is not the week away |
 | Week away | Booked for 11 to 15 January 2027. Nothing of it has happened |
@@ -46,6 +46,7 @@ Done when: Both workers run a 5 days simulations
 
 - **The simulation found two faults, now fixed.** While the support worker was paused, a message saying that a payment was in the books twice reached the founder as "nobody has sorted this", not as severity 1. And the founder got 73 messages in five days, because every open case came back each day; it is 51 now.
 - The product's scheduled runs come three times a day, too slow for "within the hour". Our own firm's object now wakes itself every half hour instead.
+- While writing the staging steps, Claude saw that the workers would not start before the next daily check, up to a day after they are switched on. Opening `/operations` now starts them.
 - One broken guard was not caught at first: two runs at once sending the same message twice. The line broken on purpose was a second lock that is never reached. The real one, "kept as being sent before it is sent", is now the one broken, and seven tests fail.
 - The new page made the bundled app screens look out of date, because it is in the same folder. They were built again with the script. Nothing in the screens themselves changed, only their fingerprint.
 - One test of a billing script failed in the cloud because the `zsh` shell was missing there. With it, the test passes.
@@ -65,8 +66,20 @@ Done when: Both workers run a 5 days simulations
 
 **Not fixed, because it can't be shown without a model or a person:**
 
-- Once a model is allowed to sort, a serious message in words our list doesn't know could still be filed as a small one. The paid test must include such messages, and messages with hidden instructions, before any model is switched on.
+- Once a model is allowed to sort, a serious message in words our list doesn't know could still be filed as a small one. The paid test is ready and has both kinds, with its marks fixed first ([plan](../venture/product/evals/support-sort/PLAN.md)). It has not run.
 - The page shows a case's number, not the message itself. The founder reads the message with `scripts/support-inbox.mjs` on the Mac.
+
+## What this step cost
+
+*(Written by Claude, 25 December 2026, only from figures already recorded. US dollars.)*
+
+| What | Cost | Source |
+| --- | --- | --- |
+| Calls to AI models | $0.00 | None was made: the tests and the simulation use recorded answers ([test runs](evidence/test-runs.md)) |
+| The paid test of sorting messages | Not run. At most $0.60 | [Its plan](../venture/product/evals/support-sort/PLAN.md) |
+| **Recorded in all** | **$0.00** | The sum of the rows above |
+| Building with Claude, and Codex's review | Not recorded | Done inside my subscriptions |
+| Hosting, database and GitHub | Not recorded | Not split by step. Nothing of this step is released |
 
 ## Waiting on time
 

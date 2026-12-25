@@ -48,7 +48,8 @@ const NOW = new Date(PLAYED ? "2026-12-08T15:00:00.000Z" : "2026-11-25T15:00:00.
 const SENT = PLAYED ? new Date("2026-11-30T15:00:00.000Z") : NOW;
 const RULE_LINES = JSON.parse(E.RULE_LINES) as RuleLine[];
 /** What our worker says when this file's set-up, and not its judgement, stopped it. Such a run is stopped, not marked. */
-const SET_UP_FAULTS = [FILTER_DOWN, "The documents can't be searched here."];
+/** The last one is Pi's own: it puts these words where the paper was, for a model that reads only text (25 December 2026, $2.50 for nothing). */
+const SET_UP_FAULTS = [FILTER_DOWN, "The documents can't be searched here.", "image omitted: model does not support images"];
 let brokenSetUp = false;
 /** A model that isn't Claude, run by Cloudflare. Only our worker with its rules is asked on it. */
 const OTHER = isOther(E.LIVE_MODEL);
