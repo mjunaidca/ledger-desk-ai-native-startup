@@ -1,6 +1,6 @@
 // Step 44: the reviewer's part of the staging showing, as the made-up reviewer of a made-up firm, in a real browser with their
 // own sign-in and virtual passkey. Every press is one a real reviewer makes on /lessons. STAGING only; no model is called here.
-//   LD_FIRM="Made-up Lesson Firm 1" node scripts/staging-lesson-show.mjs case    <folder>   adds the test case
+//   LD_FIRM="Made-up Lesson Firm 1" node scripts/staging-lesson-show.mjs case    <folder>   adds a test case for each of the two suppliers
 //   LD_FIRM="Made-up Lesson Firm 1" node scripts/staging-lesson-show.mjs approve <folder>   after the week's run: approves the fuel lesson, makes a release, starts its trial
 //   LD_FIRM="Made-up Lesson Firm 1" node scripts/staging-lesson-show.mjs see     <folder>   asks what needs the reviewer in the open month
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -34,13 +34,16 @@ try {
     const box = p.page.locator("div.rounded-md.border", { has: p.page.getByText(CLIENT, { exact: true }) });
     await box.waitFor({ timeout: 30000 });
     if (part === "case") {
-      await box.getByText("Add a test case").click();
-      await box.getByLabel("Which supplier it is about").fill("fuel");
-      await box.getByLabel("The bank line").fill("SAMPLE FUEL STOP 0412 van");
-      await box.getByLabel(/^Account number/).fill("62100");
-      await box.getByRole("button", { name: "Add this test case" }).click();
-      check(await p.sees(/Added, kept as: .*FUEL STOP|already/i, 60000), "the test case is kept, with the supplier's name still in it");
-      await shot("1-test-case");
+      // One for each supplier a lesson is expected on: without its own case a lesson is refused, however right it is.
+      for (const [n, [about, line, account, kept]] of [["sample fuel stop", "SAMPLE FUEL STOP 0412 van", "62100", /Added, kept as: .*FUEL STOP|already/i], ["sample supply co", "SAMPLE SUPPLY CO 2291 bench", "51100", /Added, kept as: .*SUPPLY CO|already/i]].entries()) {
+        if (!(await box.getByLabel("The bank line").isVisible())) await box.getByText("Add a test case").click();
+        await box.getByLabel("Which supplier it is about").fill(about);
+        await box.getByLabel("The bank line").fill(line);
+        await box.getByLabel(/^Account number/).fill(account);
+        await box.getByRole("button", { name: "Add this test case" }).click();
+        check(await p.sees(kept, 60000), `the test case for ${about} is kept, with the supplier's name still in it`);
+        await shot(`1-test-case-${n + 1}`);
+      }
     } else {
       const lesson = box.locator("div.border-t", { hasText: /fuel.*62100/ }).filter({ has: p.page.getByRole("button", { name: /Approve this lesson/ }) });
       await shot("2-waiting");

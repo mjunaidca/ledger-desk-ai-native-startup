@@ -106,7 +106,7 @@ The rehearsal found a fault before staging did: the sample client's own line car
 
 The AI proposed the single word "fuel" for a supplier named Sample Fuel Stop. The code checks passed it and the second AI refused it: the word is too general to name one supplier. That refusal is right.
 
-The cause is ours. We tell the first AI to give "the fewest words that name that supplier", and we tell the second to refuse words that are too general. Every test we had used invented supplier names, such as Lodthford, where one word is enough, so the two instructions never disagreed. The rehearsal used a written answer with two words, so it hid the fault as well. The fix changes the first instruction, not the judge, and is tested on new clients with ordinary names before staging sees it.
+The cause is ours. We tell the first AI to give "the fewest words that name that supplier", and we tell the second to refuse words that are too general. Every test we had used invented supplier names, such as Lodthford, where one word is enough, so the two instructions never disagreed. The rehearsal used a written answer with two words, so it hid the fault as well. The fix changes the first instruction, not the judge, and is tested on new clients with ordinary names before staging sees it. That test is written and hasn't run yet (`venture/product/evals/learning-value/PLAN-NAMES.md`). With the changed instruction in place, all 2,039 Worker tests and 1,033 database tests still pass.
 
 ### Known gap
 

@@ -14,6 +14,7 @@ Everything here comes from made-up firms. All of it ran on a throwaway test data
 | `count-tests-failing-first.txt` | The counting tool's tests against an empty tool: 18 fail, as they should. These were written before the code |
 | `tool-comparison-steps.md` | How the counting tool's comparison would run. **On hold, not run** |
 | `step-43-guards-third-time.txt` | Step 43's guards with the counting tool added: 65 of 65 noticed |
+| `names-test-steps.md` | How the new instructions are tested against the old on ordinary supplier names. Not run yet |
 | `staging-steps.md` | How step 44 goes to staging, and how one lesson is shown there. Written before it ran |
 | `staging/` | What happened on staging, 25 December 2026. The release works. **The lesson was not shown:** the gate refused both proposals, one as too general and one for lack of a test case |
 | `canary-made-up-firm.txt` | What a canary shows for three made-up firms: one that does as well, one that does worse and goes back by itself, one with too few jobs |

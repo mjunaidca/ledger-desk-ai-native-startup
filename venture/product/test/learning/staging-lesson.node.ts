@@ -62,8 +62,8 @@ const ask = async ({ w, id, rev }: Firm) => {
 };
 /** Everything after the months: the AI's part from a written answer, and each of the reviewer's acts with their own sign-in. */
 async function lessonOnTrial({ w, id, rev, books }: Firm) {
-  await addCaseBy(w.sql, books, rev, { about: "fuel", words: "SAMPLE FUEL STOP 0412 van", expected: "62100" });
-  const { candidates } = await runDream({ sql: w.sql, ask: async () => ({ model: "written", text: '{"lessons":[{"match":["fuel","stop"],"account":"62100"}]}', costMicros: 0n }) }, books, { dreamId: "show", now: NOW });
+  await addCaseBy(w.sql, books, rev, { about: "sample fuel stop", words: "SAMPLE FUEL STOP 0412 van", expected: "62100" });
+  const { candidates } = await runDream({ sql: w.sql, ask: async () => ({ model: "written", text: '{"lessons":[{"match":["sample","fuel","stop"],"account":"62100"}]}', costMicros: 0n }) }, books, { dreamId: "show", now: NOW });
   expect(candidates).toHaveLength(1);
   expect((await runGate({ sql: w.sql, clean: testClean, judge: async () => ({ model: "written-judge", text: '{"ok":true,"why":"One supplier."}', costMicros: 0n }) }, books, candidates[0]!, "show")).result).toBe("passed");
   await approveLesson({ sql: w.sql, clean: testClean, embedder: testEmbedder() }, books, { candidateId: candidates[0]!, by: rev });
@@ -106,4 +106,4 @@ it("it refuses a firm without the sample client, a client that is not the sample
 });
 
 // Assumed by Claude:
-// - The written answer names "fuel stop". What the real AI proposes on staging is seen there, not here.
+// - The written answer gives the supplier's whole name, as the instructions now ask. What the real AI proposes on staging is seen there, not here.

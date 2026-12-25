@@ -63,7 +63,7 @@ The three finished months are made up. A script writes them for the second sampl
    OWNER_URL="$(grep '^DATABASE_URL=' .dev.vars | head -1 | cut -d= -f2- | tr -d '"')" zsh scripts/release.sh numbers <firm ID> 50 1 10 25 25 1 3
    ```
 
-3. The reviewer's own test case:
+3. The reviewer's own test cases, one for each of the two suppliers:
 
    ```sh
    LD_FIRM="Made-up Lesson Firm 1" node scripts/staging-lesson-show.mjs case ../evidence/step-44/staging
@@ -89,6 +89,18 @@ The three finished months are made up. A script writes them for the second sampl
    ```
 
 7. Read the Worker's logs for these minutes: no new errors.
+
+## What counts as a pass, written before the second showing
+
+The first showing failed and stays in `staging/`. A second one runs only after the new instructions pass their own test (`names-test-steps.md`), on a fresh made-up firm and after a new release. It goes in `staging-second/`.
+
+**Pass** needs all of these:
+
+1. The gate passes the lesson about Sample Fuel Stop to 62100, with the judge's yes, on the first learning run.
+2. The made-up reviewer approves it, the release passes its check, and the trial starts.
+3. The open month's fuel line comes back with "Suggestion from past months: the reviewer filed lines like this to 62100".
+
+The lesson about Sample Supply Co to 51100 is reported beside it, passed or refused, and decides nothing: the open month has no line about that supplier to show it on. If the fuel lesson is refused again, the showing has failed again, and nobody runs it a third time without finding out why.
 
 ## If something goes wrong
 
