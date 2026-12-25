@@ -1,10 +1,56 @@
 # Is the learning worth having? What the test found
 
-25 December 2026. The [plan and the pass marks](../../../venture/product/evals/learning-value/PLAN.md) were pushed at 03:42 UTC (`6dd4d01`), before the first run. The test ran once, just after 03:43 UTC, on 400 made-up clients. No model was called and nothing was spent. All figures are in [report.json](report.json).
+25 December 2026. The [plan and the pass marks](../../../venture/product/evals/learning-value/PLAN.md) were pushed at 03:42 UTC (`6dd4d01`), before the first run. The test ran once, just after 03:43 UTC, on 400 made-up clients. No model was called and nothing was spent. All figures of this first run are in [report-first-run.json](report-first-run.json).
+
+**Two runs followed the same day, and they are at the top because they change the picture:** the real AI on 40 of these clients, and a fix for one fault, measured on 400 fresh clients.
 
 ## The answer
 
-**The mechanism works, the AI in it has not earned its place, and no user can see any of it yet.** Lessons put the right account beside about half of the questions. Counting words with ordinary code did as well or better at finding the pattern. What the lessons add is fewer wrong suggestions, and that comes from the evidence check, the test cases and the approval, not from the AI.
+**The learning works, plain counting finds the patterns as well as the AI does, and no user can see any of it yet.** Lessons put the right account beside about half of the questions. That is most of what is possible: about 39 lines in 100 name a supplier that is new or was seen in fewer than three months. What the lessons add over bare counting is fewer wrong suggestions, and most of that comes from the evidence check and the test cases.
+
+## The real AI
+
+Haiku 5.5 proposed and Sonnet 5.5 judged, on 20 tidy and 20 messy clients of the first run, on commit `9d7e52c`, before the fix below. One run, 04:05 to 04:17 UTC, no failed call, $1.23 ([plan](../../../venture/product/evals/learning-value/PLAN-REAL.md), pushed first; [report](report-real-ai.json)).
+
+| Right / wrong, % of all lines | Tidy | Messy |
+| --- | --- | --- |
+| Plain rule | 46.3 / 1.8 | 24.0 / 1.5 |
+| Word counting, no checks | 51.2 / 2.9 | 49.1 / 3.8 |
+| Counting behind our checks | 50.9 / 2.4 | 46.8 / 2.2 |
+| **Real AI behind our checks** | **50.2 / 1.7** | **44.8 / 1.9** |
+| Lessons with my "perfect" proposer | 50.5 / 1.7 | 42.6 / 1.9 |
+
+**By the marks set first, the AI doesn't earn its place, on either question or set.** The nearest it came is on tidy lines, 0.7 points fewer wrong than counting behind the checks; the mark asked for 1.0. The judge said yes to all 488 lessons it saw, so it changed nothing. None of these lines held a planted instruction, so this doesn't show that the judge is useless.
+
+**A correction.** The plan and the first version of this page said the real AI can't beat the "perfect" proposer. On messy lines it did, 44.8 against 42.6. My proposer offered a supplier's first word or all of its words, so it was not the best possible.
+
+## Why lessons missed lines, and what was fixed
+
+The founder asked for the cause to be found and fixed. By cause, on the first run's clients:
+
+| Lines | Tidy | Messy | What to do |
+| --- | --- | --- | --- |
+| Right suggestion | 50.8% | 43.0% | |
+| New supplier | 24.1% | 24.1% | Nothing to learn from |
+| Seen in fewer than three months | 15.6% | 15.1% | Our rule of three |
+| One slip by the reviewer blocks the lesson for good | 6.6% | 6.2% | Comes from our rule "none shows the opposite". Waiting for the founder's choice |
+| The supplier moved for good, and old answers block the new lesson | 1.2% | 1.2% | The same rule |
+| The bank cut the name short | none | 8.6% | **Fixed** |
+| Wrong suggestion | 1.7% | 1.8% | Mostly the month an account changes |
+
+**The fix.** "LUMB" and "LUMBER" now count as one word, in the code and in the database, when another word of the lesson is there in full. It also ends the fault below, where an old suggestion stayed.
+
+**Measured on 400 fresh clients**, not looked at while fixing, with [the marks set first](../../../venture/product/evals/learning-value/PLAN-FIX.md) ([before](report-fresh-before-fix.json), [after](report-fresh-after-fix.json)). No model was called.
+
+| | Before | After | Mark |
+| --- | --- | --- | --- |
+| Messy: right | 43.3% | **51.0%** | Pass |
+| Messy: wrong | 1.8% | 1.6% | Pass |
+| Messy: old suggestions after a supplier changed account | 41 | **0** | Pass |
+| Tidy: right / wrong | 51.1% / 1.6% | 51.1% / 1.6% | Pass |
+| Messy: word counting, given the same help with cut names | 49.9% / 3.7% | 51.6% / 3.4% | Lessons against counting: still **fail**, with half as many wrong |
+
+On four of these clients the real database gave the same answer on all 394 lines. The clients come from the same generator, so this shows the fix works on what it was made for, not on a real bank's lines. **The fix is on a branch. It is not on staging or production**, and the real AI has not been run on it.
 
 ## What a user sees today
 
@@ -16,9 +62,9 @@ On staging, signed in as the firm's owner and reviewer, 25 December 2026, 03:39 
 
 So the live product behaves today exactly as it would without step 43.
 
-## The scores
+## The first run's scores
 
-Months 4 to 9 of each client. "Lessons at their best" have a proposer that already knows every supplier, so the real AI can't score higher.
+Months 4 to 9 of each client. "Lessons at their best" have a proposer that already knows every supplier, which this page first called the most the real AI could reach (corrected above).
 
 | Lines | Way | Right | Wrong | No suggestion |
 | --- | --- | --- | --- | --- |
@@ -53,13 +99,13 @@ For one client over six months, about 100 lines:
 | Word counting | 51 tidy, 49 messy | none |
 | Lessons at their best | 51 tidy, 43 messy | 14 test cases to write, and 13 (tidy) or 15 (messy) lessons to approve |
 
-## Why the AI can't do better here
+## Why the AI doesn't do better here
 
 The evidence check accepts a lesson only if the same words stand in every line behind it. An AI might know that two spellings are one company, but our check throws that proposal away. So we pay for an AI and then allow it only what counting can find. The cost is cents. The point is that it adds a part to look after without adding a result.
 
 ## A fault this test found
 
-When a supplier changes account and the bank cuts its name short that month ("LUMB" for "LUMBER"), the reviewer's new answer doesn't count against the old lesson, because the words differ. The old suggestion then stays. All 44 old suggestions had this cause; a throwaway script checked each one afterwards on the same clients. It is **not fixed**: changing `src/learning/` means repeating the paid proof run and a release. A reviewer still approves every entry.
+When a supplier changes account and the bank cuts its name short that month ("LUMB" for "LUMBER"), the reviewer's new answer doesn't count against the old lesson, because the words differ. The old suggestion then stays. All 44 old suggestions had this cause; a throwaway script checked each one afterwards on the same clients. It is fixed on the branch, as above.
 
 ## Checked against the real database
 
@@ -68,7 +114,6 @@ Four of the clients also went through the real evidence check, gate, approval an
 ## What this test can't show
 
 - Whether a real firm values it. No reviewer used it, so there is no figure for time saved.
-- What the real AI scores. It was not run here. In the step's own runs, on two made-up firms, Haiku found every lesson that was there.
 - How messy real bank lines are. The answer against the plain rule depends on it.
 
 ## Claude's advice, not a decision

@@ -12,13 +12,14 @@ My first draft, spelling fixed only: "When we have first part of self improvemen
 | Does it run there? | The first night reported "learning kept 5, started 3, failed 0", and three weekly runs completed. That was read from the production log by the release session; the log itself is not saved here. **"Completed" doesn't show that a lesson was proposed**: a run also completes when it has nothing to read |
 | Can a user see it? | **No.** No lesson is in use, nobody can approve one before step 44, and the question on staging shows no suggestion |
 | Does it improve the work? | **In a simulation, yes:** the right account beside 43% to 51% of made-up lines, up from none |
-| Does it need the AI? | **Not shown.** Counting words with plain code found as many patterns or more. The checks and the approval are what cut the wrong suggestions ([the test](evidence/value-test/README.md)) |
+| Does it need the AI? | **Not shown.** The real AI was tried on 40 made-up clients for $1.23. Counting words with plain code found as many patterns or more. The checks are what cut the wrong suggestions ([the test](evidence/value-test/README.md)) |
 | Is it worth anything to a firm? | **Not known.** No real reviewer has used it |
 
 **Still not proven or not done**
 
 - No lesson has been proposed, judged, approved or shown on staging or production. Every firm in production's nightly run is made up.
-- An old suggestion can stay when a supplier changes account and the bank shortens its name. The value test found this; it is not fixed.
+- When a bank shortens a supplier's name, production still misses the lesson and can keep an old suggestion. The value test found this. It is fixed on a branch and measured, not released.
+- One wrong answer by a reviewer blocks a supplier's lesson for good. That comes from my rule, and I have not decided yet whether to change it.
 - Codex has not read the code since its fixes.
 - The privacy notice and the live privacy page don't mention learning. That must change before a real firm's first month.
 - Whether a leaving firm's copy includes its lessons is not decided, and a lesson's approval is not in the owner's activity log.
@@ -123,7 +124,7 @@ One more florist proposal was refused by our code before the gate. The dream lef
 | 10. Dreams came before the rules' commit, and Claude's picks before mine | **Can't be repaired.** Both are written down where they happened |
 
 - **Guards broken on purpose:** 65 of 65 noticed by a test. The first time it was 32 of 35.
-- **Tests, in the cloud:** together with steps 40 and 42, all 2,949 pass (959 on a real test database, 1,990 in the Workers runtime), and so do the 30 architecture checks. The failures on my Mac came from its load and one missing install, not from the code.
+- **Tests, in the cloud:** together with steps 40 and 42, all 2,949 pass (959 on a real test database, 1,990 in the Workers runtime), and so do the 30 architecture checks. After the fix of 25 December: 967 and 2,000. The failures on my Mac came from its load and one missing install, not from the code.
 
 ## The step's checklist
 
@@ -138,7 +139,7 @@ One more florist proposal was refused by our code before the gate. The dream lef
 | One client's lesson never reaches another | Yes, tested and seen in run 5 |
 | Main decision is mine, made before my AI argued | **Not in that order.** I accepted Claude's suggestion |
 | Practice score | Yes, 7 of 10 |
-| Reflection in my own words | Not done yet |
+| Reflection in my own words | Picked by me from Claude's options |
 | Tag | Not done yet |
 
 Also not built: a recurring way of working drafted as a document for the expert to approve (`venture/ksor/`).
@@ -153,9 +154,9 @@ Also not built: a recurring way of working drafted as a document for the expert 
 | Builds what the step asks | 1.5 of 2 | The whole path exists. Nobody can approve a lesson or write a test case in the product, and no draft goes to the expert |
 | Tested and measured | 2 of 2 | 2,949 tests, 65 broken guards noticed, and a value test with its marks set first, whose failures are kept |
 | Honest reasoning | 0.5 of 1 | The failures are stated. The rules came after the first dream, and the main decision was Claude's suggestion first |
-| Safety, isolation, privacy and spend | 1.5 of 2 | No leak found in two reviews, and $0.158 for this step's learning runs. An old suggestion can stay, and the privacy notice doesn't mention learning |
-| Notes in my own words | 0 of 1 | My lines are still empty |
-| **Total** | **6.5 of 10** | **Below the pass mark of 7 until my own lines are in. With them, about 7 to 7.5** |
+| Safety, isolation, privacy and spend | 1.5 of 2 | No leak found in two reviews. $0.158 for this step's learning runs and $1.23 for the value test. The old-suggestion fault is fixed but not released, and the privacy notice doesn't mention learning |
+| Notes in my own words | 0.5 of 1 | My lines are in, picked from options and not written from nothing |
+| **Total** | **7 of 10** | **Just at the pass mark** |
 
 Codex gave 5 of 10 on the code before its fixes. It has not graded it since.
 
@@ -169,7 +170,7 @@ Codex gave 5 of 10 on the code before its fixes. It has not graded it since.
 
 ## Closing interview, 25 December 2026
 
-*Drafted by Claude from what I decided and what the runs showed. Waiting for my yes.* No real firm has used this, so each answer is a belief.
+*Drafted by Claude, confirmed by me ("yes, reviewed all").* No real firm has used this, so each answer is a belief.
 
 1. *The problem?* The worker prepares month 12 as if it were month 1. A reviewer who has already said where a supplier belongs is asked again the next month.
    Claude's pushback: we have never watched a reviewer do this. It may take ten seconds and annoy nobody.
@@ -181,6 +182,8 @@ Codex gave 5 of 10 on the code before its fixes. It has not graded it since.
    Claude's pushback: about 14 cases and 13 to 15 approvals for each client is work we add before we save any. I would guess no reviewer does it.
 5. *What scares me?* A reviewer's mistake becomes a lesson, a supplier plants an instruction in a line, or an old lesson stays after the facts change.
    Claude's pushback: the third one is real today. The test found old suggestions staying when a bank shortens the name.
+
+*After I confirmed these, the fault in answer 5 was fixed on a branch, and the real AI was tried: it did not beat counting either.*
 
 **What we agree on**
 
@@ -194,12 +197,14 @@ Codex gave 5 of 10 on the code before its fixes. It has not graded it since.
 
 ## Reflection
 
-- What I learned:
-- What was hard, and how I got past it:
-- What I will learn next:
+- What I learned: Learning is easy to add and hard to prove useful. Test the plain rule before building the clever one.
+- What was hard, and how I got past it: Knowing if it was real value. I asked for a test against a plain rule.
+- What I will learn next: By 5 January 2027 I will watch 1 reviewer sort 20 bank lines and count the repeats.
+
+*(Picked by me from Claude's options, 25 December 2026.)*
 
 ## Assumed by Claude
 
 - The letters in "quiz for 43" are my answers to this step's ten practice questions, given before I opened the key.
 - The nightly run's figures are the release session's report of the production log.
-- The grade is Claude's, given before my own lines are filled in.
+- The grade is Claude's. Codex has not graded the value test or the fix.

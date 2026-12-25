@@ -901,6 +901,6 @@ Claude's view, from this step's files and messages. Not closed yet.
 
 **In one line (Claude):** the worker can now learn, and the work was in deciding what it must not learn from.
 
-**In my words:**
+**In my words:** The worker can learn now, but I haven't proved anyone needs it. I built the safe way to learn first. Now I have to earn the reason for it. *(Picked by me from Claude's options, 25 December 2026.)*
 
 Assumed by Claude: the "Before" column is the state at `d645ba7`.

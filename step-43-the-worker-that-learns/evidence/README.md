@@ -23,6 +23,8 @@
 | 25 December, 02:21 | Released to production, version `a7ba3d74`, build stamp `d9fd8ac9` ([record](../../step-40-plugins-and-the-directories/evidence/production-deploy-2026-12-25.txt)) |
 | 25 December, 03:00 | Production's first nightly run: "learning kept 5, started 3, failed 0", and the three weekly runs completed. **Reported by the release session from the log, which is not saved here** |
 | 25 December, 03:43 | [`value-test/`](value-test/README.md): the same made-up months with lessons, with a plain rule and with word counting. Marks pushed before the run |
+| 25 December, 04:05 to 04:17 | The real AI on 40 of those clients, on commit `9d7e52c`, marks pushed first: it did not beat counting. Cost $1.23, on the founder's Mac, from his $5 |
+| 25 December, about 04:13 | The fix for names a bank cuts short (`c6c00ad`), measured on 400 fresh clients. **It changes `src/learning/`, so run 5 shows the code before it.** The two-firm run must be repeated before this fix is released |
 
 **A fix that is not part of learning.** Asked for the fuel spend, the AI sent an account code that client's chart doesn't have, and our refusal named no account that it does have. `ask_books` now takes a kind of cost by its name, and otherwise lists the client's own cost accounts. A request that names no client and no month is now sent to `my_clients` first, because the AI had looked at December, not yet started, and said nothing was waiting. The 40 questions, their expected answers and the bar were not changed. It is in this step's pull request because the check blocked it.
 

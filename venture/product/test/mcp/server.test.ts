@@ -264,7 +264,8 @@ describe("a call", () => {
     await call(f, PREPARER, "what_needs_me", { clientId: CLIENT_2, month: MONTH });
     expect(f.lines.map((l) => [l.event, l.firm, l.tool, l.outcome])).toEqual([["mcp_call", FIRM_A, "ask_books", "ok"], ["mcp_call", FIRM_A, "what_needs_me", "refused"]]);
     expect(Object.keys(f.lines[0]!).sort()).toEqual(["correlation", "event", "firm", "ms", "outcome", "tool"]);
-    expect(JSON.stringify(f.lines)).not.toMatch(/client-|cash|2026/);
+    // The ID is random, so it can hold "2026" by chance, as it did once on 25 December 2026.
+    expect(JSON.stringify(f.lines.map((l) => ({ ...l, correlation: "" })))).not.toMatch(/client-|cash|2026/);
   });
   it("when something breaks, the app gets an ID to report and none of the inside", async () => {
     const f = await firm({ file: async () => { throw new Error("password=hunter2 at store.ts:12"); } });
