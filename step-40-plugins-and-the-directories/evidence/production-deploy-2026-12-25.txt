@@ -1,0 +1,94 @@
+Second production release, 25 December 2026, 02:21 UTC: steps 40, 42 and 43
+Commit cd3a3651e69c174418d4b552de8c61f80d7b0930. Command: npx cf deploy --mode production
+Before it, the founder ran scripts/prod-release-db.sh: backup proven (88 of 88 tables match), rehearsed, two parts added (steps 42 and 43).
+Live: https://ledger-desk-prod.mr-junaid-ca.workers.dev
+Version a7ba3d74-a509-4bb9-9fe0-b8aa4afd786b. The version before it: 837e3bbc-7781-454e-928b-6ce369315b2c.
+/build.txt answered d9fd8ac9c4c35178d670ea56b976ff96, the stamp of that commit.
+/, /how-it-works, /privacy, /support, /terms, /sign-in and /connect answered 200. /mcp without a sign-in answered 401.
+Cross-tenant suite after it: 84 of 84 held (venture/evidence/production/cross-tenant-2026-12-25.txt).
+
+├  Build
+│  Delegating to Wrangler
+All checks passed on cd3a365.
+[custom build] Running: npm --prefix web run build && node scripts/build-stamp.mjs web/dist/build.txt
+[custom build]
+[custom build] > build
+[custom build] > vite build
+[custom build]
+[custom build]
+[custom build] vite v8.4.2 building client environment for production...
+[custom build]
+[custom build] transforming...
+[custom build]
+[custom build] ✓ 257 modules transformed.
+[custom build]
+[custom build] rendering chunks...
+[custom build]
+[custom build] computing gzip size...
+[custom build]
+[custom build] dist/index.html                   0.39 kB │ gzip:   0.26 kB
+[custom build] dist/assets/index-c8iYRu0b.css   27.98 kB │ gzip:   6.04 kB
+[custom build] dist/assets/index-BZon1cdi.js   377.86 kB │ gzip: 116.49 kB
+[custom build]
+[custom build]
+[custom build] ✓ built in 238ms
+[custom build]
+All checks passed on cd3a365.
+◆  Build complete
+│
+├  Deploy
+├ Preparing filter for Cloudflare Containers
+│   registry.cloudflare.com/4844ee57c7d1a433de18e151ee140bc3/ledger-desk-privacy-filter@sha256:2a6c40ac2c0fb65c94fc614c72bf7b24cdf3bf9f4b1b46000ead80626fcdc856
+│
+├ filter is ready to run
+│   registry.cloudflare.com/4844ee57c7d1a433de18e151ee140bc3/ledger-desk-privacy-filter@sha256:2a6c40ac2c0fb65c94fc614c72bf7b24cdf3bf9f4b1b46000ead80626fcdc856
+│
+│  🌀 Building list of assets...
+│  ✨ Read 11 files from the assets directory ~/Documents/code/mjunaidca/learn-ai-native-startup/.claude/worktrees/step-40/venture/product/.cloudflare/output/v1/workers/default/assets
+│  🌀 Starting asset upload...
+│  🌀 Found 1 new or modified static asset to upload. Proceeding with upload...
+│  + /build.txt
+│  Uploaded 1 of 1 asset
+│  ✨ Success! Uploaded 1 file (8 already uploaded) (0.90 sec)
+│
+│  Total Upload: 9131.25 KiB / gzip: 1941.04 KiB
+│  Worker Startup Time: 253 ms
+│  Your Worker has access to the following bindings:
+│  Binding                                                                          Resource
+│  env.CLOSE_WORKER (CloseWorker, defined in ledger-desk-prod)                      Durable Object
+│  env.COORDINATOR (FirmCoordinator, defined in ledger-desk-prod)                   Durable Object
+│  env.PRIVACY_FILTER_CONTAINER (PrivacyFilter, defined in ledger-desk-prod)        Durable Object
+│  env.MONTHLY_CLOSE (MonthlyClose (defined in ledger-desk-prod))                   Workflow
+│  env.DOCUMENT_INGEST (DocumentIngest (defined in ledger-desk-prod))               Workflow
+│  env.DREAM (Dream (defined in ledger-desk-prod))                                  Workflow
+│  env.MONTH_EVENTS (inherited)                                                     Queue
+│  env.RECORDS_DB (9c56ede873c346be8cc09d6fcbb0b055)                                Hyperdrive Config
+│  env.AUTH_DB (a716f3d00a1c4bb8b4176566c7d936bb)                                   Hyperdrive Config
+│  env.EVIDENCE (ledger-desk-prod-evidence)                                         R2 Bucket
+│  env.AI                                                                           AI
+│  env.APP_ORIGIN ("https://ledger-desk-prod.mr-junaid-ca...")                      Environment Variable
+│  env.MONTH_MODEL ("live")                                                         Environment Variable
+│  env.MONTH_BUDGET_USD ("1.00")                                                    Environment Variable
+│  env.LIVE_MODEL ("claude-sonnet-5-5")                                             Environment Variable
+│  env.BILLING ("off")                                                              Environment Variable
+│  env.BRIEF_FROM ("production")                                                    Environment Variable
+│  env.OPEN_SIGN_UP ("on")                                                          Environment Variable
+│  env.AI_GATEWAY ("ledger-desk-prod")                                              Environment Variable
+│
+│  The following containers are available:
+│  - PrivacyFilter (durable_object)
+│
+│  Uploaded ledger-desk-prod (14.22 sec)
+│  Deployed ledger-desk-prod triggers (5.32 sec)
+│    https://ledger-desk-prod.mr-junaid-ca.workers.dev
+│    schedule: 0 12,18 * * *
+│    schedule: 0 3 * * *
+│    Producer for month-events-prod
+│    Consumer for month-events-prod
+│    workflow: monthly-close-prod
+│    workflow: document-ingest-prod
+│    workflow: dream-prod
+│  Current Version ID: a7ba3d74-a509-4bb9-9fe0-b8aa4afd786b
+◆  Deploy complete
+
+Assumed by Claude: None

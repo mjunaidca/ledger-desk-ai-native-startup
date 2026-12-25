@@ -1,6 +1,6 @@
 # Claude listing package
 
-*Drafted by Claude, confirmed by me on 24 December 2026. Rules and gaps: [rules.md](rules.md). Not submitted.*
+*Drafted by Claude, confirmed by me on 24 December 2026. Rules and gaps: [rules.md](rules.md). Submitted on 25 December 2026, now in review ([screenshot](../../../../step-40-plugins-and-the-directories/evidence/claude-submission-2026-12-25.png)).*
 
 ## What goes in the form
 
@@ -56,6 +56,6 @@ Only asked for by email, for "Verified" review. Use the reviewer account describ
 
 ## Assumed by Claude
 
-- The form was filled in on 24 December 2026 with this text. "Ledger Desk" was given as the author and company name, because no company name was chosen.
+- The form was filled in on 24 December 2026 with this text, and again on 25 December, when it was submitted. "Ledger Desk" was given as the author and company name, because no company name was chosen.
 - "No" to personal health data and to sponsored content, "We own the API", and "Read and write".
 - "Doesn't connect to QuickBooks today" is worth saying in the listing, because a visitor may expect it.

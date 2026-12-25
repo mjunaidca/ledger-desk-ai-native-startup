@@ -1,6 +1,6 @@
 # How Ledger Desk reaches customers: four separate deliverables
 
-*Drafted by Claude, 24 December 2026, not yet confirmed by the founder. Each host's rules are in [`listing/`](listing/), with the date they were read. Nothing has been submitted. Claude goes first; ChatGPT is on hold ([how to submit](listing/chatgpt/how-to-submit.md)).*
+*Drafted by Claude, confirmed by me on 25 December 2026. Each host's rules are in [`listing/`](listing/), with the date they were read. The Claude connector listing was submitted on 25 December 2026 and is in review. The plugin has not been submitted. ChatGPT is on hold ([how to submit](listing/chatgpt/how-to-submit.md)).*
 
 | | Plugin | Claude connector listing | ChatGPT submission | Direct installation by web address |
 | --- | --- | --- | --- | --- |

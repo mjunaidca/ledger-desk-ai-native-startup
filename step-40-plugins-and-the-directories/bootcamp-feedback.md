@@ -12,6 +12,8 @@
 | 2026-12-24 | On staging, a made-up stranger went from sign-up to a signed month in 190 seconds, for $0.03 of AI. The setup skill saw by itself that the person was not a reviewer yet | |
 | 2026-12-24 | Claude Code read a plugin's new version from a local folder before any update. So an update can only be proven from GitHub | |
 | 2026-12-24 | Claude's form asks for a yes that tool descriptions hold no instructions to the AI. Ours did. Claude had marked that rule "not reviewed" and released anyway, so a second release is needed | |
+| 2026-12-25 | The second release went live, and the form then read the new tool descriptions with nothing flagged. The founder submitted it |  |
+| 2026-12-25 | "Done" came before the form's last button was pressed. Looking at the Submissions page showed it, before the notes said "submitted" |  |
 
 ## Assumed by Claude
 
