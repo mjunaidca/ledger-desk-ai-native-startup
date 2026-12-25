@@ -1,6 +1,6 @@
 # Step 35 notes
 
-**Defence 5:** not done yet.
+**Defence 5:** https://youtu.be/RxIFfHe88qI. Planned and reviewed by Muhammad, presented by Claude.
 
 **Done when:** Step 35 is done when I hear about a stuck month before the firm does, and someone else can fix it from my runbook. And when ten months started together all reach a reviewer, and my restored backup matches. Along with when I can show what broke at ten times the load, what I fixed, and that no data was lost.
 
@@ -93,7 +93,7 @@ By Claude against the rubric, one round. The independent review was Codex's, ear
 | Honest reasoning (1) | 1 | The promise has a first pick, an argument and a final pick |
 | Safety, isolation, privacy, spend (2) | 2 | No other firm's data in about 300 answers; cap agreed first; $0.77 of $5.00 |
 | NOTES in my own words (1) | 0.5 | Chosen by me from Claude's options |
-| **Total** | **8.5** | A pass at 7. Defence 5 is not recorded yet |
+| **Total** | **8.5** | A pass at 7. Defence 5 was not recorded that day (linked on 25 December 2026; the grade is unchanged) |
 
 ## Co-founder interview, 23 December 2026
 

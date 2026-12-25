@@ -1,5 +1,7 @@
 # Defence 4: markers for recording
 
+*Update, 25 December 2026: the video is linked at the top of this step's `NOTES.md`. This page is the plan as it was written before.*
+
 Questions to answer out loud, not a script. Up to five minutes, my voice, my screen. I record it after I have written my decision in `venture/docs/pmf-verdict.md`, which does not exist yet. The link goes at the top of this step's `NOTES.md`. Markers for Defences 1 to 3 are in [step 24's folder](../step-24-security-review-before-any-user/defence-markers.md).
 
 | Time | Answer out loud | Show |

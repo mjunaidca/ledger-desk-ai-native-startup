@@ -1,6 +1,6 @@
 # Step 15 notes
 
-**Defence 2:** not done yet. My plan (7 December 2026, 18:46 UTC): record Defences 1, 2 and 3 together at step 24.
+**Defence 2:** https://youtu.be/6yUb7ibKL7o. Planned and reviewed by Muhammad, presented by Claude.
 
 **Done when** (my words, first draft, 7 December 2026, 18:21 UTC; spelling fixed only): "Done when 9000 owners reached and 20 signals counted by 19 Dec 2026, and I have chosen one exit in idea-gate.md with what would reverse it."
 
@@ -39,7 +39,7 @@ What exists now: `venture/docs/idea-gate.md` with the four gates, each marked "n
 
 ## Where we stopped (Claude, 7 December 2026, 18:47 UTC)
 
-> *Superseded, kept as the record of that day (note added by Claude, 20 December 2026):* the gate is decided and the step is tagged. It was tagged without Defence 2, which is still not recorded.
+> *Superseded, kept as the record of that day (note added by Claude, 20 December 2026):* the gate is decided and the step is tagged. It was tagged without Defence 2, which was linked at the top of this file on 25 December 2026.
 
 Saved as work in progress, not tagged. To do before 19 December 2026:
 
@@ -49,7 +49,7 @@ Saved as work in progress, not tagged. To do before 19 December 2026:
 4. Then: `vertical-decision.md` marked final with its entry route checked; one thing Claude found that I missed; Gilsdorf round; Codex review (compare with my three risks); investor talk-through; practice questions; founder-journey entry; confirm-all card.
 5. Defence 2: my plan is to record it with Defences 1 and 3 at step 24. The step can't be tagged until its defence link is at the top of this file.
 
-*Update (Claude, 11 December 2026):* items 1 to 4 are done, except the investor talk-through and the practice questions; the gate was marked on 11 December, not 19 December, because the step 14 sessions came in early. My reason, practice questions and reflection are in (11 December 2026). Still open: Defence 2 ("Will do later", my words; plan: step 24).
+*Update (Claude, 11 December 2026):* items 1 to 4 are done, except the investor talk-through and the practice questions; the gate was marked on 11 December, not 19 December, because the step 14 sessions came in early. My reason, practice questions and reflection are in (11 December 2026). Still open that day: Defence 2 ("Will do later", my words; plan: step 24). *Linked on 25 December 2026.*
 
 ## Three risks against what happened (Claude, 11 December 2026)
 
@@ -66,7 +66,7 @@ Codex found two things none of my risks covered: targets moving after the result
 | Row (SUBMITTING section 9) | Grade | Why |
 | --- | --- | --- |
 | Real evidence (2) | 1 | All real and nothing invented, but the owner side has 0 signals and the firm side tests P4 and P9 only, not enough |
-| Builds (2) | 1 | Gate marked, exit chosen, `vertical-decision.md` final, test log started; Defence 2 is open |
+| Builds (2) | 1 | Gate marked, exit chosen, `vertical-decision.md` final, test log started; Defence 2 was open that day (linked on 25 December 2026; the grade is unchanged) |
 | Tested (2) | 2 | Test 1: each gate is marked with linked evidence for and against. Test 2: the decision states what would reverse it (A + B, with definitions) |
 | Honest (1) | 1 | Pass marks kept; the moved Done when and profile are said plainly; the pivot is labelled a hypothesis |
 | Safety (2) | 2 | No names or customer data; the test log holds roles only |
@@ -92,7 +92,7 @@ Codex graded the gate **5 of 10**: Real evidence 1, Builds 1, Tested 0, Honest 1
 | INT-01 to INT-03 share one summary; silence can't show urgency; chat use doesn't settle P4; "nobody used either prop" missed S-01's navigation | Each reworded |
 | The reversal rule needs a log and clear rules (who owes me nothing, non-answers, what a month of books is) | Definitions added (Claude's, mine to change) and `tie-out-test-log.md` started |
 | Spreadsheet adapters and MCP distribution among firms are hypotheses | Marked unverified in `vertical-decision.md` |
-| Defence 2, my reason, practice questions and reflection are open | Mine: my reason, practice questions and reflection added 11 December 2026; Defence 2 open |
+| Defence 2, my reason, practice questions and reflection are open | Mine: my reason, practice questions and reflection added 11 December 2026; Defence 2 linked on 25 December 2026 |
 
 ## Practice questions
 

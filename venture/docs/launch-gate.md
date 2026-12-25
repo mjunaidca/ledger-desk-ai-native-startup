@@ -28,7 +28,7 @@
 | | With many firms the status page itself was once too slow and said the product was down. It was fixed; about 100 firms would bring it back, by an estimate that was not measured |
 | Production's snapshot was restored to a new branch. Every table's row count matched, and so did one made-up client's month, row by row in nine tables ([restore drill](../product/docs/restore-drill.md)) | The restore from day-old data is not done. The snapshot of 23 December, 09:29 UTC, is a day old now, so it can be: about ten minutes |
 | A drill was run from the runbook and the firm's own screen ([incident drill](../product/docs/incident-drill.md)) | An AI played the helper and had the bookkeeper's answers. No person has done it, and there is no second person with access |
-| | Defence 5 is not recorded |
+| | Defence 5 was not recorded on 24 December 2026. It was [linked](../../step-35-production-ready/NOTES.md) the next day |
 
 ## 3. Operations without the founder
 

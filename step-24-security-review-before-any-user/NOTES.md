@@ -1,6 +1,6 @@
 # Step 24 notes
 
-**Defence 3:** not done yet.
+**Defence 3:** https://youtu.be/QYgAVZKQKHk. Planned and reviewed by Muhammad, presented by Claude.
 
 **Done when:** we have designed a threat model and reviewed everything to find the security problems and fixed them.
 
@@ -145,7 +145,7 @@ What I decided is in the decision log (18 December 2026): one membership may hol
 | Signing with my real passkey in a real browser on staging: done 19 December 2026 (table below). Still to do: approving an entry with it, and the same passkey on a second device | Me |
 | The two files with hidden instructions sent to the staging bot from a real phone (not done: table below) | Me, before step 26 |
 | A lawyer reads the privacy notice and the pilot terms. For step 24, by my decision of 19 December 2026, an AI review stands in: Codex read both, read-only (`evidence/ai-legal-review/`): 6 High, 4 Medium and 1 Low finding, the first being that both promise a live QuickBooks connection the pilot does not have. Still to do before any firm signs (step 26): revise both drafts, then a qualified lawyer reads them | Me (the lawyer); Claude (the revisions) |
-| Defence 3 (and Defences 1 and 2), with the markers in `defence-markers.md` | Me |
+| ~~Defence 3 (and Defences 1 and 2), with the markers in `defence-markers.md`~~ **Linked on 25 December 2026, each at the top of its step's `NOTES.md`** | Me |
 | ~~Two design fixes seen in my 19 December screenshots~~ **Done 19 December 2026, with four more from the same live test; on staging as version `ae8fe307` (see "Fixes from the 19 December live test" below).** Still to do: look at the new signing page and the start_month wording in Claude and ChatGPT myself | Me, before step 26 |
 | ~~The needs screen shows the signing link to every reviewer~~ and ~~the AI's note is not folded on the batch page~~ **Both done 19 December 2026; on staging as `fae93aa2`** (see below) | Claude |
 
@@ -180,7 +180,7 @@ My list, sent from the live test. Each fix: a test seen failing first, the fix, 
 
 ## Defence markers
 
-All three defences are recorded later, together. The markers (questions to answer out loud, what to show and where each fact is, not a script) are in `defence-markers.md`.
+Defences 1, 2 and 3 were linked on 25 December 2026, each at the top of its step's `NOTES.md`. The markers (questions to answer out loud, what to show and where each fact is, not a script) are in `defence-markers.md`.
 
 ## End-to-end testing in this step: what was and wasn't done (checked in this step's evidence by Claude, 18 December 2026)
 
