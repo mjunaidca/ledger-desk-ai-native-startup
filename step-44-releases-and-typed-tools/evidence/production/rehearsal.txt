@@ -1,0 +1,13 @@
+Branch <production branch> (production): confirmed.
+names a bank cuts short, in lessons (step 43): ran inside the transaction; its marker says there
+a lesson returns after three newer months (step 43, rules version 2): ran inside the transaction; its marker says there
+releases of lessons and the learning budget (step 44): ran inside the transaction; its marker says there
+why the privacy filter stopped a lesson (step 44): ran inside the transaction; its marker says there
+what the second review of the releases found (step 44): ran inside the transaction; its marker says there
+Rolled back.
+names a bank cuts short, in lessons (step 43): after the rollback, not there, as before
+a lesson returns after three newer months (step 43, rules version 2): after the rollback, not there, as before
+releases of lessons and the learning budget (step 44): after the rollback, not there, as before
+why the privacy filter stopped a lesson (step 44): after the rollback, not there, as before
+what the second review of the releases found (step 44): after the rollback, not there, as before
+No role was left behind.

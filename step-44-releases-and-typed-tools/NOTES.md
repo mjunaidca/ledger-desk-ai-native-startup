@@ -19,7 +19,8 @@
 Practice: 7 of 10 (25 December 2026; my answers, marked by Claude from the key).
 
 - My answers: 1 D, 2 C, 3 A, 4 B, 5 B and D, 6 D, 7 C, 8 A, 9 A, 10 B
-- Missed: 6, 9 and 10, all Domain 4, objective 4.13, Improving the Worker Safely
+
+Missed: 6, 9 and 10, all Domain 4, objective 4.13, Improving the Worker Safely. To re-read: [Key concepts](README.md#key-concepts).
 
 ## Where this step stands *(written by Claude, 24 December 2026)*
 
@@ -33,7 +34,7 @@ Practice: 7 of 10 (25 December 2026; my answers, marked by Claude from the key).
 | The golden set before and after the worker uses the tool | Not done, and not planned. The worker doesn't use the tool. The comparison's clients all have invented supplier names, which would hide the fault staging showed, and a better one costs up to $3.00. This is a gap against the step, which wants the worker to use its typed tool |
 | `learning-report.md` | Written, and almost every number in it is "not measured yet" |
 | On staging | Released on 25 December 2026 without the counting tool. **On the third try an approved lesson came back as the right suggestion in the open month** (`evidence/staging-third/README.md`). Everything in it was made up, and the reviewer was a script. **On the last version I approved a lesson with my own passkey and saw it come back on my own screen** (`evidence/staging-try-out/README.md`). The first time the gate refused both proposals (`evidence/staging/README.md`). The second time the gate, the judge and the reviewer said yes, and the release check stopped it (`evidence/staging-second/README.md`) |
-| On production | Not yet |
+| On production | Live since 25 December 2026, 13:29 UTC: https://ledger-desk-prod.mr-junaid-ca.workers.dev (`evidence/production/README.md`). 84 of 84 checks between firms held. No firm has learning numbers there, so nothing learns yet, and approving a lesson was not tried there |
 
 ## What was built *(written by Claude from the code)*
 
@@ -189,6 +190,27 @@ The last row closes an item that steps 24 and 26 left open: approving an entry w
 ### Known gap
 
 A supplier that moves to another account can come back as a new lesson after three agreeing months (rules version 2). If a reviewer's older test case still names the old account, that lesson fails its test every time, and the page has no way to correct the case. Until it does, such a lesson is never offered. Nothing wrong is suggested.
+
+## What this step cost
+
+*(Written by Claude, 25 December 2026, from the reports named in the table. US dollars, for calls to AI models.)*
+
+| What | Cost | Source |
+| --- | --- | --- |
+| Testing the changed instructions, two runs | $0.7045 | `venture/product/evals/learning-value/PLAN-NAMES.md` |
+| Testing the one-word rule | $0.2660 | `venture/product/evals/learning-value/PLAN-RULE.md` |
+| First showing on staging | $0.0330 | `evidence/staging/README.md`: learning $0.0023, one checked month $0.0307 |
+| Second showing | $0.0374 | `evidence/staging-second/README.md`: $0.0018 and $0.0356 |
+| Third showing | $0.0377 | `evidence/staging-third/README.md`: $0.0018 and $0.0359 |
+| Checked month on the last version | $0.0288 | `evidence/staging-try-out/README.md` |
+| My own try-out | $0.0385 | `evidence/staging-try-out/approval-records.md`, with its learning run |
+| The connector check, four runs | $1.9424 | GitHub's logs, runs [51786069754](https://github.com/mjunaidca/ledger-desk-ai-native-startup/actions/runs/51786069754) ($0.4940), [51787206466](https://github.com/mjunaidca/ledger-desk-ai-native-startup/actions/runs/51787206466) ($0.4891), [51788226026](https://github.com/mjunaidca/ledger-desk-ai-native-startup/actions/runs/51788226026) ($0.4924) and [51789386149](https://github.com/mjunaidca/ledger-desk-ai-native-startup/actions/runs/51789386149) ($0.4669) |
+| **Recorded in all** | **$3.09** | The sum of the rows above |
+| Production release | Not recorded | No month and no learning run was started there |
+| Building with Claude, and Codex's three reviews | Not recorded | Done inside my subscriptions |
+| Hosting, database and GitHub | Not recorded | Not split by step |
+
+Two of the four connector checks were for one small note the release gate asked for, about $0.96. Noticing that note before the first merge would have saved them.
 
 ## Closing interview, 25 December 2026
 

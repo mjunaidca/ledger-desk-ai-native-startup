@@ -22,6 +22,13 @@ Haiku 5.5 proposed and Sonnet 5.5 judged, on 20 tidy and 20 messy clients of the
 
 **By the marks set first, the AI doesn't earn its place, on either question or set.** The nearest it came is on tidy lines, 0.7 points fewer wrong than counting behind the checks; the mark asked for 1.0. The judge said yes to all 488 lessons it saw, so it changed nothing. None of these lines held a planted instruction, so this doesn't show that the judge is useless.
 
+**What this test could not show: suppliers with ordinary names.** Every supplier here has an invented first name, such as Lodthford Tools. All 488 lessons the judge saw contain that name, and none of the AI's 2,357 proposals rests on ordinary words alone. On 25 December, in step 44's learning run on staging, the supplier was called Sample Fuel Stop. The AI proposed the one word "fuel", and the judge refused it as too general. That was right: here, half of the new suppliers share a steady supplier's trade word, and half of those belong in another account.
+
+- The AI is told to give "the fewest words" that name a supplier. The judge is told to refuse words too general to name one. For an ordinary name the two pull apart, and the lesson is lost.
+- So 50.2% and 44.8% hold only for clients whose suppliers all have a distinctive name. Real clients also buy from suppliers with ordinary names, and we haven't measured how many.
+- The size of the effect is a sum, not a measurement: if one line in four that the AI gets right came from such a supplier, and every one of those lessons were refused, 44.8% would become 33.6%.
+- Counting behind the checks had no judge in this test, so its figures don't show this loss either.
+
 **A correction.** The plan and the first version of this page said the real AI can't beat the "perfect" proposer. On messy lines it did, 44.8 against 42.6. My proposer offered a supplier's first word or all of its words, so it was not the best possible.
 
 ## Why lessons missed lines, and what was fixed
