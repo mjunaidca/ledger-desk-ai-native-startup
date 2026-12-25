@@ -101,6 +101,19 @@ const GUARDS = [
   ["the page shows a change of category", "src/approval/describe.ts", "...(p.categoryChange ?", "...(false ?", T("test/approval/describe.test.ts")],
   ["the page shows the other entries of the document", "src/approval/describe.ts", "...others.map(", "...others.slice(0, 0).map(", T("test/approval/describe.test.ts")],
   ["and only of that document", "src/approval/describe.ts", " && from(x) === from(p) && ", " && ", T("test/approval/describe.test.ts")],
+  ["a move by chat takes no more than was booked", "src/draft/correct.ts", "return size(back) <= size(got) && to.every", "return to.every", T("test/correct-entry.test.ts")],
+  ["a move by chat stays on the booked side", "src/draft/correct.ts", "n !== 0n && n > 0n === got > 0n", "n !== 0n", T("test/correct-entry.test.ts")],
+  ["a move by chat takes from one booked account only", "src/draft/correct.ts", "if (from.length !== 1 || !wrong ||", "if (!wrong ||", T("test/correct-entry.test.ts")],
+  ["a move by chat can't touch money, payables or holding accounts", "src/draft/correct.ts", "if (guarded) return no(", "if (false && guarded) return no(", T("test/correct-entry.test.ts")],
+  ["a move by chat has the booked entry's date", "src/draft/correct.ts", "if (e.date !== first.date) return", "if (false) return", T("test/correct-entry.test.ts")],
+  ["a move by chat needs a person's own words", "src/draft/correct.ts", "if (!r.said.length) return", "if (false) return", T("test/correct-entry.test.ts")],
+  ["one booked entry has one correction at a time", "src/draft/correct.ts", "`corrects:${month}:${entryId}`", "`corrects:${month}:${entryId}:${Math.random()}`", T("test/correct-entry.test.ts")],
+  ["a move by chat is never in the batch", "src/draft/correct.ts", "forReviewer: { ownDecision: true, notes }", "forReviewer: { ownDecision: false, notes }", T("test/correct-entry.test.ts")],
+  ["the reviewer is told there is no document", "src/draft/correct.ts", "\"No document: nobody has sent", "\"A person said so: nobody has sent", T("test/correct-entry.test.ts")],
+  ["an AI app can't correct a booked entry", "src/tools/accounting.ts", "if (ctx.speaker?.kind !== \"human\" || ctx.viaApp) return", "if (ctx.speaker?.kind !== \"human\") return", T("test/correct-entry.test.ts")],
+  ["only a person can say that an entry is wrong", "src/tools/accounting.ts", "if (ctx.speaker?.kind !== \"human\" || ctx.viaApp) return", "if (!ctx.speaker || ctx.viaApp) return", T("test/correct-entry.test.ts")],
+  ["the person's words are cleaned before the reviewer reads them", "src/tools/accounting.ts", "said.push(checked.text);", "said.push(words);", T("test/correct-entry.test.ts")],
+  ["the chat tells the AI its client and month", "src/worker/close-worker.ts", "render: () => aboutDesk(this.setting<MonthKey>(\"desk\"))", "render: () => undefined", T("test/correct-entry.test.ts")],
 ];
 const only = process.argv.slice(2).join(" ");
 const queue = GUARDS.filter(([what]) => what.includes(only)).map((g, i) => [i, g]);

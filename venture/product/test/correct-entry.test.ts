@@ -24,6 +24,7 @@ const CHART: Array<readonly [string, string]> = [...EDGE_CHART.map(([a, n]) => [
 const BOOKED = [
   line("L1", "E1", "14900", "87.50", "Card charge"), line("L2", "E1", "21100", "-87.50", "Card charge"),
   line("L3", "E2", "62100", "87.50", "Fuel for the service van"), line("L4", "E2", "14900", "-87.50", "Fuel for the service van"),
+  line("L5", "E4", "62100", "40.00", "Fuel and a part"), line("L6", "E4", "51100", "10.00", "Fuel and a part"), line("L7", "E4", "21100", "-50.00", "Fuel and a part"),
 ];
 async function setUp() {
   const store = memoryStore();
@@ -65,7 +66,7 @@ describe("a booked entry is put right on a person's word", () => {
     const [p] = await waiting();
     expect(p!.entry.evidenceIds).toBeUndefined();
     const page = describeLink({ firmId: FIRM_A, clientId: CLIENT_1, month: MONTH, reviewerId: "r", target: { kind: "exception", proposalId: p!.id }, payloadHash: "h", expiresAt: 0 } as never, { workpapers: [], proposals: [p!] }).lines.join("\n");
-    for (const words of ["nobody has sent a paper that shows this", SAID, "Fuel for the service van", "62100 87.50"]) expect(page).toContain(words);
+    for (const words of ["No document: nobody has sent a paper that shows this", SAID, "Fuel for the service van", "62100 87.50"]) expect(page).toContain(words);
   });
   it("EVIDENCE: the words are the ones we kept, whatever the AI says the person said, and personal details are taken out", async () => {
     await correct({ reason: "The owner sent the right receipt" });
@@ -75,6 +76,10 @@ describe("a booked entry is put right on a person's word", () => {
     const r = await correct({}, {}, { clean: async () => ({ ok: false, say: "The words could not be checked." }) as never });
     expect(r.text).toContain("could not be checked");
     expect(await waiting()).toEqual([]);
+    await correct({}, {}, { clean: async (_kind, words) => ({ ok: true, text: words.replace("The owner", "[PERSON]") }) as never });
+    const notes = (await waiting())[0]!.forReviewer!.notes.join("\n");
+    expect(notes).toContain("[PERSON] told me it was printer paper");
+    expect(notes).not.toContain("The owner told me");
   });
   it("the document behind the booked entry is found by our code and named, not asked for", async () => {
     const doc = await t.store.saveDocument(FIRM_A, CLIENT_1, { name: "fuel-stop.pdf", mediaType: "application/pdf", sha256: "a".repeat(64) });
@@ -105,6 +110,9 @@ describe("what a person's word alone can't do", () => {
     ["change the day", { date: "2026-11-30" }, {}, {}, /2026-11-03/],
     ["cite another rule", { ruleId: "C2.1" }, {}, {}, /D3\.16/],
     ["come from nobody", {}, {}, { speaker: undefined }, /person/i],
+    ["come from an AI, not a person", {}, {}, { speaker: { ...PREPARER, kind: "ai" } as Caller }, /only a person/i],
+    ["come through an AI app outside our own chat", {}, {}, { viaApp: true } as Partial<ToolContext>, /only a person/i],
+    ["take from two of its accounts at once", { lines: [cr("62100", "40.00"), cr("51100", "500.00"), dr("69200", "540.00")] }, { corrects: "E4" }, {}, /only moves/i],
     ["come with no words of theirs", {}, {}, { said: () => [] }, /person/i],
   ])("%s", async (_n, entry, args, over, say) => {
     const r = await correct(entry, args, over);
