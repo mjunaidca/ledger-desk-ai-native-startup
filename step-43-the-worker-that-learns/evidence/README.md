@@ -26,6 +26,13 @@
 | 25 December, 04:05 to 04:17 | The real AI on 40 of those clients, on commit `9d7e52c`, marks pushed first: it did not beat counting. Cost $1.23, on the founder's Mac, from his $5 |
 | 25 December, about 04:13 | The fix for names a bank cuts short (`c6c00ad`), measured on 400 fresh clients. **It changes `src/learning/`, so run 5 shows the code before it.** The two-firm run must be repeated before this fix is released |
 | 25 December, about 05:25 | Version 2 of the rules, on what stops a lesson (`aeacf68`), measured on 400 more fresh clients. The gain is under the mark set for it: unclear |
+| 25 December, 05:39 | The connector check on pull request 28 answered 40 of 40 and still blocked it, because staging ran older code. Cost $0.5197 |
+| 25 December, 05:55 | Commit `848c92c` on staging, version `147eb6f4`, build stamp `f41c571b`, with both new database parts (the Mac session's report). The check then passed, 40 of 40, $0.5152 |
+| 25 December, 06:05 | The founder merged pull request 28 as `47d497d`. The check passed again on main, 40 of 40, $0.5076 |
+| 25 December, 06:28 | First showing of a lesson on staging, with step 44: [refused by the gate](../../step-44-releases-and-typed-tools/evidence/staging/README.md) |
+| 25 December, 06:58 | The two-firm run repeated on step 44's new instructions, in [`names-test/`](../../step-44-releases-and-typed-tools/evidence/names-test/). It holds this step's two fixes of 25 December too |
+| 25 December, 07:19 to 07:31 | Second showing: approved, then [stopped by the release check](../../step-44-releases-and-typed-tools/evidence/staging-second/README.md) |
+| 25 December, 10:12 to 10:14 | Third showing: **[a lesson was proposed, judged, approved, tried and shown as a suggestion](../../step-44-releases-and-typed-tools/evidence/staging-third/README.md)**. The learning run cost $0.001756. All made up |
 
 **A fix that is not part of learning.** Asked for the fuel spend, the AI sent an account code that client's chart doesn't have, and our refusal named no account that it does have. `ask_books` now takes a kind of cost by its name, and otherwise lists the client's own cost accounts. A request that names no client and no month is now sent to `my_clients` first, because the AI had looked at December, not yet started, and said nothing was waiting. The 40 questions, their expected answers and the bar were not changed. It is in this step's pull request because the check blocked it.
 
@@ -33,7 +40,9 @@
 
 **What production's first night does not show.** A weekly run also completes when no client has three finished months, or when the work inside it failed and was logged. So it doesn't show that a model was asked, or that a lesson was proposed. The firms there are made up.
 
-**What the staging release does not show.** Nobody has seen the nightly experience job, a dream or a lesson suggestion run on staging. The month above is an ordinary month and uses none of them. What this step shows of learning comes from the tests and from the two-firm runs, not from the deployed product.
+**What the third showing does not show.** The suggestion is in the words the AI app gets. In the same saved answer, `what-needs-me.json`, the month screen's own data for that line says `"suggestion": null`. The cause is one line of this step's code, `src/needs/needs.ts`. The fix, with a test that failed first, goes out after step 44. The showing also says nothing about a real firm: the months, the supplier and the reviewer are made up.
+
+**What the staging release of 24 December does not show.** In that release, nobody saw the nightly experience job, a dream or a lesson suggestion run. The month above is an ordinary month and uses none of them. Until 25 December, what this step showed of learning came only from the tests and the two-firm runs.
 
 **Out of order:** the step says `learning-rules.md` is committed before the first dream. It was not: the trial and runs 1 and 2 came first. The rules' text has not changed since it was staged, but only the founder's machine shows that, so a reader can't check it. These runs are kept as early evidence and must not be presented as the run after the commit. Run 3 came after the commit, so a reader can check it. It does not undo the order: Claude had already seen these made-up firms' candidates. The learning code itself was not committed yet when run 3 ran; if that code changes, the run must be repeated.
 

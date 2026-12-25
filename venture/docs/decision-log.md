@@ -938,16 +938,6 @@ Assumed by Claude (10 December 2026, about 15:36 UTC, the five step 12 rows date
 
 - "Your picks" covers only what Claude had marked as a pick, and the bug triage changes shown in the same message.
 
-## The step 6 tag, remade (25 December 2026)
-
-| Date | Decision | Options considered | Who decided | Why | Evidence | What would change it |
-| --- | --- | --- | --- | --- | --- | --- |
-| 2026-12-25 | The tag `step-06-done-v2` was deleted and made again. It moved from commit 20dd286 to ef8cd92, so it now includes the Defence 1 link | Remake v2 (chosen); add `step-06-done-v3` and leave v2 where it was | Me: "so we want v2 as most up" | My reason: not given. Claude's argument against: `SUBMITTING.md`, section 6, says "Tags are final" and asks for a new version instead | The tag's own message says it was first made on 20dd286 and remade. 20dd286 is still in main's history | Not given yet |
-
-### Assumed by Claude (the step 6 tag)
-
-- None.
-
 ## Step 43: the worker that learns (24 December 2026)
 
 | Date | Decision | Options considered | Who decided | Why | Evidence | What would change it |
