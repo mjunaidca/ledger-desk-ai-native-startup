@@ -10,13 +10,13 @@ Done when: Both workers run a 5 days simulations
 
 | Part | State |
 | --- | --- |
-| Bottleneck map | Drafted by Claude ([map](../venture/docs/operations/bottleneck-map.md)); not reviewed by the founder yet |
+| Bottleneck map | Drafted by Claude ([map](../venture/docs/operations/bottleneck-map.md)). On 25 December 2026 the founder agreed that severity 1 comes first; the order below it is Claude's |
 | Main decision: which two operations | The founder's, 25 December 2026. First pick all five; Claude argued for two; final pick support messages and late months |
 | The two workers | Built, tested from recorded answers. Claude Haiku 5.5 passed the paid test of sorting support messages on 25 December 2026 ([result](evidence/test-runs.md)). **Not released** |
 | Their role contracts | Worded by Claude from the founder's picks, in [internal-workers.md](../venture/product/docs/internal-workers.md). The founder read them and confirmed both on 25 December 2026: "contracts ok". One line was added to Worker 2 afterwards, and the founder confirmed it on a card the same day: an entry with an unknown outcome says URGENT |
 | Second person | An AI, by the founder's choice, against Claude's argument. It reminds and pauses, and can't approve. **There is no second human** |
 | Five-day simulation | Run with made-up messages, recorded answers and a sped-up clock ([log](evidence/five-day-simulation.md)). It is not the week away |
-| Week away | Booked for 11 to 15 January 2027. Nothing of it has happened |
+| Week away | Booked for 11 to 15 January 2027, with the founder's rules for it on [its page](../venture/docs/operations/week-away.md). Nothing of it has happened |
 | Independent review (Codex) | Done on 25 December 2026: "hold the merge", 4 of 10. Its five findings are fixed (below). It has not looked again |
 
 ## Three things that could go wrong
@@ -94,13 +94,24 @@ Practice: 9 of 10 (25 December 2026; my answers, marked by Claude from the key).
 
 Not done yet: the step's main parts are open.
 
+## What I would do differently
+
+Try one worker on staging on the first day, before building the second.
+
+*(Picked by the founder from options worded by Claude, 25 December 2026.)*
+
 ## Assumed by Claude
+
+- The founder's answer on what may break the week carried the text of two options. It is read as the wider one, any severity 1, because that includes the other.
+- The founder's answer on the ranking named severity 1 only. It is read as agreeing that severity 1 comes first; the order below it stays Claude's.
 
 - The step README's order is changed: the shared parts were built before the two operations were chosen, because they are the same for any two.
 - "Internal tenant" is read as an ordinary firm of ours, not a new kind of tenant.
 
 ## Reflection
 
-- What I learned:
-- What was hard, and how I got past it:
-- What I will learn next:
+*(The founder picked these three from options worded by Claude, 25 December 2026.)*
+
+- What I learned: One wrong setting can open an inside page to a customer, even when every test passes.
+- What was hard, and how I got past it: I have no second person, so I chose an AI that reminds and pauses but can't approve.
+- What I will learn next: I will name three things that stalled in my week away, by 18 January 2027.

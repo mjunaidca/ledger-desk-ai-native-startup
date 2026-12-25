@@ -1,6 +1,6 @@
 # Bottleneck map: what still runs through the founder
 
-*Step 46, 24 December 2026. Drafted by Claude from the [founder audit](founder-audit.md), the [cadence](cadence.md), the [bug triage](bug-triage.md), the [runbook](../../product/docs/runbook.md) and the decision log. The founder has not reviewed it yet.*
+*Step 46, 24 December 2026. Drafted by Claude from the [founder audit](founder-audit.md), the [cadence](cadence.md), the [bug triage](bug-triage.md), the [runbook](../../product/docs/runbook.md) and the decision log. Asked on 25 December 2026 what stops first, the founder said: severity 1. That agrees with rank 1. The order below it is Claude's.*
 
 ## The finding
 

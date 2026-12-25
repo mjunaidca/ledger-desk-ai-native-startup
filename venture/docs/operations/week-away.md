@@ -2,7 +2,7 @@
 
 **Booked for 11 to 15 January 2027. Nothing here has happened yet.** The founder fills the open cells of the first two parts before leaving. The log is filled afterwards, from the workers' own records, never from memory or in advance.
 
-*Template written by Claude, 24 December 2026; the dates and the second person are the founder's choices of 25 December 2026.*
+*Template written by Claude, 24 December 2026. The dates and the second person are the founder's choices of 25 December 2026. So are the three rules on "unreachable", promises and what may break the week, picked from options worded by Claude.*
 
 **There is no second human.** The founder chose an AI as the second person. It reminds the founder and can pause one of our workers. It can't approve, call a firm, sign in, release a fix or give access. What that means for this week as evidence:
 
@@ -16,18 +16,18 @@ The five-day simulation ([log](../../../step-46-the-company-runs-on-workers/evid
 
 - First and last working day away (five in a row): Monday 11 January to Friday 15 January 2027
 - Agreed with (by role): nobody. There is no second human
-- What counts as "unreachable" (no messages, no commits, no sign-in):
+- What counts as "unreachable": no messages, no sign-in and no commits. The founder may see the phone, but doesn't answer
 
 ## 2. Who may be reached for what
 
 | For | Who (by role) | How fast | If they don't answer |
 | --- | --- | --- | --- |
-| Severity 1 | The founder, by a message from the support worker | Sent within the hour | The AI reminds twice, then the daily line names it. It waits for the founder |
+| Severity 1 | The founder, by a message from the support worker | Sent within the hour | The AI reminds twice, then the daily line names it. The founder may break the week for it |
 | A late or stopped month | The founder, by a message from the late month worker | Sent within an hour of the month being late | The same |
 | A message from a firm or a stranger | The support worker. Severity 2, and what it can't sort, go to the founder | Looked at every half hour | Severity 3 and 4 are filed and wait for Friday |
-| A promise: price, terms, a dispute | | | |
+| A promise: price, terms, money back | The founder, who breaks the week for it | When the founder sees it | It waits. No worker may promise anything |
 | Anything a worker hands over | The founder | At once | If the worker itself went wrong, the AI pauses it |
-| A true emergency that may break the week | | | |
+| What may break the week | Any severity 1, and a question about price, terms or money back. Nothing else | When the founder sees the message | It waits, and the log says so |
 
 **Before leaving, all of these are true:**
 
@@ -58,7 +58,13 @@ One line for each thing that stalled, needed a person or went wrong. Copy the ti
 - Did the company run without the founder, or only wait for them?
 - **What it can't show:** with no real firm on the service, a quiet week proves the messages arrive, not that a customer would have been served. Say so here if it is still true.
 
+## What weakens this week as proof
+
+*Claude's view, 25 December 2026.* A founder who breaks off for every severity 1 and every question about a price shows less than one who stays away. Each break therefore goes in part 3, with the time and the reason, and part 4 counts what would have stalled without it.
+
 ## Assumed by Claude
+
+- The answer on what may break the week carried the text of two options, "one firm possibly seeing another's data" and "any severity 1". It is read as the wider one.
 
 - Five working days in a row, as the step asks. 18 January is the first working day after them.
 - The filled cells in part 2 follow from the two contracts, which the founder confirmed on 25 December 2026.
