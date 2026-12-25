@@ -6,10 +6,13 @@
 import type { RecordsConnection } from "../db/records-connection";
 import type { BooksRef } from "../dsor/types";
 import { sha256Hex } from "../search/hash";
+import { TYPED_TOOLS } from "../typed-tools/contract";
+import { countFilings } from "../typed-tools/count-filings";
 import { askOnce } from "./ask-once";
+import { countTool } from "./count-tool";
 import { type Answer, type Ask, jsonIn, matches, wordsOf } from "./words";
 
-export interface DreamDeps { sql: Pick<RecordsConnection, "learning">; ask(p: Ask): Promise<Answer> }
+export interface DreamDeps { sql: Pick<RecordsConnection, "learning">; ask(p: Ask): Promise<Answer>; /** Whether the model gets the counting tool. Left out: when it is one of the typed tools in use. */ countTool?: boolean }
 export interface Dreamt { candidates: string[]; refused: number; jobsRead: number }
 
 /** The founder's rule (docs/learning-rules.md): this many separate finished jobs. schema.sql holds the same number. */
@@ -57,10 +60,10 @@ export const lessonSays = (match: readonly string[], account: string, months: re
   `Lines that name ${match.join(" ")} were filed to account ${account} by the reviewer in ${months.slice(-MONTHS_NAMED).join(", ")}${months.length > MONTHS_NAMED ? ` and ${months.length - MONTHS_NAMED} earlier month${months.length === MONTHS_NAMED + 1 ? "" : "s"}` : ""}.`;
 
 /** What the model is asked: the reviewer's answers in the recent jobs, and nothing else about them. */
-export const dreamAsks = (items: readonly Item[], jobs: readonly string[]): Ask => ({
-  system: SYSTEM,
-  user: JSON.stringify(items.filter((i) => i.kind === "answer" && jobs.includes(i.job)).map((i) => ({ job: jobs.indexOf(i.job) + 1, words: i.words, account: i.account }))),
-});
+export function dreamAsks(items: readonly Item[], jobs: readonly string[], withCounts = false): Ask {
+  const shown = items.filter((i) => i.kind === "answer" && jobs.includes(i.job)).map((i) => ({ job: jobs.indexOf(i.job) + 1, words: i.words, account: i.account }));
+  return { system: SYSTEM, user: JSON.stringify(shown), ...(withCounts && { tool: countTool(shown) }) };
+}
 export interface Good { match: string[]; account: string; jobs: string[]; lesson: string; fingerprint: string }
 /** The model's proposals that the evidence supports, written in our own words, and how many it doesn't. */
 export async function sift(items: readonly Item[], text: string): Promise<{ good: Good[]; refused: number }> {
@@ -96,7 +99,7 @@ export async function runDream(deps: DreamDeps, books: BooksRef, o: { dreamId: s
   let refused = 0;
   let good: Good[] = [];
   if (jobs.length >= JOBS_NEEDED) {
-    answer = await askOnce(deps.sql, "lesson_dreamer", books, `dream:${o.dreamId}`, () => deps.ask(dreamAsks(items, jobs)));
+    answer = await askOnce(deps.sql, "lesson_dreamer", books, `dream:${o.dreamId}`, () => deps.ask(dreamAsks(items, jobs, deps.countTool ?? TYPED_TOOLS.some((t) => t.name === countFilings.name))));
     ({ good, refused } = await sift(items, answer.text));
   }
   return deps.sql.learning.tx<Dreamt>("lesson_dreamer", books, async (q) => {

@@ -1,0 +1,7 @@
+- If you want the current behavior, explicitly use 'sslmode=verify-full'
+- If you want libpq compatibility now, use 'uselibpqcompat=true&sslmode=require'
+Dev branch br-steep-glitter-aw94ew1n: confirmed.
+- mock_sample_2: 3 made-up finished months added (2026-08, 2026-09, 2026-10)
+- one made-up line in 2026-11 to show the suggestion on: L6, Sample Fuel Stop, 41.30
+- 2026-11 will NOT be in the trial of release 1 at a share of 50 in 100 (its number is 9596, and under 5000 is in)
+- Use another fresh made-up firm for the showing.

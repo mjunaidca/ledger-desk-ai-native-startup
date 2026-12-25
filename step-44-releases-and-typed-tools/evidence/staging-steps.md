@@ -2,7 +2,9 @@
 
 Staging runs step 43's `848c92c` (the same files as main at `47d497d`) with both of its database parts (version `147eb6f4-71c7-48c0-9371-5300d8f93610`, as the release from the Mac reported on 25 December 2026). These steps add only step 44. That version is the way back.
 
-Written by Claude on 25 December 2026, before any of it ran on staging. Nothing here touches production. Every firm and person is made up. All commands run from `venture/product` on the founder's Mac, on the exact commit being released.
+**What happened:** the release went out on 25 December 2026 and works. The lesson was not shown: the gate refused both proposals. See `staging/README.md`.
+
+Written by Claude on 25 December 2026, before any of it ran on staging. Only step 5.4 was corrected afterwards. Nothing here touches production. Every firm and person is made up. All commands run from `venture/product` on the founder's Mac, on the exact commit being released.
 
 ## 1. Before anything changes
 
@@ -33,7 +35,7 @@ npx cf deploy --mode staging --secrets-file .staging-secrets.env
 
 Write down the new version and the one before it. From here **no firm on staging learns anything until it has its own numbers**. That is meant.
 
-**Not in this release:** the counting tool. It waits for the founder's approval and needs its own release later. Until then the AI proposes lessons without it, as it does today.
+**Not in this release:** the counting tool. It is built in a later commit and switched off there. It goes on only after its comparison, in a release of its own. Until then the AI proposes lessons without it, as it does today.
 
 ## 4. The usual checks
 
@@ -67,11 +69,10 @@ The three finished months are made up. A script writes them for the second sampl
    LD_FIRM="Made-up Lesson Firm 1" node scripts/staging-lesson-show.mjs case ../evidence/step-44/staging
    ```
 
-4. The week's learning run, now instead of at 03:00. `<Monday>` is this week's Monday, such as 2026-12-21. The Workflow refuses any other instance ID, so it must be exactly this one. Run the second command once. **It asks the two real models. It should cost about one cent, and the firm's own limit is $1.00.**
+4. The week's learning run, now instead of at 03:00. `<Monday>` is this week's Monday, such as 2026-12-21. The Workflow refuses any other instance ID, so it must be exactly this one. Run the first command once. **It asks the two real models. It should cost about one cent, and the firm's own limit is $1.00.**
 
    ```sh
-   npx cf workflows instances create dream-staging --mode staging --instance-id 'dream-<firm ID>-<Monday>' --params '{"firmId":"<firm ID>","week":"<Monday>"}' --dry-run
-   npx cf workflows instances create dream-staging --mode staging --instance-id 'dream-<firm ID>-<Monday>' --params '{"firmId":"<firm ID>","week":"<Monday>"}'
+   npx wrangler workflows trigger dream-staging '{"firmId":"<firm ID>","week":"<Monday>"}' --id 'dream-<firm ID>-<Monday>'
    npx cf workflows instances get --workflow-name dream-staging 'dream-<firm ID>-<Monday>' --mode staging
    ```
 
@@ -105,4 +106,4 @@ It shows the path works on the live service: proposal, test, approval, release, 
 
 - The path was rehearsed on a throwaway database with a written AI answer (`test/learning/staging-lesson.node.ts`). `staging-lesson-show.mjs` has not run yet: it needs the live pages.
 - One cent: one dream and one or two checks at the average prices of step 43's paid run ($0.0018 and $0.0016 each), rounded up.
-- The Workflow commands and their options were read from the project's own `cf` (`--help`, 25 December 2026). They were not run against staging.
+- The Workflow commands and their options were read from the project's own `cf` (`--help`, 25 December 2026). They were not run against staging then. `cf workflows instances create` turned out to send the parameters as text, which stops the run, so step 5.4 now uses the `wrangler` command that worked.

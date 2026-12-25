@@ -1,0 +1,9 @@
+
+ RUN  v4.1.12 <checkout>/venture/product
+
+
+ Test Files  4 passed | 1 skipped (5)
+      Tests  132 passed | 1 skipped (133)
+   Start at  11:18:18
+   Duration  6.92s (transform 695ms, setup 0ms, import 1.37s, tests 10.10s, environment 0ms)
+

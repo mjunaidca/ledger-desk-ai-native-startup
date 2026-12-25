@@ -1,6 +1,6 @@
 # Specification: count filings
 
-**Status: a draft by Claude for the founder's approval, 25 December 2026. Not approved and not built.** The founder picked the job and who leads: the AI leads, and has code to use if needed.
+**Status: approved by the founder on 25 December 2026 ("yes to tools"), built and tested the same day, and switched off.** It goes on only after the comparison below and the founder's yes to its result. The founder picked the job and who leads: the AI leads, and has code to use if needed. Two details below are Claude's picks and are not confirmed by the founder yet: three questions in one run, and when the tool is dropped.
 
 ## The job
 
@@ -47,10 +47,29 @@ Every proposal goes through the same checks as today: three agreeing months, the
 
 Before it goes live, three ways run on made-up clients nobody has looked at, behind the same checks: the AI with the tool, the AI alone, and counting alone. The marks are saved before the run. It also counts how often the AI skips the tool.
 
-## For the founder to decide
+The marks are in `evals/learning-value/PLAN-TOOL.md`, written before the run.
 
-- **How many times the AI may ask in one run:** Claude suggests 3. Each time costs one more model call.
-- **When the tool is retired:** Claude suggests: when the AI with it is no better than the AI alone in that comparison, or when the AI skips it in more than half of the runs.
+## Claude's picks, not confirmed by the founder yet
+
+- **The AI may ask three times in one run.** Each time costs one more model call.
+- **The tool is dropped** when the AI with it is no better than the AI alone in that comparison, or when the AI skips it in more than half of the runs.
+
+## Settled while building it
+
+- **"What repeats" uses the lessons' own rule for a supplier that moved:** only months newer than any other account's are counted, and three of them must agree. Otherwise the list would show suppliers that the evidence check then refuses.
+- **A pair of words is left out when one of its words alone says as much,** so forty rows hold more suppliers.
+- **The tool and the evidence check share one piece of code for names cut short** (`src/typed-tools/cut-short.ts`), so a count and the check can't disagree. One word must still stand in the line in full.
+- **Each question's model call is held and counted in the firm's learning budget by itself.** If the budget runs out between two questions, that week's dream gives nothing for that client.
+- **A client whose history leaves no room for the questions is read without the tool,** as today.
+- **Skips are counted twice over:** a log line for each dream, and the usage records, where a dream that skipped the tool has one model call and not more.
+
+| Part | Where |
+| --- | --- |
+| The counting | `src/typed-tools/count-filings.ts` |
+| What the AI sees of it | `src/learning/count-tool.ts` |
+| The questions and the limit | `src/learning/converse.ts`, `src/learning/model.ts` |
+| Tests | `test/typed-tools/count-filings.test.ts`, `test/learning/count-tool.node.ts` |
+| The switch | `TYPED_TOOLS` in `src/typed-tools/contract.ts`, empty today |
 
 ## Assumed by Claude
 

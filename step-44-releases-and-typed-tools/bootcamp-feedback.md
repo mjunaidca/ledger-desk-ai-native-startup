@@ -13,6 +13,9 @@
 | 2026-12-24 | Two ideas for a typed tool fell away on reading the code: matching a payment to its invoice and reading bank statements call no model today. | |
 | 2026-12-24 | The learning report is mostly "not measured yet". Without a client's finished months there is nothing to compare. | |
 | 2026-12-25 | Rehearsing the staging showing found two faults on paper: the sample's own line names no supplier, so no lesson could match it, and the command first written to start the weekly run can't set the ID our code demands. | |
+| 2026-12-25 | The counting tool's tests were written first and seen failing, 18 of them, against an empty tool. The first draft of the code would have let the AI send its own lines to be counted. Reading it again found that, and a test now refuses it. | |
+| 2026-12-25 | Before spending anything, the comparison ran against a stand-in for the AI on this machine. It showed that the questions, the limit of three and the money limit all work, so the paid run shouldn't be lost to a fault in the script. | |
+| 2026-12-25 | On staging the gate refused both lessons. One of our instructions asks for the fewest words, and another refuses words that are too general. All our test suppliers had invented names, so no test could show that the two disagree. | |
 
 ## Assumed by Claude
 

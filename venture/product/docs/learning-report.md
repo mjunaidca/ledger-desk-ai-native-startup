@@ -1,6 +1,6 @@
 # Learning report
 
-Written by Claude on 24 December 2026 from the files named here. **It can't yet say whether learning pays.** No real client has a finished month, no release has run for a customer, and no typed tool exists.
+Written by Claude on 24 December 2026 from the files named here. **It can't yet say whether learning pays.** No real client has a finished month, no release has run for a customer, and the one typed tool that is built is switched off.
 
 ## Before and after
 
@@ -26,7 +26,7 @@ The rehearsal figure is from `step-36-know-your-numbers/evidence/december-rehear
 | 4, as run 1, after the first review | $0.000866 | $0.013642 | $0.014508 |
 | 5, as run 1, on the code after Codex's review | $0.000822 | $0.011432 | $0.012254 |
 
-From `step-43-the-worker-that-learns/evidence/two-firms-run-1` to `5`. Trying the models before that cost $0.0887 ($0.0832 for Sonnet, $0.0055 for Haiku). In runs 3 to 5, one firm's dream with its three or four gates cost $0.0058 to $0.0087. Building and testing step 44 called no model.
+From `step-43-the-worker-that-learns/evidence/two-firms-run-1` to `5`. Trying the models before that cost $0.0887 ($0.0832 for Sonnet, $0.0055 for Haiku). In runs 3 to 5, one firm's dream with its three or four gates cost $0.0058 to $0.0087. Building and testing step 44 called no model. Its first showing on staging cost $0.002304, for one made-up firm's dream and one judgement. Both proposals were refused.
 
 ## Did learning pay for itself?
 
@@ -50,7 +50,7 @@ One of five parts has a number, so there is no answer yet.
 | --- | --- | --- |
 | Autonomy rate and cost before | The weekly report (`scripts/weekly-report.sh`) over real months, before the first release | A pilot firm's finished months |
 | The same after a release | The canary's own comparison: `zsh scripts/release.sh status <firm ID>` | A lesson, so at least three finished months of one client, and then the founder's number of jobs on each side |
-| The same after the typed tool | The golden set before and after, then the weekly report | The founder's pick, their approved specification, and paid model calls |
+| The same after the typed tool | The golden set before and after, then the weekly report | The comparison in `evals/learning-value/PLAN-TOOL.md` (on hold, with the reason in that file), and then the tool in use |
 
 **How long a canary takes.** At a share of one job in ten, 3 jobs on the new release need about 30 client months. A firm with 10 clients gets there in about 3 months, and a firm with one client in about 30. This is arithmetic, not a measurement. It is also why a release belongs to a firm and not to one client.
 

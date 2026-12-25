@@ -33,7 +33,7 @@ describe("a typed tool", () => {
     }
     expect(contractSource).toContain("TYPED_TOOLS");
   });
-  it("none is in use until the founder has picked one and approved its specification", () => expect(TYPED_TOOLS).toEqual([]));
+  it("none is in use until its comparison with the AI alone is done and the founder has said yes to it", () => expect(TYPED_TOOLS).toEqual([]));
 });
 
 // Assumed by Claude:

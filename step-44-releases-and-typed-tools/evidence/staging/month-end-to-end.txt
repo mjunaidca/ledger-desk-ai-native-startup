@@ -1,0 +1,44 @@
++   0s Ledger Desk staging, https://ledger-desk-staging.mr-junaid-ca.workers.dev, client mock_sample_2, month 2026-11
++  10s firm: Made-up Test Firm 44
++  10s spent before the run: $0.00 of a $1.00 budget
++  10s PASS the owner cannot start a month (403 Your role cannot do this.)
++  13s PASS the preparer starts the month (202 {"started":true,"workflowId":"close-Wgh6sbx2WLHrlKPrxGGwUaVSLz3cVDlg-mock_sample_2-2026-11-32"})
++  15s month: started / waiting for nothing
++  47s month: waiting_signature / waiting for signature
++  53s answered line:L4: "The line of 2026-11-03 for 87.50 sits in holding account 14900. Which account do" -> Proposed as prop_10139, waiting for the reviewer's own approval. Nothing is posted until then.
++  64s month: waiting_approval / waiting for approval
++  71s PASS the preparer cannot approve with the reviewer's link (LEDGER DESK Nothing to decide on this page This link was made for another reviewer. Approve with your passkey)
++  85s PASS the reviewer approves with a passkey touch, and the case file says so (1 items, by the reviewer)
++  89s PASS the same approval a second time does nothing (LEDGER DESK Approve: One entry held back: 2026-11, client mock_sample_2 Entry prop_10139. Reported by ld-test-preparer (preparer). Held back because: rule_not_b)
++ 100s month: waiting_signature / waiting for signature
++ 116s PASS the reviewer signs with a passkey touch, and the case file says so (10 items, by the reviewer)
++ 127s month: finished / waiting for nothing
++ 127s PASS the month ended, signed with a count of its open items (signed with 2 open items: [{"recon":"R01","status":"break","account":"10100","outcome":"Made-up outcome: the client sends the paper, and it is checked again next month.","difference":"-420.00"},{"recon":"R03","status":"break","account":"21100","outcome":"Made-up outcome: the client sends the paper, and it is checked again ne)
++ 127s PASS entries were approved in this run (the approval page was reached)
++ 127s case file, in order:
++ 127s   observed episode: {"by":"vO08gcOcethgx7jBaiYJaYbMDIFmFTFk","action":"started-by"}
++ 127s   reported claim: {"asOf":"2026-11-30","recon":"R01","account":"10100","balance":"18550.40","document":"sample-R01","pulledAt":"2026-11-30T10:00:00.000Z","fingerprint":"sha256:sa
++ 127s   reported claim: {"asOf":"2026-11-30","recon":"R03","account":"21100","balance":"-990.10","document":"sample-R03","pulledAt":"2026-11-30T10:00:00.000Z","fingerprint":"sha256:sam
++ 127s   reported claim: {"asOf":"2026-11-30","recon":"R04","account":"27100","balance":"-9000.00","document":"sample-R04","pulledAt":"2026-11-30T10:00:00.000Z","fingerprint":"sha256:sa
++ 127s   reported claim: {"asOf":"2026-11-30","recon":"R05","account":"14100","balance":"310.25","document":"sample-R05","pulledAt":"2026-11-30T10:00:00.000Z","fingerprint":"sha256:samp
++ 127s   reported claim: {"asOf":"2026-11-30","recon":"R06","account":"14200","balance":"500.00","document":"sample-R06","pulledAt":"2026-11-30T10:00:00.000Z","fingerprint":"sha256:samp
++ 127s   reported claim: {"asOf":"2026-11-30","recon":"R07","account":"14000","balance":"0.00","document":"sample-R07","pulledAt":"2026-11-30T10:00:00.000Z","fingerprint":"sha256:sample
++ 127s   reported claim: {"asOf":"2026-11-30","recon":"R08","account":"23100","balance":"-1200.00","document":"sample-R08","pulledAt":"2026-11-30T10:00:00.000Z","fingerprint":"sha256:sa
++ 127s   reported claim: {"asOf":"2026-11-30","recon":"R09","account":"24100","balance":"-388.15","document":"sample-R09","pulledAt":"2026-11-30T10:00:00.000Z","fingerprint":"sha256:sam
++ 127s   reported claim: {"asOf":"2026-11-30","recon":"R10","account":"11000","balance":"6400.00","document":"sample-R10","pulledAt":"2026-11-30T10:00:00.000Z","fingerprint":"sha256:sam
++ 127s   reported claim: {"asOf":"2026-11-30","recon":"R11","account":"20000","balance":"-2150.00","document":"sample-R11","pulledAt":"2026-11-30T10:00:00.000Z","fingerprint":"sha256:sa
++ 127s   reported claim: {"asOf":"2026-11-30","recon":"R18","account":"39000","balance":"0.00","document":"sample-R18","pulledAt":"2026-11-30T10:00:00.000Z","fingerprint":"sha256:sample
++ 127s   reported claim: {"asOf":"2026-11-30","recon":"R27","account":"journal-register","balance":"0.00","document":"sample-R27","pulledAt":"2026-11-30T10:00:00.000Z","fingerprint":"sh
++ 127s   observed episode: {"step":"read-books","readAt":"2026-12-25T06:31:53.328Z","adapter":"native-postgres","figures":"observed","accounts":15,"fingerprint":"sha256:dee99a31703d0cfe26
++ 127s   observed episode: {"open":[{"recon":"R01","status":"break","account":"10100","difference":"-420.00"},{"recon":"R03","status":"break","account":"21100","difference":"50.00"}],"ste
++ 127s   inferred claim: {"said":"Not agreed: R01 account 10100: books 17830.40 (observed, read 2026-12-25T06:31:55.330Z), document 18550.40 as of 2026-11-30 (observed, pulled 2026-11-3
++ 127s   reported claim: {"action":"entry-arrived","proposalId":"prop_10139"}
++ 127s   observed episode: {"batch":[],"action":"approval-requested","exceptions":["prop_10139"]}
++ 127s   confirmed episode: {"by":"A7pAujQ4alfP5XQPOBBOJ7wG75C0npPV","what":"exception","items":["prop_10139"],"action":"approved"}
++ 127s   observed decision: {"action":"post","proposalId":"prop_10139","payloadHash":"sha256:b99c6d7dc8c05078e311ef68da52b73c4410cf18c7cd6f56dec7fd3fbfdf02cd"}
++ 127s   observed episode: {"action":"posted","proposalId":"prop_10139"}
++ 127s   confirmed episode: {"by":"A7pAujQ4alfP5XQPOBBOJ7wG75C0npPV","action":"open-items-answered","outcomes":[{"key":"R01","what":"R01, account 10100: the books and the document differ b
++ 127s   confirmed episode: {"by":"A7pAujQ4alfP5XQPOBBOJ7wG75C0npPV","what":"workpapers","items":["wp_10088","wp_10089","wp_10090","wp_10091","wp_10092","wp_10093","wp_10094","wp_10095","w
++ 127s   observed episode: {"open":[{"recon":"R01","status":"break","account":"10100","outcome":"Made-up outcome: the client sends the paper, and it is checked again next month.","differe
++ 128s spent after the run: $0.030678; this run's model calls cost $0.030678 (the firm's own count, at the model's list price)
++ 128s all passed, in 128 s

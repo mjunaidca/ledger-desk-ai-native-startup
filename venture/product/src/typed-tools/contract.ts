@@ -26,7 +26,7 @@ export function runTyped<I, O>(tool: TypedTool<I, O>, input: unknown): TypedAnsw
   return out.success ? { ok: true, value: out.data } : { ok: false, why: "bad output" };
 }
 
-/** Every typed tool in use. Empty until the founder picks the first one and approves its specification. */
+/** Every typed tool in use. count_filings is built and joins this list only after its comparison with the AI alone and the founder's yes. */
 export const TYPED_TOOLS: ReadonlyArray<Pick<TypedTool, "name" | "version">> = [];
 
 // Assumed by Claude:

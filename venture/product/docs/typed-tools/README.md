@@ -2,7 +2,7 @@
 
 A typed tool is plain code that does one fixed job a model did before. It gets typed input, gives typed output, calls no model, and says "not mine" for anything it was not written for. Then the model does the work as before.
 
-**None is built yet.** On 25 December 2026 the founder picked the job: finding what repeats in a client's past lines, with the AI in charge and the code as its tool. The specification waits for their approval: [count-filings.md](count-filings.md).
+**One is built, and none is in use yet.** On 25 December 2026 the founder picked the job, finding what repeats in a client's past lines, with the AI in charge and the code as its tool, and approved its specification: [count-filings.md](count-filings.md). It stays off until it has been compared with the AI alone.
 
 Three other candidates were written before that pick, in no order of preference:
 

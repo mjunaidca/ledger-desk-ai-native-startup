@@ -1,6 +1,6 @@
 # Evidence for step 44
 
-Everything here comes from made-up firms on a throwaway test database in the cloud, 24 December 2026. No model was called.
+Everything here comes from made-up firms. All of it ran on a throwaway test database in the cloud with no model called, except the `staging` folder, which is from the live staging service and used two models for a few cents.
 
 | File | What it shows |
 | --- | --- |
@@ -10,7 +10,12 @@ Everything here comes from made-up firms on a throwaway test database in the clo
 | `guards-broken-third-run.txt` | The same on step 43's last version `e19e6c1`, with a person's own yes, the test cases page and the owner's activity log added: 90 of 91 noticed, and the last one after its loose test was made strict |
 | `guards-broken-fourth-run.txt` | The same on `848c92c`, the version of step 43 on staging, 25 December 2026: 91 of 91 noticed |
 | `step-43-guards-again.txt` | Step 43's guards broken again on the changed code: 60 of 65, then the other five once the script named the rules in force |
+| `guards-broken-fifth-run.txt` | The same with the counting tool added, 25 December 2026: 113 of 113 noticed |
+| `count-tests-failing-first.txt` | The counting tool's tests against an empty tool: 18 fail, as they should. These were written before the code |
+| `tool-comparison-steps.md` | How the counting tool's comparison would run. **On hold, not run** |
+| `step-43-guards-third-time.txt` | Step 43's guards with the counting tool added: 65 of 65 noticed |
 | `staging-steps.md` | How step 44 goes to staging, and how one lesson is shown there. Written before it ran |
+| `staging/` | What happened on staging, 25 December 2026. The release works. **The lesson was not shown:** the gate refused both proposals, one as too general and one for lack of a test case |
 | `canary-made-up-firm.txt` | What a canary shows for three made-up firms: one that does as well, one that does worse and goes back by itself, one with too few jobs |
 | `lessons-page-being-tried.png` | The reviewer's page in a real browser while a release is being tried. Its answers are made up by `venture/product/scripts/lessons-page-check.mjs`; no server was asked |
 | `lessons-page-test-case.png` | The same page with the form for a new test case, with made-up answers too |

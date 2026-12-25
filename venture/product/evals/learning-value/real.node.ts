@@ -4,12 +4,12 @@
 //   DREAM_DRY=1 DREAM_MAX_USD=1 VALUE_REPORT=<new file> ...                                                  asks no model
 import { existsSync, writeFileSync } from "node:fs";
 import { expect, it } from "vitest";
-import { dreamAsks, type Item, sift, weigh } from "../../src/learning/dream";
-import { codePasses, judgeAsks, tryLesson, verdict } from "../../src/learning/gate";
-import { type Lesson, suggest } from "../../src/learning/memory";
+import { dreamAsks, type Item } from "../../src/learning/dream";
+import { judgeAsks, verdict } from "../../src/learning/gate";
 import { matches } from "../../src/learning/words";
 import { call } from "../dream/provider";
-import { type Client, makeClient, MONTHS } from "./clients";
+import { makeClient, MONTHS } from "./clients";
+import { Memory } from "./proposer";
 import { countedProposals, lessons, monthName, perfectAnswer, plainRule, PROPOSALS_READ, type Way, wordCounting } from "./ways";
 
 const CLIENTS = 20;
@@ -26,25 +26,6 @@ interface Tally { lines: number; right: number; wrong: number; silent: number }
 interface Asked { client: number; month: number; job: "dream" | "judge"; about?: string; text?: string; ok?: boolean; refused?: number; usd: number; error?: string }
 const none = (): Tally => ({ lines: 0, right: 0, wrong: 0, silent: 0 });
 const pct = (n: number, of: number) => (of ? Math.round((1000 * n) / of) / 10 : 0);
-
-/** One proposer's lessons, month after month: an approved one stays until the evidence speaks against it, and a refused one is never tried again. */
-class Memory {
-  approved: Lesson[] = [];
-  readonly done = new Set<string>();
-  approvals = 0;
-  forget(items: readonly Item[]) { this.approved = this.approved.filter((l) => { const w = weigh(items, l.matchWords, l.account); return !("why" in w) || w.why !== "opposite"; }); }
-  async take(c: Client, items: readonly Item[], answer: string, judge: (l: Lesson) => Promise<boolean>): Promise<number> {
-    const { good, refused } = await sift(items, answer);
-    for (const g of good) {
-      if (this.done.has(g.fingerprint)) continue;
-      this.done.add(g.fingerprint);
-      const one: Lesson = { memoryId: g.fingerprint, version: 1, lesson: g.lesson, matchWords: g.match, account: g.account, months: [] };
-      if (codePasses(tryLesson(this.approved, one, c.cases)) && (await judge(one))) { this.approved.push(one); this.approvals += 1; }
-    }
-    return refused;
-  }
-  readonly way: Way = (words) => suggest(this.approved, words)?.account ?? null;
-}
 
 async function oneClient(seed: number, messy: boolean, asked: Asked[]) {
   const c = makeClient(seed, messy);

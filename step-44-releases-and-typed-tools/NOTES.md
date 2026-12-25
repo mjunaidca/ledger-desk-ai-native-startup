@@ -1,16 +1,18 @@
 # Step 44 notes
 
-**Done when:**
+**Done when:** Step 44 is done when a lesson a reviewer approved comes back as the right suggestion in a later month, and I can see it on staging.
+
+*(I picked this sentence on 25 December 2026 from options Claude worded.)*
 
 ## Things that could go wrong
 
-*(I name three before I read the rest. The right column is written by Claude from the review.)*
+*(Claude suggested these three and I accepted them all on 25 December 2026, after the build. The step wants them named before it. The right column is written by Claude.)*
 
 | My fear | What the review found |
 | --- | --- |
-| | |
-| | |
-| | |
+| A bad lesson passes the trial | It can. Three jobs on a side catch only a clearly worse release. What limits the harm: a lesson only suggests, a reviewer approves every entry, and one critical error takes the release back |
+| The code answers a case it wasn't built for | It says "not mine" for months or words it can't count, and the AI goes on without it. It only counts and proposes nothing. Whether it helps isn't measured yet |
+| A reviewer approves without reading | Nothing stops this. The weekly report counts reviews under two minutes, and an approval needs a passkey touch, but neither proves that anyone read it |
 
 ## Practice questions
 
@@ -25,12 +27,13 @@ Practice: 7 of 10 (25 December 2026; my answers, marked by Claude from the key).
 | --- | --- |
 | Releases with manifests, a canary, rollback | Built and tested on a throwaway database |
 | No release promoted that fails step 31's planted details | Built and tested |
-| A learning budget with stop rules | Built and tested. **The numbers are mine to set.** Until then nothing dreams and no canary starts |
+| A learning budget with stop rules | Built and tested. I set $1.50 for each firm a month, and a trial on 1 job in 10. The other numbers are Claude's picks and I haven't confirmed them. No firm has any numbers set yet, so nothing dreams |
 | A company's release only on its own jobs | Built and tested, for the firm and for each client |
-| One typed tool that calls no model | **Not built.** I picked the job on 25 December 2026: the AI leads and has counting code to use if needed. Its specification, `venture/product/docs/typed-tools/count-filings.md`, waits for my approval |
-| The golden set before and after | Not done yet. It needs the typed tool and paid model calls |
+| One typed tool that calls no model | Built and tested, **and switched off**. It counts how past lines were filed, and the AI may ask it up to 3 times in a run. I approved its specification, `venture/product/docs/typed-tools/count-filings.md`. It goes on only if it helps the AI in a comparison, which hasn't run and is on hold |
+| The golden set before and after | Not done yet. The plan is written (`venture/product/evals/learning-value/PLAN-TOOL.md`) and I said yes to at most $2.10, but it is on hold: its clients all have invented supplier names, which would hide the fault staging showed |
 | `learning-report.md` | Written, and almost every number in it is "not measured yet" |
-| On staging or production | Not yet |
+| On staging | Released on 25 December 2026 without the counting tool. **No lesson has been seen working there yet**: the gate refused both proposals (`evidence/staging/README.md`) |
+| On production | Not yet |
 
 ## What was built *(written by Claude from the code)*
 
@@ -45,6 +48,7 @@ Practice: 7 of 10 (25 December 2026; my answers, marked by Claude from the key).
 | One command back | `zsh venture/product/scripts/release.sh rollback <firm ID> <release>` | `scripts/release.sh` |
 | Learning budget | Each model call reserves the most it can cost before it starts. Dreams stop when the month's budget is spent, after a number of dreams in a row with nothing passing, or when no month has ended since the last dream | `src/learning/budget.ts` |
 | Frame for typed tools | Checks what goes in and what comes out. A tool that crashes or answers in the wrong shape has not answered | `src/typed-tools/contract.ts` |
+| Counting tool | Lists the words that keep going to one account, or says where lines with certain words went. It sees only the lines the AI was given, and proposes nothing itself | `src/typed-tools/count-filings.ts` |
 
 **Where the build differs from the step.**
 
@@ -91,10 +95,18 @@ On step 43's version `848c92c`, whose files are the same as main at `47d497d`, i
 | Each guard of this step broken on purpose | 91 of 91 noticed (`evidence/guards-broken-fourth-run.txt`), and three more in the staging script |
 | Step 43's guards broken again on the changed code | 60 of 65 noticed at first. The other five breaks were aimed at rules step 43 had replaced that morning. Aimed at the rules in force, all five were noticed (`evidence/step-43-guards-again.txt`) |
 | The reviewer's page in a real browser, with made-up answers | 9 of 9 |
-| Staging | Not released yet. The steps are in `evidence/staging-steps.md` |
+| With the counting tool added: type check, architecture check, Worker and database tests | Clean. 2,039 Worker tests and 1,033 database tests passed |
+| Each guard broken again with the counting tool added | 113 of 113 noticed, and 65 of 65 of step 43's (`evidence/guards-broken-fifth-run.txt`, `evidence/step-43-guards-third-time.txt`) |
+| Staging | The release works. The lesson was not shown (below) |
 | The second AI review (Codex) | Not done yet |
 
 The rehearsal found a fault before staging did: the sample client's own line carries no supplier name in our ledger, so no lesson could ever match it. The staging script adds one line that does.
+
+### What staging showed that no test had
+
+The AI proposed the single word "fuel" for a supplier named Sample Fuel Stop. The code checks passed it and the second AI refused it: the word is too general to name one supplier. That refusal is right.
+
+The cause is ours. We tell the first AI to give "the fewest words that name that supplier", and we tell the second to refuse words that are too general. Every test we had used invented supplier names, such as Lodthford, where one word is enough, so the two instructions never disagreed. The rehearsal used a written answer with two words, so it hid the fault as well. The fix changes the first instruction, not the judge, and is tested on new clients with ordinary names before staging sees it.
 
 ### Known gap
 

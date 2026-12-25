@@ -11,6 +11,10 @@ const Q = "src/learning/releases.sql";
 const R = "src/learning/releases.ts";
 const A = "src/api/lessons.ts";
 const API = "test/learning/lessons-api.test.ts";
+const T = "src/typed-tools/count-filings.ts";
+const C = "src/learning/converse.ts";
+const M = "src/learning/model.ts";
+const COUNT = "test/typed-tools/count-filings.test.ts";
 const BREAKS = [
   ["a release can't be changed, by the owner", /nobody changes or deletes one/i, [[Q, "    EXECUTE format('CREATE TRIGGER %I BEFORE UPDATE OR DELETE ON %I FOR EACH ROW EXECUTE FUNCTION controls_refuse_change()', t || '_no_change', t);\n", ""]]],
   ["the shared layer can't be changed, by the owner", /nobody changes or deletes one/i, [[Q, "CREATE TRIGGER shared_releases_no_change BEFORE UPDATE OR DELETE ON shared_releases FOR EACH ROW EXECUTE FUNCTION controls_refuse_change();", ""]]],
@@ -105,11 +109,33 @@ const BREAKS = [
   ["page: the passkey checked is the one signed with", /nothing without a touch/i, [[A, "await yes(a, String((touch as { id?: unknown } | null)?.id))", "await yes(a)"]], API],
   ["page: a test case is kept as the filter leaves it", /kept as the filter leaves it/i, [[A, "words: cleanWords, expected };", "words, expected };"]], API],
   ["page: no filter, no test case", /kept as the filter leaves it/i, [[A, "if (cleanAbout === null || cleanWords === null) return", "if (false as boolean) return"]], API],
+  ["count: three months, not two", /2: a supplier in two months/, [[T, "const MONTHS_NEEDED = 3;", "const MONTHS_NEEDED = 2;"]], COUNT],
+  ["count: only months newer than another account's", /3: a supplier that went to two/, [[T, "(j) => !second || j < second.newest", "() => true"]], COUNT],
+  ["count: a name cut short", /4: a name the bank cut short/, [["src/typed-tools/cut-short.ts", "line.has(w) || [...line].some((h) => cutShort(h, w))", "line.has(w)"]], COUNT],
+  ["count: one word must stand in full", /4: a name the bank cut short/, [["src/typed-tools/cut-short.ts", "words.some((w) => line.has(w)) && ", ""]], COUNT],
+  ["count: a number names no supplier", /5: a line that reads like an instruction/, [[T, "/^[a-z]{3,}$/", "/^[a-z0-9]{3,}$/"]], COUNT],
+  ["count: the same answer in any order", /7: the same lines/, [[T, " || a.words.length - b.words.length || order(a.words.join(\" \"), b.words.join(\" \"))", ""]], COUNT],
+  ["count: forty rows", /at most forty rows/, [[T, "\n    .slice(0, ROWS_MOST)", ""]], COUNT],
+  ["count: a pair that adds nothing", /at most forty rows/, [[T, "f.words.length === 1 || !f.words.some(", "true || !f.words.some("]], COUNT],
+  ["count: six words at most", /not mine/, [[T, " || words.length > WORDS_MOST", ""]], COUNT],
+  ["count: letters and digits only", /not mine/, [[T, " || words.some((w) => !/^[a-z0-9]+$/.test(w))", ""]], COUNT],
+  ["count: the AI can't send lines or a firm", /can't answer, another shape/, [["src/learning/count-tool.ts", "z.strictObject", "z.object"]], COUNT],
+  ["count: another tool's name", /can't answer, another shape/, [[C, "c.name === tool.name ?", "true ?"]], COUNT],
+  ["count: three questions a run", /9: it keeps asking/, [[C, "asks < tool.most ?", "true ?"]], COUNT],
+  ["count: stopped when it still asks", /still asks when it can't/, [[C, " || asks >= tool.most) throw", ") throw"]], COUNT],
+  ["count: many questions in one turn", /two questions in one turn/, [[C, 'if (asks >= tool.most) return no("No more questions in this run.");', ""]], COUNT],
+  ["count: the AI's own turn goes back whole", /one question: it gets/, [[C, 'role: "assistant", content: out.content', 'role: "assistant", content: out.content.filter((c) => c.type === "tool_use")']], COUNT],
+  ["count: a skipped tool is counted", /8: it never asks/, [[M, "    if (room) logJob(", "    if (room && said.toolAsks) logJob("]], COUNT],
+  ["count: a later turn is held for more", /each turn is reserved/, [[M, "sizeOf(request)", "(ask.system.length + ask.user.length)"]], COUNT],
+  ["count: every turn's cost", /each turn is reserved/, [[M, "spent += micros;", "spent = micros;"]], COUNT],
+  ["count: the budget before each turn", /can't take the next turn/, [[M, "throw new OverLearningBudget();", "{}"]], COUNT],
+  ["count: a long history goes without", /no room for the questions/, [[M, " + ask.tool.most * EACH_QUESTION", ""]], COUNT],
+  ["count: not in use before the yes", /only when the list of tools/, [["src/learning/dream.ts", "TYPED_TOOLS.some((t) => t.name === countFilings.name)", "true"]], "test/learning/count-tool.node.ts"],
 ];
 
 function run(dir, file) {
   return new Promise((done) => {
-    const p = spawn("npx", ["vitest", "run", ...(file ? [file] : ["--config", "vitest.native.config.ts", "test/learning/releases.node.ts"])], { cwd: dir, env: { ...process.env, NO_COLOR: "1" } });
+    const p = spawn("npx", ["vitest", "run", ...(file ? [...(file.endsWith(".node.ts") ? ["--config", "vitest.native.config.ts"] : []), file] : ["--config", "vitest.native.config.ts", "test/learning/releases.node.ts"])], { cwd: dir, env: { ...process.env, NO_COLOR: "1" } });
     let out = "";
     p.stdout.on("data", (x) => (out += x));
     p.stderr.on("data", (x) => (out += x));
