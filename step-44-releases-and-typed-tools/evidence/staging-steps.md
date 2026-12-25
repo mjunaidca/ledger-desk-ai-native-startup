@@ -90,6 +90,28 @@ The three finished months are made up. A script writes them for the second sampl
 
 7. Read the Worker's logs for these minutes: no new errors.
 
+## 6. The founder sees it on their own screen
+
+Only after the showing above has passed. The founder's "Done when" asks for it. A made-up reviewer's passkey exists only in the script's browser, so the founder can't open that firm. This part uses the founder's own staging firm instead. They are its owner and reviewer, so the approval is really theirs. The months stay made up.
+
+**Claude, before asking the founder for anything:**
+
+1. Is this firm's open month in the first trial? This reads and writes nothing. A number under 5000 means yes. With 5000 or more, use another firm that the founder makes on staging, with the second sample client added.
+
+   ```sh
+   node -e 'const f=process.argv[1];console.log(parseInt(require("node:crypto").createHash("sha256").update(`${f}|1|close:${f}:mock_sample_2:2026-11`).digest("hex").slice(0,8),16)%10000)' <the founder's staging firm ID>
+   ```
+
+2. Steps 5.1, 5.2 and 5.4 on that firm. `staging-lesson.sh` refuses, and changes nothing, if `mock_sample_2`'s month was already opened there. Between 5.2 and 5.4 the founder does the first step below. The learning run costs about one cent.
+
+**The founder, about five minutes, on `https://ledger-desk-staging.mr-junaid-ca.workers.dev`:**
+
+1. Sign in, press "What the worker learned", and under `mock_sample_2` open "Add a test case". Supplier: `sample fuel stop`. Bank line: `SAMPLE FUEL STOP 0412 van`. Account: `62100`. Then tell Claude, who starts the learning run.
+2. Load the page again. The lesson about sample fuel stop and 62100 waits there. Read it, then press "Approve this lesson", "Put the approved lessons in a release and check it", and "Try release 1 on some months".
+3. In Claude, ask the Staging Ledger Desk connector: "What needs me for mock_sample_2 in 2026-11?"
+
+**What they should see:** the Sample Fuel Stop line for 41.30, with "Suggestion from past months: the reviewer filed lines like this to 62100". Nothing is filed until they answer.
+
 ## What counts as a pass, written before the second showing
 
 The first showing failed and stays in `staging/`. A second one runs only after the new instructions pass their own test (`names-test-steps.md`), on a fresh made-up firm and after a new release. It goes in `staging-second/`.
@@ -119,3 +141,4 @@ It shows the path works on the live service: proposal, test, approval, release, 
 - The path was rehearsed on a throwaway database with a written AI answer (`test/learning/staging-lesson.node.ts`). `staging-lesson-show.mjs` has not run yet: it needs the live pages.
 - One cent: one dream and one or two checks at the average prices of step 43's paid run ($0.0018 and $0.0016 each), rounded up.
 - The Workflow commands and their options were read from the project's own `cf` (`--help`, 25 December 2026). They were not run against staging then. `cf workflows instances create` turned out to send the parameters as text, which stops the run, so step 5.4 now uses the `wrangler` command that worked.
+- The founder's staging firm has had no release yet, so the next one is number 1. The page and the connector's answer were read in the code, and nobody has walked through section 6 yet.
