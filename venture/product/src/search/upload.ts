@@ -10,7 +10,7 @@ import { sha256Hex } from "./hash";
 import type { Ingest, Ingested } from "./ingest";
 
 /** All the Workflow is given: IDs and a fingerprint, never the document's words. Cloudflare keeps this for days. */
-export interface DocumentKey { firmId: string; clientId: string; uploadId: string; /** Names the kept file: the document and who sent it. */ sha256: string; /** Our clock when the press arrived: decides which upload is the newest. */ receivedAt: string }
+export interface DocumentKey { firmId: string; clientId: string; uploadId: string; /** Names the kept file: the document and who sent it. */ sha256: string; /** Our clock when this upload first arrived, whoever sent it: decides which upload is the newest. */ receivedAt: string }
 export interface UploadDeps {
   /** Step 31's masking. Undefined where no filter is set up: then no document is taken at all. */
   privacy: ((text: string) => Promise<string>) | undefined;
@@ -18,6 +18,10 @@ export interface UploadDeps {
   mayStart(): Promise<{ ok: true } | { ok: false; reason: "stopped" | "over_budget" }>;
   now(): Date;
   keep(name: string, text: string, meta: Record<string, string>): Promise<void>;
+  /** Keeps when this upload first arrived, once. Answers the time kept first, whoever sent it. */
+  arrival(name: string, at: string): Promise<string>;
+  /** How the work stands that the code before 25 December 2026 began for this upload, under the upload's ID alone (olderWork). */
+  olderWork(id: string): Promise<"none" | "done" | "unfinished">;
   /** Starts the Workflow under this ID; one that already exists is left as it is. */
   start(id: string, params: DocumentKey): Promise<void>;
 }
@@ -51,35 +55,63 @@ export async function receiveDocument(deps: UploadDeps, where: BooksRef & { by: 
   // holds the sender: it must stay what it was before 25 December 2026, or an old upload sent again counts as a new version.
   const document = await sha256Hex(JSON.stringify([u.key, title, u.text]));
   const uploadId = await sha256Hex(JSON.stringify([where.firmId, where.clientId, u.pressId, document]));
+  const received: Received = { ok: true, uploadId, say: "The document was received. It is not searchable yet: that takes a minute or two." };
+  // Work begun before that date kept neither who sent it nor when, in a way we can still trust. Unfinished, it needs a new upload.
+  const older = await deps.olderWork(olderWorkOf(uploadId));
+  if (older === "done") return received;
+  if (older === "unfinished") return no("This upload was begun before an update of ours and did not finish. Send the document again with a new uploadId.");
   // The file's name does hold the sender: two people who send the same document keep a file each, with their own name on it.
   const sha256 = await sha256Hex(JSON.stringify([document, where.by]));
   await deps.keep(evidenceKey(where.firmId, where.clientId, `documents/${sha256}`), u.text, { key: u.key, title: encodeURIComponent(title), by: where.by });
-  await deps.start(`doc-${uploadId}`, { firmId: where.firmId, clientId: where.clientId, uploadId, sha256, receivedAt: deps.now().toISOString() });
-  return { ok: true, uploadId, say: "The document was received. It is not searchable yet: that takes a minute or two." };
+  const receivedAt = await deps.arrival(evidenceKey(where.firmId, where.clientId, `documents/${uploadId}.txt`), deps.now().toISOString());
+  const work: DocumentKey = { firmId: where.firmId, clientId: where.clientId, uploadId, sha256, receivedAt };
+  await deps.start(workOf(work), work);
+  return received;
 }
 
-/** Work for one upload has the upload's ID, and the file's too when it follows another person's refused work (startIngest). */
-const workOfThisFile = (p: DocumentKey) => `doc-${p.uploadId}-${p.sha256.slice(0, 16)}`;
-export const isWorkOf = (id: string, p: DocumentKey): boolean => id === `doc-${p.uploadId}` || id === workOfThisFile(p);
+/**
+ * Each sender's file has work of its own, so one person's refusal never stops another's. All of it is the same upload to the
+ * search, which keeps it once (src/search/ingest.ts).
+ */
+const workOf = (p: DocumentKey) => `doc-${p.uploadId}-${p.sha256.slice(0, 16)}`;
+export const isWorkOf = (id: string, p: DocumentKey): boolean => id === workOf(p);
+/** The ID work had before 25 December 2026. */
+export const olderWorkOf = (uploadId: string) => `doc-${uploadId}`;
+
+/** Written only when the name is free, so of two presses at once one time is kept, and both get that one. */
+export const arrivalIn = (bucket: Pick<R2Bucket, "put" | "get">): UploadDeps["arrival"] => async (name, at) => {
+  if (await bucket.put(name, at, { onlyIf: new Headers({ "if-none-match": "*" }) })) return at;
+  const first = await bucket.get(name);
+  // Gone between the two looks: the firm is being deleted, and its work will find no file either.
+  return first ? first.text() : at;
+};
+
+type Looked = Pick<Workflow<DocumentKey>, "get">;
+const wasRefused = (s: InstanceStatus) => s.status === "complete" && (s.output as { notAllowed?: unknown } | undefined)?.notAllowed === true;
+/** Cloudflare says that a Workflow does not exist only in the error's text (src/month/check.ts). */
+export async function olderWork(workflow: Looked, id: string): Promise<"none" | "done" | "unfinished"> {
+  try {
+    const s = await (await workflow.get(id)).status();
+    return s.status === "complete" && !wasRefused(s) ? "done" : "unfinished";
+  } catch (e) {
+    if (e instanceof Error && e.message.includes("instance.not_found")) return "none";
+    throw e;
+  }
+}
 
 /**
  * Starts the Workflow once. Work that failed for good, or that ended because the sender was not allowed at that moment,
- * is started again when the same upload is sent again. The press has just checked who sends it now (src/api/v1.ts).
- * Starting again uses the values first given, so when it was someone else who was refused, this person's file gets work of
- * its own. It is still the same upload to the search, which keeps it once.
+ * is started again, with the values first given, when that person sends the same upload again. The press has just checked them (src/api/v1.ts).
  */
-export async function startIngest(workflow: Pick<Workflow<DocumentKey>, "create" | "get">, id: string, params: DocumentKey): Promise<void> {
+export async function startIngest(workflow: Looked & Pick<Workflow<DocumentKey>, "create">, id: string, params: DocumentKey): Promise<void> {
   if ((await createOnce(workflow, id, params)).created) return;
   const there = await workflow.get(id);
-  const { status, output } = await there.status();
-  const ended = output as { notAllowed?: unknown; file?: unknown } | undefined;
-  const refused = status === "complete" && ended?.notAllowed === true;
-  if (refused && ended.file !== params.sha256 && id !== workOfThisFile(params)) return startIngest(workflow, workOfThisFile(params), params);
-  if (refused || ["errored", "terminated"].includes(status)) await there.restart();
+  const s = await there.status();
+  if (wasRefused(s) || ["errored", "terminated"].includes(s.status)) await there.restart();
 }
 
 /** How the work ended: the document it became, a file that was gone, or a sender who may not. */
-export type Worked = Ingested | { gone: true } | { notAllowed: true; /** The refused file, which is one person's. */ file: string };
+export type Worked = Ingested | { gone: true } | { notAllowed: true };
 
 export interface WorkDeps {
   file(name: string): Promise<{ text: string; meta: Record<string, string> } | null>;
@@ -96,12 +128,15 @@ export async function mayStillAdd(store: Pick<DoorStore, "member" | "assigned">,
  * The Workflow's one step, which may run long after the press. A file that is gone was deleted with its firm: there is
  * nothing to do and nothing to retry. Nor is there when the person who sent it was removed, lost the role or was taken
  * off the client meanwhile: the file stays as evidence, and answers no question until someone who may sends it again.
+ * Work begun before 25 December 2026 is not done either: two people who sent one document shared its file, and the later
+ * name replaced the earlier, so the file can't show whose permission to ask about.
  */
-export async function ingestUploaded(deps: WorkDeps, p: DocumentKey): Promise<Worked> {
+export async function ingestUploaded(deps: WorkDeps, id: string, p: DocumentKey): Promise<Worked> {
+  if (!isWorkOf(id, p)) return { notAllowed: true };
   const name = evidenceKeyOrNull(p.firmId, p.clientId, `documents/${p.sha256}`);
   const file = name ? await deps.file(name) : null;
   if (!file) return { gone: true };
-  if (!file.meta.by || !(await deps.mayStill(file.meta.by))) return { notAllowed: true, file: p.sha256 };
+  if (!file.meta.by || !(await deps.mayStill(file.meta.by))) return { notAllowed: true };
   return deps.ingest({ firmId: p.firmId, clientId: p.clientId }, { uploadId: p.uploadId, receivedAt: p.receivedAt, key: file.meta.key ?? "", title: decodeURIComponent(file.meta.title ?? ""), text: file.text });
 }
 

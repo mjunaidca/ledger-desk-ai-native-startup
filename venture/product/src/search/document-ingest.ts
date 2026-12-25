@@ -8,12 +8,12 @@ import { inSpan } from "../trace/span";
 import { countedEmbedder } from "./embed-spend";
 import { ingestDocument } from "./ingest";
 import { maskingFor } from "./masking";
-import { type DocumentKey, ingestUploaded, isWorkOf, mayStillAdd, type Worked } from "./upload";
+import { type DocumentKey, ingestUploaded, isWorkOf, mayStillAdd, olderWorkOf, type Worked } from "./upload";
 
 export class DocumentIngest extends WorkflowEntrypoint<Env, DocumentKey> {
   async run(event: Readonly<WorkflowEvent<DocumentKey>>, step: WorkflowStep): Promise<Worked> {
     const p = event.payload;
-    if (!isWorkOf(event.instanceId, p)) throw new NonRetryableError("This Workflow's ID is not its upload's.");
+    if (!isWorkOf(event.instanceId, p) && event.instanceId !== olderWorkOf(p.uploadId)) throw new NonRetryableError("This Workflow's ID is not its upload's.");
     // Given back, so sending the same upload again can see how the work ended (startIngest). Numbers and IDs only.
     return step.do("make-searchable", { retries: { limit: 5, delay: "30 seconds", backoff: "exponential" }, timeout: "30 minutes" }, () => inSpan({ correlation: event.instanceId, part: "ingest", name: "document_ingest", attributes: { firm: p.firmId } }, async () => {
       const url = this.env.RECORDS_DB?.connectionString;
@@ -31,6 +31,7 @@ export class DocumentIngest extends WorkflowEntrypoint<Env, DocumentKey> {
             mayStill: (by) => mayStillAdd(recordsStore(records), p, by),
             ingest: (books, doc) => ingestDocument({ sql: records.ledger, embedder, privacy }, books, doc),
           },
+          event.instanceId,
           p,
         );
         return { ...r };

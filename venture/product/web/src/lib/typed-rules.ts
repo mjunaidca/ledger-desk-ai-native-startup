@@ -8,8 +8,8 @@ export interface Typed {
   /** The client the rules are about. Null: the whole firm. */
   client: string | null;
   words: string;
-  /** Who may connect, as chosen here, and the saved rule that choice was made from. Null: nobody touched the boxes. */
-  roles: { chosen: FirmRole[]; from: FirmRole[] } | null;
+  /** Who may connect, as chosen here, and the saved rule that choice was made from. "dropped": the rule changed since. Null: nobody touched the boxes. */
+  roles: { chosen: FirmRole[]; from: FirmRole[] } | "dropped" | null;
 }
 export type Drafts = Readonly<Record<string, Typed>>;
 export interface Place { userId: string; firmId: string }
@@ -27,9 +27,11 @@ export const typing = (d: Drafts, p: Place, change: Partial<Typed>): Drafts => (
 export function connecting(t: Typed, rule: FirmRole[] | null): { roles: FirmRole[]; changed: boolean; overtaken: boolean } {
   const now = inOrder(rule);
   if (!t.roles) return { roles: now, changed: false, overtaken: false };
-  if (!same(t.roles.from, now)) return { roles: now, changed: false, overtaken: true };
+  if (t.roles === "dropped" || !same(t.roles.from, now)) return { roles: now, changed: false, overtaken: true };
   return { roles: t.roles.chosen, changed: true, overtaken: false };
 }
+/** The page was read again. A choice made from another rule is gone for good, also when that rule is saved again later. */
+export const readAgain = (d: Drafts, p: Place, rule: FirmRole[] | null): Drafts => (connecting(typedFor(d, p), rule).overtaken ? typing(d, p, { roles: "dropped" }) : d);
 /** One box pressed. A choice that is back to what is saved is no choice. */
 export function choose(d: Drafts, p: Place, role: FirmRole, rule: FirmRole[] | null): Drafts {
   const { roles } = connecting(typedFor(d, p), rule);

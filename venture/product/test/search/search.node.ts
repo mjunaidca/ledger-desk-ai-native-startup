@@ -62,8 +62,8 @@ it("an upload taken before the release of 25 December 2026 and sent again after 
   const kept = new Map<string, { text: string; meta: Record<string, string> }>();
   const work: DocumentKey[] = [];
   // Its Workflow's own record is gone by now, so the work really runs again.
-  await receiveDocument({ privacy: asItIs, mayStart: async () => ({ ok: true }), now: () => new Date(at(++n)), keep: async (k, text, meta) => void kept.set(k, { text, meta }), start: async (_id, p) => void work.push(p) }, { ...A, by: "u-1" }, doc);
-  await ingestUploaded({ file: async (k) => kept.get(k) ?? null, ingest: (books, d2) => ingestDocument({ sql: d.sql, embedder, privacy: asItIs }, books, d2), mayStill: async () => true }, work[0]!);
+  await receiveDocument({ privacy: asItIs, mayStart: async () => ({ ok: true }), now: () => new Date(at(++n)), keep: async (k, text, meta) => void kept.set(k, { text, meta }), arrival: async (_k, now) => now, olderWork: async () => "none", start: async (_id, p) => void work.push(p) }, { ...A, by: "u-1" }, doc);
+  await ingestUploaded({ file: async (k) => kept.get(k) ?? null, ingest: (books, d2) => ingestDocument({ sql: d.sql, embedder, privacy: asItIs }, books, d2), mayStill: async () => true }, `doc-${work[0]!.uploadId}-${work[0]!.sha256.slice(0, 16)}`, work[0]!);
   expect((await q("SELECT max(version)::int AS v FROM documents"))[0]!.v).toBe(2);
   expect(JSON.stringify(await ask(A, "is van fuel a cost?"))).toContain("personal cost");
 });

@@ -40,6 +40,29 @@ async function asEraser<T>(db: Db, firmId: string, work: (c: Conn) => Promise<T>
   }
 }
 
+/**
+ * The transactions open in this database now, but our own. Each holds a lock on its own number, which any role may see. A save
+ * that looked before the firm's run was recorded can only be in one of these: a later one is refused (firm_leaving).
+ */
+const openNow = async (c: Conn) => (await c.query(`SELECT l.virtualtransaction AS t FROM pg_locks l
+    WHERE l.locktype = 'virtualxid' AND l.virtualxid = l.virtualtransaction AND l.granted AND l.pid <> pg_backend_pid()
+      AND NOT EXISTS (SELECT 1 FROM pg_stat_activity a WHERE a.pid = l.pid AND a.datname <> current_database())`)).rows.map((r) => String(r.t));
+/** Waits until every transaction that is open now has ended. Answers how many had not, in the time given. */
+async function oldSavesEnd(db: Db, waitMs: number): Promise<number> {
+  const c = await db.connect();
+  try {
+    let old = await openNow(c);
+    for (const until = Date.now() + waitMs; old.length && Date.now() < until; ) {
+      await new Promise((r) => setTimeout(r, 200));
+      const now = new Set(await openNow(c));
+      old = old.filter((t) => now.has(t));
+    }
+    return old.length;
+  } finally {
+    c.release();
+  }
+}
+
 /** The firm's tables and how they point to each other, read from the database itself. */
 async function shape(db: Db): Promise<{ tables: string[]; links: Array<{ from: string; to: string }> }> {
   const c = await db.connect();
@@ -90,9 +113,9 @@ export async function finishConversation(db: Db, firmId: string, conversation: s
 
 /**
  * Runs the stage: each table, then sign-in, then the check. `stopAfter` stops after that many stores, as a crash
- * would (the tests use it; the script never does).
+ * would (the tests use it; the script never does). `waitMs` is how long the last check waits for saves still open.
  */
-export async function runStage(db: Db, firmId: string, stage: Stage, opts: { stopAfter?: number } = {}): Promise<Report> {
+export async function runStage(db: Db, firmId: string, stage: Stage, opts: { stopAfter?: number; waitMs?: number } = {}): Promise<Report> {
   const run = await asEraser(db, firmId, async (c) => (await c.query("SELECT run_id FROM deletion_runs WHERE firm_id = $1 AND stage = $2 AND conversation IS NULL", [firmId, stage])).rows[0]);
   if (!run) throw new Error(`No ${stage} run for this firm. Start one first. Nothing was deleted.`);
   const runId = String(run.run_id);
@@ -158,6 +181,12 @@ export async function runStage(db: Db, firmId: string, stage: Stage, opts: { sto
     }))) return report;
   }
 
+  // 2-. Before the sweeps and the check that may finish the run: a save let in before the deletion was asked for may still be
+  // open, and its rows can't be seen until it ends. So it is waited for, and what it saved is swept below.
+  const cleared = (await asEraser(db, firmId, (c) => stepsOf(c, runId))).get("cloud");
+  const stillOpen = cleared && cleared.action !== "could_not" ? await oldSavesEnd(db, opts.waitMs ?? 60_000) : 0;
+  if (stillOpen) report.waiting.push(`database: ${stillOpen} transaction(s) that were open before the last check have not ended, and may still save something. Run this again`);
+
   // 2a. The same for sign-in, in both stages: a person of two firms can still choose the leaving firm until the proof
   // stage removes it, and their session points at it again. The app refuses them; this clears the pointer. One line a run.
   const waysIn = async (c: Conn) => Number((await c.query("SELECT deletion_sign_in('check:content') AS n")).rows[0]!.n);
@@ -217,7 +246,7 @@ export async function runStage(db: Db, firmId: string, stage: Stage, opts: { sto
   report.left = check.left;
   if (!check.cloud) report.waiting.push("cloud: the Worker has not yet cleared the firm's files, objects and Workflows (it looks at each scheduled run: 03:00, 12:00 and 18:00 UTC)");
   if (check.cloud?.action === "could_not") report.waiting.push(`cloud: the Worker could not clear one store; see the lines starting "cloud:"`);
-  if (check.left.length === 0 && check.cloud && check.cloud.action !== "could_not") {
+  if (check.left.length === 0 && cleared && cleared.action !== "could_not" && !stillOpen) {
     await once("finished", async () => ({ action: "finished", before: 0, after: 0, note: "every store checked: nothing left" }));
     report.finished = true;
   }
@@ -226,6 +255,8 @@ export async function runStage(db: Db, firmId: string, stage: Stage, opts: { sto
 
 // Assumed by Claude:
 // - The eraser is asked for one firm at a time; the walls (test/cross-tenant/every-table.node.ts) stop it reaching another.
+// - The wait for open saves counts every transaction in the database, whichever firm it is for: a lock does not say. The
+//   product's own last seconds. Prepared transactions are not counted: nothing here makes one.
 // - A person in two firms keeps their own sign-in; only their sessions in this firm end. In the proof stage their
 //   membership of this firm is deleted and their user row stays.
 // - Clearing sign-in again on a later run is safe: it only ends what points at the leaving firm, or belongs to people

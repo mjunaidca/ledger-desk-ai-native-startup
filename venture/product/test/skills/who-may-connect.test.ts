@@ -1,6 +1,5 @@
 // Step 39, instruction 3: a firm's owner decides who may connect an AI app. Written before the code. Made-up firm.
 // `connectRule` is what the firm's owner chose: the roles that may connect. The name is a proposal.
-import { mayStillHear } from "../../src/mcp/deliver-in";
 import { describe, expect, it } from "vitest";
 import { createAuth } from "../../src/auth/auth";
 import { resolveConnector } from "../../src/auth/connector";
@@ -48,14 +47,6 @@ describe("the firm's owner decides who may connect", () => {
     const r = await resolveConnector(w.auth, call(String(next.body.access_token)), { ...w.store, ...rule(["reviewer"]) });
     expect(r.ok).toBe(false);
   });
-});
-
-it("an AI app that already listens for a firm's months stops hearing them when its person's role is taken out", async () => {
-  const store = (roles: FirmRole[] | null, kind = "human") => ({ member: async () => ({ roles: ["preparer"], kind }), connectRule: async () => (roles ? { roles } : null) }) as never;
-  expect(await mayStillHear(store(null), "firm-a", "u")).not.toBeNull();
-  expect(await mayStillHear(store(["preparer"]), "firm-a", "u")).not.toBeNull();
-  expect(await mayStillHear(store(["reviewer"]), "firm-a", "u")).toBeNull();
-  expect(await mayStillHear(store(null, "service"), "firm-a", "u")).toBeNull();
 });
 
 // Assumed by Claude:

@@ -214,4 +214,4 @@ export const startingPoint = (rows: Transition[]): Position | null => (rows.leng
 // - Each delivery round stops at the first refused post and tries again on the next nudge or scheduled run, so
 //   events arrive in order; the specification allows either.
 // - A refused or failed endpoint check refuses the subscription; we never post to an endpoint that did not echo.
-// - Reading the person again before each post costs two small database reads a post, and a round posts few events.
+// - Reading the person again before each post costs one small database read a post, and a round posts few events.

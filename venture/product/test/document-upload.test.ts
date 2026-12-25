@@ -7,7 +7,7 @@ import { evidenceKey } from "../src/platform/evidence-key";
 import { searchIn } from "../src/search/in-worker";
 import { maskingFor } from "../src/search/masking";
 import { memoryStore } from "../src/dsor/store";
-import { ingestUploaded, isWorkOf, mayStillAdd, receiveDocument, startIngest, type DocumentKey, type UploadDeps } from "../src/search/upload";
+import { arrivalIn, ingestUploaded, isWorkOf, mayStillAdd, olderWork, receiveDocument, startIngest, type DocumentKey, type UploadDeps } from "../src/search/upload";
 import { CLIENT_1, CLIENT_2, FIRM_A, firmSeed, PREPARER, REVIEWER, REVIEWER_2 } from "./kit";
 
 const WHERE = { firmId: "firm-a", clientId: "client-1", by: "u-reviewer" };
@@ -17,15 +17,18 @@ function setUp(over: Partial<UploadDeps> = {}) {
   const kept = new Map<string, { text: string; meta: Record<string, string> }>();
   const started = new Map<string, DocumentKey>();
   const order: string[] = [];
+  const arrived = new Map<string, string>();
   const deps: UploadDeps = {
     privacy: async (t) => t.replace("zelda", "[PRIVATE_PERSON]"),
     mayStart: async () => ({ ok: true }),
     now: () => new Date("2026-12-22T09:00:00.000Z"),
     keep: async (name, text, meta) => { order.push("keep"); kept.set(name, { text, meta }); },
+    arrival: async (name, at) => { if (!arrived.has(name)) arrived.set(name, at); return arrived.get(name)!; },
+    olderWork: async () => "none",
     start: async (id, params) => { order.push("start"); if (started.has(id)) return; started.set(id, params); },
     ...over,
   };
-  return { deps, kept, started, order };
+  return { deps, kept, started, order, arrived };
 }
 
 describe("taking a document", () => {
@@ -93,24 +96,43 @@ describe("taking a document", () => {
   });
 });
 
+it("when an upload first arrived is written once, also when two presses come at once", async () => {
+  const files = new Map<string, string>();
+  const at = arrivalIn({
+    put: async (key: string, text: string, how?: { onlyIf?: Headers }) => (how?.onlyIf?.get("if-none-match") === "*" && files.has(key) ? null : (files.set(key, text), {})),
+    get: async (key: string) => (files.has(key) ? { text: async () => files.get(key) } : null),
+  } as unknown as R2Bucket);
+  const name = evidenceKey("firm-a", "client-1", `documents/${"c".repeat(64)}.txt`);
+  const both = await Promise.all([at(name, "2026-12-22T09:00:00.000Z"), at(name, "2026-12-22T09:00:01.000Z")]);
+  expect(both[0]).toBe(both[1]);
+  expect(await at(name, "2026-12-24T09:00:00.000Z")).toBe(both[0]);
+});
+
 describe("the work", () => {
   const sha = "a".repeat(64);
   const params: DocumentKey = { firmId: "firm-a", clientId: "client-1", uploadId: "u1", sha256: sha, receivedAt: "2026-12-22T09:00:00.000Z" };
+  const ID = `doc-u1-${sha.slice(0, 16)}`;
+  it("work begun before the release of 25 December 2026 is not done: two people shared its file, so it can't show who sent it", async () => {
+    let looked = 0;
+    const r = await ingestUploaded({ file: async () => ({ text: DOC.text, meta: { key: DOC.key, title: DOC.title, by: "u-reviewer-2" } }), ingest: async () => { looked++; return { documentId: "d", version: 1, added: true }; }, mayStill: async () => { looked++; return true; } }, "doc-u1", params);
+    expect(r).toEqual({ notAllowed: true });
+    expect(looked).toBe(0);
+  });
   it("reads the client's own file and hands it on with its name and title", async () => {
     const got: unknown[] = [];
-    const r = await ingestUploaded({ file: async (k) => (k === evidenceKey("firm-a", "client-1", `documents/${sha}`) ? { text: DOC.text, meta: { key: DOC.key, title: DOC.title, by: "u-reviewer" } } : null), ingest: async (...a) => { got.push(a); return { documentId: "d", version: 1, added: true }; }, mayStill: async () => true }, params);
+    const r = await ingestUploaded({ file: async (k) => (k === evidenceKey("firm-a", "client-1", `documents/${sha}`) ? { text: DOC.text, meta: { key: DOC.key, title: DOC.title, by: "u-reviewer" } } : null), ingest: async (...a) => { got.push(a); return { documentId: "d", version: 1, added: true }; }, mayStill: async () => true }, ID, params);
     expect(got).toEqual([[{ firmId: "firm-a", clientId: "client-1" }, { uploadId: "u1", receivedAt: "2026-12-22T09:00:00.000Z", key: DOC.key, title: DOC.title, text: DOC.text }]]);
     // What the step returns is kept by Cloudflare for days: numbers and IDs only.
     expect(r).toEqual({ documentId: "d", version: 1, added: true });
   });
   it("a file that is gone (the firm left) ends the work without an error to retry", async () => {
-    expect(await ingestUploaded({ file: async () => null, ingest: async () => { throw new Error("never"); }, mayStill: async () => true }, params)).toEqual({ gone: true });
+    expect(await ingestUploaded({ file: async () => null, ingest: async () => { throw new Error("never"); }, mayStill: async () => true }, ID, params)).toEqual({ gone: true });
   });
   it.each([["removed or demoted since the press", { by: "u-reviewer" }], ["not named on the file", {}]])("the person who sent it is %s: it does not become searchable", async (_n, who) => {
     const asked: string[] = [];
     let ingested = 0;
-    const r = await ingestUploaded({ file: async () => ({ text: DOC.text, meta: { key: DOC.key, title: DOC.title, ...who } }), ingest: async () => { ingested++; return { documentId: "d", version: 1, added: true }; }, mayStill: async (by) => { asked.push(by); return false; } }, params);
-    expect(r).toEqual({ notAllowed: true, file: sha });
+    const r = await ingestUploaded({ file: async () => ({ text: DOC.text, meta: { key: DOC.key, title: DOC.title, ...who } }), ingest: async () => { ingested++; return { documentId: "d", version: 1, added: true }; }, mayStill: async (by) => { asked.push(by); return false; } }, ID, params);
+    expect(r).toEqual({ notAllowed: true });
     expect(ingested).toBe(0);
     expect(asked).toEqual("by" in who ? ["u-reviewer"] : []);
   });
@@ -214,45 +236,83 @@ describe("starting the work", () => {
     expect(did).toEqual(["create"]);
   });
 
-  /** Cloudflare's side made small: an ID is taken once, and starting again uses the values first given. */
+  /** Cloudflare's side made small: an ID is taken once, and starting again uses the values first given. Work waits until `work()`. */
   function desk() {
     const s = setUp();
     const allowed = new Set<string>();
-    const searchable: string[] = [];
-    const runs = new Map<string, { params: DocumentKey; output: unknown }>();
-    const run = async (id: string, p: DocumentKey) => {
-      expect(isWorkOf(id, p)).toBe(true);
-      runs.set(id, { params: p, output: await ingestUploaded({ file: async (k) => s.kept.get(k) ?? null, ingest: async (_b, d) => { searchable.push(d.uploadId); return { documentId: "d", version: 1, added: true }; }, mayStill: async (by) => allowed.has(by) }, p) });
-    };
+    const searchable: Array<{ uploadId: string; receivedAt: string }> = [];
+    const runs = new Map<string, { params: DocumentKey; status: string; output?: unknown }>();
+    const clock = { now: "2026-12-22T09:00:00.000Z" };
     const w = {
-      create: async ({ id, params }: { id: string; params: DocumentKey }) => { if (runs.has(id)) throw new Error("(instance.already_exists) taken"); await run(id, params); },
-      get: async (id: string) => ({ status: async () => ({ status: "complete", output: runs.get(id)!.output }), restart: () => run(id, runs.get(id)!.params) }),
+      create: async ({ id, params }: { id: string; params: DocumentKey }) => { if (runs.has(id)) throw new Error("(instance.already_exists) taken"); runs.set(id, { params, status: "queued" }); },
+      get: async (id: string) => {
+        const run = runs.get(id);
+        if (!run) throw new Error("(instance.not_found) no such instance");
+        return { status: async () => ({ status: run.status, output: run.output }), restart: async () => { run.status = "queued"; } };
+      },
     } as unknown as Workflow<DocumentKey>;
-    const send = (by: string) => receiveDocument({ ...s.deps, start: (id, p) => startIngest(w, id, p) }, { ...WHERE, by }, DOC);
-    return { allowed, searchable, runs, send };
+    const work = async () => {
+      for (const [id, run] of runs) {
+        if (run.status !== "queued") continue;
+        run.output = await ingestUploaded({ file: async (k) => s.kept.get(k) ?? null, ingest: async (_b, d) => { searchable.push({ uploadId: d.uploadId, receivedAt: d.receivedAt }); return { documentId: "d", version: 1, added: true }; }, mayStill: async (by) => allowed.has(by) }, id, run.params);
+        run.status = "complete";
+      }
+    };
+    const send = (by: string) => receiveDocument({ ...s.deps, now: () => new Date(clock.now), olderWork: (id) => olderWork(w, id), start: (id, p) => startIngest(w, id, p) }, { ...WHERE, by }, DOC);
+    return { ...s, allowed, searchable, runs, clock, send, work };
   }
-  it("someone refused, then allowed again: sending the same upload again makes it searchable", async () => {
+  const UPLOAD = "876b9f60c86fb891b4e2bd989e9467d8a9fca43c78e4983f3d67006b169f70db";
+  it("someone refused, then allowed again: sending the same upload again makes it searchable, as received the first time", async () => {
     const d = desk();
     await d.send("u-1");
+    await d.work();
     expect(d.searchable).toEqual([]);
     d.allowed.add("u-1");
+    d.clock.now = "2026-12-24T09:00:00.000Z";
     await d.send("u-1");
-    expect(d.searchable).toHaveLength(1);
+    await d.work();
+    expect(d.searchable).toEqual([{ uploadId: UPLOAD, receivedAt: "2026-12-22T09:00:00.000Z" }]);
     expect(d.runs.size).toBe(1);
   });
-  it("one person refused, and another who may sends the same upload: their own permission counts, now and when they send it again", async () => {
+  it("one person refused, and another sends the same upload later: their own permission counts, but it is as old as the first time it came (Codex)", async () => {
     const d = desk();
     await d.send("u-1");
-    await d.send("u-2");
-    expect(d.searchable).toEqual([]);
+    await d.work();
     d.allowed.add("u-2");
+    d.clock.now = "2026-12-24T09:00:00.000Z";
     await d.send("u-2");
-    expect(d.searchable).toHaveLength(1);
-    // Still the same upload to the search, so it can't become a second version.
-    expect(new Set([...d.runs.values()].map((r) => r.params.uploadId)).size).toBe(1);
+    await d.work();
+    expect(d.searchable).toEqual([{ uploadId: UPLOAD, receivedAt: "2026-12-22T09:00:00.000Z" }]);
+  });
+  it("two people send the same upload while the first one's work still waits: when the first is refused, the second's is done (Codex)", async () => {
+    const d = desk();
+    d.allowed.add("u-2");
+    await d.send("u-1");
+    await d.send("u-2");
+    await d.work();
+    expect(d.searchable).toEqual([{ uploadId: UPLOAD, receivedAt: "2026-12-22T09:00:00.000Z" }]);
+  });
+  it.each(["queued", "running", "errored", "refused"])("an upload whose work was begun before the release and is %s: the sender is asked for a new upload, and nothing starts", async (was) => {
+    const d = desk();
+    d.allowed.add("u-1");
+    d.runs.set(`doc-${UPLOAD}`, { params: {} as DocumentKey, status: was === "refused" ? "complete" : was, output: was === "refused" ? { notAllowed: true } : undefined });
+    expect(await d.send("u-1")).toMatchObject({ ok: false, status: 400, say: expect.stringMatching(/new uploadId.*Nothing was kept/) });
+    expect(d.runs.size).toBe(1);
+    expect(d.kept.size + d.arrived.size).toBe(0);
+  });
+  it("an upload whose work was finished before the release is received again, and nothing starts", async () => {
+    const d = desk();
+    d.runs.set(`doc-${UPLOAD}`, { params: {} as DocumentKey, status: "complete" });
+    expect(await d.send("u-1")).toMatchObject({ ok: true, uploadId: UPLOAD });
+    expect(d.runs.size).toBe(1);
+    expect(d.kept.size + d.arrived.size).toBe(0);
+  });
+  it("when Cloudflare can't say whether there is older work, nothing is taken", async () => {
+    const down = { get: async () => { throw new Error("Cloudflare is not answering"); } } as unknown as Workflow<DocumentKey>;
+    await expect(olderWork(down, "doc-u")).rejects.toThrow(/not answering/);
   });
   it("work under an ID that is not its upload's is not done", () => {
-    expect(isWorkOf("doc-u", params)).toBe(true);
+    expect(isWorkOf(`doc-u-${"a".repeat(16)}`, params)).toBe(true);
     expect(isWorkOf("doc-other", params)).toBe(false);
     expect(isWorkOf(`doc-u-${"b".repeat(16)}`, params)).toBe(false);
   });

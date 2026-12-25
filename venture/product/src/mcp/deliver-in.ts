@@ -1,9 +1,8 @@
 // Step 23: webhook delivery with this Worker's own bindings. Run by the queue consumer whenever a firm's month
 // changes (the same "outbox-waiting" nudge), and by the scheduled run, so no tool call ever waits on a post.
-import { mayConnect } from "../auth/connect-rule";
-import type { DoorStore } from "../dsor/store";
-import { recordsOver } from "../db/records-connection";
-import { recordsStore } from "../platform/postgres-api-keys";
+import { connectRuleFrom, mayConnect } from "../auth/connect-rule";
+import { type FirmRole, rolesOf } from "../auth/roles";
+import { type RecordsConnection, recordsOver } from "../db/records-connection";
 import { transitionsOver } from "./transitions";
 import { deliverReady, READY_PAGE, type ReadyStore } from "../platform/webhook";
 import { deliverHooks, type HookStore } from "./webhooks";
@@ -14,28 +13,31 @@ export const hooksOf = (co: unknown): HookStore => {
   return { put: (f, x) => h.hookPut(f, x), get: (f, id) => h.hookGet(f, id), drop: (f, id) => h.hookDrop(f, id), list: (f) => h.hookList(f), advance: (f, id, from, to) => h.hookAdvance(f, id, from, to), claim: (f, id, holder, now, until) => h.hookClaim(f, id, holder, now, until), release: (f, id, holder) => h.hookRelease(f, id, holder) };
 };
 
-/** Step 39: an AI app's subscription outlives its connection, so the owner's connect rule is asked again before each round. */
-export async function mayStillHear(store: Pick<DoorStore, "member" | "connectRule">, firmId: string, userId: string) {
-  const m = await store.member(firmId, userId);
-  return m && m.kind === "human" && mayConnect(await store.connectRule(firmId), m.roles) ? m : null;
+/**
+ * Step 39: an AI app's subscription outlives its connection, so before each post we ask again who the person is in the firm,
+ * whom the owner lets connect, and which clients are theirs. One statement, so it is one moment: someone demoted meanwhile is
+ * read either as before or as after, never half of each. Null: they may hear nothing more.
+ */
+export async function mayStillHear(sql: Pick<RecordsConnection, "tx">, firmId: string, userId: string): Promise<{ roles: FirmRole[]; clients: string[] } | null> {
+  const [r] = await sql.tx<Array<Record<string, unknown>>>(firmId, (q) =>
+    q(`SELECT m.roles, (SELECT c.roles FROM firm_connect_rules c WHERE c.firm_id = $1 ORDER BY c.seq DESC LIMIT 1) AS connect,
+         ARRAY(SELECT a.client_id FROM door_assignments a WHERE a.firm_id = $1 AND a.user_id = $2) AS clients
+       FROM door_members m WHERE m.firm_id = $1 AND m.user_id = $2 AND m.kind = 'human'`, [firmId, userId]));
+  if (!r) return null;
+  const roles = rolesOf(r.roles);
+  return mayConnect(connectRuleFrom(r.connect), roles) ? { roles, clients: r.clients as string[] } : null;
 }
 
 export async function deliverHooksIn(env: Pick<Env, "COORDINATOR" | "RECORDS_DB">, firmId: string): Promise<void> {
   if (!env.RECORDS_DB) return;
   const sql = recordsOver(env.RECORDS_DB.connectionString);
   try {
-    const store = recordsStore(sql);
     const r = await deliverHooks(firmId, {
       hooks: hooksOf(env.COORDINATOR.get(env.COORDINATOR.idFromName(`firm:${firmId}`))),
       fetch: (url, init) => fetch(url, init),
       now: () => Date.now(),
       transitions: (after) => transitionsOver(sql, firmId)(after, 200),
-      person: async (userId) => {
-        const m = await mayStillHear(store, firmId, userId);
-        if (!m) return null;
-        const rows = await sql.tx(firmId, (q) => q("SELECT client_id FROM door_assignments WHERE firm_id = $1 AND user_id = $2", [firmId, userId]));
-        return { roles: m.roles, clients: rows.map((x) => String(x.client_id)) };
-      },
+      person: (userId) => mayStillHear(sql, firmId, userId),
     });
     if (r.posted || r.failed || r.ended) console.log(JSON.stringify({ event: "webhooks", firm: firmId, ...r }));
     if (r.failed) throw new Error(`${r.failed} webhook deliveries failed; they are tried again.`);

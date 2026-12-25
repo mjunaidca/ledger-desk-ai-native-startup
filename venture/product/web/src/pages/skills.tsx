@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { api, auth } from "@/lib/auth-client";
 import { answerWithPasskey } from "@/lib/touch";
-import { choose, connecting, type Drafts, saved, typedFor, typing } from "@/lib/typed-rules";
+import { choose, connecting, type Drafts, readAgain, saved, typedFor, typing } from "@/lib/typed-rules";
 import { FIRM_ROLES, type FirmRole } from "../../../src/auth/roles";
 
 type Skill = { for: { scope: "firm" } | { scope: "client"; clientId: string }; name: string; version: number; files: Record<string, string>; fingerprint: string; approved: { at: string } | null; withdrawn: boolean };
@@ -33,6 +33,8 @@ export function SkillsPage() {
     // Refused: what was on the screen may no longer be theirs to see.
     if (!r.ok) return setGot(null), setNote({ text: r.error, tone: "error" });
     setGot(r.data);
+    const read = { userId: session.data?.user.id ?? "", firmId: r.data.firmId };
+    setDrafts((d) => readAgain(d, read, r.data.connect ?? null));
   }
   const notLoaded = () => setNote({ text: "We could not load this page again. Reload it to see what is saved.", tone: "error" });
   useEffect(() => {

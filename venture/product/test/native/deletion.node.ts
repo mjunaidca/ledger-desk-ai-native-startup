@@ -253,6 +253,45 @@ describe("a save that was under way when the firm's deletion was asked for", () 
   });
 });
 
+describe("a save still open when the last check is made (Codex)", () => {
+  async function openSave() {
+    const w = await world();
+    const who = String((await w.q("SELECT user_id FROM door_members WHERE firm_id = $1 ORDER BY user_id LIMIT 1", [A]))[0]!.user_id);
+    await w.q("UPDATE door_members SET roles = '{owner}', kind = 'human' WHERE firm_id = $1 AND user_id = $2", [A, who]);
+    const saving = await w.d.ownerPool.connect();
+    await saving.query("BEGIN");
+    await saving.query(`SET LOCAL SESSION AUTHORIZATION t_dw_${process.pid}_${open.length}`);
+    await saving.query("SET LOCAL ROLE ledger_app");
+    await saving.query("SELECT set_config('app.firm_id', $1, true)", [A]);
+    await saving.query("SELECT skill_write($1, 'late-rules', NULL, $2::jsonb)", [who, JSON.stringify({ "SKILL.md": "made-up words" })]);
+    const run = await startRun(w.db, { firmId: A, stage: "content", askedBy: "founder", exportGivenAt: "2026-12-22T10:00:00Z" });
+    await runStage(w.db, A, "content");
+    await workerCleared(w.q, run);
+    return { ...w, saving };
+  }
+  it("the last check waits for it, clears what it saved, and only then finishes", async () => {
+    const { q, db, saving } = await openSave();
+    const last = runStage(db, A, "content");
+    await new Promise((r) => setTimeout(r, 1500));
+    await saving.query("COMMIT");
+    saving.release();
+    const r = await last;
+    expect(await rows(q, "firm_skills")).toBe(0);
+    expect(r).toMatchObject({ finished: true, done: ["db:sweep:1", "finished"] });
+  });
+  it("one that does not end in time: the run is not finished and says why; the next run clears it", async () => {
+    const { q, db, saving } = await openSave();
+    const r = await runStage(db, A, "content", { waitMs: 300 });
+    expect(r.finished).toBe(false);
+    expect(r.waiting).toEqual([expect.stringMatching(/^database: 1 transaction/)]);
+    expect(await q("SELECT 1 FROM deletion_steps WHERE store = 'finished'")).toEqual([]);
+    await saving.query("COMMIT");
+    saving.release();
+    expect((await runStage(db, A, "content")).finished).toBe(true);
+    expect(await rows(q, "firm_skills")).toBe(0);
+  });
+});
+
 describe("a person of two firms who chooses the leaving firm again after sign-in was cleared", () => {
   // Found on production, 22 December 2026: two sessions pointed at the firm again, and every later run said "Not finished".
   const chooseAgain = (q: (t: string, p?: unknown[]) => Promise<Row[]>) => q(`UPDATE "session" SET "activeOrganizationId" = $1 WHERE id = 's-u-both'`, [A]);

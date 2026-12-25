@@ -7,6 +7,7 @@ import { activityLog } from "../../src/controls/records";
 import { setUpDatabase } from "../../src/db/dev-setup";
 import { recordsOver, WORKER_ROLE_SQL } from "../../src/db/records-connection";
 import type { Caller } from "../../src/dsor/types";
+import { mayStillHear } from "../../src/mcp/deliver-in";
 import { skillFiles, skillName } from "../../src/skills/compose";
 import { skillStore } from "../../src/skills/store";
 import { SHARED } from "../../src/skills/shared.generated";
@@ -45,6 +46,36 @@ beforeAll(async () => {
   }
 });
 afterAll(async () => { await records?.close(); await d?.close(); });
+
+describe("who an AI app that already listens may still hear for", () => {
+  const F = "firm-h";
+  const choose = (roles: string[]) => q("INSERT INTO firm_connect_rules (firm_id, roles, set_by) VALUES ($1, $2::text[], 'own-firm-h')", [F, roles]);
+  beforeAll(async () => {
+    await q("INSERT INTO door_firms (firm_id, exception_limit) VALUES ($1, '100.00')", [F]);
+    for (const [i, [u, r, kind]] of [["own", "owner", "human"], ["rev", "reviewer", "human"], ["prep", "preparer", "human"], ["ai", "preparer", "ai"]].entries()) await q("INSERT INTO door_members (firm_id, user_id, roles, kind, position) VALUES ($1, $2, $3::text[], $4, $5)", [F, `${u}-${F}`, [r], kind, i + 1]);
+    for (const c of ["client-1", "client-2"]) await q("INSERT INTO door_clients (firm_id, client_id, settings) VALUES ($1, $2, '{\"adapter\":\"fake\"}')", [F, c]);
+    for (const u of ["rev", "ai"]) await q("INSERT INTO door_assignments (firm_id, user_id, client_id) VALUES ($1, $2, 'client-1')", [F, `${u}-${F}`]);
+  });
+  it("their own role and clients, until the owner takes their role out; the AI itself, another firm's person and a stranger never", async () => {
+    expect(await mayStillHear(records, F, "rev-firm-h")).toEqual({ roles: ["reviewer"], clients: ["client-1"] });
+    expect(await mayStillHear(records, F, "ai-firm-h")).toBeNull();
+    expect(await mayStillHear(records, F, "rev-firm-a")).toBeNull();
+    expect(await mayStillHear(records, F, "nobody")).toBeNull();
+    await choose(["reviewer"]);
+    expect(await mayStillHear(records, F, "prep-firm-h")).toBeNull();
+    expect(await mayStillHear(records, F, "rev-firm-h")).not.toBeNull();
+    await choose(["preparer"]);
+    expect(await mayStillHear(records, F, "rev-firm-h")).toBeNull();
+    // Only the newest choice counts.
+    await choose(["reviewer", "preparer"]);
+    expect(await mayStillHear(records, F, "rev-firm-h")).not.toBeNull();
+  });
+  it("it asks once, so a demotion can't land between who they are and what they may hear (Codex)", async () => {
+    const asked: string[] = [];
+    await mayStillHear({ tx: (firm, fn) => records.tx(firm, (x) => fn((t, p) => { asked.push(t); return x(t, p); })) }, F, "rev-firm-h");
+    expect(asked).toHaveLength(1);
+  });
+});
 
 describe("the firm's skills in the database", () => {
   it("a draft is served to nobody; the approved version is, to its firm and its client's people only", async () => {

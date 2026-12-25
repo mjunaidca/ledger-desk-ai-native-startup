@@ -51,7 +51,7 @@ import { lessonsFor, suggesterIn } from "./learning/in-worker";
 import { signOff } from "./learning/signoff";
 import { searchIn } from "./search/in-worker";
 import { maskingFor } from "./search/masking";
-import { receiveDocument, startIngest } from "./search/upload";
+import { arrivalIn, olderWork, receiveDocument, startIngest } from "./search/upload";
 import type { AccountBalance, Caller } from "./dsor/types";
 import { billingApi } from "./api/billing";
 import { lessonsApi } from "./api/lessons";
@@ -247,6 +247,8 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
                 mayStart: () => coordinator(caller.firmId).mayStart(),
                 now: () => new Date(),
                 keep: async (name, text, meta) => void (await bucket.put(name, text, { httpMetadata: { contentType: "text/plain; charset=utf-8" }, customMetadata: meta })),
+                arrival: arrivalIn(bucket),
+                olderWork: (id) => olderWork(ingest, id),
                 start: async (id, params) => startIngest(ingest, id, params),
               },
               { firmId: caller.firmId, clientId, by: caller.userId },

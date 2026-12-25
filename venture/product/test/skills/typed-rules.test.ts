@@ -2,7 +2,7 @@
 // It belongs to the person and the firm it was typed for, and an old tick box is never mistaken for a new choice.
 import { describe, expect, it } from "vitest";
 import { FIRM_ROLES, type FirmRole } from "../../src/auth/roles";
-import { choose, connecting, type Drafts, EMPTY, saved, typedFor, typing } from "../../web/src/lib/typed-rules";
+import { choose, connecting, type Drafts, EMPTY, readAgain, saved, typedFor, typing } from "../../web/src/lib/typed-rules";
 
 const A = { userId: "u-1", firmId: "firm-a" };
 const B = { userId: "u-1", firmId: "firm-b" };
@@ -48,6 +48,16 @@ describe("who may connect", () => {
   it("a choice begun on an old rule is dropped when another tab saved a new one, and the page says so", () => {
     const t = typedFor(toggled("viewer", null), A);
     expect(connecting(t, NARROW)).toEqual({ roles: NARROW, changed: false, overtaken: true });
+  });
+  it("a dropped choice stays dropped, and said, also when the old rule is saved again (Codex)", () => {
+    const d = readAgain(readAgain(toggled("viewer", null), A, NARROW), A, null);
+    expect(connecting(typedFor(d, A), null)).toEqual({ roles: ALL, changed: false, overtaken: true });
+    expect(connecting(typedFor(toggled("viewer", null, d), A), null)).toMatchObject({ changed: true, overtaken: false });
+  });
+  it("reading the page again while the rule is the same keeps the choice", () => {
+    const d = toggled("viewer", null);
+    expect(readAgain(d, A, null)).toBe(d);
+    expect(readAgain({}, A, NARROW)).toEqual({});
   });
   it("the next choice then begins from the new rule", () => {
     const again = typedFor(toggled("preparer", NARROW, toggled("viewer", null)), A);
