@@ -35,7 +35,7 @@ Everything here comes from made-up firms. All of it ran on a throwaway test data
 | `staging-steps.md` | How step 44 goes to staging, and how one lesson is shown there. Written before it ran |
 | `staging/` | What happened on staging, 25 December 2026. The release works. **The lesson was not shown:** the gate refused both proposals, one as too general and one for lack of a test case |
 | `try-out-steps.md` | The steps of the founder's own try-out, with what counts as a pass. Written before it ran |
-| `staging-try-out/` | What happened, 25 December 2026. **The founder approved the lesson with their own passkey and saw it come back as the suggestion.** Eleven screenshots and the run's records |
+| `staging-try-out/` | What happened, 25 December 2026. **The founder approved the lesson with their own passkey and saw it come back as the suggestion.** Eleven screenshots, the run's records, and what staging's database said afterwards (`approval-records.md`) |
 | `canary-made-up-firm.txt` | What a canary shows for three made-up firms: one that does as well, one that does worse and goes back by itself, one with too few jobs |
 | `lessons-page-being-tried.png` | The reviewer's page in a real browser while a release is being tried. Its answers are made up by `venture/product/scripts/lessons-page-check.mjs`; no server was asked |
 | `lessons-page-test-case.png` | The same page with the form for a new test case, with made-up answers too |

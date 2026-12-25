@@ -178,9 +178,9 @@ Codex then read the fixes and said **hold**, with eight smaller points. Two of t
 | Put it in a release and started the trial | Release 1 passed its check, and the trial started |
 | Pressed "Use release 1 for every month" too early | Refused, because the trial had no finished month. Nothing was changed |
 | Asked Claude what needs me in November | **The line for 41.30 shows "Suggested: the reviewer filed lines like this to 62100 in 2026-08, 2026-09, 2026-10."** Nothing is filed until a reviewer approves it |
-| Started November, answered line L4, and approved the entry with my passkey | 87.50 moved from 14900 to 62100. The page said "Done. The month has your decision", and no entry waited any more |
+| Started November, answered line L4, and approved the entry with my passkey | 87.50 moved from 14900 to 62100. The page said "Done. The month has your decision", and no entry waited any more. Staging's records show it posted once |
 
-This is what my "Done when" asks for. It shows that the path works, not that a lesson helps a real firm.
+The trial has not counted this month: only finished months count, and November is not signed. This is what my "Done when" asks for. It shows that the path works, not that a lesson helps a real firm.
 
 The last row closes an item that steps 24 and 26 left open: approving an entry with my real passkey. The same passkey on a second device is still not done.
 
@@ -248,5 +248,6 @@ Get the second review before the first staging try, not after the third.
 ## Assumed by Claude
 
 - My "c looks best now" on 25 December answers what I would do differently.
+- Before production, the look at our screens inside the three AI apps was carried over, not repeated: the four screens are byte for byte the ones already on production (`venture/product/docs/verification/apps-looked.json`).
 - A job is one client's month, as in step 43.
 - "My measures" for a worse canary are corrections, review minutes, cost and critical errors. I set how much worse is too much.
