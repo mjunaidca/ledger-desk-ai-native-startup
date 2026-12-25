@@ -156,7 +156,8 @@ Also not built: a recurring way of working drafted as a document for the expert 
 | --- | --- | --- |
 | All model runs of the step's learning | $0.158 | this step's `NOTES.md` |
 | The value test | $1.23 | this step's `NOTES.md`, grade table |
-| **Recorded in all** | **$1.39** | The sum of the rows above |
+| GitHub's connector check, three runs on 25 December | $1.54 | this step's `NOTES.md`, grade table |
+| **Recorded in all** | **$2.93** | The sum of the rows above |
 | Building with Claude, and Codex's reviews | Not recorded | Done inside my subscriptions |
 | Hosting, database and GitHub | Not recorded | Not split by step |
 
