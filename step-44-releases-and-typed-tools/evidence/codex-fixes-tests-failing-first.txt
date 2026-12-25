@@ -24,3 +24,24 @@ AssertionError: expected { …(7) } to match object { state: 'rejected', …(2) 
  FAIL  test/learning/releases.node.ts > the learning budget > a week whose paid dream was never saved counts as a week with nothing passing
 AssertionError: expected 'yes' to be 'nothing passing' // Object.is equality
       Tests  7 failed | 57 passed (64)
+
+== After Codex read the fixes: the new tests on 7b07bb4, before the second round of fixes ==
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  test/learning/releases.node.ts > the comparison and the stop rules > in a month that fell back to another release nobody guesses which one was wrong: the error is kept, and none is taken back
+AssertionError: expected 'already' to be 'more than one' // Object.is equality
+ FAIL  test/learning/releases.node.ts > two things at the same moment > a month's first look-up waits for a release that is being taken back, and doesn't get it
+AssertionError: expected '["4dec25f6-1a8f-4a34-9d08-6d52019c3a5…' to be '[]' // Object.is equality
+ FAIL  test/learning/releases.node.ts > two things at the same moment > a job keeps which trial it began in, so another trial of the same release never counts it
+ FAIL  test/learning/releases.node.ts > two things at the same moment > a promotion waits for a failed check that is being written, and is refused
+AssertionError: expected '"promoted"' to match /RELEASE_NOT_CLEAN/
+ FAIL  test/learning/releases.node.ts > two things at the same moment > a failed check waits for a promotion that is being made, and takes that release back the same night
+AssertionError: expected 'promoted' to be 'promoted, then checked' // Object.is equality
+ FAIL  test/learning/releases.node.ts > two things at the same moment > a promotion waits for a new test case that is being added, and is refused until the release is tried on it
+AssertionError: expected '"promoted"' to match /RELEASE_NOT_CLEAN/
+ FAIL  test/learning/releases.node.ts > what the reviewer's page shows > a lesson's words wait for the privacy check: not before it, and not where the check never read them
+AssertionError: expected { …(7) } to match object { state: 'proposed', lesson: null }
+ FAIL  test/learning/releases.node.ts > what the reviewer's page shows > a later check that finds something in one lesson takes its words off the page for good, and no other's
+AssertionError: expected [ true, false ] to deeply equal [ true, null ]
+ FAIL  test/learning/releases.node.ts > the learning budget > a week in which the budget let no question through is not a week with nothing passing
+AssertionError: expected 'nothing passing' to be 'yes' // Object.is equality
+      Tests  9 failed | 65 passed (74)

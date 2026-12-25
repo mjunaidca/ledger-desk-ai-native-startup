@@ -25,7 +25,13 @@ npx cf deploy --mode staging --dry-run
 npx cf deploy --mode staging --secrets-file .staging-secrets.env
 ```
 
-**The part goes in before the code.** The version running now works on it, so going back means only deploying the version from before (`c3efee1f`). Nothing in the database has to be undone. Write down the new version, and compare `/build.txt` on staging with the stamp in the handover.
+**The part goes in before the code**, and the code right after it. The way back is deploying the version from before (`c3efee1f`). Nothing in the database has to be undone, but going back isn't free of effects:
+
+- **Its page can say a release passed after a later check failed.** The database still refuses to try or promote that release. The same holds in the minutes between the part and the new code. So press nothing on the lessons page in either case.
+- **It shows the words of refused and untested lessons again**, and holds less money back for each learning call.
+
+In short: go back if the new version is broken, and then leave releases alone until it is fixed.
+ Write down the new version, and compare `/build.txt` on staging with the stamp in the handover.
 
 ## 2. The usual checks
 

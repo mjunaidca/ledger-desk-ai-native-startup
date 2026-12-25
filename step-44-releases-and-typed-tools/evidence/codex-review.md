@@ -95,7 +95,92 @@ The report above is Codex's own, unchanged except that folder paths were shorten
 
 **The grade** was given on a copy without the third showing on staging, where an approved lesson did come back in the open month. Nobody has graded the fixed version yet.
 
+## The second look: Codex reads the fixes
+
+*(25 December 2026, on `7b07bb4`. Codex's words down to the line; what Claude checked and did comes after it. Codex says "hold".)*
+
+The patch fixes the sequential stale-pass case and improves the guard tests. I found three release blockers: the previous Worker can report a failed check as passed, promotion can race a newly committed failure, and month assignment can race rollback.
+
+### Earlier findings
+
+| Finding | Verdict | Evidence |
+|---|---|---|
+| 1. Records login can cross tenant boundaries and trigger automatic rollback | **Not fixed.** The open risk is described honestly, including the need for control of the server or its database login. The proposed fix is incomplete as written. A separate weekly login still leaves the release-page check path and app-written rollback evidence to protect. | [dev-setup.ts:78](venture/product/src/db/dev-setup.ts:78) · [in-worker.ts:53](venture/product/src/learning/in-worker.ts:53) · [stores.md:32](venture/product/docs/stores.md:32) |
+| 2. An old privacy pass survives a fresh failure | **Partly fixed.** Once the failure is committed, the new Worker and database both count it alongside the pass. Mixed-version deployment and concurrent promotion still have gaps. The absence of a per-release result from Step 31’s full privacy suite is disclosed accurately. | [release-fixes.sql:17](venture/product/src/learning/release-fixes.sql:17) · [releases.ts:64](venture/product/src/learning/releases.ts:64) · [releases.ts:100](venture/product/src/learning/releases.ts:100) |
+| 3. A privacy-refused lesson is visible | **Partly fixed.** The API withholds the sentence when the latest candidate gate report contains privacy labels. The chart-code waiver now requires exactly `[ACCOUNT_NUMBER]`, so a standalone `[SECRET]` defeats it. A later release-level privacy failure still leaves the sentence visible. | [page.ts:22](venture/product/src/learning/page.ts:22) · [read-back.ts:21](venture/product/src/learning/read-back.ts:21) |
+| 4. Cancelled trials keep their months and contaminate a retry | **Partly fixed.** In sequential use, an already-assigned trial month falls back and a second trial excludes the first trial’s months. Concurrent assignment can still cross the trial boundary. | [release-fixes.sql:33](venture/product/src/learning/release-fixes.sql:33) · [release-fixes.sql:69](venture/product/src/learning/release-fixes.sql:69) · [releases.node.ts:328](venture/product/test/learning/releases.node.ts:328) |
+| 5. A call can exceed its reservation | **Partly fixed.** UTF-8 bytes plus 1,000 tokens is more conservative. The test verifies that arithmetic, and the provider overhead remains an assumption. Settlement still accepts a larger actual charge. Missing dream answers now count toward the stop rule. The open reconciliation gap and month boundary are disclosed accurately. | [converse.ts:13](venture/product/src/learning/converse.ts:13) · [model.ts:48](venture/product/src/learning/model.ts:48) · [releases.sql:548](venture/product/src/learning/releases.sql:548) · [learning-report.md:62](venture/product/docs/learning-report.md:62) |
+| 6. A longer name can match a new line | **Not fixed.** The response accurately says the behavior is unchanged. The test establishes that `lumber supply` can match `Lumb Supply` where `lumber` alone cannot. | [whole-name.test.ts:77](venture/product/test/learning/whole-name.test.ts:77) · [learning-rules.md:30](venture/product/docs/learning-rules.md:30) |
+| 7. A canary can succeed with incomplete measurements | **Partly fixed.** `ok` requires at least `min_jobs` timed months per side, and the page displays those counts. The report honestly discloses that the comparison excludes paid suggestion lookups. | [release-fixes.sql:81](venture/product/src/learning/release-fixes.sql:81) · [lessons.tsx:121](venture/product/web/src/pages/lessons.tsx:121) · [learning-report.md:61](venture/product/docs/learning-report.md:61) |
+| Two-canaries test | **Partly fixed.** The second connection can sign in, and the test requires `RELEASE_BUSY`. A 300 ms sleep still substitutes for proof that the second call reached the lock before the first committed. A slow runner can pass the test without exercising contention. Wait for the second connection to be blocked on the advisory lock before committing the first. | [releases.node.ts:193](venture/product/test/learning/releases.node.ts:193) |
+| Sign-off guard | **Fixed.** The mutation removes only the act check, and the test uses a rollback sign-off with the exact subject a promotion would require. | [break-guards-44.mjs:106](venture/product/scripts/break-guards-44.mjs:106) · [releases.node.ts:707](venture/product/test/learning/releases.node.ts:707) |
+| Keeper isolation guard | **Fixed.** Three independent policy mutations now exercise direct reads as `release_keeper`, with rows from two firms and no query-level firm filter. This tests the policies under a fixed firm setting. | [break-guards-44.mjs:85](venture/product/scripts/break-guards-44.mjs:85) · [releases.node.ts:532](venture/product/test/learning/releases.node.ts:532) |
+
+### New problems and regressions
+
+1. **High — The migration changes what the previous Worker can report.** After a pass and failure coexist, the previous Worker still selects `passed` without ordering or aggregation and uses row zero. It can tell the reviewer that release 4 passed even though the database correctly refuses to start or promote it. **Smallest fix:** deploy the `bool_and` reader first, retire versions that use the old query, then widen the key. Include that version boundary in the Worker rollback procedure. [release-fixes.sql:17](venture/product/src/learning/release-fixes.sql:17) · [releases.ts:103](venture/product/src/learning/releases.ts:103)
+
+2. **High — A failure can commit before promotion and still lose the race.** Promotion takes the firm lock and reads `release_clean`. The gate inserts its failed check without that lock. A promotion can read yesterday’s pass, a fresh failed check can commit, and the promotion can then write its event. Adding a held-out case uses a different lock and has the same ordering gap. **Smallest fix:** take the same firm lock for the final check write and case-set change, with a consistent lock order. Add a two-connection test that forces both commit orders. [releases.ts:100](venture/product/src/learning/releases.ts:100) · [releases.sql:312](venture/product/src/learning/releases.sql:312) · [releases.sql:440](venture/product/src/learning/releases.sql:440)
+
+3. **High — A month can be assigned across a rollback or retry.** A lookup reads active release 2 and trial 3. Another call rolls back 2 to 1 before the first inserts its assignment. The lookup can detect the cancelled trial and still return its cached active release 2. If trial 3 restarts before the insert, the old assignment gets a new timestamp and can count in the new trial. **Smallest fix:** take the firm’s release lock before reading or inserting an assignment. Store the canary start event number on new assignments and use timestamps only to resolve legacy rows. [release-fixes.sql:38](venture/product/src/learning/release-fixes.sql:38) · [release-fixes.sql:69](venture/product/src/learning/release-fixes.sql:69)
+
+4. **High — A critical report can roll back the wrong release after a month falls back.** A month assigned to trial 3 can start receiving suggestions from release 1 after cancellation. If the reviewer reports a critical error from release 1 after trial 3 restarts, the report still targets the original assignment, release 3. **Smallest fix:** tie the report to the release recorded for the delivered suggestion. Require an explicit release choice when the source cannot be established. [release-fixes.sql:51](venture/product/src/learning/release-fixes.sql:51) · [releases.sql:495](venture/product/src/learning/releases.sql:495)
+
+5. **High — The lessons page can still send text that failed a privacy check.** An approved lesson can pass its original gate, then have a person’s name detected in a nightly release check. The page consults only the candidate gate report, so it keeps sending the original words even after rollback. It also sends proposed text before a privacy result exists. **Smallest fix:** withhold the sentence until a candidate has a privacy pass, and record later release-check findings against the affected candidate so the API can withhold it again. [page.ts:22](venture/product/src/learning/page.ts:22) · [releases.ts:90](venture/product/src/learning/releases.ts:90)
+
+6. **Medium — Three weeks with no paid request can stop dreaming.** The claim is saved before budget admission. A firm with some budget left but too little for a full reservation can accumulate three denied weekly claims. When the budget resets, dreaming can still be stopped for `nothing passing`. **Smallest fix:** count a missing-answer claim only after the first reservation succeeds and the request may have been sent. Keep the original claim for deduplication. [ask-once.ts:7](venture/product/src/learning/ask-once.ts:7) · [model.ts:44](venture/product/src/learning/model.ts:44) · [release-fixes.sql:109](venture/product/src/learning/release-fixes.sql:109)
+
+7. **Medium — A valid trial can wait indefinitely on review minutes.** A month with questions and reconciliations but no entry proposals produces no outcome row. A firm whose baseline months follow that pattern can finish every planned month and still have zero timed controls. The tests seed timed outcome rows directly. **Smallest fix:** capture the agreed review measure for question-only months and test it through the normal month-close path. [release-fixes.sql:87](venture/product/src/learning/release-fixes.sql:87) · [outcome.ts:46](venture/product/src/usage/outcome.ts:46) · [release-kit.ts:69](venture/product/test/learning/release-kit.ts:69)
+
+8. **Low — The weekly grouping mutation can fail for the wrong reason.** It groups by `d.client_id`, which the new union does not return. PostgreSQL can reject the query inside the named tests and the mutation runner counts that as success. **Smallest fix:** project `client_id` from both branches and require the mutated test to fail on the stop-rule result. [break-guards-44.mjs:96](venture/product/scripts/break-guards-44.mjs:96) · [release-fixes.sql:103](venture/product/src/learning/release-fixes.sql:103)
+
+The new `lesson_asks` grant is SELECT-only and limited by RLS to the set firm, excluding firms being deleted. I found no additional signed-in cross-tenant path in the changed code. In `needs.ts`, structured suggestions come from the existing client-scoped lookup, and totals-only callers still receive no question details. [release-fixes.sql:94](venture/product/src/learning/release-fixes.sql:94) · [needs.ts:69](venture/product/src/needs/needs.ts:69)
+
+**Verification.** I ran local Git inspection and diff checks, checked four changed scripts with `node --check`, and matched the migration checksum against the lock file. I read the SQL, tests, and saved runs. The saved staging run predates this migration. I did not execute SQL, run the test suites or mutation runner, contact a service, change a file, or spend anything. The concurrency findings are from source inspection.
+
+Files read: 58 unique, 0 referenced from prior-session memory.
+
+hold
+
+---
+
+### Checked afterwards on the Mac by Claude, by reading the code (nothing was run)
+
+The report above is Codex's own, unchanged except that folder paths were shortened. Codex 0.175.0, read only, high effort, 25 December 2026. It read only the change from `a090679a` to `7b07bb40`.
+
+| New finding | Does the code say so? |
+| --- | --- |
+| 1. The version before can say "passed" after a failure | Yes: it reads the first row of possibly two, in no order. The database still refuses to start or promote. It matters between the part and the deploy, and after going back to `c3efee1f` |
+| 2. A failed check can lose to a promotion | Yes: a check is written without the release lock, and a new test case takes another lock. The nightly look would take such a release back later |
+| 3. A month can start on a release that was just taken back | Yes: `release_of_job` takes no lock and can return the release it read at the start. The next look-up for that month reads afresh. The wrong count in a second trial holds too |
+| 4. A critical error is counted against the wrong release | Yes: the report uses the release the month began with, also after that month fell back to another. It takes back the wrong one only if the first is being tried again |
+| 5. The lessons page can still show words the filter stopped | Yes: the page reads only the first test's answer, not a release's later check, and shows a lesson before it has been tested. The readers are the client's own reviewers |
+| 6. A week stopped by the budget counts as nothing passing | Yes, and the file says so under "Assumed by Claude". It is a choice, not a slip |
+| 7. A trial can wait for ever on review minutes | Yes in the code: a month with no proposed entries gets no outcome row, so no minutes. How often that happens was not checked |
+| 8. One guard fails for the wrong reason | Yes: it groups by `d.client_id`, which the joined list no longer has, so the database would refuse the query |
+
+Its judgements on the earlier findings were not checked one by one.
+
+### What was done about each new point
+
+*(Written by Claude, 25 December 2026. Tests first: `codex-fixes-tests-failing-first.txt`, second part. Points 2 and 3 were then shown really happening, with two connections at the same moment.)*
+
+| Point | Now |
+| --- | --- |
+| 1. The version before can say "passed" after a failure | **Not changed, written down.** It can only mislead in the minutes between the part and the new code, or after going back. The database refuses the trial and the promotion either way. `try-out-steps.md` no longer says that going back is free |
+| 2. A failed check can lose to a promotion | Fixed. A check's answer and a new test case now wait for the firm's releases, as a promotion does. Both orders are tested |
+| 3. A month can start on a release that was just taken back | Fixed. A month's first look-up waits its turn, and the month keeps which trial it began in. Months from before go by the clock, as they did |
+| 4. A critical error is counted against the wrong release | Fixed. If the month had more than one release, the error is kept, none is taken back, and the page asks the reviewer to take back the one that was wrong. **Open:** we don't record which release each single suggestion came from |
+| 5. The page can show words the filter stopped, or never read | Fixed. A lesson's words wait until the filter has read them, and a later check that finds something takes them away for good |
+| 6. A week stopped by the budget counts as nothing passing | Fixed. It counts only if money was taken from the budget right after the dream began |
+| 7. A trial can wait for ever on review minutes | **Open.** A month with questions but no proposed entry has no review minutes. The page shows how many months have them, and a person can take the trial back. How often it happens is not measured (`learning-report.md`) |
+| 8. A guard failed for the wrong reason | Fixed |
+| The two-canaries test slept 300 ms | Fixed. It now waits until the database says the second one is waiting |
+| "A call never costs more than was held" | Said too strongly. The bytes are a limit; the 1,000 tokens for the model's side are our assumption, and a larger bill is still accepted |
+| The open login risk | The fix we named was too small. `stores.md` now says what else it takes |
+
 ## Assumed by Claude
 
+- In the second look, no two calls had met at the same moment until our own tests made them.
 - Reading was enough to confirm the findings on the Mac. The tests listed above then showed each fixed one happening.
 - "A token is never less than one byte" holds for the models' own count of what we send, apart from the 1,000 tokens added for their side.

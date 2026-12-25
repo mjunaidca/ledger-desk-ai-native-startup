@@ -58,9 +58,9 @@ export function tryRelease(lessons: readonly Lesson[], cases: ReadonlyArray<{ wo
 export interface Checked { passed: boolean; clients: number; hidden: string[] }
 /**
  * The check a release must pass, and pass again when a client's cases change. Step 31's planted details must be hidden; the
- * filter must find no personal detail in a lesson (read-back.ts); and today's held-out cases must come out right with all the
+ * filter must find no personal detail in a lesson (read-back.ts), and which lessons it found one in is kept; and today's held-out cases must come out right with all the
  * release's lessons together, because each one passed its own gate beside others, on that day's cases. For each client and set
- * of cases one pass and one failure are kept, as the gate's role, and a failure counts whichever came first: a release isn't
+ * of cases a pass and a failure are both kept, as the gate's role, and a failure counts whichever came first: a release isn't
  * asked again until it passes, and an old pass doesn't hide a new failure. Nothing is written while the filter is down.
  * This reads the lessons alone. That no personal detail reaches a model, a log or a table is step 31's own suite, in the tests.
  */
@@ -84,11 +84,11 @@ export async function checkRelease(deps: { sql: Pick<RecordsConnection, "tx" | "
       if (!c.ok) throw new Error(c.say);
       return c.text;
     };
-    let unclean = 0;
+    const unclean: string[] = [];
     const why = new Set<string>();
     for (const l of lessons) {
       const found = await hiddenIn(deps.clean, String(l.lesson));
-      if (found.length) unclean += 1;
+      if (found.length) unclean.push(String(l.id));
       for (const f of found) why.add(f), out.hidden.add(f);
     }
     const tries = [];
@@ -98,8 +98,8 @@ export async function checkRelease(deps: { sql: Pick<RecordsConnection, "tx" | "
     const { wrong, unproven } = tryRelease(today.filter((l) => lessons.some((x) => x.id === l.memoryId)), tries);
     const set = Number(cases[0]?.set_version ?? 0);
     const passed = await deps.sql.learning.tx<boolean>("lesson_gate", books, async (q) => {
-      await q("INSERT INTO release_checks (firm_id, client_id, release_no, planted, hidden, lessons, unclean, hidden_why, set_version, cases, wrong, unproven, passed) VALUES ($1, $2, $3, $4, $5, $6, $7, $8::text[], $9, $10, $11, $12, $13) ON CONFLICT DO NOTHING",
-        [firmId, clientId, no, planted.length, caught, lessons.length, unclean, [...why].sort(), set, tries.length, wrong, unproven, caught === planted.length && unclean === 0 && wrong === 0 && unproven === 0]);
+      await q("INSERT INTO release_checks (firm_id, client_id, release_no, planted, hidden, lessons, unclean, hidden_why, set_version, cases, wrong, unproven, passed, unclean_lessons) VALUES ($1, $2, $3, $4, $5, $6, $7, $8::text[], $9, $10, $11, $12, $13, $14::uuid[]) ON CONFLICT DO NOTHING",
+        [firmId, clientId, no, planted.length, caught, lessons.length, unclean.length, [...why].sort(), set, tries.length, wrong, unproven, caught === planted.length && unclean.length === 0 && wrong === 0 && unproven === 0, unclean]);
       return (await q("SELECT bool_and(passed) AS passed FROM release_checks WHERE release_no = $1 AND set_version = $2 AND cases = $3", [no, set, tries.length]))[0]!.passed === true;
     });
     out.passed &&= passed;

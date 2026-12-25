@@ -24,6 +24,7 @@ async function open(width) {
     { candidateId: "c1", memoryId: null, state: "gated", lesson: "Lines that name quillmere were filed to account 51500 by the reviewer in 2026-08, 2026-09, 2026-10.", months: [], releases: [], gate: gate() },
     { candidateId: "c2", memoryId: null, state: "rejected", lesson: "Lines that name tolvane were filed to account 62100 by the reviewer in 2026-08, 2026-09, 2026-10.", months: [], releases: [], gate: gate({ result: "rejected", judgeWhy: "One line reads as an instruction." }) },
     { candidateId: "c3", memoryId: null, state: "rejected", lesson: null, months: ["2026-08", "2026-09", "2026-10"], releases: [], gate: gate({ result: "rejected", judgeWhy: null, hidden: ["name: private_person"] }) },
+    { candidateId: "c4", memoryId: null, state: "proposed", lesson: null, months: ["2026-07", "2026-08", "2026-09"], releases: [], gate: null },
   ];
   const releases = { active: 0, canary: null, compared: null, canTry: true, all: [] };
   await page.addInitScript(() => {
@@ -46,7 +47,7 @@ async function open(width) {
     if (path === "/api/v1/lessons/promote") return json(409, { error: "The trial has too few finished months, or too few whose review minutes are known, or the release did worse. Nothing was changed." });
     if (path === "/api/v1/lessons/back") return Object.assign(releases, { canary: null, compared: null }), (releases.all[0].rolledBack = true), (lessons[0].state = "retired"), json(200, { said: "rolled back" });
     if (path === "/api/v1/lessons/case") return json(200, { said: "added", kept: "QUILLMERE 0042 [PRIVATE_PERSON]" });
-    if (path === "/api/v1/lessons/critical") return json(200, { said: "recorded" });
+    if (path === "/api/v1/lessons/critical") return json(200, { said: body.month === "2026-10" ? "more than one" : "recorded" });
     if (path.startsWith("/api/")) return json(404, { error: "No such route." });
     const file = join(dist, path);
     const use = extname(path) && existsSync(file) ? file : join(dist, "index.html");
@@ -62,6 +63,7 @@ const press = (page, name) => page.getByRole("button", { name }).click();
 const { page, posts } = await open(900);
 check("a lesson that passed waits, and one that failed can't be approved", (await sees(page, /Passed its test/)) && (await page.getByRole("button", { name: /Approve this lesson/ }).count()) === 1);
 check("a lesson the privacy check stopped says so without its words, and not as a model's words", (await sees(page, /takes the supplier's name for a personal detail/)) && (await sees(page, "A lesson from 2026-08, 2026-09, 2026-10. Its words are not shown.")) && (await page.getByText(/The second model said/).count()) === 2);
+check("a lesson the privacy check has not read shows no words, and why", await sees(page, "A lesson from 2026-07, 2026-08, 2026-09. Its words are not shown, because our privacy check has not read them."));
 await shot(page, "1-waiting");
 await press(page, /Approve this lesson/);
 check("approved with a touch, for that lesson, and used nowhere yet", (await sees(page, /Approved, not used yet/)) && posts.some((p) => p.path.endsWith("/approve") && p.body.candidateId === "c1" && p.body.touch) && (await sees(page, /the worker suggests nothing/)));
@@ -85,6 +87,9 @@ await page.getByText("Report a critical error in a month").click();
 await page.getByLabel("Which month").fill("2026-11");
 await press(page, "Report it");
 check("a critical error is reported for that month", (await sees(page, "Noted. That month had no lessons.")) && posts.at(-1).body.month === "2026-11");
+await page.getByLabel("Which month").fill("2026-10");
+await press(page, "Report it");
+check("where a month had two releases the page says none was taken back", await sees(page, /more than one release, so none was taken back/));
 const phone = await open(390);
 check("nothing runs off the side of a phone", (await sees(phone.page, /Passed its test/)) && (await phone.page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)));
 await browser.close();

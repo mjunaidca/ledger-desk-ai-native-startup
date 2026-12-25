@@ -28,9 +28,9 @@ Everything here comes from made-up firms. All of it ran on a throwaway test data
 | `guards-hidden.txt` | Each guard of that check broken on purpose: 11 of 11 noticed |
 | `staging-third-steps.md` | The third showing, with what counts as a pass. Written before it ran |
 | `staging-third/` | What happened. **All three marks passed** on the first learning run: the lesson was approved and came back as the suggestion in the open month. Its README names what went wrong on the way |
-| `codex-review.md` | The second AI review, 25 December 2026: stop the merge, 4 out of 10. Below it, what was done about each finding and what stays open |
-| `codex-fixes-tests-failing-first.txt` | The new tests on the code before those fixes: 9 fail |
-| `guards-codex-fixes.txt` | Each guard of step 44 broken on purpose on the fixed version |
+| `codex-review.md` | The second AI review, 25 December 2026: stop the merge, 4 out of 10. Below it, what was done about each finding and what stays open. Then Codex's second look, at the fixes (hold, eight smaller points), with the same |
+| `codex-fixes-tests-failing-first.txt` | The new tests on the code before those fixes: 9 fail. Below that, the tests for Codex's second look: 9 fail |
+| `guards-codex-fixes.txt` | Each guard of step 44 broken on purpose, on the fixed version and again after the second look |
 | `names-test/` | The first run's two older tests, both passed. The comparison itself is `venture/product/evals/learning-value/names-report.json` |
 | `staging-steps.md` | How step 44 goes to staging, and how one lesson is shown there. Written before it ran |
 | `staging/` | What happened on staging, 25 December 2026. The release works. **The lesson was not shown:** the gate refused both proposals, one as too general and one for lack of a test case |

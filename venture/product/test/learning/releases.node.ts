@@ -40,6 +40,25 @@ async function sides(books: BooksRef, canary: number, n: number, from = 0) {
   }
   throw new Error("Too few jobs on a side.");
 }
+/** Until another connection waits for a lock, any lock, or what it does is over without waiting. Never longer than ten seconds. */
+async function waiting(done: Promise<unknown>) {
+  let over = false;
+  void done.finally(() => { over = true; });
+  for (const end = Date.now() + 10_000; !over && Date.now() < end; ) {
+    if ((await w.q("SELECT 1 FROM pg_stat_activity WHERE datname = current_database() AND wait_event_type = 'Lock'")).length) return;
+    await new Promise((r) => setTimeout(r, 20));
+  }
+}
+/** `first` is still open when `second` arrives from another connection. Returns what the second one got, or its refusal. */
+async function meet(open: (hold: () => Promise<void>) => Promise<unknown>, second: (sql: World["sql"]) => Promise<unknown>): Promise<string> {
+  const other = recordsOver(w.d.connectionStringFor(w.login));
+  signsFor(other, w.d.ownerPool);
+  try {
+    let got: Promise<string> | undefined;
+    await open(async () => { await waiting((got = second(other).then((x) => JSON.stringify(x), (e: Error) => e.message))); });
+    return await got!;
+  } finally { await other.close(); }
+}
 const endAll = async (books: BooksRef, list: string[], o: End = {}) => { for (const m of list) await end(w, books, m, o); };
 /** A firm whose first release is being tried, with `n` ended jobs on each side. */
 async function trial(canary: End, current: End = {}, n = 3) {
@@ -198,19 +217,9 @@ describe("the canary", () => {
     const a = await ready(w, f.id);
     await learn(w, f.one, "quillmere");
     const b = await ready(w, f.id);
-    const other = recordsOver(w.d.connectionStringFor(w.login));
-    signsFor(other, w.d.ownerPool);
-    try {
-      const yes = await sign(w.sql, f.id, f.rev, { act: "try", no: a, over: 0 });
-      let second: Promise<unknown> | undefined;
-      // The first is still open when the second arrives. Without the turn, the second would see no trial yet.
-      await w.sql.tx(f.id, async (q) => {
-        await q("SELECT release_canary($1::uuid, $2, 0)", [yes, a]);
-        second = startCanary(other, f.id, { no: b, over: 0, by: f.rev }).then(() => "started", (e: Error) => e.message);
-        await new Promise((r) => setTimeout(r, 300));
-      });
-      expect(await second).toMatch(/RELEASE_BUSY/);
-    } finally { await other.close(); }
+    const yes = await sign(w.sql, f.id, f.rev, { act: "try", no: a, over: 0 });
+    // Without the turn, the second would see no trial yet.
+    expect(await meet((hold) => w.sql.tx(f.id, async (q) => { await q("SELECT release_canary($1::uuid, $2, 0)", [yes, a]); await hold(); }), (sql) => startCanary(sql, f.id, { no: b, over: 0, by: f.rev }))).toMatch(/RELEASE_BUSY/);
     expect(await releaseNow(w.sql, f.id)).toEqual({ active: 0, canary: a });
     expect((await w.q("SELECT n FROM release_events WHERE firm_id = $1", [f.id]))).toHaveLength(1);
   });
@@ -247,6 +256,37 @@ describe("the comparison and the stop rules", () => {
     expect(await reportCritical(w.sql, f.one, { month: canary[0]!, by: f.rev })).toBe("rolled back");
     expect(await releaseNow(w.sql, f.id)).toEqual({ active: 0, canary: null });
     expect(await reportCritical(w.sql, f.one, { month: canary[0]!, by: f.rev })).toBe("already");
+  });
+  it("in a month that fell back to another release nobody guesses which one was wrong: the error is kept, and none is taken back", async () => {
+    const f = await newFirm(w);
+    await settings(w, f.id, { canary_percent: 50 });
+    await past(w, f.one);
+    await learn(w, f.one, "tolvane");
+    const one = await releaseToAll(w, f.id);
+    await learn(w, f.one, "quillmere");
+    const two = await tried(w, f.id, one);
+    const s = await sides(f.one, two, 2);
+    await rollBack(w.sql, f.id, { no: two, by: f.rev });
+    expect(await start(f.one, s.canary[0]!)).toHaveLength(1);
+    expect(await reportCritical(w.sql, f.one, { month: s.canary[0]!, by: f.rev })).toBe("more than one");
+    expect(await releaseNow(w.sql, f.id)).toEqual({ active: one, canary: null });
+    expect(await w.q("SELECT job_id FROM release_critical WHERE firm_id = $1", [f.id])).toHaveLength(1);
+    // A month that had one release only: that one goes, and a second press is not a second question.
+    expect(await reportCritical(w.sql, f.one, { month: s.current[0]!, by: f.rev })).toBe("rolled back");
+    expect(await reportCritical(w.sql, f.one, { month: s.current[0]!, by: f.rev })).toBe("already");
+  });
+  it("the same report twice is one, also where the month went on with the release before", async () => {
+    const f = await newFirm(w);
+    await settings(w, f.id);
+    await past(w, f.one);
+    await learn(w, f.one, "tolvane");
+    const one = await releaseToAll(w, f.id);
+    await learn(w, f.one, "quillmere");
+    await releaseToAll(w, f.id);
+    await start(f.one, "2101-01");
+    expect(await reportCritical(w.sql, f.one, { month: "2101-01", by: f.rev })).toBe("rolled back");
+    expect(await reportCritical(w.sql, f.one, { month: "2101-01", by: f.rev })).toBe("already");
+    expect(await releaseNow(w.sql, f.id)).toEqual({ active: one, canary: null });
   });
   it("with too few jobs on a side there is no verdict: nothing goes back and nothing can be promoted", async () => {
     const { f, no } = await trial({ corrected: true }, {}, 2);
@@ -370,6 +410,42 @@ describe("the way back", () => {
   }, 60_000);
 });
 
+describe("two things at the same moment", () => {
+  it("a month's first look-up waits for a release that is being taken back, and doesn't get it", async () => {
+    const f = await newFirm(w);
+    await past(w, f.one);
+    await learn(w, f.one, "tolvane");
+    const no = await releaseToAll(w, f.id);
+    const yes = await sign(w.sql, f.id, f.rev, { act: "back", no });
+    expect(await meet((hold) => w.sql.tx(f.id, async (q) => { await q("SELECT release_rollback($1::uuid, $2)", [yes, no]); await hold(); }), (sql) => sql.ledger.tx(f.one, (q) => lessonsForJob(q, f.one, "2101-01", shared)))).toBe("[]");
+    expect(await releaseOf(f.one, "2101-01")).toBe(0);
+  });
+  it("a job keeps which trial it began in, so another trial of the same release never counts it", async () => {
+    const { f } = await trial({});
+    expect(await w.q("SELECT DISTINCT trial_n FROM release_jobs WHERE firm_id = $1", [f.id])).toEqual([{ trial_n: 1 }]);
+  });
+  const failed = "INSERT INTO release_checks (firm_id, client_id, release_no, planted, hidden, lessons, unclean, set_version, cases, wrong, unproven, passed) SELECT firm_id, client_id, release_no, planted, 0, lessons, unclean, set_version, cases, wrong, unproven, false FROM release_checks";
+  it("a promotion waits for a failed check that is being written, and is refused", async () => {
+    const { f, no } = await trial({});
+    expect(await meet((hold) => w.sql.learning.tx("lesson_gate", f.one, async (q) => { await q(failed); await hold(); }), (sql) => promote(sql, f.id, { no, by: f.rev }))).toMatch(/RELEASE_NOT_CLEAN/);
+    expect(await releaseNow(w.sql, f.id)).toEqual({ active: 0, canary: no });
+  });
+  it("a failed check waits for a promotion that is being made, and takes that release back the same night", async () => {
+    const { f, no } = await trial({});
+    const yes = await sign(w.sql, f.id, f.rev, { act: "promote", no });
+    let first = "";
+    await meet((hold) => w.sql.tx(f.id, async (q) => { await q("SELECT release_promote($1::uuid, $2)", [yes, no]); await hold(); first = "promoted"; }), (sql) => sql.learning.tx("lesson_gate", f.one, async (q) => { await q(failed); first += ", then checked"; }));
+    expect(first).toBe("promoted, then checked");
+    expect(await settleCanary(w.sql, f.id)).toBe("failed");
+  });
+  it("a promotion waits for a new test case that is being added, and is refused until the release is tried on it", async () => {
+    const { f, no } = await trial({});
+    const c = { about: "quillmere", words: "QUILLMERE 9090", expected: "61500" };
+    const yes = await sign(w.sql, f.id, f.rev, { act: "case", clientId: "client-1", case: c });
+    expect(await meet((hold) => w.sql.ledger.tx(f.one, async (q) => { await q("SELECT lesson_case_add($1::uuid, $2, $3, $4)", [yes, c.about, c.words, c.expected]); await hold(); }), (sql) => promote(sql, f.id, { no, by: f.rev }))).toMatch(/RELEASE_NOT_CLEAN/);
+  });
+});
+
 describe("step 31's planted details", () => {
   it("the planted details are the ones of the privacy tests", () => expect(PLANTED_DETAILS).toEqual(PLANTED));
   it("a release that was not checked, or that failed, is never tried or promoted", async () => {
@@ -445,6 +521,33 @@ describe("what the reviewer's page shows", () => {
     const [l] = await lessonLines(w.sql, f.one);
     expect(l).toMatchObject({ state: "rejected", lesson: null, gate: { hidden: ["name: private_person"] } });
     expect(JSON.stringify(l)).not.toContain("tolvane");
+  });
+  it("a lesson's words wait for the privacy check: not before it, and not where the check never read them", async () => {
+    const f = await newFirm(w);
+    await past(w, f.one);
+    const { candidates } = await runDream({ sql: w.sql, ask: async () => ({ model: "p", text: '{"lessons":[{"match":["tolvane"],"account":"52000"}]}', costMicros: 0n }) }, f.one, { dreamId: "d", now: new Date() });
+    expect((await lessonLines(w.sql, f.one))[0]).toMatchObject({ state: "proposed", lesson: null });
+    // The code checks said no, so the filter was never asked.
+    await w.q("INSERT INTO lesson_gate_reports (firm_id, client_id, candidate_id, set_version, cases, targets, targets_right, fixed, broken, proposer_model, result) VALUES ($1, 'client-1', $2::uuid, 1, 1, 1, 0, 0, '{}', 'p', 'rejected')", [f.id, candidates[0]]);
+    expect((await lessonLines(w.sql, f.one))[0]).toMatchObject({ state: "rejected", lesson: null });
+  });
+  it("a later check that finds something in one lesson takes its words off the page for good, and no other's", async () => {
+    const f = await newFirm(w);
+    await past(w, f.one);
+    await learn(w, f.one, "tolvane");
+    await learn(w, f.one, "quillmere");
+    const no = await releaseToAll(w, f.id);
+    expect((await lessonLines(w.sql, f.one)).every((l) => l.lesson)).toBe(true);
+    // It failed for another reason first: what is found after that must still be kept.
+    await checkRelease({ sql: w.sql, clean: cleaner(async () => []) }, f.id, no);
+    const name = cleaner(async (text) => [...(await import("../privacy/kit")).standInSpans(text), ...(text.includes("that name tolvane") ? [{ label: "private_person" as const, start: text.indexOf("tolvane"), end: text.indexOf("tolvane") + 7 }] : [])]);
+    await settleTonight({ sql: w.sql, clean: name }, f.id);
+    const all = await lessonLines(w.sql, f.one);
+    expect(all.map((l) => l.lesson && /quillmere/.test(l.lesson))).toEqual([true, null]);
+    expect(all[1]!.gate!.hidden).toEqual(["name: private_person"]);
+    expect(JSON.stringify(all[1])).not.toContain("tolvane");
+    await checkRelease({ sql: w.sql, clean: testClean }, f.id, no);
+    expect((await lessonLines(w.sql, f.one))[1]!.lesson).toBeNull();
   });
   it("a client's lessons with their months and test, the firm's releases, and nothing of another client or firm", async () => {
     const { f, no } = await trial({ corrected: true });
@@ -616,7 +719,7 @@ describe("the learning budget", () => {
     const f = await newFirm(w);
     await settings(w, f.id);
     await past(w, f.one);
-    const lost = (n: number) => runDream({ sql: w.sql, ask: async () => { throw new Error("The answer never came."); } }, f.one, { dreamId: `week-${n}`, now: new Date() }).catch(() => undefined);
+    const lost = (n: number) => runDream({ sql: w.sql, ask: async () => { await learningBudget(w.sql).reserve(f.id, `paid-${n}-${Math.random()}`, 1n); throw new Error("The answer never came."); } }, f.one, { dreamId: `week-${n}`, now: new Date() }).catch(() => undefined);
     for (const n of [1, 2]) await lost(n);
     expect(await mayDreamNow(w.sql, f.id)).toBe("yes");
     // Asked again in the same week, it is the same week.
@@ -625,6 +728,13 @@ describe("the learning budget", () => {
     await lost(3);
     expect(await mayDreamNow(w.sql, f.id)).toBe("nothing passing");
     await settings(w, f.id);
+    expect(await mayDreamNow(w.sql, f.id)).toBe("yes");
+  });
+  it("a week in which the budget let no question through is not a week with nothing passing", async () => {
+    const f = await newFirm(w);
+    await settings(w, f.id);
+    await past(w, f.one);
+    for (const n of [1, 2, 3, 4]) await runDream({ sql: w.sql, ask: async () => { throw new OverLearningBudget(); } }, f.one, { dreamId: `week-${n}`, now: new Date() }).catch(() => undefined);
     expect(await mayDreamNow(w.sql, f.id)).toBe("yes");
   });
   it("three weeks of dreams with nothing passing stop it, however many clients; one that passes, or new numbers, starts it again", async () => {

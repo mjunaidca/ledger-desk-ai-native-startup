@@ -12,7 +12,7 @@
 //   POST /api/v1/lessons/try         { firmId, no, over, touch }: gives it to a share of the firm's jobs
 //   POST /api/v1/lessons/promote     { firmId, no, touch }: gives it to every job
 //   POST /api/v1/lessons/back        { firmId, no }: leaves it for the release before it
-//   POST /api/v1/lessons/critical    { firmId, clientId, month }: a month had a critical error, so its release stops now
+//   POST /api/v1/lessons/critical    { firmId, clientId, month }: a month had a critical error, so its release stops now; a month that had more than one stops none
 import { may } from "../auth/roles";
 import type { StepUp } from "../auth/step-up";
 import type { Resolved } from "../auth/tenant";

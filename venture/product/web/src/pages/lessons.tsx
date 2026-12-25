@@ -77,7 +77,7 @@ export function LessonsPage() {
           {c.lessons.length === 0 ? <p className="text-muted-foreground">No lessons yet.</p> : null}
           {c.lessons.map((l) => (
             <div key={l.candidateId} className="space-y-1 border-t pt-2">
-              <p>{l.lesson ?? `A lesson from ${l.months.join(", ")}. Its words are not shown.`}</p>
+              <p>{l.lesson ?? `A lesson from ${l.months.join(", ")}. Its words are not shown${l.gate?.hidden.length ? "" : ", because our privacy check has not read them"}.`}</p>
               <p className="text-muted-foreground">{STATES[l.state]}{l.releases.length ? `. In release ${l.releases.join(", ")}` : ""}.</p>
               {l.gate ? <p className="text-muted-foreground">Tried on {l.gate.cases} test cases: {l.gate.targetsRight} of {l.gate.targets} about this supplier right, {l.gate.broken} made worse.{l.gate.hidden.length ? ` ${HIDES(l.gate.hidden)}` : ""}{l.gate.judgeWhy ? ` The second model said: "${l.gate.judgeWhy}"` : ""}</p> : null}
               {l.state === "gated" ? <Button className="w-full" disabled={busy} onClick={() => void send("approve", { clientId: c.clientId, candidateId: l.candidateId }, "Approved. It is used once it is in a release.", true)}>Approve this lesson (touch your passkey)</Button> : null}
@@ -101,10 +101,10 @@ export function LessonsPage() {
           </details>
           <details className="border-t pt-2">
             <summary>Report a critical error in a month</summary>
-            <p className="py-2 text-muted-foreground">For a wrong suggestion that reached the books. If that month got its lessons from a release, the release stops now.</p>
+            <p className="py-2 text-muted-foreground">For a wrong suggestion that reached the books. If that month got its lessons from one release, that release stops now. If it had more than one, you say below which to take back.</p>
             <form className="space-y-2" onSubmit={(e) => {
               e.preventDefault();
-              void send<{ said: string }>("critical", { clientId: c.clientId, month: new FormData(e.currentTarget).get("month") }, (r) => (r.said === "rolled back" ? "Noted. That month's release was taken back." : r.said === "recorded" ? "Noted. That month had no lessons." : "Noted. That month's release was not in use any more."));
+              void send<{ said: string }>("critical", { clientId: c.clientId, month: new FormData(e.currentTarget).get("month") }, (r) => (r.said === "rolled back" ? "Noted. That month's release was taken back." : r.said === "more than one" ? "Noted. That month had more than one release, so none was taken back. If the wrong suggestion came from the one below, take it back there." : r.said === "recorded" ? "Noted. That month had no lessons." : "Noted. That month's release was not in use any more."));
             }}>
               <Input name="month" type="month" aria-label="Which month" required />
               <Button type="submit" variant="outline" className="w-full" disabled={busy}>Report it</Button>

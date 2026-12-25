@@ -60,6 +60,7 @@ One of five parts has a number, so there is no answer yet.
 
 - **The cost of looking up a suggestion.** Each lookup asks a small model for the meaning of a line. That cost is logged, and the trial's comparison doesn't count it. How much it is for one month: not measured yet. The log lines `lessons-*` of a first real month would show it.
 - **Calls whose answer was lost.** The budget keeps the most such a call could have cost until the month ends. Nothing compares it with the provider's bill afterwards.
+- **Months with questions and no proposed entry.** They have no review minutes, so a trial made of such months can wait without an end. The page shows how many months have minutes, and a person can take the trial back. How often it happens: not measured yet. A first real firm's trial would show it.
 - **Step 31's own suite.** A release is checked with the planted details and its own lessons. Step 31's tests of model requests, logs and stored data run with our code, not for each release.
 
 ## Assumed by Claude

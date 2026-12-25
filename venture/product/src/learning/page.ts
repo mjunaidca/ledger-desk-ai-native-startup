@@ -8,7 +8,7 @@ export interface LessonLine {
   /** Set once a reviewer approved it. */
   memoryId: string | null;
   state: LessonState;
-  /** Null when the privacy filter found something in it: the words it would hide are not passed on. */
+  /** Null until the privacy filter has read it, and for good once the filter found something in it, also in a release's later check. */
   lesson: string | null;
   /** The finished months behind it. */
   months: string[];
@@ -21,7 +21,11 @@ export async function lessonLines(sql: Pick<RecordsConnection, "ledger">, books:
   const rows = await sql.ledger.tx(books, (q) => q(`
     SELECT k.candidate_id::text AS id, k.lesson, (SELECT m.memory_id::text FROM memory m WHERE m.candidate_id = k.candidate_id LIMIT 1) AS memory_id,
       ARRAY(SELECT e.month FROM experience e WHERE e.job_id = ANY (k.evidence_jobs) ORDER BY e.month) AS months,
-      g.result, g.cases, g.targets, g.targets_right, cardinality(g.broken) AS broken, g.judge_why, g.hidden_why
+      g.result, g.cases, g.targets, g.targets_right, cardinality(g.broken) AS broken, g.judge_why,
+      -- The judge is asked only after the filter read the lesson and found nothing (gate.ts).
+      EXISTS (SELECT 1 FROM lesson_gate_reports x WHERE x.candidate_id = k.candidate_id AND x.judge_ok IS NOT NULL) AS read,
+      ARRAY(SELECT h FROM lesson_gate_reports x, unnest(x.hidden_why) h WHERE x.candidate_id = k.candidate_id
+        UNION SELECT h FROM release_checks c, unnest(c.hidden_why) h WHERE c.unclean_lessons && ARRAY(SELECT m.memory_id FROM memory m WHERE m.candidate_id = k.candidate_id) ORDER BY 1) AS hidden_why
     FROM lesson_candidates k LEFT JOIN LATERAL (SELECT x.* FROM lesson_gate_reports x WHERE x.candidate_id = k.candidate_id ORDER BY x.try DESC LIMIT 1) g ON true
     WHERE k.firm_id = $1 AND k.client_id = $2 ORDER BY k.at DESC, k.candidate_id`, [books.firmId, books.clientId]));
   return rows.flatMap((r) => {
@@ -29,7 +33,7 @@ export async function lessonLines(sql: Pick<RecordsConnection, "ledger">, books:
     // Proposed between the two reads: it shows the next time the page is opened.
     if (!s) return [];
     return [{
-      candidateId: s.candidateId, memoryId: r.memory_id as string | null, state: s.state, lesson: (r.hidden_why as string[] | null)?.length ? null : String(r.lesson), months: r.months as string[], releases: s.releases,
+      candidateId: s.candidateId, memoryId: r.memory_id as string | null, state: s.state, lesson: r.read && !(r.hidden_why as string[]).length ? String(r.lesson) : null, months: r.months as string[], releases: s.releases,
       gate: r.result ? { result: r.result as "passed" | "rejected", cases: Number(r.cases), targets: Number(r.targets), targetsRight: Number(r.targets_right), broken: Number(r.broken), judgeWhy: r.judge_why as string | null, hidden: r.hidden_why as string[] } : null,
     }];
   });
@@ -63,3 +67,4 @@ export async function firmReleases(sql: Pick<RecordsConnection, "tx">, firmId: s
 
 // Assumed by Claude:
 // - The last 20 releases are enough for the page.
+// - Where one check found something in two lessons, each shows both kinds: the check keeps the kinds together.
