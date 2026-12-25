@@ -58,9 +58,16 @@ Run in the cloud on 24 December 2026, on a copy of the code that is not committe
 | Three-way test, 25 December 2026, 30 new cases from the AI expert, $2.96 of the $7.50 I allowed | **Unclear: no sign that our rules help.** Our worker with our rules 29 right, without them 30, plain Claude 30. The cases were too easy for a win. [Result and limits](evidence/three-way-test/README.md) |
 | Our worker on a model that isn't Claude, 25 December 2026, GLM-5.3 | **Nothing shown.** Of 30: 8 right, 17 wrong, 1 no answer, 4 not reached. The model never saw the papers, because we hand them over in a form only Claude takes. [What happened, and what it tells us](evidence/second-model/README.md) |
 | Losing Claude's app, on staging, 25 December 2026 | **The month finished on our own pages** in under two minutes, with the app refused. It was signed with three open items, one of them a question nobody answered. A person still can't add a client or answer a question there. [What was tried and what was only read](../venture/docs/growth-and-platform-risk.md#the-rehearsal) |
+| Moving a booked entry by chat, on staging, 25 December 2026 | **Failed, three tries of three: nothing was proposed.** Our tool asked for a paper's fingerprint that nobody had, and the chat didn't tell the AI which client it was about. Fixed the same day, with tests that failed first. **Not yet shown with a real AI on staging.** [What happened](evidence/move-by-chat/README.md) |
 | Intuit's sandbox | **Passed 8 of 8 on 25 December 2026, on the second run.** The first got 4 of 8: QuickBooks writes ten cents as `-.10` and we refused that. Fixed, with tests that failed first. A third run then put the whole shared contract there: 13 of 17 checks pass, and the other 4 need two clients with a company each. [All runs, the fault and what is still unproven](evidence/sandbox/README.md) |
 
 The two failures: the built screens were out of date because of files changed here, so they were built again (only their stamp changed); and the test user could not write to a folder on the cloud machine.
+
+**What a preparer can and can't do in our chat, since that fix:**
+
+- **Can:** propose moving an amount of one booked entry to another account, in a month that is still open. The reviewer decides, and reads "No document" and the preparer's own words beside it.
+- **Can't:** correct a month that is signed, approve or book anything, or touch the bank, a card, what is owed to suppliers or the holding account.
+- **Not confirmed:** no accountant has said yet that a preparer's word, without a paper, is enough to propose such a correction. That is Claude's reading of rule D3.16.
 
 ## Where this differs from the step
 
@@ -80,6 +87,8 @@ The step says to build the adapter against the vendor's sandbox. There was no In
 | A second model that may do our main work | A way to give our papers to a model that isn't Claude. The one run we made couldn't show anything without it |
 | Corrections feeding the learning loop | Step 43 |
 | The page where a reviewer says what became of an entry that can't be found in QuickBooks. The part of the door behind it is built and tested | Must exist before the adapter is switched on |
+| A real AI filing a move that a preparer asks for in the chat | One run on staging, after the fix is there |
+| Correcting a month that is already signed, by chat | Not built. The reviewer must say how |
 | Codex's second review, and the grade | The close |
 
 ## Codex's review, and what was done about it
@@ -185,6 +194,7 @@ Not graded yet. A grade now would only measure the half that is built.
 - "picks ok" covers all of Claude's picks in one list: the risks, the platform, the scores, the weakest moat, the thresholds, the pivot, the answer to the rival and the date for Intuit.
 - "Block" also covers a client's own two entries in one firm, which was refused already.
 - Removing Ledger Desk inside QuickBooks counts as disconnecting the old firm.
+- A preparer's word is enough to propose a correction in an open month (rule D3.16, "the flag answer"). The expert has not been asked.
 
 ## Reflection
 

@@ -3,10 +3,12 @@
 // these: other AI apps keep draft_entry, whose words and schema don't change.
 import { z } from "zod";
 import { type EntriesAsked, monthEntries } from "../books/month-entries";
+import { correctEntry } from "../draft/correct";
 import { proposeEntries } from "../draft/propose";
 import { describeDuplicates } from "../dsor/duplicates";
 import { admittedRules, documentOf } from "../rules/admitted";
 import { ALL_RULES } from "../rules/all-rules.generated";
+import { REFUSE_ALL } from "../privacy/clean";
 import { documentReporter, toldMonth } from "./drafting";
 import { keepQuestion, Question } from "./question";
 import type { ToolDef, ToolResult } from "./index";
@@ -25,7 +27,7 @@ const EntriesInput = MonthInput.extend({
 export const monthEntriesTool: ToolDef<typeof EntriesInput> = {
   name: "month_entries",
   description:
-    "The entries already in this client's books for the month: each one's date, name, memo and every line. Look here before you draft anything a document might correct, complete, reverse or repeat: a statement, a notice, a refund, a payment of a bill, a schedule, a report. Give null for all three filters to see the whole month.",
+    "The entries already in this client's books for the month: each one's ID, date, name, memo and every line. Look here before you draft anything a document might correct, complete, reverse or repeat: a statement, a notice, a refund, a payment of a bill, a schedule, a report. Give null for all three filters to see the whole month.",
   input: EntriesInput,
   readOnly: true,
   async run(ctx, args) {
@@ -51,7 +53,8 @@ export const readRulesTool: ToolDef<typeof RulesInput> = {
 
 const Amount = z.string().regex(/^\d+\.\d{2}$/);
 const ProposeInput = MonthInput.extend({
-  sha256: z.string().regex(/^[0-9a-f]{64}$/).describe("The document's sha256, exactly as the message gives it"),
+  sha256: z.string().regex(/^[0-9a-f]{64}$/).nullable().describe("The document's sha256, exactly as the message gives it. Null when no document was sent: then give corrects. Never ask a person for it"),
+  corrects: z.string().min(1).max(200).nullable().optional().describe("Only without a document: the ID of the booked entry that a person at the firm says is in the wrong account, from month_entries. Otherwise null"),
   entries: z
     .array(
       z.object({
@@ -73,18 +76,36 @@ const ProposeInput = MonthInput.extend({
 export const proposeEntriesTool: ToolDef<typeof ProposeInput> = {
   name: "propose_entries",
   description:
-    "Finish a document: give either its entries or one question, never both. You do the accounting. Any balanced entry is allowed: a purchase, a sale, a payment, a refund, a loan, payroll, an accrual, a correction of something booked wrongly, with as many debits and credits as it takes. Give every entry the document calls for in one call, because a document is finished once. To correct a booked entry, give the entry that moves the books from what they say to what they should say. Each one waits for the firm's reviewer, who sees your reason and working, so don't ask a person to confirm what the document, the books or the rules already show. Give a question only when a fact is missing that a person must supply, or when nothing should be recorded, and then say why. It refuses only what can't be an entry: lines that don't balance, an account the client doesn't have, a day outside the month, a rule that doesn't exist, or a document already finished.",
+    "Finish a document: give either its entries or one question, never both. You do the accounting. Any balanced entry is allowed: a purchase, a sale, a payment, a refund, a loan, payroll, an accrual, a correction of something booked wrongly, with as many debits and credits as it takes. Give every entry the document calls for in one call, because a document is finished once. To correct a booked entry, give the entry that moves the books from what they say to what they should say. Each one waits for the firm's reviewer, who sees your reason and working, so don't ask a person to confirm what the document, the books or the rules already show. When a person at the firm says a booked entry is in the wrong account and sent no document, give that entry's ID in corrects and one entry that moves the amount to the right account: same day, rule D3.16. Our code finds its document, tells the reviewer that no paper shows the change, and shows them what the person wrote. Give a question only when a fact is missing that a person must supply, or when nothing should be recorded, and then say why. It refuses only what can't be an entry: lines that don't balance, an account the client doesn't have, a day outside the month, a rule that doesn't exist, or a document already finished.",
   input: ProposeInput,
   readOnly: false,
   async run(ctx, args) {
     const notDrafted = (why: string): ToolResult => ({ text: `Not drafted: ${why}`, facts: [{ kind: "question", say: `Not drafted: ${why}`, unlessLater: true }] });
     const { entries, question } = args;
     if (entries && question) return notDrafted("give either entries or a question, and leave the other null.");
-    if (question) return keepQuestion(ctx, args, question, notDrafted);
+    if (args.sha256 && args.corrects) return notDrafted("give one of the two, not both: the document's sha256, or the booked entry it corrects.");
+    if (question) return args.sha256 ? keepQuestion(ctx, { ...args, sha256: args.sha256 }, question, notDrafted) : { text: "Nothing was drafted. There is no document to keep a question with, so ask it in your reply, in plain words.", facts: [] };
     if (!entries) return notDrafted("give the entries or a question.");
-    const reportedBy = await documentReporter(ctx, args.clientId, args.sha256);
     const rules = admittedRules();
-    const r = await proposeEntries({ door: ctx.door, store: ctx.store, rulebookVersion: ctx.rulebookVersion, isAdmitted: (id) => rules.admitted.has(documentOf(id)) }, ctx.caller, { clientId: args.clientId, month: args.month, sha256: args.sha256, entries, attemptId: ctx.attempt.id, ...(reportedBy ? { reportedBy } : {}) });
+    const deps = { door: ctx.door, store: ctx.store, rulebookVersion: ctx.rulebookVersion, isAdmitted: (id: string) => rules.admitted.has(documentOf(id)) };
+    const on = { clientId: args.clientId, month: args.month, attemptId: ctx.attempt.id };
+    let r: Awaited<ReturnType<typeof proposeEntries>>;
+    if (args.sha256) {
+      const reportedBy = await documentReporter(ctx, args.clientId, args.sha256);
+      r = await proposeEntries(deps, ctx.caller, { ...on, sha256: args.sha256, entries, ...(reportedBy ? { reportedBy } : {}) });
+    } else {
+      if (!args.corrects) return notDrafted("an entry needs the document it rests on, or the booked entry it corrects.");
+      if (entries.length !== 1) return notDrafted("one entry corrects one booked entry. Give each correction in a call of its own.");
+      // The person and their words come from the session and our own record of the chat, never from this tool's input.
+      if (ctx.speaker?.kind !== "human" || ctx.viaApp) return notDrafted("only a person at the firm, in our own chat, can say that a booked entry is wrong.");
+      const said: string[] = [];
+      for (const words of ctx.said?.() ?? []) {
+        const checked = await (ctx.clean ?? REFUSE_ALL)("typed", words);
+        if (!checked.ok) return { text: checked.say, facts: [{ kind: "refused", say: checked.say }] };
+        said.push(checked.text);
+      }
+      r = await correctEntry(deps, ctx.caller, { ...on, corrects: args.corrects, entry: entries[0]!, reportedBy: ctx.speaker.userId, said });
+    }
     if (!r.ok) return notDrafted(r.say);
     const name = (account: string) => `${account} ${r.chart.find((a) => a.account === account)?.name ?? ""}`.trim();
     const told = new Set<string>();

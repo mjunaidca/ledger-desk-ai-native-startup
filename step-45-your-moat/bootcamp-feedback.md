@@ -26,6 +26,7 @@
 | 2026-12-25 | Before the cut-off rehearsal I read our pages and wrote that a month with a question would wait for ever without Claude's app. The run finished in under two minutes: a month is signed with its question handed over. Reading the pages without the code behind them gave a confident, wrong answer. | |
 | 2026-12-25 | Intuit fills every practice company with the same sample books, so two of them look the same. The checks between two clients would have proved little. One small entry left in the second company tells them apart. | |
 | 2026-12-25 | $2.50 went on a second model that never saw the papers. The free rehearsal's stand-in doesn't read them, and the three paid examples were only checked for having an answer. One look at what they said would have stopped it. Before a paid run, read a real answer; don't only count them. | |
+| 2026-12-25 | All tests passed, and the first person to ask our chat on staging to move a booked entry got nothing, three times. The tests called the tool with a fingerprint in hand; a person never has one. Test with the words a person would write, not with the inputs the tool wants. | |
 
 ## Assumed by Claude
 

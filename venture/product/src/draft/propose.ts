@@ -49,11 +49,11 @@ const byAccount = (lines: EntryInput["lines"]) => {
   return [...sum].sort(([a], [b]) => (a < b ? -1 : 1)).map(([account, cents]) => `${account} ${cents}`);
 };
 /** The same entry, whatever words explain it. */
-const sameFigures = (a: EntryInput, b: EntryInput) => a.month === b.month && a.date === b.date && a.currency === b.currency && byAccount(a.lines).join() === byAccount(b.lines).join();
+export const sameFigures = (a: EntryInput, b: EntryInput) => a.month === b.month && a.date === b.date && a.currency === b.currency && byAccount(a.lines).join() === byAccount(b.lines).join();
 const figures = (p: Proposal) => `${p.id}: ${p.entry.date}, ${p.entry.vendor ?? "no vendor"}, ${p.entry.lines.map((l) => `${l.account} ${l.amount}`).join(" / ")}`;
 
 /** What a bill or receipt is paid from in the rulebook's chart: a bank account or petty cash (10), what we owe a supplier (20000), or a card (21). */
-const PAYS = /^(10\d{3}|20000|21\d{3})$/;
+export const PAYS = /^(10\d{3}|20000|21\d{3})$/;
 /**
  * One bill or receipt with somebody: costs on one side, one account that paid on the other. Only this may ride in the
  * batch. An entry that names nobody can't be looked up as already recorded or as a new vendor, so it never does.

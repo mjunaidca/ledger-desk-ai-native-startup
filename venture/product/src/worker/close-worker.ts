@@ -239,7 +239,7 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
           door: this.drafting(this.door(), attemptId),
           store: w.store,
           caller: w.world.conversationCaller,
-          ...(this.speaker() ? { speaker: this.speaker() } : {}),
+          ...(this.speaker() ? { speaker: this.speaker(), said: () => (this.setting<Said[]>("said") ?? []).map((s) => s.text) } : {}),
           rulebookVersion: admittedRules().version,
           linkSecret: w.world.linkSecret,
           now: () => this.now(),
@@ -268,7 +268,7 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
         return { output: [{ type: "text", text: result.text }, ...(result.file ? [{ type: "image" as const, ...result.file }] : [])], details: { callId: attemptId } };
       },
     }));
-    registry.install({ name: "ledger-desk-close", sections: [{ key: "role", render: () => (this.isMonthsOwn() ? CLOSE_INSTRUCTIONS : CHAT_INSTRUCTIONS), tag: false }], tools } as never);
+    registry.install({ name: "ledger-desk-close", sections: [{ key: "role", render: () => (this.isMonthsOwn() ? CLOSE_INSTRUCTIONS : CHAT_INSTRUCTIONS), tag: false }, { key: "desk", render: () => aboutDesk(this.setting<MonthKey>("desk")), tag: false }], tools } as never);
     registry.install(defineExtension({ name: "ledger-desk-pdf", hooks: [hook(GenerationTask, { beforeRequest: ({ messages }) => this.withinBudget(messages), beforeProviderRequest: ({ model, payload }) => (model.api === "anthropic-messages" ? { payload: documentBlocks(payload) } : undefined) })] }));
     return registry;
   }
@@ -582,6 +582,9 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
     const owner = this.setting<{ firmId: string; userId: string }>("speaker");
     if (owner && (owner.firmId !== person.firmId || owner.userId !== person.userId)) return no("This conversation belongs to another person.");
     if (!owner) this.ctx.storage.kv.put("speaker", { firmId: person.firmId, userId: person.userId });
+    // Step 45: what the person wrote, for a reviewer to read beside an entry that rests on it. The same request again is kept once.
+    const said = this.setting<Said[]>("said") ?? [];
+    if (!said.some((s) => s.requestId === input.requestId)) this.ctx.storage.kv.put("said", [...said, { requestId: input.requestId, text: input.text }].slice(-SAID_KEPT));
     return this.ask(input);
   }
   /**
@@ -841,6 +844,12 @@ function toolsFor(place: Place): ToolDef[] {
     return def;
   });
 }
+/** Step 45: a person's own messages, kept so a reviewer can read them beside an entry that rests on them. */
+interface Said { requestId: string; text: string }
+const SAID_KEPT = 3;
+/** Step 45: whose month this chat is about, from what we stored when it was opened, never from a message. The tools enforce it. */
+const aboutDesk = (desk: MonthKey | undefined) => desk && `This conversation is about the client whose ID is ${desk.clientId}, and the month ${desk.month}. Give those to every tool that asks for a client or a month, and read a day without a year as a day of that month. Never ask the person for either.`;
+
 /** The client and month a tool call names, when it names them as words. */
 function namedIn(args: unknown): { clientId?: string; month?: string } {
   const a = (args ?? {}) as { clientId?: unknown; month?: unknown };

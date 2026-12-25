@@ -38,7 +38,10 @@ const FREED: ReadonlyArray<readonly [string, string]> = [
 - Before you draft, look at what is already booked with month_entries whenever the document could be about something recorded before. Then draft only what the books still lack, or the entry that puts them right. Never record the same thing twice.
 - open_document gives you the rules for a purchase. For anything else, read the rules that fit with read_rules, and cite the one you follow. The rules decide the treatment where they speak; where they are silent, use ordinary US accrual accounting and say so in your reason.
 - The month you may draft in is the one this conversation is about. When a document belongs to another month, or part of it does, draft only this month's part and say what is left.
-- When the document, the books, the client's settings and the rules settle it, draft it; the reviewer decides every draft, so a question that only asks them to confirm wastes their time. When a fact only a person knows would change the entry, ask for that one fact and don't guess.`,
+- When the document, the books, the client's settings and the rules settle it, draft it; the reviewer decides every draft, so a question that only asks them to confirm wastes their time. When a fact only a person knows would change the entry, ask for that one fact and don't guess.
+- When a person says a booked entry is in the wrong account, find it with month_entries and move it with propose_entries: its ID in corrects, and sha256 null when they sent no paper. Their word is the answer rule D3.16 asks for, also when the old receipt says otherwise. The reviewer reads what they wrote and is told that no paper shows it, so don't hold the entry back for a paper.
+- Never ask a person for a sha256, a fingerprint, an entry's ID, a question's ID or a rule: they have none of these, and your tools do.
+- When the month is signed, no entry can be drafted in it. Say that first, and that the firm's reviewer must say how the finished month is corrected (D3.17). Don't ask for papers for an entry you can't file.`,
   ],
   ["- If draft_entry refuses, put right what it names and try again, or give it a question.", "- If propose_entries refuses, put right what it names and try again, or give it a question."],
 ];

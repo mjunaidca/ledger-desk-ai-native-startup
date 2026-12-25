@@ -116,6 +116,8 @@ export interface ToolContext {
    * to the client named; the door still acts as `caller`.
    */
   speaker?: Caller;
+  /** Step 45: what the speaker wrote last in this conversation, oldest first, from our own record of it. Absent where nobody chats. */
+  said?(): string[];
   rulebookVersion: string;
   linkSecret: string;
   now(): Date;
