@@ -135,6 +135,28 @@ describe("delivering what waits", () => {
   });
 });
 
+describe("what the log says when a notice stays unsent (the fault of 25 December 2026)", () => {
+  // Made up: a database error whose message quotes a customer's row.
+  const refused = Object.assign(new Error("no function for Made Up Plumbing LLC"), { name: "error", code: "42883" });
+
+  it.each([["notify", "NotDelivered 42883"], ["markSent", "NotMarkedSent 42883"]])("when %s fails, the line names the step and the code, never the error's message", async (step, said) => {
+    const { co, key } = await loaded();
+    await co.standIn("openMatter", [key, AT]);
+    await co.standIn("setState", [key, "started", AT]);
+    const stub = {
+      notify: async () => { if (step === "notify") throw refused; },
+      standIn: async (name: "waitingToSend" | "markSent", args: [string]) => { if (name === step) throw refused; return co.standIn(name, args as never); },
+    };
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    const r = await deliver([waiting(key.firmId)], { ...(env as Env), COORDINATOR: { idFromName: (n: string) => n, get: () => stub } } as unknown as Env);
+    const lines = warn.mock.calls.flat().join("\n");
+    warn.mockRestore();
+    expect(r.retryMessages).toHaveLength(1);
+    expect(lines).toContain(`could not be handled yet (${said})`);
+    expect(lines).not.toContain("Made Up Plumbing");
+  });
+});
+
 describe("who says that something waits", () => {
   it("a queue that is down does not fail the work that was done: the row waits for the next scheduled run", async () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);

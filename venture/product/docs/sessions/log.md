@@ -2,6 +2,17 @@
 
 Newest entry first. Each entry follows `template.md`.
 
+## 2026-12-25, a production fault: notices delivered but never marked as sent (Claude Code)
+
+- **Goal:** find why one firm's three notices were delivered again on every try, and mend it.
+- **Cause:** step 30's database part (on production since 22 December 2026) made the outbox's guard call `erasing_this()` by its short name. `outbox_mark_sent()` runs with a search path that leaves out our schema, so PostgreSQL refused every mark, for every firm (`42883`).
+- **Why no test caught it:** the outbox's tests ran on a database with the case file's part only, not with step 30's.
+- **Schema change:** one new part, `src/deletion/outbox-mark.sql`, one statement. Not on staging or production yet.
+- **In scope:** that part, the name and code on the queue's log line (`src/month/outbox.ts`), tests with every part in place.
+- **Not in scope:** production, its database, the failed queue, a release.
+- **Decisions:** none; merging and releasing wait for the founder.
+- **Not checked:** the error on production itself. It was reproduced on a throwaway PostgreSQL 17.
+
 ## 2026-12-23 and 24, step 39: a method and a firm's own rules, served to AI apps (Claude Code)
 
 - **Goal:** let an AI app load our way of preparing a month and each firm's own rules, with someone answerable for every word.
