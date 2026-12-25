@@ -23,8 +23,9 @@
 | 2026-12-25 | Whether our rules help was never tested, because every comparison was our whole product against plain Claude. The next test takes only the rules out, and its cases can't rest on our own rulebook, or our rules would win because we wrote them. | |
 | 2026-12-25 | The three-way test could not be won: plain Claude got all 30 new cases right, so nothing could be ahead of it. Run the cheap one first, and go on only if it leaves room. That would have cost $0.35 and not $2.96. | |
 | 2026-12-25 | Cases one Claude writes and another Claude checks are cases a third Claude solves. Hard cases have to come from real work. | |
-| 2026-12-25 | Reading our own pages for the cut-off rehearsal showed that a person without Claude's app can't see a month's question or answer it. The growth page had said the product still runs. "By design" was not checked against what a person can press. | |
+| 2026-12-25 | Before the cut-off rehearsal I read our pages and wrote that a month with a question would wait for ever without Claude's app. The run finished in under two minutes: a month is signed with its question handed over. Reading the pages without the code behind them gave a confident, wrong answer. | |
 | 2026-12-25 | Intuit fills every practice company with the same sample books, so two of them look the same. The checks between two clients would have proved little. One small entry left in the second company tells them apart. | |
+| 2026-12-25 | $2.50 went on a second model that never saw the papers. The free rehearsal's stand-in doesn't read them, and the three paid examples were only checked for having an answer. One look at what they said would have stopped it. Before a paid run, read a real answer; don't only count them. | |
 
 ## Assumed by Claude
 

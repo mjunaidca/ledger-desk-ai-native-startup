@@ -14,7 +14,7 @@
 | **The data**: records and corrections a rival can't copy | **0** | A place to keep corrections with their reasons | 0 real clients, so 0 real corrections. Intuit's terms bar using QuickBooks data to improve a product ([growth and platform risk](growth-and-platform-risk.md)) |
 | **The workflow**: what customers have built around us | **1** | An API, two signed messages and a QuickBooks adapter exist | Nobody uses them ([integration audit](integration-audit.md)) |
 | **Distribution**: customers and channels we own | **0** | Sign-up and billing are ours, not a platform's. 5 interviews with people the founder knows | 0 customers. 117 firms reached, 116 by email and one by contact form, 0 replies ([funnel](funnel.md)). Not listed anywhere on 24 December |
-| **Choice of model** | **1** | The router can take another model; three were tried on one small job | No second model is allowed our main work ([model trial](model-trial.md)) |
+| **Choice of model** | **1** | The router can take another model; three were tried on one small job | No second model is allowed our main work ([model trial](model-trial.md)). On 25 December our worker couldn't even hand its papers to one ([result](../../step-45-your-moat/evidence/second-model/README.md)) |
 
 1 means built but not proven to matter to anyone. Total: 3 of 15.
 

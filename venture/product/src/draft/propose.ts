@@ -52,10 +52,15 @@ const byAccount = (lines: EntryInput["lines"]) => {
 const sameFigures = (a: EntryInput, b: EntryInput) => a.month === b.month && a.date === b.date && a.currency === b.currency && byAccount(a.lines).join() === byAccount(b.lines).join();
 const figures = (p: Proposal) => `${p.id}: ${p.entry.date}, ${p.entry.vendor ?? "no vendor"}, ${p.entry.lines.map((l) => `${l.account} ${l.amount}`).join(" / ")}`;
 
-/** One bill or receipt: costs on one side, one account that paid on the other. Only this may ride in the batch. */
-export function isPlainPurchase(lines: EntryInput["lines"]): boolean {
+/** What a bill or receipt is paid from in the rulebook's chart: a bank account or petty cash (10), what we owe a supplier (20000), or a card (21). */
+const PAYS = /^(10\d{3}|20000|21\d{3})$/;
+/**
+ * One bill or receipt with somebody: costs on one side, one account that paid on the other. Only this may ride in the
+ * batch. An entry that names nobody can't be looked up as already recorded or as a new vendor, so it never does.
+ */
+export function isPlainPurchase({ lines, vendor }: Pick<EntryInput, "lines" | "vendor">): boolean {
   const credits = lines.filter((l) => l.amount.startsWith("-"));
-  return credits.length === 1 && /^[12]/.test(credits[0]!.account) && lines.every((l) => l === credits[0] || /^[567]/.test(l.account));
+  return Boolean(vendor?.trim()) && credits.length === 1 && PAYS.test(credits[0]!.account) && lines.every((l) => l === credits[0] || /^[567]/.test(l.account));
 }
 
 export async function proposeEntries(deps: ProposeDeps, caller: Caller, r: ProposeRequest): Promise<ProposeResult> {
@@ -129,12 +134,13 @@ export async function proposeEntries(deps: ProposeDeps, caller: Caller, r: Propo
   /** What the reviewer is told beside the entry. None of it stops the entry. */
   const notesOn = (e: EntryInput, given: FreeEntry): string[] => {
     const accounts = new Set(e.lines.map((l) => l.account));
-    const plain = isPlainPurchase(e.lines);
+    const plain = isPlainPurchase(e);
     const booked = books.ok ? (books.value.data as LedgerLine[]) : [];
     return [
       ...(given.confidence >= Number(needed) ? [] : [`The AI is ${given.confidence} sure of it, below the ${needed} the rulebook asks for (A2.6).`]),
       ...[...accounts].filter((a) => client?.holdingAccounts.includes(a)).map((a) => `It uses ${a}, a holding account, which is cleared only on an answer or a document (A4.4).`),
       ...(plain ? [] : [...accounts].filter((a) => byForm.has(a)).map((a) => `It uses ${a}. If it corrects a booked entry, the rulebook corrects that account through its own form and not by a journal (D3.16).`)),
+      ...(e.vendor?.trim() ? [] : ["It names nobody it is with, so nobody could check whether the same cost is already recorded, now or when it is posted. Look for it in the books first."]),
       ...(books.ok ? [] : ["The month's booked entries could not be read, so nobody has checked whether this is already in them."]),
       ...e.lines.flatMap((l) => booked.filter((b) => b.account === l.account && toCents(b.amount) === toCents(l.amount)).slice(0, 1).map((b) => `The books already have ${b.amount} in ${b.account} on ${b.date} ("${b.memo.replace(/\s+/g, " ")}").`)),
     ];
@@ -153,7 +159,7 @@ export async function proposeEntries(deps: ProposeDeps, caller: Caller, r: Propo
       entry,
       idempotencyKey: `entries:${r.attemptId}:${i + 1}`,
       ...(r.reportedBy !== undefined ? { reportedBy: r.reportedBy } : {}),
-      forReviewer: { ownDecision: of > 1 || notes.length > 0 || !isPlainPurchase(entry.lines), notes: [...(given.working ? [`The AI's working: ${given.working}`] : []), ...notes], ...(of > 1 ? { part: { n: i + 1, of } } : {}) },
+      forReviewer: { ownDecision: of > 1 || notes.length > 0 || given.working !== null || given.openQuestion !== null || !isPlainPurchase(entry), notes: [...(given.working ? [`The AI's working: ${given.working}`] : []), ...notes], ...(of > 1 ? { part: { n: i + 1, of } } : {}) },
     });
     if (!proposed.ok) {
       // Another call drafted it between the look and the save: the door let only one through.
@@ -176,5 +182,6 @@ export async function proposeEntries(deps: ProposeDeps, caller: Caller, r: Propo
 // - "Safety" is the list at the top of this file. An approved rule is on it because an entry must say what it rests on.
 // - Confidence below the rulebook's setting S18 no longer stops a draft here. A2.6 says such an entry is never posted by itself,
 //   and none is: it waits for the reviewer's own decision, with the figure beside it. The expert has not been asked about this reading.
-// - A plain purchase is told by the approved chart's numbers: costs in 5, 6 and 7, paid from an account in 1 or 2.
+// - A plain purchase is told by the approved chart's numbers: costs in 5, 6 and 7, paid from a bank account, a card or accounts payable (B2.1, B2.2).
+//   A client whose chart is numbered another way gets every entry on its own, never in the batch.
 // - The same account and amount in the month's books is worth a sentence, even when it is another cost.

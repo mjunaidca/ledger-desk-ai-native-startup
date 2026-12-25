@@ -1,0 +1,22 @@
++   0s Ledger Desk staging, https://ledger-desk-staging.mr-junaid-ca.workers.dev. Firm "Made-up Cut-off Firm 1", client mock_sample_2, month 2026-11
++   4s owner: signed in
++   7s owner passkey: kept
++  13s PASS the owner is also the reviewer
++  13s --- with Claude's app
++  16s PASS the app adds the sample client
++  16s STUCK Adding a client was done in the app, before the cut. If the home page has no way to add one, a new firm can't begin without an app
++  18s PASS the app can read the month's needs
++  18s --- the app is cut off
++  36s PASS our switch says it is done (200)
++  37s PASS the app is refused, with the token it still holds (401)
++  37s --- our own pages only
++  44s PASS the month starts from the home page
++  45s month: started / waiting for nothing
++  80s month: waiting_signature / waiting for signature
++  93s sign: LEDGER DESK Sign the workpapers: 2026-11, client mock_sample_2 You sign 10 balances that agree with their documents Code Account Books Document Difference R04 2
++ 104s month: finished / waiting for nothing
++ 104s PASS the month ended on our own pages and chat (finished / waiting for nothing)
++ 104s PASS the app stayed cut off to the end (401)
++ 104s PASS the run cost at most $1 ($0.031178, the firm's own count at the model's list price)
++ 104s CUTOFF {"ended":true,"state":"finished / waiting for nothing","usd":"0.031178","stuck":["Adding a client was done in the app, before the cut. If the home page has no way to add one, a new firm can't begin without an app"]}
++ 105s all checks passed, 1 place(s) where a person was stuck, in 105 s

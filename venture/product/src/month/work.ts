@@ -74,9 +74,13 @@ const unsure = (p: Proposal) => p.state === "EXECUTING" || p.state === "OUTCOME_
  * 18 December 2026): it keeps who reported the fact, while that person is still a member of the firm; someone
  * who has left is not named again, so the door does not refuse the month's own work.
  */
-export async function againRequest(p: Pick<Proposal, "id" | "entry" | "reportedBy">, stillMember: (userId: string) => Promise<boolean>) {
+const ASKED_AGAIN = "It was approved before, and that approval no longer holds, so nothing was posted. Look at it as new.";
+/** What the reviewer was told beside the entry goes with it, and so does the need for a decision of its own (a second reading, 25 December 2026). */
+export async function againRequest(p: Pick<Proposal, "id" | "entry" | "reportedBy" | "forReviewer">, stillMember: (userId: string) => Promise<boolean>) {
   const keep = p.reportedBy !== undefined && (await stillMember(p.reportedBy));
-  return { entry: p.entry, idempotencyKey: `again:${p.id}`, ...(keep ? { reportedBy: p.reportedBy } : {}) };
+  const { ownDecision = false, notes = [], part } = p.forReviewer ?? {};
+  const forReviewer = { ownDecision, notes: [ASKED_AGAIN, ...notes.filter((n) => n !== ASKED_AGAIN)], ...(part ? { part } : {}) };
+  return { entry: p.entry, idempotencyKey: `again:${p.id}`, forReviewer, ...(keep ? { reportedBy: p.reportedBy } : {}) };
 }
 
 export class MonthDesk {

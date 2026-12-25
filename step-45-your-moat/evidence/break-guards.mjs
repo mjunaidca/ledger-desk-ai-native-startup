@@ -90,6 +90,17 @@ const GUARDS = [
   ["a removed address gets no further message", HOOK, "if (!(await d.hooks.list(firmId)).some((h) => h.id === id)) {", "if (false) {", SIGN],
   ["a case tied to an older rule is sent back", KIT, "now.get(c.rule.document) === c.rule.version", "now.has(c.rule.document)", EDGE],
   ["a paid run's cap holds inside a case", KIT, "if (spent + held + worst > capUsd) {", "if (spent > capUsd) {", EDGE],
+  // A second reading, 25 December 2026: what the reviewer is shown, and what may ride in the batch.
+  ["an entry asked again keeps its warning and its own decision", "src/month/work.ts", "const { ownDecision = false, notes = [], part } = p.forReviewer ?? {};", "const { ownDecision = false, notes = [], part } = {} as NonNullable<Proposal[\"forReviewer\"]>;", T("test/month/again-request.test.ts")],
+  ["an entry that names nobody never rides in the batch", "src/draft/propose.ts", "return Boolean(vendor?.trim()) && ", "void vendor; return ", T("test/propose-entries.test.ts")],
+  ["only what is paid from a bank, a card or a supplier's account is plain", "src/draft/propose.ts", "const PAYS = /^(10\\d{3}|20000|21\\d{3})$/;", "const PAYS = /^[12]/;", T("test/propose-entries.test.ts")],
+  ["the reviewer hears that nobody could look for the same cost", "src/draft/propose.ts", "...(e.vendor?.trim() ? [] :", "...(e ? [] :", T("test/propose-entries.test.ts")],
+  ["a figure the AI worked out is decided alone", "src/draft/propose.ts", "|| given.working !== null", "", T("test/propose-entries.test.ts")],
+  ["an open question is decided alone", "src/draft/propose.ts", "|| given.openQuestion !== null", "", T("test/propose-entries.test.ts")],
+  ["the page shows every possible duplicate", "src/approval/describe.ts", "...(p.possibleDuplicates?.length ?", "...(false ?", T("test/approval/describe.test.ts")],
+  ["the page shows a change of category", "src/approval/describe.ts", "...(p.categoryChange ?", "...(false ?", T("test/approval/describe.test.ts")],
+  ["the page shows the other entries of the document", "src/approval/describe.ts", "...others.map(", "...others.slice(0, 0).map(", T("test/approval/describe.test.ts")],
+  ["and only of that document", "src/approval/describe.ts", " && from(x) === from(p) && ", " && ", T("test/approval/describe.test.ts")],
 ];
 const only = process.argv.slice(2).join(" ");
 const queue = GUARDS.filter(([what]) => what.includes(only)).map((g, i) => [i, g]);

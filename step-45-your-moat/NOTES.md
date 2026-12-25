@@ -56,6 +56,8 @@ Run in the cloud on 24 December 2026, on a copy of the code that is not committe
 | Edge-case suite after the simulated cases got their own place, 25 December 2026 | 48 of 48 passed, then 52 of 52 after the set-up was fixed, and [its first 17 guards caught](evidence/break-guards.txt), with 6 more on the paid run's limit and marks. The marks for the paid comparison were fixed [before any run](../venture/product/docs/edge-cases.md#what-counts-as-beating-plain-claude). It holds 26 cases from the AI expert: 20 our worker can be tested on, 6 our product can't answer yet. Six more are [held out, because our rulebook gives another answer](simulated-cases-vs-rulebook.md). |
 | The freed worker, 25 December 2026 | My pick: the worker sees the booked entries, does the accounting and proposes any entry; code guards only safety; a person approves. Built with no AI spend. 2,543 Worker tests passed, and [19 of 19 safety checks caught](evidence/freed-worker/README.md) when taken out. A real AI then used it on 30 new cases, next row |
 | Three-way test, 25 December 2026, 30 new cases from the AI expert, $2.96 of the $7.50 I allowed | **Unclear: no sign that our rules help.** Our worker with our rules 29 right, without them 30, plain Claude 30. The cases were too easy for a win. [Result and limits](evidence/three-way-test/README.md) |
+| Our worker on a model that isn't Claude, 25 December 2026, GLM-5.3 | **Nothing shown.** Of 30: 8 right, 17 wrong, 1 no answer, 4 not reached. The model never saw the papers, because we hand them over in a form only Claude takes. [What happened, and what it tells us](evidence/second-model/README.md) |
+| Losing Claude's app, on staging, 25 December 2026 | **The month finished on our own pages** in under two minutes, with the app refused. It was signed with three open items, one of them a question nobody answered. A person still can't add a client or answer a question there. [What was tried and what was only read](../venture/docs/growth-and-platform-risk.md#the-rehearsal) |
 | Intuit's sandbox | **Passed 8 of 8 on 25 December 2026, on the second run.** The first got 4 of 8: QuickBooks writes ten cents as `-.10` and we refused that. Fixed, with tests that failed first. A third run then put the whole shared contract there: 13 of 17 checks pass, and the other 4 need two clients with a company each. [All runs, the fault and what is still unproven](evidence/sandbox/README.md) |
 
 The two failures: the built screens were out of date because of files changed here, so they were built again (only their stamp changed); and the test user could not write to a folder on the cloud machine.
@@ -75,8 +77,7 @@ The step says to build the adapter against the vendor's sandbox. There was no In
 | The last 4 of the 17 shared checks in Intuit's sandbox, and one made-up company switched to QuickBooks | A second practice company, and the connect page |
 | The page where an owner connects a company | The same |
 | Intuit's production review | Date set: ask Intuit by 5 January 2027 whether a founder in my country may apply. If yes, start by 30 January 2027 |
-| The cut-off rehearsal on staging | Staging free. I said yes to one run, up to $1; the script and steps are ready |
-| A second model that may do our main work | One run on the 30 AI-written cases is ready (GLM-5.3, up to $3, my yes given). Passing it allows nothing by itself |
+| A second model that may do our main work | A way to give our papers to a model that isn't Claude. The one run we made couldn't show anything without it |
 | Corrections feeding the learning loop | Step 43 |
 | The page where a reviewer says what became of an entry that can't be found in QuickBooks. The part of the door behind it is built and tested | Must exist before the adapter is switched on |
 | Codex's second review, and the grade | The close |
@@ -127,6 +128,16 @@ What it costs, and what it does not cover:
 - An entry already on its way when the old firm disconnects still lands, once.
 - No page calls any of this yet, and the adapter is still switched off.
 
+**Before QuickBooks is switched on** (a second Claude reading, not Codex, 25 December 2026; each was checked in the code by Claude, and none can happen while the adapter is off):
+
+1. Look at the connection and at who holds the company as the very last step before an entry is sent. Today there is a moment between that look and the sending.
+2. Stop, or warn about, a disconnect while entries are approved, on their way or with an unknown outcome. Today an entry with an unknown outcome is left behind, and an entry on its way that is not found is marked as failed.
+3. Compare the company again when a person signs, not only its number in the settings, and cancel old approvals when a firm disconnects.
+4. Keep a lasting record of which firm held a company, and when.
+5. Give us a way to free a company by hand, also when the firm itself is leaving.
+6. End our permission at Intuit when a client's company is replaced by another one.
+7. Say on the approval page which company an entry goes to.
+
 **Before this step is released**, one new part must be run on the database: `venture/product/src/dsor/one-firm.sql`, by the usual set-up script. It adds one table and changes no old one.
 
 ## The interview (mine)
@@ -150,9 +161,9 @@ What it costs, and what it does not cover:
 | Hard cases, three runs on 26 cases | $2.49 | [The runs' own count](evidence/hard-cases/README.md) |
 | Three-way test on 30 cases | $2.96 | [The runs' own count](evidence/three-way-test/README.md) |
 | Intuit's sandbox | $0 | Practice companies are free |
-| **Paid so far** | **$5.45** | Worked out by our code from the tokens used and the public prices. The bill itself was not opened for this |
-| Second model on 30 cases | Not run yet, limit $3 | |
-| Staging rehearsal | Not run yet, limit $1 | |
+| Second model, three examples and 30 cases | $2.50 of the $3, from the Cloudflare account | [The runs' own count](evidence/second-model/README.md) |
+| **Paid in all, with the rehearsal below** | **$7.98** | Worked out by our code from the tokens used and the public prices. The bill itself was not opened for this |
+| Cut-off rehearsal on staging | $0.03 of the $1 | [The run's own count](evidence/cut-off-rehearsal/run-2026-12-25.txt) |
 
 The building, the reviews and the AI that wrote the cases ran inside my Claude and ChatGPT plans. What that would have cost by itself: not recorded.
 

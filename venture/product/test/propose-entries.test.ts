@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { describeLink } from "../src/approval/describe";
 import { type EntriesAsked, monthEntries } from "../src/books/month-entries";
 import { draftEntry } from "../src/draft/entry";
-import { type FreeEntry, proposeEntries, type ProposeRequest } from "../src/draft/propose";
+import { type FreeEntry, isPlainPurchase, proposeEntries, type ProposeRequest } from "../src/draft/propose";
 import { fakeAdapter } from "../src/dsor/adapters";
 import { createDoor } from "../src/dsor/door";
 import { memoryStore } from "../src/dsor/store";
@@ -59,6 +59,25 @@ describe("the AI does the accounting", () => {
     expect(p!.proposal).toMatchObject({ lane: "batch", exceptionReasons: [], state: "PENDING_APPROVAL", entry: { lines: [{ account: "51100", amount: "310.00" }, { account: "20000", amount: "-310.00" }] } });
     expect(p!.proposal.forReviewer).toEqual({ ownDecision: false, notes: [] });
   });
+
+  // A second reading, 25 December 2026: each of these had landed in the batch, and nobody was told anything.
+  it.each<[string, Partial<FreeEntry>]>([
+    ["it names nobody", { vendor: null }],
+    ["it names nobody but a space", { vendor: " " }],
+    ["a cost against receivables, which writes a debt off", { lines: [dr("62100", "310.00"), cr("11000", "310.00")] }],
+    ["a cost against a loan", { lines: [dr("71100", "310.00"), cr("27100", "310.00")] }],
+    ["the AI worked a figure out", { working: "620.00 for two jobs, half each" }],
+    ["the AI left a question open", { openQuestion: "Which job was it for?" }],
+  ])("not a plain purchase, so the reviewer decides it alone: %s", async (_n, over) => {
+    const { proposals: [p] } = await ok(ask([one(over)]));
+    expect(p!.proposal).toMatchObject({ lane: "exception", forReviewer: { ownDecision: true } });
+  });
+  it("without a name it is not plain by itself either, whatever else is said of it", () => {
+    const lines = [{ account: "51100", amount: "310.00" }, { account: "10100", amount: "-310.00" }];
+    expect([isPlainPurchase({ lines, vendor: "Made-up Depot" }), isPlainPurchase({ lines, vendor: " " }), isPlainPurchase({ lines })]).toEqual([true, false, false]);
+  });
+  it.each(["10100", "20000", "21100"])("a purchase paid from %s is plain", async (from) => expect((await ok(ask([one({ lines: [dr("51100", "310.00"), cr(from, "310.00")] })]))).proposals[0]!.proposal.lane).toBe("batch"));
+  it("an entry that names nobody tells the reviewer that nobody looked for the same cost", async () => expect((await ok(ask([one({ vendor: null })]))).proposals[0]!.proposal.forReviewer?.notes.join(" ")).toContain("nobody could check whether the same cost is already recorded"));
 
   it("two entries with several credits from one document, each waiting for its own decision and posting nothing", async () => {
     const r = await ok(ask([LOAN, MIXED]));
