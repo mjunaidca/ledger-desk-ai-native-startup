@@ -15,6 +15,8 @@ const T = "src/typed-tools/count-filings.ts";
 const C = "src/learning/converse.ts";
 const M = "src/learning/model.ts";
 const COUNT = "test/typed-tools/count-filings.test.ts";
+const W = "src/learning/whole-name.ts";
+const NAME = "test/learning/whole-name.test.ts";
 const BREAKS = [
   ["a release can't be changed, by the owner", /nobody changes or deletes one/i, [[Q, "    EXECUTE format('CREATE TRIGGER %I BEFORE UPDATE OR DELETE ON %I FOR EACH ROW EXECUTE FUNCTION controls_refuse_change()', t || '_no_change', t);\n", ""]]],
   ["the shared layer can't be changed, by the owner", /nobody changes or deletes one/i, [[Q, "CREATE TRIGGER shared_releases_no_change BEFORE UPDATE OR DELETE ON shared_releases FOR EACH ROW EXECUTE FUNCTION controls_refuse_change();", ""]]],
@@ -130,6 +132,14 @@ const BREAKS = [
   ["count: every turn's cost", /each turn is reserved/, [[M, "spent += micros;", "spent = micros;"]], COUNT],
   ["count: the budget before each turn", /can't take the next turn/, [[M, "throw new OverLearningBudget();", "{}"]], COUNT],
   ["count: a long history goes without", /no room for the questions/, [[M, " + ask.tool.most * EACH_QUESTION", ""]], COUNT],
+  ["name: one word becomes the whole name", /7: one word becomes the whole name/, [["src/learning/dream.ts", "p.match.length === 1", "false"]], NAME],
+  ["name: the AI's own two words stay", /8: two words or more/, [["src/learning/dream.ts", "p.match.length === 1", "p.match.length >= 1"]], NAME],
+  ["name: a refused word is not rescued", /9: the name is read/, [["src/learning/dream.ts", 'if (whole && !("why" in w) && p.match.length === 1) {\n      const { jobs } = w;', 'if (p.match.length === 1) {\n      const jobs = items.map((i) => i.job);']], NAME],
+  ["name: payment words end it", /1: the showing's own lines/, [[W, " && !AROUND.has(w)", ""]], NAME],
+  ["name: a payment word is no name", /6: a word of the lesson/, [[W, " || !partOfAName(word)", ""]], NAME],
+  ["name: on every line", /4: lines that go on differently/, [[W, "there.every((w) =>", "there.some((w) =>"]], NAME],
+  ["name: a word cut short is the same", /3: a word the bank cut short/, [[W, "(w === longest || cutShort(w, longest))", "w === longest"]], NAME],
+  ["name: three words at most", /5: three words at most/, [[W, "const NAME_MOST = 3;", "const NAME_MOST = 9;"]], NAME],
   ["count: not in use before the yes", /only when the list of tools/, [["src/learning/dream.ts", "TYPED_TOOLS.some((t) => t.name === countFilings.name)", "true"]], "test/learning/count-tool.node.ts"],
 ];
 

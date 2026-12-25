@@ -10,6 +10,7 @@ import { TYPED_TOOLS } from "../typed-tools/contract";
 import { countFilings } from "../typed-tools/count-filings";
 import { askOnce } from "./ask-once";
 import { countTool } from "./count-tool";
+import { wholeName } from "./whole-name";
 import { type Answer, type Ask, jsonIn, matches, wordsOf } from "./words";
 
 export interface DreamDeps { sql: Pick<RecordsConnection, "learning">; ask(p: Ask): Promise<Answer>; /** Whether the model gets the counting tool. Left out: when it is one of the typed tools in use. */ countTool?: boolean }
@@ -66,12 +67,20 @@ export function dreamAsks(items: readonly Item[], jobs: readonly string[], withC
   return { system: SYSTEM, user: JSON.stringify(shown), ...(withCounts && { tool: countTool(shown) }) };
 }
 export interface Good { match: string[]; account: string; jobs: string[]; lesson: string; fingerprint: string }
-/** The model's proposals that the evidence supports, written in our own words, and how many it doesn't. */
-export async function sift(items: readonly Item[], text: string): Promise<{ good: Good[]; refused: number }> {
+/** The model's proposals that the evidence supports, written in our own words, and how many it doesn't. `whole`: false only in an evaluation that measures the rule for one-word names. */
+export async function sift(items: readonly Item[], text: string, whole = true): Promise<{ good: Good[]; refused: number }> {
   const good: Good[] = [];
   let refused = 0;
-  for (const p of read(text)) {
-    const w = weigh(items, p.match, p.account);
+  for (const said of read(text)) {
+    let p = said;
+    let w = weigh(items, p.match, p.account);
+    if (whole && !("why" in w) && p.match.length === 1) {
+      const { jobs } = w;
+      const match = wholeName(items.filter((i) => i.kind === "answer" && i.account === p.account && jobs.includes(i.job) && matches(i.words, p.match)).map((i) => i.words), p.match[0]!).sort();
+      // The wider name is weighed again. When it doesn't stand by itself, the AI's own word goes on to the test cases and the judge.
+      const wider = weigh(items, match, p.account);
+      if (!("why" in wider)) { p = { ...p, match }; w = wider; }
+    }
     // A word of one or two letters, or a long list of words, names no supplier.
     if ("why" in w || p.match.some((m) => m.length < 3) || p.match.length > 6) { refused += 1; continue; }
     const lesson = lessonSays(p.match, p.account, w.months);

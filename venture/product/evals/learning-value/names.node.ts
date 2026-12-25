@@ -6,10 +6,10 @@ import { existsSync, writeFileSync } from "node:fs";
 import { expect, it } from "vitest";
 import { dreamAsks, type Item, sift } from "../../src/learning/dream";
 import { codePasses, judgeAsks, tryLesson, verdict } from "../../src/learning/gate";
-import { type Lesson, suggest } from "../../src/learning/memory";
+import type { Lesson } from "../../src/learning/memory";
 import { matches } from "../../src/learning/words";
 import { call, CapReached } from "../dream/provider";
-import { FIRST, INVENTED, LAST, makeOrdinary, type OrdinaryClient, TRADE } from "./ordinary";
+import { FIRST, INVENTED, LAST, makeOrdinary, score, type Scored, TRADE } from "./ordinary";
 import { PROMPT_BEFORE } from "./prompt-before";
 
 const CLIENTS = 12;
@@ -20,20 +20,9 @@ const AUTHOR = "claude-haiku-5-5";
 const JUDGE = "claude-sonnet-5-5";
 const WAYS = ["before", "after"] as const;
 type Name = (typeof WAYS)[number];
-export interface Tally { ordinary: number; ordinaryFound: number; invented: number; inventedFound: number; strangers: number; strangersWrong: number; proposed: number; refusedByEvidence: number; refusedByCases: number; refusedByJudge: number }
+export interface Tally extends Scored { proposed: number; refusedByEvidence: number; refusedByCases: number; refusedByJudge: number }
 interface Asked { client: number; way: Name | "judge"; about?: string; text?: string; ok?: boolean; usd: number; error?: string }
 
-export function score(c: OrdinaryClient, lessons: readonly Lesson[]): Pick<Tally, "ordinary" | "ordinaryFound" | "invented" | "inventedFound" | "strangers" | "strangersWrong"> {
-  const t = { ordinary: 0, ordinaryFound: 0, invented: 0, inventedFound: 0, strangers: 0, strangersWrong: 0 };
-  for (const l of c.later) {
-    const said = suggest(lessons, l.words)?.account ?? null;
-    if (l.supplier === null) { t.strangers += 1; if (said !== null && said !== l.account) t.strangersWrong += 1; continue; }
-    const kind = c.suppliers.find((s) => s.id === l.supplier)!.kind === "invented" ? "invented" : "ordinary";
-    t[kind] += 1;
-    if (said === l.account) t[`${kind}Found`] += 1;
-  }
-  return t;
-}
 /** The marks of PLAN-NAMES.md. */
 export function decide(before: Tally, after: Tally, clients: number, failed: number): "fixed" | "not fixed" | "unclear" {
   if (failed > 0 || clients < CLIENTS) return "unclear";

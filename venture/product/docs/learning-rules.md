@@ -23,6 +23,15 @@ It may **suggest**, and it shows the past months behind the suggestion. It never
 
 They may sit beside a reviewer's answer, but they count as zero jobs.
 
+## When the AI names a supplier with one word
+
+*(Added by Claude on 25 December 2026, after the first showing on staging. I haven't confirmed it yet.)*
+
+One ordinary word, such as "fuel", fits other suppliers too. So when the AI proposes one word, our code reads the rest of the name off that supplier's own lines: the words right beside it that stand in the same place on every line, three words at most, without payment words such as "card". The lesson then fits fewer lines than before, never more. Two words or more stay as the AI gave them. The test cases, the judge and the reviewer come after it, as before.
+
+- **What it costs:** a description that stands beside the name on every line joins the name. A later line without it gets no suggestion.
+- **What it can't do:** when the lines share no more words, the one word goes on as it is. When two suppliers share two ordinary words and one account, the lesson can still name both.
+
 ## Who a lesson may reach
 
 Only the client it came from. Not the firm's other clients, and not another firm. There is no shared lesson in this version.

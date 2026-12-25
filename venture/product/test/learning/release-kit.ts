@@ -34,9 +34,9 @@ export async function settings(w: World, firmId: string, over: Partial<typeof NU
     [firmId, s.canary_percent, s.min_jobs, s.corrected_points, s.minutes_percent, s.cost_percent, s.month_budget_micros, s.failed_dreams]);
 }
 
-/** Three finished months in which the reviewer placed a line of every supplier. */
+/** Three finished months in which the reviewer placed a line of every supplier. A number stands after the name, as banks write it, so the words behind it are no part of the name. */
 export async function past(w: World, books: BooksRef) {
-  for (const m of MONTHS.slice(0, 3)) await recordExperience({ sql: w.sql.ledger, clean: testClean }, books, facts(books, m, Object.entries(SUPPLIERS).map(([s, a]) => said(`${s} supply line`, a))));
+  for (const m of MONTHS.slice(0, 3)) await recordExperience({ sql: w.sql.ledger, clean: testClean }, books, facts(books, m, Object.entries(SUPPLIERS).map(([s, a]) => said(`${s} ${m.slice(5)}18 supply line`, a))));
   for (const [s, a] of Object.entries(SUPPLIERS)) await addCase(w, books, `case-${s}`, "held_out", s, `${s.toUpperCase()} 7781`, a);
 }
 /** One lesson, from a recorded dream to a reviewer's yes. Returns its memory ID. */

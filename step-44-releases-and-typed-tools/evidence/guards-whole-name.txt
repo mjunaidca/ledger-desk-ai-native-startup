@@ -1,0 +1,11 @@
+ok     name: one word becomes the whole name: in the dream's own check > 7: one word becomes the whole name, the sentence says so, and a stranger that shares the word gets no suggestion | in the dream's own check > 10: the same supplier proposed by two of its words is one lesson | the price of the rule > 12: a description that stands beside the name on every line joins it, and a line with the name alone then gets no suggestion
+ok     name: the AI's own two words stay: in the dream's own check > 8: two words or more are the AI's own choice and stay as they are
+ok     name: a refused word is not rescued: in the dream's own check > 9: the name is read from the lines that went to that account, and a wider name can't hide a line that speaks against it
+ok     name: payment words end it: the whole name > 1: the showing's own lines give the supplier's name, and not the payment words after it | the whole name > 2: a payment code, a changing number and a town that isn't on every line stay out | the whole name > 6: a word of the lesson that is itself a payment word is not dressed up as a name | in the dream's own check > 7: one word becomes the whole name, the sentence says so, and a stranger that shares the word gets no suggestion | in the dream's own check > 10: the same supplier proposed by two of its words is one lesson
+ok     name: a payment word is no name: the whole name > 6: a word of the lesson that is itself a payment word is not dressed up as a name
+ok     name: on every line: the whole name > 3: a word the bank cut short is the same word, and the longest form is kept | the whole name > 4: lines that go on differently leave the word alone
+ok     (nothing broken): all tests pass
+ok     name: a word cut short is the same: the whole name > 3: a word the bank cut short is the same word, and the longest form is kept
+ok     name: three words at most: the whole name > 5: three words at most, so a line's description doesn't become the name
+
+8 of 8 breaks noticed by a test.

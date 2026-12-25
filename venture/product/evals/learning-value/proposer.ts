@@ -7,12 +7,13 @@ import type { Way } from "./ways";
 
 /** One proposer's lessons, month after month: an approved one stays until the evidence speaks against it, and a refused one is never tried again. */
 export class Memory {
+  constructor(private readonly whole = true) {}
   approved: Lesson[] = [];
   readonly done = new Set<string>();
   approvals = 0;
   forget(items: readonly Item[]) { this.approved = this.approved.filter((l) => { const w = weigh(items, l.matchWords, l.account); return !("why" in w) || w.why !== "opposite"; }); }
   async take(c: Client, items: readonly Item[], answer: string, judge: (l: Lesson) => Promise<boolean>): Promise<number> {
-    const { good, refused } = await sift(items, answer);
+    const { good, refused } = await sift(items, answer, this.whole);
     for (const g of good) {
       if (this.done.has(g.fingerprint)) continue;
       this.done.add(g.fingerprint);

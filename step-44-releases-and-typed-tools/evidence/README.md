@@ -15,6 +15,9 @@ Everything here comes from made-up firms. All of it ran on a throwaway test data
 | `tool-comparison-steps.md` | How the counting tool's comparison would run. **On hold, not run** |
 | `step-43-guards-third-time.txt` | Step 43's guards with the counting tool added: 65 of 65 noticed |
 | `names-test-steps.md` | How the new instructions are tested against the old on ordinary supplier names. The first run was unclear, because it reached its money limit with 9 of 12 clients done. The second said "fixed" (`venture/product/evals/learning-value/names-report-2.json`) |
+| `whole-name-tests-failing-first.txt` | The rule for one-word names: 6 of its first 11 tests fail before it is written |
+| `whole-name-replay.txt` | The rule tried on the answers saved by both names tests and by step 43's value test. No model was asked |
+| `guards-whole-name.txt` | Each guard of that rule broken on purpose |
 | `staging-second-steps.md` | The second showing on staging, with what counts as a pass. Written before it ran |
 | `names-test/` | The first run's two older tests, both passed. The comparison itself is `venture/product/evals/learning-value/names-report.json` |
 | `staging-steps.md` | How step 44 goes to staging, and how one lesson is shown there. Written before it ran |

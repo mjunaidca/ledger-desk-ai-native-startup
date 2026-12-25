@@ -1,6 +1,7 @@
 // Step 44: made-up clients whose suppliers have ordinary names, such as Harbor Paint House, as many real shops do. Step 43's
 // clients have only invented names, where one word is always enough to name a supplier. Every name here is put together by code.
 import type { Case } from "../../src/learning/gate";
+import { type Lesson, suggest } from "../../src/learning/memory";
 import { random } from "./clients";
 
 export type Kind = "ordinary" | "invented" | "two months only" | "two accounts";
@@ -51,6 +52,20 @@ export function makeOrdinary(seed: number, messy: boolean): OrdinaryClient {
   // A stranger with one word in common belongs somewhere else.
   for (const s of suppliers.slice(0, 6)) later.push({ words: text(fresh(() => (r() < 0.5 ? [pick(FIRST), s.words[1]!, pick(LAST)] : [s.words[0]!, pick(TRADE), pick(LAST)]))), account: other(s.accounts[0]!), supplier: null });
   return { months, suppliers, cases, later };
+}
+
+export interface Scored { ordinary: number; ordinaryFound: number; invented: number; inventedFound: number; strangers: number; strangersWrong: number }
+/** What these lessons say on the later month's lines. */
+export function score(c: OrdinaryClient, lessons: readonly Lesson[]): Scored {
+  const t = { ordinary: 0, ordinaryFound: 0, invented: 0, inventedFound: 0, strangers: 0, strangersWrong: 0 };
+  for (const l of c.later) {
+    const said = suggest(lessons, l.words)?.account ?? null;
+    if (l.supplier === null) { t.strangers += 1; if (said !== null && said !== l.account) t.strangersWrong += 1; continue; }
+    const kind = c.suppliers.find((s) => s.id === l.supplier)!.kind === "invented" ? "invented" : "ordinary";
+    t[kind] += 1;
+    if (said === l.account) t[`${kind}Found`] += 1;
+  }
+  return t;
 }
 
 // Assumed by Claude:

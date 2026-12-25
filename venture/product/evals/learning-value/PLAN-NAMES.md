@@ -89,7 +89,22 @@ It ran once, on 25 December 2026 at 07:05 UTC, on commit `f6aed6d`. All 12 clien
 
 - **The first AI sometimes ignores the new instruction.** For client 54000 it answered with single words almost throughout and did no better than before: 3 of 6. The other three misses are in 54011 (2) and 54003 (1). In the first run one client of nine went the same way. The judge refused all six lessons behind these misses, so those suppliers get no suggestion rather than a wrong one. Five of the six were a single ordinary word. The sixth, "golden plumbing", was two words of a three-word name.
 - **The judge isn't a sure stop.** In client 54000 it let "lakeside" and "sunset" through and refused "liberty", "valley" and "harbor". Those two lessons gave both of the wrong suggestions to strangers: Lakeside Furniture House and Sunset Paper Works. A reviewer still approves each lesson and each entry.
-- A rule in our code could close both: refuse a lesson of one word when the supplier's lines share more of a name. It isn't built or tested.
+- A rule in our code can close most of both. It was built the same day, after this run, and is described next.
+
+## The rule for one word, tried on the saved answers
+
+No model was asked, and nothing was spent: `replay-names.node.ts`, output in step 44's `evidence/whole-name-replay.txt`. The first idea was to refuse a one-word lesson when the supplier's lines share more of a name. The other is to read the whole name off those lines (`src/learning/whole-name.ts`).
+
+| New instructions, both runs together | Leave it | Refuse it | Whole name |
+| --- | --- | --- | --- |
+| Ordinary-named suppliers right | 115 of 126 | 113 of 126 | 125 of 126 at best |
+| Invented-name suppliers right | 21 of 21 | **2 of 21** | 21 of 21 at best |
+| Strangers with a wrong suggestion | 2 of 126 | 0 | 0 |
+
+- **Refusing costs far too much.** An invented name such as "fenthwick" is one good word, and its lines share "furniture" as well, so the rule would refuse it too. It would stop 2 wrong suggestions and lose 21 right ones. So the whole name is used.
+- **"At best"** because the judge never saw 31 of those longer lessons. The table counts each as a yes. Only a paid run can say what it would answer.
+- **On step 43's 40 saved clients,** all with invented names, the rule changes almost nothing: 992 of 1,977 tidy lines right with and without it, 949 against 948 of 1,974 messy ones, and as many wrong.
+- The rule was written after looking at these answers, so they can't prove it. New clients would.
 
 ## Assumed by Claude
 
