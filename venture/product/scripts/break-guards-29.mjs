@@ -27,7 +27,7 @@ const BREAKS = [
   ["making a key needs the owner's passkey touch", "src/api/company.ts", "if (!(await d.stepUp.finish(caller.userId, makeKeyPurpose(caller.firmId), touch)).ok)", "if (false)", W, "api/company"],
   ["only the owner reaches keys and addresses", "src/api/company.ts", 'if (!may(caller.roles, "manage_company_api"))', "if (false)", W, "api/company"],
   ["a press from another website does nothing", "src/api/company.ts", 'if (post && request.headers.get("origin") !== d.origin)', "if (false)", W, "api/company"],
-  ["close.ready is sent for a signed month only", "src/platform/webhook.ts", 'if (t.toState === "finished")', "if (true)", W, "platform/public-api"],
+  ["close.ready is sent for a signed month only", "src/platform/webhook.ts", 'return t.toState === "finished" ?', "return (true as boolean) ?", W, "platform/public-api"],
   ["database: a firm sees only its own keys", "src/platform/api-keys.sql", "USING (firm_id = current_setting('app.firm_id', true))", "USING (true)", N, "native/api-keys"],
   ["database: only an owner makes a key", "src/platform/api-keys.sql", "AND m.roles @> ARRAY['owner']", "", N, "native/api-keys"],
   ["database: a cancelled key is told as cancelled", "src/platform/api-keys.sql", "EXISTS (SELECT 1 FROM public.door_api_key_ends e WHERE e.firm_id = k.firm_id AND e.key_id = k.key_id)\n    FROM", "false\n    FROM", N, "native/api-keys"],
