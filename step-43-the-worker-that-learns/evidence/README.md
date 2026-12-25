@@ -19,10 +19,16 @@
 | 13:47 | The connector check on this step's pull request scored 37 of 40, one under the bar of 38. Main had missed the same three requests before this step (`31d0779`), so the fault was older |
 | 13:58 | The founder approved up to $2.00 to test a fix |
 | 18:05 to 18:10 | [`connector-fix/`](connector-fix/): the fix on staging, version `6e1be938`, build stamp `d9fd8ac9`. First tool choice 19 of 20, dashboard questions 18 of 20, connector questions 40 of 40. Cost $1.17 |
+| 18:28 | Merged as `cd3a365` with all three checks green. The connector check scored 40 of 40 on the pull request and again on main, $0.5143 for the second ([its run](https://github.com/mjunaidca/ledger-desk-ai-native-startup/actions/runs/51643942261/job/159633457147)) |
+| 25 December, 02:21 | Released to production, version `a7ba3d74`, build stamp `d9fd8ac9` ([record](../../step-40-plugins-and-the-directories/evidence/production-deploy-2026-12-25.txt)) |
+| 25 December, 03:00 | Production's first nightly run: "learning kept 5, started 3, failed 0", and the three weekly runs completed. **Reported by the release session from the log, which is not saved here** |
+| 25 December, 03:43 | [`value-test/`](value-test/README.md): the same made-up months with lessons, with a plain rule and with word counting. Marks pushed before the run |
 
 **A fix that is not part of learning.** Asked for the fuel spend, the AI sent an account code that client's chart doesn't have, and our refusal named no account that it does have. `ask_books` now takes a kind of cost by its name, and otherwise lists the client's own cost accounts. A request that names no client and no month is now sent to `my_clients` first, because the AI had looked at December, not yet started, and said nothing was waiting. The 40 questions, their expected answers and the bar were not changed. It is in this step's pull request because the check blocked it.
 
 **Deviation in the test runs.** Claude's plan gave the dashboard questions a $0.40 limit. That can't work with three requests at once, so the guard stopped that run after two questions, both right. The other 18 were asked once, one at a time, under a higher limit. No question that had been answered was asked again. The whole test stayed under the $2.00 approved.
+
+**What production's first night does not show.** A weekly run also completes when no client has three finished months, or when the work inside it failed and was logged. So it doesn't show that a model was asked, or that a lesson was proposed. The firms there are made up.
 
 **What the staging release does not show.** Nobody has seen the nightly experience job, a dream or a lesson suggestion run on staging. The month above is an ordinary month and uses none of them. What this step shows of learning comes from the tests and from the two-firm runs, not from the deployed product.
 

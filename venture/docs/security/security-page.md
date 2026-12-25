@@ -13,7 +13,7 @@
 - The AI prepares; a reviewer who prepared none of that month's entries approves and signs, with a touch of their own passkey.
 - The approval must match the exact entry. The decision is written down before anything happens, refusals too.
 
-## What the worker learns from a client's months *(built in step 43, not in the live service yet)*
+## What the worker learns from a client's months *(built in step 43, in the live service since 25 December 2026; no lesson is in use)*
 
 - When a client's month ends, we keep which account the reviewer put a bank line in, or refused, with the line's words. Phone numbers, emails, addresses, account numbers and people's names are looked for in those words and hidden first. The filter misses some (see "Personal details"). If it can't run, nothing is kept that night.
 - Once a week, for a client with three finished months, one Claude model reads those lines, with the details hidden, and proposes lessons, such as "lines that name this supplier went to this account". Our code checks each one on that client's own test cases, and a second Claude model must agree.
@@ -70,4 +70,4 @@ Our status page says whether Ledger Desk is working, and carries our notices: <h
 ## Assumed by Claude
 
 - The wording, and the choice to publish the gaps on the same page as the controls.
-- "Not in the live service yet" for learning was true on 24 December 2026. It changes with the production release that carries step 43.
+- "In the live service" for learning rests on the production release record of 25 December 2026.

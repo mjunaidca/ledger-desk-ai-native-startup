@@ -12,7 +12,7 @@ All of Cloudflare's jobs below run on the live service. The numbers behind searc
 | **Neon** (its parent is Databricks) | Runs the database | Books as we read them, case files, approvals, people's names and emails | [Compliance page](https://neon.com/docs/security/compliance), [data processing terms](https://neon.com/pdf/DPA.pdf) (opened, **not read**: the file's text could not be extracted) |
 | **Anthropic** | The Claude models that read, match and draft | The lines, documents and messages needed for one piece of work | [Trust page](https://trust.anthropic.com/), [commercial terms](https://www.anthropic.com/legal/commercial-terms), [data processing terms](https://www.anthropic.com/legal/data-processing-addendum), [how long it keeps data](https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data) |
 
-**Learning from finished months (step 43, not in the live service yet) adds no new company.** It adds this to what three of them see:
+**Learning from finished months (step 43, in the live service since 25 December 2026) adds no new company.** It adds this to what three of them see:
 
 | Company | What it sees for learning |
 | --- | --- |

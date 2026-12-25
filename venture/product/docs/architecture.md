@@ -111,7 +111,7 @@ Everything below the ownership line is ours. "Slice" means its first version is 
 | 2. Core | Role contract and approval by exception | Who may call which tool; which entries ride in the batch and which need their own approval | Slice | 18, 20 |
 | 2. Core | The monthly Workflow and a coordinator | One Workflow per client and month; one coordinator per firm, with a lock for each client's month, so two starts never work on the same month at once | Slice | 19 |
 | 2. Core | Outbox | Anything that must be announced is written in the same transaction as the change and delivered after | Slice | 19 |
-| 2. Core | Memory | What a client's own reviewer answered three months or more, as a suggestion; never decides, never overrides a rule | Built in step 43, on no server yet | 29, 43 |
+| 2. Core | Memory | What a client's own reviewer answered three months or more, as a suggestion; never decides, never overrides a rule | Built in step 43, on production since 25 December 2026, no lesson in use | 29, 43 |
 | 2. Core | Search by meaning | Rule passages by meaning | Later | 32 |
 | 2. Core | Model router (AI Gateway) | One route in the slice | Slice: one route | 18, 35 |
 | 2. Core | Paid check | Is this firm's plan paid? | Later | 37 |
@@ -131,7 +131,7 @@ Everything below the ownership line is ours. "Slice" means its first version is 
 | --- | --- | --- |
 | Channels connect | Claude and ChatGPT through the MCP server, signed links, schedules | Slice |
 | Runtime executes | Pi Durable; the monthly Workflow; a coordinator per firm | Slice |
-| Memory remembers | Approved lessons of one client; never a source of rules or figures | `src/learning/` (43), on no server yet |
+| Memory remembers | Approved lessons of one client; never a source of rules or figures | `src/learning/` (43), no lesson in use yet |
 | KSoR knows | `venture/ksor/`, Rulebook v1; only admitted documents reach the worker | Slice |
 | SSoR tracks | One append-only case file per client per month, in Neon | Slice |
 | DSoR acts | The door in `src/dsor/`, with the QuickBooks adapter and the read-only spreadsheet adapter | Slice |

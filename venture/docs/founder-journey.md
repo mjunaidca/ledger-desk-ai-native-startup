@@ -897,7 +897,7 @@ Claude's view, from this step's files and messages. Not closed yet.
 | What may teach the worker | Not decided | Only a reviewer's own answers. A document, a supplier or a chat counts for nothing |
 | Where a lesson may go | Not decided | The client it came from, and nowhere else |
 
-**Not changed yet:** dreams have run on made-up firms only; it is on no server, there is no page to approve a lesson, and no real client has a month to learn from.
+**Not changed yet:** the code is on production since 25 December 2026, but no lesson is in use: there is no page to approve one, and no real client has a month to learn from. In a simulation, plain counting found the patterns as well as the lessons did.
 
 **In one line (Claude):** the worker can now learn, and the work was in deciding what it must not learn from.
 
