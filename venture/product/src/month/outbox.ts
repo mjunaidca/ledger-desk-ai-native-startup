@@ -24,18 +24,33 @@ export interface DeliveryDeps {
   markSent(outboxId: string): Promise<boolean>;
 }
 
+/** Some rows still wait. The name and code reach the queue's log line, which leaves this message out (causeOf in events.ts). */
+class StillWaiting extends Error {
+  constructor(name: "NotDelivered" | "NotMarkedSent", cause: unknown, message: string) {
+    super(message);
+    this.name = name;
+    const e = cause as { code?: unknown; name?: unknown } | null | undefined;
+    this.code = e?.code ?? e?.name;
+  }
+  readonly code: unknown;
+}
+
 export async function deliverWaiting(deps: DeliveryDeps): Promise<void> {
   const rows = await deps.waiting();
   let failed = 0;
+  let first: { name: "NotDelivered" | "NotMarkedSent"; cause: unknown } | undefined;
   for (const row of rows) {
+    let name: "NotDelivered" | "NotMarkedSent" = "NotDelivered";
     try {
       await deps.deliver(row);
+      name = "NotMarkedSent";
       await deps.markSent(row.id);
-    } catch {
+    } catch (cause) {
       failed += 1;
+      first ??= { name, cause };
     }
   }
-  if (failed > 0) throw new Error(`${failed} of ${rows.length} announcements could not be delivered. They still wait.`);
+  if (first) throw new StillWaiting(first.name, first.cause, `${failed} of ${rows.length} announcements could not be delivered and marked as sent. They still wait.`);
 }
 
 /** The same delivery with this Worker's own bindings. */
