@@ -40,6 +40,7 @@ import type { Activity, Assignment, DataClass, ModelRow, Place } from "../platfo
 import { startMonthAs, startMonthIn } from "../month/start";
 import { proveMonth } from "../prove/prove";
 import type { CloseRecord, CloseReply, CloseScript, CloseWorker as CloseWorkerSurface, DevWorld } from "./contract";
+import { withQuickbooks } from "../dsor/adapters/quickbooks/in-worker";
 import { type DevState, openDevWorld, sharedDevWorld } from "./dev-world";
 import type { MonthKey, SharedAnswer } from "../month/contract";
 import { NOT_PREPARED } from "../month/prepare";
@@ -183,7 +184,7 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
   }
   private doorAndSettler() {
     const w = this.world();
-    return createDoorAndSettler({ store: w.store, adapterFor: w.adapterFor, rules: admittedRules(), linkSecret: w.world.linkSecret, now: () => this.now() });
+    return createDoorAndSettler({ store: w.store, adapterFor: withQuickbooks(this.env, this.records(), w.adapterFor), rules: admittedRules(), linkSecret: w.world.linkSecret, now: () => this.now() });
   }
 
   // ---------- tools ----------
@@ -624,7 +625,7 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
       const row = this.ctx.storage.sql.exec<Row>("SELECT facts FROM tool_calls WHERE call_id = ?", id).toArray()[0];
       if (row) facts.push(...(JSON.parse(String(row.facts)) as Fact[]));
     }
-    return facts.filter((f, i) => !f.unlessLater || !facts.slice(i + 1).some((x) => x.kind === "drafted" || x.kind === "question"));
+    return finishedFirst(facts.filter((f, i) => !f.unlessLater || !facts.slice(i + 1).some((x) => x.kind === "drafted" || x.kind === "question")));
   }
 
   private async recordedTurn(context: { messages: unknown[] }) {
@@ -816,6 +817,22 @@ const WORK_DATA: DataClass = "personal";
 const ANSWER_TOKENS = 8_000;
 /** Pi's words for a run that ended because the model failed, after Pi's own retries. Anything else is not the model's fault. */
 const MODEL_FAILED = new Set(["model_error", "no_model"]);
+/**
+ * Step 45: when a document was finished, its draft or question opens the reply, so a phone's limit cuts something else.
+ * Then what was looked up before it: a rule the worker read for itself is left out, and the month's own lines are told as
+ * they were, because by now that document has been looked at. Nothing else is dropped, and other replies keep their order.
+ */
+function finishedFirst(facts: Fact[]): Fact[] {
+  const last = facts.findLastIndex((f) => f.kind === "drafted" || f.kind === "question");
+  if (last < 0) return facts;
+  const before = facts.slice(0, last + 1);
+  const notes = before.filter((f) => f.kind === "note" && f.lookedUp !== "for_itself");
+  return [
+    ...before.filter((f) => f.kind !== "note"),
+    ...notes.map((f) => (f.lookedUp === "how_it_stood" ? { ...f, say: `Before this document, the month stood like this:\n${f.say}` } : f)),
+    ...facts.slice(last + 1),
+  ];
+}
 function toolsFor(place: Place): ToolDef[] {
   return DEFINITIONS.at(-1)!.places[place].tools.map((name) => {
     const def = TOOLS.find((t) => t.name === name);

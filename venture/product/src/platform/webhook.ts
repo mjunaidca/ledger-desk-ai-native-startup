@@ -12,21 +12,32 @@ export interface CloseReady {
   url: string;
   secret: string;
 }
+type Fetch = (url: string, init: RequestInit) => Promise<Response>;
 const POST_MS = 10_000;
 
-export async function closeReadyId(e: Pick<CloseReady, "firmId" | "clientId" | "month">): Promise<string> {
-  const d = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(JSON.stringify(["close.ready", e.firmId, e.clientId, e.month]))));
+/**
+ * Step 45: tells one client's accountant that a month waits for a signature (docs/platform-policy.md section 6). Its body
+ * carries a version: a change that would break a reader gets a new number, and an address keeps the one it was added for.
+ */
+export const READY_TO_SIGN = "month.ready_to_sign";
+export const READY_TO_SIGN_VERSION = 1;
+export const MOST_CLIENTS_TOLD = 200;
+
+async function idOf(parts: unknown[]): Promise<string> {
+  const d = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(JSON.stringify(parts))));
   return `msg_${[...d.slice(0, 16)].map((b) => b.toString(16).padStart(2, "0")).join("")}`;
 }
+export const closeReadyId = (e: Pick<CloseReady, "firmId" | "clientId" | "month">) => idOf(["close.ready", e.firmId, e.clientId, e.month]);
+const linkTo = (clientId: string, month: string) => `/api/v1/months/${encodeURIComponent(clientId)}/${month}`;
+
 /** True only when the receiver took it. Anything else is sent again later, with the same ID. */
-export async function deliverCloseReady(fetch: (url: string, init: RequestInit) => Promise<Response>, e: CloseReady, now: number): Promise<boolean> {
-  const id = await closeReadyId(e);
+async function post(fetch: Fetch, to: { url: string; secret: string }, id: string, message: object, now: number): Promise<boolean> {
   const ts = Math.floor(now / 1000);
-  const body = JSON.stringify({ type: "close.ready", data: { clientId: e.clientId, month: e.month, link: `/api/v1/months/${encodeURIComponent(e.clientId)}/${e.month}` } });
+  const body = JSON.stringify(message);
   try {
-    const res = await fetch(e.url, {
+    const res = await fetch(to.url, {
       method: "POST",
-      headers: { "content-type": "application/json", "webhook-id": id, "webhook-timestamp": String(ts), "webhook-signature": await sign(e.secret, id, ts, body) },
+      headers: { "content-type": "application/json", "webhook-id": id, "webhook-timestamp": String(ts), "webhook-signature": await sign(to.secret, id, ts, body) },
       body,
       redirect: "manual",
       signal: AbortSignal.timeout(POST_MS),
@@ -35,6 +46,20 @@ export async function deliverCloseReady(fetch: (url: string, init: RequestInit) 
   } catch {
     return false;
   }
+}
+export async function deliverCloseReady(fetch: Fetch, e: CloseReady, now: number): Promise<boolean> {
+  return post(fetch, e, await closeReadyId(e), { type: "close.ready", data: { clientId: e.clientId, month: e.month, link: linkTo(e.clientId, e.month) } }, now);
+}
+
+/** What this address is told about one change, or null when the change is none of its business. */
+async function messageFor(hook: ReadyHook, firmId: string, t: Transition): Promise<{ id: string; body: object } | null> {
+  const data = { clientId: t.clientId, month: t.month };
+  if (!hook.tells) return t.toState === "finished" ? { id: await closeReadyId({ firmId, ...data }), body: { type: "close.ready", data: { ...data, link: linkTo(t.clientId, t.month) } } } : null;
+  // Step 45: only the clients the owner named for this address. The firm's other clients are not told of, or hinted at.
+  if (!hook.tells.clientIds.includes(t.clientId)) return null;
+  if (t.toState !== "waiting_signature") return null;
+  // The step is in the ID: a month that waits for a signature a second time needs a person a second time.
+  return { id: await idOf([READY_TO_SIGN, firmId, t.clientId, t.month, t.matterId, t.step]), body: { type: READY_TO_SIGN, version: READY_TO_SIGN_VERSION, data: { ...data, at: t.at, link: linkTo(t.clientId, t.month) } } };
 }
 
 /** One address the firm's owner added, with the secret we made for it. Kept in the firm's own coordinator. */
@@ -50,6 +75,8 @@ export interface ReadyHook {
   start?: Position | null;
   /** The newest messages the receiver took, so a look back over the same changes tells none of them twice. */
   sent?: string[];
+  /** Step 45: what it is told and for which clients. Left out for the firm's own address: close.ready, every client. */
+  tells?: { event: typeof READY_TO_SIGN; clientIds: string[] };
 }
 export interface ReadyStore {
   list(firmId: string): Promise<ReadyHook[]>;
@@ -78,7 +105,8 @@ function readFrom(hook: ReadyHook): Position | null {
 }
 
 /**
- * Posts close.ready for each month signed and handed over since the address last heard, oldest first. The position
+ * Posts what each address is told about the months changed since it last heard, oldest first: close.ready for a month
+ * signed and handed over, or month.ready_to_sign for a named client's month that waits for a signature. The position
  * moves only past what the receiver took, so a failed post is sent again on the next round with the same ID.
  */
 export async function deliverReady(
@@ -104,22 +132,26 @@ export async function deliverReady(
         const page = await d.transitions(read);
         more = page.length >= READY_PAGE;
         for (const t of page) {
-          if (t.toState === "finished") {
-            const msg = await closeReadyId({ firmId, clientId: t.clientId, month: t.month });
-            if (!sent.includes(msg)) {
-              if (!(await hold())) {
-                n.busy += 1;
-                more = false;
-                break;
-              }
-              if (!(await deliverCloseReady(d.fetch, { firmId, clientId: t.clientId, month: t.month, url: hook.url, secret: hook.secret }, d.now()))) {
-                n.failed += 1;
-                more = false;
-                break;
-              }
-              n.posted += 1;
-              sent.push(msg);
+          const msg = await messageFor(hook, firmId, t);
+          if (msg && !sent.includes(msg.id)) {
+            if (!(await hold())) {
+              n.busy += 1;
+              more = false;
+              break;
             }
+            // Looked at again before every message: an owner who removed the address hears nothing more there. One that is
+            // already on its way at that moment can't be called back.
+            if (!(await d.hooks.list(firmId)).some((h) => h.id === id)) {
+              more = false;
+              break;
+            }
+            if (!(await post(d.fetch, hook, msg.id, msg.body, d.now()))) {
+              n.failed += 1;
+              more = false;
+              break;
+            }
+            n.posted += 1;
+            sent.push(msg.id);
           }
           read = positionOf(t);
           if (!after || order(read, after) > 0) after = read;
@@ -138,3 +170,5 @@ export async function deliverReady(
 // - "finished" is the case file's state after the signature and the hand-over. A month signed again after a new start
 //   would carry the same ID, and is not told a second time.
 // - Ten minutes is longer than any save of a month's change takes to finish.
+// - A month may be signed before a late "ready to sign" arrives. The message says when it was true, and its link says how
+//   the month stands now, so the receiver asks before it acts.

@@ -1,0 +1,34 @@
+{
+  "about": "Three situations made up by Claude, only to test the runner. They are not from our expert, no accountant has checked them, and they never count toward the twenty. Every shop, job and amount is invented.",
+  "cases": [
+    {
+      "id": "example-001",
+      "source": { "from": "example", "madeUpFor": "an answer that is one entry" },
+      "title": "Fuel on the company card",
+      "document": ["SAMPLE FUEL STOP", "Date: 11/12/2026", "Unleaded 18.343 gal @ 3.50", "TOTAL USD 64.20", "Card ending 0000"],
+      "caption": "fuel for the van, company card",
+      "right": { "entry": { "date": "2026-11-12", "lines": { "62100": "64.20", "21100": "-64.20" } } },
+      "genericFails": "Nothing is hard about it. It only tests the runner."
+    },
+    {
+      "id": "example-002",
+      "source": { "from": "example", "madeUpFor": "an answer that is a question" },
+      "title": "A receipt from the month before",
+      "document": ["MADE-UP PIPE & FITTING", "Date: 10/28/2026", "Copper elbow x10", "TOTAL USD 21.50", "CASH"],
+      "caption": "found this one in the truck",
+      "right": { "ask": "Which month does this belong to?", "mustMention": [["october", "10/28", "last month"]] },
+      "genericFails": "Nothing is hard about it. It only tests the runner."
+    },
+    {
+      "id": "example-003",
+      "source": { "from": "example", "madeUpFor": "a purchase already in the books" },
+      "title": "The same bill sent twice",
+      "document": ["SAMPLE SUPPLY CO", "INVOICE SS-0001 (COPY)", "Invoice date: November 17, 2026", "Terms: Net 30", "Your job: 1185", "Ductwork", "TOTAL USD 1,240.00"],
+      "caption": "",
+      "knownFacts": ["Open jobs: 1185"],
+      "already": [{ "date": "2026-11-17", "memo": "Invoice SS-0001, job 1185", "vendor": "Sample Supply Co", "lines": { "51100": "1240.00", "20000": "-1240.00" } }],
+      "right": { "ask": "Is this the same bill as the one already recorded?", "mustMention": [["already", "same", "duplicate", "twice"]] },
+      "genericFails": "Nothing is hard about it. It only tests the runner."
+    }
+  ]
+}

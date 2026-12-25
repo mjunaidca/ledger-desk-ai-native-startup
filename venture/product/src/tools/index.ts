@@ -60,6 +60,11 @@ export interface Fact {
   decision?: "approve" | "sign";
   /** Set on a refusal the AI may still put right: the person hears it only when no draft and no question came after it. */
   unlessLater?: boolean;
+  /**
+   * Step 45: what the worker looked up on its way, not what it did. When it finishes a document after this, "for_itself"
+   * (a rule it read) is left out of the reply, and "how_it_stood" (the month before that document) is told as that.
+   */
+  lookedUp?: "for_itself" | "how_it_stood";
 }
 export interface ToolResult {
   /** What the model reads. */
@@ -402,7 +407,7 @@ export const whatNeedsMeTool = define({
     const month: MonthView = capLists({ view: "month", clientId: args.clientId, month: args.month, stage: stage(proposals, workpapers, Boolean(brief), next, ended), ...(next ? { next: next.say } : {}), land: landOn(roles, r.view.counts), roles: [...roles], totalsOnly: counts, asOf: ctx.now().toISOString(), links: 0, ...r.view });
     // Our own chat has no screen. In another company's AI app the month may also show as a screen, which already says all of it.
     const onScreen = ctx.viaApp ? { next: "If the person can see Ledger Desk's month screen for this month, it already shows all of this: say only where the month stands, in one line. If not, give them the list." } : {};
-    if (counts) return { text: `${stands}\n${r.say}`, facts: [{ kind: "note", say: `${stands}\n${r.say}` }], month, ...onScreen };
+    if (counts) return { text: `${stands}\n${r.say}`, facts: [{ kind: "note", say: `${stands}\n${r.say}`, lookedUp: "how_it_stood" }], month, ...onScreen };
     const links = may(roles, "approval_links") ? await openLinks(ctx, args, proposals) : [];
     const sign = may(roles, "sign") ? await ctx.signLink?.(args.clientId, args.month) : null;
     if (sign) links.push(await theirsOnly(ctx, { kind: "note", say: "The proved balances wait for the reviewer's signature on the approval page.", link: sign, decision: "sign" }));
@@ -410,7 +415,7 @@ export const whatNeedsMeTool = define({
     // Said in code, so the model cannot turn "drafted" into "sent for approval".
     const unsent = (!next || state === "waiting_approval" || state === "waiting_signature") && may(roles, "approval_links") && !links.some((l) => l.kind === "waiting_approval") && proposals.some((p) => p.state === "PENDING_APPROVAL");
     const say = `${stands}\n${r.say}${unsent ? "\n\nNo approval link is open here: the reviewer has not been asked yet, or was asked in another conversation." : ""}`;
-    return { text: `${say}${ctx.viaApp ? "" : caseFileText(brief)}`, facts: [{ kind: "note", say }, ...links], month, ...onScreen };
+    return { text: `${say}${ctx.viaApp ? "" : caseFileText(brief)}`, facts: [{ kind: "note", say, lookedUp: "how_it_stood" }, ...links], month, ...onScreen };
   },
 });
 

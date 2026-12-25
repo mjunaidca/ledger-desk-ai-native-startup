@@ -68,7 +68,7 @@ const shot = async (page, name) => { if (shots) await page.screenshot({ path: jo
   await shot(page, "owner-key-made");
   await page.getByRole("button", { name: "I have copied it" }).click();
   check("then it is gone from the page", !(await page.content()).includes("ldk_"));
-  await page.getByLabel("Tell a program when a client's month is signed").fill("https://program.example/ledger");
+  await page.getByLabel("Tell a program about your clients' months").fill("https://program.example/ledger");
   await page.getByRole("button", { name: "Add this address" }).click();
   check("an address is added and its signing secret shown once", await page.getByLabel("the signing secret of this address").inputValue({ timeout: 5000 }).then(Boolean, () => false));
   await page.getByRole("button", { name: "Cancel month-end script" }).click();

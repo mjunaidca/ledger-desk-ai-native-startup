@@ -95,7 +95,7 @@ The records login has no right to read these tables. There is no row-level rule 
 | Public API | The company key |
 | Approval and signing links | The signed link, checked again in the database |
 | WhatsApp and Telegram | The sender's linked number |
-| Our own `close.ready` message going out | The firm's coordinator holds the address |
+| Our own `close.ready` and `month.ready_to_sign` messages going out | The firm's coordinator holds the address |
 
 ## 6. Copies outside our control
 
@@ -112,8 +112,9 @@ The records login has no right to read these tables. There is no row-level rule 
 
 ## 7. A client's own connections
 
-- **The books:** a client is read through the adapter its own settings name: our own ledger, or a spreadsheet export. No adapter today holds a client's sign-in to an outside system. QuickBooks waits for step 45.
+- **The books:** a client is read through the adapter its own settings name: our own ledger, or a spreadsheet export. Since step 45 the QuickBooks adapter can hold a client's sign-in, sealed as below. It is switched off, and no real company is connected.
 - **Sign-ins to outside systems (step 30, ready before they are needed):** the table `door_client_connections`, one row per firm, client and system, under the firm's wall. The secret is sealed with the Worker's key `CONNECTIONS_KEY`, and the seal names the firm, client and system, so a sealed secret copied into another row does not open (`src/dsor/connections.ts`). A worker finds it only from its assignment. No row exists yet.
+- **Who holds an outside company (step 45, `src/dsor/one-firm.sql`, not on staging or production yet):** the table `door_company_claims`, one row per connected company: a fingerprint of the company, the firm, the client, who connected it and when. Behind the firm's wall. Its key has no firm in it, so a second firm is refused without seeing the first. Freed when the firm disconnects, and in the deletion plan.
 - **Messaging:** one Telegram bot for everyone; the linked number says which firm. This is ours, not a client's connection.
 - **Webhooks:** each firm has its own address and signing secret, in its own coordinator.
 
@@ -123,7 +124,7 @@ The records login has no right to read these tables. There is no row-level rule 
 2. Sign-in's person tables: keyed by person, so a leaving firm must not delete a person who also works for another firm.
 3. Worker logs and the AI Gateway log: no deletion by firm.
 4. Backup files: every firm in one file, with no end date.
-5. A client's own sign-in to an outside system: none exists yet, so the wall can only be tested with a made-up connection until step 45.
+5. A client's own sign-in to an outside system: none exists yet. Step 45's cross-tenant tests use made-up companies in our own fake of QuickBooks. The runs in Intuit's sandbox use one company, so they don't test one client against another.
 
 ## 9. Which test covers each store (step 30)
 
@@ -136,7 +137,7 @@ The records login has no right to read these tables. There is no row-level rule 
 | `FirmCoordinator` (webhooks, assignments, usage, links) | `test/cross-tenant/coordinator.test.ts`: every public method, called in another firm's name, refuses | `test/deletion/cloud.test.ts` |
 | Worker logs | `files-and-logs.test.ts`: a client's figures never reach a log line | They run out (section 4) |
 | AI Gateway log | No question or answer is sent to it (step 29's gateway test) | They run out, length not checked yet |
-| A client's own connections | `test/cross-tenant/connections.test.ts` and `test/native/connections.node.ts` | In the deletion plan, `door_client_connections` |
+| A client's own connections | `test/cross-tenant/connections.test.ts`, `test/native/connections.node.ts` and `test/native/quickbooks-turns.node.ts` (one company, one firm) | In the deletion plan, `door_client_connections` and `door_company_claims` |
 | The AI fooled by a document | `test/cross-tenant/injected-invoice.test.ts`: twelve tools called with the other firm's IDs, every one refused | Not a store |
 
 **The privacy filter (step 31) keeps nothing.** It reads one text at a time in memory and logs only an error's name. We chose to hide details for good, so there is no table of real values to wall, delete or let run out.

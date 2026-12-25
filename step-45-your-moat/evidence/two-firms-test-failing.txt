@@ -1,0 +1,41 @@
+Step 45, 25 December 2026: the guard "one company, one firm" taken out on purpose, and its test failing.
+Taken out: in src/dsor/one-firm.sql, "company text PRIMARY KEY" became "company text NOT NULL". Then, from venture/product:
+npx vitest run --config vitest.native.config.ts test/native/quickbooks-turns.node.ts -t "two firms given"
+Both firms got the company (true, true). With the guard back, one does. Made-up firms and companies only.
+
+ RUN  v4.1.12 venture/product
+
+ ❯ test/native/quickbooks-turns.node.ts (7 tests | 1 failed | 6 skipped) 207ms
+     × two firms given one company at the same moment: one gets it, ten times out of ten, and only its connection is kept 205ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/native/quickbooks-turns.node.ts > a client's QuickBooks connection in Postgres > two firms given one company at the same moment: one gets it, ten times out of ten, and only its connection is kept
+AssertionError: expected [ true, true ] to deeply equal [ false, true ]
+
+- Expected
++ Received
+
+  [
+-   false,
++   true,
+    true,
+  ]
+
+ ❯ test/native/quickbooks-turns.node.ts:75:41
+     73|       const firms = i % 2 ? ["firm-a", "firm-b"] : ["firm-b", "firm-a"…
+     74|       const r = await Promise.all(firms.map((firmId) => keepConnection…
+     75|       expect(r.map((x) => x.ok).sort()).toEqual([false, true]);
+       |                                         ^
+     76|       expect(r.find((x) => !x.ok)).toMatchObject({ why: expect.stringC…
+     77|       expect((await w.d.ownerPool.query("SELECT count(*)::int AS n FRO…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 skipped (7)
+   Start at  02:33:08
+   Duration  1.20s (transform 223ms, setup 0ms, import 285ms, tests 207ms, environment 0ms)
+
+Assumed by Claude: None.

@@ -5,7 +5,8 @@
 //   GET  /api/v1/keys               the firm's keys (never a key or its hash), its clients, and the passkey request
 //   POST /api/v1/keys               makes one; the answer is the only time it is shown
 //   POST /api/v1/keys/:id/cancel
-//   GET  /api/v1/webhooks           POST adds one (its secret is shown once); POST /:id/remove
+//   GET  /api/v1/webhooks           POST adds one (its secret is shown once); POST /:id/remove. Step 45: with event
+//                                   "month.ready_to_sign" and clientIds, an address for those clients' accountant
 //   GET  /api/v1/worker             the worker's state; POST pauses it or lets it go on
 import { may } from "../auth/roles";
 import type { StepUp } from "../auth/step-up";
@@ -14,7 +15,7 @@ import type { Position } from "../mcp/events";
 import { sign, validUrl } from "../mcp/webhooks";
 import type { ApiKeys } from "../platform/api-keys";
 import type { Decision, Lifecycle, Place } from "../platform/types";
-import type { ReadyHook } from "../platform/webhook";
+import { MOST_CLIENTS_TOLD, READY_TO_SIGN, type ReadyHook } from "../platform/webhook";
 import type { FirmRole } from "../auth/roles";
 
 export const makeKeyPurpose = (firmId: string) => `make-company-key:${firmId}`;
@@ -110,7 +111,7 @@ export function companyApi(d: CompanyApiDeps): { handle(request: Request): Promi
       }
 
       const hooks = d.hooks(caller.firmId);
-      if (get) return json(200, { webhooks: (await hooks.list()).map((h) => ({ id: h.id, url: h.url, event: "close.ready", madeAt: h.madeAt })) });
+      if (get) return json(200, { webhooks: (await hooks.list()).map((h) => ({ id: h.id, url: h.url, event: h.tells?.event ?? "close.ready", ...(h.tells ? { clientIds: h.tells.clientIds } : {}), madeAt: h.madeAt })) });
       if (id) {
         const gone = (await hooks.list()).find((h) => h.id === id);
         if (!gone) return refuse(404, "Your firm has no such address.");
@@ -118,13 +119,19 @@ export function companyApi(d: CompanyApiDeps): { handle(request: Request): Promi
         await d.noted(caller.firmId, caller.userId, "webhook_removed", hostOf(gone.url));
         return json(200, { removed: true });
       }
-      const { url } = await bodyOf(request);
+      const { url, event = "close.ready", clientIds } = await bodyOf(request);
+      let tells: ReadyHook["tells"];
+      if (event === READY_TO_SIGN) {
+        const ours = new Set(await d.clients(caller.firmId));
+        if (!Array.isArray(clientIds) || !clientIds.length || clientIds.length > MOST_CLIENTS_TOLD || !clientIds.every((c) => typeof c === "string" && ours.has(c))) return refuse(400, "Name the clients this address may hear about, each one of your firm's. Nothing was added.");
+        tells = { event, clientIds: [...new Set(clientIds as string[])] };
+      } else if (event !== "close.ready" || clientIds !== undefined) return refuse(400, `An address hears close.ready for every client, or ${READY_TO_SIGN} for the clients you name. Nothing was added.`);
       if (!validUrl(url, d.origin)) return refuse(400, "Give a public https address of your own. Nothing was added.");
       if ((await hooks.list()).length >= MOST_HOOKS) return refuse(409, `A firm may have ${MOST_HOOKS} addresses. Remove one first.`);
       const secret = `whsec_${btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(32))))}`;
       if (!(await answers(d, url, secret))) return refuse(400, 'This address did not answer our check. It must answer our post {"type":"verification","challenge":"..."} with the same challenge. Nothing was added.');
       const start = await d.newest(caller.firmId);
-      const hook: ReadyHook = { id: crypto.randomUUID(), url, secret, by: caller.userId, madeAt: new Date(d.now()).toISOString(), after: start, start };
+      const hook: ReadyHook = { id: crypto.randomUUID(), url, secret, by: caller.userId, madeAt: new Date(d.now()).toISOString(), after: start, start, ...(tells ? { tells } : {}) };
       try {
         await d.noted(caller.firmId, caller.userId, "webhook_added", hostOf(url));
       } catch {

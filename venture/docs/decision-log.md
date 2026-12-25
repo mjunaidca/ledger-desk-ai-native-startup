@@ -995,3 +995,16 @@ Assumed by Claude (10 December 2026, about 15:36 UTC, the five step 12 rows date
 
 - My words in the first row have their spelling fixed only; the originals are in the project chat of 25 December 2026.
 - The step's main decision is the typed tool, and the budget and canary numbers are separate decisions of the founder.
+
+## Step 45: your moat (25 December 2026)
+
+| Date | Decision | Options considered | Who decided | Why | Evidence | What would change it |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-25 | One QuickBooks company can be connected by only one accounting firm at a time. A client that changes firms disconnects the old one first | Allow two firms on one company; block it (chosen) | Me, from two options worded by Claude | "Block makes sense as at one time will be one company working on something?" | `venture/product/test/native/quickbooks-turns.node.ts` (two firms at the same moment) and `step-45-your-moat/evidence/two-firms-test-failing.txt` (the same test with the guard taken out). Made-up companies only | Not given yet |
+| 2026-12-25 | Step 45's main decision: build the hard cases first, then the reviewers' corrections | A the hard cases; B corrections from real firms; C connections to firms' tools; D personal relationships. First pick "a, d, c", read as A first. Claude argued for B: corrections come from real use, while a rival can pay reviewers to write cases | Me | "a and b both makes sense sequentially". My reasons for A, picked from options Claude wrote: we can start now, without a customer; and it shows whether we really beat plain Claude or ChatGPT | None yet: 0 of 20 real cases, 0 firms | A plain model does as well as our worker on the cases; or a first firm starts, and its corrections come sooner than the cases |
+| 2026-12-25 | An AI plays the expert for the hard cases, in a separate project, and a separate AI checks each one | Wait for the expert's 20 real cases; or this | Me | "that ai simluation is your ai expert data to use" | The cases are labelled and counted apart. The real count stays 0 of 20, so this part of the step is not met | A real expert confirms cases they have met |
+
+### Assumed by Claude (step 45)
+
+- The spelling in the quoted reasons was corrected ("ons ometing" to "on something", "sewunrltlly" to "sequentially"). No other word of those was changed.
+- "What would change it" for the main decision and the AI expert is Claude's wording, for the founder to change.

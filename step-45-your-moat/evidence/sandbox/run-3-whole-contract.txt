@@ -1,0 +1,34 @@
+
+ RUN  v4.1.12 <folder>/venture/product
+
+stdout | test/quickbooks/sandbox.whole.ts
+The four sandbox settings are there.
+
+ ✓ test/quickbooks/sandbox.whole.ts > the shared ledger contract, against Intuit's sandbox > answers every check of the shared contract, and no other 2ms
+ ✓ test/quickbooks/sandbox.whole.ts > the shared ledger contract, against Intuit's sandbox > says its own name and whether it can post 6504ms
+ ✓ test/quickbooks/sandbox.whole.ts > the shared ledger contract, against Intuit's sandbox > the trial balance returns every account with exact decimals and sums to zero 3138ms
+ ✓ test/quickbooks/sandbox.whole.ts > the shared ledger contract, against Intuit's sandbox > every read carries the adapter's name, the time observed and a fingerprint 4799ms
+ ✓ test/quickbooks/sandbox.whole.ts > the shared ledger contract, against Intuit's sandbox > the same books read twice give the same fingerprint 3294ms
+ ↓ test/quickbooks/sandbox.whole.ts > the shared ledger contract, against Intuit's sandbox > different books give a different fingerprint 1ms [NOT SHOWN: needs two clients with a QuickBooks company each, and this run may use one company only]
+ ✓ test/quickbooks/sandbox.whole.ts > the shared ledger contract, against Intuit's sandbox > ledger lines can be read for the month and narrowed to one account 6557ms
+ ✓ test/quickbooks/sandbox.whole.ts > the shared ledger contract, against Intuit's sandbox > the aging lists return each party with an exact amount and an age in days 3671ms
+ ✓ test/quickbooks/sandbox.whole.ts > the shared ledger contract, against Intuit's sandbox > books that were never loaded are NOT_FOUND, with nothing about any other books in the message 1ms
+ ↓ test/quickbooks/sandbox.whole.ts > the shared ledger contract, against Intuit's sandbox > TENANT: one client's read never returns another client's lines 0ms [NOT SHOWN: needs two clients with a QuickBooks company each, and this run may use one company only]
+ ✓ test/quickbooks/sandbox.whole.ts > the shared ledger contract, against Intuit's sandbox > TENANT: the same client ID under another firm reaches nothing 1195ms
+ ✓ test/quickbooks/sandbox.whole.ts > the shared ledger contract, against Intuit's sandbox > a balanced entry posts, can be found by its key, and moves the balances it names 9395ms
+ ✓ test/quickbooks/sandbox.whole.ts > the shared ledger contract, against Intuit's sandbox > the same key again returns the first entry and posts nothing more 6319ms
+ ✓ test/quickbooks/sandbox.whole.ts > the shared ledger contract, against Intuit's sandbox > an entry whose lines do not sum to zero is refused as UNBALANCED and changes nothing 7475ms
+ ✓ test/quickbooks/sandbox.whole.ts > the shared ledger contract, against Intuit's sandbox > a key that was never used finds nothing 1015ms
+ ↓ test/quickbooks/sandbox.whole.ts > the shared ledger contract, against Intuit's sandbox > TENANT: a key used for one client finds nothing when asked through another client 0ms [NOT SHOWN: needs two clients with a QuickBooks company each, and this run may use one company only]
+ ↓ test/quickbooks/sandbox.whole.ts > the shared ledger contract, against Intuit's sandbox > TENANT: a post to one client leaves the other client's books untouched 0ms [NOT SHOWN: needs two clients with a QuickBooks company each, and this run may use one company only]
+ ✓ test/quickbooks/sandbox.whole.ts > the shared ledger contract, against Intuit's sandbox > a document can be attached and gets an ID 509ms
+stdout | test/quickbooks/sandbox.whole.ts > the shared ledger contract, against Intuit's sandbox
+SANDBOXWHOLE {"rehearsal":false,"month":"2026-12","company":"Sandbox Company US b6a6","accounts":89,"assetAccountsCompared":10,"linesInMonth":18,"journalLinesCompared":4,"receivable":{"rows":20,"openDocuments":20},"payable":{"rows":5,"openDocuments":5},"leftByAnEarlierRun":null,"entry":"147","takenBackBy":"148","ourRowsStillInWhoIsOwed":0,"checks":17,"notShown":4}
+
+ ✓ test/quickbooks/sandbox.whole.ts > the shared ledger contract, against Intuit's sandbox > afterwards: the entry is taken back, and every balance is what it was 7270ms
+
+ Test Files  1 passed (1)
+      Tests  15 passed | 4 skipped (19)
+   Start at  15:23:29
+   Duration  61.43s (transform 103ms, setup 0ms, import 137ms, tests 61.15s, environment 0ms)
+

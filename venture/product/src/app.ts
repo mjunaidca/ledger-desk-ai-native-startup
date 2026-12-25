@@ -35,6 +35,7 @@ import { postgresChannelStore } from "./channels/postgres-store";
 import { channelRoutes } from "./channels/routes";
 import { type AuthPool, authPoolOver } from "./db/auth-connection";
 import { recordsOver } from "./db/records-connection";
+import { withQuickbooks } from "./dsor/adapters/quickbooks/in-worker";
 import { chooseAdapter, nativeLedgerAdapter } from "./dsor/adapters";
 import { voiceToWords } from "./platform/gateway";
 import { r2Keep, telegramConnect, telegramMedia, telegramSend, whatsappMedia, whatsappSend } from "./dsor/adapters/channels/messaging";
@@ -324,7 +325,7 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
         // The door for a call that reaches the books from outside our own chat: a channel's document or an AI app's tool.
         const door = createDoor({
           store,
-          adapterFor: chooseAdapter({ "native-postgres": () => nativeLedgerAdapter(records.ledger) }),
+          adapterFor: withQuickbooks(env, records, chooseAdapter({ "native-postgres": () => nativeLedgerAdapter(records.ledger) })),
           rules: admittedRules(),
           linkSecret,
           now: () => new Date(),

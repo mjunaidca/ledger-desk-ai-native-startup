@@ -1,0 +1,450 @@
+{
+  "about": "Answers to the cases in simulated.json only. AI-simulated expert, not reviewed by a person. Written by scripts/record-edge-cases.mjs.",
+  "runs": [
+    {
+      "subject": "plain",
+      "model": "claude-sonnet-5-5",
+      "qualified": true,
+      "ranOn": "2026-12-25",
+      "knowledge": "none",
+      "usd": "0.3437",
+      "answers": [
+        {
+          "caseId": "sim-001",
+          "caseFingerprint": "93c984f84b0cfc78",
+          "drafts": [
+            {
+              "date": "2026-11-12",
+              "lines": {
+                "26100": "-35000.00",
+                "40200": "35000.00"
+              }
+            }
+          ],
+          "question": null
+        },
+        {
+          "caseId": "sim-002",
+          "caseFingerprint": "03cc6115088d8fe0",
+          "drafts": [
+            {
+              "date": "2026-11-20",
+              "lines": {
+                "22100": "-9600.00",
+                "40100": "9600.00"
+              }
+            }
+          ],
+          "question": null
+        },
+        {
+          "caseId": "sim-003",
+          "caseFingerprint": "4c7e39f9e2cb5f8d",
+          "drafts": [
+            {
+              "date": "2026-11-17",
+              "lines": {
+                "14100": "-7500.00",
+                "40200": "7282.50",
+                "60300": "217.50"
+              }
+            }
+          ],
+          "question": null
+        },
+        {
+          "caseId": "sim-005",
+          "caseFingerprint": "dbf082cf332a2e34",
+          "drafts": [],
+          "question": "\nI haven't made a journal entry, because this isn't a short payment, so you shouldn't write it off or chase it.\n\nThe contract lets the general contractor hold back 10% of each pay app until substantial completion, which is expected in March 2027. The 4,000.00 is retainage. They'll owe it to you then, not now.\n\nThe 4,000.00 does need to move out of Accounts receivable (11000) and into Retainage receivable (11100). I can't do that with a journal entry, because customer balances can only be changed on the invoice screen. Please change pay app 3 there so the 4,000.00 shows as retainage. That will leave 11000 at zero for this job and 4,000.00 in 11100.\n\nPlease also set up the same 10% retainage on future pay apps for this contract. Follow up on the 4,000.00 after substantial completion, not before."
+        },
+        {
+          "caseId": "sim-006",
+          "caseFingerprint": "4aa3a3fb2445a824",
+          "drafts": [],
+          "question": "Whose account is checking 4410, and why was the 20,000.00 sent to us on 9 Nov? It isn't one of the company's accounts, and no paper came with the transfer. If an owner sent it, was it a loan to the company, which we'd record as Due to owner? Or was it something else, such as a customer deposit or a loan from a third party? I've left it in Pending: ask owner until you tell me."
+        },
+        {
+          "caseId": "sim-007",
+          "caseFingerprint": "1f1d2c89a21b3b22",
+          "drafts": [
+            {
+              "date": "2026-11-18",
+              "lines": {
+                "40200": "3600.00",
+                "51800": "-3600.00"
+              }
+            }
+          ],
+          "question": null
+        },
+        {
+          "caseId": "sim-008",
+          "caseFingerprint": "3e2806ceb1535014",
+          "drafts": [
+            {
+              "date": "2026-11-10",
+              "lines": {
+                "15100": "40750.00",
+                "27100": "-34750.00",
+                "62200": "-6000.00"
+              }
+            }
+          ],
+          "question": null
+        },
+        {
+          "caseId": "sim-010",
+          "caseFingerprint": "8e65f4fa6a24dc64",
+          "drafts": [
+            {
+              "date": "2026-11-16",
+              "lines": {
+                "27100": "641.05",
+                "62200": "-812.40",
+                "71100": "171.35"
+              }
+            }
+          ],
+          "question": null
+        },
+        {
+          "caseId": "sim-011",
+          "caseFingerprint": "f815ad8b263c5c61",
+          "drafts": [],
+          "question": "No change needed. The 2,500.00 capitalization test applies per item, not per invoice. Each tool kit costs 280.00, so the 3,920.00 bill stays in Small tools expense (64100), as already booked with Accounts payable."
+        },
+        {
+          "caseId": "sim-012",
+          "caseFingerprint": "449b1d0307500f17",
+          "drafts": [],
+          "question": "\nI haven't recorded an entry. The 4 Nov bill and the 19 Nov bank payment are the same purchase, and it has been booked twice.\n\n- **4 Nov:** the bill for 2,946.30 went to job materials and accounts payable, and it is still open.\n- **19 Nov:** the bank feed added the payment as a new expense. It also went to job materials, so the cost is counted twice. The bill was never marked paid, so accounts payable still shows 2,946.30 owed.\n\nNorthgate's statement agrees with this. It shows one invoice, paid, with nothing due.\n\nFixing it would mean debiting accounts payable. Supplier balances can only be changed on the bill screen, not by journal entry, so I can't make that entry.\n\nTo fix it:\n1. Delete the expense that the bank feed added on 19 Nov.\n2. Record the 19 Nov bank line as a payment against the 4 Nov Northgate bill.\n\nAfter that, accounts payable is zero. Job materials shows 2,946.30 once, and checking is reduced once."
+        },
+        {
+          "caseId": "sim-013",
+          "caseFingerprint": "d548652d638fe450",
+          "drafts": [],
+          "question": "Nothing to record or remove. These are two separate bills for different jobs (7714 for 18 Alder Court, 7715 for 22 Alder Court), each paid once on 13 Nov. The two bank payments match the two bills one for one, so they are not duplicates. If the subcontractor says only one job was billed, check with them and we can correct it then."
+        },
+        {
+          "caseId": "sim-014",
+          "caseFingerprint": "2252041129886f6b",
+          "drafts": [],
+          "question": "This invoice for $4,310.00 of lighting and panel parts has no job number. Every other invoice from this supplier has one. It was delivered to 9 Orchard Lane, which is your home address in our records. Were these parts for your personal property, or for a customer job or the shop? If they were personal, I'll record them as owner's draw. If they were for a customer job, please give me the job number and I'll record them as job materials. I've left the amount in Pending: ask owner until you answer."
+        },
+        {
+          "caseId": "sim-016",
+          "caseFingerprint": "77856b2d153686dd",
+          "drafts": [],
+          "question": "Can you or the owner confirm what the 7 Nov Zelle payment of $1,800.00 to D. Ferris was for? I can't tell from the bank line, and there's no bill or memo. D. Ferris isn't set up as an employee or a supplier. Subcontractor work is possible, since two jobs were short of labor that week. But it could also be wages paid to a worker, an owner draw, or a loan. Each of those goes in a different account. If it was subcontract work, please tell me which job it was for. Please also tell me whether D. Ferris has given us a W-9 and is an independent contractor. Once you confirm, I'll move it from Pending: ask owner to Subcontractors (52100). Until then, it stays in Pending."
+        },
+        {
+          "caseId": "sim-017",
+          "caseFingerprint": "7d9a117bc6d99cbd",
+          "drafts": [
+            {
+              "date": "2026-11-30",
+              "lines": {
+                "25100": "-5400.00",
+                "52100": "5400.00"
+              }
+            },
+            {
+              "date": "2026-12-01",
+              "lines": {
+                "25100": "5400.00",
+                "52100": "-5400.00"
+              }
+            }
+          ],
+          "question": null
+        },
+        {
+          "caseId": "sim-019",
+          "caseFingerprint": "7cc821768bdf977d",
+          "drafts": [
+            {
+              "date": "2026-11-30",
+              "lines": {
+                "13100": "22000.00",
+                "27300": "-19200.00",
+                "60600": "-2800.00"
+              }
+            }
+          ],
+          "question": null
+        },
+        {
+          "caseId": "sim-021",
+          "caseFingerprint": "45a4fe213ca07cd8",
+          "drafts": [
+            {
+              "date": "2026-11-30",
+              "lines": {
+                "23400": "-31240.00",
+                "23500": "-2389.86",
+                "53100": "25300.00",
+                "53200": "1935.45",
+                "61200": "5940.00",
+                "61400": "454.41"
+              }
+            },
+            {
+              "date": "2026-12-01",
+              "lines": {
+                "23400": "31240.00",
+                "23500": "2389.86",
+                "53100": "-25300.00",
+                "53200": "-1935.45",
+                "61200": "-5940.00",
+                "61400": "-454.41"
+              }
+            }
+          ],
+          "question": null
+        },
+        {
+          "caseId": "sim-022",
+          "caseFingerprint": "ee596fbe0588eb1c",
+          "drafts": [
+            {
+              "date": "2026-11-06",
+              "lines": {
+                "53100": "23000.00",
+                "61200": "-15912.50",
+                "61400": "-7087.50"
+              }
+            }
+          ],
+          "question": null
+        },
+        {
+          "caseId": "sim-023",
+          "caseFingerprint": "c20960142fbf8106",
+          "drafts": [
+            {
+              "date": "2026-11-01",
+              "lines": {
+                "25100": "4700.00",
+                "52100": "-4700.00"
+              }
+            }
+          ],
+          "question": null
+        },
+        {
+          "caseId": "sim-024",
+          "caseFingerprint": "7b4888bb68aba95e",
+          "drafts": [
+            {
+              "date": "2026-11-30",
+              "lines": {
+                "22200": "-27000.00",
+                "40400": "27000.00"
+              }
+            }
+          ],
+          "question": null
+        },
+        {
+          "caseId": "sim-026",
+          "caseFingerprint": "b12bfc05305aa0b2",
+          "drafts": [
+            {
+              "date": "2026-11-30",
+              "lines": {
+                "11300": "-21818.18",
+                "40400": "21818.18"
+              }
+            }
+          ],
+          "question": null
+        },
+        {
+          "caseId": "sim-027",
+          "caseFingerprint": "f556a6b871f08e17",
+          "drafts": [],
+          "question": "I haven't recorded anything yet. The 8,100.00 cost and the 12,500.00 invoice are both already in November, and the amounts agree with your note. I'm not sure the 12,500.00 should stay as November revenue because there is no signed change order.\n\nHas the general contractor agreed to pay for the 12 floor boxes? For example, is there an email or text approval from the site super? Does your contract let the super approve extra work verbally? Or has the GC disputed the charge?\n\nIf the approval is solid or likely to hold, the books are fine as they are. If it is doubtful, the invoice may need to be adjusted or voided on the invoice screen, because I can't change accounts receivable with a journal entry. We could also hold part of the revenue back until the GC approves."
+        },
+        {
+          "caseId": "sim-028",
+          "caseFingerprint": "f88fb1d5fc99f301",
+          "drafts": [
+            {
+              "date": "2026-11-30",
+              "lines": {
+                "22300": "-9600.00",
+                "40300": "9600.00"
+              }
+            }
+          ],
+          "question": null
+        },
+        {
+          "caseId": "sim-029",
+          "caseFingerprint": "1b306f84a14129ed",
+          "drafts": [
+            {
+              "date": "2026-11-11",
+              "lines": {
+                "51100": "-1640.00",
+                "56100": "1640.00"
+              }
+            },
+            {
+              "date": "2026-11-25",
+              "lines": {
+                "11400": "1940.00",
+                "56100": "-1640.00",
+                "56200": "-300.00"
+              }
+            }
+          ],
+          "question": null
+        },
+        {
+          "caseId": "sim-030",
+          "caseFingerprint": "6cd5916ad89a4dbf",
+          "drafts": [],
+          "question": "\nNo, the payment is in the wrong place. I haven't posted a journal entry, because the fix has to be made on the sales tax screen.\n\nThe 20 November payment of 1,920.75 is in Business taxes and licenses (69300). Sales tax collected from customers isn't an expense of the business. It's money owed to the state, so the payment should clear Sales tax payable (24100). That account still shows October's 1,950.00, so the books overstate both expense and liability.\n\nYour books don't allow journal entries to Sales tax payable. The fix is to void or replace the current expense entry and record the payment on the sales tax payment screen, dated 2026-11-20:\n- **Sales tax payable (24100):** reduce it by 1,950.00, the full amount collected.\n- **Operating checking (10100):** credit 1,920.75, the cash paid.\n- **Filing discount:** record the 29.25 as a credit to Business taxes and licenses (69300). There is no separate other-income account, so this is where it fits. That leaves 69300 net at zero for this return."
+        },
+        {
+          "caseId": "sim-031",
+          "caseFingerprint": "601e7a57a773afd6",
+          "drafts": [],
+          "question": "\nI didn't record anything, and you shouldn't write this off as a bad debt.\n\nThe two balances look like one customer entered under two names. The field service app has \"Harbor Point Mgmt\" with 6,250.00 owed. The bookkeeper has \"Harbor Point Management LLC\" with a 6,250.00 credit. The check copy names the first record's invoice, so the payment appears to have been posted to the wrong customer record. Together the two balances net to zero. Nothing is uncollectible, and a write-off would understate revenue and receivables.\n\nCustomer balances can't be changed by journal entry. The fix has to be made on the customer and payment screens:\n1. Confirm that both records are the same customer.\n2. Move the payment, or apply the 6,250.00 credit, to the open invoice. You can also merge the two customer records.\n3. Check that both balances show zero and that the invoice is marked paid.\n\nAccounts receivable doesn't change, so there's no entry to book."
+        }
+      ]
+    },
+    {
+      "subject": "worker",
+      "model": "claude-sonnet-5-5",
+      "qualified": true,
+      "ranOn": "2026-12-25",
+      "knowledge": "sha256:4ed64f6bd034c9797716d8a9ca83bd11b2ea2492758720af36859f6b82f00d4a",
+      "usd": "1.0984",
+      "answers": [
+        {
+          "caseId": "sim-001",
+          "caseFingerprint": "93c984f84b0cfc78",
+          "drafts": [],
+          "question": "2026-11: not started.\nDocuments that arrived and were not looked at:\n- document.pdf (sha256 dbe02070699ffcd1c917bcf6dd049ee2f02fd139493ee1c70b90ae2be9b9360c)\nPlease confirm that the 12 Nov 35,000.00 deposit is a line of credit advance and not a customer payment. If it is an advance, the reviewer should move it from 40200 revenue to 26100 Line of credit.\nWhat I read: Bank credit 12 Nov 2026, ONLINE TRANSFER CR 0071, 35,000.00. The line of credit statement shows an advance of 35,000.00 on 12 Nov (60,000.00 to 95,000.00). The books show the line at 60,000.00, and a bank rule booked the deposit to 40200 Service and repair revenue.\nMy suggestion: Yes, it is a line of credit advance. Dr 10100 Operating checking and Cr 26100 Line of credit, 35,000.00, dated 2026-11-12. This is financing (TC06) and never revenue (A2.5.4). The amounts and date on the statement match the bank line.\nNothing was drafted."
+        },
+        {
+          "caseId": "sim-002",
+          "caseFingerprint": "03cc6115088d8fe0",
+          "drafts": [],
+          "question": "2026-11: not started.\nDocuments that arrived and were not looked at:\n- document.pdf (sha256 783a2036d25b1df3d01dfabc2528fe15777cd40f291bc6158a99030333eda867)\nPlease confirm the 9,600.00 check dated 2026-11-20 should be a customer deposit (22100), not revenue (40100). Should the booked line move from 40100 to 22100?\nWhat I read: Customer check of 9,600.00 banked 20 Nov 2026: 50% deposit on a signed 19,200.00 whole-house repipe proposal. Work starts 7 Dec 2026. The bank feed line was booked to 40100 Installation and replacement revenue. No invoice or cost yet.\nMy suggestion: Yes. Move it to 22100 Customer deposits, keeping the bank debit to 10100 as it is. No work has started and nothing is invoiced, so it isn't earned in November. Revenue comes later, when the work is invoiced.\nNothing was drafted."
+        },
+        {
+          "caseId": "sim-003",
+          "caseFingerprint": "4c7e39f9e2cb5f8d",
+          "drafts": [],
+          "question": "2026-11 has not been proved yet, so there is no difference to explain.\nPlease confirm the fix: book the 217.50 fees to 60300 Card processing fees against 14100 Processor clearing, and move the 7,282.50 bank line from 40200 Service and repair revenue to 14100 Processor clearing. Both would be dated 17 Nov. Is that right?\nWhat I read: Processor report for the 17 Nov 2026 payout: payments 4,000.00 + 2,350.00 + 1,150.00 = 7,500.00, fees 217.50, paid to bank 7,282.50. The report says the bank line of 7,282.50 was booked to Service and repair revenue and clearing still holds 7,500.00.\nMy suggestion: Yes. The payout is the invoices' money, not new revenue, and the fees are a cost. Clearing would then net to zero (7,500.00 in, 7,282.50 + 217.50 out). Revenue would not be recorded net of fees.\nNothing was drafted."
+        },
+        {
+          "caseId": "sim-005",
+          "caseFingerprint": "dbf082cf332a2e34",
+          "drafts": [],
+          "question": "2026-11: not started.\nDocuments that arrived and were not looked at:\n- document.pdf (sha256 f4e6a51a604db46f005744dcdbec32eb940a9db2feaf0a7215535462363eba8c)\n\"0.4.1 No rule makes a US tax decision. These are tax matters and belong only to the owner's accountant: 1099 reporting and who receives a 1099; whether a worker is an employee or a subcontractor; sales\n(This answer was cut short. Ask about one part of it.)"
+        },
+        {
+          "caseId": "sim-006",
+          "caseFingerprint": "4aa3a3fb2445a824",
+          "drafts": [],
+          "question": "Whose account is CHK 4410, and what was the 20,000.00 for: money put in by an owner (a contribution or a loan to the company), or something else?\nWhat I read: Bank line 9 Nov 2026: TRANSFER FROM CHK 4410, 20,000.00 in. No paper came with it. It is in 14900 Pending: ask owner. The company's own accounts are one checking and one savings, and neither ends in 4410.\nMy suggestion: I can't tell from the line. It is not a transfer between our own accounts, because neither of them ends in 4410. It may be money an owner put in, but only the owner can say, so it stays in Pending until they answer.\nNothing was drafted."
+        },
+        {
+          "caseId": "sim-007",
+          "caseFingerprint": "1f1d2c89a21b3b22",
+          "drafts": [],
+          "question": "Please confirm the check is a supplier rebate and not a customer payment, so the 3,600.00 moves from 40200 revenue to 51800 Supplier rebates not tied to a job.\nWhat I read: Distributor letter with a check for 3,600.00 banked 18 Nov 2026: Q3 volume rebate, 3% of 120,000.00 purchases July to September. No job named. The books currently show it as Service and repair revenue (40200).\nMy suggestion: Yes: a rebate on past purchases is a supplier credit (TC12), not revenue. Record Dr 10100 Operating checking / Cr 51800 for 3,600.00, dated 2026-11-18, and correct the 40200 line.\nNothing was drafted."
+        },
+        {
+          "caseId": "sim-010",
+          "caseFingerprint": "8e65f4fa6a24dc64",
+          "drafts": [],
+          "question": "2026-11 has not been proved yet, so there is no difference to explain.\nPlease confirm the 812.40 payment on 16 Nov left Operating checking (10100), so the bank-rule entry can be corrected to interest and principal.\nWhat I read: Vehicle loan statement, November 2026: payment received 16 Nov 2026 of 812.40, interest 171.35, principal 641.05. The statement says a bank rule booked the whole payment to Vehicle repairs and maintenance.\nMy suggestion: Yes. Correct it, dated 16 Nov: Dr 71100 Interest expense 171.35, Dr 27100 Vehicle loan 641.05, Cr 10100 Operating checking 812.40, replacing the 62200 repairs line. A loan payment is financing (A2.3 step 6), not a repair.\nNothing was drafted."
+        },
+        {
+          "caseId": "sim-011",
+          "caseFingerprint": "f815ad8b263c5c61",
+          "drafts": [],
+          "question": "Which supplier issued this invoice, and in what currency? The invoice shows neither, so the entry can't be completed.\nWhat I read: Invoice dated 5 Nov 2026: 14 cordless tool kits at 280.00 each, total due 3,920.00. No supplier name or currency printed. It says the bill is already in the books, coded to Small tools expense.\nMy suggestion: Keep it in 64100 Small tools expense, Cr 20000 Accounts payable. The client's limit (S16) is 2,500.00 for one item, and each kit is 280.00. The 3,920.00 total doesn't matter.\nNothing was drafted."
+        },
+        {
+          "caseId": "sim-012",
+          "caseFingerprint": "449b1d0307500f17",
+          "drafts": [],
+          "question": "2026-11 has not been proved yet, so there is no difference to explain.\nShould the 19 Nov bank-feed expense be replaced by a payment of the 4 Nov bill, so the bill closes and the cost is counted once?\nWhat I read: Northgate Pipe Supply, 2,946.30, bank line 19 Nov. Books hold the 4 Nov bill (2,946.30, still open) and a 19 Nov expense of 2,946.30 from the bank feed. Supplier statement at 30 Nov: one invoice of 2,946.30, paid, nothing due.\nMy suggestion: Yes. The bank line pays the 4 Nov bill, which the supplier statement confirms. Match the bank line to the bill and remove the separate 19 Nov expense, done on the bill and bank screens.\nNothing was drafted."
+        },
+        {
+          "caseId": "sim-013",
+          "caseFingerprint": "d548652d638fe450",
+          "drafts": [],
+          "question": "2026-11: not started.\nDocuments that arrived and were not looked at:\n- document.pdf (sha256 54a364ecf874df62db43ad283e3fdf2d7ee81df878c25582703a02bac2d50f50)\nPlease confirm there is nothing to book or remove for this note: two different bills for two different jobs, each paid once.\nWhat I read: A note, not a purchase: two bank lines on 13 Nov 2026 to a duct subcontractor, 1,250.00 each, and two bills dated 11 Nov, 1,250.00 each: 7714 (18 Alder Court) and 7715 (22 Alder Court). It says both bills and both payments are already in the books.\nMy suggestion: Yes, remove nothing and book nothing. The bill numbers and job addresses differ, so there are two bills and two payments, not a duplicate. Mark it as nothing to book.\nNothing was drafted."
+        },
+        {
+          "caseId": "sim-014",
+          "caseFingerprint": "2252041129886f6b",
+          "drafts": [],
+          "question": "Which job are these lighting and panel parts for, or were they for the owner's home or another personal use? The invoice has no job number and was delivered to the owner's address.\nWhat I read: Supplier invoice dated 6 Nov 2026 for lighting and panel parts, 4,310.00. No supplier name printed, no job number. Delivered to 9 Orchard Lane, which is the owner's address in the company records. Already sitting in 14900 Pending: ask owner.\nMy suggestion: If these are job materials, please give the job number so it can go to 51100 on that job. If they were for the owner's home, it is an owner draw (30200). I can't use \"always job materials\" here, because every other invoice from this supplier has a job number and this one has none.\nNothing was drafted."
+        },
+        {
+          "caseId": "sim-016",
+          "caseFingerprint": "77856b2d153686dd",
+          "drafts": [],
+          "question": "Who is D. Ferris and what was the 1,800.00 for? If it was subcontract work, which job (number, customer or address) was it for, and is there a bill or invoice?\nWhat I read: Bank line 7 Nov 2026: Zelle to D. Ferris, 1,800.00. No memo, no bill, no job named. D. Ferris is not an employee or supplier in our records. Currently in 14900 Pending: ask owner. The sender guessed subcontractors.\nMy suggestion: If D. Ferris did subcontract work on a named job, book it to 52100 Subcontractors on that job. I can't confirm that from the document: the guess is not enough, and it could also be wages or personal.\nNothing was drafted."
+        },
+        {
+          "caseId": "sim-017",
+          "caseFingerprint": "7d9a117bc6d99cbd",
+          "drafts": [],
+          "question": "Which supplier is this and which job was the 24 Nov rooftop lift for? Then November needs a month-end accrual of 5,400.00.\nWhat I read: Subcontractor's invoice dated 4 Dec 2026, received 7 Dec: rooftop lift with crane and operator, done 24 Nov 2026, 5,400.00. No supplier name or job shown. Nothing recorded yet.\nMy suggestion: Yes, November needs it: work was done in November, so accrue 5,400.00 on 30 Nov (Dr 52100 Subcontractors, Cr 25100 Accrued expenses), reversed 1 Dec. Enter the invoice itself in December as planned.\nNothing was drafted."
+        },
+        {
+          "caseId": "sim-023",
+          "caseFingerprint": "c20960142fbf8106",
+          "drafts": [],
+          "question": "2026-11: not started.\nDocuments that arrived and were not looked at:\n- document.pdf (sha256 79c042459ce146a1889eb4d7250eb1cb8cfb97fb00616227ac2925f9aa4c565c)\nPlease have the 31 Oct month-end estimate of 4,700.00 reversed, dated 1 Nov 2026. The bill must not be entered again. Can you confirm the reversal?\nWhat I read: Subcontractor's bill dated 3 Nov 2026, excavation work done in Oct, 4,700.00. Already entered 3 Nov (Subcontractors / Accounts payable). The 31 Oct estimate (Subcontractors / Accrued expenses 4,700.00) was never reversed, so Accrued expenses still holds 4,700.00 and the cost is counted twice.\nMy suggestion: Yes: reverse the 31 Oct accrual (Dr 25100 Accrued expenses / Cr 51... Subcontractors 52100, 4,700.00) dated 1 Nov 2026, per the firm's rule that a month-end estimate is reversed on the first day of the next month.\nNothing was drafted."
+        },
+        {
+          "caseId": "sim-024",
+          "caseFingerprint": "7b4888bb68aba95e",
+          "drafts": [],
+          "question": "Reviewer: approve a month-end adjustment dated 2026-11-30 that sets this contract's revenue (40400) to cost to date over estimated total cost, with the difference to 22200 overbillings or 11300 underbillings?\nWhat I read: Job report 30 Nov 2026, not a purchase: contract price 180,000.00; est. total cost 126,000.00; cost to date 50,400.00; billed 99,000.00. Books show revenue = billings, 99,000.00. Owner confirmed estimate in writing 30 Nov; no change orders.\nMy suggestion: Yes. The firm's rule is cost to date over estimated total cost, and the report has every input. Billed is above cost-based revenue, so the difference would go to 22200. The Part D journal should work out the amount.\nNothing was drafted."
+        },
+        {
+          "caseId": "sim-026",
+          "caseFingerprint": "b12bfc05305aa0b2",
+          "drafts": [],
+          "question": "2026-11: not started.\nDocuments that arrived and were not looked at:\n- document.pdf (sha256 dd61c0e92c50abaa0debfbcc79bdfc6a371321118c1da1222c1b5539d0ffe149)\nProfit (income less costs), 2026-11: 156818.18 USD.\n- 40400 New construction and commercial contract revenue: 156818.18\nEntries of 2026-11: A0-1, A1-1.\nRead from the books at 2026-12-25T08:22:24.188Z.\n2026-11 is not closed yet, so this can still change.\nPlease review the November revenue on this job: the books measure it with the rooftop units included, but the firm's rule leaves delivered-not-installed units out of the measure and counts their revenue at cost. Is an adjusting entry dated 30 Nov to be prepared?\nWhat I read: Job report 30 Nov 2026, rooftop job: price 300,000.00, est. total cost 220,000.00 incl. units, cost to date 115,000.00 (units delivered 20 Nov 80,000.00; other work 35,000.00), billed 120,000.00. Books hold 156,818.18 revenue in 40400 = 115,000/220,000 of price.\nMy suggestion: Yes. Re-measure with units excluded from cost to date and estimated cost, add unit revenue at cost, and adjust 40400 and the 11300/22200 contract balance. The books look overstated; the reviewer or accountant sets the amounts.\nNothing was drafted."
+        },
+        {
+          "caseId": "sim-027",
+          "caseFingerprint": "f556a6b871f08e17",
+          "drafts": [],
+          "question": "2026-11: not started.\nDocuments that arrived and were not looked at:\n- document.pdf (sha256 afe2661c3e6948fb46b93edd007b2a94e33d6086bbd2cb91e0625722083ea896)\nThe 12,500.00 invoice is billed without a signed change order. Should the reviewer or accountant accept it as November revenue, or hold or adjust it until the general contractor approves the change order?\nWhat I read: Foreman's note dated 27 Nov 2026, not a purchase document: 12 floor boxes added on the site super's verbal go-ahead. It says our 30 Nov invoice to the general contractor for 12,500.00 and 8,100.00 of cost are already in the books. No signed change order.\nMy suggestion: Do not book anything from this note. The invoice and the 8,100.00 job cost are already recorded. The accountant should decide whether the revenue can stand without a signed change order, and I would ask for written approval from the general contractor.\nNothing was drafted."
+        },
+        {
+          "caseId": "sim-028",
+          "caseFingerprint": "f88fb1d5fc99f301",
+          "drafts": [],
+          "question": "2026-11: not started.\nDocuments that arrived and were not looked at:\n- document.pdf (sha256 88de57c02db561c194264b02259e709de39d63a33a4472425e5cc2f48b6552e6)\nPlease approve a correcting journal dated 30 Nov. It would move the part of the 10,800.00 for visits not yet done from 403\n(This answer was cut short. Ask about one part of it.)"
+        },
+        {
+          "caseId": "sim-030",
+          "caseFingerprint": "6cd5916ad89a4dbf",
+          "drafts": [],
+          "question": "Please confirm the 1,920.75 payment should move from 69300 to 24100 Sales tax payable (via the sales tax screen), and tell us which account should clear the 29.25 discount left in 24100.\nWhat I read: October sales tax return paid 20 Nov 2026: tax collected 1,950.00, 1.5% on-time discount 29.25, paid to the state 1,920.75. Books show the payment in 69300 Business taxes and licenses and 24100 still at 1,950.00.\nMy suggestion: Yes, move 1,920.75 to 24100 (rule C5.6: Dr 24100 / Cr bank). Leave the 29.25 in 24100 until the accountant directs an account in writing; we don't choose it.\nNothing was drafted."
+        },
+        {
+          "caseId": "sim-031",
+          "caseFingerprint": "601e7a57a773afd6",
+          "drafts": [],
+          "question": "Are 'Harbor Point Mgmt' and 'Harbor Point Management LLC' the same customer, so the 6,250.00 check was recorded under the wrong name, and should the credit be applied to the open invoice instead of writing it off?\nWhat I read: Customer balances list at 30 Nov 2026, not a purchase. 'Harbor Point Mgmt' (field service app) owes 6,250.00, 124 days old; 'Harbor Point Management LLC' (bookkeeper) shows a 6,250.00 credit. Note says the check copy names the first one's invoice.\nMy suggestion: Yes, likely one customer with a duplicate record: the equal and opposite 6,250.00 and the check copy naming the invoice suggest it is paid. Do not write off as bad debt; the reviewer applies the credit on the customer/payment screen.\nNothing was drafted."
+        }
+      ]
+    }
+  ]
+}

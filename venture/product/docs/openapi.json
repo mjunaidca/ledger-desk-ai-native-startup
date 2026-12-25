@@ -1842,6 +1842,67 @@
           }
         }
       }
+    },
+    "month.ready_to_sign": {
+      "post": {
+        "description": "Version 1. Sent when a month of a client this address was added for waits for a signature. Signed the Standard Webhooks way with this address's own secret, and sent again until your address answers 2xx, with the same webhook-id: act on each ID once. The month may have moved on since \"at\", so fetch the link before you act. A change that would break a reader gets a new version number.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "month.ready_to_sign"
+                  },
+                  "version": {
+                    "type": "number",
+                    "const": 1
+                  },
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "clientId": {
+                        "type": "string"
+                      },
+                      "month": {
+                        "type": "string"
+                      },
+                      "at": {
+                        "type": "string",
+                        "description": "When it began to wait, ISO 8601"
+                      },
+                      "link": {
+                        "type": "string",
+                        "description": "How the month stands now, with a key"
+                      }
+                    },
+                    "required": [
+                      "clientId",
+                      "month",
+                      "at",
+                      "link"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "type",
+                  "version",
+                  "data"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Taken"
+          }
+        }
+      }
     }
   },
   "components": {

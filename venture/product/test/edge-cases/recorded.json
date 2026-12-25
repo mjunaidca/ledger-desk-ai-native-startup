@@ -1,0 +1,4 @@
+{
+  "about": "What our worker and a plain model answered to the cases in cases.json, written by scripts/record-edge-cases.mjs from a paid run. Empty: nothing has been run.",
+  "runs": []
+}

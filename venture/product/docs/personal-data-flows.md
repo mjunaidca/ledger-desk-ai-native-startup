@@ -53,7 +53,7 @@ Names stay in every flow here, so nothing has to be put back later, and no table
 | 8 | What our connector returns to Claude or ChatGPT, under the person's own account | As flows 4, 6 and 7, `open_document`'s pictures included | The person reads it; that company keeps it under the person's own account and settings | Text yes, pictures no | pass | group 4 | no change: nothing is filtered here |
 | 9 | Our answers sent to WhatsApp or Telegram | Names and amounts in the answer | The person reads it; the platform keeps its copy | Yes | pass | group 4 | no change: nothing is filtered here |
 | 10 | The public API, to a firm's own software | Names and amounts, only for the clients on its key | The firm's own system stores it | Yes | pass | group 4 | no change: nothing is filtered here |
-| 11 | `close.ready` and the connector's events | None by design: client ID, month, link | Tells the firm's software a month is ready | Yes | pass | group 4 | no change: nothing is filtered here |
+| 11 | `close.ready`, `month.ready_to_sign` and the connector's events | None by design: client ID, month, link | Tells the firm's software a month is ready | Yes | pass | group 4 | no change: nothing is filtered here |
 
 ## 3. Text that is kept as a side effect
 

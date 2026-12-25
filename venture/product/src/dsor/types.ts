@@ -25,12 +25,17 @@ export interface Caller {
 /** Where a figure came from. Assigned by the server, never by the caller. */
 export type Origin = "observed" | "reported" | "confirmed" | "inferred";
 
-export type AdapterName = "fake" | "spreadsheet-export" | "native-postgres";
+export type AdapterName = "fake" | "spreadsheet-export" | "native-postgres" | "quickbooks-online";
 
 /** The one set of books a port call is about. Built by the door from the caller, never from tool input. */
 export interface BooksRef {
   firmId: string;
   clientId: string;
+  /**
+   * Step 45: the outside company these books must be, as `whichBooks` named it when the entry was drafted or sent. Every
+   * request to that system checks it, so a client connected to another company since then is never read or written.
+   */
+  company?: string;
 }
 
 /** One line of an entry. A debit is positive and a credit is negative; an entry's lines sum to zero. */
@@ -137,6 +142,16 @@ export type AdapterErrorCode =
   | "NOT_CONNECTED"
   /** The books already show what looks like the same cost, and the post was told to look. Nothing was written. */
   | "SAME_COST"
+  /** Step 45: an outside system could not take the call now. It is known that nothing was written, so it may be tried again. */
+  | "BUSY"
+  /** Step 45: an outside system refused the call for a reason of its own. It is known that nothing was written. */
+  | "REFUSED"
+  /** Step 45: the client is connected to another company than the one this call is for. Nothing was sent. */
+  | "OTHER_BOOKS"
+  /** Step 45: the door's own last look, just before the post, said no. Nothing was sent. */
+  | "STOPPED"
+  /** Step 45: the books hold something under this entry's number that we cannot read as ours. Only a person can say what it is. */
+  | "UNSURE"
   | "NOT_FOUND";
 
 export class AdapterError extends Error {
@@ -162,6 +177,12 @@ export interface UnlessRecorded {
   known: string[];
 }
 
+/**
+ * Step 45: the door's last look before a post: is the approval still good, and its reviewer still one? It throws STOPPED
+ * when not. An adapter that reads or waits before it writes calls it again, with nothing left between it and the write.
+ */
+export type MayStillPost = () => Promise<void>;
+
 /** The port every adapter implements. Tools never call it; only the door does. */
 export interface LedgerPort {
   readonly name: AdapterName;
@@ -175,12 +196,19 @@ export interface LedgerPort {
    * look for the same cost and write in one step that no other post of this client can come between, or refuse with
    * SAME_COST. Books that others write in directly cannot promise that: such an adapter must say so in its notes.
    */
-  postEntry(books: BooksRef, entry: EntryInput, idempotencyKey: string, unless?: UnlessRecorded): Promise<PostedEntry>;
+  postEntry(books: BooksRef, entry: EntryInput, idempotencyKey: string, unless?: UnlessRecorded, mayStillPost?: MayStillPost): Promise<PostedEntry>;
   /**
    * How long after it was asked a post may still land, when nobody waits for its answer any more. Within
    * that time, "not found" proves nothing. Zero only where a read cannot miss a post that is under way.
    */
   readonly landsWithinMs: number;
+  /**
+   * Step 45: true where people can renumber or delete an entry in the books, so "not found" never proves "not posted",
+   * however long we wait. An unknown outcome then stays unknown until it is found or a person settles it.
+   */
+  readonly missProvesNothing?: boolean;
+  /** Step 45: the outside company this client is connected to now, checked with that system. Only where a connection can change. */
+  whichBooks?(books: BooksRef): Promise<string>;
   /** Looks an entry up by its key: how an unknown outcome is settled without posting again. */
   findByKey(books: BooksRef, idempotencyKey: string): Promise<PostedEntry | null>;
   attachDocument(books: BooksRef, doc: DocumentInput): Promise<{ documentId: string }>;
@@ -296,6 +324,8 @@ export interface Proposal {
   reportedBy?: string;
   /** The books this was drafted for, by the client's settings that day. An approval reaches no others. Missing: it is not sent. */
   books?: AdapterName;
+  /** Step 45: the outside company it was drafted for, where the books are one (`whichBooks`). An approval reaches no other. */
+  booksCompany?: string;
   supersedes?: string;
 }
 
@@ -325,6 +355,8 @@ export interface IntentRecord {
   payloadHash: string;
   idempotencyKey: string;
   adapter: AdapterName;
+  /** Step 45: the outside company it was sent to. Its outcome is looked for there and nowhere else. */
+  company?: string;
   callerId: string;
   /** Empty until the outcome is known. An intent with no outcome reads OUTCOME_UNKNOWN. */
   outcome?: "COMMITTED" | "FAILED";
@@ -397,6 +429,12 @@ export interface Door {
   execute(caller: Caller, req: { proposalId: string; attemptId?: string }): Promise<DoorResult<ExecuteValue>>;
   /** Settles an unknown outcome by reading the books. Never by an AI caller, never by posting again. */
   reconcileUnknown(caller: Caller, req: { proposalId: string }): Promise<DoorResult<Proposal>>;
+  /**
+   * Step 45: a reviewer looked in the books and says what became of an entry whose outcome the books can't show. The books
+   * are read again first: "posted" needs an entry there with exactly what was approved, and "not_posted" is refused while
+   * our entry, or one just like it that the reviewer has not named as another, is there.
+   */
+  settleByHand(caller: Caller, req: { proposalId: string; answer: { is: "posted"; entryId: string } | { is: "not_posted"; notOurs?: string[] } }): Promise<DoorResult<Proposal>>;
   /** Shows three known balances (cash, receivables, payables) as the export's mapping reads them. */
   mappingCheck(caller: Caller, req: { clientId: string; month: string }): Promise<DoorResult<MappingCheck>>;
   /** The reviewer ticks that each of the three balances reads correctly. A changed mapping must be ticked again. */
@@ -440,3 +478,5 @@ export interface ImportResult {
   totals: { trialBalanceDebits: string; ledgerLines: number; entries: number };
   reviewerUserId: string;
 }
+
+// Assumed by Claude (step 45): two new codes, BUSY and REFUSED, are enough to say an outside system wrote nothing.

@@ -2,6 +2,8 @@ import { cloudflareTest } from "@cloudflare/vitest-plugin";
 import { defineConfig } from "vitest/config";
 import { randomBytes } from "node:crypto";
 import { readdirSync, readFileSync } from "node:fs";
+import { ruleLines } from "./test/edge-cases/rule-search";
+import { standInSpans } from "./test/privacy/kit";
 
 // Live runs of the close worker with a real model. They spend money, so `npm test` never runs them.
 // The key comes from the environment of the one command that starts the run, never from a file:
@@ -32,14 +34,23 @@ if (ownerUrl) {
 const dir = new URL("./evals/receipts/files/", import.meta.url);
 const RECEIPT_FILES = JSON.stringify(Object.fromEntries(readdirSync(dir).filter((f) => /\.(png|pdf)$/.test(f)).map((f) => [f, readFileSync(new URL(f, dir)).toString("base64")])));
 
+// Step 45: what our worker has in the product and lacked in the first paid run of the edge cases (25 December 2026): the check
+// that hides personal details, as the free tests stand it in, and the expert's approved rules to search. For that run only.
+const edge = Boolean(process.env.LEDGER_LIVE_SUBJECT);
+const ksor = new URL("../ksor/", import.meta.url);
+const RULE_LINES = edge ? JSON.stringify(await ruleLines(JSON.parse(readFileSync(new URL("build.lock.json", ksor), "utf8")), (path) => readFileSync(new URL(`knowledge/${path}`, ksor), "utf8"))) : "[]";
+const filter = async (request: Request) => Response.json({ spans: standInSpans(((await request.json()) as { text: string }).text).map((s) => ({ ...s, score: 1 })) });
+
 export default defineConfig({
   plugins: [
     cloudflareTest({
       config: true,
-      miniflare: { ...(db.hyperdrives ? { hyperdrives: db.hyperdrives } : {}), bindings: { LIVE_RUNS: "on", ANTHROPIC_API_KEY: key, LIVE_MODEL: process.env.LEDGER_LIVE_MODEL ?? "claude-sonnet-5-5", LIVE_MAX_USD: process.env.LEDGER_LIVE_MAX_USD ?? "3", TOOL_REQUESTS: readFileSync(new URL("./evals/tool-selection.jsonl", import.meta.url), "utf8"), RECEIPT_FILES, RECEIPT_SET: process.env.LEDGER_LIVE_SET ?? "first", RECEIPT_ONLY: process.env.LEDGER_LIVE_ONLY ?? "", ...db.bindings } },
+      miniflare: { ...(edge ? { serviceBindings: { PRIVACY_FILTER: filter } } : {}), ...(db.hyperdrives ? { hyperdrives: db.hyperdrives } : {}), bindings: { LIVE_RUNS: "on", ANTHROPIC_API_KEY: key, LIVE_MODEL: process.env.LEDGER_LIVE_MODEL ?? "claude-sonnet-5-5", LIVE_MAX_USD: process.env.LEDGER_LIVE_MAX_USD ?? "3", TOOL_REQUESTS: readFileSync(new URL("./evals/tool-selection.jsonl", import.meta.url), "utf8"), RECEIPT_FILES, RECEIPT_SET: process.env.LEDGER_LIVE_SET ?? "first", RECEIPT_ONLY: process.env.LEDGER_LIVE_ONLY ?? "", EDGE_SUBJECT: process.env.LEDGER_LIVE_SUBJECT ?? "", EDGE_DRY: process.env.LEDGER_LIVE_DRY ?? "", RULE_LINES, ...db.bindings } } as never,
     }),
   ],
   test: {
     globalSetup: ownerUrl ? ["test/live/postgres-setup.ts"] : [], include: ["test/live/**/*.live.ts"], // With records on a far-away database a job of several messages can take minutes.
     testTimeout: ownerUrl ? 600_000 : 180_000, hookTimeout: 60_000, fileParallelism: false, sequence: { concurrent: false } },
 });
+
+// Assumed by Claude (step 45): the edge-case run shares these settings; LEDGER_LIVE_SUBJECT says who is asked.

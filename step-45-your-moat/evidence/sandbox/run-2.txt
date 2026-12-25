@@ -1,0 +1,23 @@
+
+ RUN  v4.1.12 venture/product
+
+stdout | test/quickbooks/sandbox.contract.ts
+The four sandbox settings are there.
+
+ ✓ test/quickbooks/sandbox.contract.ts > against Intuit's sandbox > 1. signs in, and every active account has a number of its own 6625ms
+ ✓ test/quickbooks/sandbox.contract.ts > against Intuit's sandbox > 2. reads a trial balance and the month's lines that balance, and that agree with each other 5798ms
+ ✓ test/quickbooks/sandbox.contract.ts > against Intuit's sandbox > 3. refuses an account that is not there, and posts nothing 3308ms
+ ✓ test/quickbooks/sandbox.contract.ts > against Intuit's sandbox > 4. posts once when the same entry is sent twice at the same moment, and a third time later 6172ms
+ ✓ test/quickbooks/sandbox.contract.ts > against Intuit's sandbox > 5. finds the entry by its key, as it was sent, and sees it in the month's lines 3934ms
+ ✓ test/quickbooks/sandbox.contract.ts > against Intuit's sandbox > 6. takes it back with a second entry that names the first, so the books end where they began 5011ms
+ ✓ test/quickbooks/sandbox.contract.ts > against Intuit's sandbox > 7. reads who owes and who is owed, and each list adds up to its account 4399ms
+stdout | test/quickbooks/sandbox.contract.ts > against Intuit's sandbox > says what was seen
+SANDBOXRESULT {"rehearsal":false,"month":"2026-12","company":"Sandbox Company US b6a6","accounts":90,"linesInMonth":16,"leftByAnEarlierRun":"145","entry":"145","takenBackBy":"146","receivable":{"rows":20},"payable":{"rows":5}}
+
+ ✓ test/quickbooks/sandbox.contract.ts > against Intuit's sandbox > says what was seen 1ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  13:06:53
+   Duration  35.43s (transform 63ms, setup 0ms, import 84ms, tests 35.25s, environment 0ms)
+

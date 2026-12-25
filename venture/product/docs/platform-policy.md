@@ -80,8 +80,24 @@ The firm chooses the app, and that app's company sees what our tools return, und
 | Event | When |
 | --- | --- |
 | `close.ready` | A client's month is signed and ready to collect |
+| `month.ready_to_sign` (step 45) | A client's month waits for a signature |
 
 It carries the client, the month and a link to fetch it, never an amount or a name. It is signed, retried when it fails, and carries an ID so that receiving it twice does nothing twice. A new address hears only about months signed after it was added.
+
+### `month.ready_to_sign`, for one client's accountant
+
+The firm's owner adds an address and names the clients it may hear about. It hears of no other client, and gets no `close.ready`.
+
+```json
+{ "type": "month.ready_to_sign", "version": 1, "data": { "clientId": "client-1", "month": "2026-11", "at": "2026-12-05T08:03:00.000Z", "link": "/api/v1/months/client-1/2026-11" } }
+```
+
+- **Adding one:** on the owner's page, or `POST /api/v1/webhooks` with `{ "url": "...", "event": "month.ready_to_sign", "clientIds": ["client-1"] }`. The address must first echo our check. Its secret is shown once.
+- **Checking one:** [Standard Webhooks](https://www.standardwebhooks.com/) headers `webhook-id`, `webhook-timestamp` and `webhook-signature`. Act on each ID once.
+- **It may be late.** The month may be signed by the time it arrives, so fetch the link, with a key for that client, before you act.
+- **If a month waits for a signature again,** a new message comes with a new ID.
+- **A client added later is not included.** Add the address again with the new list.
+- **Version:** a change that would break a reader gets a new number.
 
 ## Assumed by Claude
 

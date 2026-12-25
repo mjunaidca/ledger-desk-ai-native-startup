@@ -19,6 +19,7 @@ import { DurableObject } from "cloudflare:workers";
 import { paidEntries } from "../billing/gate";
 import { billingOn, mayBill } from "../billing/in-worker";
 import { recordsOver } from "../db/records-connection";
+import { withQuickbooks } from "../dsor/adapters/quickbooks/in-worker";
 import { recordsStore } from "../platform/postgres-api-keys";
 import { nativeLedgerAdapter } from "../dsor/adapters";
 import { createDoorAndSettler } from "../dsor/door";
@@ -179,21 +180,25 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
   // ----- Step 29: the firm's own software: webhook addresses for close.ready, and each key's calls this minute -----
   async readyPut(firmId: string, hook: ReadyHook): Promise<void> {
     this.own(firmId);
-    this.ctx.storage.kv.put(`ready:${hook.id}`, hook);
+    this.ctx.storage.kv.put(`${hook.tells ? "readysign" : "ready"}:${hook.id}`, hook);
   }
   async readyList(firmId: string): Promise<ReadyHook[]> {
     this.own(firmId);
-    return [...this.ctx.storage.kv.list<ReadyHook>({ prefix: "ready:" })].map(([, h]) => h);
+    // Step 45: an accountant's address has a key of its own, which the release before this one never reads. Going back a
+    // release then tells it nothing, instead of every client's months.
+    return ["ready:", "readysign:"].flatMap((prefix) => [...this.ctx.storage.kv.list<ReadyHook>({ prefix })].map(([, h]) => h));
   }
   async readyDrop(firmId: string, id: string): Promise<void> {
     this.own(firmId);
     this.ctx.storage.kv.delete(`ready:${id}`);
+    this.ctx.storage.kv.delete(`readysign:${id}`);
   }
   async readyAdvance(firmId: string, id: string, from: Position | null, to: Position, sent: string[]): Promise<boolean> {
     this.own(firmId);
-    const now = this.ctx.storage.kv.get<ReadyHook>(`ready:${id}`);
+    const key = this.ctx.storage.kv.get(`readysign:${id}`) ? `readysign:${id}` : `ready:${id}`;
+    const now = this.ctx.storage.kv.get<ReadyHook>(key);
     if (!now || JSON.stringify(now.after ?? null) !== JSON.stringify(from ?? null)) return false;
-    this.ctx.storage.kv.put(`ready:${id}`, { ...now, after: to, sent });
+    this.ctx.storage.kv.put(key, { ...now, after: to, sent });
     return true;
   }
   // ----- Step 30: the firm's conversations, so that a firm that leaves can have every one deleted -----
@@ -818,7 +823,7 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
     try {
       return await use(
         new MonthDesk(key, {
-          ...createDoorAndSettler({ store, adapterFor: (b, name) => (sql && name === "native-postgres" ? nativeLedgerAdapter(sql.ledger) : standIn.adapterFor(b, name)), rules, linkSecret: world.linkSecret, now }),
+          ...createDoorAndSettler({ store, adapterFor: withQuickbooks(this.env, sql, (b, name) => (sql && name === "native-postgres" ? nativeLedgerAdapter(sql.ledger) : standIn.adapterFor(b, name))), rules, linkSecret: world.linkSecret, now }),
           store, caseFile, links: this.links, ai: world.ai, reviewer: world.reviewer, rulebookVersion: rules.version, linkSecret: world.linkSecret, now,
           documents: world.documents[key.clientId] ?? [],
           prepared: world.prepared[key.clientId] ?? [],

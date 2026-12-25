@@ -102,6 +102,21 @@ describe("webhook addresses on the owner's page", () => {
     expect((await s.call("POST", "/api/v1/webhooks", s.olu, { url: "https://hooks.example.com/two" })).status).toBe(503);
     expect((await s.call("GET", "/api/v1/webhooks", s.olu)).body.webhooks).toEqual([]);
   });
+  it("adds an address for one client's accountant, told when that client's month is ready to sign (step 45)", async () => {
+    const s = await setUp();
+    const url = "https://accountant.example.com/ledger";
+    const add = (who: Person, body: object) => s.call("POST", "/api/v1/webhooks", who, { url, ...body });
+    const made = await add(s.olu, { event: "month.ready_to_sign", clientIds: ["client-1"] });
+    expect(made.status).toBe(201);
+    expect((await s.call("GET", "/api/v1/webhooks", s.olu)).body.webhooks).toMatchObject([{ id: made.body.id, url, event: "month.ready_to_sign", clientIds: ["client-1"] }]);
+    // It names its clients, each one of this firm's. Nothing is added otherwise.
+    for (const clientIds of [undefined, [], ["client-9"], ["client-1", "client-9"], "client-1", [7]]) expect((await add(s.olu, { event: "month.ready_to_sign", clientIds })).status, JSON.stringify(clientIds)).toBe(400);
+    // Clients with the firm's own event would be quietly ignored, so that is refused too, and so is an unknown event.
+    expect((await add(s.olu, { clientIds: ["client-1"] })).status).toBe(400);
+    expect((await add(s.olu, { event: "month.everything", clientIds: ["client-1"] })).status).toBe(400);
+    expect((await add(s.pat, { event: "month.ready_to_sign", clientIds: ["client-1"] })).status).toBe(403);
+    expect((await s.call("GET", "/api/v1/webhooks", s.olu)).body.webhooks).toHaveLength(1);
+  });
   it("refuses an address that does not answer the check, or one inside a network", async () => {
     const s = await setUp();
     for (const url of ["http://hooks.example.com/x", "https://127.0.0.1/x", "https://localhost/x", "https://ledger.test/x", "not an address"]) expect((await s.call("POST", "/api/v1/webhooks", s.olu, { url })).status, url).toBe(400);

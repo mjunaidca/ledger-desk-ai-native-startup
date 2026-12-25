@@ -1,0 +1,130 @@
+// Step 45: takes each new guard out, one at a time, and checks that a test fails. It works on copies in a temporary
+// folder, three at a time, so the project's own files are never changed. It calls no model and no outside system.
+// Run from venture/product:  node ../../step-45-your-moat/evidence/break-guards.mjs [words from a guard's name]
+import { spawn } from "node:child_process";
+import { cpSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { basename, join, resolve } from "node:path";
+
+const T = (...files) => ["vitest", "run", "--configLoader", "runner", ...files];
+const QB = "src/dsor/adapters/quickbooks-online.ts", API = "src/dsor/adapters/quickbooks/api.ts", CON = "src/dsor/adapters/quickbooks/connection.ts";
+const ONE = "src/dsor/one-firm.ts", ONE_SQL = "src/dsor/one-firm.sql", TURNS = T("--config", "vitest.native.config.ts", "test/native/quickbooks-turns.node.ts");
+const ADAPTER = T("test/quickbooks/adapter.test.ts"), WALLS = T("test/cross-tenant/quickbooks.test.ts"), CONNECT = T("test/quickbooks/connect.test.ts");
+const HOOK = "src/platform/webhook.ts", CO = "src/month/coordinator.ts", COMPANY = "src/api/company.ts";
+const SIGN = T("test/cross-tenant/ready-to-sign.test.ts"), OWNER = T("test/api/company.test.ts");
+const KIT = "test/edge-cases/kit.ts", EDGE = T("test/edge-cases");
+const DOOR = "src/dsor/door.ts", FOR = T("test/quickbooks/approved-for.test.ts");
+const GUARDS = [
+  ["an approved entry goes only to the books it was approved for", DOOR, "const port = deps.adapterFor(b, p.books);", "const port = deps.adapterFor(b, client.adapter);", T("test/dsor/approval-books.test.ts")],
+  ["the month's worker can still draft on the stand-in books", "src/worker/dev-world.ts", "whichBooks: undefined, ", "", T("test/month/chat-expense.test.ts", "-t", "same message again")],
+  ["the company that answers must be the one connected", API, "if (!made || Date.parse(made) !== Date.parse(kept!.company.createdAt))", "if (!made)", WALLS],
+  ["an entry already there is found before a post", QB, "if (earlier) return earlier;", "", ADAPTER],
+  ["the same request ID goes with the same entry", QB, "await requestIdFor(idempotencyKey), notAfter", "crypto.randomUUID(), notAfter", ADAPTER],
+  ["no answer to a write is not called a failure", API, 'throw new AdapterError("TIMEOUT", "QuickBooks did not answer.");', 'throw new AdapterError("BUSY", "QuickBooks did not answer.");', ADAPTER],
+  ["QuickBooks breaking down (500) is not read as an answer", API, "if (!res.ok || body === null || fault) throw", "if (false) throw", ADAPTER],
+  ["a write is never sent late", API, "if (write && d.now() > write.notAfter)", "if (false)", ADAPTER],
+  ["our number without our key is never 'not posted'", QB, "if (found.length) throw new AdapterError", "if (false) throw new AdapterError", ADAPTER],
+  ["the books are looked at again just before the post", QB, "refuseIfRecorded(entry, lines, unless);", "", ADAPTER],
+  ["a ledger that does not balance is not used", QB, "if (sum !== 0n) throw bad", "if (false) throw bad", ADAPTER],
+  ["a trial balance must add up to its own total", QB, "if (!isEmpty(r) && (!total ||", "if (false && (!total ||", ADAPTER],
+  ["two accounts with one number are refused", QB, "if (byNumber.has(a.AcctNum)) throw bad", "if (false) throw bad", ADAPTER],
+  ["a refresh is read again inside its turn", CON, "    if (works(kept)) return kept;\n", "", ADAPTER],
+  ["new tokens are kept before they are used", CON, '    await keep(fresh);\n', "", ADAPTER],
+  ["calls for one company are spaced", API, "if (mine > now) await d.sleep(mine - now);", "", ADAPTER],
+  ["one company, one firm: the database refuses the second, also at the same moment", ONE_SQL, "company   text PRIMARY KEY CHECK", "company   text NOT NULL CHECK", TURNS],
+  ["one company, one firm: a company held out of sight is another firm's", ONE, '!holder ? "other_firm"', '!holder ? "ours"', TURNS],
+  ["one company, one client: a company that is taken is not connected", CON, 'if (taken !== "ours")', "if (false)", CONNECT],
+  ["a client given another company frees the one it had", CON, "    await claims.giveBack(who.firmId, who.clientId, PROVIDER, company);\n", "", CONNECT],
+  ["disconnecting removes our copy of the sign-in", CON, "    await store.remove(books.firmId, books.clientId, PROVIDER);\n", "", CONNECT],
+  ["disconnecting frees the company for the next firm", CON, "    await claims.giveBack(books.firmId, books.clientId, PROVIDER);\n    return { endedAtIntuit };", "    return { endedAtIntuit };", CONNECT],
+  ["disconnecting works when Intuit does not answer", CON, ".then((res) => res.ok, () => false)", ".then((res) => res.ok)", CONNECT],
+  ["access removed inside QuickBooks frees the company", CON, "      await claims.giveBack(books.firmId, books.clientId, PROVIDER);\n      return null;", "      return null;", TURNS],
+  ["a token whose access has ended is not used again", CON, 'accessToken: "", accessUntil: 0', "", CONNECT],
+  ["no new token for a firm that no longer holds the company", CON, '"quickbooks-refresh")) !== "ours") return null;', '"quickbooks-refresh")) === null) return null;', CONNECT],
+  ["the sandbox and the real QuickBooks are told apart", CON, "v1|${baseUrl}|${realmId}", "v1|${realmId}", CONNECT],
+  ["the sign-in's state is signed by us", CON, 'if (!(await crypto.subtle.verify("HMAC", await hmac(secret), unb64url(sig), enc.encode(body)))) return null;', "", CONNECT],
+  ["the state counts only for the person who asked", CON, "return until > now && firmId === signedIn.firmId && userId === signedIn.userId ?", "return until > now ?", CONNECT],
+  ["the state runs out", CON, "return until > now && firmId", "return firmId", CONNECT],
+  ["QuickBooks is off until every setting is there", "src/dsor/adapters/quickbooks/in-worker.ts", "|| !origin || !baseUrl)", "|| !origin)", T("test/quickbooks/in-worker.test.ts")],
+  ["an entry QuickBooks was too busy for can go later", "src/dsor/door.ts", 'if (e instanceof AdapterError && e.code === "BUSY") {', "if (false) {", T("test/quickbooks/through-the-door.test.ts")],
+  ["our entry changed in the books is not settled as posted", "src/dsor/door.ts", "if (found && !asApproved(found, p.entry)) throw", "if (false) throw", T("test/quickbooks/through-the-door.test.ts")],
+  ["a post answered with a changed entry is not recorded as posted", "src/dsor/door.ts", "if (!asApproved(posted, p.entry)) {", "if (false) {", T("test/quickbooks/through-the-door.test.ts")],
+  ["a changed date counts as a changed entry", "src/dsor/door.ts", "return held.date === approved.date && ", "return ", T("test/quickbooks/through-the-door.test.ts")],
+  ["one Worker at a time refreshes a client's connection (database)", CON, 'await q("SELECT pg_advisory_xact_lock(hashtextextended($1, 45))", [`${books.firmId}/${books.clientId}/${PROVIDER}`]);', "", T("--config", "vitest.native.config.ts", "test/native/quickbooks-turns.node.ts")],
+  ["an accountant's address hears only its own clients", HOOK, "if (!hook.tells.clientIds.includes(t.clientId)) return null;", "", SIGN],
+  ["it hears only that a month is ready to sign", HOOK, 'if (t.toState !== "waiting_signature") return null;', "", SIGN],
+  ["a second wait for a signature is a new message", HOOK, "t.month, t.matterId, t.step]", "t.month, t.matterId]", SIGN],
+  ["a message taken once is not sent again", HOOK, "if (msg && !sent.includes(msg.id)) {", "if (msg) {", SIGN],
+  ["the release before this one never sees an accountant's address", CO, '`${hook.tells ? "readysign" : "ready"}:${hook.id}`', "`ready:${hook.id}`", SIGN],
+  ["an address names only the firm's own clients", COMPANY, 'typeof c === "string" && ours.has(c)', 'typeof c === "string"', OWNER],
+  ["an address without clients is refused", COMPANY, "!clientIds.length ||", "", OWNER],
+  ["a made-up example is never a real case", KIT, 'cases.filter((c) => c.source.from === "expert")', "cases", EDGE],
+  ["an answer our worker can't give is marked as the product's miss", KIT, "if (why && !c.productCannot)", "if (false)", EDGE],
+  ["silence is not a right 'nothing to record'", KIT, 'if (!a.question) return "no answer";', 'if (!a.question) return "right";', EDGE],
+  ["a case can't use an account the client doesn't have", KIT, ".filter((a) => !chart.some(([account]) => account === a))", ".filter(() => false)", EDGE],
+  ["a simulated expert's case is never a real case", KIT, 'cases.filter((c) => c.source.from === "expert")', 'cases.filter((c) => c.source.from !== "example")', EDGE],
+  ["a simulated case can't take an expert's number", KIT, "if (!c.id.startsWith(`${PREFIX[c.source.from]}-`))", "if (false)", EDGE],
+  ["a simulated case can't name a person as its checker", KIT, 'checkedBy: z.literal("a separate AI")', "checkedBy: Words", EDGE],
+  ["the simulated count holds nothing else", KIT, 'cases.filter((c) => c.source.from === "simulated-expert")', "cases", EDGE],
+  ["an answer to other words doesn't count", KIT, "if (!a || a.caseFingerprint !== fingerprint)", "if (!a)", EDGE],
+  ["a second copy of an entry is wrong", KIT, "(sum.get(`${e.date} ${account}`) ?? 0) + cents([amount])", "cents([amount])", EDGE],
+  ["a correction on another day is wrong", KIT, "sum.set(`${e.date} ${account}`, (sum.get(`${e.date} ${account}`) ?? 0)", "sum.set(account, (sum.get(account) ?? 0)", EDGE],
+  ["an entry that doesn't balance is never right", KIT, "!got.some((e) => cents(Object.values(e.lines)) !== 0 || Object.values(e.lines).some((a) => cents([a]) === 0)) && moved(got)", "moved(got)", EDGE],
+  ["a miss needs an addition waiting for the expert", KIT, "&& !c.waitingFor) out.push", "&& false) out.push", EDGE],
+  ["a model that isn't qualified can't stand in for ours", KIT, "runs[i]!.subject === subject && runs[i]!.qualified", "runs[i]!.subject === subject", EDGE],
+  ["a case with someone's details is refused", KIT, "PERSONAL.filter(([, re]) => re.test(JSON.stringify(c)))", "PERSONAL.filter(() => false)", EDGE],
+  // From Codex's review of 24 December 2026.
+  ["every call goes to the company the entry was for", API, "if (company !== bound) throw", "if (false) throw", FOR],
+  ["an approval reaches no other company", DOOR, "if (port.whichBooks && (await port.whichBooks(books(ctx, p.clientId))) !== p.booksCompany) {", "if (false) {", FOR],
+  ["an unknown outcome is looked for only where it was sent", DOOR, "{ ...books(ctx, p.clientId), ...(company ? { company } : {}) };", "books(ctx, p.clientId);", FOR],
+  ["the approval is looked at again right before the write", API, "await write?.mayStillPost?.();", "", FOR],
+  ["a late look that can't be made sends nothing", DOOR, "throw new AdapterError(\"BUSY\", \"The approval could not", "if (0) throw new AdapterError(\"BUSY\", \"The approval could not", FOR],
+  ["an entry not found in QuickBooks is not called unposted", DOOR, "if (!found && port.missProvesNothing) throw", "if (false) throw", FOR],
+  ["only a reviewer says what became of an entry", DOOR, 'if (ctx.kind !== "human" || !hasRole(ctx.roles, "reviewer")) throw new Refusal("AUTHORIZATION_DENIED", "Only the firm\'s reviewer can say', 'if (false) throw new Refusal("AUTHORIZATION_DENIED", "Only the firm\'s reviewer can say', FOR],
+  ["an entry named as ours must be what was approved", DOOR, "if (found ? found.entryId !== entryId : !alike.includes(entryId)) throw", "if (false) throw", FOR],
+  ["'not posted' is refused while one just like it is there", DOOR, "if (left.length) throw", "if (false) throw", FOR],
+  ["the first answer's own amounts are what is compared", QB, "return held(made, books, idempotencyKey, ready.c);", "return { entryId: made.Id, idempotencyKey, clientId: books.clientId, month: entry.month, date: entry.date, lines: entry.lines };", FOR],
+  ["an entry we can't read is unknown, not refused", QB, 'throw new AdapterError("UNSURE", "QuickBooks has this entry, but not in', 'throw new AdapterError("REFUSED", "QuickBooks has this entry, but not in', ADAPTER],
+  ["an amount JSON would change is not sent", QB, "if (entry.lines.some((l) => !survives(l.amount))) throw", "if (false) throw", ADAPTER],
+  ["a long window's middle months are read", "src/dsor/duplicates.ts", "return [...new Set(months)];", "return [...new Set([entry.month, at(-windowDays), at(windowDays)])];", ADAPTER],
+  ["a removed address gets no further message", HOOK, "if (!(await d.hooks.list(firmId)).some((h) => h.id === id)) {", "if (false) {", SIGN],
+  ["a case tied to an older rule is sent back", KIT, "now.get(c.rule.document) === c.rule.version", "now.has(c.rule.document)", EDGE],
+  ["a paid run's cap holds inside a case", KIT, "if (spent + held + worst > capUsd) {", "if (spent > capUsd) {", EDGE],
+];
+const only = process.argv.slice(2).join(" ");
+const queue = GUARDS.filter(([what]) => what.includes(only)).map((g, i) => [i, g]);
+const count = queue.length, said = [];
+const root = mkdtempSync(join(tmpdir(), "break-guards-"));
+let missed = 0;
+async function worker(n) {
+  const copy = join(root, String(n));
+  cpSync(resolve(".."), copy, { recursive: true, filter: (f) => !["node_modules", ".wrangler"].includes(basename(f)) });
+  const cwd = join(copy, "product");
+  symlinkSync(resolve("node_modules"), join(cwd, "node_modules"));
+  for (let next; (next = queue.shift()); ) {
+    const [i, [what, file, from, to, cmd]] = next;
+    const path = join(cwd, file), was = readFileSync(path, "utf8");
+    if (was.split(from).length !== 2) { missed++; said[i] = `NOT FOUND ONCE  ${what}`; continue; }
+    writeFileSync(path, was.replace(from, () => to));
+    const [status, out] = await new Promise((done) => {
+      const p = spawn("npx", cmd, { cwd });
+      let o = "";
+      p.stdout.on("data", (d) => (o += d));
+      p.stderr.on("data", (d) => (o += d));
+      p.on("close", (c) => done([c, o]));
+    });
+    writeFileSync(path, was);
+    const by = [...out.matchAll(/FAIL\s+\S+ > (.*)/g)].map((m) => m[1].split(" > ").at(-1))[0];
+    if (status === 0 || !by) missed++;
+    said[i] = `${status === 0 ? "NO TEST FAILED" : by ? "caught" : "BROKE, NOT CAUGHT"}  ${what}${by ? `\n        by: ${by}` : ""}`;
+  }
+}
+try {
+  await Promise.all([0, 1, 2].map(worker));
+} finally {
+  rmSync(root, { recursive: true, force: true });
+}
+console.log(`${said.join("\n")}\n\n${count - missed} of ${count} guards caught when taken out.`);
+process.exit(missed ? 1 : 0);
+
+// Assumed by Claude: a failing test of any name counts as catching the guard; the name is printed so a person can judge it.

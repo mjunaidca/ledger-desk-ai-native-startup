@@ -11,7 +11,7 @@ import { checkImport } from "../import/package";
 import { changeSince, earlierOf, monthsBack } from "./category";
 import { matchesInBooks, matchesWaiting, MATCH_TEST, monthsToRead } from "./duplicates";
 import { fingerprintOf, isDecimal, sumCents, toCents } from "./money";
-import { type DoorStore, StoreUnavailable, type StoredProposal, SYSTEM_NAMES } from "./store";
+import { type Approval, type DoorStore, StoreUnavailable, type StoredProposal, SYSTEM_NAMES } from "./store";
 import {
   type AdapterName,
   AdapterError,
@@ -32,7 +32,9 @@ import {
   type LedgerLine,
   type LedgerPort,
   type PossibleDuplicate,
+  type PostedEntry,
   type MappingCheck,
+  type MayStillPost,
   type Proposal,
   type RetryClass,
   type Role,
@@ -69,16 +71,33 @@ const RETRY: Partial<Record<DoorErrorCode, RetryClass>> = {
   EVIDENCE_STORE_UNAVAILABLE: "safe_same_key",
 };
 
+/** Step 45: whether the books hold what the reviewer approved: the same day, and the same total in every account. */
+function asApproved(held: Pick<PostedEntry, "date" | "lines">, approved: EntryInput): boolean {
+  const left = new Map<string, bigint>();
+  for (const l of held.lines) left.set(l.account, (left.get(l.account) ?? 0n) + toCents(l.amount));
+  for (const l of approved.lines) left.set(l.account, (left.get(l.account) ?? 0n) - toCents(l.amount));
+  return held.date === approved.date && [...left.values()].every((cents) => cents === 0n);
+}
+const NOT_AS_APPROVED = "The books hold this entry, but its date, accounts or amounts are not the ones that were approved. It is not recorded as posted, and nothing is posted again. A person must look at it in the books.";
+
+const NOT_FOUND_PROVES_NOTHING = "This entry is not in the books under its number. Someone may have renumbered it there, so that does not show that it was never posted. It stays unknown, and nothing is posted again. A reviewer must look in the books and say what became of it.";
+
 /** A port reads what is owed as of a day, and the door is asked for a month. */
 function lastDayOf(month: string): string {
   const [y, m] = month.split("-").map(Number) as [number, number];
   return new Date(Date.UTC(y, m, 0)).toISOString().slice(0, 10);
 }
 
+const OTHER_COMPANY = "the client is connected to another company than the one this was drafted for";
+const OTHER_COMPANY_NOW = "The client is connected to another company than the one this entry was drafted for. Nothing was posted. Propose the entry again.";
+
 /** One message for "it does not exist" and "you may not see it", so neither reveals the other (DSOR-ERR-01b). */
 const NOT_FOUND = "Not found.";
 const SAME_COST_CAUSE = "the books now show what looks like the same cost";
 const SAME_COST_SINCE = "The books now show what looks like the same cost, entered after this was drafted. Nothing was posted. The reviewer must decide on it again.";
+
+/** Why an approved entry is not posted, and what it becomes. */
+interface WhyNot { to: "INVALIDATED" | "EXPIRED"; cause: string; code: DoorErrorCode; message: string }
 
 interface Ctx {
   op: string;
@@ -187,6 +206,12 @@ export function createDoorAndSettler(deps: DoorDeps): { door: Door; settler: Set
         return ["UNSUPPORTED_CAPABILITY", "These books are read-only to us."];
       case "TIMEOUT":
         return ["CONNECTOR_UNAVAILABLE", "The client's books did not answer in time."];
+      case "BUSY":
+        return ["CONNECTOR_UNAVAILABLE", e.message];
+      case "OTHER_BOOKS":
+        return ["STALE_STATE", e.message];
+      case "UNSURE":
+        return ["OUTCOME_UNKNOWN", e.message];
       default:
         return ["CONFLICT", e.message];
     }
@@ -262,18 +287,30 @@ export function createDoorAndSettler(deps: DoorDeps): { door: Door; settler: Set
   }
   const plain = ({ firmId: _f, entryId: _e, file: _x, ...p }: StoredProposal): Proposal => p;
 
-  /** Settles an unknown outcome by reading the books, and never by posting. Who may ask is checked before this. */
-  async function settle(ctx: Ctx, p: StoredProposal) {
+  /** The books an entry was sent to, which the client's settings or connection may no longer name, and what they show under its key. */
+  async function lookInBooksSentTo(ctx: Ctx, p: StoredProposal) {
     const evidence = { clientId: p.clientId, payloadHash: p.payloadHash };
     if (p.state !== "OUTCOME_UNKNOWN") throw new Refusal("CONFLICT", "This proposal's outcome is not unknown.", evidence);
-    const b = books(ctx, p.clientId);
-    // The books it was sent to, which the client's settings may no longer name.
     const intent = await store.intentFor(ctx.caller.firmId, p.id);
+    const company = intent?.company ?? p.booksCompany;
+    const b: BooksRef = { ...books(ctx, p.clientId), ...(company ? { company } : {}) };
     const port = intent ? deps.adapterFor(b, intent.adapter) : await openBooks(b);
     // Asked before the read: a time that runs out during the read proves nothing about it.
     const mayStillLand = !!intent && deps.now().getTime() < Date.parse(intent.at) + port.landsWithinMs;
-    const found = await port.findByKey(b, `post:${p.id}`);
+    const found = await port.findByKey(b, `post:${p.id}`).catch((e: unknown) => {
+      if (e instanceof AdapterError && e.code === "OTHER_BOOKS") throw new Refusal("OUTCOME_UNKNOWN", "The client is connected to another company now than the one this entry was sent to, so it cannot be looked for. Connect the first company again to settle it.", evidence);
+      throw e;
+    });
     if (!found && mayStillLand) throw new Refusal("OUTCOME_UNKNOWN", "This entry is not in the books yet, and it may still arrive. Read them again later; nothing is posted until then.", evidence);
+    // An outside system's entry can be changed by hand before this read. Its key says it is ours, not that it is still what was approved.
+    if (found && !asApproved(found, p.entry)) throw new Refusal("OUTCOME_UNKNOWN", NOT_AS_APPROVED, evidence);
+    return { evidence, b, port, intent, found };
+  }
+
+  /** Settles an unknown outcome by reading the books, and never by posting. Who may ask is checked before this. */
+  async function settle(ctx: Ctx, p: StoredProposal) {
+    const { evidence, port, intent, found } = await lookInBooksSentTo(ctx, p);
+    if (!found && port.missProvesNothing) throw new Refusal("OUTCOME_UNKNOWN", NOT_FOUND_PROVES_NOTHING, evidence);
     const to: "COMMITTED" | "FAILED" = found ? "COMMITTED" : "FAILED";
     return {
       outcome: "RECONCILED" as const,
@@ -284,6 +321,29 @@ export function createDoorAndSettler(deps: DoorDeps): { door: Door; settler: Set
         await store.moveProposal(ctx.caller.firmId, p.id, ["OUTCOME_UNKNOWN"], to, ctx.caller.userId, "reconciliation read of the books", found ? { entryId: found.entryId } : undefined);
       },
     };
+  }
+
+  /**
+   * Why an approved entry may not be posted now, or undefined. It is asked before the books are read and again just before
+   * the post. The clock is read last, so an approval that runs out while the records are read has run out.
+   */
+  async function whyNotPost(ctx: Ctx, p: StoredProposal, approval: Approval): Promise<WhyNot | undefined> {
+    const firmId = ctx.caller.firmId;
+    const stillAdmitted = isAdmitted(p.entry.ruleId) && p.entry.rulebookVersion === rules.version;
+    if (!stillAdmitted || (await store.preparedInMonth(firmId, p.clientId, p.month, approval.approverId))) {
+      return { to: "INVALIDATED", cause: stillAdmitted ? "the approver has since prepared an entry in the month" : "the rule is no longer admitted", code: "APPROVAL_INVALIDATED", message: "The approval no longer holds. Propose the entry again." };
+    }
+    // Step 23, authority at run time: the approval counts only while its approver is still a reviewer of this
+    // client, read from the firm's records now. A reviewer removed or demoted after approving posts nothing.
+    const approver = await store.member(firmId, approval.approverId);
+    if (!(hasRole(approver?.roles, "reviewer") && approver?.kind === "human" && (await store.assigned(firmId, approval.approverId, p.clientId)))) {
+      return { to: "INVALIDATED", cause: "the approver is no longer a reviewer of this client", code: "APPROVAL_INVALIDATED", message: "The person who approved this entry is no longer a reviewer of this client, so nothing was posted. A current reviewer must decide on it again." };
+    }
+    if ((await store.client(firmId, p.clientId))?.adapter !== p.books) {
+      return { to: "INVALIDATED", cause: "the client's books are not the ones this was drafted for", code: "STALE_STATE", message: "The client's books are not the ones this entry was drafted for. Nothing was posted. The reviewer must decide on it again." };
+    }
+    if (deps.now().getTime() >= approval.expiresAt) return { to: "EXPIRED", cause: "approval expired", code: "APPROVAL_EXPIRED", message: "The approval has expired. Propose the entry again." };
+    return undefined;
   }
 
   /** The batch-lane proposals a batch decision names, each checked against its stored hash. */
@@ -425,8 +485,10 @@ export function createDoorAndSettler(deps: DoorDeps): { door: Door; settler: Set
         if (entry.vendor && !client.knownVendors.includes(entry.vendor)) reasons.push("new_vendor");
         if (largest > limit) reasons.push("over_limit");
         if (!rules.batchEligible.has(entry.ruleId)) reasons.push("rule_not_batchable");
-        const b = books(ctx, entry.clientId);
-        const port = deps.adapterFor(b, client.adapter);
+        const port = deps.adapterFor(books(ctx, entry.clientId), client.adapter);
+        // Which company answers is kept with the entry, and everything read for it below comes from that one.
+        const company = await port.whichBooks?.(books(ctx, entry.clientId));
+        const b: BooksRef = { ...books(ctx, entry.clientId), ...(company ? { company } : {}) };
         const duplicates = await possibleDuplicates(b, port, entry);
         const changed = await categoryChange(b, port, entry);
         if (duplicates.length) reasons.push("possible_duplicate");
@@ -452,6 +514,7 @@ export function createDoorAndSettler(deps: DoorDeps): { door: Door; settler: Set
               // Kept beside the entry, not in it, so the fingerprint an approval binds to is the entry alone.
               ...(req.reportedBy !== undefined ? { reportedBy: req.reportedBy } : {}),
               books: client.adapter,
+              ...(company ? { booksCompany: company } : {}),
             }));
             if (claim.status === "conflict") throw new Refusal("IDEMPOTENCY_CONFLICT", "This key was already used for a different entry.", evidence);
             if (claim.status === "taken") throw new Refusal("IDEMPOTENCY_CONFLICT", `A different entry for the same item is already waiting (${claim.proposal.id}). The reviewer must reject it before another is proposed.`, evidence);
@@ -617,33 +680,22 @@ export function createDoorAndSettler(deps: DoorDeps): { door: Door; settler: Set
         // Re-evaluation at execution (DSOR-APR-03): the approval must still stand.
         const approval = await store.approval(ctx.caller.firmId, p.id);
         if (!approval || approval.payloadHash !== p.payloadHash) throw refuse("APPROVAL_MISMATCH", "There is no approval matching this exact entry.");
-        if (deps.now().getTime() >= approval.expiresAt) {
-          await store.moveProposal(ctx.caller.firmId, p.id, ["APPROVED"], "EXPIRED", "door", "approval expired");
-          throw refuse("APPROVAL_EXPIRED", "The approval has expired. Propose the entry again.");
-        }
-        const stillAdmitted = isAdmitted(p.entry.ruleId) && p.entry.rulebookVersion === rules.version;
-        if (!stillAdmitted || (await store.preparedInMonth(ctx.caller.firmId, p.clientId, p.month, approval.approverId))) {
-          await store.moveProposal(ctx.caller.firmId, p.id, ["APPROVED"], "INVALIDATED", "door", stillAdmitted ? "the approver has since prepared an entry in the month" : "the rule is no longer admitted");
-          throw refuse("APPROVAL_INVALIDATED", "The approval no longer holds. Propose the entry again.");
-        }
-        // Step 23, authority at run time: the approval counts only while its approver is still a reviewer of this
-        // client, read from the firm's records now. A reviewer removed or demoted after approving posts nothing.
-        const approver = await store.member(ctx.caller.firmId, approval.approverId);
-        const stillReviewer = hasRole(approver?.roles, "reviewer") && approver?.kind === "human" && (await store.assigned(ctx.caller.firmId, approval.approverId, p.clientId));
-        if (!stillReviewer) {
-          await store.moveProposal(ctx.caller.firmId, p.id, ["APPROVED"], "INVALIDATED", "door", "the approver is no longer a reviewer of this client");
-          throw refuse("APPROVAL_INVALIDATED", "The person who approved this entry is no longer a reviewer of this client, so nothing was posted. A current reviewer must decide on it again.");
+        const now = await whyNotPost(ctx, p, approval);
+        if (now) {
+          await store.moveProposal(ctx.caller.firmId, p.id, ["APPROVED"], now.to, "door", now.cause);
+          throw refuse(now.code, now.message);
         }
 
-        const b = books(ctx, p.clientId);
-        // Read once: the books that are checked here are the ones that are opened.
-        const client = await store.client(b.firmId, b.clientId);
-        if (!client) throw refuse("RESOURCE_NOT_FOUND", NOT_FOUND);
-        if (client.adapter !== p.books) {
-          await store.moveProposal(ctx.caller.firmId, p.id, ["APPROVED"], "INVALIDATED", "door", "the client's books are not the ones this was drafted for");
-          throw refuse("STALE_STATE", "The client's books are not the ones this entry was drafted for. Nothing was posted. The reviewer must decide on it again.");
+        const client = await store.client(ctx.caller.firmId, p.clientId);
+        if (!client || !p.books) throw refuse("RESOURCE_NOT_FOUND", NOT_FOUND);
+        const b: BooksRef = { ...books(ctx, p.clientId), ...(p.booksCompany ? { company: p.booksCompany } : {}) };
+        // The books it was approved for, never the ones the settings name by now: they may have changed since the check above.
+        const port = deps.adapterFor(b, p.books);
+        // Step 45: the approval was for one company's books. Another one connected since then gets nothing.
+        if (port.whichBooks && (await port.whichBooks(books(ctx, p.clientId))) !== p.booksCompany) {
+          await store.moveProposal(ctx.caller.firmId, p.id, ["APPROVED"], "INVALIDATED", "door", OTHER_COMPANY);
+          throw refuse("STALE_STATE", OTHER_COMPANY_NOW);
         }
-        const port = deps.adapterFor(b, client.adapter);
         // Others write in these books too. What the reviewer was shown is decided; anything that came since is not.
         const shown = p.possibleDuplicates ?? [];
         const ours = await Promise.all(shown.filter((d) => d.where === "waiting").map(async (d) => (await store.proposal(b.firmId, d.ref))?.entryId ?? ""));
@@ -671,10 +723,26 @@ export function createDoorAndSettler(deps: DoorDeps): { door: Door; settler: Set
             }
             const key = `post:${p.id}`;
             // 13: the intent is durable before the adapter is asked.
-            const intent = await store.writeIntent(ctx.caller.firmId, { at: at(), proposalId: p.id, operation: "post_entry", payloadHash: p.payloadHash, idempotencyKey: key, adapter: port.name, callerId: ctx.caller.userId });
+            const intent = await store.writeIntent(ctx.caller.firmId, { at: at(), proposalId: p.id, operation: "post_entry", payloadHash: p.payloadHash, idempotencyKey: key, adapter: port.name, ...(p.booksCompany ? { company: p.booksCompany } : {}), callerId: ctx.caller.userId });
+            // Reading the books took time, and more may pass inside the adapter. The approval is looked at again at the end of it.
+            let stopped: WhyNot | undefined;
+            const mayStillPost: MayStillPost = async () => {
+              try {
+                stopped = await whyNotPost(ctx, p, approval);
+              } catch {
+                throw new AdapterError("BUSY", "The approval could not be checked again just before the post, so the entry was not sent. Nothing was posted.");
+              }
+              if (stopped) throw new AdapterError("STOPPED", stopped.message);
+            };
             try {
+              await mayStillPost();
               // The look above can be out of date by now, so the books look once more in the step that writes.
-              const posted = await port.postEntry(b, p.entry, key, { windowDays: client.matchWindowDays, known });
+              const posted = await port.postEntry(b, p.entry, key, { windowDays: client.matchWindowDays, known }, mayStillPost);
+              // The books can answer with an entry already there under this key, and someone may have changed it since.
+              if (!asApproved(posted, p.entry)) {
+                await store.moveProposal(ctx.caller.firmId, p.id, ["EXECUTING"], "OUTCOME_UNKNOWN", "door", "the books hold this entry, but not as it was approved");
+                return fail("OUTCOME_UNKNOWN", NOT_AS_APPROVED);
+              }
               await store.finishIntent(ctx.caller.firmId, intent.id, "COMMITTED");
               await store.moveProposal(ctx.caller.firmId, p.id, ["EXECUTING"], "COMMITTED", "door", "posted", { entryId: posted.entryId });
               return { ok: true, outcome: "COMMITTED", value: { proposalId: p.id, entryId: posted.entryId }, decisionId, requestId: ctx.requestId };
@@ -684,6 +752,26 @@ export function createDoorAndSettler(deps: DoorDeps): { door: Door; settler: Set
                 await store.finishIntent(ctx.caller.firmId, intent.id, "FAILED");
                 await store.moveProposal(ctx.caller.firmId, p.id, ["EXECUTING"], "APPROVED", "door", "access revoked before the post");
                 return fail("CONNECTOR_UNAVAILABLE", "Access to the client's books was revoked. Nothing was posted.");
+              }
+              if (e instanceof AdapterError && e.code === "BUSY") {
+                // Step 45: an outside system could not take it, and the adapter knows that nothing was sent or kept.
+                await store.finishIntent(ctx.caller.firmId, intent.id, "FAILED");
+                await store.moveProposal(ctx.caller.firmId, p.id, ["EXECUTING"], "APPROVED", "door", "the books could not take it now; nothing was posted");
+                return fail("CONNECTOR_UNAVAILABLE", e.message);
+              }
+              if (e instanceof AdapterError && e.code === "STOPPED" && stopped) {
+                await store.finishIntent(ctx.caller.firmId, intent.id, "FAILED");
+                await store.moveProposal(ctx.caller.firmId, p.id, ["EXECUTING"], stopped.to, "door", stopped.cause);
+                return fail(stopped.code, stopped.message);
+              }
+              if (e instanceof AdapterError && e.code === "OTHER_BOOKS") {
+                await store.finishIntent(ctx.caller.firmId, intent.id, "FAILED");
+                await store.moveProposal(ctx.caller.firmId, p.id, ["EXECUTING"], "INVALIDATED", "door", OTHER_COMPANY);
+                return fail("STALE_STATE", OTHER_COMPANY_NOW);
+              }
+              if (e instanceof AdapterError && e.code === "UNSURE") {
+                await store.moveProposal(ctx.caller.firmId, p.id, ["EXECUTING"], "OUTCOME_UNKNOWN", "door", "the books hold something under this entry's number that we cannot read as ours");
+                return fail("OUTCOME_UNKNOWN", e.message);
               }
               if (e instanceof AdapterError && e.code === "SAME_COST") {
                 // Someone entered it since the look above. The books refused ours before writing anything.
@@ -710,6 +798,41 @@ export function createDoorAndSettler(deps: DoorDeps): { door: Door; settler: Set
         // DSOR-UNK-04d: an agent must not resolve an unknown outcome.
         if (ctx.kind !== "human") throw new Refusal("AUTHORIZATION_DENIED", "The AI cannot settle an unknown outcome.", { clientId: p.clientId, payloadHash: p.payloadHash });
         return settle(ctx, p);
+      }),
+
+    // Step 45. What an outside company's books can't show, a person who looked there says, on the record and under their name.
+    settleByHand: (caller, req) =>
+      run("settle_by_hand", caller, null, async (ctx) => {
+        const p = await visibleProposal(ctx, req.proposalId);
+        const about = { clientId: p.clientId, payloadHash: p.payloadHash };
+        if (ctx.kind !== "human" || !hasRole(ctx.roles, "reviewer")) throw new Refusal("AUTHORIZATION_DENIED", "Only the firm's reviewer can say what became of this entry.", about);
+        const { evidence, b, port, intent, found } = await lookInBooksSentTo(ctx, p);
+        if (!found && !port.missProvesNothing) throw new Refusal("CONFLICT", "These books can show what became of this entry, so nobody has to say it. Read them again.", evidence);
+        // Entries on the approved day, by the books' own number, whatever number or note someone gave them since.
+        const entries = new Map<string, LedgerLine[]>();
+        if (!found) for (const l of (await port.ledgerLines(b, p.entry.date.slice(0, 7))).data) entries.set(l.entryId ?? l.id, [...(entries.get(l.entryId ?? l.id) ?? []), l]);
+        const alike = [...entries].filter(([, lines]) => asApproved({ date: lines[0]!.date, lines }, p.entry)).map(([id]) => id);
+        let entryId: string | undefined;
+        if (req.answer.is === "posted") {
+          entryId = req.answer.entryId;
+          if (found ? found.entryId !== entryId : !alike.includes(entryId)) throw new Refusal("CONFLICT", "The books have no entry with that number on this day with the accounts and amounts that were approved. Nothing was changed.", evidence);
+          const month = await store.proposalsFor(ctx.caller.firmId, p.clientId, p.month);
+          for (const other of month) if (other.id !== p.id && (await store.proposal(ctx.caller.firmId, other.id))?.entryId === entryId) throw new Refusal("CONFLICT", "That entry is already recorded for another of our proposals. Nothing was changed.", evidence);
+        } else {
+          const notOurs = req.answer.notOurs ?? [];
+          const left = found ? [found.entryId] : alike.filter((id) => !notOurs.includes(id));
+          if (left.length) throw new Refusal("CONFLICT", `The books hold what looks like this entry (${left.join(", ")}). Look at it there: say it is this one, or that it is another.`, evidence);
+        }
+        const to: "COMMITTED" | "FAILED" = entryId === undefined ? "FAILED" : "COMMITTED";
+        return {
+          outcome: "RECONCILED",
+          value: { ...plain(p), state: to },
+          decision: evidence,
+          after: async () => {
+            if (intent) await store.finishIntent(ctx.caller.firmId, intent.id, to);
+            await store.moveProposal(ctx.caller.firmId, p.id, ["OUTCOME_UNKNOWN"], to, ctx.caller.userId, entryId === undefined ? "a reviewer looked in the books and says it is not there" : "a reviewer looked in the books and named the entry", entryId === undefined ? undefined : { entryId });
+          },
+        };
       }),
 
     // Step 26 (the founder's yes of 20 December 2026). Section 21 in order: who and which firm from our own records
@@ -835,3 +958,6 @@ function entryFile(p: Proposal): string {
   const rows = [["Date", "Account", "Amount", "Currency", "Memo", "Vendor", "Rule", "Rulebook version"], ...p.entry.lines.map((l) => [p.entry.date, l.account, l.amount, p.entry.currency, p.entry.memo, p.entry.vendor ?? "", p.entry.ruleId, p.entry.rulebookVersion])];
   return rows.map((r) => r.map(q).join(",")).join("\n") + "\n";
 }
+
+// Assumed by Claude (step 45): an outside system that says it is busy changed nothing, so the entry goes back to approved.
+// The adapter answers for that: anything it isn't sure of must be a TIMEOUT.

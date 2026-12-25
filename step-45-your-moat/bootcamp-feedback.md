@@ -1,0 +1,24 @@
+# Bootcamp feedback: step 45
+
+| Date | What happened (Claude) | What I learned (mine) |
+| --- | --- | --- |
+| 2026-12-24 | The step needs an expert's real cases and a QuickBooks sandbox, and had neither. The runner, a fake QuickBooks and the drafts were built first, each marked for what it doesn't prove. | |
+| 2026-12-24 | The step's own example of a hard case, a supplier's credit note, can't be recorded by our worker at all: its drafting tool takes positive amounts only. | |
+| 2026-12-25 | **Correction to the row above.** Run through the real code, the drafting tool does take a credit note, if the cost is named as the account that paid. Nothing tells the AI that, so it would most likely ask. I had read the code's own comment and not tried it. | |
+| 2026-12-25 | No person was found to give the hard cases, so an AI plays the expert. The cases are kept and counted apart, because an AI's agreement with an AI proves little. | |
+| 2026-12-25 | The AI expert's 32 cases passed a second AI's check with none struck. Set against our own rulebook, six had a different answer and most others had to change, often in the date or in how the books are fixed. A check by the same kind of AI missed that, because it never saw our rules. | |
+| 2026-12-24 | Going back one release would have sent an accountant's new address every client's months, because the older code reads the same list. New addresses are now kept where the older code doesn't look. | |
+| 2026-12-24 | The checks that prove each guard first failed for a reason of their own: the test runner couldn't start in the copy. A broken test run looks like a caught guard unless the failing test is named. | |
+| 2026-12-24 | Intuit's rules bar using QuickBooks data to improve a product. That cuts into the data moat the step asks about. | |
+| 2026-12-25 | The founder chose that two firms can't connect one QuickBooks company. The wall between firms hides each firm's rows from the other, so the code can't look the other firm up. The database's own key settles it instead, also when both ask at the same moment. | |
+| 2026-12-25 | A free rehearsal of the paid run found two faults that money would have found. Our worker's requests ask for room for 128,000 tokens, so the $3 limit would have stopped the run inside its first cases. And plain Claude had room for only 4,000, its thinking included, which could have cut its answers off and made us look better than we are. | |
+| 2026-12-25 | The sandbox test only said that Intuit had changed our sign-in token, and threw the new one away. The next run would have been locked out. It now saves it before using it. Intuit's sample company also has no account numbers, and our adapter works only by number. | |
+| 2026-12-25 | The first paid run of our worker measured nothing: $1.05 spent on a broken test set-up. The free rehearsal passed, because its made-up AI only asked a question and never used a tool. A rehearsal must do what the real run does, and give the right answer, so that anything else means the set-up is at fault. | |
+| 2026-12-25 | Plain Claude got 20 of the 26 hard cases right. Our product can't take 6 of them, so the most it can reach is 20, and it needed 5 more than plain Claude to win. That sum could have been done before paying. | |
+| 2026-12-25 | The first run in Intuit's practice company failed on something 241 tests had passed: QuickBooks writes ten cents as "-.10". Our fake wrote it our way, so it could not catch it. Intuit's own samples had shown the shape in reports we hadn't read. A fake is only as good as the pages behind it. | |
+| 2026-12-25 | Our worker got 5 of 26 hard cases right and plain Claude 20. It drafted nothing, because the chat can only draft purchases. Our own test notes had predicted that before any money was spent, and nobody acted on them. | |
+| 2026-12-25 | Two of its replies were cut off by a phone's limit before the question, because quoted rules came first. 2,300 tests had missed it: none looked something up and then finished a paper in one go. | |
+
+## Assumed by Claude
+
+- None
