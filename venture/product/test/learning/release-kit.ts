@@ -66,13 +66,13 @@ export async function releaseToAll(w: World, firmId: string) {
   return no;
 }
 
-export interface End { corrected?: boolean; minutes?: number; cost?: number; outcome?: "finished" | "rejected" | "expired"; words?: string; to?: string }
+export interface End { corrected?: boolean; /** Null: nobody knows how long the review took. */ minutes?: number | null; cost?: number; outcome?: "finished" | "rejected" | "expired"; words?: string; to?: string }
 /** Ends a job that already has its release: its experience row, and the outcome a person's decisions gave it. */
 export async function end(w: World, books: BooksRef, month: string, o: End = {}) {
   const f = facts(books, month, o.words ? [said(o.words, o.to!)] : [], { outcome: o.outcome ?? "finished" });
   await w.q("INSERT INTO usage (firm_id, call_id, correlation_id, job_kind, client_id, model, provider, tokens_in, tokens_out, cache_read_tokens, cache_write_tokens, cost, currency, called_at, budget_month, counted) VALUES ($1, $2, $3, 'month_close', $4, 'm', 'anthropic', 1, 1, 0, 0, $5, 'USD', now(), '2026-12', true)", [books.firmId, `call-${f.correlationId}`, f.correlationId, books.clientId, o.cost ?? 0.04]);
   await recordExperience({ sql: w.sql.ledger, clean: testClean }, books, f);
-  await w.q("INSERT INTO usage_outcomes (firm_id, correlation_id, client_id, outcome, entries, corrected_entries, review_minutes, decided_at, rule, outcome_key) VALUES ($1, $2, $3, $4, 1, $5, $6, now(), 'test', $2)", [books.firmId, f.correlationId, books.clientId, o.corrected ? "corrected" : "accepted", o.corrected ? 1 : 0, o.minutes ?? 10]);
+  await w.q("INSERT INTO usage_outcomes (firm_id, correlation_id, client_id, outcome, entries, corrected_entries, review_minutes, decided_at, rule, outcome_key) VALUES ($1, $2, $3, $4, 1, $5, $6, now(), 'test', $2)", [books.firmId, f.correlationId, books.clientId, o.corrected ? "corrected" : "accepted", o.corrected ? 1 : 0, o.minutes === undefined ? 10 : o.minutes]);
 }
 /** The next `n` months, from 2101 on, far from every other month in these tests. */
 export const months = (n: number, from = 0) => Array.from({ length: n }, (_, i) => `${2101 + Math.floor((i + from) / 12)}-${String(((i + from) % 12) + 1).padStart(2, "0")}`);

@@ -69,7 +69,7 @@ export async function whatNeedsMe(deps: { door: Door; store: DoorStore; suggest?
   // The same month as fields, for a screen. A reader who may see totals only gets the counts and nothing else.
   const asked = [
     ...open.filter((q) => !q.answer).map((q) => ({ id: q.id, ask: q.ask, seen: q.seen, suggestion: q.suggestion })),
-    ...misfiled.lines.filter((l) => !moving.has(l.lineId)).map((l) => ({ id: `line:${l.lineId}`, ask: `The line of ${l.date} for ${l.amount} sits in holding account ${l.account}. Which account does it belong to?`, seen: l.memo, suggestion: null })),
+    ...misfiled.lines.filter((l) => !moving.has(l.lineId)).map((l) => ({ id: `line:${l.lineId}`, ask: `The line of ${l.date} for ${l.amount} sits in holding account ${l.account}. Which account does it belong to?`, seen: l.memo, suggestion: l.suggestion?.replace(/^Suggestion from past months: /, "") ?? null })),
   ];
   const view = {
     counts: { questions: asked.length, untouched: untouched.length, waiting: waiting.length, breaks: apart.length, toSign: toSign.length, unsure: unsure.length },

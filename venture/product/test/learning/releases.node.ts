@@ -190,7 +190,7 @@ describe("the canary", () => {
     await learn(w, f.one, "quillmere");
     await expect(startCanary(w.sql, f.id, { no: await ready(w, f.id), over: 0, by: f.rev })).rejects.toThrow(/RELEASE_BUSY/);
   });
-  it("two people start two canaries at the same moment: one starts and the other is refused", async () => {
+  it("two people start two canaries at the same moment: the second waits, sees the first and is refused", async () => {
     const f = await newFirm(w);
     await settings(w, f.id);
     await past(w, f.one);
@@ -199,10 +199,19 @@ describe("the canary", () => {
     await learn(w, f.one, "quillmere");
     const b = await ready(w, f.id);
     const other = recordsOver(w.d.connectionStringFor(w.login));
+    signsFor(other, w.d.ownerPool);
     try {
-      const r = await Promise.allSettled([startCanary(w.sql, f.id, { no: a, over: 0, by: f.rev }), startCanary(other, f.id, { no: b, over: 0, by: f.rev })]);
-      expect(r.map((x) => x.status).sort()).toEqual(["fulfilled", "rejected"]);
+      const yes = await sign(w.sql, f.id, f.rev, { act: "try", no: a, over: 0 });
+      let second: Promise<unknown> | undefined;
+      // The first is still open when the second arrives. Without the turn, the second would see no trial yet.
+      await w.sql.tx(f.id, async (q) => {
+        await q("SELECT release_canary($1::uuid, $2, 0)", [yes, a]);
+        second = startCanary(other, f.id, { no: b, over: 0, by: f.rev }).then(() => "started", (e: Error) => e.message);
+        await new Promise((r) => setTimeout(r, 300));
+      });
+      expect(await second).toMatch(/RELEASE_BUSY/);
     } finally { await other.close(); }
+    expect(await releaseNow(w.sql, f.id)).toEqual({ active: 0, canary: a });
     expect((await w.q("SELECT n FROM release_events WHERE firm_id = $1", [f.id]))).toHaveLength(1);
   });
 });
@@ -244,6 +253,15 @@ describe("the comparison and the stop rules", () => {
     expect(await settleCanary(w.sql, f.id)).toBe("waiting");
     await expect(promote(w.sql, f.id, { no, by: f.rev })).rejects.toThrow(/RELEASE_NOT_PROVEN/);
     expect(await releaseNow(w.sql, f.id)).toEqual({ active: 0, canary: no });
+  });
+  it("with review minutes known on one side only there is no verdict, and what is worse without them still goes back", async () => {
+    for (const [canary, current] of [[{ minutes: null }, {}], [{}, { minutes: null }], [{ minutes: null }, { minutes: null }]] as End[][]) {
+      const { f, no } = await trial(canary!, current!);
+      expect(await settleCanary(w.sql, f.id)).toBe("waiting");
+      await expect(promote(w.sql, f.id, { no, by: f.rev })).rejects.toThrow(/RELEASE_NOT_PROVEN/);
+    }
+    const bad = await trial({ minutes: null, corrected: true });
+    expect(await settleCanary(w.sql, bad.f.id)).toBe("worse");
   });
   it("a job given up counts as attempted, so leaving out the hard ones can't make a release look better", async () => {
     const { f, no } = await trial({}, { outcome: "rejected" });
@@ -307,6 +325,32 @@ describe("the way back", () => {
     const three = await makeRelease(w.sql, f.id, f.rev);
     expect((await w.q("SELECT memory_id::text AS id FROM release_lessons WHERE firm_id = $1 AND release_no = $2", [f.id, three])).map((r) => r.id).sort()).toEqual([good, third].sort());
   });
+  it("going back from the release in use ends the trial on top of it, for the jobs that began in it too, and a later trial counts only its own jobs", async () => {
+    const f = await newFirm(w);
+    await settings(w, f.id, { canary_percent: 50 });
+    await past(w, f.one);
+    const old = await learn(w, f.one, "tolvane");
+    const one = await releaseToAll(w, f.id);
+    // Taken back, so the next release doesn't hold it and may be tried again later.
+    await revokeLesson({ sql: w.sql }, f.one, { memoryId: old, by: f.rev });
+    const good = await learn(w, f.one, "quillmere");
+    const two = await tried(w, f.id, one);
+    const s = await sides(f.one, two, 2);
+    await endAll(f.one, [...s.canary, ...s.current]);
+    expect(await start(f.one, s.canary[0]!)).toEqual([good]);
+    await rollBack(w.sql, f.id, { no: one, by: f.rev });
+    expect(await releaseNow(w.sql, f.id)).toEqual({ active: 0, canary: null });
+    expect(await start(f.one, s.canary[0]!)).toEqual([]);
+    expect((await lessonStates(w.sql, f.one)).map((x) => x.state)).toEqual(["retired", "approved"]);
+    // The same release again: its first trial's jobs keep out of it, and out of its comparison.
+    expect(await startCanary(w.sql, f.id, { no: two, over: 0, by: f.rev })).toBe("started");
+    expect(await start(f.one, s.canary[0]!)).toEqual([]);
+    expect(await measure(w.sql, f.id, two)).toMatchObject({ canary: { jobs: 0 }, current: { jobs: 0 } });
+    const again = await sides(f.one, two, 1, 500);
+    await endAll(f.one, [...again.canary, ...again.current]);
+    expect(await start(f.one, again.canary[0]!)).toEqual([good]);
+    expect(await measure(w.sql, f.id, two)).toMatchObject({ canary: { jobs: 1 }, current: { jobs: 1 } });
+  });
   it("the founder's one command goes back too, and the Worker can't call it", async () => {
     const f = await newFirm(w);
     await past(w, f.one);
@@ -366,7 +410,42 @@ describe("step 31's planted details", () => {
   });
 });
 
+describe("a release that passed and then fails on the same cases", () => {
+  const leaky = cleaner(async () => []);
+  it("a privacy filter that lets a planted detail through stops the promotion, and a later pass doesn't undo that", async () => {
+    const { f, no } = await trial({});
+    expect(await checkRelease({ sql: w.sql, clean: testClean }, f.id, no)).toMatchObject({ passed: true });
+    expect(await checkRelease({ sql: w.sql, clean: leaky }, f.id, no)).toMatchObject({ passed: false });
+    await expect(promote(w.sql, f.id, { no, by: f.rev })).rejects.toThrow(/RELEASE_NOT_CLEAN/);
+    expect(await checkRelease({ sql: w.sql, clean: testClean }, f.id, no)).toMatchObject({ passed: false });
+    await expect(promote(w.sql, f.id, { no, by: f.rev })).rejects.toThrow(/RELEASE_NOT_CLEAN/);
+    // Both answers are kept.
+    expect(await w.q("SELECT hidden = planted AS all_hidden, passed FROM release_checks WHERE firm_id = $1 ORDER BY at", [f.id])).toEqual([{ all_hidden: true, passed: true }, { all_hidden: false, passed: false }]);
+  });
+  it("at night it goes back, the one being tried and the one in use alike", async () => {
+    const a = await trial({});
+    expect(await settleTonight({ sql: w.sql, clean: leaky }, a.f.id)).toBe("failed");
+    expect(await releaseNow(w.sql, a.f.id)).toEqual({ active: 0, canary: null });
+    const f = await newFirm(w);
+    await past(w, f.one);
+    await learn(w, f.one, "tolvane");
+    await releaseToAll(w, f.id);
+    expect(await settleTonight({ sql: w.sql, clean: leaky }, f.id)).toBe("failed");
+    expect(await releaseNow(w.sql, f.id)).toEqual({ active: 0, canary: null });
+  });
+});
+
 describe("what the reviewer's page shows", () => {
+  it("a lesson the privacy filter stopped is there without its words, and says where the filter would hide something", async () => {
+    const f = await newFirm(w);
+    await past(w, f.one);
+    const name = cleaner(async (text) => [...(await import("../privacy/kit")).standInSpans(text), ...(text.includes("that name tolvane") ? [{ label: "private_person" as const, start: text.indexOf("tolvane"), end: text.indexOf("tolvane") + 7 }] : [])]);
+    const { candidates } = await runDream({ sql: w.sql, ask: async () => ({ model: "p", text: '{"lessons":[{"match":["tolvane"],"account":"52000"}]}', costMicros: 0n }) }, f.one, { dreamId: "d", now: new Date() });
+    await runGate({ sql: w.sql, clean: name, judge: async () => { throw new Error("not asked"); } }, f.one, candidates[0]!, "week-1");
+    const [l] = await lessonLines(w.sql, f.one);
+    expect(l).toMatchObject({ state: "rejected", lesson: null, gate: { hidden: ["name: private_person"] } });
+    expect(JSON.stringify(l)).not.toContain("tolvane");
+  });
   it("a client's lessons with their months and test, the firm's releases, and nothing of another client or firm", async () => {
     const { f, no } = await trial({ corrected: true });
     const [l, ...more] = await lessonLines(w.sql, f.one);
@@ -450,6 +529,20 @@ describe("tenant isolation", () => {
       if (["release_lessons", "release_checks", "release_jobs"].includes(t)) expect(await see(f.two, t), t).toBe(0);
     }
   });
+  it("the role that compares a firm's jobs reads no other firm's row, whatever its query asks", async () => {
+    const [f, g] = [await trial({}), await trial({})];
+    const c = await w.d.ownerPool.connect();
+    try {
+      await c.query("BEGIN");
+      await c.query("SET LOCAL ROLE release_keeper");
+      await c.query("SELECT set_config('app.firm_id', $1, true)", [f.f.id]);
+      for (const t of ["learning_settings", "releases", "release_lessons", "release_checks", "release_events", "release_jobs", "lesson_signoffs", "experience", "dreams", "lesson_candidates", "lesson_gate_reports", "memory", "usage_outcomes", "lesson_asks"]) {
+        const firms = (await c.query(`SELECT DISTINCT firm_id FROM ${t}`)).rows.map((r: { firm_id: string }) => r.firm_id);
+        expect(firms, t).toEqual([f.f.id]);
+      }
+    } finally { await c.query("ROLLBACK"); c.release(); }
+    expect(g.f.id).not.toBe(f.f.id);
+  });
   it("a job of another firm or client can't be asked for", async () => {
     const [f, g] = [await newFirm(w), await newFirm(w)];
     for (const job of [`close:${g.id}:client-1:2101-01`, `close:${f.id}:client-2:2101-01`]) {
@@ -514,7 +607,25 @@ describe("the learning budget", () => {
     await go();
     expect(run).toHaveBeenCalledTimes(1);
     const rows = await w.q("SELECT kind, micros::text AS m FROM learning_spend WHERE firm_id = $1 ORDER BY kind", [f.id]);
-    expect(rows).toEqual([{ kind: "reserved", m: costMicros(model, { input: 1, output: 8000, cacheRead: 0, cacheWrite: 0 }).toString() }, { kind: "settled", m: costMicros(model, { input: 100, output: 10, cacheRead: 0, cacheWrite: 0 }).toString() }]);
+    expect(rows[1]).toEqual({ kind: "settled", m: costMicros(model, { input: 100, output: 10, cacheRead: 0, cacheWrite: 0 }).toString() });
+    // Held at its most: more than the call cost, and no less than a full answer.
+    expect(rows[0]!.kind).toBe("reserved");
+    expect(Number(rows[0]!.m)).toBeGreaterThanOrEqual(Number(costMicros(model, { input: 1, output: 8000, cacheRead: 0, cacheWrite: 0 })));
+  });
+  it("a week whose paid dream was never saved counts as a week with nothing passing", async () => {
+    const f = await newFirm(w);
+    await settings(w, f.id);
+    await past(w, f.one);
+    const lost = (n: number) => runDream({ sql: w.sql, ask: async () => { throw new Error("The answer never came."); } }, f.one, { dreamId: `week-${n}`, now: new Date() }).catch(() => undefined);
+    for (const n of [1, 2]) await lost(n);
+    expect(await mayDreamNow(w.sql, f.id)).toBe("yes");
+    // Asked again in the same week, it is the same week.
+    await lost(2);
+    expect(await mayDreamNow(w.sql, f.id)).toBe("yes");
+    await lost(3);
+    expect(await mayDreamNow(w.sql, f.id)).toBe("nothing passing");
+    await settings(w, f.id);
+    expect(await mayDreamNow(w.sql, f.id)).toBe("yes");
   });
   it("three weeks of dreams with nothing passing stop it, however many clients; one that passes, or new numbers, starts it again", async () => {
     const f = await newFirm(w);
@@ -593,6 +704,8 @@ describe("a person's own yes", () => {
     await expect(canary(f.id, await sign(w.sql, f.id, f.rev, { ...ask, over: 1 }))).rejects.toThrow(/SIGNOFF_MISSING/);
     await expect(canary(f.id, await sign(w.sql, f.id, f.rev, { act: "promote", no }))).rejects.toThrow(/SIGNOFF_MISSING/);
     await expect(canary(g.id, await sign(w.sql, f.id, f.rev, ask))).rejects.toThrow(/SIGNOFF_MISSING/);
+    // Taking a release back needs no passkey and names the same release as promoting it, so only the act tells the two apart.
+    await expect(w.sql.tx(f.id, async (q) => q("SELECT release_promote($1::uuid, $2)", [await sign(w.sql, f.id, f.rev, { act: "back", no }), no]))).rejects.toThrow(/SIGNOFF_MISSING/);
     const late = await sign(w.sql, f.id, f.rev, ask);
     await w.q("ALTER TABLE lesson_signoffs DISABLE TRIGGER USER");
     await w.q("UPDATE lesson_signoffs SET at = at - interval '6 minutes' WHERE signoff_id = $1::uuid", [late]);

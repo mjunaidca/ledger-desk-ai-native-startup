@@ -8,7 +8,8 @@ export interface LessonLine {
   /** Set once a reviewer approved it. */
   memoryId: string | null;
   state: LessonState;
-  lesson: string;
+  /** Null when the privacy filter found something in it: the words it would hide are not passed on. */
+  lesson: string | null;
   /** The finished months behind it. */
   months: string[];
   /** The gate's answer: how many held-out cases it was tried on, and what the judge said. */
@@ -28,7 +29,7 @@ export async function lessonLines(sql: Pick<RecordsConnection, "ledger">, books:
     // Proposed between the two reads: it shows the next time the page is opened.
     if (!s) return [];
     return [{
-      candidateId: s.candidateId, memoryId: r.memory_id as string | null, state: s.state, lesson: String(r.lesson), months: r.months as string[], releases: s.releases,
+      candidateId: s.candidateId, memoryId: r.memory_id as string | null, state: s.state, lesson: (r.hidden_why as string[] | null)?.length ? null : String(r.lesson), months: r.months as string[], releases: s.releases,
       gate: r.result ? { result: r.result as "passed" | "rejected", cases: Number(r.cases), targets: Number(r.targets), targetsRight: Number(r.targets_right), broken: Number(r.broken), judgeWhy: r.judge_why as string | null, hidden: r.hidden_why as string[] } : null,
     }];
   });

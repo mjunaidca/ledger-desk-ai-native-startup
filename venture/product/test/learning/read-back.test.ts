@@ -28,6 +28,10 @@ describe("what the filter would hide in a lesson", () => {
     expect(await hiddenIn(marking(["account_number", "771900428836"]), says(["tolvane"], "771900428836"))).toEqual(["account: account_number"]);
     expect(await hiddenIn(marking(["private_person", "rourke-meg"]), says(["tolvane"], "rourke-meg"))).toEqual(["account: private_person"]);
   });
+  it("3b: on our own code only the mark for an account number is ours: a code marked as a secret or a person is found", async () => {
+    expect(await hiddenIn(marking(["secret", "62100"]), says(["tolvane"]))).toEqual(["account: secret"]);
+    expect(await hiddenIn(marking(["private_person", "62100"]), says(["tolvane"]))).toEqual(["account: private_person"]);
+  });
   it("4: a mark that begins in the name and runs on is found", async () => {
     expect(await hiddenIn(marking(["private_address", "stop were filed to account 62100"]), says(["fuel", "stop"]))).toEqual(["sentence: private_address"]);
   });

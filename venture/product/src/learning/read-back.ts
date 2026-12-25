@@ -1,7 +1,7 @@
 // Step 44: a lesson's sentence, read through the privacy filter before it is released. Our own code writes the sentence, so two
 // parts of it come from elsewhere: the supplier's words and the account code. The real filter takes a chart code of five digits
 // beside the word "account" for a bank account (69 of 81 made-up suppliers' lessons, evals/privacy/lesson-names.ts), as rules.ts
-// and clean.ts already know. So the code alone may be marked. Anything else the filter would hide is a finding.
+// and clean.ts already know. So that one mark, on the code alone, is ours. Anything else the filter would hide is a finding.
 import type { Clean } from "../privacy/clean";
 import { MARK } from "./words";
 
@@ -20,7 +20,7 @@ export async function hiddenIn(clean: Clean, lesson: string): Promise<string[]> 
   if (!ours || !read) return kinds(c.text).map((k) => `sentence: ${k}`);
   return (["name", "account", "sentence"] as const).flatMap((where, i) => {
     const [before, after] = [ours[i + 1]!, read[i + 1]!];
-    if (before === after || (where === "account" && CHART_CODE.test(before))) return [];
+    if (before === after || (where === "account" && CHART_CODE.test(before) && after === "[ACCOUNT_NUMBER]")) return [];
     return kinds(after).map((k) => `${where}: ${k}`);
   });
 }

@@ -7,8 +7,8 @@ import { api, auth } from "@/lib/auth-client";
 import { answerWithPasskey } from "@/lib/touch";
 
 type State = "proposed" | "rejected" | "gated" | "approved" | "canary" | "released" | "retired";
-type Lesson = { candidateId: string; memoryId: string | null; state: State; lesson: string; months: string[]; releases: number[]; gate: { result: "passed" | "rejected"; cases: number; targets: number; targetsRight: number; broken: number; judgeWhy: string | null; hidden: string[] } | null };
-type Side = { jobs: number; corrected: number; critical: number; minutes: number | null; cost: number | null };
+type Lesson = { candidateId: string; memoryId: string | null; state: State; lesson: string | null; months: string[]; releases: number[]; gate: { result: "passed" | "rejected"; cases: number; targets: number; targetsRight: number; broken: number; judgeWhy: string | null; hidden: string[] } | null };
+type Side = { jobs: number; corrected: number; critical: number; withMinutes: number; minutes: number | null; cost: number | null };
 type Got = { firmId: string; clients: Array<{ clientId: string; lessons: Lesson[] }>; releases: { active: number; canary: number | null; compared: { canary: Side; current: Side } | null; canTry: boolean; all: Array<{ no: number; at: string; tried: boolean; rolledBack: boolean }> } };
 const TITLE = "What the worker learned";
 const STATES: Record<State, string> = {
@@ -77,7 +77,7 @@ export function LessonsPage() {
           {c.lessons.length === 0 ? <p className="text-muted-foreground">No lessons yet.</p> : null}
           {c.lessons.map((l) => (
             <div key={l.candidateId} className="space-y-1 border-t pt-2">
-              <p>{l.lesson}</p>
+              <p>{l.lesson ?? `A lesson from ${l.months.join(", ")}. Its words are not shown.`}</p>
               <p className="text-muted-foreground">{STATES[l.state]}{l.releases.length ? `. In release ${l.releases.join(", ")}` : ""}.</p>
               {l.gate ? <p className="text-muted-foreground">Tried on {l.gate.cases} test cases: {l.gate.targetsRight} of {l.gate.targets} about this supplier right, {l.gate.broken} made worse.{l.gate.hidden.length ? ` ${HIDES(l.gate.hidden)}` : ""}{l.gate.judgeWhy ? ` The second model said: "${l.gate.judgeWhy}"` : ""}</p> : null}
               {l.state === "gated" ? <Button className="w-full" disabled={busy} onClick={() => void send("approve", { clientId: c.clientId, candidateId: l.candidateId }, "Approved. It is used once it is in a release.", true)}>Approve this lesson (touch your passkey)</Button> : null}
@@ -115,12 +115,12 @@ export function LessonsPage() {
 
       <div className="space-y-2 rounded-md border p-3 text-sm">
         <p className="font-medium">Releases</p>
-        <p>{active ? `Release ${active} is in use.` : "No release is in use, so the worker suggests nothing."}{canary ? ` Release ${canary} is being tried.` : ""}</p>
+        <p>{active ? `Release ${active} is in use.` : canary ? "" : "No release is in use, so the worker suggests nothing."}{canary ? ` Release ${canary} is being tried.` : ""}{canary && !active ? " Until it is promoted, only the months in its trial get suggestions." : ""}</p>
         {compared ? (
           <table className="w-full text-left">
             <thead><tr><th className="font-normal text-muted-foreground">Finished months</th><th className="font-normal">Release {canary}</th><th className="font-normal">The others</th></tr></thead>
             <tbody>
-              {([["Months", "jobs"], ["Corrected by a reviewer", "corrected"], ["Critical errors", "critical"], ["Average review minutes", "minutes"], ["Average model cost, USD", "cost"]] as const).map(([say, k]) => (
+              {([["Months", "jobs"], ["Corrected by a reviewer", "corrected"], ["Critical errors", "critical"], ["With known review minutes", "withMinutes"], ["Average review minutes", "minutes"], ["Average model cost, USD", "cost"]] as const).map(([say, k]) => (
                 <tr key={k}><td>{say}</td><td>{compared.canary[k] ?? "Not known"}</td><td>{compared.current[k] ?? "Not known"}</td></tr>
               ))}
             </tbody>

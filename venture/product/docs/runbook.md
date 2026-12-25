@@ -117,7 +117,7 @@ zsh venture/product/scripts/release.sh status <FIRM ID>
 zsh venture/product/scripts/release.sh rollback <FIRM ID> <RELEASE NUMBER>
 ```
 
-The same command twice goes back once. Entries that a reviewer already approved stay as they are: correct them as in incident 5.
+If another release was on trial, taking back the one in use ends that trial too, also for the months already in it. The same command twice goes back once. Entries that a reviewer already approved stay as they are: correct them as in incident 5.
 
 ## Incident 3: the database can't be reached, or data is gone
 

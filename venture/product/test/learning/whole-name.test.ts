@@ -72,6 +72,13 @@ describe("the price of the rule", () => {
     expect(good[0]!.match).toEqual(["line", "supply", "tolvane"]);
     expect(suggest([{ memoryId: "m", version: 1, lesson: "", matchWords: good[0]!.match, account: "52000", months: [] }], "TOLVANE 7781")).toBeNull();
   });
+  it("13: the whole name can also fit a line the one word did not: one where the bank cut that word short", async () => {
+    const fits = (match: string[]) => suggest([{ memoryId: "m", version: 1, lesson: "", matchWords: match, account: "52000", months: [] }], "LUMB SUPPLY 88")?.account ?? null;
+    const { good } = await sift(months(["Lumber Supply 11", "Lumber Supply 12", "Lumber Supply 13"], "52000"), proposes(["lumber"], "52000"));
+    expect(good[0]!.match).toEqual(["lumber", "supply"]);
+    expect(fits(["lumber"])).toBeNull();
+    expect(fits(good[0]!.match)).toBe("52000");
+  });
 });
 
 // Assumed by Claude:

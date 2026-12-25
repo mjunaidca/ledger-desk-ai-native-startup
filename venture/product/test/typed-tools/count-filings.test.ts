@@ -1,5 +1,6 @@
 // Step 44: the ten tests of docs/typed-tools/count-filings.md that need no database, in the specification's order. Test 6, another
 // client's lines, is also in test/learning/count-tool.node.ts, against a real one. The suppliers are made up.
+import { costMicros } from "../../src/usage/usage";
 import { describe, expect, it, vi } from "vitest";
 import { learningModel, OverLearningBudget } from "../../src/learning/model";
 import { dreamAsks, type Item } from "../../src/learning/dream";
@@ -173,6 +174,13 @@ describe("the AI with the counting tool", () => {
     expect(a.held[1]! > a.held[0]! && a.held[2]! > a.held[1]!).toBe(true);
     expect(r.costMicros).toBe(a.settled.reduce((x, y) => x + y, 0n));
     log.mockRestore();
+  });
+  it("what is held covers a call where every byte sent is a token of its own, with room for what the model's side adds", async () => {
+    const a = ai(() => done());
+    const user = "数7é ".repeat(3000);
+    await a.go({ system: "s", user });
+    const bytes = new TextEncoder().encode(JSON.stringify(a.bodies[0])).length;
+    expect(a.held[0]!).toBeGreaterThanOrEqual(costMicros((a.bodies[0] as unknown as { model: string }).model, { input: bytes + 900, output: 8000, cacheRead: 0, cacheWrite: 0 }));
   });
   it("a budget that can't take the next turn stops it before the model is asked again", async () => {
     const a = ai((_, n) => asks(`t${n}`), { reserve: (n) => n < 2 });

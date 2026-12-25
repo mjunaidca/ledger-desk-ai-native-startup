@@ -54,6 +54,14 @@ One of five parts has a number, so there is no answer yet.
 
 **How long a canary takes.** At a share of one job in ten, 3 jobs on the new release need about 30 client months. A firm with 10 clients gets there in about 3 months, and a firm with one client in about 30. This is arithmetic, not a measurement. It is also why a release belongs to a firm and not to one client.
 
+## What the comparison leaves out
+
+*(Added after Codex's review, 25 December 2026.)*
+
+- **The cost of looking up a suggestion.** Each lookup asks a small model for the meaning of a line. That cost is logged, and the trial's comparison doesn't count it. How much it is for one month: not measured yet. The log lines `lessons-*` of a first real month would show it.
+- **Calls whose answer was lost.** The budget keeps the most such a call could have cost until the month ends. Nothing compares it with the provider's bill afterwards.
+- **Step 31's own suite.** A release is checked with the planted details and its own lessons. Step 31's tests of model requests, logs and stored data run with our code, not for each release.
+
 ## Assumed by Claude
 
 - One client's month is the assignment. A chat turn is not one.

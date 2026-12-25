@@ -77,7 +77,7 @@ const SAYS: Record<string, string> = {
   RELEASE_ROLLED_BACK: "This release, or a lesson in it, was taken back before. It can't be tried again.",
   RELEASE_NOT_CLEAN: "This release has not passed its check on today's test cases. It is checked again every night. Nothing was changed.",
   RELEASE_NOT_TRIED: "Only the release being tried can be given to every job. Nothing was changed.",
-  RELEASE_NOT_PROVEN: "The trial has too few finished jobs, or the release did worse. Nothing was changed.",
+  RELEASE_NOT_PROVEN: "The trial has too few finished months, or too few whose review minutes are known, or the release did worse. Nothing was changed.",
 };
 
 export function lessonsApi(d: LessonsApiDeps): { handle(request: Request): Promise<Response | null> } {

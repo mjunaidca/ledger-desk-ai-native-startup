@@ -65,6 +65,8 @@ The shared layer (our code, rules, instructions and models) is written into each
 - With few clients a canary is slow. At one job in ten, 3 jobs on the new release take about 30 client months.
 - When a release is taken back, all the lessons it added are held out of later ones, good ones too, because we don't know which was at fault.
 - Three jobs on a side prove very little. The rules catch a clearly worse release, not a slightly worse one.
+- A supplier's name that a bank cuts short can point to another supplier: "Lumb Supply" fits "lumber supply". A reviewer still approves every entry.
+- The trial's comparison leaves out what looking up suggestions costs.
 - Nobody is sent a message when a canary goes back by itself. It is in the firm owner's activity log, with the reason, and in `release.sh status`.
 - When a firm leaves in the middle of its weekly learning run, the run isn't cancelled. The database shows it nothing and refuses what it writes, so no new model call starts for that firm. A call already on its way still finishes, and its answer is not kept.
 - Everything is proven on made-up firms.
@@ -101,7 +103,8 @@ On step 43's version `848c92c`, whose files are the same as main at `47d497d`, i
 | With the changed privacy check of a lesson | 2,059 Worker tests and 1,035 database tests passed. Two of the database tests needed a new line and a new screen stamp first, and were run again alone. Its 11 guards broken on purpose: 11 noticed (`evidence/guards-hidden.txt`) |
 | The reviewer's page in a real browser again, with a lesson the privacy check refused | 10 of 10, with made-up answers |
 | Staging | Passed on the third showing, all three marks on its first learning run (`evidence/staging-third/README.md`). The first two were stopped (below) |
-| The second AI review (Codex) | Not done yet |
+| The second AI review (Codex) | Done: 4 out of 10 on the version before. What was fixed and what is open is in `evidence/codex-review.md` |
+| The fixed version | 2,062 Worker tests, 1,042 database tests, the type check and the architecture check (30) passed. 146 guards broken on purpose: 145 noticed, and the last one after its break was aimed at the changed line (`evidence/guards-codex-fixes.txt`). The page in a real browser: 11 of 11, with made-up answers |
 
 The rehearsal found a fault before staging did: the sample client's own line carries no supplier name in our ledger, so no lesson could ever match it. The staging script adds one line that does.
 
@@ -136,7 +139,19 @@ Reading its files showed two faults that the pass had hidden:
 - **The suggestion doesn't reach the month screen.** The AI app gets it as words, but the screen's own data for that line says there is no suggestion (`evidence/staging-third/what-needs-me.json`). The app is also told to say only one line while the screen shows. So a reviewer looking at the screen sees the question without the suggestion, unless they ask the AI for it. Our tests read only the words.
 - **The lessons page is wrong during a first trial.** It says "No release is in use, so the worker suggests nothing", while the worker does suggest on the months in the trial.
 
-Neither is fixed in this release. Both go in the next one. Nothing wrong is filed because of them.
+Both are fixed in the version made after Codex's review (below). Nothing wrong was filed because of them.
+
+### What Codex found
+
+*(Written by Claude, 25 December 2026.)* The second AI review said **stop the merge, 4 out of 10** (`evidence/codex-review.md`). Reading the code confirmed all seven findings. The three that mattered most:
+
+- **A release that had passed its privacy check stayed passed**, even when the same check failed later. Now one failure on the same test cases stops it.
+- **Taking back the release in use left some months on the trial above it.** Now those months leave the trial too.
+- **The page showed the sentence of a lesson that the privacy check had refused.** Now it shows only where the check stopped.
+
+One finding stays open. Someone who took over our own server or its database login could write false results and make a release go back by itself. They couldn't approve or start one. It needs a separate login for the learning run, and must be closed before a real firm's lesson goes into a trial (`venture/product/docs/stores.md`).
+
+Three of our tests had passed for the wrong reason. One, about two people starting a trial at the same moment, had never reached the database.
 
 ### Known gap
 

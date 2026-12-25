@@ -94,6 +94,8 @@ The three finished months are made up. A script writes them for the second sampl
 
 Only after the showing above has passed. The founder's "Done when" asks for it. A made-up reviewer's passkey exists only in the script's browser, so the founder can't open that firm. This part uses the founder's own staging firm instead. They are its owner and reviewer, so the approval is really theirs. The months stay made up.
 
+*(Changed on 25 December 2026: the founder's own staging firm falls outside the first trial. They join a made-up firm as its reviewer instead: `venture/product/scripts/staging-try-out.mjs` makes it, invites them and gives it the second sample client. The approval is still theirs. The steps are in `try-out-steps.md`.)*
+
 **Claude, before asking the founder for anything:**
 
 1. Is this firm's open month in the first trial? This reads and writes nothing. A number under 5000 means yes. With 5000 or more, use another firm that the founder makes on staging, with the second sample client added.

@@ -10,6 +10,7 @@ import { runDream } from "../../src/learning/dream";
 import { runGate } from "../../src/learning/gate";
 import { checkRelease } from "../../src/learning/releases";
 import { suggesterOver } from "../../src/learning/suggest";
+import { whatNeedsMe } from "../../src/needs/needs";
 import { findMisfiled } from "../../src/prepare/reclassify";
 import { admittedRules } from "../../src/rules/admitted";
 import { addSampleClient } from "../../src/sample/add";
@@ -54,11 +55,19 @@ async function seed(w: World, firmId: string) {
   } finally { c.release(); }
 }
 type Firm = Awaited<ReturnType<typeof firm>>;
-const ask = async ({ w, id, rev }: Firm) => {
+const deps = ({ w }: Firm) => {
   const store = postgresStore(w.d.records);
   const door = createDoor({ store, adapterFor: () => nativeLedgerAdapter(w.sql.ledger), rules: admittedRules(), linkSecret: "test-only-link-secret-0123456789abcdef", now: () => NOW });
   const suggest = suggesterOver({ sql: w.sql.ledger, clean: testClean, embedder: () => testEmbedder() });
-  return (await findMisfiled({ door, store, suggest }, { userId: rev, firmId: id, roles: ["reviewer"], kind: "human" }, { clientId: SAMPLE_WORK_CLIENT_ID, month: "2026-11" })).questions;
+  return { door, store, suggest };
+};
+const asked = ({ id, rev }: Firm) => [{ userId: rev, firmId: id, roles: ["reviewer"], kind: "human" }, { clientId: SAMPLE_WORK_CLIENT_ID, month: "2026-11" }] as const;
+const ask = async (f: Firm) => (await findMisfiled(deps(f), { ...asked(f)[0], roles: ["reviewer"] }, asked(f)[1])).questions;
+/** What the month screen in Claude or ChatGPT is given, which is not the text above. */
+const onScreen = async (f: Firm) => {
+  const r = await whatNeedsMe(deps(f), { ...asked(f)[0], roles: ["reviewer"] }, asked(f)[1]);
+  if (!r.ok) throw new Error("The month could not be read.");
+  return Object.fromEntries(r.view.questions.map((q) => [q.id, q.suggestion]));
 };
 /** Everything after the months: the AI's part from a written answer, and each of the reviewer's acts with their own sign-in. */
 async function lessonOnTrial({ w, id, rev, books }: Firm) {
@@ -82,6 +91,11 @@ it("three made-up months, one lesson a reviewer approved, and the open month's l
   await lessonOnTrial(f);
   const said = (await ask(f)).find((x) => x.startsWith("Line L6 "));
   expect(said).toContain("Suggestion from past months: the reviewer filed lines like this to 62100 in 2026-08, 2026-09, 2026-10");
+  // The month screen gets it too, on that line only.
+  const screen = await onScreen(f);
+  // The screen puts "Suggested:" in front, so our own opening words are left out.
+  expect(screen["line:L6"]).toMatch(/^the reviewer filed lines like this to 62100 in 2026-08, 2026-09, 2026-10\. It is only a suggestion/);
+  expect(screen["line:L4"]).toBeNull();
   // Shown only: the line is still where it was.
   expect(await f.w.q("SELECT account FROM ledger_lines WHERE firm_id = $1 AND line_ref = 'L6'", [f.id])).toEqual([{ account: "14900" }]);
 });

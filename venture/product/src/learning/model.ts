@@ -45,7 +45,7 @@ export function learningModel(o: { ai: AiBinding; gateway: string; key: string; 
       if (!may.ok) throw new Error(`No model was asked: the firm is ${may.reason === "stopped" ? "stopped" : "over its budget"}.`);
       // Step 44: the most this call can cost comes out of the firm's learning budget before the model is asked.
       const callId = `learn-${crypto.randomUUID()}`;
-      const most = costMicros(model, { input: Math.ceil(sizeOf(request) / 2), output: MOST_OUT, cacheRead: 0, cacheWrite: 0 });
+      const most = costMicros(model, { input: sizeOf(request), output: MOST_OUT, cacheRead: 0, cacheWrite: 0 });
       if (!(await o.budget.reserve(job.firmId, callId, most))) throw new OverLearningBudget();
       const res = await gatewayFetch(o.ai, () => ({ job: job.correlationId, worker: "learning" }))(`${GATEWAY_ROOT}${o.gateway}/anthropic/v1/messages`, {
         method: "POST",

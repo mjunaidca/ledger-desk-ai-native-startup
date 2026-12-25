@@ -59,8 +59,10 @@ export interface Checked { passed: boolean; clients: number; hidden: string[] }
 /**
  * The check a release must pass, and pass again when a client's cases change. Step 31's planted details must be hidden; the
  * filter must find no personal detail in a lesson (read-back.ts); and today's held-out cases must come out right with all the
- * release's lessons together, because each one passed its own gate beside others, on that day's cases. Written once for each
- * client and set of cases, as the gate's role. Nothing is written while the filter is down.
+ * release's lessons together, because each one passed its own gate beside others, on that day's cases. For each client and set
+ * of cases one pass and one failure are kept, as the gate's role, and a failure counts whichever came first: a release isn't
+ * asked again until it passes, and an old pass doesn't hide a new failure. Nothing is written while the filter is down.
+ * This reads the lessons alone. That no personal detail reaches a model, a log or a table is step 31's own suite, in the tests.
  */
 export async function checkRelease(deps: { sql: Pick<RecordsConnection, "tx" | "learning">; clean: Clean }, firmId: string, no: number): Promise<Checked> {
   const hidden = await deps.clean("names_too", PLANTED_NOTE);
@@ -98,7 +100,7 @@ export async function checkRelease(deps: { sql: Pick<RecordsConnection, "tx" | "
     const passed = await deps.sql.learning.tx<boolean>("lesson_gate", books, async (q) => {
       await q("INSERT INTO release_checks (firm_id, client_id, release_no, planted, hidden, lessons, unclean, hidden_why, set_version, cases, wrong, unproven, passed) VALUES ($1, $2, $3, $4, $5, $6, $7, $8::text[], $9, $10, $11, $12, $13) ON CONFLICT DO NOTHING",
         [firmId, clientId, no, planted.length, caught, lessons.length, unclean, [...why].sort(), set, tries.length, wrong, unproven, caught === planted.length && unclean === 0 && wrong === 0 && unproven === 0]);
-      return (await q("SELECT passed FROM release_checks WHERE release_no = $1 AND set_version = $2 AND cases = $3", [no, set, tries.length]))[0]!.passed === true;
+      return (await q("SELECT bool_and(passed) AS passed FROM release_checks WHERE release_no = $1 AND set_version = $2 AND cases = $3", [no, set, tries.length]))[0]!.passed === true;
     });
     out.passed &&= passed;
     out.clients += 1;
@@ -121,7 +123,7 @@ export type Settled = "none" | "waiting" | "ok" | "worse" | "failed";
 /** What the database decides at night: a canary that is worse, or a release that fails today's cases, is rolled back. Nothing is ever promoted here. */
 export async function settleCanary(sql: Sql, firmId: string): Promise<Settled> {
   const said = (await sql.tx<string>(firmId, async (q) => String(await one(q, "SELECT release_settle() AS out", [])))) as Settled;
-  if (said === "worse" || said === "failed") console.error(JSON.stringify({ event: "release_rolled_back", firm: firmId, say: said === "worse" ? "The canary was worse than the release in use, so it was rolled back." : "A release failed the client's newest cases, so it was rolled back." }));
+  if (said === "worse" || said === "failed") console.error(JSON.stringify({ event: "release_rolled_back", firm: firmId, say: said === "worse" ? "The canary was worse than the release in use, so it was rolled back." : "A release failed its nightly check, on the client's test cases or the privacy filter, so it was rolled back." }));
   return said;
 }
 /** The whole nightly look: the releases that jobs get are tried on today's cases first. A filter that is down stops only that part. */
@@ -151,7 +153,7 @@ export const lessonStates = (sql: Pick<RecordsConnection, "ledger">, books: Book
         WHEN g.result IS NULL THEN 'proposed' WHEN g.result = 'rejected' THEN 'rejected' WHEN m.memory_id IS NULL THEN 'gated'
         WHEN m.status <> 'verified' OR m.valid_until <= now() THEN 'retired'
         WHEN now_.active_no = ANY (r.nos) THEN 'released' WHEN now_.canary_no = ANY (r.nos) THEN 'canary'
-        WHEN EXISTS (SELECT 1 FROM release_events e WHERE e.firm_id = $1 AND e.release_no = ANY (r.nos)) THEN 'retired' ELSE 'approved' END AS state
+        WHEN EXISTS (SELECT 1 FROM release_events e WHERE e.firm_id = $1 AND e.release_no = ANY (r.nos) AND e.kind <> 'canary') THEN 'retired' ELSE 'approved' END AS state
       FROM lesson_candidates k CROSS JOIN release_now() now_
       LEFT JOIN LATERAL (SELECT x.* FROM lesson_gate_reports x WHERE x.candidate_id = k.candidate_id ORDER BY x.try DESC LIMIT 1) g ON true
       LEFT JOIN LATERAL (SELECT x.* FROM memory x WHERE x.candidate_id = k.candidate_id ORDER BY x.version DESC LIMIT 1) m ON true

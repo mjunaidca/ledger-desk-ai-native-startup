@@ -90,6 +90,7 @@ describe("setting up a database for step 20", () => {
       "a lesson returns after three newer months (step 43, rules version 2): added",
       "releases of lessons and the learning budget (step 44): added",
       "why the privacy filter stopped a lesson (step 44): added",
+      "what the second review of the releases found (step 44): added",
       made(d, NAMES.worker),
       made(d, NAMES.auth),
     ]);

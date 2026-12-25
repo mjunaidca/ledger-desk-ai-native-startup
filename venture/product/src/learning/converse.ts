@@ -10,9 +10,10 @@ export interface Request {
   tools?: Array<{ name: string; description: string; input_schema: object }>;
   tool_choice?: { type: "auto"; disable_parallel_tool_use: true } | { type: "none" };
 }
-/** The characters a request sends, to hold the most it can cost before it is made. */
-export const sizeOf = (r: Request): number =>
-  r.system.length + (r.tools ? JSON.stringify(r.tools).length : 0) + r.messages.reduce((n, m) => n + (typeof m.content === "string" ? m.content : JSON.stringify(m.content)).length, 0);
+/** What the provider's side adds around a request, in tokens: the frame of the messages and, with a tool, its own instructions. */
+const ADDED = 1_000;
+/** The most input tokens a request can be, to hold its cost before it is made: a token is never less than one byte of text. */
+export const sizeOf = (r: Request): number => new TextEncoder().encode(JSON.stringify(r)).length + ADDED;
 
 export async function converse(ask: Ask, turn: (r: Request) => Promise<Turn>): Promise<{ text: string; toolAsks?: number; notMine?: number }> {
   const { tool } = ask;

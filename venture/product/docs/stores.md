@@ -27,6 +27,18 @@ Every table here carries `firm_id` with forced row-level security. The Worker's 
 
 **Also added in step 44 (`src/learning/release-why.sql`), on staging since 25 December 2026 and not on production:** one column, `hidden_why`, on `release_checks` and `lesson_gate_reports`. It says where the privacy filter would hide something in a lesson and what kind, such as `name: private_person`. The database takes nothing outside a fixed list, so no word of a line can be written there.
 
+**Also added in step 44 (`src/learning/release-fixes.sql`), not on staging or production yet:** no new table. A release check that fails is now kept beside one that passed on the same cases, and the failure counts. A month whose trial was cancelled leaves that trial. The comparison says "no worse" only when enough months on both sides have known review minutes. The parts go in this order: `cut-names.sql`, `newer-months.sql`, `releases.sql`, `release-why.sql`, `release-fixes.sql`.
+
+### Open risk: the Worker's own database login can fake a way back
+
+*(Found by Codex on 25 December 2026. Not fixed.)* The Worker's login for the firm's records (`ledger_worker`) may take on the gate's role (`lesson_gate`), and the app's role writes the `experience` rows that the automatic way back reads. The database also takes the firm and the client from what that login tells it.
+
+- **What it takes:** control of our own server or of its database login. A signed-in person of a firm can't do it: the server takes the firm from their session and the clients from their assignments.
+- **What someone could then do:** read held-out cases and lessons, write false checks, and make a release go back by itself. They still couldn't approve, start or promote a release, because those need the sign-in role's own record of a person's passkey touch.
+- **The same person could read every firm's records with that login anyway.** So this adds a way to disturb learning, not a new way in.
+- **Why it is open:** the fix is a separate login for the weekly learning run, with its own connection, which is too big for this release.
+- **It must be closed before** the first real firm's lesson goes into a trial, or at once if there is any sign that the login leaked.
+
 **Added in step 43 (`src/learning/schema.sql`; `cut-names.sql` and `newer-months.sql`, which add no table and only change how lines and months are counted, are on staging only), on production since 25 December 2026:** `experience` (one row for each ended month: IDs, counts and cost), `experience_items` (what a reviewer answered or refused about a line, masked), `dreams`, `lesson_candidates` (what a dream proposed), `lesson_cases` (a client's own test cases), `lesson_gate_reports` (each try of a lesson, with the judge's words masked), `lesson_asks` (that a model was asked, so it is not paid twice) and `memory` (approved lessons with their embedding, one row per version). Key: firm and client, both walls. Rows are only ever added; all go with the firm. A finished `dream` Workflow keeps candidate IDs and counts at Cloudflare for its usual days, never a line's words.
 
 **Added in step 39 (`src/skills/schema.sql`), on staging since 24 December 2026, not on production:** `firm_skills` (each version of a firm's own written method, which may hold the firm's words about one client), `firm_skill_approvals`, `firm_skill_withdrawals` and `firm_connect_rules` (which roles may connect an AI app). Keyed by firm, with the same forced wall; the app's own role reads them and writes only through functions that check the person. All are deleted with the firm, and the owner's activity log keeps who approved what. A skill an AI app has loaded is a copy we can't delete.

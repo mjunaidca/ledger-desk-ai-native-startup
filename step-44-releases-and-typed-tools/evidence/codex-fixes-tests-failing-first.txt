@@ -1,0 +1,26 @@
+Step 44, after Codex's review: the new tests on the code before the fixes, 25 December 2026. No model was called.
+
+== Worker tests ==
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  test/learning/read-back.test.ts > what the filter would hide in a lesson > 3b: on our own code only the mark for an account number is ours: a code marked as a secret or a person is found
+AssertionError: expected [] to deeply equal [ 'account: secret' ]
+ FAIL  test/typed-tools/count-filings.test.ts > the AI with the counting tool > what is held covers a call where every byte sent is a token of its own, with room for what the model's side adds
+AssertionError: expected 4601 to be greater than or equal to 6201
+      Tests  2 failed | 41 passed (43)
+
+== Database tests ==
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  test/learning/releases.node.ts > the comparison and the stop rules > with review minutes known on one side only there is no verdict, and what is worse without them still goes back
+AssertionError: expected 'ok' to be 'waiting' // Object.is equality
+ FAIL  test/learning/releases.node.ts > the way back > going back from the release in use ends the trial on top of it, for the jobs that began in it too, and a later trial counts only its own jobs
+AssertionError: expected [ Array(1) ] to deeply equal []
+ FAIL  test/learning/releases.node.ts > a release that passed and then fails on the same cases > a privacy filter that lets a planted detail through stops the promotion, and a later pass doesn't undo that
+AssertionError: expected { Object (passed, clients, ...) } to match object { passed: false }
+ FAIL  test/learning/releases.node.ts > a release that passed and then fails on the same cases > at night it goes back, the one being tried and the one in use alike
+AssertionError: expected 'ok' to be 'failed' // Object.is equality
+ FAIL  test/learning/releases.node.ts > what the reviewer's page shows > a lesson the privacy filter stopped is there without its words, and says where the filter would hide something
+AssertionError: expected { …(7) } to match object { state: 'rejected', …(2) }
+ FAIL  test/learning/releases.node.ts > tenant isolation > the role that compares a firm's jobs reads no other firm's row, whatever its query asks
+ FAIL  test/learning/releases.node.ts > the learning budget > a week whose paid dream was never saved counts as a week with nothing passing
+AssertionError: expected 'yes' to be 'nothing passing' // Object.is equality
+      Tests  7 failed | 57 passed (64)

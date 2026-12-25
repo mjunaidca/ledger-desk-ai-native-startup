@@ -72,6 +72,7 @@ export const PARTS = [
   // Step 44: releases of lessons, the canary, the way back and the learning budget. After step 43's part, whose tables it reads.
   { name: "releases of lessons and the learning budget (step 44)", file: "src/learning/releases.sql", marker: "SELECT CASE WHEN to_regprocedure('public.learning_may_dream()') IS NULL THEN false ELSE has_function_privilege('ledger_app', 'public.learning_may_dream()', 'EXECUTE') END AS there" },
   { name: "why the privacy filter stopped a lesson (step 44)", file: "src/learning/release-why.sql", marker: "SELECT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'release_checks_why_is_no_pass') AS there" },
+  { name: "what the second review of the releases found (step 44)", file: "src/learning/release-fixes.sql", marker: "SELECT to_regprocedure('public.release_trial_cancelled(integer, timestamptz)') IS NOT NULL AS there" },
 ] as const;
 
 /** Step 43: the Worker's login may step into the dream's and the gate's roles too, one at a time, as into the app's. */
