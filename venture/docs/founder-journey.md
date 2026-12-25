@@ -918,7 +918,7 @@ Claude's view, from this step's files, last changed on 25 December 2026. Not clo
 | Who does the counting | Only the AI | Plain code can too. It is built and switched off, by the founder's choice |
 | What our tests were like | Suppliers with invented names, which one word can name, and a filter that knows only planted details | Ordinary names too, and a filter that errs as the real one does, after staging showed what the tests had hidden |
 
-**Not changed yet:** the counting tool is not in use, no real firm has a learning budget set, no real client has a month to learn from, and no lesson has been seen working on staging.
+**Not changed yet:** the counting tool is not in use, no real firm has a learning budget set, no real client has a month to learn from, and the month screen doesn't show a suggestion yet. One made-up lesson has worked on staging, approved by a script and not by the founder.
 
 **In one line (Claude):** the worker can now be wrong in a small place first, and most of what would prove it helps is not measured yet.
 

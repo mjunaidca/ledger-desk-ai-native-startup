@@ -1,0 +1,4 @@
+PASS a fuel lesson passed its test and waits for the reviewer
+PASS the reviewer approved it with a passkey
+PASS the release passed its check
+PASS the trial started, with a passkey

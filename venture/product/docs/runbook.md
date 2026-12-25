@@ -105,7 +105,7 @@ npx cf workers deployments create --worker ledger-desk-prod --strategy percentag
 
 **Afterwards.** Look at every month that was running at the time: it goes on with the old code.
 
-### If it is a release of lessons (step 44, on no server yet)
+### If it is a release of lessons (step 44, on staging and not on production yet)
 
 Suggestions got worse at one firm, and no new version of the worker went out. The founder looks, and goes back with one command. Nothing is deployed, and a job in progress gets the earlier lessons at its next question:
 

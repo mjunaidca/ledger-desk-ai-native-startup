@@ -26,7 +26,8 @@ Everything here comes from made-up firms. All of it ran on a throwaway test data
 | `lesson-names-read-back.txt` | What the changed check says of the same answers, and five sentences through the real filter whole |
 | `read-back-tests-failing-first.txt` | The new check's tests before it was written |
 | `guards-hidden.txt` | Each guard of that check broken on purpose: 11 of 11 noticed |
-| `staging-third-steps.md` | The third showing, with what counts as a pass. Written before it runs |
+| `staging-third-steps.md` | The third showing, with what counts as a pass. Written before it ran |
+| `staging-third/` | What happened. **All three marks passed** on the first learning run: the lesson was approved and came back as the suggestion in the open month. Its README names what went wrong on the way |
 | `names-test/` | The first run's two older tests, both passed. The comparison itself is `venture/product/evals/learning-value/names-report.json` |
 | `staging-steps.md` | How step 44 goes to staging, and how one lesson is shown there. Written before it ran |
 | `staging/` | What happened on staging, 25 December 2026. The release works. **The lesson was not shown:** the gate refused both proposals, one as too general and one for lack of a test case |

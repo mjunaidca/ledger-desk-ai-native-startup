@@ -1,0 +1,2 @@
+PASS the test case for sample fuel stop is kept, with the supplier's name still in it
+PASS the test case for sample supply co is kept, with the supplier's name still in it

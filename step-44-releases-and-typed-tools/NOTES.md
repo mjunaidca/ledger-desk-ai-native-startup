@@ -32,7 +32,7 @@ Practice: 7 of 10 (25 December 2026; my answers, marked by Claude from the key).
 | One typed tool that calls no model | Built and tested, **and switched off**. It counts how past lines were filed, and the AI may ask it up to 3 times in a run. I approved its specification, `venture/product/docs/typed-tools/count-filings.md`. It passes its own golden set of known answers without a model (`evidence/count-tool-golden-set.txt`). I decided to leave it off, without the paid comparison |
 | The golden set before and after the worker uses the tool | Not done, and not planned. The worker doesn't use the tool. The comparison's clients all have invented supplier names, which would hide the fault staging showed, and a better one costs up to $3.00. This is a gap against the step, which wants the worker to use its typed tool |
 | `learning-report.md` | Written, and almost every number in it is "not measured yet" |
-| On staging | Released on 25 December 2026 without the counting tool. **No lesson has been seen working there yet.** The first time the gate refused both proposals (`evidence/staging/README.md`). The second time the gate, the judge and the reviewer said yes, and the release check stopped it (`evidence/staging-second/README.md`) |
+| On staging | Released on 25 December 2026 without the counting tool. **On the third try an approved lesson came back as the right suggestion in the open month** (`evidence/staging-third/README.md`). Everything in it was made up, and the reviewer was a script. I haven't seen it on my own screen yet, which my "Done when" asks for. The first time the gate refused both proposals (`evidence/staging/README.md`). The second time the gate, the judge and the reviewer said yes, and the release check stopped it (`evidence/staging-second/README.md`) |
 | On production | Not yet |
 
 ## What was built *(written by Claude from the code)*
@@ -100,7 +100,7 @@ On step 43's version `848c92c`, whose files are the same as main at `47d497d`, i
 | With the rule for one-word names added | 2,051 Worker tests and 1,033 database tests passed. Its 8 guards broken on purpose: 8 noticed (`evidence/guards-whole-name.txt`) |
 | With the changed privacy check of a lesson | 2,059 Worker tests and 1,035 database tests passed. Two of the database tests needed a new line and a new screen stamp first, and were run again alone. Its 11 guards broken on purpose: 11 noticed (`evidence/guards-hidden.txt`) |
 | The reviewer's page in a real browser again, with a lesson the privacy check refused | 10 of 10, with made-up answers |
-| Staging | The release works. The lesson has not been shown yet: it was stopped twice (below) |
+| Staging | Passed on the third showing, all three marks on its first learning run (`evidence/staging-third/README.md`). The first two were stopped (below) |
 | The second AI review (Codex) | Not done yet |
 
 The rehearsal found a fault before staging did: the sample client's own line carries no supplier name in our ledger, so no lesson could ever match it. The staging script adds one line that does.
@@ -126,6 +126,17 @@ Claude had the real filter read 180 made-up names here, for free (`evidence/less
 The filter is as strict as before. Only the check of our own sentence changed: a mark on exactly our account code, four or five digits, doesn't count. A mark on the name or on anything else refuses the lesson, and now before the judge is paid and the reviewer is asked. The answer says where and what kind, never the words.
 
 **What it costs:** a supplier whose name reads like a person's gets no lesson. The filter already hides 35 of the 60 invented names when a month is recorded, so nothing can be learned about them. Of the other 25, 9 are refused now. Those lines stay as they are today: the reviewer answers them each month.
+
+### What the third showing showed
+
+It passed at the first learning run, for $0.001756. The gate and the judge passed the lesson about Sample Fuel Stop, a made-up reviewer approved it, release 1 passed its check and the trial started. The open month's line for 41.30 came back with "Suggestion from past months: the reviewer filed lines like this to 62100".
+
+Reading its files showed two faults that the pass had hidden:
+
+- **The suggestion doesn't reach the month screen.** The AI app gets it as words, but the screen's own data for that line says there is no suggestion (`evidence/staging-third/what-needs-me.json`). The app is also told to say only one line while the screen shows. So a reviewer looking at the screen sees the question without the suggestion, unless they ask the AI for it. Our tests read only the words.
+- **The lessons page is wrong during a first trial.** It says "No release is in use, so the worker suggests nothing", while the worker does suggest on the months in the trial.
+
+Neither is fixed in this release. Both go in the next one. Nothing wrong is filed because of them.
 
 ### Known gap
 

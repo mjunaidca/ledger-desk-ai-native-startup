@@ -1,5 +1,7 @@
 # The third showing on staging: the steps, in order
 
+*It ran on 25 December 2026 and passed. The firm was Made-up Lesson Firm 11, because the numbers of 6 to 10 fell outside the trial: `staging-third/README.md`. The steps below are as they were written before it.*
+
 Written by Claude on 25 December 2026, before any of it ran. The first two showings failed and stay in `staging/` and `staging-second/`. Everything is made up. Nothing here touches production.
 
 **New since the second showing, both in this one release:**

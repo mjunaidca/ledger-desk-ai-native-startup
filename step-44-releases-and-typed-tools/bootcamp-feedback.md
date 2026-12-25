@@ -21,6 +21,7 @@
 | 2026-12-25 | The paid test of the one-word rule said "keep", but it moved only 2 suppliers of 72 and removed neither wrong suggestion. On the saved answers it had removed both. The rule had been written after looking at those answers. | |
 | 2026-12-25 | The second showing got one step further and stopped at the release check. The privacy filter takes a five-digit account code beside the word "account" for a bank account, and our own sentence always holds one. Every test had used a stand-in filter that knows only planted details, so none could show it. | |
 | 2026-12-25 | The check had said "1 lesson" and not what or where, so the first explanation of the failure, the supplier's name, was a guess and wrong. The real filter on this machine settled it for free. Now the check says where and what kind, and never the words. | |
+| 2026-12-25 | The third showing passed all three marks. Reading its files afterwards showed that the suggestion reaches the AI app as words and never the month screen. The marks had asked only whether the suggestion came back, not whether a person looking at the screen would see it. | |
 
 ## Assumed by Claude
 
