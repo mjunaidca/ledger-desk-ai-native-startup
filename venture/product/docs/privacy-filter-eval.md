@@ -2,6 +2,119 @@
 
 *Measured on 22 December 2026 on the founder's Mac with OpenAI Privacy Filter (4-bit weights, version `7ffa9a0`), on 135 made-up texts (`evals/privacy/texts.txt`): 63 messages, 26 receipts, 28 bank lines and 18 invoices. Every person is invented. The filter is one measured layer. It is not anonymization and it is not a guarantee.*
 
+## Since 25 December 2026: plain rules for addresses, codes and names
+
+*Built and measured, not released: staging and production still run the version of 23 December until the next release. The sections below this one are the record of 22 December and are left as they were. An outside review (Codex) stopped the first version of these rules the same day; what it found is listed below, and every figure here is of the corrected rules.*
+
+**On 295 texts drawn by a program after the rules were corrected, the target of 90 in 100 is met: 103 of 109 (94%) in typed text and 220 of 229 (96%) where names are hidden too.** The filter itself is the same. Rules were added beside it.
+
+| Set | Typed text, before | Typed text, now | Names too, before | Names too, now |
+| --- | --- | --- | --- | --- |
+| **295 texts** (`texts-review.txt`), the only set not looked at before the rules were corrected | 90 of 109 (83%) | **103 of 109 (94%)** | 190 of 229 (83%) | **220 of 229 (96%)** |
+| 176 texts (`texts-unseen.txt`) | 42 of 57 (74%) | 53 of 57 (93%) | 111 of 133 (83%) | 126 of 133 (95%) |
+| 188 random texts (`texts-random.txt`) | 28 of 60 (47%) | 60 of 60 (100%) | 110 of 140 (79%) | 138 of 140 (99%) |
+| 200 random texts (`texts-fresh.txt`) | 32 of 60 (53%) | 60 of 60 (100%) | 112 of 140 (80%) | 137 of 140 (98%) |
+| First 135 texts (22 December) | 40 of 43 (93%) | 43 of 43 (100%) | 103 of 121 (85%) | 116 of 121 (96%) |
+| 30 texts (22 December) | 15 of 19 (79%) | 19 of 19 (100%) | 23 of 28 (82%) | 28 of 28 (100%) |
+
+"Before" is the code of 23 December, run over the same marks of the filter. **Only the first row was written after the rules were corrected.** The misses of the other five were read before it, so they are practice, and their scores are kinder. In the two random sets of the middle, typed text holds addresses only, so "60 of 60" says nothing about phones or passwords.
+
+| The 295 texts, names too | Before | Now |
+| --- | --- | --- |
+| Names | 95 of 110 | 102 of 110 (93%) |
+| of these, family names that are also trades ("Tonya Grill") | 31 of 44 | 37 of 44 (84%) |
+| Addresses | 28 of 40 | 40 of 40 |
+| Phones, emails, account and ID numbers | 53 of 53 | 53 of 53 |
+| Passwords and codes | 14 of 16 | 15 of 16 |
+| Birth dates | 0 of 10 | 10 of 10 |
+
+### What the books need and lost
+
+A detail counts as found when every letter of it is hidden, whatever else the same mark hides. So that score alone would not show a mark that also takes an amount with it. This table does: it counts everything the books need that any mark touched.
+
+| Touched by a mark | 295 texts, before | 295 texts, now | 176 texts, before | 176 texts, now |
+| --- | --- | --- | --- | --- |
+| Amounts, typed | 4 of 218 | 0 of 218 | 1 of 114 | 0 of 114 |
+| Amounts, names too | 19 of 218 | 0 of 218 | 3 of 114 | 0 of 114 |
+| References and chart codes, typed | 8 of 120 | 5 of 120 | 2 of 16 | 1 of 16 |
+| References and chart codes, names too | 39 of 120 | 6 of 120 | 7 of 16 | 2 of 16 |
+| Dates | 0 of 75 | 0 of 75 | 0 of 11 | 0 of 11 |
+| Business names, typed | 2 of 70 | 2 of 70 | 0 of 48 | 0 of 48 |
+| Business names, names too | 21 of 70 | 5 of 70 | 7 of 48 | 6 of 48 |
+
+Companies made of nothing but family names ("Haynes-Austin", in the 188 texts) are still mostly hidden where names are: 30 of 48, and 31 before.
+
+### What the rules do
+
+- **Addresses** (`src/privacy/places.ts`): a house number, a name and a street word from the US Postal Service's list; PO boxes; numbered roads; a house number and a name before a town, a state and a ZIP code. A number that counts something ("20 ft", "3 days"), or that comes after "Invoice:", "POS DEBIT" and the like, is not a house number. A ZIP code belongs to an address only on the state's own line.
+- **Codes and passwords** (`places.ts`): the code after "gate code", "PIN", "lockbox" and the word after "password is" or "wifi is".
+- **Names** (`src/privacy/names.ts`), only where names are hidden: the person paid on a Zelle, Venmo, payroll or check line; the name after "Cashier:" or "Bill to"; the other half of a name the filter cut short; a date of birth.
+- **Given back:** a name followed by a trade word ("Fletcher Doyle Roofing") is a business and stays, but only when nothing says it could be a person (below).
+- **Kept for the books** (`rules.ts`, `places.ts`): an amount is cut out of any mark but a password's; a date is cut out of a name; a check's, a bill's or a card line's own number is let go.
+
+### What the review found, and what was done
+
+Each was made to fail in a test first. The tests are `test/privacy/places-and-names.test.ts` and `test/privacy/slow-text.node.ts`.
+
+| Found | Now |
+| --- | --- |
+| "Customer: Mira Power", marked by the filter, was given back, because "power" is a trade | A trade that is also a family name proves nothing, except on a card purchase. After "Customer:", "ZELLE TO" and the like only a legal form ("LLC") makes a business. A mark that could hold a person beside a shop stays hidden |
+| A text of 2,005 characters held the birth-date rule for 4.3 seconds; a unit left open took 0.8 to 1.2 seconds at 20,000 here | Every part of every pattern has a longest length, and a test reads the patterns to prove it. The slowest of some 500 texts of 20,000 characters made to be slow takes under half a second |
+| An amount marked as a person, chart code 62100 on the line after an address, "Invoice: 2041 First Street" and the date in "DOB2026-12-25" were hidden | All four stay |
+| "CARD PURCHASE 365 CEDAR LANE" stayed on the bank line, but its lesson was stopped as an address | Both read the same, in capitals and in small letters |
+| The report called three sets fair, gave typed scores that held only addresses, and left out the amounts and references touched | The tables above |
+
+### What the second look found, and what was done
+
+Codex read the corrected rules the same day and said "yes after fixes". Each fix below was made to fail in a test first.
+
+| Found | Now |
+| --- | --- |
+| **"Account number:", 21 or more blanks, then the number went through in clear.** The code of 23 December hid it at any width. The limit on blanks, put there against slow texts, was the cause | The gap is walked, not matched, so it may have any width: blanks, tabs or empty lines. 200,000 blanks take a few milliseconds |
+| Found while checking that one: after more than six blanks, "Customer:" no longer protected "Mira Hollis Plumbing", and "alarm code: 1811" showed when the filter had taken the code for an address | Both are hidden at any width |
+| "The lockbox is 500 dollars", "LOCKBOX-62100", "12 Cedar Lane, Tempe AZ 62100 PARTS" and "CHECK 2214 NORTHSTAR DISTRIBUTION" lost a word the books need | All four stay. "lockbox-4471" is now read as an account's name, so a door code written that way is found by the filter alone |
+| The "before" counts of the 295 texts could not be checked, because only the filter's own rows were saved | The run of the 23 December code is saved for every set in `evals/privacy/results-before.json`. The counts in the tables were right |
+
+To look for the same fault elsewhere, every gap between words in the six sets was stretched to 2, 4, 7, 10, 21, 45 and 80 blanks, and to as many tabs. Of 12,488 details that the 23 December code hid in those texts, the first corrected rules showed 238. Now none is shown.
+
+**No figure in the tables above moved, and not one text of the six sets comes out differently.** A draft of the ZIP code rule did cost one address in the 295 texts and three in the random sets, all a ZIP code of the wrong state inside a sentence. It was narrowed after those four were read. So the 295 texts are no longer a set nobody looked at, and the next change that alters a text needs a new one.
+
+Left as it is, with the reason:
+
+- "CARD PURCHASE MIRA POWER" shows the name. A card purchase is paid to a shop. The founder decides.
+- "Invoice: 12345678" stays when the filter calls it an account number. The word before it says what it is, and the books need it.
+- A lesson's old pass is not tied to the version of these rules. That belongs to step 44's own tables. The release check reads each lesson again before it is used.
+- A mark counts as right when it touches a private detail at all, so precision is kind. The table of what the books lost shows the other side.
+
+### The suppliers lessons are learned from
+
+Step 44's 180 made-up names (its `evals/privacy/lesson-names.ts`), through the real filter on card lines:
+
+| | Before | Now |
+| --- | --- | --- |
+| Ordinary suppliers that keep a word of their name | 56 of 60 | 57 of 60 |
+| Ordinary suppliers that keep every word | 54 of 60 | 55 of 60 |
+| Invented suppliers that keep a word | 25 of 60 | 27 of 60 |
+| People whose name still shows | 1 of 60 | 1 of 60 |
+| Lessons then stopped at the check: ordinary, invented | 2 of 56, 9 of 25 | 0 of 57, 8 of 27 |
+
+This test caught a fault twice. The first version read "4417 SUNSET HARDWARE CENTER" as an address. A draft of the corrections let go of a whole mark such as "8820 DALE BROOK" and showed 4 people instead of 1; now only the number is let go.
+
+### What this does not show
+
+- **The sentences are Claude's, in every set.** In the 295 texts a program (Faker) drew the names, addresses, numbers and passwords, but Claude knows how the rules read a sentence, and the addresses all follow the US pattern. A stranger's texts would score lower.
+- No real message or bank line has been measured, only made-up ones.
+- **What still gets through in the 295 texts.** Where names are hidden: eight names, seven of them a family name that is also a trade ("Did we ever pay Kevin Grill for invoice 2536?"), and one gate code. In typed text: four driver's licence numbers and two gate codes in "Gate code for the yard is 4963." The filter did not see them and no rule reads them. They were not fixed, because then this set would be practice too.
+- Nothing that the old code hid is shown by the new code, in any of the six sets, also with wide gaps between the words. Other changes to a text's layout were not tried.
+- A mark that could be a person or a business stays hidden. So "ZELLE TO DESERT ROSE CLEANING" with no "LLC" loses the supplier's name when the filter marks it.
+- "Fletcher Doyle Roofing" is given back as a business. If a person called Fletcher Doyle is meant and "Roofing" begins the next thought, the name shows. "Mira Hollis Insurance claim" and other everyday words after the trade are caught by a list, which can't be complete.
+- A person paid by ACH, or by Zelle on a line that begins with a date, is found by the filter alone.
+- A shop's street address is now hidden like a home's. The books need neither.
+- Outside the US, an address is found by its street word or by the filter.
+- It is still one measured layer. It is not anonymization and not a guarantee.
+
+**Order of work, 25 December 2026 (UTC).** The 176 texts were saved at 08:07 (sha256 starts 9185d4ee) and the 188 at 08:13 (8a77bceb), before any rule was changed. The first version of the rules was finished at 08:44 and the 200 texts (69715141) were drawn after it. Then came the review, and the misses of every set were read while the rules were corrected. The last change was finished at 11:10. The 295 texts (565e6477) were drawn in the same minute and scored once. An earlier draw of that set was thrown away unscored, because a fault found by the supplier test still changed a rule. One rule was then taken out, because a new test of step 44 expects the opposite (a code of five digits that the filter marks as a person stays hidden). All six sets were read again for all three uses, and not one text came out differently, so the scores stand. After the second look the rules changed once more, finished by 14:02; see that section.
+
 ## What it shows
 
 1. **On these first texts the target, 90 of every 100 names and numbers, is met for numbers and not for names. On 30 new texts it is met for neither (see "Tested again on new texts").** Phones, emails, addresses, account numbers and passwords together: 40 of 43 (93%). Names: 54 of 74 (73%). No setting reaches 90% overall; the highest setting finds 103 of 121 (85%) and then half the marks are wrong.
@@ -198,7 +311,7 @@ The worker's 10 golden questions and 20 tool-choice questions went through the r
 
 ## How to run it again
 
-`node evals/privacy/run.ts` (about three minutes; add `--new` for the second set), then `python3 evals/privacy/report.py`.
+`npx tsx evals/privacy/run.ts` (about three minutes; add `--new`, `--unseen`, `--random`, `--fresh` or `--review` for the other sets), then `python3 evals/privacy/report.py`. The rows "as the product does" run the product's own code (`toHide` in `src/privacy/clean.ts`). The three random sets are written by `evals/privacy/texts-random.py`.
 
 ## Assumed by Claude
 
@@ -207,3 +320,6 @@ The worker's 10 golden questions and 20 tool-choice questions went through the r
 - One set of 135 texts is small: one address more or less moves that line by 11 points.
 - The time was measured on a busy Mac with 8 GB of memory, so it says little about Cloudflare. The Container's times on Cloudflare include the network from the founder's Mac, so the filter alone is faster. Its cost is worked out from prices, not read from a bill.
 - "Typed" rows leave names and dates alone, as the founder chose for typed text. "Names too" rows also hide names, and leave dates and web addresses alone.
+- The mark is counted over all kinds together, as on 22 December. By kind, in the 295 texts, names are the lowest at 93%, and in typed text account and ID numbers are, at 86% (24 of 28).
+- One business more or less moves the figure for business names by 1 or 2 points.
+- A family name counts as "also a trade" from a list of twenty that Claude picked from the 1990 US census list.

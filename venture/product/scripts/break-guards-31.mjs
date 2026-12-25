@@ -30,9 +30,42 @@ const BREAKS = [
   ["the app gives the web chat only through the check", "src/app.ts", [["chat: checkedChat(clean, chat),", "chat,"]], W, "privacy/planted"],
   ["a redirect is never followed", "src/privacy/filter.ts", [['redirect: "manual" as const, ', ""]], W, "privacy/planted"],
   ["a voice note is checked before anything is kept", "src/channels/handle.ts", [["    if (checked?.ok === false) {", "    await deps.keep(evidenceKey(caller.firmId, clientId, sha), got.bytes, mediaType);\n    if (checked?.ok === false) {"]], W, "privacy/planted"],
-  ["an amount is never hidden", "src/privacy/clean.ts", [["...keepsAmounts(text, spans.filter((s) => FROM_FILTER[use].has(s.label)))", "...spans.filter((s) => FROM_FILTER[use].has(s.label))"]], W, "privacy/rules"],
-  ["a code from the client's chart is never hidden", "src/privacy/rules.ts", [["{5,18})", "{3,18})"]], W, "privacy/rules"],
+  ["an amount is never hidden", "src/privacy/clean.ts", [["cutsAmounts(text, [...streets(text), ...names, ...keepsAmounts(text, others)])", "[...streets(text), ...names, ...others]"]], W, "privacy/rules privacy/places-and-names"],
+  ["a code from the client's chart is never hidden", "src/privacy/rules.ts", [["{5,18}(?", "{3,18}(?"]], W, "privacy/rules"],
   ["a document's lines keep their numbers", "src/privacy/mask.ts", [['${text.slice(s.start, s.end).replace(/[^\\r\\n]/g, "")}', ""]], W, "privacy/rules"],
+  // 25 December 2026: the rules for addresses, codes, payees and business names.
+  ["a street address the filter missed is hidden", "src/privacy/clean.ts", [["...streets(text), ", ""]], W, "privacy/places-and-names"],
+  ["a gate code or a password the filter missed is hidden", "src/privacy/clean.ts", [["...codes(text), ", ""]], W, "privacy/places-and-names"],
+  ["the rest of a half-hidden address is hidden", "src/privacy/clean.ts", [["{ ...s, end: Math.max(s.end, withoutCode(text, s.start, s.end + tail(text, s.end))) }", "s"]], W, "privacy/places-and-names"],
+  ["the person paid on a bank line is hidden", "src/privacy/clean.ts", [["...payees(text), ", ""]], W, "privacy/places-and-names"],
+  ["a date of birth is hidden where names are", "src/privacy/clean.ts", [["...birthDates(text)", ""]], W, "privacy/places-and-names"],
+  ["a half name is made whole", "src/privacy/names.ts", [["words < 4; words++", "words < 0; words++"]], W, "privacy/places-and-names"],
+  ["a business is given back", "src/privacy/names.ts", [[" && !business(text, s, named)", ""]], W, "privacy/places-and-names"],
+  ["a card's number before a shop's name is not a house number", "src/privacy/places.ts", [['CARD_WORDS = "pos|debit|credit|card|checkcard|', 'CARD_WORDS = "']], W, "privacy/places-and-names"],
+  ["parts for a door are not an address", "src/privacy/places.ts", [["\\\\d{3,6}${SP}${TURN}${NAME}{1,4}(?:${up(RARE)})", "\\\\d{1,6}${SP}${TURN}${NAME}{1,4}(?:${up(RARE)})"]], W, "privacy/places-and-names"],
+  // After Codex's review of the same day.
+  ["a family name that is also a trade (Mira Power) stays hidden", "src/privacy/names.ts", [["isAnyTrade.test(w) && !isFamilyToo.test(w)", "isAnyTrade.test(w)"]], W, "privacy/places-and-names"],
+  ["after \"Customer:\" or \"ZELLE TO\" only a legal form makes a business", "src/privacy/names.ts", [["(person ? isLegal.test(w) : ", "("]], W, "privacy/places-and-names"],
+  ["one mark over a person and a shop stays hidden", "src/privacy/names.ts", [["if (trade > 2 || (trade < 0 && words.length > 3)) return false;", ""]], W, "privacy/places-and-names"],
+  ["a shop and then a person in one mark stay hidden", "src/privacy/names.ts", [["!ENDING.test(w))) return false;", "!ENDING.test(w))) void 0;"]], W, "privacy/places-and-names"],
+  ["Bill is a person unless it heads an invoice", "src/privacy/names.ts", [["/(?:^|\\n)[ \\t]{0,6}$/.test(text.slice(Math.max(0, s.start - 8), s.start)) && /^[ \\t]{1,6}to[ \\t]{0,6}(?::|\\r?\\n)/iu", "/^[ \\t]{1,6}to\\b/iu"]], W, "privacy/places-and-names"],
+  ["an amount marked as a person stays", "src/privacy/rules.ts", [['if (s.label === "secret") return [s];', "return [s];"]], W, "privacy/places-and-names"],
+  ["a check's or a bill's own number stays", "src/privacy/clean.ts", [["keepsReferences(text, seen.filter((s) => s.label !== \"private_person\"))", "seen.filter((s) => s.label !== \"private_person\")"]], W, "privacy/places-and-names"],
+  ["a chart code on the line after an address stays", "src/privacy/places.ts", [["const ZIP = `(?:,?${SP}", "const ZIP = `(?:,?\\\\s{1,6}"], ["const TAIL = `${UNIT}?${TOWN}?`", "const TAIL = `${UNIT}?${TOWN}?${ZIP}?`"]], W, "privacy/places-and-names"],
+  ["a number after \"Invoice:\" is not a house number", "src/privacy/places.ts", [["[:#=-]{0,2}", ""]], W, "privacy/places-and-names"],
+  ["a date inside a reference stays", "src/privacy/names.ts", [["(?:[ \\t]{0,6}[:=][ \\t]{0,6}|[ \\t]{1,6}(?:-[ \\t]{1,6})?)(\\d{1,4}", "[ \\t]{0,6}[:=-]?[ \\t]{0,6}(\\d{1,4}"]], W, "privacy/places-and-names"],
+  ["a supplier's number reads the same in its lesson", "src/privacy/places.ts", [["|lines that name ", ""]], W, "privacy/places-and-names"],
+  // After Codex's second look: gaps of any width, and words the books need.
+  ["an account number after a wide gap is hidden", "src/privacy/rules.ts", [["at < text.length && blank.test", "at < text.length && at - from < 20 && blank.test"], ["const past = (at: number) => {", "const past = (at: number) => { const from = at;"]], W, "privacy/places-and-names"],
+  ["a chart code and an amount after \"account:\" stay", "src/privacy/rules.ts", [["if (!/^(?:\\d{5} \\d{1,4}|\\d{4} \\d{1,3})$/.test(text.slice(s.start, s.end))) out.push", "out.push"]], W, "privacy/places-and-names"],
+  ["a customer after a wide gap is hidden and not taken for a business", "src/privacy/names.ts", [['while (text[at] === " " || text[at] === "\\t") at++; return at;', "return at;"]], W, "privacy/places-and-names"],
+  ["a gate code after a wide gap is hidden", "src/privacy/places.ts", [["const s = squeezed(text);", "const s = { text, at: Array.from(text, (_, i) => i) };"]], W, "privacy/places-and-names"],
+  ["an account called LOCKBOX-62100 is not a code for a door", "src/privacy/places.ts", [["(?!-\\\\d{4,5}(?!\\\\d))", ""]], W, "privacy/places-and-names"],
+  ["500 dollars is not a code for a door", "src/privacy/places.ts", [["|[ \\\\t]{0,3}(?:dollars?|bucks|usd|percent|%)", ""]], W, "privacy/places-and-names"],
+  ["a distributor paid by check stays", "src/privacy/names.ts", [["|distribution|distributing|distributors?|enterprises", ""]], W, "privacy/places-and-names"],
+  ["a chart code on an address's own line stays", "src/privacy/places.ts", [["own && !own[1].test(m[3]!)", "false"]], W, "privacy/places-and-names"],
+  ["a mistyped ZIP code in a sentence stays hidden", "src/privacy/places.ts", [["!/^[ \\t]{1,6}\\p{Lu}/u.test", "!/^[ \\t]{1,6}\\p{L}/u.test"]], W, "privacy/places-and-names"],
+  ["no pattern is without a longest length", "src/privacy/places.ts", [["const OSP = \"[ \\\\t]{0,6}\"", "const OSP = \"[ \\\\t]*\""]], N, "privacy/slow-text"],
 ];
 
 const base = mkdtempSync(join(tmpdir(), "guards-31-"));
@@ -53,7 +86,7 @@ const run = (dir, kind, tests) =>
   });
 const failing = (out) => [...new Set([...out.matchAll(/^ FAIL {2}(.+)$/gm)].map((m) => m[1].split(" > ").slice(1).join(" > ").trim()))].filter(Boolean);
 
-const LANES = 2;
+const LANES = 3;
 const said = [];
 let bad = 0;
 try {

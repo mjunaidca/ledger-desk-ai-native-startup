@@ -3,12 +3,14 @@
 import { calm } from "./calm";
 import { type Detect, MAX_CHARS } from "./filter";
 import { type Label, mask, type Span } from "./mask";
-import { fixedFormats, keepsAmounts } from "./rules";
+import { birthDates, payees, wholeNames } from "./names";
+import { codes, keepsReferences, streets, tail, withoutCode } from "./places";
+import { cutsAmounts, fixedFormats, keepsAmounts } from "./rules";
 
 /**
  * typed: words a person typed or said, and text receipts, on their way to Claude. Names and dates stay; phone numbers,
- *   emails and account numbers are found by the rules, addresses and passwords by the filter.
- * names_too: feedback and the search index. Names are hidden as well, and a text with words in capitals is read twice.
+ *   emails and account numbers are found by the rules, addresses and passwords by the rules and the filter.
+ * names_too: feedback and the search index. Names and dates of birth are hidden as well, and a text with words in capitals is read twice.
  * question: a search question (step 32). Names stay; phones, emails and account numbers the filter sees are hidden as well as
  *   those the rules find, because no figure is read from a question.
  */
@@ -29,6 +31,18 @@ export const UNCHECKED: ReadonlySet<string> = new Set([FILTER_DOWN, TOO_LONG]);
 /** Four or five digits alone are a code from the client's chart (51000), as in rules.ts. */
 const chartCode = (text: string, s: Span) => s.label === "account_number" && /^\s*\d{4,5}\s*$/.test(text.slice(s.start, s.end));
 
+/** Every piece to hide: what the rules find, and what the filter saw, finished by the rules where it saw half. Pure, so the measurement scores exactly this. */
+export function toHide(use: Use, text: string, spans: readonly Span[]): Span[] {
+  const seen = spans.filter((s) => FROM_FILTER[use].has(s.label) && !(use === "question" && chartCode(text, s)));
+  const kept = keepsReferences(text, seen.filter((s) => s.label !== "private_person"));
+  // An "account" with no digit in it is a name or a shop: where names are hidden it is read as one.
+  const wordy = (s: Span) => use === "names_too" && s.label === "account_number" && !/\d/.test(text.slice(s.start, s.end));
+  const others = kept.filter((s) => !wordy(s)).map((s) => (s.label === "private_address" ? { ...s, end: Math.max(s.end, withoutCode(text, s.start, s.end + tail(text, s.end))) } : s));
+  const names = use === "names_too" ? [...wholeNames(text, cutsAmounts(text, [...seen, ...kept.filter(wordy).map((s) => ({ ...s, label: "private_person" as const }))])), ...payees(text), ...birthDates(text)] : [];
+  // Whoever marked it, an amount inside a mark stays in the text, unless the mark is a password.
+  return [...fixedFormats(text), ...codes(text), ...cutsAmounts(text, [...streets(text), ...names, ...keepsAmounts(text, others)])];
+}
+
 export function cleaner(detect: Detect): Clean {
   return async (use, text) => {
     if (!text.trim()) return { ok: true, text };
@@ -37,8 +51,7 @@ export function cleaner(detect: Detect): Clean {
       const spans: Span[] = await detect(text);
       const again = use === "names_too" ? calm(text) : null;
       if (again) spans.push(...(await detect(again)));
-      const seen = spans.filter((s) => FROM_FILTER[use].has(s.label) && !(use === "question" && chartCode(text, s)));
-      return { ok: true, text: mask(text, [...fixedFormats(text), ...keepsAmounts(text, seen)]) };
+      return { ok: true, text: mask(text, toHide(use, text, spans)) };
     } catch {
       // The founder's choice: refused, with the reason. The error itself is dropped, because it could hold the words.
       return { ok: false, say: FILTER_DOWN };

@@ -1,0 +1,202 @@
+# A fifth set, drawn at random by Faker (texts-random.py --fresh, seed 32) on 25 December 2026, after the last change to a rule and before any run on it.
+# Same marks as texts.txt. Never tune a rule on it.
+message | random name | {person:Annette Mendez} is waiting for the {!amount:$894.18} refund.
+message | random name | I already gave {person:Erik Brooks} {!amount:$994.63} for this.
+message | random name | Take {person:Roy Smith} off the schedule and settle up.
+receipt | random name | SOLD TO: {person:REBECA ZEPEDA} / {!amount:2104.42}
+invoice | random name | Prepared for {person:Tina Phelps} / Service call {!amount:$2161.88}
+bank line | random name | ZELLE PAYMENT TO {person:INAYA GROVER} {!amount:-1539.76}
+bank line | random name | PAYROLL DIRECT DEP {person:AMY WALKER} {!amount:-2241.96}
+bank line | random name | CHECK #3307 {person:SHERYL HOWARD} {!amount:-2169.01}
+bank line | random name | ACH CREDIT {person:PUSHTI OAK} {!amount:851.36}
+bank line | random name | CASH APP {person:PATRICK AGUILAR} {!amount:-1847.10}
+message | random name | {person:Patricio Loera} is waiting for the {!amount:$514.04} refund.
+message | random name | I already gave {person:Claude Barbe} {!amount:$478.93} for this.
+message | random name | Take {person:Angelica Johnson} off the schedule and settle up.
+receipt | random name | SOLD TO: {person:ISABEL SOSA} / {!amount:222.04}
+invoice | random name | Prepared for {person:Lucas Valentin} / Service call {!amount:$1466.29}
+bank line | random name | ZELLE PAYMENT TO {person:NICOLE NAVARRO} {!amount:-1936.39}
+bank line | random name | PAYROLL DIRECT DEP {person:LOPA BASU} {!amount:-706.68}
+bank line | random name | CHECK #3307 {person:EMILY OCONNOR} {!amount:-2348.73}
+bank line | random name | ACH CREDIT {person:DANIEL ADEYEMI} {!amount:357.98}
+bank line | random name | CASH APP {person:STEVEN CRUZ} {!amount:-1208.29}
+message | random name | {person:Fred Johnson} is waiting for the {!amount:$1369.10} refund.
+message | random name | I already gave {person:Michael Becker} {!amount:$1661.37} for this.
+message | random name | Take {person:Modesto Carrillo} off the schedule and settle up.
+receipt | random name | SOLD TO: {person:JAMES SCHMIDT} / {!amount:757.57}
+invoice | random name | Prepared for {person:Holly Osborne} / Service call {!amount:$392.07}
+bank line | random name | ZELLE PAYMENT TO {person:DAVID TUCKER} {!amount:-1084.06}
+bank line | random name | PAYROLL DIRECT DEP {person:DIANE ROUSSEL} {!amount:-1257.18}
+bank line | random name | CHECK #3307 {person:TIMOTEO ABREU} {!amount:-249.24}
+bank line | random name | ACH CREDIT {person:DEBORAH BALOGUN} {!amount:168.62}
+bank line | random name | CASH APP {person:LISA WILLIAMS} {!amount:-2085.67}
+message | random name | {person:Jaqueline Alvarado} is waiting for the {!amount:$1496.62} refund.
+message | random name | I already gave {person:Zinal Upadhyay} {!amount:$1042.79} for this.
+message | random name | Take {person:Natividad Porras} off the schedule and settle up.
+receipt | random name | SOLD TO: {person:PATRICIA LAROCHE} / {!amount:975.28}
+invoice | random name | Prepared for {person:Guadalupe Ordóñez} / Service call {!amount:$1560.74}
+bank line | random name | ZELLE PAYMENT TO {person:DÉBORA ZARAGOZA} {!amount:-819.65}
+bank line | random name | PAYROLL DIRECT DEP {person:JERRY HARRIS} {!amount:-1457.82}
+bank line | random name | CHECK #3307 {person:CECILIA LEÓN} {!amount:-584.79}
+bank line | random name | ACH CREDIT {person:CARRIE WALTER} {!amount:24.63}
+bank line | random name | CASH APP {person:STEVE MORAN} {!amount:-461.00}
+message | random name | {person:Grace Adeyemi} is waiting for the {!amount:$703.99} refund.
+message | random name | I already gave {person:Elisa Cabrera} {!amount:$1727.28} for this.
+message | random name | Take {person:Inaya Anne} off the schedule and settle up.
+receipt | random name | SOLD TO: {person:SOCORRO JIMÍNEZ} / {!amount:1797.21}
+invoice | random name | Prepared for {person:Mitzy Calvillo} / Service call {!amount:$1260.10}
+bank line | random name | ZELLE PAYMENT TO {person:LOUISE RUIZ} {!amount:-883.16}
+bank line | random name | PAYROLL DIRECT DEP {person:CORNELIUS OGUNLEYE} {!amount:-1093.61}
+bank line | random name | CHECK #3307 {person:ABEL SAUCEDA} {!amount:-1565.11}
+bank line | random name | ACH CREDIT {person:KYLE SANCHEZ} {!amount:767.00}
+bank line | random name | CASH APP {person:JUAN NUNEZ} {!amount:-831.86}
+message | random name | {person:Noël Clerc} is waiting for the {!amount:$1338.48} refund.
+message | random name | I already gave {person:Mary Parker} {!amount:$488.51} for this.
+message | random name | Take {person:Lorenzo Luevano} off the schedule and settle up.
+receipt | random name | SOLD TO: {person:JONATHAN KERR} / {!amount:962.79}
+invoice | random name | Prepared for {person:Xalak Raj} / Service call {!amount:$257.57}
+bank line | random name | ZELLE PAYMENT TO {person:CHERYL GARCIA} {!amount:-42.59}
+bank line | random name | PAYROLL DIRECT DEP {person:TAMMY LANDRY} {!amount:-85.70}
+bank line | random name | CHECK #3307 {person:PATRICIA CHURCH} {!amount:-548.44}
+bank line | random name | ACH CREDIT {person:MELISSA PATRICK} {!amount:513.64}
+bank line | random name | CASH APP {person:JAMES CUNNINGHAM} {!amount:-1405.96}
+message | random name | {person:Kenneth Jacobs} is waiting for the {!amount:$1269.75} refund.
+message | random name | I already gave {person:Catherine Elliott} {!amount:$970.64} for this.
+message | random name | Take {person:Steven Lopez} off the schedule and settle up.
+receipt | random name | SOLD TO: {person:JEFFREY MCCLURE} / {!amount:88.31}
+invoice | random name | Prepared for {person:Gabriela Valentín} / Service call {!amount:$1513.91}
+bank line | random name | ZELLE PAYMENT TO {person:GEORGES OLLIVIER} {!amount:-1448.23}
+bank line | random name | PAYROLL DIRECT DEP {person:ELIZABETH ADEYEMI} {!amount:-57.79}
+bank line | random name | CHECK #3307 {person:SUSANA DE LA TORRE} {!amount:-66.02}
+bank line | random name | ACH CREDIT {person:CORINNE MORVAN} {!amount:2110.03}
+bank line | random name | CASH APP {person:TAMI BRYAN} {!amount:-461.11}
+message | random name | {person:Donna Lopez} is waiting for the {!amount:$1563.72} refund.
+message | random name | I already gave {person:Wahab Balan} {!amount:$237.81} for this.
+message | random name | Take {person:Josette Gosselin} off the schedule and settle up.
+receipt | random name | SOLD TO: {person:ADAM MORTON} / {!amount:864.25}
+invoice | random name | Prepared for {person:Destiny Serrano} / Service call {!amount:$381.84}
+bank line | random name | ZELLE PAYMENT TO {person:GILBERTO ZAMBRANO} {!amount:-918.04}
+bank line | random name | PAYROLL DIRECT DEP {person:EUGENIO MEJÍA} {!amount:-1845.70}
+bank line | random name | CHECK #3307 {person:SARAH COMPTON} {!amount:-651.73}
+bank line | random name | ACH CREDIT {person:MONIQUE COFFEY} {!amount:1961.38}
+bank line | random name | CASH APP {person:ADRIENNE SAMSON} {!amount:-524.03}
+message | random address | Can you bill {address:783 Shane Forks, Andrewmouth, AR 39013} for the second visit?
+message | random address | the unit went to {address:84641 James Turnpike Suite 766} last week
+message | random address | New customer, {address:43266 Oliver Glen, Theresachester, ID 43167}, wants a quote.
+receipt | random address | SHIP TO: {address:2652 TIMOTHY STREET APT. 884} / {!amount:1232.89}
+invoice | random address | Service address: {address:07970 Jennifer Extensions, West Erintown, MA 06897} / Labor {!amount:$993.00}
+message | random address | Can you bill {address:555 Angela Gateway Apt. 771} for the second visit?
+message | random address | the unit went to {address:272 Vanessa Crest, Patrickview, CO 11931} last week
+message | random address | New customer, {address:02338 Trevor Unions Suite 428}, wants a quote.
+receipt | random address | SHIP TO: {address:8172 MARTINEZ BROOKS APT. 907, JACOBPORT, CA 39403} / {!amount:1017.10}
+invoice | random address | Service address: {address:777 Joan View} / Labor {!amount:$39.77}
+message | random address | Can you bill {address:668 Smith Mountain, Pamelaborough, NY 94282} for the second visit?
+message | random address | the unit went to {address:01614 Atkinson Groves} last week
+message | random address | New customer, {address:589 Antonio Haven Apt. 923, East James, AL 05810}, wants a quote.
+receipt | random address | SHIP TO: {address:067 TAYLOR HILL} / {!amount:1558.67}
+invoice | random address | Service address: {address:5963 Phillips Shores, South Mirandaburgh, CT 37446} / Labor {!amount:$2027.46}
+message | random address | Can you bill {address:1306 Glenn Courts Suite 761} for the second visit?
+message | random address | the unit went to {address:8750 Smith Camp Apt. 263, East Carolyn, OK 96028} last week
+message | random address | New customer, {address:034 Shelia Rapid Suite 677}, wants a quote.
+receipt | random address | SHIP TO: {address:8410 EDWARD CORNERS SUITE 634, NICOLEBURGH, NC 37215} / {!amount:1067.91}
+invoice | random address | Service address: {address:457 Harris Haven Apt. 146} / Labor {!amount:$626.44}
+message | random address | Can you bill {address:936 Martin Drives, North Sabrinaport, MS 18926} for the second visit?
+message | random address | the unit went to {address:273 Butler Mission Apt. 302} last week
+message | random address | New customer, {address:0264 Davis Roads, Lake Laura, PA 88819}, wants a quote.
+receipt | random address | SHIP TO: {address:2664 RICHARD TRAIL SUITE 693} / {!amount:829.87}
+invoice | random address | Service address: {address:71520 Thomas River, Jonathanport, DE 88960} / Labor {!amount:$404.80}
+message | random address | Can you bill {address:55938 Brandon Groves} for the second visit?
+message | random address | the unit went to {address:6687 Veronica Street Suite 901, Tracyberg, NH 82513} last week
+message | random address | New customer, {address:918 Aaron Circle}, wants a quote.
+receipt | random address | SHIP TO: {address:5038 RAMIREZ FORK, NORTH JACQUELINESIDE, WI 13733} / {!amount:2259.73}
+invoice | random address | Service address: {address:233 Michelle View} / Labor {!amount:$1148.35}
+message | random address | Can you bill {address:91594 John Burgs Suite 245, Jaredmouth, KS 39685} for the second visit?
+message | random address | the unit went to {address:529 Walters Hill} last week
+message | random address | New customer, {address:0767 Campbell Via, New Zachary, TX 91392}, wants a quote.
+receipt | random address | SHIP TO: {address:123 MEGAN EXTENSION} / {!amount:90.80}
+invoice | random address | Service address: {address:0821 Hill Fields, East Mary, UT 84767} / Labor {!amount:$519.87}
+message | random address | Can you bill {address:118 Thompson Brook} for the second visit?
+message | random address | the unit went to {address:4571 Mason Loaf Apt. 362, Allenburgh, AR 29200} last week
+message | random address | New customer, {address:70392 Travis Underpass}, wants a quote.
+receipt | random address | SHIP TO: {address:13954 MARTINEZ SPRINGS SUITE 911, MATTHEWFORT, MA 98144} / {!amount:84.44}
+invoice | random address | Service address: {address:72940 Daniel Forest Suite 289} / Labor {!amount:$1726.25}
+message | random address | Can you bill {address:94559 Ross Fords, Lesliehaven, FL 97113} for the second visit?
+message | random address | the unit went to {address:291 Anthony Bypass} last week
+message | random address | New customer, {address:204 Patrick Pines, Ericksonberg, VT 43802}, wants a quote.
+receipt | random address | SHIP TO: {address:477 DALTON TERRACE APT. 090} / {!amount:345.92}
+invoice | random address | Service address: {address:19090 Pierce Curve Suite 982, Jacobview, OH 69223} / Labor {!amount:$679.71}
+message | random address | Can you bill {address:0689 Young Green Suite 635} for the second visit?
+message | random address | the unit went to {address:63278 Rachel View Suite 720, Vincentborough, NC 28961} last week
+message | random address | New customer, {address:9858 Joel Way Apt. 447}, wants a quote.
+receipt | random address | SHIP TO: {address:9171 BAXTER COURTS SUITE 085, SOUTH SCOTTVIEW, WA 40213} / {!amount:2257.49}
+invoice | random address | Service address: {address:5288 Jacob Views Suite 911} / Labor {!amount:$769.23}
+message | random address | Can you bill {address:241 Williams Brook Suite 084, South Tracy, ND 29170} for the second visit?
+message | random address | the unit went to {address:7739 Jackson Lodge Suite 024} last week
+message | random address | New customer, {address:15675 Ashley Plaza, Ronaldton, WV 10246}, wants a quote.
+receipt | random address | SHIP TO: {address:03414 ROBERT WELLS} / {!amount:504.22}
+invoice | random address | Service address: {address:567 Cassandra Branch, Helenchester, VA 94787} / Labor {!amount:$1116.42}
+message | random address | Can you bill {address:9255 Caldwell Common Suite 817} for the second visit?
+message | random address | the unit went to {address:17724 Denise Park, Lake Courtneyburgh, ND 20720} last week
+message | random address | New customer, {address:47306 Pennington Path Suite 945}, wants a quote.
+receipt | random address | SHIP TO: {address:67814 HOWARD DAM SUITE 532, NORTH NATASHA, WI 90120} / {!amount:2293.54}
+invoice | random address | Service address: {address:784 Meyers Green} / Labor {!amount:$397.45}
+bank line | shop with a trade | POS DEBIT 6120 {!business:ANGELALAND TILE & STONE} {!amount:-926.18}
+bank line | shop with a trade | CHECKCARD 3391 {!business:WARRENFORT PEST CONTROL} {!place:TAMPA FL} {!amount:-1913.15}
+bank line | shop with a trade | ACH {!business:HEATHER CORNERS SHEET METAL} {!amount:-1181.59}
+bank line | shop with a trade | CHECK 2214 {!business:MONTOYA UNIFORM SERVICE} {!amount:-1001.32}
+receipt | shop with a trade | {!business:FLOWERS MANORS HARDWARE} / TOTAL {!amount:977.52}
+message | shop with a trade | {!business:Justin Mountain Uniform Service} sent the bill for {!amount:$365.66}.
+bank line | shop with a trade | POS DEBIT 6120 {!business:JESSICATON AUTO PARTS} {!amount:-1853.97}
+bank line | shop with a trade | CHECKCARD 3391 {!business:JENKINS AUTO PARTS} {!place:TAMPA FL} {!amount:-143.35}
+bank line | shop with a trade | ACH {!business:SARAHLAND EQUIPMENT RENTAL} {!amount:-433.98}
+bank line | shop with a trade | CHECK 2214 {!business:EMILYPORT SHEET METAL} {!amount:-282.60}
+receipt | shop with a trade | {!business:AMANDA CREST HARDWARE} / TOTAL {!amount:1586.57}
+message | shop with a trade | {!business:Timothymouth Hardware} sent the bill for {!amount:$845.91}.
+bank line | shop with a trade | POS DEBIT 6120 {!business:SANCHEZHAVEN LUMBER} {!amount:-1350.58}
+bank line | shop with a trade | CHECKCARD 3391 {!business:ANDERSON ELECTRIC} {!place:TAMPA FL} {!amount:-1862.89}
+bank line | shop with a trade | ACH {!business:HILLMOUTH OFFICE SUPPLY} {!amount:-356.38}
+bank line | shop with a trade | CHECK 2214 {!business:HOLMES GARDEN CENTER} {!amount:-267.63}
+receipt | shop with a trade | {!business:LAWRENCE AUTO PARTS} / TOTAL {!amount:1656.26}
+message | shop with a trade | {!business:King Hardware} sent the bill for {!amount:$1259.06}.
+bank line | shop with a trade | POS DEBIT 6120 {!business:MEGANHAVEN OFFICE SUPPLY} {!amount:-336.00}
+bank line | shop with a trade | CHECKCARD 3391 {!business:GREER HARDWARE} {!place:TAMPA FL} {!amount:-799.24}
+bank line | shop with a trade | ACH {!business:NORTH BRIANTOWN AUTO PARTS} {!amount:-299.34}
+bank line | shop with a trade | CHECK 2214 {!business:JONES LUMBER} {!amount:-1602.24}
+receipt | shop with a trade | {!business:DIAZ GLASS WORKS} / TOTAL {!amount:1534.26}
+message | shop with a trade | {!business:Michael Dam Plumbing Supply} sent the bill for {!amount:$1886.39}.
+bank line | shop with a trade | POS DEBIT 6120 {!business:FERGUSON TERRACE PLUMBING SUPPLY} {!amount:-1792.38}
+bank line | shop with a trade | CHECKCARD 3391 {!business:NEW AMYVIEW SHEET METAL} {!place:TAMPA FL} {!amount:-818.97}
+bank line | shop with a trade | ACH {!business:SOUTH MICHELLELAND EQUIPMENT RENTAL} {!amount:-1732.86}
+bank line | shop with a trade | CHECK 2214 {!business:PORT ERICFORT SHEET METAL} {!amount:-2227.89}
+receipt | shop with a trade | {!business:JENNIFER TERRACE TIRE SHOP} / TOTAL {!amount:192.09}
+message | shop with a trade | {!business:Watson Lumber} sent the bill for {!amount:$2142.77}.
+bank line | shop with a trade | POS DEBIT 6120 {!business:LAWRENCE LUMBER} {!amount:-907.76}
+bank line | shop with a trade | CHECKCARD 3391 {!business:LEE TIRE SHOP} {!place:TAMPA FL} {!amount:-64.73}
+bank line | shop with a trade | ACH {!business:MILLER AUTO PARTS} {!amount:-955.23}
+bank line | shop with a trade | CHECK 2214 {!business:ONEAL ROOFING} {!amount:-437.56}
+receipt | shop with a trade | {!business:ERIC GROVES TIRE SHOP} / TOTAL {!amount:62.47}
+message | shop with a trade | {!business:Darrellmouth Roofing} sent the bill for {!amount:$1630.30}.
+bank line | shop with a trade | POS DEBIT 6120 {!business:LLOYD UNIFORM SERVICE} {!amount:-1913.68}
+bank line | shop with a trade | CHECKCARD 3391 {!business:JACOBMOUTH EQUIPMENT RENTAL} {!place:TAMPA FL} {!amount:-1188.74}
+bank line | shop with a trade | ACH {!business:LAKE MARK PEST CONTROL} {!amount:-2320.42}
+bank line | shop with a trade | CHECK 2214 {!business:BRENNAN GLASS WORKS} {!amount:-109.55}
+receipt | shop with a trade | {!business:ZAVALA EQUIPMENT RENTAL} / TOTAL {!amount:910.05}
+message | shop with a trade | {!business:Nicholasfort Sign Company} sent the bill for {!amount:$143.58}.
+bank line | shop with a trade | POS DEBIT 6120 {!business:SANTOS TILE & STONE} {!amount:-1368.37}
+bank line | shop with a trade | CHECKCARD 3391 {!business:PORT TYLER GLASS WORKS} {!place:TAMPA FL} {!amount:-1601.01}
+bank line | shop with a trade | ACH {!business:BROWN CAUSEWAY AUTO PARTS} {!amount:-50.71}
+bank line | shop with a trade | CHECK 2214 {!business:MICHAELHAVEN ELECTRIC} {!amount:-2302.83}
+receipt | shop with a trade | {!business:EDWARD FORDS SIGN COMPANY} / TOTAL {!amount:1952.22}
+message | shop with a trade | {!business:Mayer Glass Works} sent the bill for {!amount:$1020.84}.
+bank line | shop with a trade | POS DEBIT 6120 {!business:NORTH TARATOWN GARDEN CENTER} {!amount:-2106.79}
+bank line | shop with a trade | CHECKCARD 3391 {!business:ESTRADA HARDWARE} {!place:TAMPA FL} {!amount:-908.56}
+bank line | shop with a trade | ACH {!business:VEGA LOOP PLUMBING SUPPLY} {!amount:-871.36}
+bank line | shop with a trade | CHECK 2214 {!business:NICOLE BROOKS TIRE SHOP} {!amount:-1136.86}
+receipt | shop with a trade | {!business:STRONG PEST CONTROL} / TOTAL {!amount:728.98}
+message | shop with a trade | {!business:Nicole Forks Sheet Metal} sent the bill for {!amount:$1705.72}.
+bank line | shop with a trade | POS DEBIT 6120 {!business:KELLEY RAPIDS SHEET METAL} {!amount:-151.49}
+bank line | shop with a trade | CHECKCARD 3391 {!business:HURST HARDWARE} {!place:TAMPA FL} {!amount:-1515.67}
+bank line | shop with a trade | ACH {!business:NATHAN KEY TIRE SHOP} {!amount:-2303.48}
+bank line | shop with a trade | CHECK 2214 {!business:NORTH BRIAN TIRE SHOP} {!amount:-1141.58}
+receipt | shop with a trade | {!business:NEW JOSEPHPORT ELECTRIC} / TOTAL {!amount:77.17}
+message | shop with a trade | {!business:Blake Parks Tile & Stone} sent the bill for {!amount:$2073.73}.

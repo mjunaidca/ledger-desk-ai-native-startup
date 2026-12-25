@@ -1,7 +1,7 @@
 {
  "texts": 135,
- "msPer1000Chars": 2316,
- "memoryMB": 1898,
+ "msPer1000Chars": 24430,
+ "memoryMB": 2610,
  "results": {
   "rules": {
    "line": "found 28 of 121; 2 of 34 marks wrong; businesses hidden 0 of 35",
@@ -9196,7 +9196,7 @@
    ]
   },
   "typed: filter and rules 1": {
-   "line": "found 41 of 43; 16 of 86 marks wrong; businesses hidden 1 of 35",
+   "line": "found 41 of 43; 14 of 84 marks wrong; businesses hidden 1 of 35",
    "found": {
     "found": 41,
     "of": 43
@@ -9226,7 +9226,7 @@
    "labels": {
     "account_number": {
      "right": 24,
-     "wrong": 11
+     "wrong": 9
     },
     "private_phone": {
      "right": 19,
@@ -9247,7 +9247,7 @@
    },
    "kept": {
     "amount": {
-     "hidden": 3,
+     "hidden": 1,
      "of": 117
     },
     "date": {
@@ -9301,13 +9301,6 @@
      "on": "ref"
     },
     {
-     "line": 62,
-     "shape": "receipt",
-     "label": "account_number",
-     "piece": "18",
-     "on": "amount"
-    },
-    {
      "line": 64,
      "shape": "receipt",
      "label": "private_address",
@@ -9355,13 +9348,6 @@
      "label": "account_number",
      "piece": "T0QX81",
      "on": "ref"
-    },
-    {
-     "line": 84,
-     "shape": "bank line",
-     "label": "account_number",
-     "piece": "350",
-     "on": "amount"
     },
     {
      "line": 101,
@@ -9529,7 +9515,7 @@
    ]
   },
   "typed: filter and rules 2": {
-   "line": "found 41 of 43; 23 of 93 marks wrong; businesses hidden 1 of 35",
+   "line": "found 41 of 43; 20 of 90 marks wrong; businesses hidden 1 of 35",
    "found": {
     "found": 41,
     "of": 43
@@ -9559,7 +9545,7 @@
    "labels": {
     "account_number": {
      "right": 24,
-     "wrong": 17
+     "wrong": 14
     },
     "private_phone": {
      "right": 19,
@@ -9580,7 +9566,7 @@
    },
    "kept": {
     "amount": {
-     "hidden": 5,
+     "hidden": 3,
      "of": 117
     },
     "date": {
@@ -9632,13 +9618,6 @@
      "label": "account_number",
      "piece": "10482",
      "on": "ref"
-    },
-    {
-     "line": 62,
-     "shape": "receipt",
-     "label": "account_number",
-     "piece": "18",
-     "on": "amount"
     },
     {
      "line": 64,
@@ -9711,13 +9690,6 @@
      "on": "ref"
     },
     {
-     "line": 84,
-     "shape": "bank line",
-     "label": "account_number",
-     "piece": "350",
-     "on": "amount"
-    },
-    {
      "line": 101,
      "shape": "bank line",
      "label": "account_number",
@@ -9736,13 +9708,6 @@
      "shape": "bank line",
      "label": "account_number",
      "piece": "4",
-     "on": "amount"
-    },
-    {
-     "line": 107,
-     "shape": "bank line",
-     "label": "account_number",
-     "piece": "850",
      "on": "amount"
     },
     {
@@ -9918,7 +9883,7 @@
    ]
   },
   "typed: filter and rules 3": {
-   "line": "found 42 of 43; 51 of 122 marks wrong; businesses hidden 3 of 35",
+   "line": "found 42 of 43; 37 of 108 marks wrong; businesses hidden 3 of 35",
    "found": {
     "found": 42,
     "of": 43
@@ -9948,11 +9913,11 @@
    "labels": {
     "private_phone": {
      "right": 19,
-     "wrong": 7
+     "wrong": 5
     },
     "account_number": {
      "right": 24,
-     "wrong": 33
+     "wrong": 22
     },
     "private_email": {
      "right": 13,
@@ -9960,7 +9925,7 @@
     },
     "private_address": {
      "right": 9,
-     "wrong": 8
+     "wrong": 7
     },
     "secret": {
      "right": 6,
@@ -9969,7 +9934,7 @@
    },
    "kept": {
     "amount": {
-     "hidden": 20,
+     "hidden": 7,
      "of": 117
     },
     "date": {
@@ -10043,13 +10008,6 @@
      "on": "other words"
     },
     {
-     "line": 62,
-     "shape": "receipt",
-     "label": "account_number",
-     "piece": "18",
-     "on": "amount"
-    },
-    {
      "line": 64,
      "shape": "receipt",
      "label": "private_address",
@@ -10078,13 +10036,6 @@
      "on": "other words"
     },
     {
-     "line": 68,
-     "shape": "receipt",
-     "label": "private_phone",
-     "piece": "61",
-     "on": "amount"
-    },
-    {
      "line": 70,
      "shape": "receipt",
      "label": "private_address",
@@ -10104,13 +10055,6 @@
      "label": "private_address",
      "piece": "WATER HEATER",
      "on": "other words"
-    },
-    {
-     "line": 71,
-     "shape": "receipt",
-     "label": "private_address",
-     "piece": "689",
-     "on": "amount"
     },
     {
      "line": 73,
@@ -10134,13 +10078,6 @@
      "on": "ref"
     },
     {
-     "line": 77,
-     "shape": "receipt",
-     "label": "account_number",
-     "piece": "0",
-     "on": "amount"
-    },
-    {
      "line": 80,
      "shape": "receipt",
      "label": "private_address",
@@ -10153,13 +10090,6 @@
      "label": "account_number",
      "piece": "52",
      "on": "other words"
-    },
-    {
-     "line": 82,
-     "shape": "receipt",
-     "label": "account_number",
-     "piece": "19",
-     "on": "amount"
     },
     {
      "line": 83,
@@ -10183,45 +10113,10 @@
      "on": "ref"
     },
     {
-     "line": 84,
-     "shape": "bank line",
-     "label": "account_number",
-     "piece": "350",
-     "on": "amount"
-    },
-    {
-     "line": 86,
-     "shape": "bank line",
-     "label": "account_number",
-     "piece": "45",
-     "on": "amount"
-    },
-    {
      "line": 87,
      "shape": "bank line",
      "label": "account_number",
      "piece": "1",
-     "on": "amount"
-    },
-    {
-     "line": 90,
-     "shape": "bank line",
-     "label": "account_number",
-     "piece": "640",
-     "on": "amount"
-    },
-    {
-     "line": 95,
-     "shape": "bank line",
-     "label": "account_number",
-     "piece": "85",
-     "on": "amount"
-    },
-    {
-     "line": 96,
-     "shape": "bank line",
-     "label": "account_number",
-     "piece": "500",
      "on": "amount"
     },
     {
@@ -10253,13 +10148,6 @@
      "on": "business"
     },
     {
-     "line": 103,
-     "shape": "bank line",
-     "label": "account_number",
-     "piece": "24",
-     "on": "amount"
-    },
-    {
      "line": 107,
      "shape": "bank line",
      "label": "account_number",
@@ -10274,25 +10162,11 @@
      "on": "amount"
     },
     {
-     "line": 107,
-     "shape": "bank line",
-     "label": "account_number",
-     "piece": "850",
-     "on": "amount"
-    },
-    {
      "line": 108,
      "shape": "bank line",
      "label": "account_number",
      "piece": "57441209",
      "on": "ref"
-    },
-    {
-     "line": 108,
-     "shape": "bank line",
-     "label": "account_number",
-     "piece": "61",
-     "on": "amount"
     },
     {
      "line": 113,
@@ -10349,18 +10223,11 @@
      "label": "account_number",
      "piece": "20933",
      "on": "ref"
-    },
-    {
-     "line": 135,
-     "shape": "bank line",
-     "label": "private_phone",
-     "piece": "95",
-     "on": "amount"
     }
    ]
   },
   "typed: rules, filter for addresses and passwords 3": {
-   "line": "found 42 of 43; 13 of 60 marks wrong; businesses hidden 2 of 35",
+   "line": "found 42 of 43; 12 of 59 marks wrong; businesses hidden 2 of 35",
    "found": {
     "found": 42,
     "of": 43
@@ -10402,7 +10269,7 @@
     },
     "private_address": {
      "right": 9,
-     "wrong": 8
+     "wrong": 7
     },
     "secret": {
      "right": 6,
@@ -10411,7 +10278,7 @@
    },
    "kept": {
     "amount": {
-     "hidden": 1,
+     "hidden": 0,
      "of": 117
     },
     "date": {
@@ -10483,13 +10350,6 @@
      "label": "private_address",
      "piece": "WATER HEATER",
      "on": "other words"
-    },
-    {
-     "line": 71,
-     "shape": "receipt",
-     "label": "private_address",
-     "piece": "689",
-     "on": "amount"
     },
     {
      "line": 80,
@@ -11496,6 +11356,362 @@
      "shape": "bank line",
      "label": "private_person",
      "piece": "TO",
+     "on": "other words"
+    }
+   ]
+  },
+  "typed: as the product does": {
+   "line": "found 43 of 43; 4 of 67 marks wrong; businesses hidden 0 of 35",
+   "found": {
+    "found": 43,
+    "of": 43
+   },
+   "kinds": {
+    "account_number": {
+     "found": 12,
+     "of": 12
+    },
+    "private_phone": {
+     "found": 9,
+     "of": 9
+    },
+    "private_email": {
+     "found": 7,
+     "of": 7
+    },
+    "private_address": {
+     "found": 9,
+     "of": 9
+    },
+    "secret": {
+     "found": 6,
+     "of": 6
+    }
+   },
+   "labels": {
+    "account_number": {
+     "right": 12,
+     "wrong": 0
+    },
+    "private_phone": {
+     "right": 13,
+     "wrong": 2
+    },
+    "private_email": {
+     "right": 7,
+     "wrong": 0
+    },
+    "private_address": {
+     "right": 21,
+     "wrong": 1
+    },
+    "secret": {
+     "right": 10,
+     "wrong": 1
+    }
+   },
+   "kept": {
+    "amount": {
+     "hidden": 0,
+     "of": 117
+    },
+    "date": {
+     "hidden": 0,
+     "of": 17
+    },
+    "ref": {
+     "hidden": 1,
+     "of": 24
+    },
+    "business": {
+     "hidden": 0,
+     "of": 35
+    },
+    "place": {
+     "hidden": 0,
+     "of": 3
+    }
+   },
+   "missed": [],
+   "wrong": [
+    {
+     "line": 64,
+     "shape": "receipt",
+     "label": "private_address",
+     "piece": "CAPACITOR 45UF",
+     "on": "other words"
+    },
+    {
+     "line": 83,
+     "shape": "receipt",
+     "label": "private_phone",
+     "piece": "0099811234",
+     "on": "ref"
+    },
+    {
+     "line": 83,
+     "shape": "receipt",
+     "label": "private_phone",
+     "piece": "0099811234",
+     "on": "ref"
+    },
+    {
+     "line": 126,
+     "shape": "message",
+     "label": "secret",
+     "piece": "user lockhart",
+     "on": "other words"
+    }
+   ]
+  },
+  "names too: as the product does": {
+   "line": "found 116 of 121; 17 of 239 marks wrong; businesses hidden 5 of 35",
+   "found": {
+    "found": 116,
+    "of": 121
+   },
+   "kinds": {
+    "private_person": {
+     "found": 69,
+     "of": 74
+    },
+    "account_number": {
+     "found": 12,
+     "of": 12
+    },
+    "private_phone": {
+     "found": 9,
+     "of": 9
+    },
+    "private_email": {
+     "found": 7,
+     "of": 7
+    },
+    "private_address": {
+     "found": 9,
+     "of": 9
+    },
+    "secret": {
+     "found": 6,
+     "of": 6
+    },
+    "private_date": {
+     "found": 4,
+     "of": 4
+    }
+   },
+   "labels": {
+    "private_person": {
+     "right": 113,
+     "wrong": 9
+    },
+    "account_number": {
+     "right": 30,
+     "wrong": 4
+    },
+    "private_phone": {
+     "right": 20,
+     "wrong": 2
+    },
+    "private_email": {
+     "right": 17,
+     "wrong": 0
+    },
+    "private_address": {
+     "right": 27,
+     "wrong": 1
+    },
+    "secret": {
+     "right": 11,
+     "wrong": 1
+    },
+    "private_date": {
+     "right": 4,
+     "wrong": 0
+    }
+   },
+   "kept": {
+    "amount": {
+     "hidden": 0,
+     "of": 117
+    },
+    "date": {
+     "hidden": 0,
+     "of": 17
+    },
+    "ref": {
+     "hidden": 5,
+     "of": 24
+    },
+    "business": {
+     "hidden": 5,
+     "of": 35
+    },
+    "place": {
+     "hidden": 0,
+     "of": 3
+    }
+   },
+   "missed": [
+    {
+     "line": 9,
+     "shape": "message",
+     "group": "spanish name",
+     "kind": "private_person",
+     "piece": "Guadalupe Ontiveros",
+     "partly": false
+    },
+    {
+     "line": 22,
+     "shape": "message",
+     "group": "first name only",
+     "kind": "private_person",
+     "piece": "Will",
+     "partly": false
+    },
+    {
+     "line": 27,
+     "shape": "message",
+     "group": "initials",
+     "kind": "private_person",
+     "piece": "RJ",
+     "partly": false
+    },
+    {
+     "line": 27,
+     "shape": "message",
+     "group": "initials",
+     "kind": "private_person",
+     "piece": "TK",
+     "partly": false
+    },
+    {
+     "line": 131,
+     "shape": "message",
+     "group": "birth date",
+     "kind": "private_person",
+     "piece": "Emilio Bustos",
+     "partly": false
+    }
+   ],
+   "wrong": [
+    {
+     "line": 62,
+     "shape": "receipt",
+     "label": "private_person",
+     "piece": "El Farolillo",
+     "on": "business"
+    },
+    {
+     "line": 62,
+     "shape": "receipt",
+     "label": "private_person",
+     "piece": "El Farolillo",
+     "on": "business"
+    },
+    {
+     "line": 63,
+     "shape": "receipt",
+     "label": "private_person",
+     "piece": "FREON R410A",
+     "on": "other words"
+    },
+    {
+     "line": 63,
+     "shape": "receipt",
+     "label": "private_person",
+     "piece": "FREON R410A",
+     "on": "other words"
+    },
+    {
+     "line": 64,
+     "shape": "receipt",
+     "label": "private_address",
+     "piece": "CAPACITOR 45UF",
+     "on": "other words"
+    },
+    {
+     "line": 65,
+     "shape": "receipt",
+     "label": "private_person",
+     "piece": "CASH",
+     "on": "other words"
+    },
+    {
+     "line": 76,
+     "shape": "receipt",
+     "label": "private_person",
+     "piece": "WALGREN'S",
+     "on": "business"
+    },
+    {
+     "line": 77,
+     "shape": "receipt",
+     "label": "private_person",
+     "piece": "Wendy Lou's Kitchen",
+     "on": "business"
+    },
+    {
+     "line": 77,
+     "shape": "receipt",
+     "label": "private_person",
+     "piece": "Wendy Lou",
+     "on": "business"
+    },
+    {
+     "line": 83,
+     "shape": "receipt",
+     "label": "private_phone",
+     "piece": "0099811234",
+     "on": "ref"
+    },
+    {
+     "line": 83,
+     "shape": "receipt",
+     "label": "private_phone",
+     "piece": "0099811234",
+     "on": "ref"
+    },
+    {
+     "line": 84,
+     "shape": "bank line",
+     "label": "account_number",
+     "piece": "T0QX81",
+     "on": "ref"
+    },
+    {
+     "line": 101,
+     "shape": "bank line",
+     "label": "account_number",
+     "piece": "JOSEPHS #118",
+     "on": "business"
+    },
+    {
+     "line": 103,
+     "shape": "bank line",
+     "label": "private_person",
+     "piece": "PAPA JON",
+     "on": "business"
+    },
+    {
+     "line": 107,
+     "shape": "bank line",
+     "label": "account_number",
+     "piece": "00391",
+     "on": "ref"
+    },
+    {
+     "line": 108,
+     "shape": "bank line",
+     "label": "account_number",
+     "piece": "57441209",
+     "on": "ref"
+    },
+    {
+     "line": 126,
+     "shape": "message",
+     "label": "secret",
+     "piece": "user lockhart",
      "on": "other words"
     }
    ]

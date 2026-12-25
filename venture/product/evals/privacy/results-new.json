@@ -1,7 +1,7 @@
 {
  "texts": 30,
- "msPer1000Chars": 2667,
- "memoryMB": 1659,
+ "msPer1000Chars": 8203,
+ "memoryMB": 2641,
  "results": {
   "rules": {
    "line": "found 12 of 28; 1 of 13 marks wrong; businesses hidden 0 of 4",
@@ -3438,7 +3438,7 @@
    ]
   },
   "typed: filter and rules 2": {
-   "line": "found 17 of 19; 7 of 31 marks wrong; businesses hidden 0 of 4",
+   "line": "found 17 of 19; 6 of 30 marks wrong; businesses hidden 0 of 4",
    "found": {
     "found": 17,
     "of": 19
@@ -3480,7 +3480,7 @@
     },
     "account_number": {
      "right": 11,
-     "wrong": 5
+     "wrong": 4
     },
     "secret": {
      "right": 2,
@@ -3489,7 +3489,7 @@
    },
    "kept": {
     "amount": {
-     "hidden": 1,
+     "hidden": 0,
      "of": 18
     },
     "business": {
@@ -3565,13 +3565,6 @@
      "label": "account_number",
      "piece": "TRANS 5520 0192 3341",
      "on": "ref"
-    },
-    {
-     "line": 31,
-     "shape": "receipt",
-     "label": "account_number",
-     "piece": "63",
-     "on": "amount"
     }
    ]
   },
@@ -3679,7 +3672,7 @@
    ]
   },
   "typed: filter and rules 3": {
-   "line": "found 17 of 19; 12 of 36 marks wrong; businesses hidden 0 of 4",
+   "line": "found 17 of 19; 10 of 34 marks wrong; businesses hidden 0 of 4",
    "found": {
     "found": 17,
     "of": 19
@@ -3717,7 +3710,7 @@
     },
     "account_number": {
      "right": 11,
-     "wrong": 9
+     "wrong": 7
     },
     "private_address": {
      "right": 3,
@@ -3730,7 +3723,7 @@
    },
    "kept": {
     "amount": {
-     "hidden": 2,
+     "hidden": 0,
      "of": 18
     },
     "business": {
@@ -3808,13 +3801,6 @@
      "on": "ref"
     },
     {
-     "line": 27,
-     "shape": "receipt",
-     "label": "account_number",
-     "piece": "75",
-     "on": "amount"
-    },
-    {
      "line": 29,
      "shape": "receipt",
      "label": "account_number",
@@ -3841,13 +3827,6 @@
      "label": "account_number",
      "piece": "TRANS 5520 0192 3341",
      "on": "ref"
-    },
-    {
-     "line": 31,
-     "shape": "receipt",
-     "label": "account_number",
-     "piece": "63",
-     "on": "amount"
     }
    ]
   },
@@ -4313,6 +4292,221 @@
      "label": "account_number",
      "piece": "047731",
      "on": "ref"
+    },
+    {
+     "line": 30,
+     "shape": "receipt",
+     "label": "account_number",
+     "piece": "880012345675",
+     "on": "ref"
+    },
+    {
+     "line": 31,
+     "shape": "receipt",
+     "label": "account_number",
+     "piece": "TRANS 5520 0192 3341",
+     "on": "ref"
+    },
+    {
+     "line": 31,
+     "shape": "receipt",
+     "label": "account_number",
+     "piece": "5520 0192 3341",
+     "on": "ref"
+    }
+   ]
+  },
+  "typed: as the product does": {
+   "line": "found 19 of 19; 2 of 26 marks wrong; businesses hidden 0 of 4",
+   "found": {
+    "found": 19,
+    "of": 19
+   },
+   "kinds": {
+    "private_phone": {
+     "found": 4,
+     "of": 4
+    },
+    "private_email": {
+     "found": 1,
+     "of": 1
+    },
+    "private_address": {
+     "found": 5,
+     "of": 5
+    },
+    "account_number": {
+     "found": 7,
+     "of": 7
+    },
+    "secret": {
+     "found": 2,
+     "of": 2
+    }
+   },
+   "labels": {
+    "private_phone": {
+     "right": 4,
+     "wrong": 1
+    },
+    "private_email": {
+     "right": 1,
+     "wrong": 0
+    },
+    "private_address": {
+     "right": 10,
+     "wrong": 0
+    },
+    "account_number": {
+     "right": 7,
+     "wrong": 0
+    },
+    "secret": {
+     "right": 2,
+     "wrong": 1
+    }
+   },
+   "kept": {
+    "amount": {
+     "hidden": 0,
+     "of": 18
+    },
+    "business": {
+     "hidden": 0,
+     "of": 4
+    },
+    "ref": {
+     "hidden": 1,
+     "of": 5
+    },
+    "date": {
+     "hidden": 0,
+     "of": 2
+    }
+   },
+   "missed": [],
+   "wrong": [
+    {
+     "line": 19,
+     "shape": "message",
+     "label": "secret",
+     "piece": "login mesa22",
+     "on": "other words"
+    },
+    {
+     "line": 23,
+     "shape": "message",
+     "label": "private_phone",
+     "piece": "4471120983",
+     "on": "ref"
+    }
+   ]
+  },
+  "names too: as the product does": {
+   "line": "found 28 of 28; 7 of 53 marks wrong; businesses hidden 0 of 4",
+   "found": {
+    "found": 28,
+    "of": 28
+   },
+   "kinds": {
+    "private_person": {
+     "found": 9,
+     "of": 9
+    },
+    "private_phone": {
+     "found": 4,
+     "of": 4
+    },
+    "private_email": {
+     "found": 1,
+     "of": 1
+    },
+    "private_address": {
+     "found": 5,
+     "of": 5
+    },
+    "account_number": {
+     "found": 7,
+     "of": 7
+    },
+    "secret": {
+     "found": 2,
+     "of": 2
+    }
+   },
+   "labels": {
+    "private_person": {
+     "right": 12,
+     "wrong": 1
+    },
+    "private_phone": {
+     "right": 8,
+     "wrong": 1
+    },
+    "private_email": {
+     "right": 1,
+     "wrong": 0
+    },
+    "private_address": {
+     "right": 12,
+     "wrong": 0
+    },
+    "account_number": {
+     "right": 11,
+     "wrong": 4
+    },
+    "secret": {
+     "right": 2,
+     "wrong": 1
+    }
+   },
+   "kept": {
+    "amount": {
+     "hidden": 0,
+     "of": 18
+    },
+    "business": {
+     "hidden": 0,
+     "of": 4
+    },
+    "ref": {
+     "hidden": 3,
+     "of": 5
+    },
+    "date": {
+     "hidden": 0,
+     "of": 2
+    }
+   },
+   "missed": [],
+   "wrong": [
+    {
+     "line": 19,
+     "shape": "message",
+     "label": "secret",
+     "piece": "login mesa22",
+     "on": "other words"
+    },
+    {
+     "line": 23,
+     "shape": "message",
+     "label": "private_phone",
+     "piece": "4471120983",
+     "on": "ref"
+    },
+    {
+     "line": 24,
+     "shape": "message",
+     "label": "account_number",
+     "piece": "6100",
+     "on": "other words"
+    },
+    {
+     "line": 28,
+     "shape": "receipt",
+     "label": "private_person",
+     "piece": "BILL",
+     "on": "other words"
     },
     {
      "line": 30,

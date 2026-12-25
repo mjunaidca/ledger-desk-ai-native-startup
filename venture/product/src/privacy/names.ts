@@ -1,0 +1,161 @@
+// Names, where they are hidden (feedback, the search index, the lines lessons are learned from). The filter finds most; these
+// rules finish names it left half hidden, find the person paid on a bank line, and give back a business it took for a person.
+import type { Span } from "./mask";
+
+/** Words that make a name a business or a kind of payment. Words that are also family names (Banks, Marsh, Mills) are left out on purpose. */
+const TRADE = "llc|inc|corp|corporation|co|company|ltd|plc|lp|llp|group|holdings|partners|partnership|associates|bros|brothers|sons|supply|supplies|supplier|hardware|lumber|electric|electrical|electronics|plumbing|roofing|heating|cooling|hvac|mechanical|refrigeration|insulation|welding|metals?|steel|tools?|parts|auto|automotive|motors?|tires?|towing|trucking|transport|freight|logistics|rentals?|equipment|machinery|mfg|manufacturing|industries|industrial|construction|contracting|contractors?|builders|cleaning|cleaners|laundry|landscaping|paving|flooring|tile|cabinets?|furniture|uniforms?|paint|painting|paper|printing|signs?|office|stationery|insurance|financial|finance|brokerage|bank|credit|capital|mortgage|properties|realty|leasing|management|services?|solutions|systems|technologies|software|wireless|mobile|telecom|communications|energy|power|oil|gas|fuel|petroleum|propane|water|utilities|waste|disposal|sanitation|store|stores|shop|mart|market|outlet|warehouse|wholesale|depot|grocery|foods?|restaurant|cafe|diner|kitchen|grill|pizza|bakery|deli|taqueria|hotel|inn|motel|airlines?|travel|pharmacy|clinic|medical|dental|hospital|academy|school|university|county|city|club|goods|glass|garden|sporting|outfitters|pest|design|media|marketing|advertising|consulting|llantera|ferreter[ií]a|distribution|distributing|distributors?|enterprises|international|wholesalers?|suppliers|products|fabrication|fabricators|appliances|remodeling|restoration|recycling|hauling|fencing";
+const PAYMENT = "payment|pymt|pmt|payroll|tax|taxes|taxpymt|fee|fees|deposit|dep|refund|rent|loan|interest|transfer|xfer|withdrawal|withdrawl|purchase|debit|savings|checking|chk|check|autopay|bill|online|mobile|cash|card|pos|ach|atm|wire|zelle|venmo|paypal|labor|contract|service|monthly|return|returned|reversal|adjustment|item|direct|from|for|to|by|and|the|total|invoice|inv|ref|visa|mastercard|amex|irs|dept|state|payable|vendor|new|batch|cleared|void|voided|late|missing|lost|stop|stopped|bounced|paid";
+/** Trade words that are family names too (each is in the US census list of family names): "Mira Power", "Joe Steel". Alone they say nothing about who someone is. */
+const FAMILY_TOO = "co|glass|garden|brothers|sons|power|steel|bank|grill|kitchen|mart|goods|water|pizza|fuel|credit|city|market|media|laundry|store|stores|signs?|welding|tools?|school|services?";
+/** Payment words that are family names too. After a first name they stay hidden with it. */
+const PAY_FAMILY = "new|card|fee|fees|service|check|wire|loan|labor|purchase|payment|state|batch|late";
+/** A company's legal form: the one word that makes even "Customer: Mira Hollis Plumbing LLC" a business. */
+const LEGAL = "llc|inc|corp|corporation|ltd|plc|lp|llp|company";
+/** Trades that make a street's name a shop's, for places.ts. Words that could begin a new sentence or name a unit ("Office 4") are left out. */
+export const SHOP_WORDS = "supply|hardware|lumber|electric|electrical|plumbing|roofing|heating|cooling|hvac|mechanical|welding|metals?|steel|auto|automotive|tires?|towing|equipment|flooring|tile|furniture|glass|paint|pharmacy|market|bakery|deli|grill|cafe|diner|pizza|garden center|motors";
+const SP = "[ \\t]{1,6}";
+const W = "[\\p{L}'’.-]{1,40}";
+const isAnyTrade = new RegExp(`^(?:${TRADE})$`, "iu");
+const isFamilyToo = new RegExp(`^(?:${FAMILY_TOO})$`, "iu");
+const isPayFamily = new RegExp(`^(?:${PAY_FAMILY})$`, "iu");
+const isLegal = new RegExp(`^(?:${LEGAL})$`, "iu");
+/** A trade that is no family name. */
+const isTrade = { test: (w: string) => isAnyTrade.test(w) && !isFamilyToo.test(w) };
+const isPayment = new RegExp(`^(?:${PAYMENT})$`, "iu");
+/** Payment words the filter takes into a name ("ZELLE TO"). Bill and Cash are left out: people are called that. */
+const EDGE = new RegExp(`^(?:${PAYMENT.replace("|bill|", "|").replace("|cash|", "|")}|owe|owed|paid|pay|gave|give|reimburse)$`, "iu");
+const bare = (w: string) => w.replace(/^['’.-]+|['’.-]+$/g, "");
+
+/** Money between people: whoever stands here is a person unless a word says otherwise. One word is enough ("VENMO BRITTANY"). */
+const PERSON_TO_PERSON = /^[ \t]{0,6}(?:zelle|venmo|cash[ \t]?app|payroll|direct dep(?:osit)?)\b[ \t*:-]{0,6}(?:(?:payment|pymt|pmt|transfer|cashout|credit|debit|dep|sent|check)[ \t]{1,6}){0,4}(?:(?:to|from)[ \t]{1,6})?/gimu;
+/** A written check: often a person, sometimes a shop. Only two words or more, because one word says too little. */
+const CHECK_TO = /(?<![\p{L}])(?:check|chk|cheque)[ \t]{0,6}(?:#[ \t]{0,3})?\d{1,8}[ \t]{1,6}/gimu;
+/** Words on a receipt or an invoice that a person's name follows. */
+const NAMED_BY = /(?<![\p{L}])(?:sold (?:by|to)|served by|le atendi[oó]|atendido por|attn|bill(?:ed)? to|prepared (?:for|by)|approved by|received (?:from|by)|signed(?: by)?|order for|ordered by)\b[ \t]{0,6}(?:[:.#-][ \t]{0,6})?/gimu;
+/** Words that say who someone is, only before a colon or with the name ending the line: "Customer refunds went up" is not a name. */
+const ROLE = /(?<![\p{L}])(?:cashier|server|customer|cust|cliente|renter|technician|tech|attention|operator|sales ?rep|rep|payee|employee)\b[ \t]{0,6}(?:([:.#-])[ \t]{0,6})?/gimu;
+const isRole = /^(?:cashier|server|customer|cust|cliente|renter|technician|tech|attention|attn|operator|rep|payee|employee)$/iu;
+const NAME_HERE = new RegExp(`${W}(?:,?${SP}${W}){0,4}`, "uy");
+
+/** The words that stand at a place, up to the first that is a kind of payment. Nothing when one of them says it is a business. */
+function personAt(text: string, at: number, least: number, check: boolean): Span | undefined {
+  NAME_HERE.lastIndex = at;
+  const run = NAME_HERE.exec(text)?.[0];
+  if (!run) return;
+  let end = 0;
+  let count = 0;
+  for (const m of run.matchAll(new RegExp(W, "gu"))) {
+    const word = bare(m[0]);
+    if (isTrade.test(word)) return;
+    // A family name that is also a trade: after a first name it is the family's, except on a check, which often goes to a company.
+    if (isAnyTrade.test(word) && (check || count === 0)) return;
+    // "Mira Fee": one name alone, then a word that is a family name too.
+    if (count === 4 || !/^\p{Lu}/u.test(word) || (isPayment.test(word) && !(count === 1 && isPayFamily.test(word)))) break;
+    count++;
+    end = m.index + m[0].length;
+  }
+  return count >= least ? { label: "private_person", start: at, end: at + end } : undefined;
+}
+
+/** The first character after a gap of any width. The patterns above stop after six spaces; a statement's columns can be wider. */
+const pastGap = (text: string, at: number) => { while (text[at] === " " || text[at] === "\t") at++; return at; };
+
+export function payees(text: string): Span[] {
+  const out: Span[] = [];
+  for (const [re, least] of [[PERSON_TO_PERSON, 1], [CHECK_TO, 2], [NAMED_BY, 1], [ROLE, 1]] as const) for (const m of text.matchAll(re)) {
+    const s = personAt(text, pastGap(text, m.index + m[0].length), least, re === CHECK_TO);
+    if (s && (re !== ROLE || m[1] || /^[ \t]{0,6}(?:\r?\n|$)/.test(text.slice(s.end, s.end + 10)))) out.push(s);
+  }
+  return out;
+}
+
+const BEFORE = new RegExp(`(${W})${SP}$`, "u");
+const AFTER = new RegExp(`${SP}(${W})`, "uy");
+const sameCase = (name: string, w: string) => (/^\p{Lu}+$/u.test(name.replace(/\P{L}/gu, "")) ? /^\p{Lu}+$/u.test(w.replace(/\P{L}/gu, "")) : /^\p{Lu}/u.test(w));
+const JOINS = /^(?:at|for|from|with|to|by|via|c\/o|attn)$/iu;
+/** What may follow the trade in a business's name: "Sunset Hardware Center". Any other word could be a person beside it. */
+const ENDING = /^(?:house|center|centre|works|world|pros?|plus|express|barn|yard|place|usa|and|of|the|&)$/iu;
+const THING = /^[ \t]{1,6}(?:claims?|money|bills?|jobs?|repairs?|work|polic(?:y|ies)|premium|orders?|receipts?|invoices?|payments?|parts?|cards?|charges?|calls?|visits?|bids?|quotes?|estimates?|rent|fees?)(?!\p{L})/iu;
+const CARD_LINE = /(?:^|\n)[ \t]{0,6}(?:pos|debit card|checkcard|check card|card purchase|purchase|visa|mastercard|sq)\b[^\n]{0,60}$/iu;
+/** Where a word on the line says that a person's name comes next: "Customer:", "ZELLE TO". */
+const cues = (text: string) => [PERSON_TO_PERSON, NAMED_BY, ROLE].flatMap((re) => [...text.matchAll(re)].map((m) => pastGap(text, m.index + m[0].length)));
+const NEAR = new RegExp(`^(?:${W}${SP}){0,3}$`, "u");
+/**
+ * Whether a mark is surely a business's name, so that it may be given back: "Fletcher Doyle | Roofing". When it could be a person, it
+ * stays hidden: after a word that a person's name follows, only a legal form (LLC) is enough; a trade that is also a family name
+ * ("Mira Power") is enough only on a card purchase; and a mark that could hold a person beside a business is never given back.
+ */
+function business(text: string, s: Span, named: readonly number[]): boolean {
+  const name = text.slice(s.start, s.end);
+  // A mark over two lines, or with a comma, can hold a person beside a business: it stays.
+  if (/[\n,]/.test(name)) return false;
+  // The heading of an invoice, never "Ask Bill to call".
+  if (/^bill$/iu.test(name) && /(?:^|\n)[ \t]{0,6}$/.test(text.slice(Math.max(0, s.start - 8), s.start)) && /^[ \t]{1,6}to[ \t]{0,6}(?::|\r?\n)/iu.test(text.slice(s.end, s.end + 20))) return true;
+  const person = named.some((at) => at <= s.start && s.start - at < 100 && NEAR.test(text.slice(at, s.start)));
+  const card = !person && CARD_LINE.test(text.slice(Math.max(0, s.start - 80), s.start));
+  const says = (w: string) => (person ? isLegal.test(w) : isTrade.test(w) || (card && isAnyTrade.test(w)));
+  const words = (name.match(/\S{1,60}/gu) ?? []).map(bare);
+  if (words.some((w) => JOINS.test(w))) return false;
+  const trade = words.findIndex((w) => isAnyTrade.test(w) || isLegal.test(w));
+  // "Mira Hollis Cedar Supply" and "Acme Roofing Mira Hollis" could be a person and a shop.
+  if (trade > 2 || (trade < 0 && words.length > 3)) return false;
+  if (trade >= 0 && words.slice(trade).some((w) => w && !isAnyTrade.test(w) && !isPayment.test(w) && !ENDING.test(w))) return false;
+  if (words.some(says)) return true;
+  let at = s.end;
+  for (let i = 0; i < (person ? 4 : 2); i++) {
+    AFTER.lastIndex = at;
+    const m = AFTER.exec(text);
+    if (!m || !sameCase(name, m[1]!)) return false;
+    const w = bare(m[1]!);
+    // "Mira Hollis Insurance claim": the trade belongs to the next word, not to the name.
+    if (says(w)) return isLegal.test(w) || !THING.test(text.slice(at + m[0].length, at + m[0].length + 24));
+    if (isPayment.test(w)) return false;
+    at += m[0].length;
+  }
+  return false;
+}
+/** A mark without the payment words at its edges. One over two lines is left as it is. */
+function trimmed(text: string, s: Span): Span {
+  let { start, end } = s;
+  const words = [...text.slice(start, end).matchAll(/\S+/gu)].map((m) => ({ from: s.start + m.index, to: s.start + m.index + m[0].length, word: bare(m[0]), edge: EDGE.test(bare(m[0])) }));
+  if (text.slice(start, end).includes("\n")) return s;
+  while (words.length && words[0]!.edge) { words.shift(); start = words[0]?.from ?? end; }
+  // "Mira Fee": the word that would be cut could be the family name.
+  while (words.length && words.at(-1)!.edge && !(words.length === 2 && isPayFamily.test(words[1]!.word))) { words.pop(); end = words.at(-1)?.to ?? start; }
+  return { ...s, start, end };
+}
+/** The filter's own name marks: a business is let go, a half name is made whole. */
+export function wholeNames(text: string, seen: readonly Span[]): Span[] {
+  const named = cues(text);
+  return seen.filter((s) => s.label === "private_person").map((s) => trimmed(text, s)).filter((s) => s.end > s.start && !business(text, s, named)).map((s) => {
+    let { start, end } = s;
+    for (let i = 0; i < 40 && start > 0 && /\p{L}/u.test(text[start]!) && /[\p{L}'’-]/u.test(text[start - 1]!); i++) start--;
+    const name = text.slice(start, end);
+    // A name has at most four words here, so a mark is never stretched over a sentence.
+    for (let words = name.split(/\s+/).length; words < 4; words++) {
+      AFTER.lastIndex = end;
+      const m = AFTER.exec(text);
+      const w = m && bare(m[1]!);
+      // "danny | furtado 200": in small letters, only when a sum or "for" comes next.
+      const small = w && words === 1 && /^\p{Ll}+$/u.test(name) && /^\p{Ll}+$/u.test(w) && /^[ \t]{1,6}(?:\$?\d|for\b)/u.test(text.slice(end + m![0].length, end + m![0].length + 12));
+      if (!w || (isPayment.test(w) && !(words === 1 && isPayFamily.test(w))) || isTrade.test(w) || /[.,;:]$/.test(name) || !(small || (sameCase(name, w) && /^\p{Lu}/u.test(name)))) break;
+      end += m![0].length;
+    }
+    // "KWABENA | ASANTE": a bank line's first name left standing before a mark.
+    const before = BEFORE.exec(text.slice(Math.max(0, start - 40), start));
+    if (before && /^\p{Lu}[\p{Lu}'’-]+$/u.test(name) && /^\p{Lu}{2,}$/u.test(before[1]!) && !isPayment.test(before[1]!) && !isAnyTrade.test(before[1]!) && !isRole.test(before[1]!)) start -= before[0].length;
+    return { label: s.label, start, end };
+  });
+}
+
+/** A date of birth: other dates stay, because the books need them. A date glued to other letters or marks ("DOB2026-12-25") is a reference. */
+const BORN = /(?<![\p{L}\d_/#-])(?:born(?: on)?|d\.?o\.?b\.?|date of birth|birth ?da(?:te|y)|naci[oó](?: el)?|nacid[oa](?: el)?|fecha de nacimiento)(?:[ \t]{1,6}(?:is|es)\b)?(?:[ \t]{0,6}[:=][ \t]{0,6}|[ \t]{1,6}(?:-[ \t]{1,6})?)(\d{1,4}[/.-]\d{1,2}[/.-]\d{1,4}|\d{1,2}(?:st|nd|rd|th)?[ \t]{1,6}(?:de[ \t]{1,6})?\p{L}{3,10}\.?,?[ \t]{1,6}(?:de[ \t]{1,6})?\d{4}|\p{L}{3,10}\.?[ \t]{1,6}\d{1,2}(?:st|nd|rd|th)?,?[ \t]{1,6}\d{4})(?![\w-])/giu;
+/** Every pattern of this file that searches a text, for the test that none of them has a part without a longest length. */
+export const NAME_RULES: readonly RegExp[] = [PERSON_TO_PERSON, CHECK_TO, NAMED_BY, ROLE, NAME_HERE, BEFORE, AFTER, THING, CARD_LINE, NEAR, BORN];
+export const birthDates = (text: string): Span[] => [...text.matchAll(BORN)].map((m) => ({ label: "private_date" as const, start: m.index + m[0].length - m[1]!.length, end: m.index + m[0].length }));
+
+// Assumed by Claude:
+// - A sole trader's business name ("Hank Whitaker Crane LLC") is a business, as in step 31's texts, so it stays.
+// - Someone paid by Zelle, Venmo or payroll with no business word beside the name is a person. A small business paid that way under a bare name is hidden too.
+// - When a mark could be a person or a business, hiding a business costs a name in the books and showing a person can't be taken back, so it stays hidden.
+// - Which trade and payment words are family names was looked up in the 1990 US census list; the rare ones that are plainly trades ("Corp") were left as trades.

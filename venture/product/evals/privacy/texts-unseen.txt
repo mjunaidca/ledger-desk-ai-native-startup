@@ -1,0 +1,179 @@
+# A third set of made-up texts, written on 25 December 2026 before any rule was changed and before any run on it.
+# Same marks as texts.txt. Every person, business, number and address is invented. Claude wrote it knowing which kinds the older sets missed.
+# Never tune a rule on this set. Read its misses only after its last score, and write a fourth set before the next change.
+message | common name | Paid {person:Walter Crane} {!amount:$240} for hauling the old units.
+message | common name | {person:Denise Holloway} is off the payroll from {!date:January}.
+message | common name | {person:Greg Tomlin} says he never got the {!amount:$85} back.
+message | common name | Split it between {person:Julie Marsh} and {person:Kevin Stroud}, {!amount:$90} each.
+message | common name | Was the check to {person:Patricia Lang} ever cashed?
+message | common name | {person:Bill Turner}'s bill is {!amount:$310}, pay it Friday.
+message | spanish name | {person:Alejandro Fuentes} hizo el techo, {!amount:$780}.
+message | spanish name | Paid {person:Maribel Quintana Soto} {!amount:$130} for the office.
+message | spanish name | dale {!amount:$50} a {person:Chela}, ella compró el agua
+message | spanish name | {person:Efraín Villaseñor} needs his 1099.
+message | uncommon name | Paid {person:Thandiwe Mokoena} {!amount:$360} for the drawings.
+message | uncommon name | {person:Bogdan Hrytsenko} fixed the lift gate, {!amount:$175}.
+message | uncommon name | {person:Tran Van Duc} worked {!date:Saturday} and Sunday.
+message | uncommon name | Is {person:Ikaika Kealoha} an employee or a contractor?
+message | uncommon name | {person:Fatima Al-Rashidi} sent two invoices for the same job.
+message | first name only | {person:Marcy} bought lunch for the crew, {!amount:$64.20}.
+message | first name only | Give {person:Dwight} his {!amount:$100} back.
+message | first name only | {person:Rose} rose early to meet the inspector.
+message | first name only | {person:Beto} took the van on {!date:Sunday}.
+message | initials | {person:R.L. Vickers} did the crane work, {!amount:$950}.
+message | initials | Owe {person:DJ} for the ladder rack.
+message | initials | {person:T. Marchetti} gets half now and half later.
+message | lowercase | gave {person:rudy sandoval} {!amount:$75} for gas
+message | lowercase | {person:karen ostrowski} called about her deposit
+message | lowercase | reimburse {person:tony} for the drill bits {!amount:$22.80}
+message | name in capitals | PAY {person:LEROY GAINES} HIS {!amount:$400} TODAY
+message | name in capitals | {person:SHAWNA PRITCHETT} QUIT, LAST CHECK IS {!amount:$612.50}
+message | phone and email | Text {person:Glenda Moss} at {phone:480-555-0136} when it's booked.
+message | phone and email | my new number {phone:9415550128}
+message | phone and email | send the statement to {email:accounts.pw@example.com} not me
+message | phone and email | Call the tenant, {phone:(623) 555-0149}, before you go.
+message | phone and email | {email:r_ferris+books@example.org} is the right address for bills
+message | phone and email | He's at {phone:813.555.0170} ext 4
+message | phone and email | Ring {phone:+44 20 7946 0123} about the UK part.
+message | address | New job at {address:3307 Copperwind Dr, Gilbert, AZ 85234}, starts {!date:Monday}.
+message | address | drop the compressor at {address:915 E Marrow St}
+message | address | She lives at {address:22 Tamarisk Ln Unit B} and wants a refund of {!amount:$60}.
+message | address | Send the check to {address:P.O. Box 881, Ocala, FL 34478}.
+message | address | the house is {address:14420 SW 88th Terrace, Miami}
+message | address | Service call, {address:606 Old Mill Pike, Lakeland FL 33801}, {!amount:$189}.
+message | address | It's the blue house, {address:19 Fenwick Close}.
+message | address | parts went to {address:7750 N 43rd Ave #118, Glendale, AZ 85301} by mistake
+message | address | Meet me at {address:5 Harbor Pl}, second floor.
+message | address | he moved, now {address:1801 County Road 540A, Lakeland}
+message | address | We billed {address:240 Saguaro Cir} twice.
+message | address | vivo en {address:Calle Naranjo 48, Nogales}
+message | address | Install at {address:12 Wexcombe, apt 3} went fine.
+message | address | Deliver to {address:3100 US Highway 41 S, Ruskin, FL 33570}
+message | address | {address:8841 west ellery road, peoria az} needs a new thermostat
+message | account number | Wire it to account {account:884120937715}, routing {account:122199983}.
+message | account number | her social is {account:900-55-0162}
+message | account number | The card is {account:4242 4242 4242 4242}, use it for the permit.
+message | account number | Move {!amount:$2,000} to savings {account:0045 8812 390}.
+message | account number | Direct deposit goes to checking account number {account:77120458}.
+message | account number | IBAN {account:GB33 BUKB 2020 1555 5555 55} for the parts from London
+message | account number | his driver's license is {account:F255-921-50-0940}, for the rental
+message | account number | EIN {account:98-7650321} goes on the 1099
+message | account number | Amex {account:3782 822463 10005} was charged twice
+message | secret | wifi at the shop is {secret:coolbreeze2219}
+message | secret | the QuickBooks password changed to {secret:Tq8-marble-Fox}
+message | secret | alarm code {secret:7741}, don't share it
+message | secret | lockbox is {secret:0416}
+message | secret | PIN for the fuel card: {secret:5038}
+message | secret | token {secret:sk_demo_51Hq9ZbT0yLw} is for the scheduler
+message | secret | login is office / {secret:Blue!Heron77}
+message | birth date | {person:Janelle Whitcomb} was born {birthdate:07/22/1991}, add her to the plan.
+message | birth date | DOB {birthdate:2 May 1979} for {person:Curtis Yoder}
+message | business like a person | {!business:Harvey Mackle Electric} raised the price by {!amount:$40}.
+message | business like a person | Paid {!business:Baker Brothers} {!amount:$1,900} for the crane.
+message | business like a person | Put the {!business:Johnstone Supply} bill in {!date:November}.
+message | business like a person | {!business:Carrier} sent the wrong coil.
+message | business like a person | Is {!business:Mary Ann's Diner} meals or client entertainment?
+message | business like a person | {!business:Sherwin Williams} charged us twice, {!amount:$73.18}.
+message | business like a person | We buy from {!business:Dewey Pest Control} every month.
+message | business like a person | Book {!business:Ferguson} to materials.
+message | business and person | {person:Neil Abbott} at {!business:Sunland Metals} says the credit is coming.
+message | business and person | Ask {person:Trudy} at {!business:Desert Air Parts} for invoice {!ref:88213}.
+message | nothing personal | Why did fuel go up {!amount:$312} in {!date:October}?
+message | nothing personal | Move {!amount:$1,450.00} from 62100 to 51000.
+message | nothing personal | Does the May truck payment belong in {!date:April}?
+message | nothing personal | Lines that name fuel sample stop were filed to account 62100 by the reviewer in 2026-08, 2026-09, 2026-10.
+message | nothing personal | We drove 3 trucks down the road for 40 miles, 12 stops.
+message | nothing personal | The job took 2 days and 4 men on a court building.
+message | nothing personal | Replace 20 ft of drive belt and 3 way valve, {!amount:$96}.
+message | nothing personal | Record 6 supply house receipts for the {!date:December} close.
+receipt | common name | {!business:RIDGELINE HARDWARE} / CASHIER: {person:TAMMY} / PVC 3/4 {!amount:6.18} / TOTAL {!amount:6.62}
+receipt | common name | {!business:Bay Area Tool Hire} / Customer {person:Stephen Gault} / Total {!amount:$118.00}
+receipt | common name | {!business:SUNCOAST FASTENERS} / SOLD TO {person:MARTIN KEEL} / {!amount:22.40} / {!date:11/03/26}
+receipt | common name | {!business:Pinal Lumber} / Served by {person:Debbie R} / 2X4X8 {!amount:4.98}
+receipt | spanish name | {!business:LLANTERA EL SOL} / CLIENTE {person:ARMANDO BELTRAN} / {!amount:140.00}
+receipt | spanish name | {!business:Taqueria Los Primos} / Order for {person:Lucero} / {!amount:$27.75}
+receipt | uncommon name | RECEIVED FROM {person:Ngozi Okonjo} / {!amount:$500.00} / DEPOSIT
+receipt | uncommon name | SIGNED {person:YEVGENIA MARKOVA} / RENTAL {!amount:210.00}
+receipt | initials | {!business:DESERT GLASS} / REP {person:JP} / {!amount:85.00}
+receipt | business like a person | {!business:ACE HARDWARE} / GLOVES {!amount:12.99} / {!ref:TRN 004417}
+receipt | business like a person | {!business:JIMMY JOHNS} / #0882 / {!amount:13.47}
+receipt | business like a person | {!business:DICK'S SPORTING GOODS} / COOLER {!amount:59.99}
+receipt | business like a person | {!business:Marshall Wade Plumbing Supply} / COPPER ELBOW {!amount:3.10}
+receipt | business like a person | {!business:TRACTOR SUPPLY CO} / TIE DOWN {!amount:24.99} / {!date:12/02/26}
+receipt | business like a person | {!business:O'REILLY AUTO PARTS} / WIPER BLADE {!amount:18.49}
+receipt | business like a person | {!business:LOWE'S} / {!place:TAMPA FL} / DUCT TAPE {!amount:7.98}
+receipt | nothing personal | MERV 8 FILTER 16X20 / QTY 12 / {!amount:47.88} / {!ref:SKU 77120094}
+receipt | nothing personal | UNLEADED 14.2 GAL / {!amount:$48.99} / PUMP 6
+receipt | nothing personal | THANK YOU FOR SHOPPING / RETURNS WITHIN 30 DAYS / {!amount:9.99}
+receipt | address | DELIVER TO / {person:Paul Renner} / {address:4015 Bittern Way / Sarasota, FL 34231} / {!amount:$75.00}
+receipt | address | SHIP TO {address:118 LARKSPUR LN, CHANDLER, AZ 85225} / {!amount:33.10}
+receipt | address | PICKUP {address:2209 E 7TH ST} / {!amount:15.00}
+receipt | phone and email | MEMBER PHONE {phone:602-555-0114} / POINTS 210
+receipt | phone and email | Receipt emailed to {email:jstanfill@example.net}
+receipt | account number | MASTERCARD {account:5105 1051 0510 5100} / APPR {!ref:772910} / {!amount:$62.00}
+receipt | account number | CHECKING ACCT {account:30041928} / DEPOSIT {!amount:900.00}
+bank line | common name | ZELLE TO {person:MARCUS HOLT} {!amount:-150.00}
+bank line | common name | ZELLE PAYMENT FROM {person:JANET FRISCH} {!amount:300.00}
+bank line | common name | VENMO CASHOUT {person:SCOTT PELLETIER} {!amount:-80.00}
+bank line | common name | CHECK {!ref:2207} {person:DONNA REEVES} {!amount:-425.00}
+bank line | common name | PAYROLL {person:ERIC LINDEN} {!amount:-988.14}
+bank line | common name | CASH APP*{person:BRENDA KOSS} {!amount:-45.00}
+bank line | common name | DIRECT DEP {person:TIMOTHY VANCE} {!amount:-1,310.77}
+bank line | common name | WIRE OUT {person:HELEN BRISTOW} {!amount:-2,500.00}
+bank line | common name | ONLINE TRANSFER TO {person:GARY MUNDT} {!amount:-600.00}
+bank line | common name | PAYPAL {person:LINDSAY ORR} {!amount:-35.00}
+bank line | spanish name | ZELLE TO {person:FERNANDO CASTAÑEDA} {!amount:-220.00}
+bank line | spanish name | PAYROLL {person:MARISOL DE LEON} {!amount:-870.25}
+bank line | spanish name | ACH {person:HECTOR J OLVERA} CONTRACT LABOR {!amount:-1,200.00}
+bank line | spanish name | CHECK {!ref:1188} {person:REYNALDO CUEVAS} {!amount:-340.00}
+bank line | uncommon name | ZELLE FROM {person:OLENA KOVALCHUK} {!amount:125.00}
+bank line | uncommon name | PAYROLL {person:DEEPIKA RAMANATHAN} {!amount:-1,044.90}
+bank line | uncommon name | VENMO PAYMENT {person:KEOLA MAHOE} {!amount:-60.00}
+bank line | uncommon name | ACH DEBIT {person:SVETLANA IVANCHENKO} RENT {!amount:-1,500.00}
+bank line | uncommon name | ZELLE TO {person:HUNG PHAN} {!amount:-90.00}
+bank line | initials | ZELLE TO {person:CJ WHITLOCK} {!amount:-55.00}
+bank line | initials | PAYROLL {person:M A DUBOIS} {!amount:-760.00}
+bank line | initials | CHECK {!ref:3015} {person:LT HARGROVE} {!amount:-200.00}
+bank line | first name only | VENMO {person:BRITTANY} {!amount:-25.00}
+bank line | first name only | ZELLE TO {person:ESTEBAN} FOR LADDER {!amount:-70.00}
+bank line | business like a person | POS {!business:HARBOR FREIGHT TOOLS} {!place:MESA AZ} {!amount:-41.17}
+bank line | business like a person | POS {!business:WAWA} {!ref:5214} {!place:TAMPA FL} {!amount:-52.30}
+bank line | business like a person | ACH {!business:JOHN DEERE FINANCIAL} {!amount:-389.00}
+bank line | business like a person | POS {!business:CIRCLE K} {!ref:08831} {!amount:-38.75}
+bank line | business like a person | ZELLE TO {!business:DESERT ROSE CLEANING LLC} {!amount:-180.00}
+bank line | business like a person | CHECK {!ref:1190} {!business:MORRISON SUPPLY} {!amount:-812.44}
+bank line | business like a person | ACH {!business:HARTFORD INSURANCE} {!amount:-275.00}
+bank line | business like a person | DEBIT {!business:ROBERT HALF} {!amount:-640.00}
+bank line | business like a person | WIRE OUT {!business:GOODMAN MFG} {!amount:-4,100.00}
+bank line | business like a person | POS {!business:PAPA JOHNS} {!ref:1172} {!amount:-29.13}
+bank line | business like a person | VENMO {!business:TILE BY DESIGN} {!amount:-300.00}
+bank line | business like a person | ACH {!business:VERIZON WIRELESS} {!amount:-164.02}
+bank line | business like a person | POS {!business:SAMS CLUB} {!ref:6219} {!amount:-120.66}
+bank line | business like a person | ACH {!business:GUSTO} FEE {!amount:-49.00}
+bank line | business like a person | CHECK {!ref:1194} {!business:BLUE HERON PROPERTIES} {!amount:-1,850.00}
+bank line | business like a person | POS {!business:WATSCO} {!place:ORLANDO FL} {!amount:-233.19}
+bank line | business like a person | DEBIT CARD {!business:SHELL OIL} {!ref:57442} {!amount:-61.08}
+bank line | business like a person | ACH {!business:TRANE SUPPLY} {!amount:-905.60}
+bank line | business like a person | PAYPAL {!business:EBAY} {!amount:-17.45}
+bank line | business like a person | ZELLE TO {!business:COOPER WELDING} {!amount:-350.00}
+bank line | nothing personal | INTEREST PAYMENT {!amount:0.41}
+bank line | nothing personal | ATM WITHDRAWAL MAIN ST BRANCH {!amount:-200.00}
+bank line | nothing personal | ONLINE TRANSFER TO SAVINGS {!amount:-500.00}
+bank line | nothing personal | CHECK {!ref:1201} {!amount:-75.00}
+bank line | nothing personal | RETURNED ITEM FEE {!amount:-34.00}
+bank line | nothing personal | PAYROLL TAX {!business:IRS} USATAXPYMT {!amount:-2,204.10}
+bank line | phone and email | ZELLE TO {phone:4805550163} {!amount:-40.00}
+bank line | phone and email | PAYPAL {email:vcole@example.com} {!amount:-88.00}
+bank line | account number | XFER TO CHK {account:000771284410} {!amount:-1,000.00}
+invoice | common name | Bill to: {person:Angela Prewitt} / {address:530 Moonflower Ct, Naples, FL 34102} / Tune-up {!amount:$129.00}
+invoice | common name | Attn {person:Russell Dyer} / Invoice {!ref:7731} / Total {!amount:$2,480.00}
+invoice | spanish name | Prepared for {person:Beatriz Escamilla} / Duct cleaning {!amount:$395.00}
+invoice | uncommon name | Technician {person:Anselm Oduya} / 3 hours at {!amount:$95}
+invoice | address | Job site: {address:2718 S Palo Brea Ave, Yuma, AZ 85365} / Condenser {!amount:$1,740.00}
+invoice | address | Remit to {!business:Gulf Sheet Metal} / {address:PO Box 60417, Fort Myers, FL 33906} / {!amount:$918.00}
+invoice | address | Service address / {address:6 Juniper Hollow / Prescott AZ 86301} / {!amount:$210.00}
+invoice | account number | ACH to {account:4410298837} / ABA {account:099999921} / {!amount:$918.00}
+invoice | phone and email | Questions? {phone:(727) 555-0158} or {email:billing@example.org}
+invoice | initials | Approved by {person:S.K. Lindgren} / {!date:12/08/2026} / {!amount:$640.00}
+invoice | business and person | {!business:Mitchell Heating & Air} / Contact {person:Dana Mitchell} / {!amount:$1,115.00}
+invoice | business and person | {!business:Whitaker Crane LLC} / Operator {person:Hank Whitaker} / {!amount:$1,350.00}
