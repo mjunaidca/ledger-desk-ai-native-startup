@@ -1,11 +1,12 @@
 // Step 45: turns the LIVEEDGERECORD line of a live edge-case run into test/edge-cases/recorded.json, and the
-// LIVEEDGESIMULATED line of a run of the simulated expert's cases into recorded-simulated.json. Neither goes in the other.
+// LIVEEDGESIMULATED line of a run of the simulated expert's cases into recorded-simulated.json, and the LIVEEDGEUNSEEN line of a
+// run of the new cases into recorded-unseen.json. None goes in another.
 //   node scripts/record-edge-cases.mjs <file with the run's output>
 // A run replaces the one before it for the same subject and model. A run of the made-up examples is never recorded.
 import { readFileSync, writeFileSync } from "node:fs";
 
 const [file] = process.argv.slice(2);
-const FILES = { "LIVEEDGERECORD ": "recorded.json", "LIVEEDGESIMULATED ": "recorded-simulated.json" };
+const FILES = { "LIVEEDGERECORD ": "recorded.json", "LIVEEDGESIMULATED ": "recorded-simulated.json", "LIVEEDGEUNSEEN ": "recorded-unseen.json" };
 const line = file ? readFileSync(file, "utf8").split("\n").find((l) => Object.keys(FILES).some((m) => l.includes(m))) : undefined;
 if (!line) {
   console.log("Give the file that holds a live run of the expert's or the simulated expert's cases. Nothing was written.");

@@ -13,7 +13,7 @@ const M = { clientId: CLIENT_1, month: "2026-11" };
 const SHA = "ab".repeat(32);
 const LOOK = { toolCall: { name: "search_documents", args: { clientId: CLIENT_1, question: "How is retainage recorded?" } } };
 const STAND = { toolCall: { name: "what_needs_me", args: M } };
-const ASK = { toolCall: { name: "draft_entry", args: { ...M, sha256: SHA, entry: null, question: { seen: "A remittance of 36,000.00", ask: "Is the 4,000.00 held back until the job ends?", suggestion: null } } } };
+const ASK = { toolCall: { name: "propose_entries", args: { ...M, sha256: SHA, entries: null, question: { seen: "A remittance of 36,000.00", ask: "Is the 4,000.00 held back until the job ends?", suggestion: null } } } };
 const SCRIPT: CloseScript = {
   "a paper": [LOOK, STAND, ASK, { text: "Done." }],
   "only a question": [LOOK, { text: "It says so on line 7." }],

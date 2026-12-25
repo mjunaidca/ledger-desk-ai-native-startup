@@ -1,20 +1,29 @@
 # Step 45 notes
 
-**Done when** (mine):
+**Done when** (mine, picked on 25 December 2026 from options Claude wrote):
 
-> **Not finished, and not to be tagged yet.** Claude built the parts that need neither me nor my expert on 24 December 2026, while I was away. It started before I had given my "Done when", my three risks or my first pick.
+- I can say with evidence whether users would stay if a rival copied us, even if the answer is no.
+- Our worker and plain Claude have answered the same 20 or more hard cases, and the result is written down whoever wins.
 
-## Before the build: three things I think could go wrong (mine)
+> **Not tagged yet.** Claude built the parts that need neither me nor my expert on 24 December 2026, while I was away. **It started before I had given my "Done when", my three risks or my first pick.** I gave the "Done when" the day after, when some of the results were already in.
 
-1.
-2.
-3.
+## Three things that could go wrong
 
-## My guesses, before reading Claude's drafts (mine)
+*Proposed by Claude at my request, 25 December 2026. I agreed at 14:08 UTC.* *They were meant to be mine and written before the build. They came after it, and two had already happened or been found by then.*
 
-- The loop I believe drives our growth:
-- The platform I would least like to lose:
-- My five moat scores, 0 to 3: niche, data, workflow, distribution, choice of model:
+| What could go wrong | What the review and the tests found |
+| --- | --- |
+| An entry goes to the wrong client's books | Codex found a way it could, before anything was live. Fixed, and tested by taking the guard out |
+| Plain Claude does as well as our worker | It has happened, on both sets of AI-written cases |
+| Nobody gives us a real case | Still true |
+
+## My guesses and scores
+
+- **The loops I believe drive our growth** (mine, picked from options): an accountant signs a month and then brings another client; and corrections make the next month's work better, so firms stay. Neither is turning yet.
+- **The platform to rehearse losing:** Claude's app. *Proposed by Claude at my request, 25 December 2026. I agreed at 14:08 UTC.*
+- **Five moat scores, 0 to 3:** niche 1, data 0, workflow 1, distribution 0, choice of model 1. *Proposed by Claude at my request, 25 December 2026. I agreed at 14:08 UTC.*
+
+**Where this differs from the step.** The step asks me to score first, before I see Claude's view, so that Claude's view can't steer mine. I asked Claude to pick instead, and then agreed. So these scores are Claude's reading of the evidence with my yes on it, not an independent second view. The reasons are in [the moat page](../venture/docs/moat.md).
 
 ## What was built
 
@@ -22,13 +31,13 @@
 
 | Part | Where | State |
 | --- | --- | --- |
-| Edge-case suite: runner, checks and process | `venture/product/test/edge-cases/`, [how one gets in](../venture/product/docs/edge-cases.md) | Works. **0 of 20 real cases** |
+| Edge-case suite: runner, checks and process | `venture/product/test/edge-cases/`, [how one gets in](../venture/product/docs/edge-cases.md) | Works. **56 hard cases written by an AI playing a CA, checked by a separate AI, and run against plain Claude. Real cases from a working accountant: 0 of 20.** |
 | QuickBooks Online adapter | `venture/product/src/dsor/adapters/quickbooks-online.ts` | Passes the shared contract **on our own fake. In Intuit's sandbox, 13 of its 17 checks pass, and the other 4 can't be shown there** |
 | "Month ready to sign" message | `venture/product/src/platform/webhook.ts` | Works, signed, one client's accountant at a time |
 | Mirror rule | [architecture](../venture/product/docs/architecture.md) | Written: we mirror nothing |
-| Drafts | [integration audit](../venture/docs/integration-audit.md), [growth and platform risk](../venture/docs/growth-and-platform-risk.md), [moat](../venture/docs/moat.md) | Drafts. My parts are empty |
+| Drafts | [integration audit](../venture/docs/integration-audit.md), [growth and platform risk](../venture/docs/growth-and-platform-risk.md), [moat](../venture/docs/moat.md) | Drafts, with my answers of 25 December 2026 in them |
 | For me to send | [the expert's sheet](for-the-expert.md) | Not sent |
-| For me to decide | [the main decision](main-decision.md) | Decided on 25 December 2026: the hard cases first, then the reviewers' corrections ([decision log](../venture/docs/decision-log.md)) |
+| For me to decide | [the main decision](main-decision.md) | Decided on 25 December 2026: the hard cases first, then the reviewers' corrections. After the paid test I asked Claude to choose, and it kept that order but counts only real cases. My reason is in it ([decision log](../venture/docs/decision-log.md)) |
 
 ## Checks
 
@@ -45,31 +54,32 @@ Run in the cloud on 24 December 2026, on a copy of the code that is not committe
 | Guards taken out on purpose | [65 of 65 caught](evidence/break-guards.txt), run again on 25 December 2026. The first run caught 32 of 34, so two tests were added. Three guard a fix made after a second look: an entry changed in QuickBooks before a lost answer is settled is no longer recorded as posted. Sixteen guard the fixes made after Codex's review, below. Eleven guard my decision that one company serves one firm; [this is its test failing](evidence/two-firms-test-failing.txt) with the guard taken out |
 | Hard cases from the AI expert, on a real AI, 25 December 2026 | **Our worker loses to plain Claude: 5 of 26 right, against 20.** It drafted nothing: it asked in all 10 cases that needed an entry, and in 5 of those the whole right entry is inside its question (a separate count, which doesn't change the score). The chat can only draft purchases. The first run of our worker, 0 of 26, was invalid because the test set-up was broken. $2.49 for the three runs. [The score, the cause and what would prove a fix](evidence/hard-cases/README.md). No real cases yet |
 | Edge-case suite after the simulated cases got their own place, 25 December 2026 | 48 of 48 passed, then 52 of 52 after the set-up was fixed, and [its first 17 guards caught](evidence/break-guards.txt), with 6 more on the paid run's limit and marks. The marks for the paid comparison were fixed [before any run](../venture/product/docs/edge-cases.md#what-counts-as-beating-plain-claude). It holds 26 cases from the AI expert: 20 our worker can be tested on, 6 our product can't answer yet. Six more are [held out, because our rulebook gives another answer](simulated-cases-vs-rulebook.md). |
+| The freed worker, 25 December 2026 | My pick: the worker sees the booked entries, does the accounting and proposes any entry; code guards only safety; a person approves. Built with no AI spend. 2,543 Worker tests passed, and [19 of 19 safety checks caught](evidence/freed-worker/README.md) when taken out. A real AI then used it on 30 new cases, next row |
+| Three-way test, 25 December 2026, 30 new cases from the AI expert, $2.96 of the $7.50 I allowed | **Unclear: no sign that our rules help.** Our worker with our rules 29 right, without them 30, plain Claude 30. The cases were too easy for a win. [Result and limits](evidence/three-way-test/README.md) |
 | Intuit's sandbox | **Passed 8 of 8 on 25 December 2026, on the second run.** The first got 4 of 8: QuickBooks writes ten cents as `-.10` and we refused that. Fixed, with tests that failed first. A third run then put the whole shared contract there: 13 of 17 checks pass, and the other 4 need two clients with a company each. [All runs, the fault and what is still unproven](evidence/sandbox/README.md) |
 
 The two failures: the built screens were out of date because of files changed here, so they were built again (only their stamp changed); and the test user could not write to a folder on the cloud machine.
 
 ## Where this differs from the step
 
-The step says to build the adapter against the vendor's sandbox. There was no Intuit account then, so it was built against a fake we wrote from Intuit's own pages. A fake repeats our reading of those pages, mistakes included. So passing on it proves our side of the door, and nothing about QuickBooks. On 25 December 2026 the shared contract ran in Intuit's sandbox, on Intuit's sample books: 13 of its 17 checks passed. The other 4 need two clients with a QuickBooks company each and have passed only on the fake, so this part of the step is met in part.
+The step says to build the adapter against the vendor's sandbox. There was no Intuit account then, so it was built against a fake we wrote from Intuit's own pages. A fake repeats our reading of those pages, mistakes included. So passing on it proves our side of the door, and nothing about QuickBooks. On 25 December 2026 the shared contract ran in Intuit's sandbox, on Intuit's sample books: 13 of its 17 checks passed. The other 4 need two clients with a QuickBooks company each and have passed only on the fake, so this part of the step is met in part. The code for them against Intuit is written and rehearsed (19 of 19 on the fake); it waits for a second practice company.
 
-**The hard cases.** The step asks for at least twenty real edge cases from the domain expert. On 25 December 2026 I decided to have an AI play the expert, in a separate project, with a second AI checking each case, instead of waiting for a person. Those cases are kept in a file of their own, labelled "AI-simulated expert, not reviewed by a person". They have their own count and never enter the real one, which stays at **0 of 20**. They can show where our worker and a plain model differ from what an AI expects, but not that either is right, or that a real accountant has met the situation. An AI's cases may also be easiest for an AI, so a good score on them could flatter us. **On 25 December 2026 our worker did worse on them than plain Claude: 5 right of 26, against 20.** So today I can't claim that the hard cases set us apart. This part of the step is therefore not met. A real expert can confirm any of them later, and only then does it count.
+**The hard cases.** The step asks for at least twenty real edge cases from the domain expert. On 25 December 2026 I decided to have an AI play the expert, in a separate project, with a second AI checking each case, instead of waiting for a person. Those cases are kept in a file of their own, labelled "AI-simulated expert, not reviewed by a person". They have their own count and never enter the real one, which stays at 0 of 20. In one line: **56 hard cases written by an AI playing a CA, checked by a separate AI, and run against plain Claude. Real cases from a working accountant: 0 of 20.** They can show where our worker and a plain model differ from what an AI expects, but not that either is right, or that a real accountant has met the situation. An AI's cases may also be easiest for an AI, so a good score on them could flatter us. **On 25 December 2026 our worker did worse on them than plain Claude: 5 right of 26, against 20.** So today I can't claim that the hard cases set us apart. This part of the step is therefore not met. A real expert can confirm any of them later, and only then does it count.
 
 ## Not done yet
 
 | What | What it waits for |
 | --- | --- |
-| 20 real cases, and our worker compared with a plain model | The expert, then my yes to a small paid run |
+| 20 real cases, and our worker compared with a plain model on them | Working accountants. The comparison is done on the 56 AI-written cases only |
 | Rules or skills added for each case we fail | Those cases, then the expert's approval |
 | The last 4 of the 17 shared checks in Intuit's sandbox, and one made-up company switched to QuickBooks | A second practice company, and the connect page |
 | The page where an owner connects a company | The same |
-| Intuit's production review started, or a date set | Me |
-| The cut-off rehearsal on staging | Staging free, and my yes |
-| A second model that may do our main work | Real cases, then my yes to a paid run |
-| My scores, thresholds, pivot decision, answer to the rival | Me |
+| Intuit's production review | Date set: ask Intuit by 5 January 2027 whether a founder in my country may apply. If yes, start by 30 January 2027 |
+| The cut-off rehearsal on staging | Staging free. I said yes to one run, up to $1; the script and steps are ready |
+| A second model that may do our main work | One run on the 30 AI-written cases is ready (GLM-5.3, up to $3, my yes given). Passing it allows nothing by itself |
 | Corrections feeding the learning loop | Step 43 |
 | The page where a reviewer says what became of an entry that can't be found in QuickBooks. The part of the door behind it is built and tested | Must exist before the adapter is switched on |
-| Interview, grades | Me, at the close |
+| Codex's second review, and the grade | The close |
 
 ## Codex's review, and what was done about it
 
@@ -119,6 +129,33 @@ What it costs, and what it does not cover:
 
 **Before this step is released**, one new part must be run on the database: `venture/product/src/dsor/one-firm.sql`, by the usual set-up script. It adds one table and changes no old one.
 
+## The interview (mine)
+
+*25 December 2026. My picks from options Claude wrote out of this step's events.*
+
+1. **The problem this step solves:** we believed we were better than plain Claude and had never tested it.
+2. **Which firm has that problem:** none I can name yet. We wrote to 117 firms and nobody replied.
+3. **Why they would pick us over Claude with QuickBooks:** today they wouldn't, for the accounting itself.
+4. **What I don't know that could change the plan:** whether real, messy work shows a difference between us and plain Claude.
+5. **What scares me most:** that I keep building instead of getting one real firm.
+
+**What we agree on** (Claude's summary): 1. We have no moat today. 2. Only real cases count from now on. 3. One firm finishing one real month matters more than more building. 4. We stay inside QuickBooks and the AI apps for now. 5. Our weakest point is data: no real client, so no real corrections.
+
+**The three biggest unknowns** (Claude's summary): whether real work shows any difference; whether any firm would pay for proof of who approved what; whether Intuit lets in a founder from my country.
+
+## What this step cost
+
+| What | Real money | Source |
+| --- | --- | --- |
+| Hard cases, three runs on 26 cases | $2.49 | [The runs' own count](evidence/hard-cases/README.md) |
+| Three-way test on 30 cases | $2.96 | [The runs' own count](evidence/three-way-test/README.md) |
+| Intuit's sandbox | $0 | Practice companies are free |
+| **Paid so far** | **$5.45** | Worked out by our code from the tokens used and the public prices. The bill itself was not opened for this |
+| Second model on 30 cases | Not run yet, limit $3 | |
+| Staging rehearsal | Not run yet, limit $1 | |
+
+The building, the reviews and the AI that wrote the cases ran inside my Claude and ChatGPT plans. What that would have cost by itself: not recorded.
+
 ## Practice questions
 
 Practice: 11 of 14 (25 December 2026; my answers, marked by Claude from the key). Missed: 3, 10 and 14, all Domain 3, objective 3.2, The Moat.
@@ -133,12 +170,15 @@ Not graded yet. A grade now would only measure the half that is built.
 - A QuickBooks company is told apart by its number and by which Intuit service it is on, sandbox or live.
 - A reviewer who has looked in QuickBooks may settle an unknown outcome alone. The page can ask for a second person if I want one.
 - "Max work" (my words, 24 December 2026) covers building before my "Done when". The step's decisions stay mine.
-- The decision log has three rows for this step, all of 25 December 2026: one firm for each QuickBooks company, the main decision, and the AI that plays the expert.
+- The decision log has eight rows for this step, all of 25 December 2026.
+- "picks ok" covers all of Claude's picks in one list: the risks, the platform, the scores, the weakest moat, the thresholds, the pivot, the answer to the rival and the date for Intuit.
 - "Block" also covers a client's own two entries in one firm, which was refused already.
 - Removing Ledger Desk inside QuickBooks counts as disconnecting the old firm.
 
 ## Reflection
 
-- What I learned:
-- What was hard and how I got past it:
-- What I will learn next on my own:
+*I chose these three lines, and my journey line, on 25 December 2026 from options Claude offered.*
+
+- What I learned: I used to think our rules were the moat. Now I think the moat is what real firms teach us, and no firm has taught us anything yet, because the worker did as well without them.
+- What was hard and how I got past it: Seeing our worker lose 5 to 20. I got past it by asking why it lost instead of defending it, and freeing the worker.
+- What I will learn next on my own: I will get one firm to finish one real month by 30 January, and I'll know it worked when the firm asks for a second month.

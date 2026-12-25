@@ -936,13 +936,13 @@ Claude's view, from this step's files and messages; not confirmed by me yet. Not
 | --- | --- | --- |
 | Where a client's QuickBooks books could be read | Only through Intuit's own tool or an export file | An adapter of our own, tested on our own fake, and by 13 of the same 17 checks in Intuit's sandbox |
 | Who hears that a month is ready to sign | People at the firm, in an AI app | One client's outside accountant too, by a signed message |
-| How we know we beat a general assistant | We believed it | A way to measure it, with 0 of 20 real cases in it |
-| What our moat is | An open question since step 4 | The evidence is laid out for and against. The scores are still mine to give |
+| How we know we beat a general assistant | We believed it | Measured on AI-written cases, and we didn't win. 56 hard cases written by an AI playing a CA, checked by a separate AI, and run against plain Claude. Real cases from a working accountant: 0 of 20. |
+| What our moat is | An open question since step 4 | The evidence is laid out for and against. We scored it 3 of 15 and say plainly that we have no moat today |
 
-**Not changed yet:** 0 customers, no page to connect a QuickBooks company, 0 real cases from the expert, and no scores.
+**Not changed yet:** 0 customers, no page to connect a QuickBooks company, and no real case.
 
 **In one line (Claude):** what a rival can't copy is not in the code yet; it is in cases and customers we don't have.
 
-**In my words:**
+**In my words** (chosen from options Claude offered)**:** Before this step I believed what we built was special. Now I ask what a rival couldn't copy, and today the answer is nothing yet.
 
 Assumed by Claude: the "Before" column is the state at `d645ba7`.

@@ -18,6 +18,13 @@
 | 2026-12-25 | The first run in Intuit's practice company failed on something 241 tests had passed: QuickBooks writes ten cents as "-.10". Our fake wrote it our way, so it could not catch it. Intuit's own samples had shown the shape in reports we hadn't read. A fake is only as good as the pages behind it. | |
 | 2026-12-25 | Our worker got 5 of 26 hard cases right and plain Claude 20. It drafted nothing, because the chat can only draft purchases. Our own test notes had predicted that before any money was spent, and nobody acted on them. | |
 | 2026-12-25 | Two of its replies were cut off by a phone's limit before the question, because quoted rules came first. 2,300 tests had missed it: none looked something up and then finished a paper in one go. | |
+| 2026-12-25 | The founder saw what narrow fixes hid: plain Claude won because it was free to do the accounting, and ours was held to a purchase form. The worker now proposes any entry that balances. The code checks safety only, and a person still approves every entry. | |
+| 2026-12-25 | We had been saying "our rulebook" while the worker held 8 of its 126 numbered rules in the paid run. Before asking whether something helps, check that it was there. | |
+| 2026-12-25 | Whether our rules help was never tested, because every comparison was our whole product against plain Claude. The next test takes only the rules out, and its cases can't rest on our own rulebook, or our rules would win because we wrote them. | |
+| 2026-12-25 | The three-way test could not be won: plain Claude got all 30 new cases right, so nothing could be ahead of it. Run the cheap one first, and go on only if it leaves room. That would have cost $0.35 and not $2.96. | |
+| 2026-12-25 | Cases one Claude writes and another Claude checks are cases a third Claude solves. Hard cases have to come from real work. | |
+| 2026-12-25 | Reading our own pages for the cut-off rehearsal showed that a person without Claude's app can't see a month's question or answer it. The growth page had said the product still runs. "By design" was not checked against what a person can press. | |
+| 2026-12-25 | Intuit fills every practice company with the same sample books, so two of them look the same. The checks between two clients would have proved little. One small entry left in the second company tells them apart. | |
 
 ## Assumed by Claude
 

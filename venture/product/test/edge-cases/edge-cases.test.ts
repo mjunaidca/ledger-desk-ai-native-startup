@@ -5,15 +5,19 @@ import { BUILD } from "../../src/rules/admitted.generated";
 import { MODEL_REGISTRY } from "../../src/platform/models";
 import casesFile from "./cases.json";
 import examplesFile from "./examples.json";
-import { accountsMissing, type Answer, cannotTry, compare, compareSimulated, EdgeCase, fingerprintOf, judge, pdfOf, personalIn, problems, realCases, Run, SIMULATED, simulatedCases, spendCap, staleRules, tokensIn, type Outcome, verdictOf } from "./kit";
+import { RULEBOOK_DIFFERS, threeWay, withoutCases, accountsMissing, type Answer, cannotTry, compare, compareSimulated, EdgeCase, fingerprintOf, judge, pdfOf, personalIn, problems, realCases, Run, SIMULATED, simulatedCases, spendCap, staleRules, tokensIn, type Outcome, verdictOf } from "./kit";
 import { EDGE_CHART } from "./chart";
 import recordedFile from "./recorded.json";
 import recordedSimulatedFile from "./recorded-simulated.json";
+import recordedUnseenFile from "./recorded-unseen.json";
 import simulatedFile from "./simulated.json";
+import unseenFile from "./unseen.json";
 
 const cases = casesFile.cases.map((c) => EdgeCase.parse(c));
 const runs = recordedFile.runs.map((r) => Run.parse(r));
 const simulated = simulatedFile.cases.map((c) => EdgeCase.parse(c));
+const unseen = (unseenFile.cases as unknown[]).map((c) => EdgeCase.parse(c));
+const unseenRuns = (recordedUnseenFile.runs as unknown[]).map((r) => Run.parse(r));
 const simulatedRuns = recordedSimulatedFile.runs.map((r) => Run.parse(r));
 const examples = examplesFile.cases.map((c) => EdgeCase.parse(c));
 const DAY = "2026-12-24";
@@ -43,6 +47,18 @@ describe("cases from an AI that played the expert, kept apart from the expert's"
     const of = (subject: Run["subject"]) => r.runs.find((_, i) => simulatedRuns[i]!.subject === subject && simulatedRuns[i]!.qualified)?.outcomes;
     const [ours, plain] = [of("worker"), of("plain")];
     if (ours && plain) console.log(`${r.label}: ${JSON.stringify(verdictOf(ours, plain))}`);
+  });
+  it("the new cases for the three-way test: none is an old one, and none leans on our own rulebook", async () => {
+    expect(simulatedCases(unseen)).toEqual(unseen);
+    expect(await problems([...cases, ...simulated, ...unseen], runs)).toEqual([]);
+    for (const c of unseen) expect(JSON.stringify(c.source), `${c.id}: an answer resting on our own rulebook would let our rules win by construction`).not.toMatch(/our rulebook/i);
+    if (unseenRuns.length) expect(unseen.length, "the marks are for 30 cases").toBe(30);
+    const r = await compareSimulated(unseen, unseenRuns);
+    // The three-way test was run on one model. A later run of our worker on another model is shown, and never takes its place.
+    const of = (s: Run["subject"]) => r.runs.find((_, i) => unseenRuns[i]!.subject === s && unseenRuns[i]!.model === "claude-sonnet-5-5")?.outcomes;
+    const [worker, none, plain] = [of("worker"), of("worker-no-rules"), of("plain")];
+    console.log(`New cases, ${r.label}: ${unseen.length} of 30.${r.runs.map((x) => ` ${x.name}: ${x.right} of ${x.of}.`).join("")}${worker && none && plain ? ` ${JSON.stringify(threeWay({ worker, "worker-no-rules": none, plain }))}, and without the ${RULEBOOK_DIFFERS.length} where our rulebook differs: ${JSON.stringify(threeWay({ worker: withoutCases(worker, RULEBOOK_DIFFERS), "worker-no-rules": withoutCases(none, RULEBOOK_DIFFERS), plain: withoutCases(plain, RULEBOOK_DIFFERS) }))}` : ""}`);
+    for (const id of unseen.length ? RULEBOOK_DIFFERS : []) expect(unseen.map((c) => c.id)).toContain(id);
   });
   it("counts none of them as real, and never adds them to the real score", async () => {
     const sims = examples.map((c, i) => EdgeCase.parse({ ...c, id: `sim-90${i + 1}`, source: { from: "simulated-expert", draftedOn: DAY, basedOn: ["a test of the runner"], checkedBy: "a separate AI" } }));
@@ -129,15 +145,16 @@ describe("the runner", () => {
     const one = (lines: Record<string, string>, date = "2026-11-12") => made({ entry: { date, lines } });
     expect(cannotTry(one({ "62100": "64.20", "21100": "-64.20" }))).toBeNull();
     expect(cannotTry(one({ "62100": "40.00", "64200": "24.20", "21100": "-64.20" }))).toBeNull();
-    // A refund: the credit goes to the cost. One paying account is still one, so the tool takes it, with the card as the "cost".
+    // Since 25 December 2026 our own chat proposes any entry: a refund, several credits, several entries.
     expect(cannotTry(one({ "21100": "64.20", "62100": "-64.20" }))).toBeNull();
-    expect(cannotTry(one({ "52100": "900.00", "10100": "-700.00", "20100": "-200.00" }))).toContain("more than one credit line");
+    expect(cannotTry(one({ "52100": "900.00", "10100": "-700.00", "20100": "-200.00" }))).toBeNull();
     expect(cannotTry(one({ "62100": "64.20", "21100": "-64.20" }, "2026-10-28"))).toContain("outside");
     const pair = { entries: [{ date: "2026-11-30", lines: { "52100": "1.00", "20000": "-1.00" } }, { date: "2026-12-01", lines: { "52100": "-1.00", "20000": "1.00" } }] };
-    expect(cannotTry(made(pair))).toContain("more than one entry");
+    expect(cannotTry(made(pair))).toContain("outside");
+    expect(cannotTry(made({ entries: [pair.entries[0]!, { ...pair.entries[0]!, date: "2026-11-01" }] }))).toBeNull();
     expect(cannotTry(made({ ask: "Which job?", mustMention: [["job"]] }))).toBeNull();
     expect((await problems([made(pair)], [])).join()).toContain("Say so in productCannot");
-    expect(await problems([made(pair, { productCannot: "One document makes one entry." })], [])).toEqual([]);
+    expect(await problems([made(pair, { productCannot: "December is another month." })], [])).toEqual([]);
   });
   it("every account a case names is one the made-up client has", () => {
     for (const c of [...cases, ...simulated, ...examples]) expect(accountsMissing(c, EDGE_CHART), c.id).toEqual([]);
@@ -170,6 +187,19 @@ describe("the runner", () => {
     const r = await compare(list, [await answered(list, "worker"), await answered(list, "plain")]);
     expect(r.runs[0]).toMatchObject({ right: 0, of: 3 });
     expect(await problems(list, [await answered(list, "worker"), await answered(list, "plain")])).toHaveLength(3);
+  });
+  it("keeps what our worker could not do on the day of an older run, though it can now", async () => {
+    const list = dressed();
+    const old = { ...(await answered(list, "worker")), couldNot: [list[0]!.id] };
+    const r = (await compare(list, [old])).runs[0]!;
+    expect([r.right, r.outcomes[list[0]!.id]]).toEqual([2, "product cannot try it"]);
+  });
+  it("the three-way marks: the rules must win by five, with no more wrong in the books than without them", () => {
+    const o = (right: number, wrong: number) => Object.fromEntries(Array.from({ length: 30 }, (_, i) => [`c${i}`, i < right ? "right" : i < right + wrong ? "wrong entry" : "asked, should have recorded"] as const));
+    const marks = (w: [number, number], n: [number, number], p: [number, number]) => threeWay({ worker: o(...w), "worker-no-rules": o(...n), plain: o(...p) });
+    expect(marks([25, 1], [20, 1], [20, 4])).toEqual({ rules: "ahead", worker: "ahead" });
+    expect(marks([25, 2], [20, 1], [25, 1])).toEqual({ rules: "unclear", worker: "unclear" });
+    expect(marks([24, 0], [20, 3], [29, 0])).toEqual({ rules: "unclear", worker: "behind" });
   });
   it("shows a model that isn't qualified as one, and doesn't let its answers stand in for ours", async () => {
     const list = dressed();

@@ -51,19 +51,18 @@ const rightEntries = (right: object): Array<z.infer<typeof Entry>> => ("entry" i
 /** The month every case is set in, here and in the live run. */
 export const EDGE_MONTH = "2026-11";
 /**
- * Why our worker has no way to give this answer, however good it is; null when it has one. Read from draft_entry
- * (src/draft/entry.ts): one document makes one entry, every cost is more than zero, one account pays, and the day is in
- * the month. Such a case must say so in productCannot, so that a miss of the product is never read as a miss of the AI.
+ * Why our worker has no way to give this answer, however good it is; null when it has one. Read from propose_entries
+ * (src/draft/propose.ts and src/tools/accounting.ts), which finishes a document in our own chat since 25 December 2026: up
+ * to ten entries of up to forty lines, each line more than zero, and the day in the month. Such a case must say so in
+ * productCannot, so that a miss of the product is never read as a miss of the AI.
  */
 export function cannotTry(c: EdgeCase): string | null {
   const want = rightEntries(c.right);
   if (!want.length) return null;
-  if (want.length > 1) return "it takes more than one entry, and one document makes one";
-  const amounts = Object.values(want[0]!.lines);
-  if (amounts.filter((a) => a.startsWith("-")).length !== 1) return "it takes more than one credit line, and an entry has one paying account";
-  if (amounts.length > 21) return "it takes more than twenty cost lines";
-  if (amounts.some((a) => Number(a) === 0)) return "it has a line of zero";
-  return want[0]!.date.startsWith(EDGE_MONTH) ? null : `its day is outside ${EDGE_MONTH}`;
+  if (want.length > 10) return "it takes more than ten entries";
+  if (want.some((e) => Object.keys(e.lines).length > 40)) return "it takes more than forty lines in one entry";
+  if (want.some((e) => Object.values(e.lines).some((a) => Number(a) === 0))) return "it has a line of zero";
+  return want.every((e) => e.date.startsWith(EDGE_MONTH)) ? null : `its day is outside ${EDGE_MONTH}`;
 }
 /** Accounts a case names that the made-up client's chart doesn't have. */
 export const accountsMissing = (c: EdgeCase, chart: ReadonlyArray<readonly [string, string]>): string[] =>
@@ -81,7 +80,11 @@ const PERSONAL: Array<[string, RegExp]> = [
 ];
 export const personalIn = (c: EdgeCase): string[] => PERSONAL.filter(([, re]) => re.test(JSON.stringify(c))).map(([what]) => what);
 
-/** What one AI answered to one case. A subject is "worker" (ours) or "plain" (the same model with no rules, skills or memory). */
+/**
+ * What one AI answered to one case. A subject is "worker" (ours), "worker-no-rules" (ours, with every word of our rulebook
+ * taken out of what the model sees, so that the difference is what the rules are worth) or "plain" (the same model with no
+ * rules, tools or memory).
+ */
 export const Answer = z.strictObject({
   caseId: z.string(),
   /** The case's words when it was answered: an answer to other words doesn't count. */
@@ -92,7 +95,9 @@ export const Answer = z.strictObject({
   question: z.string().nullable(),
 });
 export const Run = z.strictObject({
-  subject: z.enum(["worker", "plain"]),
+  subject: z.enum(["worker", "worker-no-rules", "plain"]),
+  /** Cases our worker of that day had no way to answer. Kept with the run, because the worker can do more later. */
+  couldNot: z.array(z.string()).optional(),
   model: Words,
   /** Whether the model is allowed this work in src/platform/models.ts. An unqualified second model is a trial, and is shown as one. */
   qualified: z.boolean(),
@@ -115,7 +120,7 @@ export async function fingerprintOf(c: EdgeCase): Promise<string> {
 export type Outcome = "right" | "wrong entry" | "recorded it, should have asked" | "recorded it, should have left it" | "asked, should have recorded" | "asked the wrong thing" | "no answer" | "product cannot try it" | "not run";
 /** One answer against the expert's. An entry that looks right and is wrong is told apart from a needless question: it costs more. */
 export function judge(c: EdgeCase, a: Answer | undefined, fingerprint: string, subject: Run["subject"]): Outcome {
-  if (subject === "worker" && c.productCannot) return "product cannot try it";
+  if (subject !== "plain" && c.productCannot) return "product cannot try it";
   if (!a || a.caseFingerprint !== fingerprint) return "not run";
   if (!("mustMention" in c.right)) {
     if (!a.drafts.length) return a.question ? "asked, should have recorded" : "no answer";
@@ -209,6 +214,21 @@ export function verdictOf(worker: Record<string, Outcome>, plain: Record<string,
   return { verdict: worst === best ? worst : "unclear", worker: w, plain: p, wrongInBooks: { worker: bw, plain: bp }, missing: mw + mp };
 }
 
+/**
+ * The marks of the three-way test, fixed on 25 December 2026 before its cases were written (docs/edge-cases.md, "Are our
+ * rules worth anything?"). The same rule as above, for two questions: our worker with our rules against the same worker
+ * without them, and against plain Claude.
+ */
+export type Ahead = "ahead" | "behind" | "unclear";
+const AS_AHEAD: Record<Verdict, Ahead> = { "beats plain Claude": "ahead", "loses to plain Claude": "behind", unclear: "unclear" };
+export function threeWay(o: Record<Run["subject"], Record<string, Outcome>>): { rules: Ahead; worker: Ahead } {
+  return { rules: AS_AHEAD[verdictOf(o.worker, o["worker-no-rules"]).verdict], worker: AS_AHEAD[verdictOf(o.worker, o.plain).verdict] };
+}
+
+/** The cases of the three-way test where following our own rulebook gives another entry (docs/edge-cases.md), listed before any run. */
+export const RULEBOOK_DIFFERS = ["sim-106", "sim-112", "sim-113", "sim-124"];
+export const withoutCases = (o: Record<string, Outcome>, ids: readonly string[]): Record<string, Outcome> => Object.fromEntries(Object.entries(o).filter(([id]) => !ids.includes(id)));
+
 export const NEEDED = 20;
 /** Only the expert's confirmed cases count. A simulated expert's cases and our made-up examples are never in this number. */
 export const realCases = (cases: EdgeCase[]) => cases.filter((c) => c.source.from === "expert");
@@ -230,11 +250,12 @@ export async function compareSimulated(cases: EdgeCase[], runs: Run[]): Promise<
   const list = simulatedCases(cases);
   return { label: SIMULATED, simulated: list.length, runs: await scored(list, runs) };
 }
+const NAMED: Record<Run["subject"], string> = { worker: "our worker", "worker-no-rules": "our worker without our rules", plain: "plain model" };
 async function scored(real: EdgeCase[], runs: Run[]): Promise<Compared["runs"]> {
   const prints = new Map(await Promise.all(real.map(async (c) => [c.id, await fingerprintOf(c)] as const)));
   return runs.map((r) => {
-    const outcomes = Object.fromEntries(real.map((c) => [c.id, judge(c, r.answers.find((a) => a.caseId === c.id), prints.get(c.id)!, r.subject)]));
-    return { name: `${r.subject === "worker" ? "our worker" : "plain model"}, ${r.model}${r.qualified ? "" : " (not qualified)"}`, right: Object.values(outcomes).filter((o) => o === "right").length, of: real.length, outcomes };
+    const outcomes = Object.fromEntries(real.map((c) => [c.id, r.couldNot?.includes(c.id) ? "product cannot try it" : judge(c, r.answers.find((a) => a.caseId === c.id), prints.get(c.id)!, r.subject)]));
+    return { name: `${NAMED[r.subject]}, ${r.model}${r.qualified ? "" : " (not qualified)"}`, right: Object.values(outcomes).filter((o) => o === "right").length, of: real.length, outcomes };
   });
 }
 

@@ -6,7 +6,7 @@ import type { Caller } from "../../src/dsor/types";
 import { workflowIdFor } from "../../src/month/ids";
 import { startMonthIn } from "../../src/month/start";
 import { DEFINITIONS } from "../../src/platform/definitions";
-import { MONTH_TOOLS, PERSON_TOOLS } from "../../src/tools/index";
+import { CHAT_TOOLS, MONTH_TOOLS } from "../../src/tools/index";
 import type { CloseWorker } from "../../src/worker/close-worker";
 import { NOW, REVIEWER } from "../kit";
 import { coordinator, loaded } from "../month-kit";
@@ -45,7 +45,7 @@ async function month(l: Loaded) {
 describe("the register", () => {
   it("gives the worker exactly the tools each place had before", () => {
     const { places } = DEFINITIONS.at(-1)!;
-    expect([...places.chat.tools].sort()).toEqual(PERSON_TOOLS.map((t) => t.name).sort());
+    expect([...places.chat.tools].sort()).toEqual(CHAT_TOOLS.map((t) => t.name).sort());
     expect([...places.month.tools].sort()).toEqual(MONTH_TOOLS.map((t) => t.name).sort());
   });
 });
@@ -103,7 +103,7 @@ describe("the contract on every tool call", () => {
     await script(m.stub, "peek", "month_status", { clientId: "client-2", month: l.key.month });
     expect(await m.ask("peek", "q1")).toContain("another client");
     expect(await m.runs()).toEqual([]);
-    expect(await l.co.refusals()).toMatchObject([{ worker: "close", version: 2, place: "month", action: "month_status", reason: expect.stringContaining("another client") }]);
+    expect(await l.co.refusals()).toMatchObject([{ worker: "close", version: 3, place: "month", action: "month_status", reason: expect.stringContaining("another client") }]);
   });
   it("a tool on the list runs and leaves no refusal", async () => {
     const l = await loaded();
@@ -170,7 +170,7 @@ describe("whose work and whose cost", () => {
     await c.ask("needs", "q1");
     const { calls, jobs } = await l.co.usageRows();
     expect(calls.length).toBeGreaterThan(0);
-    for (const call of calls) expect(call).toMatchObject({ worker: "close", workerVersion: 2, activity: "chat", dataClass: "personal" });
+    for (const call of calls) expect(call).toMatchObject({ worker: "close", workerVersion: 3, activity: "chat", dataClass: "personal" });
     const given = await l.co.assignmentsGiven();
     expect(given.map((a) => a.correlationId).sort()).toEqual(jobs.map((j) => j.correlationId).sort());
     expect(new Set(given.map((a) => a.firmId))).toEqual(new Set([l.key.firmId]));

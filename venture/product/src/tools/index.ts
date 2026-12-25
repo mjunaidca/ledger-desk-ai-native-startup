@@ -32,6 +32,9 @@ import { type Clean, REFUSE_ALL, UNCHECKED } from "../privacy/clean";
 import type { FeedbackStore } from "../feedback/feedback";
 import { sendFeedbackTool } from "./feedback";
 import type { SearchResult } from "../search/search";
+import { monthEntriesTool, proposeEntriesTool, readRulesTool } from "./accounting";
+import { documentReporter, toldMonth } from "./drafting";
+import { keepQuestion, Question } from "./question";
 import { searchDocumentsTool } from "./search";
 
 /** How long a reviewer has to follow an approval link. A draft number: the firm's own rule replaces it. */
@@ -138,6 +141,8 @@ export interface ToolContext {
    * before it starts anything. Absent where no Workflow can be started: then no month starts here.
    */
   startMonth?(clientId: string, month: string): Promise<{ started: true; workflowId: string } | { started: false; reason: string; workflowId?: string }>;
+  /** Step 45: the tool that finishes a document in our own chat. Absent: draft_entry. */
+  finishWith?: "propose_entries";
   /** Step 26, item 3: where feedback items are kept, each in the person's own firm. Absent: send_feedback says it cannot keep one. */
   feedback?: FeedbackStore;
   /** Step 43: approved lessons, shown as a suggestion beside a question about a line. */
@@ -453,8 +458,8 @@ export const answerQuestionTool = define({
     if (args.nothingToBook) return say(`Question ${q.id} is closed: nothing to book.`);
     // The person hears the second sentence only when no draft and no new question followed.
     return {
-      text: `The answer to ${q.id} is kept. Now finish the document: call open_document with sha256 ${q.sha256}, then draft_entry. The question was "${q.ask}" and the person's answer is "${answer.text}".`,
-      next: `Finish the document: call open_document with sha256 ${q.sha256}, then draft_entry.`,
+      text: `The answer to ${q.id} is kept. Now finish the document: call open_document with sha256 ${q.sha256}, then ${ctx.finishWith ?? "draft_entry"}. The question was "${q.ask}" and the person's answer is "${answer.text}".`,
+      next: `Finish the document: call open_document with sha256 ${q.sha256}, then ${ctx.finishWith ?? "draft_entry"}.`,
       facts: [{ kind: "note", say: `Your answer to ${q.id} is kept. No entry is drafted from it yet.`, unlessLater: true }],
     };
   },
@@ -640,37 +645,14 @@ export const draftEntryTool = define({
         confidence: z.number().min(0).max(1).describe("How sure you are that the whole entry is right (rulebook A2.6)"),
       })
       .nullable(),
-    question: z
-      .object({
-        seen: z.string().trim().min(1).max(300).describe("What you could read: the shop, the date, the amount, or what the file is"),
-        ask: z.string().trim().min(1).max(300).describe("The one thing a person must answer"),
-        suggestion: z.string().trim().max(300).nullable().describe("The answer you think is right, and why"),
-      })
-      .nullable(),
+    question: Question.nullable(),
   }),
   readOnly: false,
   async run(ctx, args) {
     const notDrafted = (why: string): ToolResult => ({ text: `Not drafted: ${why}`, facts: [{ kind: "question", say: `Not drafted: ${why}`, unlessLater: true }] });
     const { entry, question: asked } = args;
     if ((entry === null) === (asked === null)) return notDrafted("give either an entry or a question, and leave the other null.");
-    if (asked) {
-      // Step 31: a question can quote a photo or a PDF, which no text check could read. It is kept and read again by the AI later.
-      const question = { ...asked };
-      for (const part of ["ask", "seen", "suggestion"] as const) {
-        const words = question[part];
-        if (words === null) continue;
-        const checked = await (ctx.clean ?? REFUSE_ALL)("typed", words);
-        if (!checked.ok) return { text: checked.say, facts: [{ kind: "refused", say: checked.say }] };
-        Object.assign(question, { [part]: checked.text });
-      }
-      const say = [question.ask, `What I read: ${question.seen}`, ...(question.suggestion ? [`My suggestion: ${question.suggestion}`] : []), "Nothing was drafted."].join("\n");
-      // Kept, so it can be listed and answered later. The door and the document are checked first, as for an entry.
-      const view = await ctx.door.month(ctx.caller, { clientId: args.clientId, month: args.month });
-      if (!view.ok) return notDrafted(view.message);
-      if (!(await ctx.store.receivedDocument(ctx.caller.firmId, args.clientId, args.sha256))) return notDrafted("No document with that fingerprint was received for this client.");
-      const kept = await ctx.store.saveQuestion(ctx.caller.firmId, { clientId: args.clientId, month: args.month, sha256: args.sha256, ...question, askedBy: ctx.caller.userId, at: ctx.now().toISOString() });
-      return { text: `${say}\nKept as question ${kept.id}.`, facts: [{ kind: "question", say }] };
-    }
+    if (asked) return keepQuestion(ctx, args, asked, notDrafted);
     const e = entry as NonNullable<typeof entry>;
     const reportedBy = await documentReporter(ctx, args.clientId, args.sha256);
     const r = await draftEntry({ door: ctx.door, store: ctx.store, rulebookVersion: ctx.rulebookVersion }, ctx.caller, { clientId: args.clientId, month: args.month, sha256: args.sha256, ...e, idempotencyKey: `draft:${ctx.attempt.id}`, ...(reportedBy ? { reportedBy } : {}) });
@@ -691,22 +673,6 @@ export const draftEntryTool = define({
     return { text: say, facts: [{ kind: "drafted", say }] };
   },
 });
-
-const toldMonth = async (ctx: ToolContext, proposalId: string | undefined) => (proposalId && (await ctx.drafted?.(proposalId))) || "";
-
-/**
- * Step 24 (founder's decision, 18 December 2026): who reported the fact behind a drafted document, never from the
- * tool's input. In a chat, the person speaking (from the session; runTool has already checked they are a person of
- * this firm, assigned to the client). For the month's own worker, which nobody speaks to, the member who sent the
- * document, if our records say who did and that member is still a person of the firm; the AI never counts. Otherwise
- * nobody. The door checks it again before it keeps it, and the client's wall is the door's, checked before any entry.
- */
-async function documentReporter(ctx: ToolContext, clientId: string, sha256: string): Promise<string | undefined> {
-  if (ctx.speaker) return ctx.speaker.userId;
-  const sender = (await ctx.store.receivedDocument(ctx.caller.firmId, clientId, sha256))?.sentBy;
-  if (!sender) return undefined;
-  return (await ctx.store.member(ctx.caller.firmId, sender))?.kind === "human" ? sender : undefined;
-}
 
 export const reclassifyLineTool = define({
   name: "reclassify_line",
@@ -735,10 +701,12 @@ export const reclassifyLineTool = define({
  * and since step 26 send_feedback (item 3 of the founder's brief, 19 December 2026), and step 32 search_documents. None posts, approves or signs.
  */
 export const PERSON_TOOLS: ToolDef[] = [whatNeedsMeTool, openDocumentTool, draftEntryTool, answerQuestionTool, explainBalanceTool, askBooksTool, startMonth, sendFeedbackTool, searchDocumentsTool] as ToolDef[];
+/** Step 45: our own chat. What a person's assistant has, with propose_entries in draft_entry's place, and the entries and rules to work from. */
+export const CHAT_TOOLS: ToolDef[] = [...PERSON_TOOLS.filter((t) => t.name !== "draft_entry"), monthEntriesTool, readRulesTool, proposeEntriesTool] as ToolDef[];
 /** What the month's own worker is given: reading and drafting, with nobody to ask. */
 export const MONTH_TOOLS: ToolDef[] = [monthStatus, listBreaks, listAccounts, getWorkpaper, explainBalanceTool, openDocumentTool, draftEntryTool, reclassifyLineTool] as ToolDef[];
 /** Every tool there is, for the role table's tests. ask_month, approval_links and sign_workpaper are given to no AI since step 21. */
-export const TOOLS: ToolDef[] = [...new Set([...PERSON_TOOLS, ...MONTH_TOOLS, askMonth, approvalLinks, signWorkpaper] as ToolDef[])];
+export const TOOLS: ToolDef[] = [...new Set([...PERSON_TOOLS, ...CHAT_TOOLS, ...MONTH_TOOLS, askMonth, approvalLinks, signWorkpaper] as ToolDef[])];
 
 /**
  * Runs one tool the same way for every face. Who may use it is checked first (step 20: a person

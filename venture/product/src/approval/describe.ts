@@ -42,6 +42,12 @@ function reportedLine(p: Proposal, m: MonthRead): string[] {
   return [`Entry ${p.id}. Reported by ${m.reporters?.[p.reportedBy] ?? "a person whose name was not looked up"}.`];
 }
 
+/** Step 45: what the AI's own accounting gives the reviewer to look at, on lines of their own for the same reason. */
+function lookAt(p: Proposal): string[] {
+  const { part, notes = [] } = p.forReviewer ?? {};
+  return [...(part ? [`Entry ${p.id}. It is ${part.n} of ${part.of} entries from one document: decide them together.`] : []), ...notes.map((n) => `Entry ${p.id}. ${n}`)];
+}
+
 /** The newest workpaper for each balance. */
 export const newest = (papers: Workpaper[]) => [...new Map(papers.map((w) => [w.recon, w])).values()];
 /** A balance a reviewer may sign: it agrees with a document that can be relied on, and the books have not moved since. */
@@ -174,7 +180,7 @@ export function describeLink(c: LinkClaims, m: MonthRead): Described {
     return {
       clientId: c.clientId,
       title: `Approve the month's entries: ${where}`,
-      lines: [`${plural(waiting.length, "entry waits", "entries wait")} in this batch:`, ...waiting.flatMap((p) => [entryLine(p), ...reportedLine(p, m)]), saidLine(m.said)],
+      lines: [`${plural(waiting.length, "entry waits", "entries wait")} in this batch:`, ...waiting.flatMap((p) => [entryLine(p), ...reportedLine(p, m), ...lookAt(p)]), saidLine(m.said)],
       entries: waiting.map((p) => evidenced(p, m)),
       said: saidText(m.said),
     };
@@ -184,7 +190,7 @@ export function describeLink(c: LinkClaims, m: MonthRead): Described {
   return {
     clientId: c.clientId,
     title: `One entry held back: ${where}`,
-    lines: p ? [entryLine(p), ...reportedLine(p, m), `Held back because: ${p.exceptionReasons.join(", ") || "not given"}.`] : [`Entry ${id} is not in this month's record. Do not approve; tell us.`],
+    lines: p ? [entryLine(p), ...reportedLine(p, m), ...lookAt(p), `Held back because: ${p.exceptionReasons.join(", ") || "not given"}.`] : [`Entry ${id} is not in this month's record. Do not approve; tell us.`],
     entries: p ? [evidenced(p, m)] : [],
   };
 }

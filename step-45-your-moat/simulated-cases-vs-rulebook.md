@@ -1,6 +1,8 @@
 # The AI expert's 32 cases against our rulebook
 
-*25 December 2026, written by Claude. **AI-simulated expert, not reviewed by a person.** Real cases confirmed by our expert: 0 of 20.*
+*25 December 2026, written by Claude. **AI-simulated expert, not reviewed by a person.***
+
+**56 hard cases written by an AI playing a CA, checked by a separate AI, and run against plain Claude. Real cases from a working accountant: 0 of 20.**
 
 An AI playing an accounting expert drafted 32 cases, and a separate AI corrected 19 of them. That is AI checking AI, so Claude checked each again: the sums by script, whether the figures follow from the facts, and the answer against Rulebook v1. All the sums hold. Where the answer and the rulebook differ, **the rulebook wins**, because our expert approved it.
 

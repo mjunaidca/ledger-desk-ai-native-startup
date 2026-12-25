@@ -1,6 +1,6 @@
 # Growth loops and platform risk
 
-*Step 45, 24 December 2026. Drafted by Claude from this repo's records. The founder's own guess, the loop that drives growth and the platform to lose last, belongs in the step's NOTES before this is read; it isn't written yet.*
+*Step 45, 24 December 2026. Drafted by Claude from this repo's records. On 25 December the founder picked the loops they believe in, the first two below, and agreed to Claude's proposal that Claude's app is the platform to rehearse losing.*
 
 ## Part 1. Growth loops
 
@@ -16,7 +16,7 @@
 
 ## Part 2. The cut-off test
 
-The founder names the platform. Claude ran the four questions for each candidate, so the table is ready whichever it is.
+**The platform: Claude's app** (proposed by Claude, agreed by the founder on 25 December 2026). It is the only outside door that works today. QuickBooks is switched off, so losing it would test nothing yet; its answers are kept beside it for later.
 
 | | Claude's directory and app | QuickBooks (Intuit) |
 | --- | --- | --- |
@@ -39,12 +39,20 @@ The founder names the platform. Claude ran the four questions for each candidate
 
 ### The rehearsal
 
-**Not done.** The step asks for it on staging, with a made-up company. Staging is in use by another step, so nothing was touched. What tests already show, which is less than a rehearsal:
+**Not done yet; ready to run.** The founder said yes on 25 December 2026 to one run on staging, up to $1. `product/scripts/cut-off-rehearsal.mjs` starts a made-up firm in the app, cuts the app off with our own switch, and has the month end on our own pages. What tests already show, which is less than a rehearsal:
 
 - A client on the native ledger runs a whole month with no QuickBooks setting present (`product/test/month/`).
 - A client whose QuickBooks is cut off is refused as "connect it again", with nothing posted (`product/test/quickbooks/`).
 
-**To do on staging:** 1. Take the connector away for one made-up firm. 2. Run its month from our own page only. 3. Write down every place a person got stuck.
+**What reading our own code already shows,** before the run:
+
+| Without Claude's app, a person | Can they, on our pages? |
+| --- | --- |
+| Starts a month, approves entries, signs | Yes |
+| Adds a client | **We found no button for it** on the home page |
+| Sees the month's question and answers it | **No.** Our own chat can take the answer, but no page of ours opens it. WhatsApp could, once it is live |
+
+So the table above is too kind when it says the product still runs: a month with a question in it would wait for ever. A page that shows the question and takes the answer is the first thing to build before we rely on being cut off safely.
 
 ### The main model provider
 
@@ -55,10 +63,11 @@ The founder names the platform. Claude ran the four questions for each candidate
 | Have others been tried? | Yes, on one small job ([model trial](model-trial.md)): Sonnet 90 of 90, Haiku 75, gpt-oss-20b 66, GLM-4.7-Flash 60 |
 | Could we switch tomorrow? | The code can route to another model, but none has passed. If Anthropic cut us off, new months would stop. Signed ones stay readable |
 
-So **we depend on one provider.** The edge-case suite is ready to measure a second model once there are real cases. Running it costs money and needs the founder's yes.
+So **we depend on one provider.** A second model from another company, GLM-5.3 by Z.ai run by Cloudflare, is ready to answer the 30 newest AI-written cases once, up to $3; the founder said yes on 25 December 2026 ([marks fixed before the run](../product/docs/edge-cases.md#the-same-30-cases-on-a-model-that-isnt-claude)). Passing would make it worth testing further. It would not let it do real work.
 
 ## Assumed by Claude
 
+- What a person can do without the app was read from the code on 25 December 2026, not tried yet.
 - "Biggest platform" is a choice between Claude's directory and QuickBooks, because no customer has come from either.
 - The connector's submission to Claude's directory was being prepared on 24 December; this page doesn't rely on it having happened.
 - The app partner footer applies to listing in Intuit's store. Whether it also covers private apps is not known.

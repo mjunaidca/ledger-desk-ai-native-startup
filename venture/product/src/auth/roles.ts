@@ -43,6 +43,11 @@ export const CAN = {
   // Step 24 (founder's decision, 18 December 2026): a reviewer reports facts too; the AI still prepares the entry.
   draft_entry: ["reviewer", "preparer"],
   reclassify_line: ["reviewer", "preparer"],
+  // Step 45: any entry a document calls for, and the booked entries and rules it is worked out from. As draft_entry: the
+  // reviewer still decides each one.
+  propose_entries: ["reviewer", "preparer"],
+  month_entries: ["reviewer", "preparer"],
+  read_rules: ["reviewer", "preparer"],
   sign_workpaper: ["reviewer"],
   send_document: ["client", "reviewer", "preparer"],
   // Processes and pages.

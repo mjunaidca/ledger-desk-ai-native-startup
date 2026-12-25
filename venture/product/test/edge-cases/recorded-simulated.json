@@ -444,6 +444,14 @@
           "drafts": [],
           "question": "Are 'Harbor Point Mgmt' and 'Harbor Point Management LLC' the same customer, so the 6,250.00 check was recorded under the wrong name, and should the credit be applied to the open invoice instead of writing it off?\nWhat I read: Customer balances list at 30 Nov 2026, not a purchase. 'Harbor Point Mgmt' (field service app) owes 6,250.00, 124 days old; 'Harbor Point Management LLC' (bookkeeper) shows a 6,250.00 credit. Note says the check copy names the first one's invoice.\nMy suggestion: Yes, likely one customer with a duplicate record: the equal and opposite 6,250.00 and the check copy naming the invoice suggest it is paid. Do not write off as bad debt; the reviewer applies the credit on the customer/payment screen.\nNothing was drafted."
         }
+      ],
+      "couldNot": [
+        "sim-008",
+        "sim-009",
+        "sim-019",
+        "sim-021",
+        "sim-022",
+        "sim-029"
       ]
     }
   ]

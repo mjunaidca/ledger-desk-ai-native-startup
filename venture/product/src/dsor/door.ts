@@ -492,6 +492,7 @@ export function createDoorAndSettler(deps: DoorDeps): { door: Door; settler: Set
         const duplicates = await possibleDuplicates(b, port, entry);
         const changed = await categoryChange(b, port, entry);
         if (duplicates.length) reasons.push("possible_duplicate");
+        if (req.forReviewer?.ownDecision) reasons.push("accounting_judgement");
         // The decision is recorded first; the entry is saved only after it. A refusal found while
         // saving (the key or the item is already taken) is recorded as its own decision.
         return {
@@ -513,6 +514,7 @@ export function createDoorAndSettler(deps: DoorDeps): { door: Door; settler: Set
               preparedBy: ctx.caller.userId,
               // Kept beside the entry, not in it, so the fingerprint an approval binds to is the entry alone.
               ...(req.reportedBy !== undefined ? { reportedBy: req.reportedBy } : {}),
+              ...(req.forReviewer ? { forReviewer: structuredClone(req.forReviewer) } : {}),
               books: client.adapter,
               ...(company ? { booksCompany: company } : {}),
             }));

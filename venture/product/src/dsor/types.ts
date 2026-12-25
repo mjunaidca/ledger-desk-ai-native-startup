@@ -275,7 +275,16 @@ export type ProposalState =
   | "INVALIDATED"
   | "CANCELLED";
 
-export type ExceptionReason = "break" | "new_vendor" | "over_limit" | "rule_not_batchable" | "possible_duplicate";
+export type ExceptionReason = "break" | "new_vendor" | "over_limit" | "rule_not_batchable" | "possible_duplicate" | "accounting_judgement";
+
+/** Step 45: what the AI's own accounting gives the reviewer to look at. Written by our code; the working is the AI's words. */
+export interface ForReviewer {
+  /** True for anything but a plain purchase: the entry never rides in the batch. */
+  ownDecision: boolean;
+  notes: string[];
+  /** Set when one document makes several entries. */
+  part?: { n: number; of: number };
+}
 
 /** Something that looks like the same event: same amount and same party, a few days apart at most. */
 export interface PossibleDuplicate {
@@ -322,6 +331,8 @@ export interface Proposal {
    * `payloadHash`: an approval binds to the entry, not to who reported it. The AI is still the preparer.
    */
   reportedBy?: string;
+  /** Step 45: kept beside the entry, not in it, so it is never written to the client's books. */
+  forReviewer?: ForReviewer;
   /** The books this was drafted for, by the client's settings that day. An approval reaches no others. Missing: it is not sent. */
   books?: AdapterName;
   /** Step 45: the outside company it was drafted for, where the books are one (`whichBooks`). An approval reaches no other. */
@@ -398,7 +409,7 @@ export interface Door {
    * from who is speaking or who sent the document, never from a tool's input. The door refuses one who is not a person
    * of the caller's own firm, and keeps it on the proposal outside the entry's fingerprint.
    */
-  propose(caller: Caller, req: { entry: EntryInput; idempotencyKey: string; reportedBy?: string }): Promise<DoorResult<Proposal>>;
+  propose(caller: Caller, req: { entry: EntryInput; idempotencyKey: string; reportedBy?: string; forReviewer?: ForReviewer }): Promise<DoorResult<Proposal>>;
   /** One approval for every batch-lane proposal of the month. Each hash must match its stored proposal. */
   approveBatch(
     caller: Caller,

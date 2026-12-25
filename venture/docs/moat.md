@@ -1,24 +1,28 @@
 # Our moat
 
-*Step 45, 24 December 2026. Evidence gathered by Claude. **The scores, the thresholds, the answer to the rival and the pivot decision are the founder's, and are empty until they give them.** The founder scores first; Claude challenges after.*
+*Step 45, 24 and 25 December 2026. Evidence gathered by Claude. **The scores, thresholds, answer to the rival and pivot decision were proposed by Claude at the founder's request and agreed by the founder on 25 December 2026, 14:08 UTC.** The step asks the founder to score first; that did not happen, so nobody has challenged these scores independently.*
+
+**56 hard cases written by an AI playing a CA, checked by a separate AI, and run against plain Claude. Real cases from a working accountant: 0 of 20.**
 
 ## The five-moat scorecard
 
 0 is none, 3 is strong with evidence.
 
-| Moat | Score (mine) | Evidence for | Evidence against |
+| Moat | Score | Evidence for | Evidence against |
 | --- | --- | --- | --- |
-| **A niche**: what we do better than a general assistant | | A rulebook of 143 documents our expert approved; twelve balances proved, seven against a third party's statement and five against the books' own lists ([scope](scope.md#what-the-mvp-does)); a reviewer's signature with evidence | 0 of 20 real edge cases collected. We have never compared our worker with a plain model on real cases. **On 26 cases written by an AI expert it did worse: 5 right against 20** ([25 December 2026](../../step-45-your-moat/evidence/hard-cases/README.md)). So today we can't say we are better |
-| **The data**: records and corrections a rival can't copy | | A place to keep corrections with their reasons | 0 real clients, so 0 real corrections. Intuit's terms bar using QuickBooks data to improve a product ([growth and platform risk](growth-and-platform-risk.md)) |
-| **The workflow**: what customers have built around us | | An API, two signed messages and a QuickBooks adapter exist | Nobody uses them ([integration audit](integration-audit.md)) |
-| **Distribution**: customers and channels we own | | Sign-up and billing are ours, not a platform's. 5 interviews with people the founder knows | 0 customers. 117 firms reached, 116 by email and one by contact form, 0 replies ([funnel](funnel.md)). Not listed anywhere on 24 December |
-| **Choice of model** | | The router can take another model; three were tried on one small job | No second model is allowed our main work ([model trial](model-trial.md)) |
+| **A niche**: what we do better than a general assistant | **1** | A rulebook of 143 documents our expert approved; twelve balances proved, seven against a third party's statement and five against the books' own lists ([scope](scope.md#what-the-mvp-does)); a reviewer's signature with evidence | No real case yet, so no comparison on real work. On the first 26 AI-written cases our worker did worse, **5 right against 20** ([runs](../../step-45-your-moat/evidence/hard-cases/README.md)). After it was freed it did about as well on 30 new ones, 29 against 30 ([runs](../../step-45-your-moat/evidence/three-way-test/README.md)). So we can't say we are better |
+| **The data**: records and corrections a rival can't copy | **0** | A place to keep corrections with their reasons | 0 real clients, so 0 real corrections. Intuit's terms bar using QuickBooks data to improve a product ([growth and platform risk](growth-and-platform-risk.md)) |
+| **The workflow**: what customers have built around us | **1** | An API, two signed messages and a QuickBooks adapter exist | Nobody uses them ([integration audit](integration-audit.md)) |
+| **Distribution**: customers and channels we own | **0** | Sign-up and billing are ours, not a platform's. 5 interviews with people the founder knows | 0 customers. 117 firms reached, 116 by email and one by contact form, 0 replies ([funnel](funnel.md)). Not listed anywhere on 24 December |
+| **Choice of model** | **1** | The router can take another model; three were tried on one small job | No second model is allowed our main work ([model trial](model-trial.md)) |
 
-**Weakest moat (mine):**
+1 means built but not proven to matter to anyone. Total: 3 of 15.
 
-**The one thing I will do to raise it (mine):**
+**Weakest moat:** the data. Distribution is 0 too, but one real client would start both.
 
-**Date I will score it again (mine):**
+**The one thing I will do to raise it:** get one firm to run one real month with us. It gives the first real corrections, and probably the first real hard cases.
+
+**Date I will score it again:** 30 January 2027, the day I already set for going back if nothing works.
 
 ## The feature test
 
@@ -46,6 +50,25 @@ This has partly happened: Intuit's tool has been inside Claude since 8 December 
 - We let a firm export its records, on purpose. That is right, and it makes leaving easy.
 - Our expert built agents for this work alone. Firms with such a person may never buy.
 
+## What the founder argued on 25 December 2026
+
+Their words, typing kept. They came after the choice in [the main decision](../../step-45-your-moat/main-decision.md), which stands.
+
+| When (UTC) | Words | Where it stands |
+| --- | --- | --- |
+| 12:09 | "you can not sa it is moat as you can conenct your teels and it sjust an sor being called by claude and clade models know hw to do acutnig" | Agreed. The worker was given freer tools that day. Any rival can do the same, so **the freed worker is not a moat** |
+| 12:10 | "Th moat is then skills and ksor as it teels how to do work relaibily claude is too open to do accoutning really well...." | **Tested once, and not shown.** On 30 new cases by an AI expert our worker got 29 right with our rules and 30 without them, and plain Claude got 30 ([result](../../step-45-your-moat/evidence/three-way-test/README.md)). The cases were too easy for the rules to win, so this doesn't prove them useless. It does speak against "too open to do accounting really well" where every fact is given. Text can also be copied. Not tested: the same answer every time, a firm's own choices, real and messy work |
+
+### The choice after the test
+
+**We have no moat today.** The founder asked Claude to choose from three options, and Claude kept the order the founder had picked, hard cases first and then the reviewers' corrections, with one change: only real cases count.
+
+The founder's reason (drafted by Claude, confirmed by the founder):
+
+> I keep hard cases first because one wrong entry is what would lose me a firm's trust, and only real cases can show whether we catch it. The made-up cases showed no difference, so they don't count any more.
+
+The options, and Claude's argument against this choice, are in the [decision log](decision-log.md).
+
 ## The rival's argument
 
 *Claude, playing a well-funded rival. A role-play, not a fact about any company.*
@@ -56,23 +79,25 @@ This has partly happened: Intuit's tool has been inside Claude since 8 December 
 
 **What this plan can't touch, on our evidence:** nothing yet. It could be the trust of the first firms, if they come from the founder's own contacts.
 
-**My answer:**
+**My answer:** You would win today. My answer is to get one real firm first.
 
 ## Pivot triggers
 
-What would move us from working inside QuickBooks and the AI apps to our own channel and our own ledger. There are no standard thresholds; each is the founder's.
+What would move us from working inside QuickBooks and the AI apps to our own channel and our own ledger. There are no standard thresholds, and no source stands behind these numbers. Claude proposed them and the founder agreed.
 
-| Trigger | Measure | Today | My threshold |
-| --- | --- | --- | --- |
-| It works for more than one vendor's customers | Firms with a signed month, by the system their books are in | 0 on QuickBooks, 0 on spreadsheets, 0 on our ledger | |
-| Our own channel pays | Cost per customer from our own channel, against a marketplace's | No number for either: 0 customers. About $25 of time on cold email ([funnel](funnel.md)) | |
-| We depend on one incumbent | Share of revenue from QuickBooks clients | $0 of $0 | |
-| We know the domain | Real edge cases our worker gets right, out of all | 0 of 0 | |
-| Adapters cost too much | Hours a month to keep each adapter working | Not measured. None is live | |
-| Firms want our own ledger | Firms that asked for it in writing | 0 | |
-| A platform squeezes us | A change in terms, price or access that stops a month | None recorded | |
+| | Trigger | Measure | Today | We would move when |
+| --- | --- | --- | --- | --- |
+| 1 | It works for more than one vendor's customers | Firms with a signed month, by the system their books are in | 0 on QuickBooks, 0 on spreadsheets, 0 on our ledger | 10 firms have a signed month, on at least two systems |
+| 2 | Our own channel pays | Cost per customer from our own channel, against a marketplace's | No number for either: 0 customers. About $25 of time on cold email ([funnel](funnel.md)) | Our own channel costs no more than a marketplace's |
+| 3 | We depend on one incumbent | Share of revenue from QuickBooks clients | $0 of $0 | 70% of revenue comes from QuickBooks clients |
+| 4 | We know the domain | Real edge cases our worker gets right, out of all | 0 of 0 | Our worker gets 18 of 20 real hard cases right |
+| 5 | Adapters cost too much | Hours a month to keep each adapter working | Not measured. None is live | One adapter takes 10 hours a month |
+| 6 | Firms want our own ledger | Firms that asked for it in writing | 0 | 3 firms have asked |
+| 7 | A platform squeezes us | A change in terms, price or access that stops a month | None recorded | One month's work is stopped |
 
-**Do we pivot at all? (mine):**
+**Lines 1 and 4 must both be true, and at least one of the others.**
+
+**Do we pivot at all?** Not now. We stay inside QuickBooks and the AI apps, and move when the numbers above are met. With no customers there is nothing to move.
 
 Staying the expert between a firm and the systems it already runs is a valid answer.
 
@@ -80,4 +105,5 @@ Staying the expert between a firm and the systems it already runs is a valid ans
 
 - The moats' names, the measures and the triggers follow the step's README and the Piggyback Protocol Pivot page.
 - 143 documents is the count our records gave on 10 December 2026; the rulebook's build also holds the 20 worked examples.
+- The meaning of the scores, every number in the last table, and the rule about lines 1 and 4 are Claude's proposals.
 - "Built in weeks" counts from step 16, 8 December 2026.

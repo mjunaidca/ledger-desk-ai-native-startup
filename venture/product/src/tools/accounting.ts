@@ -1,0 +1,112 @@
+// Step 45 (the founder's pick, 25 December 2026): what our own chat's worker uses to do the accounting itself. It reads the
+// month's booked entries and any approved rule, and proposes any entry a document calls for. The connector doesn't have
+// these: other AI apps keep draft_entry, whose words and schema don't change.
+import { z } from "zod";
+import { type EntriesAsked, monthEntries } from "../books/month-entries";
+import { proposeEntries } from "../draft/propose";
+import { describeDuplicates } from "../dsor/duplicates";
+import { admittedRules, documentOf } from "../rules/admitted";
+import { ALL_RULES } from "../rules/all-rules.generated";
+import { documentReporter, toldMonth } from "./drafting";
+import { keepQuestion, Question } from "./question";
+import type { ToolDef, ToolResult } from "./index";
+
+const MonthInput = z.object({
+  clientId: z.string().min(1).describe("The client's ID, as the firm assigned it"),
+  month: z.string().regex(/^\d{4}-\d{2}$/).describe("Calendar month as YYYY-MM"),
+});
+const none = z.string().trim().min(1).nullable();
+
+const EntriesInput = MonthInput.extend({
+  account: none.describe("Only entries with a line in this account. Null for any"),
+  amount: z.string().regex(/^\d+\.\d{2}$/).nullable().describe("Only entries with a line of this amount, without a sign. Null for any"),
+  words: none.describe("Only entries whose name or memo has all these words. Null for any"),
+});
+export const monthEntriesTool: ToolDef<typeof EntriesInput> = {
+  name: "month_entries",
+  description:
+    "The entries already in this client's books for the month: each one's date, name, memo and every line. Look here before you draft anything a document might correct, complete, reverse or repeat: a statement, a notice, a refund, a payment of a bill, a schedule, a report. Give null for all three filters to see the whole month.",
+  input: EntriesInput,
+  readOnly: true,
+  async run(ctx, args) {
+    const r = await monthEntries(ctx.door, ctx.caller, args satisfies EntriesAsked);
+    return r.ok ? { text: r.text, facts: [] } : { text: `Not read: ${r.say}`, facts: [{ kind: "refused", say: r.say, unlessLater: true }] };
+  },
+};
+
+const RulesInput = z.object({ ids: z.array(z.string().min(1).max(12)).min(1).max(8).describe("The rules to read, by ID, such as C2.5") });
+export const readRulesTool: ToolDef<typeof RulesInput> = {
+  name: "read_rules",
+  description: `The full words of our approved rules, by ID. open_document gives you only the rules for a purchase; read the others here before you decide anything else. The rules: ${ALL_RULES.rules.map((r) => `${r.id} ${r.title}`).join("; ")}.`,
+  input: RulesInput,
+  readOnly: true,
+  async run(_ctx, args) {
+    const found = [...new Set(args.ids.map((id) => id.trim().toUpperCase()))].map((id) => {
+      const rule = ALL_RULES.rules.find((r) => r.id === id) ?? ALL_RULES.rules.find((r) => r.id === documentOf(id));
+      return rule ? `Rule ${rule.id}, ${rule.title}\n${rule.text}` : `There is no approved rule ${id}.`;
+    });
+    return { text: [...new Set(found)].join("\n\n"), facts: [] };
+  },
+};
+
+const Amount = z.string().regex(/^\d+\.\d{2}$/);
+const ProposeInput = MonthInput.extend({
+  sha256: z.string().regex(/^[0-9a-f]{64}$/).describe("The document's sha256, exactly as the message gives it"),
+  entries: z
+    .array(
+      z.object({
+        date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+        vendor: z.string().trim().min(1).max(100).nullable().describe("The supplier, customer or other party the entry is with. Null when there is none, such as depreciation"),
+        lines: z.array(z.object({ account: z.string().min(1), side: z.enum(["debit", "credit"]), amount: Amount.describe("Exact, more than zero, without a sign") })).min(2).max(40).describe("Every line. Debits equal credits"),
+        ruleId: z.string().min(1).describe("The approved rule the entry follows, such as C5.1"),
+        reason: z.string().trim().min(1).max(300).describe("Why, in one or two short sentences the reviewer can check against the document"),
+        working: z.string().trim().max(800).nullable().describe("How you got the figures, when the document doesn't print them: each step with its numbers. Null when every figure is printed"),
+        openQuestion: z.string().trim().max(200).nullable().describe("A question the rule says to ask while the entry goes ahead. Otherwise null"),
+        confidence: z.number().min(0).max(1).describe("How sure you are that the whole entry is right (rulebook A2.6). Be honest: the reviewer sees it when it is low, and the entry is still drafted"),
+      }),
+    )
+    .min(1)
+    .max(10)
+    .nullable(),
+  question: Question.nullable(),
+});
+export const proposeEntriesTool: ToolDef<typeof ProposeInput> = {
+  name: "propose_entries",
+  description:
+    "Finish a document: give either its entries or one question, never both. You do the accounting. Any balanced entry is allowed: a purchase, a sale, a payment, a refund, a loan, payroll, an accrual, a correction of something booked wrongly, with as many debits and credits as it takes. Give every entry the document calls for in one call, because a document is finished once. To correct a booked entry, give the entry that moves the books from what they say to what they should say. Each one waits for the firm's reviewer, who sees your reason and working, so don't ask a person to confirm what the document, the books or the rules already show. Give a question only when a fact is missing that a person must supply, or when nothing should be recorded, and then say why. It refuses only what can't be an entry: lines that don't balance, an account the client doesn't have, a day outside the month, a rule that doesn't exist, or a document already finished.",
+  input: ProposeInput,
+  readOnly: false,
+  async run(ctx, args) {
+    const notDrafted = (why: string): ToolResult => ({ text: `Not drafted: ${why}`, facts: [{ kind: "question", say: `Not drafted: ${why}`, unlessLater: true }] });
+    const { entries, question } = args;
+    if (entries && question) return notDrafted("give either entries or a question, and leave the other null.");
+    if (question) return keepQuestion(ctx, args, question, notDrafted);
+    if (!entries) return notDrafted("give the entries or a question.");
+    const reportedBy = await documentReporter(ctx, args.clientId, args.sha256);
+    const rules = admittedRules();
+    const r = await proposeEntries({ door: ctx.door, store: ctx.store, rulebookVersion: ctx.rulebookVersion, isAdmitted: (id) => rules.admitted.has(documentOf(id)) }, ctx.caller, { clientId: args.clientId, month: args.month, sha256: args.sha256, entries, attemptId: ctx.attempt.id, ...(reportedBy ? { reportedBy } : {}) });
+    if (!r.ok) return notDrafted(r.say);
+    const name = (account: string) => `${account} ${r.chart.find((a) => a.account === account)?.name ?? ""}`.trim();
+    const told = new Set<string>();
+    const parts: string[] = [];
+    for (const { proposal: p, already } of r.proposals) {
+      told.add(await toldMonth(ctx, p.id));
+      parts.push(
+        [
+          already ? `This was already drafted as ${p.id}; it was not drafted again.` : `Proposed as ${p.id}${p.lane === "exception" ? ", waiting for its own approval" : ", in the batch"}. Nothing is posted until the reviewer approves.`,
+          `${p.entry.date}, ${p.entry.currency}, rule ${p.entry.ruleId}`,
+          ...p.entry.lines.map((l) => (l.amount.startsWith("-") ? `Credit ${l.amount.slice(1)} ${name(l.account)}` : `Debit ${l.amount} ${name(l.account)}`)),
+          `Why: ${p.entry.memo}`,
+          ...(p.forReviewer?.notes.length ? [`For the reviewer: ${p.forReviewer.notes.join(" ")}`] : []),
+          ...(p.possibleDuplicates ? [describeDuplicates(p.possibleDuplicates)] : []),
+        ].join("\n"),
+      );
+    }
+    const say = [...parts, ...(r.alreadyUsedFor ? [`This document was already used for ${r.alreadyUsedFor}.`] : []), ...told].filter(Boolean).join("\n");
+    return { text: say, facts: [{ kind: "drafted", say }] };
+  },
+};
+
+// Assumed by Claude:
+// - Ten entries of forty lines are enough for one document. A payroll register in the suite needs fewer.
+// - The working goes to the reviewer and not into the client's books, because a memo there is read by others.

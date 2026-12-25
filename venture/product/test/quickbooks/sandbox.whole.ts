@@ -4,14 +4,14 @@
 // The shared file loads our own made-up books, which can't be put in Intuit's company without leaving them there. So each
 // of its checks is made here on Intuit's sample books, and what the shared file knows from our seed is read from Intuit a
 // second way: its accounts, invoices, bills and journal entries, past the adapter. A check that needs a second client's
-// company is skipped, with the reason. The titles are read from the shared file, so a new check there fails here until it is answered.
+// company is made when the second practice company's settings are there (its setup first), and else skipped, with the reason. The titles are read from the shared file, so a new check there fails here until it is answered.
 // It writes two journal entries of 125.50 that cancel out: a cost still to be paid, as in the shared file, and its reversal.
 import { readFileSync } from "node:fs";
 import { afterAll, afterEach, describe, expect, it } from "vitest";
 import { docNumberFor } from "../../src/dsor/adapters/quickbooks-online";
 import { sumCents, toCents } from "../../src/dsor/money";
 import { type AccountBalance, AdapterError, type EntryInput, type PostedEntry } from "../../src/dsor/types";
-import { accountsIn, BOOKS, MONTH, REHEARSAL, sandbox, THERE } from "./sandbox-kit";
+import { accountsIn, BOOKS, BOOKS_2, MARK, MONTH, REHEARSAL, sandbox, SECOND, secondCompany, THERE } from "./sandbox-kit";
 
 const source = readFileSync("test/contract/contract.shared.ts", "utf8");
 /** Every check of the shared file but the one for an adapter that can't post. */
@@ -75,8 +75,13 @@ const WRITES = ["a balanced entry posts, can be found by its key, and moves the 
 const NEEDED = ["answers every check of the shared contract, and no other", "says its own name and whether it can post", "the same books read twice give the same fingerprint", ...WRITES];
 const mayWrite = () => { if (failed) throw new Error("Not tried: a check that writing depends on failed, so nothing new is posted."); };
 
-const ONE_COMPANY = "needs two clients with a QuickBooks company each, and this run may use one company only";
+const ONE_COMPANY = "needs two clients with a QuickBooks company each, and only one company's settings are there";
 type Check = (() => Promise<void>) | { cannot: string };
+/** A check that needs the second company. */
+const withTwo = (run: () => Promise<void>): Check => (SECOND ? run : { cannot: ONE_COMPANY });
+const linesOf = async (books: typeof BOOKS) => (await (await sandbox()).port.ledgerLines(books, MONTH)).data;
+const booksOfTheSecond = async () => { const tb = await (await sandbox()).port.trialBalance(BOOKS_2, MONTH); return { data: tb.data, fingerprint: tb.meta.fingerprint, lines: await linesOf(BOOKS_2) }; };
+let secondBefore: Awaited<ReturnType<typeof booksOfTheSecond>> | undefined;
 const CHECKS: Record<string, Check> = {
   "says its own name and whether it can post": async () => {
     const { port, name } = await sandbox();
@@ -108,7 +113,12 @@ const CHECKS: Record<string, Check> = {
   "the same books read twice give the same fingerprint": async () => {
     expect((await balances()).fingerprint).toBe((await balances()).fingerprint);
   },
-  "different books give a different fingerprint": { cannot: ONE_COMPANY },
+  "different books give a different fingerprint": withTwo(async () => {
+    const { port } = await sandbox();
+    found.secondCompany = (await secondCompany()).name;
+    if (!(await port.findByKey(BOOKS_2, MARK.key))) throw new Error("The second company doesn't hold its own entry for this month. Run QUICKBOOKS_SANDBOX_STEP=setup-second first.");
+    expect((await booksOfTheSecond()).fingerprint).not.toBe((await balances()).fingerprint);
+  }),
   "ledger lines can be read for the month and narrowed to one account": async () => {
     const { port } = await sandbox();
     const accounts = await accountsIn();
@@ -152,7 +162,13 @@ const CHECKS: Record<string, Check> = {
     expect(message).not.toContain(name);
     expect(calls(), "Intuit was asked nothing").toBe(asked);
   },
-  "TENANT: one client's read never returns another client's lines": { cannot: ONE_COMPANY },
+  "TENANT: one client's read never returns another client's lines": withTwo(async () => {
+    // Intuit fills every practice company with the same sample, so equal lines prove nothing. Each company's own mark does.
+    const [one, two] = [await linesOf(BOOKS), await linesOf(BOOKS_2)];
+    const marks = (lines: typeof one) => lines.filter((l) => l.amount.replace("-", "") === MARK.amount).map((l) => l.amount).sort();
+    expect(marks(two), "the second company's own entry").toEqual([`-${MARK.amount}`, MARK.amount]);
+    expect(marks(one), "in the first company's lines").toEqual([]);
+  }),
   "TENANT: the same client ID under another firm reaches nothing": async () => {
     const { port, calls } = await sandbox();
     const entry = await entryOf();
@@ -167,6 +183,7 @@ const CHECKS: Record<string, Check> = {
     found.leftByAnEarlierRun = await clearLeftOver();
     const entry = await entryOf();
     before = await balances();
+    if (SECOND) secondBefore = await booksOfTheSecond();
     // Set before the call: an answer that is lost may still have posted.
     standing = true;
     posted = await port.postEntry(BOOKS, entry, key);
@@ -200,8 +217,23 @@ const CHECKS: Record<string, Check> = {
   "a key that was never used finds nothing": async () => {
     expect(await (await sandbox()).port.findByKey(BOOKS, `${key}:never-used`)).toBeNull();
   },
-  "TENANT: a key used for one client finds nothing when asked through another client": { cannot: ONE_COMPANY },
-  "TENANT: a post to one client leaves the other client's books untouched": { cannot: ONE_COMPANY },
+  "TENANT: a key used for one client finds nothing when asked through another client": withTwo(async () => {
+    const { port } = await sandbox();
+    if (!posted) throw new Error("Nothing was posted, so there is no key to try.");
+    expect((await port.findByKey(BOOKS, key))?.entryId).toBe(posted.entryId);
+    expect(await port.findByKey(BOOKS_2, key)).toBeNull();
+    expect((await port.findByKey(BOOKS_2, MARK.key))?.entryId).toBeTruthy();
+    expect(await port.findByKey(BOOKS, MARK.key)).toBeNull();
+  }),
+  "TENANT: a post to one client leaves the other client's books untouched": withTwo(async () => {
+    if (!posted || !secondBefore) throw new Error("Nothing was posted, so there is nothing to compare.");
+    expect((await linesOf(BOOKS)).filter((l) => l.entryId === posted!.entryId), "the entry stands in the first company").toHaveLength(2);
+    const after = await booksOfTheSecond();
+    expect(after.fingerprint).toBe(secondBefore.fingerprint);
+    expect(after.lines).toEqual(secondBefore.lines);
+    // Asked past the adapter too: Intuit has no entry with our number in the second company.
+    expect(await (await secondCompany()).api.query("JournalEntry", `WHERE DocNumber = '${await docNumberFor(key)}'`)).toEqual([]);
+  }),
   "a document can be attached and gets an ID": async () => {
     // Our adapter keeps the document itself and sends nothing to QuickBooks, so this shows the connection and our ID, no more.
     const { port } = await sandbox();

@@ -1,7 +1,7 @@
 // Step 19, job 13: an expense told in a chat while the client's month is under way. The chat's worker
 // drafts it through the door and tells the month; the month asks the reviewer about it.
 // Model answers are recorded: no key and no model call. Everything is made up.
-import { draftArgs, type Reading } from "../draft-kit";
+import { draftArgs, proposeArgs, type Reading } from "../draft-kit";
 import { env, introspectWorkflowInstance, runInDurableObject } from "cloudflare:test";
 import { afterEach, describe, expect, it } from "vitest";
 import type { MonthKey, MonthView, MonthWorld } from "../../src/month/contract";
@@ -18,7 +18,7 @@ afterEach(async () => {
 
 const TELL = "I paid for this, here is the receipt.";
 const receipt = (over: { clientId?: string; month?: string } = {}, reading: Partial<Reading> = {}, sha = "a") => ({
-  toolCall: { name: "draft_entry", args: draftArgs({ clientId: CLIENT_1, month: MONTH, ...over }, sha.repeat(64 / sha.length), { vendor: "Sample Supply Co", date: "2026-11-21", total: "18.75", currency: "USD", account: "51000", ...reading }) },
+  toolCall: { name: "propose_entries", args: proposeArgs({ clientId: CLIENT_1, month: MONTH, ...over }, sha.repeat(64 / sha.length), { vendor: "Sample Supply Co", date: "2026-11-21", total: "18.75", currency: "USD", account: "51000", ...reading }) },
 });
 const telling = (call: ReturnType<typeof receipt>): CloseScript => ({ ...SCRIPT, [TELL]: [call, { text: "Recorded." }] });
 /** A vendor this client has never paid needs its own decision. */
@@ -253,7 +253,7 @@ describe("what the month believes when it is told", () => {
   });
 
   it("the month's own worker is not a person in a chat: what it drafts is not recorded as an arrival", async () => {
-    const r = await ready({ script: { [Object.keys(SCRIPT)[0] as string]: [receipt(), { text: "One expense is recorded." }] } });
+    const r = await ready({ script: { [Object.keys(SCRIPT)[0] as string]: [{ toolCall: { name: "draft_entry", args: draftArgs({ clientId: CLIENT_1, month: MONTH }, "a".repeat(64), { vendor: "Sample Supply Co", date: "2026-11-21", total: "18.75", currency: "USD", account: "51000" }) } }, { text: "One expense is recorded." }] } });
     await startMonthIn(env, r.key);
     await r.instance.waitForStepResult({ name: "open-approval" });
     const v = await r.view();

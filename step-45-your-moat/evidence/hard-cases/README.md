@@ -1,6 +1,8 @@
 # The hard cases on a real AI
 
-*AI-simulated expert, not reviewed by a person. Written by Claude, 25 December 2026. Real cases: still 0 of 20.*
+*AI-simulated expert, not reviewed by a person. Written by Claude, 25 December 2026.*
+
+**56 hard cases written by an AI playing a CA, checked by a separate AI, and run against plain Claude. Real cases from a working accountant: 0 of 20.**
 
 ## The result, after run 2
 
@@ -55,6 +57,8 @@ When our worker looked something up before it finished a paper, the reply opened
 Now the draft or the question comes first. Rules it read for itself are left out, unless the client's own paper speaks too. The month's own lines come after, marked as how things stood before. Four tests failed before the fix. **This does not change the score**, and these cases are not run again to claim it.
 
 ### What was built, and what would prove it
+
+> **Replaced the same day.** The founder chose to free the worker: it sees the booked entries and proposes any entry that balances. `correct_entry`, below, is dropped. See [the freed worker](../freed-worker/README.md).
 
 `correct_entry` lets our own chat draft a correction of an entry already in the books. It is a patch of its own, not in step 45's main patch, because it gives the worker a new power and nobody has reviewed it. The code finds the booked line itself, takes it back on its own day, and refuses anything the rules send to a form or to the owner. The reviewer decides each one alone. It could reach sim-001, 002, 003, 007 and 010. It does nothing for the five adjustments and reversals.
 

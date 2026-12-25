@@ -483,8 +483,7 @@
       "rule": {
         "document": "C2.4",
         "version": "0fe0ea0004ddd533afcbc66c9e27801f949f19e90cd60d6af78bfdf5d33fe27c"
-      },
-      "productCannot": "Two credit lines: the repair expense and the loan."
+      }
     },
     {
       "id": "sim-009",
@@ -542,8 +541,7 @@
       "rule": {
         "document": "C2.5",
         "version": "7a977eb548bbb461d5199072596b6223887a9d0ff602cdd61b7330180cd16e66"
-      },
-      "productCannot": "Three credit accounts: the loan, the bank and the gain."
+      }
     },
     {
       "id": "sim-010",
@@ -1105,8 +1103,7 @@
       "rule": {
         "document": "C4.7",
         "version": "c28caeb09653c63fd97f4253fa66bf2fc7796984270c943c55fceb9e59570aa1"
-      },
-      "productCannot": "Two credit lines: the expense and the loan."
+      }
     },
     {
       "id": "sim-021",
@@ -1166,8 +1163,7 @@
       "rule": {
         "document": "D3.2",
         "version": "42f6887b9b5aabddefe260defab8d043a54f1f9797a63a7489a198e32ef39ebc"
-      },
-      "productCannot": "Two credit lines: the wages and the payroll taxes owed."
+      }
     },
     {
       "id": "sim-022",
@@ -1240,8 +1236,7 @@
       "rule": {
         "document": "C3.7",
         "version": "0d94099fb13358b7e0624ea3ffb96ef619b90b9a4614e50fcf1b7216bf5daafd"
-      },
-      "productCannot": "Two credit lines: office wages and payroll taxes."
+      }
     },
     {
       "id": "sim-023",
@@ -1650,8 +1645,7 @@
       "rule": {
         "document": "C1.18",
         "version": "49b8372915748a656da5e056c02038fc4780c33030cc3356d9882844c9179094"
-      },
-      "productCannot": "Two entries, and the second has two credit lines."
+      }
     },
     {
       "id": "sim-030",

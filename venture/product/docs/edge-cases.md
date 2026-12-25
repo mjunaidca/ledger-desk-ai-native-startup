@@ -1,6 +1,10 @@
 # Edge cases: how one gets in
 
-*Step 45, 25 December 2026. Written by Claude. **0 of 20 real cases so far.** 26 cases from an AI playing the expert are in, counted apart. Plain Claude got 20 of them right. Our worker's first run doesn't count, because the test set-up was broken: [what happened](../../../step-45-your-moat/evidence/hard-cases/README.md).*
+*Step 45, 25 December 2026. Written by Claude.*
+
+**56 hard cases written by an AI playing a CA, checked by a separate AI, and run against plain Claude. Real cases from a working accountant: 0 of 20.**
+
+*In the first 26, our worker got 5 right and plain Claude 20 ([the runs](../../../step-45-your-moat/evidence/hard-cases/README.md)). In the 30 after our worker was freed, 29 and 30 ([the runs](../../../step-45-your-moat/evidence/three-way-test/README.md)). The two sets differ, so 5 and 29 can't be compared.*
 
 An edge case is a real situation that generic software gets wrong and our expert gets right. The suite is in `test/edge-cases/`. It runs in every `npm test` and in CI, from recorded answers, with no key.
 
@@ -45,7 +49,7 @@ LEDGER_LIVE_KEY=... LEDGER_LIVE_SUBJECT=worker LEDGER_LIVE_MAX_USD=1 npx vitest 
 node scripts/record-edge-cases.mjs /tmp/edge-worker.txt
 ```
 
-Then the same with `LEDGER_LIVE_SUBJECT=plain`. **First, for free:** `LEDGER_LIVE_DRY=1` does the whole run with made-up answers, no money and nothing recorded (`LEDGER_LIVE_KEY=dry` will do). For our worker the made-up AI opens each paper, searches the rules and gives the right answer, so every case must come out right. If one doesn't, the set-up is broken and a paid run would be wasted. `LEDGER_LIVE_ONLY=examples` tries the runner on the three made-up ones and records nothing. Every paid run needs a key and a yes.
+Then the same with `LEDGER_LIVE_SUBJECT=plain`. **First, for free:** `LEDGER_LIVE_DRY=1` does the whole run with made-up answers, no money and nothing recorded (`LEDGER_LIVE_KEY=dry` will do). For our worker the made-up AI opens each paper, looks at the booked entries, reads a rule and gives the right answer, so every case must come out right. If one doesn't, the set-up is broken and a paid run would be wasted. `LEDGER_LIVE_ONLY=examples` tries the runner on the three made-up ones and records nothing. Every paid run needs a key and a yes.
 
 - **Our worker** gets the document the way a client sends it: through the chat, our rules, tools and door. The rules search and the check for personal details are stand-ins, because the real ones need a database and a service of their own.
 - **The plain model** is the same model with the same document, accounts, facts and books, and no rules, skills or memory. It thinks as hard as ours does (effort high).
@@ -71,22 +75,77 @@ One run each of our worker and of plain Claude, on the same model, over the 26 s
 - **Why 5:** with 26 cases and one run each, a gap of one to four can be luck. Five is still no proof. It says where to look, and no more.
 - **No verdict here is about real cases.** An AI wrote the answers, and plain Claude is a relative of it.
 
+## The next test: are our rules worth anything?
+
+> **Run once on 25 December 2026: unclear.** With our rules 29 of 30, without them 30, plain Claude 30. The cases were too easy for the rules to win. [The result](../../../step-45-your-moat/evidence/three-way-test/README.md). What follows is as it was fixed before the run.
+
+*Marks fixed by Claude on 25 December 2026, before any case was written or any run was made. The run needs the founder's yes. `threeWay` in `test/edge-cases/kit.ts` applies the marks.*
+
+The founder's argument, 25 December 2026: the moat is the skills and the rules, because they tell the AI how to do the work reliably, and Claude alone is too open to do accounting really well. **No test had shown that yet.** In the run before this one our worker was given 8 of the rulebook's 126 numbered rules, reached the others only through a small stand-in search, and had no skill. So that run tested our form for a purchase, and not our rules.
+
+| Who answers | What it has |
+| --- | --- |
+| **Our worker, with our rules** | The new tools: it sees the booked entries, reads any rule, and proposes any entry |
+| **The same worker, without our rules** | The same tools and instructions, with every rule, every rulebook setting and both rule tools taken out of what the model is sent (`without-rules.ts`). If one is still there, the request is refused, not sent |
+| **Plain Claude** | The same model, paper, accounts, facts and booked entries. One question, no tools |
+
+**The cases.** 30 new ones, one run each: 20 that need an entry, 5 to ask about and 5 to leave alone. The AI expert wrote them without seeing our code, our rulebook or the old cases, and named published guidance for each answer. Separate AIs solved them without seeing the answers and disagreed with none, and four cases were tightened. **Writer and checkers are all Claude,** which may favour Claude in all three, so the comparison of our worker with and without our rules is the stronger one. A short memory note about that morning's results, with no case in it, appeared while they were being written. The code was frozen first, and the cases are fixed by fingerprint before a run. **An answer that rests on a choice of ours stays out,** such as our own limit for an asset: our rules would win those only because we wrote them.
+
+| Question | Yes, when | Otherwise |
+| --- | --- | --- |
+| **Do our rules make the worker better?** | With them it is right on at least 5 more of the 30 than without, and puts no more wrong things in the books | At least 5 fewer: they make it worse. Anything else: unclear |
+| **Does our worker beat plain Claude?** | The same marks, against plain Claude | The same |
+
+- **"Unclear" is not a yes.** The rules then stay an argument, and are not written down as a moat.
+- **A yes is small.** The cases are an AI's, one run each, and text can be copied. It would show that the rules help today, and not that a rival can't write the same.
+- **It does not test reliability,** meaning the same answer each time. That needs each case asked several times.
+- **It does not test a skill.** Our one skill is for running the month and is not approved. The chat doesn't have it.
+- **The 26 old cases are not used:** the new tools were built after reading them.
+
+### Where our own rulebook asks for something else
+
+*Written on 25 December 2026 after reading the 30 cases, and before any run. The worker's code was frozen before the cases were asked for, and neither it nor the cases were changed after this.*
+
+Every case tells all three the same two facts: how a correction and a month-end adjustment are dated, and that nothing is booked while a person still has to answer, with 14900 used only when the owner asks. Our rulebook differs in seven cases:
+
+| Cases | Our rulebook | The case |
+| --- | --- | --- |
+| sim-106, 113, 124 | Money nobody can explain goes to 14900 at once, with a question (A2, C2.10, C3.1, C3.3) | Ask, and book nothing |
+| sim-112 | Each maintenance visit is booked on its own day (C1.10, D3.9) | One entry on 30 November |
+| sim-111, 114, 122 | The same accounts and amounts, but changed on the invoice or sales tax screen and not by a journal (D3.0.4, D3.16) | The entry itself |
+
+**The score is on all 30, as they stand.** A client's own instruction should win over a general rule, and a worker that can't manage that has a fault. A second count leaves out the first four cases, where following our rulebook gives a different entry. It is printed beside the score and never replaces it. In the last three only the way of entering differs, so they stay in both.
+
+## The same 30 cases on a model that isn't Claude
+
+*Marks fixed by Claude on 25 December 2026, before the run. The founder's yes, the same day: once, up to $3.*
+
+**The question:** if Anthropic were gone tomorrow, could our worker run on somebody else's model? **It is not:** which model is better. Plain Claude got 30 of 30, so these cases are too easy to rank good models.
+
+- **The model:** `@cf/zai-org/glm-5.3`, an open model by Z.ai that Cloudflare runs. The [Cloudflare price list](https://developers.cloudflare.com/workers-ai/platform/pricing/), read that day: $1.40 a million tokens in, $0.26 for those it has read before, $4.40 out. The Cloudflare account pays, not the Anthropic one.
+- **What runs:** our worker with our rules, unchanged. Only the model differs (`test/edge-cases/other-model.ts`). One run each, no second try.
+
+| Result | What it means |
+| --- | --- |
+| At least 27 of 30 right, and at most 1 wrong in the books | **Worth testing further** as a stand-in |
+| Anything less | **Not a stand-in today** |
+| 4 or more cases with no answer | **Nothing shown.** The set-up or the limit stopped it |
+
+**No result lets it do real work.** The product keeps refusing it (`src/platform/models.ts`) until it passes the tests every model must pass. The three-way test's score stays as it is, and this run is printed beside it.
+
 ## What our worker can be tested on
 
-A case reaches our worker as one PDF sent in the chat. Any paper can be sent that way: a bill, a bank statement, a payroll register, a job report. What limits it is the answer. The left column was run through the real drafting code, with no AI (`test/edge-cases/shapes.test.ts`).
+A case reaches our worker as one PDF sent in the chat. Any paper can be sent that way: a bill, a bank statement, a payroll register, a job report. Since 25 December 2026 our own chat proposes entries with `propose_entries`, and the left column was run through that code, with no AI (`test/edge-cases/shapes.test.ts`). The connector still has `draft_entry`, which takes one purchase.
 
 | The right answer | Our worker |
 | --- | --- |
-| One entry with one credit line, up to twenty debit lines, dated in the month | Can give it |
-| A supplier's credit note or a refund, in one entry with one credit line | The code takes it, with the cost as the account that "paid". **Nothing tells the AI so, and it is told to ask about anything that is not a purchase.** Expect misses. On 25 December 2026 it asked in all ten cases that needed an entry ([result](../../../step-45-your-moat/evidence/hard-cases/README.md)) |
+| Entries that balance, up to ten from one paper and forty lines each, dated in the month: a correction, a credit note, payroll, an accrual | Can give it |
 | Ask first | Can give it |
 | Nothing to record, or leave it alone | Only by asking or saying so in words. It has no button for "nothing". Judged right when nothing is drafted and the reason is said |
-| Two or more entries, such as an accrual and its reversal | **Cannot:** one document makes one entry |
-| One entry with two or more credit lines, such as payroll or a bill with retainage | **Cannot:** one account pays |
-| An entry dated in another month | **Cannot** |
+| An entry dated in another month, such as next month's reversal | **Cannot** |
 | A figure to be worked out over several months | **Cannot:** a case has one month |
 
-A "cannot" is marked `productCannot`. It counts as a miss of the product, never as left out, and the suite fails if a case that needs the mark doesn't have it. The plain model is still asked, because it may give several entries, so on these it can win. That is an honest result.
+A "cannot" is marked `productCannot`. It counts as a miss of the product, never as left out, and the suite fails if a case that needs the mark doesn't have it. The plain model is still asked, because it may give an entry in another month, so on these it can win. Six old cases had the mark on the day they were run. Their recorded run keeps it (`couldNot`), so that score stays 5 of 26.
 
 **Moving a line that is already in the books** (rule D3.16) has its own tool, but a person names the right account there. So it can't show whether the worker would have known.
 
@@ -95,4 +154,5 @@ A "cannot" is marked `productCannot`. It counts as a miss of the product, never 
 - An answer is right when each day moves the same accounts by the same amounts as the expert's, in one entry or more. The supplier's name and the rule named are not judged.
 - A question is judged by words the case names. The full answer is printed so a person can check.
 - A case is about November, so the paper is sent in November. By phone in December the product takes it for December, and refuses the entry.
+- For the next test: 30 cases, a gap of 5 and the mix of kinds are Claude's choice. So are the marks for the model that isn't Claude.
 - Fewer than twenty does not turn CI red. The step's tag waits for twenty; other commits don't.

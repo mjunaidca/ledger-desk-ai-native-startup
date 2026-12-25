@@ -48,7 +48,7 @@ import { aboutMonth } from "../month/for-person";
 import { cleaner } from "../privacy/clean";
 import { filterFrom } from "../privacy/filter";
 import { documentBlocks } from "./document-blocks";
-import { CLOSE_INSTRUCTIONS } from "./instructions";
+import { CHAT_INSTRUCTIONS, CLOSE_INSTRUCTIONS } from "./instructions";
 import { type CallIn, costMicros, type EntryLink, type JobKind, type JobRow, logJob, monthJobId } from "../usage/usage";
 import { recordSpan } from "../trace/span";
 import { type FeedbackStore, memoryFeedback } from "../feedback/feedback";
@@ -259,6 +259,7 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
           feedback: this.feedback(),
           clean: cleaner(filterFrom(this.env)),
           search: this.search(),
+          ...(this.isMonthsOwn() ? {} : { finishWith: "propose_entries" as const }),
           ...(!month && this.env.MONTHLY_CLOSE ? { startMonth: async (clientId: string, m: string) => (await this.refusedByContract({ kind: "process", name: "monthly-close" })) ? { started: false as const, reason: "not_allowed" as const } : startMonthAs({ store: w.store, start: (key, by) => startMonthIn(this.env, key, by) }, this.speaker() ?? w.world.conversationCaller, clientId, m) } : {}),
         };
         const result: ToolResult = await runTool(def, ctx, args);
@@ -267,7 +268,7 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
         return { output: [{ type: "text", text: result.text }, ...(result.file ? [{ type: "image" as const, ...result.file }] : [])], details: { callId: attemptId } };
       },
     }));
-    registry.install({ name: "ledger-desk-close", sections: [{ key: "role", render: () => CLOSE_INSTRUCTIONS, tag: false }], tools } as never);
+    registry.install({ name: "ledger-desk-close", sections: [{ key: "role", render: () => (this.isMonthsOwn() ? CLOSE_INSTRUCTIONS : CHAT_INSTRUCTIONS), tag: false }], tools } as never);
     registry.install(defineExtension({ name: "ledger-desk-pdf", hooks: [hook(GenerationTask, { beforeRequest: ({ messages }) => this.withinBudget(messages), beforeProviderRequest: ({ model, payload }) => (model.api === "anthropic-messages" ? { payload: documentBlocks(payload) } : undefined) })] }));
     return registry;
   }

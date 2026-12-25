@@ -1,0 +1,242 @@
+// Step 45 (the founder's pick, 25 December 2026): our own chat's worker does the accounting and proposes any entry. Code
+// refuses only what can't be an entry, or could reach the books twice or without a person. Everything here is made up, and
+// no model runs. The situations are written for this file: none is one of the simulated expert's cases.
+import { beforeEach, describe, expect, it } from "vitest";
+import { describeLink } from "../src/approval/describe";
+import { type EntriesAsked, monthEntries } from "../src/books/month-entries";
+import { draftEntry } from "../src/draft/entry";
+import { type FreeEntry, proposeEntries, type ProposeRequest } from "../src/draft/propose";
+import { fakeAdapter } from "../src/dsor/adapters";
+import { createDoor } from "../src/dsor/door";
+import { memoryStore } from "../src/dsor/store";
+import { admittedRules, documentOf } from "../src/rules/admitted";
+import { ALL_RULES } from "../src/rules/all-rules.generated";
+import { CHAT_TOOLS, PERSON_TOOLS, runTool, type ToolContext } from "../src/tools/index";
+import { CHAT_INSTRUCTIONS, CLOSE_INSTRUCTIONS } from "../src/worker/instructions";
+import { EDGE_CHART } from "./edge-cases/chart";
+import { AI, booksSeed, CLIENT_1, CLIENT_2, FIRM_A, firmSeed, LINK_SECRET, MONTH, NOW, PREPARER } from "./kit";
+import { testClean } from "./privacy/kit";
+
+const SHA = "a".repeat(64);
+const BOOKED = [
+  { id: "L1", entryId: "E1", date: "2026-11-05", account: "10100", amount: "900.00", memo: "Deposit\nfrom card settlement", vendor: "Sample Card Processor", cleared: true },
+  { id: "L2", entryId: "E1", date: "2026-11-05", account: "40000", amount: "-900.00", memo: "Deposit\nfrom card settlement", vendor: "Sample Card Processor", cleared: true },
+  { id: "L3", entryId: "E2", date: "2026-11-09", account: "62100", amount: "75.00", memo: "Fuel", vendor: "Sample Fuel Stop", cleared: true },
+  { id: "L4", entryId: "E2", date: "2026-11-09", account: "21100", amount: "-75.00", memo: "Fuel", vendor: "Sample Fuel Stop", cleared: true },
+];
+
+async function setUp() {
+  const store = memoryStore();
+  const seed = firmSeed(FIRM_A);
+  await store.seed({ ...seed, clients: seed.clients.map((c) => (c.clientId === CLIENT_1 ? { ...c, holdingAccounts: ["14900"] } : c)) });
+  const books = { ...booksSeed({ firmId: FIRM_A, clientId: CLIENT_1 }), accounts: EDGE_CHART.map(([account, name]) => ({ account, name, balance: "0.00", currency: "USD" })), lines: BOOKED };
+  const fake = fakeAdapter([books]);
+  const rules = admittedRules();
+  const door = createDoor({ store, adapterFor: () => fake, rules, linkSecret: LINK_SECRET, now: () => NOW });
+  await store.saveDocument(FIRM_A, CLIENT_1, { name: "paper.pdf", mediaType: "application/pdf", sha256: SHA });
+  return { store, door, fake, deps: { door, store, rulebookVersion: rules.version, isAdmitted: (id: string) => rules.admitted.has(documentOf(id)) } };
+}
+let t: Awaited<ReturnType<typeof setUp>>;
+beforeEach(async () => { t = await setUp(); });
+
+const dr = (account: string, amount: string) => ({ account, side: "debit" as const, amount });
+const cr = (account: string, amount: string) => ({ account, side: "credit" as const, amount });
+const one = (over: Partial<FreeEntry> = {}): FreeEntry => ({ date: "2026-11-19", vendor: "Sample Supply Co", lines: [dr("51100", "310.00"), cr("20000", "310.00")], ruleId: "C2.1", reason: "Parts for a job", working: null, openQuestion: null, confidence: 0.99, ...over });
+/** A loan payment: three lines, and a split the AI worked out. */
+const LOAN = one({ vendor: "Sample Bank", lines: [dr("27100", "412.50"), dr("71100", "87.50"), cr("10100", "500.00")], ruleId: "C2.6", reason: "Monthly loan payment", working: "500.00 paid less 87.50 interest is 412.50 principal" });
+/** Two credits and two debits. */
+const MIXED = one({ vendor: null, date: "2026-11-30", lines: [dr("51100", "200.00"), dr("62100", "50.00"), cr("20000", "150.00"), cr("21100", "100.00")], ruleId: "D3.1" });
+const ask = (entries: FreeEntry[], over: Partial<ProposeRequest> = {}) => proposeEntries(t.deps, AI, { clientId: CLIENT_1, month: MONTH, sha256: SHA, entries, attemptId: "a1", ...over });
+const ok = async (r: ReturnType<typeof ask>) => { const x = await r; if (!x.ok) throw new Error(x.say); return x; };
+const said = async (r: ReturnType<typeof ask>) => { const x = await r; return x.ok ? "drafted" : x.say; };
+
+describe("the AI does the accounting", () => {
+  const known = new Set<string>(EDGE_CHART.map(([a]) => a));
+  it("the accounts these tests use are on the chart", () => expect([LOAN, MIXED, one()].flatMap((e) => e.lines.map((l) => l.account)).filter((a) => !known.has(a))).toEqual([]));
+
+  it("a plain purchase still rides in the batch, with nothing for the reviewer to weigh", async () => {
+    const { proposals: [p] } = await ok(ask([one()]));
+    expect(p!.proposal).toMatchObject({ lane: "batch", exceptionReasons: [], state: "PENDING_APPROVAL", entry: { lines: [{ account: "51100", amount: "310.00" }, { account: "20000", amount: "-310.00" }] } });
+    expect(p!.proposal.forReviewer).toEqual({ ownDecision: false, notes: [] });
+  });
+
+  it("two entries with several credits from one document, each waiting for its own decision and posting nothing", async () => {
+    const r = await ok(ask([LOAN, MIXED]));
+    expect(r.proposals.map((p) => p.proposal.entry.lines.length)).toEqual([3, 4]);
+    for (const [i, { proposal }] of r.proposals.entries()) {
+      expect(proposal.lane).toBe("exception");
+      expect(proposal.exceptionReasons).toContain("accounting_judgement");
+      expect(proposal.forReviewer?.part).toEqual({ n: i + 1, of: 2 });
+    }
+    expect(t.fake.posted()).toEqual([]);
+  });
+
+  it("the reviewer reads the working and the notes; the client's books never get them", async () => {
+    const { proposals: [p] } = await ok(ask([LOAN]));
+    expect(p!.proposal.forReviewer?.notes[0]).toContain("412.50 principal");
+    expect(p!.proposal.entry.memo).toBe("Sample Bank: Monthly loan payment");
+    const page = describeLink({ firmId: FIRM_A, clientId: CLIENT_1, month: MONTH, reviewerId: "r", target: { kind: "exception", proposalId: p!.proposal.id }, payloadHash: "h", expiresAt: 0 } as never, { workpapers: [], proposals: [p!.proposal] });
+    expect(page.lines.join("\n")).toContain("412.50 principal");
+    expect(page.lines.join("\n")).toContain("accounting_judgement");
+  });
+
+  it.each<[string, Partial<FreeEntry>, RegExp]>([
+    ["low confidence", { confidence: 0.6 }, /0\.6 sure.*0\.95.*A2\.6/],
+    ["a holding account", { lines: [dr("14900", "310.00"), cr("10100", "310.00")] }, /14900, a holding account/],
+    ["payables in something other than a purchase", { lines: [dr("20000", "310.00"), cr("51100", "310.00")] }, /20000.*its own form/],
+    ["the same line already in the books", { lines: [dr("62100", "75.00"), cr("21100", "75.00")], vendor: "Another Name" }, /already have 75\.00 in 62100 on 2026-11-09/],
+  ])("%s is drafted, never refused, and the reviewer is told and decides it alone", async (_n, over, note) => {
+    const { proposals: [p] } = await ok(ask([one(over)]));
+    expect(p!.proposal.forReviewer?.notes.join(" ")).toMatch(note);
+    expect(p!.proposal.lane).toBe("exception");
+  });
+
+  it("an entry that puts a booked one right: income recorded net of a fee, with the fee brought back", async () => {
+    const { proposals: [p] } = await ok(ask([one({ vendor: "Sample Card Processor", date: "2026-11-05", ruleId: "D3.16", lines: [dr("60300", "30.00"), cr("40200", "30.00")] })]));
+    expect(p!.proposal).toMatchObject({ lane: "exception", entry: { lines: [{ account: "60300", amount: "30.00" }, { account: "40200", amount: "-30.00" }] } });
+  });
+});
+
+describe("what code refuses", () => {
+  it.each<[string, FreeEntry[], Partial<ProposeRequest>, RegExp]>([
+    ["lines that don't balance", [one({ lines: [dr("51100", "310.00"), cr("20000", "310.01")] })], {}, /debits 310\.00, credits 310\.01/],
+    ["an account the client doesn't have", [one({ lines: [dr("99999", "310.00"), cr("20000", "310.00")] })], {}, /99999/],
+    ["a day outside the month", [one({ date: "2026-12-01" })], {}, /2026-12-01, outside 2026-11/],
+    ["a rule nobody approved", [one({ ruleId: "Z9.9" })], {}, /no approved rule Z9\.9/],
+    ["a line of zero", [one({ lines: [dr("51100", "310.00"), dr("62100", "0.00"), cr("20000", "310.00")] })], {}, /more than zero/],
+    ["a document we never received", [one()], { sha256: "c".repeat(64) }, /No document/],
+    ["the same entry given twice", [one(), one({ reason: "again" })], {}, /are the same/],
+    ["no entries", [], {}, /no entry/],
+  ])("%s, and nothing is drafted", async (_n, entries, over, say) => {
+    expect(await said(ask(entries, over))).toMatch(say);
+    expect(await t.store.proposals()).toEqual([]);
+  });
+
+  it("a mistake in the last entry leaves the first undrafted too", async () => {
+    expect(await said(ask([LOAN, one({ lines: [dr("51100", "1.00"), cr("20000", "2.00")] })]))).toMatch(/Entry 2 of 2 does not balance/);
+    expect(await t.store.proposals()).toEqual([]);
+  });
+
+  it("TENANT: another client's document, and a client the AI is not assigned to", async () => {
+    await t.store.saveDocument(FIRM_A, CLIENT_2, { name: "x", mediaType: "image/png", sha256: "d".repeat(64) });
+    expect(await said(ask([one()], { sha256: "d".repeat(64) }))).toMatch(/No document/);
+    const refusal = await t.door.read(AI, { clientId: CLIENT_2, month: MONTH, what: "trial_balance" });
+    if (refusal.ok) throw new Error("the AI should not reach this client");
+    for (const sha256 of ["d".repeat(64), "e".repeat(64)]) expect(await said(ask([one()], { clientId: CLIENT_2, sha256 }))).toBe(refusal.message);
+  });
+});
+
+describe("one document is recorded once", () => {
+  it("the same entries again, in another order of words, give back the first ones", async () => {
+    const a = await ok(ask([LOAN, MIXED]));
+    const b = await ok(ask([{ ...LOAN, reason: "said another way" }, MIXED], { attemptId: "a2" }));
+    expect(b.proposals.map((p) => [p.proposal.id, p.already])).toEqual(a.proposals.map((p) => [p.proposal.id, true]));
+    expect(await t.store.proposals()).toHaveLength(2);
+  });
+  it.each<[string, () => FreeEntry[]]>([
+    ["other figures", () => [one({ lines: [dr("62100", "310.00"), cr("20000", "310.00")] })]],
+    ["one more entry", () => [one(), MIXED]],
+  ])("%s for a document already drafted are refused until the reviewer rejects it", async (_n, entries) => {
+    await ok(ask([one()]));
+    expect(await said(ask(entries(), { attemptId: "a2" }))).toMatch(/already has an entry waiting/);
+    expect(await t.store.proposals()).toHaveLength(1);
+  });
+  it("a call cut off after its first entry is finished by asking again", async () => {
+    let calls = 0;
+    const cut = { ...t.deps, door: { ...t.door, propose: (async (...a: Parameters<typeof t.door.propose>) => { if (++calls === 2) throw new Error("cut off"); return t.door.propose(...a); }) as typeof t.door.propose } };
+    await expect(proposeEntries(cut, AI, { clientId: CLIENT_1, month: MONTH, sha256: SHA, entries: [LOAN, MIXED], attemptId: "a1" })).rejects.toThrow("cut off");
+    expect(await t.store.proposals()).toHaveLength(1);
+    const r = await ok(ask([LOAN, MIXED], { attemptId: "a2" }));
+    expect(r.proposals.map((p) => p.already)).toEqual([true, false]);
+    expect(await t.store.proposals()).toHaveLength(2);
+  });
+  it("two calls at the same moment make one set", async () => {
+    await Promise.all([ask([LOAN, MIXED]), ask([LOAN, MIXED], { attemptId: "a2" })]);
+    expect(await t.store.proposals()).toHaveLength(2);
+  });
+  it("draft_entry and propose_entries can't both record one document", async () => {
+    const purchase = { clientId: CLIENT_1, month: MONTH, sha256: SHA, vendor: "Sample Supply Co", date: "2026-11-19", total: "40.00", currency: "USD", costs: [{ account: "51100", amount: "40.00" }], paidFrom: "20000", ruleId: "C2.1", reason: "x", confidence: 1, idempotencyKey: "k" };
+    await ok(ask([LOAN, MIXED]));
+    expect(await draftEntry(t.deps, AI, purchase)).toMatchObject({ ok: false });
+    // The first entry is rejected and the second still waits: the document is still not free.
+    const [first] = await t.store.proposals();
+    await t.store.moveProposal(FIRM_A, first!.id, ["PENDING_APPROVAL"], "REJECTED", "r", "test");
+    expect(await draftEntry(t.deps, AI, { ...purchase, idempotencyKey: "k2" })).toMatchObject({ ok: false });
+    t = await setUp();
+    expect(await draftEntry(t.deps, AI, purchase)).toMatchObject({ ok: true });
+    expect(await said(ask([LOAN]))).toMatch(/already has an entry waiting/);
+  });
+  it("nor when both are called at the same moment", async () => {
+    // Both look before either has saved: only the door's one claim for each document stands between them.
+    let open = () => {};
+    const gate = new Promise<void>((r) => { open = r; });
+    let looked = 0;
+    const both = { ...t.deps, door: { ...t.door, propose: (async (...a: Parameters<typeof t.door.propose>) => { if (++looked === 2) open(); await gate; return t.door.propose(...a); }) as typeof t.door.propose } };
+    const purchase = { clientId: CLIENT_1, month: MONTH, sha256: SHA, vendor: "Sample Supply Co", date: "2026-11-19", total: "40.00", currency: "USD", costs: [{ account: "51100", amount: "40.00" }], paidFrom: "20000", ruleId: "C2.1", reason: "x", confidence: 1, idempotencyKey: "k" };
+    const r = await Promise.all([draftEntry(both, AI, purchase), proposeEntries(both, AI, { clientId: CLIENT_1, month: MONTH, sha256: SHA, entries: [LOAN], attemptId: "a1" })]);
+    expect(r.filter((x) => x.ok)).toHaveLength(1);
+    expect(await t.store.proposals()).toHaveLength(1);
+  });
+  it("a rejected entry can be drafted again, put right", async () => {
+    const { proposals: [p] } = await ok(ask([one()]));
+    await t.store.moveProposal(FIRM_A, p!.proposal.id, ["PENDING_APPROVAL"], "REJECTED", "r", "test");
+    expect((await ok(ask([LOAN], { attemptId: "a2" }))).alreadyUsedFor).toBe(p!.proposal.id);
+  });
+});
+
+describe("what the AI can look at", () => {
+  const look = async (over: Partial<EntriesAsked> = {}, clientId = CLIENT_1) => { const r = await monthEntries(t.door, AI, { clientId, month: MONTH, account: null, amount: null, words: null, ...over }); return r.ok ? r.text : r.say; };
+  it("the booked entries, each whole and on one line", async () => {
+    const text = await look();
+    expect(text).toContain("2 of the 2 entries");
+    expect(text).toContain("2026-11-05 | Sample Card Processor | Deposit from card settlement | 10100");
+    expect(text.split("\n")).toHaveLength(3);
+  });
+  it.each<[string, Partial<EntriesAsked>]>([["an account", { account: "62100" }], ["an amount, whichever side", { amount: "75.00" }], ["words", { words: "FUEL stop" }]])("found by %s, with every line of the entry", async (_n, over) => {
+    const text = await look(over);
+    expect(text).toContain("1 of the 2 entries");
+    expect(text).toMatch(/62100.*75\.00; 21100.*-75\.00/);
+    expect(text).not.toContain("40000");
+  });
+  it("says when nothing matches", async () => expect(await look({ amount: "1.00" })).toContain("None of the 2"));
+  it("TENANT: a client the AI is not assigned to shows nothing", async () => expect(await look({}, CLIENT_2)).toBe("Not found."));
+
+  const tool = (name: string) => CHAT_TOOLS.find((x) => x.name === name)!;
+  const ctx = (): ToolContext => ({ door: t.door, store: t.store, caller: AI, speaker: PREPARER, clean: testClean, rulebookVersion: admittedRules().version, linkSecret: LINK_SECRET, now: () => NOW, documents: async () => [], approvals: { open: async () => undefined, latest: async () => null, forProposal: async () => null }, attempt: { id: "t1", resumed: false } });
+  it("any approved rule by its number, also by a part of it, and says when there is none", async () => {
+    const { text } = await runTool(tool("read_rules"), ctx(), { ids: ["d3.16", "D3.16.2", "Z1"] });
+    expect(text.match(/^Rule D3\.16,/gm)).toHaveLength(1);
+    expect(text).toContain("no approved rule Z1");
+  });
+  it("the rules it reads are the build the door admits, all of them", () => {
+    expect(ALL_RULES.buildId).toBe(admittedRules().version);
+    for (const id of admittedRules().admitted) expect(ALL_RULES.rules.some((r) => r.id === id), id).toBe(true);
+    for (const r of ALL_RULES.rules) expect(tool("read_rules").description).toContain(`${r.id} ${r.title}`);
+  });
+  it("the tool drafts, and tells the person what in plain words", async () => {
+    const r = await runTool(tool("propose_entries"), ctx(), { clientId: CLIENT_1, month: MONTH, sha256: SHA, entries: [LOAN], question: null });
+    expect(r.facts.map((f) => f.kind)).toEqual(["drafted"]);
+    for (const words of ["Nothing is posted until the reviewer approves", "Debit 412.50 27100", "Credit 500.00 10100", "412.50 principal"]) expect(r.text).toContain(words);
+    expect((await t.store.proposals())[0]).toMatchObject({ preparedBy: AI.userId, reportedBy: PREPARER.userId });
+  });
+  it("or asks, and the question is kept", async () => {
+    const r = await runTool(tool("propose_entries"), ctx(), { clientId: CLIENT_1, month: MONTH, sha256: SHA, entries: null, question: { seen: "A letter", ask: "Who signed it?", suggestion: null } });
+    expect(r.facts.map((f) => f.kind)).toEqual(["question"]);
+    expect(await t.store.questionsFor(FIRM_A, CLIENT_1, MONTH)).toHaveLength(1);
+  });
+});
+
+describe("only our own chat is free", () => {
+  it("the connector's tools have none of the three, and our chat has no draft_entry", () => {
+    const names = (l: typeof CHAT_TOOLS) => l.map((x) => x.name as string);
+    for (const n of ["propose_entries", "month_entries", "read_rules"]) expect([names(PERSON_TOOLS).includes(n), names(CHAT_TOOLS).includes(n)]).toEqual([false, true]);
+    expect(names(CHAT_TOOLS)).not.toContain("draft_entry");
+  });
+  it("the chat is told it does the accounting, and keeps every rule about approving", () => {
+    expect(CHAT_INSTRUCTIONS).not.toContain("draft_entry");
+    expect(CHAT_INSTRUCTIONS).not.toContain("Never add, convert");
+    for (const line of CLOSE_INSTRUCTIONS.split("\n").filter((l) => /never (post|approve)|make a balance agree|another way|one client/i.test(l))) expect(CHAT_INSTRUCTIONS).toContain(line);
+  });
+});
+
+// Assumed by Claude: the made-up entries are ordinary ones, chosen to have many lines and not to repeat a case of the suite.

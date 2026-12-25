@@ -11,7 +11,7 @@ import { PLANTED_DETAILS, PLANTED_NOTE } from "../privacy/planted";
 import { admittedRules } from "../rules/admitted";
 import { sha256Hex } from "../search/hash";
 import { TYPED_TOOLS } from "../typed-tools/contract";
-import { CLOSE_INSTRUCTIONS } from "../worker/instructions";
+import { CHAT_INSTRUCTIONS, CLOSE_INSTRUCTIONS } from "../worker/instructions";
 import { type Lesson, standing, suggest } from "./memory";
 import { hiddenIn } from "./read-back";
 import { matches } from "./words";
@@ -24,7 +24,7 @@ export async function sharedManifest(): Promise<string> {
   const worker = DEFINITIONS.at(-1)!;
   return JSON.stringify({
     worker: `${worker.worker}@${worker.version}`,
-    instructions: await sha256Hex(CLOSE_INSTRUCTIONS),
+    instructions: await sha256Hex(CLOSE_INSTRUCTIONS + CHAT_INSTRUCTIONS),
     rulebook: admittedRules().version,
     models: MODEL_REGISTRY.filter((m) => m.status === "active").map((m) => `${m.id}: ${[...m.passed].sort().join(" ")}`).sort(),
     typedTools: TYPED_TOOLS.map((t) => `${t.name}@${t.version}`).sort(),
