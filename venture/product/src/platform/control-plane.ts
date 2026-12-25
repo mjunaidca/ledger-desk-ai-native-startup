@@ -31,7 +31,7 @@ const no = (reason: string) => ({ allow: false as const, reason });
 
 export function controlPlane(store: PlaneStore, definitions: readonly WorkerDefinition[]) {
   const stopped = (firmId: string, worker: string, place: Place): string | null => {
-    for (const [state, what] of [[store.state(firmId, worker, null), "worker"], [store.state(firmId, worker, place), place === "month" ? "worker's month work" : "worker's chat"]] as const) {
+    for (const [state, what] of [[store.state(firmId, worker, null), "worker"], [store.state(firmId, worker, place), { month: "worker's month work", chat: "worker's chat", operation: "worker's own work" }[place]]] as const) {
       if (state !== "active") return `the ${what} is ${state} for this firm`;
     }
     return null;

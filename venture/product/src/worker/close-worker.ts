@@ -709,7 +709,7 @@ export class CloseWorker extends DurableObject<Env> implements CloseWorkerSurfac
   /** The register of models, and which of Pi's providers serves each. Fields, so a test can stand in made-up models. */
   registryRows: readonly ModelRow[] = MODEL_REGISTRY;
   providerOf = (m: ModelRow): string => (m.host === "anthropic" ? "anthropic" : "cloudflare-workers-ai");
-  contextBudget = (): number => DEFINITIONS.at(-1)!.places[this.place()].contextTokens;
+  contextBudget = (): number => DEFINITIONS.at(-1)!.places[this.place()]!.contextTokens;
 
   /** True once the request being answered needed more than its budget. */
   private tooLarge = false;
@@ -835,7 +835,7 @@ function finishedFirst(facts: Fact[]): Fact[] {
   ];
 }
 function toolsFor(place: Place): ToolDef[] {
-  return DEFINITIONS.at(-1)!.places[place].tools.map((name) => {
+  return DEFINITIONS.at(-1)!.places[place]!.tools.map((name) => {
     const def = TOOLS.find((t) => t.name === name);
     if (!def) throw new Error(`the worker's definition names a tool that does not exist: ${name}`);
     return def;

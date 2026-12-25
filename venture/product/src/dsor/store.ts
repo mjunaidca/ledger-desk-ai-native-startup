@@ -13,6 +13,8 @@ export interface FirmSeed {
   firmId: string;
   /** The largest entry, in the firm's currency, that may ride in the batch approval. */
   exceptionLimit: string;
+  /** Step 26's mark, for a made-up firm in a test. In the database only the founder sets it (src/usage/founder-marks.ts). */
+  rehearsal?: true;
   /** Step 24 (founder's decision, 18 December 2026): roles are a list. The AI is a preparer and nothing else. */
   members: Array<{ userId: string; roles: Role[]; kind: "human" | "ai" }>;
   /** `mappingCheckAccounts`: the cash, receivables and payables accounts a reviewer checks for an export. */

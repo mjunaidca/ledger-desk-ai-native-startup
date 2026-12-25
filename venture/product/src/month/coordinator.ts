@@ -51,6 +51,11 @@ import { type AssignAsk, controlPlane } from "../platform/control-plane";
 import { coordinatorPlaneStore, type Refusal } from "../platform/coordinator-store";
 import { DEFINITIONS } from "../platform/definitions";
 import type { Assignment, Decision, Lifecycle, Place } from "../platform/types";
+import { companyDefinitions, companyDesk, isOurFirm } from "../operations/in-worker";
+import { checkOurs, type Facts, factsFrom, type Ours } from "../operations/ours";
+import type { Answer, Answered, Case, Filed, Taken } from "../operations/case";
+import { runDesk } from "../operations/look";
+import type { OperationsDesk } from "../operations/desk";
 import { type CallRow, isSampleClient, logJob, microsToDecimal, monthJobId, type MonthSignedRow, type UsageBatch, type UsageIn } from "../usage/usage";
 import { inSpan, recordSpan } from "../trace/span";
 
@@ -308,7 +313,7 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
   // ----- step 29: the control plane (src/platform/control-plane.ts) -----
 
   private plane() {
-    return controlPlane(this.planeStore, DEFINITIONS);
+    return controlPlane(this.planeStore, [...DEFINITIONS, ...(this.oursNow ? companyDefinitions(this.env, this.firmId()) : [])]);
   }
   /**
    * Pauses the worker, or only its month work, lets it go on, or retires it. As with the stop switch: whoever may stop
@@ -320,6 +325,7 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
     const { roles } = m;
     const allowed = state === "suspended" ? may(roles, "stop_switch_on") : state === "active" ? hasRole(roles, "reviewer") : hasRole(roles, "owner");
     if (!allowed) return { allow: false, reason: state === "active" ? "Only a reviewer can let the worker go on." : state === "retired" ? "Only the firm's owner can retire the worker." : "Your role cannot pause the worker." };
+    if (isOurFirm(this.env, this.firmId())) await this.ours();
     const d = this.plane().setState(this.firmId(), worker, state, place);
     if (d.allow) this.planeStore.log(worker, place, state, by, this.now());
     return d;
@@ -356,6 +362,100 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
   }
   async assignmentsGiven(): Promise<Assignment[]> {
     return this.planeStore.given();
+  }
+  // ----- step 46: our own company's workers, in our own firm's object only (src/operations/) -----
+
+  /** The last answer of ours(). False until it was asked, so the platform knows no worker of ours before that. */
+  private oursNow = false;
+  /** Is this firm really our own? Asked before every use of the desk. The setting alone never opens it (src/operations/ours.ts). */
+  private async ours(): Promise<Ours> {
+    const [firmId, kv] = [this.firmId(), this.ctx.storage.kv];
+    if (!isOurFirm(this.env, firmId)) return (this.oursNow = false), { ok: false, why: "no_setting" };
+    let r: Ours;
+    try {
+      r = await checkOurs(firmId, await this.ourFacts(firmId), this.env.EVIDENCE);
+      if (r.ok) kv.put("operations:ours", this.now());
+      else kv.delete("operations:ours");
+    } catch {
+      // The database or the store is down. A firm that passed the check in the last day stays ours, so reminders go on.
+      r = this.now() - (kv.get<number>("operations:ours") ?? -Infinity) < 24 * 60 * 60_000 ? { ok: true } : { ok: false, why: "not_checked" };
+    }
+    this.oursNow = r.ok;
+    return r;
+  }
+  private async ourFacts(firmId: string): Promise<Facts> {
+    const url = this.env.RECORDS_DB?.connectionString;
+    if (!url) {
+      const seed = this.world()?.firm;
+      return seed ? { marked: seed.rehearsal === true, clients: seed.clients.length } : null;
+    }
+    const sql = recordsOver(url);
+    try {
+      return await factsFrom(sql, firmId);
+    } finally {
+      await sql.close();
+    }
+  }
+  /** For the page and the daily check. */
+  async operationOurs(firmId: string): Promise<Ours> {
+    this.own(firmId);
+    return this.ours();
+  }
+  private async openDesk(firmId: string): Promise<OperationsDesk> {
+    this.own(firmId);
+    if (!(await this.ours()).ok) throw new Error("This firm has no company workers.");
+    return this.desk(firmId);
+  }
+  /** Only through openDesk. */
+  private desk(firmId: string): OperationsDesk {
+    return companyDesk(this.env, firmId, {
+      sql: this.ctx.storage.sql,
+      together: (change) => this.ctx.storage.transactionSync(change),
+      now: () => this.now(),
+      assign: (ask) => this.plane().assign(firmId, ask),
+      assignment: (id) => this.planeStore.assignment(firmId, id),
+      mayAct: (a) => (this.stopped() ? { allow: false, reason: "the firm's work is stopped" } : this.plane().mayRun(a, { firmId })),
+      refused: (a, action, reason) => this.planeStore.refuse({ at: new Date(this.now()).toISOString(), correlationId: a.correlationId, worker: a.worker, version: a.version, place: a.place, action, reason }),
+      // The assistant's one power, and its end when a person has answered. Neither touches a worker of a customer's firm.
+      pause: (worker) => this.planeStore.state(firmId, worker, "operation") === "active" && this.setOperation(worker, "suspended", "assistant"),
+      goOn: (worker, by) => void this.setOperation(worker, "active", by),
+    });
+  }
+  private setOperation(worker: string, state: Lifecycle, by: string): boolean {
+    const d = this.plane().setState(this.firmId(), worker, state, "operation");
+    if (d.allow) this.planeStore.log(worker, "operation", state, by, this.now());
+    return d.allow;
+  }
+  /** Runs one thing at the desk, and wakes this object when the next deadline comes, also when that one thing failed. */
+  private async atOperations<T>(firmId: string, use: (desk: OperationsDesk) => T | Promise<T>): Promise<T> {
+    const desk = await this.openDesk(firmId);
+    try {
+      return await use(desk);
+    } finally {
+      const next = desk.next();
+      if (next !== null) await this.ctx.storage.setAlarm(Date.now() + Math.max(1_000, next - this.now()));
+    }
+  }
+  /** One item and the worker's answer to it. Called by our own code only: no route leads here. */
+  async operationTake(firmId: string, worker: string, item: string, answer: string): Promise<Taken> {
+    return this.atOperations(firmId, (desk) => desk.take(worker, item, answer));
+  }
+  async operationCases(firmId: string): Promise<Case[]> {
+    return (await this.openDesk(firmId)).cases();
+  }
+  /** What our workers did alone, for the page. */
+  async operationFiled(firmId: string): Promise<Filed[]> {
+    return (await this.openDesk(firmId)).filed();
+  }
+  async operationAnswer(firmId: string, userId: string, n: number, answer: Answer): Promise<Answered> {
+    this.own(firmId);
+    const m = await this.firm((s, f) => s.member(f, userId));
+    if (!m) return { ok: false, status: 403, reason: "This case is not yours to answer." };
+    return this.atOperations(firmId, (desk) => desk.answer(n, answer, { userId, kind: m.kind, roles: m.roles }));
+  }
+  /** Only our own firm's object ever sets an alarm. One that is no longer ours stops waking itself. */
+  override async alarm(): Promise<void> {
+    if ((await this.ours()).ok) await this.atOperations(this.firmId(), (desk) => runDesk(this.env, desk, { firmId: this.firmId(), now: () => this.now(), spend: this }));
   }
   /** Whether the worker's month work is paused or retired in this firm. */
   private monthsPaused(): boolean {
@@ -681,6 +781,8 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
     const firmId = this.firmId();
     // Step 25: usage rows that could not reach the database before go now, once a day at least.
     await this.sendUsage();
+    // Step 46: a deadline whose alarm was lost is caught up here. It never stops the check of the months.
+    await this.alarm().catch((e: unknown) => console.error(JSON.stringify({ event: "operations_tick_failed", error: e instanceof Error ? e.name : "unknown" })));
     const url = this.env.RECORDS_DB?.connectionString;
     const sql = url ? recordsOver(url) : undefined;
     const caseFile = sql ? postgresCaseFile(sql) : this.standInCaseFile();

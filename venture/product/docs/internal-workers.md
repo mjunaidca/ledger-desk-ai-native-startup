@@ -1,0 +1,117 @@
+# Our own company's workers: how they run, and their role contracts
+
+*Step 46, 24 December 2026. The rules and the set-up are written by Claude and describe code that is built and tested, not released. The founder chose the two workers on 25 December 2026; their contracts are at the end.*
+
+Two workers are registered: support messages and late months. **Nothing is released**, and no model has passed a test for the support messages, so until one has, every message goes to the founder unsorted.
+
+## The rules every worker of ours runs by
+
+| Rule | Where the code holds it |
+| --- | --- |
+| **Our company is a firm like any other.** Its workers exist only in that firm's own coordinator. In a customer's firm there is no such worker and no such page | `in-worker.ts`, `coordinator.ts` |
+| **The setting `COMPANY_FIRM` alone opens nothing.** Before each use, our own records must agree: the founder marked the firm as a rehearsal, as the database's owner, and it has no clients. And it must be the firm our workers started in. A customer's ID there gives that customer nothing. If the database is down, a firm that passed in the last day stays ours | `ours.ts`, `coordinator.ts` |
+| **A wrong, changed or lost setting is told.** The workers stop, open cases stay where they are, and the founder gets one message a day that says why | `ours.ts` |
+| **No key to a customer's work.** A contract that names any tool of the close worker is refused | `contract.ts` |
+| **The worker only asks; the contract decides.** An action outside it, wrong details or an answer that can't be read is never done, and goes to a person | `contract.ts` |
+| **What needs a yes gets one yes**, with a passkey, for the exact details shown. Time never counts as a yes, and an AI can't give one | `desk.ts`, `api/operations.ts` |
+| **Nothing is done twice.** The start is kept before the action. If nobody knows how it ended, it is not tried again and a person looks | `desk.ts` |
+| **Every case reaches a person.** The first role hears at once. If nobody answers in the stated time, the second hears. After that, each hears again once a day until someone answers. **Where the second is the AI**, the first person is reminded twice, then the daily line names the case, and it comes by itself once a week | `desk.ts` |
+| **A role that can't be reached is not waited for.** No address: the worker takes no work. A refused message: tried again, and the second role hears at half the time. Nobody knows whether it arrived: the second hears at once | `desk.ts` |
+| **The AI second person can remind and pause, and nothing else.** It has no role on the platform, so it can't approve, refuse or close a case. It pauses a worker only when that worker went wrong and nobody looked in time. A person's answer to that case ends the pause; a pause that a person made is never lifted by it | `desk.ts` |
+| **A paused worker hides nothing.** What it can't take goes to the founder as it is, and what our own words call severity 1 stays severity 1. No model is asked while it is paused | `support.ts`, `late-months.ts`, `desk.ts` |
+| **Not too many messages.** At most five about cases in an hour, then one that says there are more on the page. **Severity 1 is never only on the page:** past the five, one message names every such case | `desk.ts` |
+| **A message is not lost, and doesn't repeat for ever.** Each is kept before it is sent. If nobody knows whether it arrived, it comes once more. A repeated case says "Reminder"; the daily line and the messages about more cases say that an earlier one may not have arrived | `notes.ts`, `desk.ts` |
+| **Silence means something is wrong.** One line every day after 03:00 UTC, also when nothing happened, with the last time each worker could look | `desk.ts`, `look.ts` |
+| **It wakes itself.** Our own firm's object looks for new work every half hour. The daily check at 03:00 UTC starts it, and starts it again if a wake-up was lost | `look.ts`, `coordinator.ts` |
+| **Pausing holds it.** The stop switch or a pause holds every action. A yes that couldn't be used for a day becomes a new case | `desk.ts` |
+| **Messages carry our own words only**: a case number, the reason, the time and a link. Never what a customer or the worker wrote | `desk.ts` |
+
+## Who can be named
+
+By role, never by name. The role is read from our own firm's records on each answer.
+
+| Role in a contract | Role in our firm on the platform | Address (a secret) | Today |
+| --- | --- | --- | --- |
+| `founder` | Owner. May answer every case | `BRIEF_TELEGRAM_CHAT`, as for the weekly brief | One person |
+| `assistant` | **None.** It is code of ours, not a member, and only ever second | None | The founder's choice, 25 December 2026. Fixed rules, no model |
+| `helper` | Viewer, the least a member can be | `COMPANY_HELPER_CHAT` | Nobody. Kept for the day there is a second person |
+| `expert` | Reviewer | `COMPANY_EXPERT_CHAT` | The expert on the bookkeeping rules; not asked about this |
+
+**A person always hears first**, and one chat can't stand for two people. Until 25 December 2026 the code asked for two people. The founder chose an AI as the second, after hearing the argument against it. So every case that needs a person waits for one person. The runbook still asks for a second human before the first real firm.
+
+## Setting it up (not done; each line needs the founder)
+
+1. Open our own firm on staging through sign-in, like any firm, and mark it as a rehearsal (`scripts/founder-marks.sh`), so that it is in no number. Give it no clients, not even the sample one: with a client, or without the mark, the workers stay off.
+2. Check that `BRIEF_TELEGRAM_CHAT` is set, as for the weekly brief. The founder is the only person in both contracts.
+3. Set the secret `COMPANY_FIRM` (our firm's ID). `COMPANY_HELPER_CHAT` and `COMPANY_EXPERT_CHAT` stay unset until a contract names those people.
+4. Release to staging, try one made-up case of each kind, then production.
+
+**To turn it off:** remove `COMPANY_FIRM`, deploy, and delete `operations/our-firm` from the private file store. Then no firm is ours, and open cases stay where they are, unanswered. If the setting goes but that file stays, the founder is told every day that the workers are off, because a lost setting looks the same.
+
+**To move them to another firm:** answer every open case, change `COMPANY_FIRM`, and delete `operations/our-firm` from the private file store. Until that is deleted, the new firm gets nothing. The new firm's workers look a week back, so messages of the last week come again there as new cases.
+
+**What it can't do:** if Cloudflare or Telegram is down, nobody hears. The next daily run (03:00 UTC) catches up on a lost wake-up. Nothing outside checks that this ran: the founder has to notice that the daily line didn't come.
+
+## What a contract must say
+
+One frame for each worker. The code refuses it if a name is used twice, a path starts with the AI or goes to the same role twice, a time is missing or over a week, or an action has no code.
+
+| Part | The question it answers |
+| --- | --- |
+| Its job | In one line, what is it for? |
+| What it may read | Which records, and which fields? What must it never see? |
+| May do alone | Which actions need nobody? |
+| Must ask first | Which actions need a yes? From whom, within how many minutes, and who is next? |
+| Must hand over | Which situations go to a person? To whom, how fast, and who is next? |
+| Everything else | Who hears about anything not written here, and how fast? |
+
+*The founder chose the two workers, the reasons and the AI as second person on 25 December 2026. The lines below are worded by Claude from those picks and from the founder's own [bug triage](../../docs/operations/bug-triage.md). The founder read them, the severity 1 line changed after Codex's review included, and confirmed both on 25 December 2026: "contracts ok". The code holds the same lines, and that is what runs.*
+
+### Worker 1: support messages (`support_sort`)
+
+- **Its job:** read each message from the support page, say how serious it is, and make sure a serious one reaches the founder.
+- **What it may read:** the text of the message, after the check that hides personal details. Never who sent it, the firm's name, a book or a month.
+- **May do alone:** file a message as severity 3 or 4, with one word for what it is about. The founder sees the list on `/operations`.
+- **Must ask first:** nothing, because it has no other action. It can't answer anyone.
+- **Must hand over:** each goes to the founder at once. The time is how long the founder has before the AI reminds them. Severity 1 says URGENT, and when many come in one hour, one message names each of them.
+
+| Situation | Reminder after |
+| --- | --- |
+| Severity 1 | 60 minutes |
+| Severity 2 | 4 hours |
+| It can't sort the message, or the message tells the reader what to do | 4 hours |
+
+- **Everything else:** the founder, reminder after 60 minutes. If nobody has looked by then, the worker is paused.
+
+**Two rules before any model is asked.** Words such as "wrong", "twice", "another firm" or "not approved" make a message severity 1. And if the model or the privacy check is down for an hour, the founder gets the message unsorted.
+
+### Worker 2: late months (`late_months`)
+
+- **Its job:** notice every month that is late, stopped or with an unknown outcome, in any firm, and tell the founder.
+- **What it may read:** a job number, the month's state, and which of our own fixed sentences the reason begins with. Never a firm's or client's name, an amount or a person's words. Its code reads the months of every firm, as the status page does, and passes on only that.
+- **May do alone:** note a month that the firm itself stopped (stop switch, pause, budget used up).
+- **Must ask first:** nothing, because it has no other action. It can't restart or end a month, or tell a firm.
+- **Must hand over:** each goes to the founder at once.
+
+| Situation | Reminder after |
+| --- | --- |
+| An entry was sent and nobody knows whether it arrived | 30 minutes |
+| A month is late: started 30 minutes ago and not with a person | 60 minutes |
+| A month was not prepared | 60 minutes |
+| A month stopped for another reason | 60 minutes |
+
+- **Everything else:** the founder, reminder after 60 minutes, and then the worker is paused.
+
+It decides by rule. No model is asked, because the month's state already says which case it is.
+
+## How it is tested
+
+`test/operations/` runs a made-up operation (watering office plants) from recorded answers, so the shared rules are proved apart from the real two. Each of the two has its own tests from recorded answers, and both run through a simulation of five made-up days (`five-days.test.ts`). It is a test, not the week away. `test/cross-tenant/our-company.node.ts` signs in to a real Postgres as our Worker with our own firm set, and finds no customer's row in any table that holds a firm's rows. Two more tests there read customers' months from a real Postgres: they show all that the late month worker learns about them, and that a stopped month's case text never leaves the database. **A recorded answer proves what our code does with it, not that a model sorts well.** That needs a paid test, which has not been run.
+
+## Assumed by Claude
+
+- The helper is a viewer and the expert a reviewer, because those roles exist and give the least.
+- The times inside the code (5 minutes for something cut off, a look every half hour, five messages an hour, two reminders) are Claude's choices, not the founder's.
+- The rehearsal mark stands for "not a customer". So on production our own firm has to carry it too.
+- "An AI" as the second person is read as fixed rules, not a model: a reminder has to come also when the model is down.
+- Telegram, because the founder chose it for the weekly brief.

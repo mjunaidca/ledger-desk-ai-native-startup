@@ -946,3 +946,23 @@ Claude's view, from this step's files and messages; not confirmed by me yet. Not
 **In my words** (chosen from options Claude offered)**:** Before this step I believed what we built was special. Now I ask what a rival couldn't copy, and today the answer is nothing yet.
 
 Assumed by Claude: the "Before" column is the state at `d645ba7`.
+
+## Step 46: The Company Runs on Workers (24 December 2026, still open)
+
+Claude's view, from this step's files and messages.
+
+| | Before | After |
+| --- | --- | --- |
+| What stalls if the founder is gone for a week | Known in pieces, from the audit and the runbook | One ranked map, with the cost today and with one firm |
+| Who the workers work for | Customers' firms only | Two also work for our own company: one sorts support messages, one watches for late months |
+| How a message on the support form is noticed | Someone runs a script to look | Once released: within half an hour, and a serious one goes to the founder's phone |
+| What happens when nobody answers | Nothing | An AI reminds, and pauses a worker that went wrong. It can't approve |
+| How we know that a quiet week is really quiet | We don't | One line every day, also when nothing happened |
+
+**Not changed yet:** nothing is released, no model has been tried on the support messages, every hard case still waits for one person, and the week away (11 to 15 January 2027) has not happened.
+
+**In one line (Claude):** the company can now notice without the founder, but it can't yet decide without them.
+
+**In my words:**
+
+Assumed by Claude: the "Before" column is the state after step 43.

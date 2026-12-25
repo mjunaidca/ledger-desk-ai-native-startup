@@ -56,6 +56,8 @@ import type { AccountBalance, Caller } from "./dsor/types";
 import { billingApi } from "./api/billing";
 import { lessonsApi } from "./api/lessons";
 import { skillsApi } from "./api/skills";
+import { operationsApi } from "./api/operations";
+import { isOurFirm } from "./operations/in-worker";
 import { billingOn, mayBill } from "./billing/in-worker";
 import { billingStore } from "./billing/store";
 import { companyApi } from "./api/company";
@@ -440,6 +442,8 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
           now: () => new Date(),
         });
         // Step 39: the owner approves the firm's skills and chooses who may connect an AI app.
+        // Step 46: our own company's cases, for our own firm's people only.
+        const operations = operationsApi({ origin, caller, stepUp, isOurFirm: async (firmId) => isOurFirm(env, firmId) && (await coordinator(firmId).operationOurs(firmId)).ok, desk: (firmId) => ({ cases: () => coordinator(firmId).operationCases(firmId), filed: () => coordinator(firmId).operationFiled(firmId), answer: (userId, n, answer) => coordinator(firmId).operationAnswer(firmId, userId, n, answer) }) });
         const skills = skillsApi({ origin, caller, store: skillStore(records), stepUp, clients: async (firmId, userId, all) => (all ? (await records.tx(firmId, (q) => q("SELECT client_id FROM door_clients WHERE firm_id = $1 ORDER BY client_id", [firmId]))).map((r) => String(r.client_id)) : store.clientsOf(firmId, userId)) });
         // Step 44: a reviewer approves the lessons the worker proposed, and says which release of them the firm's jobs get.
         const lessonsPage = lessonsApi({ origin, caller, clientsOf: (firmId, userId) => store.clientsOf(firmId, userId), confirmedKeys: (firmId, userId) => confirmedPasskeys(auth, firmId, userId), stepUp, signOff: async (headers, o) => {
@@ -447,7 +451,7 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
           if (!session) throw new Error("SIGNOFF_NOBODY: there is no session.");
           return signOff((text, params) => authDb.query(text, params), { sessionId: session, ...o });
         }, ...lessonsFor(env, records, (firmId) => coordinator(firmId)) });
-        const allApi: Handler = { handle: async (request) => (await software.handle(request)) ?? (await company.handle(request)) ?? (await controls.handle(request)) ?? (await billing.handle(request)) ?? (await skills.handle(request)) ?? (await lessonsPage.handle(request)) ?? api.handle(request) };
+        const allApi: Handler = { handle: async (request) => (await software.handle(request)) ?? (await company.handle(request)) ?? (await controls.handle(request)) ?? (await billing.handle(request)) ?? (await skills.handle(request)) ?? (await lessonsPage.handle(request)) ?? (await operations.handle(request)) ?? api.handle(request) };
 
         let routes: Handler | undefined;
         if (on.whatsapp || on.telegram) {

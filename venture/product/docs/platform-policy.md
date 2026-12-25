@@ -25,6 +25,8 @@ One worker, the **close worker**, and one rulebook. It holds fewer keys when it 
 
 **Everywhere**: a tool outside the list is not shown to the worker, and is refused in code if it is called anyway. A person's role is still checked on every call (`src/auth/roles.ts`); the worker's list never gives a person more than their role does.
 
+**Our own company's workers** (step 46) are other workers, with other keys: none of the tools above. They exist only in our own firm, and each has its own role contract in `internal-workers.md`. Two are registered, support messages and late months, and neither is released. The kind of work `sort_support` has no model yet: none has been tested for it.
+
 ## 2. The data stamps
 
 | Stamp | What it covers |

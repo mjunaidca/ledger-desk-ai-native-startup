@@ -44,6 +44,11 @@ interface LedgerDeskEnv {
   BRIEF_TELEGRAM_CHAT?: string;
   /** Step 42: "production" only there. Anywhere else the brief says that its firms are made up. */
   BRIEF_FROM?: string;
+  /** Step 46: the firm ID of our own company, whose workers do our own work (src/operations/). Without it there are none. */
+  COMPANY_FIRM?: string;
+  /** Step 46: the helper's and the expert's chats with the bot, Worker secrets. The founder's is BRIEF_TELEGRAM_CHAT. */
+  COMPANY_HELPER_CHAT?: string;
+  COMPANY_EXPERT_CHAT?: string;
   /** Where every received file is kept as evidence (R2). */
   EVIDENCE?: R2Bucket;
   /** Workers AI, for a voice note's words (Whisper). */

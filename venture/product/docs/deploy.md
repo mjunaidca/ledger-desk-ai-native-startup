@@ -122,6 +122,10 @@ Production has no Telegram or WhatsApp yet: without their secrets those doors st
 - It needs its database part first (section 2). Without the part, the run fails, and on a Monday the founder gets a line saying so.
 - **To stop it:** remove `BRIEF_TELEGRAM_CHAT` and deploy. The other daily jobs go on.
 
+### Our own company's workers (step 46)
+
+Three secrets, none set anywhere: `COMPANY_FIRM`, which turns them on for a firm that our own records say is ours, and `COMPANY_HELPER_CHAT` and `COMPANY_EXPERT_CHAT`, which no contract needs today. Without `COMPANY_FIRM` there are no such workers. The set-up, and how to turn it off, are in [internal-workers.md](internal-workers.md).
+
 ### Billing's settings (step 37)
 
 `BILLING` is `on` or `off`; nothing set means off, and any other word is an error. `on` also needs two secrets, `STRIPE_SECRET_KEY` (a **test** key; a live one is refused) and `STRIPE_WEBHOOK_SECRET`. Without the key no new month starts. Billing is not switched on anywhere yet. The steps for getting Stripe's own test message to staging, not run yet, are in [`step-37-get-paid/evidence/webhook/README.md`](../../../step-37-get-paid/evidence/webhook/README.md) (pointer added 25 December 2026).

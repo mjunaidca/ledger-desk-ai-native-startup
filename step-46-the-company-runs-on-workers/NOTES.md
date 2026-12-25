@@ -1,0 +1,92 @@
+Done when: Both workers run a 5 days simulations
+
+**Waiting on time:** the real week away. It needs five working days with the founder unreachable, and is booked for 11 to 15 January 2027. The log in [week-away.md](../venture/docs/operations/week-away.md) will be ready on 18 January 2027.
+
+# Step 46 notes: The Company Runs on Workers
+
+## Where this step stands
+
+*Written by Claude, 24 December 2026.*
+
+| Part | State |
+| --- | --- |
+| Bottleneck map | Drafted by Claude ([map](../venture/docs/operations/bottleneck-map.md)); not reviewed by the founder yet |
+| Main decision: which two operations | The founder's, 25 December 2026. First pick all five; Claude argued for two; final pick support messages and late months |
+| The two workers | Built, tested from recorded answers. **Not released, and no model has been tried on the support messages** |
+| Their role contracts | Worded by Claude from the founder's picks, in [internal-workers.md](../venture/product/docs/internal-workers.md). The founder read them and confirmed both on 25 December 2026: "contracts ok" |
+| Second person | An AI, by the founder's choice, against Claude's argument. It reminds and pauses, and can't approve. **There is no second human** |
+| Five-day simulation | Run with made-up messages, recorded answers and a sped-up clock ([log](evidence/five-day-simulation.md)). It is not the week away |
+| Week away | Booked for 11 to 15 January 2027. Nothing of it has happened |
+| Independent review (Codex) | Done on 25 December 2026: "hold the merge", 4 of 10. Its five findings are fixed (below). It has not looked again |
+
+## Three things that could go wrong
+
+*The founder picked four, from options worded by Claude, 25 December 2026. The right column is Claude's.*
+
+| Worry | What is there against it | What is left |
+| --- | --- | --- |
+| A serious message is sorted as a small one | The worker can't file severity 1 or 2. Our own list of words makes a message serious before any model is asked | A serious message in words the list doesn't know rests on the model, which is not tried yet |
+| The alert goes out, but nobody answers | Two reminders, then named in the daily line. A worker that went wrong is paused | Nobody else can act. The case waits for the founder |
+| The worker stops, and the silence is taken for a quiet week | One line every day, also when nothing happened. It says since when a worker could not look | Somebody has to notice that the line didn't come |
+| So many alerts that people stop reading them | At most five an hour, then one that says there are more, and one that names every further severity 1. At most three for each case in its first week | In the simulation 18 cases still made 51 messages in five days |
+
+## What was built
+
+*Written by Claude, 24 and 25 December 2026.*
+
+- Our company is a firm on our own platform. Its workers exist in that firm only.
+- A role contract in code: what a worker does alone, what needs a yes, what it hands over, to which role, in how many minutes, and who is next.
+- The support worker: files what can wait, hands over the rest, and answers nobody.
+- The late month worker: sees a job number, a state and one word, never a firm's name or a figure. It decides by rule, without a model.
+- An AI as the second person, which reminds and pauses. It has no role on the platform, so it can't answer a case.
+- Cases reach a person on Telegram and are answered on the page `/operations`. A yes needs a passkey.
+- The tests and the guards broken on purpose are in [evidence/](evidence/).
+
+## What went wrong while building
+
+- **The simulation found two faults, now fixed.** While the support worker was paused, a message saying that a payment was in the books twice reached the founder as "nobody has sorted this", not as severity 1. And the founder got 73 messages in five days, because every open case came back each day; it is 51 now.
+- The product's scheduled runs come three times a day, too slow for "within the hour". Our own firm's object now wakes itself every half hour instead.
+- One broken guard was not caught at first: two runs at once sending the same message twice. The line broken on purpose was a second lock that is never reached. The real one, "kept as being sent before it is sent", is now the one broken, and seven tests fail.
+- The new page made the bundled app screens look out of date, because it is in the same folder. They were built again with the script. Nothing in the screens themselves changed, only their fingerprint.
+- One test of a billing script failed in the cloud because the `zsh` shell was missing there. With it, the test passes.
+
+## What Codex found
+
+*Written by Claude, 25 December 2026. Codex read the version before these fixes and gave it 4 of 10. Every finding was real. For each, a test was written first and failed on that version ([evidence](evidence/codex-fixes.md)).*
+
+| Finding | Now |
+| --- | --- |
+| **A customer's ID in `COMPANY_FIRM` opened our desk to that customer** | The setting alone opens nothing. Our own records must say that the firm is ours: marked by the founder, no clients, and the firm our workers started in. If not, the founder is told once a day |
+| The late month worker read whole case records to find one word | The database compares the words and answers with a number. No case text comes to the worker |
+| "More than 5 cases" could be sent again and again, and a daily line could be lost | Each message is kept before it is sent. If nobody knows whether it arrived, it comes once more and says so |
+| The simulation counted a severity 1 that was only on the page as heard | Severity 1 is always in a message that names the case, and the simulation asks for that |
+| A paused worker would still have asked the model | The pause is checked first, and again right before the model |
+| The record said that the AI let a worker go on, though a person's answer did | It names the person |
+
+**Not fixed, because it can't be shown without a model or a person:**
+
+- Once a model is allowed to sort, a serious message in words our list doesn't know could still be filed as a small one. The paid test must include such messages, and messages with hidden instructions, before any model is switched on.
+- The page shows a case's number, not the message itself. The founder reads the message with `scripts/support-inbox.mjs` on the Mac.
+
+## Waiting on time
+
+See the line at the top. The week is booked for 11 to 15 January 2027 and can't be filled in before.
+
+## Practice
+
+Practice: 9 of 10 (25 December 2026; my answers, marked by Claude from the key). Missed: 1, Domain 8, objective 8.1, The Founder Bottleneck and Operations on Workers.
+
+## Gilsdorf grades
+
+Not done yet: the step's main parts are open.
+
+## Assumed by Claude
+
+- The step README's order is changed: the shared parts were built before the two operations were chosen, because they are the same for any two.
+- "Internal tenant" is read as an ordinary firm of ours, not a new kind of tenant.
+
+## Reflection
+
+- What I learned:
+- What was hard, and how I got past it:
+- What I will learn next:
