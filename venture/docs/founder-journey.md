@@ -825,18 +825,18 @@ Assumed by Claude: the "Before" column is the state at `67a2ea5`.
 
 ## Step 40: Plugins and the directories (24 December 2026)
 
-Claude's view, from this step's files and messages; not confirmed by me yet. On staging since 24 December 2026, not on production and not submitted.
+Claude's view, from this step's files and messages; confirmed by me on 25 December 2026. On staging and production since 24 December 2026, and submitted to Claude's directory on 25 December.
 
 | | Before | After |
 | --- | --- | --- |
-| How a new firm gets in | Only a firm we named, or an invitation | On staging, anyone may open one firm and try the made-up client |
+| How a new firm gets in | Only a firm we named, or an invitation | Anyone may open one firm and try the made-up client |
 | Who may bring in real books | Any firm we let in | Only a firm we approved by its ID |
 | How a person learns the product | We show them | A setup skill in Claude walks them through a made-up month |
 | What an unpaid firm gets | No new month, but entries could still be drafted | Neither, once billing is on |
 | Pages a stranger can read | The sign-in page | How it works, support, privacy and terms |
 | How a stranger reaches us | No way | A form on the support page, with no account |
 
-**Not changed yet:** no directory has our submission, no real firm has tried it, and billing is off on production.
+**Not changed yet:** Claude's directory hasn't approved us, ChatGPT doesn't have our submission, no real firm has tried it, and billing is off on production.
 
 **In one line (Claude):** packaging was the small part; letting strangers in safely was the work.
 

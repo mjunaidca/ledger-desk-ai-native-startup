@@ -1,12 +1,12 @@
 # Setting up Ledger Desk in a firm
 
-*Drafted by Claude, 24 December 2026, not yet confirmed by the founder. **Partly walked through on staging with made-up firms on 24 December 2026; see the end.** The hosts' steps come from their help pages, opened that day: [Claude custom connectors](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp), [Claude Code plugins](https://code.claude.com/docs/en/discover-plugins.md), [ChatGPT admin controls](https://help.openai.com/en/articles/11509118-admin-controls-security-and-compliance-in-apps-enterprise-edu-and-business).*
+*Drafted by Claude, confirmed by me on 25 December 2026. **Partly walked through on staging with made-up firms on 24 December 2026; see the end.** The hosts' steps come from their help pages, opened that day: [Claude custom connectors](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp), [Claude Code plugins](https://code.claude.com/docs/en/discover-plugins.md), [ChatGPT admin controls](https://help.openai.com/en/articles/11509118-admin-controls-security-and-compliance-in-apps-enterprise-edu-and-business).*
 
 Our own steps for a pilot firm (contract, permission, first month) are in [onboarding.md](onboarding.md). This page is about the AI app.
 
 ## 1. The firm opens its account
 
-1. The owner opens `https://ledger-desk-prod.mr-junaid-ca.workers.dev/sign-in`, creates an account and names the firm. *(Works for strangers only once open sign-up is switched on.)*
+1. The owner opens `https://ledger-desk-prod.mr-junaid-ca.workers.dev/sign-in`, creates an account and names the firm. *(Open to strangers since 24 December 2026.)*
 2. The owner adds a passkey, then invites the others and sends each their link.
 3. The firm starts with the made-up client. Real books open after we approve the firm.
 
