@@ -44,7 +44,7 @@ What it also showed:
 
 The first two are fixed in the separate change that follows this step, and the last one in the new design. The other two are open.
 
-After the approval, the posted entry, the spending and the trial's count were not read from the database for this page. The pictures show only that the page took the decision and that the entry no longer waits.
+Staging's own records were read afterwards (`approval-records.md`). The entry was approved by the founder's account and posted once. The month is in the trial but isn't counted yet, because it isn't finished, so the trial compares 0 months with 0. The record of an entry's approval doesn't name the passkey. That it was touched rests on the code, which runs an approval only after a checked touch, and on the founder's account of it. The lesson's approval does name it.
 
 ## Assumed by Claude
 
