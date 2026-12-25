@@ -11,7 +11,7 @@
 <header><a href="/how-it-works"><strong>Ledger Desk</strong></a> <a href="/support">Support</a> <a href="/sign-in">Sign in</a></header>
 <main>
 <h1>Privacy notice</h1>
-<p><em>Last changed 24 December 2026.</em></p>
+<p><em>Last changed 25 December 2026.</em></p>
 <p>This notice is for people who open an account and try Ledger Desk with the made-up client. A firm that wants to bring in real books gets a fuller notice first.</p>
 <p><strong>Please use made-up details only until we have approved your firm.</strong></p>
 <h2>What we collect, and why</h2>
@@ -30,7 +30,7 @@
 <p>Ledger Desk keeps what your reviewers answer when they correct a line. From those answers it can propose a short lesson for that client. A lesson is used only after a person at your firm approves it, only for that client, and never for another firm.</p>
 <h2>Who else handles it</h2>
 <ul>
-<li><strong>Cloudflare</strong> runs the service and keeps its files, conversations and logs. It also runs two AI models for us: one turns a voice note into words, and one lets documents, our rules and a client's lessons be searched by meaning. Every request to Claude and to these two models passes through Cloudflare's AI Gateway, which is set to keep no copy of the words. A third model looks for personal details to hide. It runs inside our own service on Cloudflare, not through that gateway, and it misses some.</li>
+<li><strong>Cloudflare</strong> runs the service and keeps its files, conversations and logs. It also runs two AI models for us: one turns a voice note into words, and one lets documents, our rules and a client's lessons be searched by meaning. That second one reads the words of a document, of a question you type in the search, and of a bank line when the client has lessons. We look for phones, emails, addresses and account numbers and hide them first. Names stay in a question you type. Every request to Claude and to these two models passes through Cloudflare's AI Gateway, which is set to keep no copy of the words. A third model looks for personal details to hide. It runs inside our own service on Cloudflare, not through that gateway, and it misses some.</li>
 <li><strong>Neon</strong> runs the database.</li>
 <li><strong>Anthropic</strong> provides the Claude models that read and draft, through our own account and Cloudflare's AI Gateway.</li>
 <li><strong>Anthropic (Claude) or OpenAI (ChatGPT)</strong>, when you use Ledger Desk inside their app. What our tools return is shown there and kept under your own account and settings with them.</li>

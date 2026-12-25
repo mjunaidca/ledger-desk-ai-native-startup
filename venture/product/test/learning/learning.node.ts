@@ -8,6 +8,7 @@ import { runGate, type GateDeps } from "../../src/learning/gate";
 import { approveLesson, revokeLesson } from "./as-person";
 import { type Clean, cleaner } from "../../src/privacy/clean";
 import { findLessons, suggest } from "../../src/learning/memory";
+import { lessonLines } from "../../src/learning/page";
 import { learnThisWeek, waitingForGate } from "../../src/learning/week";
 import { matches, wordsOf } from "../../src/learning/words";
 import { PLANTED, stoppedClean, testClean } from "../privacy/kit";
@@ -385,12 +386,23 @@ describe("memory: only what passed and a reviewer of that client approved", () =
     });
     it("its pass still holds, and today's filter finds a name the older one missed", async () => {
       const { sent, approve } = watched();
-      await expect(approve(await passed(), sees)).rejects.toThrow(/LESSON_UNCLEAN/);
+      const id = await passed();
+      const line = async () => (await lessonLines(w.sql as never, A)).find((l) => l.candidateId === id)!;
+      expect((await line()).lesson).toContain("tolvane");
+      await expect(approve(id, sees)).rejects.toThrow(/LESSON_UNCLEAN/);
+      expect([sent, await count("memory")]).toEqual([[], 0]);
+      // The page no longer shows the lesson, the judge's words or a button, also when the filter changes its mind.
+      expect(await line()).toMatchObject({ state: "rejected", lesson: null, gate: { result: "rejected", judgeWhy: null, hidden: ["name: private_person"] } });
+      await expect(approve(id)).rejects.toThrow(/LESSON_NOT_PASSED/);
       expect([sent, await count("memory")]).toEqual([[], 0]);
     });
     it("the filter is down", async () => {
       const { sent, approve } = watched();
-      await expect(approve(await passed(), stoppedClean)).rejects.toThrow();
+      const id = await passed();
+      await expect(approve(id, stoppedClean)).rejects.toThrow(/LESSON_NOT_CHECKED/);
+      await addCase(w, A, "h9", "held_out", "other", "Quillmere Paper 2", null);
+      await expect(approve(id, stoppedClean)).rejects.toThrow(/LESSON_NOT_CHECKED/);
+      expect(await count("lesson_gate_reports")).toBe(1);
       expect([sent, await count("memory")]).toEqual([[], 0]);
     });
     it("it was never tested, or it is known already, also when it was taken back", async () => {

@@ -179,9 +179,9 @@ const BREAKS = [
   ["hidden: only the mark for an account number is ours", /3b: on our own code/, [[B, ' && after === "[ACCOUNT_NUMBER]"', ""]], BACK],
   ["hidden: the page doesn't pass the words on", /doesn't say in which lesson/i, [["src/learning/page.ts", " && !(r.hidden_why as string[]).length;", ";"]]],
   ["hidden: the judge's reason goes with the lesson", /doesn't say in which lesson/i, [["src/learning/page.ts", "judgeWhy: shown ? (r.judge_why as string | null) : null", "judgeWhy: r.judge_why as string | null"]]],
-  ["approve: a test that fails today sends nothing", /the test before the yes finds a name/, [["src/learning/approve.ts", 'if (result !== "passed") return false;', ""], ["src/learning/approve.ts", "if (hidden.length) throw", "if (false as boolean) throw"]], L],
-  ["approve: today's filter reads it again", /today's filter finds a name/, [["src/learning/approve.ts", "if (hidden.length) throw", "if (false as boolean) throw"]], L],
-  ["approve: with the filter down nothing is sent", /embeddings model the filter is down|the filter is down/, [["src/learning/approve.ts", '.catch(() => { throw new Error("LESSON_NOT_CHECKED: the privacy filter could not read this lesson"); })', ".catch(() => [] as string[])"]], L],
+  ["approve: a test that fails today sends nothing", /the test before the yes finds a name/, [["src/learning/approve.ts", 'if (result !== "passed") return false;', ""], ["src/learning/approve.ts", "if ((await hiddenIn(clean, lesson)).length) {", "if (false as boolean) {"]], L],
+  ["approve: today's filter reads it again", /today's filter finds a name/, [["src/learning/approve.ts", "if ((await hiddenIn(clean, lesson)).length) {", "if (false as boolean) {"]], L],
+  ["approve: with the filter down nothing is sent", /embeddings model the filter is down|the filter is down/, [["src/learning/approve.ts", 'if (!c?.ok) throw new Error("LESSON_NOT_CHECKED: the privacy filter could not read this lesson or its test cases");', "if (!c?.ok) return { ok: true as const, text };"]], L],
   ["approve: a lesson that is known is not sent again", /never tested, or it is known already/, [["src/learning/approve.ts", "c.tested && !c.known &&", "c.tested &&"]], L],
   ["approve: a lesson never tested is not sent", /never tested, or it is known already/, [["src/learning/approve.ts", "const [v] = wanted ? await", "const [v] = wanted || !c.tested ? await"]], L],
   ["hidden: only a chart code is ours", /3: only a chart code/, [[B, " && CHART_CODE.test(before)", ""]], BACK],
@@ -202,6 +202,9 @@ const BREAKS = [
   ["why: its own review minutes", /minutes not known here/, [[A, "if (a.withMinutes < r.needs) return", "if (false as boolean) return"]], API],
   ["why: the others' review minutes", /minutes not known there/, [[A, "if (b.withMinutes < r.needs) return", "if (false as boolean) return"]], API],
   ["count: not in use before the yes", /only when the list of tools/, [["src/learning/dream.ts", "TYPED_TOOLS.some((t) => t.name === countFilings.name)", "true"]], "test/learning/count-tool.node.ts"],
+  // A second reading, 25 December 2026: the page went on showing a lesson that today's filter had refused.
+  ["approve: what today's filter finds is kept as a no", /today's filter finds a name/, [["src/learning/approve.ts", "await again(true);", ""]], L],
+  ["approve: a pass that still holds is tried again then", /today's filter finds a name/, [["src/learning/gate.ts", "(had.current && !anew)", "had.current"]], L],
 ];
 
 function run(dir, file) {

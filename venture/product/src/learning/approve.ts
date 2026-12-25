@@ -25,11 +25,21 @@ export async function approveLesson(deps: ApproveDeps, books: BooksRef, o: { can
 
 /** Whether it passes today. The cases, the other lessons and the filter itself may have changed since it passed. No model is asked. */
 async function mayBeKept(deps: ApproveDeps, books: BooksRef, candidateId: string, lesson: string): Promise<boolean> {
-  const { result } = await runGate({ sql: deps.sql, clean: deps.clean, judge: () => Promise.reject(new Error("No judge is asked at an approval.")) }, books, candidateId, "approval");
+  // A filter that can't answer is said as that, wherever it is asked, and never as a fault of ours.
+  const clean: Clean = async (use, text) => {
+    const c = await deps.clean(use, text).catch(() => null);
+    if (!c?.ok) throw new Error("LESSON_NOT_CHECKED: the privacy filter could not read this lesson or its test cases");
+    return c;
+  };
+  const again = (anew: boolean) => runGate({ sql: deps.sql, clean, judge: () => Promise.reject(new Error("No judge is asked at an approval.")) }, books, candidateId, "approval", anew);
+  const { result } = await again(false);
   if (result !== "passed") return false;
   // A pass that still holds is not tried again, so the filter that read the lesson then may be an older one.
-  const hidden = await hiddenIn(deps.clean, lesson).catch(() => { throw new Error("LESSON_NOT_CHECKED: the privacy filter could not read this lesson"); });
-  if (hidden.length) throw new Error("LESSON_UNCLEAN: the privacy filter found something in this lesson");
+  if ((await hiddenIn(clean, lesson)).length) {
+    // The finding is kept as a new try, a no. From then on the page shows neither the lesson nor the judge's words about it.
+    await again(true);
+    throw new Error("LESSON_UNCLEAN: the privacy filter found something in this lesson");
+  }
   return true;
 }
 
@@ -37,4 +47,4 @@ export const revokeLesson = (deps: { sql: Pick<RecordsConnection, "ledger"> }, b
   deps.sql.ledger.tx(books, async (q) => String((await q("SELECT lesson_revoke_signed($1::uuid, $2::uuid) AS said", [o.yes, o.memoryId]))[0]!.said));
 
 // Assumed by Claude:
-// - A lesson that passed under an older filter and that today's filter would change is refused at the yes. No new report is written, so the page still offers it.
+// - A lesson that passed under an older filter and that today's filter would change is refused at the yes, and that no is final, as every no of the gate is.
