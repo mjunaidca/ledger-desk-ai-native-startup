@@ -155,6 +155,18 @@ Before Codex: about 7. After weighing its findings: real evidence 1 of 2 (the ap
 - `evidence/` in this folder: every gate run, each superseded wording of the rules, both replies from the finalist's side, the takedown test, and the first wording of the review contract.
 - `bootcamp-feedback.md`: what happened, in order.
 
+## What this step cost
+
+*(Written by Claude, 25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
+
+| What | Cost | Source |
+| --- | --- | --- |
+| Calls to AI models and other paid services | Not recorded | Nothing in this step's files gives a figure |
+| Building with Claude, and Codex's reviews | Not recorded | Done inside my subscriptions |
+| Hosting, database and GitHub | Not recorded | Not split by step |
+
+Assumed by Claude for this part: a figure the notes call "about" is kept as written, and a cost that no file records is left as "not recorded".
+
 ## Independent review (Codex, run by me on 5 December 2026 at about 11:55 UTC; this section written by Claude)
 
 Codex read 108 files, changed none, and did not rerun the builds. Its grades, beside Claude's last round:

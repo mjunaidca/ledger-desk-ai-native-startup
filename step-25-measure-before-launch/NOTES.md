@@ -107,6 +107,19 @@ From the cloud thread. My first answers as I wrote them (spelling fixed only), t
 - **Agreed:** targets fixed before any user, with students' and friends' firms counted but marked; activation is the reviewer's signature; the work happens in the first and last weeks of the month; a free pilot with a written month-two price line; usage rows and the weekly report built.
 - **Unknowns:** whether any firm says yes; whether audit season leaves CAs time before 31 Jan; whether a quiet firm means no time or no value.
 
+## What this step cost
+
+*(Written by Claude, 25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
+
+| What | Cost | Source |
+| --- | --- | --- |
+| One real month with live Claude, Made-up Test Firm 7 | $0.031783 | this step's `NOTES.md`: checked by hand call by call against the firm's own spending figure |
+| **Recorded in all** | **$0.031783** | The row above |
+| Building with Claude, and Codex's reviews | Not recorded | Done inside my subscriptions |
+| Hosting, database and GitHub | Not recorded | Not split by step |
+
+Assumed by Claude for this part: a figure the notes call "about" is kept as written, and a cost that no file records is left as "not recorded".
+
 ## Self-grade against the rubric (Claude's, 19 December 2026; Gilsdorf round 1)
 
 The Testing targets first:

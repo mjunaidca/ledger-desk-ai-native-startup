@@ -42,6 +42,19 @@ Claude Code's own cost estimate (`total_cost_usd` in each run's final `result` e
 | 1x trigger test, v4 descriptions (/tmp/step04-trigger/ r0) | 40 | 15.03 |
 | **Total** | **212** | **66.14** |
 
+## What this step cost
+
+*(Written by Claude, 25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
+
+| What | Cost | Source |
+| --- | --- | --- |
+| The 212 test runs on my Mac | $66.14 at API prices, covered by my Claude Max plan and not charged | this step's `NOTES.md`, "Spend (facts from the run logs)" |
+| Other calls to AI models and paid services | Not recorded | Nothing in this step's files gives a figure |
+| Codex's reviews | Not recorded | Done inside my subscription |
+| Hosting, database and GitHub | Not recorded | Not split by step |
+
+Assumed by Claude for this part: a figure the notes call "about" is kept as written, and a cost that no file records is left as "not recorded".
+
 ## Gilsdorf grades
 Claude's graded review is in `step-04-agent-skills/review.md`. I agree with it.
 

@@ -65,6 +65,18 @@ README testing targets: "every riskiest assumption is tested by at least one que
 
 Done since 13:05 UTC on 6 December: the rehearsal (prompt 5), the interview summary in the decision log, the practice questions. Done on 7 December after that: the Codex review, the three Gilsdorf rounds, my reflection, and this step's learn-next row. Still not done: my founder-journey line, the five "why" cells and my column in `link-check.md`. The commit and the tag are done (checklist above).
 
+## What this step cost
+
+*(Written by Claude, 25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
+
+| What | Cost | Source |
+| --- | --- | --- |
+| Calls to AI models and other paid services | Not recorded | Nothing in this step's files gives a figure |
+| Building with Claude, and Codex's reviews | Not recorded | Done inside my subscriptions |
+| Hosting, database and GitHub | Not recorded | Not split by step |
+
+Assumed by Claude for this part: a figure the notes call "about" is kept as written, and a cost that no file records is left as "not recorded".
+
 ## Interim grade against the rubric (6 December, 13:05 UTC; graded by Claude; kept as the record of where the step stood then)
 
 | Part | Then | Why |

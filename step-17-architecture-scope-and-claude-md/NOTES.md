@@ -173,6 +173,18 @@ Claude plays a partner at a firm; I answer; Claude gives feedback and never writ
 
 My reflection says I build features during engagements. Claude pointed out that this contradicts the rule I accepted in the morning and laid out two options; I chose to replace the rule ("B, replace the rule"). `venture/docs/scope.md` now has the new rule, and financial statements are refused under it as well, because there is no engagement. My reflection also says I will build slice 1 by 19 December to test in real engagements; my Done when for this step is unchanged and promises documents only, so that build belongs to step 18. `venture/docs/data-permission.md` sets two gates before any real client's data: written permission, and the deletion path built and tested.
 
+## What this step cost
+
+*(Written by Claude, 25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
+
+| What | Cost | Source |
+| --- | --- | --- |
+| Calls to AI models and other paid services | Not recorded | Nothing in this step's files gives a figure |
+| Building with Claude, and Codex's reviews | Not recorded | Done inside my subscriptions |
+| Hosting, database and GitHub | Not recorded | Not split by step |
+
+Assumed by Claude for this part: a figure the notes call "about" is kept as written, and a cost that no file records is left as "not recorded".
+
 ## Independent review and grades (12 December 2026)
 
 **Codex, read-only, graded the step 4 of 10** (pass mark 7). Its full report is in `evidence/codex-review-2026-12-12.md`. Claude then made one round of fixes and did not ask for a regrade (my time-box rule).

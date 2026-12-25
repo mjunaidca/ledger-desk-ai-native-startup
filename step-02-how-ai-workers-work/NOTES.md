@@ -36,6 +36,19 @@ My own words, rewritten after this step's run (3 December 2026). Claude joined m
 5. **An MCP server:** An MCP server ships a set of tools and can include prompts/resources as well. It is an open standard adopted by most major AI labs and shipped in agent SDKs. Now the agent loop calls the MCP server with the tool name and its input, similar to a local tool call. What it changes: the same tool can be used by Claude, ChatGPT and our own worker.
 6. **An AI Worker:** An agent loop plus governance, controls, the ability to run 24/7, well-defined scopes, memory, surviving a crash, a human reviewer, and a defined job with a cost per result. My tiny worker has controls (the 5-turn cap and the $0.05 cap) but lacks memory, surviving a crash, a reviewer, and a defined job with a cost per result.
 
+## What this step cost
+
+*(Written by Claude, 25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
+
+| What | Cost | Source |
+| --- | --- | --- |
+| One real run of the tiny worker, 2 model calls | $0.000249 | this step's `NOTES.md` and `venture/toolkit/tiny-worker/trace.json` |
+| **Recorded in all** | **$0.000249** | The row above |
+| Building with Claude, and Codex's reviews | Not recorded | Done inside my subscriptions |
+| Hosting, database and GitHub | Not recorded | Not split by step |
+
+Assumed by Claude for this part: a figure the notes call "about" is kept as written, and a cost that no file records is left as "not recorded".
+
 ## Gilsdorf grades
 
 End-of-step review, 3 December 2026. Grades out of 10: correctness / safety, isolation and privacy / clarity.

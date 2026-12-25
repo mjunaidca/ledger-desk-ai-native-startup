@@ -35,6 +35,18 @@ Missed: questions 1, 2, 8 and 9, all Domain 2, Idea Validation and Customer Disc
 
 **My Done when, checked against the files (Claude):** met in structure (three versions, two final statements with all four parts, three assumptions each with what must be true, a last-time question and a kill rule). Its owner figures differ from version 3; the note under it explains why.
 
+## What this step cost
+
+*(Written by Claude, 25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
+
+| What | Cost | Source |
+| --- | --- | --- |
+| Calls to AI models and other paid services | Not recorded | Nothing in this step's files gives a figure |
+| Building with Claude, and Codex's reviews | Not recorded | Done inside my subscriptions |
+| Hosting, database and GitHub | Not recorded | Not split by step |
+
+Assumed by Claude for this part: a figure the notes call "about" is kept as written, and a cost that no file records is left as "not recorded".
+
 ## Gilsdorf rounds (Claude's grades, 17:17 UTC; not mine)
 
 | Round | Correctness | Safety and privacy | Clarity | What changed after it |

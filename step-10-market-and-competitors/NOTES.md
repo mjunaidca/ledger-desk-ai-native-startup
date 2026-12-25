@@ -57,6 +57,18 @@ Missed: questions 2 and 4, Domain 2, Idea Validation and Customer Discovery (2.3
 
 *Note by Claude: Census code 238220 counts plumbing-only firms too; they are not HVAC firms today, so they make the beachhead count bigger than it is. Step 11 records, for each firm on the outreach list, whether it does HVAC. Deviations 2, 4 and 5 are not covered by my paragraph; their facts are listed above.*
 
+## What this step cost
+
+*(Written by Claude, 25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
+
+| What | Cost | Source |
+| --- | --- | --- |
+| Calls to AI models and other paid services | Not recorded | Nothing in this step's files gives a figure |
+| Building with Claude, and Codex's reviews | Not recorded | Done inside my subscriptions |
+| Hosting, database and GitHub | Not recorded | Not split by step |
+
+Assumed by Claude for this part: a figure the notes call "about" is kept as written, and a cost that no file records is left as "not recorded".
+
 ## Gilsdorf rounds (Claude's grades, 22:35 UTC; not mine)
 
 | Round | Correctness | Safety and privacy | Clarity | What changed |

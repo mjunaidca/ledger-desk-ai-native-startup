@@ -49,6 +49,19 @@ Written by Claude from this step's files and runs, 23 December 2026. **Billing i
 
 Run one real bill through Stripe's test mode in the first hour. We tested against a stand-in for Stripe all day and learned only at the end that it matched.
 
+## What this step cost
+
+*(Written by Claude, 25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
+
+| What | Cost | Source |
+| --- | --- | --- |
+| The whole billing flow | No real money moved: Stripe's test mode and a test card | this step's `NOTES.md` |
+| Other calls to AI models and paid services | Not recorded | Nothing in this step's files gives a figure |
+| Building with Claude, and Codex's reviews | Not recorded | Done inside my subscriptions |
+| Hosting, database and GitHub | Not recorded | Not split by step |
+
+Assumed by Claude for this part: a figure the notes call "about" is kept as written, and a cost that no file records is left as "not recorded".
+
 ## Self-grade against the rubric (by Claude, before the close)
 
 | Rubric line | Points | Evidence, and what is missing |

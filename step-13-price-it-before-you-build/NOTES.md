@@ -48,6 +48,18 @@ I made the decisions; Claude researched, built and checked as my developer, and 
   - Both are private to me.
 - **Checks.** Tests were written first and every guard was broken on purpose: 201 tests pass in the cost model and 96 in the pages. Codex reviewed the step and the pages.
 
+## What this step cost
+
+*(Written by Claude, 25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
+
+| What | Cost | Source |
+| --- | --- | --- |
+| Calls to AI models and other paid services | Not recorded | Nothing in this step's files gives a figure |
+| Building with Claude, and Codex's reviews | Not recorded | Done inside my subscriptions |
+| Hosting, database and GitHub | Not recorded | Not split by step |
+
+Assumed by Claude for this part: a figure the notes call "about" is kept as written, and a cost that no file records is left as "not recorded".
+
 ## Gilsdorf grades (Claude's, 7 December 2026, after the Codex fixes)
 
 | Rubric line | Grade | Evidence |

@@ -59,6 +59,19 @@ My answer: all of them (a password alone at sign-in, no incident plan, no SOC 2 
 
 Claude's order, a guess with no buyer behind it: the password first, because every questionnaire asks and it is quick to fix; then the incident plan, which costs only writing; then the export button; then the outside examination, the dearest and slowest.
 
+## What this step cost
+
+*(Written by Claude, 25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
+
+| What | Cost | Source |
+| --- | --- | --- |
+| Claude, for the month | $0.03 | this step's `NOTES.md`, grade table |
+| **Recorded in all** | **$0.03** | The row above |
+| Building with Claude, and Codex's reviews | Not recorded | Done inside my subscriptions |
+| Hosting, database and GitHub | Not recorded | Not split by step |
+
+Assumed by Claude for this part: a figure the notes call "about" is kept as written, and a cost that no file records is left as "not recorded".
+
 ## Closing interview
 
 1. **What this solves for a firm:** it can answer "who touched our client's data, and who can reach it?" without asking us.

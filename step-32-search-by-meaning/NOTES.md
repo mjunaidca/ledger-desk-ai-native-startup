@@ -100,6 +100,23 @@ The step also asks for an index on the embeddings. There is no approximate one: 
 
 **The three biggest unknowns:** whether firms have written policies; how it scores on a real firm's questions; whether people read the quoted line before relying on it.
 
+## What this step cost
+
+*(Written by Claude, 25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
+
+| What | Cost | Source |
+| --- | --- | --- |
+| Second score, 23 calls | $0.0023 | this step's `NOTES.md` |
+| Third score, 20 fresh questions | $0.0021 | this step's `NOTES.md` |
+| Tool choice, first run with nine tools | $0.2498 | `evidence/tool-choice-first-run.txt` |
+| Tool choice, second run | $0.2534 | this step's `NOTES.md` |
+| Hidden instructions with the real models | $0.0021 | `evidence/hidden-instructions-second-check.txt` |
+| **Recorded in all** | **$0.51** | The sum of the rows above |
+| Building with Claude, and Codex's reviews | Not recorded | Done inside my subscriptions |
+| Hosting, database and GitHub | Not recorded | Not split by step |
+
+Assumed by Claude for this part: a figure the notes call "about" is kept as written, and a cost that no file records is left as "not recorded".
+
 ## Gilsdorf grades (graded by Claude against the rubric, 23 December 2026)
 
 | Rubric line | Points | Evidence, and what is missing |

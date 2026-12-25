@@ -207,6 +207,23 @@ Defences 1, 2 and 3 were linked on 25 December 2026, each at the top of its step
 | Staging from my own network | Before it worked, my Chrome got "connection reset" on every staging page for about 30 minutes, while the same pages loaded from Claude's cloud (03:44 and 03:45 UTC). Cause not found; it cleared on its own | This row |
 | The two files with hidden instructions sent to the staging bot from a real phone | **Not done yet.** Staging has had phone messages on one day only, 14 December 2026 (16 Telegram messages in step 20: ordinary receipts, a voice note and a PDF). Neither test file has reached it (checked by fingerprint and by name, read-only, 19 December 2026). Both files are tested at every door without a phone (F-07, `venture/product/test/hidden-instructions.test.ts`) | Before step 26 |
 
+## What this step cost
+
+*(Written by Claude, 25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
+
+| What | Cost | Source |
+| --- | --- | --- |
+| Staging run, Made-up Test Firm 3 | $0.031426 | `evidence/staging-deploy/e2e-2026-12-18-firm3.txt`, as this step's `NOTES.md` gives it |
+| Staging run, Made-up Test Firm 4 | $0.031902 | `evidence/staging-deploy/e2e-2026-12-18-firm4.txt` |
+| Staging run, Made-up Test Firm 5 | $0.031889 | `evidence/staging-deploy/e2e-2026-12-18-firm5.txt` |
+| The solo month, Made-up Solo Firm 1 | $0.030951 | `evidence/staging-deploy/solo-2026-12-18.txt` |
+| **Recorded in all** | **$0.13** | The sum of the rows above |
+| Three earlier staging runs that day | Not recorded: they ran before the spending read existed | this step's `NOTES.md` |
+| Building with Claude, and Codex's reviews | Not recorded | Done inside my subscriptions |
+| Hosting, database and GitHub | Not recorded | Not split by step |
+
+Assumed by Claude for this part: a figure the notes call "about" is kept as written, and a cost that no file records is left as "not recorded".
+
 ## Self-grade against the rubric (Claude's, 16 December 2026; Gilsdorf round 1)
 
 | Part | Points | Grade | Evidence and what is missing |

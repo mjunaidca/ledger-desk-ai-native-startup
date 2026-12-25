@@ -562,6 +562,18 @@ Missed: questions 4 and 8 (Domain 4, objective 4.5) and question 7 (Domain 4, ob
 - **Missed, question 8** (Domain 4, objective 4.5): I chose "the process failed". Three attempts with the status done means it retried twice and succeeded, and it is now waiting for the review, as designed.
 - **To re-read:** Key concepts in the step 19 README.
 
+## What this step cost
+
+*(Written by Claude, 25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
+
+| What | Cost | Source |
+| --- | --- | --- |
+| Calls to AI models and other paid services | Not recorded | Nothing in this step's files gives a figure |
+| Building with Claude, and Codex's reviews | Not recorded | Done inside my subscriptions |
+| Hosting, database and GitHub | Not recorded | Not split by step |
+
+Assumed by Claude for this part: a figure the notes call "about" is kept as written, and a cost that no file records is left as "not recorded".
+
 ## Grades at the close (13 December 2026)
 
 I asked Claude to grade the step. Claude also built it, so this is not an independent grade.

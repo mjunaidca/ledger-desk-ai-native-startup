@@ -28,6 +28,18 @@ The step asks for three experiments, each with a hypothesis written before it ra
 
 The step also asks me to commit my channel choice before Claude argues. Claude had already shown me the evidence and two options.
 
+## What this step cost
+
+*(Written by Claude, 25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
+
+| What | Cost | Source |
+| --- | --- | --- |
+| Calls to AI models and other paid services | Not recorded | Nothing in this step's files gives a figure |
+| Building with Claude, and Codex's reviews | Not recorded | Done inside my subscriptions |
+| Hosting, database and GitHub | Not recorded | Not split by step |
+
+Assumed by Claude for this part: a figure the notes call "about" is kept as written, and a cost that no file records is left as "not recorded".
+
 ## Grades (24 December 2026)
 
 | Rubric line | Points | Claude | Codex ([its review](evidence/codex-review.md)) | Why, from Claude |

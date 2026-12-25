@@ -52,6 +52,19 @@ No app showed one firm's words to the other: Claude Code read each firm's rules 
 
 The step says a company's skill is built from its settings: chart of accounts, approval limit and owner's rules. Ours holds only the rules the firm types, and each client has its own. A client's accounts and the firm's limit stay out because Ledger Desk checks them itself each time it works; a copy inside a skill would go out of date the day one changes, and the AI would trust the old one. The cost: an AI app doesn't see the limit until the work reaches Ledger Desk.
 
+## What this step cost
+
+*(Written by Claude, 25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
+
+| What | Cost | Source |
+| --- | --- | --- |
+| Paid model runs | None needed | this step's `NOTES.md`, grade table |
+| Other calls to AI models and paid services | Not recorded | Nothing in this step's files gives a figure |
+| Building with Claude, and Codex's reviews | Not recorded | Done inside my subscriptions |
+| Hosting, database and GitHub | Not recorded | Not split by step |
+
+Assumed by Claude for this part: a figure the notes call "about" is kept as written, and a cost that no file records is left as "not recorded".
+
 ## Closing interview, 24 December 2026
 
 Claude's five questions. The answers are my picks from options worded by Claude. No firm has used Ledger Desk, so each one is a belief.

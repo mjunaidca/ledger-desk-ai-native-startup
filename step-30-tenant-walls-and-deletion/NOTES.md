@@ -85,6 +85,19 @@ Missed, all Domain 4 (4.7 Multi-Tenant Data on Neon and Better Auth):
 - 5: I chose A; the answer is B (every store carries the tenant key and is tested; a bucket's name doesn't wall companies apart).
 - 10: I chose C; the answer is D (find every copy, delete each, state the limits, then prove it; the proof comes after the deletion).
 
+## What this step cost
+
+*(Written by Claude, 25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
+
+| What | Cost | Source |
+| --- | --- | --- |
+| Model calls | about $0.04 | this step's `NOTES.md`, grade table |
+| **Recorded in all** | **about $0.04** | The row above |
+| Building with Claude, and Codex's reviews | Not recorded | Done inside my subscriptions |
+| Hosting, database and GitHub | Not recorded | Not split by step |
+
+Assumed by Claude for this part: a figure the notes call "about" is kept as written, and a cost that no file records is left as "not recorded".
+
 ## Gilsdorf grades (graded by Claude)
 
 One round, 22 December 2026, against the rubric, after the Codex fixes, fix A and pick 1a. Provisional: three lines move when the items in brackets are done.

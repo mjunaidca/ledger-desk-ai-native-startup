@@ -94,6 +94,19 @@ My Done when frame says both tools ask a confirmation. With pick C, approving is
 - *The Workflow does not re-check the starter* (F-14): each step up to the approval link now checks that the person who started the month is still in the firm, in a role that may start, and assigned (`venture/product/test/month/resume-month.test.ts`).
 - *Two deliveries at once can post twice* (F-15): one delivery round at a time holds a subscription in the firm's coordinator, and a post has a 10-second limit.
 
+## What this step cost
+
+*(Written by Claude, 25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
+
+| What | Cost | Source |
+| --- | --- | --- |
+| Four months started on staging | Not recorded as a figure; each stayed under staging's $1 budget | this step's `NOTES.md` |
+| Other calls to AI models and paid services | Not recorded | Nothing in this step's files gives a figure |
+| Building with Claude, and Codex's reviews | Not recorded | Done inside my subscriptions |
+| Hosting, database and GitHub | Not recorded | Not split by step |
+
+Assumed by Claude for this part: a figure the notes call "about" is kept as written, and a cost that no file records is left as "not recorded".
+
 ## Self-grade against the rubric (Claude's, 16 December 2026; Gilsdorf round 1)
 
 | Part | Points | Grade | Evidence and what is missing |

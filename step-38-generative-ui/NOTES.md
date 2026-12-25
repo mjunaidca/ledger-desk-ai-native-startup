@@ -38,6 +38,19 @@ The step asks for no production release of its own. This one also carries step 3
 
 1. The commit and push, then the pull request.
 
+## What this step cost
+
+*(Written by Claude, 25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
+
+| What | Cost | Source |
+| --- | --- | --- |
+| Two runs of the twenty questions and two tool-choice recordings | about $1.37 | this step's `NOTES.md`: "about $1.37 in all" |
+| **Recorded in all** | **about $1.37** | The row above |
+| Building with Claude, and Codex's reviews | Not recorded | Done inside my subscriptions |
+| Hosting, database and GitHub | Not recorded | Not split by step |
+
+Assumed by Claude for this part: a figure the notes call "about" is kept as written, and a cost that no file records is left as "not recorded".
+
 ## Gilsdorf round: self-grade against the rubric (by Claude, before the close)
 
 Claude's self-grade, one round: 7 out of 10.

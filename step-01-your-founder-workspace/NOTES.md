@@ -23,6 +23,18 @@ The step allows at most three Gilsdorf rounds on the bio. I ran a fourth because
 
 I also briefly let Claude commit after my approval, then reverted so Claude never commits. Both lines are kept in the decision log.
 
+## What this step cost
+
+*(Written by Claude, 25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
+
+| What | Cost | Source |
+| --- | --- | --- |
+| Calls to AI models and other paid services | Not recorded | Nothing in this step's files gives a figure |
+| Building with Claude, and Codex's reviews | Not recorded | Done inside my subscriptions |
+| Hosting, database and GitHub | Not recorded | Not split by step |
+
+Assumed by Claude for this part: a figure the notes call "about" is kept as written, and a cost that no file records is left as "not recorded".
+
 ## Gilsdorf rounds: founder bio
 
 Grades out of 10: clear / specific / honest.

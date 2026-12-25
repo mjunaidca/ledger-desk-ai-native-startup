@@ -83,6 +83,19 @@ Written by Claude from this step's files and runs, 23 December 2026. On staging 
 Practice: 8 of 10 (23 December 2026, scored by Claude from the answer key)
 Missed: 2 and 10, both Domain 4 (4.14 Production Readiness and Release Gates).
 
+## What this step cost
+
+*(Written by Claude, 25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
+
+| What | Cost | Source |
+| --- | --- | --- |
+| Load test at ten times the pilot, both runs | $0.77 | this step's `NOTES.md` and `venture/product/docs/load-report.md` |
+| **Recorded in all** | **$0.77** | The row above |
+| Building with Claude, and Codex's reviews | Not recorded | Done inside my subscriptions |
+| Hosting, database and GitHub | Not recorded | Not split by step |
+
+Assumed by Claude for this part: a figure the notes call "about" is kept as written, and a cost that no file records is left as "not recorded".
+
 ## Grade, 23 December 2026
 
 Gilsdorf round, by Claude against the rubric, one round: 8.5 out of 10 (the table below). The independent review was Codex's, earlier the same day, before the longer wait and the drill.

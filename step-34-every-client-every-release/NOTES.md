@@ -205,6 +205,20 @@ Missed: 1 (I chose A; the key is B) and 10 (I chose D; the key is A). Both are D
 
 Type a few real questions into the real apps on the first day, before building the checks. And check how to go back before asking for a yes to a release.
 
+## What this step cost
+
+*(Written by Claude, 25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
+
+| What | Cost | Source |
+| --- | --- | --- |
+| The step's paid runs up to its close on 23 December | about $4.45 | this step's `NOTES.md`, grade table: "about $4.45 of the $5 I allowed" |
+| **Recorded in all** | **about $4.45** | The row above |
+| GitHub's connector check, 31 runs with a cost, 23 to 25 December | $13.32 in all, mostly for later steps' pull requests, so not added here | this step's `NOTES.md`, the table of runs |
+| Building with Claude, and Codex's reviews | Not recorded | Done inside my subscriptions |
+| Hosting, database and GitHub | Not recorded | Not split by step |
+
+Assumed by Claude for this part: a figure the notes call "about" is kept as written, and a cost that no file records is left as "not recorded".
+
 ## Gilsdorf round: self-grade against the rubric (by Claude, before the close)
 
 | Rubric line | Points | Evidence, and what is missing |

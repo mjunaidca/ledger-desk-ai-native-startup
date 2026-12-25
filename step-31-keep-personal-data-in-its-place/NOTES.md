@@ -115,6 +115,19 @@ My own first answer to "is our data anonymized?" was "yes the identifiable info 
 
 **The three biggest unknowns:** the score on real messages; its speed on Cloudflare; whether a firm accepts names going to Claude.
 
+## What this step cost
+
+*(Written by Claude, 25 December 2026, only from figures already recorded in the files named. US dollars. Nothing here is an estimate made today.)*
+
+| What | Cost | Source |
+| --- | --- | --- |
+| Everything | Nothing deployed and nothing spent | this step's `NOTES.md`, grade table |
+| Other calls to AI models and paid services | Not recorded | Nothing in this step's files gives a figure |
+| Building with Claude, and Codex's reviews | Not recorded | Done inside my subscriptions |
+| Hosting, database and GitHub | Not recorded | Not split by step |
+
+Assumed by Claude for this part: a figure the notes call "about" is kept as written, and a cost that no file records is left as "not recorded".
+
 ## Gilsdorf grades (self-grade by Claude against the rubric, 22 December 2026, at the close)
 
 | Rubric line | Points | Evidence, and what is missing |
