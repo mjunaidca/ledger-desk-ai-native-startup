@@ -19,7 +19,8 @@
 Practice: 7 of 10 (25 December 2026; my answers, marked by Claude from the key).
 
 - My answers: 1 D, 2 C, 3 A, 4 B, 5 B and D, 6 D, 7 C, 8 A, 9 A, 10 B
-- Missed: 6, 9 and 10, all Domain 4, objective 4.13, Improving the Worker Safely
+
+Missed: 6, 9 and 10, all Domain 4, objective 4.13, Improving the Worker Safely. To re-read: [Key concepts](README.md#key-concepts).
 
 ## Where this step stands *(written by Claude, 24 December 2026)*
 
@@ -33,7 +34,7 @@ Practice: 7 of 10 (25 December 2026; my answers, marked by Claude from the key).
 | The golden set before and after the worker uses the tool | Not done, and not planned. The worker doesn't use the tool. The comparison's clients all have invented supplier names, which would hide the fault staging showed, and a better one costs up to $3.00. This is a gap against the step, which wants the worker to use its typed tool |
 | `learning-report.md` | Written, and almost every number in it is "not measured yet" |
 | On staging | Released on 25 December 2026 without the counting tool. **On the third try an approved lesson came back as the right suggestion in the open month** (`evidence/staging-third/README.md`). Everything in it was made up, and the reviewer was a script. **On the last version I approved a lesson with my own passkey and saw it come back on my own screen** (`evidence/staging-try-out/README.md`). The first time the gate refused both proposals (`evidence/staging/README.md`). The second time the gate, the judge and the reviewer said yes, and the release check stopped it (`evidence/staging-second/README.md`) |
-| On production | Not yet |
+| On production | Live since 25 December 2026, 13:29 UTC: https://ledger-desk-prod.mr-junaid-ca.workers.dev (`evidence/production/README.md`). 84 of 84 checks between firms held. No firm has learning numbers there, so nothing learns yet, and approving a lesson was not tried there |
 
 ## What was built *(written by Claude from the code)*
 
