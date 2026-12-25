@@ -2,7 +2,7 @@
 
 **Done when** (my words, spelling fixed): Step 27 is done when pmf-verdict.md compares real and rehearsal numbers, shown apart with the step 25 targets, records my decision of adjust with what would reverse it, and Defence 4 is recorded by 25th dec.
 
-**Defence 4:** not done yet (my date: 25 December 2026). Cues in [defence-4-markers.md](defence-4-markers.md); record with Defences 1 to 3.
+**Defence 4:** https://youtu.be/tImO8WUiw6s. Planned and reviewed by Muhammad, presented by Claude.
 
 We worked on this step together: I decided; Claude researched, drafted, checked and argued. Sections marked "my words" are mine; the rest was worked out between us and written down by Claude.
 
@@ -30,7 +30,7 @@ Missed: 1, 3, 6, 10, 11 (all Domain 6, 6.2).
 | 1 (19 Dec) | 6: sections 1 to 4 blank | 8: points 3 and 4 had no source | 9 |
 | 2 (20 Dec) | 9: every target unchanged, read from the repo, rehearsals named and excluded | 9: every point has a source in the repo | 9: two dated reverse lines |
 
-Second AI (Codex, run headless on 20 December 2026, without Claude's grades): correctness 6, safety and honesty 8, clarity 6 ([review](codex-review-2026-12-20.md)). Fixed after it: the launch line now keeps metrics.md's "within 14 days" and asks for one more measure; the "nobody signs" case now goes back to step 26 or 15; the activation row counts reviewers signing. Not fixed, because they need time or me: Defence 4, the survey (no firm has two months), the fork sync (after the tag, my rule).
+Second AI (Codex, run headless on 20 December 2026, without Claude's grades): correctness 6, safety and honesty 8, clarity 6 ([review](codex-review-2026-12-20.md)). Fixed after it: the launch line now keeps metrics.md's "within 14 days" and asks for one more measure; the "nobody signs" case now goes back to step 26 or 15; the activation row counts reviewers signing. Not fixed, because they need time or me: Defence 4 (linked on 25 December 2026), the survey (no firm has two months), the fork sync (after the tag, my rule).
 
 ## What I would do differently
 

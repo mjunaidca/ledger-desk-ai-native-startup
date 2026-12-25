@@ -1,5 +1,7 @@
 # Defences 1, 2 and 3: markers for recording
 
+*Update, 25 December 2026: the three videos are linked at the top of steps 6, 15 and 24's `NOTES.md`. This page is the plan as it was written before.*
+
 My plan (7 December 2026) is to record all three together. Each is its own recording, up to five minutes, with my voice, and its link goes at the top of that step's `NOTES.md` (`SUBMITTING.md`, section 10). These are **markers, not a script**: a question to answer out loud in my own words, what to have on screen, and where the facts are, so I never read and never guess a number. The grader's rule is "talk, don't read".
 
 Before recording: open every file in the "Show" column in tabs, in order, and run nothing that costs money.

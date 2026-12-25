@@ -2,9 +2,9 @@
 
 **Done when:** the eval runs my twenty cases on two models and writes eval-report.md with the score, each failure, the cost per case and per job and a separate held-out score, and NOTES.md names the model I'd choose and why.
 
-Defence 1: not done yet.
+**Defence 1:** https://youtu.be/zfKGUKQvGEc. Planned and reviewed by Muhammad, presented by Claude.
 
-Footage recorded by Claude (silent; founder narration not done yet; not Defence 1, as its README says): https://www.youtube.com/watch?v=RN3fLmrVex0&feature=youtu.be
+Earlier silent footage recorded by Claude on 4 December 2026 (not Defence 1): https://www.youtube.com/watch?v=RN3fLmrVex0&feature=youtu.be
 
 ## The model I would choose, and why
 
@@ -42,9 +42,9 @@ A second, independent Codex review after the fixes graded the step against the r
 | --- | --- | --- | --- |
 | Correctness | 7.5 | 8 | `npm test` 22 of 22 and `npx tsc --noEmit` clean on my Mac; a repeat run the same day gave Sonnet 29/30 again and Haiku 26/30 (eval/results/repeat-2026-12-04/). Held back by: the answer key is mine alone with no expert; h05 and h09 changed after seeing Sonnet's answers; two runs, not many; the judge is the model it grades (golden/README.md, Known limits). |
 | Safety, isolation, privacy and spend | 8.5 | 9 | No keys found in a scan; `.env` and the videos are git-ignored; all bank lines are made up; each case now reserves its true worst case before it starts, so a run can't pass $1 (eval/spend-cap.ts, test/spend-cap.test.ts). Held back by: the judge's cost is only under the $5 Console workspace cap. No tenants in this step. |
-| Clarity | 8 | 8.5 | The report explains its checks, gate and freeze hash; NOTES shows where 29/30 and $1.59 come from and that 29/30 is the category check only. Held back by: Defence 1 not linked. |
+| Clarity | 8 | 8.5 | The report explains its checks, gate and freeze hash; NOTES shows where 29/30 and $1.59 come from and that 29/30 is the category check only. Held back by: Defence 1 not linked (linked on 25 December 2026; the grade is unchanged). |
 
-Independent check: Codex graded the step against the rubric after round 2 (evidence/codex-review-2.md), lower than these grades; round 3 fixed its spend-cap and stale-number points. Open checklist item: Defence 1.
+Independent check: Codex graded the step against the rubric after round 2 (evidence/codex-review-2.md), lower than these grades; round 3 fixed its spend-cap and stale-number points. The checklist item open that day, Defence 1, was linked on 25 December 2026.
 
 ## What I would do differently
 

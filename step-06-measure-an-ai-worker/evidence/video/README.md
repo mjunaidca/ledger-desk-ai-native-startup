@@ -2,6 +2,8 @@
 
 **Footage recorded by Claude; founder narration not done yet.** This video is not the founder's Defence 1. It shows the repo's files and Promptfoo's local viewer; it gives no reasons or opinions of the founder's. The Defence 1 line in `../../NOTES.md` stays "not done yet" until the founder records it.
 
+*Update, 25 December 2026:* Defence 1 is a different video, now linked at the top of `../../NOTES.md`. This page describes the silent footage of 4 December only.
+
 - **File:** `step-06-demo-footage-by-claude.mp4` (4 min 8 s, 1600×900, silent, about 25 MB). It is git-ignored (see `.gitignore`), so it lives only on this Mac until the founder decides where it goes.
 - **Made by:** `record.mjs` in this folder, on 4 December 2026 (12:40 PKT). It reads the files below at record time, opens them in headless Chromium (global Playwright), records the screen, and encodes with ffmpeg. It makes no API calls. To re-record: start `npx promptfoo view -n -p 15577` in `venture/toolkit/tiny-worker`, then run `node record.mjs` here.
 - **Sources on screen:** `venture/toolkit/tiny-worker/eval/results/eval-report.md` (the re-run, worker code SHA-256 `239c5421…`), `eval/results/run1/eval-report.md` (first run, for the c08 comparison), `src/prices.ts`, `venture/docs/decision-log.md` line 112, `../codex-review.md` (local file links shortened so no home-folder path shows), the output of `npx vitest run --reporter=verbose` captured at 12:08 PKT, and Promptfoo's local viewer.
