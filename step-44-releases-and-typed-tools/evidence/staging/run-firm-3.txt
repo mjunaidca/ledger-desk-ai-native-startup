@@ -1,0 +1,236 @@
+{
+  "params": {
+    "firmId": "1L582YiwKtrMJZLAKaJv9i5CzlcQvxYt",
+    "week": "2026-12-21"
+  },
+  "trigger": {
+    "source": "api"
+  },
+  "versionId": "1344be7b-1676-49ec-a600-858fa3ac5d71",
+  "queued": "2026-12-25T06:28:47.797Z",
+  "start": "2026-12-25T06:28:48.018Z",
+  "end": "2026-12-25T06:29:09.575Z",
+  "success": true,
+  "error": null,
+  "rollback": null,
+  "status": "complete",
+  "step_count": 9,
+  "steps": [
+    {
+      "name": "may learn-1",
+      "start": "2026-12-25T06:28:48.479Z",
+      "end": "2026-12-25T06:28:48.809Z",
+      "attempts": [
+        {
+          "start": "2026-12-25T06:28:48.479Z",
+          "end": "2026-12-25T06:28:48.809Z",
+          "success": true,
+          "error": null
+        }
+      ],
+      "config": {
+        "retries": {
+          "limit": 2,
+          "delay": "1 minute",
+          "backoff": "exponential"
+        },
+        "timeout": "10 minutes"
+      },
+      "output": "yes",
+      "success": true,
+      "type": "step"
+    },
+    {
+      "name": "clients-1",
+      "start": "2026-12-25T06:28:48.829Z",
+      "end": "2026-12-25T06:28:49.140Z",
+      "attempts": [
+        {
+          "start": "2026-12-25T06:28:48.829Z",
+          "end": "2026-12-25T06:28:49.140Z",
+          "success": true,
+          "error": null
+        }
+      ],
+      "config": {
+        "retries": {
+          "limit": 2,
+          "delay": "1 minute",
+          "backoff": "exponential"
+        },
+        "timeout": "10 minutes"
+      },
+      "output": "[\"mock_sample\",\"mock_sample_2\"]",
+      "success": true,
+      "type": "step"
+    },
+    {
+      "name": "anything new mock_sample-1",
+      "start": "2026-12-25T06:28:49.165Z",
+      "end": "2026-12-25T06:28:49.482Z",
+      "attempts": [
+        {
+          "start": "2026-12-25T06:28:49.165Z",
+          "end": "2026-12-25T06:28:49.482Z",
+          "success": true,
+          "error": null
+        }
+      ],
+      "config": {
+        "retries": {
+          "limit": 2,
+          "delay": "1 minute",
+          "backoff": "exponential"
+        },
+        "timeout": "10 minutes"
+      },
+      "output": "false",
+      "success": true,
+      "type": "step"
+    },
+    {
+      "name": "waiting mock_sample-1",
+      "start": "2026-12-25T06:28:49.502Z",
+      "end": "2026-12-25T06:28:49.829Z",
+      "attempts": [
+        {
+          "start": "2026-12-25T06:28:49.502Z",
+          "end": "2026-12-25T06:28:49.829Z",
+          "success": true,
+          "error": null
+        }
+      ],
+      "config": {
+        "retries": {
+          "limit": 2,
+          "delay": "1 minute",
+          "backoff": "exponential"
+        },
+        "timeout": "10 minutes"
+      },
+      "output": "[]",
+      "success": true,
+      "type": "step"
+    },
+    {
+      "name": "anything new mock_sample_2-1",
+      "start": "2026-12-25T06:28:49.850Z",
+      "end": "2026-12-25T06:28:50.159Z",
+      "attempts": [
+        {
+          "start": "2026-12-25T06:28:49.850Z",
+          "end": "2026-12-25T06:28:50.159Z",
+          "success": true,
+          "error": null
+        }
+      ],
+      "config": {
+        "retries": {
+          "limit": 2,
+          "delay": "1 minute",
+          "backoff": "exponential"
+        },
+        "timeout": "10 minutes"
+      },
+      "output": "true",
+      "success": true,
+      "type": "step"
+    },
+    {
+      "name": "dream mock_sample_2-1",
+      "start": "2026-12-25T06:28:50.179Z",
+      "end": "2026-12-25T06:28:55.970Z",
+      "attempts": [
+        {
+          "start": "2026-12-25T06:28:50.179Z",
+          "end": "2026-12-25T06:28:55.970Z",
+          "success": true,
+          "error": null
+        }
+      ],
+      "config": {
+        "retries": {
+          "limit": 2,
+          "delay": "1 minute",
+          "backoff": "exponential"
+        },
+        "timeout": "10 minutes"
+      },
+      "output": "{\"candidates\":[\"1cf99b76-cf88-40ac-8b3e-76bf151a2d62\",\"6d09f84c-5696-4bb0-896e-8e31144b40e0\"],\"refused\":0,\"jobsRead\":3}",
+      "success": true,
+      "type": "step"
+    },
+    {
+      "name": "waiting mock_sample_2-1",
+      "start": "2026-12-25T06:28:55.990Z",
+      "end": "2026-12-25T06:28:56.317Z",
+      "attempts": [
+        {
+          "start": "2026-12-25T06:28:55.990Z",
+          "end": "2026-12-25T06:28:56.317Z",
+          "success": true,
+          "error": null
+        }
+      ],
+      "config": {
+        "retries": {
+          "limit": 2,
+          "delay": "1 minute",
+          "backoff": "exponential"
+        },
+        "timeout": "10 minutes"
+      },
+      "output": "[\"1cf99b76-cf88-40ac-8b3e-76bf151a2d62\",\"6d09f84c-5696-4bb0-896e-8e31144b40e0\"]",
+      "success": true,
+      "type": "step"
+    },
+    {
+      "name": "gate 1cf99b76-cf88-40ac-8b3e-76bf151a2d62-1",
+      "start": "2026-12-25T06:28:56.337Z",
+      "end": "2026-12-25T06:29:06.169Z",
+      "attempts": [
+        {
+          "start": "2026-12-25T06:28:56.337Z",
+          "end": "2026-12-25T06:29:06.169Z",
+          "success": true,
+          "error": null
+        }
+      ],
+      "config": {
+        "retries": {
+          "limit": 2,
+          "delay": "1 minute",
+          "backoff": "exponential"
+        },
+        "timeout": "10 minutes"
+      },
+      "output": "{\"result\":\"rejected\",\"targets\":1,\"broken\":0}",
+      "success": true,
+      "type": "step"
+    },
+    {
+      "name": "gate 6d09f84c-5696-4bb0-896e-8e31144b40e0-1",
+      "start": "2026-12-25T06:29:06.189Z",
+      "end": "2026-12-25T06:29:09.555Z",
+      "attempts": [
+        {
+          "start": "2026-12-25T06:29:06.189Z",
+          "end": "2026-12-25T06:29:09.555Z",
+          "success": true,
+          "error": null
+        }
+      ],
+      "config": {
+        "retries": {
+          "limit": 2,
+          "delay": "1 minute",
+          "backoff": "exponential"
+        },
+        "timeout": "10 minutes"
+      },
+      "output": "{\"result\":\"rejected\",\"targets\":0,\"broken\":0}",
+      "success": true,
+      "type": "step"
+    }
+  ]
+}

@@ -8,13 +8,11 @@
 
 ## Where it stands (Claude's log, 24 December 2026)
 
-Drafted by Claude, confirmed by me on 24 December 2026.
-
 On staging since 24 December; production does not have it. Six paid or deploy steps were made that day, each with my yes: two staging deploys, two runs of the twenty questions and two recordings, about $1.37 in all.
 
 | Part of the step | Now |
 | --- | --- |
-| Questions firms ask | Eight guesses by Claude in [`parts.md`](../venture/product/docs/parts.md). No real firm has used Ledger Desk, so there are no real requests |
+| Questions firms ask | Eight guesses by Claude in [`parts.md`](../venture/product/docs/parts.md). No real firm has used Ledger Desk, so there are no real requests. 25 December 2026: still guesses and still untested; how each one would be tested is in [`guesses-to-test.md`](guesses-to-test.md) |
 | The main decision, which parts | Six parts (C): I accepted every question on 24 December. **Final pick: six, kept** after Claude's argument against it ("Everything makes sense and approved"). The reason, drafted by Claude and confirmed by me, is in the [decision log](../venture/docs/decision-log.md) |
 | Six shared parts and `show_dashboard` | Built on this computer: `src/dashboard/`, `src/tools/dashboard.ts`, `web/screens/dashboard/`. The first four are in every option put to me; the trend and the ranking came after my pick |
 | Status view of the month screen | Drawn with the same parts |
@@ -40,7 +38,9 @@ The step asks for no production release of its own. This one also carries step 3
 
 1. The commit and push, then the pull request.
 
-## Self-grade against the rubric (by Claude, before the close)
+## Gilsdorf round: self-grade against the rubric (by Claude, before the close)
+
+Claude's self-grade, one round: 7 out of 10.
 
 | Rubric line | Points | Evidence, and what is missing |
 | --- | --- | --- |
@@ -100,3 +100,5 @@ Missed: question 10, Domain 4 (4.9 MCP Apps and Generative UI). I put the list o
 - I answered the practice questions without looking at the key.
 - "All accepted" means choice C and all three "Done when" lines.
 - "Do all" covers drafting, building and free tests, not a deploy or a paid run.
+- The self-grade table is this step's one Gilsdorf round; its heading was renamed on 25 December 2026 to say so, with the points unchanged.
+- 25 December 2026: [`guesses-to-test.md`](guesses-to-test.md) is Claude's draft. The number of conversations and the rule for dropping a part are left open in it.

@@ -6,7 +6,9 @@
 
 | Stage | Trades owners | Rate from the stage before | Accounting practices |
 | --- | --- | --- | --- |
+| First messages tried, repeats and bounces included | Not recorded | | Not recorded |
 | Reached with a first message | 117 | | 15 |
+| Confirmed delivered to an inbox | Not recorded | | Not recorded |
 | Replied | 0 | 0% | 0 |
 | Call | 0 | None: nobody to convert | 0 |
 | Pilot | 0 | None | 0 |
@@ -43,3 +45,4 @@ So the known spend is about **$25 of time for 0 customers**. It is probably low:
 
 - "Reached" means no failure notice came back. One email was reported delayed on 8 December and is still counted.
 - The 0 also covers the 15 practices.
+- 25 December 2026: the two "Not recorded" rows were added after Codex's review of step 41 (finding 4). "Not recorded" means no file in the repo holds the count; the sending mailbox was not read.

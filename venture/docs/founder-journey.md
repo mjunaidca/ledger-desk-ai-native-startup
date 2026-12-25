@@ -906,3 +906,24 @@ Claude's view, from this step's files and messages. Not closed yet.
 **In my words:** The worker can learn now, but I haven't proved anyone needs it. I built the safe way to learn first. Now I have to earn the reason for it. *(Picked by me from Claude's options, 25 December 2026.)*
 
 Assumed by Claude: the "Before" column is the state at `d645ba7`.
+
+## Step 44: Releases and Typed Tools (24 December 2026)
+
+Claude's view, from this step's files, last changed on 25 December 2026. Not closed yet.
+
+| | Before | After |
+| --- | --- | --- |
+| How an approved lesson reaches a client's month | At once, for every month | Only inside a numbered release that can't be changed |
+| How a bad lesson is noticed | A finished month shows a different answer | Also by comparing a share of jobs with the rest |
+| Going back | Take lessons back one by one | One command, or by itself when a stop rule holds |
+| What learning may cost | No limit of its own | A monthly budget, and nothing is spent until the founder sets it |
+| Who does the counting | Only the AI | Plain code can too. It is built and switched off, by the founder's choice |
+| What our tests were like | Suppliers with invented names, which one word can name, and a filter that knows only planted details | Ordinary names too, and a filter that errs as the real one does, after staging showed what the tests had hidden |
+
+**Not changed yet:** the counting tool is not in use, no real firm has a learning budget set, no real client has a month to learn from or has seen a suggestion. On staging the founder approved one made-up lesson with their own passkey and saw it come back.
+
+**In one line (Claude):** the worker can now be wrong in a small place first, and most of what would prove it helps is not measured yet.
+
+**In my words:** I learned more from the showing that failed than from all the tests that passed. *(Picked by me from Claude's options, 25 December 2026.)*
+
+Assumed by Claude: the "Before" column is the state at `e19e6c1`, step 43's last commit.

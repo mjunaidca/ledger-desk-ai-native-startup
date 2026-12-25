@@ -6,6 +6,7 @@ import type { BooksRef } from "../dsor/types";
 import type { Clean } from "../privacy/clean";
 import { askOnce } from "./ask-once";
 import { type Lesson, standing, suggest } from "./memory";
+import { hiddenIn } from "./read-back";
 import { type Answer, type Ask, jsonIn, matches, wordsOf } from "./words";
 
 /** `seen`: word for word a line the dream could read. It can still show a break, but it proves nothing by being right. */
@@ -41,10 +42,10 @@ export function verdict(text: string): { ok: boolean; why: string } {
 }
 
 export interface GateDeps { sql: Pick<RecordsConnection, "learning">; clean: Clean; judge(p: Ask): Promise<Answer> }
-export interface GateReport extends Omit<Tried, "rows"> { result: "passed" | "rejected"; setVersion: number; judgeModel: string | null; why: string | null }
+export interface GateReport extends Omit<Tried, "rows"> { result: "passed" | "rejected"; setVersion: number; judgeModel: string | null; why: string | null; /** Where the privacy filter would hide something in the lesson, and what kind. Any is a no. */ hidden: string[] }
 
 type Row = Record<string, unknown>;
-const report = (r: Row): GateReport => ({ result: r.result as GateReport["result"], cases: Number(r.cases), targets: Number(r.targets), targetsRight: Number(r.targets_right), fixed: Number(r.fixed), broken: r.broken as string[], setVersion: Number(r.set_version), judgeModel: r.judge_model as string | null, why: r.judge_why as string | null });
+const report = (r: Row): GateReport => ({ result: r.result as GateReport["result"], cases: Number(r.cases), targets: Number(r.targets), targetsRight: Number(r.targets_right), fixed: Number(r.fixed), broken: r.broken as string[], setVersion: Number(r.set_version), judgeModel: r.judge_model as string | null, why: r.judge_why as string | null, hidden: r.hidden_why as string[] });
 
 /** The judge's words are a model's own, so they pass the privacy step before they are kept. When it can't check them, they are not kept. */
 async function whyKept(clean: Clean, why: string): Promise<string> {
@@ -83,13 +84,17 @@ export async function runGate(deps: GateDeps, books: BooksRef, candidateId: stri
     tries.push({ id: String(x.case_id), about: String(x.about), words: cleaned.text, expected: x.expected_account as string | null, seen: dreamt.has(same(cleaned.text)) });
   }
   const tried = tryLesson(baseline, candidate, tries);
+  // The release check reads the lesson the same way. Asked here first, so no judge is paid and no reviewer is asked about a lesson
+  // that can't be released, and one such lesson doesn't hold up the firm's others.
+  const hidden = codePasses(tried) ? await hiddenIn(deps.clean, candidate.lesson) : [];
+  const mayPass = codePasses(tried) && hidden.length === 0;
 
   let judged: Answer | undefined;
   let said: ReturnType<typeof verdict> | undefined;
-  if (codePasses(tried) && last) {
+  if (mayPass && last) {
     judged = { model: String(last.judge_model), text: "", costMicros: 0n };
     said = { ok: last.judge_ok === true, why: String(last.judge_why ?? "") };
-  } else if (codePasses(tried)) {
+  } else if (mayPass) {
     judged = await askOnce(deps.sql, "lesson_gate", books, `judge:${candidateId}:${attempt}`, () => deps.judge(judgeAsks(candidate.lesson, candidate.matchWords, candidate.account, lines.map((l) => String(l.words)))));
     if (judged.model === author) throw new Error("A lesson can't be judged by its own author, so no report was written.");
     said = verdict(judged.text);
@@ -98,9 +103,9 @@ export async function runGate(deps: GateDeps, books: BooksRef, candidateId: stri
   const result = said?.ok ? "passed" : "rejected";
   return deps.sql.learning.tx<GateReport>("lesson_gate", books, async (q) => {
     await q(
-      `INSERT INTO lesson_gate_reports (firm_id, client_id, candidate_id, try, set_version, baseline, cases, targets, targets_right, fixed, broken, proposer_model, judge_model, judge_ok, judge_why, cost_micros, result)
-       VALUES ($1, $2, $3::uuid, $4, $5, $6::text[], $7, $8, $9, $10, $11::text[], $12, $13, $14, $15, $16, $17) ON CONFLICT DO NOTHING`,
-      [books.firmId, books.clientId, candidateId, Number(last?.try ?? 0) + 1, Number(cases[0]?.set_version ?? 0), baseline.map((l) => `${l.memoryId}:${l.version}`), tried.cases, tried.targets, tried.targetsRight, tried.fixed, tried.broken, author, judged?.model ?? null, said?.ok ?? null, said?.why ?? null, String(judged?.costMicros ?? 0n), result],
+      `INSERT INTO lesson_gate_reports (firm_id, client_id, candidate_id, try, set_version, baseline, cases, targets, targets_right, fixed, broken, proposer_model, judge_model, judge_ok, judge_why, cost_micros, result, hidden_why)
+       VALUES ($1, $2, $3::uuid, $4, $5, $6::text[], $7, $8, $9, $10, $11::text[], $12, $13, $14, $15, $16, $17, $18::text[]) ON CONFLICT DO NOTHING`,
+      [books.firmId, books.clientId, candidateId, Number(last?.try ?? 0) + 1, Number(cases[0]?.set_version ?? 0), baseline.map((l) => `${l.memoryId}:${l.version}`), tried.cases, tried.targets, tried.targetsRight, tried.fixed, tried.broken, author, judged?.model ?? null, said?.ok ?? null, said?.why ?? null, String(judged?.costMicros ?? 0n), result, hidden],
     );
     return report((await q("SELECT * FROM lesson_gate_reports WHERE candidate_id = $1::uuid ORDER BY try DESC LIMIT 1", [candidateId]))[0]!);
   });

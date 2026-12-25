@@ -1,0 +1,121 @@
+ok     the firm and client wall: a dream proposes and never decides > writes a candidate with its evidence, and leaves the memory byte for byte as it was | the gate: held-out cases, code first, then a judge that is not the author > a candidate whose gate could not run is tried again the next week, and one failure leaves the others their turn | memory: only what passed and a reviewer of that client
+ok     (nothing broken): all tests pass
+ok     the dream can't write memory: a dream proposes and never decides > its database role can't write memory, a gate report, experience or a case, and can't change a candidate
+ok     held-out cases are out of the dream's sight: a dream proposes and never decides > can't read a held-out case, and is never shown one
+ok     a changed row is refused behind the grant too: experience: what happened in every finished job > can't be changed or deleted by the Worker
+ok     an opposite answer after the gate stops the approval: memory: only what passed and a reviewer of that client approved > an opposite answer that arrives between the gate and the approval stops the approval
+ok     a hidden name is no word, in code: a dream proposes and never decides > three hidden names are not one supplier, in code and in the database | a dream proposes and never decides > the code and the database read a line's words alike | memory: only what passed and a reviewer of that client approved > the code and the database agree on names cut short
+MISSED a hidden name is no word, in the database: 
+ RUN  v4.1.12 /tmp/break-43-IOfKFl/venture/product
+
+
+ Test Files  4 passed | 1 skipped (5)
+      Tests  132 passed | 1 skipped (133)
+   Start at  06:00:53
+   Duration  15.10s (transform 1.81s, setup 0ms, import 4.14s, tests 21.64s, environment 0ms)
+
+
+ok     code and database read words alike: a dream proposes and never decides > the code and the database read a line's words alike
+ok     one bad proposal is refused alone: a dream proposes and never decides > one proposal the database would refuse is refused alone, and the good one beside it is kept
+ok     a case is tried with names hidden: the gate: held-out cases, code first, then a judge that is not the author > tries a case as a live line is tried, with names hidden; with the filter stopped there is no report
+ok     a past line is no proof: the gate: held-out cases, code first, then a judge that is not the author > a held-out case that is word for word a past line is no proof on its own
+ok     a gate that failed runs again: the gate: held-out cases, code first, then a judge that is not the author > a candidate whose gate could not run is tried again the next week, and one failure leaves the others their turn | a weekly run that is going on while its firm leaves > no model is asked about that firm any more, nothing is kept, and another firm's run goes on
+ok     one gate's failure leaves the others: the gate: held-out cases, code first, then a judge that is not the author > a candidate whose gate could not run is tried again the next week, and one failure leaves the others their turn
+ok     a lesson taken back can't be approved again: memory: only what passed and a reviewer of that client approved > approving twice keeps one lesson; a lesson taken back is found no more
+ok     a correction replaces the first answer: a reviewer who corrects their own move leaves one answer, the last, with the first line's words and nothing typed
+ok     a typed reason is never a line's words: a reviewer who corrects their own move leaves one answer, the last, with the first line's words and nothing typed
+ok     a no and then a yes to one account is a yes: a move rejected and then approved to the same account is a yes; one approved elsewhere keeps the no
+ok     a filter that is down is asked once: the question about a line carries the suggestion for this client only, and nothing is proposed or posted from it
+ok     months that always fail don't block the rest: more than a night's worth of months: the ones that always fail don't hold up the others for good
+ok     a slow filter holds a question up only so long: the question about a line carries the suggestion for this client only, and nothing is proposed or posted from it
+ok     the app can't write memory: memory: only what passed and a reviewer of that client approved > a candidate that failed the gate, or never went through it, can't be approved, and the Worker can't write memory itself
+ok     experience can't be changed: experience: what happened in every finished job > can't be changed or deleted by the Worker
+ok     three jobs, in code: a dream proposes and never decides > proposes nothing from two jobs only, whatever the model says, and the database refuses it too | a dream proposes and never decides > proposes nothing from the same job counted three times, whatever the model says, and the database refuses it too | a dream proposes and never decides > proposes nothing from two reviewer's answers and a
+MISSED three jobs, in the database: 
+ RUN  v4.1.12 /tmp/break-43-w1sGgr/venture/product
+
+
+ Test Files  4 passed | 1 skipped (5)
+      Tests  132 passed | 1 skipped (133)
+   Start at  06:02:24
+   Duration  15.19s (transform 2.38s, setup 0ms, import 4.55s, tests 21.08s, environment 1ms)
+
+
+MISSED one opposite answer stops it, in code: the text to break is not in src/learning/dream.ts exactly once
+ok     only a reviewer's word counts, in code: a dream proposes and never decides > proposes nothing from a supplier's text alone, whatever the model says, and the database refuses it too | a dream proposes and never decides > proposes nothing from chat alone, whatever the model says, and the database refuses it too | a dream proposes and never decides > proposes nothing from the worker's own gues
+MISSED only a reviewer's word counts, in the database: 
+ RUN  v4.1.12 /tmp/break-43-0PBTKb/venture/product
+
+
+ Test Files  4 passed | 1 skipped (5)
+      Tests  132 passed | 1 skipped (133)
+   Start at  06:02:39
+   Duration  14.09s (transform 1.57s, setup 0ms, import 3.01s, tests 20.05s, environment 0ms)
+
+
+MISSED one opposite answer stops it, in the database: 
+ RUN  v4.1.12 /tmp/break-43-jgXJbR/venture/product
+
+
+ Test Files  4 passed | 1 skipped (5)
+      Tests  132 passed | 1 skipped (133)
+   Start at  06:02:41
+   Duration  14.08s (transform 2.50s, setup 0ms, import 4.70s, tests 18.66s, environment 0ms)
+
+
+ok     a lesson's words are ours: a dream proposes and never decides > writes a candidate with its evidence, and leaves the memory byte for byte as it was | a dream proposes and never decides > an instruction hidden in a line never becomes a lesson's words, and words no reviewer's line holds are refused
+ok     a dream runs once: a dream proposes and never decides > the same dream run twice asks once and writes once; a later dream does not propose the same lesson again | what Codex's review found > 6: a model is paid once for one dream and one judgement, when the answer is lost and when two run at once
+ok     a lesson that breaks a case fails: the gate: held-out cases, code first, then a judge that is not the author > rejects a lesson that fixes two cases and breaks one, and no judge is asked | what Codex's review found > 5: a pass no longer holds after a new set of cases: it is tried again before the approval, and a case it breaks stops it | what Codex's review found > 5: a pass no longer holds
+ok     every target must be fixed: the gate: held-out cases, code first, then a judge that is not the author > rejects one that leaves a target case unfixed
+ok     no case, no pass: the gate: held-out cases, code first, then a judge that is not the author > a held-out case that is word for word a past line is no proof on its own | the gate: held-out cases, code first, then a judge that is not the author > rejects one with no held-out case to try it on, and visible cases don't count | memory: only what passed and a reviewer of that client approved > a 
+ok     only a clear yes is a yes: the gate: held-out cases, code first, then a judge that is not the author > a judge that says no, or says nothing clear, rejects it
+ok     the author never judges, in code: the gate: held-out cases, code first, then a judge that is not the author > the proposer never judges its own lesson: refused in code and in the database
+ok     the author never judges, in the database: the gate: held-out cases, code first, then a judge that is not the author > the proposer never judges its own lesson: refused in code and in the database
+ok     the pass bar, in the database: the gate: held-out cases, code first, then a judge that is not the author > the database holds the pass bar: a report with a broken case can't say passed
+ok     only this client's reviewer approves: memory: only what passed and a reviewer of that client approved > only a reviewer who works on this client may approve: not a preparer, an AI, a reviewer of others, or another firm's | a reviewer's own test case > only a reviewer who works on the client adds one, with an account its months have used, and never against an older case
+ok     only a passed lesson is approved: memory: only what passed and a reviewer of that client approved > a candidate that failed the gate, or never went through it, can't be approved, and the Worker can't write memory itself | what Codex's review found > 2: a supplier's own word in three suppliers' lines can be proposed, but the judge sees those lines, and its no keeps it out | what Codex's revi
+ok     a later opposite answer stops a lesson: memory: only what passed and a reviewer of that client approved > a lesson stops by itself when a reviewer later answers the opposite | memory: only what passed and a reviewer of that client approved > an opposite answer about a name the bank cut short stops the lesson | memory: only what passed and a reviewer of that client approved > rules version 2
+ok     a lesson has a last day: memory: only what passed and a reviewer of that client approved > a lesson stops after its last day
+ok     a lesson taken back is gone: memory: only what passed and a reviewer of that client approved > approving twice keeps one lesson; a lesson taken back is found no more | an approved lesson reaches a job only inside a release > approved and not released, it is suggested nowhere; released, it is; taken back, it stops at once, in every release
+ok     two embeddings models are never compared: memory: only what passed and a reviewer of that client approved > numbers from another embeddings model are never compared
+ok     two lessons that disagree say nothing: memory: only what passed and a reviewer of that client approved > two lessons that disagree suggest nothing | a pass must be from today > lessons that each passed alone fail together when they silence each other
+ok     the privacy step comes first: experience: what happened in every finished job > personal details never reach it, and with the filter stopped nothing is kept | a dream proposes and never decides > three hidden names are not one supplier, in code and in the database | a dream proposes and never decides > personal details never reach a candidate or the memory
+ok     the filter stopped, nothing kept: experience: what happened in every finished job > personal details never reach it, and with the filter stopped nothing is kept
+ok     a job is written once: experience: what happened in every finished job > one row for a job, however often it is written, with its cost and its job number | three made-up months, one lesson a reviewer approved, and the open month's line comes back with the suggestion
+ok     a posted move needs an approval on record: a month's evidence is a posted move a person approved, or one they refused; nothing else in it counts | a reviewer who corrects their own move leaves one answer, the last, with the first line's words and nothing typed
+ok     a judge is another model: no dream starts until one model has passed the dream's test and another one the judge's
+ok     an untested model is never called: no dream starts until one model has passed the dream's test and another one the judge's | a model that passed neither test is never called | the models the founder chose: Haiku proposes, Sonnet judges, and a dream may start
+ok     the app can't approve: what Codex's review found > 1: nothing the running product holds can approve a lesson or take one back, even naming a real reviewer | a person's own yes > the Worker's role can write no sign-off, read none, and call nothing with only a name
+ok     the judge sees the lines behind a word: what Codex's review found > 2: a supplier's own word in three suppliers' lines can be proposed, but the judge sees those lines, and its no keeps it out
+ok     a lesson that fixes nothing fails, in code: what Codex's review found > 3: a lesson that fixes nothing is rejected and no judge is paid; the database holds that too
+ok     a lesson that fixes nothing fails, in the database: what Codex's review found > 3: a lesson that fixes nothing is rejected and no judge is paid; the database holds that too
+ok     close in meaning never crowds out the right one: what Codex's review found > 4: a lesson that names the line is found, however many others are closer in meaning
+ok     an old pass is refused in the database: what Codex's review found > 5: a pass no longer holds after a new set of cases: it is tried again before the approval, and a case it breaks stops it | what Codex's review found > 5: a pass no longer holds after a case added to the same set: it is tried again before the approval, and a case it breaks stops it | what Codex's review found > 5: a pass is 
+ok     a pass is tried again before the approval: what Codex's review found > 5: a pass no longer holds after a new set of cases: it is tried again before the approval, and a case it breaks stops it | what Codex's review found > 5: a pass no longer holds after a case added to the same set: it is tried again before the approval, and a case it breaks stops it | what Codex's review found > 5: a pass 
+ok     a grown set of cases counts as changed: what Codex's review found > 5: a pass no longer holds after a case added to the same set: it is tried again before the approval, and a case it breaks stops it
+ok     another lesson approved since counts as changed: what Codex's review found > 5: a pass is tried again beside a lesson approved since, with the judge's earlier yes, and then both stand
+ok     a no is final: what Codex's review found > 5: a pass no longer holds after a new set of cases: it is tried again before the approval, and a case it breaks stops it | what Codex's review found > 5: a pass no longer holds after a case added to the same set: it is tried again before the approval, and a case it breaks stops it
+ok     a model is paid once: what Codex's review found > 6: a model is paid once for one dream and one judgement, when the answer is lost and when two run at once
+ok     the judge's words are masked: the gate: held-out cases, code first, then a judge that is not the author > tries a case as a live line is tried, with names hidden; with the filter stopped there is no report | what Codex's review found > 7: the judge's own words are kept with personal details hidden, and not at all when they can't be checked
+ok     the judge's words are dropped when unchecked: what Codex's review found > 7: the judge's own words are kept with personal details hidden, and not at all when they can't be checked
+ok     a client with no lessons costs nothing: the question about a line carries the suggestion for this client only, and nothing is proposed or posted from it
+ok     a failure never stops the question: the question about a line carries the suggestion for this client only, and nothing is proposed or posted from it
+
+60 of 65 breaks noticed by a test.
+
+== The five missed ones were aimed at rules that step 43 had since replaced (newer-months.sql, cut-names.sql). Aimed at the rules in force, 25 December 2026:
+ok     (nothing broken): all tests pass
+ok     one opposite answer stops it, in code: a dream proposes and never decides > proposes nothing from one answer that shows the opposite, whatever the model says, and the database refuses it too | a dream proposes and never decides > proposes nothing from one refusal of that account, whatever the model says, and the database refuses it too | memory: only what passed and a reviewer of that clien
+
+1 of 1 breaks noticed by a test.
+ok     a hidden name is no word, in the database: a dream proposes and never decides > three hidden names are not one supplier, in code and in the database | a dream proposes and never decides > the code and the database read a line's words alike | memory: only what passed and a reviewer of that client approved > the code and the database agree on names cut short
+ok     three jobs, in the database: a dream proposes and never decides > proposes nothing from two jobs only, whatever the model says, and the database refuses it too | a dream proposes and never decides > proposes nothing from the same job counted three times, whatever the model says, and the database refuses it too | a dream proposes and never decides > proposes nothing from a customer's documen
+ok     (nothing broken): all tests pass
+ok     only a reviewer's word counts, in the database: a dream proposes and never decides > proposes nothing from a supplier's text alone, whatever the model says, and the database refuses it too | a dream proposes and never decides > proposes nothing from chat alone, whatever the model says, and the database refuses it too | a dream proposes and never decides > proposes nothing from the worker's 
+ok     one opposite answer stops it, in the database: a dream proposes and never decides > the database itself refuses a lesson with three good months and an answer to another account | a dream proposes and never decides > the database itself refuses a lesson with three good months and a refusal of this account | memory: only what passed and a reviewer of that client approved > an opposite answer 
+ok     the author never judges, in the database: the gate: held-out cases, code first, then a judge that is not the author > the proposer never judges its own lesson: refused in code and in the database
+ok     a lesson that fixes nothing fails, in the database: what Codex's review found > 3: a lesson that fixes nothing is rejected and no judge is paid; the database holds that too
+ok     the pass bar, in the database: the gate: held-out cases, code first, then a judge that is not the author > the database holds the pass bar: a report with a broken case can't say passed
+ok     an old pass is refused in the database: what Codex's review found > 5: a pass no longer holds after a new set of cases: it is tried again before the approval, and a case it breaks stops it | what Codex's review found > 5: a pass no longer holds after a case added to the same set: it is tried again before the approval, and a case it breaks stops it | what Codex's review found > 5: a pass is 
+
+8 of 8 breaks noticed by a test.

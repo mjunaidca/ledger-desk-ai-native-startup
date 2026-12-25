@@ -19,6 +19,12 @@ It also ships one skill that runs the same method through Intuit's connector in 
 
 It runs on made-up data (Intuit's sandbox and a made-up client) until a firm gives written permission and the deletion path of step 30 is built and tested (`data-permission.md`).
 
+*Checked against the product on 25 December 2026 (Claude; the list above is kept as written on 12 December):*
+
+- **Item 1 and "Intuit's sandbox":** the product does not read QuickBooks itself. Since step 18 the books are our own ledger or an export file from QuickBooks or a spreadsheet; our own QuickBooks adapter is not built (`venture/product/spec.md`, "The job, in one line"; `venture/product/src/dsor/adapters/`).
+- **The deletion path of step 30** is built and tested ([step 30 NOTES](../../step-30-tenant-walls-and-deletion/NOTES.md)). Written permission from a firm is still missing, so the data is still made up.
+- **The "WhatsApp" row is out of date:** chat channels were built in step 20 by my Done when for that step ([step 20 NOTES](../../step-20-the-customer-door/NOTES.md), decisions table, 13 December 2026), without a row here showing they passed the rule below.
+
 ## What it deliberately does not do, and why each waits
 
 | Tempting feature | Who wanted it | Why it waits |
@@ -64,6 +70,8 @@ A feature that fails goes in the table above with what would change it.
 **Refused for the MVP on 12 December 2026**, under the first rule and again under this one. What would change it: an engagement whose month cannot be delivered without statements, the firm handing over a set to work from, and the expert approving rules for it.
 
 ## Assumed by Claude
+
+- 25 December 2026: that step 20's chat channels joined by that step's Done when and not under this rule; Claude found no row for them in the table above and did not ask me.
 
 - "Twelve balances" are the rows named in `venture/product/docs/architecture.md`; I agreed the number and Claude chose the rows.
 - The three talks in INT-01 to INT-03 are my reports from memory, not notes taken at the time; they count as weak evidence that firms do this work, and as no evidence that it hurts.

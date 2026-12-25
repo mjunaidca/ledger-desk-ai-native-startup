@@ -5,7 +5,8 @@ import { testEmbedder } from "../../src/search/embed";
 import { runDream, type DreamDeps, type Item, weigh } from "../../src/learning/dream";
 import { recordExperience } from "../../src/learning/experience";
 import { runGate, type GateDeps } from "../../src/learning/gate";
-import { approveLesson, revokeLesson } from "../../src/learning/approve";
+import { approveLesson, revokeLesson } from "./as-person";
+import { type Clean, cleaner } from "../../src/privacy/clean";
 import { findLessons, suggest } from "../../src/learning/memory";
 import { learnThisWeek, waitingForGate } from "../../src/learning/week";
 import { matches, wordsOf } from "../../src/learning/words";
@@ -18,9 +19,9 @@ afterAll(() => w?.close());
 beforeEach(async () => {
   await w.q("TRUNCATE memory, lesson_asks, lesson_gate_reports, lesson_candidates, dreams, lesson_cases, experience_items, experience CASCADE").catch(async () => {
     // The tables refuse TRUNCATE too; only this throwaway database's owner may switch that off.
-    for (const t of ["memory", "lesson_asks", "lesson_gate_reports", "lesson_candidates", "dreams", "lesson_cases", "experience_items", "experience"]) await w.q(`ALTER TABLE ${t} DISABLE TRIGGER USER`);
+    for (const t of ["release_lessons", "memory", "lesson_asks", "lesson_gate_reports", "lesson_candidates", "dreams", "lesson_cases", "experience_items", "experience"]) await w.q(`ALTER TABLE ${t} DISABLE TRIGGER USER`);
     await w.q("TRUNCATE memory, lesson_asks, lesson_gate_reports, lesson_candidates, dreams, lesson_cases, experience_items, experience CASCADE");
-    for (const t of ["memory", "lesson_asks", "lesson_gate_reports", "lesson_candidates", "dreams", "lesson_cases", "experience_items", "experience"]) await w.q(`ALTER TABLE ${t} ENABLE TRIGGER USER`);
+    for (const t of ["release_lessons", "memory", "lesson_asks", "lesson_gate_reports", "lesson_candidates", "dreams", "lesson_cases", "experience_items", "experience"]) await w.q(`ALTER TABLE ${t} ENABLE TRIGGER USER`);
   });
 });
 
@@ -42,7 +43,7 @@ const learnt = async (books = A, reviewer = `rev-${books.firmId}`) => {
   await heldOut(books);
   const { candidates } = await dream(books);
   expect((await gate(candidates[0]!, yes, books)).result).toBe("passed");
-  return approveLesson({ sql: w.sql, approver: w.approver, clean: testClean, embedder: testEmbedder() }, books, { candidateId: candidates[0]!, by: reviewer });
+  return approveLesson({ sql: w.sql, clean: testClean, embedder: testEmbedder() }, books, { candidateId: candidates[0]!, by: reviewer });
 };
 const count = async (t: string) => Number((await w.q(`SELECT count(*)::int AS n FROM ${t}`))[0]!.n);
 
@@ -156,7 +157,7 @@ describe("a dream proposes and never decides", () => {
     let sent = "";
     const { candidates } = await dream(A, async (p) => { sent += JSON.stringify(p); return proposes({ match: ["tolvane", "fuel"], account: "52000" }, { match: wordsOf(PLANTED.person), account: "52000" }, { match: wordsOf(PLANTED.email).slice(0, 4), account: "52000" })(p); });
     expect((await gate(candidates[0]!, async (p) => { sent += JSON.stringify(p); return yes(p); })).result).toBe("passed");
-    await approveLesson({ sql: w.sql, approver: w.approver, clean: testClean, embedder: testEmbedder() }, A, { candidateId: candidates[0]!, by: "rev-learn-a" });
+    await approveLesson({ sql: w.sql, clean: testClean, embedder: testEmbedder() }, A, { candidateId: candidates[0]!, by: "rev-learn-a" });
     expect([await count("lesson_candidates"), await count("memory")]).toEqual([1, 1]);
     const kept = JSON.stringify([await w.q("SELECT * FROM dreams"), await w.q("SELECT * FROM lesson_candidates"), await w.q("SELECT * FROM lesson_gate_reports"), await w.q("SELECT * FROM memory")]);
     for (const [where, text] of [["kept", kept], ["sent to a model", sent]] as const) for (const [what, detail] of Object.entries(PLANTED)) expect(text.toLowerCase().includes(detail.toLowerCase()), `${what}, ${where}`).toBe(false);
@@ -216,6 +217,24 @@ describe("the gate: held-out cases, code first, then a judge that is not the aut
     const { candidates } = await dream();
     expect(await gate(candidates[0]!)).toMatchObject({ result: "rejected", targets: 3, targetsRight: 2 });
   });
+  it("a lesson whose name the filter would hide is refused before a judge is paid or a person is asked, and the report says where", async () => {
+    await fuelMonths();
+    await heldOut();
+    const { candidates } = await dream();
+    const person: Clean = cleaner(async (text) => { const start = text.startsWith("Lines that name") ? text.indexOf("tolvane") : -1; return start < 0 ? [] : [{ label: "private_person", start, end: start + 7 }]; });
+    let asked = 0;
+    const r = await runGate({ sql: w.sql, clean: person, judge: async (p) => { asked += 1; return yes(p); } }, A, candidates[0]!, "week-1");
+    expect([r.result, r.targetsRight, r.broken, r.judgeModel, r.hidden, asked]).toEqual(["rejected", 2, [], null, ["name: private_person"], 0]);
+    expect((await w.q("SELECT hidden_why, judge_why FROM lesson_gate_reports"))[0]).toEqual({ hidden_why: ["name: private_person"], judge_why: null });
+    await expect(w.q("UPDATE lesson_gate_reports SET hidden_why = '{}'")).rejects.toThrow();
+  });
+  it("the database takes no word as a reason, and no pass beside one", async () => {
+    await fuelMonths();
+    const { candidates } = await dream();
+    const write = (why: string, result: string) => w.sql.learning.tx("lesson_gate", A, (q) => q(`INSERT INTO lesson_gate_reports (firm_id, client_id, candidate_id, set_version, cases, targets, targets_right, fixed, broken, judge_ok, proposer_model, judge_model, result, hidden_why) VALUES ('learn-a', 'client-1', $1, 1, 3, 2, 2, 2, '{}', true, $2, 'j', $3, $4::text[])`, [candidates[0], PROPOSER, result, [why]]));
+    await expect(write("name: tolvane", "rejected")).rejects.toThrow(/why_is_no_word/);
+    await expect(write("name: private_person", "passed")).rejects.toThrow(/why_is_no_pass/);
+  });
   it("tries a case as a live line is tried, with names hidden; with the filter stopped there is no report", async () => {
     await fuelMonths();
     await heldOut();
@@ -225,7 +244,7 @@ describe("the gate: held-out cases, code first, then a judge that is not the aut
     expect(await count("lesson_gate_reports")).toBe(0);
     const seen: string[] = [];
     await runGate({ sql: w.sql, clean: async (use, t) => { seen.push(use); return testClean(use, t); }, judge: yes }, A, candidates[0]!, "week-1");
-    expect(seen).toEqual(Array(5).fill("names_too")); // four cases, and the judge's own words
+    expect(seen).toEqual(Array(6).fill("names_too")); // four cases, the lesson, and the judge's own words
   });
   it("a held-out case that is word for word a past line is no proof on its own", async () => {
     await fuelMonths();
@@ -291,7 +310,7 @@ describe("the gate: held-out cases, code first, then a judge that is not the aut
 });
 
 describe("memory: only what passed and a reviewer of that client approved", () => {
-  const lessons = (books = A, words = "Tolvane Fuel stop") => findLessons({ sql: w.sql.ledger, embedder: testEmbedder() }, books, words);
+  const lessons = (books = A, words = "Tolvane Fuel stop") => findLessons({ sql: w.sql.ledger, embedder: testEmbedder() }, books, words, null);
   it("an approved lesson is found and suggests the account, with the months behind it", async () => {
     await learnt();
     const found = await lessons();
@@ -311,13 +330,13 @@ describe("memory: only what passed and a reviewer of that client approved", () =
     await heldOut();
     const { candidates } = await dream();
     await gate(candidates[0]!);
-    for (const by of ["prep-learn-a", "ai-learn-a", "away-learn-a", "rev-learn-b", "nobody"]) await expect(approveLesson({ sql: w.sql, approver: w.approver, clean: testClean, embedder: testEmbedder() }, A, { candidateId: candidates[0]!, by }), by).rejects.toThrow(/LESSON_NOT_ALLOWED/);
+    for (const by of ["prep-learn-a", "ai-learn-a", "away-learn-a", "rev-learn-b", "nobody"]) await expect(approveLesson({ sql: w.sql, clean: testClean, embedder: testEmbedder() }, A, { candidateId: candidates[0]!, by }), by).rejects.toThrow(/LESSON_NOT_ALLOWED/);
     expect(await count("memory")).toBe(0);
   });
   it("a candidate that failed the gate, or never went through it, can't be approved, and the Worker can't write memory itself", async () => {
     await fuelMonths();
     const { candidates } = await dream();
-    const approve = () => approveLesson({ sql: w.sql, approver: w.approver, clean: testClean, embedder: testEmbedder() }, A, { candidateId: candidates[0]!, by: "rev-learn-a" });
+    const approve = () => approveLesson({ sql: w.sql, clean: testClean, embedder: testEmbedder() }, A, { candidateId: candidates[0]!, by: "rev-learn-a" });
     await expect(approve()).rejects.toThrow(/LESSON_NOT_PASSED/);
     await gate(candidates[0]!);
     await expect(approve()).rejects.toThrow(/LESSON_NOT_PASSED/);
@@ -326,11 +345,11 @@ describe("memory: only what passed and a reviewer of that client approved", () =
   it("approving twice keeps one lesson; a lesson taken back is found no more", async () => {
     const id = await learnt();
     const [{ candidate_id }] = (await w.q("SELECT candidate_id::text FROM memory")) as [{ candidate_id: string }];
-    expect(await approveLesson({ sql: w.sql, approver: w.approver, clean: testClean, embedder: testEmbedder() }, A, { candidateId: candidate_id, by: "rev-learn-a" })).toBe(id);
-    await revokeLesson({ approver: w.approver }, A, { memoryId: id, by: "rev-learn-a" });
+    expect(await approveLesson({ sql: w.sql, clean: testClean, embedder: testEmbedder() }, A, { candidateId: candidate_id, by: "rev-learn-a" })).toBe(id);
+    await revokeLesson({ sql: w.sql }, A, { memoryId: id, by: "rev-learn-a" });
     expect(await lessons()).toEqual([]);
     // Approving it again must not look like a yes that worked.
-    await expect(approveLesson({ sql: w.sql, approver: w.approver, clean: testClean, embedder: testEmbedder() }, A, { candidateId: candidate_id, by: "rev-learn-a" })).rejects.toThrow(/LESSON_REVOKED/);
+    await expect(approveLesson({ sql: w.sql, clean: testClean, embedder: testEmbedder() }, A, { candidateId: candidate_id, by: "rev-learn-a" })).rejects.toThrow(/LESSON_REVOKED/);
     expect((await w.q("SELECT version, status FROM memory ORDER BY version")).map((r) => [r.version, r.status])).toEqual([[1, "verified"], [2, "revoked"]]);
   });
   it("an opposite answer that arrives between the gate and the approval stops the approval", async () => {
@@ -339,7 +358,7 @@ describe("memory: only what passed and a reviewer of that client approved", () =
     const { candidates } = await dream();
     expect((await gate(candidates[0]!)).result).toBe("passed");
     await keep(w, A, facts(A, MONTHS[3], [said("Tolvane Fuel", "61000")]));
-    await expect(approveLesson({ sql: w.sql, approver: w.approver, clean: testClean, embedder: testEmbedder() }, A, { candidateId: candidates[0]!, by: "rev-learn-a" })).rejects.toThrow(/now shows the opposite/);
+    await expect(approveLesson({ sql: w.sql, clean: testClean, embedder: testEmbedder() }, A, { candidateId: candidates[0]!, by: "rev-learn-a" })).rejects.toThrow(/now shows the opposite/);
     expect(await count("memory")).toBe(0);
   });
   it("a lesson stops by itself when a reviewer later answers the opposite", async () => {
@@ -417,7 +436,7 @@ describe("memory: only what passed and a reviewer of that client approved", () =
   });
   it("numbers from another embeddings model are never compared", async () => {
     await learnt();
-    expect(await findLessons({ sql: w.sql.ledger, embedder: { ...testEmbedder(), model: "another-model" } }, A, "Tolvane Fuel")).toEqual([]);
+    expect(await findLessons({ sql: w.sql.ledger, embedder: { ...testEmbedder(), model: "another-model" } }, A, "Tolvane Fuel", null)).toEqual([]);
   });
   it("two lessons that disagree suggest nothing", () => {
     const one = { memoryId: "1", version: 1, lesson: "", matchWords: ["tolvane"], account: "52000", months: [] };
@@ -427,7 +446,7 @@ describe("memory: only what passed and a reviewer of that client approved", () =
 
 // Written after Codex's review of 24 December 2026 (step 43's evidence/codex-review.md); the numbers are its findings.
 describe("what Codex's review found", () => {
-  const approve = (candidateId: string) => approveLesson({ sql: w.sql, approver: w.approver, clean: testClean, embedder: testEmbedder() }, A, { candidateId, by: "rev-learn-a" });
+  const approve = (candidateId: string) => approveLesson({ sql: w.sql, clean: testClean, embedder: testEmbedder() }, A, { candidateId, by: "rev-learn-a" });
   const passed = async () => {
     await fuelMonths();
     await heldOut();
@@ -476,7 +495,7 @@ describe("what Codex's review found", () => {
     await w.q("INSERT INTO memory SELECT (jsonb_populate_record(m, jsonb_build_object('candidate_id', md5(n::text), 'memory_id', md5(n::text), 'match_words', ARRAY['decoy' || n], 'to_account', '70000', 'embedding', $1::text))).* FROM memory m, generate_series(1, 12) n", [`[${[...near!].join()}]`]);
     for (const t of ["lesson_candidates", "lesson_gate_reports", "memory"]) await w.q(`ALTER TABLE ${t} ENABLE TRIGGER USER`);
     expect(await count("memory")).toBe(13);
-    expect(suggest(await findLessons({ sql: w.sql.ledger, embedder: testEmbedder() }, A, words), words)?.account).toBe("52000");
+    expect(suggest(await findLessons({ sql: w.sql.ledger, embedder: testEmbedder() }, A, words, null), words)?.account).toBe("52000");
   });
   it.each([["a new set of cases", 2], ["a case added to the same set", 1]])("5: a pass no longer holds after %s: it is tried again before the approval, and a case it breaks stops it", async (_what, set) => {
     const id = await passed();

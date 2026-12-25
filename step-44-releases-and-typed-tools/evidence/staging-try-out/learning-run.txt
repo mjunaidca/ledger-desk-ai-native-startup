@@ -1,0 +1,164 @@
+{
+  "params": {
+    "firmId": "yUDD4WiHXYu0ftglFZOhWA1RvwWtirfK",
+    "week": "2026-12-21"
+  },
+  "trigger": {
+    "source": "api"
+  },
+  "versionId": "fcb0091c-f4fd-4c45-96c7-e2f338ac0c1a",
+  "queued": "2026-12-25T12:21:20.563Z",
+  "start": "2026-12-25T12:21:20.806Z",
+  "end": "2026-12-25T12:21:40.799Z",
+  "success": true,
+  "error": null,
+  "rollback": null,
+  "status": "complete",
+  "step_count": 6,
+  "steps": [
+    {
+      "name": "may learn-1",
+      "start": "2026-12-25T12:21:21.357Z",
+      "end": "2026-12-25T12:21:21.705Z",
+      "attempts": [
+        {
+          "start": "2026-12-25T12:21:21.357Z",
+          "end": "2026-12-25T12:21:21.705Z",
+          "success": true,
+          "error": null
+        }
+      ],
+      "config": {
+        "retries": {
+          "limit": 2,
+          "delay": "1 minute",
+          "backoff": "exponential"
+        },
+        "timeout": "10 minutes"
+      },
+      "output": "yes",
+      "success": true,
+      "type": "step"
+    },
+    {
+      "name": "clients-1",
+      "start": "2026-12-25T12:21:21.727Z",
+      "end": "2026-12-25T12:21:22.056Z",
+      "attempts": [
+        {
+          "start": "2026-12-25T12:21:21.727Z",
+          "end": "2026-12-25T12:21:22.056Z",
+          "success": true,
+          "error": null
+        }
+      ],
+      "config": {
+        "retries": {
+          "limit": 2,
+          "delay": "1 minute",
+          "backoff": "exponential"
+        },
+        "timeout": "10 minutes"
+      },
+      "output": "[\"mock_sample_2\"]",
+      "success": true,
+      "type": "step"
+    },
+    {
+      "name": "anything new mock_sample_2-1",
+      "start": "2026-12-25T12:21:22.077Z",
+      "end": "2026-12-25T12:21:22.408Z",
+      "attempts": [
+        {
+          "start": "2026-12-25T12:21:22.077Z",
+          "end": "2026-12-25T12:21:22.408Z",
+          "success": true,
+          "error": null
+        }
+      ],
+      "config": {
+        "retries": {
+          "limit": 2,
+          "delay": "1 minute",
+          "backoff": "exponential"
+        },
+        "timeout": "10 minutes"
+      },
+      "output": "true",
+      "success": true,
+      "type": "step"
+    },
+    {
+      "name": "dream mock_sample_2-1",
+      "start": "2026-12-25T12:21:22.429Z",
+      "end": "2026-12-25T12:21:27.965Z",
+      "attempts": [
+        {
+          "start": "2026-12-25T12:21:22.429Z",
+          "end": "2026-12-25T12:21:27.965Z",
+          "success": true,
+          "error": null
+        }
+      ],
+      "config": {
+        "retries": {
+          "limit": 2,
+          "delay": "1 minute",
+          "backoff": "exponential"
+        },
+        "timeout": "10 minutes"
+      },
+      "output": "{\"candidates\":[\"2f4e5c09-ae0c-4d4f-836b-9ef3d6f8fc8b\"],\"refused\":1,\"jobsRead\":3}",
+      "success": true,
+      "type": "step"
+    },
+    {
+      "name": "waiting mock_sample_2-1",
+      "start": "2026-12-25T12:21:27.987Z",
+      "end": "2026-12-25T12:21:28.316Z",
+      "attempts": [
+        {
+          "start": "2026-12-25T12:21:27.987Z",
+          "end": "2026-12-25T12:21:28.316Z",
+          "success": true,
+          "error": null
+        }
+      ],
+      "config": {
+        "retries": {
+          "limit": 2,
+          "delay": "1 minute",
+          "backoff": "exponential"
+        },
+        "timeout": "10 minutes"
+      },
+      "output": "[\"2f4e5c09-ae0c-4d4f-836b-9ef3d6f8fc8b\"]",
+      "success": true,
+      "type": "step"
+    },
+    {
+      "name": "gate 2f4e5c09-ae0c-4d4f-836b-9ef3d6f8fc8b-1",
+      "start": "2026-12-25T12:21:28.338Z",
+      "end": "2026-12-25T12:21:40.774Z",
+      "attempts": [
+        {
+          "start": "2026-12-25T12:21:28.338Z",
+          "end": "2026-12-25T12:21:40.774Z",
+          "success": true,
+          "error": null
+        }
+      ],
+      "config": {
+        "retries": {
+          "limit": 2,
+          "delay": "1 minute",
+          "backoff": "exponential"
+        },
+        "timeout": "10 minutes"
+      },
+      "output": "{\"result\":\"passed\",\"targets\":1,\"broken\":0}",
+      "success": true,
+      "type": "step"
+    }
+  ]
+}

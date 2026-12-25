@@ -25,6 +25,8 @@ What should it do when it isn't sure? "Abstain and say don't know."
 
 Written by Claude from this step's files and runs, 22 December 2026. Made-up companies only. On staging since 22 December 2026 (now version 9ec5efd5); not on production, which this step does not ask for.
 
+*25 December 2026:* on production since 23 December 2026, through step 34's release. See [Since this step closed](#since-this-step-closed).
+
 | Part of the step | What there is now | Shown by |
 | --- | --- | --- |
 | The question set | 24 questions over two made-up companies: 17 with an answer, 5 without, 2 that only the other company's documents answer | `venture/product/evals/retrieval.jsonl`, `evals/retrieval-documents/` |
@@ -123,6 +125,24 @@ Missed, all Domain 4:
 - 4.11: 1, 4, 8, 11.
 - 4.7: 3 (left blank), 10.
 
+## Since this step closed
+
+*(Written by Claude on 25 December 2026 from files in this repository. Nothing above was changed except the one dated pointer.)*
+
+| What the notes said on 23 December 2026 | What is true now | Shown by |
+| --- | --- | --- |
+| "not on production" | Search went to production on 23 December 2026 with step 34's release: its tables were rehearsed, rolled back, then added, and 143 approved rules were published | [database release](../step-34-every-client-every-release/evidence/production/db-release-2026-12-23.txt) |
+| | The app, the `document-ingest-prod` Workflow and the privacy filter's container deployed as version 93d8249d | [production deploy output](../step-34-every-client-every-release/evidence/production/deploy-2026-12-23.txt) |
+| Each client gets only its own policy (shown on staging) | The same on production, with two made-up clients: one got its $650 drill rule, the other "The documents don't answer this" | [production document run](../step-34-every-client-every-release/evidence/production/documents-2026-12-23.txt) |
+| "nine messages at once were too many for the filter", not fixed | Since step 35's longer wait, ten questions at the same moment all answered: middle 18 seconds, slowest 31 | `venture/product/docs/load-report.md` |
+
+**Still not done:**
+
+- The first search after a quiet spell is still refused while the filter wakes (step 34's notes, problem 2).
+- The worker asking "which client?" inside a one-client chat: nothing in this repository shows it fixed.
+- A page to upload a document from: nothing in this repository shows one.
+- Claude wrote the questions the step asks the founder to write. That can't be undone; a real firm's questions are the fix.
+
 ## Assumed by Claude
 
 - Who may add a document (owner, admin, reviewer) and who may search (all staff, not the client's own contact) are defaults I may change.
@@ -131,6 +151,7 @@ Missed, all Domain 4:
 - Question 3 was left blank on purpose or by accident; it is counted as missed.
 - My first words for "Done when" have spelling fixed only ("goveend vy evals").
 - "a.b,c,d" for what I learned was read as all three options, a, b and c: there was no d.
+- "Nothing in this repository shows" means a search of the web app's source and of later steps' notes on 25 December 2026 found none; a fix written elsewhere would be missed.
 - The interview's first wording is Claude's, at my request; I called it cofounders' work on 23 December 2026.
 
 ## Reflection

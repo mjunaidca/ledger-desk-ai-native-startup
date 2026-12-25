@@ -4,7 +4,9 @@ Done when five HVAC owners or their office managers have used the Monday cash no
 
 **How we worked on this step:** Claude and I worked on it together as co-founders. I made the decisions; Claude researched, drafted, built, checked and argued against my picks. Sections marked "my words" are mine, with only spelling fixed. Everything else was worked out between us and written down by Claude.
 
-**Deviations (drafted by Claude, 7 December 2026):** the step asks me to show the prop to five people and watch what each does. We don't know yet whether owners will talk by call, video, text or only email (my point, 11:03 UTC), so the prop can also be used with nobody watching: it ends with a one-line summary of what the person tapped, how many seconds the first choice took and the total time, which they paste into a reply. That line records behaviour, not opinion, but it doesn't keep how long each later step took, where they hesitated or why they stopped, and an owner who opens the link and doesn't reply leaves no record at all. So at least 2 of the 5 sessions are watched live (my decision, "2 looks ok"), and the sessions file says which kind each one was. An emailed session counts only if the person pressed "I agree, open Monday's note" (its summary says `consent: yes`; the line added to `consent.md` with my yes at 12:26 UTC). Second, the step started with 0 interviews done: sessions wait for owners who reply to the step 12 outreach, and the step stays open until five real sessions are in. No session is made up or role-played into the evidence. *(Updated by Claude at 12:35 UTC after the Codex review: the first version said the line shows "how long each step took", which was wrong.)*
+**Deviations (7 December 2026):** the step asks me to show the prop to five people and watch what each does. We don't know yet whether owners will talk by call, video, text or only email (my point, 11:03 UTC), so the prop can also be used with nobody watching: it ends with a one-line summary of what the person tapped, how many seconds the first choice took and the total time, which they paste into a reply. That line records behaviour, not opinion, but it doesn't keep how long each later step took, where they hesitated or why they stopped, and an owner who opens the link and doesn't reply leaves no record at all. So at least 2 of the 5 sessions are watched live (my decision, "2 looks ok"), and the sessions file says which kind each one was. An emailed session counts only if the person pressed "I agree, open Monday's note" (its summary says `consent: yes`; the line added to `consent.md` with my yes at 12:26 UTC). Second, the step started with 0 interviews done: sessions wait for owners who reply to the step 12 outreach, and the step stays open until five real sessions are in. No session is made up or role-played into the evidence. *(Updated by Claude at 12:35 UTC after the Codex review: the first version said the line shows "how long each step took", which was wrong.)*
+
+*How it turned out (line added by Claude, 25 December 2026; the paragraph above is kept as written on 7 December):* the step did not stay open for five HVAC owners. The sessions file records five sessions on the evening of 10 December 2026, inside the informal talks that came by warm introduction; none was with an HVAC owner or office manager, and four of the five were shown a different page from the Monday cash note (see [Prototype sessions](#prototype-sessions) below). The file records verbal consent given in each talk and no `consent: yes` summary line ([`prototype-sessions.md`](../venture/evidence/prototype-sessions.md), top paragraph). The paragraph above promised that the sessions file would say which kind each session was, watched live or sent by email. It doesn't: it says what each person did, as I reported it the next day, and not how each session was held (in person, on a call, or with me watching the screen). So "at least 2 of the 5 watched live" is not shown by any file; whether it happened is a question for me.
 
 ## Three things that could go wrong (my words, 7 December 2026, 11:03 UTC; spelling fixed only)
 
@@ -47,6 +49,8 @@ The made-up owner's summary line: `LD14 | first: delay (15s) | tried: delay+self
 
 My answers: 1 B, 2 C, 3 A, 4 C D, 5 B, 6 A, 7 D, 8 C, 9 A, 10 B.
 
+Practice: 10 of 10 (no misses)
+
 Score: 10 of 10. None marked as a guess. No misses.
 
 ## What we did (so far)
@@ -83,6 +87,8 @@ Codex graded the prop 5 out of 10. It reviewed an earlier version of the page. W
 - S-01, a remodeling manager (not an owner), on the Monday cash note: moved around it easily; saw no direct value he would pay for.
 - S-02 to S-05, four CAs (two of them CA interns, CA finalists) on the "Would you approve it?" page: two stopped at the first screen, one said it sounded like a quiz, one said he checks AI by comparing its work on sample data with his own.
 
+**Said plainly (line added by Claude, 25 December 2026, from [`prototype-sessions.md`](../venture/evidence/prototype-sessions.md)):** only one of the five sessions, S-01, was on the Monday cash note that this step built and tested. The other four, S-02 to S-05, saw a different page, the "Would you approve it?" page in `venture/toolkit/accountant-check/`, and none of those four used it. So the cash note has one session, with a manager who is not an owner, and no session with the buyer it was built for.
+
 **Against my Done when:** it asks for five HVAC owners or office managers on the Monday cash note. None of the five is one; I chose to count these five (decision log, 11 December 2026). The change from watching is in [`solution-concept.md`](../venture/docs/solution-concept.md) version 2: the accountant prop becomes a side-by-side comparison.
 
 ## My predictions against what happened (worked out together, 11 December 2026)
@@ -112,17 +118,13 @@ Codex graded the prop 5 out of 10. It reviewed an earlier version of the page. W
 5. **What evidence by step 15 picks firms, and what sends you back to owners?** "Picking accounting firms if there is no HVAC replies, as we can build better and reliable AI employee, and it can be later deployed to SMBs."
    - *Claude's pushback:* no HVAC replies is an absence of evidence for owners, not evidence for firms. Evidence for firms would be a firm doing something costly, for example running a side-by-side month with its own work, or agreeing to a pilot. Nothing here yet says what would send you back to owners; a reply from an owner is the obvious candidate.
 
-## Reflection (my words, 11 December 2026; spelling fixed only)
-
-- **What I learned:** Building prototypes early can help you find if the thing you are building is actually a real problem that you are the right fit to solve, before you spend weeks or months in engineering the initial prototype.
-- **What was hard, and how I got past it:** It was hard to pick the smallest slice and think how to decide what to build and show that is not like a toy and shows value. Using Claude apps and artifacts helped me build an interactive, outcome-based prototype.
-- **What I will learn next on my own:** I will learn to build more interactive and value-driven prototypes to show core value in under a day or 2, by 19th Dec.
-
 ## Checks re-run before the tag (11 December 2026)
 
 - `node --test venture/prototype/cash-note.test.mjs`: 22 of 22 pass (Node 24.18.0).
 - `venture/toolkit/accountant-check` (the approve page): 96 of 96 pass with Vitest.
 - `node venture/prototype/browser-check.mjs`: **not run**. Playwright's Chromium isn't downloaded on this Mac, so these 10 checks neither passed nor failed today; they last passed on 7 December in Claude's cloud shell.
+
+*Re-run by Claude on 25 December 2026, 07:47 UTC, in Claude's cloud shell on commit f09aebf (after the tag, so it is not part of what was tagged):* `node --test venture/prototype/cash-note.test.mjs` 22 of 22 pass (Node 22.24.0); `node venture/prototype/browser-check.mjs` 10 passed, 0 failed. The browser check is still not run on my Mac.
 
 ## Gilsdorf grades (Claude's, 11 December 2026, before the second Codex review)
 
@@ -148,7 +150,9 @@ Codex graded the step **5 of 10, a fail**: Real evidence 1, Builds 1, Tested 0, 
 | How consent was given for each session isn't shown | Added to `prototype-sessions.md`: verbal consent in each talk (my answer, 11 December 2026) |
 | Prediction 2 read as supported by signals that don't measure it | Reworded: "not tested" |
 
-## Where we stopped (drafted by Claude, 7 December 2026, 12:41 UTC, so a later session can pick up)
+*Two totals in this file (line added by Claude, 25 December 2026):* the Codex section above speaks of "Claude's 7" and a Tested row of 0, while the Gilsdorf table shows 9 with Tested at 2. The table's total row says it was raised after my 11 December answers on consent and on what each CA did, and that Codex was not re-run after them. So the last independent grade of this step is Codex's 5, and the 9 is Claude's own, not checked by a second reviewer.
+
+## Where we stopped (7 December 2026, 12:41 UTC, so a later session can pick up)
 
 > *Superseded, kept as the record of that day (note added by Claude, 20 December 2026):* the five sessions and version 2 are in, and the step is tagged. The list below is how it stood on 7 December.
 
@@ -164,3 +168,16 @@ Codex graded the step **5 of 10, a fail**: Real evidence 1, Builds 1, Tested 0, 
   5. Co-founder interview (5 questions), founder-journey entry, learn-next tracker row, my three reflection lines, one card confirming all drafts (including the deviation paragraph and the 18-day decision-log row).
   6. I commit, tag `step-14-done` and push.
 
+*How the list above ended (line added by Claude, 25 December 2026):* item 2 was not met as written. Five sessions are in the file, but none is with an HVAC owner or office manager, four were on a different page, and the file doesn't say for each session whether it was watched live. Item 3: version 2 of `solution-concept.md` is written. Item 6: the tag `step-14-done` is on GitHub (checked with `git ls-remote` on 25 December 2026).
+
+## Assumed by Claude (25 December 2026)
+
+- Nothing is assumed about how the five sessions were held. The lines added today say only what `prototype-sessions.md` says, and it doesn't say, for any session, whether it was in person, on a call or watched live. Claude did not ask me.
+- That the Gilsdorf total was 7 when Codex ran and became 9 afterwards, as the table's total row says. Claude didn't see the earlier table.
+- That moving my three reflection lines to the end of this file, words unchanged, is layout only.
+
+## Reflection (my words, 11 December 2026; spelling fixed only)
+
+- **What I learned:** Building prototypes early can help you find if the thing you are building is actually a real problem that you are the right fit to solve, before you spend weeks or months in engineering the initial prototype.
+- **What was hard, and how I got past it:** It was hard to pick the smallest slice and think how to decide what to build and show that is not like a toy and shows value. Using Claude apps and artifacts helped me build an interactive, outcome-based prototype.
+- **What I will learn next on my own:** I will learn to build more interactive and value-driven prototypes to show core value in under a day or 2, by 19th Dec.

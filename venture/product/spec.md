@@ -27,6 +27,13 @@ For an accounting firm, the worker prepares one client company's month in the cl
 | `reclassify_line` | Preparer or Reviewer (since 18 December 2026; the AI still drafts the move) | Proposes moving one ledger line to the account a person named, with the document that shows it, under rulebook D3.16. The worker never picks the account. Each one needs its own approval (the eleventh tool, added by my decision in step 18, 12 December 2026) |
 | `sign_workpaper` | Reviewer | Signs a workpaper whose figures are all observed or confirmed and that has no open exception. From 20 December 2026 the month also needs the reviewer's written outcome for each item left open (step 26) |
 
+*Checked against the code on 25 December 2026 (`src/tools/index.ts`, `src/mcp/listed.ts`); the table above is kept as the step 17 to 19 record:*
+
+- `start_month` now starts the month's Workflow, which reads the books, proves the twelve balances and asks the reviewer for approval by signed link. It still posts nothing. This reverses the 13 December correction in its row (step 20 decision, `../docs/decision-log.md`, 14 December 2026).
+- `approve_batch` and `decide_exception` are no longer chat tools (step 20). Approving, posting and signing happen on Ledger Desk's own page; `open_approval` is only the Workflow's own step.
+- `record_expense` is not a chat tool by that name today; a told expense is drafted with `draft_entry`.
+- Tools added since: `what_needs_me`, `answer_question`, `ask_books`, `explain_balance`, `open_document`, `list_accounts`, `approval_links`, `my_clients`, `try_sample_client`, `show_dashboard`, `search_documents` and `send_feedback`.
+
 No tool takes a firm as input. A client is named by an ID that the door checks against the caller's assignments.
 
 ## Approvals
@@ -78,4 +85,9 @@ Writing to a client's spreadsheet. Financial statements, the other fifteen balan
 - Under 0.3.1, does reporting a fact count as preparing the entry? (Asked 18 December 2026 for a one-person firm; decision log.)
 - At close, is a suspense amount with an open client question handed over as an open item rather than signed? (Asked 18 December 2026; Ledger Desk does this now, as the founder decided; decision log.)
 - Which of the twelve reconciliations work from a spreadsheet export (question G).
-- Where authority comes from for a signed link and for the scheduled run, to be written here before step 18 (`docs/architecture.md`, open question 0).
+- Where authority comes from for a signed link and for the scheduled run, to be written here before step 18 (`docs/architecture.md`, open question 0). *25 December 2026: step 18 has passed and this spec still has no such section; the entry points themselves were built in steps 19 and 20.*
+
+## Assumed by Claude
+
+- 25 December 2026: that the tool names in `src/tools/` and the descriptions in `src/mcp/listed.ts` are what the deployed product serves; Claude read the code and did not call staging or production.
+- 25 December 2026: that `draft_entry` is where a told expense goes now. The expense code is still in `src/expense/`; the name `record_expense` appears in no tool definition.

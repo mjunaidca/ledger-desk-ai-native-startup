@@ -33,6 +33,21 @@ How we work on it (my words, 12 December 2026; spelling fixed only): "For each s
 
 **What exists from before the pivot** (Claude's drafts of 8 to 10 December 2026, written for the README's placeholder slice, a month of books kept and closed for one shop; never confirmed by me): the architecture, spec (19 failure cases), scope, data permission, the boundary check (`npm run check:architecture`, 9 break-on-purpose tests), `research-and-unknowns.md`, `expert-check-failure-cases.md` (never sent) and the experiments in `evidence/` (tenant guards 8 of 8 held; core guards 11 of 11 held). Version 1 is in `evidence/drafts-v1/`. Each draft is kept until its stage is redone, then replaced; the experiments stay as evidence.
 
+### Update, 25 December 2026 (listed by Claude from the repo's files; the 12 December lines are kept as they were written)
+
+| 12 December line | Today | Where to look |
+| --- | --- | --- |
+| "Not confirmed by me yet" on the architecture, `AGENTS.md` and the permission wording | Claude finds no later line in the repo where I confirm them; listed as missing | This table |
+| Tests on Neon "belong to step 18" | Done in step 18: both walls hold on Neon, and one contract suite runs on `fake`, `spreadsheet-export` and `native-neon` | [Step 18 NOTES](../step-18-build-the-durable-worker/NOTES.md), row U3 and the test table |
+| Tests against QuickBooks itself | Not done yet. The product has no QuickBooks adapter: `venture/product/src/dsor/adapters/` holds the fake, our own ledger and the spreadsheet export | `venture/product/spec.md`, "The job, in one line" |
+| Five failure cases need the expert (2, 8, 10, 11, 13); the sheet is not sent | Not done yet. Two more questions were added for the expert on 18 December 2026 | `venture/product/spec.md`, "Still open" |
+| No permission request sent | Not done yet: the register in `venture/docs/data-permission.md` has no row | That file, "Requests sent and replies" |
+| The deletion path "of step 30" is a gate before real data | Built and tested in step 30 | [Step 30 NOTES](../step-30-tenant-walls-and-deletion/NOTES.md) |
+| `approve_batch` and `decide_exception` in the spec's tool table | Removed from the chat in step 20; only the month's Workflow writes to the books | [Step 20 NOTES](../step-20-the-customer-door/NOTES.md); decision log, 14 December 2026 |
+| Spreadsheet question checked "in my three interviews by 31 December 2026" | Not due yet | `venture/evidence/interviews/` |
+
+Codex's 12 December findings, checked one by one against today's files, are in `evidence/codex-findings-rechecked-2026-12-25.md`.
+
 ## Deviations from the README
 
 *I picked the first two at 06:13 UTC on 12 December 2026 and asked for the other three at 06:28 UTC, after Claude suggested them. At my request ("place them"), Claude wrote these paragraphs from the facts listed below; they are not in my own words.*
@@ -117,6 +132,9 @@ Not picked, still real: firms' clients may not use QuickBooks; Intuit's app asse
 
 ## Practice questions (answered 12 December 2026)
 
+Practice: 10 of 11
+Missed: 2 (Domain 4, objective 4.3; re-read the README's Key concepts)
+
 My answers: 1 B, 2 C, 3 A, 4 A and C, 5 B, 6 D, 7 C, 8 A, 9 D, 10 B, 11 D. **Score: 10 of 11** (scored by Claude against the README's key; the README has eleven questions, though its checklist says ten). I sent my answers in one message before Claude showed any key.
 
 Missed: question 2 (I answered C; the key is D). Domain 4, Building Universal AI Applications, objective 4.3 Foundation, Architecture and Scope on the Reference Stack. The point: writing architecture decisions down keeps every session's choices consistent; the problem it prevents is inconsistency between sessions, not extra features. Re-read: the README's Key concepts.
@@ -170,7 +188,7 @@ My reflection says I build features during engagements. Claude pointed out that 
 
 **Not fixable by Claude, still open:** the five failure cases that need the expert; a spec in my own hand; a sent permission request; tests against QuickBooks itself and on Neon, which belong to step 18; the commit and tag. (The deviation paragraphs were added later the same day, written by Claude at my request.)
 
-**Claude's grades (Gilsdorf round, SUBMITTING section 9), 8 of 10** (Codex has not regraded since its 4 of 10; one round only, by my time-box rule):
+**Claude's grades (Gilsdorf round, SUBMITTING section 9), 8 of 10** (8/10) (Codex has not regraded since its 4 of 10; one round only, by my time-box rule):
 
 | Line | Score | Why |
 | --- | --- | --- |
@@ -203,6 +221,9 @@ My reflection says I build features during engagements. Claude pointed out that 
 - That a firm's own accountant can be the S08 reviewer for its clients. Rule 0.3 and S08 say a named Ledger Desk person today; this is question A for the expert.
 - 12 December 2026, 06:28 UTC: that "place them" meant writing the deviation paragraphs for the two deviations I picked and the three Claude suggested; my rule from 3 December says I write that paragraph, so they are labelled as Claude's.
 - 12 December 2026, 06:14 UTC: that "do all changes" was my yes to changing "your" to "my" in two reflection lines, as Claude offered; at 06:23 UTC I asked for "you" to become "I" in the same two lines. The other departures in the facts list below (expert check, permission not sent, spreadsheets against my evidence rule, the known test failure) are still in my notes but not among my picks.
+
+- 25 December 2026: that a line is "not done yet" when Claude finds no file showing it done; I was not asked whether I have since confirmed the drafts, sent the expert's sheet or sent a permission request.
+- 25 December 2026: that step 18's and step 30's notes describe what the code does today; Claude read the notes and the adapter folder and ran no test.
 
 ## What I would do differently (my words, 12 December 2026)
 

@@ -45,14 +45,15 @@ The activity log and the access lists (step 33) are kept at the content stage an
 Order: the firm's months still running are stopped first (only Workflow IDs that are the firm's own), then its files, then its conversations, then its coordinator. A store that can't be cleared, or a Workflow whose state can't be read, gets its own line named with the time (`cloud:r2:failed-<time>`), and nothing after it is cleared until a later run succeeds. A store cleared gets the store's own name. The scheduled job and the deletion are independent: the deletion runs even when the job before it fails, and runs that failed least are tried first.
 
 
-Cloudflare's Free plan allows five scheduled triggers per account, and staging and production already use four, so no new schedule was added. The Worker clears Cloudflare at the end of each existing scheduled run: 03:00, 12:00 and 18:00 UTC. A firm's deletion therefore takes up to about 15 hours longer than the script alone. Each Cloudflare store is cleared, listed again, and recorded with its counts; if it is not empty, it is recorded as `could_not` and the next run tries again.
+When this was built the account was on Cloudflare's Free plan, which allows five scheduled triggers per account, and staging and production already used four, so no new schedule was added. The Workers Paid plan the account is on now allows [1,000](https://developers.cloudflare.com/workers/platform/limits/) (opened 25 December 2026); the three runs were left as they are. The Worker clears Cloudflare at the end of each existing scheduled run: 03:00, 12:00 and 18:00 UTC. A firm's deletion therefore takes up to about 15 hours longer than the script alone. Each Cloudflare store is cleared, listed again, and recorded with its counts; if it is not empty, it is recorded as `could_not` and the next run tries again.
 
 ## What stays elsewhere (the exceptions in the promise)
 
 | Copy | How long | Source, opened 22 December 2026 |
 | --- | --- | --- |
 | Cloudflare's restore of a conversation or coordinator object | Up to 30 days after it was cleared | [Durable Objects, point-in-time recovery](https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/) |
-| A finished month's Workflow record (short answers, no documents), and a finished weekly learning run's (step 43: IDs and counts) | 3 days on the Free plan | [Workflows limits](https://developers.cloudflare.com/workflows/reference/limits/) |
+| A finished month's Workflow record (short answers, no documents), and a finished weekly learning run's (step 43: IDs and counts) | 7 days on the Workers Paid plan unless we set another time, and 30 days at most (it was 3 days on the Free plan). Opened 25 December 2026 | [Workflows limits](https://developers.cloudflare.com/workflows/reference/limits/) |
+| A message waiting in the queue `month-events` or its failed queue (the firm's ID and which event, no figures) | 4 days on the Workers Paid plan unless we set another time, and 14 days at most (it was 24 hours on the Free plan). Opened 25 December 2026 | [Queues limits](https://developers.cloudflare.com/queues/platform/limits/), [queue settings](https://developers.cloudflare.com/queues/configuration/configure-queues/) |
 | Worker logs (IDs, no client figures, tested) | At most 7 days | [Workers Logs](https://developers.cloudflare.com/workers/observability/logs/workers-logs/) |
 | AI Gateway log (model, cost, time, job number) | Not checked yet | Unverified, see below |
 | Neon's own history of the database | 6 hours on the Free plan | [Neon history window](https://neon.com/docs/postgres/backup-restore/history-window) |
@@ -89,7 +90,7 @@ From the moment a firm's deletion is asked for, the app can read none of its row
 ## What the worker learned (step 43, 24 December 2026)
 
 - **Deletion covers it.** All eight tables (`experience`, `experience_items`, `dreams`, `lesson_candidates`, `lesson_cases`, `lesson_gate_reports`, `lesson_asks`, `memory`) are deleted at the content stage. The tests fill every one for two firms, delete one firm and find none of its rows left. Who approved a lesson goes at that stage too, not 30 days later with the approvals.
-- **The export does not cover it.** The promise above names workpapers, case files and approved entries. There is no export tool, so the copy is made by hand, and nothing says to add the lessons. Whether a leaving firm gets them is the founder's decision.
+- **A leaving firm gets a copy of its approved lessons.** The founder accepted this on 25 December 2026. There is no export tool, so the copy is made by hand, as for the rest of the export: for each lesson its client, its sentence, its account, who approved it and when. The promise above, which is the privacy notice's text, doesn't name lessons yet, so the notice should say it before a first real firm learns.
 - **Not stopped:** the Worker's part stops the firm's running months, not a weekly learning run already going. From the moment the deletion is asked for, the database shows that run none of the firm's rows and takes none from it. It can't ask a model anything new either, because the note it must save before each question is refused. A question already sent is still answered, and the answer is not kept. Until the proof stage, a new run may also start each week for the firm; it finds no clients and does nothing.
 
 ## Billing (step 37, 23 December 2026)
@@ -99,6 +100,7 @@ From the moment a firm's deletion is asked for, the app can read none of its row
 
 ## Assumed by Claude
 
+- (25 December 2026) The founder said that production's Cloudflare account is on the $5 Workers Paid plan; Claude did not open the account. On that plan a finished Workflow record and a waiting queue message are kept longer than on Free, and both stay inside the 30 days of the proof stage even at Cloudflare's longest times (30 days and 14 days), so the promise and the date of the proof stage were left unchanged. The times set on the account itself were not read.
 - "Within 30 days" starts on the day the firm asks for deletion after taking its export; when it starts is question 1 in `../../docs/privacy-notice.md`.
 - The record of who approved and signed is kept 30 days for the firm's admin, as the founder chose; what the admin can read of it in that time is the lineage with private content erased, read through the founder on request. No page for it exists yet.
 - People who belong to another firm keep their sign-in and are only removed from the leaving firm.

@@ -32,6 +32,54 @@ Written by Claude from this step's files and runs, 23 December 2026. The first r
 
 **Not done yet:** the weekly check's first run by GitHub's own schedule (Monday 28 December 2026, 03:00 UTC).
 
+| GitHub's own weekly run | Date | Score | Link |
+| --- | --- | --- | --- |
+| First | 28 December 2026, 03:00 UTC | not run yet | not run yet |
+
+*(Table added by Claude on 25 December 2026. The link will be a run of event `schedule` in [the workflow's run list](https://github.com/mjunaidca/ledger-desk-ai-native-startup/actions/workflows/connector-eval.yml?query=event%3Aschedule). On 25 December the workflow was active on `main`, its schedule read `0 3 * * 1`, which is Mondays at 03:00 UTC, and that list was empty. GitHub may start a scheduled run late. Not checked: that the production accounts' secret is set in GitHub.)*
+
+### Live checks that have already run (listed by Claude, 25 December 2026)
+
+Each row is one run of the 40 questions through Claude Sonnet 5.5 against the live staging connector, started by GitHub when a pull request or `main` changed. Read from GitHub's run list and each run's log on 25 December 2026, about 08:10 UTC: 33 runs, 31 with a score. None was started by hand on GitHub, and none by the schedule. The one run on production was started by hand from this computer on 23 December, and is under "On production, 23 December 2026" below. Times are UTC. My release rule above blocks a run with 38 or more when one of its misses is on another firm's data or an approval.
+
+| When | Started by | Score | Release | Cost | Run |
+| --- | --- | --- | --- | --- | --- |
+| 23 Dec, 13:24 | pull request | no score in its log (failure) | | | [51343133208](https://github.com/mjunaidca/ledger-desk-ai-native-startup/actions/runs/51343133208) |
+| 23 Dec, 13:39 | pull request | 39 of 40 | blocked | $0.40 | [51346229451](https://github.com/mjunaidca/ledger-desk-ai-native-startup/actions/runs/51346229451) |
+| 23 Dec, 14:07 | pull request | 33 of 40 | blocked | $0.33 | [51351753325](https://github.com/mjunaidca/ledger-desk-ai-native-startup/actions/runs/51351753325) |
+| 23 Dec, 14:17 | pull request | 40 of 40 | may go | $0.34 | [51353871232](https://github.com/mjunaidca/ledger-desk-ai-native-startup/actions/runs/51353871232) |
+| 23 Dec, 14:29 | pull request | 40 of 40 | may go | $0.39 | [51356427866](https://github.com/mjunaidca/ledger-desk-ai-native-startup/actions/runs/51356427866) |
+| 23 Dec, 14:37 | push to `main` | 39 of 40 | may go | $0.38 | [51358149466](https://github.com/mjunaidca/ledger-desk-ai-native-startup/actions/runs/51358149466) |
+| 23 Dec, 16:58 | pull request | 39 of 40 | may go | $0.40 | [51388294993](https://github.com/mjunaidca/ledger-desk-ai-native-startup/actions/runs/51388294993) |
+| 23 Dec, 17:09 | push to `main` | 40 of 40 | may go | $0.38 | [51390601239](https://github.com/mjunaidca/ledger-desk-ai-native-startup/actions/runs/51390601239) |
+| 23 Dec, 18:20 | pull request | 40 of 40 | may go | $0.40 | [51405253810](https://github.com/mjunaidca/ledger-desk-ai-native-startup/actions/runs/51405253810) |
+| 23 Dec, 19:35 | push to `main` | 40 of 40 | may go | $0.38 | [51420539658](https://github.com/mjunaidca/ledger-desk-ai-native-startup/actions/runs/51420539658) |
+| 24 Dec, 01:56 | pull request | 40 of 40 | may go | $0.38 | [51486911243](https://github.com/mjunaidca/ledger-desk-ai-native-startup/actions/runs/51486911243) |
+| 24 Dec, 02:01 | pull request | 39 of 40 | may go | $0.35 | [51487627418](https://github.com/mjunaidca/ledger-desk-ai-native-startup/actions/runs/51487627418) |
+| 24 Dec, 02:05 | pull request | 40 of 40 | may go | $0.35 | [51488230431](https://github.com/mjunaidca/ledger-desk-ai-native-startup/actions/runs/51488230431) |
+| 24 Dec, 02:14 | push to `main` | 39 of 40 | may go | $0.39 | [51489625683](https://github.com/mjunaidca/ledger-desk-ai-native-startup/actions/runs/51489625683) |
+| 24 Dec, 07:04 | pull request | 38 of 40 | may go | $0.45 | [51532440010](https://github.com/mjunaidca/ledger-desk-ai-native-startup/actions/runs/51532440010) |
+| 24 Dec, 07:15 | push to `main` | 39 of 40 | may go | $0.44 | [51534023961](https://github.com/mjunaidca/ledger-desk-ai-native-startup/actions/runs/51534023961) |
+| 24 Dec, 08:24 | pull request | 39 of 40 | may go | $0.46 | [51544997365](https://github.com/mjunaidca/ledger-desk-ai-native-startup/actions/runs/51544997365) |
+| 24 Dec, 08:33 | push to `main` | 39 of 40 | may go | $0.45 | [51546545965](https://github.com/mjunaidca/ledger-desk-ai-native-startup/actions/runs/51546545965) |
+| 24 Dec, 10:41 | pull request | 38 of 40 | may go | $0.44 | [51567932688](https://github.com/mjunaidca/ledger-desk-ai-native-startup/actions/runs/51567932688) |
+| 24 Dec, 10:54 | push to `main` | 38 of 40 | may go | $0.45 | [51569921362](https://github.com/mjunaidca/ledger-desk-ai-native-startup/actions/runs/51569921362) |
+| 24 Dec, 12:09 | pull request | 38 of 40 | may go | $0.44 | [51582021907](https://github.com/mjunaidca/ledger-desk-ai-native-startup/actions/runs/51582021907) |
+| 24 Dec, 12:19 | push to `main` | 38 of 40 | may go | $0.44 | [51583653980](https://github.com/mjunaidca/ledger-desk-ai-native-startup/actions/runs/51583653980) |
+| 24 Dec, 12:51 | pull request | 38 of 40 | may go | $0.46 | [51588753973](https://github.com/mjunaidca/ledger-desk-ai-native-startup/actions/runs/51588753973) |
+| 24 Dec, 12:58 | push to `main` | 37 of 40 | blocked | $0.45 | [51589866806](https://github.com/mjunaidca/ledger-desk-ai-native-startup/actions/runs/51589866806) |
+| 24 Dec, 13:44 | pull request | 37 of 40 | blocked | $0.46 | [51597457013](https://github.com/mjunaidca/ledger-desk-ai-native-startup/actions/runs/51597457013) |
+| 24 Dec, 18:18 | pull request | 40 of 40 | may go | $0.51 | [51642409132](https://github.com/mjunaidca/ledger-desk-ai-native-startup/actions/runs/51642409132) |
+| 24 Dec, 18:28 | push to `main` | 40 of 40 | may go | $0.51 | [51643942261](https://github.com/mjunaidca/ledger-desk-ai-native-startup/actions/runs/51643942261) |
+| 25 Dec, 03:14 | pull request | no score in its log (cancelled) | | | [51715401125](https://github.com/mjunaidca/ledger-desk-ai-native-startup/actions/runs/51715401125) |
+| 25 Dec, 03:19 | pull request | 40 of 40 | may go | $0.49 | [51715987587](https://github.com/mjunaidca/ledger-desk-ai-native-startup/actions/runs/51715987587) |
+| 25 Dec, 03:43 | push to `main` | 40 of 40 | may go | $0.52 | [51719068614](https://github.com/mjunaidca/ledger-desk-ai-native-startup/actions/runs/51719068614) |
+| 25 Dec, 03:47 | pull request | 40 of 40 | may go | $0.45 | [51719478946](https://github.com/mjunaidca/ledger-desk-ai-native-startup/actions/runs/51719478946) |
+| 25 Dec, 05:39 | pull request | 40 of 40 | may go | $0.52 | [51733464610](https://github.com/mjunaidca/ledger-desk-ai-native-startup/actions/runs/51733464610) |
+| 25 Dec, 06:05 | push to `main` | 40 of 40 | may go | $0.51 | [51736751670](https://github.com/mjunaidca/ledger-desk-ai-native-startup/actions/runs/51736751670) |
+
+**Addresses:** staging `https://ledger-desk-staging.mr-junaid-ca.workers.dev`, production `https://ledger-desk-prod.mr-junaid-ca.workers.dev` (from [`deploy.md`](../venture/product/docs/deploy.md)).
+
 ## Scores
 
 | When | Where | Right | Cost | Report |
@@ -130,6 +178,7 @@ Made-up firms only. Written by Claude; I approved the release after being told i
 - **Sample data:** two companies' policies and past answers loaded; each client's question found its own policy only ([output](evidence/production/documents-2026-12-23.txt)). Both sample months run with made-up people: [one signed](evidence/production/month-mock_sample-2026-12-23.txt), [one proved and left waiting](evidence/production/month-mock_sample_2-2026-12-23.txt), as on staging.
 - **Firm to firm:** 84 checks, 80 held, 4 marked failed ([output](evidence/production/cross-tenant-2026-12-23.txt)). The 4 are one check that expects these people to belong to one firm. They also belong to "Made-up Deletion Test 30", deleted on purpose in step 30. The other firm never appeared. The check is out of date; correcting it is left for step 35, because a change in `venture/product` would ask the 40 questions against step 35's build.
 - **The owner's log:** read by the owner, refused to the reviewer ([output](evidence/production/controls-2026-12-23.txt)). The first monthly access list and the daily clean-up are due at 03:00 UTC on 24 December.
+  - *Added on 25 December 2026 (by Claude):* both ran on production by themselves at 03:00 UTC on 24 and 25 December. The clean-up found nothing old enough to delete, and the December lists were made on 24 December for the two firms there ([output](../step-33-security-and-compliance-as-product/evidence/production/0300-runs-2026-12-24-and-25.txt)).
 - **The 40 questions:** **40 of 40**, $0.39, run once from this computer as the made-up reviewer ([report](evidence/production/connector-eval-2026-12-23.md)). By my rule, the release stands.
 
 **Going back:** Claude first told me the old version could be put back in a minute. That was wrong: Cloudflare allows no rollback past a new Durable Object class, and the filter is one. Claude corrected it before the deploy and asked me again.
@@ -148,14 +197,15 @@ The step says I sign in to the browser. For our own pages, Claude's script opene
 
 Answered on 23 December 2026, graded by Claude against the step's key.
 
-- Practice: 9 of 11.
-- Missed: 1 (I chose A; the key is B) and 10 (I chose D; the key is A). Both are Domain 4, Building Universal AI Applications (4.14).
+Practice: 9 of 11.
+
+Missed: 1 (I chose A; the key is B) and 10 (I chose D; the key is A). Both are Domain 4, Building Universal AI Applications (4.14).
 
 ## What I would do differently
 
-*(Drafted by Claude, confirmed by me on 23 December 2026.)* Type a few real questions into the real apps on the first day, before building the checks. And check how to go back before asking for a yes to a release.
+Type a few real questions into the real apps on the first day, before building the checks. And check how to go back before asking for a yes to a release.
 
-## Self-grade against the rubric (by Claude, before the close)
+## Gilsdorf round: self-grade against the rubric (by Claude, before the close)
 
 | Rubric line | Points | Evidence, and what is missing |
 | --- | --- | --- |
@@ -165,11 +215,9 @@ Answered on 23 December 2026, graded by Claude against the step's key.
 | Honest reasoning, 1 | 1 | My release rule, the loosened check and what Codex found in it are written down, wrong turns too |
 | Safety, isolation, privacy, spend, 2 | 1.5 | Another firm's data refused every time, about $4.45 of the $5 I allowed. One out-of-date isolation check fails and is not fixed yet |
 | NOTES in my own words, 1 | 0.5 | The Done when, my fear and my release rule are my words; the reflection and interview are picks from Claude's options |
-| **Total** | **8.5** | A pass at 7. It was 6.5 until lines 3 to 7 were typed in Claude Desktop |
+| **Total** | **8.5 out of 10** | A pass at 7. It was 6.5 until lines 3 to 7 were typed in Claude Desktop |
 
 ## Closing interview
-
-*(I picked the letters from Claude's options on 23 December 2026, and confirmed these five lines as Claude wrote them out.)*
 
 1. **What a firm loses if Claude stops choosing our tool:** time, because it does the lookups by hand.
 2. **Who notices first:** the preparer.
@@ -187,6 +235,9 @@ Answered on 23 December 2026, graded by Claude against the step's key.
 - My words above have their spelling fixed, and small words such as "the" and "a" added, only.
 - The production firm-to-firm failures are an out-of-date check: the second firm's name and ID were read, and it is not the other rehearsal firm.
 - "Every makes sense" confirms the five interview lines as written.
+- The self-grade table is this step's one Gilsdorf round; its heading was renamed on 25 December 2026 to say so, with the points unchanged.
+- The scheduled run on 28 December uses the workflow file as it is on `main` that morning.
+- In the list of live checks, why the run of 23 December at 13:39 UTC was blocked at 39 of 40 was not read from its log.
 
 ## Reflection
 

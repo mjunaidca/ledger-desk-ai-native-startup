@@ -1,0 +1,8 @@
+
+> build:screens
+> node scripts/build-screens.mjs
+
+month: 459650 bytes
+firm: 447879 bytes
+dashboard: 455035 bytes
+approve: 245878 bytes

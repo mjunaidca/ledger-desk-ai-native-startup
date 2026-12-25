@@ -16,7 +16,7 @@
 
 My answers: 1 C, 2 B, 3 A, 4 A, 5 A, 6 D, 7 D, 8 A, 9 B, 10 C.
 
-Score: 7 of 10. None marked as a guess.
+Practice: 7 of 10. None marked as a guess.
 
 Missed: questions 3 (choose two; one answer given, one of the two right), 4 and 6, all Domain 2, Idea Validation and Customer Discovery (2.4 Customer Discovery and Prototypes). Re-read: this step's README, "Key concepts".
 
@@ -76,13 +76,18 @@ Codex's regrade found synthesis 1 fixed and the flagged details made general. It
 
 "I'd write each talk up the same day, with the person's exact words and the date, and ask about the last time something happened, not how things usually go."
 
+## Assumed by Claude (25 December 2026)
+
+- In the Reflection below, the two bold labels ("What I learned" and "What was hard and how I got past it") were placed by Claude in front of my own lines, so the three reflection lines can be found. Which line goes under which label is Claude's reading; the words after each label are mine and unchanged.
+- "Practice: 7 of 10" is the same score that this section recorded as "Score: 7 of 10".
+
 ## Reflection (my words, 11 December 2026, 07:58 UTC; spelling fixed only)
 
-What I did: I have understand what it means to talk to real customers mean by using different channels and outreaching them. In this step I have learned about warm and cold leads, funnels setup. A complete lead gen funnel running 24/7 in claude.ai targeting US practices, HVACs and industry. At end. I used warm introductions here in market to understand the thinking and perspective about people on what I have planned to build.
+**What I learned:** What I did: I have understand what it means to talk to real customers mean by using different channels and outreaching them. In this step I have learned about warm and cold leads, funnels setup. A complete lead gen funnel running 24/7 in claude.ai targeting US practices, HVACs and industry. At end. I used warm introductions here in market to understand the thinking and perspective about people on what I have planned to build.
 
 Next time I will use warm intro more quickly and make phone calls and go more out of way to show the effort than how I did today
 
-Reaching out to warm intros felt difficult and likewise trying new things but it worked out well
+**What was hard and how I got past it:** Reaching out to warm intros felt difficult and likewise trying new things but it worked out well
 
 Next I will make phone calls in our lead gen list and start with 10 by 19th Dec
 

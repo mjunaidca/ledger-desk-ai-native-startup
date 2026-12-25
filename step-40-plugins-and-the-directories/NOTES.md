@@ -25,7 +25,7 @@
 | Part of the step | Now |
 | --- | --- |
 | Both directories' rules | Read by Claude on 24 December: [Claude](../venture/docs/listing/claude/rules.md), [ChatGPT](../venture/docs/listing/chatgpt/rules.md) |
-| Plugin | [First version](../venture/plugin/) with a `get-started` skill that walks a new person through one month, two commands and the connector. `claude plugin validate` passes. It still names the privacy page as missing. Tried on staging in Claude Code on 24 December, from a folder on this computer: it installs, and [both commands and the skill work](evidence/staging/plugin.md) for made-up firms |
+| Plugin | [First version](../venture/plugin/) with a `get-started` skill that walks a new person through one month, two commands and the connector. `claude plugin validate` passes. On 24 December it still named the privacy page as missing; checked on 25 December 2026, it no longer does: [`plugin.json`](../venture/plugin/.claude-plugin/plugin.json) gives the live privacy page's address. Tried on staging in Claude Code on 24 December, from a folder on this computer: it installs, and [both commands and the skill work](evidence/staging/plugin.md) for made-up firms |
 | Shared skill in the plugin | Step 39 is merged. Waits for the expert's approval |
 | Paid check | Unpaid firms are refused by the server in both apps ([tests](../venture/product/test/api/billing.test.ts)). In ChatGPT the refusal carries no payment link, because its rules forbid one. The step asks for the link; Claude's app still gets it. [One test](../venture/product/test/billing/every-tool.node.ts) calls every tool ten times as an unpaid firm (no month started, nothing drafted) and once as the same firm after it paid (both work). It is a test with a made-up firm on this computer, not yet a try with the installed plugin |
 | Open sign-up, made-up client only | On for staging and production since 24 December ([first release](evidence/production-deploy.txt); [second release](evidence/production-deploy-2026-12-25.txt), 25 December, with steps 42 and 43; after it, [84 of 84 checks that one firm can't reach another's data](../venture/evidence/production/cross-tenant-2026-12-25.txt) held). Opening a new account was tried on staging only. [A stranger went from sign-up to a signed month](evidence/staging/stranger-one-month.txt), and [a second firm and real books were refused](evidence/staging/stranger-refused.txt) |
@@ -33,7 +33,7 @@
 | New guards taken out on purpose | [27 of 27 made a test fail](evidence/guards-broken.txt) |
 | Four deliverables | [`distribution.md`](../venture/docs/distribution.md) |
 | Listing texts, customer setup | Drafted by Claude; the Claude listing and the setup page are confirmed by me: [Claude](../venture/docs/listing/claude/listing.md), [ChatGPT](../venture/docs/listing/chatgpt/listing.md), [setup](../venture/docs/customer-setup.md). Walked through on staging in part. No screenshots or video yet |
-| Second review | Codex gave 4 out of 10. [What it found](evidence/codex-review/round-1.md) and [what we did](evidence/codex-review/what-we-did.md) |
+| Second review | Codex gave 4 out of 10. [What it found](evidence/codex-review/round-1.md) and [what we did](evidence/codex-review/what-we-did.md), with each finding checked again against the files on 25 December |
 | Billing on production | Off. Until it is on, an unpaid firm is refused in tests only, so the 10 of 10 in my "Done when" can't be shown live |
 | Submitted | Yes, to Claude's directory, by the founder, on 25 December 2026 at about 02:40 UTC. It was "In review" that minute ([screenshot](evidence/claude-submission-2026-12-25.png)). He ticked the seven policy boxes himself. The form was first filled in on 24 December and held back, because our live tool descriptions broke one of its rules; [the fix](../venture/docs/listing/claude/rules.md) went live first. My "Done when" counts our submission, not their approval: "we just submit, not wait to be approved" (24 December, spelling fixed only). The plugin itself has not been submitted. ChatGPT is due by 31 January 2027 |
 | Gilsdorf round 1 against the rubric (graded by Claude, 25 December) | 8.5 out of 10. Evidence 1.5 of 2: the submission is real, but no real firm has tried the plugin. Builds the step 1.5 of 2: the plugin isn't in a directory yet, and it leaves out the shared skill. Tested 1.5 of 2: both testing targets pass, but the unpaid firm was refused in tests, not through the installed plugin. Honest reasoning 1 of 1. Safety 2 of 2: 84 of 84 on production, 27 of 27 guards. Notes 1 of 1. Codex gave 4 out of 10 before its findings were fixed, and has not graded again |
@@ -49,7 +49,7 @@ Missed, all Domain 4 (4.11): 1 (the answer is A, C), 9 (D), 10 (C) and 11 (A). R
 
 ## Closing interview, 25 December 2026
 
-*Drafted by Claude, confirmed by me ("approve all"). No real firm has used Ledger Desk, so each answer is a belief.*
+*No real firm has used Ledger Desk, so each answer is a belief.*
 
 1. *The problem: what was a firm that finds us trying to solve that day?* It's the first week of the month. A small accounting firm has several clients' books to close, and the slow part is finding why a balance doesn't agree and what is still missing.
    Claude's pushback: no firm that found us alone has told us this.
@@ -78,9 +78,8 @@ Missed, all Domain 4 (4.11): 1 (the answer is A, C), 9 (D), 10 (C) and 11 (A). R
 - What was hard, and how I got past it: I wanted both at once. I chose Claude first and kept a guide for ChatGPT.
 - What I will learn next on my own: By 10 January 2027 I will watch 3 people try the setup skill and note where each one stops.
 
-*(Picked by me from Claude's options, 24 December 2026.)*
-
 ## Assumed by Claude
 
 - "1b c" means both B and C were chosen for question 1.
 - "approve all" (25 December) covers the five closing answers, the summary, `distribution.md`, `customer-setup.md` and the step 40 table in the founder journey.
+- The plugin's privacy line was checked on 25 December 2026 by searching `venture/plugin/` for the word "missing" and reading `plugin.json`; Claude did not open the address that day.

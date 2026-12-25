@@ -86,7 +86,7 @@ export async function findMisfiled(deps: Pick<ReclassifyDeps, "door" | "store" |
   const ownLine = (l: LedgerLine) => Boolean(l.entryId && postedEntries.has(l.entryId));
   const all = read.value.data as LedgerLine[];
   const inHolding = all.filter((l) => holding.includes(l.account) && !movedIds.has(l.id) && !ownLine(l));
-  const said = await deps.suggest?.({ firmId: caller.firmId, clientId: req.clientId }, inHolding.map((l) => ({ lineId: l.id, words: wordsOfLine(l) })));
+  const said = await deps.suggest?.({ firmId: caller.firmId, clientId: req.clientId }, req.month, inHolding.map((l) => ({ lineId: l.id, words: wordsOfLine(l) })));
   const lines = inHolding.map((l) => ({ lineId: l.id, date: l.date, account: l.account, amount: l.amount, memo: l.memo, ...(said?.has(l.id) ? { suggestion: said.get(l.id)! } : {}) }));
   return {
     lines,

@@ -553,6 +553,9 @@ An entry the reviewer was already shown and approved as another cost still posts
 
 Answered by me in chat; checked against the README's key by Claude.
 
+Practice: 9 of 12
+Missed: questions 4 and 8 (Domain 4, objective 4.5) and question 7 (Domain 4, objective 4.6); to re-read: Key concepts in the step 19 README.
+
 - **Score:** 9 of 12.
 - **Missed, question 4** (Domain 4, objective 4.5, business processes): I chose C and D. C is right; the other is B, record each event's ID and skip IDs already seen. D, acknowledging before handling, loses the event if the handler then fails.
 - **Missed, question 7** (Domain 4, objective 4.6, the three records): I chose the reviewer. The key says the server, from where the claim came from. A reviewer can add a confirming record; they do not set this one's origin.
@@ -562,6 +565,8 @@ Answered by me in chat; checked against the README's key by Claude.
 ## Grades at the close (13 December 2026)
 
 I asked Claude to grade the step. Claude also built it, so this is not an independent grade.
+
+**Gilsdorf rounds** (line added 25 December 2026): no round was written up under that name in this step. The rounds of grading and fixing were Claude's grade below (8 out of 10) and the three Codex reviews (6 out of 10, 6.5 out of 10 and 6.75 out of 10), each followed by fixes in Stages 12 to 18.
 
 | Line | Grade | Evidence, and what holds it back |
 | --- | --- | --- |
@@ -619,6 +624,25 @@ Two limits, from my questions about how the Workflow and the case file work.
 - **Rename three tools whose names mislead, before step 21 shows them to customers' AI apps.** `approve_batch` and `decide_exception` approve nothing; they post what the reviewer already approved. `start_month` checks the month in one request and starts no Workflow. Suggested names: `post_approved_batch`, `post_approved_exception`, `check_month`. The spec said otherwise on all three and was corrected on 13 December 2026. The rename touches code, tests and the recorded answers.
 - **Should a person be able to start the month's Workflow from the chat?** The spec first said `start_month` does that; today only the schedule or a signed web event can. My decision, and it comes before the rename of `start_month`.
 - **Claude's suggestion, not decided:** one made-up month on real Cloudflare early in the step, to see whether our steps fit the Free plan's 10 ms of processor time. Needs my approval.
+
+## What later steps closed (added 25 December 2026)
+
+The notes above are left as they were on 13 December 2026. Since then:
+
+| Open on 13 December 2026 | State on main | Evidence |
+| --- | --- | --- |
+| Nothing had run on real Cloudflare | The Workflow, queue and coordinator run on staging since 14 December 2026 and on production since 19 December 2026 | `step-20-the-customer-door/evidence/stage-08h-staging-deploy/`, `step-26-first-users/NOTES.md`, `venture/evidence/production/` |
+| No real model had run inside the Workflow | A signed-in firm's month on staging used live Claude with a $1 cap for the firm | `step-20-the-customer-door/NOTES.md` Stage 8b to 8i |
+| The signed link had no web route, and a stopped month could not be resumed | Both are in step 20's scope list, and the signing page was used with a passkey on staging | `step-20-the-customer-door/NOTES.md`, `step-20-the-customer-door/evidence/stage-08k-signing-page/` |
+| The product's own settings had no database | People, clients, books and statements load from Postgres | `step-20-the-customer-door/NOTES.md` Stage 8b to 8i |
+
+Still open: changing a client's adapter in the middle of a month has no guard of its own. An entry whose outcome is unknown is looked for in the books its intent names (`venture/product/src/dsor/door.ts`, the settle path), and nothing in the product changes the setting.
+
+## Assumed by Claude (25 December 2026)
+
+- "State on main" is read from the later steps' notes, their evidence folders and the code; no test was run again for the table.
+- Resuming a stopped month is taken from step 20's scope list, not from a run I saw.
+- The Gilsdorf line treats the grade and the three Codex reviews as this step's rounds; no round under that name is on record.
 
 ## Assumed by Claude (13 December 2026)
 

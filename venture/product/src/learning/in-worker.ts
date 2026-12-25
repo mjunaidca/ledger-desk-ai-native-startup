@@ -1,4 +1,5 @@
 // Step 43: the learning parts as the Worker runs them.
+import type { LessonsApiDeps } from "../api/lessons";
 import type { RecordsConnection } from "../db/records-connection";
 import { recordsOver } from "../db/records-connection";
 import type { MonthKey } from "../month/contract";
@@ -10,8 +11,12 @@ import { filterFrom, hasFilter } from "../privacy/filter";
 import type { SpendDesk } from "../search/check-model";
 import { countedEmbedder } from "../search/embed-spend";
 import { postgresCaseFile } from "../ssor/postgres-case-file";
+import { approveLesson, revokeLesson } from "./approve";
 import { mayDream } from "./model";
 import { dreamIdFor, learnTonight } from "./nightly";
+import { firmReleases, lessonLines } from "./page";
+import { checkRelease, makeRelease, promote, reportCritical, rollBack, settleTonight, startCanary } from "./releases";
+import { addCase } from "./signoff";
 import { type Suggester, suggesterOver } from "./suggest";
 
 /** Undefined where there is no database, model or privacy filter: then a line is asked about without a suggestion. */
@@ -24,6 +29,38 @@ export function suggesterIn(env: Pick<Env, "AI" | "AI_GATEWAY" | "PRIVACY_FILTER
     clean: cleaner(filterFrom(env)),
     embedder: ({ firmId, clientId }) => countedEmbedder(model, { spend: spend(firmId), firmId, job: { correlationId: job, jobKind: "dream", clientId }, now: () => new Date() }),
   });
+}
+
+/** What the reviewer's page does (src/api/lessons.ts). Approving needs the embeddings model and the filter, and a test case or a release's check needs the filter; without them each is refused, and taking back still works. */
+export function lessonsFor(env: Pick<Env, "AI" | "AI_GATEWAY" | "PRIVACY_FILTER" | "PRIVACY_FILTER_CONTAINER" | "PRIVACY_FILTER_URL">, sql: RecordsConnection, spend: (firmId: string) => SpendDesk): Pick<LessonsApiDeps, "lessons" | "releases" | "mask" | "approve" | "revoke" | "addCase" | "release" | "start" | "promote" | "back" | "critical"> {
+  return {
+    lessons: (books) => lessonLines(sql, books),
+    releases: (firmId) => firmReleases(sql, firmId),
+    approve: async (books, o) => {
+      const job = `lessons-${crypto.randomUUID()}`;
+      const model = embeddingsThroughGateway(env, job);
+      if (!model) throw new Error("There is no embeddings model here, so no lesson can be kept.");
+      if (!hasFilter(env)) throw new Error("There is no privacy filter here, so a lesson can't be tried again before it is approved.");
+      return approveLesson({ sql, clean: cleaner(filterFrom(env)), embedder: countedEmbedder(model, { spend: spend(books.firmId), firmId: books.firmId, job: { correlationId: job, jobKind: "dream", clientId: books.clientId }, now: () => new Date() }) }, books, o);
+    },
+    revoke: (books, o) => revokeLesson({ sql }, books, o),
+    mask: async (text) => {
+      if (!hasFilter(env)) throw new Error("There is no privacy filter here, so no test case can be kept.");
+      const c = await cleaner(filterFrom(env))("names_too", text);
+      return c.ok ? c.text : null;
+    },
+    addCase: (books, o) => addCase(sql.ledger, books, o),
+    release: async (firmId, yes) => {
+      if (!hasFilter(env)) throw new Error("There is no privacy filter here, so no release can be checked.");
+      const no = await makeRelease(sql, firmId, yes);
+      const { passed, hidden } = await checkRelease({ sql, clean: cleaner(filterFrom(env)) }, firmId, no);
+      return { no, passed, hidden };
+    },
+    start: (firmId, o) => startCanary(sql, firmId, o),
+    promote: (firmId, o) => promote(sql, firmId, o),
+    back: (firmId, o) => rollBack(sql, firmId, o),
+    critical: (books, o) => reportCritical(sql, books, o),
+  };
 }
 
 export async function runLearning(env: Env): Promise<void> {
@@ -45,6 +82,7 @@ export async function runLearning(env: Env): Promise<void> {
         return out;
       },
       keep: (key: MonthKey) => env.COORDINATOR.get(env.COORDINATOR.idFromName(`firm:${key.firmId}`)).keepExperience(key),
+      settle: (firmId) => settleTonight({ sql, clean: cleaner(filterFrom(env)) }, firmId),
       ...(workflow && mayDream(MODEL_REGISTRY) ? { startDream: async (firmId, week) => void (await createOnce(workflow, dreamIdFor({ firmId, week }), { firmId, week })) } : {}),
     }, new Date());
   } finally {

@@ -30,7 +30,9 @@
 
 My answers: 1 A, 2 B D, 3 A, 4 B, 5 A, 6 C, 7 D, 8 B, 9 C, 10 A.
 
-Score: 9 of 10. None marked as a guess. Miss: question 3, Domain 7 (7.1 Pricing per Result and Getting Paid); re-read [Key concepts](README.md#key-concepts).
+Practice: 9 of 10. None marked as a guess.
+
+Missed: question 3, Domain 7 (7.1 Pricing per Result and Getting Paid); re-read [Key concepts](README.md#key-concepts).
 
 ## What we did (Claude's summary, 11 December 2026)
 
@@ -56,17 +58,25 @@ I made the decisions; Claude researched, built and checked as my developer, and 
 | Honest reasoning | 1 of 1 | Every input labelled; Claude's picks shown only after mine |
 | Safety, isolation, privacy, spend | 2 of 2 | Secret scan clean; no names from Upwork in Git; no paid model calls |
 | NOTES in my own words | 1 of 1 | Done when, first guesses, interview, deviation and reflection |
-| **Total** | **9 of 10** | |
+| **Total** | **9 out of 10** | |
 
 Codex's independent grades: 6, then 7 and 7 after fixes (7 December); 6.5, then 7, 7 and 7 (10 December; its reviews are in `evidence/`). Claude's grades have run higher than Codex's, so trust the lower one.
 
-## Deviation (drafted by Claude at my request, 10:14 UTC; confirmed by me on the closing card, 10:39 UTC)
+*Added on 25 December 2026 (Claude, from the files):* the table above is the 7 December grade and its "50 tests" was true that day. The suite has grown since: 201 tests in 6 files passed in `venture/toolkit/cost-model/` on 25 December 2026 (`npm test`, run in Claude's cloud copy, not on my Mac). The "Real evidence" row is still 1 of 2: five interview files exist since 11 December ([INT-01](../venture/evidence/interviews/INT-01.md) to [INT-05](../venture/evidence/interviews/INT-05.md)), and none records what the person pays for their books today or how many transactions the business has, so no price has an interview behind it (the dated note at the top of [`first-price.md`](../venture/docs/first-price.md)).
+
+## Deviation (confirmed by me on the closing card, 10:39 UTC)
 
 This step started on 7 December 2026 with none of the five interviews its README asks for as a prerequisite (it allows starting while waiting). So `first-price.md` quotes no interview IDs: the price comes from public prices, job posts and my own judgement, every price is labelled guessed, and the page is revised once five interview files exist. My "Done when" said 30 tests and $1 per transaction; after the model showed the costs and Claude argued against my picks, I chose two monthly plans ($149 and $249), and the suite grew to 41 tests to cover them, 44 when practices were added at $25 a client file, and 50 after the Codex review added support time, refunds, data and a 30-minute spot check for Books. The tests were run first in Claude's cloud copy, because Claude's shell on my Mac can't run its macOS packages, and then on my Mac (41 passed, type check clean; 50 passed at 15:46 PKT).
 
 ## What I would do differently (Claude's draft from our work on step 13; I picked it on 11 December 2026)
 
 "I'd talk to five real owners before I set a price, and I'd test each page on one real person before I build more."
+
+## Assumed by Claude (25 December 2026)
+
+- "Practice: 9 of 10" is the same score that this section recorded as "Score: 9 of 10".
+- The 201 passing tests were counted in Claude's cloud copy of the repo; they were not re-run on my Mac that day.
+- "None records what the person pays" comes from reading the five interview files and synthesis 1 as they are in the repo, not from asking the five people again.
 
 ## Reflection (my words, 7 December 2026, 10:29 UTC; spelling fixed only)
 

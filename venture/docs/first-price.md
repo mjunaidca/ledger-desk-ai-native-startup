@@ -3,6 +3,8 @@
 *Step 13, 7 December 2026. The prices and plans are my decisions (decision log, step 13). The rest was drafted by Claude, confirmed by me, from the cost model in `venture/toolkit/cost-model/` and the sources in `venture/evidence/research/step-13-price-sources.md`.*
 
 > **Every price here is guessed.** Step 13 started with 0 of the 5 interviews its README asks for. No interviewee has said what they pay today, so there are no interview IDs to quote yet. The anchors below are public prices and job posts, labelled **quoted (public source)**. Figures worked out by the model are labelled **calculated**: they are only as good as the guessed inputs under them. Once five interview files exist, this page is revised with their IDs, and the price changes if they say so.
+>
+> *Added on 25 December 2026 (Claude, from the files):* five interview files exist since 11 December 2026 ([INT-01](../evidence/interviews/INT-01.md) to [INT-05](../evidence/interviews/INT-05.md)). None records what the person pays today to get their books done, or how many transactions the business has in a month, and [synthesis 1](../evidence/interviews/synthesis-1.md) says no test in `problem.md` has moved. So there is still **no interview behind any price on this page**, and no interview ID is quoted. **What would change a price:** an answer to the question under "The line that matters most" (last month's transaction count and the total paid to get them recorded) from an owner or a practice in the written profiles, written up the same day; a timed check of a real month for the review minutes; and the pilot for refunds, redone months and onboarding (the "Checked by" column of the last table).
 
 ## The price per result
 
@@ -164,3 +166,7 @@ Drafted by Claude from public sources on 7 December 2026. A US lawyer or CPA in 
 | A customer stays at least a year, so onboarding can be spread over 12 months (**guessed**; Claude's pick, 10 December 2026) | The step 26 pilot and the months after it; nothing shows it yet |
 | Review and support minutes grow in step with transactions above 400 (**guessed**; Claude's pick, 10 December 2026) | A timed check of a real month at two sizes, step 16 or 18, then the step 26 pilot |
 | The model work beyond categorizing costs what is guessed here | Steps 16 and 18 measure the real worker |
+
+## Assumed by Claude (25 December 2026)
+
+- "None records what the person pays" comes from reading INT-01 to INT-05 and synthesis 1 as they are in the repo; the five people were not asked again.

@@ -33,6 +33,7 @@ export const NO_FIRM: Record<string, string> = {
   jwks: "sign-in: our own signing keys",
   knowledge_passages: "our expert's approved rules, the same for every firm; the Worker may read them and never write them",
   retention_runs: "each clean-up run: counts of rows by table, no firm and no content; the Worker can't read it",
+  shared_releases: "step 44: versions of our own code, rules and tools, the same for every firm; written by one function, never read by the Worker",
   report_runs: "each run of our contribution statement: when, by which login, which month; no firm and no content; the Worker can't read it",
   weekly_briefs: "our own weekly brief: counts and dollars across firms, no firm and no content; the Worker can't read it",
   weekly_brief_sends: "when each weekly brief was sent: no firm and no content; the Worker can't read it",
@@ -137,6 +138,8 @@ const APP_NEVER_READS: Record<string, string> = {
   activity_log: "step 33: written and read only through functions that check the firm's owner",
   lesson_cases: "step 43: the cases a lesson is tried on; read only by the gate's role, and the dream's for the visible ones, never by the app",
   lesson_asks: "step 43: that a model was asked; written and read only by the dream's and the gate's roles, never by the app",
+  lesson_signoffs: "step 44: a person's yes; written by sign-in's role and read only by the functions that use it",
+  lesson_signoff_uses: "step 44: that a yes was used; written and read only by the function that uses it",
   access_reviews: "step 33: read only through a function that checks the firm's owner",
   access_review_confirmations: "step 33: read only through a function that checks the firm's owner",
 };

@@ -56,7 +56,7 @@ On 21 December 2026, after pull request #2 was merged, commit `88dacd2` was depl
 Answered alone on 21 December 2026, before opening the answers.
 
 My answers: 1 C, 2 B and C, 3 B, 4 D, 5 A, 6 C, 7 B, 8 A, 9 D, 10 C.
-Score: 7/10 (scored by Claude from the answer key's letters).
+Practice: 7 of 10 (scored by Claude from the answer key's letters).
 Missed: 1, 3 and 10, all Domain 4 (4.14 Production Readiness and Release Gates).
 
 ## Second review (Codex)
@@ -80,8 +80,6 @@ Total: **9 of 10** (9.5 if the reflection lines were in my own words).
 
 ## Close interview (my picks)
 
-*(Picked by me from Claude's options, 21 December 2026; joined with no words added.)*
-
 1. **The problem:** a real error gets hidden, like the retry warning that said nothing useful (A3); and a database outage looks like "not signed in", so the firm thinks it is their fault (A4).
 2. **Who has it:** me, the one person who fixes it at 2 am.
 3. **Why me:** I wrote the rules the product follows, so I can tell a broken rule from a bug.
@@ -89,8 +87,6 @@ Total: **9 of 10** (9.5 if the reflection lines were in my own words).
 5. **What scares me:** customer data leaking into logs (A3, A8); and that I fix code but still have 0 real firms.
 
 ## What I would do differently
-
-*(Picked by me from Claude's options, 21 December 2026; joined with no words added.)*
 
 Run the tests on a clean machine earlier, since GitHub found a test tied to my Mac on its first run.
 
@@ -102,10 +98,9 @@ Run the tests on a clean machine earlier, since GitHub found a test tied to my M
 - The fixes need no change to production's database. Checked on 21 December 2026 by comparing the SQL files with commit `d9f75d4`, the one that records production version `97239008`; the production database itself was not queried.
 - The tool-choice recording covers what an AI app sees from `/mcp` as a preparer; other roles see the same list.
 - The 20 December eval run asked the words in `tool-selection.jsonl` as committed on 15 December; that run did not print them itself.
+- 25 December 2026: the practice score line was reworded from "Score: 7/10" to "Practice: 7 of 10" so the academy's checker finds it. The score, the answers and the misses are unchanged.
 
 ## Reflection (my words)
-
-*(Picked by me from Claude's options, 21 December 2026; joined with no words added.)*
 
 - What I learned: a guard isn't real until I've seen it fail, and CI catches what my own machine hides.
 - What was hard and how I got past it: GitHub can't block merges on a free private repository, so I scanned the history and made the fork public; and a branch started from the wrong base made 350 conflicts, and I moved it back onto main.

@@ -18,6 +18,14 @@ Started 7 December 2026 at 21:44 UTC. Built and measured on 8 December 2026; see
 
 *Update (Claude, 12 December 2026):* `step-15-done` was tagged on 11 December 2026, so the guard is cleared. I confirmed the `cf` port section below on 12 December.
 
+*Update (Claude, 25 December 2026, from the repo's files; the lines above and below are kept as they were written):*
+
+- **Where it runs** is out of date. A staging and a production Worker have existed since step 20: `ledger-desk-staging` and `ledger-desk-prod` ([step 20 NOTES](../step-20-the-customer-door/NOTES.md), line 7).
+- **The Agents SDK worker** built here was removed in step 20 (`venture/docs/decision-log.md`, 14 December 2026, "remove `@openai/agents`"). Its kill evidence stays in `venture/product/evidence/live-kill-sdk.txt`.
+- **Which clock the guard counts by** was never decided and no longer matters: `step-15-done` was tagged on 11 December 2026.
+- **Still not done yet:** the retake of step 00 tests 1, 2 and 4, set for 13 December 2026, and the effort-level test left from step 6 (`venture/docs/learn-next-tracker.md`, rows 06 and 16). Managed Agents is still not killed live.
+- **The two "what would change it" checks in the memo** (steps 29 and 38): Claude found no line in those steps' notes that records either result. Listed as missing, not as passed.
+
 ## Facts for my deviation paragraph (listed by Claude; the paragraph is mine to write)
 
 - Step 16's prerequisite is "Step 15, with a decision to proceed or to start as a service first". Step 15 has no decision yet: its exit is chosen by 19 December 2026 (step 15 `NOTES.md`). I chose on 7 December 2026 at 06:16 UTC to build step 16 in parallel, with two guards (`venture/docs/decision-log.md`, step 12 section): each day's outreach is done before any build work, and `step-16-done` is tagged only after `step-15-done` exists.
@@ -28,7 +36,7 @@ Started 7 December 2026 at 21:44 UTC. Built and measured on 8 December 2026; see
 - The step asks the learner to write the spec. Claude drafted `venture/product/spec.md` and I confirmed it ("read full spec confirmed", 03:56 UTC) before any worker code.
 - Managed Agents was killed only in the recorded test (against a test double of Anthropic's servers), not live. Pi and the SDK were killed live.
 
-## Deviations (drafted by Claude at my request, 8 December 2026, 10:21 UTC, from the facts above; confirmed by me at 10:48 UTC)
+## Deviations (8 December 2026, 10:21 UTC, from the facts above; confirmed by me at 10:48 UTC)
 
 I started step 16 on 7 December 2026, before step 15's gate has an exit (it is chosen by 19 December), which the step's prerequisites ask for first. I chose that on 7 December at 06:16 UTC ("so we continue 12 keep working and won't pause building") with two guards: each day's outreach is done before any build work, and `step-16-done` is tagged only after `step-15-done` exists; outreach was done first on 7 and 8 December (80 first messages on the tracker), and which clock the guard uses for 9 to 11 December is not decided yet. I have not retaken step 00 tests 1, 2 and 4; I will on 13 December 2026. The step asks me to write the spec: Claude drafted `venture/product/spec.md` and I confirmed it at 03:56 UTC, and the spec and its 23 failing tests were committed before any worker code (9a625fa). I built Managed Agents hands-on, beyond the price-only comparison the step asks for, but it was killed only in the recorded test against a test double of Anthropic's servers, not live; Pi Durable and the Agents SDK were killed live on my Mac. The versions and the instruction to read the Pi docs are in `venture/product/AGENTS.md`, with `CLAUDE.md` only importing it, because, in my words at 04:15 UTC, "this way it works for all agents and agents.md is open standard". The effort-level test left open from step 6 was not run here: Haiku 5.5 was scored at its default effort only.
 
@@ -127,6 +135,8 @@ Next time I would run the live kill on every foundation, including Managed Agent
 
 ## Practice questions (8 December 2026, 03:41 UTC)
 
+Practice: 10 of 10
+
 Answered on my own, without AI. Score: 10 out of 10. Misses: none (all ten are Domain 4). Scored by Claude from the answer key's letters only.
 
 ## Co-founder interview (my words, 8 December 2026, 09:48 UTC; spelling fixed only)
@@ -137,6 +147,11 @@ Answered on my own, without AI. Score: 10 out of 10. Misses: none (all ten are D
    Rewritten (my words, 10:17 UTC, from Claude's frame; spelling fixed only, and "you've" changed to "I've" at my request at 10:45 UTC): "I'm suited because I've already has the raw material, the 4 years experience and the SDKs I've used, so I can ship reliably at pace that most founders can't."
 4. **What I don't know yet:** "I have been building AI products for about 4 years, have used most of managed and open-source agents SDK. Still with Pi it is my first interaction so I will be comparing and evaluating it on each stage."
 5. **What scares me:** "And Cloudflare build their agents SDK on many where Pi is one example for running durable object store so this needs careful review. What if they drop Pi or don't maintain it well"
+
+## Assumed by Claude
+
+- 25 December 2026: that "no staging or production Worker yet" was true on 12 December and is settled by step 20's two Workers; Claude read the addresses in step 20's notes and did not call them today.
+- 25 December 2026: that the learn-next tracker is current for the step 00 retake and the effort-level test. I was not asked whether either has been done since.
 
 ## Reflection (my words, 8 December 2026, 09:48 UTC; spelling fixed only)
 

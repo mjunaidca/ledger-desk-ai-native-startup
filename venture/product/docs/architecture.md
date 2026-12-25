@@ -112,6 +112,7 @@ Everything below the ownership line is ours. "Slice" means its first version is 
 | 2. Core | The monthly Workflow and a coordinator | One Workflow per client and month; one coordinator per firm, with a lock for each client's month, so two starts never work on the same month at once | Slice | 19 |
 | 2. Core | Outbox | Anything that must be announced is written in the same transaction as the change and delivered after | Slice | 19 |
 | 2. Core | Memory | What a client's own reviewer answered three months or more, as a suggestion; never decides, never overrides a rule | Built in step 43, on production since 25 December 2026, no lesson in use | 29, 43 |
+| 2. Core | Releases of lessons | An approved lesson reaches a job only inside a numbered release of that firm: checked on today's test cases, tried on a share of jobs, compared, then promoted by a reviewer with a passkey touch or taken back by a stop rule. Learning has a monthly budget | Built in step 44, on staging since 25 December 2026 and not on production | 44 |
 | 2. Core | Search by meaning | Rule passages by meaning | Later | 32 |
 | 2. Core | Model router (AI Gateway) | One route in the slice | Slice: one route | 18, 35 |
 | 2. Core | Paid check | Is this firm's plan paid? | Later | 37 |
@@ -363,14 +364,14 @@ The expensive part of growing is approved rules and golden cases, not code.
 
 ## Open questions
 
-0. Where authority comes from at each entry point, to be written into the spec before step 18: a chat call (the session), a signed link (the firm, client, month and fingerprint signed by us, checked again in the database), and the scheduled run (the client's service identity, created from an assignment record, never from input).
+0. Where authority comes from at each entry point, to be written into the spec before step 18: a chat call (the session), a signed link (the firm, client, month and fingerprint signed by us, checked again in the database), and the scheduled run (the client's service identity, created from an assignment record, never from input). *25 December 2026 (Claude): step 18 has passed and the spec still has no such section (`../spec.md`, "Still open"); the entry points themselves were built in steps 19 and 20. Still open.*
 1. Does Intuit let one firm sign-in cover many client companies, or must each client connect its own? Not found on 12 December 2026.
 2. Intuit's terms for real writes: its app assessment questionnaire, to start early.
 3. Do the firms I can reach have clients on QuickBooks? Unverified; my interviews ask.
 4. The expert: the limit and the rules that count as approved for the batch; the two proposed additions to D2.1; whether the firm's own reviewer may be the rulebook's reviewer.
 5. Must the client consent as well as the firm before we hold copies of its data? A question for a qualified local adviser.
 6. When does the client's owner get a page, and do they sign in?
-7. Neon's HTTP driver and pooler with the firm set first, measured in step 18.
+7. Neon's HTTP driver and pooler with the firm set first, measured in step 18. *25 December 2026 (Claude): answered in step 18: both walls hold on Neon for the role the Worker uses ([step 18 NOTES](../../../step-18-build-the-durable-worker/NOTES.md), row U3).*
 
 ## Assumed by Claude
 
@@ -381,3 +382,4 @@ The expensive part of growing is approved rules and golden cases, not code.
 - The skill over Intuit's connector can run the method with what that connector exposes. Not tried.
 - Plain Postgres 16 behaves like Neon for the guards; Neon's driver was not tested.
 - Step numbers are the academy's December 2026 numbering.
+- 25 December 2026: the two dated notes under "Open questions" (0 and 7) are read from the spec and from step 18's notes; nothing was run again.

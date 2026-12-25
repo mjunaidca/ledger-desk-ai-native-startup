@@ -1,0 +1,19 @@
+{
+  "params": "{\"firmId\":\"EADMqarUoHajZbNY6QKK90NC5SAL6Dez\",\"week\":\"2026-12-21\"}",
+  "trigger": {
+    "source": "api"
+  },
+  "versionId": "1344be7b-1676-49ec-a600-858fa3ac5d71",
+  "queued": "2026-12-25T06:23:50.019Z",
+  "start": "2026-12-25T06:23:50.567Z",
+  "end": "2026-12-25T06:23:50.956Z",
+  "success": false,
+  "error": {
+    "name": "NonRetryableError",
+    "message": "This Workflow's ID is not its firm's and week's."
+  },
+  "rollback": null,
+  "status": "errored",
+  "step_count": 0,
+  "steps": []
+}

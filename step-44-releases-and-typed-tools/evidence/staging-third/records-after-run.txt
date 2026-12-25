@@ -1,0 +1,230 @@
+[ { 'neon.branch_id': 'br-steep-glitter-aw94ew1n' } ]
+== dreams
+[
+ {
+  "firm_id": "CQNFgYBhtENZYDiJV31NcU5TJcfi5MVi",
+  "client_id": "mock_sample_2",
+  "dream_id": "week-2026-12-21",
+  "at": "2026-12-25T10:11:56.361Z",
+  "model": "claude-haiku-5-5",
+  "jobs_read": 3,
+  "refused": 1,
+  "cost_micros": "344"
+ }
+]
+== lesson_candidates
+[
+ {
+  "firm_id": "CQNFgYBhtENZYDiJV31NcU5TJcfi5MVi",
+  "client_id": "mock_sample_2",
+  "candidate_id": "6cb035c3-4255-444c-a39d-753a76fb988b",
+  "dream_id": "week-2026-12-21",
+  "fingerprint": "519b6004790cae43ad38702a24c8da3a60d1ffea7ad9f7a8603e0219da1fe26c",
+  "match_words": [
+   "fuel",
+   "sample",
+   "stop"
+  ],
+  "to_account": "62100",
+  "lesson": "Lines that name fuel sample stop were filed to account 62100 by the reviewer in 2026-08, 2026-09, 2026-10.",
+  "evidence_jobs": [
+   "close:CQNFgYBhtENZYDiJV31NcU5TJcfi5MVi:mock_sample_2:2026-08",
+   "close:CQNFgYBhtENZYDiJV31NcU5TJcfi5MVi:mock_sample_2:2026-09",
+   "close:CQNFgYBhtENZYDiJV31NcU5TJcfi5MVi:mock_sample_2:2026-10"
+  ],
+  "proposer_model": "claude-haiku-5-5",
+  "at": "2026-12-25T10:12:01.992Z"
+ }
+]
+== lesson_gate_reports
+[
+ {
+  "firm_id": "CQNFgYBhtENZYDiJV31NcU5TJcfi5MVi",
+  "client_id": "mock_sample_2",
+  "candidate_id": "6cb035c3-4255-444c-a39d-753a76fb988b",
+  "try": 1,
+  "set_version": 2,
+  "baseline": [],
+  "cases": 2,
+  "targets": 1,
+  "targets_right": 1,
+  "fixed": 1,
+  "broken": [],
+  "proposer_model": "claude-haiku-5-5",
+  "judge_model": "claude-sonnet-5-5",
+  "judge_ok": true,
+  "judge_why": "The words 'fuel sample stop' identify one supplier (Sample Fuel Stop), all three evidence lines name that same supplier, and the lesson is a descriptive filing pattern, not an instruction.",
+  "cost_micros": "1412",
+  "result": "passed",
+  "at": "2026-12-25T10:12:39.708Z",
+  "hidden_why": []
+ }
+]
+== lesson_cases
+[
+ {
+  "firm_id": "CQNFgYBhtENZYDiJV31NcU5TJcfi5MVi",
+  "client_id": "mock_sample_2",
+  "set_version": 1,
+  "case_id": "page-1",
+  "split": "held_out",
+  "about": "sample fuel stop",
+  "words": "SAMPLE FUEL STOP 0412 van",
+  "expected_account": "62100",
+  "written_by": "A7pAujQ4alfP5XQPOBBOJ7wG75C0npPV"
+ },
+ {
+  "firm_id": "CQNFgYBhtENZYDiJV31NcU5TJcfi5MVi",
+  "client_id": "mock_sample_2",
+  "set_version": 2,
+  "case_id": "page-1",
+  "split": "held_out",
+  "about": "sample fuel stop",
+  "words": "SAMPLE FUEL STOP 0412 van",
+  "expected_account": "62100",
+  "written_by": "A7pAujQ4alfP5XQPOBBOJ7wG75C0npPV"
+ },
+ {
+  "firm_id": "CQNFgYBhtENZYDiJV31NcU5TJcfi5MVi",
+  "client_id": "mock_sample_2",
+  "set_version": 2,
+  "case_id": "page-2",
+  "split": "held_out",
+  "about": "sample supply co",
+  "words": "SAMPLE SUPPLY CO 2291 bench",
+  "expected_account": "51100",
+  "written_by": "A7pAujQ4alfP5XQPOBBOJ7wG75C0npPV"
+ }
+]
+== learning_spend
+[
+ {
+  "firm_id": "CQNFgYBhtENZYDiJV31NcU5TJcfi5MVi",
+  "call_id": "learn-d97bd17b-4506-47f5-9858-4ce7f0077bad",
+  "kind": "reserved",
+  "month": "2026-12",
+  "micros": "4098",
+  "at": "2026-12-25T10:11:57.798Z"
+ },
+ {
+  "firm_id": "CQNFgYBhtENZYDiJV31NcU5TJcfi5MVi",
+  "call_id": "learn-d97bd17b-4506-47f5-9858-4ce7f0077bad",
+  "kind": "settled",
+  "month": "2026-12",
+  "micros": "344",
+  "at": "2026-12-25T10:12:01.477Z"
+ },
+ {
+  "firm_id": "CQNFgYBhtENZYDiJV31NcU5TJcfi5MVi",
+  "call_id": "learn-316f76ac-eda7-41c4-903d-98c6dcb74843",
+  "kind": "reserved",
+  "month": "2026-12",
+  "micros": "80802",
+  "at": "2026-12-25T10:12:34.324Z"
+ },
+ {
+  "firm_id": "CQNFgYBhtENZYDiJV31NcU5TJcfi5MVi",
+  "call_id": "learn-316f76ac-eda7-41c4-903d-98c6dcb74843",
+  "kind": "settled",
+  "month": "2026-12",
+  "micros": "1412",
+  "at": "2026-12-25T10:12:35.821Z"
+ }
+]
+== learning_settings
+[
+ {
+  "firm_id": "CQNFgYBhtENZYDiJV31NcU5TJcfi5MVi",
+  "n": 1,
+  "canary_percent": 50,
+  "min_jobs": 1,
+  "corrected_points": "10.00",
+  "minutes_percent": "25.00",
+  "cost_percent": "25.00",
+  "month_budget_micros": "200000",
+  "failed_dreams": 3,
+  "set_by": "founder",
+  "at": "2026-12-25T09:57:52.281Z"
+ }
+]
+== releases
+[]
+== release_checks
+[]
+== memory
+[]
+== experience_items
+[
+ {
+  "firm_id": "CQNFgYBhtENZYDiJV31NcU5TJcfi5MVi",
+  "client_id": "mock_sample_2",
+  "job_id": "close:CQNFgYBhtENZYDiJV31NcU5TJcfi5MVi:mock_sample_2:2026-08",
+  "n": 1,
+  "source": "reviewer",
+  "kind": "answer",
+  "words": "Sample Fuel Stop Card charge pump 1",
+  "from_account": "14900",
+  "to_account": "62100",
+  "evidence_id": "made-up-2026-08-1"
+ },
+ {
+  "firm_id": "CQNFgYBhtENZYDiJV31NcU5TJcfi5MVi",
+  "client_id": "mock_sample_2",
+  "job_id": "close:CQNFgYBhtENZYDiJV31NcU5TJcfi5MVi:mock_sample_2:2026-08",
+  "n": 2,
+  "source": "reviewer",
+  "kind": "answer",
+  "words": "Sample Supply Co Card charge parts 1",
+  "from_account": "14900",
+  "to_account": "51100",
+  "evidence_id": "made-up-2026-08-2"
+ },
+ {
+  "firm_id": "CQNFgYBhtENZYDiJV31NcU5TJcfi5MVi",
+  "client_id": "mock_sample_2",
+  "job_id": "close:CQNFgYBhtENZYDiJV31NcU5TJcfi5MVi:mock_sample_2:2026-09",
+  "n": 1,
+  "source": "reviewer",
+  "kind": "answer",
+  "words": "Sample Fuel Stop Card charge pump 2",
+  "from_account": "14900",
+  "to_account": "62100",
+  "evidence_id": "made-up-2026-09-1"
+ },
+ {
+  "firm_id": "CQNFgYBhtENZYDiJV31NcU5TJcfi5MVi",
+  "client_id": "mock_sample_2",
+  "job_id": "close:CQNFgYBhtENZYDiJV31NcU5TJcfi5MVi:mock_sample_2:2026-09",
+  "n": 2,
+  "source": "reviewer",
+  "kind": "answer",
+  "words": "Sample Supply Co Card charge parts 2",
+  "from_account": "14900",
+  "to_account": "51100",
+  "evidence_id": "made-up-2026-09-2"
+ },
+ {
+  "firm_id": "CQNFgYBhtENZYDiJV31NcU5TJcfi5MVi",
+  "client_id": "mock_sample_2",
+  "job_id": "close:CQNFgYBhtENZYDiJV31NcU5TJcfi5MVi:mock_sample_2:2026-10",
+  "n": 1,
+  "source": "reviewer",
+  "kind": "answer",
+  "words": "Sample Fuel Stop Card charge pump 3",
+  "from_account": "14900",
+  "to_account": "62100",
+  "evidence_id": "made-up-2026-10-1"
+ },
+ {
+  "firm_id": "CQNFgYBhtENZYDiJV31NcU5TJcfi5MVi",
+  "client_id": "mock_sample_2",
+  "job_id": "close:CQNFgYBhtENZYDiJV31NcU5TJcfi5MVi:mock_sample_2:2026-10",
+  "n": 2,
+  "source": "reviewer",
+  "kind": "answer",
+  "words": "Sample Supply Co Card charge parts 3",
+  "from_account": "14900",
+  "to_account": "51100",
+  "evidence_id": "made-up-2026-10-2"
+ }
+]

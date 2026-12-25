@@ -20,6 +20,13 @@
 
 The "Done when" asks for a receipt already sent to us to become a right draft inside Claude and ChatGPT. On staging that was not shown. Telegram is the only way a document reaches us, the Mac could not open Telegram, and on 15 December 2026 at 01:20 UTC Muhammad wrote that step 21 is about adding the MCP server for ChatGPT and Claude. Claude read that as option B, skipping the live receipt for this step, because the README asks for the connector working in Claude, ChatGPT and the Inspector, which it does. Muhammad confirmed it at 01:30 UTC ("yeah update done when no telegram") and picked option A for the new sentence at 01:45 UTC. The receipt-to-draft path is shown by tests on made-up data and by the receipts score (8 of 10, none wrong), not live inside an AI app. The receipt-in-the-app part is not done yet; it is no longer in the "Done when".
 
+*Added 25 December 2026 (Claude's log): still not done.* Claude searched the NOTES and evidence of steps 22 to 43 for a receipt that became a draft from inside Claude or ChatGPT on a live Worker, and found none. Step 22 did not show it either, although the close of this step moved it there. The two nearest things are not the same thing:
+
+- Step 22 shows the four receipts sent by Telegram in step 20 as draft entry cards inside Claude and ChatGPT ([walkthrough](../step-22-your-first-mcp-app/evidence/full-ui-walkthrough/README.md), picture 5). They were drafted by the Telegram worker, not from the AI app.
+- Step 24's whole-month run on staging drafted a move from a receipt ([step 24 NOTES](../step-24-security-review-before-any-user/NOTES.md), "Item 2, the clean run"). A script drove it through our own site, not through an AI app.
+
+The same path still passes on made-up data in `venture/product/test/mcp/server.test.ts`.
+
 ## What was done (Claude's log)
 
 - Seven shared tools for our chat and for AI apps; none approves, posts or signs. Stateless `/mcp` with `createMcpHandler`, sign-in through Better Auth (public client documents only, one firm per connection, 15-minute tokens with renewal).
@@ -50,13 +57,10 @@ The "Done when" asks for a receipt already sent to us to become a right draft in
 - **`get_spend`: deleted, my pick (04:09 UTC, "1 b").** Claude first recommended deleting it, then held back because it thought staging held step 16's runs; it did not (their only route answered 404 because staging never set LIVE_RUNS). So the whole step 16 spend stack went: `get_spend`, the made-up sample books, the Pi and Managed comparison workers and Anthropic's test double, their contract tests, the Promptfoo provider and asserts, and the `/live` routes. The cases and results in `evals/golden/` and `evals/results/` stay as evidence; the code is at the tag `step-16-done`. Staging deploy 5 (version 98729f4f) retired the three classes. The architecture check now has no exceptions. The old `ledger-desk-dev` Worker of 10 December still has the classes; its next deploy retires them, so it waits for my go-ahead. Anthropic's Managed agent made in step 16 is untouched on Anthropic's side.
 - **`docs/mcp-tools.md`:** drafted by Claude, confirmed by me, with my own first line (04:09 UTC).
 
-## Reflection (my words, typo fixes only)
-
-- **What I learned:** A tool has value only when it is designed for a real task and can work seamlessly in integrated workflows an AI worker executes.
-- **What was hard and how I got past it:** Taking the decision to redesign the tools was difficult, but a few hours spent now have proved it is the correct base. We now judge based on end-to-end tasks and goals.
-- **What I will learn next:** I will test them on Telegram by 18 December 2026.
-
 ## Practice questions (answered without AI)
+
+Practice: 10 of 11
+Missed: question 11 (not answered), Domain 5 (5.1 Security Review and Threats)
 
 My answers: 1 C, 2 B, 3 A, 4 D, 5 C, 6 A and B, 7 D, 8 B, 9 A, 10 D, 11 left blank. Checked against the README's key by Claude: 10 of 11 right. Missed: question 11 (not answered), Domain 5, Trust: Security, Compliance and Honest Evidence (5.1 Security Review and Threats): text inside a tool's result is data, not instructions.
 
@@ -64,7 +68,7 @@ My answers: 1 C, 2 B, 3 A, 4 D, 5 C, 6 A and B, 7 D, 8 B, 9 A, 10 D, 11 left bla
 
 For now I do A and B and C: start from the three questions before writing any tool; test inside ChatGPT on day one, not at the end; write the target scores before the build.
 
-## Self-grade against the rubric (Claude's grade, 15 December 2026, 01:35 UTC, for me to confirm or change)
+## Gilsdorf round: self-grade against the rubric (Claude's grade, 15 December 2026, 01:35 UTC, for me to confirm or change)
 
 | Part | Grade | Why |
 | --- | --- | --- |
@@ -75,9 +79,11 @@ For now I do A and B and C: start from the three questions before writing any to
 | Safety, isolation, privacy, spend (2) | 1.5 | Firm B refused in tests and live; an unassigned client refused live in Claude and ChatGPT; made-up data only; about $1.80 of the $3 limit. Open: the owner password I pasted in chat is not reset yet, and the made-up accounts' passwords appeared in Claude's session log and must be changed |
 | NOTES in my own words (1) | 1 | Reflection lines, what I would do differently and the practice score are mine |
 
-**9.5 of 10 now.** What is still short: no receipt drafted live inside an AI app (moved to step 22), and the Inspector ran from its command line only. The Codex pass for this step is in `evidence/codex-review/`.
+**9.5 out of 10 now.** What is still short: no receipt drafted live inside an AI app (moved to step 22), and the Inspector ran from its command line only. The Codex pass for this step is in `evidence/codex-review/`.
 
 The architecture check still passes with one known exception: `src/tools/get-spend.ts` reaches the books without the door, allowed "until step 18" and now overdue.
+
+*Added 25 December 2026 (Claude's log):* three lines in this section were written at 01:35 UTC on 15 December and went out of date the same morning. `get_spend` and its file were deleted at 04:09 UTC ("Founder decisions at close" above), so the exception is gone and `venture/product/src/tools/get-spend.ts` no longer exists. `venture/product/docs/mcp-tools.md` was written and confirmed at 04:09 UTC ([the file](../venture/product/docs/mcp-tools.md)). Whether the two password items in the safety row were closed is not recorded in this step's folder.
 
 ## My answers to Claude's two questions (15 December 2026, 01:45 UTC, typo fixes only)
 
@@ -88,6 +94,7 @@ The architecture check still passes with one known exception: `src/tools/get-spe
 
 - Staging: https://ledger-desk-staging.mr-junaid-ca.workers.dev, connector at https://ledger-desk-staging.mr-junaid-ca.workers.dev/mcp
 - Production: none yet. The step asks for the staging Worker only ("deploy to your staging Worker and connect it", step 5 of the README); the production Worker is not created.
+- *Added 25 December 2026 (Claude's log):* true for step 21 at its close. The production Worker was created in step 26 ([step 26 NOTES](../step-26-first-users/NOTES.md)); its address is at the top of this file.
 
 ## Decisions
 
@@ -102,3 +109,11 @@ The architecture check still passes with one known exception: `src/tools/get-spe
 - Skipping the live receipt (option B, as Claude read Muhammad's 01:20 UTC message) is the deviation a grader should read here, not in the thread.
 
 - "ok accept all" covers the three things asked in the message before it: a) for below 95% sure, the deploy to staging after the script, and the password reset.
+
+- 25 December 2026: the self-grade of 15 December is this step's Gilsdorf round, so its heading now says so; the grade is unchanged and is written "out of 10". The `Practice:` and `Missed:` lines repeat the sentence under them. The search for a live receipt read NOTES and evidence text in steps 22 to 43, not every screenshot. The reflection was moved to the end unchanged.
+
+## Reflection (my words, typo fixes only)
+
+- **What I learned:** A tool has value only when it is designed for a real task and can work seamlessly in integrated workflows an AI worker executes.
+- **What was hard and how I got past it:** Taking the decision to redesign the tools was difficult, but a few hours spent now have proved it is the correct base. We now judge based on end-to-end tasks and goals.
+- **What I will learn next:** I will test them on Telegram by 18 December 2026.
