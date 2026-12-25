@@ -8,22 +8,25 @@ My first draft, spelling fixed only: "When we have first part of self improvemen
 
 | Question | Answer |
 | --- | --- |
-| Is it live? | **Yes, the code is.** On production since 25 December, 02:21 UTC: [Ledger Desk](https://ledger-desk-prod.mr-junaid-ca.workers.dev), commit `cd3a365` ([record](../step-40-plugins-and-the-directories/evidence/production-deploy-2026-12-25.txt)) |
-| Does it run there? | The first night reported "learning kept 5, started 3, failed 0", and three weekly runs completed. That was read from the production log by the release session; the log itself is not saved here. **"Completed" doesn't show that a lesson was proposed**: a run also completes when it has nothing to read |
-| Can a user see it? | **No.** No lesson is in use, nobody can approve one before step 44, and the question on staging shows no suggestion |
+| Is it live? | **Yes, the code is.** On production since 25 December, 02:21 UTC, commit `cd3a365` ([record](../step-40-plugins-and-the-directories/evidence/production-deploy-2026-12-25.txt)). Step 44's release at 13:28 UTC, commit `a8e3c32`, version `926c4317`, brought this step's two later fixes to [Ledger Desk](https://ledger-desk-prod.mr-junaid-ca.workers.dev) (the release session's report) |
+| Does it run there? | The first night reported "learning kept 5, started 3, failed 0", and three weekly runs completed. That was read from the production log by the release session; the log itself is not saved here. **"Completed" doesn't show that a lesson was proposed**: a run also completes when it has nothing to read. **Since step 44's release no firm there learns**, until its budget and trial numbers are set. None are set |
+| Can a user see it? | **On staging, yes: I did.** On 25 December the AI proposed a lesson from three made-up months, I approved it with my own passkey, and it came back on the month screen: "the reviewer filed lines like this to 62100" ([evidence](../step-44-releases-and-typed-tools/evidence/staging-try-out/README.md)). A scripted reviewer had passed the same path that morning ([evidence](../step-44-releases-and-typed-tools/evidence/staging-third/README.md)). On production no lesson is in use |
 | Does it improve the work? | **In a simulation, yes:** the right account beside 43% to 51% of made-up lines, up from none |
 | Does it need the AI? | **Not shown.** The real AI was tried on 40 made-up clients for $1.23. Counting words with plain code found as many patterns or more. The checks are what cut the wrong suggestions ([the test](evidence/value-test/README.md)) |
 | Is it worth anything to a firm? | **Not known.** No real reviewer has used it |
 
 **Still not proven or not done**
 
-- No lesson has been proposed, judged, approved or shown on staging or production. Every firm in production's nightly run is made up.
-- When a bank shortens a supplier's name, production still misses the lesson and can keep an old suggestion. The value test found this. The fix is built and measured. I chose to release it with step 44.
-- On production, one wrong answer by a reviewer still blocks a supplier's lesson for good. I changed that rule on 25 December ([version 2](../venture/product/docs/learning-rules.md)): a lesson may return after three newer months agree. It is built and measured, and goes live with step 44 too. The gain was 3 points where the mark asked for 4, so it counts as unclear; by month 9 it was 7 points.
+- **It took three tries on staging.** The [first](../step-44-releases-and-typed-tools/evidence/staging/README.md) was refused: the AI proposed only "fuel" for Sample Fuel Stop, and the judge called it too general. [My value test could not have shown this](evidence/value-test/README.md#the-real-ai), because all its suppliers have invented names. The [second](../step-44-releases-and-typed-tools/evidence/staging-second/README.md) was approved and then stopped, because the privacy filter took our own account code for a bank account number. Each fault was fixed in step 44 before the next try. The third passed on its first learning run.
+- Every firm in production's nightly run is made up too.
+- These runs show that the parts work together on a server. The months, the client and the supplier are made up, the numbers let half of a firm's months try a lesson, and in the morning run five other made-up firms were set aside because their month fell outside that half. They say nothing about whether a lesson helps a real reviewer.
+- **The month screen never got the suggestion at first.** Claude wired it into the words only, so the screen's own data said there was none, and the tests read only the words. Found on 25 December in the third run's saved answer. Fixed in step 44, and the suggestion was on the screen in my own try-out.
+- **Fixed and on production since step 44's release:** a supplier's name that a bank shortens is now read as the same supplier. The value test found that fault.
+- **Also on production since then:** [version 2](../venture/product/docs/learning-rules.md) of my rules. One wrong answer by a reviewer no longer blocks a supplier's lesson for good; it may return after three newer months agree. The gain was 3 points where the mark asked for 4, so it counts as unclear; by month 9 it was 7 points.
 - Codex has not read the code since its fixes.
-- The privacy notice and the live privacy page don't mention learning. That must change before a real firm's first month.
-- Whether a leaving firm's copy includes its lessons is not decided, and a lesson's approval is not in the owner's activity log.
-- **For step 44:** build counting as a tool the AI uses (my choice below), decide whether a lesson that comes back needs a second approval (today it doesn't), and ask a person to correct a test case when a supplier moves account.
+- The live privacy page doesn't mention learning. Step 44 adds it to the notice in Git, which has not been published. That must happen before a real firm's first month.
+- Decided with step 44: a firm that leaves gets a copy of its approved lessons, and a lesson that comes back needs one reviewer's yes.
+- **Left after step 44:** counting is built as a tool for the AI, and I decided to leave it off, unmeasured. The reviewer's page can't correct a test case when a supplier moves account, so such a supplier's new lesson is never offered. Codex named three more points in step 44's releases that must be fixed before a real firm's numbers are set on production ([step 44's notes](../step-44-releases-and-typed-tools/NOTES.md)).
 
 ## Things that could go wrong
 
@@ -55,8 +58,8 @@ Missed: questions 3, 4 and 10, all Domain 4, Building Universal AI Applications 
 
 **What it can't do yet**
 
-- **No lesson has been seen working on a server.** The code is on staging since 24 December 2026 ([release](evidence/staging/release-2026-12-24.txt)) and on production since 25 December, where only the nightly keeping of months and the start of the weekly runs were reported.
-- No one can approve a lesson yet. The database has the approval, but only for a role that no login of ours holds, because nothing yet proves that the reviewer said yes. Step 44 must add the page that records it. There is no page to write a held-out case either. A client with no held-out cases gets no lessons.
+- On this step's own code, no lesson could be approved on a server. That came with step 44 (see the top of this page).
+- In this step alone, no one can approve a lesson or write a held-out case. Step 44 added the page for both. A client with no held-out cases gets no lessons.
 - Haiku (proposing) and Sonnet (judging) are registered, so dreams start by themselves every week. A model is asked only for a client with three finished months.
 - A model is paid once for one piece of work. If its answer is lost, or it gives none, that work waits a week.
 - Only moving a line out of a holding account counts as an answer. What a person types in chat does not.
@@ -147,17 +150,17 @@ Also not built: a recurring way of working drafted as a document for the expert 
 
 ## Self-grade against the rubric
 
-*(Graded by Claude, 25 December 2026, after the value test.)*
+*(Graded by Claude, 25 December 2026, after a lesson was seen on staging. Before that it was 7.)*
 
 | Part | Grade | Why |
 | --- | --- | --- |
-| Real evidence | 1 of 2 | Every run is saved, bad ones included, but all on made-up firms, and no lesson has been seen on a server |
-| Builds what the step asks | 1.5 of 2 | The whole path exists. Nobody can approve a lesson or write a test case in the product, and no draft goes to the expert |
+| Real evidence | 1.5 of 2 | Every run is saved, the two failed showings included. On staging I approved a lesson myself and saw it come back. The firm and its months are made up, and no real firm's reviewer has used it |
+| Builds what the step asks | 1.5 of 2 | The whole path works, with step 44's page to approve a lesson and the suggestion on the month screen. No draft goes to the expert |
 | Tested and measured | 2 of 2 | 2,949 tests, 65 broken guards noticed, and a value test with its marks set first, whose failures are kept |
 | Honest reasoning | 0.5 of 1 | The failures are stated. The rules came after the first dream, and the main decision was Claude's suggestion first |
-| Safety, isolation, privacy and spend | 1.5 of 2 | No leak found in two reviews. $0.158 for this step's learning runs and $1.23 for the value test. The old-suggestion fault is fixed but not released, and the privacy notice doesn't mention learning |
+| Safety, isolation, privacy and spend | 1.5 of 2 | No leak found in two reviews. $0.158 for this step's learning runs, $1.23 for the value test and $1.54 for three connector checks on 25 December. The live privacy page doesn't mention learning |
 | Notes in my own words | 0.5 of 1 | My lines are in, picked from options and not written from nothing |
-| **Total** | **7 of 10** | **Just at the pass mark** |
+| **Total** | **7.5 of 10** | **Just above the pass mark of 7** |
 
 Codex gave 5 of 10 on the code before its fixes. It has not graded it since.
 
@@ -184,7 +187,7 @@ Codex gave 5 of 10 on the code before its fixes. It has not graded it since.
 5. *What scares me?* A reviewer's mistake becomes a lesson, a supplier plants an instruction in a line, or an old lesson stays after the facts change.
    Claude's pushback: the third one is real today. The test found old suggestions staying when a bank shortens the name.
 
-*After I confirmed these, the fault in answer 5 was fixed in the code (not released yet), and the real AI was tried: it did not beat counting either.*
+*After I confirmed these, the fault in answer 5 was fixed in the code (on production since step 44's release), and the real AI was tried: it did not beat counting either.*
 
 **What we agree on**
 
@@ -208,4 +211,5 @@ Codex gave 5 of 10 on the code before its fixes. It has not graded it since.
 
 - The letters in "quiz for 43" are my answers to this step's ten practice questions, given before I opened the key.
 - The nightly run's figures are the release session's report of the production log.
-- The grade is Claude's. Codex has not graded the value test or the fix.
+- The grade is Claude's. Codex has not graded the value test, the fixes or the staging showing.
+- The staging showing is the Mac session's report and its saved files. Claude read the files here and did not repeat the run.

@@ -15,6 +15,8 @@
 | 2026-12-24 | "The database checks that this person may approve" is not "this person approved". Until a page can prove the second, the safest approval is none. | |
 | 2026-12-25 | The founder asked whether it was "any value or just more code added". Nobody had tested the plain rule before building. One free run answered it: counting words found the patterns as well as the AI could at best. | |
 | 2026-12-25 | The same run found a fault that 959 database tests and two reviews had missed: a name the bank cuts short keeps an old lesson alive. | |
+| 2026-12-25 | The value test gave every supplier an invented name, so it could not show that a supplier called Sample Fuel Stop would fail. Staging showed it on the first try. | |
+| 2026-12-25 | The suggestion was tested in the words the AI app gets and never in the data the screen gets. 2,059 Worker tests passed while the screen said "no suggestion". | |
 
 ## Assumed by Claude
 
