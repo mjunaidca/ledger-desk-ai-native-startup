@@ -120,7 +120,7 @@ One entry per step, added at the end of the step before the commit. The table is
 | Defence 1 | — | Not recorded; NOTES links a silent demo video recorded by Claude and lists Defence 1 as open |
 | Pace | Practice questions not yet in the academy | Practice questions for steps 1 to 6 answered alone before step 7: 57 of 60 in about 2 hours 15 minutes, to "grow the roots" first |
 
-**Not changed yet:** no qualified expert has checked the answer key; my spoken Defence 1 is not recorded; Haiku at a higher effort level is untested until step 16; the 20 extra evals are due 8 December 2026.
+**Not changed yet:** no qualified expert has checked the answer key; my spoken Defence 1 is not recorded (a Defence 1 video was linked on 25 December 2026); Haiku at a higher effort level is untested until step 16; the 20 extra evals are due 8 December 2026.
 
 **In one line (Claude):** the model choice moved from price to measurement, but the spoken defence that would prove it out loud is still missing.
 
@@ -568,7 +568,7 @@ Claude's view, from this step's files and messages. An interim verdict: no real 
 | The case against | Not written | Six points, each with a source in the repo; the founder accepts 2 and disputes 1 (marked unverified) |
 | Second review | None this step | Codex, headless and without Claude's grades: 6 / 8 / 6; its two decision findings fixed |
 
-**Not changed yet:** no real firm, survey answer, real autonomy rate or Defence 4.
+**Not changed yet:** no real firm, survey answer, real autonomy rate or Defence 4 (linked on 25 December 2026).
 
 **In one line (Claude):** the hardest moment was wanting to count AI-played firms to finish; the honest zero turned out to pass where the made-up number would have failed.
 
@@ -825,18 +825,18 @@ Assumed by Claude: the "Before" column is the state at `67a2ea5`.
 
 ## Step 40: Plugins and the directories (24 December 2026)
 
-Claude's view, from this step's files and messages; not confirmed by me yet. On staging since 24 December 2026, not on production and not submitted.
+Claude's view, from this step's files and messages; confirmed by me on 25 December 2026. On staging and production since 24 December 2026, and submitted to Claude's directory on 25 December.
 
 | | Before | After |
 | --- | --- | --- |
-| How a new firm gets in | Only a firm we named, or an invitation | On staging, anyone may open one firm and try the made-up client |
+| How a new firm gets in | Only a firm we named, or an invitation | Anyone may open one firm and try the made-up client |
 | Who may bring in real books | Any firm we let in | Only a firm we approved by its ID |
 | How a person learns the product | We show them | A setup skill in Claude walks them through a made-up month |
 | What an unpaid firm gets | No new month, but entries could still be drafted | Neither, once billing is on |
 | Pages a stranger can read | The sign-in page | How it works, support, privacy and terms |
 | How a stranger reaches us | No way | A form on the support page, with no account |
 
-**Not changed yet:** no directory has our submission, no real firm has tried it, and billing is off on production.
+**Not changed yet:** Claude's directory hasn't approved us, ChatGPT doesn't have our submission, no real firm has tried it, and billing is off on production.
 
 **In one line (Claude):** packaging was the small part; letting strangers in safely was the work.
 

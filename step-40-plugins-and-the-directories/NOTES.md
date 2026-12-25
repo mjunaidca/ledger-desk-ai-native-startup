@@ -15,10 +15,12 @@
 | My worry | What the reviews and the walk-through found |
 | --- | --- |
 | "You submit and miss something" | It nearly happened: Codex found that a typed owner's email would have opened real books, two people at the same moment could pass the limit, and the rules tables were out of date (Claude's log) |
-| "Getting live takes time" | |
-| "We don't know how to rank or show value to customers who land on their own" | |
+| "Getting live takes time" | It did: two production releases, and a form filled in twice. Submitted on 25 December; the form says a review can take a few weeks (Claude's log) |
+| "We don't know how to rank or show value to customers who land on their own" | Still open. The directory shows health, rank and usage only once the listing is live (Claude's log) |
 
-## Where it stands (Claude's log, 24 December 2026)
+## Where it stands (Claude's log, 25 December 2026)
+
+**Live:** https://ledger-desk-prod.mr-junaid-ca.workers.dev (version `a7ba3d74`, commit `cd3a365`, released 25 December 2026, 02:21 UTC)
 
 | Part of the step | Now |
 | --- | --- |
@@ -26,14 +28,15 @@
 | Plugin | [First version](../venture/plugin/) with a `get-started` skill that walks a new person through one month, two commands and the connector. `claude plugin validate` passes. It still names the privacy page as missing. Tried on staging in Claude Code on 24 December, from a folder on this computer: it installs, and [both commands and the skill work](evidence/staging/plugin.md) for made-up firms |
 | Shared skill in the plugin | Step 39 is merged. Waits for the expert's approval |
 | Paid check | Unpaid firms are refused by the server in both apps ([tests](../venture/product/test/api/billing.test.ts)). In ChatGPT the refusal carries no payment link, because its rules forbid one. The step asks for the link; Claude's app still gets it. [One test](../venture/product/test/billing/every-tool.node.ts) calls every tool ten times as an unpaid firm (no month started, nothing drafted) and once as the same firm after it paid (both work). It is a test with a made-up firm on this computer, not yet a try with the installed plugin |
-| Open sign-up, made-up client only | On for staging and production since 24 December ([production deploy](evidence/production-deploy.txt), and [84 of 84 checks that one firm can't reach another's data](../venture/evidence/production/cross-tenant-2026-12-24.txt)). Opening a new account was tried on staging only. [A stranger went from sign-up to a signed month](evidence/staging/stranger-one-month.txt), and [a second firm and real books were refused](evidence/staging/stranger-refused.txt) |
+| Open sign-up, made-up client only | On for staging and production since 24 December ([first release](evidence/production-deploy.txt); [second release](evidence/production-deploy-2026-12-25.txt), 25 December, with steps 42 and 43; after it, [84 of 84 checks that one firm can't reach another's data](../venture/evidence/production/cross-tenant-2026-12-25.txt) held). Opening a new account was tried on staging only. [A stranger went from sign-up to a signed month](evidence/staging/stranger-one-month.txt), and [a second firm and real books were refused](evidence/staging/stranger-refused.txt) |
 | Public pages | Four [pages](../venture/product/web/public/), live on production. Support has a contact form, the founder's pick on 24 December instead of an email address; he reads its messages with `node scripts/support-inbox.mjs` |
 | New guards taken out on purpose | [27 of 27 made a test fail](evidence/guards-broken.txt) |
 | Four deliverables | [`distribution.md`](../venture/docs/distribution.md) |
-| Listing texts, customer setup | Drafted: [Claude](../venture/docs/listing/claude/listing.md), [ChatGPT](../venture/docs/listing/chatgpt/listing.md), [setup](../venture/docs/customer-setup.md). Walked through on staging in part. No screenshots or video yet |
+| Listing texts, customer setup | Drafted by Claude; the Claude listing and the setup page are confirmed by me: [Claude](../venture/docs/listing/claude/listing.md), [ChatGPT](../venture/docs/listing/chatgpt/listing.md), [setup](../venture/docs/customer-setup.md). Walked through on staging in part. No screenshots or video yet |
 | Second review | Codex gave 4 out of 10. [What it found](evidence/codex-review/round-1.md) and [what we did](evidence/codex-review/what-we-did.md) |
 | Billing on production | Off. Until it is on, an unpaid firm is refused in tests only, so the 10 of 10 in my "Done when" can't be shown live |
-| Submitted | No. The Claude form was filled in on 24 December and not sent: it asks me to confirm that our tool descriptions hold no instructions to the AI, and the live ones do. [The fix](../venture/docs/listing/claude/rules.md) is built and has to go live first. My "Done when" counts our submission, not their approval: "we just submit, not wait to be approved" (24 December, spelling fixed only). Claude goes first; ChatGPT is due by 31 January 2027 |
+| Submitted | Yes, to Claude's directory, by the founder, on 25 December 2026 at about 02:40 UTC. It was "In review" that minute ([screenshot](evidence/claude-submission-2026-12-25.png)). He ticked the seven policy boxes himself. The form was first filled in on 24 December and held back, because our live tool descriptions broke one of its rules; [the fix](../venture/docs/listing/claude/rules.md) went live first. My "Done when" counts our submission, not their approval: "we just submit, not wait to be approved" (24 December, spelling fixed only). The plugin itself has not been submitted. ChatGPT is due by 31 January 2027 |
+| Gilsdorf round 1 against the rubric (graded by Claude, 25 December) | 8.5 out of 10. Evidence 1.5 of 2: the submission is real, but no real firm has tried the plugin. Builds the step 1.5 of 2: the plugin isn't in a directory yet, and it leaves out the shared skill. Tested 1.5 of 2: both testing targets pass, but the unpaid firm was refused in tests, not through the installed plugin. Honest reasoning 1 of 1. Safety 2 of 2: 84 of 84 on production, 27 of 27 guards. Notes 1 of 1. Codex gave 4 out of 10 before its findings were fixed, and has not graded again |
 | How to submit to ChatGPT | [Step by step](../venture/docs/listing/chatgpt/how-to-submit.md) |
 
 **Staging:** version `d4caeec5` since 24 December 2026, with step 39 and the contact form. Two made-up messages sent at the same moment both arrived, and one sent from another website was refused. Earlier the same day it was `f2315347`. The version before it was `d4bc9139` (step 39). The screens inside the AI apps are byte for byte step 38's, so step 38's looks in the three apps were carried over, not repeated.
@@ -43,6 +46,31 @@
 Practice: 7 of 11 (1 B, C · 2 D · 3 B · 4 C · 5 D · 6 A · 7 B · 8 A · 9 A · 10 A · 11 C)
 
 Missed, all Domain 4 (4.11): 1 (the answer is A, C), 9 (D), 10 (C) and 11 (A). Re-read Key concepts and What you will build.
+
+## Closing interview, 25 December 2026
+
+*Drafted by Claude, confirmed by me ("approve all"). No real firm has used Ledger Desk, so each answer is a belief.*
+
+1. *The problem: what was a firm that finds us trying to solve that day?* It's the first week of the month. A small accounting firm has several clients' books to close, and the slow part is finding why a balance doesn't agree and what is still missing.
+   Claude's pushback: no firm that found us alone has told us this.
+2. *Who has it?* The bookkeeper who prepares the month presses Connect. The owner pays, and the owner or a reviewer signs.
+   Claude's pushback: the person who tries it can't buy it, so they need something to show the owner.
+3. *Why you?* Other connectors answer questions about the books. Ours prepares the month, shows the document behind each balance, and never signs. I also decide every billing dispute myself.
+   Claude's pushback: QuickBooks has its own connector and already holds the books. We don't connect to QuickBooks today.
+4. *What don't you know yet?* Of the first 10 strangers who connect, how many finish the made-up month, where the others stop, and whether anyone asks to bring in real books.
+   Claude's pushback: choose the worrying number now. Fewer than 3 of 10 finishing is Claude's suggestion, not a measured figure.
+5. *What scares you?* A stranger types a real client's details into the made-up client, or signs a wrong month because it looked finished.
+   Claude's pushback: we only ask people not to type real details. Nothing stops them.
+
+**What we agree on**
+
+1. The listing brings visitors, not proof.
+2. The user and the buyer may be different people.
+3. Our difference is the prepared month with its evidence.
+4. The missing QuickBooks connection is our weakest point.
+5. Real books stay closed until I approve the firm.
+
+**The three biggest unknowns:** whether strangers find us, whether they finish the made-up month, and whether an owner will pay.
 
 ## Reflection
 
@@ -55,3 +83,4 @@ Missed, all Domain 4 (4.11): 1 (the answer is A, C), 9 (D), 10 (C) and 11 (A). R
 ## Assumed by Claude
 
 - "1b c" means both B and C were chosen for question 1.
+- "approve all" (25 December) covers the five closing answers, the summary, `distribution.md`, `customer-setup.md` and the step 40 table in the founder journey.

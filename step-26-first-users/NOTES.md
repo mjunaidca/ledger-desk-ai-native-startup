@@ -42,7 +42,7 @@ In my words: "I am thinking to do ai rehearsals be honest and tag them while i a
 | Someone who knows security reads the code | Me | Not done yet |
 | The two files with hidden instructions sent from a real phone; a live chat turn on staging | Me | Not done yet |
 | A live look in Claude and ChatGPT at the signing page and the start_month wording | Me | Not done yet |
-| Defences 1 to 3 | Me | Not done yet |
+| Defences 1 to 3 | Me | Linked on 25 December 2026, in the `NOTES.md` of steps 6, 15 and 24 |
 | The first real engagement: one firm, one client, one month, and a signed contract of success | Me, with the firm | Being discussed; nothing signed, so nothing is counted. Carried past this step (my decision, 20 December 2026) |
 
 ## What was done (Claude's log, 19 December 2026)
