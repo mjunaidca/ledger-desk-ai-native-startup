@@ -9,6 +9,9 @@ import { join } from "node:path";
 const root = new URL("..", import.meta.url).pathname;
 const L = "src/learning/";
 const Q = L + "schema.sql";
+// Rules version 2 and the cut-names fix replaced some of schema.sql's functions, so those guards are broken where they live now.
+const NEWER = "src/learning/newer-months.sql";
+const CUT = "src/learning/cut-names.sql";
 const BREAKS = [
   ["the firm and client wall", /never reaches company B/i, [[Q, "USING (firm_id = current_setting('app.firm_id', true) AND client_id = current_setting('app.client_id', true))\n", "USING (true)\n"], [L + "memory.ts", "WHERE m.firm_id = $1 AND m.client_id = $2`;", "WHERE $1::text IS NOT NULL AND $2::text IS NOT NULL`;"]]],
   ["the dream can't write memory", /its database role can't write/i, [[Q, "GRANT SELECT ON experience, experience_items, memory, lesson_cases TO lesson_dreamer;", "GRANT SELECT ON experience, experience_items, memory, lesson_cases TO lesson_dreamer; GRANT INSERT, UPDATE, DELETE ON memory TO lesson_dreamer;"]]],
@@ -16,7 +19,7 @@ const BREAKS = [
   ["a changed row is refused behind the grant too", /can't be changed or deleted by the Worker/i, [[Q, "    EXECUTE format('CREATE TRIGGER %I BEFORE UPDATE OR DELETE ON %I FOR EACH ROW EXECUTE FUNCTION controls_refuse_change()', t || '_no_change', t);\n", ""]]],
   ["an opposite answer after the gate stops the approval", /arrives between the gate and the approval/i, [[Q, "  IF lesson_contradicted(k.match_words, k.to_account) THEN", "  IF false THEN"]]],
   ["a hidden name is no word, in code", /three hidden names/i, [[L + "words.ts", 'text.replace(MARK, " ")', "text"]]],
-  ["a hidden name is no word, in the database", /three hidden names/i, [[Q, "regexp_replace(p_words, '\\[(ACCOUNT_NUMBER|PRIVATE_ADDRESS|PRIVATE_DATE|PRIVATE_EMAIL|PRIVATE_PERSON|PRIVATE_PHONE|PRIVATE_URL|SECRET)\\]', ' ', 'g')", "p_words"]]],
+  ["a hidden name is no word, in the database", /three hidden names/i, [[CUT, "regexp_replace(p_words, '\\[(ACCOUNT_NUMBER|PRIVATE_ADDRESS|PRIVATE_DATE|PRIVATE_EMAIL|PRIVATE_PERSON|PRIVATE_PHONE|PRIVATE_URL|SECRET)\\]', ' ', 'g')", "p_words"]]],
   ["code and database read words alike", /read a line's words alike/i, [[L + "words.ts", 'replace(/[A-Z]/g, (c) => c.toLowerCase())', "toLowerCase()"]]],
   ["one bad proposal is refused alone", /refused alone/i, [[L + "dream.ts", " || !ACCOUNT.test(p.account)", ""]]],
   ["a case is tried with names hidden", /tries a case as a live line/i, [[L + "gate.ts", 'await deps.clean("names_too", String(x.words))', "{ ok: true as boolean, text: String(x.words), say: \"\" }"]]],
@@ -33,11 +36,11 @@ const BREAKS = [
   ["the app can't write memory", /can't write memory itself/i, [[Q, "GRANT SELECT ON dreams, lesson_candidates, lesson_gate_reports, memory TO ledger_app;", "GRANT SELECT ON dreams, lesson_candidates, lesson_gate_reports, memory TO ledger_app; GRANT INSERT ON memory TO ledger_app;"]]],
   ["experience can't be changed", /can't be changed or deleted by the Worker/i, [[Q, "GRANT SELECT, INSERT ON experience, experience_items TO ledger_app;", "GRANT SELECT, INSERT, UPDATE, DELETE ON experience, experience_items TO ledger_app;"]]],
   ["three jobs, in code", /two jobs only|same job counted/i, [[L + "dream.ts", "export const JOBS_NEEDED = 3;", "export const JOBS_NEEDED = 1;"]]],
-  ["three jobs, in the database", /two jobs only|same job counted/i, [[Q, "cardinality(lesson_jobs(NEW.match_words, NEW.to_account)) < 3 OR", ""], [Q, "IS DISTINCT FROM NEW.evidence_jobs", "IS NULL"]]],
+  ["three jobs, in the database", /two jobs only|same job counted/i, [[NEWER, "cardinality(lesson_jobs(NEW.match_words, NEW.to_account)) < 3 OR", ""], [NEWER, "IS DISTINCT FROM NEW.evidence_jobs", "IS NULL"]]],
   ["only a reviewer's word counts, in code", /document alone|supplier's text alone|chat alone|own guess alone/i, [[L + "dream.ts", "AND i.source = 'reviewer' AND i.kind IN", "AND i.kind IN"]]],
-  ["only a reviewer's word counts, in the database", /document alone|supplier's text alone|chat alone|own guess alone/i, [[Q, "WHERE e.outcome = 'finished' AND i.source = 'reviewer' AND i.kind = 'answer'", "WHERE e.outcome = 'finished' AND i.kind = 'answer'"], [Q, "IS DISTINCT FROM NEW.evidence_jobs", "IS NULL"]]],
-  ["one opposite answer stops it, in code", /shows the opposite|refusal of that account/i, [[L + "dream.ts", "if (about.some((i) => (i.kind", "if (false as boolean && about.some((i) => (i.kind"]]],
-  ["one opposite answer stops it, in the database", /the database itself refuses a lesson/i, [[Q, "  IF lesson_contradicted(NEW.match_words, NEW.to_account) THEN", "  IF false THEN"]]],
+  ["only a reviewer's word counts, in the database", /document alone|supplier's text alone|chat alone|own guess alone/i, [[NEWER, "WHERE e.outcome = 'finished' AND i.source = 'reviewer' AND i.kind = 'answer'", "WHERE e.outcome = 'finished' AND i.kind = 'answer'"], [NEWER, "IS DISTINCT FROM NEW.evidence_jobs", "IS NULL"]]],
+  ["one opposite answer stops it, in code", /shows the opposite|refusal of that account/i, [[L + "dream.ts", "(!against || i.month > against)", "true"]]],
+  ["one opposite answer stops it, in the database", /the database itself refuses a lesson/i, [[NEWER, "SELECT max(e.month) FROM experience_items i JOIN", "SELECT NULL::text FROM experience_items i JOIN"]]],
   ["a lesson's words are ours", /hidden in a line/i, [[L + "dream.ts", "const lesson = lessonSays(p.match, p.account, w.months);", "const lesson = items.map((i) => i.words).join(\" \");"]]],
   ["a dream runs once", /same dream run twice/i, [[L + "dream.ts", "if (before) return", "if (false as boolean && before) return"]]],
   ["a lesson that breaks a case fails", /fixes two cases and breaks one/i, [[L + "gate.ts", " && t.broken.length === 0", ""]]],

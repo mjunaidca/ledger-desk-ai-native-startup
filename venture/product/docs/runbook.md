@@ -105,6 +105,20 @@ npx cf workers deployments create --worker ledger-desk-prod --strategy percentag
 
 **Afterwards.** Look at every month that was running at the time: it goes on with the old code.
 
+### If it is a release of lessons (step 44, on no server yet)
+
+Suggestions got worse at one firm, and no new version of the worker went out. The founder looks, and goes back with one command. Nothing is deployed, and a job in progress gets the earlier lessons at its next question:
+
+```sh
+zsh venture/product/scripts/release.sh status <FIRM ID>
+```
+
+```sh
+zsh venture/product/scripts/release.sh rollback <FIRM ID> <RELEASE NUMBER>
+```
+
+The same command twice goes back once. Entries that a reviewer already approved stay as they are: correct them as in incident 5.
+
 ## Incident 3: the database can't be reached, or data is gone
 
 **Find.** Look at [Neon's status](https://neonstatus.com/). Then open the Neon console, the project's **production** branch: is it there, and is its compute running or suspended for a limit of the plan?

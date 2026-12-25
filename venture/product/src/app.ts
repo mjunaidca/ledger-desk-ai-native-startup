@@ -22,7 +22,7 @@ import { betterAuthChallenges, betterAuthPasskeys, createStepUp } from "./auth/s
 import { ownersFrom } from "./auth/invite-only";
 import { confirmedPasskeys, reviewerConfirmation } from "./auth/reviewer-check";
 import { roleWords } from "./auth/roles";
-import { resolveCaller } from "./auth/tenant";
+import { resolveCaller, sessionIdOf } from "./auth/tenant";
 import { connectorRoute } from "./mcp/route";
 import { connectRuleFrom } from "./auth/connect-rule";
 import { skillStore } from "./skills/store";
@@ -46,12 +46,14 @@ import { checkedChat } from "./privacy/chat";
 import { cleaner } from "./privacy/clean";
 import { filterFrom } from "./privacy/filter";
 import { postgresFeedback } from "./feedback/postgres-feedback";
-import { suggesterIn } from "./learning/in-worker";
+import { lessonsFor, suggesterIn } from "./learning/in-worker";
+import { signOff } from "./learning/signoff";
 import { searchIn } from "./search/in-worker";
 import { maskingFor } from "./search/masking";
 import { receiveDocument, startIngest } from "./search/upload";
 import type { AccountBalance, Caller } from "./dsor/types";
 import { billingApi } from "./api/billing";
+import { lessonsApi } from "./api/lessons";
 import { skillsApi } from "./api/skills";
 import { billingOn, mayBill } from "./billing/in-worker";
 import { billingStore } from "./billing/store";
@@ -437,7 +439,13 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
         });
         // Step 39: the owner approves the firm's skills and chooses who may connect an AI app.
         const skills = skillsApi({ origin, caller, store: skillStore(records), connectRule: store.connectRule, stepUp, clients: async (firmId, userId, all) => (all ? (await records.tx(firmId, (q) => q("SELECT client_id FROM door_clients WHERE firm_id = $1 ORDER BY client_id", [firmId]))).map((r) => String(r.client_id)) : store.clientsOf(firmId, userId)) });
-        const allApi: Handler = { handle: async (request) => (await software.handle(request)) ?? (await company.handle(request)) ?? (await controls.handle(request)) ?? (await billing.handle(request)) ?? (await skills.handle(request)) ?? api.handle(request) };
+        // Step 44: a reviewer approves the lessons the worker proposed, and says which release of them the firm's jobs get.
+        const lessonsPage = lessonsApi({ origin, caller, clientsOf: (firmId, userId) => store.clientsOf(firmId, userId), confirmedKeys: (firmId, userId) => confirmedPasskeys(auth, firmId, userId), stepUp, signOff: async (headers, o) => {
+          const session = await sessionIdOf(auth, headers);
+          if (!session) throw new Error("SIGNOFF_NOBODY: there is no session.");
+          return signOff((text, params) => authDb.query(text, params), { sessionId: session, ...o });
+        }, ...lessonsFor(env, records, (firmId) => coordinator(firmId)) });
+        const allApi: Handler = { handle: async (request) => (await software.handle(request)) ?? (await company.handle(request)) ?? (await controls.handle(request)) ?? (await billing.handle(request)) ?? (await skills.handle(request)) ?? (await lessonsPage.handle(request)) ?? api.handle(request) };
 
         let routes: Handler | undefined;
         if (on.whatsapp || on.telegram) {

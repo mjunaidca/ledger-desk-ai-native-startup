@@ -7,6 +7,7 @@ import { route } from "../platform/router";
 import type { Activity, ModelRow } from "../platform/types";
 import type { SpendDesk } from "../search/check-model";
 import { costMicros, logJob } from "../usage/usage";
+import type { LearningBudget } from "./budget";
 import type { Answer, Ask } from "./words";
 
 const MOST_OUT = 8000;
@@ -23,12 +24,21 @@ export function mayDream(registry: readonly ModelRow[]): boolean {
   return Boolean(author && modelFor("judge_lesson", registry, MOST_OUT, author));
 }
 
-export function learningModel(o: { ai: AiBinding; gateway: string; key: string; spend: SpendDesk; registry: readonly ModelRow[]; now(): Date }) {
+/** The firm's learning budget for the month can't take this call. */
+export class OverLearningBudget extends Error {
+  constructor() { super("No model was asked: the firm's learning budget for this month can't take this call."); }
+}
+
+export function learningModel(o: { ai: AiBinding; gateway: string; key: string; spend: SpendDesk; budget: LearningBudget; registry: readonly ModelRow[]; now(): Date }) {
   return async (activity: LearningActivity, job: { firmId: string; clientId: string; correlationId: string }, ask: Ask, not?: string): Promise<Answer> => {
     const model = modelFor(activity, o.registry, Math.ceil((ask.system.length + ask.user.length) / 2) + MOST_OUT, not);
     if (!model) throw new Error(`No model has passed the test for this work (${activity}).`);
     const may = await o.spend.mayStart();
     if (!may.ok) throw new Error(`No model was asked: the firm is ${may.reason === "stopped" ? "stopped" : "over its budget"}.`);
+    // Step 44: the most this call can cost comes out of the firm's learning budget before the model is asked.
+    const callId = `learn-${crypto.randomUUID()}`;
+    const most = costMicros(model, { input: Math.ceil((ask.system.length + ask.user.length) / 2), output: MOST_OUT, cacheRead: 0, cacheWrite: 0 });
+    if (!(await o.budget.reserve(job.firmId, callId, most))) throw new OverLearningBudget();
     const res = await gatewayFetch(o.ai, () => ({ job: job.correlationId, worker: "learning" }))(`${GATEWAY_ROOT}${o.gateway}/anthropic/v1/messages`, {
       method: "POST",
       headers: { "content-type": "application/json", "x-api-key": o.key, "anthropic-version": "2023-06-01", "cf-aig-authorization": `Bearer ${CLOUDFLARE_GATEWAY_BINDING_AUTH_SENTINEL}` },
@@ -39,6 +49,8 @@ export function learningModel(o: { ai: AiBinding; gateway: string; key: string; 
     const out = (await res.json()) as { id: string; stop_reason: string; content: Array<{ type: string; text?: string }>; usage: { input_tokens: number; output_tokens: number; cache_read_input_tokens?: number; cache_creation_input_tokens?: number } };
     const t = { input: out.usage.input_tokens, output: out.usage.output_tokens, cacheRead: out.usage.cache_read_input_tokens ?? 0, cacheWrite: out.usage.cache_creation_input_tokens ?? 0 };
     const micros = costMicros(model, t);
+    // If this fails the call stays counted at its most, which is never too little.
+    await o.budget.settle(job.firmId, callId, micros).catch(() => logJob(job.correlationId, { event: "learning_not_settled", firm: job.firmId, say: "The learning budget keeps this call at what it reserved." }, "warn"));
     try {
       await o.spend.recordUsage(job.firmId, {
         jobs: [], entries: [],

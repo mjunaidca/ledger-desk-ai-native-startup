@@ -112,6 +112,7 @@ Everything below the ownership line is ours. "Slice" means its first version is 
 | 2. Core | The monthly Workflow and a coordinator | One Workflow per client and month; one coordinator per firm, with a lock for each client's month, so two starts never work on the same month at once | Slice | 19 |
 | 2. Core | Outbox | Anything that must be announced is written in the same transaction as the change and delivered after | Slice | 19 |
 | 2. Core | Memory | What a client's own reviewer answered three months or more, as a suggestion; never decides, never overrides a rule | Built in step 43, on production since 25 December 2026, no lesson in use | 29, 43 |
+| 2. Core | Releases of lessons | An approved lesson reaches a job only inside a numbered release of that firm: checked on today's test cases, tried on a share of jobs, compared, then promoted by a reviewer with a passkey touch or taken back by a stop rule. Learning has a monthly budget | Built in step 44, on no server yet | 44 |
 | 2. Core | Search by meaning | Rule passages by meaning | Later | 32 |
 | 2. Core | Model router (AI Gateway) | One route in the slice | Slice: one route | 18, 35 |
 | 2. Core | Paid check | Is this firm's plan paid? | Later | 37 |

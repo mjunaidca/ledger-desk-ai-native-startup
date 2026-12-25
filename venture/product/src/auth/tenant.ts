@@ -22,13 +22,22 @@ const unreachable = (e: unknown) => {
   return /^(ECONN|ENOTFOUND|ETIMEDOUT|EPIPE|EAI_|57P0|08)/.test(code) || /Connection terminated|not queryable|timeout|socket|fetch failed/i.test(String((e as Error)?.message));
 };
 
-export async function resolveCaller(auth: LedgerAuth, headers: Headers, store: DoorStore): Promise<Resolved> {
-  // Only the cookie (or, later, the bearer token) is passed on: nothing else in the request reaches sign-in.
+/** Only the cookie or the bearer token is passed on: nothing else in the request reaches sign-in. */
+function signInHeaders(headers: Headers): Headers {
   const forAuth = new Headers();
   for (const name of ["cookie", "authorization"]) {
     const v = headers.get(name);
     if (v) forAuth.set(name, v);
   }
+  return forAuth;
+}
+/** The ID of the session itself, for a record sign-in writes about it (step 44). Null when nobody is signed in. */
+export async function sessionIdOf(auth: LedgerAuth, headers: Headers): Promise<string | null> {
+  return (await auth.api.getSession({ headers: signInHeaders(headers), query: { disableCookieCache: true } }))?.session.id ?? null;
+}
+
+export async function resolveCaller(auth: LedgerAuth, headers: Headers, store: DoorStore): Promise<Resolved> {
+  const forAuth = signInHeaders(headers);
   let session: Awaited<ReturnType<LedgerAuth["api"]["getSession"]>>;
   try {
     session = await auth.api.getSession({ headers: forAuth, query: { disableCookieCache: true } });

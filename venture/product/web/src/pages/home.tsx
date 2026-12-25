@@ -90,6 +90,7 @@ export function Home() {
       {me && may(me.roles, "invite_member") ? <Invite /> : null}
       <nav className="grid gap-2 pt-2">
         {me && may(me.roles, "write_skill") ? <Button variant="outline" asChild><a href={`/skills?firm=${encodeURIComponent(me.firmId)}`}>Your firm's rules for AI apps</a></Button> : null}
+        {me && may(me.roles, "review_lessons") ? <Button variant="outline" asChild><a href={`/lessons?firm=${encodeURIComponent(me.firmId)}`}>What the worker learned</a></Button> : null}
         {me && may(me.roles, "manage_billing") ? <Button variant="outline" asChild><a href={`/billing?firm=${encodeURIComponent(me.firmId)}`}>Your price and bills</a></Button> : null}
         <Button variant="outline" asChild><a href="/passkey">Your passkeys (needed to approve or sign)</a></Button>
         <Button variant="outline" asChild><a href="/link">Link WhatsApp or Telegram</a></Button>

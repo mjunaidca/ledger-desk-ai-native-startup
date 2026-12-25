@@ -1,0 +1,19 @@
+# Bootcamp feedback: step 44
+
+| Date | What happened (Claude) | What I learned (mine) |
+| --- | --- | --- |
+| 2026-12-24 | The founder was away, so Claude built what holds whatever they decide. The numbers, the typed tool and its specification were left open. | |
+| 2026-12-24 | The step wants the tests first. Claude drafted the database rules first, then the tests, and showed them failing by taking the rules away. That is weaker than the step's order. | |
+| 2026-12-24 | One release per client sounded safest, but a canary would then get about one job a year. The release moved up to the firm, and each lesson stayed with its client. | |
+| 2026-12-24 | Three broken guards went unnoticed the first time. Two tests accepted any refusal, or left the timing to luck. One of them was still too loose on the second try. | |
+| 2026-12-24 | Codex's review of step 43 said a lesson that once passed stays passed when the test cases change. The release check had the same hole, although all its guards were tested. Now a release is tried again on today's cases, all lessons together. | |
+| 2026-12-24 | The same review said an approval had no proof that the named person gave it. The page checked the passkey, but the database still believed any name it was told. Now sign-in writes the yes and the database reads the person from it. | |
+| 2026-12-24 | Claude first wrote the owner's log when a reviewer pressed a button. That also logged presses that changed nothing. Now the change itself writes the log line. | |
+| 2026-12-24 | A new test about a firm leaving passed for the wrong reason: its own setup had failed, and the test accepted any refusal. Naming the exact refusal showed it. | |
+| 2026-12-24 | Two ideas for a typed tool fell away on reading the code: matching a payment to its invoice and reading bank statements call no model today. | |
+| 2026-12-24 | The learning report is mostly "not measured yet". Without a client's finished months there is nothing to compare. | |
+| 2026-12-25 | Rehearsing the staging showing found two faults on paper: the sample's own line names no supplier, so no lesson could match it, and the command first written to start the weekly run can't set the ID our code demands. | |
+
+## Assumed by Claude
+
+- None.

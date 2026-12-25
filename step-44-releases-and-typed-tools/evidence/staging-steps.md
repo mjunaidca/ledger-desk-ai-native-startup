@@ -1,0 +1,108 @@
+# Step 44 on staging: the steps, in order
+
+Staging runs step 43's `848c92c` (the same files as main at `47d497d`) with both of its database parts (version `147eb6f4-71c7-48c0-9371-5300d8f93610`, as the release from the Mac reported on 25 December 2026). These steps add only step 44. That version is the way back.
+
+Written by Claude on 25 December 2026, before any of it ran on staging. Nothing here touches production. Every firm and person is made up. All commands run from `venture/product` on the founder's Mac, on the exact commit being released.
+
+## 1. Before anything changes
+
+```sh
+npm run build:screens
+npm --prefix web run build
+npm run typecheck && npm test && npm run check:architecture
+zsh scripts/backup-branch.sh --dev
+zsh scripts/rehearse-parts.sh --dev
+```
+
+`git status --short` must be empty after `build:screens`. If `src/mcp/screens.generated.ts` changed, stop: the commit was made without it. A fresh checkout has no `web/dist` folder, and the dry run fails until the second command has made it.
+
+## 2. The database parts
+
+```sh
+zsh scripts/dev-add-parts.sh
+```
+
+It must add exactly one part, `releases.sql`. Step 43's two are already there. If the rehearsal in step 1 names any other part, stop. The part only adds, so the version running now keeps working on it.
+
+## 3. The release
+
+```sh
+npx cf deploy --mode staging --dry-run
+npx cf deploy --mode staging --secrets-file .staging-secrets.env
+```
+
+Write down the new version and the one before it. From here **no firm on staging learns anything until it has its own numbers**. That is meant.
+
+**Not in this release:** the counting tool. It waits for the founder's approval and needs its own release later. Until then the AI proposes lessons without it, as it does today.
+
+## 4. The usual checks
+
+```sh
+LD_FIRM="Made-up Lesson Firm 1" node scripts/staging-test-firm.mjs
+```
+
+Then the checks in `docs/deploy.md`, section 4, on a different made-up firm. **Don't open `mock_sample_2` in this one before step 5 is finished.** A month keeps the lessons it had when it was first opened.
+
+## 5. One approved lesson, seen as a suggestion
+
+The three finished months are made up. A script writes them for the second sample client only, on staging's database only. Nobody's approval is written by a script: the made-up reviewer signs in and uses a passkey, in a real browser.
+
+1. Three made-up months, and one made-up line in the open month to show the suggestion on:
+
+   ```sh
+   zsh scripts/staging-lesson.sh <firm ID>
+   ```
+
+   It says whether the open month **WILL** be in the trial. If it says **will NOT**, start again at step 4 with "Made-up Lesson Firm 2". This happens about half the time.
+
+2. This firm's own test numbers. They are not the founder's numbers for real firms. They are for this one made-up firm. The connection string is read from `.dev.vars` and never shown, and the first line printed must say "the dev branch (staging's database)":
+
+   ```sh
+   OWNER_URL="$(grep '^DATABASE_URL=' .dev.vars | head -1 | cut -d= -f2- | tr -d '"')" zsh scripts/release.sh numbers <firm ID> 50 1 10 25 25 1 3
+   ```
+
+3. The reviewer's own test case:
+
+   ```sh
+   LD_FIRM="Made-up Lesson Firm 1" node scripts/staging-lesson-show.mjs case ../evidence/step-44/staging
+   ```
+
+4. The week's learning run, now instead of at 03:00. `<Monday>` is this week's Monday, such as 2026-12-21. The Workflow refuses any other instance ID, so it must be exactly this one. Run the second command once. **It asks the two real models. It should cost about one cent, and the firm's own limit is $1.00.**
+
+   ```sh
+   npx cf workflows instances create dream-staging --mode staging --instance-id 'dream-<firm ID>-<Monday>' --params '{"firmId":"<firm ID>","week":"<Monday>"}' --dry-run
+   npx cf workflows instances create dream-staging --mode staging --instance-id 'dream-<firm ID>-<Monday>' --params '{"firmId":"<firm ID>","week":"<Monday>"}'
+   npx cf workflows instances get --workflow-name dream-staging 'dream-<firm ID>-<Monday>' --mode staging
+   ```
+
+5. The reviewer approves the lesson, puts it in a release and starts the trial, with a passkey for the approval and for the trial:
+
+   ```sh
+   LD_FIRM="Made-up Lesson Firm 1" node scripts/staging-lesson-show.mjs approve ../evidence/step-44/staging
+   ```
+
+6. The open month is asked about. The fuel line must come back with "Suggestion from past months: the reviewer filed lines like this to 62100":
+
+   ```sh
+   LD_FIRM="Made-up Lesson Firm 1" LD_MONTH=2026-11 node scripts/staging-lesson-show.mjs see ../evidence/step-44/staging
+   ```
+
+7. Read the Worker's logs for these minutes: no new errors.
+
+## If something goes wrong
+
+| What | Then |
+| --- | --- |
+| The AI proposes no fuel lesson, or the gate refuses it | Keep the result as it is. Don't run it again for a better one. Send it to the step 44 thread |
+| The lesson is approved but no suggestion shows | Send `what-needs-me.json` and the logs. The likely cause is the privacy filter hiding "Sample Fuel Stop" or still waking up |
+| The release itself misbehaves | Deploy the version from before. The database parts can stay |
+
+## What this shows, and what it doesn't
+
+It shows the path works on the live service: proposal, test, approval, release, suggestion. The months, the reviewer and the supplier are made up, so it says nothing about whether real firms find it useful.
+
+## Assumed by Claude
+
+- The path was rehearsed on a throwaway database with a written AI answer (`test/learning/staging-lesson.node.ts`). `staging-lesson-show.mjs` has not run yet: it needs the live pages.
+- One cent: one dream and one or two checks at the average prices of step 43's paid run ($0.0018 and $0.0016 each), rounded up.
+- The Workflow commands and their options were read from the project's own `cf` (`--help`, 25 December 2026). They were not run against staging.

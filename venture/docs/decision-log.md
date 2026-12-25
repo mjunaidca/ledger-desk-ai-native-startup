@@ -958,3 +958,18 @@ Assumed by Claude (10 December 2026, about 15:36 UTC, the five step 12 rows date
 ### Assumed by Claude (step 43)
 
 - "agree" covers all six picks in Claude's message, including the three things that could go wrong.
+
+## Step 44: Releases and typed tools
+
+| Date | Decision | Options considered | Who decided | Why | Evidence | What would change it |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-25 | **Main decision:** the first typed tool counts how past lines were filed. The AI stays in charge and uses it if needed | The AI leads with the counting code as its tool (chosen); code first, and the AI only for the leftovers; one of three other jobs: skip the model in a quiet month, answer how a month stands, read receipts in a known layout | Me. My first pick: "I don't think counting replaces AI; AI uses a tool for this? Like then you make a code engine?" Claude then argued for code first. I kept my pick: "send it to AI and let it have code if needed" | "how can we rely on code, doesn't it make it a workflow that fails on tricky.." Claude's argument against: counting did as well as the AI on made-up clients, a tool the AI chooses can be skipped, and the AI is paid for on every run | `step-43-the-worker-that-learns/evidence/value-test/report-real-ai.json`: right on 50.9% of tidy lines for counting behind the checks and 50.2% for the AI; 46.8% and 44.8% on messy ones | The comparison before it goes live: the AI with the tool, the AI alone, counting alone |
+| 2026-12-24 | **Open:** the canary's share, the fewest jobs on each side, and how much worse is too much | Not picked yet. Nothing is set, so no canary can start | Nobody yet | Not given yet | `venture/product/docs/learning-report.md`, "How long a canary takes" | Not given yet |
+| 2026-12-24 | **Open:** the learning budget a month, and after how many dreams with nothing passing it stops | Not picked yet. Nothing is set, so nothing dreams | Nobody yet | Not given yet | `venture/product/docs/learning-report.md`, "What learning has cost so far" | Not given yet |
+| 2026-12-24 | A release belongs to a firm, and each lesson in it reaches only its own client | A release for each firm (built); a release for each client | Claude, while I was away. Not confirmed yet | Claude's: one client gives about one canary job a year | `venture/product/src/learning/releases.sql` | A firm that wants clients released apart |
+| 2026-12-24 | The way back can be automatic; the way forward always needs a person | Automatic back only (built); automatic both ways; a person both ways | Claude, while I was away. Not confirmed yet | Claude's: going back is safe while I sleep, and going forward rests on few jobs | The same file | Not given yet |
+
+### Assumed by Claude (step 44)
+
+- My words in the first row have their spelling fixed only; the originals are in the project chat of 25 December 2026.
+- The step's main decision is the typed tool, and the budget and canary numbers are separate decisions of the founder.
