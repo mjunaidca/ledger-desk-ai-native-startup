@@ -339,7 +339,7 @@ describe("step 31's planted details", () => {
     await expect(checkRelease({ sql: w.sql, clean: stoppedClean }, f.id, no)).rejects.toThrow(/not answering/);
     expect(await w.q("SELECT 1 FROM release_checks WHERE firm_id = $1", [f.id])).toEqual([]);
     // A filter that lets the planted details through.
-    expect(await checkRelease({ sql: w.sql, clean: cleaner(async () => []) }, f.id, no)).toEqual({ passed: false, clients: 1 });
+    expect(await checkRelease({ sql: w.sql, clean: cleaner(async () => []) }, f.id, no)).toEqual({ passed: false, clients: 1, hidden: [] });
     await expect(startCanary(w.sql, f.id, { no, over: 0, by: f.rev })).rejects.toThrow(/RELEASE_NOT_CLEAN/);
     // Its answer stands: it is not tried again until it passes.
     expect((await checkRelease({ sql: w.sql, clean: testClean }, f.id, no)).passed).toBe(false);
@@ -355,8 +355,12 @@ describe("step 31's planted details", () => {
     const no = await makeRelease(w.sql, f.id, f.rev);
     // The filter takes the supplier's own word for a person: the lesson would read differently after it.
     const name = cleaner(async (text) => [...(await import("../privacy/kit")).standInSpans(text), ...(text.includes("tolvane") ? [{ label: "private_person" as const, start: text.indexOf("tolvane"), end: text.indexOf("tolvane") + 7 }] : [])]);
-    expect(await checkRelease({ sql: w.sql, clean: name }, f.id, no)).toEqual({ passed: false, clients: 1 });
-    expect(await w.q("SELECT planted, hidden, lessons, unclean, passed FROM release_checks WHERE firm_id = $1", [f.id])).toEqual([{ planted: 6, hidden: 6, lessons: 1, unclean: 1, passed: false }]);
+    expect(await checkRelease({ sql: w.sql, clean: name }, f.id, no)).toEqual({ passed: false, clients: 1, hidden: ["name: private_person"] });
+    // What was found is kept as a kind and a place, never as words.
+    expect(await w.q("SELECT planted, hidden, lessons, unclean, hidden_why, passed FROM release_checks WHERE firm_id = $1", [f.id])).toEqual([{ planted: 6, hidden: 6, lessons: 1, unclean: 1, hidden_why: ["name: private_person"], passed: false }]);
+    const wrote = (why: string, unclean: number) => w.q("INSERT INTO release_checks (firm_id, client_id, release_no, planted, hidden, lessons, unclean, hidden_why, set_version, cases, wrong, unproven, passed) VALUES ($1, 'client-2', $2, 6, 6, 1, $3, $4::text[], 1, 0, 0, 0, $5)", [f.id, no, unclean, [why], unclean === 0]);
+    await expect(wrote("name: tolvane", 1)).rejects.toThrow(/why_is_no_word/);
+    await expect(wrote("name: secret", 0)).rejects.toThrow(/why_is_no_pass/);
     // The database works the answer out for itself.
     await expect(w.q("INSERT INTO release_checks (firm_id, client_id, release_no, planted, hidden, lessons, unclean, set_version, cases, wrong, unproven, passed) VALUES ($1, 'client-2', $2, 6, 6, 1, 1, 1, 0, 0, 0, true)", [f.id, no])).rejects.toThrow(/release_checks/);
   });
@@ -367,7 +371,7 @@ describe("what the reviewer's page shows", () => {
     const { f, no } = await trial({ corrected: true });
     const [l, ...more] = await lessonLines(w.sql, f.one);
     expect(more).toEqual([]);
-    expect(l).toMatchObject({ state: "canary", releases: [no], months: ["2026-06", "2026-07", "2026-08"], gate: { result: "passed", cases: 3, targets: 1, targetsRight: 1, broken: 0, judgeWhy: "One supplier." } });
+    expect(l).toMatchObject({ state: "canary", releases: [no], months: ["2026-06", "2026-07", "2026-08"], gate: { result: "passed", cases: 3, targets: 1, targetsRight: 1, broken: 0, judgeWhy: "One supplier.", hidden: [] } });
     expect(l!.lesson).toMatch(/tolvane/);
     expect(await lessonLines(w.sql, f.two)).toEqual([]);
     expect(await firmReleases(w.sql, f.id)).toMatchObject({ active: 0, canary: no, canTry: true, compared: { canary: { jobs: 3, corrected: 3 }, current: { jobs: 3, corrected: 0 } }, all: [{ no, tried: true, rolledBack: false }] });

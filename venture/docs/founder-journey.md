@@ -916,7 +916,7 @@ Claude's view, from this step's files, last changed on 25 December 2026. Not clo
 | Going back | Take lessons back one by one | One command, or by itself when a stop rule holds |
 | What learning may cost | No limit of its own | A monthly budget, and nothing is spent until the founder sets it |
 | Who does the counting | Only the AI | Plain code can too. It is built and switched off, by the founder's choice |
-| What our tests were like | Suppliers with invented names, which one word can name | Ordinary names too, after staging showed what the tests had hidden |
+| What our tests were like | Suppliers with invented names, which one word can name, and a filter that knows only planted details | Ordinary names too, and a filter that errs as the real one does, after staging showed what the tests had hidden |
 
 **Not changed yet:** the counting tool is not in use, no real firm has a learning budget set, no real client has a month to learn from, and no lesson has been seen working on staging.
 

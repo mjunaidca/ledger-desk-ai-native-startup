@@ -13,6 +13,7 @@ import { sha256Hex } from "../search/hash";
 import { TYPED_TOOLS } from "../typed-tools/contract";
 import { CLOSE_INSTRUCTIONS } from "../worker/instructions";
 import { type Lesson, standing, suggest } from "./memory";
+import { hiddenIn } from "./read-back";
 import { matches } from "./words";
 
 type Sql = Pick<RecordsConnection, "tx">;
@@ -53,19 +54,21 @@ export function tryRelease(lessons: readonly Lesson[], cases: ReadonlyArray<{ wo
   return { wrong: cases.filter((c, i) => said[i] !== null && said[i] !== c.expected).length, unproven: lessons.filter((l) => !proven(l)).length };
 }
 
+/** `hidden`: where the filter would hide something in a lesson, and what kind, never the words. */
+export interface Checked { passed: boolean; clients: number; hidden: string[] }
 /**
- * The check a release must pass, and pass again when a client's cases change. Step 31's planted details must be hidden; every
- * lesson must read the same after the filter as before it; and today's held-out cases must come out right with all the
+ * The check a release must pass, and pass again when a client's cases change. Step 31's planted details must be hidden; the
+ * filter must find no personal detail in a lesson (read-back.ts); and today's held-out cases must come out right with all the
  * release's lessons together, because each one passed its own gate beside others, on that day's cases. Written once for each
  * client and set of cases, as the gate's role. Nothing is written while the filter is down.
  */
-export async function checkRelease(deps: { sql: Pick<RecordsConnection, "tx" | "learning">; clean: Clean }, firmId: string, no: number): Promise<{ passed: boolean; clients: number }> {
+export async function checkRelease(deps: { sql: Pick<RecordsConnection, "tx" | "learning">; clean: Clean }, firmId: string, no: number): Promise<Checked> {
   const hidden = await deps.clean("names_too", PLANTED_NOTE);
   if (!hidden.ok) throw new Error(hidden.say);
   const planted = Object.values(PLANTED_DETAILS);
   const caught = planted.filter((p) => !hidden.text.includes(p)).length;
   const clients = await deps.sql.tx<string[]>(firmId, async (q) => (await q("SELECT client_id FROM door_clients WHERE firm_id = $1 ORDER BY client_id", [firmId])).map((r) => String(r.client_id)));
-  const out = { passed: true, clients: 0 };
+  const out = { passed: true, clients: 0, hidden: new Set<string>() };
   for (const clientId of clients) {
     const books: BooksRef = { firmId, clientId };
     const { lessons, today, cases } = await deps.sql.learning.tx<{ lessons: Array<Record<string, unknown>>; today: Lesson[]; cases: Array<Record<string, unknown>> }>("lesson_gate", books, async (q) => ({
@@ -80,7 +83,12 @@ export async function checkRelease(deps: { sql: Pick<RecordsConnection, "tx" | "
       return c.text;
     };
     let unclean = 0;
-    for (const l of lessons) if ((await cleaned(String(l.lesson))) !== l.lesson) unclean += 1;
+    const why = new Set<string>();
+    for (const l of lessons) {
+      const found = await hiddenIn(deps.clean, String(l.lesson));
+      if (found.length) unclean += 1;
+      for (const f of found) why.add(f), out.hidden.add(f);
+    }
     const tries = [];
     // A person wrote the cases, so they pass the privacy step here, as in the gate.
     for (const c of cases) tries.push({ words: await cleaned(String(c.words)), expected: c.expected_account as string | null });
@@ -88,14 +96,14 @@ export async function checkRelease(deps: { sql: Pick<RecordsConnection, "tx" | "
     const { wrong, unproven } = tryRelease(today.filter((l) => lessons.some((x) => x.id === l.memoryId)), tries);
     const set = Number(cases[0]?.set_version ?? 0);
     const passed = await deps.sql.learning.tx<boolean>("lesson_gate", books, async (q) => {
-      await q("INSERT INTO release_checks (firm_id, client_id, release_no, planted, hidden, lessons, unclean, set_version, cases, wrong, unproven, passed) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12) ON CONFLICT DO NOTHING",
-        [firmId, clientId, no, planted.length, caught, lessons.length, unclean, set, tries.length, wrong, unproven, caught === planted.length && unclean === 0 && wrong === 0 && unproven === 0]);
+      await q("INSERT INTO release_checks (firm_id, client_id, release_no, planted, hidden, lessons, unclean, hidden_why, set_version, cases, wrong, unproven, passed) VALUES ($1, $2, $3, $4, $5, $6, $7, $8::text[], $9, $10, $11, $12, $13) ON CONFLICT DO NOTHING",
+        [firmId, clientId, no, planted.length, caught, lessons.length, unclean, [...why].sort(), set, tries.length, wrong, unproven, caught === planted.length && unclean === 0 && wrong === 0 && unproven === 0]);
       return (await q("SELECT passed FROM release_checks WHERE release_no = $1 AND set_version = $2 AND cases = $3", [no, set, tries.length]))[0]!.passed === true;
     });
     out.passed &&= passed;
     out.clients += 1;
   }
-  return { ...out, passed: out.passed && out.clients > 0 };
+  return { passed: out.passed && out.clients > 0, clients: out.clients, hidden: [...out.hidden].sort() };
 }
 
 /** `over`: the release in use that the person was looking at. */

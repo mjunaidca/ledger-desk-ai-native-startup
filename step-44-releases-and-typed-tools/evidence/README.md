@@ -1,6 +1,6 @@
 # Evidence for step 44
 
-Everything here comes from made-up firms. All of it ran on a throwaway test database in the cloud with no model called, except the `staging` folder, which is from the live staging service and used two models for a few cents.
+Everything here comes from made-up firms. All of it ran on a throwaway test database in the cloud with no model called, except the two `staging` folders, which are from the live staging service, and the paid tests of the names and of the one-word rule.
 
 | File | What it shows |
 | --- | --- |
@@ -19,8 +19,14 @@ Everything here comes from made-up firms. All of it ran on a throwaway test data
 | `whole-name-tests-failing-first.txt` | The rule for one-word names: 6 of its first 11 tests fail before it is written |
 | `whole-name-replay.txt` | The rule tried on the answers saved by both names tests and by step 43's value test. No model was asked |
 | `guards-whole-name.txt` | Each guard of that rule broken on purpose |
-| `rule-test-steps.md` | How a small paid test of that rule would run. Not run yet |
+| `rule-test-steps.md` | How the small paid test of that rule ran, once: "keep the rule", with a small gain. The answers are in `venture/product/evals/learning-value/rule-report.json` |
 | `staging-second-steps.md` | The second showing on staging, with what counts as a pass. Written before it ran |
+| `staging-second/` | What happened. The gate, the judge and the reviewer said yes, and **the release check stopped the lesson**. The trial never started |
+| `lesson-names.json` | Why: 180 made-up names read by the real privacy filter, first as bank lines and then in a lesson's sentence. Made by `venture/product/evals/privacy/lesson-names.ts`, with the weights at the pinned version |
+| `lesson-names-read-back.txt` | What the changed check says of the same answers, and five sentences through the real filter whole |
+| `read-back-tests-failing-first.txt` | The new check's tests before it was written |
+| `guards-hidden.txt` | Each guard of that check broken on purpose: 11 of 11 noticed |
+| `staging-third-steps.md` | The third showing, with what counts as a pass. Written before it runs |
 | `names-test/` | The first run's two older tests, both passed. The comparison itself is `venture/product/evals/learning-value/names-report.json` |
 | `staging-steps.md` | How step 44 goes to staging, and how one lesson is shown there. Written before it ran |
 | `staging/` | What happened on staging, 25 December 2026. The release works. **The lesson was not shown:** the gate refused both proposals, one as too general and one for lack of a test case |

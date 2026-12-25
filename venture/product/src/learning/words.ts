@@ -4,7 +4,7 @@ import { holds } from "../typed-tools/cut-short";
 
 /** What the privacy step leaves where a detail was, such as [PRIVATE_PERSON]. It is no word: two hidden names are not one supplier. */
 const MARKS: Record<Label, true> = { account_number: true, private_address: true, private_date: true, private_email: true, private_person: true, private_phone: true, private_url: true, secret: true };
-const MARK = new RegExp(`\\[(?:${Object.keys(MARKS).join("|").toUpperCase()})\\]`, "g");
+export const MARK = new RegExp(`\\[(?:${Object.keys(MARKS).join("|").toUpperCase()})\\]`, "g");
 /** Only A to Z are lowered, here and in the database, so both sides read every letter alike. */
 export const wordsOf = (text: string): string[] => text.replace(MARK, " ").replace(/[A-Z]/g, (c) => c.toLowerCase()).split(/[^a-z0-9]+/).filter(Boolean);
 /** Every word of the lesson is in the line, in full or cut short, and at least one of them in full. */

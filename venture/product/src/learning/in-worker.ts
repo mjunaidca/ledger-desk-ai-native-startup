@@ -53,7 +53,8 @@ export function lessonsFor(env: Pick<Env, "AI" | "AI_GATEWAY" | "PRIVACY_FILTER"
     release: async (firmId, yes) => {
       if (!hasFilter(env)) throw new Error("There is no privacy filter here, so no release can be checked.");
       const no = await makeRelease(sql, firmId, yes);
-      return { no, passed: (await checkRelease({ sql, clean: cleaner(filterFrom(env)) }, firmId, no)).passed };
+      const { passed, hidden } = await checkRelease({ sql, clean: cleaner(filterFrom(env)) }, firmId, no);
+      return { no, passed, hidden };
     },
     start: (firmId, o) => startCanary(sql, firmId, o),
     promote: (firmId, o) => promote(sql, firmId, o),

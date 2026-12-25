@@ -16,13 +16,14 @@ let failed = 0;
 const check = (name, ok) => { if (!ok) failed++; console.log(`${ok ? "PASS" : "FAIL"} ${name}`); };
 const browser = await chromium.launch().catch(() => chromium.launch({ channel: "chrome" }));
 
-const gate = (over = {}) => ({ result: "passed", cases: 9, targets: 2, targetsRight: 2, broken: 0, judgeWhy: "Every line names the same made-up supplier.", ...over });
+const gate = (over = {}) => ({ result: "passed", cases: 9, targets: 2, targetsRight: 2, broken: 0, judgeWhy: "Every line names the same made-up supplier.", hidden: [], ...over });
 async function open(width) {
   const page = await (await browser.newContext({ viewport: { width, height: 900 }, deviceScaleFactor: 2 })).newPage();
   const posts = [];
   const lessons = [
     { candidateId: "c1", memoryId: null, state: "gated", lesson: "Lines that name quillmere were filed to account 51500 by the reviewer in 2026-08, 2026-09, 2026-10.", months: [], releases: [], gate: gate() },
     { candidateId: "c2", memoryId: null, state: "rejected", lesson: "Lines that name tolvane were filed to account 62100 by the reviewer in 2026-08, 2026-09, 2026-10.", months: [], releases: [], gate: gate({ result: "rejected", judgeWhy: "One line reads as an instruction." }) },
+    { candidateId: "c3", memoryId: null, state: "rejected", lesson: "Lines that name brandel tovin were filed to account 62100 by the reviewer in 2026-08, 2026-09, 2026-10.", months: [], releases: [], gate: gate({ result: "rejected", judgeWhy: null, hidden: ["name: private_person"] }) },
   ];
   const releases = { active: 0, canary: null, compared: null, canTry: true, all: [] };
   await page.addInitScript(() => {
@@ -40,7 +41,7 @@ async function open(width) {
     if (path === "/api/v1/lessons") return json(200, { firmId: "f1", clients: [{ clientId: "made-up-florist", lessons }], releases });
     if (path === "/api/v1/lessons/touch") return json(200, { touch: { challenge: "AAAA", rpId: "ledger.test", allowCredentials: [], timeout: 60000, userVerification: "required" } });
     if (path === "/api/v1/lessons/approve") return Object.assign(lessons[0], { state: "approved", memoryId: "m1" }), json(200, { done: true });
-    if (path === "/api/v1/lessons/release") return releases.all.unshift({ no: 1, at: now, tried: false, rolledBack: false }), (lessons[0].releases = [1]), json(200, { no: 1, passed: true });
+    if (path === "/api/v1/lessons/release") return releases.all.unshift({ no: 1, at: now, tried: false, rolledBack: false }), (lessons[0].releases = [1]), json(200, { no: 1, hidden: [], passed: true });
     if (path === "/api/v1/lessons/try") return Object.assign(releases, { canary: 1, compared: { canary: { jobs: 6, corrected: 0, critical: 0, minutes: 10, cost: 0.04 }, current: { jobs: 54, corrected: 0, critical: 0, minutes: 10, cost: 0.04 } } }), (lessons[0].state = "canary"), json(200, { done: true });
     if (path === "/api/v1/lessons/promote") return json(409, { error: "The trial has too few finished jobs, or the release did worse. Nothing was changed." });
     if (path === "/api/v1/lessons/back") return Object.assign(releases, { canary: null, compared: null }), (releases.all[0].rolledBack = true), (lessons[0].state = "retired"), json(200, { said: "rolled back" });
@@ -60,6 +61,7 @@ const press = (page, name) => page.getByRole("button", { name }).click();
 
 const { page, posts } = await open(900);
 check("a lesson that passed waits, and one that failed can't be approved", (await sees(page, /Passed its test/)) && (await page.getByRole("button", { name: /Approve this lesson/ }).count()) === 1);
+check("a lesson the privacy check stopped says so, and not as a model's words", (await sees(page, /takes the supplier's name for a personal detail/)) && (await page.getByText(/The second model said/).count()) === 2);
 await shot(page, "1-waiting");
 await press(page, /Approve this lesson/);
 check("approved with a touch, for that lesson, and used nowhere yet", (await sees(page, /Approved, not used yet/)) && posts.some((p) => p.path.endsWith("/approve") && p.body.candidateId === "c1" && p.body.touch) && (await sees(page, /the worker suggests nothing/)));

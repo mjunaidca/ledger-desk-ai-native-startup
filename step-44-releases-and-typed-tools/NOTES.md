@@ -32,7 +32,7 @@ Practice: 7 of 10 (25 December 2026; my answers, marked by Claude from the key).
 | One typed tool that calls no model | Built and tested, **and switched off**. It counts how past lines were filed, and the AI may ask it up to 3 times in a run. I approved its specification, `venture/product/docs/typed-tools/count-filings.md`. It passes its own golden set of known answers without a model (`evidence/count-tool-golden-set.txt`). I decided to leave it off, without the paid comparison |
 | The golden set before and after the worker uses the tool | Not done, and not planned. The worker doesn't use the tool. The comparison's clients all have invented supplier names, which would hide the fault staging showed, and a better one costs up to $3.00. This is a gap against the step, which wants the worker to use its typed tool |
 | `learning-report.md` | Written, and almost every number in it is "not measured yet" |
-| On staging | Released on 25 December 2026 without the counting tool. **No lesson has been seen working there yet**: the gate refused both proposals (`evidence/staging/README.md`) |
+| On staging | Released on 25 December 2026 without the counting tool. **No lesson has been seen working there yet.** The first time the gate refused both proposals (`evidence/staging/README.md`). The second time the gate, the judge and the reviewer said yes, and the release check stopped it (`evidence/staging-second/README.md`) |
 | On production | Not yet |
 
 ## What was built *(written by Claude from the code)*
@@ -98,7 +98,9 @@ On step 43's version `848c92c`, whose files are the same as main at `47d497d`, i
 | With the counting tool added: type check, architecture check, Worker and database tests | Clean. 2,039 Worker tests and 1,033 database tests passed |
 | Each guard broken again with the counting tool added | 113 of 113 noticed, and 65 of 65 of step 43's (`evidence/guards-broken-fifth-run.txt`, `evidence/step-43-guards-third-time.txt`) |
 | With the rule for one-word names added | 2,051 Worker tests and 1,033 database tests passed. Its 8 guards broken on purpose: 8 noticed (`evidence/guards-whole-name.txt`) |
-| Staging | The release works. The lesson was not shown (below) |
+| With the changed privacy check of a lesson | 2,059 Worker tests and 1,035 database tests passed. Two of the database tests needed a new line and a new screen stamp first, and were run again alone. Its 11 guards broken on purpose: 11 noticed (`evidence/guards-hidden.txt`) |
+| The reviewer's page in a real browser again, with a lesson the privacy check refused | 10 of 10, with made-up answers |
+| Staging | The release works. The lesson has not been shown yet: it was stopped twice (below) |
 | The second AI review (Codex) | Not done yet |
 
 The rehearsal found a fault before staging did: the sample client's own line carries no supplier name in our ledger, so no lesson could ever match it. The staging script adds one line that does.
@@ -107,7 +109,23 @@ The rehearsal found a fault before staging did: the sample client's own line car
 
 The AI proposed the single word "fuel" for a supplier named Sample Fuel Stop. The code checks passed it and the second AI refused it: the word is too general to name one supplier. That refusal is right.
 
-The cause is ours. We tell the first AI to give "the fewest words that name that supplier", and we tell the second to refuse words that are too general. Every test we had used invented supplier names, such as Lodthford, where one word is enough, so the two instructions never disagreed. The rehearsal used a written answer with two words, so it hid the fault as well. The fix changes the first instruction, not the judge, and is tested on new clients with ordinary names before staging sees it. The first run of that test was unclear: it reached its money limit with 9 of 12 clients done. The second run, on 12 new clients with the same marks, said "fixed": right suggestions for ordinary-named suppliers went from 11 of 72 to 66 of 72 (`venture/product/evals/learning-value/PLAN-NAMES.md`). It is not a full fix. For one client in twelve the AI ignored the new instruction, and there the judge let two one-word lessons through, which gave two strangers a wrong suggestion. Our code now reads the whole name off the supplier's lines when the AI gives one word. On the saved answers that removes both wrong suggestions, and it hasn't been tried with a real AI or on staging yet. With the changed instruction in place, all 2,039 Worker tests and 1,033 database tests still pass.
+The cause is ours. We tell the first AI to give "the fewest words that name that supplier", and we tell the second to refuse words that are too general. Every test we had used invented supplier names, such as Lodthford, where one word is enough, so the two instructions never disagreed. The rehearsal used a written answer with two words, so it hid the fault as well. The fix changes the first instruction, not the judge, and is tested on new clients with ordinary names before staging sees it. The first run of that test was unclear: it reached its money limit with 9 of 12 clients done. The second run, on 12 new clients with the same marks, said "fixed": right suggestions for ordinary-named suppliers went from 11 of 72 to 66 of 72 (`venture/product/evals/learning-value/PLAN-NAMES.md`). It is not a full fix. For one client in twelve the AI ignored the new instruction, and there the judge let two one-word lessons through, which gave two strangers a wrong suggestion. Our code now reads the whole name off the supplier's lines when the AI gives one word. On the saved answers that removed both wrong suggestions. With real AIs on 12 new clients the gain was small: 69 suppliers right instead of 67, of 72, and 2 wrong suggestions with and without it (`venture/product/evals/learning-value/PLAN-RULE.md`). The rule stays, because it holds up when the AI gives one word nearly everywhere.
+
+### What the second showing showed
+
+The lesson got through the gate, the judge and the made-up reviewer. Then its release failed: the privacy filter would change the lesson's own sentence. The sentence our code writes holds the account code, "account 62100", and the filter takes that for a bank account number. Our stand-in filter in the tests knows only planted details, so no test could show it.
+
+Claude had the real filter read 180 made-up names here, for free (`evidence/lesson-names-read-back.txt`):
+
+| Made-up names | Some word is left after recording | Lessons refused before the change | Now |
+| --- | --- | --- | --- |
+| 60 suppliers with ordinary words | 56 | 47 | 2 |
+| 60 suppliers with an invented word | 25 | 23 | 9 |
+| 60 people | 1 | 1 | 1 |
+
+The filter is as strict as before. Only the check of our own sentence changed: a mark on exactly our account code, four or five digits, doesn't count. A mark on the name or on anything else refuses the lesson, and now before the judge is paid and the reviewer is asked. The answer says where and what kind, never the words.
+
+**What it costs:** a supplier whose name reads like a person's gets no lesson. The filter already hides 35 of the 60 invented names when a month is recorded, so nothing can be learned about them. Of the other 25, 9 are refused now. Those lines stay as they are today: the reviewer answers them each month.
 
 ### Known gap
 

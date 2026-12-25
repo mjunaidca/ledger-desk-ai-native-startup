@@ -37,7 +37,7 @@ export interface LessonsApiDeps {
   /** The words with personal details hidden, or null when they can't be checked. */
   mask(text: string): Promise<string | null>;
   addCase(books: BooksRef, o: { case: NewCase; yes: string }): Promise<string>;
-  release(firmId: string, yes: string): Promise<{ no: number; passed: boolean }>;
+  release(firmId: string, yes: string): Promise<{ no: number; passed: boolean; hidden: string[] }>;
   start(firmId: string, o: { no: number; over: number; yes: string }): Promise<string>;
   promote(firmId: string, o: { no: number; yes: string }): Promise<string>;
   back(firmId: string, o: { no: number; yes: string }): Promise<string>;

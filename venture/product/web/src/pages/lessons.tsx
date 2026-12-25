@@ -7,7 +7,7 @@ import { api, auth } from "@/lib/auth-client";
 import { answerWithPasskey } from "@/lib/touch";
 
 type State = "proposed" | "rejected" | "gated" | "approved" | "canary" | "released" | "retired";
-type Lesson = { candidateId: string; memoryId: string | null; state: State; lesson: string; months: string[]; releases: number[]; gate: { result: "passed" | "rejected"; cases: number; targets: number; targetsRight: number; broken: number; judgeWhy: string | null } | null };
+type Lesson = { candidateId: string; memoryId: string | null; state: State; lesson: string; months: string[]; releases: number[]; gate: { result: "passed" | "rejected"; cases: number; targets: number; targetsRight: number; broken: number; judgeWhy: string | null; hidden: string[] } | null };
 type Side = { jobs: number; corrected: number; critical: number; minutes: number | null; cost: number | null };
 type Got = { firmId: string; clients: Array<{ clientId: string; lessons: Lesson[] }>; releases: { active: number; canary: number | null; compared: { canary: Side; current: Side } | null; canTry: boolean; all: Array<{ no: number; at: string; tried: boolean; rolledBack: boolean }> } };
 const TITLE = "What the worker learned";
@@ -15,6 +15,9 @@ const STATES: Record<State, string> = {
   proposed: "Not tested yet", rejected: "Failed its test", gated: "Passed its test. Waiting for you", approved: "Approved, not used yet",
   canary: "Being tried on some months", released: "In use", retired: "No longer used",
 };
+
+/** Said without the words themselves: the server only tells where the privacy check would hide something, and what kind. */
+const HIDES = (hidden: string[]) => (hidden.every((h) => h.startsWith("name:")) ? "Our privacy check takes the supplier's name for a personal detail, such as a person's name." : "Our privacy check found something in the lesson that looks like a personal detail.");
 
 /** Step 44: a reviewer approves each lesson, then says which release of them the firm's months get. */
 export function LessonsPage() {
@@ -76,7 +79,7 @@ export function LessonsPage() {
             <div key={l.candidateId} className="space-y-1 border-t pt-2">
               <p>{l.lesson}</p>
               <p className="text-muted-foreground">{STATES[l.state]}{l.releases.length ? `. In release ${l.releases.join(", ")}` : ""}.</p>
-              {l.gate ? <p className="text-muted-foreground">Tried on {l.gate.cases} test cases: {l.gate.targetsRight} of {l.gate.targets} about this supplier right, {l.gate.broken} made worse.{l.gate.judgeWhy ? ` The second model said: "${l.gate.judgeWhy}"` : ""}</p> : null}
+              {l.gate ? <p className="text-muted-foreground">Tried on {l.gate.cases} test cases: {l.gate.targetsRight} of {l.gate.targets} about this supplier right, {l.gate.broken} made worse.{l.gate.hidden.length ? ` ${HIDES(l.gate.hidden)}` : ""}{l.gate.judgeWhy ? ` The second model said: "${l.gate.judgeWhy}"` : ""}</p> : null}
               {l.state === "gated" ? <Button className="w-full" disabled={busy} onClick={() => void send("approve", { clientId: c.clientId, candidateId: l.candidateId }, "Approved. It is used once it is in a release.", true)}>Approve this lesson (touch your passkey)</Button> : null}
               {l.memoryId && l.state !== "retired" ? <Button className="w-full" variant="outline" disabled={busy} onClick={() => void send("revoke", { clientId: c.clientId, memoryId: l.memoryId }, "Taken back. No month gets it from now on.")}>Take this lesson back</Button> : null}
             </div>
@@ -123,7 +126,7 @@ export function LessonsPage() {
             </tbody>
           </table>
         ) : null}
-        {canary === null && (waiting || (newest && newest.no !== active && !newest.rolledBack)) ? <Button className="w-full" variant="outline" disabled={busy} onClick={() => void send<{ no: number; passed: boolean }>("release", {}, (r) => (r.passed ? `Release ${r.no} passed its check and can be tried.` : `Release ${r.no} failed its check, so it can't be tried.`))}>Put the approved lessons in a release and check it</Button> : null}
+        {canary === null && (waiting || (newest && newest.no !== active && !newest.rolledBack)) ? <Button className="w-full" variant="outline" disabled={busy} onClick={() => void send<{ no: number; passed: boolean; hidden: string[] }>("release", {}, (r) => (r.passed ? `Release ${r.no} passed its check and can be tried.` : `Release ${r.no} failed its check, so it can't be tried.${r.hidden.length ? ` ${HIDES(r.hidden)}` : ""}`))}>Put the approved lessons in a release and check it</Button> : null}
         {newest && canary === null && newest.no !== active && !newest.rolledBack ? (
           canTry ? <Button className="w-full" disabled={busy} onClick={() => void send("try", { no: newest.no, over: active }, `Release ${newest.no} is being tried on some of the firm's months.`, true)}>Try release {newest.no} on some months (touch your passkey)</Button>
             : <p className="text-muted-foreground">Ledger Desk has not set your firm's share of months yet, so release {newest.no} can't be tried.</p>

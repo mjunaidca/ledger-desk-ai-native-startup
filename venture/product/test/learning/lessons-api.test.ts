@@ -28,7 +28,7 @@ function page(o: { roles?: FirmRole[]; keys?: string[]; kind?: string; fails?: s
     lessons: async (b) => { did.push(["read", b.clientId]); return []; },
     releases: async () => ({ active: 0, canary: null, compared: null, all: [], canTry: false }),
     approve: note("approve"), revoke: note("revoke"), start: note("try"), promote: note("promote"), back: note("back"), critical: note("critical"),
-    release: async (f, yes) => { did.push(["release", f, yes]); return { no: 1, passed: true }; },
+    release: async (f, yes) => { did.push(["release", f, yes]); return { no: 1, passed: true, hidden: [] }; },
   });
   const post = async (act: string, body: object, origin = ORIGIN) => {
     const r = (await api.handle(new Request(`${ORIGIN}/api/v1/lessons/${act}`, { method: "POST", headers: { origin }, body: JSON.stringify({ firmId: "firm-a", ...body }) })))!;

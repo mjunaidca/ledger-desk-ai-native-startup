@@ -17,6 +17,10 @@ const M = "src/learning/model.ts";
 const COUNT = "test/typed-tools/count-filings.test.ts";
 const W = "src/learning/whole-name.ts";
 const NAME = "test/learning/whole-name.test.ts";
+const B = "src/learning/read-back.ts";
+const BACK = "test/learning/read-back.test.ts";
+const L = "test/learning/learning.node.ts";
+const Y = "src/learning/release-why.sql";
 const BREAKS = [
   ["a release can't be changed, by the owner", /nobody changes or deletes one/i, [[Q, "    EXECUTE format('CREATE TRIGGER %I BEFORE UPDATE OR DELETE ON %I FOR EACH ROW EXECUTE FUNCTION controls_refuse_change()', t || '_no_change', t);\n", ""]]],
   ["the shared layer can't be changed, by the owner", /nobody changes or deletes one/i, [[Q, "CREATE TRIGGER shared_releases_no_change BEFORE UPDATE OR DELETE ON shared_releases FOR EACH ROW EXECUTE FUNCTION controls_refuse_change();", ""]]],
@@ -140,6 +144,17 @@ const BREAKS = [
   ["name: on every line", /4: lines that go on differently/, [[W, "there.every((w) =>", "there.some((w) =>"]], NAME],
   ["name: a word cut short is the same", /3: a word the bank cut short/, [[W, "(w === longest || cutShort(w, longest))", "w === longest"]], NAME],
   ["name: three words at most", /5: three words at most/, [[W, "const NAME_MOST = 3;", "const NAME_MOST = 9;"]], NAME],
+  ["hidden: our own account code is no detail", /1: staging's own lesson/, [[B, '(where === "account" && CHART_CODE.test(before))', "false"]], BACK],
+  ["hidden: only a chart code is ours", /3: only a chart code/, [[B, " && CHART_CODE.test(before)", ""]], BACK],
+  ["hidden: a name that reads like a person's", /2: a name that reads/, [[B, "before === after ||", 'before === after || where === "name" ||']], BACK],
+  ["hidden: a mark over more than one part", /4: a mark that begins/, [[B, "if (!ours || !read) return", "if (!read) return []; if (!ours) return"]], BACK],
+  ["hidden: a sentence that isn't ours", /6: a sentence that isn't ours/, [[B, "if (!ours || !read) return", "if (!ours) return []; if (!read) return"]], BACK],
+  ["hidden: the filter is down", /8: with the filter down/, [[B, "if (!c.ok) throw new Error(c.say);", "if (!c.ok) return [];"]], BACK],
+  ["hidden: refused before the judge", /refused before a judge is paid/, [["src/learning/gate.ts", "codePasses(tried) && hidden.length === 0", "codePasses(tried)"]], L],
+  ["hidden: the gate keeps where", /refused before a judge is paid/, [["src/learning/gate.ts", "0n), result, hidden]", "0n), result, []]"]], L],
+  ["hidden: no word is kept", /takes no word as a reason/, [[Y, "CHECK (hidden_why <@ %L::text[])", "CHECK (true OR hidden_why <@ %L::text[])"]], L],
+  ["hidden: no pass beside a reason", /takes no word as a reason/, [[Y, "cardinality(hidden_why) = 0 OR %s", "true OR %s"]], L],
+  ["hidden: the release check says where", /holds a personal detail/, [[R, "unclean, [...why].sort(), set", "unclean, [], set"]]],
   ["count: not in use before the yes", /only when the list of tools/, [["src/learning/dream.ts", "TYPED_TOOLS.some((t) => t.name === countFilings.name)", "true"]], "test/learning/count-tool.node.ts"],
 ];
 

@@ -6,6 +6,7 @@ import { runDream, type DreamDeps, type Item, weigh } from "../../src/learning/d
 import { recordExperience } from "../../src/learning/experience";
 import { runGate, type GateDeps } from "../../src/learning/gate";
 import { approveLesson, revokeLesson } from "./as-person";
+import { type Clean, cleaner } from "../../src/privacy/clean";
 import { findLessons, suggest } from "../../src/learning/memory";
 import { learnThisWeek, waitingForGate } from "../../src/learning/week";
 import { matches, wordsOf } from "../../src/learning/words";
@@ -216,6 +217,24 @@ describe("the gate: held-out cases, code first, then a judge that is not the aut
     const { candidates } = await dream();
     expect(await gate(candidates[0]!)).toMatchObject({ result: "rejected", targets: 3, targetsRight: 2 });
   });
+  it("a lesson whose name the filter would hide is refused before a judge is paid or a person is asked, and the report says where", async () => {
+    await fuelMonths();
+    await heldOut();
+    const { candidates } = await dream();
+    const person: Clean = cleaner(async (text) => { const start = text.startsWith("Lines that name") ? text.indexOf("tolvane") : -1; return start < 0 ? [] : [{ label: "private_person", start, end: start + 7 }]; });
+    let asked = 0;
+    const r = await runGate({ sql: w.sql, clean: person, judge: async (p) => { asked += 1; return yes(p); } }, A, candidates[0]!, "week-1");
+    expect([r.result, r.targetsRight, r.broken, r.judgeModel, r.hidden, asked]).toEqual(["rejected", 2, [], null, ["name: private_person"], 0]);
+    expect((await w.q("SELECT hidden_why, judge_why FROM lesson_gate_reports"))[0]).toEqual({ hidden_why: ["name: private_person"], judge_why: null });
+    await expect(w.q("UPDATE lesson_gate_reports SET hidden_why = '{}'")).rejects.toThrow();
+  });
+  it("the database takes no word as a reason, and no pass beside one", async () => {
+    await fuelMonths();
+    const { candidates } = await dream();
+    const write = (why: string, result: string) => w.sql.learning.tx("lesson_gate", A, (q) => q(`INSERT INTO lesson_gate_reports (firm_id, client_id, candidate_id, set_version, cases, targets, targets_right, fixed, broken, judge_ok, proposer_model, judge_model, result, hidden_why) VALUES ('learn-a', 'client-1', $1, 1, 3, 2, 2, 2, '{}', true, $2, 'j', $3, $4::text[])`, [candidates[0], PROPOSER, result, [why]]));
+    await expect(write("name: tolvane", "rejected")).rejects.toThrow(/why_is_no_word/);
+    await expect(write("name: private_person", "passed")).rejects.toThrow(/why_is_no_pass/);
+  });
   it("tries a case as a live line is tried, with names hidden; with the filter stopped there is no report", async () => {
     await fuelMonths();
     await heldOut();
@@ -225,7 +244,7 @@ describe("the gate: held-out cases, code first, then a judge that is not the aut
     expect(await count("lesson_gate_reports")).toBe(0);
     const seen: string[] = [];
     await runGate({ sql: w.sql, clean: async (use, t) => { seen.push(use); return testClean(use, t); }, judge: yes }, A, candidates[0]!, "week-1");
-    expect(seen).toEqual(Array(5).fill("names_too")); // four cases, and the judge's own words
+    expect(seen).toEqual(Array(6).fill("names_too")); // four cases, the lesson, and the judge's own words
   });
   it("a held-out case that is word for word a past line is no proof on its own", async () => {
     await fuelMonths();

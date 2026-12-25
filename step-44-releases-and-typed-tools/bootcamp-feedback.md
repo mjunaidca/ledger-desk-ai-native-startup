@@ -18,6 +18,9 @@
 | 2026-12-25 | On staging the gate refused both lessons. One of our instructions asks for the fewest words, and another refuses words that are too general. All our test suppliers had invented names, so no test could show that the two disagree. | |
 | 2026-12-25 | The first idea for one-word lessons was to refuse them. Trying it for free on saved answers showed it would stop 2 wrong suggestions and lose 21 right ones. Reading the whole name off the lines stops the same 2 and loses none there. | |
 | 2026-12-25 | Reading the step's own checklist before closing showed a missing piece: the typed tool had unit tests but no Promptfoo golden set. It cost nothing to add, because the tool calls no model. | |
+| 2026-12-25 | The paid test of the one-word rule said "keep", but it moved only 2 suppliers of 72 and removed neither wrong suggestion. On the saved answers it had removed both. The rule had been written after looking at those answers. | |
+| 2026-12-25 | The second showing got one step further and stopped at the release check. The privacy filter takes a five-digit account code beside the word "account" for a bank account, and our own sentence always holds one. Every test had used a stand-in filter that knows only planted details, so none could show it. | |
+| 2026-12-25 | The check had said "1 lesson" and not what or where, so the first explanation of the failure, the supplier's name, was a guess and wrong. The real filter on this machine settled it for free. Now the check says where and what kind, and never the words. | |
 
 ## Assumed by Claude
 
