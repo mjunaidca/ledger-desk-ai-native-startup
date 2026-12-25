@@ -1,15 +1,15 @@
 # Spec: the weekly metrics brief
 
-*Step 42, 24 December 2026. Drafted by Claude. Approved by the founder on 24 December 2026 ("Reviewed and approvng all temps"). Lines marked **founder** are still open, so this spec has **not passed its own template yet**: line 3 is empty and the exception in line 2 is not logged. The core was built ahead of both, on made-up data only.*
+*Step 42, 24 December 2026. Drafted by Claude. Approved by the founder on 24 December 2026 ("Reviewed and approvng all temps"). Its last two lines, 2 and 3, were filled on 25 December 2026, after the brief was built and on staging. The template asks for them first, so this feature went through it in the wrong order.*
 
 1. **Problem.** The founder finds out how the company is doing only by running reports by hand (`weekly-report.sh`, `contribution.sh`) and counting the tracker. A week nobody runs them is a week nobody sees.
-2. **Evidence.** a. Signed engagement: **fail**, there is none. b. Data: pass, our own usage rows. c. Expert's rules: not needed, it changes no books. d. Core: pass. Under the scope rule this would wait. It goes ahead only because step 42 requires it, and it is for the founder, not a firm. That exception is the **founder's** to log.
-3. **Done when.** **Founder.**
+2. **Evidence.** a. Signed engagement: **fail**, there is none. b. Data: pass, our own usage rows. c. Expert's rules: not needed, it changes no books. d. Core: pass. Under the scope rule this would wait. It goes ahead only because step 42 requires it, and it is for the founder, not a firm. The founder logged that exception on 25 December 2026, in the decision log.
+3. **Done when.** It arrives on two Mondays in a row with nobody starting it, and every number matches the reports. *(Picked by the founder from two options worded by Claude, 25 December 2026, after the brief was built.)* Not met yet: it has run once, on a Friday.
 4. **Failure cases.**
    - The schedule fires twice for one Monday: one brief, not two.
    - The message is refused: the next day's run sends the saved words again, not new ones.
    - Nobody knows whether it arrived (a timeout): it is not sent again by itself. The next week's brief names it.
-   - A source can't be read: the brief still arrives and says which part is missing. Never a 0 in its place.
+   - The numbers can't be read: on Monday the founder gets one line saying so, never a 0 in their place, and it is tried again the next day. *(Changed by Claude, 25 December 2026, to say what was built: all the numbers come from one database read, so there is no brief with only a part missing.)*
    - No activity all week: it arrives and says so. Silence must always mean a fault.
    - No earlier week to compare: it says so, with no made-up change.
    - A figure nobody measured says "not measured".

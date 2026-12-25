@@ -1,7 +1,7 @@
 Step 42 on staging, 24 December 2026 (UTC). Production was not touched. The founder's yes: "For 42 yes and yes" and "Yes use it", the same day.
 
 == 1. Tests on this code
-In the cloud, from the patch of this step on d645ba7: types fine, architecture 30 of 30, Workers tests 1,984 of 1,984, database tests 892 of 892. Reported by the cloud run; its log is not kept here. The privacy filter's own checks were not in that run.
+In the cloud, from the patch of this step on d645ba7: types fine, architecture 30 of 30, Workers tests 1,984 of 1,984, database tests 892 of 892. Reported by the cloud run; its log is not kept here. GitHub ran them again on the merged code (e982f06) and passed: https://github.com/mjunaidca/ledger-desk-ai-native-startup/actions/runs/51583654075 The privacy filter's own checks were not in that run.
 33 guards broken on purpose, 33 caught (guards-broken.txt).
 
 == 2. Backup, 11:08

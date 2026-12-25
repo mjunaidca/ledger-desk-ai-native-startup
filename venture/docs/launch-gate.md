@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | 1. Repeatable growth with known unit economics | **Not met** | 0 customers, so no cost per customer, no lifetime value, no payback |
 | 2. A product that holds production load | **Partly met** | Load and restore are shown on made-up firms; no person has done the drill |
-| 3. Operations that run without the founder | **Not met yet** | The rules are written; the weekly brief is on staging and has not run on its schedule |
+| 3. Operations that run without the founder | **Not met yet** | The rules are written; the weekly brief has run on its schedule once, on staging |
 
 ## 1. Repeatable growth
 
@@ -35,7 +35,7 @@
 | For | Against |
 | --- | --- |
 | [Cadence](operations/cadence.md), [spec template](operations/spec-template.md) and [bug triage](operations/bug-triage.md) are written | Used for hours, not weeks. No real report has met the triage |
-| The [weekly brief](operations/spec-weekly-brief.md) is built, tested on made-up firms and on staging since 24 December 2026 ([release](../../step-42-the-founder-operating-system/evidence/staging/release.txt)) | It has not run on its schedule yet, and production does not send it |
+| The [weekly brief](operations/spec-weekly-brief.md) is built, tested on made-up firms and on staging since 24 December 2026 ([release](../../step-42-the-founder-operating-system/evidence/staging/release.txt)) | It has run on its schedule once, on 25 December 2026 ([record](../../step-42-the-founder-operating-system/evidence/staging/first-scheduled-run.txt)). Once is not a habit, its firms are made up, and production does not send it |
 | The [audit](operations/founder-audit.md) sorts two weeks of work | Rebuilt from records, not a log kept at the time |
 | | Every release and every severity 1 still needs the founder |
 

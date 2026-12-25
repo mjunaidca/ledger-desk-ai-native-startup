@@ -47,6 +47,17 @@ Its report is [round-3.md](round-3.md). It read the connected brief, the gate wi
 
 It also said that "nothing works" by 30 January has no measure. The founder has since chosen one: one real firm starts a month.
 
+## Round 4, 25 December: the final grade, 6.5 of 10
+
+Its report is [round-4.md](round-4.md). It confirms that the double message is fixed. It read the step after the first scheduled run.
+
+| # | Finding | What we did |
+| --- | --- | --- |
+| 1 | Whose chat it is, and the product's login can call the brief's functions | Open. The founder has not checked whether the message arrived, and is not testing Telegram for now. The separate login is the founder's to decide before a second real firm |
+| 2 | The clean test run had no log to open | Fixed: GitHub's checks on the merged code are linked. The failures were not acted out on staging |
+| 3 | The log is rebuilt, and the brief met its template after it was built | True, and both pages say so |
+| 4 | No Gilsdorf grades | Fixed: they are in the notes |
+
 ## Assumed by Claude
 
-- Three rounds are enough for this step.
+- Four rounds are enough for this step.

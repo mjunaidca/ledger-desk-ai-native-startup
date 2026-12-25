@@ -882,7 +882,9 @@ Claude's view, from this step's files and messages.
 
 **In one line (Claude):** the rules are written down now; whether they hold without the founder is not shown yet.
 
-**In my words:**
+**In my words:** Before this step, I measured progress by steps finished. Now I have a date when I must go back if no real firm starts a month.
+
+*(Picked by me from three options worded by Claude, 25 December 2026.)*
 
 Assumed by Claude: the "Before" column is the state at `6ecc486`.
 

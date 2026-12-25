@@ -930,6 +930,7 @@ Assumed by Claude (10 December 2026, about 15:36 UTC, the five step 12 rows date
 
 | 2026-12-24 | The audit is approved: Claude decides small product choices that pass its four tests, and lists them on Friday | Approve with that rule (chosen); approve, but I still decide every product choice; change it | Claude's sort, which I accepted ("1a"), after Claude argued that it may hand over the learning too | Not given yet | `venture/docs/operations/founder-audit.md` | A wrong call on the Friday list |
 | 2026-12-24 | **Launch gate: go on to Scale, with growth not met** | Stay in Launch and run introductions; go on to Scale (chosen); stay in Launch and keep learning | Me ("2b"), from options worded by Claude, who recommended none | The product is ahead of the selling, and firms are hard to reach over the holidays | `venture/docs/launch-gate.md` | No real firm has started a month by 30 January 2027 |
+| 2026-12-25 | An exception to my scope rule: the weekly brief was built with no signed customer behind it | Wait for a signed customer; make the exception (chosen) | Claude's proposal, which I accepted ("5yes"), after it was built | Step 42 requires it, and it is for me, not for a firm | `venture/docs/operations/spec-weekly-brief.md`, line 2 | A second feature asking for the same exception |
 
 **Where this differs from the project's rule:** I asked Claude to draft the audit's sort before I made my own, and to word the gate's options.
 
