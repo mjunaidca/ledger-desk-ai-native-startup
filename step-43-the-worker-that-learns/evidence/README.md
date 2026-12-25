@@ -33,6 +33,8 @@
 | 25 December, 06:58 | The two-firm run repeated on step 44's new instructions, in [`names-test/`](../../step-44-releases-and-typed-tools/evidence/names-test/). It holds this step's two fixes of 25 December too |
 | 25 December, 07:19 to 07:31 | Second showing: approved, then [stopped by the release check](../../step-44-releases-and-typed-tools/evidence/staging-second/README.md) |
 | 25 December, 10:12 to 10:14 | Third showing: **[a lesson was proposed, judged, approved, tried and shown as a suggestion](../../step-44-releases-and-typed-tools/evidence/staging-third/README.md)**. The learning run cost $0.001756. All made up |
+| 25 December, 12:15 to 12:32 | **The founder's own try-out on staging**, with step 44's version `452fca9`: they approved a lesson with their passkey, and the suggestion came back on the month screen ([record](../../step-44-releases-and-typed-tools/evidence/staging-try-out/README.md)) |
+| 25 December, 13:28 | Step 44 released to production, commit `a8e3c32`, version `926c4317`, with this step's two fixes. No learning numbers are set there, so no firm learns (the release session's report) |
 
 **A fix that is not part of learning.** Asked for the fuel spend, the AI sent an account code that client's chart doesn't have, and our refusal named no account that it does have. `ask_books` now takes a kind of cost by its name, and otherwise lists the client's own cost accounts. A request that names no client and no month is now sent to `my_clients` first, because the AI had looked at December, not yet started, and said nothing was waiting. The 40 questions, their expected answers and the bar were not changed. It is in this step's pull request because the check blocked it.
 
@@ -40,7 +42,7 @@
 
 **What production's first night does not show.** A weekly run also completes when no client has three finished months, or when the work inside it failed and was logged. So it doesn't show that a model was asked, or that a lesson was proposed. The firms there are made up.
 
-**What the third showing does not show.** The suggestion is in the words the AI app gets. In the same saved answer, `what-needs-me.json`, the month screen's own data for that line says `"suggestion": null`. The cause is one line of this step's code, `src/needs/needs.ts`. The fix, with a test that failed first, goes out after step 44. The showing also says nothing about a real firm: the months, the supplier and the reviewer are made up.
+**What the third showing does not show.** The suggestion is in the words the AI app gets. In the same saved answer, `what-needs-me.json`, the month screen's own data for that line said `"suggestion": null`. The cause is one line of this step's code, `src/needs/needs.ts`. It was fixed in step 44, with a test that failed first, and the founder then saw the suggestion on the screen. The showing also says nothing about a real firm: the months, the supplier and the reviewer are made up.
 
 **What the staging release of 24 December does not show.** In that release, nobody saw the nightly experience job, a dream or a lesson suggestion run. The month above is an ordinary month and uses none of them. Until 25 December, what this step showed of learning came only from the tests and the two-firm runs.
 
