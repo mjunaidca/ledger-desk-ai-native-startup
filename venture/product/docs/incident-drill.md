@@ -35,7 +35,7 @@ The two hours between 08:12 and 10:13 were the founder away from the keyboard, n
 
 An AI's seconds say nothing about how long a person would need.
 
-**The founder's decisions, by letter, no reasons given:**
+**The founder's decisions, by letter:**
 
 | Question | The founder's answer |
 | --- | --- |
@@ -43,9 +43,11 @@ An AI's seconds say nothing about how long a person would need.
 | What does the helper tell the firm that called, within the hour? | The entry looks wrong, the AI is stopped, don't approve it, and the name may belong to another firm and is being checked |
 | When is the other firm phoned? | Tonight, as soon as it is known whose client it is |
 | What must be true before it opens again? | The reported case is tried again and refused, every test that keeps firms apart passes, and someone other than the founder has looked |
-| The founder can't be reached: what may the helper do? | Only phone the firms and ask them to stop their own AI |
+| The founder can't be reached: what may the helper do? | First answer: only phone the firms and ask them to stop their own AI. **Final answer, at 12:37 UTC: close Ledger Desk for everyone, after four checks** |
 
-**Where the first and last answers pull apart** (Claude's argument, 25 December 2026). With the founder awake, a leak closes the product in four minutes. With the founder asleep, it stays open to every firm until they wake, because a firm's stop switch stops the AI's new work and hides nothing. The helper also has no list of firms to phone. The founder's answer stands in the runbook, with this said beside it.
+**Where the first and last answers pull apart** (Claude's argument, 25 December 2026). With the founder awake, a leak closes the product in four minutes. With the founder asleep, it stays open to every firm until they wake, because a firm's stop switch stops the AI's new work and hides nothing. The helper also has no list of firms to phone.
+
+The founder answered that a false closing causes frustration too, and asked how to handle it. Claude proposed four checks before a helper may close, and a quick reopening with a message to every firm after a false alarm. The founder then chose closing. The rule is in the runbook and **is not in force yet**: it needs the helper's own access to that one switch and the list of firms' contacts. The drill itself was played with the first answer; the new rule has not been drilled.
 
 | What the helper found in the runbook | What we changed |
 | --- | --- |
@@ -56,7 +58,7 @@ An AI's seconds say nothing about how long a person would need.
 | Closing the address also shuts the approval page and every firm's stop switch | Said on the page |
 | No words for "another firm's data was seen", and two rules for who tells the firm | Two texts added. Whoever took the call tells the caller's firm within the hour; the founder phones the other |
 | Is a name nobody recognises enough to close everything? | Yes, by the founder's decision |
-| The founder doesn't answer during a leak | The helper phones firms and closes nothing, by the founder's decision. The page now says what that leaves open |
+| The founder doesn't answer during a leak | The helper may close Ledger Desk after four checks, by the founder's final decision; not in force until the access and the contacts exist |
 | No order for ending it: reject, switch off, carry on | Written down |
 | How is the reported case tried again while the address is closed? | **Not answered yet.** Try it on staging first is the likely way; nobody has done it |
 | Other firms hear nothing when the product is closed on purpose | **Not solved.** It needs the list of contacts, which is not set up |
