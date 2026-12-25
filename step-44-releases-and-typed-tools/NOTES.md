@@ -27,7 +27,7 @@ Practice: 7 of 10 (25 December 2026; my answers, marked by Claude from the key).
 | --- | --- |
 | Releases with manifests, a canary, rollback | Built and tested on a throwaway database |
 | No release promoted that fails step 31's planted details | Built and tested |
-| A learning budget with stop rules | Built and tested. I set $1.50 for each firm a month, and a trial on 1 job in 10. The other numbers are Claude's picks and I haven't confirmed them. No firm has any numbers set yet, so nothing dreams |
+| A learning budget with stop rules | Built and tested. I set $1.50 for each firm a month, and a trial on 1 job in 10. The other numbers are Claude's picks. I keep them, and look again with the first real firm. No firm has any numbers set yet, so nothing dreams |
 | A company's release only on its own jobs | Built and tested, for the firm and for each client |
 | One typed tool that calls no model | Built and tested, **and switched off**. It counts how past lines were filed, and the AI may ask it up to 3 times in a run. I approved its specification, `venture/product/docs/typed-tools/count-filings.md`. It passes its own golden set of known answers without a model (`evidence/count-tool-golden-set.txt`). I decided to leave it off, without the paid comparison |
 | The golden set before and after the worker uses the tool | Not done, and not planned. The worker doesn't use the tool. The comparison's clients all have invented supplier names, which would hide the fault staging showed, and a better one costs up to $3.00. This is a gap against the step, which wants the worker to use its typed tool |
@@ -156,9 +156,47 @@ Three of our tests had passed for the wrong reason. One, about two people starti
 
 Codex then read the fixes and said **hold**, with eight smaller points. Two of them were about two things happening at the same moment: a promotion could go through on yesterday's pass while today's failure was being written. Six are fixed. Two stay open and are written down: the version before can say "passed" wrongly if we go back to it, and a trial can wait a long time where months have no review minutes.
 
+### What Codex found in the last version
+
+*(Written by Claude, 25 December 2026.)* Codex read `452fca9` and said hold once more. Staging went on, because no real firm's lesson is there. Three points must be fixed first:
+
+- **A critical error can still take back the wrong release** when the month's trial was cancelled and nothing is in use for it now.
+- **The page can show the words of a lesson that failed a check**, if the version before wrote that check, because it kept a count and no list.
+- **A check that finds something in about 160 lessons of one client can't be saved**, so an older pass still counts. This one was tried on a throwaway database.
+
+**The rule:** no real firm's learning numbers are set on production until the database part that fixes these three is in. It is written as a separate change for the release right after this step.
+
 ### Known gap
 
 A supplier that moves to another account can come back as a new lesson after three agreeing months (rules version 2). If a reviewer's older test case still names the old account, that lesson fails its test every time, and the page has no way to correct the case. Until it does, such a lesson is never offered. Nothing wrong is suggested.
+
+## Closing interview, 25 December 2026
+
+*Picked by me from options Claude worded. No real firm has used this, so each answer is a belief.*
+
+1. *The problem?* We couldn't say whether learning helps or only costs.
+   Claude's pushback: this step built the way to find out, and the finding out hasn't happened. Almost every number in `learning-report.md` is "not measured yet".
+2. *Who has it?* We do. No firm has asked for this yet.
+   Claude's pushback: that is honest, and it is the strongest reason to stop adding safety here and find one firm with three finished months.
+3. *Why me?* I stopped our own tool from going live when its test couldn't show that it helps. And I have no special advantage here yet. What I have is a safe way to try.
+   Claude's pushback: the first is judgement and I would keep it. A rival can copy the safe way to try, so it isn't a reason to win.
+4. *What don't I know yet?* Whether a reviewer accepts a suggestion because it's right or because it's there, whether a small firm ever has enough months for a trial to mean something, and whether learning saves more than it costs.
+   Claude's pushback: the second can be answered with a pencil today: at 1 job in 10, about 30 client months. The first needs one reviewer and 20 lines, not a firm.
+5. *What scares me?* A wrong lesson that looks right, passes every check and gets approved; our tests again being kinder than real life; and building safety for a thing nobody uses.
+   Claude's pushback: they pull in different directions. The first two ask for more building, the third for less. The evidence so far points at the third.
+
+**If a new release makes the worker worse for one client only,** I rely first on neither the reviewer nor the stop rules: with few clients neither is enough, so I look at each new release myself in its first weeks.
+Claude's pushback: that works for one firm and stops working at about ten, and nothing tells me today that a release went back unless I open the status command.
+
+**What we agree on**
+
+1. Going forward needs a person. Going back doesn't.
+2. The numbers for a trial stay, and are looked at again with the first real firm.
+3. In its first weeks I look at each release myself.
+4. The counting tool stays off until something shows that it helps.
+5. We don't say that learning helps until a real firm's months show it.
+
+**The three biggest unknowns:** whether reviewers read a suggestion or just accept it, whether a small firm has enough months for a trial, and whether learning saves more than it costs.
 
 ## Gilsdorf grades
 
@@ -168,9 +206,11 @@ Not done yet. The step is not finished.
 
 ## Reflection
 
-- What I learned:
-- What was hard, and how I got past it:
-- What I will learn next:
+- What I learned: A test with easy names proves little. Staging found in one try what thousands of tests had missed. And code that works is no reason to switch it on. It has to show that it helps.
+- What was hard, and how I got past it: The first showing failed. We found the cause and fixed it, and didn't make the judge softer.
+- What I will learn next: By 5 January 2027 I will take 20 real-looking bank lines with ordinary shop names and see how many the worker gets right.
+
+*(Picked by me from Claude's options, 25 December 2026.)*
 
 ## Assumed by Claude
 

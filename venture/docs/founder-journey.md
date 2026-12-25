@@ -922,6 +922,6 @@ Claude's view, from this step's files, last changed on 25 December 2026. Not clo
 
 **In one line (Claude):** the worker can now be wrong in a small place first, and most of what would prove it helps is not measured yet.
 
-**In my words:**
+**In my words:** I learned more from the showing that failed than from all the tests that passed. *(Picked by me from Claude's options, 25 December 2026.)*
 
 Assumed by Claude: the "Before" column is the state at `e19e6c1`, step 43's last commit.

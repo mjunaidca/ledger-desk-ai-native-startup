@@ -179,6 +179,82 @@ Its judgements on the earlier findings were not checked one by one.
 | "A call never costs more than was held" | Said too strongly. The bytes are a limit; the 1,000 tokens for the model's side are our assumption, and a larger bill is still accepted |
 | The open login risk | The fix we named was too small. `stores.md` now says what else it takes |
 
+## The third look: Codex reads the fixes of the fixes
+
+*(25 December 2026, on `452fca9`. Codex's words down to the line. It says "hold". The release to staging went on, because no real firm has a lesson there.)*
+
+The change closes the promotion race and serializes first-time month assignment. It still has a migration blocker, a wrong-rollback path, and two ways for a recorded privacy failure to leave lesson text visible.
+
+#### The eight findings
+
+| # | Verdict | Evidence |
+|---|---|---|
+| 1 | **Not fixed. The disclosure is honest about the older rollback build, with one qualification.** The `9d94fd0d` Worker already reads `bool_and(passed)`. The warning applies to builds that read the first row, including `c3efee1f` according to the runbook. That commit could not be resolved locally. The database aggregates the checks and refuses an otherwise eligible trial or promotion when one failed. [Runbook](step-44-releases-and-typed-tools/evidence/try-out-steps.md:28) · [Database check](venture/product/src/learning/release-fixes.sql:39) |
+| 2 | **Fixed for the current Worker paths.** Check inserts and case inserts take the same firm lock as promotion. A failed check or new case that commits first is visible to promotion. The case path does introduce a lock-order hazard for combined transactions, described below. [Insert triggers](venture/product/src/learning/release-fixes.sql:31) · [Promotion](venture/product/src/learning/releases.sql:440) |
+| 3 | **Fixed for new assignments.** A first lookup takes the release lock before reading state and stores the canary event number. Old rows with `trial_n IS NULL` use the timestamp fallback. An old row written across a retry can still be attributed to the wrong trial. The migration cannot recover its original trial from that timestamp alone. [Assignment](venture/product/src/learning/release-fixes.sql:72) · [Legacy fallback](venture/product/src/learning/release-fixes.sql:50) · [Comparison](venture/product/src/learning/release-fixes.sql:120) |
+| 4 | **Partly fixed.** A different nonzero current release stops the immediate rollback. The `has <> 0` exception still lets an ambiguous report roll back the original release, and the current lookup cannot establish what was actually shown. [Critical report](venture/product/src/learning/release-fixes.sql:95) |
+| 5 | **Partly fixed.** The API withholds untested text and suppresses lessons identified by new checks. Earlier Workers and existing check rows can record a privacy failure with an empty lesson-ID array, which the page misses. [Column default](venture/product/src/learning/release-fixes.sql:27) · [Page filter](venture/product/src/learning/page.ts:25) |
+| 6 | **Partly fixed.** An isolated budget denial no longer counts. Any reservation in the same firm within five minutes still counts, including a judge call for another client. Three denied weekly dreams can therefore still stop dreaming. [Reservation match](venture/product/src/learning/release-fixes.sql:162) · [Budget-denial test](venture/product/test/learning/releases.node.ts:733) |
+| 7 | **Not fixed. The disclosure is honest.** With no proposals, the outcome builder emits no row. The trial can keep waiting for minutes, the page shows the sample counts, and manual rollback is available. The report says the frequency is unmeasured. [Outcome builder](venture/product/src/usage/outcome.ts:46) · [Trial verdict](venture/product/src/learning/release-fixes.sql:132) · [Disclosure](venture/product/docs/learning-report.md:63) |
+| 8 | **Partly fixed.** Both branches now project `client_id`, so the grouping mutation is valid SQL. The runner still accepts any failure in the named test, so it does not establish that the stop-rule assertion was the reason. [Projection](venture/product/src/learning/release-fixes.sql:154) · [Mutation](venture/product/scripts/break-guards-44.mjs:106) · [Runner](venture/product/scripts/break-guards-44.mjs:209) |
+
+#### New problems and regressions
+
+1. **High · Real-firm data risk: yes, the wrong release can be stopped and the faulty one can stay available.** A month starts on canary 3 over release 2. Release 2 is taken back and the month gets a suggestion from release 1. Release 1 is later taken back to zero, and eligible release 3 is tried again. Reporting the suggestion from release 1 now finds `has = 0`, bypasses the ambiguity check, and takes back 3. **Smallest fix:** treat zero as a changed assignment too, and require the reviewer to identify the source when it cannot be established. The report row is also read by the trial metric, so preserve unresolved reports without counting them as attributed critical errors. [Report branch](venture/product/src/learning/release-fixes.sql:97) · [Trial metric](venture/product/src/learning/release-fixes.sql:108)
+
+2. **High · Real-firm data risk: yes, a client reviewer can still receive text that failed privacy screening.** An older Worker can write `unclean = 1` while omitting `unclean_lessons`. Existing failure rows also get `{}` when the column is added. The new page only matches IDs, so a previously approved lesson containing a detected name can remain visible after the failed check. **Smallest fix:** when `unclean` exceeds the number of identified lessons, withhold text for all lessons in that client’s affected release until the findings can be attributed. [Default and constraint](venture/product/src/learning/release-fixes.sql:27) · [Page query](venture/product/src/learning/page.ts:27)
+
+3. **High · Real-firm data risk: yes, a large privacy failure can go unrecorded and leave a stale pass in force.** The full UUID array is in the B-tree primary key. A check flagging, for example, 250 lessons with distinct random UUIDs can exceed the index entry limit on a standard PostgreSQL build. The insert throws, and the nightly path still settles using stored checks. **Smallest fix:** keep the UUID array as data and use a fixed-width fingerprint of the sorted IDs for deduplication. [Primary key](venture/product/src/learning/release-fixes.sql:28) · [Nightly error handling](venture/product/src/learning/releases.ts:130)
+
+4. **Medium · Real-firm data risk: no direct exposure or corruption. The upgrade can stop.** The patch rewrites an already locked migration and changes its marker. Against `9d94fd0d` as the merge base, B8 rejects the changed lock entry. On a database that already ran that migration, the new marker says it is missing and setup tries the whole file again. It reaches the existing `keeper_one_firm` policy on `lesson_asks` and fails. **Smallest fix:** restore the prior file, hash and marker, then put this delta in a new SQL part with its own marker. [B8 comparison](venture/product/scripts/check-architecture.mjs:195) · [Setup marker and runner](venture/product/src/db/dev-setup.ts:75) · [Repeated policy](venture/product/src/learning/release-fixes.sql:145)
+
+5. **Medium · Real-firm data risk: no direct exposure or corruption. PostgreSQL can abort a combined transaction.** Case addition takes `lessons:` first and then `release:` in the insert trigger. A second transaction can hold `release:` after a release operation and then request `lessons:` through approval. If the case addition already holds `lessons:`, the two wait on each other. I found no current HTTP path that combines those operations in one transaction. A normal promotion and case addition alone do not form this cycle because promotion never takes `lessons:`. **Smallest fix:** have `lesson_case_add` take the firm release lock before the client lesson lock, and test that order with two connections. [Case lock](venture/product/src/learning/releases.sql:307) · [Trigger lock](venture/product/src/learning/release-fixes.sql:31) · [Approval lock](venture/product/src/learning/schema.sql:289)
+
+6. **Low · Real-firm data risk: no. The concurrency tests can pass without proving contention.** `waiting()` accepts any lock wait in the database and returns silently on timeout. If the second connection starts late enough, the first can commit at timeout and the second can return `RELEASE_BUSY` without ever waiting for it. **Smallest fix:** identify both test backend PIDs, verify the second is blocked by the first, and fail explicitly on timeout. For tests that remove the lock, treat completion before blocking as a separate result. [Wait helper](venture/product/test/learning/releases.node.ts:43) · [Two-canary assertion](venture/product/test/learning/releases.node.ts:219)
+
+For **#6**, the smallest fix is to persist a link from the dream claim to its own successful reservation. A same-firm time window cannot establish that the dream was admitted. This can pause learning for a real firm, with no direct exposure or change to its books. [Claim](venture/product/src/learning/ask-once.ts:7) · [Reservation](venture/product/src/learning/model.ts:44)
+
+**Rights and compatibility.** I found no new signed-in cross-tenant read or write path. The trigger runs with invoker rights and only takes a lock. The lookup helpers have `PUBLIC` execution revoked, and the replaced entry points retain their grants. `release_job_has` filters on both firm and client, and `release_report_critical` still requires a matching sign-off and reviewer assignment. The immediate previous Worker’s SQL fits the new schema on inspection. Its insert can omit the new column, its check reader already aggregates, and its rollback UI lacks a message for `more than one`. Database execution and the named older rollback build remain unverified. [Helper grants](venture/product/src/learning/release-fixes.sql:170) · [Lookup and report checks](venture/product/src/learning/release-fixes.sql:63) · [Forced RLS](venture/product/src/learning/releases.sql:190) · [New UI handling](venture/product/web/src/pages/lessons.tsx:107)
+
+**Verification.** I ran local Git inspection, `git diff --check`, `node --check` on the two changed scripts, and SHA-256 on the migration. Both scripts parsed, the hash matched the new lock entry, and the diff check flagged whitespace in saved output. I read the SQL, callers, tests and saved runs. I did not execute SQL, run the tests or mutation runner, change files, contact outside services or spend anything.
+
+Files read: 42 unique, 0 referenced from prior-session memory.
+
+hold
+
+---
+
+### Checked afterwards on the Mac by Claude
+
+The report above is Codex's own, unchanged except that folder paths were shortened. Codex 0.175.0, read only, high effort, 25 December 2026. It read only the change from `7b07bb40` to `452fca99`.
+
+| New finding | Does it hold? |
+| --- | --- |
+| 1. A critical error can still take back the wrong release | Yes by reading: the new rule leaves out the case where no release is in use now. The person who reports it sees which one was taken back |
+| 2. Words of a failed lesson can still show | Yes by reading, for checks written before this version: they hold no list of lessons, and the page looks only at the list. No real firm has such a check, because production has no lessons yet |
+| 3. A very long list of failed lessons can't be saved | **Yes, tried** on a throwaway local database: 150 lessons fit, 170 are refused. Then that failure is not kept, and an older pass still stands. It needs about 160 failed lessons for one client in one release |
+| 4. The part was edited after it was applied | **No.** It was never applied: both rehearsals on staging's database found it missing. The warning is right from the moment it goes in |
+| 5. Two transactions could wait for each other | Not checked. Codex found no way in the product that does both at once |
+| 6. The tests of two calls at once may pass without a wait | Not checked |
+
+On the earlier eight, its "partly fixed" for 4, 5, 6 and 8 was checked only where it is repeated above.
+
+### What was done about each point of the third look
+
+*(Written by Claude, 25 December 2026.)*
+
+| Point | Now |
+| --- | --- |
+| 1. A critical error can still take back the wrong release | **Open in this version.** Shown happening by a test, and fixed in the separate change |
+| 2. Words of a lesson that failed an older check can show | **Open in this version.** Shown happening by a test, and fixed in the separate change |
+| 3. A very long list of failed lessons isn't kept | **Open in this version.** Shown happening by a test, and fixed in the separate change |
+| 4. The part was edited after it was applied | Not so: it was applied nowhere until this version went to staging. From then on it is frozen, so the separate change is a new part |
+| 5. Two transactions could wait for each other | Open. Nothing in the product does both in one transaction, and the database would stop one of them rather than hang |
+| 6. The tests of two calls at once may pass without a wait | Partly right: after ten seconds the test goes on without saying so. Taking each lock away does make its test fail (`guards-codex-fixes.txt`) |
+| Of the earlier eight, 6: another call of the same firm within five minutes counts | Right, and open. The worst that happens is that learning pauses until the numbers are set again |
+
+**No real firm's learning numbers are set on production until the separate change is in.** It is the database part `src/learning/release-fixes-2.sql` with a small change to the page, for the release right after this step.
+
 ## Assumed by Claude
 
 - In the second look, no two calls had met at the same moment until our own tests made them.
