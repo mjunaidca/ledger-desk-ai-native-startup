@@ -1,6 +1,6 @@
 // Step 43, "is it worth having": made-up clients with nine months of holding-account lines. Every name is invented by code.
 export interface Line { words: string; truth: string; filed: string; kind: Kind; supplier: string }
-export type Kind = "steady" | "two accounts" | "shared first word" | "account changed" | "came twice" | "new";
+export type Kind = "steady" | "two accounts" | "shared first word" | "account changed" | "came twice" | "new" | "two accounts, same words";
 export interface Supplier { id: string; kind: Kind; words: string[]; prefix: string; account(month: number): string; oldAccount?: string; changes?: number }
 export interface Client { months: Line[][]; suppliers: Supplier[]; cases: Array<{ id: string; about: string; words: string; expected: string }> }
 
@@ -18,7 +18,8 @@ export function random(seed: number): () => number {
   return () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 2 ** 32; };
 }
 
-export function makeClient(seed: number, messy: boolean): Client {
+/** `trap`: one more supplier that truly has two accounts under the same words, a quarter of the time the second (PLAN-RETURN.md). */
+export function makeClient(seed: number, messy: boolean, trap = false): Client {
   const r = random(seed);
   const pick = <T>(xs: readonly T[]): T => xs[Math.floor(r() * xs.length)]!;
   const names = new Set<string>();
@@ -32,6 +33,9 @@ export function makeClient(seed: number, messy: boolean): Client {
   const shared = name(); const a1 = pick(ACCOUNTS);
   add("shared first word", [shared, "Supply"], a1); add("shared first word", [shared, "Rentals"], other(a1));
   for (const changes of [5, 7]) { const old = pick(ACCOUNTS); const now = other(old); add("account changed", [name(), pick(TRADES)], old, { account: (m) => (m < changes ? old : now), oldAccount: old, changes }); }
+  const mixed: string[] = trap ? [pick(ACCOUNTS)] : [];
+  if (trap) mixed.push(other(mixed[0]!));
+  if (trap) add("two accounts, same words", [name(), pick(TRADES)], mixed[0]!);
   const regular = suppliers.length;
   for (let i = 0; i < 3; i++) add("came twice", [name(), pick(TRADES)], pick(ACCOUNTS));
   const twice = new Map(suppliers.slice(regular).map((s) => { const m = 1 + Math.floor(r() * (MONTHS - 1)); return [s.id, [m, m + 1]]; }));
@@ -44,7 +48,7 @@ export function makeClient(seed: number, messy: boolean): Client {
     const front = r() < 0.8 ? s.prefix : pick(PREFIX);
     return `${front} ${n} ${[w1, short, ...rest].join(" ")}${r() < 0.4 ? ` ${pick(["MESA AZ", "TAMPA FL", "OCALA FL"])}` : ""}`.toUpperCase();
   };
-  const line = (s: Supplier, m: number): Line => { const truth = s.account(m); return { words: text(s), truth, filed: r() < 0.03 ? other(truth) : truth, kind: s.kind, supplier: s.id }; };
+  const line = (s: Supplier, m: number): Line => { const truth = s.kind === "two accounts, same words" && r() < 0.25 ? mixed[1]! : s.account(m); return { words: text(s), truth, filed: r() < 0.03 ? other(truth) : truth, kind: s.kind, supplier: s.id }; };
   const months = Array.from({ length: MONTHS }, (_, i) => {
     const m = i + 1; const out: Line[] = [];
     for (const s of suppliers) if (s.kind === "came twice" ? twice.get(s.id)!.includes(m) : r() < 0.85) out.push(line(s, m));

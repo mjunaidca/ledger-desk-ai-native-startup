@@ -68,6 +68,7 @@ export const PARTS = [
   { name: "the worker that learns (step 43)", file: "src/learning/schema.sql", marker: "SELECT CASE WHEN to_regprocedure('public.lesson_revoke(text, uuid)') IS NULL THEN false ELSE has_function_privilege('lesson_approver', 'public.lesson_revoke(text, uuid)', 'EXECUTE') END AS there" },
   // Step 43's value test: names a bank cuts short. Its marker is the function's own text, as the first version has the same name.
   { name: "names a bank cuts short, in lessons (step 43)", file: "src/learning/cut-names.sql", marker: "SELECT EXISTS (SELECT 1 FROM pg_proc WHERE proname = 'lesson_matches' AND prosrc LIKE '%starts_with%') AS there" },
+  { name: "a lesson returns after three newer months (step 43, rules version 2)", file: "src/learning/newer-months.sql", marker: "SELECT EXISTS (SELECT 1 FROM pg_proc WHERE proname = 'lesson_last_opposite') AS there" },
 ] as const;
 
 /** Step 43: the Worker's login may step into the dream's and the gate's roles too, one at a time, as into the app's. */

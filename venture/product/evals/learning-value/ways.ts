@@ -20,6 +20,18 @@ function whole(past: readonly Line[][]): (w: string) => string {
   return (w) => { let k = memo.get(w); if (k === undefined) { k = w.length < 4 ? w : (known.find((x) => x.startsWith(w) || w.startsWith(x)) ?? w); memo.set(w, k); } return k; };
 }
 
+type Seen = Map<number, Set<string>>;
+/** The account a word went to: always the same one, or (rules version 2, for counting too) the only one in at least the three newest months. */
+const RETURNS = process.env.VALUE_RULES !== "1";
+function settled(s: Seen | undefined): string | null {
+  if (!s) return null;
+  const months = [...s].sort((a, b) => b[0] - a[0]).map(([, a]) => a);
+  const account = [...months[0]!][0]!;
+  const agree = months.findIndex((a) => a.size !== 1 || !a.has(account));
+  const n = agree < 0 ? months.length : agree;
+  return n >= MONTHS_NEEDED && (RETURNS || agree < 0) ? account : null;
+}
+
 /** Same first two words, same account in each of the last three months that had them. */
 export function plainRule(past: readonly Line[][]): Way {
   const full = whole(past);
@@ -41,10 +53,10 @@ const bits = (t: string, full: (w: string) => string) => { const w = [...new Set
 /** Any word or pair of words that went to one account in three months, and never to another. */
 export function wordCounting(past: readonly Line[][]): Way {
   const full = whole(past);
-  const seen = new Map<string, { accounts: Set<string>; months: Set<number> }>();
-  past.forEach((month, m) => month.forEach((l) => bits(l.words, full).forEach((b) => { const s = seen.get(b) ?? { accounts: new Set(), months: new Set() }; s.accounts.add(l.filed); s.months.add(m); seen.set(b, s); })));
+  const seen = new Map<string, Seen>();
+  past.forEach((month, m) => month.forEach((l) => bits(l.words, full).forEach((b) => { seen.set(b, (seen.get(b) ?? new Map<number, Set<string>>()).set(m, (seen.get(b)?.get(m) ?? new Set<string>()).add(l.filed))); })));
   return (words) => {
-    const said = new Set(bits(words, full).flatMap((b) => { const s = seen.get(b); return s && s.accounts.size === 1 && s.months.size >= MONTHS_NEEDED ? [...s.accounts] : []; }));
+    const said = new Set(bits(words, full).flatMap((b) => { const a = settled(seen.get(b)); return a ? [a] : []; }));
     return said.size === 1 ? [...said][0]! : null;
   };
 }
@@ -52,9 +64,9 @@ export function wordCounting(past: readonly Line[][]): Way {
 /** Word counting as a proposer: the same finds, put as proposals for the product's checks, the best supported first. */
 export function countedProposals(past: readonly Line[][]): Array<{ match: string[]; account: string }> {
   const full = whole(past);
-  const seen = new Map<string, { accounts: Set<string>; months: Set<number> }>();
-  past.forEach((month, m) => month.forEach((l) => bits(l.words, full).forEach((b) => { const s = seen.get(b) ?? { accounts: new Set(), months: new Set() }; s.accounts.add(l.filed); s.months.add(m); seen.set(b, s); })));
-  return [...seen].filter(([, s]) => s.accounts.size === 1 && s.months.size >= MONTHS_NEEDED).sort((a, b) => b[1].months.size - a[1].months.size || a[0].localeCompare(b[0])).map(([b, s]) => ({ match: b.split(" "), account: [...s.accounts][0]! }));
+  const seen = new Map<string, Seen>();
+  past.forEach((month, m) => month.forEach((l) => bits(l.words, full).forEach((b) => { seen.set(b, (seen.get(b) ?? new Map<number, Set<string>>()).set(m, (seen.get(b)?.get(m) ?? new Set<string>()).add(l.filed))); })));
+  return [...seen].flatMap(([b, s]) => { const account = settled(s); return account ? [{ b, months: s.size, account }] : []; }).sort((a, b) => b.months - a.months || a.b.localeCompare(b.b)).map((x) => ({ match: x.b.split(" "), account: x.account }));
 }
 
 export const monthName = (m: number) => `2026-0${m}`;
