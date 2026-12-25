@@ -2,7 +2,7 @@
 // numbers, the people, the firms, the receipts. The platforms, the media download, the file store (R2)
 // and the speech-to-text model are stand-ins that record what they were asked; no network, no key.
 import { testClean } from "../privacy/kit";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { NO_REAL_PAPERS } from "../../src/auth/open-sign-up";
 import { type ChannelDeps, handleInbound } from "../../src/channels/handle";
 import { type Inbound, parseTelegram, parseWhatsApp, verifyTelegram, verifyWhatsApp } from "../../src/channels/inbound";
@@ -364,7 +364,11 @@ describe("photos, PDFs and voice notes", () => {
     const s = await setUp();
     await s.linkAs(PREPARER);
     const m = s.inbound({ text: "receipt", media: { kind: "photo", ref: "no-such-media", mimeType: "image/jpeg" } });
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
     expect(await handleInbound(s.deps, m)).toBe("failed");
+    // Our own log says that it failed and what kind of error it was.
+    expect(warn.mock.calls.flat().join(" ")).toMatch(/"event":"channel_message_failed","channel":"[a-z]+","error":"[A-Za-z0-9_ ]+"/);
+    warn.mockRestore();
     expect(s.sent.at(-1)?.text).toMatch(/Please send it again/);
     expect(s.chats).toEqual([]);
     // The platform's own redelivery of the same message is still handled once.
@@ -377,7 +381,12 @@ describe("photos, PDFs and voice notes", () => {
     const send = s.deps.send;
     let broken = true;
     s.deps.send = async (...a) => { if (broken) { broken = false; throw new Error("the platform said no"); } return send(...a); };
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
     expect(await handleInbound(s.deps, s.inbound({ text: "fuel", media: { kind: "photo", ref: "media-photo", mimeType: "image/jpeg" } }))).toBe("failed");
+    const logged = warn.mock.calls.flat().join(" ");
+    warn.mockRestore();
+    expect(logged).toContain('"event":"channel_answer_lost"');
+    expect(logged).not.toContain("the platform said no");
     expect(s.chats).toHaveLength(1);
     expect(s.sent).toHaveLength(1);
     expect(s.sent[0]!.text).toMatch(/was handled/);

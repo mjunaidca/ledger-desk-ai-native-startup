@@ -86,9 +86,10 @@ describe("one firm's check", () => {
     const { d, recorded } = deps({
       months: async () => [{ matter: matter("started"), movedAt: look("started", "").movedAt }, { matter: other, movedAt: look("started", "").movedAt }],
       current: async (m) => m,
-      workflow: async (id) => { if (id !== "w2") throw new Error("the engine is down"); return "errored"; },
+      workflow: async (id) => { if (id !== "w2") throw Object.assign(new Error("a customer's row"), { name: "NeonDbError", code: "23505" }); return "errored"; },
     });
-    await expect(checkFirm(d)).rejects.toThrow(/1 of 2/);
+    // The kind of error is told, by name and code, and never its message.
+    await expect(checkFirm(d)).rejects.toThrow(/1 of 2.*Kinds of error: NeonDbError 23505\.$/);
     expect(recorded).toEqual([expect.objectContaining({ what: "workflow_ended", clientId: "client-2" })]);
   });
   it("a web event that was accepted and never reached the case file", async () => {
@@ -194,7 +195,7 @@ describe("the schedule of the check", () => {
   it("queues one message for each firm, a hundred at a time, and one lost batch does not stop the rest", async () => {
     const firms = Array.from({ length: 230 }, (_, i) => `firm-${i}`);
     const sizes: number[] = [];
-    await expect(queueChecks({ firmIds: async () => firms, send: async (m) => { sizes.push(m.length); if (sizes.length === 2) throw new Error("lost"); } })).rejects.toThrow(/100 of 230/);
+    await expect(queueChecks({ firmIds: async () => firms, send: async (m) => { sizes.push(m.length); if (sizes.length === 2) throw Object.assign(new Error("lost"), { name: "QueueError" }); } })).rejects.toThrow(/100 of 230.*Kinds of error: QueueError\.$/);
     expect(sizes).toEqual([100, 100, 30]);
   });
   it("its own time runs the check and not the month's start; every other time runs the start", async () => {

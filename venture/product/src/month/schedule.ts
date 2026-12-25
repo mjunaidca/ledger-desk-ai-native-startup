@@ -9,6 +9,7 @@ import { recordsOver } from "../db/records-connection";
 import { postgresCaseFile } from "../ssor/postgres-case-file";
 import type { MonthKey } from "./contract";
 import { nudgeWaitingFirms } from "./outbox";
+import { errorKind } from "../privacy/clean";
 
 /** The most messages the queue takes in one call. */
 const MOST_AT_ONCE = 100;
@@ -36,6 +37,8 @@ export async function queueDueMonths(deps: ScheduleDeps): Promise<{ queued: numb
   const firms = await deps.firmIds();
   let queued = 0;
   let failed = 0;
+  // Step 28's follow-up (25 December 2026): the kind of each error is kept, name and code only, never its message.
+  const kinds = new Set<string>();
   for (const firmId of firms) {
     try {
       const asked = new Set<string>();
@@ -51,12 +54,13 @@ export async function queueDueMonths(deps: ScheduleDeps): Promise<{ queued: numb
       await ask((await deps.due(firmId, deps.at)).map((clientId) => ({ clientId, month })));
       // An event can ask for any month, and it may have come while the firm was stopped or out of budget.
       await ask((await deps.waitingToStart?.(firmId)) ?? []);
-    } catch {
+    } catch (e) {
       // The other firms go on. This one is still due at the next run.
       failed += 1;
+      kinds.add(errorKind(e));
     }
   }
-  if (failed > 0) throw new Error(`The schedule could not finish ${failed} of ${firms.length} firms. They are still due at the next run.`);
+  if (failed > 0) throw new Error(`The schedule could not finish ${failed} of ${firms.length} firms. They are still due at the next run. Kinds of error: ${[...kinds].join(", ")}.`);
   return { queued };
 }
 

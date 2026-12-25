@@ -13,18 +13,21 @@ export interface ControlsDeps {
 export async function controlsFor(d: ControlsDeps): Promise<void> {
   let made = 0;
   let failed = 0;
+  // Step 28's follow-up (25 December 2026): the kind of each error is kept, name and code only, never its message.
+  const errors = new Set<string>();
   try {
     for (const firmId of await d.firmIds()) {
       try {
         if (await d.make(firmId)) made += 1;
-      } catch {
+      } catch (e) {
         failed += 1;
+        errors.add(errorKind(e));
       }
     }
   } catch (e) {
     console.warn(JSON.stringify({ event: "access_lists_skipped", error: errorKind(e) }));
   }
-  if (failed) console.warn(JSON.stringify({ event: "access_lists", made, failed }));
+  if (failed) console.warn(JSON.stringify({ event: "access_lists", made, failed, errors: [...errors] }));
   else console.log(JSON.stringify({ event: "access_lists", made }));
   try {
     console.log(JSON.stringify({ event: "clean_up", counts: await d.clean() }));

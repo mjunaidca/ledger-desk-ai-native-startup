@@ -6,7 +6,7 @@
 // 5. A photo, PDF or voice note is kept as evidence under its fingerprint; a voice note's words are
 //    saved beside it. Then the words go to the member's own conversation as data, never instructions.
 //    The client's own owner (role "client") sends documents to their one client; their words reach no tool.
-import { type Clean, FILTER_DOWN } from "../privacy/clean";
+import { type Clean, FILTER_DOWN, errorKind } from "../privacy/clean";
 import { NO_REAL_PAPERS } from "../auth/open-sign-up";
 import { hasRole, may } from "../auth/roles";
 import { evidenceKey } from "../platform/evidence-key";
@@ -81,7 +81,9 @@ export async function handleInbound(deps: ChannelDeps, m: Inbound): Promise<"dup
   let done: Handled;
   try {
     done = await handleClaimed(deps, m, reply);
-  } catch {
+  } catch (e) {
+    // Step 28's follow-up (25 December 2026): the kind of each error is kept, name and code only, never its message.
+    console.warn(JSON.stringify({ event: "channel_message_failed", channel: m.channel, error: errorKind(e) }));
     await reply(NOT_RECEIVED).catch(() => undefined);
     return "failed";
   }
@@ -90,7 +92,8 @@ export async function handleInbound(deps: ChannelDeps, m: Inbound): Promise<"dup
   try {
     await reply(done.answer);
     return "handled";
-  } catch {
+  } catch (e) {
+    console.warn(JSON.stringify({ event: "channel_answer_lost", channel: m.channel, error: errorKind(e) }));
     await reply(ANSWER_LOST).catch(() => undefined);
     return "failed";
   }

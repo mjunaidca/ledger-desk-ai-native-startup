@@ -55,7 +55,7 @@ export class Dream extends WorkflowEntrypoint<Env, DreamWeek> {
           return { result: r.result, targets: r.targets, broken: r.broken.length };
         }));
       },
-      failed: (what) => console.warn(JSON.stringify({ event: `${what}_failed`, firm: firmId, week })),
+      failed: (what, error) => console.warn(JSON.stringify({ event: `${what}_failed`, firm: firmId, week, error })),
     }, clients);
   }
 }

@@ -105,6 +105,7 @@ describe("the daily run", () => {
     await controlsFor({ firmIds: async () => ["a", "b", "c"], make: async (f) => { if (f === "b") throw new Error("no"); did.push(f); return true; }, clean: async () => (did.push("clean"), { session: 2 }) });
     expect(did).toEqual(["a", "c", "clean"]);
     expect(warn.mock.calls.flat().join(" ")).toContain('"failed":1');
+    expect(warn.mock.calls.flat().join(" ")).toContain('"errors":["Error"]');
     await controlsFor({ firmIds: async () => { throw new Error("no"); }, make: async () => true, clean: async () => (did.push("clean"), {}) });
     expect(did.at(-1)).toBe("clean");
     expect(did).toHaveLength(4);

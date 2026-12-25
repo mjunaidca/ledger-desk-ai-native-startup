@@ -289,13 +289,13 @@ describe("the gate: held-out cases, code first, then a judge that is not the aut
       dream: (c) => dream({ firmId: "learn-a", clientId: c }, c === "client-1" ? undefined : proposes({ match: ["brindle"], account: "53000" }), id),
       waiting: (c) => waitingForGate({ sql: w.sql }, { firmId: "learn-a", clientId: c }),
       gate: (c, x) => gate(x, judge, { firmId: "learn-a", clientId: c }),
-      failed: (what) => void failed.push(what),
+      failed: (what, error) => void failed.push(`${what} ${error}`),
     }, ["client-1", "client-2"]);
     await week("week-1", async (p) => { if (p.user.includes("tolvane")) throw new Error("The judge is down."); return yes(p); });
-    expect(failed).toEqual(["gate"]);
+    expect(failed).toEqual(["gate Error"]);
     expect((await w.q("SELECT client_id FROM lesson_gate_reports")).map((r) => r.client_id)).toEqual(["client-2"]);
     await week("week-2", yes);
-    expect(failed).toEqual(["gate"]);
+    expect(failed).toEqual(["gate Error"]);
     expect((await w.q("SELECT client_id, result FROM lesson_gate_reports ORDER BY client_id"))).toEqual([{ client_id: "client-1", result: "passed" }, { client_id: "client-2", result: "passed" }]);
     expect(await count("lesson_candidates")).toBe(2);
   });

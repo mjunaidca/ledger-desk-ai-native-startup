@@ -1,6 +1,6 @@
 // Step 32: search_documents, one tool for both faces. Written before src/tools/search.ts. The walls themselves are
 // tested against a real Postgres in test/search/search.node.ts; here, what the tool says and who may use it.
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { MONTH_TOOLS, PERSON_TOOLS, runTool, type ToolContext } from "../src/tools/index";
 import type { Passage, SearchResult } from "../src/search/search";
 import { memoryStore } from "../src/dsor/store";
@@ -97,7 +97,14 @@ describe("search_documents", () => {
     expect(said).toBe(FILTER_DOWN);
   });
   it("a search that fails is said to have failed, never to have found nothing", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
     const { r, said } = await ask(new Error("secret detail"));
+    // Our own log gets the kind of error, never its words.
+    const logged = warn.mock.calls.flat().join(" ");
+    warn.mockRestore();
+    expect(logged).toContain('"event":"search_failed"');
+    expect(logged).toContain('"error":"Error"');
+    expect(logged).not.toContain("secret detail");
     expect(r.facts[0]!.kind).toBe("stopped");
     expect(said).toMatch(/could not search/i);
     expect(said).not.toMatch(/don't answer|secret detail/);
