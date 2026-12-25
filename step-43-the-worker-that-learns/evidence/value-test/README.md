@@ -50,7 +50,7 @@ The founder asked for the cause to be found and fixed. By cause, on the first ru
 | Tidy: right / wrong | 51.1% / 1.6% | 51.1% / 1.6% | Pass |
 | Messy: word counting, given the same help with cut names | 49.9% / 3.7% | 51.6% / 3.4% | Lessons against counting: still **fail**, with half as many wrong |
 
-On four of these clients the real database gave the same answer on all 394 lines. The clients come from the same generator, so this shows the fix works on what it was made for, not on a real bank's lines. **The fix is on a branch. It is not on staging or production**, and the real AI has not been run on it.
+On four of these clients the real database gave the same answer on all 394 lines. The clients come from the same generator, so this shows the fix works on what it was made for, not on a real bank's lines. **The fix is not on staging or production; it goes live with step 44**, and the real AI has not been run on it.
 
 ## What a user sees today
 
@@ -125,7 +125,7 @@ The evidence check accepts a lesson only if the same words stand in every line b
 
 ## A fault this test found
 
-When a supplier changes account and the bank cuts its name short that month ("LUMB" for "LUMBER"), the reviewer's new answer doesn't count against the old lesson, because the words differ. The old suggestion then stays. All 44 old suggestions had this cause; a throwaway script checked each one afterwards on the same clients. It is fixed on the branch, as above.
+When a supplier changes account and the bank cuts its name short that month ("LUMB" for "LUMBER"), the reviewer's new answer doesn't count against the old lesson, because the words differ. The old suggestion then stays. All 44 old suggestions had this cause; a throwaway script checked each one afterwards on the same clients. It is fixed in the code, as above.
 
 ## Checked against the real database
 
@@ -136,7 +136,11 @@ Four of the clients also went through the real evidence check, gate, approval an
 - Whether a real firm values it. No reviewer used it, so there is no figure for time saved.
 - How messy real bank lines are. The answer against the plain rule depends on it.
 
-## Claude's advice, not a decision
+## The founder's decision, 25 December 2026
+
+"I don't think counting replaces AI. AI uses a tool for this? Like, then you make a code engine?" So counting becomes a tool the AI uses, built in step 44. The test has not measured that yet.
+
+## Claude's advice before that decision
 
 Keep the memory, the checks and the approval. Try word counting as the proposer in front of the same checks, and drop the weekly AI call if it holds up. Don't sell learning until a reviewer has used it on real months.
 

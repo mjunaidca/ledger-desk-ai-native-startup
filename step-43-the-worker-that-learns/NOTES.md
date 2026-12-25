@@ -18,11 +18,12 @@ My first draft, spelling fixed only: "When we have first part of self improvemen
 **Still not proven or not done**
 
 - No lesson has been proposed, judged, approved or shown on staging or production. Every firm in production's nightly run is made up.
-- When a bank shortens a supplier's name, production still misses the lesson and can keep an old suggestion. The value test found this. It is fixed on a branch and measured, not released.
-- On production, one wrong answer by a reviewer still blocks a supplier's lesson for good. I changed that rule on 25 December ([version 2](../venture/product/docs/learning-rules.md)): a lesson may return after three newer months agree. It is built and measured on the same branch. The gain was 3 points where the mark asked for 4, so it counts as unclear; by month 9 it was 7 points.
+- When a bank shortens a supplier's name, production still misses the lesson and can keep an old suggestion. The value test found this. The fix is built and measured. I chose to release it with step 44.
+- On production, one wrong answer by a reviewer still blocks a supplier's lesson for good. I changed that rule on 25 December ([version 2](../venture/product/docs/learning-rules.md)): a lesson may return after three newer months agree. It is built and measured, and goes live with step 44 too. The gain was 3 points where the mark asked for 4, so it counts as unclear; by month 9 it was 7 points.
 - Codex has not read the code since its fixes.
 - The privacy notice and the live privacy page don't mention learning. That must change before a real firm's first month.
 - Whether a leaving firm's copy includes its lessons is not decided, and a lesson's approval is not in the owner's activity log.
+- **For step 44:** build counting as a tool the AI uses (my choice below), decide whether a lesson that comes back needs a second approval (today it doesn't), and ask a person to correct a test case when a supplier moves account.
 
 ## Things that could go wrong
 
@@ -183,7 +184,7 @@ Codex gave 5 of 10 on the code before its fixes. It has not graded it since.
 5. *What scares me?* A reviewer's mistake becomes a lesson, a supplier plants an instruction in a line, or an old lesson stays after the facts change.
    Claude's pushback: the third one is real today. The test found old suggestions staying when a bank shortens the name.
 
-*After I confirmed these, the fault in answer 5 was fixed on a branch, and the real AI was tried: it did not beat counting either.*
+*After I confirmed these, the fault in answer 5 was fixed in the code (not released yet), and the real AI was tried: it did not beat counting either.*
 
 **What we agree on**
 
