@@ -103,7 +103,7 @@ No model was asked, and nothing was spent: `replay-names.node.ts`, output in ste
 
 - **Refusing costs far too much.** An invented name such as "fenthwick" is one good word, and its lines share "furniture" as well, so the rule would refuse it too. It would stop 2 wrong suggestions and lose 21 right ones. So the whole name is used.
 - **"At best"** because the judge never saw 31 of those longer lessons. The table counts each as a yes. Only a paid run can say what it would answer.
-- **On step 43's 40 saved clients,** all with invented names, the rule changes almost nothing: 992 of 1,977 tidy lines right with and without it, 949 against 948 of 1,974 messy ones, and as many wrong.
+- **On step 43's 40 saved clients,** all with invented names, the rule changes almost nothing: 992 of 1,977 tidy lines right with and without it, 949 against 948 of 1,974 messy ones, and as many wrong. (Step 43's own report says 884 messy lines, most likely because it ran before that step's fix for words cut short. Here the saved answers go through today's code, with and without the rule.)
 - The rule was written after looking at these answers, so they can't prove it. New clients would.
 
 ## Assumed by Claude
