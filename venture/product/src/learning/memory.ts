@@ -22,12 +22,15 @@ type Query = (text: string, params?: unknown[]) => Promise<Array<Record<string, 
 /** Every standing lesson, for the gate's baseline: no words to compare with. */
 export const standing = async (q: Query, books: BooksRef): Promise<Lesson[]> => (await q(`WITH here AS MATERIALIZED (${STANDING}) SELECT ${FIELDS} FROM here ORDER BY memory_id`, [books.firmId, books.clientId])).map(asLesson);
 
-export async function findLessons(deps: Deps, books: BooksRef, words: string): Promise<Lesson[]> {
+/**
+ * `only`: the lessons of the release this job got (step 44). A lesson outside it is not found, however well it fits.
+ * Null, every standing lesson, is for tests and evals; no job is shown that. */
+export async function findLessons(deps: Deps, books: BooksRef, words: string, only: readonly string[] | null): Promise<Lesson[]> {
   const [v] = await deps.embedder.embed([words]);
   // MATERIALIZED: the walls, the standing rules and the words are applied in full before any distance is worked out, so a
   // lesson that names this line is never crowded out by others that are only close in meaning.
   return deps.sql.tx(books, async (q) =>
-    (await q(`WITH here AS MATERIALIZED (${STANDING} AND m.embedding_model = $3 AND lesson_matches($5, m.match_words)) SELECT ${FIELDS} FROM here ORDER BY embedding <=> $4::vector, memory_id LIMIT ${MOST}`, [books.firmId, books.clientId, deps.embedder.model, vectorText(v!), words])).map(asLesson));
+    (await q(`WITH here AS MATERIALIZED (${STANDING} AND m.embedding_model = $3 AND lesson_matches($5, m.match_words) AND ($6::uuid[] IS NULL OR m.memory_id = ANY ($6::uuid[]))) SELECT ${FIELDS} FROM here ORDER BY embedding <=> $4::vector, memory_id LIMIT ${MOST}`, [books.firmId, books.clientId, deps.embedder.model, vectorText(v!), words, only])).map(asLesson));
 }
 
 /** What the lessons say about one line. Close in meaning is not enough: the line must name what the lesson is about. Two that disagree say nothing. */

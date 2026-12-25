@@ -1,0 +1,32 @@
+Before the connection dropped, then after it. Nothing was recorded between 08:51 and 09:44 UTC. The 12 answers of 429 are the sign-in page asking the made-up people to slow down:
+{
+  "events": 89,
+  "first": "2026-12-25T08:47:40Z",
+  "last": "2026-12-25T08:50:12Z",
+  "outcomes": {
+    "ok": 89
+  },
+  "exceptions": 0,
+  "warnings_or_errors": 0,
+  "statuses": {
+    "200": 41,
+    "202": 3
+  }
+}
+{
+  "events": 2035,
+  "first": "2026-12-25T09:44:05Z",
+  "last": "2026-12-25T10:14:43Z",
+  "outcomes": {
+    "ok": 2035
+  },
+  "exceptions": 0,
+  "warnings_or_errors": 0,
+  "statuses": {
+    "200": 1233,
+    "202": 29,
+    "403": 2,
+    "404": 1,
+    "429": 12
+  }
+}

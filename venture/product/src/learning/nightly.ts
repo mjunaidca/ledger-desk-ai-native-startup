@@ -11,6 +11,8 @@ export interface NightlyDeps {
   keep(key: MonthKey): Promise<unknown>;
   /** Absent while no model has passed the dream's test: experience is still kept, and nothing is paid for. */
   startDream?(firmId: string, week: string): Promise<void>;
+  /** Step 44: compares a firm's canary with the release in use, and rolls it back when it is worse. */
+  settle(firmId: string): Promise<unknown>;
 }
 
 /** A firm's first night may find many months. The rest wait for the next night. */
@@ -43,6 +45,8 @@ export async function learnTonight(d: NightlyDeps, at: Date): Promise<{ kept: nu
           console.warn(JSON.stringify({ event: "experience_not_kept", firm: firmId, error: errorKind(e) }));
         }
       }
+      // After the night's months are kept, so the comparison has them.
+      await d.settle(firmId);
       if (d.startDream) {
         await d.startDream(firmId, weekOf(at));
         n.started += 1;

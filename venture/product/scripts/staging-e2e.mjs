@@ -5,6 +5,7 @@
 //   node scripts/staging-e2e.mjs [YYYY-MM] > ../../step-24-security-review-before-any-user/evidence/staging-deploy/e2e-<date>.txt
 // The month's worker calls the model (live Claude, the firm's own budget). Made-up accounts only.
 import { BASE, closeBrowser, FIRM_NAME, PEOPLE, person, signInOrUp, useFirm, writeOutcomes } from "./staging-people.mjs";
+import { ending } from "./ending.mjs";
 
 // The second sample (step 24): a month with a question, an entry to approve, a post and a signature.
 const CLIENT = "mock_sample_2";
@@ -13,6 +14,7 @@ const MONTH = process.argv[2] ?? "2026-11";
 const started = Date.now();
 const log = (...a) => console.log(`+${String(Math.round((Date.now() - started) / 1000)).padStart(4)}s`, ...a);
 let failed = 0;
+let reachedEnd = false;
 const check = (name, ok, detail = "") => { if (!ok) failed++; log(`${ok ? "PASS" : "FAIL"} ${name}${detail ? ` (${detail})` : ""}`); };
 const json = (r) => { try { return JSON.parse(r.body); } catch { return r.body; } };
 const path = `/api/v1/months/${CLIENT}/${MONTH}`;
@@ -119,10 +121,12 @@ try {
   const spentAfter = json(await owner.api("/api/v1/spending"));
   log(`spent after the run: $${spentAfter.spentUsd}; this run's model calls cost $${(Number(spentAfter.spentUsd) - Number(spentBefore.spentUsd)).toFixed(6)} (the firm's own count, at the model's list price)`);
   for (const p of [owner, preparer, reviewer]) await p.close();
+  reachedEnd = true;
 } finally {
   await closeBrowser();
-  log(`${failed ? `${failed} FAILED` : "all passed"}, in ${Math.round((Date.now() - started) / 1000)} s`);
-  process.exitCode = failed ? 1 : 0;
+  const end = ending(failed, reachedEnd);
+  log(`${end.say}, in ${Math.round((Date.now() - started) / 1000)} s`);
+  process.exitCode = end.code;
 }
 
 // Assumed by Claude:

@@ -86,6 +86,9 @@ Names stay in every flow here, so nothing has to be put back later, and no table
 | The dream and its judge: the masked words and accounts of a client's recent answers go to Claude through our AI Gateway. Haiku 5.5 proposes and Sonnet 5.5 judges (my choice, 24 December 2026). On production since 25 December 2026; this is sent once a week, only for a client with three finished months. A hidden name is never read as a word. If the filter is down, no dream starts | Step 43 |
 | A line's words, looked up among a client's lessons (embeddings model, Cloudflare): masked first, names too, and only when that client has a lesson. If the filter is down, the line is asked about without a suggestion | Step 43 |
 | A client's own test cases (`lesson_cases`): a person writes the words, and they are **stored as written**. They are masked, names too, before the gate tries them or a model sees them. If the filter is down, that lesson waits for next week | Step 43 |
+| A test case a reviewer types (step 44) goes through our own privacy filter before it is kept. If the filter is down, it is not kept | Step 44 |
+| The check of a release (step 31's planted details, every lesson in the release, and the client's own test cases) goes through our own privacy filter and nowhere else. Only counts are kept. If the filter is down, the release is not checked and can't be tried | Step 44 |
+| The firm owner's activity log says who approved or took back a lesson, added a test case, or chose a release, with the client's ID or the release's number, never a lesson's words | Step 44 |
 
 Each gets a row and an action before it is built.
 

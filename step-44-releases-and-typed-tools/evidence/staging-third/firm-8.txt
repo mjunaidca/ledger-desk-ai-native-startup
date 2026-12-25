@@ -1,0 +1,14 @@
+09:52:09 owner: signed in
+09:52:11 firm: made (a further firm, by the page's own call)
+09:52:11 owner passkey: kept
+09:52:15 reviewer: signed in
+09:52:15 reviewer: joined
+09:52:18 preparer: signed in
+09:52:19 preparer: joined
+09:52:58 client: signed in
+09:52:58 client: joined
+09:52:59 reviewer passkey: kept
+09:53:02 reviewer: confirmed by the owner
+09:53:04 sample client (first): Added mock_sample, a made-up client, with made-up books for 2026-11. Everyone in the firm who prepares or reviews work can see it.
+09:53:05 sample client (second): Added mock_sample_2, a made-up client, with made-up books for 2026-11. Everyone in the firm who prepares or reviews work can see it.
+09:53:05 done: the firm "Made-up Lesson Firm 8" on https://ledger-desk-staging.mr-junaid-ca.workers.dev

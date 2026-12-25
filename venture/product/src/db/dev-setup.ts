@@ -69,6 +69,10 @@ export const PARTS = [
   // Step 43's value test: names a bank cuts short. Its marker is the function's own text, as the first version has the same name.
   { name: "names a bank cuts short, in lessons (step 43)", file: "src/learning/cut-names.sql", marker: "SELECT EXISTS (SELECT 1 FROM pg_proc WHERE proname = 'lesson_matches' AND prosrc LIKE '%starts_with%') AS there" },
   { name: "a lesson returns after three newer months (step 43, rules version 2)", file: "src/learning/newer-months.sql", marker: "SELECT EXISTS (SELECT 1 FROM pg_proc WHERE proname = 'lesson_last_opposite') AS there" },
+  // Step 44: releases of lessons, the canary, the way back and the learning budget. After step 43's part, whose tables it reads.
+  { name: "releases of lessons and the learning budget (step 44)", file: "src/learning/releases.sql", marker: "SELECT CASE WHEN to_regprocedure('public.learning_may_dream()') IS NULL THEN false ELSE has_function_privilege('ledger_app', 'public.learning_may_dream()', 'EXECUTE') END AS there" },
+  { name: "why the privacy filter stopped a lesson (step 44)", file: "src/learning/release-why.sql", marker: "SELECT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'release_checks_why_is_no_pass') AS there" },
+  { name: "what the second review of the releases found (step 44)", file: "src/learning/release-fixes.sql", marker: "SELECT to_regprocedure('public.release_job_has(text)') IS NOT NULL AS there" },
 ] as const;
 
 /** Step 43: the Worker's login may step into the dream's and the gate's roles too, one at a time, as into the app's. */

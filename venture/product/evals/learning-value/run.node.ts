@@ -3,11 +3,11 @@
 //   VALUE_LOOK=1 prints one other client's lines and scores nothing.
 import { writeFileSync } from "node:fs";
 import { expect, it } from "vitest";
-import { approveLesson } from "../../src/learning/approve";
 import { runDream } from "../../src/learning/dream";
 import { runGate } from "../../src/learning/gate";
 import { findLessons, suggest } from "../../src/learning/memory";
 import { testEmbedder } from "../../src/search/embed";
+import { approveLesson } from "../../test/learning/as-person";
 import { A, A2, addCase, B, facts, keep, world } from "../../test/learning/kit";
 import { testClean } from "../../test/privacy/kit";
 import { type Client, type Kind, type Line, makeClient, MONTHS } from "./clients";
@@ -77,12 +77,12 @@ async function throughTheDatabase() {
             const { candidates } = await runDream({ sql: w.sql, ask: async () => ({ model: "written", text, costMicros: 0n }) }, books, { dreamId: `value-${m}-${i}`, now: new Date() });
             for (const id of candidates) {
               const g = await runGate({ sql: w.sql, clean: testClean, judge: async () => ({ model: "written-judge", text: '{"ok":true,"why":"Written."}', costMicros: 0n }) }, books, id, `value-${m}`);
-              if (g.result === "passed") await approveLesson({ sql: w.sql, approver: w.approver, clean: testClean, embedder: testEmbedder() }, books, { candidateId: id, by: `rev-${books.firmId}` });
+              if (g.result === "passed") await approveLesson({ sql: w.sql, clean: testClean, embedder: testEmbedder() }, books, { candidateId: id, by: `rev-${books.firmId}` });
             }
           }
           const fast = (await lessons(c, past)).way;
           for (const l of month) {
-            const real = suggest(await findLessons({ sql: w.sql.ledger, embedder: testEmbedder() }, books, l.words), l.words)?.account ?? null;
+            const real = suggest(await findLessons({ sql: w.sql.ledger, embedder: testEmbedder() }, books, l.words, null), l.words)?.account ?? null;
             if (real === fast(l.words)) same += 1; else differ.push({ client: seed, month: m, line: l.words, kind: l.kind, database: real, fast: fast(l.words), truth: l.truth });
           }
         }

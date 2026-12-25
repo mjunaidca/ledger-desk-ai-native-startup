@@ -17,7 +17,10 @@ export const standInSpans = (text: string): Span[] =>
   SEEN.flatMap(([label, words]) => {
     const start = text.toLowerCase().indexOf(words.toLowerCase());
     return start < 0 ? [] : [{ label, start, end: start + words.length }];
-  });
+  }).concat(
+    // As the real filter does (evals/privacy/lesson-names.ts): in a lesson's sentence it takes our own account code for a bank account.
+    [...text.matchAll(/(?<=\bfiled to account )\d{4,5}(?= by the reviewer)/g)].map((m) => ({ label: "account_number", start: m.index, end: m.index + m[0].length })),
+  );
 export const testClean: Clean = cleaner(async (text) => standInSpans(text));
 /** The filter stopped: every call to it fails. */
 export const stoppedClean: Clean = cleaner(async () => { throw new Error("stopped"); });

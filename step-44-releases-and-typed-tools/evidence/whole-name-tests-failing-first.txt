@@ -1,0 +1,151 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./test/privacy/kit" without a file extension (vitest.config.ts:3:30). Add the file extension
+  - import "../../src/privacy/clean" without a file extension (test/privacy/kit.ts:2:37). Add the file extension
+  - import "./calm" without a file extension (src/privacy/clean.ts:3:22). Add the file extension
+  - import "./filter" without a file extension (src/privacy/clean.ts:4:40). Add the file extension
+  - import "./mask" without a file extension (src/privacy/clean.ts:5:45). Add the file extension
+  - import "./rules" without a file extension (src/privacy/clean.ts:6:44). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v4.1.12 venture/product
+
+ ❯ test/learning/whole-name.test.ts (11 tests | 6 failed) 20ms
+     × 1: the showing's own lines give the supplier's name, and not the payment words after it 9ms
+     × 2: a payment code, a changing number and a town that isn't on every line stay out 1ms
+     × 3: a word the bank cut short is the same word, and the longest form is kept 1ms
+     × 5: three words at most, so a line's description doesn't become the name 1ms
+     × 7: one word becomes the whole name, the sentence says so, and a stranger that shares the word gets no suggestion 4ms
+     × 10: the same supplier proposed by two of its words is one lesson 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/learning/whole-name.test.ts > the whole name > 1: the showing's own lines give the supplier's name, and not the payment words after it
+AssertionError: expected [ 'fuel' ] to deeply equal [ 'sample', 'fuel', 'stop' ]
+
+- Expected
++ Received
+
+  [
+-   "sample",
+    "fuel",
+-   "stop",
+  ]
+
+ ❯ test/learning/whole-name.test.ts:14:37
+     12| describe("the whole name", () => {
+     13|   it("1: the showing's own lines give the supplier's name, and not the…
+     14|     expect(wholeName(FUEL, "fuel")).toEqual(["sample", "fuel", "stop"]…
+       |                                     ^
+     15|   });
+     16|   it("2: a payment code, a changing number and a town that isn't on ev…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  test/learning/whole-name.test.ts > the whole name > 2: a payment code, a changing number and a town that isn't on every line stay out
+AssertionError: expected [ 'harbor' ] to deeply equal [ 'harbor', 'hardware', 'depot' ]
+
+- Expected
++ Received
+
+  [
+    "harbor",
+-   "hardware",
+-   "depot",
+  ]
+
+ ❯ test/learning/whole-name.test.ts:17:165
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  test/learning/whole-name.test.ts > the whole name > 3: a word the bank cut short is the same word, and the longest form is kept
+AssertionError: expected [ 'sunset' ] to deeply equal [ 'sunset', 'tool', 'house' ]
+
+- Expected
++ Received
+
+  [
+    "sunset",
+-   "tool",
+-   "house",
+  ]
+
+ ❯ test/learning/whole-name.test.ts:21:96
+     19|   });
+     20|   it("3: a word the bank cut short is the same word, and the longest f…
+     21|     expect(wholeName(["SUNSET TOOL HOUS", "SUNSET TOOL HOUSE", "SUNSET…
+       |                                                                                                ^
+     22|     expect(wholeName(["CEDAR LUMB", "CEDAR LUMBER YARD", "CEDAR LUMBER…
+     23|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  test/learning/whole-name.test.ts > the whole name > 5: three words at most, so a line's description doesn't become the name
+AssertionError: expected [ 'main' ] to deeply equal [ 'main', 'street', 'tool' ]
+
+- Expected
++ Received
+
+  [
+    "main",
+-   "street",
+-   "tool",
+  ]
+
+ ❯ test/learning/whole-name.test.ts:30:109
+     28|   });
+     29|   it("5: three words at most, so a line's description doesn't become t…
+     30|     expect(wholeName(["Main Street Tool Outlet north gate", "Main Stre…
+       |                                                                                                             ^
+     31|   });
+     32|   it("6: a word of the lesson that is itself a payment word is not dre…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  test/learning/whole-name.test.ts > in the dream's own check > 7: one word becomes the whole name, the sentence says so, and a stranger that shares the word gets no suggestion
+AssertionError: expected [ 'fuel' ] to deeply equal [ 'fuel', 'sample', 'stop' ]
+
+- Expected
++ Received
+
+  [
+    "fuel",
+-   "sample",
+-   "stop",
+  ]
+
+ ❯ test/learning/whole-name.test.ts:42:28
+     40|     expect(refused).toBe(0);
+     41|     expect(good).toHaveLength(1);
+     42|     expect(good[0]!.match).toEqual(["fuel", "sample", "stop"]);
+       |                            ^
+     43|     expect(good[0]!.lesson).toContain("Lines that name fuel sample sto…
+     44|     const lesson = [{ memoryId: "m", version: 1, lesson: good[0]!.less…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  test/learning/whole-name.test.ts > in the dream's own check > 10: the same supplier proposed by two of its words is one lesson
+AssertionError: expected [ { match: [ 'fuel' ], …(4) }, …(1) ] to have a length of 1 but got 2
+
+- Expected
++ Received
+
+- 1
++ 2
+
+ ❯ test/learning/whole-name.test.ts:61:60
+     59|   it("10: the same supplier proposed by two of its words is one lesson…
+     60|     const text = JSON.stringify({ lessons: [{ match: ["fuel"], account…
+     61|     expect((await sift(months(FUEL, "62100"), text)).good).toHaveLengt…
+       |                                                            ^
+     62|   });
+     63|   it("11: two suppliers of one account that share the word are not one…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  6 failed | 5 passed (11)
+   Start at  07:08:00
+   Duration  2.36s (transform 492ms, setup 0ms, import 1.16s, tests 20ms, environment 0ms)
+

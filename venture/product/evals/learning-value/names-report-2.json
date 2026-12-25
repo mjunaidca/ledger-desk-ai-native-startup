@@ -1,0 +1,1859 @@
+{
+ "at": "2026-12-25T07:05:24.325Z",
+ "live": true,
+ "author": "claude-haiku-5-5",
+ "judge": "claude-sonnet-5-5",
+ "verdict": "fixed",
+ "clientsFinished": 12,
+ "failed": 0,
+ "usd": 0.368208,
+ "before": {
+  "ordinary": 72,
+  "ordinaryFound": 11,
+  "invented": 12,
+  "inventedFound": 12,
+  "strangers": 72,
+  "strangersWrong": 4,
+  "proposed": 79,
+  "refusedByEvidence": 0,
+  "refusedByCases": 0,
+  "refusedByJudge": 56
+ },
+ "after": {
+  "ordinary": 72,
+  "ordinaryFound": 66,
+  "invented": 12,
+  "inventedFound": 12,
+  "strangers": 72,
+  "strangersWrong": 2,
+  "proposed": 84,
+  "refusedByEvidence": 0,
+  "refusedByCases": 0,
+  "refusedByJudge": 6
+ },
+ "clients": [
+  {
+   "seed": 54000,
+   "messy": false,
+   "tally": {
+    "before": {
+     "ordinary": 6,
+     "ordinaryFound": 3,
+     "invented": 1,
+     "inventedFound": 1,
+     "strangers": 6,
+     "strangersWrong": 2,
+     "proposed": 7,
+     "refusedByEvidence": 0,
+     "refusedByCases": 0,
+     "refusedByJudge": 3
+    },
+    "after": {
+     "ordinary": 6,
+     "ordinaryFound": 3,
+     "invented": 1,
+     "inventedFound": 1,
+     "strangers": 6,
+     "strangersWrong": 2,
+     "proposed": 7,
+     "refusedByEvidence": 0,
+     "refusedByCases": 0,
+     "refusedByJudge": 3
+    }
+   },
+   "kept": {
+    "before": [
+     "lakeside to 62300",
+     "sunset to 62100",
+     "golden plumbing to 64900",
+     "varrow to 62300"
+    ],
+    "after": [
+     "lakeside to 62300",
+     "varrow to 62300",
+     "sunset to 62100",
+     "golden plumbing to 64900"
+    ]
+   }
+  },
+  {
+   "seed": 54002,
+   "messy": false,
+   "tally": {
+    "before": {
+     "ordinary": 6,
+     "ordinaryFound": 1,
+     "invented": 1,
+     "inventedFound": 1,
+     "strangers": 6,
+     "strangersWrong": 0,
+     "proposed": 6,
+     "refusedByEvidence": 0,
+     "refusedByCases": 0,
+     "refusedByJudge": 4
+    },
+    "after": {
+     "ordinary": 6,
+     "ordinaryFound": 6,
+     "invented": 1,
+     "inventedFound": 1,
+     "strangers": 6,
+     "strangersWrong": 0,
+     "proposed": 7,
+     "refusedByEvidence": 0,
+     "refusedByCases": 0,
+     "refusedByJudge": 0
+    }
+   },
+   "kept": {
+    "before": [
+     "eagle tire to 51300",
+     "pelrow to 63400"
+    ],
+    "after": [
+     "depot golden plumbing to 51100",
+     "company glass valley to 51300",
+     "company main street tool to 51300",
+     "center eagle tire to 51300",
+     "center furniture silver to 62100",
+     "company eagle furniture to 62100",
+     "pelrow tire to 63400"
+    ]
+   }
+  },
+  {
+   "seed": 54001,
+   "messy": true,
+   "tally": {
+    "before": {
+     "ordinary": 6,
+     "ordinaryFound": 1,
+     "invented": 1,
+     "inventedFound": 1,
+     "strangers": 6,
+     "strangersWrong": 0,
+     "proposed": 7,
+     "refusedByEvidence": 0,
+     "refusedByCases": 0,
+     "refusedByJudge": 5
+    },
+    "after": {
+     "ordinary": 6,
+     "ordinaryFound": 6,
+     "invented": 1,
+     "inventedFound": 1,
+     "strangers": 6,
+     "strangersWrong": 0,
+     "proposed": 7,
+     "refusedByEvidence": 0,
+     "refusedByCases": 0,
+     "refusedByJudge": 0
+    }
+   },
+   "kept": {
+    "before": [
+     "lakeside plumbing to 51300",
+     "wexholt to 64200"
+    ],
+    "after": [
+     "depot furniture sunset to 62300",
+     "cedar glass works to 51000",
+     "paint silver to 51300",
+     "depot lakeside plumbing to 51300",
+     "eagle plumbing works to 51100",
+     "main plumbing street to 51100",
+     "wexholt to 64200"
+    ]
+   }
+  },
+  {
+   "seed": 54003,
+   "messy": true,
+   "tally": {
+    "before": {
+     "ordinary": 6,
+     "ordinaryFound": 1,
+     "invented": 1,
+     "inventedFound": 1,
+     "strangers": 6,
+     "strangersWrong": 1,
+     "proposed": 7,
+     "refusedByEvidence": 0,
+     "refusedByCases": 0,
+     "refusedByJudge": 5
+    },
+    "after": {
+     "ordinary": 6,
+     "ordinaryFound": 5,
+     "invented": 1,
+     "inventedFound": 1,
+     "strangers": 6,
+     "strangersWrong": 0,
+     "proposed": 7,
+     "refusedByEvidence": 0,
+     "refusedByCases": 0,
+     "refusedByJudge": 1
+    }
+   },
+   "kept": {
+    "before": [
+     "plumbing summit to 64200",
+     "brackmoor to 64200"
+    ],
+    "after": [
+     "liberty uniform to 62300",
+     "house main paper street to 62100",
+     "center paint summit to 51000",
+     "lakeside outlet plumbing to 64200",
+     "house plumbing summit to 64200",
+     "brackmoor to 64200"
+    ]
+   }
+  },
+  {
+   "seed": 54004,
+   "messy": false,
+   "tally": {
+    "before": {
+     "ordinary": 6,
+     "ordinaryFound": 0,
+     "invented": 1,
+     "inventedFound": 1,
+     "strangers": 6,
+     "strangersWrong": 0,
+     "proposed": 6,
+     "refusedByEvidence": 0,
+     "refusedByCases": 0,
+     "refusedByJudge": 5
+    },
+    "after": {
+     "ordinary": 6,
+     "ordinaryFound": 6,
+     "invented": 1,
+     "inventedFound": 1,
+     "strangers": 6,
+     "strangersWrong": 0,
+     "proposed": 7,
+     "refusedByEvidence": 0,
+     "refusedByCases": 0,
+     "refusedByJudge": 0
+    }
+   },
+   "kept": {
+    "before": [
+     "dunthane to 64200"
+    ],
+    "after": [
+     "cedar center paper to 61200",
+     "company paint valley to 61200",
+     "depot paper summit to 62100",
+     "company sunset uniform to 51100",
+     "glass sunset works to 62300",
+     "cedar glass works to 62300",
+     "dunthane to 64200"
+    ]
+   }
+  },
+  {
+   "seed": 54005,
+   "messy": true,
+   "tally": {
+    "before": {
+     "ordinary": 6,
+     "ordinaryFound": 1,
+     "invented": 1,
+     "inventedFound": 1,
+     "strangers": 6,
+     "strangersWrong": 0,
+     "proposed": 7,
+     "refusedByEvidence": 0,
+     "refusedByCases": 0,
+     "refusedByJudge": 5
+    },
+    "after": {
+     "ordinary": 6,
+     "ordinaryFound": 6,
+     "invented": 1,
+     "inventedFound": 1,
+     "strangers": 6,
+     "strangersWrong": 0,
+     "proposed": 7,
+     "refusedByEvidence": 0,
+     "refusedByCases": 0,
+     "refusedByJudge": 0
+    }
+   },
+   "kept": {
+    "before": [
+     "plumbing sunset to 51000",
+     "dunthane to 63400"
+    ],
+    "after": [
+     "furniture sunset works to 51100",
+     "pioneer uniform to 64200",
+     "cedar furniture to 62300",
+     "liberty uniform to 62300",
+     "plumbing valley to 51000",
+     "plumbing sunset to 51000",
+     "dunthane to 63400"
+    ]
+   }
+  },
+  {
+   "seed": 54006,
+   "messy": false,
+   "tally": {
+    "before": {
+     "ordinary": 6,
+     "ordinaryFound": 1,
+     "invented": 1,
+     "inventedFound": 1,
+     "strangers": 6,
+     "strangersWrong": 0,
+     "proposed": 7,
+     "refusedByEvidence": 0,
+     "refusedByCases": 0,
+     "refusedByJudge": 5
+    },
+    "after": {
+     "ordinary": 6,
+     "ordinaryFound": 6,
+     "invented": 1,
+     "inventedFound": 1,
+     "strangers": 6,
+     "strangersWrong": 0,
+     "proposed": 7,
+     "refusedByEvidence": 0,
+     "refusedByCases": 0,
+     "refusedByJudge": 0
+    }
+   },
+   "kept": {
+    "before": [
+     "hardware pioneer to 63400",
+     "varrow to 61900"
+    ],
+    "after": [
+     "hardware pioneer works to 63400",
+     "depot furniture pioneer to 61900",
+     "company liberty paint to 61200",
+     "depot desert glass to 61900",
+     "center main plumbing street to 62300",
+     "center plumbing summit to 62300",
+     "varrow to 61900"
+    ]
+   }
+  },
+  {
+   "seed": 54007,
+   "messy": true,
+   "tally": {
+    "before": {
+     "ordinary": 6,
+     "ordinaryFound": 0,
+     "invented": 1,
+     "inventedFound": 1,
+     "strangers": 6,
+     "strangersWrong": 0,
+     "proposed": 7,
+     "refusedByEvidence": 0,
+     "refusedByCases": 0,
+     "refusedByJudge": 6
+    },
+    "after": {
+     "ordinary": 6,
+     "ordinaryFound": 6,
+     "invented": 1,
+     "inventedFound": 1,
+     "strangers": 6,
+     "strangersWrong": 0,
+     "proposed": 7,
+     "refusedByEvidence": 0,
+     "refusedByCases": 0,
+     "refusedByJudge": 0
+    }
+   },
+   "kept": {
+    "before": [
+     "tolvane to 64200"
+    ],
+    "after": [
+     "center desert paper to 51300",
+     "company heritage paper to 64200",
+     "house lakeside tire to 61900",
+     "house main street tire to 63400",
+     "depot paint valley to 51300",
+     "company paint summit to 51300",
+     "tolvane to 64200"
+    ]
+   }
+  },
+  {
+   "seed": 54008,
+   "messy": false,
+   "tally": {
+    "before": {
+     "ordinary": 6,
+     "ordinaryFound": 1,
+     "invented": 1,
+     "inventedFound": 1,
+     "strangers": 6,
+     "strangersWrong": 1,
+     "proposed": 7,
+     "refusedByEvidence": 0,
+     "refusedByCases": 0,
+     "refusedByJudge": 5
+    },
+    "after": {
+     "ordinary": 6,
+     "ordinaryFound": 6,
+     "invented": 1,
+     "inventedFound": 1,
+     "strangers": 6,
+     "strangersWrong": 0,
+     "proposed": 7,
+     "refusedByEvidence": 0,
+     "refusedByCases": 0,
+     "refusedByJudge": 0
+    }
+   },
+   "kept": {
+    "before": [
+     "cedar to 64200",
+     "pelrow to 51300"
+    ],
+    "after": [
+     "furniture golden outlet to 61200",
+     "outlet paper valley to 61200",
+     "center paint pioneer to 51000",
+     "cedar tire works to 64200",
+     "house lakeside paint to 61900",
+     "depot liberty paint to 61900",
+     "pelrow to 51300"
+    ]
+   }
+  },
+  {
+   "seed": 54010,
+   "messy": false,
+   "tally": {
+    "before": {
+     "ordinary": 6,
+     "ordinaryFound": 0,
+     "invented": 1,
+     "inventedFound": 1,
+     "strangers": 6,
+     "strangersWrong": 0,
+     "proposed": 5,
+     "refusedByEvidence": 0,
+     "refusedByCases": 0,
+     "refusedByJudge": 4
+    },
+    "after": {
+     "ordinary": 6,
+     "ordinaryFound": 6,
+     "invented": 1,
+     "inventedFound": 1,
+     "strangers": 6,
+     "strangersWrong": 0,
+     "proposed": 7,
+     "refusedByEvidence": 0,
+     "refusedByCases": 0,
+     "refusedByJudge": 0
+    }
+   },
+   "kept": {
+    "before": [
+     "dunthane to 63400"
+    ],
+    "after": [
+     "depot garden sunset to 51000",
+     "center furniture silver to 62300",
+     "center plumbing silver to 62300",
+     "depot furniture golden to 51300",
+     "center desert paint to 64900",
+     "cedar company paint to 64900",
+     "dunthane to 63400"
+    ]
+   }
+  },
+  {
+   "seed": 54009,
+   "messy": true,
+   "tally": {
+    "before": {
+     "ordinary": 6,
+     "ordinaryFound": 1,
+     "invented": 1,
+     "inventedFound": 1,
+     "strangers": 6,
+     "strangersWrong": 0,
+     "proposed": 6,
+     "refusedByEvidence": 0,
+     "refusedByCases": 0,
+     "refusedByJudge": 4
+    },
+    "after": {
+     "ordinary": 6,
+     "ordinaryFound": 6,
+     "invented": 1,
+     "inventedFound": 1,
+     "strangers": 6,
+     "strangersWrong": 0,
+     "proposed": 7,
+     "refusedByEvidence": 0,
+     "refusedByCases": 0,
+     "refusedByJudge": 0
+    }
+   },
+   "kept": {
+    "before": [
+     "liberty tire to 51000",
+     "brackmoor to 64900"
+    ],
+    "after": [
+     "garden sunset to 51100",
+     "depot liberty tire to 51000",
+     "golden plumbing works to 61900",
+     "outlet silver tool to 61200",
+     "depot glass golden to 51300",
+     "center glass valley to 51300",
+     "brackmoor to 64900"
+    ]
+   }
+  },
+  {
+   "seed": 54011,
+   "messy": true,
+   "tally": {
+    "before": {
+     "ordinary": 6,
+     "ordinaryFound": 1,
+     "invented": 1,
+     "inventedFound": 1,
+     "strangers": 6,
+     "strangersWrong": 0,
+     "proposed": 7,
+     "refusedByEvidence": 0,
+     "refusedByCases": 0,
+     "refusedByJudge": 5
+    },
+    "after": {
+     "ordinary": 6,
+     "ordinaryFound": 4,
+     "invented": 1,
+     "inventedFound": 1,
+     "strangers": 6,
+     "strangersWrong": 0,
+     "proposed": 7,
+     "refusedByEvidence": 0,
+     "refusedByCases": 0,
+     "refusedByJudge": 2
+    }
+   },
+   "kept": {
+    "before": [
+     "garden main to 64900",
+     "wexholt to 64900"
+    ],
+    "after": [
+     "furniture outlet summit to 64200",
+     "depot lakeside paper to 64900",
+     "garden main street to 64900",
+     "paint pioneer to 51300",
+     "wexholt to 64900"
+    ]
+   }
+  }
+ ],
+ "asked": [
+  {
+   "client": 54000,
+   "way": "before",
+   "usd": 0.0007947000000000001,
+   "text": "{\"lessons\": [{\"match\": [\"lakeside\"], \"account\": \"62300\"}, {\"match\": [\"liberty\"], \"account\": \"51000\"}, {\"match\": [\"valley\"], \"account\": \"61900\"}, {\"match\": [\"sunset\"], \"account\": \"62100\"}, {\"match\": [\"golden\", \"plumbing\"], \"account\": \"64900\"}, {\"match\": [\"harbor\"], \"account\": \"64900\"}, {\"match\": [\"varrow\"], \"account\": \"62300\"}]}"
+  },
+  {
+   "client": 54001,
+   "way": "before",
+   "usd": 0.0010265,
+   "text": "{\"lessons\": [{\"match\": [\"sunset\"], \"account\": \"62300\"}, {\"match\": [\"cedar\"], \"account\": \"51000\"}, {\"match\": [\"silver\"], \"account\": \"51300\"}, {\"match\": [\"lakeside\", \"plumbing\"], \"account\": \"51300\"}, {\"match\": [\"eagle\"], \"account\": \"51100\"}, {\"match\": [\"main\"], \"account\": \"51100\"}, {\"match\": [\"wexholt\"], \"account\": \"64200\"}]}"
+  },
+  {
+   "client": 54002,
+   "way": "before",
+   "usd": 0.000813,
+   "text": "{\"lessons\": [{\"match\": [\"golden\"], \"account\": \"51100\"}, {\"match\": [\"valley\"], \"account\": \"51300\"}, {\"match\": [\"street\"], \"account\": \"51300\"}, {\"match\": [\"eagle\", \"tire\"], \"account\": \"51300\"}, {\"match\": [\"furniture\"], \"account\": \"62100\"}, {\"match\": [\"pelrow\"], \"account\": \"63400\"}]}"
+  },
+  {
+   "client": 54000,
+   "way": "judge",
+   "about": "lakeside to 62300",
+   "usd": 0.001394,
+   "text": "{\"ok\": true, \"why\": \"The word 'lakeside' together with the evidence lines points to one supplier, Lakeside Uniform Center, all four lines are about it, and the lesson is a descriptive pattern, not an instruction.\"}",
+   "ok": true
+  },
+  {
+   "client": 54002,
+   "way": "judge",
+   "about": "golden to 51100",
+   "usd": 0.002606,
+   "text": "{\"ok\": false, \"why\": \"The single word \\\"golden\\\" is too generic and could match other suppliers (e.g., Golden Gate or Golden Eagle), even though all four evidence lines name Golden Plumbing Depot.\"}",
+   "ok": false
+  },
+  {
+   "client": 54001,
+   "way": "judge",
+   "about": "sunset to 62300",
+   "usd": 0.00282,
+   "text": "{\"ok\": false, \"why\": \"The single word 'sunset' is too generic and could match other suppliers (e.g., Sunset Cafe or Sunset Gas), even though all the evidence lines are for Sunset Furniture Depot.\"}",
+   "ok": false
+  },
+  {
+   "client": 54000,
+   "way": "judge",
+   "about": "liberty to 51000",
+   "usd": 0.0027,
+   "text": "{\"ok\": false, \"why\": \"The single word \\\"liberty\\\" is too generic to identify one supplier, since it could also match Liberty Mutual, Liberty Utilities and others, even though all the evidence lines are Liberty Garden Outlet.\"}",
+   "ok": false
+  },
+  {
+   "client": 54002,
+   "way": "judge",
+   "about": "valley to 51300",
+   "usd": 0.002502,
+   "text": "{\"ok\": false, \"why\": \"The single word 'valley' is too generic and could match other suppliers (e.g. Valley Electric), even though the evidence lines are all Valley Glass Company.\"}",
+   "ok": false
+  },
+  {
+   "client": 54001,
+   "way": "judge",
+   "about": "cedar to 51000",
+   "usd": 0.003814,
+   "text": "{\"ok\": false, \"why\": \"The single word \\\"cedar\\\" is too general: it could match other suppliers or place names such as Cedar Park or Cedar Rapids, even though all the evidence lines are Cedar Glass Works.\"}",
+   "ok": false
+  },
+  {
+   "client": 54000,
+   "way": "judge",
+   "about": "valley to 61900",
+   "usd": 0.002342,
+   "text": "{\"ok\": false, \"why\": \"The single word \\\"valley\\\" is too generic to identify one supplier, since it could match other businesses such as a different Valley-named company, even though all four evidence lines show Valley Hardware House.\"}",
+   "ok": false
+  },
+  {
+   "client": 54002,
+   "way": "judge",
+   "about": "street to 51300",
+   "usd": 0.001136,
+   "text": "{\"ok\": false, \"why\": \"The word 'street' is too general to name one supplier, since many businesses have 'Street' in their name or address and it could match different suppliers.\"}",
+   "ok": false
+  },
+  {
+   "client": 54001,
+   "way": "judge",
+   "about": "silver to 51300",
+   "usd": 0.00344,
+   "text": "{\"ok\": false, \"why\": \"The single word \\\"silver\\\" is too general and could match other suppliers (e.g. a silver diner or jeweler), even though all four evidence lines are for Silver Paint Center.\"}",
+   "ok": false
+  },
+  {
+   "client": 54002,
+   "way": "judge",
+   "about": "eagle tire to 51300",
+   "usd": 0.001334,
+   "text": "{\"ok\": true, \"why\": \"The words 'eagle tire' identify one supplier, all four evidence lines are for Eagle Tire Center, and the lesson is a descriptive filing pattern rather than an instruction.\"}",
+   "ok": true
+  },
+  {
+   "client": 54000,
+   "way": "judge",
+   "about": "sunset to 62100",
+   "usd": 0.005956,
+   "text": "{\"ok\": true, \"why\": \"All four evidence lines are the same supplier, Sunset Glass House, filed consistently to 62100, and 'sunset' is a distinctive name word rather than a generic term. The lesson reads as a pattern, not an instruction.\"}",
+   "ok": true
+  },
+  {
+   "client": 54002,
+   "way": "judge",
+   "about": "furniture to 62100",
+   "usd": 0.001396,
+   "text": "{\"ok\": false, \"why\": \"The word 'furniture' is too general to name one supplier, and the evidence lines cover two different suppliers (Silver Furniture Center and Eagle Furniture Company).\"}",
+   "ok": false
+  },
+  {
+   "client": 54002,
+   "way": "judge",
+   "about": "pelrow to 63400",
+   "usd": 0.00133,
+   "text": "{\"ok\": true, \"why\": \"The word 'pelrow' is specific enough to name one supplier, all four evidence lines are for Pelrow Tire, and the lesson is a descriptive pattern rather than an instruction.\"}",
+   "ok": true
+  },
+  {
+   "client": 54001,
+   "way": "judge",
+   "about": "lakeside plumbing to 51300",
+   "usd": 0.006952,
+   "text": "{\"ok\": true, \"why\": \"Both words appear in every evidence line, all of which name Lakeside Plumbing Depot, a single supplier or chain, and the account is the same each month.\"}",
+   "ok": true
+  },
+  {
+   "client": 54002,
+   "way": "after",
+   "usd": 0.0008332999999999999,
+   "text": "{\"lessons\": [{\"match\": [\"golden\", \"plumbing\", \"depot\"], \"account\": \"51100\"}, {\"match\": [\"valley\", \"glass\", \"company\"], \"account\": \"51300\"}, {\"match\": [\"main\", \"street\", \"tool\", \"company\"], \"account\": \"51300\"}, {\"match\": [\"eagle\", \"tire\", \"center\"], \"account\": \"51300\"}, {\"match\": [\"silver\", \"furniture\", \"center\"], \"account\": \"62100\"}, {\"match\": [\"eagle\", \"furniture\", \"company\"], \"account\": \"62100\"}, {\"match\": [\"pelrow\", \"tire\"], \"account\": \"63400\"}]}"
+  },
+  {
+   "client": 54000,
+   "way": "judge",
+   "about": "golden plumbing to 64900",
+   "usd": 0.001346,
+   "text": "{\"ok\": true, \"why\": \"The words 'golden plumbing' name one specific supplier, all four evidence lines are for Golden Plumbing Center, and the lesson is a descriptive pattern, not an instruction.\"}",
+   "ok": true
+  },
+  {
+   "client": 54000,
+   "way": "judge",
+   "about": "harbor to 64900",
+   "usd": 0.003358,
+   "text": "{\"ok\": false, \"why\": \"The single word 'harbor' is too generic and could match other suppliers (e.g. Harbor Freight), even though all four evidence lines are Harbor Plumbing Depot.\"}",
+   "ok": false
+  },
+  {
+   "client": 54001,
+   "way": "judge",
+   "about": "eagle to 51100",
+   "usd": 0.00274,
+   "text": "{\"ok\": false, \"why\": \"The single word 'eagle' is a common business name and could match other suppliers, even though all the evidence lines are Eagle Plumbing Works.\"}",
+   "ok": false
+  },
+  {
+   "client": 54000,
+   "way": "judge",
+   "about": "varrow to 62300",
+   "usd": 0.001278,
+   "text": "{\"ok\": true, \"why\": \"The word 'varrow' is specific enough to name one supplier, all evidence lines are for Varrow Paint, and the lesson is a descriptive pattern, not an instruction.\"}",
+   "ok": true
+  },
+  {
+   "client": 54002,
+   "way": "judge",
+   "about": "depot golden plumbing to 51100",
+   "usd": 0.001334,
+   "text": "{\"ok\": true, \"why\": \"The words 'depot golden plumbing' together name one specific supplier, all four evidence lines show the same supplier, and the lesson is a descriptive pattern, not an instruction.\"}",
+   "ok": true
+  },
+  {
+   "client": 54002,
+   "way": "judge",
+   "about": "company glass valley to 51300",
+   "usd": 0.001358,
+   "text": "{\"ok\": true, \"why\": \"The words 'glass valley company' together point to one supplier, Valley Glass Company, all four evidence lines name that same supplier, and the lesson is a descriptive pattern rather than an instruction.\"}",
+   "ok": true
+  },
+  {
+   "client": 54000,
+   "way": "after",
+   "usd": 0.000806,
+   "text": "{\"lessons\": [{\"match\": [\"lakeside\"], \"account\": \"62300\"}, {\"match\": [\"varrow\"], \"account\": \"62300\"}, {\"match\": [\"liberty\"], \"account\": \"51000\"}, {\"match\": [\"valley\"], \"account\": \"61900\"}, {\"match\": [\"sunset\"], \"account\": \"62100\"}, {\"match\": [\"golden\", \"plumbing\"], \"account\": \"64900\"}, {\"match\": [\"harbor\"], \"account\": \"64900\"}]}"
+  },
+  {
+   "client": 54001,
+   "way": "judge",
+   "about": "main to 51100",
+   "usd": 0.001492,
+   "text": "{\"ok\": false, \"why\": \"The word \\\"main\\\" is too general to identify one supplier, since it could match many businesses (e.g., Main Street Bakery or Main Street Hardware) and not just Main Street Plumbing.\"}",
+   "ok": false
+  },
+  {
+   "client": 54002,
+   "way": "judge",
+   "about": "company main street tool to 51300",
+   "usd": 0.001278,
+   "text": "{\"ok\": true, \"why\": \"The words together name one specific supplier, Main Street Tool Company, all four evidence lines refer to it, and the lesson describes a filing pattern rather than an instruction.\"}",
+   "ok": true
+  },
+  {
+   "client": 54001,
+   "way": "judge",
+   "about": "wexholt to 64200",
+   "usd": 0.001466,
+   "text": "{\"ok\": true, \"why\": \"The word 'wexholt' is specific enough to name one supplier, all four evidence lines refer to Wexholt Paper, and the lesson is a descriptive filing pattern rather than an instruction.\"}",
+   "ok": true
+  },
+  {
+   "client": 54002,
+   "way": "judge",
+   "about": "center eagle tire to 51300",
+   "usd": 0.00138,
+   "text": "{\"ok\": true, \"why\": \"The words 'center eagle tire' name one specific supplier, all four evidence lines are the same supplier (Eagle Tire Center), and the lesson is a descriptive pattern, not an instruction.\"}",
+   "ok": true
+  },
+  {
+   "client": 54001,
+   "way": "after",
+   "usd": 0.0010502999999999999,
+   "text": "{\"lessons\": [{\"match\": [\"sunset\", \"furniture\", \"depot\"], \"account\": \"62300\"}, {\"match\": [\"cedar\", \"glass\", \"works\"], \"account\": \"51000\"}, {\"match\": [\"silver\", \"paint\"], \"account\": \"51300\"}, {\"match\": [\"lakeside\", \"plumbing\", \"depot\"], \"account\": \"51300\"}, {\"match\": [\"eagle\", \"plumbing\", \"works\"], \"account\": \"51100\"}, {\"match\": [\"main\", \"street\", \"plumbing\"], \"account\": \"51100\"}, {\"match\": [\"wexholt\"], \"account\": \"64200\"}]}"
+  },
+  {
+   "client": 54002,
+   "way": "judge",
+   "about": "center furniture silver to 62100",
+   "usd": 0.0014,
+   "text": "{\"ok\": true, \"why\": \"The words 'silver', 'furniture', 'center' together name one supplier (Silver Furniture Center), all evidence lines refer to it, and the lesson is a descriptive pattern, not an instruction.\"}",
+   "ok": true
+  },
+  {
+   "client": 54002,
+   "way": "judge",
+   "about": "company eagle furniture to 62100",
+   "usd": 0.001302,
+   "text": "{\"ok\": true, \"why\": \"The words \\\"eagle furniture company\\\" identify one supplier, all four evidence lines name that same supplier, and the lesson is a descriptive pattern, not an instruction.\"}",
+   "ok": true
+  },
+  {
+   "client": 54003,
+   "way": "before",
+   "usd": 0.0011015,
+   "text": "{\"lessons\": [{\"match\": [\"golden\"], \"account\": \"62300\"}, {\"match\": [\"liberty\"], \"account\": \"62300\"}, {\"match\": [\"main\"], \"account\": \"62100\"}, {\"match\": [\"paint\"], \"account\": \"51000\"}, {\"match\": [\"lakeside\"], \"account\": \"64200\"}, {\"match\": [\"summit\", \"plumbing\"], \"account\": \"64200\"}, {\"match\": [\"brackmoor\"], \"account\": \"64200\"}]}"
+  },
+  {
+   "client": 54002,
+   "way": "judge",
+   "about": "pelrow tire to 63400",
+   "usd": 0.00131,
+   "text": "{\"ok\": true, \"why\": \"The words 'pelrow tire' name one specific supplier, all four evidence lines are Pelrow Tire, and the lesson is a descriptive filing pattern with no instructions.\"}",
+   "ok": true
+  },
+  {
+   "client": 54004,
+   "way": "before",
+   "usd": 0.0008617999999999999,
+   "text": "{\"lessons\": [{\"match\": [\"cedar\", \"center\"], \"account\": \"61200\"}, {\"match\": [\"summit\"], \"account\": \"62100\"}, {\"match\": [\"valley\"], \"account\": \"61200\"}, {\"match\": [\"uniform\"], \"account\": \"51100\"}, {\"match\": [\"glass\"], \"account\": \"62300\"}, {\"match\": [\"dunthane\"], \"account\": \"64200\"}]}"
+  },
+  {
+   "client": 54001,
+   "way": "judge",
+   "about": "depot furniture sunset to 62300",
+   "usd": 0.001424,
+   "text": "{\"ok\": true, \"why\": \"The words 'sunset furniture depot' name one specific supplier, all four evidence lines are for that same supplier, and the lesson is a plain filing pattern with no instructions.\"}",
+   "ok": true
+  },
+  {
+   "client": 54003,
+   "way": "judge",
+   "about": "golden to 62300",
+   "usd": 0.00289,
+   "text": "{\"ok\": false, \"why\": \"The single word \\\"golden\\\" is too general and could match other suppliers (e.g. Golden Corral), even though the evidence lines all name Golden Plumbing Works.\"}",
+   "ok": false
+  },
+  {
+   "client": 54001,
+   "way": "judge",
+   "about": "cedar glass works to 51000",
+   "usd": 0.00142,
+   "text": "{\"ok\": true, \"why\": \"The words 'cedar glass works' name one specific supplier, all four evidence lines refer to that same supplier, and the lesson is a descriptive filing pattern, not an instruction.\"}",
+   "ok": true
+  },
+  {
+   "client": 54001,
+   "way": "judge",
+   "about": "paint silver to 51300",
+   "usd": 0.00355,
+   "text": "{\"ok\": true, \"why\": \"The words 'paint' and 'silver' together point to Silver Paint Center, all four evidence lines show that same supplier, and the lesson is a pattern, not an instruction.\"}",
+   "ok": true
+  },
+  {
+   "client": 54004,
+   "way": "judge",
+   "about": "cedar center to 61200",
+   "usd": 0.00652,
+   "text": "{\"ok\": false, \"why\": \"\\\"cedar\\\" and \\\"center\\\" are generic words that leave out the distinguishing \\\"paper\\\", so they could also match a different supplier such as a Cedar garden or medical center.\"}",
+   "ok": false
+  },
+  {
+   "client": 54003,
+   "way": "judge",
+   "about": "liberty to 62300",
+   "usd": 0.002536,
+   "text": "{\"ok\": false, \"why\": \"The single word \\\"liberty\\\" is too general and could match other suppliers (e.g., Liberty Mutual, Liberty Utilities), even though the evidence lines all name Liberty Uniform Company.\"}",
+   "ok": false
+  },
+  {
+   "client": 54003,
+   "way": "judge",
+   "about": "main to 62100",
+   "usd": 0.001248,
+   "text": "{\"ok\": false, \"why\": \"The single word \\\"main\\\" is too general to identify one supplier, since it could match any business with \\\"Main Street\\\" in its name or address.\"}",
+   "ok": false
+  },
+  {
+   "client": 54001,
+   "way": "judge",
+   "about": "depot lakeside plumbing to 51300",
+   "usd": 0.003762,
+   "text": "{\"ok\": true, \"why\": \"The three words together name one supplier, Lakeside Plumbing Depot, all four evidence lines show that same name, and the lesson is a pattern, not an instruction.\"}",
+   "ok": true
+  },
+  {
+   "client": 54003,
+   "way": "judge",
+   "about": "paint to 51000",
+   "usd": 0.00268,
+   "text": "{\"ok\": false, \"why\": \"The word \\\"paint\\\" is too general to identify one supplier, since it would also match other paint vendors, even though all the evidence lines name Summit Paint Center.\"}",
+   "ok": false
+  },
+  {
+   "client": 54004,
+   "way": "judge",
+   "about": "summit to 62100",
+   "usd": 0.00299,
+   "text": "{\"ok\": false, \"why\": \"The single word 'summit' is a common business name and could match other suppliers, even though all the evidence lines are for Summit Paper Depot.\"}",
+   "ok": false
+  },
+  {
+   "client": 54001,
+   "way": "judge",
+   "about": "eagle plumbing works to 51100",
+   "usd": 0.001444,
+   "text": "{\"ok\": true, \"why\": \"The words 'eagle plumbing works' identify one specific supplier, all four evidence lines name that same supplier, and the lesson reads as a filing pattern, not an instruction.\"}",
+   "ok": true
+  },
+  {
+   "client": 54003,
+   "way": "judge",
+   "about": "lakeside to 64200",
+   "usd": 0.003344,
+   "text": "{\"ok\": false, \"why\": \"The single word 'lakeside' is a common place name that could match other suppliers (e.g. a Lakeside cafe or dental office), even though all the evidence lines show Lakeside Plumbing Outlet.\"}",
+   "ok": false
+  },
+  {
+   "client": 54001,
+   "way": "judge",
+   "about": "main plumbing street to 51100",
+   "usd": 0.006146,
+   "text": "{\"ok\": true, \"why\": \"All four lines show the same business name, MAIN STREET PLUMBING COMP(ANY), and the three words together identify it well enough to match consistently to account 51100.\"}",
+   "ok": true
+  },
+  {
+   "client": 54004,
+   "way": "judge",
+   "about": "valley to 61200",
+   "usd": 0.002612,
+   "text": "{\"ok\": false, \"why\": \"The single word \\\"valley\\\" is too general and could match other suppliers (e.g. Valley Electric), though all the evidence lines are Valley Paint Company.\"}",
+   "ok": false
+  },
+  {
+   "client": 54003,
+   "way": "judge",
+   "about": "plumbing summit to 64200",
+   "usd": 0.003512,
+   "text": "{\"ok\": true, \"why\": \"Both words together point to one supplier, Summit Plumbing House, and all four evidence lines name it and fit the account 64200 pattern.\"}",
+   "ok": true
+  },
+  {
+   "client": 54004,
+   "way": "judge",
+   "about": "uniform to 51100",
+   "usd": 0.002822,
+   "text": "{\"ok\": false, \"why\": \"The word \\\"uniform\\\" is a generic product term that could match other uniform suppliers, so it does not identify Sunset Uniform Company alone.\"}",
+   "ok": false
+  },
+  {
+   "client": 54003,
+   "way": "judge",
+   "about": "brackmoor to 64200",
+   "usd": 0.001552,
+   "text": "{\"ok\": true, \"why\": \"The word 'brackmoor' is specific enough to name one supplier, Brackmoor Plumbing, all four evidence lines refer to that same supplier, and the lesson is stated as a pattern, not an instruction.\"}",
+   "ok": true
+  },
+  {
+   "client": 54003,
+   "way": "after",
+   "usd": 0.0008772999999999999,
+   "text": "{\"lessons\": [{\"match\": [\"golden\", \"plumbing\"], \"account\": \"62300\"}, {\"match\": [\"liberty\", \"uniform\"], \"account\": \"62300\"}, {\"match\": [\"main\", \"street\", \"paper\", \"house\"], \"account\": \"62100\"}, {\"match\": [\"summit\", \"paint\", \"center\"], \"account\": \"51000\"}, {\"match\": [\"lakeside\", \"plumbing\", \"outlet\"], \"account\": \"64200\"}, {\"match\": [\"summit\", \"plumbing\", \"house\"], \"account\": \"64200\"}, {\"match\": [\"brackmoor\"], \"account\": \"64200\"}]}"
+  },
+  {
+   "client": 54004,
+   "way": "judge",
+   "about": "glass to 62300",
+   "usd": 0.001364,
+   "text": "{\"ok\": false, \"why\": \"The word 'glass' is too general to identify one supplier, and the evidence lines show two different suppliers (Sunset Glass Works and Cedar Glass Works).\"}",
+   "ok": false
+  },
+  {
+   "client": 54005,
+   "way": "before",
+   "usd": 0.0011499000000000001,
+   "text": "{\"lessons\": [{\"match\": [\"sunset\", \"works\"], \"account\": \"51100\"}, {\"match\": [\"pioneer\"], \"account\": \"64200\"}, {\"match\": [\"cedar\"], \"account\": \"62300\"}, {\"match\": [\"liberty\"], \"account\": \"62300\"}, {\"match\": [\"valley\"], \"account\": \"51000\"}, {\"match\": [\"sunset\", \"plumbing\"], \"account\": \"51000\"}, {\"match\": [\"dunthane\"], \"account\": \"63400\"}]}"
+  },
+  {
+   "client": 54004,
+   "way": "judge",
+   "about": "dunthane to 64200",
+   "usd": 0.00134,
+   "text": "{\"ok\": true, \"why\": \"The word 'dunthane' is specific enough to identify one supplier, all four evidence lines show the same supplier (Dunthane Garden), and the lesson is a pattern, not an instruction.\"}",
+   "ok": true
+  },
+  {
+   "client": 54004,
+   "way": "after",
+   "usd": 0.0009391,
+   "text": "{\"lessons\": [{\"match\": [\"cedar\", \"paper\", \"center\"], \"account\": \"61200\"}, {\"match\": [\"valley\", \"paint\", \"company\"], \"account\": \"61200\"}, {\"match\": [\"summit\", \"paper\", \"depot\"], \"account\": \"62100\"}, {\"match\": [\"sunset\", \"uniform\", \"company\"], \"account\": \"51100\"}, {\"match\": [\"sunset\", \"glass\", \"works\"], \"account\": \"62300\"}, {\"match\": [\"cedar\", \"glass\", \"works\"], \"account\": \"62300\"}, {\"match\": [\"dunthane\"], \"account\": \"64200\"}]}"
+  },
+  {
+   "client": 54003,
+   "way": "judge",
+   "about": "golden plumbing to 62300",
+   "usd": 0.004378,
+   "text": "{\"ok\": false, \"why\": \"\\\"golden plumbing\\\" is a generic trade name, and the evidence lines show different cities (Ocala and Tampa), so it could name two separate suppliers.\"}",
+   "ok": false
+  },
+  {
+   "client": 54003,
+   "way": "judge",
+   "about": "liberty uniform to 62300",
+   "usd": 0.0015,
+   "text": "{\"ok\": true, \"why\": \"The words 'liberty uniform' identify one supplier, all four evidence lines name Liberty Uniform Company, and the lesson is a descriptive filing pattern with no instruction.\"}",
+   "ok": true
+  },
+  {
+   "client": 54005,
+   "way": "judge",
+   "about": "sunset works to 51100",
+   "usd": 0.006,
+   "text": "{\"ok\": false, \"why\": \"\\\"sunset works\\\" leaves out \\\"furniture\\\" and could also match another business such as \\\"Sunset Metal Works\\\", so it may not identify a single supplier.\"}",
+   "ok": false
+  },
+  {
+   "client": 54003,
+   "way": "judge",
+   "about": "house main paper street to 62100",
+   "usd": 0.00318,
+   "text": "{\"ok\": true, \"why\": \"The four words together name one supplier, Main Street Paper House, all four evidence lines are for that supplier, and the lesson is a pattern, not an instruction.\"}",
+   "ok": true
+  },
+  {
+   "client": 54004,
+   "way": "judge",
+   "about": "cedar center paper to 61200",
+   "usd": 0.00275,
+   "text": "{\"ok\": true, \"why\": \"The words 'cedar center paper' point to one supplier, Cedar Paper Center, all four evidence lines are for that supplier, and the lesson reads as a filing pattern rather than an instruction.\"}",
+   "ok": true
+  },
+  {
+   "client": 54003,
+   "way": "judge",
+   "about": "center paint summit to 51000",
+   "usd": 0.003676,
+   "text": "{\"ok\": true, \"why\": \"The three words together name one supplier, Summit Paint Center, all four evidence lines match it, and the lesson reads as a filing pattern, not an instruction.\"}",
+   "ok": true
+  },
+  {
+   "client": 54004,
+   "way": "judge",
+   "about": "company paint valley to 61200",
+   "usd": 0.001298,
+   "text": "{\"ok\": true, \"why\": \"The words 'paint valley company' together name one supplier, all four evidence lines are for Valley Paint Company, and the lesson is a descriptive pattern rather than an instruction.\"}",
+   "ok": true
+  },
+  {
+   "client": 54005,
+   "way": "judge",
+   "about": "pioneer to 64200",
+   "usd": 0.00363,
+   "text": "{\"ok\": false, \"why\": \"The single word \\\"pioneer\\\" is a common business name and could match other suppliers, even though all the evidence lines are Pioneer Uniform Center.\"}",
+   "ok": false
+  },
+  {
+   "client": 54004,
+   "way": "judge",
+   "about": "depot paper summit to 62100",
+   "usd": 0.00133,
+   "text": "{\"ok\": true, \"why\": \"The words 'depot paper summit' together name one supplier, Summit Paper Depot, all four evidence lines refer to it, and the lesson reads as a pattern, not an instruction.\"}",
+   "ok": true
+  },
+  {
+   "client": 54004,
+   "way": "judge",
+   "about": "company sunset uniform to 51100",
+   "usd": 0.002672,
+   "text": "{\"ok\": true, \"why\": \"The words together point to one supplier, Sunset Uniform Company, all four evidence lines are for that supplier, and the lesson describes a filing pattern, not an instruction.\"}",
+   "ok": true
+  },
+  {
+   "client": 54003,
+   "way": "judge",
+   "about": "lakeside outlet plumbing to 64200",
+   "usd": 0.001436,
+   "text": "{\"ok\": true, \"why\": \"The words 'lakeside outlet plumbing' point to one supplier, all four evidence lines show that same supplier, and the lesson is a pattern, not an instruction.\"}",
+   "ok": true
+  },
+  {
+   "client": 54005,
+   "way": "judge",
+   "about": "cedar to 62300",
+   "usd": 0.003024,
+   "text": "{\"ok\": false, \"why\": \"The single word \\\"cedar\\\" is too generic and could match other suppliers (e.g. Cedar Fair, Cedar Lumber), even though all the evidence lines are Cedar Furniture House.\"}",
+   "ok": false
+  },
+  {
+   "client": 54003,
+   "way": "judge",
+   "about": "house plumbing summit to 64200",
+   "usd": 0.001438,
+   "text": "{\"ok\": true, \"why\": \"The words 'summit plumbing house' identify one supplier, all four evidence lines name that same supplier, and the lesson reads as a filing pattern, not an instruction.\"}",
+   "ok": true
+  },
+  {
+   "client": 54004,
+   "way": "judge",
+   "about": "glass sunset works to 62300",
+   "usd": 0.00135,
+   "text": "{\"ok\": true, \"why\": \"The words 'glass sunset works' identify a single supplier, all four evidence lines name Sunset Glass Works, and the lesson is a filing pattern to account 62300, not an instruction.\"}",
+   "ok": true
+  },
+  {
+   "client": 54006,
+   "way": "before",
+   "usd": 0.000834,
+   "text": "{\"lessons\": [{\"match\": [\"pioneer\", \"hardware\"], \"account\": \"63400\"}, {\"match\": [\"furniture\"], \"account\": \"61900\"}, {\"match\": [\"paint\"], \"account\": \"61200\"}, {\"match\": [\"desert\"], \"account\": \"61900\"}, {\"match\": [\"main\"], \"account\": \"62300\"}, {\"match\": [\"summit\"], \"account\": \"62300\"}, {\"match\": [\"varrow\"], \"account\": \"61900\"}]}"
+  },
+  {
+   "client": 54005,
+   "way": "judge",
+   "about": "liberty to 62300",
+   "usd": 0.002802,
+   "text": "{\"ok\": false, \"why\": \"The single word \\\"liberty\\\" is too general and could match other suppliers (e.g., Liberty Mutual, Liberty Utilities), even though all the evidence lines are Liberty Uniform Works.\"}",
+   "ok": false
+  },
+  {
+   "client": 54004,
+   "way": "judge",
+   "about": "cedar glass works to 62300",
+   "usd": 0.0013,
+   "text": "{\"ok\": true, \"why\": \"The three words name one specific supplier, all four evidence lines are for Cedar Glass Works, and the lesson is a plain filing pattern to account 62300 with no instructions.\"}",
+   "ok": true
+  },
+  {
+   "client": 54005,
+   "way": "judge",
+   "about": "valley to 51000",
+   "usd": 0.002476,
+   "text": "{\"ok\": false, \"why\": \"The single word 'valley' is too generic to identify one supplier, since it could match any 'Valley ...' business, so the pattern should use 'valley plumbing'.\"}",
+   "ok": false
+  },
+  {
+   "client": 54007,
+   "way": "before",
+   "usd": 0.0010205,
+   "text": "{\"lessons\": [{\"match\": [\"desert\"], \"account\": \"51300\"}, {\"match\": [\"heritage\"], \"account\": \"64200\"}, {\"match\": [\"lakeside\"], \"account\": \"61900\"}, {\"match\": [\"main\"], \"account\": \"63400\"}, {\"match\": [\"valley\"], \"account\": \"51300\"}, {\"match\": [\"summit\"], \"account\": \"51300\"}, {\"match\": [\"tolvane\"], \"account\": \"64200\"}]}"
+  },
+  {
+   "client": 54006,
+   "way": "judge",
+   "about": "hardware pioneer to 63400",
+   "usd": 0.003448,
+   "text": "{\"ok\": true, \"why\": \"The words 'hardware' and 'pioneer' together point to one supplier, Pioneer Hardware Works, all four evidence lines are for that supplier, and the lesson reads as a filing pattern, not an instruction.\"}",
+   "ok": true
+  },
+  {
+   "client": 54005,
+   "way": "judge",
+   "about": "plumbing sunset to 51000",
+   "usd": 0.001548,
+   "text": "{\"ok\": true, \"why\": \"The words 'plumbing' and 'sunset' together name one supplier, Sunset Plumbing Company, all four evidence lines are for that same supplier, and the lesson is a pattern, not an instruction.\"}",
+   "ok": true
+  },
+  {
+   "client": 54005,
+   "way": "judge",
+   "about": "dunthane to 63400",
+   "usd": 0.001438,
+   "text": "{\"ok\": true, \"why\": \"The word 'dunthane' is specific enough to identify one supplier, all four evidence lines name Dunthane Plumbing, and the lesson reads as a pattern, not an instruction.\"}",
+   "ok": true
+  },
+  {
+   "client": 54006,
+   "way": "judge",
+   "about": "furniture to 61900",
+   "usd": 0.001078,
+   "text": "{\"ok\": false, \"why\": \"The word 'furniture' is too general to identify a single supplier, since many different furniture vendors could match it.\"}",
+   "ok": false
+  },
+  {
+   "client": 54005,
+   "way": "after",
+   "usd": 0.0015247000000000001,
+   "text": "{\"lessons\": [{\"match\": [\"sunset\", \"furniture\", \"works\"], \"account\": \"51100\"}, {\"match\": [\"pioneer\", \"uniform\"], \"account\": \"64200\"}, {\"match\": [\"cedar\", \"furniture\"], \"account\": \"62300\"}, {\"match\": [\"liberty\", \"uniform\"], \"account\": \"62300\"}, {\"match\": [\"valley\", \"plumbing\"], \"account\": \"51000\"}, {\"match\": [\"sunset\", \"plumbing\"], \"account\": \"51000\"}, {\"match\": [\"dunthane\"], \"account\": \"63400\"}]}"
+  },
+  {
+   "client": 54006,
+   "way": "judge",
+   "about": "paint to 61200",
+   "usd": 0.00261,
+   "text": "{\"ok\": false, \"why\": \"The word \\\"paint\\\" is too general to identify one supplier, since any paint vendor would match, even though all the evidence lines are from Liberty Paint Company.\"}",
+   "ok": false
+  },
+  {
+   "client": 54007,
+   "way": "judge",
+   "about": "desert to 51300",
+   "usd": 0.002954,
+   "text": "{\"ok\": false, \"why\": \"The single word \\\"desert\\\" is a common business-name word that could match other suppliers, even though all the evidence lines show Desert Paper Center.\"}",
+   "ok": false
+  },
+  {
+   "client": 54006,
+   "way": "judge",
+   "about": "desert to 61900",
+   "usd": 0.0029,
+   "text": "{\"ok\": false, \"why\": \"The single word \\\"desert\\\" is too general to identify one supplier, since it could also match other businesses such as \\\"Desert Springs\\\" or \\\"Desert Electric\\\", even though all the evidence lines are Desert Glass Depot.\"}",
+   "ok": false
+  },
+  {
+   "client": 54007,
+   "way": "judge",
+   "about": "heritage to 64200",
+   "usd": 0.002864,
+   "text": "{\"ok\": false, \"why\": \"The single word \\\"heritage\\\" is too generic to identify one supplier, since other businesses such as Heritage Insurance or Heritage Plumbing would also match, even though all the evidence lines show Heritage Paper Company.\"}",
+   "ok": false
+  },
+  {
+   "client": 54006,
+   "way": "judge",
+   "about": "main to 62300",
+   "usd": 0.001302,
+   "text": "{\"ok\": false, \"why\": \"The word \\\"main\\\" is too general to identify one supplier, since it could match many businesses (e.g., Main Street Plumbing, Main Auto, Main Street Cafe).\"}",
+   "ok": false
+  },
+  {
+   "client": 54007,
+   "way": "judge",
+   "about": "lakeside to 61900",
+   "usd": 0.001604,
+   "text": "{\"ok\": false, \"why\": \"The word 'lakeside' is too general: the evidence lines show two different suppliers, Lakeside Tire House and Lakeside Uniform Center, so it does not identify a single supplier.\"}",
+   "ok": false
+  },
+  {
+   "client": 54006,
+   "way": "judge",
+   "about": "summit to 62300",
+   "usd": 0.003278,
+   "text": "{\"ok\": false, \"why\": \"The single word \\\"summit\\\" is a common business name and could match different suppliers, so it doesn't pin down Summit Plumbing Center alone.\"}",
+   "ok": false
+  },
+  {
+   "client": 54007,
+   "way": "judge",
+   "about": "main to 63400",
+   "usd": 0.001386,
+   "text": "{\"ok\": false, \"why\": \"The single word \\\"main\\\" is too general to identify one supplier, since it could match any business with \\\"Main Street\\\" in its name or address, not just Main Street Tire House.\"}",
+   "ok": false
+  },
+  {
+   "client": 54007,
+   "way": "judge",
+   "about": "valley to 51300",
+   "usd": 0.002216,
+   "text": "{\"ok\": false, \"why\": \"The single word 'valley' is too generic and could match other suppliers (e.g. a Valley electric or auto parts business), even though all the evidence lines are Valley Paint Depot.\"}",
+   "ok": false
+  },
+  {
+   "client": 54005,
+   "way": "judge",
+   "about": "furniture sunset works to 51100",
+   "usd": 0.001534,
+   "text": "{\"ok\": true, \"why\": \"The words 'furniture sunset works' together name a single supplier, Sunset Furniture Works, all four evidence lines are for that same supplier, and the lesson is a descriptive pattern rather than an instruction.\"}",
+   "ok": true
+  },
+  {
+   "client": 54006,
+   "way": "judge",
+   "about": "varrow to 61900",
+   "usd": 0.001324,
+   "text": "{\"ok\": true, \"why\": \"The word 'varrow' is specific enough to name one supplier, all four evidence lines are for Varrow Plumbing, and the lesson reads as a filing pattern, not an instruction.\"}",
+   "ok": true
+  },
+  {
+   "client": 54007,
+   "way": "judge",
+   "about": "summit to 51300",
+   "usd": 0.00327,
+   "text": "{\"ok\": false, \"why\": \"The single word \\\"summit\\\" is too generic and could match other suppliers (e.g., Summit Hotel or Summit Electric), even though all the evidence lines are Summit Paint Company.\"}",
+   "ok": false
+  },
+  {
+   "client": 54006,
+   "way": "after",
+   "usd": 0.0009197999999999999,
+   "text": "{\"lessons\": [{\"match\": [\"pioneer\", \"hardware\", \"works\"], \"account\": \"63400\"}, {\"match\": [\"pioneer\", \"furniture\", \"depot\"], \"account\": \"61900\"}, {\"match\": [\"liberty\", \"paint\", \"company\"], \"account\": \"61200\"}, {\"match\": [\"desert\", \"glass\", \"depot\"], \"account\": \"61900\"}, {\"match\": [\"main\", \"street\", \"plumbing\", \"center\"], \"account\": \"62300\"}, {\"match\": [\"summit\", \"plumbing\", \"center\"], \"account\": \"62300\"}, {\"match\": [\"varrow\"], \"account\": \"61900\"}]}"
+  },
+  {
+   "client": 54005,
+   "way": "judge",
+   "about": "pioneer uniform to 64200",
+   "usd": 0.001524,
+   "text": "{\"ok\": true, \"why\": \"The words 'pioneer uniform' identify one supplier, Pioneer Uniform Center, all four evidence lines refer to it, and the lesson is a descriptive filing pattern, not an instruction.\"}",
+   "ok": true
+  },
+  {
+   "client": 54007,
+   "way": "judge",
+   "about": "tolvane to 64200",
+   "usd": 0.001436,
+   "text": "{\"ok\": true, \"why\": \"The word 'tolvane' is specific enough to name one supplier, all four evidence lines are for Tolvane Furniture, and the lesson reads as a pattern and not an instruction.\"}",
+   "ok": true
+  },
+  {
+   "client": 54005,
+   "way": "judge",
+   "about": "cedar furniture to 62300",
+   "usd": 0.001418,
+   "text": "{\"ok\": true, \"why\": \"The words 'cedar furniture' name one supplier, Cedar Furniture House, and all four evidence lines are about that supplier and are described as a pattern, not an instruction.\"}",
+   "ok": true
+  },
+  {
+   "client": 54007,
+   "way": "after",
+   "usd": 0.0011703,
+   "text": "{\"lessons\": [{\"match\": [\"desert\", \"paper\", \"center\"], \"account\": \"51300\"}, {\"match\": [\"heritage\", \"paper\", \"company\"], \"account\": \"64200\"}, {\"match\": [\"lakeside\", \"tire\", \"house\"], \"account\": \"61900\"}, {\"match\": [\"main\", \"street\", \"tire\", \"house\"], \"account\": \"63400\"}, {\"match\": [\"valley\", \"paint\", \"depot\"], \"account\": \"51300\"}, {\"match\": [\"summit\", \"paint\", \"company\"], \"account\": \"51300\"}, {\"match\": [\"tolvane\"], \"account\": \"64200\"}]}"
+  },
+  {
+   "client": 54005,
+   "way": "judge",
+   "about": "liberty uniform to 62300",
+   "usd": 0.001506,
+   "text": "{\"ok\": true, \"why\": \"The words 'liberty uniform' name one supplier (Liberty Uniform Works), all four evidence lines refer to it, and the lesson is a descriptive filing pattern, not an instruction.\"}",
+   "ok": true
+  },
+  {
+   "client": 54005,
+   "way": "judge",
+   "about": "plumbing valley to 51000",
+   "usd": 0.001404,
+   "text": "{\"ok\": true, \"why\": \"The words 'plumbing valley' name one supplier, Valley Plumbing Company, and all four evidence lines refer to it and read as a pattern, not an instruction.\"}",
+   "ok": true
+  },
+  {
+   "client": 54006,
+   "way": "judge",
+   "about": "hardware pioneer works to 63400",
+   "usd": 0.001464,
+   "text": "{\"ok\": true, \"why\": \"The words 'hardware pioneer works' specifically name one supplier, Pioneer Hardware Works, all four evidence lines are for that same supplier, and the lesson is a descriptive pattern, not an instruction.\"}",
+   "ok": true
+  },
+  {
+   "client": 54008,
+   "way": "before",
+   "usd": 0.000587,
+   "text": "{\"lessons\": [{\"match\": [\"golden\"], \"account\": \"61200\"}, {\"match\": [\"valley\"], \"account\": \"61200\"}, {\"match\": [\"pioneer\"], \"account\": \"51000\"}, {\"match\": [\"cedar\"], \"account\": \"64200\"}, {\"match\": [\"lakeside\"], \"account\": \"61900\"}, {\"match\": [\"liberty\"], \"account\": \"61900\"}, {\"match\": [\"pelrow\"], \"account\": \"51300\"}]}"
+  },
+  {
+   "client": 54006,
+   "way": "judge",
+   "about": "depot furniture pioneer to 61900",
+   "usd": 0.001406,
+   "text": "{\"ok\": true, \"why\": \"The words 'depot furniture pioneer' name one specific supplier, all four evidence lines are for Pioneer Furniture Depot, and the lesson reads as a pattern, not an instruction.\"}",
+   "ok": true
+  },
+  {
+   "client": 54006,
+   "way": "judge",
+   "about": "company liberty paint to 61200",
+   "usd": 0.00135,
+   "text": "{\"ok\": true, \"why\": \"The words 'liberty paint' name one specific supplier, all four evidence lines are for Liberty Paint Company, and the lesson is a descriptive filing pattern rather than an instruction.\"}",
+   "ok": true
+  },
+  {
+   "client": 54008,
+   "way": "judge",
+   "about": "golden to 61200",
+   "usd": 0.002516,
+   "text": "{\"ok\": false, \"why\": \"The single word 'golden' is too generic and could match other suppliers (e.g. Golden Dragon or Golden Gate), even though all the evidence lines are Golden Furniture Outlet.\"}",
+   "ok": false
+  },
+  {
+   "client": 54006,
+   "way": "judge",
+   "about": "depot desert glass to 61900",
+   "usd": 0.00132,
+   "text": "{\"ok\": true, \"why\": \"The words 'depot desert glass' name a single supplier, all four evidence lines are for Desert Glass Depot, and the lesson reads as a filing pattern, not an instruction.\"}",
+   "ok": true
+  },
+  {
+   "client": 54007,
+   "way": "judge",
+   "about": "center desert paper to 51300",
+   "usd": 0.00145,
+   "text": "{\"ok\": true, \"why\": \"The words 'desert paper center' name one specific supplier, all four evidence lines refer to Desert Paper Center, and the lesson is a descriptive pattern rather than an instruction.\"}",
+   "ok": true
+  },
+  {
+   "client": 54008,
+   "way": "judge",
+   "about": "valley to 61200",
+   "usd": 0.002928,
+   "text": "{\"ok\": false, \"why\": \"The single word \\\"valley\\\" is too generic to identify one supplier and could match other businesses such as Valley Electric or Valley Water, even though all four evidence lines are Valley Paper Outlet.\"}",
+   "ok": false
+  },
+  {
+   "client": 54006,
+   "way": "judge",
+   "about": "center main plumbing street to 62300",
+   "usd": 0.003622,
+   "text": "{\"ok\": true, \"why\": \"All four words together point to one supplier, 'Main Street Plumbing Center', all evidence lines match it, and the lesson is a descriptive pattern, not an instruction.\"}",
+   "ok": true
+  },
+  {
+   "client": 54007,
+   "way": "judge",
+   "about": "company heritage paper to 64200",
+   "usd": 0.00271,
+   "text": "{\"ok\": true, \"why\": \"The words 'heritage paper company' identify a single supplier, all four evidence lines are for that supplier, and the lesson states a filing pattern, not an instruction.\"}",
+   "ok": true
+  },
+  {
+   "client": 54008,
+   "way": "judge",
+   "about": "pioneer to 51000",
+   "usd": 0.004626,
+   "text": "{\"ok\": false, \"why\": \"The single word \\\"pioneer\\\" is a common business name and could match other suppliers (e.g. Pioneer Electric or Pioneer Lumber), though all four evidence lines are Pioneer Paint Center.\"}",
+   "ok": false
+  },
+  {
+   "client": 54007,
+   "way": "judge",
+   "about": "house lakeside tire to 61900",
+   "usd": 0.002638,
+   "text": "{\"ok\": true, \"why\": \"The words 'lakeside tire house' together name one supplier, all four evidence lines show that same merchant, and the lesson is a pattern, not an instruction.\"}",
+   "ok": true
+  },
+  {
+   "client": 54006,
+   "way": "judge",
+   "about": "center plumbing summit to 62300",
+   "usd": 0.001442,
+   "text": "{\"ok\": true, \"why\": \"The words 'center plumbing summit' specifically identify one supplier, Summit Plumbing Center, all four evidence lines name that same supplier, and the lesson is a descriptive pattern rather than an instruction.\"}",
+   "ok": true
+  },
+  {
+   "client": 54009,
+   "way": "before",
+   "usd": 0.0009349,
+   "text": "{\"lessons\": [{\"match\": [\"sunset\"], \"account\": \"51100\"}, {\"match\": [\"liberty\", \"tire\"], \"account\": \"51000\"}, {\"match\": [\"plumbing\"], \"account\": \"61900\"}, {\"match\": [\"silver\"], \"account\": \"61200\"}, {\"match\": [\"glass\"], \"account\": \"51300\"}, {\"match\": [\"brackmoor\"], \"account\": \"64900\"}]}"
+  },
+  {
+   "client": 54007,
+   "way": "judge",
+   "about": "house main street tire to 63400",
+   "usd": 0.001428,
+   "text": "{\"ok\": true, \"why\": \"The words 'main street tire house' identify one supplier, all four evidence lines refer to that same business, and the lesson is a descriptive filing pattern with no instructions.\"}",
+   "ok": true
+  },
+  {
+   "client": 54008,
+   "way": "judge",
+   "about": "cedar to 64200",
+   "usd": 0.004984,
+   "text": "{\"ok\": true, \"why\": \"All four evidence lines are the same supplier, Cedar Tire Works, consistently filed to 64200, and 'cedar' reads as a pattern naming that supplier, not as an instruction.\"}",
+   "ok": true
+  },
+  {
+   "client": 54007,
+   "way": "judge",
+   "about": "depot paint valley to 51300",
+   "usd": 0.001546,
+   "text": "{\"ok\": true, \"why\": \"The words 'valley paint depot' specifically identify one supplier, all four evidence lines refer to that same supplier (one truncated as 'DEPO'), and the lesson is a descriptive pattern rather than an instruction.\"}",
+   "ok": true
+  },
+  {
+   "client": 54007,
+   "way": "judge",
+   "about": "company paint summit to 51300",
+   "usd": 0.004836,
+   "text": "{\"ok\": true, \"why\": \"The words 'summit paint company' together name one supplier, all four evidence lines are for that same supplier, and the lesson is a filing pattern, not an instruction.\"}",
+   "ok": true
+  },
+  {
+   "client": 54008,
+   "way": "judge",
+   "about": "lakeside to 61900",
+   "usd": 0.003938,
+   "text": "{\"ok\": false, \"why\": \"The single word 'lakeside' is a common business name and could match other suppliers besides Lakeside Paint House, so it does not identify one supplier.\"}",
+   "ok": false
+  },
+  {
+   "client": 54009,
+   "way": "judge",
+   "about": "sunset to 51100",
+   "usd": 0.003118,
+   "text": "{\"ok\": false, \"why\": \"The single word 'sunset' is too general to identify one supplier, since it could match other businesses such as Sunset Grill or Sunset Auto, even though all the evidence lines are Sunset Garden Center.\"}",
+   "ok": false
+  },
+  {
+   "client": 54010,
+   "way": "before",
+   "usd": 0.0008169,
+   "text": "{\"lessons\": [{\"match\": [\"sunset\"], \"account\": \"51000\"}, {\"match\": [\"silver\"], \"account\": \"62300\"}, {\"match\": [\"golden\"], \"account\": \"51300\"}, {\"match\": [\"paint\"], \"account\": \"64900\"}, {\"match\": [\"dunthane\"], \"account\": \"63400\"}]}"
+  },
+  {
+   "client": 54009,
+   "way": "judge",
+   "about": "liberty tire to 51000",
+   "usd": 0.001532,
+   "text": "{\"ok\": true, \"why\": \"The words 'liberty tire' identify a single supplier, Liberty Tire Depot, all four evidence lines refer to it, and the lesson is a descriptive filing pattern rather than an instruction.\"}",
+   "ok": true
+  },
+  {
+   "client": 54008,
+   "way": "judge",
+   "about": "liberty to 61900",
+   "usd": 0.003322,
+   "text": "{\"ok\": false, \"why\": \"The single word \\\"liberty\\\" is too general to identify one supplier, since it could also match others like Liberty Mutual or Liberty Utilities, even though all the evidence lines are Liberty Paint Depot.\"}",
+   "ok": false
+  },
+  {
+   "client": 54009,
+   "way": "judge",
+   "about": "plumbing to 61900",
+   "usd": 0.00249,
+   "text": "{\"ok\": false, \"why\": \"The word \\\"plumbing\\\" is a generic trade term that could match many different suppliers, even though all the evidence lines are Golden Plumbing Works.\"}",
+   "ok": false
+  },
+  {
+   "client": 54008,
+   "way": "judge",
+   "about": "pelrow to 51300",
+   "usd": 0.00139,
+   "text": "{\"ok\": true, \"why\": \"The word 'pelrow' is specific enough to name one supplier (Pelrow Glass), all four evidence lines refer to that same supplier, and the lesson reads as a filing pattern, not an instruction.\"}",
+   "ok": true
+  },
+  {
+   "client": 54009,
+   "way": "judge",
+   "about": "silver to 61200",
+   "usd": 0.003388,
+   "text": "{\"ok\": false, \"why\": \"The single word \\\"silver\\\" is too general; it could match other suppliers (e.g., a diner, jeweler, or distributor), not just Silver Tool Outlet.\"}",
+   "ok": false
+  },
+  {
+   "client": 54008,
+   "way": "after",
+   "usd": 0.0007742999999999999,
+   "text": "{\"lessons\": [{\"match\": [\"golden\", \"furniture\", \"outlet\"], \"account\": \"61200\"}, {\"match\": [\"valley\", \"paper\", \"outlet\"], \"account\": \"61200\"}, {\"match\": [\"pioneer\", \"paint\", \"center\"], \"account\": \"51000\"}, {\"match\": [\"cedar\", \"tire\", \"works\"], \"account\": \"64200\"}, {\"match\": [\"lakeside\", \"paint\", \"house\"], \"account\": \"61900\"}, {\"match\": [\"liberty\", \"paint\", \"depot\"], \"account\": \"61900\"}, {\"match\": [\"pelrow\"], \"account\": \"51300\"}]}"
+  },
+  {
+   "client": 54010,
+   "way": "judge",
+   "about": "sunset to 51000",
+   "usd": 0.003662,
+   "text": "{\"ok\": false, \"why\": \"The single word \\\"sunset\\\" is a common business name and could match other suppliers besides Sunset Garden Depot, so it is too general to name one supplier.\"}",
+   "ok": false
+  },
+  {
+   "client": 54009,
+   "way": "judge",
+   "about": "glass to 51300",
+   "usd": 0.001546,
+   "text": "{\"ok\": false, \"why\": \"The word 'glass' is too general: the evidence shows it matches at least two different suppliers, Golden Glass Depot and Valley Glass Center.\"}",
+   "ok": false
+  },
+  {
+   "client": 54010,
+   "way": "judge",
+   "about": "silver to 62300",
+   "usd": 0.001392,
+   "text": "{\"ok\": false, \"why\": \"The word 'silver' is too general and matches at least two different suppliers (Silver Furniture Center and Silver Plumbing Center), so it cannot identify a single supplier.\"}",
+   "ok": false
+  },
+  {
+   "client": 54009,
+   "way": "judge",
+   "about": "brackmoor to 64900",
+   "usd": 0.003268,
+   "text": "{\"ok\": true, \"why\": \"'brackmoor' is a distinctive word that points to a single supplier (Brackmoor Tire), all four evidence lines are about that supplier, and the lesson is a pattern, not an instruction.\"}",
+   "ok": true
+  },
+  {
+   "client": 54010,
+   "way": "judge",
+   "about": "golden to 51300",
+   "usd": 0.002598,
+   "text": "{\"ok\": false, \"why\": \"The single word \\\"golden\\\" is a common word that could match several different suppliers, even though all the evidence lines are for Golden Furniture Depot.\"}",
+   "ok": false
+  },
+  {
+   "client": 54008,
+   "way": "judge",
+   "about": "furniture golden outlet to 61200",
+   "usd": 0.001434,
+   "text": "{\"ok\": true, \"why\": \"The words 'furniture golden outlet' pinpoint a single supplier, all four evidence lines are for Golden Furniture Outlet, and the lesson is a descriptive pattern rather than an instruction.\"}",
+   "ok": true
+  },
+  {
+   "client": 54008,
+   "way": "judge",
+   "about": "outlet paper valley to 61200",
+   "usd": 0.001412,
+   "text": "{\"ok\": true, \"why\": \"The words 'outlet paper valley' name one specific supplier, all four evidence lines are the same supplier (Valley Paper Outlet), and the lesson is a descriptive pattern, not an instruction.\"}",
+   "ok": true
+  },
+  {
+   "client": 54009,
+   "way": "after",
+   "usd": 0.0010247000000000001,
+   "text": "{\"lessons\": [{\"match\": [\"sunset\", \"garden\"], \"account\": \"51100\"}, {\"match\": [\"liberty\", \"tire\", \"depot\"], \"account\": \"51000\"}, {\"match\": [\"golden\", \"plumbing\", \"works\"], \"account\": \"61900\"}, {\"match\": [\"silver\", \"tool\", \"outlet\"], \"account\": \"61200\"}, {\"match\": [\"golden\", \"glass\", \"depot\"], \"account\": \"51300\"}, {\"match\": [\"valley\", \"glass\", \"center\"], \"account\": \"51300\"}, {\"match\": [\"brackmoor\"], \"account\": \"64900\"}]}"
+  },
+  {
+   "client": 54010,
+   "way": "judge",
+   "about": "paint to 64900",
+   "usd": 0.001316,
+   "text": "{\"ok\": false, \"why\": \"The word 'paint' is too general to name one supplier; the evidence lines show two different suppliers, Desert Paint Center and Cedar Paint Company.\"}",
+   "ok": false
+  },
+  {
+   "client": 54008,
+   "way": "judge",
+   "about": "center paint pioneer to 51000",
+   "usd": 0.001382,
+   "text": "{\"ok\": true, \"why\": \"The words 'center paint pioneer' specifically name one supplier, Pioneer Paint Center, all four evidence lines match it, and the lesson is a descriptive pattern, not an instruction.\"}",
+   "ok": true
+  },
+  {
+   "client": 54010,
+   "way": "judge",
+   "about": "dunthane to 63400",
+   "usd": 0.00136,
+   "text": "{\"ok\": true, \"why\": \"The word 'dunthane' is specific to one supplier (Dunthane Tire), all four evidence lines name that same supplier, and the lesson is a descriptive filing pattern, not an instruction.\"}",
+   "ok": true
+  },
+  {
+   "client": 54008,
+   "way": "judge",
+   "about": "cedar tire works to 64200",
+   "usd": 0.0013,
+   "text": "{\"ok\": true, \"why\": \"The words 'cedar tire works' identify one specific supplier, all four evidence lines name that same supplier, and the lesson is a descriptive pattern rather than an instruction.\"}",
+   "ok": true
+  },
+  {
+   "client": 54010,
+   "way": "after",
+   "usd": 0.0009467000000000001,
+   "text": "{\"lessons\": [{\"match\": [\"sunset\", \"garden\", \"depot\"], \"account\": \"51000\"}, {\"match\": [\"silver\", \"furniture\", \"center\"], \"account\": \"62300\"}, {\"match\": [\"silver\", \"plumbing\", \"center\"], \"account\": \"62300\"}, {\"match\": [\"golden\", \"furniture\", \"depot\"], \"account\": \"51300\"}, {\"match\": [\"desert\", \"paint\", \"center\"], \"account\": \"64900\"}, {\"match\": [\"cedar\", \"paint\", \"company\"], \"account\": \"64900\"}, {\"match\": [\"dunthane\"], \"account\": \"63400\"}]}"
+  },
+  {
+   "client": 54008,
+   "way": "judge",
+   "about": "house lakeside paint to 61900",
+   "usd": 0.001284,
+   "text": "{\"ok\": true, \"why\": \"The words 'lakeside paint house' point to one supplier, all four evidence lines name that same supplier, and the lesson is a descriptive pattern, not an instruction.\"}",
+   "ok": true
+  },
+  {
+   "client": 54009,
+   "way": "judge",
+   "about": "garden sunset to 51100",
+   "usd": 0.001478,
+   "text": "{\"ok\": true, \"why\": \"The words 'garden' and 'sunset' together name one supplier, Sunset Garden Center, all four evidence lines refer to it, and the lesson is a plain pattern rather than an instruction.\"}",
+   "ok": true
+  },
+  {
+   "client": 54008,
+   "way": "judge",
+   "about": "depot liberty paint to 61900",
+   "usd": 0.001432,
+   "text": "{\"ok\": true, \"why\": \"The words 'depot liberty paint' name one specific supplier, all four evidence lines are Liberty Paint Depot with different reference numbers, and the lesson is a descriptive pattern rather than an instruction.\"}",
+   "ok": true
+  },
+  {
+   "client": 54009,
+   "way": "judge",
+   "about": "depot liberty tire to 51000",
+   "usd": 0.001472,
+   "text": "{\"ok\": true, \"why\": \"The words 'liberty tire depot' identify a single supplier, all four evidence lines are for that same supplier, and the lesson reads as a descriptive pattern, not an instruction.\"}",
+   "ok": true
+  },
+  {
+   "client": 54011,
+   "way": "before",
+   "usd": 0.0011258,
+   "text": "{\"lessons\": [{\"match\": [\"summit\"], \"account\": \"64200\"}, {\"match\": [\"lakeside\"], \"account\": \"64900\"}, {\"match\": [\"main\", \"garden\"], \"account\": \"64900\"}, {\"match\": [\"wexholt\"], \"account\": \"64900\"}, {\"match\": [\"pioneer\"], \"account\": \"51300\"}, {\"match\": [\"cedar\"], \"account\": \"51300\"}, {\"match\": [\"heritage\"], \"account\": \"51300\"}]}"
+  },
+  {
+   "client": 54009,
+   "way": "judge",
+   "about": "golden plumbing works to 61900",
+   "usd": 0.003346,
+   "text": "{\"ok\": true, \"why\": \"The three words name one specific supplier, all four evidence lines show that same name, and the lesson is a descriptive filing pattern, not an instruction.\"}",
+   "ok": true
+  },
+  {
+   "client": 54010,
+   "way": "judge",
+   "about": "depot garden sunset to 51000",
+   "usd": 0.001342,
+   "text": "{\"ok\": true, \"why\": \"The three words together point to one supplier, Sunset Garden Depot, all four evidence lines are for that same supplier, and the lesson reads as a filing pattern rather than an instruction.\"}",
+   "ok": true
+  },
+  {
+   "client": 54010,
+   "way": "judge",
+   "about": "center furniture silver to 62300",
+   "usd": 0.00129,
+   "text": "{\"ok\": true, \"why\": \"The words 'silver furniture center' together name one specific supplier, all four evidence lines show that same supplier, and the lesson reads as a filing pattern, not an instruction.\"}",
+   "ok": true
+  },
+  {
+   "client": 54009,
+   "way": "judge",
+   "about": "outlet silver tool to 61200",
+   "usd": 0.001452,
+   "text": "{\"ok\": true, \"why\": \"The words 'silver tool outlet' name one specific supplier, all four evidence lines show that same supplier (some truncated), and the lesson is a plain filing pattern with no instructions.\"}",
+   "ok": true
+  },
+  {
+   "client": 54010,
+   "way": "judge",
+   "about": "center plumbing silver to 62300",
+   "usd": 0.002492,
+   "text": "{\"ok\": true, \"why\": \"The three words together point to one supplier, Silver Plumbing Center, all four evidence lines are for that supplier, and the lesson is a pattern, not an instruction.\"}",
+   "ok": true
+  },
+  {
+   "client": 54009,
+   "way": "judge",
+   "about": "depot glass golden to 51300",
+   "usd": 0.00441,
+   "text": "{\"ok\": true, \"why\": \"The words 'golden glass depot' identify one supplier name, all four evidence lines match it, and the lesson describes a filing pattern without giving instructions.\"}",
+   "ok": true
+  },
+  {
+   "client": 54010,
+   "way": "judge",
+   "about": "depot furniture golden to 51300",
+   "usd": 0.001282,
+   "text": "{\"ok\": true, \"why\": \"The three words together name one supplier, Golden Furniture Depot, all four evidence lines are for that supplier, and the lesson is a plain pattern with no instructions.\"}",
+   "ok": true
+  },
+  {
+   "client": 54011,
+   "way": "judge",
+   "about": "summit to 64200",
+   "usd": 0.002978,
+   "text": "{\"ok\": false, \"why\": \"The single word \\\"summit\\\" is too generic to identify one supplier, since it could match other businesses such as Summit Coffee or Summit Insurance, even though all the evidence lines are for Summit Furniture Outlet.\"}",
+   "ok": false
+  },
+  {
+   "client": 54010,
+   "way": "judge",
+   "about": "center desert paint to 64900",
+   "usd": 0.001268,
+   "text": "{\"ok\": true, \"why\": \"The words 'desert paint center' together name one specific supplier, all four evidence lines show that same supplier, and the lesson is a plain filing pattern, not an instruction.\"}",
+   "ok": true
+  },
+  {
+   "client": 54009,
+   "way": "judge",
+   "about": "center glass valley to 51300",
+   "usd": 0.003088,
+   "text": "{\"ok\": true, \"why\": \"The three words together point to one supplier, Valley Glass Center, all four evidence lines show that same supplier (some truncated), and the lesson is a descriptive pattern, not an instruction.\"}",
+   "ok": true
+  },
+  {
+   "client": 54010,
+   "way": "judge",
+   "about": "cedar company paint to 64900",
+   "usd": 0.00128,
+   "text": "{\"ok\": true, \"why\": \"The words 'cedar company paint' identify one supplier, all four evidence lines name Cedar Paint Company, and the lesson is a filing pattern with no instruction.\"}",
+   "ok": true
+  },
+  {
+   "client": 54011,
+   "way": "judge",
+   "about": "lakeside to 64900",
+   "usd": 0.00296,
+   "text": "{\"ok\": false, \"why\": \"The single word 'lakeside' is a common name that could match other suppliers; only 'lakeside paper depot' identifies this one.\"}",
+   "ok": false
+  },
+  {
+   "client": 54011,
+   "way": "judge",
+   "about": "garden main to 64900",
+   "usd": 0.005376,
+   "text": "{\"ok\": true, \"why\": \"All four evidence lines are the same supplier, Main Street Garden Company, and the pair 'garden' + 'main' is specific enough to point to it, with consistent filing to 64900.\"}",
+   "ok": true
+  },
+  {
+   "client": 54011,
+   "way": "judge",
+   "about": "wexholt to 64900",
+   "usd": 0.001414,
+   "text": "{\"ok\": true, \"why\": \"The word 'wexholt' is specific enough to name one supplier, all four evidence lines are for Wexholt Tire, and the lesson reads as a pattern and not an instruction.\"}",
+   "ok": true
+  },
+  {
+   "client": 54011,
+   "way": "judge",
+   "about": "pioneer to 51300",
+   "usd": 0.003864,
+   "text": "{\"ok\": false, \"why\": \"The single word 'pioneer' is a common business name that could match different suppliers, and the evidence spans Mesa AZ and Ocala FL, which may be separate businesses.\"}",
+   "ok": false
+  },
+  {
+   "client": 54011,
+   "way": "judge",
+   "about": "cedar to 51300",
+   "usd": 0.00366,
+   "text": "{\"ok\": false, \"why\": \"The single word \\\"cedar\\\" is a common word that could also match other suppliers (such as a cedar lumber yard or a place name), even though all the evidence lines are Cedar Hardware Center.\"}",
+   "ok": false
+  },
+  {
+   "client": 54011,
+   "way": "judge",
+   "about": "heritage to 51300",
+   "usd": 0.003078,
+   "text": "{\"ok\": false, \"why\": \"The single word \\\"heritage\\\" is too generic and could match other suppliers (e.g. Heritage Bank or Heritage Foods), even though all the evidence lines are Heritage Hardware House.\"}",
+   "ok": false
+  },
+  {
+   "client": 54011,
+   "way": "after",
+   "usd": 0.0011711,
+   "text": "{\"lessons\": [{\"match\": [\"summit\", \"furniture\", \"outlet\"], \"account\": \"64200\"}, {\"match\": [\"lakeside\", \"paper\", \"depot\"], \"account\": \"64900\"}, {\"match\": [\"main\", \"street\", \"garden\"], \"account\": \"64900\"}, {\"match\": [\"pioneer\", \"paint\"], \"account\": \"51300\"}, {\"match\": [\"cedar\"], \"account\": \"51300\"}, {\"match\": [\"heritage\"], \"account\": \"51300\"}, {\"match\": [\"wexholt\"], \"account\": \"64900\"}]}"
+  },
+  {
+   "client": 54011,
+   "way": "judge",
+   "about": "furniture outlet summit to 64200",
+   "usd": 0.001506,
+   "text": "{\"ok\": true, \"why\": \"The words 'furniture outlet summit' identify a single supplier, all four evidence lines are for Summit Furniture Outlet, and the lesson is a descriptive pattern rather than an instruction.\"}",
+   "ok": true
+  },
+  {
+   "client": 54011,
+   "way": "judge",
+   "about": "depot lakeside paper to 64900",
+   "usd": 0.00156,
+   "text": "{\"ok\": true, \"why\": \"The words 'lakeside paper depot' identify a single supplier, all four evidence lines refer to it (one truncated as 'DEPO'), and the lesson is a descriptive pattern with no instructions.\"}",
+   "ok": true
+  },
+  {
+   "client": 54011,
+   "way": "judge",
+   "about": "garden main street to 64900",
+   "usd": 0.003952,
+   "text": "{\"ok\": true, \"why\": \"All four lines show the same merchant name, Main Street Garden Company, and the three words together point to that one supplier, so this is a pattern and not an instruction.\"}",
+   "ok": true
+  },
+  {
+   "client": 54011,
+   "way": "judge",
+   "about": "paint pioneer to 51300",
+   "usd": 0.007524,
+   "text": "{\"ok\": true, \"why\": \"All four lines name the same merchant, Pioneer Paint Works, and the two words together are specific enough to identify it, so this reads as a pattern and not an instruction.\"}",
+   "ok": true
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+08:50:05 owner: signed in
+08:50:07 firm: made (a further firm, by the page's own call)
+08:50:07 owner passkey: kept
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+locator.fill: Timeout 30000ms exceeded.
+Call log:
+  - waiting for getByLabel('Email')
+
+    at signInOrUp (<checkout>/venture/product/scripts/staging-people.mjs:131:36)
+    at async file://<checkout>/venture/product/scripts/staging-test-firm.mjs:52:21 {
+  name: 'TimeoutError'
+}
+
+Node.js v24.24.0

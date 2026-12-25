@@ -1,0 +1,11 @@
+# Step 44: the counting tool's golden set. It asks no model, needs no key and costs nothing:
+#   npx promptfoo eval -c evals/count-filings/promptfooconfig.yaml --no-cache
+description: The counting tool on the two made-up clients of step 43's trial, with the answers written down first
+prompts: ["{{client}} {{words}}"]
+providers: [{ id: "file://provider.ts", label: "count_filings, plain code" }]
+tests: file://cases.ts
+evaluateOptions: { cache: false, repeat: 2 }
+sharing: false
+
+# Assumed by Claude:
+# - None.

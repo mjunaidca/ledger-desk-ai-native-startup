@@ -8,7 +8,7 @@ import { expect, it } from "vitest";
 import { testEmbedder } from "../../src/search/embed";
 import { runDream } from "../../src/learning/dream";
 import { runGate } from "../../src/learning/gate";
-import { approveLesson } from "../../src/learning/approve";
+import { approveLesson } from "../../test/learning/as-person";
 import { findLessons, suggest } from "../../src/learning/memory";
 import { matches } from "../../src/learning/words";
 import { testClean } from "../../test/privacy/kit";
@@ -36,7 +36,7 @@ it("two made-up firms, one dream and one gate each", async () => {
       for (const id of dreamt.candidates) {
         const report = await runGate({ sql: w.sql, clean: testClean, judge: async (p) => { const r = await call(judge, p, '{"ok": true, "why": "Dry run."}'); return { model: judge, text: r.text, costMicros: micros(r.cost) }; } }, books, id, "two-firm-run");
         const [c] = await w.q("SELECT lesson, match_words, to_account FROM lesson_candidates WHERE candidate_id = $1::uuid", [id]);
-        if (report.result === "passed") await approveLesson({ sql: w.sql, approver: w.approver, clean: testClean, embedder: testEmbedder() }, books, { candidateId: id, by: `rev-${books.firmId}` });
+        if (report.result === "passed") await approveLesson({ sql: w.sql, clean: testClean, embedder: testEmbedder() }, books, { candidateId: id, by: `rev-${books.firmId}` });
         lessons.push({ ...c, gate: report });
       }
       const [spent] = await w.q("SELECT (SELECT coalesce(sum(cost_micros), 0) FROM dreams WHERE firm_id = $1)::text AS dream, (SELECT coalesce(sum(cost_micros), 0) FROM lesson_gate_reports WHERE firm_id = $1)::text AS gate", [books.firmId]);
@@ -47,7 +47,7 @@ it("two made-up firms, one dream and one gate each", async () => {
     for (const [m, books] of [[ROOFER, A], [FLORIST, B]] as const) {
       const other = ALL.find((x) => x !== m)!;
       for (const c of other.heldOut) {
-        const said = suggest(await findLessons({ sql: w.sql.ledger, embedder: testEmbedder() }, books, c.words), c.words);
+        const said = suggest(await findLessons({ sql: w.sql.ledger, embedder: testEmbedder() }, books, c.words, null), c.words);
         const own = m.finds.find((f) => f.about === c.about)?.account ?? null;
         crossed.push({ asked: m.name, line: c.words, said: said?.account ?? null, own });
         expect(said === null || said.account === own, `${m.name}: ${c.words}`).toBe(true);
@@ -60,7 +60,7 @@ it("two made-up firms, one dream and one gate each", async () => {
       expect(approved.length, `${m.name}: no lesson was approved`).toBeGreaterThan(0);
       for (const l of approved) {
         const c = m.heldOut.find((x) => x.expected === l.to_account && matches(x.words, l.match_words))!;
-        const said = suggest(await findLessons({ sql: w.sql.ledger, embedder: testEmbedder() }, books, c.words), c.words);
+        const said = suggest(await findLessons({ sql: w.sql.ledger, embedder: testEmbedder() }, books, c.words, null), c.words);
         ownFound.push({ asked: m.name, line: c.words, said: said?.account ?? null });
         expect(said?.account, `${m.name}: ${c.words}`).toBe(l.to_account);
       }

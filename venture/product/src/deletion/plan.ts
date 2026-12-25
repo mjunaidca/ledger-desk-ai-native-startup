@@ -93,6 +93,17 @@ export const CONTENT_STAGE: Record<string, Action> = {
   lesson_gate_reports: "delete",
   lesson_asks: "delete",
   memory: "delete",
+  // Step 44: which lessons the firm's jobs got, how its releases went, and what its learning cost.
+  learning_settings: "delete",
+  releases: "delete",
+  release_lessons: "delete",
+  release_checks: "delete",
+  release_events: "delete",
+  release_jobs: "delete",
+  release_critical: "delete",
+  lesson_signoff_uses: "delete",
+  lesson_signoffs: "delete",
+  learning_spend: "delete",
   // Step 33: who did what, and the owner's access lists: person IDs, client IDs and times, no names and no figures. Kept
   // with the approval proof and deleted with it, 30 days later.
   activity_log: "keep",

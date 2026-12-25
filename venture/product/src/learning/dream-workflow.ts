@@ -8,9 +8,10 @@ import { recordsOver } from "../db/records-connection";
 import { MODEL_REGISTRY } from "../platform/models";
 import { cleaner } from "../privacy/clean";
 import { filterFrom, hasFilter } from "../privacy/filter";
+import { learningBudget, mayDreamNow, somethingNew } from "./budget";
 import { runDream } from "./dream";
 import { runGate } from "./gate";
-import { learningModel } from "./model";
+import { learningModel, OverLearningBudget } from "./model";
 import { dreamIdFor, type DreamWeek } from "./nightly";
 import { learnThisWeek, waitingForGate } from "./week";
 
@@ -24,16 +25,25 @@ export class Dream extends WorkflowEntrypoint<Env, DreamWeek> {
     const { AI: ai, AI_GATEWAY: gateway, ANTHROPIC_API_KEY: key, RECORDS_DB: db } = this.env;
     if (!db || !ai || !gateway || !key || this.env.MONTH_MODEL !== "live" || !hasFilter(this.env)) throw new NonRetryableError("The records, the gateway, the model or the privacy filter is not set up.");
     const co = this.env.COORDINATOR.get(this.env.COORDINATOR.idFromName(`firm:${firmId}`));
-    const ask = learningModel({ ai: ai as unknown as AiBinding, gateway, key, spend: { mayStart: () => co.mayStart(), recordUsage: (f, u) => co.recordUsage(f, u) }, registry: MODEL_REGISTRY, now: () => new Date() });
     const withRecords = async <T>(use: (sql: ReturnType<typeof recordsOver>) => Promise<T>): Promise<T> => {
       const sql = recordsOver(db.connectionString);
       try { return await use(sql); } finally { await sql.close(); }
     };
+    // Each call opens its own connection: a reservation must be kept even when the step around it fails.
+    const budget = { reserve: (f: string, id: string, m: bigint) => withRecords((sql) => learningBudget(sql).reserve(f, id, m)), settle: (f: string, id: string, m: bigint) => withRecords((sql) => learningBudget(sql).settle(f, id, m)) };
+    const model = learningModel({ ai: ai as unknown as AiBinding, gateway, key, budget, spend: { mayStart: () => co.mayStart(), recordUsage: (f, u) => co.recordUsage(f, u) }, registry: MODEL_REGISTRY, now: () => new Date() });
+    // A budget that is spent is not a passing fault, so the step is not tried again.
+    const ask: typeof model = (...a) => model(...a).catch((e: unknown) => { throw e instanceof OverLearningBudget ? new NonRetryableError(e.message) : e; });
+    const may = await step.do("may learn", TRIES, () => withRecords((sql) => mayDreamNow(sql, firmId)));
+    if (may !== "yes") console.log(JSON.stringify({ event: "learning_stopped", firm: firmId, week, why: may }));
+    // With nothing passing no new dream starts, but a candidate still waiting for the gate gets its answer.
+    if (may === "no settings" || may === "budget spent") return;
     const clients = await step.do("clients", TRIES, () => withRecords(async (sql) => (await sql.tx<Array<{ client_id: unknown }>>(firmId, (q) => q("SELECT client_id FROM door_clients WHERE firm_id = $1 ORDER BY client_id", [firmId]) as never)).map((r) => String(r.client_id))));
     const clean = cleaner(filterFrom(this.env));
     await learnThisWeek({
-      dream: (clientId) => {
+      dream: async (clientId) => {
         const books = { firmId, clientId };
+        if (may !== "yes" || !(await step.do(`anything new ${clientId}`, TRIES, () => withRecords((sql) => somethingNew(sql, books))))) return undefined;
         return step.do(`dream ${clientId}`, TRIES, () => withRecords((sql) => runDream({ sql, ask: (p) => ask("dream", { ...books, correlationId }, p) }, books, { dreamId: `week-${week}`, now: new Date() })));
       },
       waiting: (clientId) => step.do(`waiting ${clientId}`, TRIES, () => withRecords((sql) => waitingForGate({ sql }, { firmId, clientId }))),

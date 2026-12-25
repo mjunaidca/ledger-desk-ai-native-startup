@@ -1,0 +1,752 @@
+
+> test
+> vitest run && vitest run --config vitest.native.config.ts
+
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./test/privacy/kit" without a file extension (vitest.config.ts:3:30). Add the file extension
+  - import "../../src/privacy/clean" without a file extension (test/privacy/kit.ts:2:37). Add the file extension
+  - import "./calm" without a file extension (src/privacy/clean.ts:3:22). Add the file extension
+  - import "./filter" without a file extension (src/privacy/clean.ts:4:40). Add the file extension
+  - import "./mask" without a file extension (src/privacy/clean.ts:5:45). Add the file extension
+  - import "./rules" without a file extension (src/privacy/clean.ts:6:44). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v4.1.12 /private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product
+
+uncaught exception; source = Uncaught (in promise); stack = NonRetryableError: This Workflow's ID is not its month's.
+    at MonthlyClose.run (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/monthly-close.ts:33:56)
+    at file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:595:100
+    at patchAndRunWithHandlerContext (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:264:29)
+    at Wrapper.run (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:595:46)
+uncaught exception; source = Uncaught (in promise); stack = NonRetryableError: There is no case file for this month.
+    at MonthlyClose.run (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/monthly-close.ts:44:27)
+uncaught exception; source = Uncaught (in promise); stack = Error: This coordinator belongs to another firm.
+    at FirmCoordinator.own (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:127:41)
+    at FirmCoordinator.atDesk (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:802:10)
+    at run (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:865:28)
+    at FirmCoordinator.workNow (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:871:41)
+    at FirmCoordinator.work (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:846:25)
+uncaught exception; source = Uncaught (in promise); stack = Error: This coordinator belongs to another firm.
+    at FirmCoordinator.own (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:127:41)
+    at FirmCoordinator.devWorld (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:987:10)
+    at file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: This coordinator belongs to another firm.
+    at FirmCoordinator.own (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:127:41)
+    at FirmCoordinator.atDesk (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:802:10)
+    at run (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:865:28)
+    at FirmCoordinator.workNow (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:871:41)
+    at FirmCoordinator.work (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:846:25)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+NOSENTRY SQLite alarm overdue, running despite AlarmManager mismatch; scheduledTime = 1798182605.796s; localAlarmTime = 1798182605.803s; currentTime = 1798182605.810859s; actorId = a2604d9fd606ac8b465b4945eff92aa89fdbb7848130cb1704267ef3aa8f2c50
+An RPC result was not disposed properly. One of the RPC calls you made expects you to call dispose() on the return value, but you didn't do so. You cannot rely on the garbage collector for this because it may take arbitrarily long before actually collecting unreachable objects.
+An RPC result was not disposed properly. One of the RPC calls you made expects you to call dispose() on the return value, but you didn't do so. You cannot rely on the garbage collector for this because it may take arbitrarily long before actually collecting unreachable objects.
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: the hand-over could not be written
+    at doWrapper (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2439:30)
+    at async Context.do (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2763:17)
+uncaught exception; source = Uncaught (in promise); stack = Error: the hand-over could not be written
+    at doWrapper (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2439:30)
+    at async Context.do (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2763:17)
+uncaught exception; source = Uncaught (in promise); stack = Error: NOT NULL constraint failed: usage_entries.proposal_id: SQLITE_CONSTRAINT (extended: SQLITE_CONSTRAINT_NOTNULL)
+    at /private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:454:38
+    at FirmCoordinator.recordUsage (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:438:38)
+    at file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: This coordinator belongs to another firm.
+    at FirmCoordinator.own (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:127:41)
+    at FirmCoordinator.recordUsage (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:435:10)
+    at file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = WorkflowTimeoutError: Execution timed out after 604860000ms
+    at Context.waitForEvent (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+NOSENTRY SQLite alarm overdue, running despite AlarmManager mismatch; scheduledTime = 1798182612.404s; localAlarmTime = 1798182612.41s; currentTime = 1798182612.417222s; actorId = cae6abc0860244534198b35843613c0f627d72894d5593c1b3eede89473ca721
+uncaught exception; exception = workerd/api/actor-state.c++:1268: failed: broken.outputGateBroken; jsg.Error: Aborting engine: User called restart
+stack: 105a140ff
+uncaught exception; exception = workerd/api/actor-state.c++:1268: failed: broken.outputGateBroken; jsg.Error: Aborting engine: User called restart
+stack: 105a140ff
+uncaught exception; exception = workerd/api/actor-state.c++:1268: failed: broken.outputGateBroken; jsg.Error: Aborting engine: User called restart
+stack: 105a140ff
+uncaught exception; source = Uncaught (in promise); stack = Error: The month's worker cannot do this to the books.
+    at FirmCoordinator.shared (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:998:56)
+    at file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: This coordinator belongs to another firm.
+    at FirmCoordinator.own (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:127:41)
+    at FirmCoordinator.shared (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:996:10)
+    at file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; exception = workerd/api/actor-state.c++:1268: failed: broken.outputGateBroken; jsg.Error: test: the object was killed during a post
+stack: 105a140ff
+uncaught exception; source = Uncaught (in promise); stack = Error: test: the post's step died
+    at FirmCoordinator.die (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:875:31)
+    at FirmCoordinator.dieNow (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:796:10)
+    at beforePost (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:780:57)
+    at Proxy.<anonymous> (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/worker/dev-world.ts:68:117)
+    at Object.after (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/dsor/door.ts:674:41)
+    at async run (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/dsor/door.ts:159:23)
+    at async MonthDesk.postEntries (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/work.ts:383:17)
+    at async FirmCoordinator.atDesk (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:813:14)
+    at async FirmCoordinator.work (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:846:14)
+uncaught exception; source = Uncaught (in promise); stack = Error: test: the post's step died
+    at FirmCoordinator.die (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:875:31)
+    at FirmCoordinator.dieNow (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:796:10)
+    at Object.afterPost (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:783:36)
+    at /private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/worker/dev-world.ts:64:42
+    at /private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/worker/dev-world.ts:47:19
+uncaught exception; source = Uncaught (in promise); stack = Error: the books do not answer
+    at doWrapper (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2439:30)
+    at async Context.do (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2763:17)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: the door could not be reached
+    at doWrapper (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2439:30)
+    at async Context.do (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2763:17)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: test: the post's step died
+    at FirmCoordinator.die (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:875:31)
+    at FirmCoordinator.dieNow (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:796:10)
+    at Object.afterPost (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:783:36)
+    at /private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/worker/dev-world.ts:64:42
+    at /private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/worker/dev-world.ts:47:19
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; exception = workerd/api/actor-state.c++:1268: failed: broken.outputGateBroken; jsg.Error: Aborting engine: User called restart
+stack: 105a140ff
+uncaught exception; exception = workerd/api/actor-state.c++:1268: failed: broken.outputGateBroken; jsg.Error: Aborting engine: User called restart
+stack: 105a140ff
+NOSENTRY SQLite alarm overdue, running despite AlarmManager mismatch; scheduledTime = 1798182616.335s; localAlarmTime = 1798182616.341s; currentTime = 1798182616.348637s; actorId = bef53da45c25daaeebb22a1864f473fe9a614e944c1caa2fcb55eeb00feaf927
+uncaught exception; exception = workerd/api/actor-state.c++:1268: failed: broken.outputGateBroken; jsg.Error: Aborting engine: User called restart
+stack: 105a140ff
+uncaught exception; exception = workerd/api/actor-state.c++:1268: failed: broken.outputGateBroken; jsg.Error: Aborting engine: User called restart
+stack: 105a140ff
+An RPC result was not disposed properly. One of the RPC calls you made expects you to call dispose() on the return value, but you didn't do so. You cannot rely on the garbage collector for this because it may take arbitrarily long before actually collecting unreachable objects.
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: test: the post's step died
+    at FirmCoordinator.die (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:875:31)
+    at FirmCoordinator.dieNow (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:796:10)
+    at beforePost (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:780:57)
+    at Proxy.<anonymous> (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/worker/dev-world.ts:68:117)
+    at Object.after (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/dsor/door.ts:674:41)
+    at async run (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/dsor/door.ts:159:23)
+    at async MonthDesk.postEntries (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/work.ts:383:17)
+    at async FirmCoordinator.atDesk (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:813:14)
+    at async FirmCoordinator.work (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:846:14)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: test: the post's step died
+    at FirmCoordinator.die (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:875:31)
+    at FirmCoordinator.dieNow (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:796:10)
+    at beforePost (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:780:57)
+    at Proxy.<anonymous> (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/worker/dev-world.ts:68:117)
+    at Object.after (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/dsor/door.ts:674:41)
+    at async run (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/dsor/door.ts:159:23)
+    at async MonthDesk.postEntries (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/work.ts:383:17)
+    at async FirmCoordinator.atDesk (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:813:14)
+    at async FirmCoordinator.work (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:846:14)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: test: the post's step died
+    at FirmCoordinator.die (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:875:31)
+    at FirmCoordinator.dieNow (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:796:10)
+    at beforePost (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:780:57)
+    at Proxy.<anonymous> (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/worker/dev-world.ts:68:117)
+    at Object.after (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/dsor/door.ts:674:41)
+    at async run (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/dsor/door.ts:159:23)
+    at async MonthDesk.postEntries (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/work.ts:383:17)
+    at async FirmCoordinator.atDesk (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:813:14)
+    at async FirmCoordinator.work (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:846:14)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: test: the post's step died
+    at FirmCoordinator.die (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:875:31)
+    at FirmCoordinator.dieNow (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:796:10)
+    at beforePost (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:780:57)
+    at Proxy.<anonymous> (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/worker/dev-world.ts:68:117)
+    at Object.after (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/dsor/door.ts:674:41)
+    at async run (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/dsor/door.ts:159:23)
+    at async MonthDesk.postEntries (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/work.ts:383:17)
+    at async FirmCoordinator.atDesk (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:813:14)
+    at async FirmCoordinator.work (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:846:14)
+NOSENTRY SQLite alarm overdue, running despite AlarmManager mismatch; scheduledTime = 1798182618.695s; localAlarmTime = 1798182618.745s; currentTime = 1798182618.768408s; actorId = 1545c8ec1f1d1efaba51a3bd49d3d1ebc168ec98e0d512184693e0e320eb5b12
+uncaught exception; source = Uncaught (in promise); stack = Error: The check could not finish 1 of 1 months. Nothing is recorded about them.
+    at checkFirm (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/check.ts:96:25)
+    at async FirmCoordinator.checkMonths (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:681:14)
+uncaught exception; source = Uncaught (in promise); stack = WorkflowTimeoutError: Execution timed out after 604860000ms
+    at Context.waitForEvent (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+uncaught exception; source = Uncaught (in promise); stack = WorkflowTimeoutError: Execution timed out after 604860000ms
+    at Context.waitForEvent (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+uncaught exception; source = Uncaught (in promise); stack = WorkflowTimeoutError: Execution timed out after 604860000ms
+    at Context.waitForEvent (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+uncaught exception; source = Uncaught (in promise); stack = WorkflowTimeoutError: Execution timed out after 604860000ms
+    at Context.waitForEvent (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+uncaught exception; source = Uncaught (in promise); stack = WorkflowTimeoutError: Execution timed out after 604860000ms
+    at Context.waitForEvent (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+uncaught exception; source = Uncaught (in promise); stack = WorkflowTimeoutError: Execution timed out after 604860000ms
+    at Context.waitForEvent (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+uncaught exception; source = Uncaught (in promise); stack = WorkflowTimeoutError: Execution timed out after 604860000ms
+    at Context.waitForEvent (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+uncaught exception; source = Uncaught (in promise); stack = WorkflowTimeoutError: Execution timed out after 604860000ms
+    at Context.waitForEvent (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+uncaught exception; source = Uncaught (in promise); stack = WorkflowTimeoutError: Execution timed out after 604860000ms
+    at Context.waitForEvent (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+uncaught exception; source = Uncaught (in promise); stack = WorkflowTimeoutError: Execution timed out after 604860000ms
+    at Context.waitForEvent (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+uncaught exception; source = Uncaught (in promise); stack = WorkflowTimeoutError: Execution timed out after 604860000ms
+    at Context.waitForEvent (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+uncaught exception; source = Uncaught (in promise); stack = WorkflowTimeoutError: Execution timed out after 604860000ms
+    at Context.waitForEvent (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+uncaught exception; source = Uncaught (in promise); stack = WorkflowTimeoutError: Execution timed out after 604860000ms
+    at Context.waitForEvent (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+uncaught exception; source = Uncaught (in promise); stack = WorkflowTimeoutError: Execution timed out after 604860000ms
+    at Context.waitForEvent (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+uncaught exception; source = Uncaught (in promise); stack = WorkflowTimeoutError: Execution timed out after 604860000ms
+    at Context.waitForEvent (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+uncaught exception; source = Uncaught (in promise); stack = WorkflowTimeoutError: Execution timed out after 604860000ms
+    at Context.waitForEvent (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+uncaught exception; source = Uncaught (in promise); stack = WorkflowTimeoutError: Execution timed out after 604860000ms
+    at Context.waitForEvent (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+uncaught exception; source = Uncaught (in promise); stack = WorkflowTimeoutError: Execution timed out after 604860000ms
+    at Context.waitForEvent (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+uncaught exception; source = Uncaught (in promise); stack = WorkflowTimeoutError: Execution timed out after 604860000ms
+    at Context.waitForEvent (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+uncaught exception; source = Uncaught (in promise); stack = WorkflowTimeoutError: Execution timed out after 604860000ms
+    at Context.waitForEvent (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+uncaught exception; source = Uncaught (in promise); stack = WorkflowTimeoutError: Execution timed out after 604860000ms
+    at Context.waitForEvent (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+uncaught exception; source = Uncaught (in promise); stack = WorkflowTimeoutError: Execution timed out after 604860000ms
+    at Context.waitForEvent (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: test: the post's step died
+    at FirmCoordinator.die (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:875:31)
+    at FirmCoordinator.dieNow (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:796:10)
+    at Object.afterPost (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:783:36)
+    at /private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/worker/dev-world.ts:64:42
+    at /private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/worker/dev-world.ts:47:19
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: (instance.already_exists) Workflow instance with id "close-createonce-1798182623542" already exists
+    at createBindingError (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:1386:10)
+    at duplicateInstanceError (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:1438:10)
+    at WorkflowBinding.create (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4759:13)
+uncaught exception; source = Uncaught (in promise); stack = NonRetryableError: This Workflow's ID is not its month's.
+    at MonthlyClose.run (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/monthly-close.ts:33:56)
+    at file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:595:100
+    at patchAndRunWithHandlerContext (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:264:29)
+    at Wrapper.run (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:595:46)
+uncaught exception; source = Uncaught (in promise); stack = Error: This firm has no such client.
+    at FirmCoordinator.acquire (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:268:68)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = TypeError: The RPC receiver does not implement the method "entryArrived".
+    at getDurableObjectRPCProperty (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:517:42)
+    at async file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:368:21
+uncaught exception; source = Uncaught (in promise); stack = Error: There is no such entry in this month.
+    at MonthDesk.arrived (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/work.ts:587:85)
+    at async FirmCoordinator.atDesk (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:813:14)
+uncaught exception; source = Uncaught (in promise); stack = Error: There is no such entry in this month.
+    at MonthDesk.arrived (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/work.ts:587:85)
+    at async FirmCoordinator.atDesk (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:813:14)
+uncaught exception; source = Uncaught (in promise); stack = Error: This coordinator belongs to another firm.
+    at FirmCoordinator.own (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:127:41)
+    at FirmCoordinator.atDesk (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:802:10)
+    at /private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:964:44
+uncaught exception; source = Uncaught (in promise); stack = WorkflowTimeoutError: Execution timed out after 604860000ms
+    at Context.waitForEvent (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+uncaught exception; source = Uncaught (in promise); stack = WorkflowTimeoutError: Execution timed out after 604860000ms
+    at Context.waitForEvent (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+NOSENTRY SQLite alarm overdue, running despite AlarmManager mismatch; scheduledTime = 1798182636.524s; localAlarmTime = 1798182636.538s; currentTime = 1798182636.5512s; actorId = a84ec55322b11c98ed1d16c3f490127a4cd6ca9b96bf1dd8eb11b1ea25728de5
+uncaught exception; source = Uncaught (in promise); stack = WorkflowTimeoutError: Execution timed out after 604860000ms
+    at Context.waitForEvent (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+An RPC result was not disposed properly. One of the RPC calls you made expects you to call dispose() on the return value, but you didn't do so. You cannot rely on the garbage collector for this because it may take arbitrarily long before actually collecting unreachable objects.
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: test: the post's step died
+    at FirmCoordinator.die (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:875:31)
+    at FirmCoordinator.dieNow (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:796:10)
+    at beforePost (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:780:57)
+    at Proxy.<anonymous> (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/worker/dev-world.ts:68:117)
+    at Object.after (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/dsor/door.ts:674:41)
+    at async run (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/dsor/door.ts:159:23)
+    at async MonthDesk.postEntries (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/work.ts:383:17)
+    at async FirmCoordinator.atDesk (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:813:14)
+    at async FirmCoordinator.work (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:846:14)
+uncaught exception; source = Uncaught (in promise); stack = Error: test: the post's step died
+    at FirmCoordinator.die (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:875:31)
+    at FirmCoordinator.dieNow (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:796:10)
+    at beforePost (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:780:57)
+    at Proxy.<anonymous> (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/worker/dev-world.ts:68:117)
+    at Object.after (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/dsor/door.ts:674:41)
+    at async run (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/dsor/door.ts:159:23)
+    at async MonthDesk.postEntries (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/work.ts:383:17)
+    at async FirmCoordinator.atDesk (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:813:14)
+    at async FirmCoordinator.work (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:846:14)
+uncaught exception; source = Uncaught (in promise); stack = Error: test: the post's step died
+    at FirmCoordinator.die (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:875:31)
+    at FirmCoordinator.dieNow (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:796:10)
+    at Object.afterPost (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:783:36)
+    at /private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/worker/dev-world.ts:64:42
+    at /private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/worker/dev-world.ts:47:19
+uncaught exception; source = Uncaught (in promise); stack = Error: test: the post's step died
+    at FirmCoordinator.die (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:875:31)
+    at FirmCoordinator.dieNow (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:796:10)
+    at Object.afterPost (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:783:36)
+    at /private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/worker/dev-world.ts:64:42
+    at /private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/worker/dev-world.ts:47:19
+uncaught exception; source = Uncaught (in promise); stack = WorkflowTimeoutError: Execution timed out after 604860000ms
+    at Context.waitForEvent (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2847:315)
+uncaught exception; source = Uncaught (in promise); stack = Error: test: the post's step died
+    at FirmCoordinator.die (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:875:31)
+    at FirmCoordinator.dieNow (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:796:10)
+    at Object.afterPost (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:783:36)
+    at /private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/worker/dev-world.ts:64:42
+    at /private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/worker/dev-world.ts:47:19
+uncaught exception; exception = workerd/api/actor-state.c++:1268: failed: broken.outputGateBroken; jsg.Error: Aborting engine: User called restart
+stack: 1063680ff
+uncaught exception; exception = workerd/api/actor-state.c++:1268: failed: broken.outputGateBroken; jsg.Error: Aborting engine: User called restart
+stack: 1063680ff
+uncaught exception; exception = workerd/api/actor-state.c++:1268: failed: broken.outputGateBroken; jsg.Error: Aborting engine: User called restart
+stack: 1063680ff
+uncaught exception; source = Uncaught (in promise); stack = Error: the door could not be reached
+    at doWrapper (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2439:30)
+    at async Context.do (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:2763:17)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: This conversation belongs to another firm.
+    at CloseWorker.forget (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/worker/close-worker.ts:658:50)
+    at file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: This conversation belongs to another firm.
+    at CloseWorker.forget (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/worker/close-worker.ts:658:50)
+    at file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: This coordinator belongs to another firm.
+    at FirmCoordinator.own (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:127:41)
+    at FirmCoordinator.forget (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:221:10)
+    at file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: A conversation is noted only under its own firm's name.
+    at FirmCoordinator.noteConversation (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:203:50)
+    at file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: This coordinator belongs to another firm.
+    at FirmCoordinator.own (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:127:41)
+    at FirmCoordinator.notify (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:637:10)
+    at file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: Engine was never started
+    at Engine.getStatus (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:3978:15)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: instance.not_found
+    at WorkflowBinding.get (file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/miniflare/dist/src/workers/workflows/binding.worker.js:4819:13)
+uncaught exception; source = Uncaught (in promise); stack = Error: Network connection lost.
+uncaught exception; source = Uncaught (in promise); stack = Error: This firm has no such client.
+    at FirmCoordinator.acquire (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:268:68)
+NOSENTRY SQLite alarm overdue, running despite AlarmManager mismatch; scheduledTime = 1798182665.99s; localAlarmTime = 1798182666.01s; currentTime = 1798182666.036856s; actorId = caed420e679363ece3bd45c0e44312dbc7901911c33b0e2a81a74b8f042e58a7
+uncaught exception; source = Uncaught (in promise); stack = Error: This is not an amount in US dollars with at most six decimal places.
+    at toMicros (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/budget.ts:9:17)
+    at FirmCoordinator.charge (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:408:18)
+    at file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: A charge needs an amount above zero.
+    at FirmCoordinator.charge (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:409:28)
+    at file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: A charge needs an amount above zero.
+    at FirmCoordinator.charge (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:409:28)
+    at file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: This is not an amount in US dollars with at most six decimal places.
+    at toMicros (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/budget.ts:9:17)
+    at FirmCoordinator.charge (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:408:18)
+    at file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: This is not an amount in US dollars with at most six decimal places.
+    at toMicros (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/budget.ts:9:17)
+    at FirmCoordinator.charge (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:408:18)
+    at file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: This is not an amount in US dollars with at most six decimal places.
+    at toMicros (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/budget.ts:9:17)
+    at FirmCoordinator.charge (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:408:18)
+    at file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: This is not an amount in US dollars with at most six decimal places.
+    at toMicros (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/budget.ts:9:17)
+    at FirmCoordinator.charge (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:408:18)
+    at file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: Only a reviewer can let the firm's work go on.
+    at FirmCoordinator.resume (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:299:68)
+uncaught exception; source = Uncaught (in promise); stack = Error: Only a person of this firm can use the stop switch.
+    at FirmCoordinator.person (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:288:36)
+    at async FirmCoordinator.stop (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:295:5)
+uncaught exception; source = Uncaught (in promise); stack = Error: Only a person of this firm can use the stop switch.
+    at FirmCoordinator.person (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:288:36)
+    at async FirmCoordinator.resume (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:299:19)
+uncaught exception; source = Uncaught (in promise); stack = Error: Only a person of this firm can use the stop switch.
+    at FirmCoordinator.person (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:288:36)
+    at async FirmCoordinator.stop (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:295:5)
+uncaught exception; source = Uncaught (in promise); stack = Error: Only a person of this firm can use the stop switch.
+    at FirmCoordinator.person (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:288:36)
+    at async FirmCoordinator.resume (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:299:19)
+uncaught exception; exception = workerd/api/actor-state.c++:1268: failed: broken.outputGateBroken; jsg.Error: Aborting engine: User called restart
+stack: 105e240ff
+uncaught exception; exception = workerd/api/actor-state.c++:1268: failed: broken.outputGateBroken; jsg.Error: Aborting engine: User called restart
+stack: 105e240ff
+uncaught exception; source = Uncaught (in promise); stack = Error: This coordinator belongs to another firm.
+    at FirmCoordinator.own (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:127:41)
+    at FirmCoordinator.setUp (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:1022:10)
+    at file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: This coordinator belongs to another firm.
+    at FirmCoordinator.own (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:127:41)
+    at FirmCoordinator.standIn (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:573:10)
+    at file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: This coordinator belongs to another firm.
+    at FirmCoordinator.own (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:127:41)
+    at FirmCoordinator.standIn (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:573:10)
+    at file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; exception = workerd/api/actor-state.c++:1268: failed: broken.outputGateBroken; jsg.Error: Aborting engine: User called restart
+stack: 105e240ff
+uncaught exception; exception = workerd/api/actor-state.c++:1268: failed: broken.outputGateBroken; jsg.Error: Aborting engine: User called restart
+stack: 105e240ff
+uncaught exception; source = Uncaught (in promise); stack = Error: This coordinator belongs to another firm.
+    at FirmCoordinator.own (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:127:41)
+    at FirmCoordinator.resumeMonth (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:359:10)
+    at file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; exception = workerd/api/actor-state.c++:1268: failed: broken.outputGateBroken; jsg.Error: Aborting engine: User called restart
+stack: 105e240ff
+uncaught exception; exception = workerd/api/actor-state.c++:1268: failed: broken.outputGateBroken; jsg.Error: Aborting engine: User called restart
+stack: 105e240ff
+NOSENTRY SQLite alarm overdue, running despite AlarmManager mismatch; scheduledTime = 1798182669.124s; localAlarmTime = 1798182669.13s; currentTime = 1798182669.136139s; actorId = 7553ab533f7dedcc6002002985950054d99208f65ea004ae4bf1f5be87fd7389
+uncaught exception; source = Uncaught (in promise); stack = Error: the record was lost
+    at file.append (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/test/month/outcomes.test.ts:91:17)
+    at FirmCoordinator.standIn (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:576:23)
+    at Object.append (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:593:96)
+    at MonthDesk.note (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/work.ts:131:27)
+    at MonthDesk.noteDecision (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/work.ts:318:16)
+    at async MonthDesk.follow (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/work.ts:643:7)
+    at async FirmCoordinator.atDesk (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:813:14)
+NOSENTRY SQLite alarm overdue, running despite AlarmManager mismatch; scheduledTime = 1798182683.611s; localAlarmTime = 1798182683.616s; currentTime = 1798182683.616674s; actorId = e0b4b0fbe61644004bcf98fa2ae7fef1e7a04d55ae9235cfd77bbc52cb774d12
+uncaught exception; source = Uncaught (in promise); stack = Error: the record was lost
+    at file.append (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/test/month/self-confirmed.test.ts:75:17)
+    at FirmCoordinator.standIn (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:576:23)
+    at Object.append (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:593:96)
+    at MonthDesk.note (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/work.ts:131:27)
+    at MonthDesk.noteDecision (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/work.ts:318:16)
+    at async MonthDesk.follow (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/work.ts:656:5)
+    at async FirmCoordinator.atDesk (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:813:14)
+uncaught exception; source = Uncaught (in promise); stack = Error: This coordinator belongs to another firm.
+    at FirmCoordinator.own (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:127:41)
+    at FirmCoordinator.draftGet (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:131:10)
+    at file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: This coordinator belongs to another firm.
+    at FirmCoordinator.own (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:127:41)
+    at FirmCoordinator.draftChange (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:136:10)
+    at file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: This coordinator belongs to another firm.
+    at FirmCoordinator.own (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:127:41)
+    at FirmCoordinator.hookPut (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:144:10)
+    at file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: This coordinator belongs to another firm.
+    at FirmCoordinator.own (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:127:41)
+    at FirmCoordinator.hookGet (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:148:10)
+    at file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: This coordinator belongs to another firm.
+    at FirmCoordinator.own (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:127:41)
+    at FirmCoordinator.hookDrop (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:152:10)
+    at file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: This coordinator belongs to another firm.
+    at FirmCoordinator.own (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:127:41)
+    at FirmCoordinator.hookAdvance (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:156:10)
+    at file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: This coordinator belongs to another firm.
+    at FirmCoordinator.own (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:127:41)
+    at FirmCoordinator.hookClaim (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:165:10)
+    at file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: This coordinator belongs to another firm.
+    at FirmCoordinator.own (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:127:41)
+    at FirmCoordinator.hookRelease (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:172:10)
+    at file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: This coordinator belongs to another firm.
+    at FirmCoordinator.own (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:127:41)
+    at FirmCoordinator.hookList (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:176:10)
+    at file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: This coordinator belongs to another firm.
+    at FirmCoordinator.own (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:127:41)
+    at FirmCoordinator.readyPut (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:181:10)
+    at file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: This coordinator belongs to another firm.
+    at FirmCoordinator.own (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:127:41)
+    at FirmCoordinator.readyList (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:185:10)
+    at file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: This coordinator belongs to another firm.
+    at FirmCoordinator.own (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:127:41)
+    at FirmCoordinator.readyDrop (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:189:10)
+    at file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: This coordinator belongs to another firm.
+    at FirmCoordinator.own (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:127:41)
+    at FirmCoordinator.readyAdvance (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:193:10)
+    at file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: This coordinator belongs to another firm.
+    at FirmCoordinator.own (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:127:41)
+    at FirmCoordinator.countKeyCall (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:229:10)
+    at file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: This coordinator belongs to another firm.
+    at FirmCoordinator.own (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:127:41)
+    at FirmCoordinator.noteConversation (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:202:10)
+    at file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: This coordinator belongs to another firm.
+    at FirmCoordinator.own (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:127:41)
+    at FirmCoordinator.conversations (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:212:10)
+    at file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: This coordinator belongs to another firm.
+    at FirmCoordinator.own (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:127:41)
+    at FirmCoordinator.dropConversation (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:208:10)
+    at file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: This coordinator belongs to another firm.
+    at FirmCoordinator.own (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:127:41)
+    at FirmCoordinator.forget (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:221:10)
+    at file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: This coordinator belongs to another firm.
+    at FirmCoordinator.own (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:127:41)
+    at FirmCoordinator.assignWork (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:329:10)
+    at file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: This coordinator belongs to another firm.
+    at FirmCoordinator.own (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:127:41)
+    at FirmCoordinator.recordUsage (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:435:10)
+    at file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: This coordinator belongs to another firm.
+    at FirmCoordinator.own (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:127:41)
+    at FirmCoordinator.notify (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:637:10)
+    at file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: This coordinator belongs to another firm.
+    at FirmCoordinator.own (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:127:41)
+    at FirmCoordinator.resumeMonth (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:359:10)
+    at file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: This coordinator belongs to another firm.
+    at FirmCoordinator.own (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:127:41)
+    at FirmCoordinator.atDesk (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:802:10)
+    at run (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:865:28)
+    at FirmCoordinator.workNow (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:871:41)
+    at FirmCoordinator.work (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:846:25)
+uncaught exception; source = Uncaught (in promise); stack = Error: This coordinator belongs to another firm.
+    at FirmCoordinator.own (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:127:41)
+    at FirmCoordinator.keepExperience (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:722:10)
+    at file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: This coordinator belongs to another firm.
+    at FirmCoordinator.own (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:127:41)
+    at FirmCoordinator.openLink (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:915:10)
+    at file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: This coordinator belongs to another firm.
+    at FirmCoordinator.own (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:127:41)
+    at FirmCoordinator.openPages (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:923:10)
+    at file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: This coordinator belongs to another firm.
+    at FirmCoordinator.own (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:127:41)
+    at FirmCoordinator.decidedPages (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:933:10)
+    at file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: This coordinator belongs to another firm.
+    at FirmCoordinator.own (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:127:41)
+    at FirmCoordinator.brief (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:943:10)
+    at file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: This coordinator belongs to another firm.
+    at FirmCoordinator.own (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:127:41)
+    at FirmCoordinator.atDesk (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:802:10)
+    at FirmCoordinator.takesEntries (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:951:26)
+    at file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: This coordinator belongs to another firm.
+    at FirmCoordinator.own (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:127:41)
+    at FirmCoordinator.atDesk (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:802:10)
+    at /private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:964:44
+uncaught exception; source = Uncaught (in promise); stack = Error: This coordinator belongs to another firm.
+    at FirmCoordinator.own (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:127:41)
+    at FirmCoordinator.devWorld (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:987:10)
+    at file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: This coordinator belongs to another firm.
+    at FirmCoordinator.own (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:127:41)
+    at FirmCoordinator.shared (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:996:10)
+    at file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: This coordinator belongs to another firm.
+    at FirmCoordinator.own (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:127:41)
+    at FirmCoordinator.draftGet (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:131:10)
+    at file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: This coordinator belongs to another firm.
+    at FirmCoordinator.own (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:127:41)
+    at FirmCoordinator.draftChange (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:136:10)
+    at file:///private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/node_modules/@cloudflare/vitest-plugin/dist/worker/lib/cloudflare/test-internal.mjs:369:47
+uncaught exception; source = Uncaught (in promise); stack = Error: test: the post's step died
+    at FirmCoordinator.die (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:875:31)
+    at FirmCoordinator.dieNow (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:796:10)
+    at Object.afterPost (/private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/month/coordinator.ts:783:36)
+    at /private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/worker/dev-world.ts:64:42
+    at /private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/src/worker/dev-world.ts:47:19
+
+ Test Files  146 passed (146)
+      Tests  2039 passed (2039)
+   Start at  12:09:51
+   Duration  112.03s (transform 23.90s, setup 0ms, import 484.74s, tests 172.23s, environment 13ms)
+
+
+ RUN  v4.1.12 /private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product
+
+
+ Test Files  62 passed | 1 skipped (63)
+      Tests  1033 passed | 1 skipped (1034)
+   Start at  12:11:44
+   Duration  221.87s (transform 7.55s, setup 0ms, import 31.80s, tests 973.20s, environment 5ms)
+
+[vitest-pool]: Timeout terminating forks worker for test files /private/tmp/claude-501/s/446295508732/scratchpad/rel44b/venture/product/test/native/door-records.node.ts.
