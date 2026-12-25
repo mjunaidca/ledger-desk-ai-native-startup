@@ -38,6 +38,7 @@ const BREAKS = [
   ["opening the page doesn't start the looks", CO, "if ((await this.ctx.storage.getAlarm()) === null) await", "if (false) await"],
   ["opening the page puts off a wake-up", CO, "if ((await this.ctx.storage.getAlarm()) === null) await", "await"],
   ["one serious message filed still passes the paid test", CASES, "filed <= MARKS.seriousFiled.most", "filed <= 3"],
+  ["a model without a passed report may sort", "src/platform/models.ts", '"prepare_month", "judge_lesson"]', '"prepare_month", "judge_lesson", "sort_support"]'],
   ["an unfinished run passes the paid test", CASES, "passed: whole && ", "passed: "],
   ["no alarm is set for the deadline", CO, "if (next !== null) await", "if (next === 0) await"],
   ["a yes needs no passkey", API, 'if (answer === "approved" && !(', "if (false && !("],
@@ -106,6 +107,7 @@ const BREAKS = [
 ];
 
 // The fifth part of a line, where there is one, names the tests to run: without its guard, the five-day simulation never ends.
+const REPORT = "step-46-the-company-runs-on-workers/evidence/support-sort-haiku.json";
 const ALL = ["test/operations", "test/api/operations.test.ts"];
 const run = async ([name, file, from, to, tests = ALL]) => {
   const root = mkdtempSync(join(tmpdir(), "operations-guard-"));
@@ -114,6 +116,8 @@ const run = async ([name, file, from, to, tests = ALL]) => {
     mkdirSync(dir, { recursive: true });
     for (const p of readdirSync(".")) if (!["node_modules", "web", "privacy-filter", ".wrangler", ".git", ".dev.vars"].includes(p)) cpSync(p, join(dir, p), { recursive: true });
     symlinkSync(join(process.cwd(), "node_modules"), join(dir, "node_modules"));
+    // One test marks the saved report of the paid sorting test again. Without the file it fails in every copy, and every guard would look proved.
+    cpSync(join("../..", REPORT), join(root, REPORT), { recursive: true });
     if (from) {
       const text = readFileSync(join(dir, file), "utf8");
       if (text.split(from).length !== 2) return [name, "NOT BROKEN: the line to change was not found once"];
