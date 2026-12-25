@@ -151,19 +151,63 @@ describe("the firm's skills in the database", () => {
   });
 });
 
+describe("the skills page is read in one look", () => {
+  const seen = async (who: string, firm = "firm-c") => { const p = await store.page(firm, who); return p && { roles: p.roles, clients: p.clients, about: [...new Set(p.skills.map((v) => (v.for.scope === "client" ? v.for.clientId : v.for.scope)))].sort() }; };
+  it("an owner gets every client and the rules about them, a reviewer only their own, someone else nothing", async () => {
+    expect(await seen("own-firm-c")).toEqual({ roles: ["owner"], clients: ["???", "Joe's Cafe", "client-1", "client-2", "joe-s-cafe"].sort(), about: ["???", "Joe's Cafe", "client-1", "firm"].sort() });
+    expect(await seen("rev-firm-c")).toEqual({ roles: ["reviewer"], clients: ["client-1"], about: ["client-1", "firm"] });
+    expect(await seen("own-firm-a")).toBeNull();
+    expect(await seen("own-firm-c", "firm-b")).toBeNull();
+  });
+  it("it asks once, so nothing can change between who they are and what they see", async () => {
+    const asked: string[] = [];
+    const counting = skillStore({ tx: (firm, fn) => records.tx(firm, (x) => fn((t, p) => { asked.push(t); return x(t, p); })) });
+    await counting.page("firm-c", "own-firm-c");
+    expect(asked).toHaveLength(1);
+  });
+  it("one page's skills are the same as the whole list's, newest first, with their approval", async () => {
+    const [one, all] = [(await store.page("firm-a", "own-firm-a"))!.skills, await store.all("firm-a")];
+    const plain = (l: typeof all) => l.map((v) => ({ ...v, approved: v.approved && { ...v.approved, at: new Date(v.approved.at).getTime() } }));
+    expect(one.length).toBeGreaterThan(2);
+    // The list's time is kept to the second only.
+    const seconds = (l: ReturnType<typeof plain>) => l.map((v) => ({ ...v, approved: v.approved && { ...v.approved, at: Math.floor(v.approved.at / 1000) } }));
+    expect(seconds(plain(one))).toEqual(seconds(plain(all)));
+  });
+});
+
 describe("who may connect", () => {
   const rule = async (firm: string) => connectRuleFrom((await records.tx<Row[]>(firm, (x) => x("SELECT connect_rule_of($1) AS r", [firm])))[0]?.r);
   it("nothing chosen lets every member; the owner's newest choice counts, for their firm only", async () => {
     expect(mayConnect(await rule("firm-a"), ["preparer"])).toBe(true);
-    expect(await store.setConnectRule("firm-a", "rev-firm-a", ["reviewer"])).toBe("not_owner");
-    expect(await store.setConnectRule("firm-a", "own-firm-a", ["preparer", "client"])).toBe("set");
-    for (const _ of [1, 2]) expect(await store.setConnectRule("firm-a", "own-firm-a", ["reviewer"])).toBe("set");
+    expect(await store.setConnectRule("firm-a", "rev-firm-a", ["reviewer"], null)).toBe("not_owner");
+    expect(await store.setConnectRule("firm-a", "own-firm-a", ["preparer", "client"], null)).toBe("set");
+    for (const _ of [1, 2]) expect(await store.setConnectRule("firm-a", "own-firm-a", ["reviewer"], ["client", "preparer"])).toBe("set");
     expect(await rule("firm-a")).toEqual({ roles: ["reviewer"] });
     expect(mayConnect(await rule("firm-a"), ["preparer"])).toBe(false);
     expect(await rule("firm-b")).toBeNull();
-    await store.setConnectRule("firm-c", "own-firm-c", []);
+    await store.setConnectRule("firm-c", "own-firm-c", [], null);
     expect(mayConnect(await rule("firm-c"), ["owner"])).toBe(false);
     expect((await logged("firm-a", "own-firm-a")).filter((r) => r.what === "connect_rule_set").map((r) => r.detail)).toEqual(["reviewer", "preparer, client"]);
+  });
+  it("a choice made while looking at an older rule changes nothing; one made on the rule there is now counts", async () => {
+    // Now ["reviewer"], from the test above. This owner's page still shows that everyone may.
+    expect(await store.setConnectRule("firm-a", "own-firm-a", ["owner", "reviewer"], null)).toBe("changed");
+    expect(await rule("firm-a")).toEqual({ roles: ["reviewer"] });
+  });
+  it("of two owners' pages saving at the same moment from the same rule, one counts and the other is told", async () => {
+    const other = recordsOver(d.connectionStringFor(LOGIN));
+    try {
+      let second: Promise<string> | undefined;
+      // The second save arrives after the first has looked at the rule and before it writes. It must wait its turn.
+      const first = skillStore({ tx: (firm, fn) => records.tx(firm, (x) => fn(async (t, p) => {
+        const rows = await x(t, p);
+        if (t.includes("connect_rule_of")) { second = skillStore(other).setConnectRule("firm-b", "own-firm-b", ["owner", "admin"], null); await new Promise((r) => setTimeout(r, 300)); }
+        return rows;
+      })) });
+      expect(await first.setConnectRule("firm-b", "own-firm-b", ["owner"], null)).toBe("set");
+      expect(await second).toBe("changed");
+      expect(await rule("firm-b")).toEqual({ roles: ["owner"] });
+    } finally { await other.close(); }
   });
   it("sign-in's role may ask for one firm's rule, and can't read the tables", async () => {
     const c = await d.ownerPool.connect();

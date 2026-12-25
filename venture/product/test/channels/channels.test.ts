@@ -3,6 +3,7 @@
 // and the speech-to-text model are stand-ins that record what they were asked; no network, no key.
 import { testClean } from "../privacy/kit";
 import { describe, expect, it } from "vitest";
+import { NO_REAL_PAPERS } from "../../src/auth/open-sign-up";
 import { type ChannelDeps, handleInbound } from "../../src/channels/handle";
 import { type Inbound, parseTelegram, parseWhatsApp, verifyTelegram, verifyWhatsApp } from "../../src/channels/inbound";
 import { confirmLink as confirmNumber, linkAndTell, memoryChannelStore, previewLink } from "../../src/channels/links";
@@ -29,6 +30,7 @@ const waText = (id: string, text: string, from = PHONE) => ({ from, id, timestam
 
 async function setUp() {
   const w = await world();
+  const firm = { approved: true };
   const base = firmSeed(FIRM_A);
   await w.store.seed({ ...base, members: [...base.members, { userId: CLIENT_OWNER.userId, roles: ["client"], kind: "human" }, { userId: VIEWER.userId, roles: ["viewer"], kind: "human" }], assignments: [...base.assignments, { userId: CLIENT_OWNER.userId, clientId: CLIENT_1 }, { userId: VIEWER.userId, clientId: CLIENT_1 }] });
   const store = memoryChannelStore();
@@ -69,6 +71,7 @@ async function setUp() {
     },
     send: async (channel, to, text) => void sent.push({ channel, to, text }),
     clean: testClean,
+    mayBring: async (firmId) => firmId === FIRM_A && firm.approved,
     appOrigin: ORIGIN,
     now: () => now,
   };
@@ -82,7 +85,7 @@ async function setUp() {
     sent.length = 0;
     return r;
   };
-  return { w, deps, store, sent, kept, chats, documents, received, inbound, linkAs, later: (ms: number) => void (now += ms) };
+  return { w, firm, deps, store, sent, kept, chats, documents, received, inbound, linkAs, later: (ms: number) => void (now += ms) };
 }
 
 describe("signatures: a call the platform did not sign is refused", () => {
@@ -318,6 +321,17 @@ describe("what a linked number can and cannot do", () => {
     await s.w.store.seed({ ...base, members: base.members.filter((m) => m.userId !== PREPARER.userId), assignments: base.assignments.filter((a) => a.userId !== PREPARER.userId) });
     expect(await handleInbound(s.deps, s.inbound())).toBe("refused");
     expect(s.chats).toEqual([]);
+  });
+
+  it("a phone linked before the firm's approval was taken back brings in nothing: no file, no words, no entry", async () => {
+    const s = await setUp();
+    await s.linkAs(PREPARER);
+    s.firm.approved = false;
+    for (const over of [{}, { media: { kind: "photo", ref: "media-photo", mimeType: "image/jpeg" } }] as Array<Partial<Inbound>>) expect(await handleInbound(s.deps, s.inbound(over))).toBe("refused");
+    expect([s.kept.size, s.chats, s.received, s.documents]).toEqual([0, [], [], []]);
+    expect(s.sent.map((m) => m.text)).toEqual([NO_REAL_PAPERS, NO_REAL_PAPERS]);
+    s.firm.approved = true;
+    expect(await handleInbound(s.deps, s.inbound())).toBe("handled");
   });
 });
 

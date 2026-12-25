@@ -74,7 +74,7 @@ describe("sent by phone, as a preparer", () => {
         fetchMedia: async () => ({ bytes, mimeType }), keep: async () => undefined, transcribe: async () => EVIL,
         chat: async (caller, _d, _c, input) => (heard.push(input.text), worker ? worker.askAs(caller, input) : { status: "done", answer: "" }),
         receive: async (caller, clientId, doc) => (worker ? worker.receiveDocument(caller, clientId, doc) : { ok: true }),
-        clientDocument: clientDocumentVia(w.door), send: async (_c, _to, text) => void sent.push(text), clean: testClean, appOrigin: "https://ledger.test", now: () => NOW.getTime(),
+        clientDocument: clientDocumentVia(w.door), send: async (_c, _to, text) => void sent.push(text), clean: testClean, mayBring: async () => true, appOrigin: "https://ledger.test", now: () => NOW.getTime(),
       };
       await handleInbound(deps, { channel: "whatsapp", id: "wamid.evil", from: PHONE, text: "", media: { kind, ref: "m", mimeType, ...(name ? { name } : {}) } });
       return sent;

@@ -228,6 +228,31 @@ describe("deleting one conversation", () => {
   });
 });
 
+describe("a save that was under way when the firm's deletion was asked for", () => {
+  it("lands after its table was cleared: the next run clears it, records it as its own line, and only then finishes", async () => {
+    const { q, db, d } = await world();
+    const who = String((await q("SELECT user_id FROM door_members WHERE firm_id = $1 ORDER BY user_id LIMIT 1", [A]))[0]!.user_id);
+    await q("UPDATE door_members SET roles = '{owner}', kind = 'human' WHERE firm_id = $1 AND user_id = $2", [A, who]);
+    const saving = await d.ownerPool.connect();
+    let run: string;
+    try {
+      await saving.query("BEGIN");
+      await saving.query(`SET LOCAL SESSION AUTHORIZATION t_dw_${process.pid}_${open.length}`);
+      await saving.query("SET LOCAL ROLE ledger_app");
+      await saving.query("SELECT set_config('app.firm_id', $1, true)", [A]);
+      await saving.query("SELECT skill_write($1, 'late-rules', NULL, $2::jsonb)", [who, JSON.stringify({ "SKILL.md": "made-up words" })]);
+      run = await startRun(db, { firmId: A, stage: "content", askedBy: "founder", exportGivenAt: "2026-12-22T10:00:00Z" });
+      expect((await runStage(db, A, "content")).finished).toBe(false);
+      await saving.query("COMMIT");
+    } finally { saving.release(); }
+    expect(await rows(q, "firm_skills")).toBe(1);
+    await workerCleared(q, run);
+    const next = await runStage(db, A, "content");
+    expect(next.done).toEqual(["db:sweep:1", "finished"]);
+    expect(await rows(q, "firm_skills")).toBe(0);
+  });
+});
+
 describe("a person of two firms who chooses the leaving firm again after sign-in was cleared", () => {
   // Found on production, 22 December 2026: two sessions pointed at the firm again, and every later run said "Not finished".
   const chooseAgain = (q: (t: string, p?: unknown[]) => Promise<Row[]>) => q(`UPDATE "session" SET "activeOrganizationId" = $1 WHERE id = 's-u-both'`, [A]);

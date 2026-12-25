@@ -59,6 +59,7 @@ async function setUp(script: CloseScript) {
     clientDocument: clientDocumentVia(w.door),
     send: async (_c, _to, text) => void sent.push(text),
     clean: testClean,
+    mayBring: async () => true,
     appOrigin: "https://ledger.test",
     now: () => NOW.getTime(),
   };

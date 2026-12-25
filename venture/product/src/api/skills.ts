@@ -6,8 +6,7 @@
 //   POST /api/v1/skills/touch         { firmId, name, version, fingerprint } or { firmId, roles }: the passkey request for exactly that change
 //   POST /api/v1/skills/approve       { firmId, name, version, fingerprint, touch }: yes to the files on the screen
 //   POST /api/v1/skills/withdraw      { firmId, name }: stops a skill at once
-//   POST /api/v1/skills/connect-rule  { firmId, roles, touch }
-import type { ConnectRule } from "../auth/connect-rule";
+//   POST /api/v1/skills/connect-rule  { firmId, roles, seen, touch }: `seen` is the rule the page showed, null when none was chosen
 import { FIRM_ROLES, type FirmRole, isFirmRole, may } from "../auth/roles";
 import type { StepUp } from "../auth/step-up";
 import type { Resolved } from "../auth/tenant";
@@ -21,8 +20,7 @@ export const connectPurpose = (firmId: string, roles: readonly FirmRole[]) => `c
 export interface SkillsApiDeps {
   origin: string;
   caller(headers: Headers): Promise<Resolved>;
-  store: Pick<SkillStore, "all" | "write" | "record" | "withdraw" | "setConnectRule">;
-  connectRule(firmId: string): Promise<ConnectRule>;
+  store: Pick<SkillStore, "all" | "page" | "write" | "record" | "withdraw" | "setConnectRule">;
   /** Every client of the firm, for an owner or admin; a reviewer gets their own. */
   clients(firmId: string, userId: string, all: boolean): Promise<string[]>;
   stepUp: Pick<StepUp, "begin" | "finish">;
@@ -48,10 +46,12 @@ export function skillsApi(d: SkillsApiDeps): { handle(request: Request): Promise
       const clients = () => d.clients(firmId, userId, may(caller.roles, "assign_client"));
       if (route === PATHS[0]) {
         if (!may(caller.roles, "write_skill")) return refuse(403, "Only the firm's owner, an admin or a reviewer can see this.");
-        const [mine, all] = [await clients(), await d.store.all(firmId)];
-        const skills = all.filter((s) => s.for.scope !== "client" || mine.includes(s.for.clientId));
-        if (!owner) return json(200, { firmId, owner, clients: mine, skills });
-        return json(200, { firmId, owner, clients: mine, skills, connect: (await d.connectRule(firmId))?.roles ?? null });
+        // Who they are is read again in the same statement as the rules, so what they lost a moment ago is not shown.
+        const seen = await d.store.page(firmId, userId);
+        if (!seen) return refuse(403, "You are not a member of this firm.");
+        if (!may(seen.roles, "write_skill")) return refuse(403, "Only the firm's owner, an admin or a reviewer can see this.");
+        const { clients: mine, skills, connect } = seen;
+        return json(200, may(seen.roles, "manage_skills") ? { firmId, owner: true, clients: mine, skills, connect } : { firmId, owner: false, clients: mine, skills });
       }
       const body = (await request.json().catch(() => null)) as Record<string, unknown> | null;
       // The firm is the session's. The page also says whose it shows: another tab may have moved the session to another firm.
@@ -100,8 +100,12 @@ export function skillsApi(d: SkillsApiDeps): { handle(request: Request): Promise
         return r === "not_owner" ? refuse(403, OWNER_ONLY) : r === "missing" ? refuse(404, "Your firm has no such skill. Nothing was changed.") : json(200, { withdrawn: true });
       }
       if (!chosen) return refuse(400, "Choose the roles that may connect. Nothing was changed.");
+      const was = body.seen;
+      if (was !== null && !(Array.isArray(was) && was.every(isFirmRole))) return refuse(409, "This page is out of date. Reload it and choose again. Nothing was changed.");
       if (!(await d.stepUp.finish(userId, connectPurpose(firmId, chosen), touch)).ok) return refuse(403, "Touch your passkey to change this. Nothing was changed.");
-      return (await d.store.setConnectRule(firmId, userId, chosen)) === "set" ? json(200, { set: true }) : refuse(403, OWNER_ONLY);
+      const said = await d.store.setConnectRule(firmId, userId, chosen, was);
+      if (said === "changed") return refuse(409, "Who may connect was changed somewhere else after this page showed it. Look at it again and choose. Nothing was changed.");
+      return said === "set" ? json(200, { set: true }) : refuse(403, OWNER_ONLY);
     },
   };
 }

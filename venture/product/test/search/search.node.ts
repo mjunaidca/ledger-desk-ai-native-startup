@@ -9,7 +9,9 @@ import { testEmbedder, type Embedder } from "../../src/search/embed";
 import { ingestDocument, type Ingest } from "../../src/search/ingest";
 import { publishKnowledge } from "../../src/search/knowledge";
 import type { AnswerCheck } from "../../src/search/check";
+import { sha256Hex } from "../../src/search/hash";
 import { searchDocuments } from "../../src/search/search";
+import { type DocumentKey, ingestUploaded, receiveDocument } from "../../src/search/upload";
 import { freshLedger } from "../native/harness.mjs";
 
 type Db = Awaited<ReturnType<typeof freshLedger>>;
@@ -49,6 +51,22 @@ async function db() {
   const ask = (books: typeof A, question: string, answers: AnswerCheck = yes) => searchDocuments({ sql: d.sql, embedder, answers }, books, question);
   return { d, q, put, ask };
 }
+
+it("an upload taken before the release of 25 December 2026 and sent again after it does not replace a newer document", async () => {
+  const { put, ask, q } = await db();
+  const doc = { pressId: "press-old", key: "expense-policy", title: "Expense policy", text: "Van fuel is a business cost.\n" };
+  // As the code before that release named it.
+  const before = await sha256Hex(JSON.stringify([A.firmId, A.clientId, doc.pressId, await sha256Hex(JSON.stringify([doc.key, doc.title, doc.text]))]));
+  await put(A, doc.text, { uploadId: before });
+  await put(A, "Van fuel is a personal cost.\n");
+  const kept = new Map<string, { text: string; meta: Record<string, string> }>();
+  const work: DocumentKey[] = [];
+  // Its Workflow's own record is gone by now, so the work really runs again.
+  await receiveDocument({ privacy: asItIs, mayStart: async () => ({ ok: true }), now: () => new Date(at(++n)), keep: async (k, text, meta) => void kept.set(k, { text, meta }), start: async (_id, p) => void work.push(p) }, { ...A, by: "u-1" }, doc);
+  await ingestUploaded({ file: async (k) => kept.get(k) ?? null, ingest: (books, d2) => ingestDocument({ sql: d.sql, embedder, privacy: asItIs }, books, d2), mayStill: async () => true }, work[0]!);
+  expect((await q("SELECT max(version)::int AS v FROM documents"))[0]!.v).toBe(2);
+  expect(JSON.stringify(await ask(A, "is van fuel a cost?"))).toContain("personal cost");
+});
 
 describe("the walls", () => {
   it("documents and passages carry firm and client, under forced row-level security", async () => {

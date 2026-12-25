@@ -334,6 +334,12 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
     if (a.firmId !== this.firmId()) return { allow: false, reason: "this work belongs to another firm" };
     const given = this.planeStore.assignment(a.firmId, a.id);
     if (!given || JSON.stringify(given) !== JSON.stringify(a)) return { allow: false, reason: "this work was not given out by this firm" };
+    const now = this.plane().mayRun(given, { firmId: this.firmId() });
+    // The AI alone in a month works on its starter's word. A model run can last minutes, so the starter is asked about again.
+    if (!now.allow || given.place !== "month" || !given.clientId || !given.month) return now;
+    const key = { firmId: given.firmId, clientId: given.clientId, month: given.month };
+    if (!(await this.atDesk(key, (desk) => desk.starterMayStill()))) return { allow: false, reason: "the person who started this month can no longer do that in this firm" };
+    // The worker may have been paused while the starter was looked up, so that question is asked last.
     return this.plane().mayRun(given, { firmId: this.firmId() });
   }
   async refuseAction(a: Assignment, action: string, reason: string): Promise<void> {

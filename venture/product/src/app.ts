@@ -211,6 +211,7 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
         const stepUp = createStepUp({ rpID: new URL(origin).hostname, origin, passkeys, challenges: betterAuthChallenges(auth), now: () => new Date() });
         const linking = touchedLinking({ store: channels, send: sendOn, appOrigin: origin, passkeys, stepUp, now: () => Date.now() });
 
+        const mayBring = (firmId: string) => mayBringBooks(auth, openSignUp, firmId);
         const api = apiV1({
           origin,
           caller,
@@ -226,7 +227,7 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
             return { brief: (key: MonthKey) => co.brief(key), openPages: (key: MonthKey) => co.openPages(key), stop: async (by: string) => { await co.stop(by); await noteAfter(firmId, { who: by, what: "stopped" }); }, resume: async (by: string) => { await co.resume(by); await noteAfter(firmId, { who: by, what: "worker_changed", about: "stop switch off, the work goes on" }); }, status: () => co.status() };
           },
           start: (person, clientId, month) => startMonthAs({ store, start: (key, by) => startMonthIn(env, key, by) }, person, clientId, month),
-          mayBring: (firmId) => mayBringBooks(auth, openSignUp, firmId),
+          mayBring,
           previewChannel: linking.preview,
           confirmChannel: linking.confirm,
           myChannels: (person) => myLinks(channels, person),
@@ -438,7 +439,7 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
           now: () => new Date(),
         });
         // Step 39: the owner approves the firm's skills and chooses who may connect an AI app.
-        const skills = skillsApi({ origin, caller, store: skillStore(records), connectRule: store.connectRule, stepUp, clients: async (firmId, userId, all) => (all ? (await records.tx(firmId, (q) => q("SELECT client_id FROM door_clients WHERE firm_id = $1 ORDER BY client_id", [firmId]))).map((r) => String(r.client_id)) : store.clientsOf(firmId, userId)) });
+        const skills = skillsApi({ origin, caller, store: skillStore(records), stepUp, clients: async (firmId, userId, all) => (all ? (await records.tx(firmId, (q) => q("SELECT client_id FROM door_clients WHERE firm_id = $1 ORDER BY client_id", [firmId]))).map((r) => String(r.client_id)) : store.clientsOf(firmId, userId)) });
         // Step 44: a reviewer approves the lessons the worker proposed, and says which release of them the firm's jobs get.
         const lessonsPage = lessonsApi({ origin, caller, clientsOf: (firmId, userId) => store.clientsOf(firmId, userId), confirmedKeys: (firmId, userId) => confirmedPasskeys(auth, firmId, userId), stepUp, signOff: async (headers, o) => {
           const session = await sessionIdOf(auth, headers);
@@ -462,6 +463,7 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
                 {
                   store: channels,
                   members: store,
+                  mayBring,
                   clientOf: async (firmId, userId) => {
                     const rows = await records.tx(firmId, (q) => q("SELECT client_id FROM door_assignments WHERE firm_id = $1 AND user_id = $2 ORDER BY client_id LIMIT 2", [firmId, userId]));
                     // A client's owner is assigned to exactly one client; anything else is not guessed.

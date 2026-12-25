@@ -8,7 +8,7 @@ import { startMonthIn } from "../../src/month/start";
 import { DEFINITIONS } from "../../src/platform/definitions";
 import { MONTH_TOOLS, PERSON_TOOLS } from "../../src/tools/index";
 import type { CloseWorker } from "../../src/worker/close-worker";
-import { REVIEWER } from "../kit";
+import { NOW, REVIEWER } from "../kit";
 import { coordinator, loaded } from "../month-kit";
 
 type Loaded = Awaited<ReturnType<typeof loaded>>;
@@ -125,6 +125,40 @@ describe("the contract on every tool call", () => {
     });
     await m.ask("status", "q1");
     expect(await m.runs()).toEqual([]);
+  });
+});
+
+describe("the person who started the month", () => {
+  async function toolOfAMonthStartedBy(who: string, meanwhile?: (firm: Loaded["co"]) => Promise<unknown>) {
+    const l = await loaded();
+    const m = await month(l);
+    // The case file as startMonth leaves it (src/month/start.ts), without the Workflow, so only the tool call is tested.
+    const { matter } = await l.co.standIn("openMatter", [l.key, NOW.toISOString()]);
+    await l.co.standIn("append", [l.key.firmId, { matterId: matter.id, kind: "episode", source: "door", occurredAt: NOW.toISOString(), idempotencyKey: `started-by:${who}`, body: { action: "started-by", by: who } }]);
+    await script(m.stub, "status", "month_status", on(l));
+    // Something that happens while the starter is being looked up, before the tool may run.
+    if (meanwhile) {
+      await runInDurableObject(coordinator(l.key.firmId) as unknown as DurableObjectStub, async (o) => {
+        const c = o as unknown as { atDesk(...a: unknown[]): Promise<unknown> };
+        const real = c.atDesk.bind(o);
+        c.atDesk = async (...a) => { const answer = await real(...a); await meanwhile(o as unknown as Loaded["co"]); return answer; };
+      });
+    }
+    const said = await m.ask("status", "q1");
+    return { said, runs: await m.runs(), refusals: await l.co.refusals() };
+  }
+  it("removed from the firm while the AI works on it: the AI's next tool is refused, and the refusal is kept", async () => {
+    const r = await toolOfAMonthStartedBy("u-left-the-firm");
+    expect(r.runs).toEqual([]);
+    expect(r.refusals).toMatchObject([{ place: "month", action: "month_status", reason: expect.stringContaining("started this month") }]);
+  });
+  it("still in the firm: the AI's tools run", async () => {
+    expect((await toolOfAMonthStartedBy("u-preparer")).runs).toEqual(["month_status"]);
+  });
+  it("months paused while the person is being looked up: the AI's next tool is refused", async () => {
+    const r = await toolOfAMonthStartedBy("u-preparer", (firm) => firm.setWorker("u-reviewer", "suspended", "month"));
+    expect(r.runs).toEqual([]);
+    expect(r.refusals).toMatchObject([{ place: "month", action: "month_status", reason: expect.stringContaining("suspended") }]);
   });
 });
 

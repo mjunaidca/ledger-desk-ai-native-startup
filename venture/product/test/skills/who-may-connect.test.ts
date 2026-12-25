@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 import { createAuth } from "../../src/auth/auth";
 import { resolveConnector } from "../../src/auth/connector";
 import type { FirmRole } from "../../src/auth/roles";
-import { APP_ID, clientDocument, connect, consent, follow } from "../mcp/connect";
+import { APP_ID, clientDocument, connect, consent, follow, token } from "../mcp/connect";
 import { authWorld, BASE, SECRET } from "../tenant/auth-kit";
 
 const rule = (roles: FirmRole[]) => ({ connectRule: async (_firmId: string) => ({ roles }) });
@@ -39,6 +39,14 @@ describe("the firm's owner decides who may connect", () => {
     const r = await ask(["reviewer"]);
     expect(r.ok).toBe(false);
     if (!r.ok) expect(await r.response.text()).toMatch(/owner/i);
+  });
+  it("their app may still renew its sign-in, and the renewed one opens nothing", async () => {
+    const { w, prep } = await firm();
+    const { refresh } = await connect(w, prep.headers);
+    const next = await token(w, { grant_type: "refresh_token", refresh_token: refresh });
+    expect(next.status).toBe(200);
+    const r = await resolveConnector(w.auth, call(String(next.body.access_token)), { ...w.store, ...rule(["reviewer"]) });
+    expect(r.ok).toBe(false);
   });
 });
 

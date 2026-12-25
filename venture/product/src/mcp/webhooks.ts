@@ -166,13 +166,17 @@ export async function deliverHooks(firmId: string, d: DeliverDeps): Promise<{ po
 
 async function deliverOne(firmId: string, hook: Hook, d: DeliverDeps, n: { posted: number; failed: number; ended: number; busy: number }, hold: () => Promise<boolean>): Promise<void> {
   if (hook.refreshBefore <= d.now()) return d.hooks.drop(firmId, hook.id);
-  const who = await d.person(hook.userId);
-  if (!who || !mayHear(hook.name, who.roles)) {
+  const allowed = async () => {
+    const who = await d.person(hook.userId);
+    return who && mayHear(hook.name, who.roles) ? who : null;
+  };
+  const end = async () => {
     await post(d.fetch, hook, `end_${hook.id}`, { type: "terminated", error: { code: -32003, message: "Forbidden: you may no longer hear this event.", data: { reason: "access_revoked" } } }, d.now());
     await d.hooks.drop(firmId, hook.id);
     n.ended += 1;
-    return;
-  }
+  };
+  let who = await allowed();
+  if (!who) return end();
   const rows = await d.transitions(hook.after);
   const mine = forPerson(hook.name, who.roles, who.clients, hook.args, rows);
   let after = hook.after;
@@ -181,6 +185,13 @@ async function deliverOne(firmId: string, hook: Hook, d: DeliverDeps, n: { poste
       if (!(await hold())) {
         n.busy += 1;
         break;
+      }
+      // A round can take minutes. The person is read again before each post, so one removed meanwhile hears nothing more.
+      who = await allowed();
+      if (!who) return end();
+      if (!forPerson(hook.name, who.roles, who.clients, hook.args, [t]).length) {
+        after = positionOf(t);
+        continue;
       }
       const o = occurrence(hook.name, t);
       const res = await post(d.fetch, hook, o.eventId, { ...o, cursor: encodeCursor(positionOf(t)) }, d.now());
@@ -203,3 +214,4 @@ export const startingPoint = (rows: Transition[]): Position | null => (rows.leng
 // - Each delivery round stops at the first refused post and tries again on the next nudge or scheduled run, so
 //   events arrive in order; the specification allows either.
 // - A refused or failed endpoint check refuses the subscription; we never post to an endpoint that did not echo.
+// - Reading the person again before each post costs two small database reads a post, and a round posts few events.

@@ -356,7 +356,10 @@ export function createDoorAndSettler(deps: DoorDeps): { door: Door; settler: Set
     if (w.status !== "proved") throw refuse("POLICY_DENIED", w.status === "missing_document" ? "The document for this balance is missing." : "This balance does not tie out.");
     // Step 24 (F-22): the books are read at the moment of signing. A change after the link was made marks nothing by itself.
     const b = books(ctx, w.clientId);
-    const shown = (await (await openBooks(b)).trialBalance(b, w.month)).data.find((a) => a.account === w.account)?.balance ?? "0.00";
+    const read = await (await openBooks(b)).trialBalance(b, w.month);
+    // The same figure in other books proves nothing: what was posted for this month may be only in the old ones.
+    if (read.meta.adapter !== w.bookRead.adapter) throw refuse("STALE_STATE", "This client's books are kept in another place now than when this balance was checked. Nothing was signed. It is checked again first.");
+    const shown = read.data.find((a) => a.account === w.account)?.balance ?? "0.00";
     if (shown !== w.bookBalance) throw refuse("STALE_STATE", `The books changed after this balance was checked (then ${w.bookBalance}, now ${shown}). Nothing was signed. It is checked again first.`);
     return evidence;
   }

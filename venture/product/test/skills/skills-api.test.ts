@@ -2,14 +2,15 @@
 import { describe, expect, it } from "vitest";
 import { skillEntry } from "@modelcontextprotocol/server/ext/skills";
 import { approvePurpose, connectPurpose, skillsApi } from "../../src/api/skills";
-import { OldVersion } from "../../src/skills/store";
+import { OldVersion, sameRule, type SkillStore } from "../../src/skills/store";
 import type { FirmRole } from "../../src/auth/roles";
 import type { SkillVersion } from "../../src/skills/contract";
 
 const ORIGIN = "https://ledger.test";
 const DRAFT: SkillVersion & { withdrawn: boolean } = { for: { scope: "firm", firmId: "firm-a" }, name: "our-way", version: 2, files: { "SKILL.md": "x" }, fingerprint: "f2", approved: null, withdrawn: false };
 const HIDDEN: typeof DRAFT = { ...DRAFT, for: { scope: "client", firmId: "firm-a", clientId: "client-2" }, name: "client-2-rules" };
-function page(roles: FirmRole[], touchOk = true, old = false) {
+type Seen = Awaited<ReturnType<SkillStore["page"]>>;
+function page(roles: FirmRole[], touchOk = true, old = false, reads: { seen?: Seen | null; rule?: FirmRole[] | null } = {}) {
   const did: unknown[] = [];
   // Each purpose asked for is good for one touch, as in src/auth/step-up.ts.
   const asked = new Set<string>();
@@ -17,11 +18,10 @@ function page(roles: FirmRole[], touchOk = true, old = false) {
     origin: ORIGIN,
     caller: async () => ({ ok: true, caller: { userId: "u-1", firmId: "firm-a", roles, kind: "human" } }) as never,
     clients: async (_f, _u, all) => (all ? ["client-1", "client-2"] : ["client-1"]),
-    store: { all: async () => [DRAFT, HIDDEN], write: async (f, w, s) => { if (s.clientId === "client-2" && roles.includes("admin")) throw new Error("SKILL_NAME_TAKEN: x"); did.push(["write", f, w, s.name, s.clientId, s.files["SKILL.md"]]); return 3; }, record: async (l) => { if (old) throw new OldVersion("old"); did.push(["record", l.allowed, l.fingerprint]); }, withdraw: async (f, w, n) => (did.push(["withdraw", f, w, n]), "withdrawn"), setConnectRule: async (f, w, r) => (did.push(["rule", f, w, r]), "set") },
-    connectRule: async () => null,
+    store: { all: async () => [DRAFT, HIDDEN], page: async () => (reads.seen !== undefined ? reads.seen : { roles, clients: [], skills: [DRAFT], connect: null }), write: async (f, w, s) => { if (s.clientId === "client-2" && roles.includes("admin")) throw new Error("SKILL_NAME_TAKEN: x"); did.push(["write", f, w, s.name, s.clientId, s.files["SKILL.md"]]); return 3; }, record: async (l) => { if (old) throw new OldVersion("old"); did.push(["record", l.allowed, l.fingerprint]); }, withdraw: async (f, w, n) => (did.push(["withdraw", f, w, n]), "withdrawn"), setConnectRule: async (f, w, r, seen) => (sameRule(seen, reads.rule ?? null) ? (did.push(["rule", f, w, r]), "set") : "changed") },
     stepUp: { begin: async (_u, purpose) => (asked.add(purpose), { ok: true, options: {} }) as never, finish: async (_u, purpose, touch) => ({ ok: touchOk && touch === "touched" && asked.delete(purpose) }) as never },
   });
-  const raw = async (path: string, body: object, origin = ORIGIN) => (await api.handle(new Request(`${ORIGIN}/api/v1/skills/${path}`, { method: "POST", headers: { origin }, body: JSON.stringify({ firmId: "firm-a", touch: "touched", ...body }) })))!.status;
+  const raw = async (path: string, body: object, origin = ORIGIN) => (await api.handle(new Request(`${ORIGIN}/api/v1/skills/${path}`, { method: "POST", headers: { origin }, body: JSON.stringify({ firmId: "firm-a", touch: "touched", seen: null, ...body }) })))!.status;
   /** As the page does: asks for the touch for this very change, then sends it. */
   const post = async (path: string, body: object, origin = ORIGIN) => {
     if (path === "approve" || path === "connect-rule") await raw("touch", body, origin);
@@ -58,6 +58,30 @@ describe("the owner's skills page", () => {
     const q = page(["preparer"]);
     expect([await q.get(), await q.post("write", { clientId: null, words: "x" })]).toEqual([403, 403]);
     expect(q.did).toEqual([]);
+  });
+  // What a person may see is read in one statement with what they are (test/skills-db/skills.node.ts). The page adds nothing to it,
+  // whatever the person was when the request began.
+  it("someone who was the owner when the request began sees what the database says they may now", async () => {
+    const p = page(["owner"], true, false, { seen: { roles: ["reviewer"], clients: ["client-1"], skills: [DRAFT], connect: ["reviewer"] } });
+    const got = await p.body();
+    expect(got).toMatchObject({ owner: false, clients: ["client-1"] });
+    expect(got).not.toHaveProperty("connect");
+  });
+  it.each([["made a preparer", { roles: ["preparer"] as FirmRole[], clients: ["client-1"], skills: [DRAFT], connect: null }], ["removed from the firm", null]])("someone %s since the request began sees nothing", async (_n, seen) => {
+    const p = page(["owner"], true, false, { seen });
+    expect(await p.get()).toBe(403);
+    expect(await p.body()).not.toHaveProperty("skills");
+  });
+  it("who may connect is saved only over the rule the owner was looking at", async () => {
+    const p = page(["owner"], true, false, { rule: ["reviewer"] });
+    expect(await p.post("connect-rule", { roles: ["owner", "reviewer"], seen: null })).toBe(409);
+    expect(p.did).toEqual([]);
+    expect(await p.post("connect-rule", { roles: ["owner", "reviewer"], seen: ["reviewer"] })).toBe(200);
+  });
+  it.each([["does not say which rule it showed, as one opened before this release", undefined], ["says something that is no rule", "all"]])("a page that %s is asked to reload", async (_n, seen) => {
+    const p = page(["owner"]);
+    expect(await p.post("connect-rule", { roles: ["owner"], seen })).toBe(409);
+    expect(p.did).toEqual([]);
   });
   it("the typed words reach the file unchanged, and can't change its header", async () => {
     const p = page(["owner"]);

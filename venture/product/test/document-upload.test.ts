@@ -6,7 +6,9 @@ import { may, type FirmRole } from "../src/auth/roles";
 import { evidenceKey } from "../src/platform/evidence-key";
 import { searchIn } from "../src/search/in-worker";
 import { maskingFor } from "../src/search/masking";
-import { ingestUploaded, receiveDocument, startIngest, type DocumentKey, type UploadDeps } from "../src/search/upload";
+import { memoryStore } from "../src/dsor/store";
+import { ingestUploaded, isWorkOf, mayStillAdd, receiveDocument, startIngest, type DocumentKey, type UploadDeps } from "../src/search/upload";
+import { CLIENT_1, CLIENT_2, FIRM_A, firmSeed, PREPARER, REVIEWER, REVIEWER_2 } from "./kit";
 
 const WHERE = { firmId: "firm-a", clientId: "client-1", by: "u-reviewer" };
 const DOC = { pressId: "press-1", key: "expense-policy", title: "Expense policy", text: "Van fuel is a business cost.\n" };
@@ -53,6 +55,17 @@ describe("taking a document", () => {
     for (const w of [WHERE, { ...WHERE, firmId: "firm-b" }, { ...WHERE, clientId: "client-2" }]) await receiveDocument(s.deps, w, DOC);
     expect(s.started.size).toBe(3);
   });
+  it("an upload has the ID it had before 25 December 2026, so one sent again after that release is still the same upload", async () => {
+    const s = setUp();
+    // Worked out apart from this code, as main at a8e3c32 did it: the firm, the client, the press and the document, never the sender.
+    expect(await receiveDocument(s.deps, WHERE, DOC)).toMatchObject({ ok: true, uploadId: "876b9f60c86fb891b4e2bd989e9467d8a9fca43c78e4983f3d67006b169f70db" });
+  });
+  it("two people sending the same document keep a file each, with their own name on it", async () => {
+    const s = setUp();
+    await receiveDocument(s.deps, WHERE, DOC);
+    await receiveDocument(s.deps, { ...WHERE, by: "u-reviewer-2" }, DOC);
+    expect([...s.kept.values()].map((f) => f.meta.by)).toEqual(["u-reviewer", "u-reviewer-2"]);
+  });
   it("while masking is not set up, nothing is kept and nothing starts", async () => {
     const s = setUp({ privacy: undefined });
     expect(await receiveDocument(s.deps, WHERE, DOC)).toMatchObject({ ok: false, status: 503, say: expect.stringMatching(/is not set up/) });
@@ -85,13 +98,33 @@ describe("the work", () => {
   const params: DocumentKey = { firmId: "firm-a", clientId: "client-1", uploadId: "u1", sha256: sha, receivedAt: "2026-12-22T09:00:00.000Z" };
   it("reads the client's own file and hands it on with its name and title", async () => {
     const got: unknown[] = [];
-    const r = await ingestUploaded({ file: async (k) => (k === evidenceKey("firm-a", "client-1", `documents/${sha}`) ? { text: DOC.text, meta: { key: DOC.key, title: DOC.title } } : null), ingest: async (...a) => { got.push(a); return { documentId: "d", version: 1, added: true }; } }, params);
+    const r = await ingestUploaded({ file: async (k) => (k === evidenceKey("firm-a", "client-1", `documents/${sha}`) ? { text: DOC.text, meta: { key: DOC.key, title: DOC.title, by: "u-reviewer" } } : null), ingest: async (...a) => { got.push(a); return { documentId: "d", version: 1, added: true }; }, mayStill: async () => true }, params);
     expect(got).toEqual([[{ firmId: "firm-a", clientId: "client-1" }, { uploadId: "u1", receivedAt: "2026-12-22T09:00:00.000Z", key: DOC.key, title: DOC.title, text: DOC.text }]]);
     // What the step returns is kept by Cloudflare for days: numbers and IDs only.
     expect(r).toEqual({ documentId: "d", version: 1, added: true });
   });
   it("a file that is gone (the firm left) ends the work without an error to retry", async () => {
-    expect(await ingestUploaded({ file: async () => null, ingest: async () => { throw new Error("never"); } }, params)).toEqual({ gone: true });
+    expect(await ingestUploaded({ file: async () => null, ingest: async () => { throw new Error("never"); }, mayStill: async () => true }, params)).toEqual({ gone: true });
+  });
+  it.each([["removed or demoted since the press", { by: "u-reviewer" }], ["not named on the file", {}]])("the person who sent it is %s: it does not become searchable", async (_n, who) => {
+    const asked: string[] = [];
+    let ingested = 0;
+    const r = await ingestUploaded({ file: async () => ({ text: DOC.text, meta: { key: DOC.key, title: DOC.title, ...who } }), ingest: async () => { ingested++; return { documentId: "d", version: 1, added: true }; }, mayStill: async (by) => { asked.push(by); return false; } }, params);
+    expect(r).toEqual({ notAllowed: true, file: sha });
+    expect(ingested).toBe(0);
+    expect(asked).toEqual("by" in who ? ["u-reviewer"] : []);
+  });
+  it("whether they still may is read from the firm's records: their role now, and their assignment to this client", async () => {
+    const store = memoryStore();
+    const base = firmSeed(FIRM_A);
+    const may = (by: string, clientId = CLIENT_1) => mayStillAdd(store, { firmId: FIRM_A, clientId }, by);
+    await store.seed(base);
+    expect(await may(REVIEWER.userId)).toBe(true);
+    expect(await may(PREPARER.userId)).toBe(false);
+    expect(await may(REVIEWER_2.userId, CLIENT_2)).toBe(false);
+    expect(await may("u-left-the-firm")).toBe(false);
+    await store.seed({ ...base, members: base.members.map((m) => (m.userId === REVIEWER.userId ? { ...m, roles: ["preparer"] } : m)) });
+    expect(await may(REVIEWER.userId)).toBe(false);
   });
 });
 
@@ -158,11 +191,11 @@ it("a search is kept in the firm's log before anything is looked at, and is not 
 
 describe("starting the work", () => {
   const params: DocumentKey = { firmId: "f", clientId: "c", uploadId: "u", sha256: "a".repeat(64), receivedAt: "2026-12-22T09:00:00.000Z" };
-  const workflow = (status: string, exists = true) => {
+  const workflow = (status: string, output?: unknown) => {
     const did: string[] = [];
     return { did, w: {
-      create: async () => { did.push("create"); if (exists) throw new Error("(instance.already_exists) taken"); },
-      get: async () => ({ status: async () => ({ status }), restart: async () => { did.push("restart"); } }),
+      create: async () => { did.push("create"); throw new Error("(instance.already_exists) taken"); },
+      get: async () => ({ status: async () => ({ status, output }), restart: async () => { did.push("restart"); } }),
     } as unknown as Workflow<DocumentKey> };
   };
   it.each(["errored", "terminated"])("work that %s is started again when the same upload is sent again", async (status) => {
@@ -170,9 +203,57 @@ describe("starting the work", () => {
     await startIngest(w, "doc-u", params);
     expect(did).toEqual(["create", "restart"]);
   });
+  it("work that made the document searchable is left alone", async () => {
+    const { w, did } = workflow("complete", { documentId: "d", version: 1, added: true });
+    await startIngest(w, "doc-u", params);
+    expect(did).toEqual(["create"]);
+  });
   it.each(["running", "queued", "complete"])("work that is %s is left alone", async (status) => {
     const { w, did } = workflow(status);
     await startIngest(w, "doc-u", params);
     expect(did).toEqual(["create"]);
+  });
+
+  /** Cloudflare's side made small: an ID is taken once, and starting again uses the values first given. */
+  function desk() {
+    const s = setUp();
+    const allowed = new Set<string>();
+    const searchable: string[] = [];
+    const runs = new Map<string, { params: DocumentKey; output: unknown }>();
+    const run = async (id: string, p: DocumentKey) => {
+      expect(isWorkOf(id, p)).toBe(true);
+      runs.set(id, { params: p, output: await ingestUploaded({ file: async (k) => s.kept.get(k) ?? null, ingest: async (_b, d) => { searchable.push(d.uploadId); return { documentId: "d", version: 1, added: true }; }, mayStill: async (by) => allowed.has(by) }, p) });
+    };
+    const w = {
+      create: async ({ id, params }: { id: string; params: DocumentKey }) => { if (runs.has(id)) throw new Error("(instance.already_exists) taken"); await run(id, params); },
+      get: async (id: string) => ({ status: async () => ({ status: "complete", output: runs.get(id)!.output }), restart: () => run(id, runs.get(id)!.params) }),
+    } as unknown as Workflow<DocumentKey>;
+    const send = (by: string) => receiveDocument({ ...s.deps, start: (id, p) => startIngest(w, id, p) }, { ...WHERE, by }, DOC);
+    return { allowed, searchable, runs, send };
+  }
+  it("someone refused, then allowed again: sending the same upload again makes it searchable", async () => {
+    const d = desk();
+    await d.send("u-1");
+    expect(d.searchable).toEqual([]);
+    d.allowed.add("u-1");
+    await d.send("u-1");
+    expect(d.searchable).toHaveLength(1);
+    expect(d.runs.size).toBe(1);
+  });
+  it("one person refused, and another who may sends the same upload: their own permission counts, now and when they send it again", async () => {
+    const d = desk();
+    await d.send("u-1");
+    await d.send("u-2");
+    expect(d.searchable).toEqual([]);
+    d.allowed.add("u-2");
+    await d.send("u-2");
+    expect(d.searchable).toHaveLength(1);
+    // Still the same upload to the search, so it can't become a second version.
+    expect(new Set([...d.runs.values()].map((r) => r.params.uploadId)).size).toBe(1);
+  });
+  it("work under an ID that is not its upload's is not done", () => {
+    expect(isWorkOf("doc-u", params)).toBe(true);
+    expect(isWorkOf("doc-other", params)).toBe(false);
+    expect(isWorkOf(`doc-u-${"b".repeat(16)}`, params)).toBe(false);
   });
 });

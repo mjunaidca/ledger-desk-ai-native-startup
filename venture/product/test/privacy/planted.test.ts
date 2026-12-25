@@ -43,7 +43,7 @@ async function byPhone(clean: Clean, over: { text?: string; kind?: "voice" | "do
     receive: async (_c, _i, doc) => (seen.onRecord.push(doc), { ok: true }),
     clientDocument: async () => ({ answer: "" }),
     send: async (_c, _t, text) => void seen.sent.push(text),
-    clean, appOrigin: "https://ledger.test", now: () => NOW.getTime(),
+    clean, mayBring: async () => true, appOrigin: "https://ledger.test", now: () => NOW.getTime(),
   };
   const ended = await handleInbound(deps, { channel: "whatsapp", id: "wamid.1", from: PHONE, text: over.text ?? "", ...(over.kind ? { media: { kind: over.kind, ref: "m", mimeType: "x/y", ...(over.name ? { name: over.name } : {}) } } : {}) });
   return { ended, ...seen };

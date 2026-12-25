@@ -6,6 +6,8 @@ import { anthropicProvider } from "@earendil-works/pi-ai/providers/anthropic";
 import { whisperTranscribe } from "../dsor/adapters/channels/messaging";
 import type { Provider } from "@earendil-works/pi-ai/models";
 import { inSpan, newSpanId, traceIdOf } from "../trace/span";
+import { logJob } from "../usage/usage";
+import { whyRefused } from "./refusal";
 import { BGE_THRESHOLD, bgeM3, type Embedder } from "../search/embed";
 
 /** What the gateway may keep beside a call. Never a firm's or a person's name, or anything they said. */
@@ -37,6 +39,8 @@ export function gatewayFetch(ai: AiBinding, about: () => AboutCall): typeof fetc
     return inSpan({ correlation: now.job ?? "", part: "gateway", name: "model_call", spanId, attributes: { worker: now.worker } }, async (span) => {
       const r = await send(input, { ...init, headers });
       span.set({ status_code: r.status, gateway_log: r.headers.get("cf-aig-log-id") ?? undefined });
+      // Every Claude call passes here, so a refusal is explained once for the chat, the month, the search and the lessons.
+      if (!r.ok) logJob(now.job ?? "", { event: "model_refused", worker: now.worker ?? "", ...whyRefused(r.status, await r.clone().text().catch(() => "")) }, "warn");
       return r;
     });
   };
