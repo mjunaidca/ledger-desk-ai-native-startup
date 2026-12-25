@@ -5,7 +5,11 @@ import { SHOP_WORDS } from "./names";
 
 // Street words of the US Postal Service (Publication 28, Appendix C1), in three groups by how easily they mean something else.
 /** Hardly ever anything but a street. */
-const SURE = "Avenue|Ave|Av|Boulevard|Blvd|Lane|Ln|Parkway|Pkwy|Road|Roads|Rd|Street|Streets|St|Terrace|Ter|Terr|Trail|Trl|Turnpike|Tpke|Cir|Ct|Dr|Pl|Hwy|Expy|Plz|Sq|Xing|Cv|Aly|Ctr|Mnr|Mdws|Hts|Hbr|Jct|Lndg|Rdg|Vlg|Vw|Crk|Crst|Cres|Est|Ests|Fwy|Gdns|Grv|Holw|Is|Knl|Knls|Pnes|Pt|Rnch|Shr|Shrs|Spg|Spgs|Sta|Strm|Trce|Vly|Vis|Wls|Byp|Cswy|Blf|Bnd|Br|Brg|Brk|Cyn|Clf|Clfs|Cor|Crse|Fld|Flds|Frst|Frg|Gln|Hl|Hls|Iss|Lk|Lks|Mtn|Nck|Orch|Psge|Prt|Prts|Rpds|Rte|Smt|Trak|Trfy|Tunl|Un|Vl|Wl";
+const SURE = "Avenue|Ave|Av|Boulevard|Blvd|Lane|Ln|Parkway|Pkwy|Road|Roads|Rd|Street|Streets|St|Terrace|Terr|Trail|Trl|Turnpike|Tpke|Cir|Dr|Pl|Hwy|Expy|Plz|Xing|Cv|Aly|Mnr|Mdws|Hts|Hbr|Jct|Lndg|Rdg|Vlg|Vw|Crk|Crst|Cres|Fwy|Gdns|Grv|Holw|Knl|Knls|Pnes|Rnch|Shr|Shrs|Spgs|Strm|Trce|Vly|Wls|Byp|Cswy|Blf|Bnd|Brk|Cyn|Clf|Clfs|Crse|Flds|Frst|Frg|Gln|Hls|Lks|Mtn|Nck|Orch|Psge|Prts|Rpds|Smt|Trak|Trfy|Tunl";
+/** Short forms that are also words, units or states ("PAYROLL IS HIGH", "2 PRIMER PT", "Revenue Est"): a street only with a unit, or a town and its state. */
+const DOUBTFUL = "Is|Iss|Est|Ests|Pt|CT|SQ|Ter|Ctr|Spg|Sta|Vis|Br|Brg|Cor|Fld|Hl|Lk|Prt|Rte|Un|Vl|Wl";
+/** Sure only as written in a sentence: "88 Quill Ct", never "100 WIRE NUTS CT". */
+const MIXED = "Ct|Sq";
 /** A street when nothing else follows ("5 Harbor Place," but not "3 Way Valve"). */
 const LIKELY = "Alley|Circle|Circles|Close|Court|Courts|Crescent|Drive|Drives|Highway|Esplanade|Expressway|Freeway|Loop|Pike|Place|Plaza|Route|Row|Square|Squares|Walk|Walks|Way|Ways";
 /** A street only with a long house number, or a unit or a town after it: "2 Garage Springs" are parts for a door. */
@@ -23,7 +27,9 @@ const WORD = "\\p{Lu}[\\p{L}'’.-]{0,30}";
 const CARD_WORDS = "pos|debit|credit|card|checkcard|purchase|ach|visa|mastercard|acct|account|store";
 const BILL_WORDS = "check|chk|cheque|ref|reference|trn|trans|transaction|auth|appr|approved|inv|invoice|order|sku|item|po|p\\.o\\.|ticket|estimate|quote|receipt|confirmation";
 const NUMBER_OF = `${OSP}(?:(?:no|num|number)\\b\\.?${OSP})?[:#=-]{0,2}${OSP}#?`;
-const NOT_A_HOUSE = `(?<!(?<!\\p{L})(?i:(?:${CARD_WORDS}|${BILL_WORDS})(?!\\p{L})${NUMBER_OF}|lines that name ))`;
+/** A shop's own name on a bank line, in capitals: "KWIK STOP 365 CEDAR LANE". */
+const SHOP_BEFORE = "STOP|MART|SHOP|MARKET|DELI|GRILL|CAFE|PIZZA|FUEL|GAS|HARDWARE|SUPPLY|LIQUOR|TIRE|PHARMACY";
+const NOT_A_HOUSE = `(?<!(?<!\\p{L})(?:${SHOP_BEFORE})${SP})(?<!(?<!\\p{L})(?i:(?:${CARD_WORDS}|${BILL_WORDS})(?!\\p{L})${NUMBER_OF}|lines that name ))`;
 const HOUSE = `${NOT_A_HOUSE}(?<![\\p{L}\\d_$#.,/:-]|\\d )`;
 const NUMBER = `${HOUSE}\\d{1,6}[A-Za-z]?(?:-\\d{1,4})?${SP}`;
 const TURN = `(?:(?:[NSEWnsew]|[NSns][EWew]|North|South|East|West|NORTH|SOUTH|EAST|WEST)\\.?${SP})?`;
@@ -32,24 +38,28 @@ const UNIT = `(?:,?${SP}(?:(?i:apt|apartment|suite|ste|unit|bldg|building|floor|
 const TURN_AFTER = `(?:${SP}(?:[NSEW]|[NS][EW])\\b\\.?)?`;
 /** Only after a state, and on its line: a number of five digits that starts the next line is a code from the chart ("62100"). */
 const ZIP = `(?:,?${SP}\\d{5}(?:-\\d{4})?(?!\\d|[.,]\\d))`;
-/** ", Tempe, AZ 85281", "Tampa FL", ", Miami" at the end of a phrase. On the next line it needs a comma or a ZIP code: "GAS OR OIL" is no town. */
-const TOWN = `(?:(?:,${OSP}|${SP})(?:${WORD}${SP}){0,3}${WORD}(?:,${OSP}|${SP})(?:${STATE})\\b${ZIP}?|,?${OSP}\\r?\\n${OSP}(?:${WORD}${SP}){0,3}${WORD}(?:,${OSP}(?:${STATE})\\b(?:${ZIP}|(?=${OSP}(?:[\\r\\n]|$)))|${SP}(?:${STATE})\\b${ZIP})|,${OSP}(?:${WORD}${SP}){0,2}${WORD}(?=${OSP}(?:[.,;!?\\r\\n)]|$)))`;
+/** TOWN_STATE has the state with it, for the street words that need more than a word after a comma ("2 Garage Door Springs, Cables"). ", Tempe, AZ 85281", "Tampa FL", ", Miami" at the end of a phrase. On the next line it needs a comma or a ZIP code: "GAS OR OIL" is no town. */
+const TOWN_STATE = `(?:(?:,${OSP}|${SP})(?:${WORD}${SP}){0,3}${WORD}(?:,${OSP}|${SP})(?:${STATE})\\b${ZIP}?|,?${OSP}\\r?\\n${OSP}(?:${WORD}${SP}){0,3}${WORD}(?:,${OSP}(?:${STATE})\\b(?:${ZIP}|(?=${OSP}(?:[\\r\\n]|$)))|${SP}(?:${STATE})\\b${ZIP}))`;
+const TOWN = `(?:${TOWN_STATE}|,${OSP}(?:${WORD}${SP}){0,2}${WORD}(?=${OSP}(?:[.,;!?\\r\\n)]|$)))`;
 const TAIL = `${UNIT}?${TOWN}?`;
+/** The end of a phrase, and no amount: "1 Belt Drive 45.00". */
+const ENDS_PLAIN = `(?=${OSP}(?:[.,;:!?)\\r\\n]|$|\\p{Ll}))`;
 const ENDS = `(?=${OSP}(?:[.,;:!?)\\r\\n]|$|[-–$#\\d]|\\p{Ll}))`;
 /** A trade right after the street word makes it a shop's name: "First Street Supply". */
 const NO_SHOP = `(?!${SP}(?i:${SHOP_WORDS})\\b)`;
 
 const STREETS = [
-  new RegExp(`${NUMBER}${TURN}${NAME}{1,4}(?:${up(SURE)})\\b\\.?${NO_SHOP}${TURN_AFTER}${TAIL}`, "gu"),
-  new RegExp(`${NUMBER}${TURN}${NAME}{1,4}(?:${up(LIKELY)})\\b${NO_SHOP}${TURN_AFTER}(?:${UNIT}${TOWN}?|${TOWN}|${ENDS})`, "gu"),
-  new RegExp(`${NUMBER}${TURN}${NAME}{1,4}(?:${up(RARE)})\\b${NO_SHOP}${TURN_AFTER}(?:${UNIT}${TOWN}?|${TOWN})`, "gu"),
+  new RegExp(`${NUMBER}${TURN}${NAME}{1,4}(?:${up(SURE)}|${MIXED})\\b\\.?${NO_SHOP}${TURN_AFTER}${TAIL}`, "gu"),
+  new RegExp(`${NUMBER}${TURN}${NAME}{1,4}(?:${up(LIKELY)})\\b${NO_SHOP}${TURN_AFTER}(?:${UNIT}${TOWN}?|${TOWN}|${ENDS_PLAIN})`, "gu"),
+  new RegExp(`${HOUSE}\\d{3,6}${SP}${TURN}${NAME}{1,4}(?:${up(LIKELY)})\\b${NO_SHOP}${TURN_AFTER}${ENDS}`, "gu"),
+  new RegExp(`${NUMBER}${TURN}${NAME}{1,4}(?:${up(RARE)}|${up(DOUBTFUL)})\\b\\.?${NO_SHOP}${TURN_AFTER}(?:${UNIT}${TOWN}?|${TOWN_STATE})`, "gu"),
   new RegExp(`${HOUSE}\\d{3,6}${SP}${TURN}${NAME}{1,4}(?:${up(RARE)})\\b${ENDS}`, "gu"),
   // No street word at all: "12 Wexcombe, apt 3".
   new RegExp(`${NUMBER}${TURN}${NAME}{0,3}${WORD},?${SP}(?i:apt|apartment|suite|ste)\\b\\.?${OSP}(?:#[ \\t]?)?[\\w-]{1,6}${TOWN}?`, "gu"),
   // Numbered roads: "1801 County Road 540A", "3100 US Highway 41 S".
   new RegExp(`${NUMBER}${TURN}(?i:(?:old|us|u\\.s\\.|state|county|farm|interstate)${SP}){0,2}(?i:highway|hwy|road|rd|route|rte|rt|cr|sr|fm)${SP}\\d{1,4}[A-Za-z]?\\b${TURN_AFTER}${TAIL}`, "gu"),
   // Typed in small letters: only plain street words, and only where a place is expected or the house number is long.
-  new RegExp(`(?:(?<=\\b(?:at|to|on|from|near|in|is|address|en)[: ]{1,3})\\d{1,6}|${HOUSE}\\d{3,6})${SP}(?:(?:[nsew]|[ns][ew]|north|south|east|west)\\.?${SP})?(?:${COUNTED}\\p{Ll}[\\p{Ll}'’-]{0,30}${SP}){1,3}(?:street|st|avenue|ave|road|rd|lane|ln|boulevard|blvd|drive|dr|court|ct|circle|cir|terrace|parkway|pkwy|trail|trl)\\b\\.?${NO_SHOP}${UNIT}?(?:,${OSP}\\p{Ll}{1,30}(?:[ \\t]\\p{Ll}{1,30}){0,2}${SP}(?:${STATE.toLowerCase()}|${STATE})\\b${ZIP}?)?${TOWN}?`, "gu"),
+  new RegExp(`(?:(?<=\\b(?:at|to|on|from|near|in|is|address|en)[: ]{1,3})\\d{1,6}|${HOUSE}\\d{3,6})${SP}(?:(?:[nsew]|[ns][ew]|north|south|east|west)\\.?${SP})?(?:${COUNTED}\\p{Ll}[\\p{Ll}'’-]{0,30}${SP}){1,3}(?:street|st|avenue|ave|road|rd|lane|ln|boulevard|blvd|drive|dr|court|ct|circle|cir|terrace|parkway|pkwy|trail|trl)\\b\\.?(?!${SP}(?:fees?|costs?|filing|case|date|judge)\\b)${NO_SHOP}${UNIT}?(?:,${OSP}\\p{Ll}{1,30}(?:[ \\t]\\p{Ll}{1,30}){0,2}${SP}(?:${STATE.toLowerCase()}|${STATE})\\b${ZIP}?)?${TOWN}?`, "gu"),
   /(?<![\p{L}\d])P\.?[ \t]?O\.?[ \t]?Box[ \t]{0,6}(?:#[ \t]{0,3})?\d{1,7}\b/giu,
   /(?<![\p{L}\d])(?:Rt|Rte|Route|RR|HC)\.?[ \t]{1,6}\d{1,3},?[ \t]{1,6}Box[ \t]{1,6}\d{1,6}[A-Z]?\b/giu,
   // Streets named the Spanish way, the number last: "Calle Naranjo 48".
@@ -62,19 +72,22 @@ const TAIL_ONLY = new RegExp(TAIL, "uy");
 
 const LINK = "(?:[ \\t]{1,6}(?:is|are|was|now|new|changed|set|to|for|the|a|of|and|our|my|his|her|at|in|on|number|no|card|fuel|gas|shop|office|house|truck|van|front|back|side|door|gate|unit)\\b\\.?|[ \\t]{0,6}(?:'s|[:=\\/–-])){0,8}[ \\t]{0,6}";
 /** A short code after a word that says what it opens. "account code 62100" and "job code 4471" are not among them, nor is an account called LOCKBOX-62100, nor "500 dollars". */
-const DOOR_CODE = new RegExp(`\\b(?:(?:gate|door|alarm|garage|entry|access|security|keypad|safe|lock ?box|vault)[ \\t]{1,6}(?:codes?|combo|combination|pins?|passcode)|lock ?box(?:es)?(?!-\\d{4,5}(?!\\d))|passcode|pin|combination)\\b${LINK}(#?\\d{3,8}[#*]?)(?![\\w-]|[.,]\\d|[ \\t]{0,3}(?:dollars?|bucks|usd|percent|%))`, "giu");
+const DOOR_CODE = new RegExp(`\\b(?:(?:gate|door|alarm|garage|entry|access|security|keypad|safe|lock ?box|vault)[ \\t]{1,6}(?:codes?|combo|combination|pins?|passcode)|lock ?box(?:es)?(?=[ \\t]{0,6}(?:[^\\d\\s-]|-[ \\t]))|passcode|pin(?!-\\d{5}(?!\\d))|combination(?![ \\t]{1,6}of\\b))\\b${LINK}(#?\\d{3,8}[#*]?)(?![\\w-]|[.,]\\d|[ \\t]{0,3}(?:dollars?|bucks|usd|cad|eur|euros?|gbp|pounds|aud|percent|%))`, "giu");
 /** The word after "password is": one with a digit or a mark inside it, so "password is wrong" stays. */
-const PASSWORD = new RegExp(`\\b(?:password|passwd|pwd|passphrase|wi-?fi|contraseña|clave)\\b${LINK}((?=[^\\s]{0,60}[\\d!@#%^&*_+=~])(?!\\$?[\\d.,]{1,30}(?:\\s|$)|(?:inv|ref|po|wo|sku)[#-]?\\d|\\d{1,4}[/-]\\d{1,2}(?![\\w]))[^\\s,;]{4,60}?)(?=[.,;!?)]{0,3}(?:\\s|$))`, "giu");
+const PASSWORD = new RegExp(`\\b(?:password|passwd|pwd|passphrase|contraseña|clave|wi-?fi(?=[ \\t]{0,6}(?:is\\b|[:=]|password|pass\\b|key|code|pw\\b)))\\b${LINK}((?=[^\\s]{0,60}[\\d!@#%^&*_+=~])(?!-?\\$?[\\d.,]{1,30}(?:/\\p{L}{1,10})?(?:[\\s,;]|$)|AT&T\\b|(?:inv|ref|po|wo|sku)[#-]?\\d|\\d{1,4}[/-]\\d{1,2}(?![\\w]))[^\\s,;]{4,60}?)(?=[.,;!?)]{0,3}(?:\\s|$))`, "giu");
 
 /** A number that a card, a check or a bill was just named for: "POS DEBIT 5214". */
 const NAMED_NUMBER = new RegExp(`(?<!\\p{L})(?:${CARD_WORDS}|${BILL_WORDS})(?!\\p{L})${NUMBER_OF}$`, "iu");
 const BILL_NUMBER = new RegExp(`(?<!\\p{L})(?:${BILL_WORDS})(?!\\p{L})${NUMBER_OF}$`, "iu");
 const CARD_NUMBER = new RegExp(`(?<!\\p{L})(?:pos|debit|credit|card|checkcard|purchase|ach|visa|mastercard|${BILL_WORDS})(?!\\p{L})${NUMBER_OF}\\d{3,5}$`, "iu");
 const ONLY_BILL = new RegExp(`^\\s{0,3}(?:${BILL_WORDS})(?!\\p{L})${NUMBER_OF}\\d{1,11}\\s{0,3}$`, "iu");
+/** "Invoice: 12345678 account number on file": the line itself says whose number it is. */
+const ACCOUNT_AFTER = /^[^\n]{0,30}(?<!\p{L})(?:accounts?|acct|routing|iban)(?!\p{L})/iu;
+const PLACE_BEFORE = /(?<!\p{L})(?:house|home|address|addr|apartment|apt|unit|suite|building|zip|zip ?code|code is|at|to|near)[ \t]{0,6}[:#]?[ \t]{0,6}$/iu;
 /** The state and the five digits an address ends with. */
 const LAST_ZIP = new RegExp(`(?<![\\p{L}])(${STATE})(\\.?,?${SP})(\\d{5})$`, "u");
 /** Every pattern of this file, for the test that none of them has a part without a longest length. */
-export const PLACE_RULES: readonly RegExp[] = [...STREETS, TAIL_ONLY, DOOR_CODE, PASSWORD, NAMED_NUMBER, BILL_NUMBER, CARD_NUMBER, ONLY_BILL, LAST_ZIP];
+export const PLACE_RULES: readonly RegExp[] = [...STREETS, TAIL_ONLY, DOOR_CODE, PASSWORD, NAMED_NUMBER, BILL_NUMBER, CARD_NUMBER, ONLY_BILL, LAST_ZIP, ACCOUNT_AFTER, PLACE_BEFORE];
 const before = (text: string, at: number) => text.slice(Math.max(0, at - 40), at);
 /** The filter's marks without the numbers the books need: a check's or a bill's own number, and a bare number it took for an address. */
 export function keepsReferences(text: string, marks: readonly Span[]): Span[] {
@@ -88,19 +101,27 @@ export function keepsReferences(text: string, marks: readonly Span[]): Span[] {
         const card = /^(.{0,40}?\d{3,5})(?!\d)\s{0,6}/su.exec(piece);
         if (card && CARD_NUMBER.test(before(text, s.start) + card[1]!)) return card[0].length < piece.length ? [{ ...s, start: s.start + card[0].length }] : [];
       }
-      return number && number[0].replace(/-/g, "").length < 12 && BILL_NUMBER.test(before(text, s.start) + piece.slice(0, number.index)) && !/\d/.test(piece.slice(0, number.index)) ? [] : [s];
+      // Seven digits with one mark after the third are a phone's, whatever word stands before them.
+      if (s.label === "private_phone" && /^\s*\d{3}[ .-]\d{4}\s*$/.test(piece)) return [s];
+      return number && number[0].replace(/-/g, "").length < 12 && BILL_NUMBER.test(before(text, s.start) + piece.slice(0, number.index)) && !/\d/.test(piece.slice(0, number.index)) && !ACCOUNT_AFTER.test(text.slice(s.end, s.end + 40)) ? [] : [s];
     }
     if (s.label !== "private_address") return [s];
     if (ONLY_BILL.test(piece)) return [];
-    if (/^\s*\d{1,6}\s*$/.test(piece)) return marks.some((o) => o !== s && o.label === s.label && o.start <= s.end + 2 && o.end >= s.start - 2 && /\p{L}/u.test(text.slice(o.start, o.end))) ? [s] : [];
+    if (/^\s*\d{1,6}\s*$/.test(piece)) return PLACE_BEFORE.test(before(text, s.start)) || marks.some((o) => o !== s && o.label === s.label && o.start <= s.end + 2 && o.end >= s.start - 2 && /\p{L}/u.test(text.slice(o.start, o.end))) ? [s] : [];
     const number = /^\s*\d{1,8}\s{1,6}/.exec(piece);
     return [number && NAMED_NUMBER.test(before(text, s.start)) ? { ...s, start: s.start + number[0].length } : s];
   });
 }
 
+/** NOT_A_HOUSE looks back over six blanks; a statement's columns can be wider: "Invoice:            2041 First Street". */
+function afterBill(text: string, at: number): boolean {
+  let from = at;
+  while (text[from - 1] === " " || text[from - 1] === "\t") from--;
+  return at - from > 6 && /^\d/.test(text.slice(at, at + 1)) && NAMED_NUMBER.test(before(text, from));
+}
 export function streets(text: string): Span[] {
   const out: Span[] = [];
-  for (const re of STREETS) for (const m of text.matchAll(re)) out.push({ label: "private_address", start: m.index, end: m.index + m[0].length });
+  for (const re of STREETS) for (const m of text.matchAll(re)) if (!afterBill(text, m.index)) out.push({ label: "private_address", start: m.index, end: m.index + m[0].length });
   // A box or a numbered road may have its town after it.
   for (const s of out) s.end += tail(text, s.end);
   return out.map((s) => ({ ...s, end: withoutCode(text, s.start, s.end) }));
@@ -136,8 +157,10 @@ function squeezed(text: string): { text: string; at: number[] } {
 }
 export function codes(text: string): Span[] {
   const s = squeezed(text);
-  return [DOOR_CODE, PASSWORD].flatMap((re) => [...s.text.matchAll(re)].map((m) => {
+  return [DOOR_CODE, PASSWORD].flatMap((re) => [...s.text.matchAll(re)].flatMap((m) => {
     const end = m.index + m[0].length;
+    // "filed to account PIN-62100": an account's name, as our own lessons write it.
+    if (/^\p{L}{1,12}-\d{4,5}$/u.test(m[0]) && /(?<!\p{L})account $/iu.test(s.text.slice(Math.max(0, m.index - 9), m.index))) return [];
     return { label: "secret" as const, start: s.at[end - m[1]!.length]!, end: s.at[end - 1]! + 1 };
   }));
 }
@@ -147,3 +170,4 @@ export function codes(text: string): Span[] {
 // - Only US states are known by name. Addresses elsewhere are found by their street word, or by the filter.
 // - A door code is not written "LOCKBOX-4471"; that is an account's name. The filter may still see one.
 // - Five digits after a state that are no ZIP code of it, before a word with a capital, are a chart code. One that happens to fit the state is hidden.
+// - IS, PT, EST, SQ and capital CT are more often words, units or states than streets, so they need a unit or a town and its state.

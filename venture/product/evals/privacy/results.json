@@ -11465,7 +11465,7 @@
    ]
   },
   "names too: as the product does": {
-   "line": "found 116 of 121; 17 of 239 marks wrong; businesses hidden 5 of 35",
+   "line": "found 116 of 121; 17 of 237 marks wrong; businesses hidden 5 of 35",
    "found": {
     "found": 116,
     "of": 121
@@ -11502,7 +11502,7 @@
    },
    "labels": {
     "private_person": {
-     "right": 113,
+     "right": 111,
      "wrong": 9
     },
     "account_number": {

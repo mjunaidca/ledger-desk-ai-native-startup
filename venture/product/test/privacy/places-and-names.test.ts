@@ -152,5 +152,63 @@ describe("words the books need, from the second review", () => {
   });
 });
 
+describe("leads from the review that stopped half way", () => {
+  it.each([
+    ["Mira Hollis Roofing starts Monday", "Mira Hollis Roofing"], ["Mira Hollis Roofing is on Tuesday", "Mira Hollis Roofing"],
+    ["Tell Mira Hollis Roofing starts Monday", "Mira Hollis Roofing"], ["Mira Hollis Insurance claim came in", "Mira Hollis Insurance"], ["Mira Hollis Plumbing called about the leak", "Mira Hollis Plumbing"],
+    ["Owner: Mira Hollis Plumbing", "Mira Hollis"], ["Tenant: Mira Hollis Plumbing", "Mira Hollis Plumbing"], ["Paid to: Mira Hollis Plumbing 40.00", "Mira Hollis"], ["Mira Hollis Roofing starts Monday", "Mira Hollis"],
+  ])("a person whose job is named next stays hidden: %s, marked %s", async (line, marked) => expect(await run("names_too", line, ["private_person", marked])).not.toContain("Hollis"));
+  it("a shop in a sentence is still given back", async () => { for (const line of ["Fletcher Doyle Roofing wants $2,200", "FLETCHER DOYLE ROOFING -75.00", "Did Sunset Hardware refund the $20.00?", "Pay Fletcher Doyle Roofing LLC on Monday", "Sunset Hardware LLC starts Monday"]) expect(await run("names_too", line, ["private_person", line.match(/Sunset Hardware|Fletcher Doyle Roofing/i)![0]])).toBe(line); });
+  it("a hard space, as a PDF leaves it, is read as a space", async () => {
+    for (const h of ["\u00a0", "\u202f", "\u2003", "\u3000"]) {
+      expect(await run("names_too", `Customer:${h}Mira${h}Hollis${h}Plumbing`, ["private_person", `Mira${h}Hollis`])).toBe(`Customer:${h}[PRIVATE_PERSON]${h}Plumbing`);
+      expect(await run("typed", `Go to 61${h}Pinnacle${h}Row, twice`)).toBe(`Go to [PRIVATE_ADDRESS], twice`);
+      expect(await run("typed", `gate code${h}is${h}4471`)).toBe(`gate code${h}is${h}[SECRET]`);
+      expect(await run("names_too", `ZELLE${h}TO${h}MIRA${h}HOLLIS${h}-75.00`)).toBe(`ZELLE${h}TO${h}[PRIVATE_PERSON]${h}-75.00`);
+    }
+  });
+  it("a number after \"Invoice:\" stays hidden when the line says it is an account's", async () => {
+    for (const line of ["Invoice: 12345678 account number on file", "Invoice 12345678 is her account number", "Ref 12345678 (acct)"]) expect(await run("names_too", line, ["account_number", "12345678"])).not.toContain("12345678");
+    expect(await run("names_too", "Invoice: 12345678\nAccount: 62100", ["account_number", "12345678"])).toBe("Invoice: 12345678\nAccount: 62100");
+  });
+  it("a bare house number the filter saw stays hidden after a word for a place", async () => { for (const line of ["Deliver to house 482731", "She lives at 4418", "Address: 4418", "Drop it at unit 4418"]) expect(await run("typed", line, ["private_address", line.match(/\d+/)![0]])).toBe(line.replace(/\d+/, "[PRIVATE_ADDRESS]")); });
+  it.each(["CHECK 2214 NORTHSTAR FASTENERS -75.00", "Lockbox is 500 CAD", "Invoice:        2041 First Street", "CHECK                      2041 First Street", "Lines that name quillworks were filed to account PIN-62100 by the reviewer in 2026-08."])("what the books need stays: %s", async (line) => { for (const use of ["typed", "names_too"] as const) expect(await run(use, line)).toBe(line); });
+  it("an account called PIN-62100 is no reason to stop a lesson, and a PIN is still hidden", async () => {
+    expect(await run("names_too", lessonSays(["quillworks"], "PIN-4471", ["2026-08"]))).toContain("account PIN-4471");
+    const lesson = lessonSays(["quillworks"], "PIN-62100", ["2026-08"]);
+    expect(lesson).toContain("account PIN-62100");
+    expect(await run("names_too", lesson)).toBe(lesson);
+    for (const line of ["PIN-4471", "the account PIN is 4471", "account pin 4471"]) expect(await run("typed", line)).toBe(line.replace("4471", "[SECRET]"));
+  });
+  it("an amount in another currency is not taken out by a name's mark", async () => expect(await run("names_too", "USD500.00 paid", ["private_person", "500.00"])).toBe("USD500.00 paid"));
+});
+
+describe("a second reading: what the rules took from the books", () => {
+  it.each([
+    "PAYROLL GUSTO -3200.00", "PAYROLL ADP -3200.00", "PAYROLL PAYCHEX -3200.00", "PAYROLL INTUIT -3200.00", "DIRECT DEP GUSTO 0412", "ZELLE GUSTO -40.00",
+    "CHECK 1206 BEST BUY -88.00", "CHECK 1207 LIBERTY MUTUAL -88.00", "Payee: Verizon", "Customer: Verizon", "Received from Verizon",
+    "Employee Handbook", "Customer Agreement", "Technician Checklist", "Payroll Policy", "Direct Deposit Authorization Form", "Payroll Report does not load", "PAYROLL POLICY MANUAL", "Employee: Handbook",
+    "PAYROLL BRIGHTWAGE 0412", "Technician Safety Rules", "CHECK 2214 CASA DEL SOL FASTENERS -75.00", "CHECK 2214 CASA DEL SOL DISTRIBUTING -75.00",
+  ])("nothing is hidden: %s", async (line) => expect(await run("names_too", line)).toBe(line));
+  it.each([
+    "COX WIFI -80.00", "NETGEAR WIFI AX3000 -80.00", "wifi is $80/month", "the wifi is AT&T, 80 a month", "file it under WIFI-62100", "the password reset is $80/month",
+    "WHY 2026 PAYROLL IS HIGH", "MOVE 62100 FUEL IS WRONG", "2026 Revenue Est 45,000", "2 PRIMER PT 14.50", "100 WIRE NUTS CT 8.99", "20 SHINGLE SQ 45.00", "1 Belt Drive 45.00",
+    "2 Garage Door Springs, Cables, Labor $450", "paid 300 small claims court fee", "a combination of 1200 and 800", "lockbox 1200", "file it under LOCKBOX-450", "file it under PIN-62100", "KWIK STOP 365 CEDAR LANE",
+  ])("nothing is hidden, whatever the use: %s", async (line) => { for (const use of ["typed", "question", "names_too"] as const) expect(await run(use, line)).toBe(line); });
+  it("what those rules are for is still hidden", async () => {
+    for (const [line, piece] of [["PAYROLL BRITTANY COLE -900.00", "BRITTANY COLE"], ["VENMO BRITTANY -40.00", "BRITTANY"], ["Cashier: Brittany", "Brittany"], ["Employee: Mira Hollis", "Mira Hollis"]] as const) expect(await run("names_too", line), line).not.toContain(piece);
+    for (const [line, to] of [["wifi is quartz_Lamp77", "wifi is [SECRET]"], ["wifi: Lamp77quartz", "wifi: [SECRET]"], ["the lockbox is 1200", "the lockbox is [SECRET]"], ["safe combination 1200", "safe combination [SECRET]"], ["go to 88 Quill Ct", "go to [PRIVATE_ADDRESS]"], ["88 QUILL CT, MESA, AZ 85201", "[PRIVATE_ADDRESS]"], ["job at 88 quill court", "job at [PRIVATE_ADDRESS]"], ["12 Harlow Pt, Mesa, AZ 85201", "[PRIVATE_ADDRESS]"]] as const) expect(await run("typed", line)).toBe(to);
+  });
+  it.each(["Contact Mira Hollis Office Manager for help", "Thanks, Mira Hollis Construction Manager", "Mira Hollis Insurance Agent", "Mira Hollis Marketing Director", "MIRA HOLLIS CONSTRUCTION MANAGER", "Mira Hollis Mobile 602-555-0142", "Mira Hollis Travel 220.00", "ACH MIRA HOLLIS INSURANCE -120.00"])("a person stays hidden before a job title or an everyday word: %s", async (line) => expect(await run("names_too", line, ["private_person", /Mira Hollis/i.exec(line)![0]])).not.toMatch(/hollis/i));
+  it("what the filter marked is not given back without a reason", async () => {
+    expect(await run("names_too", "Mira Hollis 03/14/1986", ["private_person", "Mira Hollis 03/14/1986"])).toBe("[PRIVATE_PERSON]");
+    expect(await run("names_too", "Mira Hollis 03/14/2026", ["private_person", "Mira Hollis 03/14/2026"])).toBe("[PRIVATE_PERSON] 03/14/2026");
+    for (const line of ["The code is 4963", "zip 85201", "meet at 4418"]) expect(await run("typed", line, ["private_address", /\d+/.exec(line)![0]])).toBe(line.replace(/\d+/, "[PRIVATE_ADDRESS]"));
+    expect(await run("typed", "CHECK 4418", ["private_address", "4418"])).toBe("CHECK 4418");
+    expect(await run("names_too", "order 555-0142", ["private_phone", "555-0142"])).toBe("order [PRIVATE_PHONE]");
+  });
+  it("a lesson about a payroll company still finds its line", async () => { const c = await cleaner(saw())("names_too", "PAYROLL GUSTO 0412"); expect(c.ok && wordsOf(c.text)).toContain("gusto"); });
+});
+
 // Assumed by Claude:
 // - None.

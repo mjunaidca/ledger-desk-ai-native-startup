@@ -18821,7 +18821,7 @@
    ]
   },
   "typed: as the product does": {
-   "line": "found 60 of 60; 0 of 159 marks wrong; businesses hidden 0 of 48",
+   "line": "found 60 of 60; 0 of 167 marks wrong; businesses hidden 0 of 48",
    "found": {
     "found": 60,
     "of": 60
@@ -18834,7 +18834,7 @@
    },
    "labels": {
     "private_address": {
-     "right": 159,
+     "right": 167,
      "wrong": 0
     }
    },
@@ -18856,7 +18856,7 @@
    "wrong": []
   },
   "names too: as the product does": {
-   "line": "found 138 of 140; 69 of 424 marks wrong; businesses hidden 30 of 48",
+   "line": "found 138 of 140; 68 of 429 marks wrong; businesses hidden 30 of 48",
    "found": {
     "found": 138,
     "of": 140
@@ -18873,11 +18873,11 @@
    },
    "labels": {
     "private_person": {
-     "right": 156,
-     "wrong": 66
+     "right": 155,
+     "wrong": 65
     },
     "private_address": {
-     "right": 197,
+     "right": 204,
      "wrong": 3
     },
     "account_number": {
@@ -19014,13 +19014,6 @@
      "shape": "bank line",
      "label": "private_person",
      "piece": "JOHNSON AND WILSON",
-     "on": "business"
-    },
-    {
-     "line": 153,
-     "shape": "bank line",
-     "label": "private_person",
-     "piece": "KING, HANSEN",
      "on": "business"
     },
     {

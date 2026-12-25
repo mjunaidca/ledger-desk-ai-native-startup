@@ -32,13 +32,15 @@ export const UNCHECKED: ReadonlySet<string> = new Set([FILTER_DOWN, TOO_LONG]);
 const chartCode = (text: string, s: Span) => s.label === "account_number" && /^\s*\d{4,5}\s*$/.test(text.slice(s.start, s.end));
 
 /** Every piece to hide: what the rules find, and what the filter saw, finished by the rules where it saw half. Pure, so the measurement scores exactly this. */
-export function toHide(use: Use, text: string, spans: readonly Span[]): Span[] {
+export function toHide(use: Use, given: string, spans: readonly Span[]): Span[] {
+  // A PDF's hard and wide spaces are read as plain ones. One for one, so every place in the text stays the same.
+  const text = given.replace(/[^\S\r\n\t ]/g, " ");
   const seen = spans.filter((s) => FROM_FILTER[use].has(s.label) && !(use === "question" && chartCode(text, s)));
   const kept = keepsReferences(text, seen.filter((s) => s.label !== "private_person"));
   // An "account" with no digit in it is a name or a shop: where names are hidden it is read as one.
   const wordy = (s: Span) => use === "names_too" && s.label === "account_number" && !/\d/.test(text.slice(s.start, s.end));
   const others = kept.filter((s) => !wordy(s)).map((s) => (s.label === "private_address" ? { ...s, end: Math.max(s.end, withoutCode(text, s.start, s.end + tail(text, s.end))) } : s));
-  const names = use === "names_too" ? [...wholeNames(text, cutsAmounts(text, [...seen, ...kept.filter(wordy).map((s) => ({ ...s, label: "private_person" as const }))])), ...payees(text), ...birthDates(text)] : [];
+  const names = use === "names_too" ? [...wholeNames(text, cutsAmounts(text, [...seen, ...kept.filter(wordy).map((s) => ({ ...s, label: "private_person" as const }))])), ...payees(text, seen), ...birthDates(text)] : [];
   // Whoever marked it, an amount inside a mark stays in the text, unless the mark is a password.
   return [...fixedFormats(text), ...codes(text), ...cutsAmounts(text, [...streets(text), ...names, ...keepsAmounts(text, others)])];
 }

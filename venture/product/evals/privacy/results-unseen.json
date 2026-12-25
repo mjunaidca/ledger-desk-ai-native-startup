@@ -12404,7 +12404,7 @@
    ]
   },
   "typed: as the product does": {
-   "line": "found 53 of 57; 2 of 83 marks wrong; businesses hidden 0 of 48",
+   "line": "found 53 of 57; 2 of 84 marks wrong; businesses hidden 0 of 48",
    "found": {
     "found": 53,
     "of": 57
@@ -12441,7 +12441,7 @@
      "wrong": 0
     },
     "private_address": {
-     "right": 47,
+     "right": 49,
      "wrong": 2
     },
     "account_number": {
@@ -12449,7 +12449,7 @@
      "wrong": 0
     },
     "secret": {
-     "right": 8,
+     "right": 7,
      "wrong": 0
     }
    },
@@ -12527,14 +12527,14 @@
    ]
   },
   "names too: as the product does": {
-   "line": "found 126 of 133; 12 of 244 marks wrong; businesses hidden 6 of 48",
+   "line": "found 124 of 133; 12 of 242 marks wrong; businesses hidden 6 of 48",
    "found": {
-    "found": 126,
+    "found": 124,
     "of": 133
    },
    "kinds": {
     "private_person": {
-     "found": 67,
+     "found": 65,
      "of": 74
     },
     "private_phone": {
@@ -12564,7 +12564,7 @@
    },
    "labels": {
     "private_person": {
-     "right": 107,
+     "right": 104,
      "wrong": 7
     },
     "private_phone": {
@@ -12576,7 +12576,7 @@
      "wrong": 0
     },
     "private_address": {
-     "right": 61,
+     "right": 63,
      "wrong": 4
     },
     "account_number": {
@@ -12584,7 +12584,7 @@
      "wrong": 1
     },
     "secret": {
-     "right": 8,
+     "right": 7,
      "wrong": 0
     },
     "private_date": {
@@ -12669,6 +12669,22 @@
      "group": "business and person",
      "kind": "private_person",
      "piece": "Neil Abbott",
+     "partly": false
+    },
+    {
+     "line": 94,
+     "shape": "receipt",
+     "group": "spanish name",
+     "kind": "private_person",
+     "piece": "Lucero",
+     "partly": false
+    },
+    {
+     "line": 97,
+     "shape": "receipt",
+     "group": "initials",
+     "kind": "private_person",
+     "piece": "JP",
      "partly": false
     }
    ],

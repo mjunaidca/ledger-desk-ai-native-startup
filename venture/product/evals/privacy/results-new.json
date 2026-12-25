@@ -4317,7 +4317,7 @@
    ]
   },
   "typed: as the product does": {
-   "line": "found 19 of 19; 2 of 26 marks wrong; businesses hidden 0 of 4",
+   "line": "found 19 of 19; 2 of 27 marks wrong; businesses hidden 0 of 4",
    "found": {
     "found": 19,
     "of": 19
@@ -4354,7 +4354,7 @@
      "wrong": 0
     },
     "private_address": {
-     "right": 10,
+     "right": 11,
      "wrong": 0
     },
     "account_number": {
@@ -4403,7 +4403,7 @@
    ]
   },
   "names too: as the product does": {
-   "line": "found 28 of 28; 7 of 53 marks wrong; businesses hidden 0 of 4",
+   "line": "found 28 of 28; 7 of 54 marks wrong; businesses hidden 0 of 4",
    "found": {
     "found": 28,
     "of": 28
@@ -4448,7 +4448,7 @@
      "wrong": 0
     },
     "private_address": {
-     "right": 12,
+     "right": 13,
      "wrong": 0
     },
     "account_number": {

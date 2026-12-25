@@ -1,0 +1,498 @@
+Two runs, 25 December 2026. In the first, 7 of the 77 broken guards were missed: for six the tests were too weak, and for one the way it was broken did not break it. The tests and that one entry were corrected, no rule was changed, and those 7 were run again.
+
+== First run, all 77 ==
+Step 31: each guard broken on purpose, 2026-12-25T16:17Z. The unbroken copy passed the same tests first.
+
+NOTICED  a person's message is checked before it reaches the AI (phone)
+         broken: src/channels/handle.ts: quoted(words.text)]
+         failing: planted details never go on > flow 1: a message by phone; the name, the amount and the month stay
+NOTICED  a voice note's words are checked
+         broken: src/channels/handle.ts: doc.transcript = checked.text;
+         failing: planted details never go on > flow 3: a voice note's words
+NOTICED  a file's name is checked
+         broken: src/channels/handle.ts: (called?.ok && called.text)
+         failing: planted details never go on > flow 4's name: a file named after someone's phone number
+NOTICED  the web chat sends only checked words
+         broken: src/privacy/chat.ts: { ...input, text: words.text }
+         failing: planted details never go on > flow 1: the web chat
+NOTICED  a text receipt is checked before the worker reads it
+         broken: src/draft/open.ts: const words = checked ? checked.text : raw;
+         failing: planted details never go on > flow 5: a text receipt, opened by the worker itself; the whole transcript sent to the model is searched
+NOTICED  a kept answer is the checked one
+         broken: src/tools/index.ts: { text: answer.text, by:
+         failing: planted details never go on > flow 7: an answer kept for the month's worker, from the chat or from an AI app
+NOTICED  the reason kept with a moved line is the checked one
+         broken: src/tools/index.ts: { ...args, answer: answer.text }
+         failing: what the retired tools could do is still there > step 31, flow 7: the answer kept as the move's reason holds no phone number, address or account number
+NOTICED  feedback hides names
+         broken: src/tools/feedback.ts: ("names_too", args.description)
+         failing: planted details never go on > flow 17: feedback, the name too
+NOTICED  our log prints an error's kind, never its words
+         broken: src/channels/routes.ts: console.warn("A channel message failed:", errorKind(e))
+         failing: planted details never go on > flow 12: our log, when a message fails with the words in the error
+NOTICED  a stopped filter refuses
+         broken: src/privacy/clean.ts:       return { ok: false, say: FILTER_DOWN };
+         failing: planted details never go on > flow 7: a question that quotes a photo is kept without them
+         failing: the filter is stopped: each path refuses and says why > a message by phone
+         failing: the filter is stopped: each path refuses and says why > a voice note by phone
+         failing: the filter is stopped: each path refuses and says why > a file by phone
+         failing: the filter is stopped: each path refuses and says why > the web chat
+         failing: the filter is stopped: each path refuses and says why > a text receipt: the worker is told why
+         failing: the filter is stopped: each path refuses and says why > an answer and feedback (filter stopped)
+         failing: a filter that answers wrongly counts as stopped > an error
+         failing: a filter that answers wrongly counts as stopped > not JSON
+         failing: a filter that answers wrongly counts as stopped > no spans
+         failing: a filter that answers wrongly counts as stopped > a mark outside the text
+         failing: a filter that answers wrongly counts as stopped > a label we do not know
+         failing: a filter that answers wrongly counts as stopped > a redirect to another address
+         failing: a filter that answers wrongly counts as stopped > no answer
+         failing: a filter that answers wrongly counts as stopped > a filter that never answers: we stop waiting, and never follow a redirect
+         failing: a filter that answers wrongly counts as stopped > no filter set up, a filter on another computer, and a text too long
+NOTICED  no filter given at all refuses
+         broken: src/privacy/clean.ts: REFUSE_ALL: Clean = async () => ({ ok: false, say: FILTER_DOWN })
+         failing: the filter is stopped: each path refuses and says why > an answer and feedback (filter never given)
+         failing: a filter that answers wrongly counts as stopped > no filter set up, a filter on another computer, and a text too long
+NOTICED  a filter's error page is not read as nothing found
+         broken: src/privacy/filter.ts: if (!r?.ok) {
+         failing: a filter that answers wrongly counts as stopped > an error
+         failing: a filter that answers wrongly counts as stopped > a redirect to another address
+NOTICED  a mark outside the text is not trusted
+         broken: src/privacy/filter.ts: s.end <= s.start || s.end > text.length
+         failing: a filter that answers wrongly counts as stopped > a mark outside the text
+NOTICED  the filter's address must be on this computer
+         broken: src/privacy/filter.ts: if (u.protocol !== "http:" || !["127.0.0.1", "localhost"].includes(u.hostname))
+         failing: a filter that answers wrongly counts as stopped > no filter set up, a filter on another computer, and a text too long
+NOTICED  phone, email and account rules run beside the filter
+         broken: src/privacy/clean.ts: ...fixedFormats(text),
+         failing: planted details never go on > flow 1: a message by phone; the name, the amount and the month stay
+         failing: planted details never go on > flow 1: the web chat
+         failing: planted details never go on > flow 3: a voice note's words
+         failing: planted details never go on > flow 4's name: a file named after someone's phone number
+         failing: planted details never go on > flow 5: a text receipt, opened by the worker itself; the whole transcript sent to the model is searched
+         failing: planted details never go on > flow 7: an answer kept for the month's worker, from the chat or from an AI app
+         failing: planted details never go on > flow 7: a question that quotes a photo is kept without them
+NOTICED  a question that quotes a photo is checked before it is kept
+         broken: src/tools/question.ts: Object.assign(question, { [part]: checked.text });
+         failing: planted details never go on > flow 7: a question that quotes a photo is kept without them
+NOTICED  the app gives the web chat only through the check
+         broken: src/app.ts: chat: checkedChat(clean, chat),
+         failing: a filter that answers wrongly counts as stopped > the app gives the web chat only through the check
+NOTICED  a redirect is never followed
+         broken: src/privacy/filter.ts: redirect: "manual" as const,
+         failing: a filter that answers wrongly counts as stopped > a filter that never answers: we stop waiting, and never follow a redirect
+NOTICED  a voice note is checked before anything is kept
+         broken: src/channels/handle.ts:     if (checked?.ok === false) {
+         failing: the filter is stopped: each path refuses and says why > a voice note by phone
+NOTICED  an amount is never hidden
+         broken: src/privacy/clean.ts: cutsAmounts(text, [...streets(text), ...names, ...keepsAmounts(text, others)])
+         failing: what must stay, whatever the use > an amount stays when the filter marks the word before it too, or only its front
+         failing: what the books need stays, whoever marks it > TIE DOWN 24.99, marked as private_address
+         failing: the books keep working (found by the second set of texts, 22 December 2026) > an amount stays, even when the filter marks it as a password
+NOTICED  a code from the client's chart is never hidden
+         broken: src/privacy/rules.ts: {5,18}(?
+         failing: the books keep working (found by the second set of texts, 22 December 2026) > a code from the client's chart stays: Did we book account 6100 for November?
+         failing: the books keep working (found by the second set of texts, 22 December 2026) > a code from the client's chart stays: Move it to account 51000
+         failing: the books keep working (found by the second set of texts, 22 December 2026) > a code from the client's chart stays: accounts 14900 and 51000
+NOTICED  a document's lines keep their numbers
+         broken: src/privacy/mask.ts: ${text.slice(s.start, s.end).replace(/[^\r\n]/g, "")}
+         failing: a document for the search index > keeps every line where it was, when a hidden piece runs over two lines too
+NOTICED  a street address the filter missed is hidden
+         broken: src/privacy/clean.ts: ...streets(text),
+         failing: addresses the filter does not see > He moved to 61 Pinnacle Row, send it there.
+         failing: addresses the filter does not see > We did the furnace at 4418 Larkmoor Ave, Tampa, FL 33601, $2,300.
+         failing: addresses the filter does not see > Go to 2750 Thistlewick Blvd Suite 12, Tempe, AZ 85281 tomorrow.
+         failing: addresses the filter does not see > SHIP: PO Box 5519, Yuma, AZ 85364
+         failing: addresses the filter does not see > pick up at Rt 4 Box 210, Arcadia, FL
+         failing: addresses the filter does not see > Bill to
+         failing: addresses the filter does not see > job at 88 pinnacle road is done
+         failing: addresses the filter does not see > We were at 900 State Road 64 E, twice
+         failing: what the books need stays, whoever marks it > an address ends where its line does: Job at 12 Oak Rd
+         failing: what the books need stays, whoever marks it > an address ends where its line does: 12 Oak Rd
+         failing: words the books need, from the second review > a chart code on an address's own line stays, and a ZIP code does not
+         failing: leads from the review that stopped half way > a hard space, as a PDF leaves it, is read as a space
+         failing: a second reading: what the rules took from the books > what those rules are for is still hidden
+NOTICED  a gate code or a password the filter missed is hidden
+         broken: src/privacy/clean.ts: ...codes(text),
+         failing: short codes and passwords > gate code #2093
+         failing: short codes and passwords > PIN for the shop card: 6620
+         failing: short codes and passwords > wifi password is quartz_Lamp77.
+         failing: a wide gap, as a PDF statement or a receipt's columns leave it > a gate code and a password are hidden, whatever the filter took them for
+         failing: words the books need, from the second review > a lockbox code is still hidden
+         failing: leads from the review that stopped half way > a hard space, as a PDF leaves it, is read as a space
+         failing: leads from the review that stopped half way > an account called PIN-62100 is no reason to stop a lesson, and a PIN is still hidden
+         failing: a second reading: what the rules took from the books > what those rules are for is still hidden
+NOTICED  the rest of a half-hidden address is hidden
+         broken: src/privacy/clean.ts: { ...s, end: Math.max(s.end, withoutCode(text, s.start, s.end + tail(text, s.end))) }
+         failing: addresses the filter does not see > finishes an address the filter saw half of
+NOTICED  the person paid on a bank line is hidden
+         broken: src/privacy/clean.ts: ...payees(text, seen),
+         failing: names, only where names are hidden > ZELLE TO MARLO DENBY -150.00
+         failing: names, only where names are hidden > CHECK 1191 SOCORRO DE LA TORRE -640.00
+         failing: names, only where names are hidden > Server: Kyle B
+         failing: a person is never given back as a business > with no mark from the filter: ZELLE TO MIRA POWER -90.00
+         failing: a person is never given back as a business > with no mark from the filter: Customer: Joe Steel
+         failing: a wide gap, as a PDF statement or a receipt's columns leave it > a person after "Customer:" is not taken for a business because of it
+         failing: leads from the review that stopped half way > a hard space, as a PDF leaves it, is read as a space
+         failing: a second reading: what the rules took from the books > what those rules are for is still hidden
+NOTICED  a date of birth is hidden where names are
+         broken: src/privacy/clean.ts: ...birthDates(text)
+         failing: names, only where names are hidden > Date of birth: 03/14/1986, paid 12/03/2026
+NOTICED  a half name is made whole
+         broken: src/privacy/names.ts: words < 4; words++
+         failing: names, only where names are hidden > a half name is made whole: Nguyen Thi Bao Tram sewed the covers
+         failing: names, only where names are hidden > a half name is made whole: paid danny furtado 200 cash
+NOTICED  a business is given back
+         broken: src/privacy/names.ts:  && !business(text, s, named)
+         failing: names, only where names are hidden > a business or a payment word is given back: Fletcher Doyle Roofing wants $2,200
+         failing: names, only where names are hidden > a business or a payment word is given back: POS SHELLTON OIL -61.02
+         failing: a person is never given back as a business > still given back, because it is surely a business: POS DEBIT 4417 DESERT POWER -90.00
+         failing: a person is never given back as a business > still given back, because it is surely a business: CHECKCARD 3391 HOLMES GARDEN CENTER
+         failing: a person is never given back as a business > still given back, because it is surely a business: CHECKCARD 8820 SUNSET HARDWARE CENTER
+         failing: a person is never given back as a business > still given back, because it is surely a business: ZELLE TO DESERT ROSE CLEANING LLC -180.00
+         failing: a person is never given back as a business > still given back, because it is surely a business: Bill to:
+         failing: what the books need stays, whoever marks it > CHECKCARD 3391 ESTRADA HARDWARE, marked as account_number
+         failing: leads from the review that stopped half way > a shop in a sentence is still given back
+NOTICED  a card's number before a shop's name is not a house number
+         broken: src/privacy/places.ts: CARD_WORDS = "pos|debit|credit|card|checkcard|
+         failing: what must stay, whatever the use > POS DEBIT 4417 SUNSET HARDWARE CENTER
+         failing: what must stay, whatever the use > CHECKCARD 8820 VALLEY GLASS CENTER MESA AZ
+         failing: what must stay, whatever the use > CHECKCARD 8820 MAIN STREET TIRE CENTER MESA AZ
+         failing: a person is never given back as a business > still given back, because it is surely a business: CHECKCARD 3391 HOLMES GARDEN CENTER
+         failing: a person is never given back as a business > still given back, because it is surely a business: CHECKCARD 8820 SUNSET HARDWARE CENTER
+         failing: what the books need stays, whoever marks it > POS DEBIT 5214 TAMPA FL, marked as private_address
+         failing: what the books need stays, whoever marks it > CHECKCARD 8820 DALE BROOK -20.00, marked as account_number
+         failing: a supplier reads the same on its bank line, in a held-out case and in its lesson > 365 CEDAR LANE
+         failing: a supplier reads the same on its bank line, in a held-out case and in its lesson > 4417 SUNSET ROAD
+         failing: a supplier reads the same on its bank line, in a held-out case and in its lesson > 1200 MAIN STREET
+         failing: a supplier reads the same on its bank line, in a held-out case and in its lesson > 88 PINNACLE COURT
+NOTICED  parts for a door are not an address
+         broken: src/privacy/places.ts: \\d{3,6}${SP}${TURN}${NAME}{1,4}(?:${up(RARE)})
+         failing: what must stay, whatever the use > 2 Garage Door Springs
+         failing: a second reading: what the rules took from the books > nothing is hidden, whatever the use: 2 Garage Door Springs, Cables, Labor $450
+NOTICED  a family name that is also a trade (Mira Power) stays hidden
+         broken: src/privacy/names.ts: isAnyTrade.test(w) && !isFamilyToo.test(w)
+         failing: a person is never given back as a business > I paid Joe Steel $40.00
+         failing: a person is never given back as a business > with no mark from the filter: ZELLE TO MIRA POWER -90.00
+         failing: a person is never given back as a business > with no mark from the filter: Customer: Joe Steel
+NOTICED  after "Customer:" or "ZELLE TO" only a legal form makes a business
+         broken: src/privacy/names.ts: (person ? isLegal.test(w) :
+         failing: a person is never given back as a business > ZELLE TO MIRA HOLLIS CLEANING -80.00
+         failing: a wide gap, as a PDF statement or a receipt's columns leave it > a person after "Customer:" is not taken for a business because of it
+         failing: leads from the review that stopped half way > a person whose job is named next stays hidden: Owner: Mira Hollis Plumbing, marked Mira Hollis
+         failing: leads from the review that stopped half way > a person whose job is named next stays hidden: Tenant: Mira Hollis Plumbing, marked Mira Hollis Plumbing
+         failing: leads from the review that stopped half way > a person whose job is named next stays hidden: Paid to: Mira Hollis Plumbing 40.00, marked Mira Hollis
+         failing: leads from the review that stopped half way > a hard space, as a PDF leaves it, is read as a space
+NOTICED  one mark over a person and a shop stays hidden
+         broken: src/privacy/names.ts: if (trade > 2 || (trade < 0 && words.length > 3)) return false;
+         failing: a person is never given back as a business > paid Mira Hollis Cedar Supply
+NOTICED  a shop and then a person in one mark stay hidden
+         broken: src/privacy/names.ts: !ENDING.test(w))) return false;
+         failing: a person is never given back as a business > Acme Roofing Mira Hollis came
+NOTICED  Bill is a person unless it heads an invoice
+         broken: src/privacy/names.ts: /(?:^|\n)[ \t]{0,6}$/.test(text.slice(Math.max(0, s.start - 8), s.start)) && /^[ \t]{1,6}to[ \t]{0,6}(?::|\r?\
+         failing: a person is never given back as a business > Ask Bill to call the shop
+NOTICED  an amount marked as a person stays
+         broken: src/privacy/rules.ts: if (s.label === "secret") return [s];
+         failing: what the books need stays, whoever marks it > paid $994.18 today, marked as private_person
+         failing: what the books need stays, whoever marks it > CASHIER MIRA 994.18, marked as private_person
+         failing: what the books need stays, whoever marks it > Ann Lee 12/03/2026, marked as private_person
+         failing: what the books need stays, whoever marks it > TIE DOWN 24.99, marked as private_address
+         failing: leads from the review that stopped half way > an amount in another currency is not taken out by a name's mark
+         failing: a second reading: what the rules took from the books > what the filter marked is not given back without a reason
+NOTICED  a check's or a bill's own number stays
+         broken: src/privacy/clean.ts: keepsReferences(text, seen.filter((s) => s.label !== "private_person"))
+         failing: what the books need stays, whoever marks it > CHECK 3015 -75.00, marked as private_address
+         failing: what the books need stays, whoever marks it > POS DEBIT 5214 TAMPA FL, marked as private_address
+         failing: what the books need stays, whoever marks it > SKU 77120094 FILTER, marked as account_number
+         failing: what the books need stays, whoever marks it > CHECK 2214 HAYES MOTORS, marked as private_address
+         failing: what the books need stays, whoever marks it > CHECKCARD 3391 ESTRADA HARDWARE, marked as account_number
+         failing: what the books need stays, whoever marks it > CHECKCARD 8820 DALE BROOK -20.00, marked as account_number
+         failing: what the books need stays, whoever marks it > Invoice: 4471902 paid, marked as account_number
+         failing: leads from the review that stopped half way > a number after "Invoice:" stays hidden when the line says it is an account's
+         failing: a second reading: what the rules took from the books > what the filter marked is not given back without a reason
+NOTICED  a chart code on the line after an address stays
+         broken: src/privacy/places.ts: const ZIP = `(?:,?${SP}
+         failing: what the books need stays, whoever marks it > an address ends where its line does: Job at 12 Oak Rd
+NOTICED  a number after "Invoice:" is not a house number
+         broken: src/privacy/places.ts: [:#=-]{0,2}
+         failing: what the books need stays, whoever marks it > Invoice: 4471902 paid, marked as account_number
+         failing: what the books need stays, whoever marks it > Invoice: 2041 First Street
+         failing: what the books need stays, whoever marks it > PO #: 2041 First Street
+         failing: leads from the review that stopped half way > a number after "Invoice:" stays hidden when the line says it is an account's
+         failing: leads from the review that stopped half way > what the books need stays: Invoice:        2041 First Street
+NOTICED  a date inside a reference stays
+         broken: src/privacy/names.ts: (?:[ \t]{0,6}[:=][ \t]{0,6}|[ \t]{1,6}(?:-[ \t]{1,6})?)(\d{1,4}
+         failing: what the books need stays, whoever marks it > REF DOB2026-12-25
+NOTICED  a supplier's number reads the same in its lesson
+         broken: src/privacy/places.ts: |lines that name
+         failing: a supplier reads the same on its bank line, in a held-out case and in its lesson > 365 CEDAR LANE
+         failing: a supplier reads the same on its bank line, in a held-out case and in its lesson > 4417 SUNSET ROAD
+         failing: a supplier reads the same on its bank line, in a held-out case and in its lesson > 1200 MAIN STREET
+NOTICED  an account number after a wide gap is hidden
+         broken: src/privacy/rules.ts: at < text.length && blank.test
+         failing: a wide gap, as a PDF statement or a receipt's columns leave it > an account number is hidden after any number of spaces
+         failing: a wide gap, as a PDF statement or a receipt's columns leave it > an account number is hidden after any number of tabs
+         failing: a wide gap, as a PDF statement or a receipt's columns leave it > an account number is hidden after any number of hard spaces
+         failing: a wide gap, as a PDF statement or a receipt's columns leave it > an account number is hidden after any number of empty lines
+NOTICED  a chart code and an amount after "account:" stay
+         broken: src/privacy/rules.ts: if (!/^(?:\d{5} \d{1,4}|\d{4} \d{1,3})$/.test(text.slice(s.start, s.end))) out.push
+         failing: a wide gap, as a PDF statement or a receipt's columns leave it > a chart code and an amount stay after one
+NOTICED  a customer after a wide gap is hidden and not taken for a business
+         broken: src/privacy/names.ts: while (text[at] === " " || text[at] === "\t") at++; return at;
+         failing: a wide gap, as a PDF statement or a receipt's columns leave it > a person after "Customer:" is not taken for a business because of it
+NOTICED  a gate code after a wide gap is hidden
+         broken: src/privacy/places.ts: const s = squeezed(text);
+         failing: a wide gap, as a PDF statement or a receipt's columns leave it > a gate code and a password are hidden, whatever the filter took them for
+NOTICED  500 dollars is not a code for a door
+         broken: src/privacy/places.ts: |[ \\t]{0,3}(?:dollars?|bucks|usd|cad|eur|euros?|gbp|pounds|aud|percent|%)
+         failing: words the books need, from the second review > The lockbox is 500 dollars
+         failing: words the books need, from the second review > The lockbox is 500 bucks
+         failing: words the books need, from the second review > The safe code is 1200 USD
+         failing: leads from the review that stopped half way > what the books need stays: Lockbox is 500 CAD
+MISSED   a distributor paid by check stays
+         broken: src/privacy/names.ts: |distribution|distributing|distributors?|enterprises
+          file extension
+  - import "./places" without a file extension (src/privacy/clean.ts:7:68). Add the file extension
+  - import "./rules" without a file extension (src/privacy/clean.ts:8:57). Add the file extension
+  - import "./names" without a file extension (src/privacy/places.ts:4:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v4.1.12 /tmp/guards-31-1mulDO/lane-2
+
+
+ Test Files  1 passed (1)
+      Tests  181 passed (181)
+   Start at  16:12:37
+   Duration  2.42s (transform 592ms, setup 0ms, import 1.41s, tests 113ms, environment 0ms)
+
+
+NOTICED  a chart code on an address's own line stays
+         broken: src/privacy/places.ts: own && !own[1].test(m[3]!)
+         failing: words the books need, from the second review > a chart code on an address's own line stays, and a ZIP code does not
+NOTICED  a mistyped ZIP code in a sentence stays hidden
+         broken: src/privacy/places.ts: !/^[ \t]{1,6}\p{Lu}/u.test
+         failing: words the books need, from the second review > a chart code on an address's own line stays, and a ZIP code does not
+NOTICED  a hard space is read as a space
+         broken: src/privacy/clean.ts: given.replace(/[^\S\r\n\t ]/g, " ")
+         failing: leads from the review that stopped half way > a hard space, as a PDF leaves it, is read as a space
+NOTICED  a person whose job comes next in a sentence stays hidden
+         broken: src/privacy/names.ts: GOES_ON.test(
+         failing: leads from the review that stopped half way > a person whose job is named next stays hidden: Mira Hollis Roofing starts Monday, marked Mira Hollis Roofing
+         failing: leads from the review that stopped half way > a person whose job is named next stays hidden: Mira Hollis Roofing starts Monday, marked Mira Hollis
+         failing: leads from the review that stopped half way > a person whose job is named next stays hidden: Mira Hollis Roofing is on Tuesday, marked Mira Hollis Roofing
+         failing: leads from the review that stopped half way > a person whose job is named next stays hidden: Tell Mira Hollis Roofing starts Monday, marked Mira Hollis Roofing
+         failing: leads from the review that stopped half way > a person whose job is named next stays hidden: Mira Hollis Insurance claim came in, marked Mira Hollis Insurance
+         failing: leads from the review that stopped half way > a person whose job is named next stays hidden: Mira Hollis Plumbing called about the leak, marked Mira Hollis Plumbing
+NOTICED  a supplier in a sentence about money stays
+         broken: src/privacy/names.ts: (?![^\n]{0,80}(?:\$[ \t]?\d|\d\.\d{2}(?!\d)))
+         failing: names, only where names are hidden > a business or a payment word is given back: Fletcher Doyle Roofing wants $2,200
+         failing: leads from the review that stopped half way > a shop in a sentence is still given back
+NOTICED  after "Owner:" a trade alone makes no business
+         broken: src/privacy/names.ts: PERHAPS_ROLE, HEADING].flatMap
+         failing: leads from the review that stopped half way > a person whose job is named next stays hidden: Owner: Mira Hollis Plumbing, marked Mira Hollis
+         failing: leads from the review that stopped half way > a person whose job is named next stays hidden: Tenant: Mira Hollis Plumbing, marked Mira Hollis Plumbing
+         failing: leads from the review that stopped half way > a person whose job is named next stays hidden: Paid to: Mira Hollis Plumbing 40.00, marked Mira Hollis
+NOTICED  a number the line calls an account's stays hidden after "Invoice:"
+         broken: src/privacy/places.ts:  && !ACCOUNT_AFTER.test(text.slice(s.end, s.end + 40))
+         failing: leads from the review that stopped half way > a number after "Invoice:" stays hidden when the line says it is an account's
+NOTICED  a bare house number after a word for a place stays hidden
+         broken: src/privacy/places.ts: PLACE_BEFORE.test(before(text, s.start)) ||
+         failing: leads from the review that stopped half way > a bare house number the filter saw stays hidden after a word for a place
+         failing: a second reading: what the rules took from the books > what the filter marked is not given back without a reason
+NOTICED  a bill's number after a wide gap is not a house number
+         broken: src/privacy/places.ts: if (!afterBill(text, m.index))
+         failing: leads from the review that stopped half way > what the books need stays: Invoice:        2041 First Street
+         failing: leads from the review that stopped half way > what the books need stays: CHECK                      2041 First Street
+MISSED   an account called PIN-62100 does not stop a lesson
+         broken: src/privacy/places.ts: s.text.slice(Math.max(0, m.index - 9), m.index))) return [];
+          file extension
+  - import "./places" without a file extension (src/privacy/clean.ts:7:68). Add the file extension
+  - import "./rules" without a file extension (src/privacy/clean.ts:8:57). Add the file extension
+  - import "./names" without a file extension (src/privacy/places.ts:4:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v4.1.12 /tmp/guards-31-1mulDO/lane-0
+
+
+ Test Files  1 passed (1)
+      Tests  181 passed (181)
+   Start at  16:13:15
+   Duration  2.80s (transform 705ms, setup 0ms, import 1.61s, tests 148ms, environment 0ms)
+
+
+MISSED   a maker of fasteners paid by check stays
+         broken: src/privacy/names.ts:  || (check && count > 0 && MADE_OR_SOLD.test(word))
+          file extension
+  - import "./places" without a file extension (src/privacy/clean.ts:7:68). Add the file extension
+  - import "./rules" without a file extension (src/privacy/clean.ts:8:57). Add the file extension
+  - import "./names" without a file extension (src/privacy/places.ts:4:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v4.1.12 /tmp/guards-31-1mulDO/lane-1
+
+
+ Test Files  1 passed (1)
+      Tests  181 passed (181)
+   Start at  16:12:58
+   Duration  2.65s (transform 652ms, setup 0ms, import 1.55s, tests 119ms, environment 0ms)
+
+
+NOTICED  an amount in another currency is no name
+         broken: src/privacy/rules.ts: |(?<=(?<!\p{L})(?:USD|CAD|EUR|GBP|AUD))
+         failing: leads from the review that stopped half way > an amount in another currency is not taken out by a name's mark
+NOTICED  no pattern is without a longest length
+         broken: src/privacy/places.ts: const OSP = "[ \\t]{0,6}"
+         failing: no pattern has a part without a longest length > places
+         failing: 20000 characters are read in under 500 ms > a field left open, then blanks, and the field again and again: 12 Oak Rd
+         failing: 20000 characters are read in under 500 ms > a field left open, then blanks, and the field again and again: 12 Oak Rd, apt
+         failing: 20000 characters are read in under 500 ms > a field left open, then blanks, and the field again and again: 12 Oak suite #
+         failing: 20000 characters are read in under 500 ms > a field left open, then blanks, and the field again and again: 12 Oak Rd, Mesa
+NOTICED  a company that runs a payroll is not hidden as a person
+         broken: src/privacy/names.ts:  || NO_PERSON.test(word)
+         failing: a second reading: what the rules took from the books > nothing is hidden: ZELLE GUSTO -40.00
+         failing: a second reading: what the rules took from the books > nothing is hidden: Direct Deposit Authorization Form
+         failing: a second reading: what the rules took from the books > nothing is hidden: PAYROLL POLICY MANUAL
+         failing: a second reading: what the rules took from the books > nothing is hidden: Employee: Handbook
+MISSED   wages need two words of a name
+         broken: src/privacy/names.ts: [WAGES, 2, true]
+          file extension
+  - import "./places" without a file extension (src/privacy/clean.ts:7:68). Add the file extension
+  - import "./rules" without a file extension (src/privacy/clean.ts:8:57). Add the file extension
+  - import "./names" without a file extension (src/privacy/places.ts:4:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v4.1.12 /tmp/guards-31-1mulDO/lane-2
+
+
+ Test Files  1 passed (1)
+      Tests  181 passed (181)
+   Start at  16:13:00
+   Duration  2.71s (transform 647ms, setup 0ms, import 1.57s, tests 120ms, environment 0ms)
+
+
+NOTICED  a check hides a name only when the filter saw part of it
+         broken: src/privacy/names.ts: [CHECK_TO, 2, false]
+         failing: a second reading: what the rules took from the books > nothing is hidden: CHECK 1206 BEST BUY -88.00
+         failing: a second reading: what the rules took from the books > nothing is hidden: CHECK 1207 LIBERTY MUTUAL -88.00
+NOTICED  "Payee:" hides a name only when the filter saw part of it
+         broken: src/privacy/names.ts: [PERHAPS_ROLE, 1, false]
+         failing: a second reading: what the rules took from the books > nothing is hidden: Payee: Verizon
+NOTICED  "Received from" hides a name only when the filter saw part of it
+         broken: src/privacy/names.ts: [PERHAPS_BY, 1, false]
+         failing: a second reading: what the rules took from the books > nothing is hidden: Received from Verizon
+MISSED   a heading such as Employee Handbook stays
+         broken: src/privacy/names.ts: if (s && re === ON_RECEIPT && !NUMBER_UNDER.test(text.slice(s.end, s.end + 60))) continue;
+          file extension
+  - import "./places" without a file extension (src/privacy/clean.ts:7:68). Add the file extension
+  - import "./rules" without a file extension (src/privacy/clean.ts:8:57). Add the file extension
+  - import "./names" without a file extension (src/privacy/places.ts:4:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v4.1.12 /tmp/guards-31-1mulDO/lane-0
+
+
+ Test Files  1 passed (1)
+      Tests  181 passed (181)
+   Start at  16:17:02
+   Duration  2.40s (transform 627ms, setup 0ms, import 1.46s, tests 107ms, environment 0ms)
+
+
+NOTICED  a job title after the trade keeps the person hidden
+         broken: src/privacy/names.ts: || TITLE.test(text.slice(at + m[0].length, at + m[0].length + 24)) ||
+         failing: a second reading: what the rules took from the books > a person stays hidden before a job title or an everyday word: Thanks, Mira Hollis Construction Manager
+         failing: a second reading: what the rules took from the books > a person stays hidden before a job title or an everyday word: MIRA HOLLIS CONSTRUCTION MANAGER
+NOTICED  a weak trade alone does not give a name back
+         broken: src/privacy/names.ts: words.length === 2 && WEAK.test(w)
+         failing: a second reading: what the rules took from the books > a person stays hidden before a job title or an everyday word: Mira Hollis Mobile 602-555-0142
+         failing: a second reading: what the rules took from the books > a person stays hidden before a job title or an everyday word: Mira Hollis Travel 220.00
+         failing: a second reading: what the rules took from the books > a person stays hidden before a job title or an everyday word: ACH MIRA HOLLIS INSURANCE -120.00
+NOTICED  a birth date marked with a name stays hidden
+         broken: src/privacy/rules.ts: const both = [...amounts, ...recent]
+         failing: a second reading: what the rules took from the books > what the filter marked is not given back without a reason
+NOTICED  a phone's number marked as a phone is never let go
+         broken: src/privacy/places.ts: if (s.label === "private_phone" &&
+         failing: a second reading: what the rules took from the books > what the filter marked is not given back without a reason
+MISSED   a word such as IS or CT is no street without a unit or a state
+         broken: src/privacy/places.ts: const DOUBTFUL = "Is|
+          file extension
+  - import "./places" without a file extension (src/privacy/clean.ts:7:68). Add the file extension
+  - import "./rules" without a file extension (src/privacy/clean.ts:8:57). Add the file extension
+  - import "./names" without a file extension (src/privacy/places.ts:4:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v4.1.12 /tmp/guards-31-1mulDO/lane-2
+
+
+ Test Files  1 passed (1)
+      Tests  181 passed (181)
+   Start at  16:13:15
+   Duration  2.75s (transform 666ms, setup 0ms, import 1.57s, tests 134ms, environment 0ms)
+
+
+NOTICED  a shop's name before the number is no address
+         broken: src/privacy/places.ts: const SHOP_BEFORE = "STOP|
+         failing: a second reading: what the rules took from the books > nothing is hidden, whatever the use: KWIK STOP 365 CEDAR LANE
+MISSED   wifi alone is no password
+         broken: src/privacy/places.ts: wi-?fi(?=[ \\t]{0,6}(?:is\\b|[:=]|password|pass\\b|key|code|pw\\b))
+          file extension
+  - import "./places" without a file extension (src/privacy/clean.ts:7:68). Add the file extension
+  - import "./rules" without a file extension (src/privacy/clean.ts:8:57). Add the file extension
+  - import "./names" without a file extension (src/privacy/places.ts:4:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v4.1.12 /tmp/guards-31-1mulDO/lane-1
+
+
+ Test Files  1 passed (1)
+      Tests  181 passed (181)
+   Start at  16:13:22
+   Duration  2.52s (transform 617ms, setup 0ms, import 1.46s, tests 130ms, environment 0ms)
+
+
+NOTICED  a lockbox and a number is no code without is or a colon, nor an account called LOCKBOX-450
+         broken: src/privacy/places.ts: lock ?box(?:es)?(?=[ \\t]{0,6}(?:[^\\d\\s-]|-[ \\t]))
+         failing: words the books need, from the second review > file it under LOCKBOX-62100
+         failing: words the books need, from the second review > file it under LOCKBOX-4471
+         failing: a second reading: what the rules took from the books > nothing is hidden, whatever the use: lockbox 1200
+         failing: a second reading: what the rules took from the books > nothing is hidden, whatever the use: file it under LOCKBOX-450
+NOTICED  an account called PIN-62100 is no code
+         broken: src/privacy/places.ts: pin(?!-\\d{5}(?!\\d))
+         failing: a second reading: what the rules took from the books > nothing is hidden, whatever the use: file it under PIN-62100
+NOTICED  a combination of two numbers is no code
+         broken: src/privacy/places.ts: combination(?![ \\t]{1,6}of\\b)
+         failing: a second reading: what the rules took from the books > nothing is hidden, whatever the use: a combination of 1200 and 800
+
+70 of 77 broken guards were noticed.
+
+== Second run, the 7 that were missed ==
+Step 31: each guard broken on purpose, 2026-12-25T16:18Z. The unbroken copy passed the same tests first.
+
+NOTICED  a distributor paid by check stays
+         broken: src/privacy/names.ts: |distribution|distributing|distributors?|enterprises
+         failing: a second reading: what the rules took from the books > nothing is hidden: CHECK 2214 CASA DEL SOL DISTRIBUTING -75.00
+NOTICED  an account called PIN-62100 does not stop a lesson
+         broken: src/privacy/places.ts: s.text.slice(Math.max(0, m.index - 9), m.index))) return [];
+         failing: leads from the review that stopped half way > an account called PIN-62100 is no reason to stop a lesson, and a PIN is still hidden
+NOTICED  a maker of fasteners paid by check stays
+         broken: src/privacy/names.ts:  || (check && count > 0 && MADE_OR_SOLD.test(word))
+         failing: a second reading: what the rules took from the books > nothing is hidden: CHECK 2214 CASA DEL SOL FASTENERS -75.00
+NOTICED  wages need two words of a name
+         broken: src/privacy/names.ts: [WAGES, 2, true]
+         failing: a second reading: what the rules took from the books > nothing is hidden: PAYROLL BRIGHTWAGE 0412
+NOTICED  a heading such as Employee Handbook stays
+         broken: src/privacy/names.ts: if (s && re === ON_RECEIPT && !NUMBER_UNDER.test(text.slice(s.end, s.end + 60))) continue;
+         failing: a second reading: what the rules took from the books > nothing is hidden: Technician Safety Rules
+NOTICED  a word such as IS or CT is no street without a unit or a state
+         broken: src/privacy/places.ts: |Trfy|Tunl"
+         failing: a second reading: what the rules took from the books > nothing is hidden, whatever the use: WHY 2026 PAYROLL IS HIGH
+         failing: a second reading: what the rules took from the books > nothing is hidden, whatever the use: MOVE 62100 FUEL IS WRONG
+         failing: a second reading: what the rules took from the books > nothing is hidden, whatever the use: 2 PRIMER PT 14.50
+         failing: a second reading: what the rules took from the books > nothing is hidden, whatever the use: 100 WIRE NUTS CT 8.99
+         failing: a second reading: what the rules took from the books > nothing is hidden, whatever the use: 20 SHINGLE SQ 45.00
+NOTICED  wifi alone is no password
+         broken: src/privacy/places.ts: wi-?fi(?=[ \\t]{0,6}(?:is\\b|[:=]|password|pass\\b|key|code|pw\\b))
+         failing: a second reading: what the rules took from the books > nothing is hidden, whatever the use: NETGEAR WIFI AX3000 -80.00
+
+7 of 7 broken guards were noticed.
+
+Assumed by Claude: None.
