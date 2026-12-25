@@ -53,7 +53,7 @@ In Claude or ChatGPT, say what went wrong or what you wish for, for example "sen
 
 ## Known limits (20 December 2026, checked again on 25 December 2026)
 
-- **Production runs on Cloudflare's Workers Free plan**, which allows 10 ms of CPU a request. A password check takes about 108 ms by design, and some calls still run 10 to 20 ms; they went through in every test on 19 December 2026, but nothing promises that Cloudflare always lets them. If a page says "That did not work. Check the email and password" when the password was right, try again or use **Sign in with a passkey** (`venture/evidence/production/deploy-2026-12-19-cpu/README.md`).
+- **Production ran on Cloudflare's Workers Free plan until the founder upgraded it** (said on 25 December 2026; the day of the upgrade is not recorded here). The Workers Paid plan allows [30 seconds of CPU a request by default](https://developers.cloudflare.com/workers/platform/limits/) (opened 25 December 2026) where Free allowed 10 ms, so the 108 ms password check is inside the limit. No sign-in was tried on production after the upgrade for this note. If a page says "That did not work. Check the email and password" when the password was right, try again or use **Sign in with a passkey** (`venture/evidence/production/deploy-2026-12-19-cpu/README.md` is the record from the Free plan).
 - Ledger Desk sends no email: every invitation link is sent by the owner.
 - A client contact cannot yet be given a client from any page.
 - A package brings in one month for a new client. A client's next month, and an upload page, come when a real firm needs them (`scope.md`, the evidence rule).
@@ -73,7 +73,7 @@ Still true, read again in `how-to-use-ledger-desk.md` on 25 December 2026: Ledge
 
 ## Assumed by Claude
 
-- (25 December 2026) The Free plan limit is left as written on 20 December. `unit-economics.md` counts a $5.00 Workers plan from 23 December, and `../product/docs/deletion.md` (22 December) still says Free; which one production runs on today was not checked on Cloudflare.
+- (25 December 2026) The founder said that production's Cloudflare account is on the $5 Workers Paid plan; Claude did not open the account. The limit above was rewritten for that plan from Cloudflare's page; the sentence telling a person what to do when sign-in fails was kept in short.
 - (25 December 2026) "Add the sample client" is taken from `how-to-use-ledger-desk.md` and step 40's notes; it was not tried on production today.
 
 - The connector steps are written generically, because Claude's and ChatGPT's settings screens change; the address and the sign-in are Ledger Desk's own.

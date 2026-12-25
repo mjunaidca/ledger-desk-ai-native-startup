@@ -133,7 +133,7 @@ The academy's rule is that a Worker is set up in `cloudflare.config.ts` and depl
 ## Assumed by Claude
 
 - Production keeps staging's budget ($1.00 a firm a month) and model (`claude-sonnet-5-5`), as the founder kept them for staging.
-- The free plan's limit of five cron triggers an account (checked 13 December 2026) holds staging's two and production's two; the old `ledger-desk-dev` Worker's own are read in the first production dry run.
+- (25 December 2026) The founder said that production's Cloudflare account is on the $5 Workers Paid plan; Claude did not open the account. That plan allows [1,000 cron triggers an account](https://developers.cloudflare.com/workers/platform/limits/) and 30 seconds of CPU a request by default (opened 25 December 2026); on 13 December the Free plan's five held staging's two and production's two; the old `ledger-desk-dev` Worker's own are read in the first production dry run.
 - `npx cf workers secrets update` asks for the value at a prompt when `--text` is not given; checked when the founder first runs it.
 - Production's two queues, its Workflow and its evidence bucket are made by the first deploy, or by one `cf` command each before it, as staging's were; the first production dry run shows which.
 - 25 December 2026: "Delegating to Wrangler" was read from one dry run in a cloud copy; nothing was deployed. Moving the product to the Vite plugin, which would let Wrangler go, was not tried.

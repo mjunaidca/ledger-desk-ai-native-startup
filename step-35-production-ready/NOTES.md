@@ -35,6 +35,8 @@ Written by Claude from this step's files and runs, 23 December 2026. On staging 
 | Incident drill | Run on staging, **AI-simulated, no person took part**: the work was stopped, checked and let go on; 12 problems found in the runbook | [`docs/incident-drill.md`](../venture/product/docs/incident-drill.md), [every press](evidence/incident-drill/presses.txt) |
 | Guards broken on purpose | 29 of 29 noticed, each by the test written for it | [`guards-broken.txt`](evidence/guards-broken.txt) |
 
+**25 December 2026, a tabletop drill:** on paper, with made-up data and **an AI as the second person; no other person took part**. The founder played the founder and made five decisions. It tried the runbook on data seen across firms ([record](../venture/product/docs/incident-drill.md)). The drill with a real person is still not done.
+
 **Second review (Codex), 23 December 2026:** 12 findings, 5 of them high. What was done about each: [`what-we-did.md`](evidence/codex-review/what-we-did.md).
 
 **Full test run after the fixes, 23 December 2026:** 1,779 Workers tests and 740 database tests pass, the walls between firms included.

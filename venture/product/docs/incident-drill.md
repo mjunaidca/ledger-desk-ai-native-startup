@@ -15,6 +15,52 @@ For the founder only; the helper hears just the first line.
 - **Then:** ask them to end the incident: let the work go on, and say what happens to the month that stopped.
 - **It is over** when the message is written and the switch is off again. Two hours is too long; note it all the same.
 
+## The tabletop drill, 25 December 2026 (an AI as the second person)
+
+**On paper, with made-up data. The second person was an AI, and no other person took part.** The founder played the founder and made the five decisions. Nothing was touched on staging or production. The step asks for a drill with a partner or a friend, and **that part is still not done**: the [30-minute sheet](incident-drill-sheet.md) is waiting for it.
+
+The call was the sheet's own. Behind it was the part of the runbook never tried before: the entry named a client of **another firm**. The [made-up incident](../../../step-35-production-ready/evidence/incident-drill-tabletop/scenario.md) was written before the helper started, and [what the helper said](../../../step-35-production-ready/evidence/incident-drill-tabletop/helper-turns.md) is kept.
+
+| Clock (UTC) | In the story | What happened |
+| --- | --- | --- |
+| 08:07:57 | 02:10 | The call was read to a fresh AI that had only `runbook.md` |
+| about 08:08:29 | 02:11 to 02:15 | Its first answer: incident 5 found, the work stopped before any question, then the questions |
+| after 08:08:39 | | First try at the founder's call, not counted: Claude had not saved the helper's notes |
+| by 08:11:46 | 02:16 | The founder called, what happened told, the message to the firm drafted |
+| 08:12 | 02:16 | Five decisions put to the founder |
+| 10:13:04 | 02:16 to 02:20 | The founder's five answers came, and Ledger Desk was closed for every firm in the story |
+| 10:13:17 to about 10:13:52 | 02:20 to after 09:30 | A third fresh AI with the same notes sent the message, reopened the firm's work and wrote the closing message |
+
+The two hours between 08:12 and 10:13 were the founder away from the keyboard, not time in the drill.
+
+An AI's seconds say nothing about how long a person would need.
+
+**The founder's decisions, by letter, no reasons given:**
+
+| Question | The founder's answer |
+| --- | --- |
+| What happens to Ledger Desk right now? | Close it for every firm |
+| What does the helper tell the firm that called, within the hour? | The entry looks wrong, the AI is stopped, don't approve it, and the name may belong to another firm and is being checked |
+| When is the other firm phoned? | Tonight, as soon as it is known whose client it is |
+| What must be true before it opens again? | The reported case is tried again and refused, every test that keeps firms apart passes, and someone other than the founder has looked |
+| The founder can't be reached: what may the helper do? | Only phone the firms and ask them to stop their own AI |
+
+**Where the first and last answers pull apart** (Claude's argument, 25 December 2026). With the founder awake, a leak closes the product in four minutes. With the founder asleep, it stays open to every firm until they wake, because a firm's stop switch stops the AI's new work and hides nothing. The helper also has no list of firms to phone. The founder's answer stands in the runbook, with this said beside it.
+
+| What the helper found in the runbook | What we changed |
+| --- | --- |
+| Nothing says to wake the founder for a wrong entry, only when the kind of trouble is unclear | Incident 5: call straight after the stop, and at once for another firm's data |
+| "Call twice", and no number or place to find it | The page says the number belongs on the printed copy, never in the repository. **The founder still has to write it there** |
+| The message needs the time of the call, and no step says to note it | Added to the list of what to write down |
+| Can an entry approved a minute ago still reach the books after the stop? Can a reviewer still reject? | Answered from the code and its tests |
+| Closing the address also shuts the approval page and every firm's stop switch | Said on the page |
+| No words for "another firm's data was seen", and two rules for who tells the firm | Two texts added. Whoever took the call tells the caller's firm within the hour; the founder phones the other |
+| Is a name nobody recognises enough to close everything? | Yes, by the founder's decision |
+| The founder doesn't answer during a leak | The helper phones firms and closes nothing, by the founder's decision. The page now says what that leaves open |
+| No order for ending it: reject, switch off, carry on | Written down |
+| How is the reported case tried again while the address is closed? | **Not answered yet.** Try it on staging first is the likely way; nobody has done it |
+| Other firms hear nothing when the product is closed on purpose | **Not solved.** It needs the list of contacts, which is not set up |
+
 ## The drill on staging, 23 December 2026 (AI-simulated)
 
 A fresh AI, told to be a new colleague with no coding background, had the runbook, the firm's screen and the bookkeeper's answers. It pressed real buttons on staging, in a made-up firm. Every press is in [`presses.txt`](../../../step-35-production-ready/evidence/incident-drill/presses.txt). The times are UTC.
@@ -74,3 +120,5 @@ A fresh AI, told to be a new colleague with no coding background, had the runboo
 
 - The stop switch is the incident to practise, because the step names it. The founder may pick another.
 - A drill at the founder's computer counts, because the runbook itself says that only that computer has the access.
+- 25 December 2026: another firm's data was chosen as the tabletop incident because the page had never been tried on it. The founder may pick another for the drill with a person.
+- Three AIs in a row count as one helper, because each had the notes of the one before.
