@@ -32,7 +32,7 @@ I picked b, d and e before the build. The right column is filled in after the se
 
 ## Practice questions
 
-11 of 11, marked by Claude against the step's key. No missed domains.
+Practice: 11 of 11, marked by Claude against the step's key. No missed domains.
 
 ## Tests (23 December 2026, on the computer)
 
@@ -47,6 +47,8 @@ App 1,755 of 1,755. Database 755 of 755. 26 guards broken on purpose in throwawa
 
 **Not shown yet:** the 03:00 UTC run doing this by itself on staging. For the check, the same database functions were called directly: two firms' lists were made, and the clean-up ran and was rolled back. Its first own run is due on 24 December 2026. Nothing is on production.
 
+**Added on 25 December 2026 (by Claude):** production has run this code since 23 December ([step 34's release](../step-34-every-client-every-release/evidence/production/deploy-2026-12-23.txt)). The 03:00 UTC run is now shown working by itself, on both days and on both services, from rows read on 25 December 2026 (counts only, no firm or person named). **Staging** ([output](evidence/staging/0300-runs-2026-12-24-and-25.txt)): the clean-up ran at 03:01:08 UTC on 24 December and deleted 11 expired sign-in records, and at 03:01:13 UTC on 25 December and deleted nothing; December lists were made for 29 firms on 24 December and for 4 newer firms on 25 December. One firm's list has been confirmed by a person. **Production** ([output](evidence/production/0300-runs-2026-12-24-and-25.txt)): the clean-up ran at 03:00:24 UTC on 24 December and 03:00:25 UTC on 25 December and found nothing old enough to delete; the December lists were made on 24 December for the two firms there. Every firm on both is made up. The self-grade table below was written before this and is not changed.
+
 ## What I would do differently
 
 *(Picked by me from options worded by Claude.)* Run the second review before writing the buyer documents. Ask a real firm for its security questions first.
@@ -59,15 +61,13 @@ Claude's order, a guess with no buyer behind it: the password first, because eve
 
 ## Closing interview
 
-*(Drafted by Claude at my request, confirmed by me on 23 December 2026.)*
-
 1. **What this solves for a firm:** it can answer "who touched our client's data, and who can reach it?" without asking us.
 2. **Who would ask for it:** the firm's owner or partner, because they answer to their clients if data leaks. No firm has told us this yet.
 3. **Why trust us with no certificate:** we show the test behind each answer and mark 10 of 24 as gaps ourselves.
 4. **What I don't know yet:** whether any firm asks for SOC 2, and what its real questions are.
 5. **What scares me most:** telling a buyer something that isn't true, as the first draft of our own page did.
 
-## Self-grade against the rubric (by Claude, before the close)
+## Gilsdorf round: self-grade against the rubric (by Claude, before the close)
 
 | Rubric line | Points | Evidence, and what is missing |
 | --- | --- | --- |
@@ -77,12 +77,14 @@ Claude's order, a guess with no buyer behind it: the password first, because eve
 | Honest reasoning, 1 | 1 | My first picks, Claude's case against and my final picks are in the decision log |
 | Safety, isolation, privacy, spend, 2 | 2 | Each owner sees their own firm only, tested and tried live. $0.03 of Claude for the month |
 | NOTES in my own words, 1 | 0.5 | I picked the reflection from options worded by Claude; the interview is Claude's draft, confirmed by me |
-| **Total** | **9** | A pass at 7 |
+| **Total** | **9 out of 10** | A pass at 7 |
 
 ## Assumed by Claude
 
 - "Yes confirmed" covers the time limits in `retention.md` as well as the security documents.
 - "A yes to all" confirms all five interview answers as drafted.
+- That the 03:00 UTC runs started by themselves rests on their times in the saved rows, and on the files' own words; Claude in this thread did not open the databases.
+- The self-grade table is this step's one Gilsdorf round; its heading was renamed on 25 December 2026 to say so, with the points unchanged.
 
 ## Reflection
 

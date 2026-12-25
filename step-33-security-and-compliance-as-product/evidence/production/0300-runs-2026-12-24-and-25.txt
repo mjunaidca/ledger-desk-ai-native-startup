@@ -1,0 +1,13 @@
+PRODUCTION (Neon branch production, br-wandering-bar-awncvvrr), read only, counts only. Read in Neon's SQL editor on 25 December 2026, about 08:16 UTC. No firm or person is named.
+
+Query:
+select 'cleanup' as what, to_char(ran_at at time zone 'utc','YYYY-MM-DD HH24:MI:SS') as utc, counts::text as counts from retention_runs union all select 'lists ' || month, to_char(made_at at time zone 'utc','YYYY-MM-DD HH24:MI'), count(*) || ' firms, ' || sum(jsonb_array_length(people)) || ' people listed' from access_reviews group by month, to_char(made_at at time zone 'utc','YYYY-MM-DD HH24:MI') order by 1, 2
+
+3 rows:
+1 cleanup 2026-12-24 03:00:24 {"session": 0, "rateLimit": 0, "invitation": 0, "activity_log": 0, "verification": 0, "channel_codes": 0, "access_reviews": 0, "channel_misses": 0, "channel_messages": 0, "oauthAccessToken": 0, "oauthRefreshToken": 0, "oauthClientAssertion": 0, "access_review_confirmations": 0}
+2 cleanup 2026-12-25 03:00:25 {"session": 0, "rateLimit": 0, "invitation": 0, "activity_log": 0, "verification": 0, "channel_codes": 0, "access_reviews": 0, "channel_misses": 0, "channel_messages": 0, "oauthAccessToken": 0, "oauthRefreshToken": 0, "oauthClientAssertion": 0, "access_review_confirmations": 0}
+3 lists 2026-12 2026-12-24 03:00 2 firms, 6 people listed
+
+What it shows: the clean-up ran by itself on both days and found nothing old enough to delete. The December access lists were made on 24 December for the two firms listed.
+
+Assumed by Claude: None.

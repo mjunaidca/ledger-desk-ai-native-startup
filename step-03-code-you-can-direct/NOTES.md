@@ -1,8 +1,8 @@
 # Step 3: Code You Can Direct
 
-**Status (9 December 2026):** tagged `step-03-done` (commit 282858f, 3 December 2026). Tests were committed failing before any code (commit 8081fff); 17 of 17 pass, run again on 9 December 2026. The terminal output of every run is pasted in [test-runs.md](test-runs.md). Tests 1 to 12 are unchanged since 8081fff. `REVIEW.md` line numbers match `match.ts` as it is now. Practice questions: 9 of 10, answered after the tag. No defence is due in this step. Open: review findings 1, 3 to 5 and 7 to 9, listed in `REVIEW.md` and in `SPEC.md` under "Open questions"; three have briefs in [briefs.md](briefs.md).
-
 **Done when** venture/toolkit/match-bank-line/ has SPEC.md with 12 cases (7 awkward) at the first commit, match.test.ts was committed failing before match.ts existed, `npm test` passes on my Mac, the diff shows Claude never changed tests 1 to 12 (tests 13 to 17 were added after the review, each answer decided by me), REVIEW.md names one real mistake Claude made, and I wrote 3 briefs graded 8/10 or higher.
+
+**Status (9 December 2026):** tagged `step-03-done` (commit 282858f, 3 December 2026). Tests were committed failing before any code (commit 8081fff); 17 of 17 pass, run again on 9 December 2026. The terminal output of every run is pasted in [test-runs.md](test-runs.md). Tests 1 to 12 are unchanged since 8081fff. `REVIEW.md` line numbers match `match.ts` as it is now. Practice questions: 9 of 10, answered after the tag. No defence is due in this step. Open: review findings 1, 3 to 5 and 7 to 9, listed in `REVIEW.md` and in `SPEC.md` under "Open questions"; three have briefs in [briefs.md](briefs.md).
 
 ## Tests first
 
@@ -51,12 +51,23 @@ From now on I will read code and steer agent choices more: in step 4, I will rea
 Answered on my own, no AI, before opening the answers. Claude placed my letters and scored them against the answer key (letters and domain lines only).
 
 My answers: 1 A, 2 B, 3 C+D, 4 D (guess), 5 A, 6 A, 7 C, 8 A, 9 D, 10 C
+Practice: 9 of 10
 Score: 9/10 (right but guessed: 1, Q4)
 Missed: Q6 (I was sure). Domain 1 (1.2)
 
 ## Screenshot added after the tag
 
 - [`screenshots/npm-test-17-of-17.png`](screenshots/npm-test-17-of-17.png): `npm test` in `venture/toolkit/match-bank-line`, run by Claude on my Mac on 5 December 2026 at 23:37 UTC: 17 of 17 pass. Added after `step-03-done` was tagged, so the tag doesn't contain it.
+
+## Later evidence (added by Claude on 25 December 2026, from files in this fork)
+
+- The third reflection line below set a task for 10 December 2026. [`venture/docs/learn-next-tracker.md`](../venture/docs/learn-next-tracker.md), row 03, records it as missed by my choice on 4 December 2026: 2 of the 5 questions were answered, 0.5 of 2 right. The line itself is left as I wrote it.
+- The status line's "17 of 17 pass, run again on 9 December 2026" was not run again for this note.
+
+## Assumed by Claude
+
+- The status paragraph was moved below "Done when" unchanged, and the `Practice: 9 of 10` line repeats the score already written under it. Both are layout only.
+- The tracker's row 03 is still correct; Claude did not ask me again.
 
 ## Reflection
 

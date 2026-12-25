@@ -12,6 +12,18 @@
 
 **Where the product runs:** this step ran before there was a staging or production Worker. Since then: staging https://ledger-desk-staging.mr-junaid-ca.workers.dev (from step 20), production https://ledger-desk-prod.mr-junaid-ca.workers.dev (from step 26).
 
+## What later steps closed (added 25 December 2026)
+
+The notes below are left as they were on 13 December 2026. Three things they call open were closed by later steps:
+
+| Open on 13 December 2026 | State on main | Evidence |
+| --- | --- | --- |
+| Leftover 18: the worker always used the fake adapter | Closed in step 19, Stage 10. The door reads the adapter's name from the client's settings on every call (`venture/product/src/dsor/door.ts`, `openBooks`), and the deployed Worker opens our own ledger for a client set to it (`venture/product/src/app.ts`, `chooseAdapter`) | `step-19-workers-delegate-workflows-execute/NOTES.md` Stage 10 and `step-19-workers-delegate-workflows-execute/evidence/stage-10-adapter-choice/` |
+| Stage 2 and leftover 3: nothing ran on Neon's dev branch through the worker | One whole made-up month ran on the dev branch in step 19, and a signed-in firm ran months on the dev database from staging in step 20 | `step-19-workers-delegate-workflows-execute/evidence/month-on-neon-dev.txt`; `step-20-the-customer-door/NOTES.md` Stage 8b to 8i |
+| Leftovers 14, 17 and 19: no deploy, Hyperdrive unused, no web route for the approval link | Staging was deployed on 14 December 2026 with Postgres through Hyperdrive and a signing page; production on 19 December 2026 | `step-20-the-customer-door/evidence/stage-08h-staging-deploy/`, `step-20-the-customer-door/evidence/stage-08k-signing-page/`, `step-26-first-users/NOTES.md`, `venture/evidence/production/` |
+
+Still open from this step: leftover 16 (about 55 database transactions a job) and my own finding on mistakes 1 to 5 beyond the one line I wrote.
+
 ## Where the step stands (12 December 2026; states updated 13 December 2026)
 
 Started on 12 December 2026, after `step-17-done`. The plan below was finalized by me ("Now finalized").
@@ -72,6 +84,9 @@ My decision: record every unknown here and test each when its stage comes; risks
 
 Answered by me in chat before the answers were opened; checked against the README's key by Claude.
 
+Practice: 9 of 11
+Missed: question 4 (Domain 4, objective 4.4) and question 7 (Domain 7, objective 7.2); to re-read: Key concepts in the step 18 README.
+
 - **Score:** 9 of 11.
 - **Missed, question 4** (Domain 4, objective 4.4, durable workers): I chose the recorded-answer run as a hard test. The two hard tests are the crash right after a side effect, and a rejection and a missed deadline.
 - **Missed, question 7** (Domain 7, objective 7.2, unit economics): I chose to wait for 500 jobs. The key says to find the line that differs, update the cost model and revisit price or design.
@@ -93,12 +108,7 @@ The README asks me to check these by hand. The table is what Claude found by sea
 
 ## Reflection
 
-My words, 13 December 2026, spelling fixed only. The last line I picked from options Claude wrote.
-
-- **What I learned:** Before this step I did not know about pgledger and generative UI implementation in QuickBooks. Now I have studied both, and used pgledger's ideas in our own ledger.
-- **What was hard and how I got past it:** Deciding what to build, and building it in iterative cycles. I got past it by discussion, exploration, decide and build.
-- **What I will learn next:** Evals for AI employees: trajectory measurement and reliability. I will understand and design evals, about 50, by 19th of Dec.
-- **What I would do differently:** late finds. Only at the end did we see that the worker ignores the client's adapter setting, and that no web page serves the approval link. *(Chosen by me on 13 December 2026 from five things that happened in this step; the wording comes from that list.)*
+Moved to the end of these notes on 25 December 2026, unchanged.
 
 ### Stage 3: tests first (12 December 2026)
 
@@ -524,8 +534,24 @@ A second AI has not graded Stages 9 and 10. What is left for 9 or 10 is mine: th
 
 ### Closing step 18 (13 December 2026)
 
+- **Gilsdorf round:** one, on 12 December 2026 (Stage 8, fourth part above). Claude's grade was 5 out of 10 after that round and 8 out of 10 at this close; Codex gave 6 out of 10 before the round.
 - **Done today:** practice questions (9 of 11), the reflection, and the key and password (by me).
 - **Found today:** leftovers 18 and 19 above. The adapter is not chosen from the client's settings in the worker, which the README asks for.
 - **Claude's grade stays 8 of 10, with two lines changed.** Builds what the step asks goes from 2 to 1, because of leftover 18. NOTES goes from 0 to 1: the practice score and reflection are written, though the five-mistakes check is Claude's and not mine. Safety stays 1 of 2: the key and password are dealt with, and Codex's findings 1 and 3 still wait for step 20.
 - **Not done:** my own five-mistakes finding, a second AI's review of Stages 9 and 10, and any deploy (the README does not ask for one).
 - **Five decisions of mine, made in chat on 13 December 2026 after the close:** leftovers 4, 8, 9 and 13 above, each with a row in `venture/docs/decision-log.md`.
+
+## Assumed by Claude (25 December 2026)
+
+- "Closed" in the table of later steps means the step's own notes and evidence say so and the code on main matches; no test was run again for that table.
+- The Gilsdorf line counts the round named in Stage 8 as this step's only one.
+- Leftovers not named in the table (5 to 7, 10, 12, 15) were not re-checked.
+
+## Reflection
+
+My words, 13 December 2026, spelling fixed only. The last line I picked from options Claude wrote.
+
+- **What I learned:** Before this step I did not know about pgledger and generative UI implementation in QuickBooks. Now I have studied both, and used pgledger's ideas in our own ledger.
+- **What was hard and how I got past it:** Deciding what to build, and building it in iterative cycles. I got past it by discussion, exploration, decide and build.
+- **What I will learn next:** Evals for AI employees: trajectory measurement and reliability. I will understand and design evals, about 50, by 19th of Dec.
+- **What I would do differently:** late finds. Only at the end did we see that the worker ignores the client's adapter setting, and that no web page serves the approval link. *(Chosen by me on 13 December 2026 from five things that happened in this step; the wording comes from that list.)*

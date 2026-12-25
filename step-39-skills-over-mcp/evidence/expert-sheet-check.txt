@@ -1,0 +1,43 @@
+Expert sheet check, run 2026-12-25 07:49 UTC with node v22.24.0, no install, no network.
+
+As it is:
+ok 1 - the sheet names the fingerprint of the skill's files as they are now
+ok 2 - the text built into the product is the text in venture/skills
+ok 3 - every rule the skill cites is on the sheet and in the rulebook
+ok 4 - every 'Never' line of the skill has a row on the sheet
+ok 5 - every quote on the sheet is in the rulebook, word for word
+ok 6 - the sheet never says the skill is approved while shared.json says it is not
+# pass 6
+# fail 0
+
+Broken on purpose: one word of the skill changed (the sheet is then for other words)
+not ok 1 - the sheet names the fingerprint of the skill's files as they are now
+not ok 2 - the text built into the product is the text in venture/skills
+# pass 4
+# fail 2
+
+Broken on purpose: row 5's rule number taken off the sheet
+not ok 3 - every rule the skill cites is on the sheet and in the rulebook
+# pass 5
+# fail 1
+
+Broken on purpose: a quote on the sheet changed by one word
+not ok 5 - every quote on the sheet is in the rulebook, word for word
+# pass 5
+# fail 1
+
+Broken on purpose: the 'not approved' line taken off the sheet
+not ok 6 - the sheet never says the skill is approved while shared.json says it is not
+# pass 5
+# fail 1
+
+Broken on purpose: the row for instructions inside documents removed
+not ok 4 - every 'Never' line of the skill has a row on the sheet
+# pass 5
+# fail 1
+
+Put back, as it is again:
+# pass 6
+# fail 0
+
+Assumed by Claude: None.

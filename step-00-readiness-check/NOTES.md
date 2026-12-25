@@ -58,6 +58,8 @@ Claude wrote a module that totals bank lines by month (`parseLine`, `parseCsv`, 
 
 Taken through this step's own commit: passes if my fork on GitHub shows the `step-00: readiness check` commit and the `step-00-done` tag, made by me in GitHub Desktop, not by Claude.
 
+**Checked on the fork (25 December 2026):** the tag `step-00-done` is there, on commit 88cf0ae (3 December 2026). The commit's message reads "complete 00 readiness pass through and add Notes.md", not `step-00: readiness check`. The fork can't show who made the commit and the tag; the rule that denies Claude commits, tags and pushes was set and tested one step later ([step 1 NOTES](../step-01-your-founder-workspace/NOTES.md)).
+
 ### 4. Deploy a Worker that reads a Neon table
 
 Not taken: after failing test 2 I chose to stop testing and do the whole toolkit (3 December 2026).
@@ -84,6 +86,11 @@ Not taken: after failing test 2 I chose to stop testing and do the whole toolkit
 Not taken: after failing test 2 I chose to stop testing and do the whole toolkit (3 December 2026).
 
 **I start at step:** 1. I do the whole Founder's Toolkit (steps 1 to 6); I can move faster through step 2 because I passed test 5.
+
+## Assumed by Claude
+
+- 25 December 2026: the line under toolkit test 3 comes from reading the fork's tags that day; nothing else in this file was changed.
+- Tests 1, 4, 6 and 7 are still shown as "Not taken", as written on 3 December 2026; [the learn-next tracker](../venture/docs/learn-next-tracker.md) lists a retake of tests 1, 2 and 4 as "Not done yet".
 
 ## Reflection
 

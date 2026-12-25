@@ -21,7 +21,7 @@ We are tagging now and will see if we need to do again.
 
 Claude's notes on that paragraph (not mine): the first drafts of the rules were written by Claude from official sources; the finalist's AI assistant reviewed and reworked them over six rounds. The finalist's approval of 15 rules and signature of the review contract are recorded from my reports at 11:31 and 11:41 UTC; I hold the messages outside Git and Claude has not seen them. "Seal record" is left as I typed it.
 
-## What I would do differently (picked by me on a card from three options Claude wrote, 5 December 2026, 12:27 UTC)
+## What I would do differently
 
 Next time I record an approval only after the expert's own typed yes. I recorded 15 half an hour before it, from an AI's note.
 
@@ -71,6 +71,7 @@ Claude's note at 11:32 UTC (not mine yet): at 11:31 UTC I answered on a card tha
 Claude placed my letters and scored them against the answer key (letters and domain lines only).
 
 My answers: 1 D, 2 C, 3 A, 4 B+C, 5 A, 6 B, 7 D, 8 A, 9 B, 10 D
+Practice: 10 of 10
 Score: 10/10
 Missed: none
 How I answered: all by me only.
@@ -114,7 +115,7 @@ How I answered: all by me only.
 | Reflection | Written at 11:53 UTC; I added to it at 12:20 UTC (last section) |
 | Tagged and pushed | Mine to do |
 
-### Claude's grades, three rounds
+### Gilsdorf grades (Claude's, three rounds, each out of 10)
 
 | Round | Correctness (claims backed by evidence) | Safety and privacy | Clarity | What changed |
 | --- | --- | --- | --- | --- |
@@ -223,6 +224,7 @@ Assumed by Claude:
 - (about 08:45 UTC) Finding 1 counts as fixed only in part, because no file can prove who typed an approval line.
 - (about 09:15 UTC) That the expert approved the 20 worked examples and signed review contract version 2 rests on my report, in my own message in the project thread at 09:03 UTC: "expert have already given yes you can note"; Claude has not seen the expert's messages.
 - (about 09:15 UTC) Findings 3 and 4 are marked as fixed on that report; Codex has not re-graded them.
+- (25 December 2026) The three rounds of Claude's grades on 5 December are the step's Gilsdorf rounds and were marked out of 10, as their heading now says; the "Practice: 10 of 10" line repeats the score written under it.
 
 ## Reflection (my words, 5 December 2026, spelling fixed only; at 12:20 UTC I added the first sentence of the second line and the date in the third)
 

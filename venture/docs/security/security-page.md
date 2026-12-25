@@ -1,6 +1,6 @@
 # How Ledger Desk protects a firm's data
 
-*Drafted by Claude, confirmed by the founder on 23 December 2026; the lines about what is live were updated by Claude after step 34's release and confirmed by the founder the same day. What it says about learning (step 43) was added by Claude on 24 December 2026. Not published. Ledger Desk has no certification and no outside security test. No firm is a customer yet; every test used made-up companies. "Built, not live" means it passes its tests and runs on our own test service, with made-up firms, and is not in the service customers use yet.*
+*Drafted by Claude, confirmed by the founder on 23 December 2026; the lines about what is live were updated by Claude after step 34's release and confirmed by the founder the same day. What it says about learning (step 43) was added by Claude on 24 December 2026; the lines about the first daily run were corrected by Claude on 25 December 2026. Not published. Ledger Desk has no certification and no outside security test. No firm is a customer yet; every test used made-up companies. "Built, not live" means it passes its tests and runs on our own test service, with made-up firms, and is not in the service customers use yet.*
 
 ## A wall between firms
 
@@ -26,11 +26,11 @@
 ## The owner can see who did what
 
 - The firm's owner, and nobody else in the firm, can see who started working in the firm, role changes, approvals, company keys, deleted conversations, document openings and searches, including those made through Claude, ChatGPT or our chat.
-- Each month a new list of who can reach which client waits on the owner's home page, to confirm or correct. We send no message about it. *(The first list is due on 24 December 2026.)*
+- Each month a new list of who can reach which client waits on the owner's home page, to confirm or correct. We send no message about it. *(The first lists were made on 24 December 2026, for made-up firms.)*
 - Nobody can edit or remove a row in it. Rows go only after seven years, or when the firm leaves.
 - **What it does not show:** failed sign-ins, a sign-in where no firm was chosen, which apps asked to be told of a month's changes (that lasts a day at most), a lesson approved or taken back (kept with the lesson, not in this list), the internet address or device used, and Ledger Desk's founder reading the database directly.
 
-## Data is not kept for longer than needed *(clean-up by age: first run due on 24 December 2026)*
+## Data is not kept for longer than needed *(clean-up by age: ran by itself on 24 and 25 December 2026 and found nothing old enough to delete)*
 
 - The activity log is kept for up to seven years while a firm is a customer, and deleted when it leaves, with the approval record.
 - Expired codes, sessions and invitations are deleted every day.
@@ -71,3 +71,4 @@ Our status page says whether Ledger Desk is working, and carries our notices: <h
 
 - The wording, and the choice to publish the gaps on the same page as the controls.
 - "In the live service" for learning rests on the production release record of 25 December 2026.
+- The lines about the daily run rest on [rows read from the live database on 25 December 2026](../../../step-33-security-and-compliance-as-product/evidence/production/0300-runs-2026-12-24-and-25.txt); Claude did not open the database.

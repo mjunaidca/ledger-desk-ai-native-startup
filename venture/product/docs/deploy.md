@@ -124,7 +124,11 @@ Production has no Telegram or WhatsApp yet: without their secrets those doors st
 
 ### Billing's settings (step 37)
 
-`BILLING` is `on` or `off`; nothing set means off, and any other word is an error. `on` also needs two secrets, `STRIPE_SECRET_KEY` (a **test** key; a live one is refused) and `STRIPE_WEBHOOK_SECRET`. Without the key no new month starts. Billing is not switched on anywhere yet.
+`BILLING` is `on` or `off`; nothing set means off, and any other word is an error. `on` also needs two secrets, `STRIPE_SECRET_KEY` (a **test** key; a live one is refused) and `STRIPE_WEBHOOK_SECRET`. Without the key no new month starts. Billing is not switched on anywhere yet. The steps for getting Stripe's own test message to staging, not run yet, are in [`step-37-get-paid/evidence/webhook/README.md`](../../../step-37-get-paid/evidence/webhook/README.md) (pointer added 25 December 2026).
+
+## Why Wrangler is still installed (written by Claude, 25 December 2026)
+
+The academy's rule is that a Worker is set up in `cloudflare.config.ts` and deployed with the Cloudflare CLI, `cf`. This product does both. Wrangler stays in `package.json` because `cf` itself hands the build to it: a dry run of a staging deploy prints "Delegating to Wrangler" before it bundles (seen on 25 December 2026 in a cloud copy, `npx cf deploy --mode staging --dry-run`). The academy's own guide says a plain Worker moved over with `cf migrate` keeps Wrangler's bundler, and Wrangler itself, until it moves to the Vite plugin (`docs/cloudflare-cli-with-your-agent.md`, "Your venture's Worker installs it"). Three more things here use it: `wrangler.config.ts` (the build step that makes the screens), `scripts/support-inbox.mjs` (reads one file from R2) and the live month run in `test/live/month-run/`. The two `wrangler.jsonc` files, in `test/live/month-run/` and `evals/model-trial/`, belong to that run and to the model trial; each says at its top that it is never deployed. `status/package.json` has no lockfile of its own because the status page installs nothing: it uses this folder's `node_modules`, as its description says.
 
 ## Assumed by Claude
 
@@ -132,3 +136,4 @@ Production has no Telegram or WhatsApp yet: without their secrets those doors st
 - The free plan's limit of five cron triggers an account (checked 13 December 2026) holds staging's two and production's two; the old `ledger-desk-dev` Worker's own are read in the first production dry run.
 - `npx cf workers secrets update` asks for the value at a prompt when `--text` is not given; checked when the founder first runs it.
 - Production's two queues, its Workflow and its evidence bucket are made by the first deploy, or by one `cf` command each before it, as staging's were; the first production dry run shows which.
+- 25 December 2026: "Delegating to Wrangler" was read from one dry run in a cloud copy; nothing was deployed. Moving the product to the Vite plugin, which would let Wrangler go, was not tried.

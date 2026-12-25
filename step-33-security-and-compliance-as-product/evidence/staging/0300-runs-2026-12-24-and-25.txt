@@ -1,0 +1,25 @@
+STAGING (Neon dev branch), read only, counts only. Every firm on staging is made up.
+
+Read at
+{"utc":"2026-12-25 08:06:26","role":"ledger_desk_owner"}
+
+Row security on these tables, and whether this role passes it
+{"relname":"access_reviews","relrowsecurity":true,"relforcerowsecurity":true,"bypass":true}
+{"relname":"access_review_confirmations","relrowsecurity":true,"relforcerowsecurity":true,"bypass":true}
+{"relname":"retention_runs","relrowsecurity":false,"relforcerowsecurity":false,"bypass":true}
+
+Clean-up runs (retention_runs, counts only)
+{"ran_at_utc":"2026-12-24 03:01:08","counts":{"session":0,"rateLimit":0,"invitation":0,"activity_log":0,"verification":0,"channel_codes":0,"access_reviews":0,"channel_misses":0,"channel_messages":0,"oauthAccessToken":0,"oauthRefreshToken":0,"oauthClientAssertion":11,"access_review_confirmations":0}}
+{"ran_at_utc":"2026-12-25 03:01:13","counts":{"session":0,"rateLimit":0,"invitation":0,"activity_log":0,"verification":0,"channel_codes":0,"access_reviews":0,"channel_misses":0,"channel_messages":0,"oauthAccessToken":0,"oauthRefreshToken":0,"oauthClientAssertion":0,"access_review_confirmations":0}}
+
+Access lists made (access_reviews), by month and minute, no firm or person named
+{"month":"2026-12","made_utc":"2026-12-23 09:58","firms":2,"people_listed":8,"keys_listed":0}
+{"month":"2026-12","made_utc":"2026-12-24 03:01","firms":29,"people_listed":100,"keys_listed":0}
+{"month":"2026-12","made_utc":"2026-12-25 03:01","firms":4,"people_listed":7,"keys_listed":0}
+
+Lists confirmed by a person
+{"month":"2026-12","firms":1}
+
+What it shows: the 03:00 UTC run worked by itself on both days. On 24 December it deleted 11 expired sign-in records (oauthClientAssertion) and made 29 firms' December lists; on 25 December it deleted nothing and made lists for 4 newer firms. The two lists of 23 December were made by hand in step 33's check.
+
+Assumed by Claude: the 23 December lists are the ones step 33's notes describe.

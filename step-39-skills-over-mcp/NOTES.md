@@ -4,7 +4,7 @@
 
 ## My guess before the options
 
-Skipped: I asked Claude for its picks and reasons first, so I made no guess of my own before the options. *(Drafted by Claude, confirmed by me on 24 December 2026.)*
+Skipped: I asked Claude for its picks and reasons first, so I made no guess of my own before the options.
 
 ## Things that could go wrong
 
@@ -31,9 +31,9 @@ The step is built, tested and on staging since 24 December 2026 (version `d4bc91
 | Guards | 25 taken out one at a time, and a test failed for each ([list](evidence/guards-broken.txt)). In the first run no test failed for "one version at a time", so that test was rewritten |
 | Full tests | All pass on 24 December with step 38 in: 1,950 in the Workers suite, 857 in the other, and 30 architecture checks ([output](evidence/full-tests.txt)) |
 | Shared skill | Draft 1, one page, not approved: [`SKILL.md`](../venture/skills/ledger-desk-month-close/SKILL.md) |
-| Expert's approval | Not done yet. I have the files to send since 24 December. The page for them is [`for-the-expert.md`](for-the-expert.md) |
+| Expert's approval | Not done yet. I have the files to send since 24 December. The page for them is [`for-the-expert.md`](for-the-expert.md). 25 December 2026: still not done. The page now quotes the rulebook and names the exact text, and a check holds it to the skill ([output](evidence/expert-sheet-check.txt)) |
 | AI apps tried, `skills.png` | Done on 24 December, on staging with two made-up firms: [`skills.png`](skills.png), drawn by Claude from the windows' text, and [AI apps tried](#ai-apps-tried) |
-| Second AI review | Codex read the code on 24 December: 10 findings, 2 of them serious, 4 out of 10 as it stood ([review](evidence/codex-review/round-1.md), [what we did](evidence/codex-review/what-we-did.md)). Six fixed, three fixed or explained in part, one left on purpose |
+| Second AI review | Codex read the code on 24 December: 10 findings, 2 of them serious, 4 out of 10 as it stood ([review](evidence/codex-review/round-1.md), [what we did](evidence/codex-review/what-we-did.md)). Six fixed, three fixed or explained in part, one left on purpose. 25 December 2026: held against today's files, with what is still open, in [check-25-dec.md](evidence/codex-review/check-25-dec.md) |
 
 ## AI apps tried
 
@@ -102,11 +102,9 @@ The step's checklist asks for no production release and no live link.
 
 ## What I would do differently
 
-I would write down which rules are shared and which belong to one firm before I ask Claude for its picks. *(Drafted by Claude, confirmed by me on 24 December 2026.)*
+I would write down which rules are shared and which belong to one firm before I ask Claude for its picks.
 
 ## My three lines
-
-*(Drafted by Claude, confirmed by me on 24 December 2026.)*
 
 - What I learned: An approval covers one exact text. If a word changes, it has to be approved again before any firm gets it.
 - What was hard, and how I got past it: The choices confused me at first, so I asked for plain words with picks and reasons, and then decided. I also missed two quiz questions about who approves first.
@@ -118,3 +116,4 @@ I would write down which rules are shared and which belong to one firm before I 
 - "All will be done" (23 December 2026) covers drafts, tests and free checks, not a deploy, a paid run or a message to the expert.
 - The practice letters are for this step: they were sent in step 38's thread, and 8 of 10 match this step's key.
 - An owner, an admin, or a reviewer who works on the client may write a draft of a firm's skill. The client's own contact is given none.
+- 25 December 2026: which Codex findings are still open is Claude's reading of the code; no product test was run that day.

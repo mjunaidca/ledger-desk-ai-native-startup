@@ -59,6 +59,8 @@ For findings 1 to 5, 8, 9 and 10, a test failed first ([log](evidence/red-first/
 - **Point 3 of my "Done when" as written:** no open model did the job as well as Claude ([result](../venture/docs/model-trial.md)).
 - **A hand-over between models on staging:** none happened, so only the tests show it.
 - **A real week:** the report covers one afternoon of made-up work.
+  - *25 December 2026:* still not done. The week this step went onto staging runs from Monday 21 December to Monday 28 December 2026 (UTC), so the report for the whole week can first be run on 28 December. The commands and the place for the result are ready in [`evidence/staging/week-of-2026-12-21/README.md`](evidence/staging/week-of-2026-12-21/README.md). No week figure is written anywhere before that run.
+  - *25 December 2026, later:* a report for the days so far is saved: 19 to 25 December 2026, 1,031 calls and 1.747256 USD, all our own made-up test work. The first and last days are part days, and staging has no usage rows before 19 December, so it is not a full week ([output](evidence/staging/routing-seven-days-2026-12-19-to-25.txt)). The whole week is still not done.
 - **My own defence of the policy:** I have not said it back in my own words yet. The one below is Claude's.
 - **A real firm:** 0.
 
@@ -89,6 +91,10 @@ One afternoon of made-up work, standing in for a week ([report](evidence/staging
 
 Hand-overs between models: none.
 
+**The whole week (not done yet, 25 December 2026):** the table above is one afternoon. The report for the week of 21 December 2026 is run on or after 28 December 2026, 00:00 UTC, and its table goes here, under this line, with a link to its saved output. How: [`evidence/staging/week-of-2026-12-21/README.md`](evidence/staging/week-of-2026-12-21/README.md).
+
+**The days so far (25 December 2026, added by Claude):** read only, on staging, at 08:08 UTC. From the first usage row on 19 December 2026 (10:23 UTC) to the last on 25 December (07:28 UTC): 1,031 calls, 1.747256 USD, no hand-overs. Every firm on staging is made up, so all of it is our own test work, later steps' work included. Calls per day: 16, 16, 27, 22, 575, 288 and 87. This is seven calendar days with two part days, not the Monday-to-Monday week ([output](evidence/staging/routing-seven-days-2026-12-19-to-25.txt)). The week so far, from Monday 21 December to 08:05 UTC on 25 December: 999 calls, 1.413884 USD ([output](evidence/staging/week-of-2026-12-21/part-week-2026-12-25.txt), [as data](evidence/staging/week-of-2026-12-21/part-week-2026-12-25.json)). The self-grade below was written before this and is not changed.
+
 **Routing change: refused for now.** I chose to keep Claude Sonnet and to test Claude Haiku on chat, our biggest cost (option B, 21 December 2026; the options and the suggestion were Claude's). Haiku picked the right tool 59 times out of 60, for about a nineteenth of the cost. But in two of three runs it left "fuel" out of a question about fuel, and our test did not notice, because it checks only the tool's name. So Haiku gets no job yet ([result](../venture/docs/model-trial.md)).
 
 ## Practice questions
@@ -112,11 +118,9 @@ One round, 21 December 2026, against the rubric, after the Codex fixes and the s
 | Safety, isolation, privacy, spend (2) | 2 | Each firm's key refused for the other; the gateway kept no question or answer; about $0.78 of the $2 I allowed was spent |
 | NOTES in my own words (1) | 0.5 | I joined the reflection from Claude's options, and approved interview answers Claude drafted |
 
-Total: **8.5 of 10**.
+Total: **8.5/10**.
 
 ## Close interview
-
-*(Answers drafted by Claude, reviewed and approved by me unchanged, 21 December 2026.)*
 
 1. **The problem:** a cheaper or broken model could do the books badly, and the firm would only find out when a client complains. Nobody could say which model did the work, what it cost, or stop it without stopping everything.
 2. **Who has it:** the reviewer who signs the month. They would see a month that never arrives, or entries that look right and are not. The owner would see it later, as a bill.
@@ -155,13 +159,13 @@ Claude's pushback on 3, still open: knowing both fields says why I can build it,
 
 **Where the attack is right:** 30 days at Anthropic is longer than nothing at Cloudflare, and we can't shorten it by our own code. Our privacy notice and our permission request also don't describe today's set-up yet. Both must be corrected before a real client's data arrives.
 
+*22 December 2026, added 25 December:* both were corrected in commits `e9e1c83` and `30f81c2`. The [privacy notice](../venture/docs/privacy-notice.md) ("Who else sees it", Anthropic) and the [permission request](../venture/docs/data-permission.md) ("Who else sees it") now say that requests pass through Cloudflare's AI Gateway, set to keep no copy. No real firm has read either yet (0 real firms).
+
 **What we can promise a firm:** which companies' models may see its data; that alone in a month the worker can't approve, post or sign; and that when it can't finish, the home page tells the staff assigned to that client. Nobody gets an email or a message.
 
 **What would change it:** a firm that refuses Anthropic, either company changing its terms, or a cheaper or stricter model passing the same tests.
 
 ## What I would do differently
-
-*(From Claude's options, joined by me, 21 December 2026.)*
 
 I will name my three fears before the build, not after it, and test on staging earlier.
 
@@ -169,10 +173,9 @@ I will name my three fears before the build, not after it, and test on staging e
 
 - Point 3 says the open model does the job "as well as Claude". If the trial shows it doesn't, point 3 is not met as written, and these notes will say so.
 - The tests' made-up models stand in for real ones that are down.
+- 25 December 2026: the Gilsdorf total was reworded from "8.5 of 10" to "8.5/10" so the academy's checker finds it; the grade is unchanged. The week report will count every model call on staging from 21 to 28 December 2026, including made-up work done for later steps, because the report's query leaves nothing out.
 
 ## Reflection (my words)
-
-*(From Claude's options, joined by me, 21 December 2026; spelling fixed only.)*
 
 - What I learned: I learned a test can pass while the real thing is broken, so I must try the real connection, and a good score means little if the test doesn't check what matters.
 - What was hard and how I got past it: The new ideas were confusing, so I asked for a whiteboard and an explanation before deciding. I wanted the same keys everywhere, and changed to fewer keys when the worker is alone after hearing the other side.

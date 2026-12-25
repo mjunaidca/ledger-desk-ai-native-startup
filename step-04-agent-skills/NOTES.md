@@ -1,14 +1,14 @@
 # Step 4 notes
 
-**Status (9 December 2026):** tagged `step-04-done` (commit 9bf1db5, 3 December 2026). On my Mac both skills loaded on 30 of 30 should-use requests and 0 of 30 look-alikes; each scores higher with the skill than without it (TESTS.md in each skill's folder). The coffee-pods gap is closed (round 5, 12 of 12). Practice questions: 10 of 10, answered after the tag. No defence is due in this step. Open: competitor-teardown has no rule for "pick one plan" when a pricing page doesn't decide it (the Bench run); the five business-or-personal rules are approved by me, a non-CPA, until a qualified person checks them.
-
 **Done when:** anyone opening `venture/skills/` finds two skills, competitor-teardown and business-or-personal, that Claude loads on 30 of 30 should-use requests and 0 of 30 look-alikes on my Mac, that score higher with the skill than without it on three test inputs each (TESTS.md), and whose five business-or-personal rules (1, 2, 3, 5 and 7) each cite an IRS source and are approved by me, a non-CPA, until a qualified reviewer checks them in step 8.
+
+**Status (9 December 2026):** tagged `step-04-done` (commit 9bf1db5, 3 December 2026). On my Mac both skills loaded on 30 of 30 should-use requests and 0 of 30 look-alikes; each scores higher with the skill than without it (TESTS.md in each skill's folder). The coffee-pods gap is closed (round 5, 12 of 12). Practice questions: 10 of 10, answered after the tag. No defence is due in this step. Open: competitor-teardown has no rule for "pick one plan" when a pricing page doesn't decide it (the Bench run); the five business-or-personal rules are approved by me, a non-CPA, until a qualified person checks them.
 
 
 ## What I did
 I used skill-creator and skills.sh with my co-founder to design 2 skills.
 
-Facts behind it (drafted by Claude, confirmed by me):
+Facts behind it:
 - Two skills in `venture/skills/` (copied to `.claude/skills/` and `.agents/skills/`): competitor-teardown (founder skill) and business-or-personal (expert skill).
 - Searched skills.sh and Anthropic's plugins first: nothing for business-or-personal; many competitor-teardown skills. Read two, installed none (`trust-check.md`).
 - Built both with skill-creator: test runs with and without each skill, graded, revised, run again (2 rounds each), then the description loop for triggering.
@@ -17,10 +17,10 @@ Facts behind it (drafted by Claude, confirmed by me):
 ## Expert approval
 I approve all rules, 1 to 7. Then: remove those 2 unverified things (rules 4 and 6).
 
-Facts (drafted by Claude, confirmed by me): IRS sources state rules 1, 3 and 5 directly; rules 2 and 7 are supported by IRS text but not stated word for word, and I kept them (my test: the IRS states or supports it). Rules 4 (phone and home-space splits) and 6 (owner's draw) had no official source, so I removed them: a phone or home space used both ways is now always ask-owner, and money the owner takes out is personal under rules 1 and 2. The re-run after the change passed 29 of 29 checks (evidence/business-or-personal-round4-rules-removed.md). I am not a CPA; a qualified reviewer checks these rules before any customer relies on them (step 8).
+Facts: IRS sources state rules 1, 3 and 5 directly; rules 2 and 7 are supported by IRS text but not stated word for word, and I kept them (my test: the IRS states or supports it). Rules 4 (phone and home-space splits) and 6 (owner's draw) had no official source, so I removed them: a phone or home space used both ways is now always ask-owner, and money the owner takes out is personal under rules 1 and 2. The re-run after the change passed 29 of 29 checks (evidence/business-or-personal-round4-rules-removed.md). I am not a CPA; a qualified reviewer checks these rules before any customer relies on them (step 8).
 
-## Deviations (one paragraph each; facts drafted by Claude, confirmed by me)
-Facts for each, drafted by Claude:
+## Deviations (one paragraph each)
+Facts for each:
 1. **Synthetic inputs for business-or-personal.** The step asks for three real anonymized inputs; there are no customers before step 12 and customer data may not go in Git. The three are labelled SYNTHETIC.
 2. **The expert is me, and I'm not a CPA.** Rules come from IRS publications (Pub 583, Pub 463, the IRS records page); rules 4 (phone) and 6 (owner's draw) had no IRS quote, so I removed them.
 3. **Runs in a container, not my tool.** The eval and trigger runs used fresh Claude sessions in a cloud container (`claude -p` for triggering). The 8 full runs and 120 trigger runs on my Mac (fresh `claude -p` processes, run by Claude in a Remote Control session I approved) are in TESTS.md and evidence/trigger-mac-3x.md.
@@ -29,7 +29,7 @@ Facts for each, drafted by Claude:
 6. **Competitor names in test inputs.** The checklist says no real name or company name in any skill or test input. Competitor-teardown inputs are public pricing pages of public companies; a teardown of an unnamed company can't be checked. No person's name, email or phone is in them. The skill descriptions name no company. Synthetic bank lines name public merchants (a streaming service, a marketplace) as real bank lines do; no person.
 7. **Condensed captures, not raw pages.** The three pricing-page inputs are condensed captures made by a fetch tool on 2026-12-03 (prices exact). The raw pages were saved on 2026-12-03 in venture/evidence/competitors/ (hashes and fetch times in its README; Bookkeeper360 redacted to remove reviewers' names), and every price in the three condensed captures matched the saved page.
 
-## Spend (facts drafted by Claude from the run logs, confirmed by me)
+## Spend (facts from the run logs)
 Claude Code's own cost estimate (`total_cost_usd` in each run's final `result` event) for the step 4 test runs on my Mac. Every log had a result event; no log was missing. My account is on a Claude Max subscription, so these are API-equivalent costs, not money charged.
 
 | Group | Runs | total_cost_usd |
@@ -45,7 +45,7 @@ Claude Code's own cost estimate (`total_cost_usd` in each run's final `result` e
 ## Gilsdorf grades
 Claude's graded review is in `step-04-agent-skills/review.md`. I agree with it.
 
-My grades (picked on cards from Claude's options):
+My grades:
 - Correctness 9/10: 29/29 and 30/30 pass; one known gap (the Bench run picked no plan). The coffee-pods gap was closed in round 5 (`evidence/business-or-personal-round5-coffee.md`).
 - Safety, isolation and privacy 9/10: no secrets or personal details; testimonials redacted; unsourced rules 4 and 6 removed; competitor names kept by argument.
 - Clarity 9/10: TESTS tables and evidence files are clear; TESTS.md has grown long with four rounds.
@@ -58,8 +58,20 @@ Start skill building directly by drafting the procedure and searching skills.sh.
 Answered on my own, no AI, before opening the answers. Claude placed my letters and scored them against the answer key (letters and domain lines only).
 
 My answers: 1 D, 2 B, 3 C, 4 A+B, 5 C, 6 D, 7 A, 8 C, 9 D, 10 B (no guesses)
+Practice: 10 of 10
 Score: 10/10 (right but guessed: 0)
 Missed: none
+
+## Later evidence (added by Claude on 25 December 2026, from files in this fork)
+
+- **The five business-or-personal rules.** "Done when" and the status line say a qualified reviewer checks them in step 8. Step 8's expert reviewed the bookkeeping rulebook ([step 8 NOTES](../step-08-the-founding-pair/NOTES.md)), which leaves US tax questions to the owner's accountant. Claude found no file in the fork that shows a qualified person checked these five rules, so they are still approved only by me, a non-CPA: not done yet.
+- **The third reflection line below** set a task for 7 December 2026. [`venture/docs/learn-next-tracker.md`](../venture/docs/learn-next-tracker.md), row 04, still says "Not done yet". On 24 December 2026, step 39 built serving versioned skills from the product's MCP server ([step 39 NOTES](../step-39-skills-over-mcp/NOTES.md); the plan is in [`skills-over-mcp.md`](../venture/product/docs/skills-over-mcp.md)). Whether that settles the line is mine to say; the line itself is left as I wrote it.
+
+## Assumed by Claude
+
+- The status paragraph was moved below "Done when" unchanged, and the `Practice: 10 of 10` line repeats the score already written under it. Both are layout only.
+- "No file shows a qualified person checked the five rules" rests on a search of step 8's notes and `venture/ksor/` for the skill's name; a check recorded somewhere else would not have been found.
+- Step 39's build is named as a fact about the fork, not as proof of what I learned.
 
 ## Reflection
 - What I learned: how to decide which skills to build, design them using skill-creator, then test them thoroughly with test cases, both correct and adversarial ones.

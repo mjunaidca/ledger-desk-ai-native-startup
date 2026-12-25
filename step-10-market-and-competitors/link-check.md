@@ -117,3 +117,23 @@ Not read: what Intuit's partner tiers cost, the steps of its app review, and any
 *History, true until 09:41 UTC on 10 December 2026 (put in the past tense in the fourth round; the end of this paragraph says what replaced it):* one more wording in `market.md` rested on a file here and not on a row above: section 5's trend row quoted Codex's first review, which says Intuit's 1 July 2025 announcement (row 11) "explicitly qualifies feature availability and possible additional fees" (`evidence/codex-review-2026-12-10.md`). Row 11 did not record that wording, so it stayed Codex's reading. Codex's fifth review (`evidence/codex-review-2026-12-10-rerun-4.md`) gives the same reading again. *Corrected in the third round, 10 December 2026 (Claude, as my developer):* this paragraph used to end "That makes two readings by Codex and none by me or by Claude in my Chrome, so the label stays." That went further than the record. Row 11 was filled by Claude in my Chrome on 5 December and again on 10 December, and neither cell records the wording; whether Claude saw those words and left them out, or did not see them, the record does not show. At 09:41 UTC on 10 December 2026 Claude opened the page again in my Chrome, with me watching, and the words are there (N10): the page says feature availability varies by product, and that additional terms, conditions and fees may apply with certain features. `market.md` now cites N10. I have not checked the page myself.
 
 *Corrected on 10 December 2026, about 14:45 UTC, at my word.* Rows and notes here, and the lines in `venture/docs/market.md` and this step's notes that cite them, used to say Claude opened a page in my Chrome "with me not watching". Claude wrote that; it could not see whether I was watching. I told Claude in chat that the type is (spelling fixed) "opened by Claude with me watching", and those lines now say so.
+
+## Opened again on 25 December 2026 (by Claude, from a cloud shell, not in my Chrome)
+
+Claude asked for each link in `venture/docs/market.md` and in this file once, by program, on 25 December 2026 at about 07:47 UTC. A program is turned away by many sites that open in a browser, so only a plain "page not found" is recorded here, and nothing is marked as fixed.
+
+| Row | Result on 25 December | What it means for `market.md` |
+| --- | --- | --- |
+| 10 (Housecall Pro help article 9527271) | Page not found, as on 5 and 10 December | No change: `market.md` already marks the $300 a month as unverified |
+| R1 (Housecall Pro help article 7262272) | Page not found | No change: it was a stored copy when first read |
+| 33 (Wishup, old address) | Page not found, as on 5 December | No change: row R3 replaced it |
+| R3 (Wishup, current address; source A1) | Loads | Still the one working source for $300 a month |
+| R4 (Fit Small Business) | Page not found, as on 5 December | No change: already marked "No" |
+| Intuit, Census, G2, NerdWallet, BizBuySell and GitHub rows | The program was refused (no page was returned) | Not a finding. The 10 December column, opened in my Chrome, stands until they are opened in a browser again |
+
+No other row returned "page not found".
+
+## Assumed by Claude
+
+- That a refusal to a program says nothing about whether the page still exists.
+- That a page that loads still says what it said on 10 December; only loading was checked on 25 December, not the wording.

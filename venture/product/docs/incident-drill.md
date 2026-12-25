@@ -2,6 +2,8 @@
 
 A made-up incident on **staging**, handled with only `runbook.md` in hand. Status: **run on staging on 23 December 2026 with an AI playing the colleague. No person took part.** The step asks for a partner or a friend; the founder chose an AI for this step, and a drill with a person is still to come. The same AI model that builds the product played the helper, so it may read our words more kindly than a stranger would.
 
+**The drill with a person:** a sheet for 30 minutes with one other person is in [`incident-drill-sheet.md`](incident-drill-sheet.md) (written 25 December 2026). Not run yet.
+
 ## The made-up incident
 
 For the founder only; the helper hears just the first line.

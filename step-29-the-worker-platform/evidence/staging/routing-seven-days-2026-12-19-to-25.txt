@@ -1,0 +1,28 @@
+ROUTING REPORT, staging, seven calendar days: 19 December 2026 (first row 10:23 UTC) to 25 December 2026 (last row 07:28 UTC). The first and last days are part days. There are no rows before 19 December. This is not the Monday-to-Monday week, which ends on 28 December.
+All of it is our own made-up test work: every firm on staging is made up, and no real firm has used it. Sample clients and rehearsals are included.
+Run read only on 2026-12-25T08:08:40.896Z.
+
+| Worker | Model | Work | Data | Calls | Tokens in | Tokens out | Cost |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| close v2 | claude-sonnet-5-5 | prepare_month | personal | 94 | 646857 | 32963 | 0.808331 USD |
+| not recorded | claude-sonnet-5-5 | not recorded | not recorded | 35 | 247896 | 13951 | 0.366052 USD |
+| close v2 | claude-sonnet-5-5 | chat | personal | 134 | 851132 | 17985 | 0.320800 USD |
+| not recorded | claude-haiku-5-5 | check_answer | personal | 359 | 348961 | 108114 | 0.089111 USD |
+| close v1 | claude-sonnet-5-5 | chat | personal | 17 | 159454 | 3206 | 0.088674 USD |
+| close v1 | claude-sonnet-5-5 | prepare_month | personal | 7 | 48524 | 2551 | 0.069757 USD |
+| not recorded | claude-sonnet-5-5 | judge_lesson | personal | 2 | 592 | 229 | 0.003474 USD |
+| not recorded | claude-haiku-5-5 | dream | personal | 2 | 1315 | 1020 | 0.000643 USD |
+| not recorded | @cf/baai/bge-m3 | embed | personal | 381 | 13092 | 0 | 0.000414 USD |
+Total: 1031 calls, 1.747256 USD
+Hand-overs: none.
+
+Every day staging has a usage row for (UTC):
+| Day | Calls | USD | First | Last |
+| --- | --- | --- | --- | --- |
+| 2026-12-19 | 16 | 0.153107 | 10:23 | 20:52 |
+| 2026-12-20 | 16 | 0.180265 | 03:51 | 10:00 |
+| 2026-12-21 | 27 | 0.191111 | 08:33 | 14:53 |
+| 2026-12-22 | 22 | 0.002227 | 15:28 | 15:30 |
+| 2026-12-23 | 575 | 1.000180 | 03:55 | 19:38 |
+| 2026-12-24 | 288 | 0.105092 | 01:58 | 18:30 |
+| 2026-12-25 | 87 | 0.115274 | 03:28 | 07:28 |

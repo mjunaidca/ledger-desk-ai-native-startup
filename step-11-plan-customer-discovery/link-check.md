@@ -24,3 +24,12 @@ Checked again on 7 December 2026 at 05:34 UTC: the academy repo's `main` is now 
 Not links, but checked on 6 December 2026: the academy repo's `main` is at `b955303` (read from GitHub at 12:56 UTC), and that commit is already in my `main`, so the fork is synced.
 
 Pages read to build the private lead list (Google Maps results and 18 firms' own websites) are not listed here, because listing them would name the firms.
+
+## Opened again on 25 December 2026 (by Claude, from a cloud shell, not in my Chrome)
+
+Claude asked for each link in this file and in `venture/docs/discovery/` once, by program, on 25 December 2026 at about 07:47 UTC. Rows 1 and 8, the two FTC pages, came back "page not found" to the program, on two tries for row 1. The FTC's site may turn programs away with that answer, so this is recorded as **not confirmed**: both rows need opening in a browser before the quotes in `outreach.md` and `target-profile.md` are relied on again. The Florida and Arizona licence pages refused the program without returning a page, which is not a finding. Every other link loaded.
+
+## Assumed by Claude
+
+- That a "page not found" given to a program is not proof the page is gone.
+- That only loading was checked on 25 December, not whether each page still says what this file quotes.

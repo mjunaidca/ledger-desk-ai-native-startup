@@ -129,6 +129,27 @@ Practice: 8 of 11
 
 Missed: Domain 6 (6.2 Pilots and the Product-Market Fit Verdict), three questions; the sections re-read are not recorded.
 
+## What changed after the tag (added by Claude, 25 December 2026)
+
+The notes above are as they stood at `step-26-done` on 20 December 2026. These lines in them are no longer true, each with the file that shows it. No real firm has used Ledger Desk; that has not changed.
+
+| Line above | What is true on 25 December 2026 | Evidence |
+| --- | --- | --- |
+| "Deleting a firm's data ... Not built" (Still waiting on people) | Built and tested in step 30; a made-up firm was deleted on staging and on production. The 30-day proof stage has not run live yet | `step-30-tenant-walls-and-deletion/NOTES.md`, `venture/product/docs/deletion.md` |
+| Only owners I name in `FIRM_OWNERS` can open a firm (decision 1) | Sign-up is open to anyone since 24 December 2026, on the made-up client only. Real books open only for a firm whose ID I put in `APPROVED_FIRMS` | `venture/product/docs/deploy.md` (Open sign-up's settings), `step-40-plugins-and-the-directories/NOTES.md` |
+| Production version `97239008` | Production is on version `a7ba3d74`, released 25 December 2026; 84 of 84 cross-firm checks passed after it | `step-40-plugins-and-the-directories/NOTES.md` |
+| "No form on the home page" for feedback | Still true of the home page. The public support page has a contact form since 24 December 2026; `send_feedback` is unchanged | `step-40-plugins-and-the-directories/NOTES.md`, `venture/product/docs/deploy.md` |
+| The contract's "$25 per client file" | Two practice prices since 23 December 2026: $25 up to 200 transactions, $37 above; the contract template was updated then | `venture/docs/pricing.md`, `venture/docs/contract-of-success.md` |
+| "I read revision 2 of the privacy notice and pilot terms: Not done yet", the lawyer's read, the expert's two answers, the security read | Not recorded as done anywhere in the repo on 25 December 2026 | (missing) |
+
+`venture/docs/onboarding.md` was brought up to date on the same day; its own dated section lists what changed.
+
+## Assumed by Claude
+
+- My main decision is quoted with spelling fixed only ("talkin", "won;t", "wai t").
+- The list of what is waiting on people comes from step 24's NOTES and the learn-next tracker, read on 19 December 2026.
+- (25 December 2026) The section "What changed after the tag" is Claude's, written from the files it links; nothing above it was reworded, and this list was only moved above the reflection so the notes end with the three lines.
+
 ## Reflection
 
 > Worked out together by me and my AI co-founder (Claude), from what I said in our chats; reviewed and approved by me on 20 December 2026.
@@ -136,8 +157,3 @@ Missed: Domain 6 (6.2 Pilots and the Product-Market Fit Verdict), three question
 - **What I learned:** when I opened the page as the reviewer, all I saw was an empty month. The tests had missed that.
 - **What was hard and how I got past it:** having no real firm. Engagements take time, so I rehearsed and kept moving.
 - **What I will learn next:** what a retail shop's books need, and how owners would send us records on WhatsApp.
-
-## Assumed by Claude
-
-- My main decision is quoted with spelling fixed only ("talkin", "won;t", "wai t").
-- The list of what is waiting on people comes from step 24's NOTES and the learn-next tracker, read on 19 December 2026.

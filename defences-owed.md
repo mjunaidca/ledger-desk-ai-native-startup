@@ -10,8 +10,6 @@
 
 ## Linked on 25 December 2026
 
-Planned and reviewed by Muhammad, presented by Claude.
-
 | Defence | Step | Video |
 | --- | --- | --- |
 | Defence 1 | [6](step-06-measure-an-ai-worker/NOTES.md) | https://youtu.be/zfKGUKQvGEc |

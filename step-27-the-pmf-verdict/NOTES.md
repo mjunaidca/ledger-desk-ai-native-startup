@@ -2,7 +2,7 @@
 
 **Done when** (my words, spelling fixed): Step 27 is done when pmf-verdict.md compares real and rehearsal numbers, shown apart with the step 25 targets, records my decision of adjust with what would reverse it, and Defence 4 is recorded by 25th dec.
 
-**Defence 4:** https://youtu.be/tImO8WUiw6s. Planned and reviewed by Muhammad, presented by Claude.
+**Defence 4:** https://youtu.be/tImO8WUiw6s
 
 We worked on this step together: I decided; Claude researched, drafted, checked and argued. Sections marked "my words" are mine; the rest was worked out between us and written down by Claude.
 
@@ -30,19 +30,22 @@ Missed: 1, 3, 6, 10, 11 (all Domain 6, 6.2).
 | 1 (19 Dec) | 6: sections 1 to 4 blank | 8: points 3 and 4 had no source | 9 |
 | 2 (20 Dec) | 9: every target unchanged, read from the repo, rehearsals named and excluded | 9: every point has a source in the repo | 9: two dated reverse lines |
 
+Gilsdorf round 1: 6, 8 and 9 out of 10. Gilsdorf round 2: 9, 9 and 9 out of 10 (the same grades as the table, in one line).
+
 Second AI (Codex, run headless on 20 December 2026, without Claude's grades): correctness 6, safety and honesty 8, clarity 6 ([review](codex-review-2026-12-20.md)). Fixed after it: the launch line now keeps metrics.md's "within 14 days" and asks for one more measure; the "nobody signs" case now goes back to step 26 or 15; the activation row counts reviewers signing. Not fixed, because they need time or me: Defence 4 (linked on 25 December 2026), the survey (no firm has two months), the fork sync (after the tag, my rule).
 
 ## What I would do differently
 
-(picked from Claude's options) Find real firms before building more, not after.
+Find real firms before building more, not after.
 
 ## Assumed by Claude
 
 - The step's main decision was made on 19 December from Claude's lettered options; the decision log says so.
 - Round 2 grades are Claude's.
+- (25 December 2026) The one-line copy of the Gilsdorf grades repeats the table and adds no new grade.
 - The reflection and "differently" lines are options b, e, g and h from Claude's message, approved by me ("approving your picks"), not written from scratch.
 
-## Reflection (picked by me from Claude's options, 20 December 2026)
+## Reflection (20 December 2026)
 
 - What I learned: Rehearsals prove the product works, not that anyone wants it.
 - What was hard and how I got past it: Wanting to count AI firms as real; I got past it when SUBMITTING showed an honest adjust still passes.

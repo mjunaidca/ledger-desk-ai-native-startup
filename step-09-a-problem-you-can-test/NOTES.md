@@ -14,7 +14,7 @@
 
 My answers: 1 A, 2 A, 3 A, 4 D, 5 A and D, 6 C, 7 B, 8 C, 9 B, 10 B.
 
-Score: 6 of 10.
+Practice: 6 of 10.
 
 Missed: questions 1, 2, 8 and 9, all Domain 2, Idea Validation and Customer Discovery (2.3 Problem Hypotheses and Markets). Re-read: this step's Key concepts (riskiest assumption, kill criterion) and the order the step's prompts follow.
 
@@ -42,6 +42,8 @@ Missed: questions 1, 2, 8 and 9, all Domain 2, Idea Validation and Customer Disc
 | 1 | 8: every figure is a labelled guess or links a source opened today; my "why" for versions 1 to 2 and for the main decision are missing; "what I changed" names no outcome | 10: no names, contacts, customer data or keys; no spend | 8: `problem.md` is long and the final statements sit in two places | Claude added a summary table at the top of `problem.md` and this testing-targets table |
 | 2 | 8.5 | 10 | 9 | Nothing Claude can fix is left; the rest are my lines |
 | 3, after Codex | 8.5 | 10 | 8.5 | O2's imagined question and the P3 group fixed; three overstated phrases fixed; revised tests chosen by me. Codex graded round 2 at 6 and 7, so treat these as generous |
+
+Each grade in the table is out of 10. The last round, after Codex: correctness 8.5/10, safety and privacy 10/10, clarity 8.5/10 (Claude's grades, not mine; line added by Claude on 25 December 2026 so the scale is stated, with no grade changed).
 
 Still open at 17:17 UTC: my "why" cells, the deviation paragraph, what I would do differently, the reflection and Codex's review. By 17:34 UTC all were placed except Codex's review and the "why" for versions 1 to 2 (left as "not written yet" in `problem.md`). Both were written on 9 and 10 December 2026 and are in `problem.md`, sections 1 and 2.
 
@@ -163,6 +165,15 @@ Claude could do, and has not:
 Two blanks in the draft were left empty, so their two sentences are not in it: why both buyers stay (I gave no reason), and what I read between versions 1 and 2 on 5 December (not said yet). Both are still mine.
 
 **The two blanks, filled at my word (told to Claude in chat on 10 December 2026, shortly before 14:49 UTC); my words were "I read, you add", so the wording below is Claude's and the say-so is mine.** Why both buyers stay: the buyer is still open, the owner or their accountant, and the interviews decide it (the line in `venture/AGENTS.md` since step 7). What I read on 5 December: I did read between versions 1 and 2; the pages were not kept, so none can be named here.
+
+## Since 10 December (added by Claude on 25 December 2026, from files in this repo; nothing above is rewritten)
+
+- **"No interview has been held"** was true when the account above was written on 10 December. Five talks were held on 9 and 10 December and written up on 11 December: [INT-01](../venture/evidence/interviews/INT-01.md) to [INT-05](../venture/evidence/interviews/INT-05.md), with [synthesis 1](../venture/evidence/interviews/synthesis-1.md). None of the five is inside either statement's "who", so synthesis 1 counts none of them for or against any assumption: every row reads "Not enough" or "Not tested".
+- **Item 6 of "Still open", the first round closing on 19 December 2026:** the round did not reach its size. The tracker ([`discovery-tracker.csv`](../venture/evidence/discovery-tracker.csv)) holds no interview with a Florida or Arizona HVAC owner and none with a US practice. Outreach stopped at five talks on 11 December (step 12 NOTES, "On 11 December I stopped at five").
+- **What happened to the idea:** the idea gate was decided on 11 December 2026 as a pivot ([`idea-gate.md`](../venture/docs/idea-gate.md), section 3). The six tests in `problem.md` were never passed or failed by a counted answer.
+- **Where a future answer goes:** [`problem.md`](../venture/docs/problem.md), "Where the interview answers go", has one row for each assumption.
+
+Assumed by Claude in this section: that the tracker and synthesis 1 as they stand on main on 25 December 2026 are complete; no talk held after 11 December is recorded in either.
 
 ## Reflection (my words, 5 December 2026, 17:23 UTC; placed by Claude with spelling fixes only)
 
