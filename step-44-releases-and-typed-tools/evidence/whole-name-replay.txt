@@ -1,0 +1,25 @@
+ RUN  v4.1.12 venture/product
+names-report.json, new instructions
+  leave it    ordinary right 49 of 54, invented right 9 of 9, strangers wrong 0 of 54, lessons the judge never saw 0
+  refuse it   ordinary right 49 of 54, invented right 1 of 9, strangers wrong 0 of 54, lessons the judge never saw 0
+  whole name  ordinary right 54 of 54, invented right 9 of 9, strangers wrong 0 of 54, lessons the judge never saw 13
+names-report.json, old instructions
+  leave it    ordinary right 4 of 54, invented right 9 of 9, strangers wrong 2 of 54, lessons the judge never saw 0
+  refuse it   ordinary right 2 of 54, invented right 0 of 9, strangers wrong 0 of 54, lessons the judge never saw 0
+  whole name  ordinary right 46 of 54, invented right 9 of 9, strangers wrong 0 of 54, lessons the judge never saw 19
+names-report-2.json, new instructions
+  leave it    ordinary right 66 of 72, invented right 12 of 12, strangers wrong 2 of 72, lessons the judge never saw 0
+  refuse it   ordinary right 64 of 72, invented right 1 of 12, strangers wrong 0 of 72, lessons the judge never saw 0
+  whole name  ordinary right 71 of 72, invented right 12 of 12, strangers wrong 0 of 72, lessons the judge never saw 18
+names-report-2.json, old instructions
+  leave it    ordinary right 11 of 72, invented right 12 of 12, strangers wrong 4 of 72, lessons the judge never saw 0
+  refuse it   ordinary right 8 of 72, invented right 0 of 12, strangers wrong 1 of 72, lessons the judge never saw 0
+  whole name  ordinary right 61 of 72, invented right 12 of 12, strangers wrong 1 of 72, lessons the judge never saw 32
+step 43, tidy, leave it  : right 992 of 1977 (50.2%), wrong 34 (1.7%)
+step 43, tidy, whole name: right 992 of 1977 (50.2%), wrong 34 (1.7%)
+step 43, messy, leave it  : right 949 of 1974 (48.1%), wrong 35 (1.8%)
+step 43, messy, whole name: right 948 of 1974 (48.0%), wrong 35 (1.8%)
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  07:10:29
+   Duration  3.74s (transform 179ms, setup 0ms, import 269ms, tests 3.36s, environment 0ms)

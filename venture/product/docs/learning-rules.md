@@ -23,6 +23,15 @@ It may **suggest**, and it shows the past months behind the suggestion. It never
 
 They may sit beside a reviewer's answer, but they count as zero jobs.
 
+## When the AI names a supplier with one word
+
+*(Added by Claude on 25 December 2026, after the first showing on staging. I haven't confirmed it yet.)*
+
+One ordinary word, such as "fuel", fits other suppliers too. So when the AI proposes one word, our code reads the rest of the name off that supplier's own lines: the words right beside it that stand in the same place on every line, three words at most, without payment words such as "card". The lesson then fits fewer whole names than before. It can also fit a line the one word didn't: a bank that cuts words short may write "Lumb Supply", which "lumber supply" fits and "lumber" alone doesn't. Codex found that on 25 December 2026; this page used to say "never more". Two words or more stay as the AI gave them. The test cases, the judge and the reviewer come after it, as before.
+
+- **What it costs:** a description that stands beside the name on every line joins the name. A later line without it gets no suggestion.
+- **What it can't do:** when the lines share no more words, the one word goes on as it is. When two suppliers share two ordinary words and one account, the lesson can still name both.
+
 ## Who a lesson may reach
 
 Only the client it came from. Not the firm's other clients, and not another firm. There is no shared lesson in this version.
@@ -33,7 +42,8 @@ Only the client it came from. Not the firm's other clients, and not another firm
 2. The candidate is tried on held-out cases from the same client. The dream can't read them.
 3. It passes only if it **fixes every one of its target cases and breaks none**. A better average doesn't make up for one broken case.
 4. A judge model, not the model that proposed the lesson, must also say yes.
-5. Passing makes a lesson ready to be read by a person, never active. A reviewer of that client approves it before the worker uses it.
+5. The privacy filter reads the lesson's sentence before the judge is asked *(added by Claude on 25 December 2026, not confirmed yet)*. If it would hide any of it, the lesson is refused. One thing doesn't count: our own account code, four or five digits, when the filter takes it for a bank account number. Any other kind of mark on it, such as a password, still refuses the lesson. The page then doesn't show the lesson's sentence to anyone, only where the filter stopped and what kind. A supplier whose name reads like a person's therefore gets no lesson.
+6. Passing makes a lesson ready to be read by a person, never active. A reviewer of that client approves it before the worker uses it.
 
 ## What changed in version 2
 
@@ -45,6 +55,7 @@ Version 1 is in Git at `d8f1e9f`. The dreams and runs before this change were ma
 
 ## Assumed by Claude
 
+- A client's account code has four or five digits. With longer codes its lessons would be refused, never let through.
 - "Job" means one client's month, because that is the unit our worker finishes.
 - "None shows the opposite" and rule 5's reviewer were in the picks I sent and were accepted with them.
 - A case the gate can't run counts as a failed case.

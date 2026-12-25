@@ -1,0 +1,6 @@
+Branch: br-steep-glitter-aw94ew1n, the dev branch (staging's database).
+On the branch: 109 tables, 27117 rows (PostgreSQL 17.12 (2db63eac)).
+Backup: ~/ledger-desk-backups/dev-br-steep-glitter-aw94ew1n-2026-12-25T08-24-52-261Z.dump (outside the repo, readable by you only).
+Older than 30 days, deleted: none.
+Restored locally: 109 tables, 27117 rows; 836 lines of Neon's own column setting left out; 251 other statements refused, such as: role "…" does not exist.
+Every table matches (109 of 109). The backup is proven.

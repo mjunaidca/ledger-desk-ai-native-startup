@@ -1,0 +1,29 @@
+Made-up firm, made-up months, invented endings. Real rules, on a real test database. No model was called.
+Numbers used in this test only, not the founder's: {"canary_percent":10,"min_jobs":3,"corrected_points":0,"minutes_percent":0,"cost_percent":0,"month_budget_micros":1000000,"failed_dreams":3}
+
+== rel-1: every job on the new release ended as well as the others ==
+Manifest, the client's part: {"client_id":"client-1","lesson":"Lines that name tolvane were filed to account 52000 by the reviewer in 2026-06, 2026-07, 2026-08.","version":1,"gate":"passed","cases":3,"approved_by":"rev-rel-1","planted":6,"hidden":6,"unclean":0,"passed":true}
+Jobs that got release 1: 6 of 60
+Comparison: {"canary":{"cost":0.04,"jobs":6,"minutes":10,"critical":0,"corrected":0,"withMinutes":6},"current":{"cost":0.04,"jobs":54,"minutes":10,"critical":0,"corrected":0,"withMinutes":54}}
+Verdict: ok
+  1. canary of release 1, by rev-rel-1 (asked); in use after it: 0
+Now: {"active":0,"canary":1}
+
+== rel-2: the first job on the new release was corrected by the reviewer ==
+Manifest, the client's part: {"client_id":"client-1","lesson":"Lines that name tolvane were filed to account 52000 by the reviewer in 2026-06, 2026-07, 2026-08.","version":1,"gate":"passed","cases":3,"approved_by":"rev-rel-2","planted":6,"hidden":6,"unclean":0,"passed":true}
+Jobs that got release 1: 5 of 60
+Comparison: {"canary":{"cost":0.04,"jobs":5,"minutes":10,"critical":0,"corrected":1,"withMinutes":5},"current":{"cost":0.04,"jobs":55,"minutes":10,"critical":0,"corrected":0,"withMinutes":55}}
+Verdict: worse
+  1. canary of release 1, by rev-rel-2 (asked); in use after it: 0
+  2. rollback of release 1, by stop rule (worse); in use after it: 0
+Now: {"active":0,"canary":null}
+
+== rel-3: only twelve jobs ended ==
+Manifest, the client's part: {"client_id":"client-1","lesson":"Lines that name tolvane were filed to account 52000 by the reviewer in 2026-06, 2026-07, 2026-08.","version":1,"gate":"passed","cases":3,"approved_by":"rev-rel-3","planted":6,"hidden":6,"unclean":0,"passed":true}
+Jobs that got release 1: 1 of 12
+Comparison: {"canary":{"cost":0.04,"jobs":1,"minutes":10,"critical":0,"corrected":0,"withMinutes":1},"current":{"cost":0.04,"jobs":11,"minutes":10,"critical":0,"corrected":0,"withMinutes":11}}
+Verdict: waiting
+  1. canary of release 1, by rev-rel-3 (asked); in use after it: 0
+Now: {"active":0,"canary":1}
+
+The shared layer it ran beside: {"worker":"close@2","instructions":"e6cfef6400e893990449c77b92c87de212025087ec58135ac8fb82b27190c4f8","rulebook":"sha256:4ed64f6bd034c9797716d8a9ca83bd11b2ea2492758720af36859f6b82f00d4a","models":["@cf/openai/whisper-large-v3-turbo: voice_to_words","claude-haiku-5-5: check_answer dream","claude-sonnet-5-5: chat judge_lesson prepare_month"],"typedTools":[]}

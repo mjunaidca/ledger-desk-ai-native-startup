@@ -1,0 +1,13 @@
+ordinary: 60 names, 56 still have a word after recording. Before the fix 47 of those lessons were refused, now 2.
+  Still refused: Eagle Hardware Outlet (name: private_person); Silver Uniform House (name: private_person).
+invented: 60 names, 25 still have a word after recording. Before the fix 23 of those lessons were refused, now 9.
+  Still refused: Brackby Furniture (name: private_person); Gritrlow Uniform (name: private_person); Pellane Hardware (name: private_person); Stanckrow Paint (name: private_person); Stanndrow Plumbing (name: private_person); Varvrow Hardware (name: private_person); Wexrmdale Paint (name: private_person); Zenbbwick Hardware (name: private_person); Zenndholt Paper (name: private_person).
+people: 60 names, 1 still have a word after recording. Before the fix 1 of those lessons were refused, now 1.
+  Still refused: Douglas Banks (name: private_person).
+
+Through the real filter, whole path (cleaner and hiddenIn), account code at the end of the name:
+fuel sample stop 62100 []
+co sample supply 51100 []
+banks douglas 62100 ["name: private_person"]
+megan rourke 62100 ["name: private_person"]
+fuel sample stop 771900428836 ["account: account_number"]

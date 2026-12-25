@@ -9,6 +9,7 @@ import { type MonthFacts, recordExperience } from "../../src/learning/experience
 import { sha256Hex } from "../../src/search/hash";
 import { freshLedger } from "../native/harness.mjs";
 import { testClean } from "../privacy/kit";
+import { signsFor } from "./as-person";
 
 export type Row = Record<string, unknown>;
 export const A: BooksRef = { firmId: "learn-a", clientId: "client-1" };
@@ -18,7 +19,7 @@ export const MONTHS = ["2026-06", "2026-07", "2026-08", "2026-09", "2026-10"] as
 
 const read = (p: string) => readFileSync(decodeURIComponent(new URL(`../../${p}`, import.meta.url).pathname), "utf8");
 let n = 0;
-/** A stand-in for step 44's page: the owner of this throwaway database takes the approver's role for one transaction. */
+/** The owner of this throwaway database takes the approver's role, to ask step 43's functions themselves. The product goes through a sign-off (as-person.ts). */
 const approverOver = (pool: { connect(): Promise<{ query(t: string, p?: unknown[]): Promise<{ rows: Row[] }>; release(): void }> }): LedgerSql => ({
   tx: async (books, fn) => {
     const c = await pool.connect();
@@ -46,6 +47,7 @@ export async function world() {
   await q(`DROP ROLE IF EXISTS ${login}`);
   for (const s of [...WORKER_ROLE_SQL, ...LEARNING_ROLES_SQL]) await q(s.replaceAll("ledger_worker", login).replace("$PASSWORD", "'test-only-not-a-real-password'"));
   const sql = recordsOver(d.connectionStringFor(login));
+  signsFor(sql, d.ownerPool);
   for (const f of ["learn-a", "learn-b"]) {
     await q("INSERT INTO door_firms (firm_id, exception_limit) VALUES ($1, '100.00')", [f]);
     let i = 0;

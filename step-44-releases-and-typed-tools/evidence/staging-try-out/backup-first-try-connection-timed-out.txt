@@ -1,0 +1,19 @@
+Branch: br-steep-glitter-aw94ew1n, the dev branch (staging's database).
+node:events:505
+    throw er; // Unhandled 'error' event
+    ^
+Error: read ETIMEDOUT
+    at TLSWrap.onStreamRead (node:internal/stream_base_commons:221:20)
+Emitted 'error' event on Client instance at:
+    at Client._handleErrorEvent (<checkout>/venture/product/node_modules/pg/lib/client.js:422:10)
+    at Connection.emit (node:events:514:28)
+    at TLSSocket.reportStreamError (<checkout>/venture/product/node_modules/pg/lib/connection.js:59:12)
+    at TLSSocket.emit (node:events:514:28)
+    at emitErrorNT (node:internal/streams/destroy:170:8)
+    at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  errno: -60,
+  code: 'ETIMEDOUT',
+  syscall: 'read'
+}
+Node.js v24.24.0

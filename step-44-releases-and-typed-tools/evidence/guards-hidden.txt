@@ -1,0 +1,14 @@
+ok     hidden: only a chart code is ours: what the filter would hide in a lesson > 3: only a chart code of four or five digits is ours: a longer number is not
+ok     hidden: our own account code is no detail: what the filter would hide in a lesson > 1: staging's own lesson: our account code taken for a bank account is no personal detail | what the filter would hide in a lesson > 2: a name that reads like a person's is found, with and without the account code | what the filter would hide in a lesson > 3: only a chart code of four or five digits is ours: a longer number is not
+ok     hidden: a name that reads like a person's: what the filter would hide in a lesson > 2: a name that reads like a person's is found, with and without the account code | what the filter would hide in a lesson > 6: a sentence that isn't ours is read whole, code and all | what the filter would hide in a lesson > 7: each kind is told once for each place, however often it is there
+ok     hidden: a mark over more than one part: what the filter would hide in a lesson > 4: a mark that begins in the name and runs on is found | what the filter would hide in a lesson > 5: a mark on the code that takes in more than the code is found | what the filter would hide in a lesson > 6: a sentence that isn't ours is read whole, code and all
+ok     hidden: a sentence that isn't ours: what the filter would hide in a lesson > 6: a sentence that isn't ours is read whole, code and all
+ok     hidden: the filter is down: what the filter would hide in a lesson > 8: with the filter down nothing is called clean
+ok     (nothing broken): all tests pass
+ok     hidden: refused before the judge: the gate: held-out cases, code first, then a judge that is not the author > a lesson whose name the filter would hide is refused before a judge is paid or a person is asked, and the report says where
+ok     hidden: the gate keeps where: the gate: held-out cases, code first, then a judge that is not the author > a lesson whose name the filter would hide is refused before a judge is paid or a person is asked, and the report says where
+ok     hidden: no word is kept: the gate: held-out cases, code first, then a judge that is not the author > the database takes no word as a reason, and no pass beside one
+ok     hidden: no pass beside a reason: the gate: held-out cases, code first, then a judge that is not the author > the database takes no word as a reason, and no pass beside one
+ok     hidden: the release check says where: step 31's planted details > a lesson that holds a personal detail fails its release
+
+11 of 11 breaks noticed by a test.

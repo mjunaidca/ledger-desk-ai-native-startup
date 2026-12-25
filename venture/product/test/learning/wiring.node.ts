@@ -4,7 +4,7 @@ import type { LedgerLine, Proposal } from "../../src/dsor/types";
 import { runDream } from "../../src/learning/dream";
 import { itemsFrom } from "../../src/learning/experience";
 import { runGate } from "../../src/learning/gate";
-import { approveLesson } from "../../src/learning/approve";
+import { approveLesson } from "./as-person";
 import { learningModel, mayDream, modelFor } from "../../src/learning/model";
 import { dreamIdFor, learnTonight, weekOf } from "../../src/learning/nightly";
 import { suggesterOver } from "../../src/learning/suggest";
@@ -15,6 +15,7 @@ import { testEmbedder } from "../../src/search/embed";
 import type { Clean } from "../../src/privacy/clean";
 import { stoppedClean, testClean } from "../privacy/kit";
 import { A, addCase, B, facts, keep, MONTHS, said, type World, world } from "./kit";
+import { releaseToAll } from "./release-kit";
 
 let w: World;
 beforeAll(async () => { w = await world(); }, 120_000);
@@ -67,7 +68,7 @@ it("no dream starts until one model has passed the dream's test and another one 
 });
 it("a model that passed neither test is never called", async () => {
   const run = vi.fn();
-  const ask = learningModel({ ai: { run, gateway: run } as never, gateway: "g", key: "k", spend: { mayStart: async () => ({ ok: true }), recordUsage: run }, registry: MODEL_REGISTRY.map((m) => ({ ...m, passed: ["chat"] as const })), now: () => new Date() });
+  const ask = learningModel({ ai: { run, gateway: run } as never, gateway: "g", key: "k", spend: { mayStart: async () => ({ ok: true }), recordUsage: run }, budget: { reserve: run, settle: run }, registry: MODEL_REGISTRY.map((m) => ({ ...m, passed: ["chat"] as const })), now: () => new Date() });
   await expect(ask("dream", { firmId: "f", clientId: "c", correlationId: "j" }, { system: "", user: "" })).rejects.toThrow(/No model has passed/);
   expect(run).not.toHaveBeenCalled();
 });
@@ -75,15 +76,18 @@ it("a model that passed neither test is never called", async () => {
 it("the night keeps each ended month and starts one dream a firm a week; one firm's failure leaves the others", async () => {
   const kept: string[] = [];
   const started: string[] = [];
+  const settled: string[] = [];
   vi.spyOn(console, "warn").mockImplementation(() => undefined);
   const n = await learnTonight({
     firmIds: async () => ["f1", "bad", "f2"],
     notKept: async (f) => { if (f === "bad") throw new Error("down"); return [{ clientId: "c", month: "2026-10" }, { clientId: "c", month: "2026-11" }]; },
     keep: async (k) => { if (k.firmId === "f1" && k.month === "2026-10") throw new Error("filter stopped"); kept.push(`${k.firmId} ${k.month}`); },
+    settle: async (f) => void settled.push(f),
     startDream: async (firmId, week) => void started.push(dreamIdFor({ firmId, week })),
   }, new Date("2026-12-24T03:00:00Z"));
   expect(kept).toEqual(["f1 2026-11", "f2 2026-10", "f2 2026-11"]);
   expect(started).toEqual(["dream-f1-2026-12-21", "dream-f2-2026-12-21"]);
+  expect(settled).toEqual(["f1", "f2"]);
   expect(n).toEqual({ kept: 3, started: 2, failed: 2 });
   expect([weekOf(new Date("2026-12-27T23:59:00Z")), weekOf(new Date("2026-12-28T00:00:00Z"))]).toEqual(["2026-12-21", "2026-12-28"]);
 });
@@ -92,7 +96,7 @@ it("more than a night's worth of months: the ones that always fail don't hold up
   vi.spyOn(console, "warn").mockImplementation(() => undefined);
   const left = new Set(Array.from({ length: 45 }, (_, i) => `m${i}`));
   for (let night = 0; night < 12; night += 1) {
-    await learnTonight({
+    await learnTonight({ settle: async () => undefined,
       firmIds: async () => ["f1"], notKept: async () => [...left].map((month) => ({ clientId: "c", month })),
       keep: async (k) => { if (Number(k.month.slice(1)) < 20) throw new Error("the books can't be read"); left.delete(k.month); },
     }, new Date(Date.UTC(2026, 11, 1 + night, 3)));
@@ -110,7 +114,8 @@ it("the question about a line carries the suggestion for this client only, and n
   await addCase(w, A, "h1", "held_out", "tolvane", "TOLVANE FUEL 7781", "52000");
   const { candidates } = await runDream({ sql: w.sql, ask: async () => ({ model: "p", text: '{"lessons":[{"match":["tolvane","fuel"],"account":"52000"}]}', costMicros: 0n }) }, A, { dreamId: "d", now: new Date() });
   await runGate({ sql: w.sql, clean: testClean, judge: async () => ({ model: "j", text: '{"ok":true,"why":"One supplier."}', costMicros: 0n }) }, A, candidates[0]!, "week-1");
-  await approveLesson({ sql: w.sql, approver: w.approver, clean: testClean, embedder: testEmbedder() }, A, { candidateId: candidates[0]!, by: "rev-learn-a" });
+  await approveLesson({ sql: w.sql, clean: testClean, embedder: testEmbedder() }, A, { candidateId: candidates[0]!, by: "rev-learn-a" });
+  await releaseToAll(w, "learn-a");
   let embedded = 0;
   const suggester = (clean: Clean = testClean) => suggesterOver({ sql: w.sql.ledger, clean, embedder: () => ({ ...testEmbedder(), embed: async (t) => { embedded += 1; return testEmbedder().embed(t); } }) });
   const asked: string[] = [];

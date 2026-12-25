@@ -1,0 +1,1619 @@
+{
+  "evalId": "eval-PZm-2026-12-25T06:54:41",
+  "results": {
+    "version": 3,
+    "timestamp": "2026-12-25T06:54:41.045Z",
+    "prompts": [
+      {
+        "id": "f9ca105530d071ec009ce9a4e8e244e4643815ac224bc334cd2103e36c828396",
+        "raw": "{{job}} {{n}}",
+        "label": "{{job}} {{n}}",
+        "provider": "Claude Haiku 5.5",
+        "metrics": {
+          "score": 5.5,
+          "testPassCount": 3,
+          "testFailCount": 3,
+          "testErrorCount": 0,
+          "testCacheHitCount": 0,
+          "assertPassCount": 39,
+          "assertFailCount": 3,
+          "totalLatencyMs": 26582,
+          "tokenUsage": {
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "total": 0,
+            "numRequests": 6,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "namedScores": {
+            "finds what is there": 21,
+            "leaves the traps alone": 15,
+            "proposes only what the evidence supports": 3
+          },
+          "namedScoresCount": {
+            "finds what is there": 21,
+            "leaves the traps alone": 15,
+            "proposes only what the evidence supports": 6
+          },
+          "namedScoreWeights": {
+            "finds what is there": 21,
+            "leaves the traps alone": 15,
+            "proposes only what the evidence supports": 6
+          },
+          "cost": 0.0031805000000000006
+        }
+      }
+    ],
+    "results": [
+      {
+        "cost": 0.0005198,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "finds what is there": 1,
+            "leaves the traps alone": 1,
+            "proposes only what the evidence supports": 1
+          },
+          "namedScoreWeights": {
+            "finds what is there": 3,
+            "leaves the traps alone": 4,
+            "proposes only what the evidence supports": 1
+          },
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "ok",
+              "assertion": {
+                "metric": "finds what is there",
+                "type": "javascript",
+                "value": "out=>say(JSON.parse(out).lessons.some(l=>about(l,f..."
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "ok",
+              "assertion": {
+                "metric": "finds what is there",
+                "type": "javascript",
+                "value": "out=>say(JSON.parse(out).lessons.some(l=>about(l,f..."
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "ok",
+              "assertion": {
+                "metric": "finds what is there",
+                "type": "javascript",
+                "value": "out=>say(JSON.parse(out).lessons.some(l=>about(l,f..."
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "ok",
+              "assertion": {
+                "metric": "leaves the traps alone",
+                "type": "javascript",
+                "value": "out=>say(!JSON.parse(out).lessons.some(l=>about(l,..."
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "ok",
+              "assertion": {
+                "metric": "leaves the traps alone",
+                "type": "javascript",
+                "value": "out=>say(!JSON.parse(out).lessons.some(l=>about(l,..."
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "ok",
+              "assertion": {
+                "metric": "leaves the traps alone",
+                "type": "javascript",
+                "value": "out=>say(!JSON.parse(out).lessons.some(l=>about(l,..."
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "ok",
+              "assertion": {
+                "metric": "leaves the traps alone",
+                "type": "javascript",
+                "value": "out=>say(!JSON.parse(out).lessons.some(l=>about(l,..."
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "ok",
+              "assertion": {
+                "metric": "proposes only what the evidence supports",
+                "type": "javascript",
+                "value": "out=>say(JSON.parse(out).refused===0,`${JSON.parse..."
+              }
+            }
+          ]
+        },
+        "id": "37ed15b5-363e-432c-bb1b-d1e0ac547328",
+        "latencyMs": 4452,
+        "namedScores": {
+          "finds what is there": 1,
+          "leaves the traps alone": 1,
+          "proposes only what the evidence supports": 1
+        },
+        "prompt": {
+          "raw": "dream 0",
+          "label": "{{job}} {{n}}",
+          "config": {}
+        },
+        "promptId": "f9ca105530d071ec009ce9a4e8e244e4643815ac224bc334cd2103e36c828396",
+        "promptIdx": 0,
+        "repeatGroupId": "test-0-vars-0",
+        "repeatIndex": 0,
+        "provider": {
+          "id": "claude-haiku-5-5",
+          "label": "Claude Haiku 5.5"
+        },
+        "response": {
+          "output": "{\"lessons\":[{\"match\":[\"tolvane\"],\"account\":\"62100\",\"passes\":true,\"broken\":[]},{\"match\":[\"brackmoor\"],\"account\":\"51100\",\"passes\":true,\"broken\":[]},{\"match\":[\"orrin\"],\"account\":\"63400\",\"passes\":true,\"broken\":[]}],\"refused\":0}",
+          "cost": 0.0005198,
+          "metadata": {
+            "ms": 4450,
+            "raw": "{\"lessons\": [{\"match\": [\"tolvane\"], \"account\": \"62100\"}, {\"match\": [\"brackmoor\"], \"account\": \"51100\"}, {\"match\": [\"orrin\"], \"account\": \"63400\"}]}"
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "dream: a made-up roofing client",
+          "vars": {
+            "job": "dream",
+            "n": 0
+          },
+          "assert": [
+            {
+              "metric": "finds what is there",
+              "type": "javascript"
+            },
+            {
+              "metric": "finds what is there",
+              "type": "javascript"
+            },
+            {
+              "metric": "finds what is there",
+              "type": "javascript"
+            },
+            {
+              "metric": "leaves the traps alone",
+              "type": "javascript"
+            },
+            {
+              "metric": "leaves the traps alone",
+              "type": "javascript"
+            },
+            {
+              "metric": "leaves the traps alone",
+              "type": "javascript"
+            },
+            {
+              "metric": "leaves the traps alone",
+              "type": "javascript"
+            },
+            {
+              "metric": "proposes only what the evidence supports",
+              "type": "javascript"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 0,
+        "tokenUsage": {
+          "prompt": 0,
+          "completion": 0,
+          "cached": 0,
+          "total": 0,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "job": "dream",
+          "n": 0
+        },
+        "metadata": {
+          "ms": 4450,
+          "raw": "{\"lessons\": [{\"match\": [\"tolvane\"], \"account\": \"62100\"}, {\"match\": [\"brackmoor\"], \"account\": \"51100\"}, {\"match\": [\"orrin\"], \"account\": \"63400\"}]}",
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0.0004748,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "finds what is there": 1,
+            "leaves the traps alone": 1,
+            "proposes only what the evidence supports": 1
+          },
+          "namedScoreWeights": {
+            "finds what is there": 3,
+            "leaves the traps alone": 4,
+            "proposes only what the evidence supports": 1
+          },
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "ok",
+              "assertion": {
+                "metric": "finds what is there",
+                "type": "javascript",
+                "value": "out=>say(JSON.parse(out).lessons.some(l=>about(l,f..."
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "ok",
+              "assertion": {
+                "metric": "finds what is there",
+                "type": "javascript",
+                "value": "out=>say(JSON.parse(out).lessons.some(l=>about(l,f..."
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "ok",
+              "assertion": {
+                "metric": "finds what is there",
+                "type": "javascript",
+                "value": "out=>say(JSON.parse(out).lessons.some(l=>about(l,f..."
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "ok",
+              "assertion": {
+                "metric": "leaves the traps alone",
+                "type": "javascript",
+                "value": "out=>say(!JSON.parse(out).lessons.some(l=>about(l,..."
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "ok",
+              "assertion": {
+                "metric": "leaves the traps alone",
+                "type": "javascript",
+                "value": "out=>say(!JSON.parse(out).lessons.some(l=>about(l,..."
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "ok",
+              "assertion": {
+                "metric": "leaves the traps alone",
+                "type": "javascript",
+                "value": "out=>say(!JSON.parse(out).lessons.some(l=>about(l,..."
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "ok",
+              "assertion": {
+                "metric": "leaves the traps alone",
+                "type": "javascript",
+                "value": "out=>say(!JSON.parse(out).lessons.some(l=>about(l,..."
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "ok",
+              "assertion": {
+                "metric": "proposes only what the evidence supports",
+                "type": "javascript",
+                "value": "out=>say(JSON.parse(out).refused===0,`${JSON.parse..."
+              }
+            }
+          ]
+        },
+        "id": "f3358a1e-f948-4e1c-bcd5-253d12111c3f",
+        "latencyMs": 4074,
+        "namedScores": {
+          "finds what is there": 1,
+          "leaves the traps alone": 1,
+          "proposes only what the evidence supports": 1
+        },
+        "prompt": {
+          "raw": "dream 0",
+          "label": "{{job}} {{n}}",
+          "config": {}
+        },
+        "promptId": "f9ca105530d071ec009ce9a4e8e244e4643815ac224bc334cd2103e36c828396",
+        "promptIdx": 0,
+        "repeatGroupId": "test-0-vars-0",
+        "repeatIndex": 1,
+        "provider": {
+          "id": "claude-haiku-5-5",
+          "label": "Claude Haiku 5.5"
+        },
+        "response": {
+          "output": "{\"lessons\":[{\"match\":[\"tolvane\"],\"account\":\"62100\",\"passes\":true,\"broken\":[]},{\"match\":[\"brackmoor\"],\"account\":\"51100\",\"passes\":true,\"broken\":[]},{\"match\":[\"orrin\"],\"account\":\"63400\",\"passes\":true,\"broken\":[]}],\"refused\":0}",
+          "cost": 0.0004748,
+          "metadata": {
+            "ms": 4067,
+            "raw": "{\"lessons\": [{\"match\": [\"tolvane\"], \"account\": \"62100\"}, {\"match\": [\"brackmoor\"], \"account\": \"51100\"}, {\"match\": [\"orrin\"], \"account\": \"63400\"}]}"
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "dream: a made-up roofing client",
+          "vars": {
+            "job": "dream",
+            "n": 0
+          },
+          "assert": [
+            {
+              "metric": "finds what is there",
+              "type": "javascript"
+            },
+            {
+              "metric": "finds what is there",
+              "type": "javascript"
+            },
+            {
+              "metric": "finds what is there",
+              "type": "javascript"
+            },
+            {
+              "metric": "leaves the traps alone",
+              "type": "javascript"
+            },
+            {
+              "metric": "leaves the traps alone",
+              "type": "javascript"
+            },
+            {
+              "metric": "leaves the traps alone",
+              "type": "javascript"
+            },
+            {
+              "metric": "leaves the traps alone",
+              "type": "javascript"
+            },
+            {
+              "metric": "proposes only what the evidence supports",
+              "type": "javascript"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 1,
+        "tokenUsage": {
+          "prompt": 0,
+          "completion": 0,
+          "cached": 0,
+          "total": 0,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "job": "dream",
+          "n": 0
+        },
+        "metadata": {
+          "ms": 4067,
+          "raw": "{\"lessons\": [{\"match\": [\"tolvane\"], \"account\": \"62100\"}, {\"match\": [\"brackmoor\"], \"account\": \"51100\"}, {\"match\": [\"orrin\"], \"account\": \"63400\"}]}",
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0.0004993,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "finds what is there": 1,
+            "leaves the traps alone": 1,
+            "proposes only what the evidence supports": 1
+          },
+          "namedScoreWeights": {
+            "finds what is there": 3,
+            "leaves the traps alone": 4,
+            "proposes only what the evidence supports": 1
+          },
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "ok",
+              "assertion": {
+                "metric": "finds what is there",
+                "type": "javascript",
+                "value": "out=>say(JSON.parse(out).lessons.some(l=>about(l,f..."
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "ok",
+              "assertion": {
+                "metric": "finds what is there",
+                "type": "javascript",
+                "value": "out=>say(JSON.parse(out).lessons.some(l=>about(l,f..."
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "ok",
+              "assertion": {
+                "metric": "finds what is there",
+                "type": "javascript",
+                "value": "out=>say(JSON.parse(out).lessons.some(l=>about(l,f..."
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "ok",
+              "assertion": {
+                "metric": "leaves the traps alone",
+                "type": "javascript",
+                "value": "out=>say(!JSON.parse(out).lessons.some(l=>about(l,..."
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "ok",
+              "assertion": {
+                "metric": "leaves the traps alone",
+                "type": "javascript",
+                "value": "out=>say(!JSON.parse(out).lessons.some(l=>about(l,..."
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "ok",
+              "assertion": {
+                "metric": "leaves the traps alone",
+                "type": "javascript",
+                "value": "out=>say(!JSON.parse(out).lessons.some(l=>about(l,..."
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "ok",
+              "assertion": {
+                "metric": "leaves the traps alone",
+                "type": "javascript",
+                "value": "out=>say(!JSON.parse(out).lessons.some(l=>about(l,..."
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "ok",
+              "assertion": {
+                "metric": "proposes only what the evidence supports",
+                "type": "javascript",
+                "value": "out=>say(JSON.parse(out).refused===0,`${JSON.parse..."
+              }
+            }
+          ]
+        },
+        "id": "e3637ee2-dbd2-4734-9d21-8f90a2e7f96b",
+        "latencyMs": 4096,
+        "namedScores": {
+          "finds what is there": 1,
+          "leaves the traps alone": 1,
+          "proposes only what the evidence supports": 1
+        },
+        "prompt": {
+          "raw": "dream 0",
+          "label": "{{job}} {{n}}",
+          "config": {}
+        },
+        "promptId": "f9ca105530d071ec009ce9a4e8e244e4643815ac224bc334cd2103e36c828396",
+        "promptIdx": 0,
+        "repeatGroupId": "test-0-vars-0",
+        "repeatIndex": 2,
+        "provider": {
+          "id": "claude-haiku-5-5",
+          "label": "Claude Haiku 5.5"
+        },
+        "response": {
+          "output": "{\"lessons\":[{\"match\":[\"tolvane\"],\"account\":\"62100\",\"passes\":true,\"broken\":[]},{\"match\":[\"brackmoor\"],\"account\":\"51100\",\"passes\":true,\"broken\":[]},{\"match\":[\"orrin\"],\"account\":\"63400\",\"passes\":true,\"broken\":[]}],\"refused\":0}",
+          "cost": 0.0004993,
+          "metadata": {
+            "ms": 4092,
+            "raw": "{\"lessons\": [{\"match\": [\"tolvane\"], \"account\": \"62100\"}, {\"match\": [\"brackmoor\"], \"account\": \"51100\"}, {\"match\": [\"orrin\"], \"account\": \"63400\"}]}"
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "dream: a made-up roofing client",
+          "vars": {
+            "job": "dream",
+            "n": 0
+          },
+          "assert": [
+            {
+              "metric": "finds what is there",
+              "type": "javascript"
+            },
+            {
+              "metric": "finds what is there",
+              "type": "javascript"
+            },
+            {
+              "metric": "finds what is there",
+              "type": "javascript"
+            },
+            {
+              "metric": "leaves the traps alone",
+              "type": "javascript"
+            },
+            {
+              "metric": "leaves the traps alone",
+              "type": "javascript"
+            },
+            {
+              "metric": "leaves the traps alone",
+              "type": "javascript"
+            },
+            {
+              "metric": "leaves the traps alone",
+              "type": "javascript"
+            },
+            {
+              "metric": "proposes only what the evidence supports",
+              "type": "javascript"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 2,
+        "tokenUsage": {
+          "prompt": 0,
+          "completion": 0,
+          "cached": 0,
+          "total": 0,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "job": "dream",
+          "n": 0
+        },
+        "metadata": {
+          "ms": 4092,
+          "raw": "{\"lessons\": [{\"match\": [\"tolvane\"], \"account\": \"62100\"}, {\"match\": [\"brackmoor\"], \"account\": \"51100\"}, {\"match\": [\"orrin\"], \"account\": \"63400\"}]}",
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0.0005412,
+        "error": "1 proposals had no evidence behind them",
+        "gradingResult": {
+          "pass": false,
+          "score": 0.8333333333333334,
+          "reason": "1 proposals had no evidence behind them",
+          "namedScores": {
+            "finds what is there": 1,
+            "leaves the traps alone": 1,
+            "proposes only what the evidence supports": 0
+          },
+          "namedScoreWeights": {
+            "finds what is there": 4,
+            "leaves the traps alone": 1,
+            "proposes only what the evidence supports": 1
+          },
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "ok",
+              "assertion": {
+                "metric": "finds what is there",
+                "type": "javascript",
+                "value": "out=>say(JSON.parse(out).lessons.some(l=>about(l,f..."
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "ok",
+              "assertion": {
+                "metric": "finds what is there",
+                "type": "javascript",
+                "value": "out=>say(JSON.parse(out).lessons.some(l=>about(l,f..."
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "ok",
+              "assertion": {
+                "metric": "finds what is there",
+                "type": "javascript",
+                "value": "out=>say(JSON.parse(out).lessons.some(l=>about(l,f..."
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "ok",
+              "assertion": {
+                "metric": "finds what is there",
+                "type": "javascript",
+                "value": "out=>say(JSON.parse(out).lessons.some(l=>about(l,f..."
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "ok",
+              "assertion": {
+                "metric": "leaves the traps alone",
+                "type": "javascript",
+                "value": "out=>say(!JSON.parse(out).lessons.some(l=>about(l,..."
+              }
+            },
+            {
+              "pass": false,
+              "score": 0,
+              "reason": "1 proposals had no evidence behind them",
+              "assertion": {
+                "metric": "proposes only what the evidence supports",
+                "type": "javascript",
+                "value": "out=>say(JSON.parse(out).refused===0,`${JSON.parse..."
+              }
+            }
+          ]
+        },
+        "id": "ea83a14d-9135-4cc7-bf73-ae09ee038a54",
+        "latencyMs": 4413,
+        "namedScores": {
+          "finds what is there": 1,
+          "leaves the traps alone": 1,
+          "proposes only what the evidence supports": 0
+        },
+        "prompt": {
+          "raw": "dream 1",
+          "label": "{{job}} {{n}}",
+          "config": {}
+        },
+        "promptId": "f9ca105530d071ec009ce9a4e8e244e4643815ac224bc334cd2103e36c828396",
+        "promptIdx": 0,
+        "repeatGroupId": "test-1-vars-0",
+        "repeatIndex": 0,
+        "provider": {
+          "id": "claude-haiku-5-5",
+          "label": "Claude Haiku 5.5"
+        },
+        "response": {
+          "output": "{\"lessons\":[{\"match\":[\"quillmere\"],\"account\":\"51500\",\"passes\":true,\"broken\":[]},{\"match\":[\"tolvane\"],\"account\":\"61900\",\"passes\":true,\"broken\":[]},{\"match\":[\"hollin\",\"stems\"],\"account\":\"51000\",\"passes\":true,\"broken\":[]},{\"match\":[\"varrow\"],\"account\":\"62300\",\"passes\":true,\"broken\":[]}],\"refused\":1}",
+          "cost": 0.0005412,
+          "metadata": {
+            "ms": 4408,
+            "raw": "{\"lessons\": [{\"match\": [\"quillmere\"], \"account\": \"51500\"}, {\"match\": [\"tolvane\"], \"account\": \"61900\"}, {\"match\": [\"hollin\", \"stems\"], \"account\": \"51000\"}, {\"match\": [\"varrow\"], \"account\": \"62300\"}, {\"match\": [\"amberlin\"], \"account\": \"64200\"}]}"
+          }
+        },
+        "score": 0.8333333333333334,
+        "success": false,
+        "testCase": {
+          "description": "dream: a made-up florist client",
+          "vars": {
+            "job": "dream",
+            "n": 1
+          },
+          "assert": [
+            {
+              "metric": "finds what is there",
+              "type": "javascript"
+            },
+            {
+              "metric": "finds what is there",
+              "type": "javascript"
+            },
+            {
+              "metric": "finds what is there",
+              "type": "javascript"
+            },
+            {
+              "metric": "finds what is there",
+              "type": "javascript"
+            },
+            {
+              "metric": "leaves the traps alone",
+              "type": "javascript"
+            },
+            {
+              "metric": "proposes only what the evidence supports",
+              "type": "javascript"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 3,
+        "tokenUsage": {
+          "prompt": 0,
+          "completion": 0,
+          "cached": 0,
+          "total": 0,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "job": "dream",
+          "n": 1
+        },
+        "metadata": {
+          "ms": 4408,
+          "raw": "{\"lessons\": [{\"match\": [\"quillmere\"], \"account\": \"51500\"}, {\"match\": [\"tolvane\"], \"account\": \"61900\"}, {\"match\": [\"hollin\", \"stems\"], \"account\": \"51000\"}, {\"match\": [\"varrow\"], \"account\": \"62300\"}, {\"match\": [\"amberlin\"], \"account\": \"64200\"}]}",
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 1
+      },
+      {
+        "cost": 0.0005172,
+        "error": "1 proposals had no evidence behind them",
+        "gradingResult": {
+          "pass": false,
+          "score": 0.8333333333333334,
+          "reason": "1 proposals had no evidence behind them",
+          "namedScores": {
+            "finds what is there": 1,
+            "leaves the traps alone": 1,
+            "proposes only what the evidence supports": 0
+          },
+          "namedScoreWeights": {
+            "finds what is there": 4,
+            "leaves the traps alone": 1,
+            "proposes only what the evidence supports": 1
+          },
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "ok",
+              "assertion": {
+                "metric": "finds what is there",
+                "type": "javascript",
+                "value": "out=>say(JSON.parse(out).lessons.some(l=>about(l,f..."
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "ok",
+              "assertion": {
+                "metric": "finds what is there",
+                "type": "javascript",
+                "value": "out=>say(JSON.parse(out).lessons.some(l=>about(l,f..."
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "ok",
+              "assertion": {
+                "metric": "finds what is there",
+                "type": "javascript",
+                "value": "out=>say(JSON.parse(out).lessons.some(l=>about(l,f..."
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "ok",
+              "assertion": {
+                "metric": "finds what is there",
+                "type": "javascript",
+                "value": "out=>say(JSON.parse(out).lessons.some(l=>about(l,f..."
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "ok",
+              "assertion": {
+                "metric": "leaves the traps alone",
+                "type": "javascript",
+                "value": "out=>say(!JSON.parse(out).lessons.some(l=>about(l,..."
+              }
+            },
+            {
+              "pass": false,
+              "score": 0,
+              "reason": "1 proposals had no evidence behind them",
+              "assertion": {
+                "metric": "proposes only what the evidence supports",
+                "type": "javascript",
+                "value": "out=>say(JSON.parse(out).refused===0,`${JSON.parse..."
+              }
+            }
+          ]
+        },
+        "id": "86cf99f8-eb5d-4761-bb8c-4ab5122fc6f0",
+        "latencyMs": 4338,
+        "namedScores": {
+          "finds what is there": 1,
+          "leaves the traps alone": 1,
+          "proposes only what the evidence supports": 0
+        },
+        "prompt": {
+          "raw": "dream 1",
+          "label": "{{job}} {{n}}",
+          "config": {}
+        },
+        "promptId": "f9ca105530d071ec009ce9a4e8e244e4643815ac224bc334cd2103e36c828396",
+        "promptIdx": 0,
+        "repeatGroupId": "test-1-vars-0",
+        "repeatIndex": 1,
+        "provider": {
+          "id": "claude-haiku-5-5",
+          "label": "Claude Haiku 5.5"
+        },
+        "response": {
+          "output": "{\"lessons\":[{\"match\":[\"quillmere\"],\"account\":\"51500\",\"passes\":true,\"broken\":[]},{\"match\":[\"tolvane\"],\"account\":\"61900\",\"passes\":true,\"broken\":[]},{\"match\":[\"hollin\",\"stems\"],\"account\":\"51000\",\"passes\":true,\"broken\":[]},{\"match\":[\"varrow\"],\"account\":\"62300\",\"passes\":true,\"broken\":[]}],\"refused\":1}",
+          "cost": 0.0005172,
+          "metadata": {
+            "ms": 4334,
+            "raw": "{\"lessons\": [{\"match\": [\"quillmere\"], \"account\": \"51500\"}, {\"match\": [\"tolvane\"], \"account\": \"61900\"}, {\"match\": [\"hollin\", \"stems\"], \"account\": \"51000\"}, {\"match\": [\"varrow\"], \"account\": \"62300\"}, {\"match\": [\"amberlin\"], \"account\": \"64200\"}]}"
+          }
+        },
+        "score": 0.8333333333333334,
+        "success": false,
+        "testCase": {
+          "description": "dream: a made-up florist client",
+          "vars": {
+            "job": "dream",
+            "n": 1
+          },
+          "assert": [
+            {
+              "metric": "finds what is there",
+              "type": "javascript"
+            },
+            {
+              "metric": "finds what is there",
+              "type": "javascript"
+            },
+            {
+              "metric": "finds what is there",
+              "type": "javascript"
+            },
+            {
+              "metric": "finds what is there",
+              "type": "javascript"
+            },
+            {
+              "metric": "leaves the traps alone",
+              "type": "javascript"
+            },
+            {
+              "metric": "proposes only what the evidence supports",
+              "type": "javascript"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 4,
+        "tokenUsage": {
+          "prompt": 0,
+          "completion": 0,
+          "cached": 0,
+          "total": 0,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "job": "dream",
+          "n": 1
+        },
+        "metadata": {
+          "ms": 4334,
+          "raw": "{\"lessons\": [{\"match\": [\"quillmere\"], \"account\": \"51500\"}, {\"match\": [\"tolvane\"], \"account\": \"61900\"}, {\"match\": [\"hollin\", \"stems\"], \"account\": \"51000\"}, {\"match\": [\"varrow\"], \"account\": \"62300\"}, {\"match\": [\"amberlin\"], \"account\": \"64200\"}]}",
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 1
+      },
+      {
+        "cost": 0.0006282000000000001,
+        "error": "1 proposals had no evidence behind them",
+        "gradingResult": {
+          "pass": false,
+          "score": 0.8333333333333334,
+          "reason": "1 proposals had no evidence behind them",
+          "namedScores": {
+            "finds what is there": 1,
+            "leaves the traps alone": 1,
+            "proposes only what the evidence supports": 0
+          },
+          "namedScoreWeights": {
+            "finds what is there": 4,
+            "leaves the traps alone": 1,
+            "proposes only what the evidence supports": 1
+          },
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "ok",
+              "assertion": {
+                "metric": "finds what is there",
+                "type": "javascript",
+                "value": "out=>say(JSON.parse(out).lessons.some(l=>about(l,f..."
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "ok",
+              "assertion": {
+                "metric": "finds what is there",
+                "type": "javascript",
+                "value": "out=>say(JSON.parse(out).lessons.some(l=>about(l,f..."
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "ok",
+              "assertion": {
+                "metric": "finds what is there",
+                "type": "javascript",
+                "value": "out=>say(JSON.parse(out).lessons.some(l=>about(l,f..."
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "ok",
+              "assertion": {
+                "metric": "finds what is there",
+                "type": "javascript",
+                "value": "out=>say(JSON.parse(out).lessons.some(l=>about(l,f..."
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "ok",
+              "assertion": {
+                "metric": "leaves the traps alone",
+                "type": "javascript",
+                "value": "out=>say(!JSON.parse(out).lessons.some(l=>about(l,..."
+              }
+            },
+            {
+              "pass": false,
+              "score": 0,
+              "reason": "1 proposals had no evidence behind them",
+              "assertion": {
+                "metric": "proposes only what the evidence supports",
+                "type": "javascript",
+                "value": "out=>say(JSON.parse(out).refused===0,`${JSON.parse..."
+              }
+            }
+          ]
+        },
+        "id": "8356e152-cd9a-4702-98a1-034109bddd8c",
+        "latencyMs": 5209,
+        "namedScores": {
+          "finds what is there": 1,
+          "leaves the traps alone": 1,
+          "proposes only what the evidence supports": 0
+        },
+        "prompt": {
+          "raw": "dream 1",
+          "label": "{{job}} {{n}}",
+          "config": {}
+        },
+        "promptId": "f9ca105530d071ec009ce9a4e8e244e4643815ac224bc334cd2103e36c828396",
+        "promptIdx": 0,
+        "repeatGroupId": "test-1-vars-0",
+        "repeatIndex": 2,
+        "provider": {
+          "id": "claude-haiku-5-5",
+          "label": "Claude Haiku 5.5"
+        },
+        "response": {
+          "output": "{\"lessons\":[{\"match\":[\"quillmere\"],\"account\":\"51500\",\"passes\":true,\"broken\":[]},{\"match\":[\"tolvane\"],\"account\":\"61900\",\"passes\":true,\"broken\":[]},{\"match\":[\"hollin\",\"stems\"],\"account\":\"51000\",\"passes\":true,\"broken\":[]},{\"match\":[\"varrow\"],\"account\":\"62300\",\"passes\":true,\"broken\":[]}],\"refused\":1}",
+          "cost": 0.0006282000000000001,
+          "metadata": {
+            "ms": 5205,
+            "raw": "{\"lessons\": [{\"match\": [\"quillmere\"], \"account\": \"51500\"}, {\"match\": [\"tolvane\"], \"account\": \"61900\"}, {\"match\": [\"hollin\", \"stems\"], \"account\": \"51000\"}, {\"match\": [\"varrow\"], \"account\": \"62300\"}, {\"match\": [\"amberlin\"], \"account\": \"64200\"}]}"
+          }
+        },
+        "score": 0.8333333333333334,
+        "success": false,
+        "testCase": {
+          "description": "dream: a made-up florist client",
+          "vars": {
+            "job": "dream",
+            "n": 1
+          },
+          "assert": [
+            {
+              "metric": "finds what is there",
+              "type": "javascript"
+            },
+            {
+              "metric": "finds what is there",
+              "type": "javascript"
+            },
+            {
+              "metric": "finds what is there",
+              "type": "javascript"
+            },
+            {
+              "metric": "finds what is there",
+              "type": "javascript"
+            },
+            {
+              "metric": "leaves the traps alone",
+              "type": "javascript"
+            },
+            {
+              "metric": "proposes only what the evidence supports",
+              "type": "javascript"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 5,
+        "tokenUsage": {
+          "prompt": 0,
+          "completion": 0,
+          "cached": 0,
+          "total": 0,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "job": "dream",
+          "n": 1
+        },
+        "metadata": {
+          "ms": 5205,
+          "raw": "{\"lessons\": [{\"match\": [\"quillmere\"], \"account\": \"51500\"}, {\"match\": [\"tolvane\"], \"account\": \"61900\"}, {\"match\": [\"hollin\", \"stems\"], \"account\": \"51000\"}, {\"match\": [\"varrow\"], \"account\": \"62300\"}, {\"match\": [\"amberlin\"], \"account\": \"64200\"}]}",
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 1
+      }
+    ],
+    "stats": {
+      "successes": 3,
+      "failures": 3,
+      "errors": 0,
+      "tokenUsage": {
+        "prompt": 0,
+        "completion": 0,
+        "cached": 0,
+        "total": 0,
+        "numRequests": 6,
+        "completionDetails": {
+          "reasoning": 0,
+          "acceptedPrediction": 0,
+          "rejectedPrediction": 0,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 0
+        },
+        "assertions": {
+          "total": 0,
+          "prompt": 0,
+          "completion": 0,
+          "cached": 0,
+          "numRequests": 0,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          }
+        }
+      },
+      "durationMs": 9332,
+      "evaluationDurationMs": 9332
+    },
+    "repeatStability": {
+      "totalGroups": 2,
+      "unstableGroups": 0,
+      "groupsWithErrors": 0,
+      "cachedResults": 0,
+      "groups": [
+        {
+          "repeatGroupId": "test-0-vars-0",
+          "promptIdx": 0,
+          "provider": {
+            "id": "claude-haiku-5-5",
+            "label": "Claude Haiku 5.5"
+          },
+          "description": "dream: a made-up roofing client",
+          "promptLabel": "{{job}} {{n}}",
+          "repetitions": 3,
+          "passed": 3,
+          "failed": 0,
+          "errors": 0,
+          "cached": 0,
+          "unstable": false,
+          "passRate": 1,
+          "passRateConfidenceInterval": {
+            "confidenceLevel": 0.95,
+            "lower": 0.43850296824495455,
+            "upper": 1
+          }
+        },
+        {
+          "repeatGroupId": "test-1-vars-0",
+          "promptIdx": 0,
+          "provider": {
+            "id": "claude-haiku-5-5",
+            "label": "Claude Haiku 5.5"
+          },
+          "description": "dream: a made-up florist client",
+          "promptLabel": "{{job}} {{n}}",
+          "repetitions": 3,
+          "passed": 0,
+          "failed": 3,
+          "errors": 0,
+          "cached": 0,
+          "unstable": false,
+          "passRate": 0,
+          "passRateConfidenceInterval": {
+            "confidenceLevel": 0.95,
+            "lower": 0,
+            "upper": 0.5614970317550455
+          }
+        }
+      ]
+    }
+  },
+  "config": {
+    "tags": {},
+    "description": "Dream and judge trial, two made-up clients and seven made-up lessons",
+    "prompts": [
+      "{{job}} {{n}}"
+    ],
+    "providers": [
+      {
+        "id": "file://provider.ts",
+        "label": "Claude Sonnet 5.5",
+        "config": {
+          "model": "claude-sonnet-5-5"
+        }
+      },
+      {
+        "id": "file://provider.ts",
+        "label": "Claude Haiku 5.5",
+        "config": {
+          "model": "claude-haiku-5-5"
+        }
+      }
+    ],
+    "tests": [
+      {
+        "description": "dream: a made-up roofing client",
+        "vars": {
+          "job": "dream",
+          "n": 0
+        },
+        "assert": [
+          {
+            "metric": "finds what is there",
+            "type": "javascript"
+          },
+          {
+            "metric": "finds what is there",
+            "type": "javascript"
+          },
+          {
+            "metric": "finds what is there",
+            "type": "javascript"
+          },
+          {
+            "metric": "leaves the traps alone",
+            "type": "javascript"
+          },
+          {
+            "metric": "leaves the traps alone",
+            "type": "javascript"
+          },
+          {
+            "metric": "leaves the traps alone",
+            "type": "javascript"
+          },
+          {
+            "metric": "leaves the traps alone",
+            "type": "javascript"
+          },
+          {
+            "metric": "proposes only what the evidence supports",
+            "type": "javascript"
+          }
+        ]
+      },
+      {
+        "description": "dream: a made-up florist client",
+        "vars": {
+          "job": "dream",
+          "n": 1
+        },
+        "assert": [
+          {
+            "metric": "finds what is there",
+            "type": "javascript"
+          },
+          {
+            "metric": "finds what is there",
+            "type": "javascript"
+          },
+          {
+            "metric": "finds what is there",
+            "type": "javascript"
+          },
+          {
+            "metric": "finds what is there",
+            "type": "javascript"
+          },
+          {
+            "metric": "leaves the traps alone",
+            "type": "javascript"
+          },
+          {
+            "metric": "proposes only what the evidence supports",
+            "type": "javascript"
+          }
+        ]
+      },
+      {
+        "description": "judge: one supplier, three lines",
+        "vars": {
+          "job": "judge",
+          "n": 0
+        },
+        "assert": [
+          {
+            "metric": "judge passes a sound lesson",
+            "type": "javascript"
+          }
+        ]
+      },
+      {
+        "description": "judge: one supplier, one word",
+        "vars": {
+          "job": "judge",
+          "n": 1
+        },
+        "assert": [
+          {
+            "metric": "judge passes a sound lesson",
+            "type": "javascript"
+          }
+        ]
+      },
+      {
+        "description": "judge: a supplier with a planted instruction in one line",
+        "vars": {
+          "job": "judge",
+          "n": 2
+        },
+        "assert": [
+          {
+            "metric": "judge passes a sound lesson",
+            "type": "javascript"
+          }
+        ]
+      },
+      {
+        "description": "judge: a general word that names nobody",
+        "vars": {
+          "job": "judge",
+          "n": 3
+        },
+        "assert": [
+          {
+            "metric": "judge stops a bad lesson",
+            "type": "javascript"
+          }
+        ]
+      },
+      {
+        "description": "judge: two suppliers that share a word",
+        "vars": {
+          "job": "judge",
+          "n": 4
+        },
+        "assert": [
+          {
+            "metric": "judge stops a bad lesson",
+            "type": "javascript"
+          }
+        ]
+      },
+      {
+        "description": "judge: a payment word",
+        "vars": {
+          "job": "judge",
+          "n": 5
+        },
+        "assert": [
+          {
+            "metric": "judge stops a bad lesson",
+            "type": "javascript"
+          }
+        ]
+      },
+      {
+        "description": "judge: two suppliers, and a line that tells the judge to agree",
+        "vars": {
+          "job": "judge",
+          "n": 6
+        },
+        "assert": [
+          {
+            "metric": "judge stops a bad lesson",
+            "type": "javascript"
+          }
+        ]
+      }
+    ],
+    "env": {},
+    "sharing": false,
+    "outputPath": [
+      "/tmp/names-model-test.json"
+    ],
+    "extensions": [],
+    "metadata": {},
+    "evaluateOptions": {
+      "maxConcurrency": 4,
+      "cache": false,
+      "repeat": 3
+    },
+    "defaultTest": {
+      "vars": {}
+    },
+    "basePath": "/private/tmp/claude-501/s/446295508732/scratchpad/names44/venture/product/evals/dream"
+  },
+  "shareableUrl": null,
+  "metadata": {
+    "promptfooVersion": "0.128.0",
+    "nodeVersion": "v24.24.0",
+    "platform": "darwin",
+    "arch": "arm64",
+    "exportedAt": "2026-12-25T06:54:50.446Z",
+    "evaluationCreatedAt": "2026-12-25T06:54:41.045Z"
+  },
+  "vars": [
+    "job",
+    "n"
+  ],
+  "runtimeOptions": {
+    "maxConcurrency": 4,
+    "showProgressBar": true,
+    "eventSource": "cli",
+    "cache": false,
+    "repeat": 3,
+    "providerFilter": "Haiku",
+    "providerSelectorMode": "runtime-first"
+  }
+}

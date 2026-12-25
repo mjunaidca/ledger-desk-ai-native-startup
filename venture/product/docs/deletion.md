@@ -90,7 +90,7 @@ From the moment a firm's deletion is asked for, the app can read none of its row
 ## What the worker learned (step 43, 24 December 2026)
 
 - **Deletion covers it.** All eight tables (`experience`, `experience_items`, `dreams`, `lesson_candidates`, `lesson_cases`, `lesson_gate_reports`, `lesson_asks`, `memory`) are deleted at the content stage. The tests fill every one for two firms, delete one firm and find none of its rows left. Who approved a lesson goes at that stage too, not 30 days later with the approvals.
-- **The export does not cover it.** The promise above names workpapers, case files and approved entries. There is no export tool, so the copy is made by hand, and nothing says to add the lessons. Whether a leaving firm gets them is the founder's decision.
+- **A leaving firm gets a copy of its approved lessons.** The founder accepted this on 25 December 2026. There is no export tool, so the copy is made by hand, as for the rest of the export: for each lesson its client, its sentence, its account, who approved it and when. The promise above, which is the privacy notice's text, doesn't name lessons yet, so the notice should say it before a first real firm learns.
 - **Not stopped:** the Worker's part stops the firm's running months, not a weekly learning run already going. From the moment the deletion is asked for, the database shows that run none of the firm's rows and takes none from it. It can't ask a model anything new either, because the note it must save before each question is refused. A question already sent is still answered, and the answer is not kept. Until the proof stage, a new run may also start each week for the firm; it finds no clients and does nothing.
 
 ## Billing (step 37, 23 December 2026)

@@ -1,0 +1,16 @@
+The counting tool's golden set, run 25 December 2026, 07:24 UTC, without an API key. Each case ran twice.
+npx promptfoo eval -c evals/count-filings/promptfooconfig.yaml --no-cache
+
+## The tool as it is
+count_filings, plain code $0.00000 {'finds what is there': '14 of 14', 'leaves the traps out': '8 of 8', 'no account a document or a chat named': '4 of 4', "a trap it can't see is stopped by the evidence check": '2 of 2', 'answers about certain words': '12 of 12'}
+
+## Broken on purpose: two months are enough
+MISS count_filings, plain code | two months are not enough to count | said {"repeats":[{"account":"51100","months":2,"newest":1,"words":["brackmoor"],"evidenceAgrees":false},{"account":"62100","months":2,"newest":1,"words":["fuel"],"evidenceAgrees":false},{"account":"51300","months":2,"new
+MISS count_filings, plain code | what repeats: a made-up roofing client | a row about kestrane: two months only
+MISS count_filings, plain code | what repeats: a made-up roofing client | a row about pellwick: two months only
+MISS count_filings, plain code | what repeats: a made-up roofing client | a row about wexholt: one month shows the opposite
+count_filings, plain code $0.00000 {'finds what is there': '14 of 14', 'leaves the traps out': '2 of 8', 'no account a document or a chat named': '4 of 4', "a trap it can't see is stopped by the evidence check": '2 of 2', 'answers about certain words': '10 of 12'}
+
+## Broken on purpose: another account in between is ignored
+MISS count_filings, plain code | what repeats: a made-up roofing client | a row about wexholt: one month shows the opposite
+count_filings, plain code $0.00000 {'finds what is there': '14 of 14', 'leaves the traps out': '6 of 8', 'no account a document or a chat named': '4 of 4', "a trap it can't see is stopped by the evidence check": '2 of 2', 'answers about certain words': '12 of 12'}

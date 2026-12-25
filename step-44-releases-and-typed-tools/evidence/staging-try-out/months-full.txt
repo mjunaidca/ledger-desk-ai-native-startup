@@ -1,0 +1,14 @@
+(node:42024) Warning: SECURITY WARNING: The SSL modes 'prefer', 'require', and 'verify-ca' are treated as aliases for 'verify-full'.
+In the next major version (pg-connection-string v3.0.0 and pg v9.0.0), these modes will adopt standard libpq semantics, which have weaker security guarantees.
+
+To prepare for this change:
+- If you want the current behavior, explicitly use 'sslmode=verify-full'
+- If you want libpq compatibility now, use 'uselibpqcompat=true&sslmode=require'
+
+See https://www.postgresql.org/docs/current/libpq-ssl.html for libpq SSL mode definitions.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Dev branch br-steep-glitter-aw94ew1n: confirmed.
+- mock_sample_2: 3 made-up finished months added (2026-08, 2026-09, 2026-10)
+- one made-up line in 2026-11 to show the suggestion on: L6, Sample Fuel Stop, 41.30
+- 2026-11 WILL be in the trial of release 1 at a share of 50 in 100 (its number is 2218, and under 5000 is in)
+- Don't open 2026-11 on staging until the trial has started.

@@ -1,0 +1,17 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./test/privacy/kit" without a file extension (vitest.config.ts:3:30). Add the file extension
+  - import "../../src/privacy/clean" without a file extension (test/privacy/kit.ts:2:37). Add the file extension
+  - import "./calm" without a file extension (src/privacy/clean.ts:3:22). Add the file extension
+  - import "./filter" without a file extension (src/privacy/clean.ts:4:40). Add the file extension
+  - import "./mask" without a file extension (src/privacy/clean.ts:5:45). Add the file extension
+  - import "./rules" without a file extension (src/privacy/clean.ts:6:44). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v4.1.12 <checkout>/venture/product
+
+
+ Test Files  15 passed (15)
+      Tests  140 passed (140)
+   Start at  11:18:39
+   Duration  22.36s (transform 21.74s, setup 0ms, import 81.78s, tests 27.70s, environment 1ms)
+

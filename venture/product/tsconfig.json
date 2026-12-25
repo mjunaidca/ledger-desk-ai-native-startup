@@ -15,5 +15,5 @@
     "allowImportingTsExtensions": false
   },
   "include": ["src", "status", "reports", "test", "scripts", "evals", "vitest.config.ts", "cloudflare.config.ts", "wrangler.config.ts"],
-  "exclude": ["node_modules", "evals/privacy/run.ts", "evals/model-trial/provider.ts", "evals/model-trial/cases.ts", "test/evals/open-model.test.ts"]
+  "exclude": ["node_modules", "evals/privacy/run.ts", "evals/privacy/lesson-names.ts", "evals/model-trial/provider.ts", "evals/model-trial/cases.ts", "test/evals/open-model.test.ts"]
 }

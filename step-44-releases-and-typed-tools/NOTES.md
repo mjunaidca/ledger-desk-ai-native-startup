@@ -1,0 +1,252 @@
+# Step 44 notes
+
+**Done when:** Step 44 is done when a lesson a reviewer approved comes back as the right suggestion in a later month, and I can see it on staging.
+
+*(I picked this sentence on 25 December 2026 from options Claude worded.)*
+
+## Things that could go wrong
+
+*(Claude suggested these three and I accepted them all on 25 December 2026, after the build. The step wants them named before it. The right column is written by Claude.)*
+
+| My fear | What the review found |
+| --- | --- |
+| A bad lesson passes the trial | It can. Three jobs on a side catch only a clearly worse release. What limits the harm: a lesson only suggests, a reviewer approves every entry, and one critical error takes the release back |
+| The code answers a case it wasn't built for | It says "not mine" for months or words it can't count, and the AI goes on without it. It only counts and proposes nothing. Whether it helps isn't measured yet |
+| A reviewer approves without reading | Nothing stops this. The weekly report counts reviews under two minutes, and an approval needs a passkey touch, but neither proves that anyone read it |
+
+## Practice questions
+
+Practice: 7 of 10 (25 December 2026; my answers, marked by Claude from the key).
+
+- My answers: 1 D, 2 C, 3 A, 4 B, 5 B and D, 6 D, 7 C, 8 A, 9 A, 10 B
+- Missed: 6, 9 and 10, all Domain 4, objective 4.13, Improving the Worker Safely
+
+## Where this step stands *(written by Claude, 24 December 2026)*
+
+| The step asks for | State |
+| --- | --- |
+| Releases with manifests, a canary, rollback | Built and tested on a throwaway database |
+| No release promoted that fails step 31's planted details | Built and tested |
+| A learning budget with stop rules | Built and tested. I set $1.50 for each firm a month, and a trial on 1 job in 10. The other numbers are Claude's picks. I keep them, and look again with the first real firm. No firm has any numbers set yet, so nothing dreams |
+| A company's release only on its own jobs | Built and tested, for the firm and for each client |
+| One typed tool that calls no model | Built and tested, **and switched off**. It counts how past lines were filed, and the AI may ask it up to 3 times in a run. I approved its specification, `venture/product/docs/typed-tools/count-filings.md`. It passes its own golden set of known answers without a model (`evidence/count-tool-golden-set.txt`). I decided to leave it off, without the paid comparison |
+| The golden set before and after the worker uses the tool | Not done, and not planned. The worker doesn't use the tool. The comparison's clients all have invented supplier names, which would hide the fault staging showed, and a better one costs up to $3.00. This is a gap against the step, which wants the worker to use its typed tool |
+| `learning-report.md` | Written, and almost every number in it is "not measured yet" |
+| On staging | Released on 25 December 2026 without the counting tool. **On the third try an approved lesson came back as the right suggestion in the open month** (`evidence/staging-third/README.md`). Everything in it was made up, and the reviewer was a script. **On the last version I approved a lesson with my own passkey and saw it come back on my own screen** (`evidence/staging-try-out/README.md`). The first time the gate refused both proposals (`evidence/staging/README.md`). The second time the gate, the judge and the reviewer said yes, and the release check stopped it (`evidence/staging-second/README.md`) |
+| On production | Not yet |
+
+## What was built *(written by Claude from the code)*
+
+| Part | What it does | Where |
+| --- | --- | --- |
+| Release | A numbered list of one firm's approved lessons, each with its version, candidate, gate report and approver, and the versions of our own code beside it. Nobody can change one | `src/learning/releases.sql`, `releases.ts` |
+| Check | Step 31's planted details must be hidden, no lesson may hold a personal detail, and the client's newest test cases must come out right with all the release's lessons together. Without a pass on today's cases, a release can't be tried or promoted. It runs again every night, and a release that fails goes back | `releases.ts`, `src/privacy/planted.ts` |
+| Canary | A share of the firm's jobs gets the new release. A job keeps the one it got | `releases.sql` |
+| Stop rules | Goes back by itself on more corrections, longer reviews, a higher cost or one critical error. Going forward always needs a person | `releases.sql` |
+| A person's own yes | Before anything a person asks for is done, sign-in's own database role notes who the session belongs to, what they asked for and exactly which lesson or release. The database takes the person from that note, once, within five minutes. A name alone can approve nothing | `src/learning/signoff.ts`, `releases.sql` |
+| Reviewer's page | Approve a lesson, make a release, try it, use it for every month, or take it back. Add a test case, or report a critical error in a month. Everything that gives the worker something new needs a passkey touch for exactly that act, with a passkey the firm's owner confirmed | `src/api/lessons.ts`, `web/src/pages/lessons.tsx` |
+| One command back | `zsh venture/product/scripts/release.sh rollback <firm ID> <release>` | `scripts/release.sh` |
+| Learning budget | Each model call reserves the most it can cost before it starts. Dreams stop when the month's budget is spent, after a number of dreams in a row with nothing passing, or when no month has ended since the last dream | `src/learning/budget.ts` |
+| Frame for typed tools | Checks what goes in and what comes out. A tool that crashes or answers in the wrong shape has not answered | `src/typed-tools/contract.ts` |
+| Counting tool | Lists the words that keep going to one account, or says where lines with certain words went. It sees only the lines the AI was given, and proposes nothing itself | `src/typed-tools/count-filings.ts` |
+
+**Where the build differs from the step.**
+
+A release belongs to a firm, but every lesson in it still reaches only the client it came from. If each client had its own releases, one job in ten would be about one month a year, and a comparison would take years.
+
+The shared layer (our code, rules, instructions and models) is written into each release, but it changes for all firms at once when we deploy. The step describes a canary for it too. We don't have one: a job can't stay on old code.
+
+## What it can't do yet
+
+- The page ran once against the staging server with my own passkey, on a made-up firm. No real firm has used it.
+- The page doesn't say which firm it is about, so I couldn't check that I was in the right one. And when it refuses a release, it lists three possible reasons and not the one that holds. Both are fixed in the separate change that follows this step.
+- The passkey's signature is still checked by our server, not by the database. The database checks that the session is open, that the passkey belongs to that person, and that the yes is for exactly this. Someone who took over our server's code and both of its database logins could still write a false yes. Someone who had only the records login could not.
+- A test case can't be taken out again on the page, so a wrong one needs us. The page refuses an account the client's months never used, which catches most typing mistakes.
+- A new test case is checked against the release in use the next night, not at once.
+- With few clients a canary is slow. At one job in ten, 3 jobs on the new release take about 30 client months.
+- When a release is taken back, all the lessons it added are held out of later ones, good ones too, because we don't know which was at fault.
+- Three jobs on a side prove very little. The rules catch a clearly worse release, not a slightly worse one.
+- A supplier's name that a bank cuts short can point to another supplier: "Lumb Supply" fits "lumber supply". A reviewer still approves every entry.
+- The trial's comparison leaves out what looking up suggestions costs.
+- Nobody is sent a message when a canary goes back by itself. It is in the firm owner's activity log, with the reason, and in `release.sh status`.
+- When a firm leaves in the middle of its weekly learning run, the run isn't cancelled. The database shows it nothing and refuses what it writes, so no new model call starts for that firm. A call already on its way still finishes, and its answer is not kept.
+- Everything is proven on made-up firms.
+
+## A canary on made-up firms
+
+*(Written by Claude from `evidence/canary-made-up-firm.txt`. The endings of the jobs are invented, so this shows the mechanism and not whether a lesson helps.)*
+
+| Made-up firm | Jobs on the new release | Corrected there | Verdict | What happened |
+| --- | --- | --- | --- | --- |
+| Every job ended equally well | 6 of 60 | 0 | ok | Waits for a person |
+| One job on the new release was corrected | 5 of 60 | 1 | worse | Went back by itself |
+| Only twelve jobs ended | 1 of 12 | 0 | waiting | Goes on |
+
+These used a share of 10 percent and at least 3 jobs on each side. Those are the test's numbers, not mine.
+
+## The checks *(written by Claude)*
+
+On step 43's version `848c92c`, whose files are the same as main at `47d497d`, in the cloud, 25 December 2026. No model was called.
+
+| Check | Result |
+| --- | --- |
+| Type check, product and web | Clean |
+| Worker tests | 2,019 passed |
+| Database tests | 1,030 passed. One is skipped: it only prints the canary table above |
+| Architecture check | 30 passed |
+| The showing planned for staging, rehearsed on a throwaway database with a written AI answer | Passed: three made-up months, one approved lesson, and the suggestion on a later month (`venture/product/test/learning/staging-lesson.node.ts`) |
+| Each guard of this step broken on purpose | 91 of 91 noticed (`evidence/guards-broken-fourth-run.txt`), and three more in the staging script |
+| Step 43's guards broken again on the changed code | 60 of 65 noticed at first. The other five breaks were aimed at rules step 43 had replaced that morning. Aimed at the rules in force, all five were noticed (`evidence/step-43-guards-again.txt`) |
+| The reviewer's page in a real browser, with made-up answers | 9 of 9 |
+| With the counting tool added: type check, architecture check, Worker and database tests | Clean. 2,039 Worker tests and 1,033 database tests passed |
+| Each guard broken again with the counting tool added | 113 of 113 noticed, and 65 of 65 of step 43's (`evidence/guards-broken-fifth-run.txt`, `evidence/step-43-guards-third-time.txt`) |
+| With the rule for one-word names added | 2,051 Worker tests and 1,033 database tests passed. Its 8 guards broken on purpose: 8 noticed (`evidence/guards-whole-name.txt`) |
+| With the changed privacy check of a lesson | 2,059 Worker tests and 1,035 database tests passed. Two of the database tests needed a new line and a new screen stamp first, and were run again alone. Its 11 guards broken on purpose: 11 noticed (`evidence/guards-hidden.txt`) |
+| The reviewer's page in a real browser again, with a lesson the privacy check refused | 10 of 10, with made-up answers |
+| Staging | Passed on the third showing, all three marks on its first learning run (`evidence/staging-third/README.md`). The first two were stopped (below). The last version passed the usual checks too, and my own try-out (`evidence/staging-try-out/README.md`) |
+| The second AI review (Codex) | Done: 4 out of 10 on the version before. What was fixed and what is open is in `evidence/codex-review.md` |
+| The fixed version | 2,062 Worker tests, 1,042 database tests, the type check and the architecture check (30) passed. 146 guards broken on purpose: 145 noticed, and the last one after its break was aimed at the changed line (`evidence/guards-codex-fixes.txt`). The page in a real browser: 11 of 11, with made-up answers |
+| The version after Codex's second look | 2,062 Worker tests, 1,052 database tests, the type check and the architecture check passed. All 156 guards were noticed when broken, six of them only after the check itself was corrected (`evidence/guards-codex-fixes.txt`). The page in a real browser: 13 of 13, with made-up answers. The database part also went in as an owner without full rights, as on Neon. |
+
+The rehearsal found a fault before staging did: the sample client's own line carries no supplier name in our ledger, so no lesson could ever match it. The staging script adds one line that does.
+
+### What staging showed that no test had
+
+The AI proposed the single word "fuel" for a supplier named Sample Fuel Stop. The code checks passed it and the second AI refused it: the word is too general to name one supplier. That refusal is right.
+
+The cause is ours. We tell the first AI to give "the fewest words that name that supplier", and we tell the second to refuse words that are too general. Every test we had used invented supplier names, such as Lodthford, where one word is enough, so the two instructions never disagreed. The rehearsal used a written answer with two words, so it hid the fault as well. The fix changes the first instruction, not the judge, and is tested on new clients with ordinary names before staging sees it. The first run of that test was unclear: it reached its money limit with 9 of 12 clients done. The second run, on 12 new clients with the same marks, said "fixed": right suggestions for ordinary-named suppliers went from 11 of 72 to 66 of 72 (`venture/product/evals/learning-value/PLAN-NAMES.md`). It is not a full fix. For one client in twelve the AI ignored the new instruction, and there the judge let two one-word lessons through, which gave two strangers a wrong suggestion. Our code now reads the whole name off the supplier's lines when the AI gives one word. On the saved answers that removed both wrong suggestions. With real AIs on 12 new clients the gain was small: 69 suppliers right instead of 67, of 72, and 2 wrong suggestions with and without it (`venture/product/evals/learning-value/PLAN-RULE.md`). The rule stays, because it holds up when the AI gives one word nearly everywhere.
+
+### What the second showing showed
+
+The lesson got through the gate, the judge and the made-up reviewer. Then its release failed: the privacy filter would change the lesson's own sentence. The sentence our code writes holds the account code, "account 62100", and the filter takes that for a bank account number. Our stand-in filter in the tests knows only planted details, so no test could show it.
+
+Claude had the real filter read 180 made-up names here, for free (`evidence/lesson-names-read-back.txt`):
+
+| Made-up names | Some word is left after recording | Lessons refused before the change | Now |
+| --- | --- | --- | --- |
+| 60 suppliers with ordinary words | 56 | 47 | 2 |
+| 60 suppliers with an invented word | 25 | 23 | 9 |
+| 60 people | 1 | 1 | 1 |
+
+The filter is as strict as before. Only the check of our own sentence changed: a mark on exactly our account code, four or five digits, doesn't count. A mark on the name or on anything else refuses the lesson, and now before the judge is paid and the reviewer is asked. The answer says where and what kind, never the words.
+
+**What it costs:** a supplier whose name reads like a person's gets no lesson. The filter already hides 35 of the 60 invented names when a month is recorded, so nothing can be learned about them. Of the other 25, 9 are refused now. Those lines stay as they are today: the reviewer answers them each month.
+
+### What the third showing showed
+
+It passed at the first learning run, for $0.001756. The gate and the judge passed the lesson about Sample Fuel Stop, a made-up reviewer approved it, release 1 passed its check and the trial started. The open month's line for 41.30 came back with "Suggestion from past months: the reviewer filed lines like this to 62100".
+
+Reading its files showed two faults that the pass had hidden:
+
+- **The suggestion doesn't reach the month screen.** The AI app gets it as words, but the screen's own data for that line says there is no suggestion (`evidence/staging-third/what-needs-me.json`). The app is also told to say only one line while the screen shows. So a reviewer looking at the screen sees the question without the suggestion, unless they ask the AI for it. Our tests read only the words.
+- **The lessons page is wrong during a first trial.** It says "No release is in use, so the worker suggests nothing", while the worker does suggest on the months in the trial.
+
+Both are fixed in the version made after Codex's review (below). Nothing wrong was filed because of them.
+
+### What Codex found
+
+*(Written by Claude, 25 December 2026.)* The second AI review said **stop the merge, 4 out of 10** (`evidence/codex-review.md`). Reading the code confirmed all seven findings. The three that mattered most:
+
+- **A release that had passed its privacy check stayed passed**, even when the same check failed later. Now one failure on the same test cases stops it.
+- **Taking back the release in use left some months on the trial above it.** Now those months leave the trial too.
+- **The page showed the sentence of a lesson that the privacy check had refused.** Now it shows only where the check stopped.
+
+One finding stays open. Someone who took over our own server or its database login could write false results and make a release go back by itself. They couldn't approve or start one. It needs a separate login for the learning run, and must be closed before a real firm's lesson goes into a trial (`venture/product/docs/stores.md`).
+
+Three of our tests had passed for the wrong reason. One, about two people starting a trial at the same moment, had never reached the database.
+
+Codex then read the fixes and said **hold**, with eight smaller points. Two of them were about two things happening at the same moment: a promotion could go through on yesterday's pass while today's failure was being written. Six are fixed. Two stay open and are written down: the version before can say "passed" wrongly if we go back to it, and a trial can wait a long time where months have no review minutes.
+
+### What Codex found in the last version
+
+*(Written by Claude, 25 December 2026.)* Codex read `452fca9` and said hold once more. Staging went on, because no real firm's lesson is there. Three points must be fixed first:
+
+- **A critical error can still take back the wrong release** when the month's trial was cancelled and nothing is in use for it now.
+- **The page can show the words of a lesson that failed a check**, if the version before wrote that check, because it kept a count and no list.
+- **A check that finds something in about 160 lessons of one client can't be saved**, so an older pass still counts. This one was tried on a throwaway database.
+
+**The rule:** no real firm's learning numbers are set on production until the database part that fixes these three is in. It is written as a separate change for the release right after this step.
+
+### My own try-out on staging
+
+*(Written by Claude from my screenshots and the run's records, 25 December 2026. The firm, its client and its months are made up. I pressed every button.)*
+
+| What I did | What came back |
+| --- | --- |
+| Added a test case: a line of Sample Fuel Stop belongs in 62100 | Kept. The learning run then proposed one lesson for $0.001724. My case came out wrong without the lesson and right with it |
+| Approved the lesson with my passkey | "Approved. It is used once it is in a release." |
+| Put it in a release and started the trial | Release 1 passed its check, and the trial started |
+| Pressed "Use release 1 for every month" too early | Refused, because the trial had no finished month. Nothing was changed |
+| Asked Claude what needs me in November | **The line for 41.30 shows "Suggested: the reviewer filed lines like this to 62100 in 2026-08, 2026-09, 2026-10."** Nothing is filed until a reviewer approves it |
+| Started November, answered line L4, and approved the entry with my passkey | 87.50 moved from 14900 to 62100. The page said "Done. The month has your decision", and no entry waited any more |
+
+This is what my "Done when" asks for. It shows that the path works, not that a lesson helps a real firm.
+
+The last row closes an item that steps 24 and 26 left open: approving an entry with my real passkey. The same passkey on a second device is still not done.
+
+**I reported the fact and then approved the entry, both as reviewer.** That is allowed on purpose. I decided it on 18 December 2026, so that a firm of one person can work (`venture/docs/decision-log.md`). Ledger Desk's AI prepares the entry, and the approval page names who reported the fact. Whether reporting counts as preparing is still a question for the expert. Claude's view: a firm with two people should be able to forbid it with a setting, so that the second person approves. That setting is not built.
+
+### Known gap
+
+A supplier that moves to another account can come back as a new lesson after three agreeing months (rules version 2). If a reviewer's older test case still names the old account, that lesson fails its test every time, and the page has no way to correct the case. Until it does, such a lesson is never offered. Nothing wrong is suggested.
+
+## Closing interview, 25 December 2026
+
+*Picked by me from options Claude worded. No real firm has used this, so each answer is a belief.*
+
+1. *The problem?* We couldn't say whether learning helps or only costs.
+   Claude's pushback: this step built the way to find out, and the finding out hasn't happened. Almost every number in `learning-report.md` is "not measured yet".
+2. *Who has it?* We do. No firm has asked for this yet.
+   Claude's pushback: that is honest, and it is the strongest reason to stop adding safety here and find one firm with three finished months.
+3. *Why me?* I stopped our own tool from going live when its test couldn't show that it helps. And I have no special advantage here yet. What I have is a safe way to try.
+   Claude's pushback: the first is judgement and I would keep it. A rival can copy the safe way to try, so it isn't a reason to win.
+4. *What don't I know yet?* Whether a reviewer accepts a suggestion because it's right or because it's there, whether a small firm ever has enough months for a trial to mean something, and whether learning saves more than it costs.
+   Claude's pushback: the second can be answered with a pencil today: at 1 job in 10, about 30 client months. The first needs one reviewer and 20 lines, not a firm.
+5. *What scares me?* A wrong lesson that looks right, passes every check and gets approved; our tests again being kinder than real life; and building safety for a thing nobody uses.
+   Claude's pushback: they pull in different directions. The first two ask for more building, the third for less. The evidence so far points at the third.
+
+**If a new release makes the worker worse for one client only,** I rely first on neither the reviewer nor the stop rules: with few clients neither is enough, so I look at each new release myself in its first weeks.
+Claude's pushback: that works for one firm and stops working at about ten, and nothing tells me today that a release went back unless I open the status command.
+
+**What we agree on**
+
+1. Going forward needs a person. Going back doesn't.
+2. The numbers for a trial stay, and are looked at again with the first real firm.
+3. In its first weeks I look at each release myself.
+4. The counting tool stays off until something shows that it helps.
+5. We don't say that learning helps until a real firm's months show it.
+
+**The three biggest unknowns:** whether reviewers read a suggestion or just accept it, whether a small firm has enough months for a trial, and whether learning saves more than it costs.
+
+## Gilsdorf grades
+
+*(Written by Claude.)* **Claude: 7 out of 10. Codex: 4 out of 10** on the version before its findings were fixed, and "hold" on the last one, without a new number (`evidence/codex-review.md`).
+
+| Rubric | Claude | Why |
+| --- | --- | --- |
+| Real evidence, 2 | 1.5 | It ran on staging and I saw it myself. Every firm and month is made up |
+| Builds what the step asks, 2 | 1.5 | Releases, trial, way back and budget work. The typed tool is built, and the worker doesn't use it |
+| Tested and measured, 2 | 1.5 | Every guard was broken on purpose. The learning report is almost all "not measured yet" |
+| Honest reasoning, 1 | 1 | Two failed showings and the open points are written down |
+| Safety, isolation, privacy and spend, 2 | 1 | The walls held and little was spent. Codex's last three points are fixed only in the next change |
+| NOTES in my own words, 1 | 0.5 | I picked my lines from options Claude worded |
+
+## What I would do differently
+
+Get the second review before the first staging try, not after the third.
+
+*(Picked by me from Claude's options, 25 December 2026.)*
+
+## Reflection
+
+- What I learned: A test with easy names proves little. Staging found in one try what thousands of tests had missed. And code that works is no reason to switch it on. It has to show that it helps.
+- What was hard, and how I got past it: The first showing failed. We found the cause and fixed it, and didn't make the judge softer.
+- What I will learn next: By 5 January 2027 I will take 20 real-looking bank lines with ordinary shop names and see how many the worker gets right.
+
+*(Picked by me from Claude's options, 25 December 2026.)*
+
+## Assumed by Claude
+
+- My "c looks best now" on 25 December answers what I would do differently.
+- A job is one client's month, as in step 43.
+- "My measures" for a worse canary are corrections, review minutes, cost and critical errors. I set how much worse is too much.

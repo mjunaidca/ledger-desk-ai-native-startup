@@ -1,0 +1,58 @@
+●  Dry run: no traffic changes. A real deploy would replace any active traffic split with a 100% rollout to the new version.
+├  Build
+│  Delegating to Wrangler
+📝 Regenerated .cloudflare/types/index.d.ts from cloudflare.config.ts.
+[custom build] Running: npm --prefix web run build && node scripts/build-stamp.mjs web/dist/build.txt
+[custom build] 
+[custom build] > build
+[custom build] > vite build
+[custom build] 
+[custom build] 
+[custom build] vite v8.4.2 building client environment for production...
+[custom build] 
+[custom build] transforming...
+[custom build] 
+[custom build] ✓ 258 modules transformed.
+[custom build] 
+[custom build] rendering chunks...
+[custom build] 
+[custom build] computing gzip size...
+[custom build] 
+[custom build] dist/index.html                   0.39 kB │ gzip:   0.26 kB
+[custom build] dist/assets/index-BwNiCJ7s.css   28.07 kB │ gzip:   6.06 kB
+[custom build] dist/assets/index-DMosISZZ.js   387.57 kB │ gzip: 118.76 kB
+[custom build] 
+[custom build] 
+[custom build] ✓ built in 238ms
+[custom build] 
+◆  Build complete
+│
+├  Deploy
+│  ✨ Read 11 files from the assets directory <checkout>/venture/product/.cloudflare/output/v1/workers/default/assets
+│  Total Upload: 9172.80 KiB / gzip: 1952.45 KiB
+│  Your Worker has access to the following bindings:
+│  Binding                                                                             Resource                  
+│  env.CLOSE_WORKER (CloseWorker, defined in ledger-desk-staging)                      Durable Object            
+│  env.COORDINATOR (FirmCoordinator, defined in ledger-desk-staging)                   Durable Object            
+│  env.PRIVACY_FILTER_CONTAINER (PrivacyFilter, defined in ledger-desk-staging)        Durable Object            
+│  env.MONTHLY_CLOSE (MonthlyClose (defined in ledger-desk-staging))                   Workflow                  
+│  env.DOCUMENT_INGEST (DocumentIngest (defined in ledger-desk-staging))               Workflow                  
+│  env.DREAM (Dream (defined in ledger-desk-staging))                                  Workflow                  
+│  env.MONTH_EVENTS (month-events-staging)                                             Queue                     
+│  env.RECORDS_DB (f981f09129134e499951f80a2621c8bf)                                   Hyperdrive Config         
+│  env.AUTH_DB (518ab72316e8409693dde0b632bb7d67)                                      Hyperdrive Config         
+│  env.EVIDENCE (ledger-desk-staging-evidence)                                         R2 Bucket                 
+│  env.AI                                                                              AI                        
+│  env.APP_ORIGIN ("https://ledger-desk-staging.mr-junaid...")                         Environment Variable      
+│  env.MONTH_MODEL ("live")                                                            Environment Variable      
+│  env.MONTH_BUDGET_USD ("1.00")                                                       Environment Variable      
+│  env.LIVE_MODEL ("claude-sonnet-5-5")                                                Environment Variable      
+│  env.BILLING ("off")                                                                 Environment Variable      
+│  env.BRIEF_FROM ("staging")                                                          Environment Variable      
+│  env.OPEN_SIGN_UP ("on")                                                             Environment Variable      
+│  env.AI_GATEWAY ("ledger-desk-staging")                                              Environment Variable      
+│
+│  The following containers are available:
+│  - PrivacyFilter (durable_object)
+│
+│  --dry-run: exiting now.

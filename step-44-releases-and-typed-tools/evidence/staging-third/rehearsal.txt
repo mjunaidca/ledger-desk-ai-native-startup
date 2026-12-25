@@ -1,0 +1,5 @@
+Branch br-steep-glitter-aw94ew1n (dev): confirmed.
+why the privacy filter stopped a lesson (step 44): ran inside the transaction; its marker says there
+Rolled back.
+why the privacy filter stopped a lesson (step 44): after the rollback, not there, as before
+No role was left behind.

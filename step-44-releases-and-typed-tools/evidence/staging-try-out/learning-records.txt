@@ -1,0 +1,31 @@
+
+dreams (1)
+{"at":"2026-12-25T12:21:22.455+00:00","model":"claude-haiku-5-5","firm_id":"yUDD4WiHXYu0ftglFZOhWA1RvwWtirfK","refused":1,"dream_id":"week-2026-12-21","client_id":"mock_sample_2","jobs_read":3,"cost_micros":302}
+
+learning_settings (1)
+{"n":1,"at":"2026-12-25T12:12:11.233357+00:00","set_by":"founder","firm_id":"yUDD4WiHXYu0ftglFZOhWA1RvwWtirfK","min_jobs":1,"cost_percent":25,"failed_dreams":3,"canary_percent":50,"minutes_percent":25,"corrected_points":10,"month_budget_micros":200000}
+
+learning_spend (4)
+{"at":"2026-12-25T12:21:23.963639+00:00","kind":"reserved","month":"2026-12","micros":4309,"call_id":"learn-90006b6a-dcfe-4f70-b564-74bcb1572a11","firm_id":"yUDD4WiHXYu0ftglFZOhWA1RvwWtirfK"}
+{"at":"2026-12-25T12:21:27.206886+00:00","kind":"settled","month":"2026-12","micros":302,"call_id":"learn-90006b6a-dcfe-4f70-b564-74bcb1572a11","firm_id":"yUDD4WiHXYu0ftglFZOhWA1RvwWtirfK"}
+{"at":"2026-12-25T12:21:34.936063+00:00","kind":"reserved","month":"2026-12","micros":83778,"call_id":"learn-f9156d4e-3567-4de5-b559-599b8b891193","firm_id":"yUDD4WiHXYu0ftglFZOhWA1RvwWtirfK"}
+{"at":"2026-12-25T12:21:36.530499+00:00","kind":"settled","month":"2026-12","micros":1422,"call_id":"learn-f9156d4e-3567-4de5-b559-599b8b891193","firm_id":"yUDD4WiHXYu0ftglFZOhWA1RvwWtirfK"}
+
+lesson_asks (2)
+{"at":"2026-12-25T12:21:23.128925+00:00","ask_key":"dream:week-2026-12-21","firm_id":"yUDD4WiHXYu0ftglFZOhWA1RvwWtirfK","client_id":"mock_sample_2"}
+{"at":"2026-12-25T12:21:34.55342+00:00","ask_key":"judge:2f4e5c09-ae0c-4d4f-836b-9ef3d6f8fc8b:week-2026-12-21","firm_id":"yUDD4WiHXYu0ftglFZOhWA1RvwWtirfK","client_id":"mock_sample_2"}
+
+lesson_candidates (1)
+{"at":"2026-12-25T12:21:27.710553+00:00","lesson":"Lines that name fuel sample stop were filed to account 62100 by the reviewer in 2026-08, 2026-09, 2026-10.","firm_id":"yUDD4WiHXYu0ftglFZOhWA1RvwWtirfK","dream_id":"week-2026-12-21","client_id":"mock_sample_2","to_account":"62100","fingerprint":"21a360e68116c5f42552996141763ac58c2880268701afd070bdc87dc589ece6","match_words":["fuel","sample","stop"],"candidate_id":"2f4e5c09-ae0c-4d4f-836b-9ef3d6f8fc8b","evidence_jobs":["close:yUDD4WiHXYu0ftglFZOhWA1RvwWtirfK:mock_sample_2:2026-08","close:yUDD4WiHXYu0ftglFZOhWA1RvwWtirfK:mock_sample_2:2026-09","close:yUDD4WiHXYu0ftglFZOhWA1RvwWtirfK:mock_sample_2:2026-10"],"proposer_model":"claude-haiku-5-5"}
+
+lesson_cases (1)
+{"about":"sample fuel stop","split":"held_out","words":"SAMPLE FUEL STOP 0412 van","case_id":"page-1","firm_id":"yUDD4WiHXYu0ftglFZOhWA1RvwWtirfK","client_id":"mock_sample_2","written_by":"<the founder>","set_version":1,"expected_account":"62100"}
+
+lesson_gate_reports (1)
+{"at":"2026-12-25T12:21:40.533839+00:00","try":1,"cases":1,"fixed":1,"broken":[],"result":"passed","firm_id":"yUDD4WiHXYu0ftglFZOhWA1RvwWtirfK","targets":1,"baseline":[],"judge_ok":true,"client_id":"mock_sample_2","judge_why":"The words 'fuel sample stop' name one specific supplier (Sample Fuel Stop), all three evidence lines are from that same supplier, and the lesson reads as a filing pattern rather than an instruction.","hidden_why":[],"cost_micros":1422,"judge_model":"claude-sonnet-5-5","set_version":1,"candidate_id":"2f4e5c09-ae0c-4d4f-836b-9ef3d6f8fc8b","targets_right":1,"proposer_model":"claude-haiku-5-5"}
+
+lesson_signoff_uses (1)
+{"at":"2026-12-25T12:15:18.351454+00:00","firm_id":"yUDD4WiHXYu0ftglFZOhWA1RvwWtirfK","signoff_id":"a2966487-b57b-46ee-af22-f737935fb5be"}
+
+lesson_signoffs (1)
+{"at":"2026-12-25T12:15:18.335692+00:00","act":"case","person":"<the founder>","firm_id":"yUDD4WiHXYu0ftglFZOhWA1RvwWtirfK","subject":"027e130a50daa7e8f66411070d49b04ab50eb9ed59dab3427bacb8a163fd0fc2","client_id":"mock_sample_2","passkey_id":null,"signoff_id":"a2966487-b57b-46ee-af22-f737935fb5be"}

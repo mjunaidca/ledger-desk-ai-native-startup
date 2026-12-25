@@ -1,0 +1,26 @@
+     × 2: a name that reads like a person's is found, with and without the account code 9ms
+     × 3: only a chart code of four or five digits is ours: a longer number is not 1ms
+     × 4: a mark that begins in the name and runs on is found 1ms
+     × 5: a mark on the code that takes in more than the code is found 1ms
+     × 6: a sentence that isn't ours is read whole, code and all 1ms
+     × 7: a lesson that already holds a label is not clean of it, and each finding is told once 1ms
+     × 8: with the filter down nothing is called clean 2ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  test/learning/read-back.test.ts > what the filter would hide in a lesson > 2: a name that reads like a person's is found, with and without the account code
+ FAIL  test/learning/read-back.test.ts > what the filter would hide in a lesson > 3: only a chart code of four or five digits is ours: a longer number is not
+ FAIL  test/learning/read-back.test.ts > what the filter would hide in a lesson > 4: a mark that begins in the name and runs on is found
+ FAIL  test/learning/read-back.test.ts > what the filter would hide in a lesson > 5: a mark on the code that takes in more than the code is found
+ FAIL  test/learning/read-back.test.ts > what the filter would hide in a lesson > 6: a sentence that isn't ours is read whole, code and all
+ FAIL  test/learning/read-back.test.ts > what the filter would hide in a lesson > 7: a lesson that already holds a label is not clean of it, and each finding is told once
+ FAIL  test/learning/read-back.test.ts > what the filter would hide in a lesson > 8: with the filter down nothing is called clean
+      Tests  7 failed | 1 passed (8)
+
+And the gate's and the page's tests, before the gate read the lesson:
+      Tests  3 failed | 119 passed (122)
+ FAIL  test/learning/learning.node.ts > the gate: held-out cases, code first, then a judge that is not the author > a lesson whose name the filter would hide is refused before a judge is paid or a per
+ FAIL  test/learning/learning.node.ts > the gate: held-out cases, code first, then a judge that is not the author > tries a case as a live line is tried, with names hidden; with the filter stopped the
+ FAIL  test/learning/releases.node.ts > what the reviewer's page shows > a client's lessons with their months and test, the firm's releases, and nothing of another client or firm
+AssertionError: expected [ 'names_too', 'names_too', …(3) ] to deeply equal [ 'names_too', 'names_too', …(4) ]
+AssertionError: expected [ 'passed', 2, [], …(3) ] to deeply equal [ 'rejected', 2, [], null, …(2) ]
+AssertionError: expected { …(7) } to match object { state: 'canary', …(3) }
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯

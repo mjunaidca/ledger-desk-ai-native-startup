@@ -1,0 +1,2 @@
+Branch: the dev branch (staging's database).
+Set for 1L582YiwKtrMJZLAKaJv9i5CzlcQvxYt: canary_percent 50, min_jobs 1, corrected_points 10, minutes_percent 25, cost_percent 25, month_budget_usd 1, failed_dreams 3.

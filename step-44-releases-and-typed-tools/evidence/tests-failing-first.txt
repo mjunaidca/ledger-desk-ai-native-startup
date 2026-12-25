@@ -1,0 +1,297 @@
+
+ RUN  v4.1.12 venture/product
+
+stderr | test/learning/releases.node.ts > an approved lesson reaches a job only inside a release > approved and not released, it is suggested nowhere; released, it is; taken back, it stops at once, in every release
+{"event":"lessons_not_read","firm":"rel-6","error":"error 42883"}
+
+ ❯ test/learning/releases.node.ts (36 tests | 34 failed) 792ms
+     × it names each lesson, its version, its candidate, its gate report and who approved it, and what it ran beside 61ms
+     × the same lessons twice are one release, also when asked at the same moment; a new lesson makes the next one 31ms
+     × nobody changes or deletes one: not the Worker, and not the owner by accident 34ms
+     × only a reviewer of the firm makes, tries, promotes or rolls back a release 9ms
+     × approved and not released, it is suggested nowhere; released, it is; taken back, it stops at once, in every release 36ms
+     × each candidate's state is read from the records: proposed, rejected, gated, approved, canary, released, retired 4ms
+     × gets about one job in ten, chosen by the job's own ID, and the same job always gets the same release 10ms
+     × a job in progress keeps its release when another one is promoted, and leaves one that was rolled back 8ms
+     × no canary starts while the founder's numbers are not set, while another runs, or when the release in use has changed 31ms
+     × two people start two canaries at the same moment: one starts and the other is refused 6ms
+     × a worse canary goes back by itself: more jobs corrected 10ms
+     × a worse canary goes back by itself: the reviewer placed a line somewhere else than the lesson said 9ms
+     × a worse canary goes back by itself: jobs that were given up 8ms
+     × a worse canary goes back by itself: longer reviews 9ms
+     × a worse canary goes back by itself: a higher cost 9ms
+     × one critical error stops it at once, with no count to wait for, and the same report twice is one 8ms
+     × with too few jobs on a side there is no verdict: nothing goes back and nothing can be promoted 8ms
+     × a job given up counts as attempted, so leaving out the hard ones can't make a release look better 8ms
+     × one that is not worse waits for a person, is promoted once, and a worse one can't be promoted 11ms
+     × one call restores the release before, and the same call twice goes back no further 28ms
+     × it never lands on a release that was itself rolled back 24ms
+     × what a rolled-back release added stays out of the next one, and that release can't be tried again 3ms
+     × the founder's command goes back too, and the Worker can't call it 32ms
+     × a release that was not checked, or that failed, is never tried or promoted 7ms
+     × a lesson that holds a personal detail fails its release 10ms
+     × a firm's release and canary reach only its own jobs, and a client's lessons only that client's 20ms
+     × a job of another firm or client can't be asked for 19ms
+     × another firm's jobs, corrections and errors never enter a firm's comparison 4ms
+     × with no numbers from the founder, nothing may be spent and no dream starts 9ms
+     × two calls at the same moment can't both take the last of it, and one firm's spending is not another's 4ms
+     × a call that came back counts what it cost; one that never did keeps what it reserved 11ms
+     × the model is not asked when the budget can't take the call, and what it cost is settled when it can 8ms
+     × three weeks of dreams with nothing passing stop it, however many clients; one that passes, or new numbers, starts it again 8ms
+     × a spent budget never stops a rollback, a lesson taken back or an error report 3ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 34 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/learning/releases.node.ts > a release is made once and never changed > it names each lesson, its version, its candidate, its gate report and who approved it, and what it ran beside
+ FAIL  test/learning/releases.node.ts > a release is made once and never changed > the same lessons twice are one release, also when asked at the same moment; a new lesson makes the next one
+ FAIL  test/learning/releases.node.ts > a release is made once and never changed > nobody changes or deletes one: not the Worker, and not the owner by accident
+ FAIL  test/learning/releases.node.ts > an approved lesson reaches a job only inside a release > approved and not released, it is suggested nowhere; released, it is; taken back, it stops at once, in every release
+ FAIL  test/learning/releases.node.ts > the canary > no canary starts while the founder's numbers are not set, while another runs, or when the release in use has changed
+ FAIL  test/learning/releases.node.ts > the way back > one call restores the release before, and the same call twice goes back no further
+ FAIL  test/learning/releases.node.ts > the way back > it never lands on a release that was itself rolled back
+ FAIL  test/learning/releases.node.ts > the way back > the founder's command goes back too, and the Worker can't call it
+error: function release_make(unknown, unknown) does not exist
+ ❯ node_modules/pg/lib/client.js:694:17
+ ❯ run src/db/records-connection.ts:89:102
+     87|     const c = await connected();
+     88|     if (meter) meter.transactions += 1;
+     89|     const run = async (text: string, params?: unknown[]) => { if (mete…
+       |                                                                                                      ^
+     90|     try {
+     91|       // One round trip, not three.
+ ❯ one src/learning/releases.ts:31:67
+ ❯ src/learning/releases.ts:43:53
+ ❯ one src/db/records-connection.ts:93:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/34]⎯
+
+ FAIL  test/learning/releases.node.ts > a release is made once and never changed > only a reviewer of the firm makes, tries, promotes or rolls back a release
+error: relation "learning_settings" does not exist
+ ❯ node_modules/pg-pool/index.js:45:11
+ ❯ settings test/learning/release-kit.ts:33:3
+
+ ❯ test/learning/releases.node.ts:92:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/34]⎯
+
+ FAIL  test/learning/releases.node.ts > an approved lesson reaches a job only inside a release > each candidate's state is read from the records: proposed, rejected, gated, approved, canary, released, retired
+error: relation "learning_settings" does not exist
+ ❯ node_modules/pg-pool/index.js:45:11
+ ❯ settings test/learning/release-kit.ts:33:3
+
+ ❯ test/learning/releases.node.ts:125:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/34]⎯
+
+ FAIL  test/learning/releases.node.ts > the canary > gets about one job in ten, chosen by the job's own ID, and the same job always gets the same release
+error: relation "learning_settings" does not exist
+ ❯ node_modules/pg-pool/index.js:45:11
+ ❯ settings test/learning/release-kit.ts:33:3
+
+ ❯ test/learning/releases.node.ts:147:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/34]⎯
+
+ FAIL  test/learning/releases.node.ts > the canary > a job in progress keeps its release when another one is promoted, and leaves one that was rolled back
+error: relation "learning_settings" does not exist
+ ❯ node_modules/pg-pool/index.js:45:11
+ ❯ settings test/learning/release-kit.ts:33:3
+
+ ❯ trial test/learning/releases.node.ts:41:3
+ ❯ test/learning/releases.node.ts:163:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/34]⎯
+
+ FAIL  test/learning/releases.node.ts > the canary > two people start two canaries at the same moment: one starts and the other is refused
+error: relation "learning_settings" does not exist
+ ❯ node_modules/pg-pool/index.js:45:11
+ ❯ settings test/learning/release-kit.ts:33:3
+
+ ❯ test/learning/releases.node.ts:186:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/34]⎯
+
+ FAIL  test/learning/releases.node.ts > the comparison and the stop rules > a worse canary goes back by itself: more jobs corrected
+ FAIL  test/learning/releases.node.ts > the comparison and the stop rules > a worse canary goes back by itself: the reviewer placed a line somewhere else than the lesson said
+ FAIL  test/learning/releases.node.ts > the comparison and the stop rules > a worse canary goes back by itself: jobs that were given up
+ FAIL  test/learning/releases.node.ts > the comparison and the stop rules > a worse canary goes back by itself: longer reviews
+ FAIL  test/learning/releases.node.ts > the comparison and the stop rules > a worse canary goes back by itself: a higher cost
+error: relation "learning_settings" does not exist
+ ❯ node_modules/pg-pool/index.js:45:11
+ ❯ settings test/learning/release-kit.ts:33:3
+
+ ❯ trial test/learning/releases.node.ts:41:3
+ ❯ test/learning/releases.node.ts:210:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/34]⎯
+
+ FAIL  test/learning/releases.node.ts > the comparison and the stop rules > one critical error stops it at once, with no count to wait for, and the same report twice is one
+error: relation "learning_settings" does not exist
+ ❯ node_modules/pg-pool/index.js:45:11
+ ❯ settings test/learning/release-kit.ts:33:3
+
+ ❯ test/learning/releases.node.ts:219:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/34]⎯
+
+ FAIL  test/learning/releases.node.ts > the comparison and the stop rules > with too few jobs on a side there is no verdict: nothing goes back and nothing can be promoted
+error: relation "learning_settings" does not exist
+ ❯ node_modules/pg-pool/index.js:45:11
+ ❯ settings test/learning/release-kit.ts:33:3
+
+ ❯ trial test/learning/releases.node.ts:41:3
+ ❯ test/learning/releases.node.ts:234:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/34]⎯
+
+ FAIL  test/learning/releases.node.ts > the comparison and the stop rules > a job given up counts as attempted, so leaving out the hard ones can't make a release look better
+error: relation "learning_settings" does not exist
+ ❯ node_modules/pg-pool/index.js:45:11
+ ❯ settings test/learning/release-kit.ts:33:3
+
+ ❯ trial test/learning/releases.node.ts:41:3
+ ❯ test/learning/releases.node.ts:240:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/34]⎯
+
+ FAIL  test/learning/releases.node.ts > the comparison and the stop rules > one that is not worse waits for a person, is promoted once, and a worse one can't be promoted
+error: relation "learning_settings" does not exist
+ ❯ node_modules/pg-pool/index.js:45:11
+ ❯ settings test/learning/release-kit.ts:33:3
+
+ ❯ trial test/learning/releases.node.ts:41:3
+ ❯ test/learning/releases.node.ts:244:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/34]⎯
+
+ FAIL  test/learning/releases.node.ts > the way back > what a rolled-back release added stays out of the next one, and that release can't be tried again
+error: relation "learning_settings" does not exist
+ ❯ node_modules/pg-pool/index.js:45:11
+ ❯ settings test/learning/release-kit.ts:33:3
+
+ ❯ test/learning/releases.node.ts:288:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/34]⎯
+
+ FAIL  test/learning/releases.node.ts > step 31's planted details > a release that was not checked, or that failed, is never tried or promoted
+error: relation "learning_settings" does not exist
+ ❯ node_modules/pg-pool/index.js:45:11
+ ❯ settings test/learning/release-kit.ts:33:3
+
+ ❯ test/learning/releases.node.ts:314:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/34]⎯
+
+ FAIL  test/learning/releases.node.ts > step 31's planted details > a lesson that holds a personal detail fails its release
+error: relation "learning_settings" does not exist
+ ❯ node_modules/pg-pool/index.js:45:11
+ ❯ settings test/learning/release-kit.ts:33:3
+
+ ❯ test/learning/releases.node.ts:333:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/34]⎯
+
+ FAIL  test/learning/releases.node.ts > tenant isolation > a firm's release and canary reach only its own jobs, and a client's lessons only that client's
+error: relation "learning_settings" does not exist
+ ❯ node_modules/pg-pool/index.js:45:11
+ ❯ settings test/learning/release-kit.ts:33:3
+
+ ❯ test/learning/releases.node.ts:347:31
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/34]⎯
+
+ FAIL  test/learning/releases.node.ts > tenant isolation > a job of another firm or client can't be asked for
+AssertionError: expected [Function] to throw error matching /RELEASE_NOT_THIS_JOB/ but got 'function release_of_job(unknown, unkn…'
+
+- Expected:
+/RELEASE_NOT_THIS_JOB/
+
++ Received:
+"function release_of_job(unknown, unknown) does not exist"
+
+ ❯ test/learning/releases.node.ts:373:101
+    371|     const [f, g] = [await newFirm(w), await newFirm(w)];
+    372|     for (const job of [`close:${g.id}:client-1:2101-01`, `close:${f.id…
+    373|       await expect(w.sql.ledger.tx(f.one, (q) => q("SELECT release_of_…
+       |                                                                                                     ^
+    374|     }
+    375|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/34]⎯
+
+ FAIL  test/learning/releases.node.ts > tenant isolation > another firm's jobs, corrections and errors never enter a firm's comparison
+error: relation "learning_settings" does not exist
+ ❯ node_modules/pg-pool/index.js:45:11
+ ❯ settings test/learning/release-kit.ts:33:3
+
+ ❯ trial test/learning/releases.node.ts:41:3
+ ❯ test/learning/releases.node.ts:377:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/34]⎯
+
+ FAIL  test/learning/releases.node.ts > the learning budget > with no numbers from the founder, nothing may be spent and no dream starts
+error: function learning_reserve(unknown, unknown) does not exist
+ ❯ node_modules/pg/lib/client.js:694:17
+ ❯ run src/db/records-connection.ts:89:102
+     87|     const c = await connected();
+     88|     if (meter) meter.transactions += 1;
+     89|     const run = async (text: string, params?: unknown[]) => { if (mete…
+       |                                                                                                      ^
+     90|     try {
+     91|       // One round trip, not three.
+ ❯ src/learning/budget.ts:16:78
+ ❯ one src/db/records-connection.ts:93:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/34]⎯
+
+ FAIL  test/learning/releases.node.ts > the learning budget > two calls at the same moment can't both take the last of it, and one firm's spending is not another's
+error: relation "learning_settings" does not exist
+ ❯ node_modules/pg-pool/index.js:45:11
+ ❯ settings test/learning/release-kit.ts:33:3
+
+ ❯ test/learning/releases.node.ts:394:29
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/34]⎯
+
+ FAIL  test/learning/releases.node.ts > the learning budget > a call that came back counts what it cost; one that never did keeps what it reserved
+error: relation "learning_settings" does not exist
+ ❯ node_modules/pg-pool/index.js:45:11
+ ❯ settings test/learning/release-kit.ts:33:3
+
+ ❯ test/learning/releases.node.ts:404:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/34]⎯
+
+ FAIL  test/learning/releases.node.ts > the learning budget > the model is not asked when the budget can't take the call, and what it cost is settled when it can
+error: relation "learning_settings" does not exist
+ ❯ node_modules/pg-pool/index.js:45:11
+ ❯ settings test/learning/release-kit.ts:33:3
+
+ ❯ test/learning/releases.node.ts:420:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/34]⎯
+
+ FAIL  test/learning/releases.node.ts > the learning budget > three weeks of dreams with nothing passing stop it, however many clients; one that passes, or new numbers, starts it again
+error: relation "learning_settings" does not exist
+ ❯ node_modules/pg-pool/index.js:45:11
+ ❯ settings test/learning/release-kit.ts:33:3
+
+ ❯ test/learning/releases.node.ts:431:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/34]⎯
+
+ FAIL  test/learning/releases.node.ts > the learning budget > a spent budget never stops a rollback, a lesson taken back or an error report
+error: relation "learning_settings" does not exist
+ ❯ node_modules/pg-pool/index.js:45:11
+ ❯ settings test/learning/release-kit.ts:33:3
+
+ ❯ test/learning/releases.node.ts:458:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/34]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  34 failed | 2 passed (36)
+   Start at  12:19:00
+   Duration  2.22s (transform 305ms, setup 0ms, import 486ms, tests 792ms, environment 0ms)
+

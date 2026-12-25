@@ -19,7 +19,7 @@ Step 33, 23 December 2026. Written by Claude from the code; built, tested and on
 
 ## Kept while the firm is a customer, then deleted
 
-Books, documents, conversations, case files, approvals, people and assignments: no limit by age. So are the worker's experience and lessons (step 43): a lesson stops being used 12 months after its approval, and its row stays as the record of what the worker once suggested. They go when the firm leaves (`deletion.md`). The limits above never delete a firm's books, documents or approvals.
+Books, documents, conversations, case files, approvals, people and assignments: no limit by age. So are the worker's experience and lessons (step 43): a lesson stops being used 12 months after its approval, and its row stays as the record of what the worker once suggested. They go when the firm leaves (`deletion.md`), and so do its releases of lessons and the record of what learning cost (step 44). The limits above never delete a firm's books, documents or approvals.
 
 ## Runs out by itself, at a supplier
 
