@@ -4,6 +4,27 @@
 
 My first draft, spelling fixed only: "When we have first part of self improvement platform live."
 
+## Where it stands, 25 December 2026
+
+| Question | Answer |
+| --- | --- |
+| Is it live? | **Yes, the code is.** On production since 25 December, 02:21 UTC: [Ledger Desk](https://ledger-desk-prod.mr-junaid-ca.workers.dev), commit `cd3a365` ([record](../step-40-plugins-and-the-directories/evidence/production-deploy-2026-12-25.txt)) |
+| Does it run there? | The first night reported "learning kept 5, started 3, failed 0", and three weekly runs completed. That was read from the production log by the release session; the log itself is not saved here. **"Completed" doesn't show that a lesson was proposed**: a run also completes when it has nothing to read |
+| Can a user see it? | **No.** No lesson is in use, nobody can approve one before step 44, and the question on staging shows no suggestion |
+| Does it improve the work? | **In a simulation, yes:** the right account beside 43% to 51% of made-up lines, up from none |
+| Does it need the AI? | **Not shown.** The real AI was tried on 40 made-up clients for $1.23. Counting words with plain code found as many patterns or more. The checks are what cut the wrong suggestions ([the test](evidence/value-test/README.md)) |
+| Is it worth anything to a firm? | **Not known.** No real reviewer has used it |
+
+**Still not proven or not done**
+
+- No lesson has been proposed, judged, approved or shown on staging or production. Every firm in production's nightly run is made up.
+- When a bank shortens a supplier's name, production still misses the lesson and can keep an old suggestion. The value test found this. The fix is built and measured. I chose to release it with step 44.
+- On production, one wrong answer by a reviewer still blocks a supplier's lesson for good. I changed that rule on 25 December ([version 2](../venture/product/docs/learning-rules.md)): a lesson may return after three newer months agree. It is built and measured, and goes live with step 44 too. The gain was 3 points where the mark asked for 4, so it counts as unclear; by month 9 it was 7 points.
+- Codex has not read the code since its fixes.
+- The privacy notice and the live privacy page don't mention learning. That must change before a real firm's first month.
+- Whether a leaving firm's copy includes its lessons is not decided, and a lesson's approval is not in the owner's activity log.
+- **For step 44:** build counting as a tool the AI uses (my choice below), decide whether a lesson that comes back needs a second approval (today it doesn't), and ask a person to correct a test case when a supplier moves account.
+
 ## Things that could go wrong
 
 *(The fears are Claude's suggestions, which I accepted with "agree" on 24 December 2026, before the build. The right column is written by Claude from the review: a second Claude that had not seen the build, not Codex.)*
@@ -34,9 +55,9 @@ Missed: questions 3, 4 and 10, all Domain 4, Building Universal AI Applications 
 
 **What it can't do yet**
 
-- **Learning has not been seen working on staging.** The code is there since 24 December 2026 ([release](evidence/staging/release-2026-12-24.txt)) and an ordinary made-up month still passes, but no experience job, dream or suggestion has been watched there. It is not on production.
+- **No lesson has been seen working on a server.** The code is on staging since 24 December 2026 ([release](evidence/staging/release-2026-12-24.txt)) and on production since 25 December, where only the nightly keeping of months and the start of the weekly runs were reported.
 - No one can approve a lesson yet. The database has the approval, but only for a role that no login of ours holds, because nothing yet proves that the reviewer said yes. Step 44 must add the page that records it. There is no page to write a held-out case either. A client with no held-out cases gets no lessons.
-- Haiku (proposing) and Sonnet (judging) are registered, so once this is released, dreams start by themselves every week. A model is asked only for a client with three months of answers, so today that costs nothing.
+- Haiku (proposing) and Sonnet (judging) are registered, so dreams start by themselves every week. A model is asked only for a client with three finished months.
 - A model is paid once for one piece of work. If its answer is lost, or it gives none, that work waits a week.
 - Only moving a line out of a holding account counts as an answer. What a person types in chat does not.
 - A lesson the judge refused can be proposed again with one more month or fewer words, and nobody is told it was refused before. The approval page of step 44 should show that.
@@ -104,15 +125,87 @@ One more florist proposal was refused by our code before the gate. The dream lef
 | 10. Dreams came before the rules' commit, and Claude's picks before mine | **Can't be repaired.** Both are written down where they happened |
 
 - **Guards broken on purpose:** 65 of 65 noticed by a test. The first time it was 32 of 35.
-- **Tests, in the cloud:** together with steps 40 and 42, all 2,949 pass (959 on a real test database, 1,990 in the Workers runtime), and so do the 30 architecture checks. The failures on my Mac came from its load and one missing install, not from the code.
+- **Tests, in the cloud:** together with steps 40 and 42, all 2,949 pass (959 on a real test database, 1,990 in the Workers runtime), and so do the 30 architecture checks. After the two changes of 25 December: 970 and 2,000, all passing. The failures on my Mac came from its load and one missing install, not from the code.
+
+## The step's checklist
+
+| Item | Result |
+| --- | --- |
+| Work committed, no secrets, no personal or customer data | Yes; the privacy check ran before each commit |
+| Experience for every finished assignment, through the privacy step, with experience and memory in the planted-details tests | Yes (`test/learning/learning.node.ts`) |
+| Memory in Neon with pgvector, with its months and its client | Yes |
+| Dreaming is a Workflow and writes only candidates; memory unchanged by a dream | Yes, tested and seen in run 5 |
+| `learning-rules.md` committed before the first dream | **No.** A trial and two runs came first. It can't be repaired |
+| Held-out cases, code checks first, a judge that isn't the author | Yes. The step's Promptfoo gate runs as our own code instead |
+| One client's lesson never reaches another | Yes, tested and seen in run 5 |
+| Main decision is mine, made before my AI argued | **Not in that order.** I accepted Claude's suggestion |
+| Practice score | Yes, 7 of 10 |
+| Reflection in my own words | Picked by me from Claude's options |
+| Tag | Not done yet |
+
+Also not built: a recurring way of working drafted as a document for the expert to approve (`venture/ksor/`).
+
+## Self-grade against the rubric
+
+*(Graded by Claude, 25 December 2026, after the value test.)*
+
+| Part | Grade | Why |
+| --- | --- | --- |
+| Real evidence | 1 of 2 | Every run is saved, bad ones included, but all on made-up firms, and no lesson has been seen on a server |
+| Builds what the step asks | 1.5 of 2 | The whole path exists. Nobody can approve a lesson or write a test case in the product, and no draft goes to the expert |
+| Tested and measured | 2 of 2 | 2,949 tests, 65 broken guards noticed, and a value test with its marks set first, whose failures are kept |
+| Honest reasoning | 0.5 of 1 | The failures are stated. The rules came after the first dream, and the main decision was Claude's suggestion first |
+| Safety, isolation, privacy and spend | 1.5 of 2 | No leak found in two reviews. $0.158 for this step's learning runs and $1.23 for the value test. The old-suggestion fault is fixed but not released, and the privacy notice doesn't mention learning |
+| Notes in my own words | 0.5 of 1 | My lines are in, picked from options and not written from nothing |
+| **Total** | **7 of 10** | **Just at the pass mark** |
+
+Codex gave 5 of 10 on the code before its fixes. It has not graded it since.
+
+## What I would do differently
+
+*(Claude's list for me to change.)*
+
+- Commit the rules before any model runs.
+- Test the plain rule first. It costs nothing, and it says in a minute whether the AI is needed.
+- Build the page where a reviewer says yes before the weekly run, so that somebody can use what the worker learned.
+
+## Closing interview, 25 December 2026
+
+*Drafted by Claude, confirmed by me ("yes, reviewed all").* No real firm has used this, so each answer is a belief.
+
+1. *The problem?* The worker prepares month 12 as if it were month 1. A reviewer who has already said where a supplier belongs is asked again the next month.
+   Claude's pushback: we have never watched a reviewer do this. It may take ten seconds and annoy nobody.
+2. *Who has it?* The bookkeeper or reviewer who answers the same question each month. The firm's owner pays for their time.
+   Claude's pushback: QuickBooks already sorts repeating bank lines with rules. The person with this problem may have solved it there.
+3. *Why me?* I chose that the worker may suggest and never file, that only a reviewer's own answers teach it, and that a lesson stays with its client. A firm can check each suggestion against the months behind it.
+   Claude's pushback: those rules make it safe, not wanted. Plain counting matched the AI, so "it learns with AI" is no reason to buy.
+4. *What don't I know yet?* Whether one client's lines repeat enough to matter, how messy real bank lines are, and whether a reviewer would write test cases for it.
+   Claude's pushback: about 14 cases and 13 to 15 approvals for each client is work we add before we save any. I would guess no reviewer does it.
+5. *What scares me?* A reviewer's mistake becomes a lesson, a supplier plants an instruction in a line, or an old lesson stays after the facts change.
+   Claude's pushback: the third one is real today. The test found old suggestions staying when a bank shortens the name.
+
+*After I confirmed these, the fault in answer 5 was fixed in the code (not released yet), and the real AI was tried: it did not beat counting either.*
+
+**What we agree on**
+
+1. The worker suggests, and a person decides.
+2. The checks and the approval are the valuable part so far.
+3. The AI that proposes lessons has to beat plain counting, or go.
+4. Nobody can use this before step 44's page.
+5. We don't sell learning until a reviewer has used it on real months.
+
+**The three biggest unknowns:** whether real lines repeat enough, whether a reviewer trusts a suggestion or clicks yes without looking, and whether it saves any review time.
 
 ## Reflection
 
-- What I learned:
-- What was hard, and how I got past it:
-- What I will learn next:
+- What I learned: Learning is easy to add and hard to prove useful. Test the plain rule before building the clever one.
+- What was hard, and how I got past it: Knowing if it was real value. I asked for a test against a plain rule.
+- What I will learn next: By 5 January 2027 I will watch 1 reviewer sort 20 bank lines and count the repeats.
+
+*(Picked by me from Claude's options, 25 December 2026.)*
 
 ## Assumed by Claude
 
 - The letters in "quiz for 43" are my answers to this step's ten practice questions, given before I opened the key.
-- "Today that costs nothing" rests on no real client having a finished month yet.
+- The nightly run's figures are the release session's report of the production log.
+- The grade is Claude's. Codex has not graded the value test or the fix.

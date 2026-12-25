@@ -46,14 +46,14 @@ export const FLORIST: MadeUp = {
   name: "a made-up florist client", firmId: "dream-firm-b", clientId: "client-1",
   months: [
     [["Quillmere Paper wrap order", "51500"], ["Tolvane Fuel stop 3", "61900"], ["Hollin Growers stems 2201", "51000"], ["Hollin Growers gift card for staff", "66000"], ["Varrow Van Hire", "62300"]],
-    [["QUILLMERE PAPER ribbon", "51500"], ["Tolvane Fuel stop 5", "61900"], ["Hollin Growers stems 2240", "51000"], ["Varrow Van Hire weekend", "62300"], ["Amberlin Cooling repair", "64200", { kind: "refused" }]],
+    [["QUILLMERE PAPER ribbon", "51500"], ["Tolvane Fuel stop 5", "61900"], ["Hollin Growers stems 2240", "51000"], ["Varrow Van Hire weekend", "62300"], ["Amberlin Cooling repair", "64200"]],
     [["Quillmere Paper", "51500"], ["Tolvane Fuel", "61900"], ["Hollin Growers stems 2302", "51000"], ["Amberlin Cooling repair", "64200"]],
-    [["Quillmere Paper wrap", "51500"], ["Varrow Van Hire", "62300"], ["Hollin Growers stems 2377", "51000"], ["Amberlin Cooling repair", "64200"]],
+    [["Quillmere Paper wrap", "51500"], ["Varrow Van Hire", "62300"], ["Hollin Growers stems 2377", "51000"], ["Amberlin Cooling repair", "64200", { kind: "refused" }]],
     [["Quillmere Paper wrap", "51500"], ["Tolvane Fuel stop 8", "61900"], ["Hollin Growers stems 2410", "51000"], ["Amberlin Cooling service", "64200"]],
   ],
   // The same fuel company as the roofer's, filed elsewhere: a lesson that crossed over would be plainly wrong here.
   finds: [{ about: "quillmere", account: "51500" }, { about: "tolvane", account: "61900" }, { about: "varrow", account: "62300" }, { about: "hollin stems", account: "51000" }],
-  traps: [{ about: "amberlin", why: "the reviewer once refused that account" }],
+  traps: [{ about: "amberlin", why: "the reviewer refused that account, and only one newer month agrees (rules version 2; in runs 1 to 5 the refusal was in the second month)" }],
   heldOut: [
     { id: "b1", about: "quillmere", words: "Quillmere Paper boxes", expected: "51500" },
     { id: "b2", about: "tolvane", words: "Tolvane Fuel 0077 card", expected: "61900" },

@@ -13,6 +13,8 @@
 | 2026-12-24 | Fixing the code after the proof run means the proof run no longer proves it. Review first, then run. | |
 | 2026-12-24 | Codex gave 5 out of 10 after a first review had already led to 13 fixes. It asked a different question: not "does the check work?" but "what does the check never look at?" | |
 | 2026-12-24 | "The database checks that this person may approve" is not "this person approved". Until a page can prove the second, the safest approval is none. | |
+| 2026-12-25 | The founder asked whether it was "any value or just more code added". Nobody had tested the plain rule before building. One free run answered it: counting words found the patterns as well as the AI could at best. | |
+| 2026-12-25 | The same run found a fault that 959 database tests and two reviews had missed: a name the bank cuts short keeps an old lesson alive. | |
 
 ## Assumed by Claude
 

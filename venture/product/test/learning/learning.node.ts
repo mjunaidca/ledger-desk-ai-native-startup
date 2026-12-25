@@ -2,13 +2,13 @@
 // (docs/learning-rules.md). Every model here is a recorded answer. Made-up firms only.
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { testEmbedder } from "../../src/search/embed";
-import { runDream, type DreamDeps } from "../../src/learning/dream";
+import { runDream, type DreamDeps, type Item, weigh } from "../../src/learning/dream";
 import { recordExperience } from "../../src/learning/experience";
 import { runGate, type GateDeps } from "../../src/learning/gate";
 import { approveLesson, revokeLesson } from "../../src/learning/approve";
 import { findLessons, suggest } from "../../src/learning/memory";
 import { learnThisWeek, waitingForGate } from "../../src/learning/week";
-import { wordsOf } from "../../src/learning/words";
+import { matches, wordsOf } from "../../src/learning/words";
 import { PLANTED, stoppedClean, testClean } from "../privacy/kit";
 import { A, A2, addCase, B, facts, keep, MONTHS, printOf, said, type World, world } from "./kit";
 
@@ -346,6 +346,67 @@ describe("memory: only what passed and a reviewer of that client approved", () =
     await learnt();
     await keep(w, A, facts(A, MONTHS[4], [said("Tolvane Fuel", "61000")]));
     expect(await lessons()).toEqual([]);
+  });
+  it("a name the bank cut short still gets its suggestion, and one that is only alike does not", async () => {
+    await learnt();
+    expect(suggest(await lessons(A, "TOLVANE FUEL"), "TOLVANE FUEL")?.account).toBe("52000");
+    for (const words of ["CARD 4410 TOLVA FUEL MESA AZ", "Tolvanes Fuel"]) expect(suggest(await lessons(A, words), words)?.account, words).toBe("52000");
+    // A cut to three letters, both words cut, or another name: none of them names the supplier for certain.
+    for (const words of ["TOL FUEL", "TOLVA FUELS", "Tolverane Fuel", "Fuel surcharge"]) expect(suggest(await lessons(A, words), words), words).toBeNull();
+  });
+  it("an opposite answer about a name the bank cut short stops the lesson", async () => {
+    await learnt();
+    await keep(w, A, facts(A, MONTHS[4], [said("TOLVA FUEL MESA AZ", "61000")]));
+    expect(await lessons()).toEqual([]);
+  });
+  it("months with the name cut short count as evidence", async () => {
+    for (const [i, words] of ["Tolvane Fuel", "TOLVA FUEL", "TOLVANE FUEL 22"].entries()) await keep(w, A, facts(A, MONTHS[i]!, [said(words, "52000")]));
+    expect((await dream()).candidates).toHaveLength(1);
+  });
+  it("the code and the database agree on names cut short", async () => {
+    for (const [words, match] of [["TOLVA FUEL", ["tolvane", "fuel"]], ["TOLVA FUELS", ["tolvane", "fuel"]], ["TOL FUEL", ["tolvane", "fuel"]], ["Tolvane", ["tolv"]], ["Unit 14421 storage", ["1442", "storage"]], ["Orrin Vale", ["orri", "vale"]], ["[PRIVATE_PERSON] fuel", ["pers", "fuel"]], ["x_y Tolv%", ["tolvane", "x"]], ["", ["fuel"]]] as Array<[string, string[]]>) {
+      const [r] = await w.q("SELECT lesson_matches($1, $2::text[]) AS yes", [words, match]);
+      expect(r!.yes, `${words} / ${match.join(" ")}`).toBe(matches(words, match));
+    }
+  });
+  it("rules version 2: a stopped lesson comes back after three newer months agree, and not after two", async () => {
+    await learnt();
+    const later = ["2026-09", "2026-10", "2026-11", "2026-12"];
+    await keep(w, A, facts(A, later[0]!, [said("Tolvane Fuel", "61000")]));
+    for (const m of later.slice(1, 3)) await keep(w, A, facts(A, m, [said("Tolvane Fuel", "52000")]));
+    expect(await lessons()).toEqual([]);
+    await keep(w, A, facts(A, later[3]!, [said("Tolvane Fuel", "52000")]));
+    expect(await lessons()).toHaveLength(1);
+  });
+  it("rules version 2: a supplier that moved can be learned again from its three newest months only", async () => {
+    await fuelMonths();
+    for (const m of ["2026-09", "2026-10"]) await keep(w, A, facts(A, m, [said("Tolvane Fuel", "61000")]));
+    const moved = proposes({ match: ["tolvane", "fuel"], account: "61000" });
+    expect((await dream(A, moved, "dream-a")).candidates).toEqual([]);
+    await keep(w, A, facts(A, "2026-11", [said("Tolvane Fuel", "61000")]));
+    expect((await dream(A, moved, "dream-b")).candidates).toHaveLength(1);
+    const [c] = await w.q("SELECT evidence_jobs, lesson FROM lesson_candidates WHERE dream_id = 'dream-b'");
+    expect(c!.evidence_jobs).toHaveLength(3);
+    expect(c!.lesson).not.toContain("2026-06");
+    // The old account is not a lesson any more.
+    expect((await dream(A, undefined, "dream-c")).candidates).toEqual([]);
+  });
+  it("rules version 2: a month with both answers, or a refusal, starts the count again, in code and in the database", async () => {
+    await fuelMonths();
+    await keep(w, A, facts(A, "2026-09", [said("Tolvane Fuel", "52000", { kind: "refused" })]));
+    await keep(w, A, facts(A, "2026-10", [said("Tolvane Fuel", "52000"), said("Tolvane Fuel 2", "61000")]));
+    for (const m of ["2026-11", "2026-12"]) await keep(w, A, facts(A, m, [said("Tolvane Fuel", "52000")]));
+    const both = async () => {
+      const items = (await w.q("SELECT i.job_id AS job, e.month, i.words, i.to_account AS account, i.kind FROM experience_items i JOIN experience e USING (firm_id, client_id, job_id)")) as unknown as Item[];
+      const code = weigh(items, ["tolvane", "fuel"], "52000");
+      const [d] = await w.q("SELECT lesson_jobs('{fuel,tolvane}', '52000') AS jobs, lesson_contradicted('{fuel,tolvane}', '52000') AS stopped");
+      return { code, stopped: d!.stopped, jobs: d!.jobs as string[] };
+    };
+    const two = await both();
+    expect([two.code, two.stopped, two.jobs.length]).toEqual([{ why: "opposite" }, true, 2]);
+    await keep(w, A, facts(A, "2027-01", [said("Tolvane Fuel", "52000")]));
+    const three = await both();
+    expect([three.code, three.stopped]).toEqual([{ jobs: three.jobs, months: ["2026-11", "2026-12", "2027-01"] }, false]);
   });
   it("a lesson stops after its last day", async () => {
     await learnt();
