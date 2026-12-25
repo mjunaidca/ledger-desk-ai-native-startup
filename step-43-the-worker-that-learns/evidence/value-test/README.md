@@ -33,12 +33,12 @@ The founder asked for the cause to be found and fixed. By cause, on the first ru
 | Right suggestion | 50.8% | 43.0% | |
 | New supplier | 24.1% | 24.1% | Nothing to learn from |
 | Seen in fewer than three months | 15.6% | 15.1% | Our rule of three |
-| One slip by the reviewer blocks the lesson for good | 6.6% | 6.2% | Comes from our rule "none shows the opposite". Waiting for the founder's choice |
+| One slip by the reviewer blocks the lesson for good | 6.6% | 6.2% | Came from our rule "none shows the opposite". **Changed**, see version 2 below |
 | The supplier moved for good, and old answers block the new lesson | 1.2% | 1.2% | The same rule |
 | The bank cut the name short | none | 8.6% | **Fixed** |
 | Wrong suggestion | 1.7% | 1.8% | Mostly the month an account changes |
 
-**The fix.** "LUMB" and "LUMBER" now count as one word, in the code and in the database, when another word of the lesson is there in full. It also ends the fault below, where an old suggestion stayed.
+**The first fix.** "LUMB" and "LUMBER" now count as one word, in the code and in the database, when another word of the lesson is there in full. It also ends the fault below, where an old suggestion stayed.
 
 **Measured on 400 fresh clients**, not looked at while fixing, with [the marks set first](../../../venture/product/evals/learning-value/PLAN-FIX.md) ([before](report-fresh-before-fix.json), [after](report-fresh-after-fix.json)). No model was called.
 
@@ -61,6 +61,26 @@ On staging, signed in as the firm's owner and reviewer, 25 December 2026, 03:39 
 - Each client shows one month. A lesson needs three finished months, one held-out case written by a person, and a reviewer's approval. The product has no page for the last two.
 
 So the live product behaves today exactly as it would without step 43.
+
+## Version 2 of the rule: a lesson may return
+
+The founder chose that an opposite answer stops a lesson at once, and that it can count again after three newer months agree. Measured on 400 more fresh clients, each with one extra supplier that truly has two accounts under the same words, as a trap ([marks set first](../../../venture/product/evals/learning-value/PLAN-RETURN.md); [version 1](report-return-rule-version-1.json), [version 2](report-return-rule-version-2.json)). No model was called.
+
+| | Version 1 | Version 2 | Mark |
+| --- | --- | --- | --- |
+| Tidy: right | 48.9% | 52.2% | **Unclear**: 3.3 points more, 4 were asked for |
+| Messy: right | 49.2% | 52.6% | **Unclear**: 3.4 points more |
+| Wrong, tidy and messy | 1.8% and 1.8% | 2.1% and 2.1% | Pass |
+| Old suggestions after a supplier changed account | 0 | 0 | Pass |
+| Right in month 9, tidy and messy (no mark was set) | 48.6% and 48.9% | 55.6% and 56.1% | The gain grows, because slips no longer pile up |
+
+**What it costs.** On the trap supplier, wrong suggestions went from about 6 to about 9 in 100 of its lines. That is the risk named on the card.
+
+**Counting still finds as much:** with the same new rule it was right on 54.0% and 54.4%, and wrong about twice as often (4.0% and 5.1%).
+
+**A supplier that moved for good gains almost nothing.** Its held-out case still names the old account, so the gate refuses the new lesson until a person corrects the case. Step 44's page should ask for that.
+
+The real database agreed on all 424 lines of the four clients checked there.
 
 ## The first run's scores
 

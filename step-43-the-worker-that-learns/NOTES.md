@@ -19,7 +19,7 @@ My first draft, spelling fixed only: "When we have first part of self improvemen
 
 - No lesson has been proposed, judged, approved or shown on staging or production. Every firm in production's nightly run is made up.
 - When a bank shortens a supplier's name, production still misses the lesson and can keep an old suggestion. The value test found this. It is fixed on a branch and measured, not released.
-- One wrong answer by a reviewer blocks a supplier's lesson for good. That comes from my rule, and I have not decided yet whether to change it.
+- On production, one wrong answer by a reviewer still blocks a supplier's lesson for good. I changed that rule on 25 December ([version 2](../venture/product/docs/learning-rules.md)): a lesson may return after three newer months agree. It is built and measured on the same branch. The gain was 3 points where the mark asked for 4, so it counts as unclear; by month 9 it was 7 points.
 - Codex has not read the code since its fixes.
 - The privacy notice and the live privacy page don't mention learning. That must change before a real firm's first month.
 - Whether a leaving firm's copy includes its lessons is not decided, and a lesson's approval is not in the owner's activity log.
@@ -124,7 +124,7 @@ One more florist proposal was refused by our code before the gate. The dream lef
 | 10. Dreams came before the rules' commit, and Claude's picks before mine | **Can't be repaired.** Both are written down where they happened |
 
 - **Guards broken on purpose:** 65 of 65 noticed by a test. The first time it was 32 of 35.
-- **Tests, in the cloud:** together with steps 40 and 42, all 2,949 pass (959 on a real test database, 1,990 in the Workers runtime), and so do the 30 architecture checks. After the fix of 25 December: 967 and 2,000. The failures on my Mac came from its load and one missing install, not from the code.
+- **Tests, in the cloud:** together with steps 40 and 42, all 2,949 pass (959 on a real test database, 1,990 in the Workers runtime), and so do the 30 architecture checks. After the two changes of 25 December: 970 and 2,000, all passing. The failures on my Mac came from its load and one missing install, not from the code.
 
 ## The step's checklist
 

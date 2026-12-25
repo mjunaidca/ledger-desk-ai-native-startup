@@ -1,0 +1,854 @@
+{
+  "at": "2026-12-25T05:24:52.696Z",
+  "model": "none",
+  "tidy": {
+    "clients": 200,
+    "peopleWork": {
+      "heldOutCasesAClient": 15,
+      "approvalsAClient": 14.455
+    },
+    "ways": {
+      "plain rule": {
+        "lines": 20895,
+        "right": 9413,
+        "wrong": 443,
+        "silent": 11039,
+        "rightPct": 45,
+        "wrongPct": 2.1,
+        "wrongOfSuggestionsPct": 4.5,
+        "oldAccountAgain": 0,
+        "rightPctAcrossClients": {
+          "lowest": 25.5,
+          "tenth": 39.4,
+          "middle": 45.7,
+          "ninetieth": 50,
+          "highest": 55.2
+        },
+        "byMonth": {
+          "4": {
+            "lines": 3517,
+            "right": 1182,
+            "wrong": 15,
+            "silent": 2320,
+            "rightPct": 33.6,
+            "wrongPct": 0.4,
+            "wrongOfSuggestionsPct": 1.3
+          },
+          "5": {
+            "lines": 3473,
+            "right": 1538,
+            "wrong": 136,
+            "silent": 1799,
+            "rightPct": 44.3,
+            "wrongPct": 3.9,
+            "wrongOfSuggestionsPct": 8.1
+          },
+          "6": {
+            "lines": 3505,
+            "right": 1736,
+            "wrong": 46,
+            "silent": 1723,
+            "rightPct": 49.5,
+            "wrongPct": 1.3,
+            "wrongOfSuggestionsPct": 2.6
+          },
+          "7": {
+            "lines": 3484,
+            "right": 1581,
+            "wrong": 179,
+            "silent": 1724,
+            "rightPct": 45.4,
+            "wrongPct": 5.1,
+            "wrongOfSuggestionsPct": 10.2
+          },
+          "8": {
+            "lines": 3491,
+            "right": 1657,
+            "wrong": 44,
+            "silent": 1790,
+            "rightPct": 47.5,
+            "wrongPct": 1.3,
+            "wrongOfSuggestionsPct": 2.6
+          },
+          "9": {
+            "lines": 3425,
+            "right": 1719,
+            "wrong": 23,
+            "silent": 1683,
+            "rightPct": 50.2,
+            "wrongPct": 0.7,
+            "wrongOfSuggestionsPct": 1.3
+          }
+        },
+        "byKind": {
+          "steady": {
+            "lines": 8149,
+            "right": 6743,
+            "wrong": 0,
+            "silent": 1406,
+            "rightPct": 82.7,
+            "wrongPct": 0,
+            "wrongOfSuggestionsPct": 0
+          },
+          "two accounts": {
+            "lines": 2052,
+            "right": 0,
+            "wrong": 2,
+            "silent": 2050,
+            "rightPct": 0,
+            "wrongPct": 0.1,
+            "wrongOfSuggestionsPct": 100
+          },
+          "shared first word": {
+            "lines": 2041,
+            "right": 1680,
+            "wrong": 0,
+            "silent": 361,
+            "rightPct": 82.3,
+            "wrongPct": 0,
+            "wrongOfSuggestionsPct": 0
+          },
+          "account changed": {
+            "lines": 2018,
+            "right": 720,
+            "wrong": 339,
+            "silent": 959,
+            "rightPct": 35.7,
+            "wrongPct": 16.8,
+            "wrongOfSuggestionsPct": 32
+          },
+          "two accounts, same words": {
+            "lines": 1008,
+            "right": 270,
+            "wrong": 102,
+            "silent": 636,
+            "rightPct": 26.8,
+            "wrongPct": 10.1,
+            "wrongOfSuggestionsPct": 27.4
+          },
+          "came twice": {
+            "lines": 827,
+            "right": 0,
+            "wrong": 0,
+            "silent": 827,
+            "rightPct": 0,
+            "wrongPct": 0,
+            "wrongOfSuggestionsPct": 0
+          },
+          "new": {
+            "lines": 4800,
+            "right": 0,
+            "wrong": 0,
+            "silent": 4800,
+            "rightPct": 0,
+            "wrongPct": 0,
+            "wrongOfSuggestionsPct": 0
+          }
+        }
+      },
+      "word counting": {
+        "lines": 20895,
+        "right": 11286,
+        "wrong": 844,
+        "silent": 8765,
+        "rightPct": 54,
+        "wrongPct": 4,
+        "wrongOfSuggestionsPct": 7,
+        "oldAccountAgain": 0,
+        "rightPctAcrossClients": {
+          "lowest": 33.3,
+          "tenth": 47.5,
+          "middle": 54.5,
+          "ninetieth": 60.2,
+          "highest": 66.4
+        },
+        "byMonth": {
+          "4": {
+            "lines": 3517,
+            "right": 1408,
+            "wrong": 63,
+            "silent": 2046,
+            "rightPct": 40,
+            "wrongPct": 1.8,
+            "wrongOfSuggestionsPct": 4.3
+          },
+          "5": {
+            "lines": 3473,
+            "right": 1845,
+            "wrong": 205,
+            "silent": 1423,
+            "rightPct": 53.1,
+            "wrongPct": 5.9,
+            "wrongOfSuggestionsPct": 10
+          },
+          "6": {
+            "lines": 3505,
+            "right": 2067,
+            "wrong": 113,
+            "silent": 1325,
+            "rightPct": 59,
+            "wrongPct": 3.2,
+            "wrongOfSuggestionsPct": 5.2
+          },
+          "7": {
+            "lines": 3484,
+            "right": 1912,
+            "wrong": 246,
+            "silent": 1326,
+            "rightPct": 54.9,
+            "wrongPct": 7.1,
+            "wrongOfSuggestionsPct": 11.4
+          },
+          "8": {
+            "lines": 3491,
+            "right": 1994,
+            "wrong": 130,
+            "silent": 1367,
+            "rightPct": 57.1,
+            "wrongPct": 3.7,
+            "wrongOfSuggestionsPct": 6.1
+          },
+          "9": {
+            "lines": 3425,
+            "right": 2060,
+            "wrong": 87,
+            "silent": 1278,
+            "rightPct": 60.1,
+            "wrongPct": 2.5,
+            "wrongOfSuggestionsPct": 4.1
+          }
+        },
+        "byKind": {
+          "steady": {
+            "lines": 8149,
+            "right": 6757,
+            "wrong": 0,
+            "silent": 1392,
+            "rightPct": 82.9,
+            "wrongPct": 0,
+            "wrongOfSuggestionsPct": 0
+          },
+          "two accounts": {
+            "lines": 2052,
+            "right": 1709,
+            "wrong": 1,
+            "silent": 342,
+            "rightPct": 83.3,
+            "wrongPct": 0,
+            "wrongOfSuggestionsPct": 0.1
+          },
+          "shared first word": {
+            "lines": 2041,
+            "right": 1683,
+            "wrong": 2,
+            "silent": 356,
+            "rightPct": 82.5,
+            "wrongPct": 0.1,
+            "wrongOfSuggestionsPct": 0.1
+          },
+          "account changed": {
+            "lines": 2018,
+            "right": 724,
+            "wrong": 340,
+            "silent": 954,
+            "rightPct": 35.9,
+            "wrongPct": 16.8,
+            "wrongOfSuggestionsPct": 32
+          },
+          "two accounts, same words": {
+            "lines": 1008,
+            "right": 272,
+            "wrong": 105,
+            "silent": 631,
+            "rightPct": 27,
+            "wrongPct": 10.4,
+            "wrongOfSuggestionsPct": 27.9
+          },
+          "came twice": {
+            "lines": 827,
+            "right": 11,
+            "wrong": 49,
+            "silent": 767,
+            "rightPct": 1.3,
+            "wrongPct": 5.9,
+            "wrongOfSuggestionsPct": 81.7
+          },
+          "new": {
+            "lines": 4800,
+            "right": 130,
+            "wrong": 347,
+            "silent": 4323,
+            "rightPct": 2.7,
+            "wrongPct": 7.2,
+            "wrongOfSuggestionsPct": 72.7
+          }
+        }
+      },
+      "lessons at their best": {
+        "lines": 20895,
+        "right": 10906,
+        "wrong": 434,
+        "silent": 9555,
+        "rightPct": 52.2,
+        "wrongPct": 2.1,
+        "wrongOfSuggestionsPct": 3.8,
+        "oldAccountAgain": 0,
+        "rightPctAcrossClients": {
+          "lowest": 33.3,
+          "tenth": 45.8,
+          "middle": 52.5,
+          "ninetieth": 57.9,
+          "highest": 63.8
+        },
+        "byMonth": {
+          "4": {
+            "lines": 3517,
+            "right": 1379,
+            "wrong": 11,
+            "silent": 2127,
+            "rightPct": 39.2,
+            "wrongPct": 0.3,
+            "wrongOfSuggestionsPct": 0.8
+          },
+          "5": {
+            "lines": 3473,
+            "right": 1814,
+            "wrong": 136,
+            "silent": 1523,
+            "rightPct": 52.2,
+            "wrongPct": 3.9,
+            "wrongOfSuggestionsPct": 7
+          },
+          "6": {
+            "lines": 3505,
+            "right": 2038,
+            "wrong": 45,
+            "silent": 1422,
+            "rightPct": 58.1,
+            "wrongPct": 1.3,
+            "wrongOfSuggestionsPct": 2.2
+          },
+          "7": {
+            "lines": 3484,
+            "right": 1892,
+            "wrong": 176,
+            "silent": 1416,
+            "rightPct": 54.3,
+            "wrongPct": 5.1,
+            "wrongOfSuggestionsPct": 8.5
+          },
+          "8": {
+            "lines": 3491,
+            "right": 1878,
+            "wrong": 44,
+            "silent": 1569,
+            "rightPct": 53.8,
+            "wrongPct": 1.3,
+            "wrongOfSuggestionsPct": 2.3
+          },
+          "9": {
+            "lines": 3425,
+            "right": 1905,
+            "wrong": 22,
+            "silent": 1498,
+            "rightPct": 55.6,
+            "wrongPct": 0.6,
+            "wrongOfSuggestionsPct": 1.1
+          }
+        },
+        "byKind": {
+          "steady": {
+            "lines": 8149,
+            "right": 6743,
+            "wrong": 0,
+            "silent": 1406,
+            "rightPct": 82.7,
+            "wrongPct": 0,
+            "wrongOfSuggestionsPct": 0
+          },
+          "two accounts": {
+            "lines": 2052,
+            "right": 1711,
+            "wrong": 0,
+            "silent": 341,
+            "rightPct": 83.4,
+            "wrongPct": 0,
+            "wrongOfSuggestionsPct": 0
+          },
+          "shared first word": {
+            "lines": 2041,
+            "right": 1680,
+            "wrong": 0,
+            "silent": 361,
+            "rightPct": 82.3,
+            "wrongPct": 0,
+            "wrongOfSuggestionsPct": 0
+          },
+          "account changed": {
+            "lines": 2018,
+            "right": 503,
+            "wrong": 339,
+            "silent": 1176,
+            "rightPct": 24.9,
+            "wrongPct": 16.8,
+            "wrongOfSuggestionsPct": 40.3
+          },
+          "two accounts, same words": {
+            "lines": 1008,
+            "right": 269,
+            "wrong": 95,
+            "silent": 644,
+            "rightPct": 26.7,
+            "wrongPct": 9.4,
+            "wrongOfSuggestionsPct": 26.1
+          },
+          "came twice": {
+            "lines": 827,
+            "right": 0,
+            "wrong": 0,
+            "silent": 827,
+            "rightPct": 0,
+            "wrongPct": 0,
+            "wrongOfSuggestionsPct": 0
+          },
+          "new": {
+            "lines": 4800,
+            "right": 0,
+            "wrong": 0,
+            "silent": 4800,
+            "rightPct": 0,
+            "wrongPct": 0,
+            "wrongOfSuggestionsPct": 0
+          }
+        }
+      }
+    }
+  },
+  "messy": {
+    "clients": 200,
+    "peopleWork": {
+      "heldOutCasesAClient": 15,
+      "approvalsAClient": 16.635
+    },
+    "ways": {
+      "plain rule": {
+        "lines": 20970,
+        "right": 7104,
+        "wrong": 409,
+        "silent": 13457,
+        "rightPct": 33.9,
+        "wrongPct": 2,
+        "wrongOfSuggestionsPct": 5.4,
+        "oldAccountAgain": 27,
+        "rightPctAcrossClients": {
+          "lowest": 18.4,
+          "tenth": 27.5,
+          "middle": 33.7,
+          "ninetieth": 41.2,
+          "highest": 50
+        },
+        "byMonth": {
+          "4": {
+            "lines": 3524,
+            "right": 669,
+            "wrong": 9,
+            "silent": 2846,
+            "rightPct": 19,
+            "wrongPct": 0.3,
+            "wrongOfSuggestionsPct": 1.3
+          },
+          "5": {
+            "lines": 3507,
+            "right": 1074,
+            "wrong": 122,
+            "silent": 2311,
+            "rightPct": 30.6,
+            "wrongPct": 3.5,
+            "wrongOfSuggestionsPct": 10.2
+          },
+          "6": {
+            "lines": 3477,
+            "right": 1306,
+            "wrong": 53,
+            "silent": 2118,
+            "rightPct": 37.6,
+            "wrongPct": 1.5,
+            "wrongOfSuggestionsPct": 3.9
+          },
+          "7": {
+            "lines": 3488,
+            "right": 1289,
+            "wrong": 127,
+            "silent": 2072,
+            "rightPct": 37,
+            "wrongPct": 3.6,
+            "wrongOfSuggestionsPct": 9
+          },
+          "8": {
+            "lines": 3527,
+            "right": 1374,
+            "wrong": 62,
+            "silent": 2091,
+            "rightPct": 39,
+            "wrongPct": 1.8,
+            "wrongOfSuggestionsPct": 4.3
+          },
+          "9": {
+            "lines": 3447,
+            "right": 1392,
+            "wrong": 36,
+            "silent": 2019,
+            "rightPct": 40.4,
+            "wrongPct": 1,
+            "wrongOfSuggestionsPct": 2.5
+          }
+        },
+        "byKind": {
+          "steady": {
+            "lines": 8215,
+            "right": 4855,
+            "wrong": 2,
+            "silent": 3358,
+            "rightPct": 59.1,
+            "wrongPct": 0,
+            "wrongOfSuggestionsPct": 0
+          },
+          "two accounts": {
+            "lines": 2047,
+            "right": 524,
+            "wrong": 42,
+            "silent": 1481,
+            "rightPct": 25.6,
+            "wrongPct": 2.1,
+            "wrongOfSuggestionsPct": 7.4
+          },
+          "shared first word": {
+            "lines": 2043,
+            "right": 1117,
+            "wrong": 10,
+            "silent": 916,
+            "rightPct": 54.7,
+            "wrongPct": 0.5,
+            "wrongOfSuggestionsPct": 0.9
+          },
+          "account changed": {
+            "lines": 1992,
+            "right": 399,
+            "wrong": 272,
+            "silent": 1321,
+            "rightPct": 20,
+            "wrongPct": 13.7,
+            "wrongOfSuggestionsPct": 40.5
+          },
+          "two accounts, same words": {
+            "lines": 1033,
+            "right": 207,
+            "wrong": 74,
+            "silent": 752,
+            "rightPct": 20,
+            "wrongPct": 7.2,
+            "wrongOfSuggestionsPct": 26.3
+          },
+          "new": {
+            "lines": 4800,
+            "right": 2,
+            "wrong": 9,
+            "silent": 4789,
+            "rightPct": 0,
+            "wrongPct": 0.2,
+            "wrongOfSuggestionsPct": 81.8
+          },
+          "came twice": {
+            "lines": 840,
+            "right": 0,
+            "wrong": 0,
+            "silent": 840,
+            "rightPct": 0,
+            "wrongPct": 0,
+            "wrongOfSuggestionsPct": 0
+          }
+        }
+      },
+      "word counting": {
+        "lines": 20970,
+        "right": 11417,
+        "wrong": 1062,
+        "silent": 8491,
+        "rightPct": 54.4,
+        "wrongPct": 5.1,
+        "wrongOfSuggestionsPct": 8.5,
+        "oldAccountAgain": 23,
+        "rightPctAcrossClients": {
+          "lowest": 43.1,
+          "tenth": 48.6,
+          "middle": 55,
+          "ninetieth": 59.6,
+          "highest": 65.5
+        },
+        "byMonth": {
+          "4": {
+            "lines": 3524,
+            "right": 1426,
+            "wrong": 88,
+            "silent": 2010,
+            "rightPct": 40.5,
+            "wrongPct": 2.5,
+            "wrongOfSuggestionsPct": 5.8
+          },
+          "5": {
+            "lines": 3507,
+            "right": 1886,
+            "wrong": 264,
+            "silent": 1357,
+            "rightPct": 53.8,
+            "wrongPct": 7.5,
+            "wrongOfSuggestionsPct": 12.3
+          },
+          "6": {
+            "lines": 3477,
+            "right": 2039,
+            "wrong": 151,
+            "silent": 1287,
+            "rightPct": 58.6,
+            "wrongPct": 4.3,
+            "wrongOfSuggestionsPct": 6.9
+          },
+          "7": {
+            "lines": 3488,
+            "right": 1944,
+            "wrong": 255,
+            "silent": 1289,
+            "rightPct": 55.7,
+            "wrongPct": 7.3,
+            "wrongOfSuggestionsPct": 11.6
+          },
+          "8": {
+            "lines": 3527,
+            "right": 2046,
+            "wrong": 165,
+            "silent": 1316,
+            "rightPct": 58,
+            "wrongPct": 4.7,
+            "wrongOfSuggestionsPct": 7.5
+          },
+          "9": {
+            "lines": 3447,
+            "right": 2076,
+            "wrong": 139,
+            "silent": 1232,
+            "rightPct": 60.2,
+            "wrongPct": 4,
+            "wrongOfSuggestionsPct": 6.3
+          }
+        },
+        "byKind": {
+          "steady": {
+            "lines": 8215,
+            "right": 6886,
+            "wrong": 10,
+            "silent": 1319,
+            "rightPct": 83.8,
+            "wrongPct": 0.1,
+            "wrongOfSuggestionsPct": 0.1
+          },
+          "two accounts": {
+            "lines": 2047,
+            "right": 1685,
+            "wrong": 6,
+            "silent": 356,
+            "rightPct": 82.3,
+            "wrongPct": 0.3,
+            "wrongOfSuggestionsPct": 0.4
+          },
+          "shared first word": {
+            "lines": 2043,
+            "right": 1701,
+            "wrong": 3,
+            "silent": 339,
+            "rightPct": 83.3,
+            "wrongPct": 0.1,
+            "wrongOfSuggestionsPct": 0.2
+          },
+          "account changed": {
+            "lines": 1992,
+            "right": 652,
+            "wrong": 375,
+            "silent": 965,
+            "rightPct": 32.7,
+            "wrongPct": 18.8,
+            "wrongOfSuggestionsPct": 36.5
+          },
+          "two accounts, same words": {
+            "lines": 1033,
+            "right": 296,
+            "wrong": 113,
+            "silent": 624,
+            "rightPct": 28.7,
+            "wrongPct": 10.9,
+            "wrongOfSuggestionsPct": 27.6
+          },
+          "new": {
+            "lines": 4800,
+            "right": 185,
+            "wrong": 507,
+            "silent": 4108,
+            "rightPct": 3.9,
+            "wrongPct": 10.6,
+            "wrongOfSuggestionsPct": 73.3
+          },
+          "came twice": {
+            "lines": 840,
+            "right": 12,
+            "wrong": 48,
+            "silent": 780,
+            "rightPct": 1.4,
+            "wrongPct": 5.7,
+            "wrongOfSuggestionsPct": 80
+          }
+        }
+      },
+      "lessons at their best": {
+        "lines": 20970,
+        "right": 11032,
+        "wrong": 438,
+        "silent": 9500,
+        "rightPct": 52.6,
+        "wrongPct": 2.1,
+        "wrongOfSuggestionsPct": 3.8,
+        "oldAccountAgain": 0,
+        "rightPctAcrossClients": {
+          "lowest": 39.6,
+          "tenth": 46.7,
+          "middle": 53,
+          "ninetieth": 57.7,
+          "highest": 63.6
+        },
+        "byMonth": {
+          "4": {
+            "lines": 3524,
+            "right": 1395,
+            "wrong": 10,
+            "silent": 2119,
+            "rightPct": 39.6,
+            "wrongPct": 0.3,
+            "wrongOfSuggestionsPct": 0.7
+          },
+          "5": {
+            "lines": 3507,
+            "right": 1860,
+            "wrong": 153,
+            "silent": 1494,
+            "rightPct": 53,
+            "wrongPct": 4.4,
+            "wrongOfSuggestionsPct": 7.6
+          },
+          "6": {
+            "lines": 3477,
+            "right": 2004,
+            "wrong": 44,
+            "silent": 1429,
+            "rightPct": 57.6,
+            "wrongPct": 1.3,
+            "wrongOfSuggestionsPct": 2.1
+          },
+          "7": {
+            "lines": 3488,
+            "right": 1907,
+            "wrong": 155,
+            "silent": 1426,
+            "rightPct": 54.7,
+            "wrongPct": 4.4,
+            "wrongOfSuggestionsPct": 7.5
+          },
+          "8": {
+            "lines": 3527,
+            "right": 1933,
+            "wrong": 49,
+            "silent": 1545,
+            "rightPct": 54.8,
+            "wrongPct": 1.4,
+            "wrongOfSuggestionsPct": 2.5
+          },
+          "9": {
+            "lines": 3447,
+            "right": 1933,
+            "wrong": 27,
+            "silent": 1487,
+            "rightPct": 56.1,
+            "wrongPct": 0.8,
+            "wrongOfSuggestionsPct": 1.4
+          }
+        },
+        "byKind": {
+          "steady": {
+            "lines": 8215,
+            "right": 6879,
+            "wrong": 0,
+            "silent": 1336,
+            "rightPct": 83.7,
+            "wrongPct": 0,
+            "wrongOfSuggestionsPct": 0
+          },
+          "two accounts": {
+            "lines": 2047,
+            "right": 1705,
+            "wrong": 0,
+            "silent": 342,
+            "rightPct": 83.3,
+            "wrongPct": 0,
+            "wrongOfSuggestionsPct": 0
+          },
+          "shared first word": {
+            "lines": 2043,
+            "right": 1712,
+            "wrong": 0,
+            "silent": 331,
+            "rightPct": 83.8,
+            "wrongPct": 0,
+            "wrongOfSuggestionsPct": 0
+          },
+          "account changed": {
+            "lines": 1992,
+            "right": 449,
+            "wrong": 343,
+            "silent": 1200,
+            "rightPct": 22.5,
+            "wrongPct": 17.2,
+            "wrongOfSuggestionsPct": 43.3
+          },
+          "two accounts, same words": {
+            "lines": 1033,
+            "right": 287,
+            "wrong": 95,
+            "silent": 651,
+            "rightPct": 27.8,
+            "wrongPct": 9.2,
+            "wrongOfSuggestionsPct": 24.9
+          },
+          "new": {
+            "lines": 4800,
+            "right": 0,
+            "wrong": 0,
+            "silent": 4800,
+            "rightPct": 0,
+            "wrongPct": 0,
+            "wrongOfSuggestionsPct": 0
+          },
+          "came twice": {
+            "lines": 840,
+            "right": 0,
+            "wrong": 0,
+            "silent": 840,
+            "rightPct": 0,
+            "wrongPct": 0,
+            "wrongOfSuggestionsPct": 0
+          }
+        }
+      }
+    }
+  },
+  "database": {
+    "linesTheSame": 424,
+    "differ": []
+  }
+}
