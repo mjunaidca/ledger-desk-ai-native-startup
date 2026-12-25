@@ -59,7 +59,7 @@ export async function clearCloud(steps: CloudSteps, stores: CloudStores): Promis
       const failed = (store: string, before: number, after: number, note: string) => steps.done(run.runId, `${store}:failed-${Date.now()}`, "could_not", before, after, note);
       // 1. The firm's months still running are stopped first, so none can write a file or a conversation behind us.
       // Only IDs that are the firm's own are touched; a finished Workflow keeps only short answers, and Cloudflare
-      // removes it after its retention (7 days on the Workers Paid plan unless set, 30 at most), as deletion.md says.
+      // removes it after its retention (3 days on the Free plan), as deletion.md says.
       const mine = run.workflowIds.filter((id) => conversationOfFirm(`month:${id}`, run.firmId));
       const foreign = run.workflowIds.length - mine.length;
       if (foreign > 0) await failed("cloud:workflows:not-this-firm", foreign, foreign, "a matter names a Workflow ID that is not this firm's; it was not touched");

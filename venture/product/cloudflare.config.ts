@@ -118,9 +118,9 @@ export default defineConfig(({ mode }) => {
             }
           : {}),
       },
-      // No retention is set here, so Cloudflare's own applies: 4 days on the Workers Paid plan the account is on
-      // (14 at most; it was 24 hours on Free), opened 25 December 2026 at developers.cloudflare.com/queues/platform/limits/.
-      // A message that fails every try goes to the second queue, kept as long. docs/deletion.md lists both.
+      // On Cloudflare's Free plan a message is kept for 24 hours and 10,000 operations a day are included, about
+      // three for each message (developers.cloudflare.com/queues/platform/, checked 13 December 2026). A message
+      // that fails every try goes to the second queue, where it also lasts 24 hours.
       triggers: [
         triggers.queue({ name: queue, deadLetterQueue: `${queue}-failed`, maxRetries: 10, maxBatchTimeout: 1 }),
         // Twice a day, in UTC: each client's month starts on its own day, and the second run makes up for a first
