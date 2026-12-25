@@ -1,0 +1,13 @@
+/ 200
+/how-it-works 200
+/privacy 200
+/support 200
+/terms 200
+/sign-in 200
+/connect 200
+/status 200
+/skills 200
+/lessons 200
+/mcp 401
+/.well-known/oauth-protected-resource 200
+/.well-known/oauth-authorization-server 404
