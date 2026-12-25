@@ -1,0 +1,19 @@
+PART WEEK: staging, Monday 21 December 2026 00:00 UTC to 2026-12-25 08:05 UTC. Not the whole week, which ends 28 December 2026 00:00 UTC.
+Every firm on staging is made up. All model calls are counted, later steps' made-up work included.
+
+
+
+Routing report, week of 2026-12-21 (Monday to Monday, UTC). Sample clients and rehearsals are included.
+| Worker | Model | Work | Data | Calls | Tokens in | Tokens out | Cost |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| close v2 | claude-sonnet-5-5 | prepare_month | personal | 94 | 646857 | 32963 | 0.808331 USD |
+| close v2 | claude-sonnet-5-5 | chat | personal | 134 | 851132 | 17985 | 0.320800 USD |
+| not recorded | claude-haiku-5-5 | check_answer | personal | 359 | 348961 | 108114 | 0.089111 USD |
+| close v1 | claude-sonnet-5-5 | chat | personal | 17 | 159454 | 3206 | 0.088674 USD |
+| close v1 | claude-sonnet-5-5 | prepare_month | personal | 7 | 48524 | 2551 | 0.069757 USD |
+| not recorded | claude-sonnet-5-5 | not recorded | not recorded | 3 | 19936 | 1195 | 0.032680 USD |
+| not recorded | claude-sonnet-5-5 | judge_lesson | personal | 2 | 592 | 229 | 0.003474 USD |
+| not recorded | claude-haiku-5-5 | dream | personal | 2 | 1315 | 1020 | 0.000643 USD |
+| not recorded | @cf/baai/bge-m3 | embed | personal | 381 | 13092 | 0 | 0.000414 USD |
+Total: 999 calls, 1.413884 USD
+Hand-overs: none.

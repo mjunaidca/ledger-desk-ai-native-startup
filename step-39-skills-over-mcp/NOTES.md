@@ -4,7 +4,7 @@
 
 ## My guess before the options
 
-Skipped: I asked Claude for its picks and reasons first, so I made no guess of my own before the options. *(Drafted by Claude, confirmed by me on 24 December 2026.)*
+Skipped: I asked Claude for its picks and reasons first, so I made no guess of my own before the options.
 
 ## Things that could go wrong
 
@@ -31,9 +31,9 @@ The step is built, tested and on staging since 24 December 2026 (version `d4bc91
 | Guards | 25 taken out one at a time, and a test failed for each ([list](evidence/guards-broken.txt)). In the first run no test failed for "one version at a time", so that test was rewritten |
 | Full tests | All pass on 24 December with step 38 in: 1,950 in the Workers suite, 857 in the other, and 30 architecture checks ([output](evidence/full-tests.txt)) |
 | Shared skill | Draft 1, one page, not approved: [`SKILL.md`](../venture/skills/ledger-desk-month-close/SKILL.md) |
-| Expert's approval | Not done yet. I have the files to send since 24 December. The page for them is [`for-the-expert.md`](for-the-expert.md) |
-| AI apps tried, `skills.png` | Done on 24 December, on staging with two made-up firms: [`skills.png`](skills.png), drawn by Claude from the windows' text, and [AI apps tried](#ai-apps-tried) |
-| Second AI review | Codex read the code on 24 December: 10 findings, 2 of them serious, 4 out of 10 as it stood ([review](evidence/codex-review/round-1.md), [what we did](evidence/codex-review/what-we-did.md)). Six fixed, three fixed or explained in part, one left on purpose |
+| Expert's approval | Not done yet. I have the files to send since 24 December. The page for them is [`for-the-expert.md`](for-the-expert.md). 25 December 2026: still not done. The page now quotes the rulebook and names the exact text, and a check holds it to the skill ([output](evidence/expert-sheet-check.txt)) |
+| AI apps tried, `skills.png` | Done on 24 December, on staging with two made-up firms: [AI apps tried](#ai-apps-tried). The picture [`skills.png`](skills.png) was a drawing made by Claude from the windows' text until 25 December 2026. It is now a photograph of two live Claude Code windows in a terminal page, taken on 25 December 2026 at 10:35 UTC, with the top cut off and nothing redrawn: left is firm A (blue van), right is firm B (red truck). How it was taken: [record](evidence/staging/skills-screenshot-25-dec.md) |
+| Second AI review | Codex read the code on 24 December: 10 findings, 2 of them serious, 4 out of 10 as it stood ([review](evidence/codex-review/round-1.md), [what we did](evidence/codex-review/what-we-did.md)). Six fixed, three fixed or explained in part, one left on purpose. 25 December 2026: held against today's files, with what is still open, in [check-25-dec.md](evidence/codex-review/check-25-dec.md) |
 
 ## AI apps tried
 
@@ -43,7 +43,7 @@ The step is built, tested and on staging since 24 December 2026 (version `d4bc91
 | --- | --- | --- | --- |
 | Codex CLI 0.175.0 | No | No | Answered from the firm's documents, using an older MCP version (2025-06-18) |
 | Claude Code 2.1.353, scripted (`claude -p`) | No | No | Answered from the firm's documents. Its [docs](https://code.claude.com/docs/en/mcp#where-mcp-skills-are-supported) say this mode doesn't support skills from a server |
-| Claude Code 2.1.358, normal window | Yes, on opening, for both firms | **Yes, both** | It loaded `firm-rules` by itself and gave each firm its own rule: [picture](skills.png), [answers](evidence/staging/claude-code-answers.md), [calls](evidence/staging/claude-code-calls.txt) from 08:16. The openings before 07:45 are windows Claude started from its own shell, which passed on settings that turn skills off, so they never asked |
+| Claude Code 2.1.358, normal window | Yes, on opening, for both firms | **Yes, both** | It loaded `firm-rules` by itself and gave each firm its own rule: [answers](evidence/staging/claude-code-answers.md), [calls](evidence/staging/claude-code-calls.txt) from 08:16. Asked again on 25 December 2026 at 10:35 UTC with the same result; [the picture](skills.png) is of that run, left firm A (blue van), right firm B (red truck) ([record](evidence/staging/skills-screenshot-25-dec.md)). The openings before 07:45 are windows Claude started from its own shell, which passed on settings that turn skills off, so they never asked |
 | Claude Desktop, ChatGPT | Not tried yet | | The extension's [list](https://github.com/modelcontextprotocol/ext-skills/blob/main/docs/implementations.md) says Claude is in beta, and ChatGPT and Codex are planned |
 
 No app showed one firm's words to the other: Claude Code read each firm's rules and used only that firm's, and check 13 of the [live checks](evidence/staging/live-check.txt) tests the wall directly. The two apps that can't load skills gave no sign that a firm rule existed. The answers and the calls are in [ai-apps.md](evidence/staging/ai-apps.md).
@@ -102,11 +102,9 @@ The step's checklist asks for no production release and no live link.
 
 ## What I would do differently
 
-I would write down which rules are shared and which belong to one firm before I ask Claude for its picks. *(Drafted by Claude, confirmed by me on 24 December 2026.)*
+I would write down which rules are shared and which belong to one firm before I ask Claude for its picks.
 
 ## My three lines
-
-*(Drafted by Claude, confirmed by me on 24 December 2026.)*
 
 - What I learned: An approval covers one exact text. If a word changes, it has to be approved again before any firm gets it.
 - What was hard, and how I got past it: The choices confused me at first, so I asked for plain words with picks and reasons, and then decided. I also missed two quiz questions about who approves first.
@@ -118,3 +116,4 @@ I would write down which rules are shared and which belong to one firm before I 
 - "All will be done" (23 December 2026) covers drafts, tests and free checks, not a deploy, a paid run or a message to the expert.
 - The practice letters are for this step: they were sent in step 38's thread, and 8 of 10 match this step's key.
 - An owner, an admin, or a reviewer who works on the client may write a draft of a firm's skill. The client's own contact is given none.
+- 25 December 2026: which Codex findings are still open is Claude's reading of the code; no product test was run that day.

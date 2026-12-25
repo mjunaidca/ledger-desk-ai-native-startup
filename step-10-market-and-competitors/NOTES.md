@@ -32,7 +32,7 @@ My guess at whether this market can carry it (my words, 21:55 UTC, spelling fixe
 
 My answers: 1 D, 2 D, 3 A, 4 A and D, 5 A, 6 B, 7 C, 8 B, 9 A, 10 A.
 
-Score: 7 of 10.
+Practice: 7 of 10.
 
 Missed: questions 2 and 4, Domain 2, Idea Validation and Customer Discovery (2.3 Problem Hypotheses and Markets); question 10, Domain 3, Market Entry and Defensibility (3.1 Market Entry with the PPP Strategy). Re-read: the section each answer names.
 

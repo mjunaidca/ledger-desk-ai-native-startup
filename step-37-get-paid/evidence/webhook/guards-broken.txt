@@ -1,0 +1,11 @@
+stripe-staging-secret.sh, guards broken on purpose, 25 December 2026, 07:48 UTC (Linux, bash, a stand-in clipboard).
+Whole test first: 13 of 13 passed. Then each guard was taken out of a copy, and the test was run on the copy.
+
+1. Live keys allowed                      -> FAIL "a live key is refused" (and "another name is refused", because the live key was now in the file)
+2. The git-ignore check taken out         -> FAIL "nothing is written when the file is not git-ignored"
+3. The clipboard no longer emptied        -> FAIL "the clipboard is emptied after a refusal", "... after a save"
+4. Any name accepted                      -> FAIL "another name is refused"
+
+Not run on a Mac yet. The first run there is step 2 of README.md in this folder.
+
+Assumed by Claude: None.

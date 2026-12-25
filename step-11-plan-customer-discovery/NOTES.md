@@ -41,7 +41,7 @@
 
 My answers: 1 A, 2 C, 3 C, 4 A and D, 5 C, 6 B, 7 D, 8 A, 9 D, 10 A.
 
-Score: 8 of 10. None marked as a guess.
+Practice: 8 of 10. None marked as a guess.
 
 Missed: questions 3 and 10, both Domain 2, Idea Validation and Customer Discovery (2.4 Customer Discovery and Prototypes). Re-read: this step's README, "Key concepts".
 
@@ -277,6 +277,24 @@ One blank in the draft was left empty, so its sentence is not in it: what I will
 **What I will learn next (10 December 2026, shortly before 15:08 UTC).** Suggested by Claude at my word ("you suggest, I approve") and approved by me in chat ("yes to all"); the wording is Claude's. My reflection of 7 December below is unchanged.
 
 > Next I will learn whether a new message gets practices to reply, because 132 messages have booked no call. I will know by 19 December 2026, when the first round closes.
+
+## The kill rule's changes in one place (added by Claude on 25 December 2026, from the decision log and the tracker; nothing above is rewritten)
+
+Step 7's rule, as I set it on 4 December 2026: fewer than 5 agreed conversations from 200 personalised messages, with one follow-up, to Florida and Arizona HVAC owners by 19 December 2026 means switching. This step and step 12 changed what counts five times. Each change is in `venture/docs/decision-log.md` on its date. The first message of any kind went out on 7 December 2026 at 14:01 UTC (step 12 NOTES, "Sends, and the academy's rule"), so the first four changes were made with no message sent and no reply to look at.
+
+| # | When (UTC) | What changed | Stricter or looser | Data in hand at that moment |
+| --- | --- | --- | --- | --- |
+| 1 | 6 December, 02:23 | "Agreed" defined as booked: a yes with a call time set (deviation 4) | Stricter than my first pick, "consent" | None: no message sent |
+| 2 | 6 December, 12:55 | A booked call, or a written reply answering all 3 questions with a real past event (deviation 10) | Looser than change 1 | None: no message sent |
+| 3 | 6 December, 15:03 | Any Florida or Arizona HVAC owner counts, whatever the firm's size; step 7 said 5 to 20 staff (deviation 18; my pick against Claude's recommended option) | Looser | None: no message sent |
+| 4 | 7 December, 08:17 | For the one-question message: a real late-payment event plus the payroll follow-up, or a plain "it hasn't happened in the last 12 months", which counts toward reach only and is recorded as evidence against the problem | Looser on reach | None: the first message went out at 14:01 that day |
+| 5 | 10 December, 10:33 | A three-question reply is read the same way as change 4 (`target-profile.md`, "What changed"; Claude's pick as my developer, which I went through in chat that day) | Looser on reach | 132 first messages were out and the tracker held no reply |
+
+What this means for reading the rule. Changes 2 to 5 each made a counted response easier to reach, and none was made after seeing a reply, because there was none. That removes one doubt (the bar was not moved to fit answers) and leaves another: the bar was lowered before it was ever tried, so the rule that would have been judged on 19 December is not the one I set on 4 December. The 19 December date itself was never moved (decision log, 6 December, 14:20 UTC).
+
+How the rule ended, read from [`discovery-tracker.csv`](../venture/evidence/discovery-tracker.csv) on 25 December 2026: 89 Florida and Arizona HVAC rows are `sent` and 105 are still `listed`, all first messages are dated 7 or 8 December, and no HVAC row is booked, answered or held. Under any of the five wordings the count is 0. Because fewer than 200 first messages went out, this step's own rule for that case (`target-profile.md`: "the honest result is 'not finished', not pass or fail") gives **not finished**, with 0 counted responses from 89 messages reported beside it. The idea gate was decided on 11 December as a pivot (`venture/docs/idea-gate.md`, section 3), before the 19 December date.
+
+Assumed by Claude in this section: that "stricter or looser" is judged against the wording in force just before each change; that the tracker on main is the full record of sends and replies; and that 14:01 UTC on 7 December, taken from step 12's notes, is the first send.
 
 ## Reflection (my words, 7 December 2026, 05:29 to 05:31 UTC)
 

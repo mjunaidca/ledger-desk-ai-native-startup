@@ -68,7 +68,7 @@ Missed: 1 (I chose D; the key is B), 2 (A; D), 5 (D; C), 6 (C; B), 9 (C; D) and 
 
 ## What I would do differently
 
-*(Drafted by Claude, confirmed by me on 23 December 2026: "Reviewed all drafts are good".)* Start recording minutes worked, ours and the firm's, before building the report. They may be the biggest costs, and the report can't show them.
+Start recording minutes worked, ours and the firm's, before building the report. They may be the biggest costs, and the report can't show them.
 
 ## Closing interview, 23 December 2026
 

@@ -32,6 +32,7 @@
 - **Follow-ups:** two at most. None has been sent.
 - **Privacy:** Git holds IDs, segments and statuses only.
 - **Now:** paused. Nothing was sent on 24 December.
+- **Next (added by Claude, 25 December 2026):** planned, not started: [`next-experiment-plan.md`](../../step-41-a-repeatable-channel/next-experiment-plan.md). The hypothesis and the pass marks in it are mine to write before the first call.
 - **To check before any restart:** the rules on unsolicited email where the recipients are and where the founder is. The December emails carried no postal address, and whether US law required one was never settled ([test record](../toolkit/outreach-pipeline/experiments.md)).
 
 ## Assumed by Claude

@@ -12,7 +12,7 @@
 | 2 | ~~Targets for Day 7 and Day 30 retention, revenue and referral, and what a false positive looks like for each, dated before any user~~ **Decided 19 December 2026 in the cloud thread** (my picks after Claude argued; decision log) | `venture/docs/metrics.md` |
 | 3 | ~~When a job counts as accepted or corrected: an approval that expired after a person said yes; a job with nothing proposed; an entry approved and then failed~~ **Decided 19 December 2026: "all defaults"** (expired after yes: corrected; nothing proposed: left out; approved then failed: accepted) | `venture/product/docs/usage-and-report.md`, rule `default-2026-12-19` |
 | 4 | ~~When a firm counts as active in a week, and its cohort~~ **Decided 19 December 2026: "all defaults"** (started a job or made a model call; cohort is the first active week) | The same document, "The weekly report" |
-| 5 | My predictions for the pilot, before any data | This file |
+| 5 | ~~My predictions for the pilot, before any data~~ **Written 19 December 2026** ("My predictions for the pilot" below) | This file |
 | 6 | ~~What the helper read into "first month signed": the two sample clients never count; "so far" is shown beside the week's number; a month with nothing to approve still counts once signed; the signing time is the reviewer's latest signature~~ **Decided 19 December 2026: "all defaults"** (samples settled by metrics.md; the rest kept as written) | `venture/product/docs/usage-and-report.md` |
 | 7 | ~~Two gaps Codex found that need a bigger change: a conversation's uncounted cost when the person never asks again (true since step 20; the conversation's alarm belongs to the agents library), and a connector's entry link lost when its usage write fails (the entry is then counted under the month's own job). Fix now or in step 28~~ **Decided 19 December 2026: "all defaults": step 28** (in the learn-next tracker) | This file, then the decision log |
 | 8 | ~~A month whose Workflow stops between the reviewer's signature and the hand-over: count it as activated from the signature, or only once handed over (now)~~ **Decided 19 December 2026: "all defaults": from the signature** (built; its open items are not known) | `venture/product/docs/usage-and-report.md` |
@@ -21,7 +21,7 @@
 
 - **Usage rows (item 3 of the README), built by a helper agent and checked by Claude:** four append-only tables in Neon (jobs, model calls, the entries a job proposed, outcomes). Each is under forced row-level security with the firm set per transaction, and the client wall applies to reads. The Worker's role may only read and add, and a trigger refuses any change or deletion, the owner's included. One correlation ID follows each job: a month close (named from its Workflow, with neither firm nor client in it), a chat turn and a tool call in Claude or ChatGPT. It is on every log line of those jobs. The firm's coordinator is the only writer, so the budget and the usage rows always agree. The budget, the stop switch and the existing spending count are unchanged. Design note: `venture/product/docs/usage-and-report.md`.
 - **One new refusal:** if a chat's earlier cost could not be counted, the next request in that chat is refused until it is ("Try again in a minute"). Without it, spending could go uncounted.
-- **The weekly report (item 4):** a query and a script reporting active firms, activation, retention by weekly cohort, jobs, cost per job and the share of jobs accepted without correction (the verified autonomy rate's baseline). Until I define activation, it prints "activation: definition not chosen yet" and no number. It was checked on fifty made-up jobs in a throwaway database, and every number matched one worked out by hand. It has not run on staging yet.
+- **The weekly report (item 4):** a query and a script reporting active firms, activation, retention by weekly cohort, jobs, cost per job and the share of jobs accepted without correction (the verified autonomy rate's baseline). Until I define activation, it prints "activation: definition not chosen yet" and no number. It was checked on fifty made-up jobs in a throwaway database, and every number matched one worked out by hand. It has not run on staging yet. *(It ran there later the same day: "The report on staging" below, `evidence/staging/weekly-report-before.txt` and `weekly-report-after.txt`.)*
 - **The survey (item 5):** drafted in `venture/docs/sean-ellis-survey.md` for my review. *(Since then I read it and OK'd it: round 2 of the self-grade, 19 December 2026.)*
 - **Tests:** new tests in `test/usage/`, `test/native/usage-rows.node.ts`, `test/native/weekly-report.node.ts` and `test/mcp/server.test.ts`, most seen failing first (the exceptions are listed in the design note). 29 guards broken on purpose, all caught: walls, append-only, cost rounding, double counting and the report's own counts. Whole suite at Claude's check: 1281 of 1281 Workers tests and 540 of 540 database tests; architecture check 20 of 20; typecheck and web typecheck clean.
 - **Not counted yet:** voice notes turned into text by Workers AI (a model call with no usage row); a few firm-level log lines without a correlation ID (the schedule, outbox delivery); a line moved by a person is not linked to the job that drafted it; a month started before the deploy shows its calls as "calls without a job".
@@ -41,7 +41,7 @@
 
 ### Later on 19 December 2026 (the Mac, after the cloud thread)
 
-- **My measures, built after my four picks** (keep the split; mark on the firm record, read live; Day 7 counts week 1 and week 2; record my nudges). A second database part (`product/src/usage/schema-2.sql`) adds: the student-or-friend mark on the firm record, which only I can set; a table of my nudges, which only I can add to and nobody can change; who started a month (a person or the system); and when each entry was proposed. My script `product/scripts/founder-marks.sh` lists firms, marks or unmarks one, and records a nudge. The report now shows Day 7, Day 30, rubber stamps (reviews under 2 minutes) and the sample jobs left out, and prints every number twice: all firms, then without the marked ones. The sample clients never count anywhere. Not on staging yet: the second part goes there only with my yes.
+- **My measures, built after my four picks** (keep the split; mark on the firm record, read live; Day 7 counts week 1 and week 2; record my nudges). A second database part (`product/src/usage/schema-2.sql`) adds: the student-or-friend mark on the firm record, which only I can set; a table of my nudges, which only I can add to and nobody can change; who started a month (a person or the system); and when each entry was proposed. My script `product/scripts/founder-marks.sh` lists firms, marks or unmarks one, and records a nudge. The report now shows Day 7, Day 30, rubber stamps (reviews under 2 minutes) and the sample jobs left out, and prints every number twice: all firms, then without the marked ones. The sample clients never count anywhere. Not on staging yet: the second part goes there only with my yes. *(Added to staging at 14:36 UTC the same day, with my yes: F below, `evidence/staging/migrate-usage-2.txt`.)*
 - **The 100 made-up jobs (my Done when), on my pick "Rolled back (default)":** ten made-up firms, ten jobs each, every number worked out by hand and checked by a test (`product/test/native/hundred-jobs.node.ts`). On the Neon dev branch at 13:01 UTC, one transaction added the second part, wrote the jobs, ran the report both ways and was rolled back. A separate read-only check at 13:18 UTC found nothing left. Two numbers checked by hand: 59 jobs, and cost per job 0.037119 USD (2.19 / 59). Cost of the run: $0, no model called. Output, labelled made-up: `venture/evidence/step-25/weekly-report-dev-2026-12-19.txt`.
 - **My changes A and B (my "yes to both"), each test seen failing first:**
   - A: Day 7 now counts from the firm's first month-end week. Week 1 is the last 7 days of the month of its first job; week 2 is the 7 days after.
@@ -79,6 +79,7 @@
 
 ## Practice questions (answered alone, 19 Dec 2026)
 
+Practice: 7 of 11
 My answers: 1A, 2AB, 3B, 4C, 5D, 6A, 7A, 8B, 9D, 10D, 11C
 Score: 7/11
 Missed: Q2, Q6, Q10, Q11, all Domain 6 (6.1 Measures Before Launch)
@@ -122,7 +123,21 @@ The Testing targets first:
 | NOTES in my own words | 1 | 0.5 | My Done when, risks, predictions, interview answers and reflection are mine. "What I would do differently" is missing. |
 | **Total** | **10** | **9** | Not a milestone step, so no Defence. |
 
+Gilsdorf rounds (Claude's, 19 December 2026): 9 out of 10 in round 1, then 10 out of 10 in round 2.
+
 **Round 2 (Claude's, 19 December 2026, after my two items):** Builds what the step asks 2 (I read the survey and OK'd it; my "what I would do differently" line is in). NOTES in my own words 1 (that line is mine). **Total 10.** Still open, and not a checklist item: a chat turn has not run live on staging (in the learn-next tracker).
+
+## Assumed by Claude
+
+- The helper agent's report and the files it changed were read by Claude, and the whole suite was run again by Claude, before this log was written.
+- The open decisions above are the founder's; the defaults in the code are marked as defaults in the design note.
+- The Done when line is placed exactly as I wrote it in the cloud thread (19 December 2026, 11:52 UTC). The practice score was worked out from the answer key letters only.
+- G ran on Made-up Test Firm 7, not 6: my pick after Firm 6's only month was found closed. Claude asked before making the new firm.
+- The interview's first answers are placed with spelling fixed only ("posive", "assumtions", "maangers", "hcallagn", "vlaue", "doesn;t", "usses", "contrianitns", "prioroties", "cou;ld", "audito"); "ca" is written "CA". Grammar and punctuation are left as written. The finals and my reflection are placed exactly as given.
+- My risks and predictions are placed with spelling fixed only. Which measure each prediction belongs to (the bold labels) is Claude's reading of my order of answers.
+- 25 December 2026: the `Practice:` line repeats the score on the line under it, and the Gilsdorf line repeats the two totals from the self-grade; nothing was scored or graded again. The section I re-read after each miss is not recorded anywhere, so it is not given.
+- 25 December 2026: the three notes in brackets on lines that were true when written (row 5, the report on staging, the second part on staging) point to files already in this step's folder; Claude did not check staging again.
+- 25 December 2026: this section was moved above "What I would do differently" and the Reflection so that they end the file; their lines are unchanged.
 
 ## What I would do differently
 
@@ -133,12 +148,3 @@ set the targets before building the usage rows, not after
 - **What I learned:** Targets written before any user stop me from calling an MVP a success, and what it actually means to define success metrics: separate false positives like signups or bad referrals from value driven metrics like 7 and 30 day retentions, paid engagements.
 - **What was hard and how I got past it:** Choosing between $1 and free; I got past it by keeping false positives separate from value, so they try for free and sign up for paid later if value proved.
 - **What I will learn next:** I will log 3 CA talks for test A by 31 Dec 2026 and will read the 100-job report.
-
-## Assumed by Claude
-
-- The helper agent's report and the files it changed were read by Claude, and the whole suite was run again by Claude, before this log was written.
-- The open decisions above are the founder's; the defaults in the code are marked as defaults in the design note.
-- The Done when line is placed exactly as I wrote it in the cloud thread (19 December 2026, 11:52 UTC). The practice score was worked out from the answer key letters only.
-- G ran on Made-up Test Firm 7, not 6: my pick after Firm 6's only month was found closed. Claude asked before making the new firm.
-- The interview's first answers are placed with spelling fixed only ("posive", "assumtions", "maangers", "hcallagn", "vlaue", "doesn;t", "usses", "contrianitns", "prioroties", "cou;ld", "audito"); "ca" is written "CA". Grammar and punctuation are left as written. The finals and my reflection are placed exactly as given.
-- My risks and predictions are placed with spelling fixed only. Which measure each prediction belongs to (the bold labels) is Claude's reading of my order of answers.

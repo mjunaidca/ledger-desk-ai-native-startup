@@ -1,6 +1,6 @@
 # Runbook: when something goes wrong with Ledger Desk
 
-For whoever is on hand, not only the founder. Follow it line by line; you don't need to know the code. Drafted by Claude from the product's code and its deploy notes, 23 December 2026; then used by an AI that had never seen the product, first on paper and then on staging (`incident-drill.md`). No person has tried it yet.
+For whoever is on hand, not only the founder. Follow it line by line; you don't need to know the code. Drafted by Claude from the product's code and its deploy notes, 23 December 2026; then used by an AI that had never seen the product, first on paper and then on staging (`incident-drill.md`). A second AI used it on paper on 25 December, for data seen across firms. No person has tried it yet.
 
 **Three rules**
 
@@ -27,7 +27,18 @@ For whoever is on hand, not only the founder. Follow it line by line; you don't 
 
 ## If the founder doesn't answer
 
-Call twice, five minutes apart. After that: the second person with access acts instead (**nobody yet; chosen on 23 December 2026: before the first real firm starts**). If you are not that person, you may look, run what this page says "only reads", phone firms, and ask them to press their stop switch. Don't roll back, close the address, publish a notice or touch the database.
+The founder's number belongs on the printed copy of this page, never in the repository (**not written on one yet**). Call twice, five minutes apart. After that: the second person with access acts instead (**nobody yet; chosen on 23 December 2026: before the first real firm starts**). If you are not that person, you may look, run what this page says "only reads", phone firms, and ask them to press their stop switch. Don't roll back, close the address, publish a notice or touch the database. One exception, for data seen across firms:
+
+**The helper may close Ledger Desk for everyone, until the founder wakes** (the founder's decision, 25 December 2026). Only when all four are true:
+
+1. The caller sees a client or a figure that they say isn't theirs. A wrong amount alone never closes anything.
+2. You asked them to read out the name and to check that it isn't an old or renamed client of their own.
+3. That firm's stop switch is on.
+4. You called the founder twice, five minutes apart, with no answer.
+
+Then close the address as in incident 5, write down the time, and keep calling. You don't open it again: the founder does.
+
+**Not in force yet.** It starts when the helper has their own access to that one switch and the list of firms' contacts exists. Until then, phone the firms you can reach and ask them to press their stop switch, and close nothing. Know what that leaves open: a stop switch stops the AI's new work and hides nothing, so what was seen can still be seen until the founder answers.
 
 ## Addresses
 
@@ -148,18 +159,22 @@ If another release was on trial, taking back the one in use ends that trial too,
 
 Treat a report as true until it is shown to be false.
 
-**Stop comes first here.** Ask the firm to press its stop switch, or press it yourself in a drill, and ask the questions after.
+**Stop comes first here.** Ask the firm to press its stop switch, or press it yourself in a drill, and ask the questions after. **Then call the founder**, after the first answers. Call at once, in the middle of the questions, if anything may belong to another firm.
 
-**Find.** Write down: the person and their firm, a number to call back, the client, the month, which entry and on which page, what it says and what they expected, and when they saw it. **Ask: "Does anything you see belong to another firm or client?"** The answer changes what you do next. Then ask: "Has anyone approved it?" "I don't know" is a common answer. Then ask them to find out and to approve nothing meanwhile, and treat it as approved until you know. Take no screenshot of a customer's figures into a chat or the repository.
+**Find.** Write down: the time of the call, the person and their firm, a number to call back, the client, the month, which entry and on which page, what it says and what they expected, and when they saw it. **Ask: "Does anything you see belong to another firm or client?"** The answer changes what you do next. Then ask: "Has anyone approved it?" "I don't know" is a common answer. Then ask them to find out and to approve nothing meanwhile, and treat it as approved until you know. Take no screenshot of a customer's figures into a chat or the repository.
 
-**Stop more, if needed.** **If one firm saw another firm's data, close the whole product first.** The founder closes the address in the Cloudflare dashboard (the Worker, Settings, Domains & Routes, switch off `workers.dev`). Nobody can use Ledger Desk then, and that is right. A rollback alone is not enough: the version before may have the same fault. Work already started in the background goes on.
+**What the stop does to an entry.** An entry approved but not yet sent stays unsent while the firm is stopped, and is sent when the month is carried on. One already sent is not called back. A month that waits for approval can still be approved or rejected while the firm is stopped, so tell them to approve nothing. A month in the red box takes neither.
+
+**Stop more, if needed.** **If one firm saw another firm's data, close the whole product first.** A client's name that nobody at the firm knows is enough; don't wait for the logs. The founder (or the helper, under "If the founder doesn't answer") closes the address in the Cloudflare dashboard (the Worker, Settings, Domains & Routes, switch off `workers.dev`). Nobody can use Ledger Desk then, and that is right. A rollback alone is not enough: the version before may have the same fault. Work already started in the background goes on. Closing also shuts the approval pages and every firm's stop switch, so nobody can reject an entry or stop their own work until it opens again.
 
 **Fix.**
 - A wrong entry nobody has approved: it is only a proposal and is in nobody's books. Tell them not to approve it. Their reviewer presses the link beside the month under "Your clients" ("Open the month's approval page", "Open the page for entry …" or "Open the signing page"). Opening and reading changes nothing: approving, signing and rejecting each ask for a passkey. There they choose **Reject with your passkey**. No correcting entry is needed.
 - A wrong entry that was approved: it is in the books with who approved it. It is not deleted; the firm's reviewer has a correcting entry made and approved, as their own accounting rules say.
-- Data across firms: the address stays closed until the exact case that was reported has been tried again on the version going back up, and is refused. The founder reads the logs for that time and works out exactly which firm's data was seen and by whom. The tests that must be red first, then green: `npx vitest run test/tenant`.
+- Data across firms: the address stays closed until the exact case that was reported has been tried again on the version going back up, and is refused, every test in `test/tenant` passes, and someone other than the founder has looked. If it was a false alarm, the founder opens it again as soon as they see that, without these three. The founder reads the logs for that time and works out exactly which firm's data was seen and by whom. The tests that must be red first, then green: `npx vitest run test/tenant`.
 
-**Tell customers.** A wrong entry in one firm: whoever took the call tells that firm, by phone or in writing, within the hour, with the second text under "Tell customers". Data seen across firms: both firms, by phone, by the founder, the same day. The law may give a deadline in hours for telling an authority: ask a qualified adviser the same day. Nothing here is legal advice.
+**Ending it,** once the founder says the cause is found, in this order: the firm's reviewer rejects the wrong entry if nobody approved it; then presses **Let the work go on**; then **Carry on** beside a month in the red box. If the month was in the red box already, its entries can't be rejected until it is carried on and asks for approval again. Rejecting a month's entries before any was approved ends that month: tell the founder, who says how it is prepared again.
+
+**Tell customers.** A wrong entry in one firm: whoever took the call tells that firm, by phone or in writing, within the hour, with the second text under "Tell customers". Data seen across firms: whoever took the call tells the firm that called, within the hour, with the third text. The founder phones the other firm the same night, as soon as the logs show whose data it was, and phones the first firm with what was found. The law may give a deadline in hours for telling an authority: ask a qualified adviser the same day. Nothing here is legal advice.
 
 ## Incident 6: a bill is missing, wrong, or a firm that paid can't start a month (step 37)
 
@@ -187,6 +202,14 @@ What to write, filled in, in plain words:
 For a wrong entry:
 
 > At [time] you told us that an entry for [client], [month] looks wrong. At [time] the AI's new work for your firm was stopped. Please don't approve the entry, and don't enter a correction by hand. Please tell us if anyone has approved it. We will write again by [time, within an hour], also if nothing has changed.
+
+For data that may be another firm's, to the firm that called (leave out what is not true yet, and never name the other firm):
+
+> At [time] you told us that an entry for [client], [month] looks wrong. At [time] the AI's new work for your firm was stopped. Please don't approve the entry, and don't enter a correction by hand. The name you didn't recognise may belong to another firm; we don't know yet, and we are checking. [We closed Ledger Desk at [time] while we check, so it won't open for you now.] Please tell us if anyone has approved the entry. We will write again by [time, within an hour], also if nothing has changed.
+
+To the firm whose data was seen, by phone, by the founder: "Between [time] and [time] somebody at another firm could see [exactly what] about your client [name]. We closed Ledger Desk at [time]. We are checking whether anything else was seen, and I will call you again by [time]." Say only what the logs show.
+
+If we closed Ledger Desk over a false alarm, to every firm the same morning: "We closed Ledger Desk from [time] to [time] because of a report that we took seriously. It was a false alarm: no firm's data was seen by another [only if you have checked]." Then write down what set it off, and change the four checks if they let it through.
 
 For a false alarm: "We looked at the entry you reported at [time]. [What it was, in one sentence.] Nothing was changed in your books, and the AI's work is on again since [time]." The write-up below is then one line, not a report.
 
@@ -220,3 +243,6 @@ The founder writes what happened, when each thing was noticed, and one change to
 - The dashboard's place for switching off the address is from memory; look at it once before the drill.
 - These five are the most likely, from the product's design and past steps' findings. No real incident has happened to rank them by.
 - The months of a firm go on by themselves after a short database outage because each Workflow step is tried again; this was not tried with the database really off.
+- 25 December 2026: the third text and the words for the other firm were drafted by Claude; no lawyer has read them.
+- 25 December 2026: that rejecting a month's first entries ends it was read from `src/month/monthly-close.ts`, not tried.
+- 25 December 2026: what the stop does to an entry was read from the code and from three tests in `test/month/workflow-edges.test.ts`, not tried on staging. That rejecting works as approving does while a firm is stopped was read from the code only.

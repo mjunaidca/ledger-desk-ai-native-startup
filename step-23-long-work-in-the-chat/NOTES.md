@@ -24,6 +24,10 @@
 
 10 of 10, answered on 16 December 2026 at 07:43 UTC, without AI. Missed: none. Recorded by Claude at my request.
 
+Practice: 10 of 10
+
+*(The line above repeats the paragraph before it in the layout the academy's checker reads; no new fact. Claude's log, 25 December 2026.)*
+
 ## Where it stands (Claude's log, 16 December 2026, 03:00 UTC)
 
 | Part of my Done when frame | Now |
@@ -35,6 +39,13 @@
 | ...and our test client by poll | Tested in the Workers runtime only. **Not done yet** live on staging: we have no signed-in test client outside the apps |
 | Both tools ask a confirmation that a replayed, changed or expired answer can't reuse | `start_month`: done and seen live (a form in Claude web, a code in ChatGPT). Sealed `requestState` bound to firm, person, tool and arguments, five minutes, checked by the SDK and by us (`test/long-work/confirm.test.ts`, `start-confirm.test.ts`). The approve step: approving happens only on the passkey page (my pick C), so the chat never confirms it; the page re-checks role and assignment on every request, and now the door does too |
 | Tests passing | 1037 Workers and 408 database tests, typecheck and architecture check, 16 December 2026, 02:49 UTC |
+
+**Still true on 25 December 2026 (Claude's log, read on main at `f09aebf`):** two parts of my Done when have never been shown live. No webhook has gone to ChatGPT, and no poll from our own signed-in test client has been run against staging. Both are proven only by tests in the Workers runtime (`venture/product/test/long-work/events.test.ts`, `webhook-delivery.test.ts`). No file in the repo records an app calling `events/subscribe` or a live `events/poll` since 16 December. My learn-next line below names 25 December 2026 for this; the repo holds no evidence for it yet.
+
+What would show each:
+
+- *ChatGPT by webhook:* ChatGPT's own `events/subscribe` call in staging's connector log (it has only called `events/list`), then one signed post from us to the address it gave, with the `webhook-id`, the time and the answer's status code in our delivery log, after a made-up client's month comes to wait. If ChatGPT still never subscribes, the honest line stays "not done yet: ChatGPT does not subscribe", with the dated log lines that show it only lists.
+- *Our test client by poll:* a small script signed in as a made-up firm's reviewer through the connector's normal sign-in, calling `events/poll` on staging before and after a made-up month comes to wait: the first answer empty, the second with `close.waiting_for_you` or `close.ready_to_approve` for that month, and the saved request and answer (IDs and one sentence only) in `evidence/`. A second poll with the returned cursor must bring nothing new.
 
 ### Which fallbacks each app needed (from our own log of what each app declares)
 
@@ -76,6 +87,13 @@ My Done when frame says both tools ask a confirmation. With pick C, approving is
 | A finished task's result was only the status sentence | Medium | Fixed: it says where the workpapers are, with the state (test failed on the old code) |
 | `claude.png` and `chatgpt.png` missing | Low | Fixed: each shows the question and the started month |
 
+**Later (Claude's log, 25 December 2026, from `venture/docs/security-review.md` on main at `f09aebf`):** the rows marked "Not fixed" above were true on 16 December at this step's tag. Step 24 then changed each one; its rows say "Fixed in code 16 Dec 2026, on staging since 15:35 UTC":
+
+- *The model gets the code and can confirm its own request* (F-13): the code is gone. An app with no form gets the address of our own page (`/start`), where the signed-in person presses Start (`venture/product/test/long-work/start-confirm.test.ts`). Left over: an app that says it shows a form and answers it without asking is trusted.
+- *The webhook address check* (F-12): `global_fetch_strictly_public` is on and more names are refused (`venture/product/src/net/public-host.ts`). Left over: a public name that points at a private address cannot be seen by a Worker; the endpoint must still echo our challenge.
+- *The Workflow does not re-check the starter* (F-14): each step up to the approval link now checks that the person who started the month is still in the firm, in a role that may start, and assigned (`venture/product/test/month/resume-month.test.ts`).
+- *Two deliveries at once can post twice* (F-15): one delivery round at a time holds a subscription in the firm's coordinator, and a post has a 10-second limit.
+
 ## Self-grade against the rubric (Claude's, 16 December 2026; Gilsdorf round 1)
 
 | Part | Points | Grade | Evidence and what is missing |
@@ -88,11 +106,7 @@ My Done when frame says both tools ask a confirmation. With pick C, approving is
 | NOTES in my own words | 1 | 1 | Done when (picked from options built from my picks), my two risks, practice questions 10 of 10 and three reflection lines, all mine |
 | **Total** | **10** | **9.5** | To reach 10, events must be seen live by an app or our own client (my learn-next line, by 25 December 2026) |
 
-## Reflection
-
-- What I learned: I have learned how to manage long running work and update clients and take approvals. *(My words of 16 December 2026, 07:47 UTC, placed by Claude with typo fixes only.)*
-- What was hard and how I got past it: The hard part was Claude web refused our task shape; I got past it by making it match the 2026 schema. *(My words of 16 December 2026, 07:51 UTC, placed by Claude with typo fixes only.)*
-- What I will learn next: I will try event-based webhooks in 2 AI apps by 25 December 2026. *(My words of 16 December 2026, 07:51 UTC, placed by Claude with the date written out.)*
+Gilsdorf round 1: 9.5 out of 10 (the same grade as the table's total, in the layout the academy's checker reads).
 
 ## Assumed by Claude
 
@@ -100,3 +114,10 @@ My Done when frame says both tools ask a confirmation. With pick C, approving is
 - ChatGPT may subscribe to events outside a chat; nothing in the log shows it so far.
 - The rubric halves are Claude's reading; the rubric itself gives whole points per part.
 - "Approve step" in my frame is read as the passkey page, because of pick C.
+- 25 December 2026: "never shown live" rests on a search of the repo on main at `f09aebf` (no file records a subscribe or a live poll after 16 December); staging's log was not read today. The step 24 lines are copied from the security review, not checked live or re-run.
+
+## Reflection
+
+- What I learned: I have learned how to manage long running work and update clients and take approvals. *(My words of 16 December 2026, 07:47 UTC, placed by Claude with typo fixes only.)*
+- What was hard and how I got past it: The hard part was Claude web refused our task shape; I got past it by making it match the 2026 schema. *(My words of 16 December 2026, 07:51 UTC, placed by Claude with typo fixes only.)*
+- What I will learn next: I will try event-based webhooks in 2 AI apps by 25 December 2026. *(My words of 16 December 2026, 07:51 UTC, placed by Claude with the date written out.)*

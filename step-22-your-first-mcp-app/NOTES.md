@@ -18,6 +18,12 @@
 
 8 of 10, answered on 15 December 2026 at 05:03 UTC, without AI. Missed: Q4 (picked A and B; the answer is A and C) and Q6 (picked B; the answer is A), both Domain 4, Building Universal AI Applications (4.9 MCP Apps and Generative UI). Recorded by Claude at my request.
 
+Practice: 8 of 10
+
+Missed: Q4 and Q6, both Domain 4, Building Universal AI Applications (4.9 MCP Apps and Generative UI). The section I re-read is not recorded anywhere in the repo.
+
+*(The two lines above repeat the paragraph before them in the layout the academy's checker reads; no new fact. Claude's log, 25 December 2026.)*
+
 ## Where it stands (Claude's log, 15 December 2026, 09:35 UTC)
 
 | Part of "Done when" | Now |
@@ -55,6 +61,11 @@ The step asks for the half-finished review to be kept in a Durable Object named 
 | The sample function trusts the user ID its database caller passes | Medium | Not done yet. Reaching it needs the Worker's own database role; no path from tool input was found |
 | Some screen tests read source rather than render | Low | Partly done: the shared card is now rendered with a hostile memo; the approval page is still not pressed in a browser test |
 
+**Later (Claude's log, 25 December 2026, read on main at `f09aebf`):** the two rows marked "Not done yet" were true on 15 December and were both closed the next day, in step 24.
+
+- *The sample card's month.* The front page and a second press now read the month from the sample's own books, not from today's date (`venture/product/src/sample/add.ts`, `sampleMonth`; `venture/product/src/tools/firm.ts`). Tests: "F-16 (step 24): the sample keeps the month its books are for when the calendar turns" in `venture/product/test/native/sample-client.node.ts`, and the front-page tests in `venture/product/test/mcp/server.test.ts`. Record: row F-16 of `venture/docs/security-review.md` ("Fixed in code 16 Dec 2026, on staging since 15:35 UTC").
+- *The sample function's trust in a passed user ID.* The function the app may call no longer takes a user ID: the person is the one set on the transaction, like the firm, and the old function is closed to the app's role (`venture/product/src/sample/signed-in-user.sql`, `second-sample.sql`). Tests in `venture/product/test/native/sample-client.node.ts`. Record: row F-08 of `venture/docs/security-review.md`. Left over, as that row says: the database still trusts our Worker to set the right person, as it does for the firm.
+
 ## My three risks against what was found (Claude's comparison)
 
 | My risk | What happened |
@@ -78,21 +89,15 @@ None of my three risks named the money risk Codex found first: a reviewer approv
 
 **9 of 10 now** (Claude's grade, for me to confirm or change).
 
+Gilsdorf round 1: 9 out of 10 (the same grade as the line above, in the layout the academy's checker reads).
+
 ## What I would do differently (mine)
 
 From now we will slow down to be fully clear on value props and then ship.
 
 *(My words of 15 December 2026, 09:34 UTC, placed by Claude with typo fixes only.)*
 
-## Reflection (my words, typo fixes only)
-
-- **What I learned:** How to design and plan what UIs to design, as we are designing headless apps and everything is in Claude. For this we brainstormed together and defined the value-driven flows and implemented them.
-- **What was hard and how I got past it:** It was difficult to pause first and think before we start building. The learning from the previous step help us pause and think.
-- **What I will learn next on my own:** By 19th of Dec we will revisit UIs as get to gen UI step. 1 gen UI screen.
-
-*(My words of 15 December 2026, 09:34 UTC, placed by Claude with typo fixes only: "brainstomed", "togather", "vlaue", "implelnted", "dififcult", "ause", "buildiing", "leanring", "puase", "propes". Words unchanged.)*
-
-## Co-founder interview (15 December 2026, 09:37 UTC; picked by me from Claude's options)
+## Co-founder interview (15 December 2026, 09:37 UTC)
 
 | Question | My pick |
 | --- | --- |
@@ -118,4 +123,13 @@ From now we will slow down to be fully clear on value props and then ship.
 - That I answered before opening the answers; I did not say so.
 - That "main" in my Done when means our own website (the approval page), not the Git branch.
 - The self-grade is Claude's; the step's rubric is SUBMITTING.md section 9, read as in step 21.
+- 25 December 2026: the two closed Codex findings were read in the code and tests on main at `f09aebf`; the tests were not run again for this note, and "on staging since 15:35 UTC" is the security review's line, not checked live today.
 - The 26 breaks add this step's rounds from the thread: landing 2, screens 5, scenarios 3, approval page 4, note first 1, marks 5, Codex fixes 6, dark-theme chips 1.
+
+## Reflection (my words, typo fixes only)
+
+- **What I learned:** How to design and plan what UIs to design, as we are designing headless apps and everything is in Claude. For this we brainstormed together and defined the value-driven flows and implemented them.
+- **What was hard and how I got past it:** It was difficult to pause first and think before we start building. The learning from the previous step help us pause and think.
+- **What I will learn next on my own:** By 19th of Dec we will revisit UIs as get to gen UI step. 1 gen UI screen.
+
+*(My words of 15 December 2026, 09:34 UTC, placed by Claude with typo fixes only: "brainstomed", "togather", "vlaue", "implelnted", "dififcult", "ause", "buildiing", "leanring", "puase", "propes". Words unchanged.)*

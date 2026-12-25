@@ -40,6 +40,8 @@ The step also asks me to commit my channel choice before Claude argues. Claude h
 | NOTES in my own words | 1 | 0.5 | 0 | The reflection is my picks from Claude's wording |
 | **Total** | **10** | **6.25** | **5** | **Below the pass mark of 7** |
 
+Gilsdorf round 1 (Claude's column above, graded against the rubric on 24 December 2026): 6.25 out of 10. Codex: 5 out of 10.
+
 **Codex and I disagree on one thing.** I say the step's work was already done. Codex says that is false, because the three experiments were not each planned first and run at full size.
 
 ## Not done yet
@@ -49,6 +51,15 @@ I stopped the step here on 24 December 2026. **Its three-experiment test has not
 - A fair repeat of experiment 04, with a new address at another mail provider
 - A real reply, call or customer from this channel
 
+## Added on 25 December 2026
+
+*Written by Claude. Nothing above was changed except the one grade line under the table, which repeats the table's totals.*
+
+- **"132" counts firms, not emails.** It is 117 trades owners and 15 accounting practices reached with a first message. Bounced and repeated sends are not in it, and one of the 117 was a contact form ([the funnel](../venture/docs/funnel.md), under its table). How many emails were tried, and how many were delivered, is not recorded anywhere in this repo.
+- **The three experiments were not planned first.** That stays as written above. Nothing was run again to change it.
+- **The next experiment is a plan only:** [`next-experiment-plan.md`](next-experiment-plan.md), written on 25 December 2026 before any data. It has not started, because outreach is paused, and the founder's prediction and pass mark in it are still empty.
+- **The tag:** `step-41-done` is on GitHub, on commit `6ecc486` (read with `git ls-remote` on 25 December 2026).
+
 ## What I would do differently
 
 *(My pick from options worded by Claude, 24 December 2026.)* I would check that my emails reach the inbox before sending 132 of them.
@@ -56,6 +67,7 @@ I stopped the step here on 24 December 2026. **Its three-experiment test has not
 ## Assumed by Claude
 
 - The founder wants the step written up from what exists, with the gaps shown.
+- Claude's column in the grades table is the step's Gilsdorf round 1. The table didn't use that name.
 
 ## Reflection
 

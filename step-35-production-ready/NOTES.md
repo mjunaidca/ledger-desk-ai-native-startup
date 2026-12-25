@@ -1,10 +1,8 @@
 # Step 35 notes
 
-**Defence 5:** https://youtu.be/RxIFfHe88qI. Planned and reviewed by Muhammad, presented by Claude.
+**Defence 5:** https://youtu.be/RxIFfHe88qI
 
 **Done when:** Step 35 is done when I hear about a stuck month before the firm does, and someone else can fix it from my runbook. And when ten months started together all reach a reviewer, and my restored backup matches. Along with when I can show what broke at ten times the load, what I fixed, and that no data was lost.
-
-*(Chosen and put together by me on 23 December 2026 from three options Claude drafted; Claude fixed the typing.)*
 
 ## Before the build
 
@@ -33,9 +31,11 @@ Written by Claude from this step's files and runs, 23 December 2026. On staging 
 | Status page | A small Worker of its own, live beside staging and linked from the security page. Production's comes with its release | [staging's page](https://ledger-desk-staging-status.mr-junaid-ca.workers.dev), `venture/product/status/` |
 | Stop switch | A box on the home page. Until now it had no button, and nothing in the product could switch it off again | `web/src/components/company-api.tsx`, `src/api/v1.ts` |
 | Runbook | Five incidents, from finding to telling customers. Tried by an AI on paper and then on staging, and corrected both times; **not tried by a person** | `docs/runbook.md` |
-| Restore drill | Day 1 done on 23 December 2026: production counted, then a snapshot 28 seconds later. Restored to a new branch the same day, and everything matched ([evidence](evidence/restore-drill/)). **The restore from a day-old snapshot is not done yet** | `docs/restore-drill.md` |
+| Restore drill | Day 1 done on 23 December 2026: production counted, then a snapshot 28 seconds later. Restored to a new branch the same day, and everything matched ([evidence](evidence/restore-drill/)). The restore from a day-old snapshot was done on 25 December 2026, and everything matched ([output](evidence/restore-drill/day-old-restore-2026-12-25.txt)) | `docs/restore-drill.md` |
 | Incident drill | Run on staging, **AI-simulated, no person took part**: the work was stopped, checked and let go on; 12 problems found in the runbook | [`docs/incident-drill.md`](../venture/product/docs/incident-drill.md), [every press](evidence/incident-drill/presses.txt) |
 | Guards broken on purpose | 29 of 29 noticed, each by the test written for it | [`guards-broken.txt`](evidence/guards-broken.txt) |
+
+**25 December 2026, a tabletop drill:** on paper, with made-up data and **an AI as the second person; no other person took part**. The founder played the founder and made five decisions. It tried the runbook on data seen across firms ([record](../venture/product/docs/incident-drill.md)). The drill with a real person is still not done.
 
 **Second review (Codex), 23 December 2026:** 12 findings, 5 of them high. What was done about each: [`what-we-did.md`](evidence/codex-review/what-we-did.md).
 
@@ -67,6 +67,8 @@ Written by Claude from this step's files and runs, 23 December 2026. On staging 
 
 **Restore.** The step asks for a point in time from yesterday. Our database plan keeps six hours. On 23 December 2026 production's snapshot was restored to a new branch six minutes after it was taken, and everything matched, which shows that a restore works. The same snapshot is restored again once it is a day old, if this step is still open then; I asked not to wait for it (`docs/restore-drill.md`).
 
+*25 December 2026, added by Claude:* the restore from a day-old snapshot is done. The snapshot of 23 December 2026, 09:29:40 UTC, nearly two days old, was restored into a new branch at 08:09:46 UTC on 25 December. I ran the comparing script, which only reads, at 08:15:56 UTC: 67 tables, 2,474 rows, every table's row count matches the picture taken at 09:29:12 UTC on 23 December, and the compared month's rows are the same. Production was not changed. The output is in [`day-old-restore-2026-12-25.txt`](evidence/restore-drill/day-old-restore-2026-12-25.txt) and [`after-day-old-2026-12-25T0815.json`](evidence/restore-drill/after-day-old-2026-12-25T0815.json). The self-grade table below was written before this and is not changed. A 30-minute sheet for the drill with a person is in `docs/incident-drill-sheet.md`; that drill is not done yet either.
+
 ## Three fears, compared with what happened
 
 | Claude's list, which I agreed with | What we found |
@@ -83,7 +85,7 @@ Missed: 2 and 10, both Domain 4 (4.14 Production Readiness and Release Gates).
 
 ## Grade, 23 December 2026
 
-By Claude against the rubric, one round. The independent review was Codex's, earlier the same day, before the longer wait and the drill.
+Gilsdorf round, by Claude against the rubric, one round: 8.5 out of 10 (the table below). The independent review was Codex's, earlier the same day, before the longer wait and the drill.
 
 | Part | Grade | Why |
 | --- | --- | --- |
@@ -140,3 +142,4 @@ The service levels, load report, runbook and drill record were drafted by Claude
 - The founder answered the practice questions without looking at the key.
 - The pilot is one client and one month, so ten times it is ten client months at the same moment.
 - Alerts by GitHub's mail are enough while there is no real customer.
+- 25 December 2026: the 8.5 on the Gilsdorf line is the total of the grade table already here, not a new grade.

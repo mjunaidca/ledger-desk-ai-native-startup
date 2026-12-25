@@ -1,8 +1,10 @@
 # Step 1: Your Founder Workspace — Notes
 
+Done when: We have a venture/founder-bio.md that documents our background, founder bio positioning what I am building, my ask and why I am the right person to do this now. Along with this, the venture company skeleton is set up in venture/, which includes the AGENTS.md co-founder instructions, the decision log and the Claude workspace rules in .claude/settings.json. Claude cannot commit or push on its own; the evidence is in the screenshots.
+
 **Status (9 December 2026):** tagged `step-01-done` (commit 6d6e550, 3 December 2026). Claude cannot commit, tag or push: `.claude/settings.json` denies all three, the denial was tested ([screenshot](screenshots/test-1-commit-denied.png)), and the decision log's standing rule is "Claude never commits, tags or pushes". A rule tried earlier the same day, letting Claude commit after my approval, was replaced. Practice questions: 9 of 10, answered after the tag. No defence is due in this step. Open: nothing.
 
-Done when: We have a venture/founder-bio.md that documents our background, founder bio positioning what I am building, my ask and why I am the right person to do this now. Along with this, the venture company skeleton is set up in venture/, which includes the AGENTS.md co-founder instructions, the decision log and the Claude workspace rules in .claude/settings.json. Claude cannot commit or push on its own; the evidence is in the screenshots.
+**Tags (checked on the fork, 25 December 2026):** `step-01-done` is on commit 6d6e550 (3 December 2026). A later tag, `step-01-done-v2`, is on commit 20dd286 (10 December 2026), which holds the practice record below.
 
 ## What I did
 
@@ -54,8 +56,14 @@ Answered on my own, no AI, before opening the answers. Claude placed my letters 
 
 My answers: 1 B, 2 D, 3 A, 4 C, 5 A, 6 B, 7 C, 8 B, 9 C, 10 D (no guesses)
 My notes while answering: Q1, "why not A, if the model is frontier? Here we don't know which model." Q2, "A was a good distractor."
+Practice: 9 of 10 (1 B, 2 D, 3 A, 4 C, 5 A, 6 B, 7 C, 8 B, 9 C, 10 D)
 Score: 9/10 (right but guessed: 0)
 Missed: Q4 (choose two; I gave one letter). Domain 1 (1.1)
+
+## Assumed by Claude
+
+- 25 December 2026, layout only: "Done when" moved to the top unchanged, and the "Practice:" line added from the answers and score already recorded above it.
+- The two tag lines come from reading the fork's tags on 25 December 2026; the tagged commits' own contents were not re-read.
 
 ## Reflection
 

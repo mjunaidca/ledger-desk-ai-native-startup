@@ -311,3 +311,22 @@ My order (card, 5 December 2026, 21:57 UTC): first Florida and Arizona, then **t
 
 **What would change the verdict:** step 12's answers on what owners pay today and whether they'd trust a number no person checked; step 13's price test. *Pointer (10 December 2026):* step 13 now has a cost sum, for one customer only and on guessed inputs: at 400 transactions Books at $149 leaves $110.87 a month and Books checked at $249 leaves $174.92, after the costs the model counts (`first-price.md`; `venture/toolkit/cost-model/evidence/report-2026-12-10.md`). It doesn't show that the company is profitable, and no owner has been asked the price yet. The verdict is restated with this in hand under "My verdict" above (10 December 2026).
 
+
+## 7. What step 12's interviews answered (added by Claude on 25 December 2026)
+
+This file hands five questions to step 12. The table says where each stands, read from [synthesis 1](../evidence/interviews/synthesis-1.md) (11 December 2026, five talks, none with a Florida or Arizona HVAC owner or a US practice). The last two columns are empty on purpose: they are filled only from an interview file in `venture/evidence/interviews/`, written the day of the talk. Until then every figure above that rests on one of these stays a guess.
+
+| Question this file hands to step 12 | Where it is used here | After five talks | Answer heard, with how many said it | Interview files and date |
+| --- | --- | --- | --- | --- |
+| What does an owner pay for the books today? (A1, $300 a month) | Sections 3 and 6 | Not answered: no owner inside the profile has been interviewed | | |
+| Would an owner trust a number no person checked? | Section 6, "What would change the verdict" | Not answered | | |
+| Who signed the last bookkeeping or software bill, and who else had a say? | Section 4 | Not answered | | |
+| Does the owner, or a family member, keep the books unpaid? | Section 1, "The owner at midnight, or the spouse" | Not answered | | |
+| What does a late close or a turned-away client cost a practice? | Section 1, "The practice closes late or turns the client away" | Not answered: no US practice has been interviewed | | |
+
+The idea gate was decided as a pivot on 11 December 2026 ([`idea-gate.md`](idea-gate.md), section 3), so the sizes in sections 3 and 6 describe the market for the idea as it stood on 10 December, not the product built after the pivot.
+
+## Assumed by Claude
+
+- 25 December 2026: that synthesis 1 is the newest synthesis; the repo holds no synthesis 2.
+- 25 December 2026: that the five questions above are the ones this file hands to step 12; they were read from the lines that say "step 12 asks" or "step 12's answers".

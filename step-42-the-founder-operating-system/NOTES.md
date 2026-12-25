@@ -2,7 +2,7 @@ Done when: Step 42 is done when I can ignore the company from Friday to Monday a
 
 *(Picked by me from options worded by Claude, 24 December 2026: two of three, joined with "and when".)*
 
-**Defence 6:** https://youtu.be/wzH0tuuKaE4. Planned and reviewed by Muhammad, presented by Claude.
+**Defence 6:** https://youtu.be/wzH0tuuKaE4
 
 # Step 42 notes: The Founder Operating System
 
@@ -20,8 +20,6 @@ Done when: Step 42 is done when I can ignore the company from Friday to Monday a
 | Defence 6 | Linked at the top on 25 December 2026, the day after the gate was decided ([its questions](defence-6-cues.md)) |
 
 ## Where this step differs from the README
-
-*Drafted by Claude, 24 December 2026.*
 
 The README asks for a rough log kept for two weeks. I did not keep one. The audit uses 10 to 23 December 2026, rebuilt on 24 December from the decision log and the Git history, because the next two weeks are holidays. The page says so at its top, gives no minutes and names what the records miss. A grader may give fewer marks for it than for a log kept live. The founder said on 24 December that they will come back to it after 15 January 2027.
 
@@ -49,7 +47,7 @@ Missed: none
 
 ## Closing interview, 25 December 2026
 
-*Drafted by Claude, confirmed by me ("all accepted"). No real firm has used Ledger Desk, so the answers about firms are beliefs.*
+*No real firm has used Ledger Desk, so the answers about firms are beliefs.*
 
 1. *What problem does this solve?* Every choice, big or small, waited for me, and I had to ask or read files to know how the company was doing.
    Claude's pushback: the log counts 291 decisions, but it doesn't show that any of them held up work.

@@ -38,4 +38,6 @@ The firm sends bugs, requests and confusions through the feedback form. The foun
 - The $25 price (two prices by size since 23 December 2026, step 36), the 14-day window and the 31 January 2027 end date come from `metrics.md` (fb8740d, per the coordinator's handoff). I read the step 25 draft copy in the project folder, not that commit.
 - The review-time row is my addition, so each firm states its own baseline. Delete it if you don't want it.
 - "Delete on request, confirmed in writing" assumes step 24's pilot terms say the same thing. Check before sending.
+- (25 December 2026, read by Claude) `pilot-terms.md` clause 5 says the firm's data is deleted within 30 days of the pilot ending and confirmed in writing; it does not say "on request" in those words, so the two should be read side by side before a firm signs. Deletion itself is built (step 30, `../product/docs/deletion.md`).
+- (25 December 2026) Section 6 says "the feedback form". What exists today is the `send_feedback` tool in Claude or ChatGPT and the contact form on the support page; there is no feedback form on the home page.
 - This is not legal advice. The step 24 list still has a lawyer read pending.

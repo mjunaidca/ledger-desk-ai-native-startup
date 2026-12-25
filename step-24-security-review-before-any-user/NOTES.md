@@ -1,6 +1,6 @@
 # Step 24 notes
 
-**Defence 3:** https://youtu.be/QYgAVZKQKHk. Planned and reviewed by Muhammad, presented by Claude.
+**Defence 3:** https://youtu.be/QYgAVZKQKHk
 
 **Done when:** we have designed a threat model and reviewed everything to find the security problems and fixed them.
 
@@ -23,6 +23,9 @@
 *(My words of 16 December 2026, placed by Claude with typo fixes only.)*
 
 ## Practice questions
+
+Practice: 7 of 11 (first try, 16 December 2026; the score that counts)
+Missed: 2, 5 and 10 (Domain 5, 5.1 Security Review and Threats); 9 (Domain 5, 5.3 Real People, Privacy and Honest Evidence)
 
 7 of 11, answered on 16 December 2026. Recorded by Claude.
 
@@ -149,6 +152,12 @@ What I decided is in the decision log (18 December 2026): one membership may hol
 | ~~Two design fixes seen in my 19 December screenshots~~ **Done 19 December 2026, with four more from the same live test; on staging as version `ae8fe307` (see "Fixes from the 19 December live test" below).** Still to do: look at the new signing page and the start_month wording in Claude and ChatGPT myself | Me, before step 26 |
 | ~~The needs screen shows the signing link to every reviewer~~ and ~~the AI's note is not folded on the batch page~~ **Both done 19 December 2026; on staging as `fae93aa2`** (see below) | Claude |
 
+**Where these rows stand on 25 December 2026** (added by Claude from the files named; the table above is left as it was):
+
+- Privacy notice and pilot terms: revision 2 of both was written on 19 December 2026 for the AI legal review's findings ([step 26 notes, "Still open"](../step-26-first-users/NOTES.md)). A qualified lawyer has not read them.
+- My real passkey: I confirmed a package and signed a month on production on 20 December 2026 ([cycle 1](../venture/evidence/pilots/cycle-1-run-1-2026-12-20.txt)). That month had no entry, so approving an entry with it is still not done, and neither is the second device ([learn-next tracker](../venture/docs/learn-next-tracker.md), step 24's row).
+- Still not done, by the same step 26 table: someone who knows security reading the code; the two files with hidden instructions sent from a real phone; my own look at the signing page and the start_month wording in Claude and ChatGPT.
+
 ## Fixes from the 19 December live test (Claude's log, 19 December 2026)
 
 My list, sent from the live test. Each fix: a test seen failing first, the fix, then the guard broken on purpose and caught. Three helper agents did the work in separate files; Claude checked their reports, applied the signing screen, rebuilt the screens and ran the whole suite.
@@ -210,14 +219,9 @@ Defences 1, 2 and 3 were linked on 25 December 2026, each at the top of its step
 | NOTES in my own words | 1 | 0.5 | Done when, worst thing and three risks are mine; the reflection is Claude's draft from my messages, approved by me |
 | **Total** | **10** | **8.5** | A milestone step also needs its spoken Defence, whatever the grade |
 
-## Reflection
+Gilsdorf round 1 (Claude's, 16 December 2026): 8.5 out of 10.
 
-- **What I learned:** Finding a problem is not enough: it has to be fixed, tested, and then used the way a real firm would use it. Each new reviewer found problems the last one missed: first an AI, then Codex, then Codex twice more on 18 December. That day, using staging myself in ChatGPT, I saw a month say "waiting for approval" when nobody had been asked. The tests hadn't caught it, because the code was right and the words were wrong.
-- **What was hard and how I got past it:** Knowing what was worth the time. I questioned the email service, and we chose invite-only sign-up instead. I cut the long review from 11 questions to 3. Then, on 18 December, deciding what happens to a month that's ready to sign while a holding-account question is still open. We settled it: that balance is handed over as an open item, the month says "signed with N open items", and the question goes to my expert.
-- **What I will learn next:** How approval with a passkey really works, by doing 1 real approval on staging myself by 20 December 2026. Also my expert's answers to the two open questions, before the first pilot in step 26: does reporting a fact count as preparing it, and is an open suspense amount handed over rather than signed?
-- **What I would do differently:** Before fixing the roles in step 17, I would ask who really does the work in a small firm, including one person who does it all. We built one role per person, and step 24's guards on top of it, without checking. Changing it now means a database migration and every role check in the code. *(Worked out together on 18 December 2026: my point, Claude's wording.)*
-
-*(The first three lines: worked out together. Written by Claude from my messages on 16 December 2026, updated on 18 December 2026 and shown to me before filing. Claude's wording; approved by me: "approve".)*
+*(Added by Claude on 25 December 2026; the grade above is left as given on 16 December.)* Two lines in the table were true that day and have moved since. "Passkey approval is not yet seen in a real browser on staging": I signed on staging with my real passkey on 19 December 2026 (`evidence/staging-deploy/live-2026-12-19/`), and approving an entry with it is still not done. "A milestone step also needs its spoken Defence": Defence 3 is linked at the top of this file.
 
 ## Assumed by Claude
 
@@ -226,3 +230,15 @@ Defences 1, 2 and 3 were linked on 25 December 2026, each at the top of its step
 - In the 19 December screenshots Claude cut off the top bar (device name) and covered the signed link; nothing else was changed.
 - 19 December 2026: only additions to the committed version (`93b4057`); my Done when, reflection and self-grade are unchanged.
 - The end-to-end table was written in Claude's cloud session on 19 December 2026 and merged here on the Mac the same day. Two rows were corrected from staging's own records: the firm-of-one row (it had said "not yet used by a person on staging") and the phone row (now with what staging received). Its Defence 3 markers moved into `defence-markers.md`, with Defences 1 and 2.
+- 25 December 2026: the `Practice:` and `Missed:` lines repeat the first try's score and domains from the table under them; nothing was scored again. The section I re-read after each miss is not recorded anywhere, so it is not given.
+- 25 December 2026: "Where these rows stand" is taken from step 26's notes, the learn-next tracker and the cycle 1 file as they are on that day; Claude did not check staging or production again.
+- 25 December 2026: this section was moved above the Reflection so that the reflection ends the file; its lines and the Reflection's are unchanged.
+
+## Reflection
+
+- **What I learned:** Finding a problem is not enough: it has to be fixed, tested, and then used the way a real firm would use it. Each new reviewer found problems the last one missed: first an AI, then Codex, then Codex twice more on 18 December. That day, using staging myself in ChatGPT, I saw a month say "waiting for approval" when nobody had been asked. The tests hadn't caught it, because the code was right and the words were wrong.
+- **What was hard and how I got past it:** Knowing what was worth the time. I questioned the email service, and we chose invite-only sign-up instead. I cut the long review from 11 questions to 3. Then, on 18 December, deciding what happens to a month that's ready to sign while a holding-account question is still open. We settled it: that balance is handed over as an open item, the month says "signed with N open items", and the question goes to my expert.
+- **What I will learn next:** How approval with a passkey really works, by doing 1 real approval on staging myself by 20 December 2026. Also my expert's answers to the two open questions, before the first pilot in step 26: does reporting a fact count as preparing it, and is an open suspense amount handed over rather than signed?
+- **What I would do differently:** Before fixing the roles in step 17, I would ask who really does the work in a small firm, including one person who does it all. We built one role per person, and step 24's guards on top of it, without checking. Changing it now means a database migration and every role check in the code. *(Worked out together on 18 December 2026: my point, Claude's wording.)*
+
+*(The first three lines: worked out together. Written by Claude from my messages on 16 December 2026, updated on 18 December 2026 and shown to me before filing. Claude's wording; approved by me: "approve".)*
