@@ -44,7 +44,7 @@
 | 11 | Documentation for their team | must | must | must | **Have** (draft) | [Documentation](../product/README.md) |
 | 12 | Try it safely first | must | nice | nice | **Have, not released.** A sandbox replaced each night | [Demo](demo.md) |
 | 13 | All their data back when they leave | must | must | must | **Gap.** By hand; no export button | [Data and deletion](../product/data-and-deletion.md) |
-| 14 | Speed at their size | must | must | nice | **Gap.** The status board takes about 6 seconds for three clients. For twenty, about 28 seconds by our sums, not measured. For forty nobody knows | Fix before any firm with more than eight clients |
+| 14 | Speed at their size | must | must | nice | **Gap.** The status board took 1.6 to 1.8 seconds for three clients on staging on 26 December (6 before; the live service still has the slower one). For twenty or forty clients nobody has measured it | Measure before any firm with more than eight clients |
 | 15 | QuickBooks connection | must | must | must | **Gap.** Books come in as a package of files, one month for a new client | Step 45 |
 | 16 | One view across several companies | – | – | must | **Part.** A dashboard across one firm's clients. No separate rights by company group | [Connector](../product/connector-and-plugin.md) |
 | 17 | Insurance, references, a business that will last | nice | must | must | **Gap.** None recorded; no customer yet | |

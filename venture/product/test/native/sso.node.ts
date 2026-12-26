@@ -512,6 +512,8 @@ const post = async (w: SsoWorld, f: Firm, xml: string, state?: { relay: string; 
   const where = res.headers.get("location") ? new URL(res.headers.get("location")!, BASE) : null;
   return { status: res.status, error: where?.searchParams.get("error") ?? (res.status >= 400 ? `status ${res.status}` : null), headers: jar(res) };
 };
+/** The answer is posted by the provider's page, so a browser sends along only cookies that say SameSite=None and Secure. */
+const carried = (r: Response) => new Headers({ cookie: r.headers.getSetCookie().filter((c) => /;\s*samesite=none/i.test(c) && /;\s*secure/i.test(c)).map((c) => c.split(";")[0]).join("; ") });
 async function samlFirms() {
   const { inflateRawSync } = await import("node:zlib");
   const w = await ssoWorld();
@@ -525,7 +527,7 @@ async function samlFirms() {
     const r = await w.call(here, "/sign-in/sso", { email });
     const u = new URL(((await r.json()) as { url: string }).url);
     const asked = inflateRawSync(Buffer.from(u.searchParams.get("SAMLRequest")!, "base64")).toString();
-    return { inResponseTo: /\bID="([^"]+)"/.exec(asked)![1]!, state: { relay: u.searchParams.get("RelayState")!, cookies: jar(r) } };
+    return { inResponseTo: /\bID="([^"]+)"/.exec(asked)![1]!, state: { relay: u.searchParams.get("RelayState")!, cookies: carried(r) } };
   };
   return { w, alder, birch, begin };
 }
@@ -583,6 +585,8 @@ describe("passwords switched off by the firm's owner", () => {
     await signIn(w, "mo@alder.example", { sub: "m1", email: "mo@alder.example" }, { here: mo });
     // The owner's own address is at the firm too.
     await now.pool.query('UPDATE "user" SET email = $1 WHERE id = $2', ["owner@alder.example", alder.owner.userId]);
+    // And the owner has come in through the firm, like Mo: being the owner is the only thing that keeps their password.
+    expect((await signIn(w, "owner@alder.example", { sub: "o1", email: "owner@alder.example" }, { here: alder.owner.headers })).error).toBeNull();
     await alder.ask("/sso/passwords-off", {});
     expect((await withPassword(w, "owner@alder.example")).status).toBe(200);
     expect((await withPassword(w, "client@shop.example")).status).toBe(200);

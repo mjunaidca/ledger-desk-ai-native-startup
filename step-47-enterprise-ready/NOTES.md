@@ -4,7 +4,7 @@
 
 # Step 47 notes
 
-*Drafted by Claude on 24 December 2026 while the founder was away. Updated on 26 December. My own lines are empty until I write them.*
+**We worked on this step together: I decided and confirmed; Claude researched, drafted, built and checked.** *(24 to 26 December 2026.)*
 
 ## Before the build (mine)
 
@@ -26,7 +26,7 @@ The options, as they were shown without a recommendation, are in [options-for-th
 | The owner may switch passwords off | Built on 26 December, after I agreed it. Whoever has never come in through the firm keeps a password too, so nobody is locked out. On staging since 26 December, where nobody could try it: it needs a real provider first |
 | Sandbox, reset nightly, and a demo | Built, off by default. [Demo script](../venture/docs/enterprise/demo.md) written. On staging since 26 December. **Shown to nobody** |
 | Tenant isolation | A provider can only sign people in to its own firm, and a sandbox visitor reaches no other firm: [sign-on tests](../venture/product/test/native/sso.node.ts), [sandbox tests](../venture/product/test/native/sandbox.node.ts), and the [every-table test](../venture/product/test/cross-tenant/every-table.node.ts) |
-| Mock procurement call | Not done yet: it needs me |
+| Mock procurement call | [Five questions](../venture/docs/enterprise/mock-procurement-call.md). **The buyer was made up and played by Claude.** Two answers would stop a deal: who pays for a wrong entry, and how fast we tell a firm about a leak |
 | Second review (Codex) | Three readings, 5/10 each, the last on 26 December. Each time Claude fixed what was found afterwards; the last fixes haven't been read. See below |
 | Security review of the sign-in code (a separate Claude, not Codex) | Done, on the version before the fixes: not safe to release. See below |
 | On staging | Since about 09:06 UTC on 26 December, version `0e501586`: [staging, 26 December](evidence/staging-26-dec.md). That is the version **before** the fixes that followed Codex's third reading; the repaired one is not on staging yet |
@@ -152,21 +152,21 @@ Score: **6 of 10**, 26 December 2026. All four misses (questions 3, 4, 8 and 10)
 
 | Part | Of | Grade | Why |
 | --- | --- | --- | --- |
-| Real evidence | 2 | 0.75 | Public rules and one public buyer's requirements. No talk with a larger prospect, and no mock procurement call yet |
+| Real evidence | 2 | 0.75 | Public rules and one public buyer's requirements. No talk with a larger prospect. The buyer in the mock call was made up |
 | Builds what the step asks | 2 | 1.75 | All built and on staging, not on production |
 | Tested and measured | 2 | 1.5 | Full tests, each guard broken on purpose, the board measured on staging. No real identity provider |
 | Honest reasoning | 1 | 1 | The main decision, the argument against it and the final pick are logged; what can't be promised is named |
 | Safety, isolation, privacy, spend | 2 | 1.5 | Codex's third reading found a way into another person's account inside one firm, and a lockout. Both are fixed; nobody but Claude has read those fixes |
-| Notes in my own words | 1 | 0.25 | My lines below are empty |
-| **Total** | 10 | **6.75** | Below the pass mark of 7 until the call and my own lines are done |
+| Notes in my own words | 1 | 0.25 | The reflection is filled in, drafted together and confirmed, but not typed by me |
+| **Total** | 10 | **6.75** | Below the pass mark of 7 |
 
 Codex: 5 of 10, three times, each time before the fixes that followed.
 
-## Reflection (mine)
+## Reflection
 
-- What I learned:
-- What was hard, and how I got past it:
-- What I will learn next on my own:
+- What I learned: A customer's own sign-in closes one door and opens another, so we must prove whose account it is.
+- What was hard, and how I got past it: Codex found real faults three times after we thought we were done; each now has a test that failed first.
+- What I will learn next on my own: By 31 January 2027 I will ask 3 practices which 1 of our gaps would stop them.
 
 ## Assumed by Claude
 
