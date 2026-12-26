@@ -34,7 +34,7 @@ breakChecks(check, [
   ["an email address", trail, "## Assumed by Claude", `${["someone", "example.test"].join("@")}\n\n## Assumed by Claude`, "an email address"],
   ["no list of assumptions", trail, "## Assumed by Claude", "## Notes", "no list of assumptions"],
 ]);
-// Before the tag, every open line has to stop the check. Defence 7 is still open today.
+// Before the tag, every open line has to stop the check.
 const { status, stdout } = spawnSync("node", [check, "--filled"], { encoding: "utf8" });
 const said = Number(stdout.match(/(\d+) of the founder's lines/)?.[1]), listed = stdout.split("\n").filter((l) => l.startsWith("still empty: ")).length;
 const right = status === (said ? 1 : 0) && said === listed;

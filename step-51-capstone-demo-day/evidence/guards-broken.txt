@@ -1,4 +1,4 @@
-Broken on purpose, 26 December 2026, on the release 1d921d89 with the last pages of this step.
+Broken on purpose, 26 December 2026, on the release 1d921d89 with the last pages of this step and Defence 7 linked.
 Command: node step-51-capstone-demo-day/evidence/break-capstone.mjs
 
 noticed: the $37 price becomes $370 (venture/docs/scale-gate.md: says "370", but venture/docs/pricing.md says "37" (^\| Price \| (\$\d+) a signed client month up to (\d+) transactions, (\)
@@ -26,7 +26,7 @@ noticed: the day for asking 10 people moves on one page only (venture/docs/scale
 noticed: an email address (venture/docs/evidence-trail.md: an email address)
 noticed: no list of assumptions (venture/docs/evidence-trail.md: no list of assumptions)
 24 of 24 noticed.
-right: with --filled, 1 open lines, 1 of them listed, exit 1.
+right: with --filled, 0 open lines, 0 of them listed, exit 0.
 
 The production isolation suite, broken the same way on 26 December, on 1d921d89. Command, in venture/product: node scripts/break-guards-35.mjs "production suite"
 

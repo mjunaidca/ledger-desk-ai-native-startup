@@ -19,9 +19,8 @@
 
 **Not done, and said plainly:** nobody sent a test message to production's own form, so "kept once" is proved on staging, on the same build. Staging's log was not watched for half an hour before the deploy.
 
-**What the recordings show:** staging as it was before this release, version `667f0eaf`, build `e2b036c3`. They were made before 16:18 UTC. The support form isn't in them.
+**Staging until 16:18 UTC:** version `667f0eaf`, build `e2b036c3`. The recordings were planned for that build.
 
 ## Assumed by Claude
 
-- When the recordings were made is from a report the same day; Claude has not opened them.
 - "Exactly two" is right because an address of its own makes a message of its own.

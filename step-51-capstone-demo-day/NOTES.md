@@ -1,6 +1,6 @@
 Done when: the gate has my reason, my three picks have numbers and dates, a stranger can open my recording, and the test of one firm against another passes on the version I tag.
 
-Defence 7 (Demo Day recording): not done yet
+**Defence 7:** https://youtu.be/wX-77Mczcm8
 Production: https://ledger-desk-prod.mr-junaid-ca.workers.dev   Staging: https://ledger-desk-staging.mr-junaid-ca.workers.dev
 Route: On my own
 Hours: 10 so far (26 December 2026)
@@ -66,7 +66,7 @@ What does the Scale gate decide? The options are in [the gate](../venture/docs/s
 
 ## Grades
 
-**Not a pass yet.** The capstone passes at 14 of 20, and Defence 7 must be there. No grade below counts it as done unless the table says so, and none is raised before my recordings are in.
+**Not a pass yet.** The capstone passes at 14 of 20, and Defence 7 must be there. No grade below counts it as done unless the table says so, and none has been given since my recording went in, on 26 December.
 
 | When | Who graded | The step, of 10 | The capstone, of 20 |
 | --- | --- | --- | --- |
@@ -101,7 +101,7 @@ Codex's marks of 26 December, line by line. The first six lines are the step's t
 | --- | --- | --- |
 | 1 | The isolation evidence was told too strongly, and one check in the production suite could count a server error as an answer | **Wording and suite fixed.** The run itself stands: every one of those calls answered 200. It was run again on each of the two last releases of 26 December: 84 checks, none wrong |
 | 2 | The checker passed wrong claims | **Fixed.** Each claim is compared with the file linked beside it, a missing file is a problem, the isolation run's lines are counted against its summary, and `--filled` looks at all my empty lines |
-| 3 | Test 1 rested on pictures and tool choice | **Wording fixed,** now "shown in part". **Still to do:** record one made-up month from start to signature in Claude, and one in ChatGPT |
+| 3 | Test 1 rested on pictures and tool choice | **Wording fixed,** now "shown in part". **Still open:** a record of one made-up month from start to signature in Claude, and one in ChatGPT |
 | 4 | The demo could stop in the middle | **Fixed in the plan:** a signing step, and one firm, client and place. The month to show is chosen the day before |
 | 5 | Two dates went past their source | **Fixed.** My words of 23 December are quoted, with where they come from. On 27 December I look at the speed again; the fix is live since step 47's release on 26 December. It is due before a firm with more than eight clients starts |
 | 6 | "132 firms" mixed two groups | **Fixed:** 117 trades owners and 15 accounting practices |
@@ -130,7 +130,7 @@ Codex's marks of 26 December, line by line. The first six lines are the step's t
 | --- | --- | --- | --- |
 | Staging | `e736dc19` | `3be5bc6f`, build `e23dd574` | The support form: the same message twice is kept once ([record](evidence/last-release.md)) |
 | Production | `13aab63e` | `1d921d89`, build `e23dd574` | One firm against another, 84 checks ([record](evidence/last-release.md)) |
-| Staging, until 16:18 UTC on 26 December | `667f0eaf` | `15bae52d`, build `e2b036c3` | Looks at the pages, and the status board's time ([record](../step-47-enterprise-ready/evidence/staging-26-dec.md)). **My recordings show this one** |
+| Staging, until 16:18 UTC on 26 December | `667f0eaf` | `15bae52d`, build `e2b036c3` | Looks at the pages, and the status board's time ([record](../step-47-enterprise-ready/evidence/staging-26-dec.md)) |
 | Production, before | `eed0394b` | `510d970c`, build `e2b036c3` | The first run of the 84 checks ([release](../step-47-enterprise-ready/evidence/production-26-dec.md)) |
 | The final tag | **not made yet** | the last merge, documents only | The product's files must be the same as on `1d921d89` |
 

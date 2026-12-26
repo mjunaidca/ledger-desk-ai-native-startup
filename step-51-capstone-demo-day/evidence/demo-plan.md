@@ -62,7 +62,7 @@ The step asks for the core job done from Claude and from ChatGPT. Each app gets 
 | The internet or an AI app is down | Take pictures the same day | Show them, and say they are pictures |
 | Another tab shows private mail or a real name | A clean browser window, notifications off | Stop and record again |
 
-**The build recorded:** `e2b036c3`, on staging and production until the last release of 26 December, which changed only the support form. The test of one firm against another ran on that build on 26 December ([NOTES](../NOTES.md#tenant-isolation)). The paid connector check passed on GitHub for the release's own commit ([run](https://github.com/mjunaidca/ledger-desk-ai-native-startup/actions/runs/51934787389)), so it isn't paid for again.
+**The build planned for the recordings:** `e2b036c3`, on staging and production until the last release of 26 December, which changed only the support form. The test of one firm against another ran on that build on 26 December ([NOTES](../NOTES.md#tenant-isolation)). The paid connector check passed on GitHub for the release's own commit ([run](https://github.com/mjunaidca/ledger-desk-ai-native-startup/actions/runs/51934787389)), so it isn't paid for again.
 
 ## Assumed by Claude
 

@@ -155,6 +155,7 @@ for (const [page, lines] of OWN) for (const line of lines) {
 // Places that say in words that something is still missing.
 const OPEN = [[trail, "*(the founder's)*"], [notes, "Defence 7 (Demo Day recording): not done yet"], [notes, "Not done yet on this step's commit."], [ninety, "| 1 | | | |"], [ninety, "| 2 | | | |"], [ninety, "| 3 | | | |"]];
 for (const [page, words] of OPEN) if ((read(page) ?? "").includes(words)) empty.push(`${page}: ${words}`);
+if (!/^\*\*Defence 7:\*\* https:\/\/youtu\.be\/[\w-]{11}$/m.test(read(notes) ?? "")) problems.push(`${notes}: no link to Defence 7 at the top`);
 if (process.argv.includes("--filled")) problems.push(...empty.map((line) => `still empty: ${line}`));
 
 console.log(`${pages.length} pages. ${compared} claims compared with the file each one comes from. ${empty.length} of the founder's lines, or things to finish, are open.`);
