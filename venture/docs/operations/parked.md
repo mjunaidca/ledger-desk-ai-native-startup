@@ -36,9 +36,13 @@
 ## What starts it again
 
 - **Part II is done, by 10 January 2027.** Both are the founder's: "My guess is 10 days, so Jan 10th is right."
-- Within a week after that, the founder asks the first firm, starting with people already met, and asks each what waiting for a client's papers costs them.
+- By **22 January 2027** the founder asks the first firm, starting with people already met, and asks each what waiting for a client's papers costs them. Not sooner: the week away is 11 to 15 January, and its log is due on the 18th.
+- By **31 January** 10 people have been asked. By **28 February** one real firm has started a month, or the company goes back to Launch ([launch gate](../launch-gate.md)).
 - If Part II isn't done by 10 January, the founder looks at the gate again that day. The park doesn't go on by itself.
-- **To settle:** the week away starts on 11 January, so the first firm can't be asked before 18 January without breaking it.
+
+The founder agreed to the three dates on 26 December 2026: "yes all good".
+
+**Older dates that parking also touches, not moved yet:** the [PMF targets](../pmf-verdict.md) end on 31 January; US practices open if fewer than 3 made-up months are tried by 31 January ([segments](../gtm/segments.md)); the [moat](../moat.md) is scored again on 30 January; and some of the founder's own next steps ask firms something in January ([tracker](../learn-next-tracker.md)).
 
 ## Assumed by Claude
 

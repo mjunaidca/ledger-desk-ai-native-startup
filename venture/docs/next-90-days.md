@@ -21,8 +21,10 @@ Ninety days from 26 December 2026 end on 26 March 2027.
 | 31 December | The test about proving balances ends. Its log has no rows | [test log](../evidence/tie-out-test-log.md) |
 | 10 January | Part II is done and the company starts again, or the founder looks at the gate again | [scale gate](scale-gate.md#the-decision) |
 | 11 to 15 January | The week away. Its log is due by 18 January | [week away](operations/week-away.md) |
-| 30 January | Back to Launch if no real firm has started a month | [launch gate](launch-gate.md) |
+| 22 January | The first firm has been asked | [parked](operations/parked.md) |
 | 31 January | The PMF targets end. 0 signed months sends the company back to step 26 or 15 | [PMF verdict](pmf-verdict.md) |
+| 31 January | 10 people have been asked for an introduction (10 January before) | [pipeline](gtm/pipeline.md) |
+| 28 February | Back to Launch if no real firm has started a month (30 January before) | [launch gate](launch-gate.md) |
 
 ## What is open, to choose from
 
@@ -34,7 +36,7 @@ In no order. Claude recommends none before the founder picks.
 - **Product:** the slow status board, on staging; a page to connect QuickBooks
 - **Protection:** a lawyer reads the terms; an outsider tests the security
 
-**One test for each pick:** would it still matter if no firm says yes by 30 January?
+**One test for each pick:** would it still matter if no firm says yes by 28 February?
 
 ## Assumed by Claude
 

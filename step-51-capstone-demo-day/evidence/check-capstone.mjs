@@ -43,6 +43,8 @@ const claims = {
     { says: /, (\d+) with the founder paid as well/, from: fleet, has: /^\| All bills, the expert and the founder \| \S+ \| (\d+) \|/ },
     { says: /It takes (half) the files to be small \(\$25\) and half bigger \(\$37\)/, from: fleet, has: /if (half) are small and half are bigger/ },
     { says: /made-up jobs: (\d+) of the (\d+) decided that week/, from: "venture/evidence/step-25/weekly-report-dev-2026-12-19-2.txt", has: /^Model calls made: 59[\s\S]*?^Accepted without correction: (\d+) of (\d+) / },
+    { says: /the first of the two is now (\d+ February) 2027/, from: launch, has: /the day is now \*\*(\d+ \w+) 2027\*\*/ },
+    { says: /The first firm is asked by (\d+ January) and (\d+) people by (\d+ January)/, from: `${docs}/gtm/pipeline.md`, has: /the first firm is asked by (\d+ \w+) 2027, and (\d+) people by (\d+ \w+)/ },
     { says: /"(going back if nothing works till 30th Jan)" \(the founder's words, 24 December; "works" means (one real firm starts a month)/, from: launch, has: /"(going back if nothing works till 30th Jan)" [\s\S]*?What counts as "works": (one real firm starts a month)/ },
     { says: /beat our worker (\d+) to (\d+) on one set/, from: "step-45-your-moat/evidence/hard-cases/README.md", has: /^\*\*Our worker loses to plain Claude: (\d+) right of \d+, against (\d+)\.\*\*/, read: swap },
     { says: /and got (\d+) to our (\d+) on the next/, from: `${docs}/moat.md`, has: /our worker got (\d+) right with our rules and \d+ without them, and plain Claude got (\d+)/, read: swap },
@@ -81,7 +83,7 @@ const claims = {
   ],
   [ninety]: [
     { says: /^\| (\d+) December \| Look again at the speed.*?more than (eight) clients/, from: `${docs}/decision-log.md`, has: /before a firm with more than (eight) clients starts \| Record it.*?on (\d+) December/, read: swap },
-    { says: /^\| 30 January \| Back to Launch if no (real firm) has started a month/, from: launch, has: /till 30th Jan"[\s\S]*?: one (real firm) starts a month/ },
+    { says: /^\| (\d+ February) \| Back to Launch if no real firm has started a month/, from: launch, has: /the day is now \*\*(\d+ \w+) 2027\*\*/ },
   ],
   [plan]: [
     { says: /\*\*([\d.]+) seconds for (\d) clients\*\*/, from: "step-38-generative-ui/evidence/staging-dashboard.txt", has: /^\| status board, all clients \| yes \| 1745 \|[\s\S]*?^\| status board, all clients \| yes \| (\d+) \|/, read: ([ms]) => [(Number(ms) / 1000).toFixed(1), "3"] },

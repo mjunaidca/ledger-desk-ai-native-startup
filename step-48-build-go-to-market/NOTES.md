@@ -4,6 +4,8 @@ Done when: Done when a stranger can read who we sell to first, what we say to th
 
 Next goal, kept from the first pick: by 30 January 2027 one real firm has started a month. On 26 December none has. Whether it was met is written here on that day, yes or no.
 
+**Moved on 26 December 2026:** this goal is now due on **28 February 2027**, because the company is parked until Part II is done ([scale gate](../venture/docs/scale-gate.md#the-decision)). Before it: the first firm is asked by 22 January and 10 people by 31 January. Proposed by Claude, agreed by the founder.
+
 Route: On my own
 Hours: 1 to 2 of my own time
 
@@ -67,7 +69,7 @@ The step wants the founder to choose the segments and their order before the AI 
 ## Not done yet
 
 - The Monday drafting task's first run, due 28 December 2026. Set up, not run
-- The next goal: no real firm has started a month. Due 30 January 2027
+- The next goal: no real firm has started a month. Due 28 February 2027 (30 January until it was moved on 26 December)
 - Cold outreach and its three older scheduled tasks: paused until the founder says "resume"
 - The report's first scheduled run (the first Monday after the push)
 - The co-founder talk ([questions ready](evidence/first-salesperson-questions.md))
@@ -175,3 +177,5 @@ Missed: question 10, Domain 7, Unit Economics, Pricing and Growth (7.3 Channels 
 - What I learned: Five talks with no request at the end moved nothing.
 - What was hard, and how I got past it: Choosing one small group. I picked people I can reach.
 - What I will learn next on my own: By 10 January 2027 I will ask 10 people for an introduction and record every answer.
+
+*(Note by Claude, 26 December 2026: the founder later moved this date to 31 January 2027, because the company is parked until Part II is done. The line above is unchanged.)*

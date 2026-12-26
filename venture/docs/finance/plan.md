@@ -152,6 +152,8 @@ Bootstrapping means growing on our own money and customers' money. Raising means
 
 **Choice: C.** Bootstrap until three firms have each paid for their second month, then look at raising. Two limits: commit no more than $500 in the year beyond the Claude plan (the founder's own figure, 26 December 2026), and if nothing works by 30 January 2027, stop spending on Scale and go back to Launch. That date is the one the founder already set in step 42.
 
+**Moved on 26 December 2026:** the date is now 28 February 2027, here and in the [launch gate](../launch-gate.md), because the company is parked until Part II is done. The two limits are otherwise unchanged.
+
 **What the $500 counts: everything paid out.** The founder chose this on 26 December 2026, from two readings Claude worded. The other was the most we are out of pocket at once. On the working plan:
 
 | Scenario | Everything paid out in the year | The limit is passed |

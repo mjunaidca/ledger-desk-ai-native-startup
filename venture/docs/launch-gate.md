@@ -57,6 +57,8 @@ The academy lets a founder learn the next stage while the evidence is still miss
 
 **What sends me back to Launch:** "going back if nothing works till 30th Jan" *(the founder's words, 24 December 2026; spelling fixed only)*. What counts as "works": one real firm starts a month *(picked by the founder from three options worded by Claude, the same day)*.
 
+**Moved on 26 December 2026:** the day is now **28 February 2027**. If no real firm has started a month by then, the company goes back to Launch. The company is parked until Part II is done, by 10 January, so almost nobody would have been asked before 30 January, and a miss would have shown nothing. The dates were proposed by Claude and agreed by the founder: "yes all good". The founder's line above stays as it was written ([scale gate](scale-gate.md#the-decision)).
+
 This decision doesn't change the table at the top: the Launch exit test is not passed.
 
 ## Assumed by Claude

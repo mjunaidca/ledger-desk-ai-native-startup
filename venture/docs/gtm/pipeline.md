@@ -31,7 +31,7 @@ The report is public. So every label it prints is fixed in its code, and the fil
 | **How we reach them** | Introductions from people the founder knows, then a call | Research email, then a made-up month for those who answer | Closed. If reopened: phone, not email |
 | **Why this way** | All 5 talks so far came through people the founder knows | 0 of 15 replied, too few to judge | 0 of 117 replied |
 | **What 0 replies suggest, if every message arrived** | Nothing: we never recorded how many people were asked | A reply rate below about 18% | A reply rate below about 2.5% |
-| **First batch** | 10 people asked for an introduction | 40 research emails. **There is no list for them yet:** all 15 practices in the tracker were written to in December, and every firm still "listed" is a trades owner. Finding 40 practices is a job of its own, about 4 hours, and it is paused too | None |
+| **First batch** | 10 people asked for an introduction, by 31 January 2027 | 40 research emails. **There is no list for them yet:** all 15 practices in the tracker were written to in December, and every firm still "listed" is a trades owner. Finding 40 practices is a job of its own, about 4 hours, and it is paused too | None |
 | **Go on if** | 3 made-up months tried by a reviewer | 2 talks | |
 | **Stop if** | 0 made-up months tried | 0 replies | |
 | **The founder's time** | About 5 hours | About 3 hours | |
@@ -56,6 +56,8 @@ So the two kinds of message in [messages.md](messages.md) stay apart. The resear
 **In Pakistan,** section 25 of the 2016 electronic crimes law says that a direct marketer must let people unsubscribe. We read this in [a news report from 2022](https://digitalrightsmonitor.pk/pta-restricts-telemarketers-with-promotional-text-messages/) about text messages; the law's own text didn't open. **Not verified:** whether it covers email, and whether it has changed. A local adviser checks before any cold message to a firm there. Until then, only people the founder knows, or was introduced to.
 
 ### The first batch, firms near the founder
+
+**Dates, set on 26 December 2026** when the company was parked until Part II is done ([parked](../operations/parked.md)): the first firm is asked by 22 January 2027, and 10 people by 31 January (10 January before).
 
 1. The founder lists 10 people who could introduce a firm. Names stay in the private list; the tracker gets IDs.
 2. Go back to the people already met before asking anyone new, and offer each the same next step: a 20-minute made-up month.
@@ -86,7 +88,7 @@ One short piece a week. Its job is to give the people who look us up something t
 
 - "What 0 replies suggest" uses a 95% limit for zero replies: 1 − 0.05^(1/n), which is 18% for 15 firms and 2.5% for 117. It assumes that the messages arrived and that these firms are like the others in the segment. We checked neither.
 - "Close to signing" means a firm has agreed to a pilot and named a reviewer and a client. The founder didn't define it.
-- How long a lawyer's reading takes is not known. If it takes more than about two weeks, a firm that agrees after mid-January can't start a real month by 30 January 2027.
+- How long a lawyer's reading takes is not known. If it takes more than about two weeks, a firm that agrees after mid-February can't start a real month by 28 February 2027.
 - The batch sizes, the hours and the Monday and Tuesday times are Claude's suggestions.
 - Finding 40 US practices takes about 4 hours. Nobody measured it; step 12's lists were built by a scheduled task that is paused.
 - A research email that sells nothing isn't an advertisement under the US rules. That is Claude's reading, not a lawyer's. The FTC guide looks at a message's primary purpose, and a founder's research could be read as the start of a sale.

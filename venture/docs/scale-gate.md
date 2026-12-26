@@ -96,6 +96,8 @@ This table is Claude's reading, which the step asks for. It isn't the decision. 
 
 *Two dates already bind this: "going back if nothing works till 30th Jan" (the founder's words, 24 December; "works" means one real firm starts a month, [launch gate](launch-gate.md)), and 31 January, when the [PMF targets](pmf-verdict.md) end.*
 
+**Moved on 26 December 2026:** the first of the two is now 28 February 2027 ([launch gate](launch-gate.md)). The first firm is asked by 22 January and 10 people by 31 January ([pipeline](gtm/pipeline.md)). Claude proposed the dates and the founder agreed: "yes all good". The first point of Claude's argument was about the old date. The 31 January date has not been moved.
+
 ## The strongest case that the company can't run without me yet
 
 *Written by Claude, and kept in [a separate file](../../step-51-capstone-demo-day/evidence/after-your-first-pick.md) until the founder had given a first direction. That file also says what speaks the other way.*
@@ -104,7 +106,7 @@ This table is Claude's reading, which the step asks for. It isn't the decision. 
 2. **Every important path ends with one person.** Releases, severe faults, sales, the accountant's questions and the passkeys all need the founder. The [incident drill](../product/docs/incident-drill.md) had an AI as the helper, and nobody else has access.
 3. **The operating rules are days old.** The brief has arrived on its own schedule once, about made-up firms, and the two weeks of work behind the audit were rebuilt from records.
 4. **The accountant is a second single point.** One person approves the rules and there is nobody to stand in.
-5. **The way back is close.** By 30 January one real firm must have started a month. Calling the company ready before then would contradict the founder's own line.
+5. **The way back is close.** By 28 February one real firm must have started a month (30 January when this was written). Calling the company ready before then would contradict the founder's own line.
 
 ## Second AI review
 

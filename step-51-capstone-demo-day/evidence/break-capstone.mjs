@@ -23,6 +23,8 @@ breakChecks(check, [
   ["a link that does not open", `${docs}/traction.md`, "(funnel.md", "(funnels.md", "link does not open"],
   ["a link to a heading that isn't there", gate, "NOTES.md#codexs-review-and-what-was-done-about-it", "NOTES.md#codexs-verdict", "no such heading"],
   ["the founder's line is gone", gate, "**My final decision, and why:**", "**The decision:**", "the founder's line is gone"],
+  ["the day for going back to Launch moves on one page only", `${docs}/launch-gate.md`, "the day is now **28 February 2027**", "the day is now **31 March 2027**", 'says "31 march"'],
+  ["the day for asking 10 people moves on one page only", `${docs}/gtm/pipeline.md`, "and 10 people by 31 January (10 January before)", "and 10 people by 15 February (10 January before)", 'says "15 february"'],
   ["an email address", trail, "## Assumed by Claude", `${["someone", "example.test"].join("@")}\n\n## Assumed by Claude`, "an email address"],
   ["no list of assumptions", trail, "## Assumed by Claude", "## Notes", "no list of assumptions"],
 ]);
