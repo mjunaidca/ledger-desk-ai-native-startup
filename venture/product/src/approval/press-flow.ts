@@ -6,6 +6,8 @@ export const SAYS = {
   waiting: "Waiting for your fingerprint or PIN…",
   sending: "Sending your decision… This can take up to half a minute.",
   done: "Done. The month has your decision; you can close this page.",
+  /** Received is not posted: the books are written afterwards, and they can refuse (Codex, 25 December 2026, finding 6). */
+  approved: "Done. Your approval is recorded, and the month sends these entries to the books next. If one cannot be sent, the month stops and your home page shows it.",
   again: " Asking again…",
 } as const;
 

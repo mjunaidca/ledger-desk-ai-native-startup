@@ -2,7 +2,7 @@
 // them. Nothing here decides anything. Words from the month are shown as text only.
 import { type KeyboardEvent, type ReactNode, useEffect, useRef } from "react";
 import type { EntryItem } from "../../../src/needs/view";
-import { CATEGORY, grouped, lastTimeSays, unusual } from "./facts";
+import { CATEGORY, DOCUMENT_LINK, grouped, lastTimeSays, unusual } from "./facts";
 
 const boxId = (e: EntryItem) => `entry-${e.id}`;
 
@@ -33,7 +33,7 @@ export function Entries({ entries, reported, draw }: {
     const k = ev.key.toLowerCase();
     const to = k === "j" ? entries[i + 1] : k === "k" ? entries[i - 1] : undefined;
     if (to) goTo(boxId(to));
-    else if (k === "o" && !ev.repeat) ev.currentTarget.querySelector<HTMLAnchorElement>("article a[href]")?.click();
+    else if (k === "o" && !ev.repeat) ev.currentTarget.querySelector<HTMLAnchorElement>(DOCUMENT_LINK)?.click();
     else return;
     ev.preventDefault();
   };

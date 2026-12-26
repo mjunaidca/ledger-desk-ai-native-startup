@@ -166,6 +166,11 @@ export interface DoorStore {
   /** Atomic compare-and-set on a proposal's state. False when the state was not one of `from`. */
   moveProposal(firmId: string, proposalId: string, from: ProposalState[], to: ProposalState, actor: string, cause: string, result?: { entryId?: string; file?: { name: string; content: string }; attemptId?: string }): Promise<boolean>;
   recordApproval(firmId: string, a: Approval): Promise<void>;
+  /**
+   * Moves every one of these entries out of waiting, with its approval when there is one, or none of them (25 December
+   * 2026). False, and nothing written, when any of them no longer waits, or is not this firm's.
+   */
+  decideTogether(firmId: string, proposalIds: string[], to: "APPROVED" | "REJECTED" | "EXPIRED", actor: string, cause: string, approvals?: Approval[]): Promise<boolean>;
   approval(firmId: string, proposalId: string): Promise<Approval | null>;
   /** True when this person prepared any entry for the client's month. */
   preparedInMonth(firmId: string, clientId: string, month: string, userId: string): Promise<boolean>;
@@ -339,6 +344,17 @@ export function memoryStore(saved?: unknown): DoorStore & { dump(): unknown; mar
       write();
       approvals.set(a.proposalId, copy(a));
     },
+    async decideTogether(firmId, proposalIds, to, actor, cause, given = []) {
+      const all = proposalIds.map((x) => proposals.get(x));
+      if (!all.every((p) => p?.firmId === firmId && p.state === "PENDING_APPROVAL")) return false;
+      write();
+      for (const a of given) approvals.set(a.proposalId, copy(a));
+      for (const p of all as StoredProposal[]) {
+        transitions.push({ proposalId: p.id, from: p.state, to, actor, cause });
+        p.state = to;
+      }
+      return true;
+    },
     approval: async (_firmId, proposalId) => copy(approvals.get(proposalId) ?? null),
     async preparedInMonth(firmId, clientId, month, userId) {
       return [...proposals.values()].some((p) => p.firmId === firmId && p.clientId === clientId && p.month === month && p.preparedBy === userId);
@@ -448,3 +464,6 @@ export function memoryStore(saved?: unknown): DoorStore & { dump(): unknown; mar
     },
   };
 }
+
+// Assumed by Claude (25 December 2026, Codex's review of the new design):
+// - Every store decides a batch in one step. In Postgres that is one transaction, so a long batch holds one connection a little longer.

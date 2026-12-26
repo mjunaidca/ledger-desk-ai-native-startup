@@ -48,6 +48,9 @@ export class MonthLinks {
     return r ? toLink(r) : null;
   }
   add(l: Pick<MonthLink, "token" | "kind" | "clientId" | "month" | "proposalId" | "payloadHashes" | "expiresAt">): void {
+    // A new batch link ends the one before it (Codex, 25 December 2026, finding 3). Nothing is awaited between the two
+    // writes, so the storage keeps both or neither: a stop never leaves the entries with no link at all.
+    if (l.kind === "batch") this.sql.exec("UPDATE month_links SET status = 'closed' WHERE kind = 'batch' AND client_id = ? AND month = ? AND status = 'open' AND token <> ?", l.clientId, l.month, l.token);
     this.sql.exec("INSERT INTO month_links (token, kind, client_id, month, proposal_id, hashes, expires_at) VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT (token) DO NOTHING", l.token, l.kind, l.clientId, l.month, l.proposalId ?? null, JSON.stringify(l.payloadHashes), l.expiresAt);
   }
   byToken(token: string): MonthLink | null {
@@ -91,3 +94,6 @@ export class MonthLinks {
     };
   }
 }
+
+// Assumed by Claude (25 December 2026, Codex's review of the new design):
+// - The Durable Object keeps two writes with nothing awaited between them both or neither, as Cloudflare documents.

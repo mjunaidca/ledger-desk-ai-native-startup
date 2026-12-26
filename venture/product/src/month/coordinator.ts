@@ -1024,6 +1024,9 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
     if (r.wake) await this.wake(key, known);
     return r.ok ? { ok: true } : { ok: false, ...(r.reason ? { reason: r.reason } : {}) };
   }
+  async linkItems(token: string): Promise<Record<string, string> | null> {
+    return this.links.byToken(token)?.payloadHashes ?? null;
+  }
   async rejectEntry(token: string, proposalId: string, why: string, marks?: PressMarks): Promise<{ ok: boolean; reason?: string; next?: string }> {
     const known = this.links.byToken(token);
     if (!known) return { ok: false, reason: "unknown_link" };
@@ -1245,3 +1248,4 @@ function entryOf(r: Row) {
 }
 // Assumed by Claude (25 December 2026, one entry rejected by itself):
 // - A rejection of one entry takes the same turn and lock as any decision by link, so the two never run at once.
+// - linkItems answers with IDs and hashes only, and the page has checked the person, the firm and the client before it asks.

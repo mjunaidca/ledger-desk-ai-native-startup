@@ -46,6 +46,8 @@ export interface ApprovalPageDeps {
   rejectEntry(firmId: string, token: string, entry: string, why: string, marks?: PressMarks): Promise<{ ok: boolean; reason?: string; next?: string }>;
   /** The month's coordinator carries the month on (coordinator.resumeMonth). */
   resume(firmId: string, month: Pick<MonthKey, "clientId" | "month">, by: string): Promise<{ ok: boolean; reason?: string }>;
+  /** The entries approved earlier that never reached the books: carrying the month on sends them (Codex, 25 December 2026, finding 6). */
+  unsent?(firmId: string, clientId: string, month: string): Promise<EntryItem[]>;
   /** False when the month no longer has this link open: used, expired or the month moved on (stage 8k). Left out: not checked. */
   stillOpen?(firmId: string, month: Pick<MonthKey, "clientId" | "month">, token: string): Promise<boolean>;
   /** A kept document's bytes, or null when this client of this firm never received it (step 24, F-20). */
@@ -53,7 +55,7 @@ export interface ApprovalPageDeps {
   /** Step 33: keeps who opened which document in the firm's log, before it is shown. When it throws, nothing is shown. */
   looked(firmId: string, userId: string, clientId: string, sha256: string): Promise<void>;
   /** What the link decides, in words: the entries, the breaks left out and the reconciling items; for signing, also in the page's parts. */
-  describe(firmId: string, claims: LinkClaims): Promise<{ title: string; lines: string[]; entries?: EntryItem[]; clientId?: string; signing?: Signing }>;
+  describe(firmId: string, claims: LinkClaims, token: string): Promise<{ title: string; lines: string[]; entries?: EntryItem[]; clientId?: string; signing?: Signing }>;
 }
 
 const MONTH = /^\d{4}-\d{2}$/;
@@ -67,6 +69,8 @@ const MONTH_SAYS: Record<string, string> = {
   open_item_unanswered: "An open item has no written outcome, so nothing was signed. Open the signing page again from your home page and write what happens to each one.",
   open_item_changed: "An open item changed after you opened this page, so nothing was signed. Open the signing page again from your home page and write what happens to it as it is now.",
   batch_changed: "An entry of this batch was rejected after you opened this page, so nothing was approved. The entries left have a new approval page, on your home page.",
+  partly_approved: "Part of this batch was approved already, so it cannot be rejected as a whole. Nothing was rejected. Open the entries that still wait from your home page, and reject the wrong ones one by one.",
+  nothing_waiting: "None of these entries waits any more, so nothing was approved. Your home page shows the month's state.",
   already_closed: "This link counts no more: the batch has changed since. Nothing was done now. The entries that still wait are on your home page.",
   unknown_link: "The month does not know this link. Nothing was decided; the home page shows the month's state.",
 };
@@ -78,9 +82,12 @@ async function sha256hex(text: string): Promise<string> {
   const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
   return [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
+/** What the reviewer read, in short: the entries, or the balances to sign, with everything the page says about each. Notes beside them do not count. */
+const shownMark = (what: Shown) => sha256hex(JSON.stringify([what.entries ?? [], what.signing?.toSign ?? []]));
 const fits = (decision: PageDecision, target: LinkClaims["target"]) => (target.kind === "workpapers" ? decision === "sign" : decision === "approve" || decision === "reject");
 
-type Gate = { ok: true; caller: Caller; purpose: string; keys: string[]; /** Asked for before the passkey's touch is used: what the press itself still lacks, in words. */ lacks?: string; run(): Promise<{ ok: boolean; reason?: string; next?: string }>; what(): Promise<{ title: string; lines: string[] } | null> } | { ok: false; res: Response };
+type Shown = { title: string; lines: string[]; entries?: EntryItem[]; signing?: Signing };
+type Gate = { ok: true; caller: Caller; purpose: string; keys: string[]; /** Asked for before the passkey's touch is used: what the press itself still lacks, in words. */ lacks?: string; run(): Promise<{ ok: boolean; reason?: string; next?: string }>; what(): Promise<Shown | null> } | { ok: false; res: Response };
 
 export function approvalPage(deps: ApprovalPageDeps): { handle(request: Request): Promise<Response | null> } {
   /** Why not, or null. The role counts as it is read together with the client; the session's was read earlier (Codex, 26 December 2026). */
@@ -124,7 +131,7 @@ export function approvalPage(deps: ApprovalPageDeps): { handle(request: Request)
         purpose: `reject_one:${entry}:${await sha256hex(link)}`,
         ...(isWritten(why) ? {} : { lacks: "Say why this entry is rejected, in at most 500 characters. Nothing was rejected." }),
         run: () => deps.rejectEntry(caller.firmId, link, entry, String(why).trim(), ...(self ? [{ selfConfirmed: true }] : [])),
-        what: async () => oneEntry(await deps.describe(caller.firmId, c), entry),
+        what: async () => oneEntry(await deps.describe(caller.firmId, c, link), entry),
       };
     }
     return {
@@ -136,7 +143,7 @@ export function approvalPage(deps: ApprovalPageDeps): { handle(request: Request)
         const marks: PressMarks = { ...(self ? { selfConfirmed: true } : {}), ...(Object.keys(outcomes).length ? { outcomes, seen } : {}) };
         return Object.keys(marks).length ? deps.follow(caller.firmId, link, decision, marks) : deps.follow(caller.firmId, link, decision);
       },
-      what: () => deps.describe(caller.firmId, c),
+      what: () => deps.describe(caller.firmId, c, link),
     };
   }
 
@@ -150,9 +157,13 @@ export function approvalPage(deps: ApprovalPageDeps): { handle(request: Request)
     if (keys.length === 0) return { ok: false, res: refuse(403, UNCONFIRMED) };
     return {
       ok: true, caller, keys,
-      purpose: `resume:${clientId}:${month}`,
+      purpose: `resume:${caller.firmId}:${clientId}:${month}`,
       run: () => deps.resume(caller.firmId, { clientId, month }, caller.userId),
-      what: async () => ({ title: `Carry on ${month} for ${clientId}`, lines: ["The month runs again from where it stopped. Nothing it did before is done twice."] }),
+      what: async () => {
+        const entries = (await deps.unsent?.(caller.firmId, clientId, month)) ?? [];
+        const sends = entries.length === 1 ? "It also sends to the books the entry below, which was approved earlier and is not there yet." : `It also sends to the books the ${entries.length} entries below, which were approved earlier and are not there yet.`;
+        return { title: `Carry on ${month} for ${clientId}`, lines: ["The month runs again from where it stopped. Nothing it did before is done twice.", ...(entries.length ? [`${sends} An approval cannot be taken back here: if one is wrong now, do not carry the month on, and tell us.`] : [])], entries };
+      },
     };
   }
 
@@ -176,12 +187,17 @@ export function approvalPage(deps: ApprovalPageDeps): { handle(request: Request)
     if (step === "begin") {
       const what = await gate.what();
       if (!what) return refuse(409, "This entry no longer waits in this batch. Nothing was done; the home page shows what still waits.");
-      const began = await deps.stepUp.begin(gate.caller.userId, gate.purpose, gate.keys);
+      const began = await deps.stepUp.begin(gate.caller.userId, `${gate.purpose}:${await shownMark(what)}`, gate.keys);
       if (!began.ok) return refuse(403, "Add a passkey to your account first: approving needs your fingerprint or PIN.");
-      return json(200, { options: began.options, what });
+      return json(200, { options: began.options, what, shown: await shownMark(what) });
     }
     if (gate.lacks) return refuse(400, gate.lacks);
-    const touched = await deps.stepUp.finish(gate.caller.userId, gate.purpose, body.touch, gate.keys);
+    // Codex, 25 December 2026, finding 2: the touch counts only for what the page showed. The page is worked out again
+    // now, and the challenge was made for the one that was read, so a page that claims otherwise gets nowhere.
+    const now = await gate.what();
+    const mark = now ? await shownMark(now) : "";
+    if (!now || (typeof body.shown === "string" && body.shown !== mark)) return refuse(409, "What this page shows changed after you opened it, so nothing was decided. Load the page again and read it as it is now.");
+    const touched = await deps.stepUp.finish(gate.caller.userId, `${gate.purpose}:${mark}`, body.touch, gate.keys);
     if (!touched.ok) return refuse(403, touched.reason === "no_challenge" ? "The touch came too late or was used already. Press again." : "That touch was not a passkey of yours that the firm's owner confirmed, with a fingerprint or PIN, for this act.");
     const done = await gate.run();
     return done.ok ? json(200, { done: true, ...(done.next ? { next: done.next } : {}) }) : refuse(409, MONTH_SAYS[done.reason ?? ""] ?? `The month did not take it: ${done.reason ?? "no reason given"}.`);
@@ -265,3 +281,4 @@ function pageFor(mode: "approve" | "resume"): Response {
 // - A refused press always says why in plain words; the reasons name nothing about another firm beyond "another firm".
 // - Wiring this into src/index.ts waits for stage 6, when the Worker has Better Auth's database bound (Hyperdrive in stage 8).
 // - Rejecting one entry (25 December 2026) needs a reason of 1 to 500 characters with a letter or a digit in it. The passkey touch is bound to that entry and that link; the reason itself is not part of what the passkey signs.
+// - What the reviewer read is every entry with all the page says about it, or the balances to sign. If the account names cannot be read at the moment of the touch, the press is refused and the page must be loaded again.

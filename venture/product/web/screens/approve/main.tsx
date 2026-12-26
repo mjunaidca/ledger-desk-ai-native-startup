@@ -10,7 +10,7 @@ import { isWritten, OUTCOME_MAX, unanswered } from "../../../src/approval/outcom
 import { isSaidLine, type Signing } from "../../../src/approval/signing";
 import type { EntryItem } from "../../../src/needs/view";
 import { EntryCard } from "../shared/EntryCard";
-import { changedSince, inOrder, inWords, oddOnes, rejecting, totals, whyFailed } from "./facts";
+import { changedSince, DOCUMENT_PAGE, inOrder, inWords, oddOnes, rejecting, totals, whyFailed } from "./facts";
 import { Entries } from "./Entries";
 import { SaidNote, SigningParts } from "./Signing";
 import { type ChallengeOptions, passkeyRequest, touchOf } from "./passkey";
@@ -58,6 +58,8 @@ function ApprovePage() {
   const [end, setEnd] = useState<"open" | "done" | "refused" | "not_loaded">("open");
   const [signedOut, setSignedOut] = useState(false);
   const options = useRef<ChallengeOptions | null>(null);
+  /** The server's mark of what this page shows, sent back with the touch. */
+  const mark = useRef("");
   const latest = useRef<EntryItem[]>([]);
 
   /** True when the page has something to decide. */
@@ -68,6 +70,7 @@ function ApprovePage() {
     try {
       const out = await send("begin", {});
       options.current = out.options;
+      mark.current = String(out.shown ?? "");
       // The decision leads the heading, in place of the link's own verb: a reject link reads "Reject the month's entries…".
       const t = String(out.what.title);
       setTitle(!words?.heading || one ? t : /^(Approve|Sign) /.test(t) ? t.replace(/^(Approve|Sign) /, `${words.heading} `) : `${words.heading}: ${t}`);
@@ -113,9 +116,9 @@ function ApprovePage() {
       const cred = (await navigator.credentials.get(passkeyRequest(asked))) as PublicKeyCredential;
       setProgress(SAYS.sending);
       sent = true;
-      const out = await send("finish", { touch: touchOf(cred), ...(one ? { why } : {}), ...(signing ? { outcomes: written, seen: Object.fromEntries(signing.openItems.map((i) => [i.key, i.mark])) } : {}) });
+      const out = await send("finish", { touch: touchOf(cred), shown: mark.current, ...(one ? { why } : {}), ...(signing ? { outcomes: written, seen: Object.fromEntries(signing.openItems.map((i) => [i.key, i.mark])) } : {}) });
       setNext(String(out.next ?? ""));
-      setProgress(!one ? SAYS.done : `Done. This entry is rejected and will not be posted.${others ? ` ${others === 1 ? "1 other entry still waits" : `${others} other entries still wait`} for you.` : " You can close this page."}`);
+      setProgress(!one ? (body.decision === "approve" ? SAYS.approved : SAYS.done) : `Done. This entry is rejected and will not be posted.${others ? ` ${others === 1 ? "1 other entry still waits" : `${others} other entries still wait`} for you.` : " You can close this page."}`);
       setEnd("done");
     } catch (e) {
       const err = e as Partial<Refused>;
@@ -168,7 +171,7 @@ function ApprovePage() {
           <Entries
             entries={entries} reported={reported}
             draw={(e) => (
-              <EntryCard key={e.id} e={e} documentHref={(sha256) => `/approve/document?${new URLSearchParams({ client, sha256 })}`}>
+              <EntryCard key={e.id} e={e} documentHref={(sha256) => `${DOCUMENT_PAGE}${new URLSearchParams({ client, sha256 })}`}>
                 {body.decision === "approve" && e.lane === "batch" && end === "open" ? <div><a className={quiet} href={approvalUrl("", body.link ?? "", "reject", e.id)} aria-label={`Reject only this entry: ${e.vendor ?? e.memo}, ${e.amount} ${e.currency}`}>Reject only this entry</a></div> : null}
               </EntryCard>
             )}

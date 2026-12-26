@@ -12,6 +12,9 @@ import { monthName } from "../../../screens/firm/open";
 import { addPasskey } from "./add-passkey";
 import { CopyLine, HomeLink, Loading } from "./parts";
 
+/** The made-up clients' IDs, as src/sample/template.ts names them (test/native/setup-sample-ids.node.ts holds the two together). */
+const SAMPLE_CLIENTS: ReadonlySet<string> = new Set(["mock_sample", "mock_sample_2"]);
+
 type Me = { firmId: string; roles: FirmRole[] };
 /** `state` null: the month has not started. */
 type ClientMonth = { id: string; month: string; state: string | null };
@@ -126,8 +129,13 @@ export function SetUp() {
 
   // Someone in no firm yet is about to become an owner, so the list is the same length before and after.
   const owner = hasRole(roles, "owner") || !list.length;
-  const running = started ?? clients?.find((c) => c.state) ?? null;
-  const toStart = (clients ?? []).filter((c) => !c.state && c.id !== started?.id);
+  // Only the made-up clients count here and only their months can be started here: the page says "No real books are
+  // touched" (Codex's review, 25 December 2026, finding 4). A real client's month is started from the home page.
+  const samples = (clients ?? []).filter((c) => SAMPLE_CLIENTS.has(c.id));
+  const realOnes = (clients ?? []).length - samples.length;
+  const running = started ?? samples.find((c) => c.state) ?? null;
+  const toStart = samples.filter((c) => !c.state && c.id !== started?.id);
+  const toHome = realOnes ? <p>This page works on the made-up client only. Your {realOnes === 1 ? "real client is" : `${realOnes} real clients are`} on the home page, and nothing here touches {realOnes === 1 ? "it" : "them"}.</p> : null;
   const steps: Array<{ title: string; done: boolean; said?: string; body: ReactNode }> = [
     {
       title: list.length > 1 && !active ? "Choose your firm" : "Open your firm",
@@ -169,16 +177,17 @@ export function SetUp() {
     }] : []),
     {
       title: "Connect Claude or ChatGPT, and add the made-up client",
-      done: Boolean(clients?.length),
-      said: clients?.length ? `Here: ${clients.map((c) => c.id).join(", ")}` : undefined,
+      done: samples.length > 0,
+      said: samples.length ? `Here: ${samples.map((c) => c.id).join(", ")}` : undefined,
       body: may(roles, "try_sample_client") ? (
         <>
           <p>In Claude or ChatGPT, connect Ledger Desk, sign in, choose your firm and press Allow. In Claude you can add it as a custom connector with this address:</p>
           <CopyLine label="Address for the custom connector" value={`${location.origin}/mcp`} />
           <CopyLine label="Then say this in the chat" value="Add the second sample client." />
           <p className="text-muted-foreground">Come back to this page afterwards. It looks for the client by itself.</p>
+          {toHome}
         </>
-      ) : <p>You are not assigned to any client yet. An owner or admin assigns you.</p>,
+      ) : (toHome ?? <p>You are not assigned to any client yet. An owner or admin assigns you.</p>),
     },
     {
       title: "Start the first month",

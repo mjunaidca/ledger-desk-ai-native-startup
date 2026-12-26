@@ -154,7 +154,10 @@ export function WorkerSwitch({ roles }: { roles: readonly FirmRole[] }) {
   const [states, setStates] = useState<States | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  useEffect(() => void api<States>("/api/v1/worker").then((r) => r.ok && setStates(r.data)), []);
+  // A read that fails is said, as the stop switch beside it does: an empty space reads as "nothing is paused" (Codex, 25 December 2026).
+  const [unread, setUnread] = useState(false);
+  useEffect(() => void api<States>("/api/v1/worker").then((r) => (r.ok ? setStates(r.data) : setUnread(true)), () => setUnread(true)), []);
+  if (unread) return <div className="space-y-2 rounded-md border p-3"><p className="text-sm font-medium">The AI's month work</p><Note text="We could not check whether month work is paused. Reload the page." tone="error" /></div>;
   if (!states) return null;
   const paused = states.month === "suspended";
   const mayPress = paused ? hasRole(roles, "reviewer") : may(roles, "stop_switch_on");

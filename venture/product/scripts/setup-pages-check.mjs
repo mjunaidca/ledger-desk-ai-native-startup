@@ -178,6 +178,20 @@ try {
     await r.page.getByRole("button", { name: "Someone else reviews" }).click();
     check("setup: an owner who doesn't review gets no Start button", (await r.sees("Months are started by a preparer or reviewer.")) && (await r.page.getByRole("button", { name: /^Start/ }).count()) === 0);
     await r.context.close();
+    // Codex's review of the new design, 25 December 2026, finding 4: any client counted as the made-up one, and every
+    // client that had not started got a Start button, on a page that says "No real books are touched."
+    const real = world({ roles: ["reviewer"], keys: [{ id: "k", createdAt: NOW }], clients: ["harbor-hvac", "mock_sample_2"] });
+    const m = await open("/start", real);
+    check("setup: a real client's month is never offered here, only the made-up one's", (await m.sees("Start November 2026 for mock_sample_2")) && (await m.page.getByRole("button", { name: /^Start/ }).count()) === 1 && (await m.page.getByText("harbor-hvac").count()) === 0);
+    await m.context.close();
+    const only = world({ roles: ["reviewer"], keys: [{ id: "k", createdAt: NOW }], clients: ["harbor-hvac"] });
+    const o = await open("/start", only);
+    check("setup: a real client does not count as the made-up one, and the person is sent to the home page for it", (await o.sees("This page works on the made-up client only.")) && (await o.page.getByRole("button", { name: /^Start/ }).count()) === 0 && only.started.length === 0);
+    await o.context.close();
+    const ran = world({ roles: ["reviewer"], keys: [{ id: "k", createdAt: NOW }], clients: ["harbor-hvac"], started: ["harbor-hvac"] });
+    const g = await open("/start", ran);
+    check("setup: a real client's running month is not called your first made-up month", !(await g.sees("Your first month is running")) && (await g.page.getByText("has started").count()) === 0);
+    await g.context.close();
   }
   // Accepting an invitation.
   {

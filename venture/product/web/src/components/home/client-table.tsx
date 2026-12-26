@@ -27,6 +27,9 @@ async function readMonth(clientId: string, month: string, why?: OpensOn["why"]):
     // 404 is the API's "This month has not started."; anything else is a refusal worth showing.
     if (!b.ok && b.status !== 404) return { kind: "failed", month, error: b.error };
     const brief = b.ok ? b.data : null;
+    // The pages that wait are half of what the line says. 403 is the API's "your role opens none"; any other refusal
+    // would leave "Waiting for approval" with nothing to press and no reason (Codex's review, 25 December 2026, finding 7).
+    if (brief && !p.ok && p.status !== 403) return { kind: "failed", month, error: `The pages that wait for this month could not be read. ${p.error}` };
     return { kind: "read", month, why, state: brief?.matter?.state ?? null, facts: brief?.facts ?? [], pages: brief && p.ok ? (p.data.pages ?? []) : [] };
   } catch {
     return { kind: "failed", month, error: "This month could not be read. Check your connection." };

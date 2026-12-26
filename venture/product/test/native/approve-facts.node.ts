@@ -1,8 +1,10 @@
 // What the approval page says about its entries (design round 2, 25 December 2026): what is unusual comes first and is
 // named, amounts are added exactly, and a failed press never says more than is known.
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { approvalUrl } from "../../src/approval/press-flow";
 import type { EntryItem } from "../../src/needs/view";
-import { changedSince, grouped, inOrder, inWords, lastTimeSays, oddOnes, rejecting, totals, unusual, whyFailed } from "../../web/screens/approve/facts";
+import { changedSince, DOCUMENT_LINK, DOCUMENT_PAGE, grouped, inOrder, inWords, lastTimeSays, oddOnes, rejecting, totals, unusual, whyFailed } from "../../web/screens/approve/facts";
 
 const entry = (id: string, over: Partial<EntryItem> = {}): EntryItem => ({
   id, date: "2026-11-21", memo: "Fuel", vendor: "Sample Fuel Stop", amount: "50.00", currency: "USD", lane: "batch", reasons: [], duplicateOf: null, rule: "C1",
@@ -11,6 +13,13 @@ const entry = (id: string, over: Partial<EntryItem> = {}): EntryItem => ({
 const three = [entry("p1"), entry("p2"), entry("p3")];
 
 describe("what the approval page says about its entries", () => {
+  it("the O key presses a document's link and nothing else: not the reject button of an entry with no document (Codex, 25 December 2026)", () => {
+    expect(DOCUMENT_LINK).toBe(`article a[href^="${DOCUMENT_PAGE}"]`);
+    expect(approvalUrl("", "a-link", "reject", "p1").startsWith(DOCUMENT_PAGE)).toBe(false);
+    const read = (f: string) => readFileSync(`web/screens/approve/${f}`, "utf8");
+    expect(read("Entries.tsx").match(/querySelector[^;]*\.click\(\)/g)).toEqual(["querySelector<HTMLAnchorElement>(DOCUMENT_LINK)?.click()"]);
+    expect(read("main.tsx")).toContain("documentHref={(sha256) => `${DOCUMENT_PAGE}");
+  });
   it("counts and names the unusual ones, and says nothing when there are none", () => {
     expect(oddOnes([entry("p1"), entry("p2", { documents: [] }), entry("p3", { documents: [], duplicateOf: "p9" })])).toBe("Look closely at 2 of them: no document, possible duplicate.");
     expect(oddOnes(three)).toBe("");

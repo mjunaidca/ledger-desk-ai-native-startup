@@ -42,6 +42,8 @@ async function open(path, { roles = ["reviewer"], signedIn = true, answers = {} 
     if (url.pathname === "/api/auth/organization/list") return json(200, [{ id: "firm-made-up", name: "Made-up Firm", slug: "made-up", createdAt: now }]);
     if (url.pathname === "/api/v1/me") return json(200, { userId: "u1", firmId: "firm-made-up", roles });
     if (url.pathname === "/api/v1/clients") return json(200, { clients: [] });
+    // What the server answers when no page waits (src/api/v1.ts). The home page now says so when this read fails, so the made-up server answers it as the real one does.
+    if (url.pathname.endsWith("/approval-links")) return json(200, { waiting: false });
     if (url.pathname === "/api/auth/passkey-guard/begin") return json(200, { ...challenge, allowCredentials: [{ id: b64url(id), type: "public-key" }] });
     if (url.pathname === "/approve") return route.fulfill({ status: 200, contentType: "text/html", body: SCREENS.approve });
     if (url.pathname.startsWith("/api/")) return json(404, { error: "No such route." });

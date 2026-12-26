@@ -40,9 +40,10 @@ function Stop({ roles }: { roles: readonly FirmRole[] }) {
   async function read(first: boolean) {
     const [stop, worker] = await Promise.all([api<{ stopped: boolean }>("/api/v1/stop").catch(() => null), api<{ month: string }>("/api/v1/worker").catch(() => null)]);
     const stopped = stop?.ok ? stop.data.stopped : null;
-    const paused = worker?.ok && worker.data.month === "suspended";
-    setSaid(stopped === null ? "Stop switch: could not be read" : stopped ? "Stop switch: ON" : paused ? "Stop switch: off, month work paused" : "Stop switch: off");
-    if (first && (stopped !== false || paused)) setOpen(true);
+    // null: the read failed. It is never taken for "not paused" (Codex's review, 25 December 2026, finding 7).
+    const paused = worker?.ok ? worker.data.month === "suspended" : null;
+    setSaid(stopped === null ? "Stop switch: could not be read" : stopped ? "Stop switch: ON" : paused === null ? "Stop switch: off, month work could not be read" : paused ? "Stop switch: off, month work paused" : "Stop switch: off");
+    if (first && (stopped !== false || paused !== false)) setOpen(true);
   }
   useEffect(() => void read(true), []);
   return (

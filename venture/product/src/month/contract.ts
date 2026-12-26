@@ -392,6 +392,8 @@ export interface Coordinator {
    * One entry of a batch is rejected, with why, through the batch's own link (25 December 2026). That link then counts no
    * more: `next` is the new one, for exactly the entries left. Absent when none is left.
    */
+  /** The entries or balances one link was made for, each with its hash; null for a link this firm's month never gave. */
+  linkItems(token: string): Promise<Record<string, string> | null>;
   rejectEntry(token: string, proposalId: string, why: string, marks?: PressMarks): Promise<{ ok: boolean; reason?: string; next?: string }>;
 }
 
@@ -427,3 +429,4 @@ export type MonthStep =
   | "end-month";
 // Assumed by Claude (25 December 2026, one entry rejected by itself):
 // - A batch whose entries were all rejected by themselves lets the month go on; rejecting a whole batch still ends it, as before.
+// - The approval page reads what a link was made for from the month that gave it, not from the link, which holds only a hash.

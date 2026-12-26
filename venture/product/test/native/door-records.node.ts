@@ -3,7 +3,8 @@
 // in the database itself, by going around the store with plain SQL.
 import { afterEach, describe, expect, it } from "vitest";
 import { postgresStore } from "../../src/dsor/records/postgres-store";
-import { AI, CLIENT_1, CLIENT_2, FIRM_A, FIRM_B, MONTH, proposed, REVIEWER, routineEntry, type TestBackends, world } from "../kit";
+import { AI, CLIENT_1, CLIENT_2, FIRM_A, FIRM_B, LINK_SECRET, MONTH, NOW, proposed, REVIEWER, routineEntry, RULES, type TestBackends, world } from "../kit";
+import { createDoor } from "../../src/dsor/door";
 import { freshLedger } from "./harness.mjs";
 
 type Db = Awaited<ReturnType<typeof freshLedger>>;
@@ -24,10 +25,39 @@ await import("../dsor/door.test");
 await import("../cross-client.test");
 // 25 December 2026: one entry of a batch rejected by itself, over the same Postgres records.
 await import("../dsor/reject-one.test");
+// Codex's review of the new design, 25 December 2026, finding 1: a batch is decided together.
+await import("../dsor/batch-together.test");
 // Step 21: the worker's questions and "what needs me?", over the same Postgres records.
 await import("../needs.test");
 // Step 21: the connector's tools, resources and walls, over the same Postgres records.
 await import("../mcp/server.test");
+
+describe("a batch and a server that stops half-way (Codex, 25 December 2026, finding 1)", () => {
+  /** Like the app's own connection, until the second row of this kind is written. */
+  const stopsAt = (db: Db, table: string) => {
+    let n = 0;
+    return { ...db.records, tx: <T>(firmId: string, fn: (q: (text: string, params?: unknown[]) => Promise<Array<Record<string, unknown>>>) => Promise<T>) => db.records.tx(firmId, (q: (text: string, params?: unknown[]) => Promise<Array<Record<string, unknown>>>) => fn(async (text, params) => {
+      if (text.startsWith(`INSERT INTO ${table}`) && ++n === 2) throw new Error("test: the server stopped");
+      return q(text, params);
+    })) } as typeof db.records;
+  };
+  for (const [decision, table] of [["approveBatch", "door_transitions"], ["approveBatch", "door_approvals"], ["rejectBatch", "door_transitions"]] as const) {
+    it(`${decision}, stopped at the second row of ${table}: no entry is decided, and a second press decides them all`, async () => {
+      const w = await world();
+      const db = last as Db;
+      const ps = [];
+      for (let i = 0; i < 3; i++) ps.push(await proposed(w, routineEntry({ memo: `Part ${i}`, lines: [{ account: "51000", amount: `${100 + i}.10` }, { account: "20000", amount: `-${100 + i}.10` }] })));
+      const req = { clientId: CLIENT_1, month: MONTH, payloadHashes: Object.fromEntries(ps.map((p) => [p.id, p.payloadHash])), channel: { kind: "screen" as const } };
+      const states = async () => new Set((await w.store.proposalsFor(FIRM_A, CLIENT_1, MONTH)).map((p) => p.state));
+      const cut = createDoor({ store: postgresStore(stopsAt(db, table)), adapterFor: () => { throw new Error("not used"); }, rules: RULES, linkSecret: LINK_SECRET, now: () => NOW });
+      await expect(cut[decision](REVIEWER, req)).rejects.toThrow("the server stopped");
+      expect(await states()).toEqual(new Set(["PENDING_APPROVAL"]));
+      expect((await Promise.all(ps.map((p) => w.store.approval(FIRM_A, p.id)))).filter(Boolean)).toEqual([]);
+      expect((await w.door[decision](REVIEWER, req)).ok).toBe(true);
+      expect(await states()).toEqual(new Set([decision === "approveBatch" ? "APPROVED" : "REJECTED"]));
+    });
+  }
+});
 
 const RECORD_TABLES = ["door_decisions", "door_proposals", "door_keys", "door_transitions", "door_approvals", "door_intents", "door_intent_outcomes", "door_confirmations", "door_documents", "door_document_uses", "door_workpapers", "door_workpaper_marks", "door_questions", "door_question_answers"];
 

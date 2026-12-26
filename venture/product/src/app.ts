@@ -14,7 +14,7 @@ import { evidenceKey, evidenceKeyOrNull } from "./platform/evidence-key";
 import type { FirmCoordinator } from "./month/coordinator";
 import { addSampleClient, sampleMonth } from "./sample/add";
 import { apiV1 } from "./api/v1";
-import { describeLink } from "./approval/describe";
+import { describeLink, unsentEntries } from "./approval/describe";
 import { approvalPage } from "./approval/page";
 import { createAuth, type LedgerAuth } from "./auth/auth";
 import { keptOne, requestPool, requestScope } from "./auth/shared-auth";
@@ -284,6 +284,7 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
           follow: (firmId, token, decision, marks) => (marks ? coordinator(firmId).followLink(token, decision, marks) : coordinator(firmId).followLink(token, decision)),
           rejectEntry: (firmId, token, entry, why, marks) => (marks ? coordinator(firmId).rejectEntry(token, entry, why, marks) : coordinator(firmId).rejectEntry(token, entry, why)),
           resume: (firmId, month, by) => coordinator(firmId).resumeMonth({ firmId, ...month }, by),
+          unsent: async (firmId, clientId, month) => unsentEntries(await store.proposalsFor(firmId, clientId, month)),
           stillOpen: async (firmId, month, token) => (await coordinator(firmId).openPages({ firmId, ...month })).some((p) => p.token === token),
           // Only a document this client of this firm received; its file is found by the session's firm, never by the address alone.
           document: async (firmId, clientId, sha256) => {
@@ -294,7 +295,7 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
           },
           looked: (firmId, userId, clientId, sha256) => activity.note(firmId, { who: userId, what: "opened_document", clientId, about: sha256 }),
           // What the reviewer decides, read from the month's own records (stage 8k): balances, breaks left out, entries and the AI preparer's words.
-          describe: async (firmId, c) => {
+          describe: async (firmId, c, token) => {
             const key = { firmId, clientId: c.clientId, month: c.month };
             const [workpapers, proposals, caseRecords] = [
               await store.workpapersFor(firmId, c.clientId, c.month),
@@ -325,7 +326,9 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
             // The founder's decision (18 December 2026): a holding account with an open question is not signed; the page shows the questions.
             const check = await holdingCheck({ door, store, ...(lessons ? { suggest: lessons } : {}) }, { userId: c.reviewerId, firmId, roles: ["reviewer"], kind: "human" }, { clientId: c.clientId, month: c.month });
             const holding = { openQuestions: check.questions, held: [...check.held], notEmpty: check.notEmpty, ...(check.notChecked ? { holdingNotChecked: check.notChecked } : {}) };
-            return describeLink(c, { workpapers, proposals, accounts, ...holding, reporters, documents: kept.map((d) => ({ documentId: d.documentId, name: d.name, sha256: d.sha256, from: d.sentBy ? senders.get(d.sentBy)! : null })), ...(said !== undefined ? { said } : {}) });
+            // Codex, 25 December 2026, finding 2: the page lists what this very link was made for, never all that waits now.
+            const linked = (await coordinator(firmId).linkItems(token)) ?? {};
+            return describeLink(c, { linked, workpapers, proposals, accounts, ...holding, reporters, documents: kept.map((d) => ({ documentId: d.documentId, name: d.name, sha256: d.sha256, from: d.sentBy ? senders.get(d.sentBy)! : null })), ...(said !== undefined ? { said } : {}) });
           },
         });
 
@@ -530,3 +533,4 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
 // - Step 25: the connector's usage rows go to the signed-in person's own firm's coordinator, never to one named in input.
 // - Step 30 (22 December 2026): noting a conversation costs one call to the firm's coordinator before each chat answer; a failure there stops the answer, so no conversation exists that the firm's deletion cannot find.
 // - One entry rejected by itself goes to the same firm coordinator as every other decision, for the signed-in person's own firm.
+// - The approved entries shown before a month is carried on come from the door's records at that moment.

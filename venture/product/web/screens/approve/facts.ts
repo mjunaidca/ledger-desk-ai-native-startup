@@ -4,6 +4,10 @@
 import { fromCents, isDecimal, sumCents } from "../../../src/dsor/money";
 import type { EntryItem } from "../../../src/needs/view";
 
+/** Where an entry's document opens. */
+export const DOCUMENT_PAGE = "/approve/document?";
+/** The one link the O key presses: a document, never a button beside it, such as "Reject only this entry" (Codex, 25 December 2026). */
+export const DOCUMENT_LINK = `article a[href^="${DOCUMENT_PAGE}"]`;
 /** The short name for a vendor whose category changed; the card says the whole sentence. */
 export const CATEGORY = "another category last time";
 
@@ -60,6 +64,7 @@ const WHY: Record<string, string> = {
   over_limit: "it is over this client's limit for a batch",
   rule_not_batchable: "its rule always needs its own approval",
   possible_duplicate: "it may already be recorded",
+  accounting_judgement: "it is the AI's own accounting, so it needs its own decision",
 };
 const HELD = "Held back because: ";
 /** The server's "Held back because" line with its codes in words. A code we do not know is shown as it came. */

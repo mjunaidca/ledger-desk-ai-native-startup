@@ -118,6 +118,17 @@ try {
     await row(page, "dune-surf-shop").getByRole("button").click();
     check("a refused start gives the server's true reason", await page.getByText("its package is not yet confirmed").waitFor({ timeout: 5000 }).then(() => true, () => false));
     await shot(page, "after-faults");
+  }
+  // Codex's review of the new design, 25 December 2026, finding 7: two failed reads looked like an ordinary state.
+  {
+    const { page, context } = await openHome(browser, dist, { answers: { "/api/v1/months/harbor-hvac/2026-11/approval-links": [500, { error: "Made-up fault." }], "/api/v1/worker": [500, { error: "Made-up fault." }] } });
+    await ready(page);
+    const line = await row(page, "harbor-hvac").innerText();
+    check("a month whose approval pages cannot be read says so and can be tried again", line.includes("could not be read") && !line.includes("Waiting for approval") && (await row(page, "harbor-hvac").getByRole("button", { name: "Try again" }).count()) === 1, line);
+    check("and it stands under \"Could not be read\", the group right after what needs a person", (await page.locator("tbody").filter({ hasText: "Could not be read" }).first().innerText()).includes("harbor-hvac"));
+    check("month work that cannot be read is never called off", (await page.getByRole("button", { name: /^Stop switch: off$/ }).count()) === 0 && (await page.getByText("could not be read").count()) > 0);
+    check("and its panel is open without a press, and says so", await page.getByText("We could not check whether month work is paused.").isVisible().catch(() => false));
+    await context.close();
     await context.close();
   }
   for (const [name, options] of [["after-phone", { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 }], ["after-reviewer-dark", { colorScheme: "dark", deviceScaleFactor: 2 }]]) {
