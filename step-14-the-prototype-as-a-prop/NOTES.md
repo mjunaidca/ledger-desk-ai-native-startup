@@ -8,6 +8,8 @@ Done when five HVAC owners or their office managers have used the Monday cash no
 
 *How it turned out (line added by Claude, 25 December 2026; the paragraph above is kept as written on 7 December):* the step did not stay open for five HVAC owners. The sessions file records five sessions on the evening of 10 December 2026, inside the informal talks that came by warm introduction; none was with an HVAC owner or office manager, and four of the five were shown a different page from the Monday cash note (see [Prototype sessions](#prototype-sessions) below). The file records verbal consent given in each talk and no `consent: yes` summary line ([`prototype-sessions.md`](../venture/evidence/prototype-sessions.md), top paragraph). The paragraph above promised that the sessions file would say which kind each session was, watched live or sent by email. It doesn't: it says what each person did, as I reported it the next day, and not how each session was held (in person, on a call, or with me watching the screen). So "at least 2 of the 5 watched live" is not shown by any file; whether it happened is a question for me.
 
+**Correction, 25 December 2026, later the same day** (my answer: "I sent the link and they told me afterwards"; added by Claude): this differs from what I said on 11 December ("just kept watching the screen and quit"), and from the sessions file's wording that the sessions were held "inside" the talks. The two accounts are not settled, by my choice. So no session is counted as watched live.
+
 ## Three things that could go wrong (my words, 7 December 2026, 11:03 UTC; spelling fixed only)
 
 1. No people to show it to.
@@ -89,6 +91,8 @@ Codex graded the prop 5 out of 10. It reviewed an earlier version of the page. W
 
 **Said plainly (line added by Claude, 25 December 2026, from [`prototype-sessions.md`](../venture/evidence/prototype-sessions.md)):** only one of the five sessions, S-01, was on the Monday cash note that this step built and tested. The other four, S-02 to S-05, saw a different page, the "Would you approve it?" page in `venture/toolkit/accountant-check/`, and none of those four used it. So the cash note has one session, with a manager who is not an owner, and no session with the buyer it was built for.
 
+**Two accounts, not settled (25 December 2026):** on 11 December I said the CAs "just kept watching the screen and quit"; on 25 December I said "I sent the link and they told me afterwards". I left the difference open. So "moved around it easily" for S-01, and "looked at the page without using it and stopped" for the four CAs, may be what each person reported afterwards, and no session is counted as watched live. The step asks me to watch what each person does, and on 7 December I decided at least 2 of 5 would be watched live. That is not shown as met. Three places in [`prototype-sessions.md`](../venture/evidence/prototype-sessions.md) read as if the sessions were seen; they are listed there and left as written.
+
 **Against my Done when:** it asks for five HVAC owners or office managers on the Monday cash note. None of the five is one; I chose to count these five (decision log, 11 December 2026). The change from watching is in [`solution-concept.md`](../venture/docs/solution-concept.md) version 2: the accountant prop becomes a side-by-side comparison.
 
 ## My predictions against what happened (worked out together, 11 December 2026)
@@ -150,6 +154,22 @@ Assumed by Claude for this part: a figure the notes call "about" is kept as writ
 | NOTES (1) | 1 | Done when, what we did, predictions against results, interview, reflection and grades are all here |
 | **Total** | **9 of 10** (updated after my answers on consent and on what each CA did, 11 December 2026) | Codex graded 5 before those answers and was not re-run (one review round only); it also took a point off Builds for the missing tasks and exact words, which still stand. Real evidence stays at 1: the CAs became a target profile after the sessions, and no exact words were written down |
 
+## Graded again, 25 December 2026 (Claude's, with my two accounts of the sessions not settled)
+
+The table of 11 December above is kept as it was. Only the rows that the answer changes are listed.
+
+| Row | 11 December | Now | Why |
+| --- | --- | --- | --- |
+| Real evidence (2) | 1 | 0.5 | The five people are real and nothing is invented. But my two accounts of how I know what each did differ, and there is no recording, no exact words and no pasted summary line, so it can't be checked. Only S-01 was on the prop this step built |
+| Builds (2) | 2 | 1.5 | The prop is built and runs. The step's own instruction, to watch what each person does, is not shown as done for any session |
+| Tested (2) | 2 | 1 | Test 1, "five sessions recorded as behaviour", is not shown to pass: whether the behaviour was seen or reported is not settled, and my own bar of at least 2 of 5 watched live is not shown as met. Test 2 still passes |
+| Honest (1) | 1 | 0.5 | From 11 to 25 December these files presented the behaviour as seen. Today the two accounts are set side by side, with the lines that don't agree listed and not smoothed |
+| Safety (2) | 2 | 2 | Unchanged |
+| NOTES (1) | 1 | 1 | Unchanged |
+| **Total** | 9 | **6.5 of 10, below the pass mark of 7** | Codex's 5 of 11 December was given before any of this and was not run again |
+
+**What would raise it:** two sessions on the Monday cash note that I watch live, on a call or in person, each written up with what the person did as I saw it.
+
 ## Second Codex review (11 December 2026, read-only, without Claude's grades)
 
 Codex graded the step **5 of 10, a fail**: Real evidence 1, Builds 1, Tested 0, Honest 1, Safety 1, NOTES 1. It agreed the Tested row is 0 (S-02 and S-03 have no behaviour on the prop) and found no auto-fail. Where it differs from Claude's 7: Builds (the five session records are incomplete) and Safety (the log points to the interviews' consent without saying how consent was given for each session). What we did with its five problems (Claude's summary):
@@ -182,9 +202,12 @@ Codex graded the step **5 of 10, a fail**: Real evidence 1, Builds 1, Tested 0, 
 
 *How the list above ended (line added by Claude, 25 December 2026):* item 2 was not met as written. Five sessions are in the file, but none is with an HVAC owner or office manager, four were on a different page, and the file doesn't say for each session whether it was watched live. Item 3: version 2 of `solution-concept.md` is written. Item 6: the tag `step-14-done` is on GitHub (checked with `git ls-remote` on 25 December 2026).
 
+*Corrected later on 25 December 2026:* I was asked, and answered "I sent the link and they told me afterwards", which differs from my words of 11 December. It is not settled, so for item 2 no session is counted as watched live.
+
 ## Assumed by Claude (25 December 2026)
 
 - Nothing is assumed about how the five sessions were held. The lines added today say only what `prototype-sessions.md` says, and it doesn't say, for any session, whether it was in person, on a call or watched live. Claude did not ask me.
+- (Later on 25 December 2026) I was asked and answered "I sent the link and they told me afterwards". Neither that nor my words of 11 December is taken as the true account; counting no session as watched is the cautious reading. The new grades are Claude's and were not checked by Codex.
 - That the Gilsdorf total was 7 when Codex ran and became 9 afterwards, as the table's total row says. Claude didn't see the earlier table.
 - That moving my three reflection lines to the end of this file, words unchanged, is layout only.
 
