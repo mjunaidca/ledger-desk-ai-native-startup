@@ -47,7 +47,7 @@
 | Live product | [Ledger Desk](https://ledger-desk-prod.mr-junaid-ca.workers.dev/) | Public | Made-up client only |
 | Architecture | [architecture.md](../../product/docs/architecture.md) | Public | Current on main |
 | Release evidence | [VERIFICATION.md](../../product/docs/VERIFICATION.md) | Public | Current on main |
-| Load test and restore drill | [Load](../../product/docs/load-report.md), [restore](../../product/docs/restore-drill.md) | Public | Done. Day-old restore not done |
+| Load test and restore drill | [Load](../../product/docs/load-report.md), [restore](../../product/docs/restore-drill.md) | Public | Done. The restore was repeated from a nearly two-day-old snapshot on 25 December |
 | Rules the worker follows | [Index](../../ksor/knowledge/index.md) | Public | Approved, as reported by the founder |
 | The accountant's approval messages | Outside Git, with the founder | On request, with the accountant's permission | Permission not asked yet |
 | Code | [venture/product/](../../product/) | Public | |

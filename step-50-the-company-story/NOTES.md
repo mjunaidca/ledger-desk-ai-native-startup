@@ -18,7 +18,7 @@ Claude drafted the five story files from evidence already in the repository. **N
 - [Where next](../venture/docs/story/next.md): the options, without a recommendation
 - [Three hard questions](evidence/sceptic-questions.md) for the pitch talk
 
-**What was checked:** every local link opens, and 40 claims, 37 of them in the memo, say what the file they link to says ([check](evidence/check-story.mjs), [result](evidence/check-result.txt)). A number in the memo that has no source fails the check. It compares figures and a few key words. It can't tell whether a sentence is fair. The story was broken on purpose in 24 ways and the check noticed each ([record](evidence/guards-broken.txt)). The programmes' pages were opened again on 25 December, and [what each said](evidence/programme-pages-2026-12-25.md) is kept. GitHub's own pages could not be opened from the cloud machine.
+**What was checked:** every local link opens, and 42 claims, 39 of them in the memo, say what the file they link to says ([check](evidence/check-story.mjs), [result](evidence/check-result.txt)). A number in the memo that has no source fails the check. It compares figures and a few key words. It can't tell whether a sentence is fair. The story was broken on purpose in 26 ways and the check noticed each ([record](evidence/guards-broken.txt)). The programmes' pages were opened again on 25 December, and [what each said](evidence/programme-pages-2026-12-25.md) is kept. GitHub's own pages could not be opened from the cloud machine.
 
 ## Where this differs from the step
 
@@ -40,7 +40,7 @@ Which claims does our evidence support? The memo keeps the ones below. Strike ou
 | 6 | Proving balances takes an hour or more per client | None yet: the memo calls it a belief |
 | 7 | A firm would pay for a month its reviewer can check | None yet: the memo calls it a bet |
 
-**My first pick, and why:** claims 1, 2 and 3 (26 December 2026, in the project chat, before Claude argued). My reasons: I can show each of them live, right now; and they are what a firm worries about first: does it work, is it safe, does it catch mistakes.
+**My first pick, and why:** claims 1, 2 and 3 (26 December 2026, in the project chat, before Claude argued). My reasons, picked from options Claude worded: I can show each of them live, right now; and they are what a firm worries about first: does it work, is it safe, does it catch mistakes.
 
 **Claude's argument against it** (written by Claude after the pick, 26 December 2026): All three say the product works, and none says anyone wants it, so a partner hears "a working demo" and asks the question that was left out. They are also the three safest claims: each was tested on made-up books by our own tests. The claims that cost something to say are the ones that make the memo believable: 0 customers, the loss to plain Claude on 26 cases (5 right against 20), and money that covers the running bills only. Claude would swap one of the three for one of those.
 
@@ -102,11 +102,11 @@ Claude graded the memo in three rounds. These are Claude's own grades, from befo
 
 **My answers of 26 December 2026** (four letters in the project chat): the finance pages may be public; the money is $500 for the year, on top of the Claude plan at $220 a month; the firm's own reviewer signs a real pilot's month; the public links about me are fine. All four are in the files now, and the memo's money rows follow step 49's run of 26 December. Later that day I decided in step 49 that the lawyer waits until a firm is close to signing, so the memo's year with no customer is $280.56 and the first firm's month is $1,151.80.
 
-**Claude's grade after these answers: about 7 out of 10**, with safety, privacy and spend at 2. Codex has not looked again, and my own lines are still empty.
+**Claude's grade after these answers: about 7 out of 10**, with safety, privacy and spend at 2. Codex's second look gave 6.5 before the repairs of 26 December, and my own lines are still empty.
 
 ## Codex's review, and what was done about it
 
-Codex reviewed the step on 24 December 2026 and gave it 4 of 10. Its report is kept outside Git. It has not looked again since the fixes.
+Codex reviewed the step on 24 December 2026 and gave it 4 of 10. It looked again on 26 December and gave 6.5. Both reports are kept outside Git. The table below is the first review. After the second look, one round of repairs was made the same day: the memo now says that three newer talks speak against its main bet (checking was the slowest part in none of the three firms); the check now compares the number of firms before a raise with the plan, after that break was first seen to go unnoticed; the restore row says it was repeated on 25 December; "we fixed what they found" became "one miss was left as it was"; the two remarks about reliability are placed in the prototype sessions they came from; and the dates for Part II and for asking firms are in next.md. Codex has not read these repairs.
 
 | # | What it found | What was done |
 | --- | --- | --- |
@@ -123,7 +123,7 @@ Codex reviewed the step on 24 December 2026 and gave it 4 of 10. Its report is k
 
 - Case study approved by a client: there is no client
 - The expert's agreement that a firm's own reviewer may sign
-- A second look by Codex, after the fixes and after the revision of 25 December
+- A third look by Codex, after the repairs of 26 December
 - Reading the five files one by one. On 26 December 2026 I confirmed this step's lines and decisions in the project chat ("All look good for 50 and 51")
 - The pitch talk, answered out loud
 
@@ -140,7 +140,7 @@ Ask a firm for one real month before writing the story.
 ## Assumed by Claude
 
 - My message of 26 December said "step 5 looks good". It is read as agreeing to the suggestion for step 50: keep claims 1 and 2, and swap 3 for "we have 0 customers".
-- Full time on Part II means the search for a first firm stops until Part II is done. No date for starting again is set, and the goal of a real firm by 30 January has no hours.
+- Full time on Part II means the search for a first firm stops until Part II is done. The goal of a real firm by 30 January has no hours; the new dates are in next.md.
 
 - The reader of the memo is a partner firm, because the current plan is to raise no money yet.
 - The founder's reports about the accountant's approval are accurate.

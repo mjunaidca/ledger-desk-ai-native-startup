@@ -16,12 +16,12 @@ We are not asking for money. The [current plan](../finance/raising.md) (draft) i
 
 ## The problem
 
-Before a firm can sign a client's month, someone has to compare the books with outside statements and explain each difference. We believe this takes [an hour or more per client](../idea-gate.md) at many firms. **That is still a belief.** Our [test log](../../evidence/tie-out-test-log.md) for it is empty.
+Before a firm can sign a client's month, someone has to compare the books with outside statements and explain each difference. We believe this takes [an hour or more per client](../idea-gate.md) at many firms. **That is still a belief**, and our [test log](../../evidence/tie-out-test-log.md) for it is empty. Three newer talks [speak against it](../../evidence/interviews/synthesis-2.md): checking was the slowest part in none of the three firms, and waiting for the client was in all three. Where a time to check was given, it was 10 to 20 minutes.
 
-What we heard, in [five talks](../../evidence/interviews/synthesis-1.md) with people the founder already knew:
+What we heard earlier, in [five talks](../../evidence/interviews/synthesis-1.md) with people the founder already knew:
 
 - Local firms already use AI chat tools, with their own prompts and templates.
-- They worry about reliability. One said that [reviewing entries one by one is the same as making them](../idea-gate.md). Another said we should [sell a correct close, not an automated one](../idea-gate.md). Both are the founder's reports.
+- They worry about reliability. In separate sessions with our prototype, one said that [reviewing entries one by one is the same as making them](../idea-gate.md). Another said we should [sell a correct close, not an automated one](../idea-gate.md). Both are the founder's reports.
 
 These five prove no demand: none was in the group our tests count. We also wrote to [132 firms](../funnel.md) before we changed buyer: 117 trades businesses and 15 accounting practices. **Nobody replied.**
 
@@ -39,9 +39,9 @@ Every test below used made-up books and made-up firms.
 | --- | --- | --- |
 | It found [3 of 3 planted mistakes](../../evidence/pilots/week-01.md) in each of three rehearsals | We planted the mistakes. We or an AI played the firm | That it finds mistakes in real books |
 | [84 checks](../../evidence/production/cross-tenant-2026-12-24.txt) that one firm can't reach another's data: 0 went wrong | Production, made-up firms, 24 December. Some checks are attempts on the other firm, others a firm's normal requests. The [run of 23 December](../../../step-34-every-client-every-release/NOTES.md) marked 4 of the 84 failed: the test didn't expect a third made-up firm. No data crossed | That a leak is impossible, or that later work holds |
-| [40 of 40](../../../step-34-every-client-every-release/evidence/production/connector-eval-2026-12-23.md) test requests handled correctly in the connector | Our own test set, on production, 23 December, version `21052f6`. Tries on staging the same day got 36, 38 and [38](../../../step-34-every-client-every-release/evidence/connector-eval-2026-12-23-third.md), and we fixed what they found. So we had already worked on these requests | How it handles your staff's questions |
+| [40 of 40](../../../step-34-every-client-every-release/evidence/production/connector-eval-2026-12-23.md) test requests handled correctly in the connector | Our own test set, on production, 23 December, version `21052f6`. Tries on staging the same day got 36, 38 and [38](../../../step-34-every-client-every-release/evidence/connector-eval-2026-12-23-third.md), and we changed the worker after each. One miss was left as it was. So we had already worked on these requests | How it handles your staff's questions |
 | [10 of 10 months](../../product/docs/load-report.md) started together reached the reviewer's turn | Staging | Speed or uptime for a real firm |
-| A backup restored with [all 2,474 rows](../../product/docs/restore-drill.md) counted | A copy of production, 23 December | Recovery from a day-old backup |
+| A backup restored with [all 2,474 rows](../../product/docs/restore-drill.md) counted | A copy of production, 23 December, and again from the same snapshot two days later | Recovery of a real firm's books |
 
 **What is missing:** no lawyer has read our terms, no outsider has tested our security, and we hold [no certification](../security/security-page.md). It [doesn't connect to QuickBooks](https://ledger-desk-prod.mr-junaid-ca.workers.dev/how-it-works). We have never timed a real reviewer, so we don't claim it [saves time](../gtm/messages.md) (draft). We have never compared it with a plain AI chat on real cases. On 26 made-up cases written by an AI [it did worse](../../../step-45-your-moat/evidence/hard-cases/README.md) (draft): 5 right, against 20 for plain Claude.
 
@@ -49,7 +49,7 @@ On 30 other cases written by an AI [the result was unclear](../../../step-45-you
 
 ## The numbers
 
-**We have 0 customers. Only the AI cost is measured, and that on made-up books. The rest are estimates and assumptions, priced for US practices.**
+**We have 0 customers. Only the AI and Cloudflare bills are measured, and those on made-up books. The rest are estimates and assumptions, priced for US practices.**
 
 | | Today | Source |
 | --- | --- | --- |
@@ -60,7 +60,7 @@ On 30 other cases written by an AI [the result was unclear](../../../step-45-you
 | Lifetime value (LTV) and payback | None: no customer has stayed or left | [Unit economics](../unit-economics.md) |
 | Break-even, estimated | 7 client files a month to cover the bills once a first firm has started ($134.55, with the founder's Claude plan left out). 17 with the plan ($354.55). 103 to pay the expert and the founder too ($2,219.88). It takes half the files to be $25 ones and half $37 ones | [Fleet and price](../finance/fleet-and-price.md) (draft) |
 | A year with no customer | It costs $280.56 beyond the Claude plan, and $2,920.56 with it. No lawyer is paid in that year: the founder decided on 26 December 2026 that the lawyer waits until a firm is close to signing | [Plan](../finance/plan.md) (draft) |
-| Runway | The founder has $500 for the year, beyond the Claude plan. It covers the running bills for a whole year with no firm ($280.56). It does not cover the month a first firm starts ($1,151.80, of which $500 is forming a company and $500 a lawyer reading the terms). Both one-off figures are unchecked guesses | [Plan](../finance/plan.md#the-working-plan) (draft) |
+| Runway | The founder can commit $500 for the year, beyond the Claude plan. It covers the running bills for a whole year with no firm ($280.56). It does not cover the month a first firm starts ($1,151.80, of which $500 is forming a company and $500 a lawyer reading the terms). Both one-off figures are unchecked guesses | [Plan](../finance/plan.md#the-working-plan) (draft) |
 
 ## The moat
 

@@ -42,7 +42,7 @@ No investor is listed. The [current plan](../finance/raising.md) (draft) raises 
 
 | Option | What it means | Why it could fit | What stands in the way | Page |
 | --- | --- | --- | --- | --- |
-| **Carry on with the academy**, Part II | Learn workers that keep running and can change AI model | Continues straight after step 54 | Takes hours away from finding a customer | [Part II](https://github.com/panaversity/learn-ambient-ai-workers) |
+| **Carry on with the academy**, Part II | Learn workers that keep running and can change AI model | Continues straight after step 54 | Stops the search for a customer while it runs | [Part II](https://github.com/panaversity/learn-ambient-ai-workers) |
 | **Sell the skill first**, as an engineer who builds AI for companies | Paid client work, and close contact with real problems | The academy says much of it applies to this work | A different business. Ledger Desk slows down | [Guide](../../../docs/becoming-an-fde.md) |
 | **Switch the product to another field** | Reuse the engine for a different problem | A way out if firms say no | Starts customer discovery again | [Guide](../../../docs/domain-switch-fork.md) |
 
@@ -67,6 +67,8 @@ No investor is listed. The [current plan](../finance/raising.md) (draft) raises 
 **My final pick** (26 December 2026, my words, spelling fixed only): "We will put full time to complete Part II and then go for finding customers, as industry is moving fast with Dots and Duet AI. This looks sensible."
 
 **First action and date:** start Part II's first step by 28 December 2026. Asking firms starts again by 22 January 2027.
+
+**What this costs, with dates:** the search for a first firm stops while Part II runs, so the earlier goal of a real firm's month by 30 January 2027 has no hours. The new dates are: Part II finished by 10 January 2027, the first firm asked by 22 January, ten people asked by 31 January, and one firm's real month with its own reviewer by 28 February 2027.
 
 ## Assumed by Claude
 
