@@ -1,3 +1,10 @@
+26 December 2026, on commit 401176e0, the version that went to staging. Put together by Claude from one full run and two repeats.
+The full run caught 134 of 136. The other two were faults in our evidence, not in the product, and were repaired in commit 7738490f:
+- "and only of that document" looked for text that had moved to another file.
+- "the approval is looked at again right before the write": no test failed, because a newer read of the books came earlier and the
+  test no longer reached the guard. The guard was in place all along. The test now counts the reads itself.
+Both were run again alone and caught, as shown at the end. The full run follows, unchanged.
+
 caught  an approved entry goes only to the books it was approved for
         by: moved while the entry is going out: it goes to the books it was approved for or nowhere, never to the new ones
 caught  the month's worker can still draft on the stand-in books
@@ -31,7 +38,7 @@ caught  new tokens are kept before they are used
 caught  calls for one company are spaced
         by: calls for one company are at least a tenth of a second apart, also when asked at once
 caught  one company, one firm: the database refuses the second, also at the same moment
-        by: two firms given one company at the same moment: one gets it, ten times out of ten, and only its connection is kept
+        by: two clients given one company at the same moment: one gets it
 caught  one company, one firm: a company held out of sight is another firm's
         by: two firms given one company at the same moment: one gets it, ten times out of ten, and only its connection is kept
 caught  one company, one client: a company that is taken is not connected
@@ -120,8 +127,7 @@ caught  an approval reaches no other company
         by: after the approval: the entry goes to neither company, and must be proposed again
 caught  an unknown outcome is looked for only where it was sent
         by: while an outcome is unknown: it is not looked for in the new company, and is found when the first is connected again
-caught  the approval is looked at again right before the write
-        by: an approval that runs out while a report is held open posts nothing
+NO TEST FAILED  the approval is looked at again right before the write
 caught  a late look that can't be made sends nothing
         by: records that can't be read at that moment: nothing is sent, and the entry stays approved
 caught  an entry not found in QuickBooks is not called unposted
@@ -158,8 +164,7 @@ caught  the page shows a change of category
         by: last time this vendor was under 62100
 caught  the page shows the other entries of the document
         by: number 2, approved: prop_2
-caught  and only of that document
-        by: PART: when the rest of the set was never drafted, the page says so before anything else
+NOT FOUND ONCE  and only of that document
 caught  a move by chat takes no more than was booked
         by: move more than was booked
 caught  a move by chat stays on the booked side
@@ -271,41 +276,15 @@ caught  the owner is told that webhooks are off
 caught  nothing we deploy carries webhooks on, staging too
         by: webhooks are off everywhere we deploy, staging too, and moving a booked entry by chat is off everywhere
 
-136 of 136 guards caught when taken out, 26 December 2026. 45 of them ran again after Codex's last look: every one whose
-file or test changed then. The other 91 are the results of the round before, the same day, and nothing they use changed since.
-In two runs of the same script, because one user can't run both kinds of test here: 125 in the Worker's own runtime, 6 on a real database.
+134 of 136 guards caught when taken out.
 
+The two repeats, on commit 7738490f:
 
-25 December 2026. 70 were run together after the 26 simulated cases went in. The other four need a real database, which
-that run did not have. They are the earlier result of the same day, and nothing they cover has changed since.
+caught  the approval is looked at again right before the write
+        by: an approval that runs out while a report is held open posts nothing
 
-Later the same day, before the paid run: six more, on its limit and its marks, each taken out by hand and run alone.
-caught  a lead of five is needed
-caught  wrong things in the books count against a win
-caught  a case with no answer can make the verdict unclear (missed at first: the test had no such case, and has one now)
-caught  what a conversation kept at the API could cost is held
-caught  one answer's cost is counted once
-caught  an answer whose cost can't be read is not free
+1 of 1 guards caught when taken out.
+caught  and only of that document
+        by: PART: when the rest of the set was never drafted, the page says so before anything else
 
-For the run in Intuit's sandbox, on our own fake: six, each taken out by hand and run alone, 25 December 2026.
-caught  a new refresh token is saved
-caught  a token of a strange shape is not saved
-caught  the settings file's other lines stay
-caught  amounts are read with the right sign (test 2)
-caught  the entry's number comes from its key (test 4)
-caught  an account that is not there is refused (test 3)
-
-For a second run of our worker on the hard cases: each fault of the first run put back alone in the free run, 25 December 2026.
-caught  no check for personal details (stops at the first case)
-caught  the papers arrive in December (all 10 cases that end in an entry fail)
-caught  no search of the rules (stops at the first case)
-caught  all three at once, with the early stop off: 0 of 20 right
-caught  a rule our worker quotes is not judged as its own words (test/edge-cases/rule-search.test.ts)
-
-After the first run in Intuit's sandbox, 25 December 2026. The first three failed before the fix; the others were taken out by hand.
-caught  an amount under one, as Intuit writes it, is read
-caught  an open invoice with no amount is not nothing owed
-caught  a ledger line with its amount cell missing is refused
-caught  a bare point or minus is not an amount
-caught  an entry an earlier run left is used again, and no new one is made (rehearsal, test 4)
-caught  an entry already taken back is not taken for one left behind (rehearsal, test 6)
+1 of 1 guards caught when taken out.
