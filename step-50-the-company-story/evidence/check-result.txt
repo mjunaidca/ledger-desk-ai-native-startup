@@ -1,0 +1,5 @@
+$ node step-50-the-company-story/evidence/check-story.mjs
+Run on 26 December 2026 on main 5842d56 with the joined patches 01 to 08, step 49 as run again that day, and step 45's two tests against plain Claude.
+
+5 story files. 41 claims compared with the file each one links to.
+No problems found.

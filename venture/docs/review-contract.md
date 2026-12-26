@@ -7,6 +7,8 @@
 - **The committed expert** (a fully qualified chartered accountant) approves the design of this contract. The expert does not sign months unless also named as a client's reviewer.
 - **The monthly reviewer** (S08) signs each client's month: a person, never an AI, and never anyone who posted or edited an entry dated in that month (0.3.1, D4.2.1). If only one human is available, the month does not close until a second human reviews (0.3.1). Ledger Desk names and pays the reviewer, and a reviewer is never removed or paid less for rejecting a month (carried from version 1).
 
+> **Founder's note, 26 December 2026. Not part of what the expert signed.** For a pilot, I decided that the firm's own reviewer signs the month, and Ledger Desk neither names nor pays that person. Everything else in this section stands: a person, never an AI, and never anyone who posted or edited an entry in that month. This needs the expert's agreement, as version 3, before a real client's month. *Drafted by Claude from my answer in the project chat.*
+
 ## 2. Before the review
 
 The AI preparer completes its close checklist (D4.1): every feed clear, every reconciliation R01 to R27 prepared with pass or fail, every close journal posted or its reason stated, the flag listing complete, the report pack drafted, and its own entries listed with confidence scores, none below S18 posted. Any line not met is listed as an exception, never ticked.

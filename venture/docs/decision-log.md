@@ -1102,3 +1102,10 @@ How it went: I first listed A, B and D, then asked which of A or C was more reas
 | 2026-12-24 | Step 49, smaller choices: the expert unpaid for now; 3, 5 and 18 firms in the three scenarios; keep $37 though it leaves 69.8 percent, under my 70 percent floor | Pay the expert from the first firm; other numbers of firms; $38 | My AI's suggestion I accepted, same message | Claude's: costs are still estimates and nobody has paid | [plan.md](finance/plan.md) | The first real month |
 
 Assumed by Claude: "use them" covers every question Claude can answer. It does not cover my own-words lines. Whether the $500 means all money paid out or the most out of pocket at once is still mine to say.
+
+## Step 50 (26 December 2026)
+
+| Date | Decision | Options considered | Who decided | Why | Evidence | What would change it |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-26 | A real pilot's month is signed by the firm's own reviewer | A. The firm's own reviewer; B. A reviewer Ledger Desk names and pays | Me. My AI's pick was also A, shown with the question | *(mine)* | [memo](story/memo.md#the-team), [review contract](review-contract.md) | The expert says a firm's own reviewer can't be the rulebook's reviewer |
+| 2026-12-26 | The finance pages are public, in this repository | A. Publish; B. Keep private | Me. My AI's pick was B | "Given it's a bootcamp, a looks better" | [finance](finance/plan.md) | A real firm or investor asks for them to be private |

@@ -1022,3 +1022,23 @@ Claude's view, from this step's files and messages.
 **In my words:**
 
 Assumed by Claude: the "Before" column is the state at `d645ba7`.
+
+## Step 50: The Company Story (24 December 2026)
+
+Claude's view, from this step's files and messages.
+
+| | Before | After |
+| --- | --- | --- |
+| Our story | Spread over many files, written for ourselves | Two pages a partner firm can read, with a link behind each claim |
+| Case study | Not mentioned | Marked "not done yet", with what one real firm would have to do |
+| What a buyer or investor could ask for | Never listed | An index of what exists, who may see it, and what is missing |
+| What a stranger can check about the founder | A bio written for US shops | A list of links opened that day, and the ones that need a look |
+| Where to go next | No list | Programmes, partners and paths from their own pages, waiting for a pick |
+
+**Not changed yet:** there is still no customer, nothing has been sent, and the founder has not approved a word of the memo.
+
+**In one line (Claude):** the story is honest and ready to read, and its weakest page is the empty case study.
+
+**In my words:**
+
+Assumed by Claude: the "Before" column is the state at `d645ba7`.
