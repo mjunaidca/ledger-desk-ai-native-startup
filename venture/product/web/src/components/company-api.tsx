@@ -154,7 +154,10 @@ export function WorkerSwitch({ roles }: { roles: readonly FirmRole[] }) {
   const [states, setStates] = useState<States | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  useEffect(() => void api<States>("/api/v1/worker").then((r) => r.ok && setStates(r.data)), []);
+  // A read that fails is said, as the stop switch beside it does: an empty space reads as "nothing is paused" (Codex, 25 December 2026).
+  const [unread, setUnread] = useState(false);
+  useEffect(() => void api<States>("/api/v1/worker").then((r) => (r.ok ? setStates(r.data) : setUnread(true)), () => setUnread(true)), []);
+  if (unread) return <div className="space-y-2 rounded-md border p-3"><p className="text-sm font-medium">The AI's month work</p><Note text="We could not check whether month work is paused. Reload the page." tone="error" /></div>;
   if (!states) return null;
   const paused = states.month === "suspended";
   const mayPress = paused ? hasRole(roles, "reviewer") : may(roles, "stop_switch_on");
@@ -202,7 +205,7 @@ export function StopSwitch({ roles }: { roles: readonly FirmRole[] }) {
       <p className="text-sm font-medium">{stopped === null ? "Stop switch" : stopped ? "Ledger Desk is stopped for your firm" : "Stop switch: off"}</p>
       <p className="text-sm text-muted-foreground">
         {stopped
-          ? `The AI starts no new work, in months or chats. ${mayPress ? "Letting it go on does not restart a month that stopped: carry each one on from the list above." : "A reviewer can let it go on."}`
+          ? `The AI starts no new work, in months or chats. ${mayPress ? "Letting it go on does not restart a month that stopped: carry each one on from your clients' table." : "A reviewer can let it go on."}`
           : "Stopping holds back all of the AI's new work in your firm, months and chats. Nothing in the books is undone."}
       </p>
       <Note text={error} tone="error" />

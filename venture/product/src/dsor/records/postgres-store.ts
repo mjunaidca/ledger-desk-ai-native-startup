@@ -228,6 +228,27 @@ export function postgresStore(sql: RecordsSql): DoorStore {
       write();
       await sql.tx(firmId, async (q) => void (await q("INSERT INTO door_approvals (n, proposal_id, firm_id, approver_id, body) VALUES ($1, $2, $3, $4, $5::jsonb)", [await next(q), a.proposalId, firmId, a.approverId, json(a)])));
     },
+    async decideTogether(firmId, proposalIds, to, actor, cause, given = []) {
+      // One order for everyone, so two decisions about the same entries wait for each other and never lock each other out.
+      const ids = [...new Set(proposalIds)].sort();
+      try {
+        // One transaction: a stop, or another mover who took a step first, leaves every entry as it was.
+        return await sql.tx(firmId, async (q) => {
+          const found = await loadProposals(q, "firm_id = $1 AND proposal_id = ANY($2::text[])", [firmId, ids]);
+          const steps = new Map((await q("SELECT proposal_id, count(*)::int AS n, (array_agg(to_state ORDER BY step DESC))[1] AS last FROM door_transitions WHERE proposal_id = ANY($1::text[]) GROUP BY proposal_id", [ids])).map((t) => [s(t.proposal_id), t]));
+          // As in moveProposal: the state and the step number come from one read.
+          const stateOf = (p: StoredProposal) => (steps.has(p.id) ? (s(steps.get(p.id)!.last) as ProposalState) : (p.state as ProposalState));
+          if (found.length !== ids.length || !found.every((p) => stateOf(p) === "PENDING_APPROVAL")) return false;
+          write();
+          for (const a of given) await q("INSERT INTO door_approvals (n, proposal_id, firm_id, approver_id, body) VALUES ($1, $2, $3, $4, $5::jsonb)", [await next(q), a.proposalId, firmId, a.approverId, json(a)]);
+          for (const id of ids) await q("INSERT INTO door_transitions (proposal_id, step, firm_id, from_state, to_state, actor, cause, result) VALUES ($1, $2, $3, 'PENDING_APPROVAL', $4, $5, $6, NULL)", [id, Number(steps.get(id)?.n ?? 0) + 1, firmId, to, actor, cause]);
+          return true;
+        });
+      } catch (e) {
+        if (isDuplicate(e)) return false;
+        throw e;
+      }
+    },
     approval: (firmId, proposalId) => sql.tx(firmId, async (q) => ((await q("SELECT body FROM door_approvals WHERE firm_id = $1 AND proposal_id = $2 ORDER BY n DESC LIMIT 1", [firmId, proposalId]))[0]?.body as Approval | undefined) ?? null),
     preparedInMonth: (firmId, clientId, month, userId) => sql.tx(firmId, async (q) => (await q("SELECT 1 FROM door_proposals WHERE firm_id = $1 AND client_id = $2 AND month = $3 AND prepared_by = $4 LIMIT 1", [firmId, clientId, month, userId])).length > 0),
 
@@ -340,3 +361,6 @@ export function postgresStore(sql: RecordsSql): DoorStore {
     workpapersFor: (firmId, clientId, month) => sql.tx(firmId, (q) => loadWorkpapers(q, "firm_id = $1 AND client_id = $2 AND month = $3", [firmId, clientId, month])),
   };
 }
+
+// Assumed by Claude (25 December 2026, Codex's review of the new design):
+// - The entries are always taken in the order of their IDs, so two decisions at once cannot lock each other out.

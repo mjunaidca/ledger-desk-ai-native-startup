@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { aboutMonth, type MonthDesk } from "../src/month/for-person";
 import { nextStep } from "../src/needs/next-step";
 import { notesFor, type MonthView } from "../src/needs/view";
-import { runTool, TOOLS, type ToolContext } from "../src/tools/index";
+import { runTool, stage, TOOLS, type ToolContext } from "../src/tools/index";
 import { AI, CLIENT_1, FIRM_A, LINK_SECRET, MONTH, PREPARER, routineEntry, RULES, world, type World } from "./kit";
 
 const at = (iso: string) => new Date(iso);
@@ -119,6 +119,12 @@ describe("what_needs_me and the screen say it", () => {
     const r = await needs(async () => "finished", 5, undefined, brief);
     expect(r.month?.stage).toBe("signed with 0 open items");
     expect(r.text).toContain(`${MONTH}: signed with 0 open items.`);
+  });
+  // The founder's look on staging, 26 December 2026: "proved with breaks" reached the chat's answer and said nothing to an accountant.
+  it("a month with a balance apart says so in plain words, to the chat as well as on the screens", () => {
+    const apart = [{ status: "unexplained" }] as never;
+    expect(stage([], apart, true)).toBe("checked, with some balances apart");
+    expect(stage([], apart, true)).not.toMatch(/proved with breaks/);
   });
   it("a month that waits for approval says so, as before", async () => {
     await w.door.propose(AI, { entry: routineEntry(), idempotencyKey: "k" });

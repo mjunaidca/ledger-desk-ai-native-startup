@@ -12,7 +12,13 @@ const out = process.argv[2];
 if (out) mkdirSync(out, { recursive: true });
 const html = JSON.parse(readFileSync(new URL("../src/mcp/screens.generated.ts", import.meta.url), "utf8").match(/SCREENS: Record<string, string> = (\{.*\});\n/s)[1]).dashboard;
 const { chromium } = createRequire(path.join(execSync("npm root -g").toString().trim(), "/"))("playwright");
-const view = (asOf) => ({ status: "ok", returned: "made up", signed_in_as: "Signed in as reviewer at Made-up Firm.", dashboard: { view: "dashboard", asOf, parts: EXAMPLES } });
+// 26 December 2026, the founder's look on staging: a client's card printed the whole signing link as text. One row here carries
+// the server's real sentence with a made-up address, and the stage that said nothing to an accountant.
+const LINK = `https://ledger.test/approve?decision=sign#link=${["eyJ", "made", "up"].join("")}.${"x".repeat(60)}`;
+const WAITS = { clientId: "made_up_waits", stage: "proved with breaks", next: null, counts: { questions: 0, untouched: 0, waiting: 0, breaks: 2, toSign: 10, unsure: 0 }, left: 12, problem: null,
+  job: { taskId: "close-y", status: "working", message: `Waiting for your signature: sign this month's workpapers on Ledger Desk's own signing page, signed in, with your passkey. The entries are in the books. It is done there, not in this chat, and the AI cannot sign. The page: ${LINK}` } };
+const PARTS = EXAMPLES.map((p) => (p.part === "status_board" ? { ...p, rows: [...p.rows, WAITS] } : p));
+const view = (asOf) => ({ status: "ok", returned: "made up", signed_in_as: "Signed in as reviewer at Made-up Firm.", dashboard: { view: "dashboard", asOf, parts: PARTS } });
 const MONTH = { status: "ok", returned: "made up", month: {
   view: "month", clientId: "made_up_unreadable", month: "2026-11", stage: "waiting for answers", land: "progress", roles: ["reviewer"], totalsOnly: false, asOf: "2026-12-05T09:00:00Z", links: 0,
   counts: { questions: 1, untouched: 0, waiting: 0, breaks: 0, toSign: 0, unsure: 0 }, questions: [{ id: "q1", ask: "Whose is the torn receipt?", seen: "", suggestion: "" }], entries: [], breaks: [], untouched: [], marks: {} } };
@@ -48,6 +54,10 @@ async function open(width, message = true) {
 
 const [wide, phone, mute] = await Promise.all([open(760), open(360), open(760, false)]);
 const { page, frame } = wide;
+const shown = await frame.locator("body").innerText();
+check("no link's address or token is printed as text", !/https?:|eyJ|#link=/.test(shown), shown.match(/.{0,40}(https?:|eyJ|#link=).{0,40}/)?.[0]);
+check("the month's job is one short sentence", shown.includes("Waiting for your signature.") && !shown.includes("with your passkey"));
+check("a stage is said in plain words", shown.includes("checked, with some balances apart") && !shown.includes("proved with breaks"));
 check("the first screen is announced when it is ready", /Ready: Closes for November 2026/.test(await frame.getByRole("status").textContent()));
 const focused = () => frame.evaluate(() => { const e = document.activeElement; const s = getComputedStyle(e); return { words: e.textContent, seen: s.outlineStyle !== "none" && parseFloat(s.outlineWidth) >= 1 || s.boxShadow !== "none", tag: e.tagName }; });
 const buttons = await frame.locator("button").allTextContents();

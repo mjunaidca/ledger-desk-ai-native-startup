@@ -1,7 +1,9 @@
+import { CheckIcon, XIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Note, Shell } from "@/components/shell";
 import { Button } from "@/components/ui/button";
 import { auth } from "@/lib/auth-client";
+import { Loading } from "./setup/parts";
 import { FIRM_SHOWN, isConnecting, requestAgain, whoAsks } from "@/lib/connect";
 
 const NOT_HERE = "Start from the AI app: add Ledger Desk there, and it brings you here.";
@@ -23,9 +25,10 @@ export function ConnectFirm() {
   return (
     <Shell title="Which firm is this for?" description="One connection works in one firm. To use another firm, connect again.">
       <Note text={error} tone="error" />
-      {list.map((f) => <Button key={f.id} variant="outline" className="w-full" disabled={busy} onClick={() => choose(f.id)}>{f.name}</Button>)}
+      {firms.isPending ? <Loading>Reading your firms…</Loading> : null}
+      {list.map((f) => <Button key={f.id} variant="outline" className="h-auto min-h-11 w-full justify-start whitespace-normal text-left" disabled={busy} onClick={() => choose(f.id)}>{f.name}</Button>)}
       {list.length === 0 && !firms.isPending ? <Note text="You are in no firm yet. Create one or accept an invitation first, then connect again from the AI app." /> : null}
-      {list.length === 0 && !firms.isPending ? <Button variant="outline" className="w-full" asChild><a href="/">Create a firm</a></Button> : null}
+      {list.length === 0 && !firms.isPending ? <Button variant="outline" className="w-full" asChild><a href="/start">Create a firm</a></Button> : null}
     </Shell>
   );
 }
@@ -67,13 +70,16 @@ export function ConnectAllow() {
   if (!who || !isConnecting(location.search)) return <Shell title="Connect an AI app"><Note text={NOT_HERE} /></Shell>;
   return (
     <Shell title={`Connect ${name ?? "an AI app"}?`} description={`The request comes from ${who.host}. Your answer goes back to ${who.sendsTo}.`}>
-      <div className="space-y-2 text-sm">
-        <p className="font-medium">For {firm?.name ?? "your firm"}, with your own role there, it can:</p>
-        <ul className="list-disc space-y-1 pl-5">
-          <li>read the books and documents of the clients you are assigned to</li>
-          <li>draft entries, answer questions and start a month, if your role may</li>
-        </ul>
-        <p>It cannot approve, post or sign. You do that here, with your passkey.</p>
+      <div className="space-y-3 text-sm">
+        <div className="space-y-2 rounded-md border p-3">
+          <h2 className="font-medium">For {firm?.name ?? "your firm"}, with your own role there, it can:</h2>
+          <ul className="space-y-2">
+            {["read the books and documents of the clients you are assigned to", "draft entries, answer questions and start a month, if your role may"].map((can) => (
+              <li key={can} className="flex gap-2"><CheckIcon aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-ok" />{can}</li>
+            ))}
+          </ul>
+          <p className="flex gap-2 border-t pt-2"><XIcon aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-danger" /><span>It cannot approve, post or sign. You do that here, with your passkey.</span></p>
+        </div>
         <p>It stays connected between conversations until you remove it in the AI app, or leave it unused for 30 days.</p>
         <p className="text-muted-foreground">What it reads goes to the company that runs the AI app, under your agreement with them. Use made-up data while we test.</p>
       </div>

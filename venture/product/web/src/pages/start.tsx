@@ -2,13 +2,20 @@ import { useEffect, useState } from "react";
 import { Note, Shell } from "@/components/shell";
 import { Button } from "@/components/ui/button";
 import { api, auth } from "@/lib/auth-client";
+import { SetUp } from "./setup/set-up";
+
+/** With a client's link, this page starts that month. Without one, it is where a new firm sets itself up. */
+export function Start() {
+  const q = new URLSearchParams(location.search);
+  return q.has("client") || q.has("month") || q.has("firm") ? <StartMonth /> : <SetUp />;
+}
 
 /**
  * Starts one client's month, for a person an AI app sent here because it has no form to ask with (step 24, F-13).
  * The address only says what to show. The press goes to the same API as the home page's button, which takes the
  * firm from the sign-in and checks the role and the assignment again.
  */
-export function Start() {
+function StartMonth() {
   const session = auth.useSession();
   const firms = auth.useListOrganizations();
   const q = new URLSearchParams(location.search);
@@ -44,9 +51,19 @@ export function Start() {
   return (
     <Shell title={`Start ${month} for ${client}?`} description={`Firm: ${firms.data?.find((f) => f.id === active)?.name ?? active}.`}>
       <p className="text-sm">Ledger Desk will read the books, draft entries and use the AI model, within your firm's budget. Nothing is posted until a reviewer approves.</p>
+      {done ? null : (
+        <div className="space-y-2 rounded-md bg-muted p-3 text-sm">
+          <h2 className="font-medium">What happens next</h2>
+          <ol className="list-decimal space-y-1 pl-5">
+            <li>Ledger Desk compares the books with outside statements and drafts the entries that are missing.</li>
+            <li>It asks about what it can't settle.</li>
+            <li>A reviewer approves the entries on our own page. One touch can approve a whole list. Then the reviewer signs the month.</li>
+          </ol>
+        </div>
+      )}
       {note ? <Note text={note.text} tone={note.tone} /> : null}
       {done ? null : <Button className="w-full" disabled={busy} onClick={() => void start()}>Start {month}</Button>}
-      <Button variant="outline" className="w-full" asChild><a href="/">{done ? "Home" : "Do not start"}</a></Button>
+      <Button variant={done ? "default" : "outline"} className="w-full" asChild><a href="/">{done ? "Home" : "Do not start"}</a></Button>
     </Shell>
   );
 }

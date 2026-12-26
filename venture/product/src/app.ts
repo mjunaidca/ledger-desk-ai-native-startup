@@ -14,7 +14,7 @@ import { evidenceKey, evidenceKeyOrNull } from "./platform/evidence-key";
 import type { FirmCoordinator } from "./month/coordinator";
 import { addSampleClient, sampleMonth } from "./sample/add";
 import { apiV1 } from "./api/v1";
-import { describeLink } from "./approval/describe";
+import { describeLink, unsentEntries } from "./approval/describe";
 import { approvalPage } from "./approval/page";
 import { createAuth, type LedgerAuth } from "./auth/auth";
 import { keptOne, requestPool, requestScope } from "./auth/shared-auth";
@@ -66,6 +66,7 @@ import { companyApi } from "./api/company";
 import { controlsApi } from "./api/controls";
 import { accessReviews, activityLog, type Noted, notedFile } from "./controls/records";
 import { publicApi } from "./api/public";
+import { extraLines, type LineParts } from "./mcp/lines";
 import type { Connection } from "./mcp/server";
 import { apiKeys } from "./platform/api-keys";
 import { KEY_USER, keyPerson } from "./platform/key-caller";
@@ -183,6 +184,7 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
       // Step 30: every file a request keeps is written through this, so none can land behind a firm's deletion.
       const evidence = env.EVIDENCE && filesOfStayingFirms(records, env.EVIDENCE);
       let later: Promise<unknown> | undefined;
+      let lines: ReturnType<typeof extraLines> | undefined;
       try {
         const auth: LedgerAuth = await keptAuth.get(authSettings, buildAuth);
         const store = recordsStore(records);
@@ -282,7 +284,9 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
           // Step 24 (founder's decision, 18 December 2026): a self-confirmed reviewer's press carries the mark to the month.
           confirmation: (firmId, userId) => reviewerConfirmation(auth, firmId, userId),
           follow: (firmId, token, decision, marks) => (marks ? coordinator(firmId).followLink(token, decision, marks) : coordinator(firmId).followLink(token, decision)),
+          rejectEntry: (firmId, token, entry, why, marks) => (marks ? coordinator(firmId).rejectEntry(token, entry, why, marks) : coordinator(firmId).rejectEntry(token, entry, why)),
           resume: (firmId, month, by) => coordinator(firmId).resumeMonth({ firmId, ...month }, by),
+          unsent: async (firmId, clientId, month) => unsentEntries(await store.proposalsFor(firmId, clientId, month)),
           stillOpen: async (firmId, month, token) => (await coordinator(firmId).openPages({ firmId, ...month })).some((p) => p.token === token),
           // Only a document this client of this firm received; its file is found by the session's firm, never by the address alone.
           document: async (firmId, clientId, sha256) => {
@@ -293,7 +297,7 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
           },
           looked: (firmId, userId, clientId, sha256) => activity.note(firmId, { who: userId, what: "opened_document", clientId, about: sha256 }),
           // What the reviewer decides, read from the month's own records (stage 8k): balances, breaks left out, entries and the AI preparer's words.
-          describe: async (firmId, c) => {
+          describe: async (firmId, c, token) => {
             const key = { firmId, clientId: c.clientId, month: c.month };
             const [workpapers, proposals, caseRecords] = [
               await store.workpapersFor(firmId, c.clientId, c.month),
@@ -324,22 +328,29 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
             // The founder's decision (18 December 2026): a holding account with an open question is not signed; the page shows the questions.
             const check = await holdingCheck({ door, store, ...(lessons ? { suggest: lessons } : {}) }, { userId: c.reviewerId, firmId, roles: ["reviewer"], kind: "human" }, { clientId: c.clientId, month: c.month });
             const holding = { openQuestions: check.questions, held: [...check.held], notEmpty: check.notEmpty, ...(check.notChecked ? { holdingNotChecked: check.notChecked } : {}) };
-            return describeLink(c, { workpapers, proposals, accounts, ...holding, reporters, documents: kept.map((d) => ({ documentId: d.documentId, name: d.name, sha256: d.sha256, from: d.sentBy ? senders.get(d.sentBy)! : null })), ...(said !== undefined ? { said } : {}) });
+            // Codex, 25 December 2026, finding 2: the page lists what this very link was made for, never all that waits now.
+            const linked = (await coordinator(firmId).linkItems(token)) ?? {};
+            return describeLink(c, { linked, workpapers, proposals, accounts, ...holding, reporters, documents: kept.map((d) => ({ documentId: d.documentId, name: d.name, sha256: d.sha256, from: d.sentBy ? senders.get(d.sentBy)! : null })), ...(said !== undefined ? { said } : {}) });
           },
         });
 
         // The door for a call that reaches the books from outside our own chat: a channel's document or an AI app's tool.
-        const door = createDoor({
-          store,
-          adapterFor: withQuickbooks(env, records, chooseAdapter({ "native-postgres": () => nativeLedgerAdapter(records.ledger) })),
+        const doorOver: LineParts["door"] = (kept, sql) => createDoor({
+          store: kept,
+          adapterFor: withQuickbooks(env, sql, chooseAdapter({ "native-postgres": () => nativeLedgerAdapter(sql.ledger) })),
           rules: admittedRules(),
           linkSecret,
           now: () => new Date(),
         });
+        const door = doorOver(store, records);
+        // The status board reads up to three clients side by side, each over its own connection (src/mcp/lines.ts).
+        lines = extraLines(recordsUrl, { store: recordsStore, door: doorOver, suggest: (sql) => suggesterIn(env, sql, (firmId) => coordinator(firmId)) });
+        const { open } = lines;
 
         // One way into the shared tools for everyone outside our own chat: a person's AI app (step 21), and a firm's own
         // software (step 29). The records answer for a key as they do for a person (src/platform/key-caller.ts).
         const connectionFor = (person: Caller, stands?: () => Promise<boolean>): Connection => ({
+        beside: open,
         // Step 24, item 5: the firm's own name, read from sign-in's records for the person's own firm.
         firmName: async () => (await (await auth.$context).adapter.findOne<{ name: string }>({ model: "organization", where: [{ field: "id", value: person.firmId }] }))?.name ?? null,
         person, ...(stands ? { stands } : {}), store, door, linkSecret, origin,
@@ -512,7 +523,7 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
       } finally {
         const close = async () => {
           await later?.catch(() => undefined);
-          await Promise.allSettled([records.close(), authDb.end()]);
+          await Promise.allSettled([records.close(), lines?.close(), authDb.end()]);
         };
         ctx.waitUntil(close());
       }
@@ -528,3 +539,5 @@ export function appFromEnv(env: Env, ctx: { waitUntil(p: Promise<unknown>): void
 // - The Worker's own fetch is used for WhatsApp and Telegram; Cloudflare's outbound limits were not checked here.
 // - Step 25: the connector's usage rows go to the signed-in person's own firm's coordinator, never to one named in input.
 // - Step 30 (22 December 2026): noting a conversation costs one call to the firm's coordinator before each chat answer; a failure there stops the answer, so no conversation exists that the firm's deletion cannot find.
+// - One entry rejected by itself goes to the same firm coordinator as every other decision, for the signed-in person's own firm.
+// - The approved entries shown before a month is carried on come from the door's records at that moment.

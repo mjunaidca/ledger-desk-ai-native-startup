@@ -44,7 +44,7 @@ const LOG: Record<string, (them: string, r: ActivityRow) => string> = {
 };
 const DOOR: Record<string, string> = {
   read: "read the client's books", propose: "proposed an entry", month: "looked at the month", approve_batch: "approved the month's entries",
-  reject_batch: "rejected the month's entries", expire_batch: "the wait for approval ran out", expire_exception: "the wait for a decision ran out",
+  reject_batch: "rejected the month's entries", reject_one: "rejected one entry of the month", expire_batch: "the wait for approval ran out", expire_exception: "the wait for a decision ran out",
   decide_exception: "decided on one entry", execute: "posted an approved entry", sign_workpaper: "signed a balance", import_month: "brought a month in",
   confirm_source: "confirmed the books' source", mapping_check: "checked the account list", confirm_mapping: "confirmed the account list",
   attach_document: "gave a document", reconcile_unknown: "checked whether an entry reached the books", settle_by_hand: "looked in the client's books and said what became of an entry",
@@ -67,3 +67,5 @@ export function inWords(r: ActivityRow, names: Record<string, string>): { who: s
 
 // Assumed by Claude:
 // - The words are Claude's; the founder has not confirmed them.
+// Assumed by Claude (25 December 2026, one entry rejected by itself):
+// - The control-room words for it are Claude's.

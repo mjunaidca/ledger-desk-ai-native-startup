@@ -63,7 +63,7 @@ export interface MonthView {
   counts: Counts;
   /** Empty when the person may see counts only. */
   questions: Array<{ id: string; ask: string; seen: string; suggestion: string | null }>;
-  entries: Array<{ id: string; date: string; memo: string; vendor: string | null; amount: string; currency: string; lane: "batch" | "exception"; reasons: string[]; duplicateOf: string | null; rule: string; lines: Array<{ account: string; amount: string; /** On the approval page (step 24). */ name?: string }>; /** On the approval page (step 24): the documents kept as this entry's evidence. */ documents?: EntryDocument[] }>;
+  entries: Array<{ id: string; date: string; memo: string; vendor: string | null; amount: string; currency: string; lane: "batch" | "exception"; reasons: string[]; duplicateOf: string | null; rule: string; lines: Array<{ account: string; amount: string; /** On the approval page (step 24). */ name?: string }>; /** On the approval page (step 24): the documents kept as this entry's evidence. */ documents?: EntryDocument[]; /** On the approval page: the other category this vendor was under last time, when it changed (25 December 2026). */ lastTime?: { date: string; memo: string; accounts: string[] } }>;
   breaks: Array<{ recon: string; account: string; difference: string | null; note: string }>;
   untouched: Array<{ name: string; sha256: string }>;
   /** The person's own marks from an earlier visit (step 22), for entries that still wait. Absent: none kept. */

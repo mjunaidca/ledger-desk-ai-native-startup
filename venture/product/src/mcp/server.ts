@@ -28,6 +28,7 @@ import { askBooksTool, listAccounts, listBreaks, PERSON_TOOLS, runTool, type Too
 import { FIRM_TOOLS, type FirmView } from "../tools/firm";
 import { showDashboardTool } from "../tools/dashboard";
 import type { DashboardView } from "../dashboard/view";
+import { boardLines } from "./lines";
 import { type DraftStore, keepable } from "../needs/drafts";
 import type { SampleResult } from "../sample/add";
 import type { MatterState } from "../month/contract";
@@ -90,6 +91,10 @@ export interface Connection {
   search?: import("../search/in-worker").Search;
   /** Step 39: the skills this person's AI app may load. Absent: the Skills extension is not offered. */
   skills?: SkillReader;
+  /** This same connection over one more database connection, for the status board only (lines.ts). Absent: one client at a time. */
+  beside?(c: Connection): Connection;
+  /** Set on such an extra connection: whether its database connection was lost, so what was read over it does not count. */
+  lineLost?(): boolean;
 }
 
 const TITLES: Record<string, string> = {
@@ -487,13 +492,15 @@ async function serverFor(c: Connection): Promise<McpServer> {
         logged(c, def.name, async (correlation, job) => {
           // The usage row names a client only when the whole screen is about one.
           const about = new Set<string | null>();
-          const one = (tool: ToolDef, clientId: string, a: Record<string, unknown>) => { about.add(clientId); return run(c, tool, a, { ...job, entries: [] }); };
+          const one = (tool: ToolDef, clientId: string, a: Record<string, unknown>, over = c) => { about.add(clientId); return run(over, tool, a, { ...job, entries: [] }); };
+          // Up to three clients' months are read side by side, each over its own database connection.
+          const onLine = boardLines(c, correlation);
           const r = await def.run({
             person: c.person, store: c.store,
             reads: {
-              month: (clientId, m) => one(whatNeedsMeTool as ToolDef, clientId, { clientId, month: m }),
+              month: (clientId, m) => onLine((over) => one(whatNeedsMeTool as ToolDef, clientId, { clientId, month: m }, over)),
               figure: (q) => one(askBooksTool as ToolDef, q.clientId, q),
-              job: (clientId, m) => jobFor(c, clientId, m),
+              job: (clientId, m) => onLine((over) => jobFor(over, clientId, m)),
               now: c.now,
             },
           }, args);
