@@ -364,6 +364,8 @@ Claude built this with me as my developer on 10 December 2026. Each is in force 
 
 *(Updated by Claude on 10 December 2026 at 11:24 UTC. Earlier that day this account said 29 worked cases, 44 rules broken with every change caught, and six made-up people.)*
 
+*(Updated by Claude on 26 December 2026: of the 74 rules and checks without a test, 47 are left. All 18 in the scoring rules now have one, and so do the 9 in the record reader that could put a wrong value into a record. No rule was changed: `evidence/broken-guards-scoring-rules-2026-12-26.txt` in that folder.)*
+
 None of this is evidence about any customer, and none of it shows these are the right rules. It shows that they can be applied, and that applying them twice gives the same result.
 
 ### The same cases under the settled rules (Claude's working, 10 December 2026, 08:58 UTC)

@@ -43,7 +43,12 @@ After Codex's fourth reading, the same day: the support page's form keeps the sa
 product's own tests, 3,328 run: all passed. Database tests, 1,281 run: 1,280 passed, 1 skipped. Typecheck and architecture check: clean.
 Codex read that repair and found that a place that can't be read counted as another message. 5 of 6 more tests failed before that was closed.
 After it: product's own tests, 3,334 run: all passed. Typecheck and architecture check: clean. The database tests don't use this file and were not run again.
-This version is not on staging or production yet.
+On staging since about 16:19 UTC and on production since 16:47 UTC the same day (build stamp e23dd5740ceceef50e81bd2816578ff8). On staging the same made-up
+message was sent four times, three of them at once, and once from a second address: the inbox showed exactly two. No test message was sent on production,
+and staging's log was not watched for half an hour before the release.
+
+The service levels' report, the same day: its test failed on the old query (5 months late instead of 3), and passes on the new one, 2 of 2.
+Three guards of the query broken, all noticed. No code that runs was changed, so the full suites were not run again.
 
 Not run: a real identity provider, the paid model tests.
 

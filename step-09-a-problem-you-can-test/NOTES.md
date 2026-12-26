@@ -189,6 +189,14 @@ Two blanks in the draft were left empty, so their two sentences are not in it: w
 
 Assumed by Claude in this section: that the tracker and synthesis 1 as they stand on main on 25 December 2026 are complete; no talk held after 11 December is recorded in either.
 
+**Items 7 and 8 of "Still open", 26 December 2026 (done by Claude):**
+
+- **Item 7, the 74 changes no test noticed:** 47 are left. All 18 in the scoring rules now make a test fail when they are broken (17 new tests today, one from 10 December), and so do the 9 in the record reader that could put a wrong value into a record. No rule was changed. 180 tests pass, up from 160, and the list of each break with the test that caught it is in [`broken-guards-scoring-rules-2026-12-26.txt`](../venture/toolkit/problem-test-scorer/evidence/broken-guards-scoring-rules-2026-12-26.txt). The 47 left are checks on the made-up conversations; they score nobody.
+- **Item 8, the `interview-debrief` skill:** it now names P1, P4 and P5 for practices. Its own three test cases were not run again after the change.
+- **What this doesn't change:** no counted answer has gone through the scorer. It is ready for the first one; it has not been tried on one.
+
+Assumed by Claude on 26 December 2026: that the short wording of each change in the list of 10 December is enough to make the same change again, because that day's script is not in this repo.
+
 ## Reflection (my words, 5 December 2026, 17:23 UTC)
 
 - **What I learned:** how to write problem hypothesis and why it's essential to work on after deciding on an idea and finding a domain expert

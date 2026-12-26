@@ -1,0 +1,4 @@
+Workers AI, GLM-5.3, Cloudflare's own usage page, 26 December 2026, about 16:21 UTC, before the last 21 cases: 60.59k neurons, at $0.011 per 1,000 = $0.67.
+Counted in all: $2.7555 of the $4.
+
+Assumed by Claude: the page was complete for the runs before noon UTC.

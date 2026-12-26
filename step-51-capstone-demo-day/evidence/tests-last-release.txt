@@ -1,0 +1,12 @@
+The product's own tests on the last release, 26 December 2026. No AI key, made-up data only.
+Commit 1d921d89
+
+GitHub's automatic check of that commit, both suites: success.
+https://github.com/mjunaidca/ledger-desk-ai-native-startup/actions/runs/51976132702/job/160701800471
+
+The Worker's own runtime:
+      Tests  3335 passed (3335)
+A real Postgres (vitest.native.config.ts):
+      1280 passed, 1 skipped
+
+Assumed by Claude: None

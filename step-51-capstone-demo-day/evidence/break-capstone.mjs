@@ -6,8 +6,8 @@ import { breakChecks } from "../../step-50-the-company-story/evidence/break-chec
 
 const check = "step-51-capstone-demo-day/evidence/check-capstone.mjs", docs = "venture/docs";
 const gate = `${docs}/scale-gate.md`, trail = `${docs}/evidence-trail.md`, tests = `${docs}/universal-ai-application.md`;
-const isolation = "step-51-capstone-demo-day/evidence/production-cross-tenant-eed0394b.txt", demo = "step-51-capstone-demo-day/evidence/demo-plan.md";
-const notes = "step-51-capstone-demo-day/NOTES.md", released = "step-47-enterprise-ready/evidence/production-26-dec.md", suite = "step-51-capstone-demo-day/evidence/tests-fe0e04d3.txt";
+const isolation = "step-51-capstone-demo-day/evidence/production-cross-tenant-13aab63e.txt", demo = "step-51-capstone-demo-day/evidence/demo-plan.md";
+const notes = "step-51-capstone-demo-day/NOTES.md", released = "step-51-capstone-demo-day/evidence/last-release.md", suite = "step-51-capstone-demo-day/evidence/tests-last-release.txt";
 breakChecks(check, [
   ["the $37 price becomes $370", gate, "$37 above", "$370 above", 'says "'],
   ["a figure changes in the source only", `${docs}/finance/fleet-and-price.md`, "| $2,219.88 | 103 |", "| $2,219.88 | 104 |", 'says "104"'],
@@ -20,8 +20,8 @@ breakChecks(check, [
   ["the check took longer than the talks say", gate, "10 to 20 minutes", "10 to 40 minutes", 'says "40"'],
   ["the demo names another firm", demo, "Made-up Test Firm 29", "Made-up Test Firm 30", "firm 30"],
   ["the demo's client is not the one that ran", demo, /^\| Client \| `\w+`/m, "| Client | `nobody`", 'says "nobody"'],
-  ["production moved on, and the notes and the run didn't", released, /^\| Version \| `\w{8}/m, "| Version | `0123abcd", "so this run is for another one"],
-  ["the notes name another build for production", notes, "`510d970c`, build `e2b036c3`", "`510d970c`, build `ffffffff`", 'says "ffffffff"'],
+  ["production moved on, and the notes and the run didn't", released, /^\| Version on production \| `\w{8}/m, "| Version on production | `0123abcd", "so this run is for another one"],
+  ["the notes name another build for production", notes, "`1d921d89`, build `e23dd574`", "`1d921d89`, build `ffffffff`", 'says "ffffffff"'],
   ["the isolation run was staging's", isolation, "https://ledger-desk-prod.", "https://ledger-desk-staging.", "ran against production"],
   ["the clean test run is gone", suite, "", null, "does not exist"],
   ["Codex's grade is raised on the gate's page", gate, "12.5 out of 20", "14.5 out of 20", 'says "14.5"'],
@@ -34,7 +34,7 @@ breakChecks(check, [
   ["an email address", trail, "## Assumed by Claude", `${["someone", "example.test"].join("@")}\n\n## Assumed by Claude`, "an email address"],
   ["no list of assumptions", trail, "## Assumed by Claude", "## Notes", "no list of assumptions"],
 ]);
-// Before the tag, every open line has to stop the check. Defence 7 is still open today.
+// Before the tag, every open line has to stop the check.
 const { status, stdout } = spawnSync("node", [check, "--filled"], { encoding: "utf8" });
 const said = Number(stdout.match(/(\d+) of the founder's lines/)?.[1]), listed = stdout.split("\n").filter((l) => l.startsWith("still empty: ")).length;
 const right = status === (said ? 1 : 0) && said === listed;

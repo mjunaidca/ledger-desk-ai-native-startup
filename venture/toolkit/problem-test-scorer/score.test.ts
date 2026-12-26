@@ -753,3 +753,97 @@ describe("practices reported apart", () => {
     ]);
   });
 });
+
+// ---------- added on 26 December 2026, for the scoring rules no test noticed when they were changed on purpose ----------
+// The second guard run of 10 December (evidence/broken-guards-round-2-2026-12-10.txt) changed 18 scoring rules without a
+// test failing. One got its test that afternoon (O1's guard after the extra round). These are the other 17, and score.ts
+// is not changed for them. The numbers are the ones in that run.
+describe("the scoring rules that no test noticed on 10 December", () => {
+  const shortWeek = (id: string, recorded: ShortWeek["recorded"]): Owner =>
+    owner(id, { shortWeek: { foundOutDaysBefore: 3, pastDueInvoices: true, recorded, shownUnpaidDaysBefore: 30 } });
+  const seen = (id: string): Owner => shortWeek(id, "own records");
+  const unseen = (id: string): Owner => shortWeek(id, "nowhere");
+  const pays = (id: string): Owner => owner(id, { paidForBooks: true });
+
+  it("47. O2, after the extra round: exactly half still passes, and under half fails", () => {
+    const first = round([seen("C1"), unseen("D1"), ...many(8, noGaps, "N")]);
+    expect(scoreO2(first)).toMatchObject({ verdict: "too few to judge", measured: 2 });
+    const half = round([seen("C2"), unseen("D2"), ...many(3, noGaps, "X")]);
+    expect(scoreO2(first, half)).toMatchObject({ verdict: "pass", stage: "after the extra round", measured: 4, counts: 2 });
+    const under = round([unseen("D2"), ...many(4, noGaps, "X")]);
+    expect(scoreO2(first, under)).toMatchObject({ verdict: "fail", stage: "after the extra round", measured: 3, counts: 1 });
+  });
+  it("50. O2: an extra round that closes short of 5 owners is not tested, and one still open waits", () => {
+    const first = round([seen("C1"), unseen("D1"), ...many(8, noGaps, "N")]);
+    expect(scoreO2(first, round(many(2, seen, "X"), false)).verdict).toBe("too few to judge");
+    expect(scoreO2(first, round(many(2, seen, "X"), true)).verdict).toBe("not tested");
+  });
+  it("58. O5: an extra round that closes short of 5 owners is not tested, and one still open waits", () => {
+    const first = round([...many(2, pays, "P"), ...many(8, noGaps, "N")]);
+    expect(scoreO5(first, round(many(2, pays, "X"), false)).verdict).toBe("extra round");
+    expect(scoreO5(first, round(many(2, pays, "X"), true)).verdict).toBe("not tested");
+  });
+  it("62. the group: a practice whose number of staff isn't known is not in it, and neither is one with 0", () => {
+    expect(practiceInGroup(practice("P", { staff: null }))).toBe(false);
+    expect(practiceInGroup(practice("P", { staff: 0 }))).toBe(false);
+    expect(practiceInGroup(practice("P", { staff: 1 }))).toBe(true);
+  });
+  it("68. P1: a month in which no client was closed is not a late month", () => {
+    expect(monthStatus(month(0, 0))).toBe("not late");
+    expect(practiceP1(practice("P", { months: [month(0, 0), month(0, 0), month(8, 1)], turnedAwayForRoom: 2, fees: [4000, 4000] }))).toBe("does not count");
+  });
+  it("77. P1, mostly no dates: read over all the months given, not the newest alone", () => {
+    expect(mostlyNoDates(practice("OLD", { months: [month(6, 1, 0), month(6, 0, 6), month(6, 0, 6)] }))).toBe(true);
+    expect(mostlyNoDates(practice("NEW", { months: [month(6, 0, 6), month(6, 1, 0), month(6, 1, 0)] }))).toBe(false);
+  });
+  it("85. P1: an extra round that closes short of 5 practices is not tested, and one still open waits", () => {
+    const first = round([...many(1, p1Counting(), "C"), ...many(4, quiet, "Q")]);
+    expect(scoreP1(first, round(many(3, p1Counting(), "X"), false)).verdict).toBe("extra round");
+    expect(scoreP1(first, round(many(3, p1Counting(), "X"), true)).verdict).toBe("not tested");
+  });
+  it("91. the hand-over sign: a practice that couldn't say is not counted as a yes", () => {
+    const said = (id: string, handedOverAWholeClose: boolean | null): Practice => practice(id, { ...p1Counting()(id), handedOverAWholeClose });
+    expect(handOverSign(round([said("Y", true), said("N", false), said("U", null), quiet("Q1"), quiet("Q2")]))).toEqual({ countForP1: 3, handedOver: 1 });
+  });
+  const middles = (fees: number[]) => p1Figures(round([...many(3, p1Counting(fees), "C"), ...many(2, quiet, "Q")]));
+  it("95, 96. P1's fee holds from $4,000 to $6,000, both ends in, and is rewritten just outside", () => {
+    expect(middles([4000, 4000]).fee).toEqual({ status: "holds", middle: 4000 });
+    expect(middles([6000, 6000]).fee).toEqual({ status: "holds", middle: 6000 });
+    expect(middles([3999, 3999]).fee).toEqual({ status: "rewritten", middle: 3999 });
+    expect(middles([6001, 6001]).fee).toEqual({ status: "rewritten", middle: 6001 });
+  });
+  it("97, 98. P1's yearly total holds from $12,000 to $18,000, both ends in, and is rewritten just outside", () => {
+    expect(middles([6000, 6000]).total).toEqual({ status: "holds", middle: 12000 });
+    expect(middles([6000, 6000, 6000]).total).toEqual({ status: "holds", middle: 18000 });
+    expect(middles([6000, 5999]).total).toEqual({ status: "rewritten", middle: 11999 });
+    expect(middles([6000, 6000, 6001]).total).toEqual({ status: "rewritten", middle: 18001 });
+  });
+  it("105. P4: a practice that says closes are still late doesn't count, even when its own months show none", () => {
+    expect(practiceP4(practice("P", { tools: [tool({ lateSince: true })] }))).toBe("does not count");
+  });
+  it("107. P4: a practice that turned nobody away before the tool doesn't count: that problem had nothing to end", () => {
+    expect(practiceP4(practice("P", { tools: [tool({ turnedAwayBefore: false })] }))).toBe("does not count");
+  });
+  it("127. P4 and P5: a practice outside the group is in no share, in either round", () => {
+    const abroad = (p: Practice): Practice => ({ ...p, workSentOutsideUS: true });
+    const tools = round([ended("E"), noTool("N1"), noTool("N2"), abroad(ended("O1")), abroad(ended("O2"))]);
+    expect(scoreP4(tools)).toMatchObject({ verdict: "pass", share: 3, counts: 1 });
+    const no = asked({ reason: "price" });
+    const answers = round([asked()("C"), no("N1"), no("N2"), abroad(asked()("O1")), abroad(asked()("O2"))]);
+    expect(scoreP5(answers)).toMatchObject({ verdict: "fail", share: 3, counts: 1 });
+    const tie = round([...many(2, ended, "E"), ...many(2, noTool, "N")]);
+    expect(scoreP4(tie, round([noTool("X"), abroad(ended("O1")), abroad(ended("O2"))]))).toMatchObject({ verdict: "pass", share: 5, counts: 2 });
+  });
+  it("130. P4 and P5: an extra round still open and short of 5 is not read yet", () => {
+    const tie = round([...many(2, ended, "E"), ...many(2, noTool, "N")]);
+    expect(scoreP4(tie, round([noTool("X")], false))).toMatchObject({ verdict: "extra round", stage: "first round", share: 4 });
+    const few = round([asked()("C"), ...many(4, quiet, "Q")]);
+    expect(scoreP5(few, round(many(4, asked(), "X"), false))).toMatchObject({ verdict: "too few to judge", stage: "first round", share: 1 });
+  });
+  it("131. P4 and P5: an extra round that has its 5 practices is read at once, before its closing day", () => {
+    const tie = round([...many(2, ended, "E"), ...many(2, noTool, "N")]);
+    expect(scoreP4(tie, round(many(5, noTool, "X"), false))).toMatchObject({ verdict: "pass", stage: "after the extra round", share: 9 });
+    const few = round([asked()("C"), ...many(4, quiet, "Q")]);
+    expect(scoreP5(few, round(many(5, asked(), "X"), false))).toMatchObject({ verdict: "pass", stage: "after the extra round", share: 6 });
+  });
+});

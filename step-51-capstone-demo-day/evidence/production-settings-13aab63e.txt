@@ -1,0 +1,45 @@
+Production's version 13aab63e-f802-4de1-a31a-3234de2fb90f, 26 December 2026. Names and on or off only.
+
+== secret names, the same 7 as eed0394b
+ANTHROPIC_API_KEY
+BETTER_AUTH_SECRET
+BRIEF_TELEGRAM_CHAT
+COMPANY_FIRM
+FIRM_OWNERS
+LINK_SECRET
+TELEGRAM_BOT_TOKEN
+
+== setting names, 28 and 28, no difference from eed0394b
+ai AI
+durable_object_namespace CLOSE_WORKER
+durable_object_namespace COORDINATOR
+durable_object_namespace PRIVACY_FILTER_CONTAINER
+hyperdrive AUTH_DB
+hyperdrive RECORDS_DB
+plain_text AI_GATEWAY set
+plain_text APP_ORIGIN set
+plain_text BILLING off
+plain_text BRIEF_FROM set
+plain_text CHAT_CORRECTION off
+plain_text LIVE_MODEL set
+plain_text MONTH_BUDGET_USD set
+plain_text MONTH_MODEL set
+plain_text OPEN_SIGN_UP on
+plain_text WEBHOOKS off
+queue MONTH_EVENTS
+r2_bucket EVIDENCE
+secret_text ANTHROPIC_API_KEY
+secret_text BETTER_AUTH_SECRET
+secret_text BRIEF_TELEGRAM_CHAT
+secret_text COMPANY_FIRM
+secret_text FIRM_OWNERS
+secret_text LINK_SECRET
+secret_text TELEGRAM_BOT_TOKEN
+workflow DOCUMENT_INGEST
+workflow DREAM
+workflow MONTHLY_CLOSE
+
+== step 46's production-shut.mjs
+2026-12-26T16:50:29.996Z PASS a customer's owner: their own firm 200, our workers' page 404
+
+Assumed by Claude: None

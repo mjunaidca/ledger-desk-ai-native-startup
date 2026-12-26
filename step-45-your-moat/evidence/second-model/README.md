@@ -1,6 +1,6 @@
 # Our worker on a model that isn't Claude
 
-> **Tried again on 26 December 2026, with every paper's words: not finished, so no verdict.** 7 of 30 cases answered, 7 of them right, 2 broken off, 21 never asked ([the second try](second-try/README.md)). This page is the first run, as it was written then.
+> **Tried again on 26 December 2026, with every paper's words: not a stand-in today.** 23 of 30 right, and 27 were needed. Of the other seven, 3 asked when they should have recorded, 1 asked the wrong question, 1 drafted a wrong entry and 2 broke off when our computer's disk was full ([the second try](second-try/README.md)). This page is the first run, as it was written then.
 
 *Written by Claude, 25 December 2026. One run of GLM-5.3 on the 30 newest AI-written cases. The [marks](../../../venture/product/docs/edge-cases.md#the-same-30-cases-on-a-model-that-isnt-claude) were fixed before it, and the rule for an unfinished run while it ran, before any answer was seen.*
 

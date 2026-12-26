@@ -38,10 +38,10 @@ From this step's files and runs, 23 December 2026. The first run of the 40 quest
 
 | GitHub's own weekly run | Date | Score | Link |
 | --- | --- | --- | --- |
-| Extra, before the first Monday | 26 December 2026, 11:37 UTC | not run yet | not run yet |
+| Extra, before the first Monday | planned for 26 December 2026, 11:37 UTC | never started | none |
 | First | 28 December 2026, 03:00 UTC | not run yet | not run yet |
 
-*(26 December 2026: I asked to see GitHub's own scheduled run without waiting for Monday, so one extra line in the schedule makes it run once today. GitHub starts it, not a person. It is not the weekly run: that line is unchanged, and its first run is still Monday. The extra line goes out with the next change.)*
+*(26 December 2026: I asked to see GitHub's own scheduled run without waiting for Monday, so one extra line in the schedule makes it run once today. GitHub starts it, not a person. It is not the weekly run: that line is unchanged, and its first run is still Monday. GitHub never started it: five hours later the list of scheduled runs still had none of this check, and the line was taken out with the release of that afternoon. So GitHub's own first run is still to come, on Monday.)*
 
 *(Table added 25 December 2026. The link will be a run of event `schedule` in [the workflow's run list](https://github.com/mjunaidca/ledger-desk-ai-native-startup/actions/workflows/connector-eval.yml?query=event%3Aschedule). On 25 December the workflow was active on `main`, its schedule read `0 3 * * 1`, which is Mondays at 03:00 UTC, and that list was empty. GitHub may start a scheduled run late. On 25 December it was not checked that the production accounts' secret is set in GitHub. On 26 December, at 06:01 UTC, a screenshot of the secrets page showed the name `EVAL_ACCOUNTS_PRODUCTION`. GitHub never shows a secret's value.)*
 
