@@ -1,7 +1,7 @@
 Done when: a stranger can read it in five minutes and see what each claim does and doesn't prove, and I've picked where I go next.
 
 Route: On my own
-Hours:
+Hours: about 10 so far (26 December 2026)
 
 # Step 50 notes: The company story
 
@@ -54,13 +54,13 @@ Which claims does our evidence support? The memo keeps the ones below. Strike ou
 
 **My final pick** (26 December 2026, my words, spelling fixed only): "We will put full time to complete Part II and then go for finding customers, as industry is moving fast with Dots and Duet AI. This looks sensible."
 
-**First action and date:**
+**First action and date:** start Part II's first step by 28 December 2026. Asking firms starts again by 22 January 2027.
 
 ## Three things that could go wrong
 
-1.
-2.
-3.
+1. The memo sounds stronger than the evidence.
+2. A reader takes the made-up books for a real client.
+3. A number from the plan is read as a result.
 
 ## Grades
 
@@ -124,7 +124,7 @@ Codex reviewed the step on 24 December 2026 and gave it 4 of 10. Its report is k
 - Case study approved by a client: there is no client
 - The expert's agreement that a firm's own reviewer may sign
 - A second look by Codex, after the fixes and after the revision of 25 December
-- The founder's reading and approval of the five files
+- Reading the five files one by one. On 26 December 2026 I confirmed this step's lines and decisions in the project chat ("All look good for 50 and 51")
 - The pitch talk, answered out loud
 
 ## Practice questions
@@ -134,6 +134,8 @@ Practice: 9 of 10 on 26 December 2026. Answered by me alone and sent as letters;
 *For the record: when Claude printed this step's README to read the instructions, the practice questions and answers were in the same output. Claude has not used or repeated them.*
 
 ## What I would do differently
+
+Ask a firm for one real month before writing the story.
 
 ## Assumed by Claude
 
@@ -147,4 +149,4 @@ Practice: 9 of 10 on 26 December 2026. Answered by me alone and sent as letters;
 
 - **What I learned:** I have a working product and no evidence that anyone wants it.
 - **What was hard and how I got past it:** The money figures changed three times, so a check now fails when they disagree.
-- **What I will learn next:**
+- **What I will learn next:** I will get 1 firm to run 1 real month with its own reviewer by 28 February 2027.
