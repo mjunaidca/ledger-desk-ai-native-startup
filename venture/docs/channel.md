@@ -13,7 +13,7 @@
 | | From our own files |
 | --- | --- |
 | For | Many firms could be reached quickly: 132 in two days, counting 15 accounting practices |
-| Against | 0 replies from any of them. All 5 interviews came from people the founder knows ([synthesis 1](../evidence/interviews/synthesis-1.md)) |
+| Against | 0 replies from any of them. The first 5 interviews all came from people the founder knows ([synthesis 1](../evidence/interviews/synthesis-1.md)). 5 more were written up on 26 December, and none is recorded as coming from these emails ([synthesis 2](../evidence/interviews/synthesis-2.md)) |
 | Against | The emails asked owners about late payment. They didn't offer Ledger Desk, so they tested whether owners answer, not whether they buy |
 | Against | The product now serves accounting firms, and only 15 of the 132 were practices |
 

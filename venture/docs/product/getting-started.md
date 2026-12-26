@@ -12,7 +12,7 @@ Ledger Desk prepares a client's month-end: it reads the books, proves balances a
 4. Each person opens the link, creates an account and accepts. A reviewer adds a passkey too.
 5. The owner calls each reviewer, asks whether the account and passkey are theirs, then presses **They said yes: confirm**. Until then a reviewer can't approve or sign.
 
-A firm with its own identity provider can set up [single sign-on](roles-and-permissions.md#single-sign-on) after step 2. *Never tried with a real identity provider yet.*
+A firm with its own identity provider can set up [single sign-on](roles-and-permissions.md#single-sign-on) after step 2. *Tried by us with Keycloak on made-up firms. No firm has used its own provider yet.*
 
 ## Try a made-up client first
 

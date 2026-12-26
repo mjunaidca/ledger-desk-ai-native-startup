@@ -1,6 +1,6 @@
 # What step 51 asks for, what exists, and what is missing
 
-*Step 51, 24 December 2026, brought up to date on 26 December. Written by Claude. "(draft)" means the step it comes from is not merged or approved.*
+*Step 51, 24 December 2026, brought up to date on 26 December. Written by Claude.*
 
 ## The checklist
 
@@ -28,7 +28,7 @@ Pass is 14, with at least 7 of the first 10.
 | The usual ten | 10 | The drafts above | The recording |
 | The whole product, passing the five tests | 3 | [Five tests](../../venture/docs/universal-ai-application.md) | No real customer; no directory listing |
 | Evidence trail across four stages | 2 | [Trail](../../venture/docs/evidence-trail.md) | No gate has been passed in full |
-| Contribution, price, CAC, LTV, payback | 2 | A price, and [estimates](../../venture/docs/finance/fleet-and-price.md) (draft) | Four of the five were never measured |
+| Contribution, price, CAC, LTV, payback | 2 | A price, and [estimates](../../venture/docs/finance/fleet-and-price.md) | Four of the five were never measured |
 | Moat and week away | 2 | [Moat](../../venture/docs/moat.md), [week away](../../venture/docs/operations/week-away.md) planned for 11 to 15 January | 3 of 15, scores proposed by Claude and agreed by the founder. No real cases. The week's result can stay open: `SUBMITTING.md`, section 9, takes no marks off for that wait |
 | Demo Day recording | 1 | [Plan](demo-plan.md) | The recording |
 

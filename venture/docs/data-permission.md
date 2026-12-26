@@ -18,7 +18,7 @@
 
 **What never happens:** a client's data in Git, in a test, in a demo or in a slide; one firm's or one client's data reaching another; a client's data used as shared knowledge (only expert-approved, de-identified rules go into the rulebook); an entry handed back to the firm, or posted on Ledger Desk's own ledger, without the reviewer's recorded approval.
 
-**A limit to say plainly:** the case file cannot be edited or deleted record by record, by design. Deleting a client's data when a firm leaves is its own path, built in step 30. Until it is built and tested, no real client's data is taken.
+**A limit to say plainly:** the case file cannot be edited or deleted record by record, by design. Deleting a client's data when a firm leaves is its own path, built in step 30. It has run on staging and on production for a made-up firm, on 22 December 2026, and the check found nothing left ([record](../../step-30-tenant-walls-and-deletion/evidence/production/delete-test-30-content-3.txt)). Its last stage deletes the kept record of who approved what, 30 days later, and it has not run on a live database yet. Copies at our suppliers run out by themselves ([which, and how long](../product/docs/deletion.md)). **No real client's data is taken before there is written permission.**
 
 ## The request to send to a firm
 
@@ -38,7 +38,7 @@ No firm's or client's name, and no detail that identifies them, goes in this tab
 
 - The 30 days after a firm leaves was a draft figure until 16 December 2026, when I set it: "its 30 days to data del".
 - The request asks for the client's agreement as well as the firm's. That is the stricter default until a local adviser says what is required.
-- Two gates stand before any real data: written permission, and the deletion path of step 30 built and tested. (22 December 2026: built and tested in the code, `venture/product/docs/deletion.md`; not yet run on staging or production, so the gate is not passed yet.)
+- Two gates stand before any real data: written permission, and the deletion path of step 30 built and tested. (22 December 2026: built, tested, and run on staging and production for a made-up firm; the stage that comes 30 days later has not run yet. Whether that is enough to open the gate is the founder's decision.)
 - (22 December 2026) The founder's retention choice of 21 December keeps the record of who approved and signed for 30 days more, with private content erased; the table and the request say so since 26 December 2026, in Claude's words, which the founder confirmed on 26 December 2026.
 - A firm's own duty to keep working papers may be longer than our retention; the export is how it keeps them. That duty differs by country and professional body and is not stated here.
 - The provider's terms are not read here.

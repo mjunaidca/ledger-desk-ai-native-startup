@@ -72,7 +72,13 @@ I stopped the step here on 24 December 2026. **Its three-experiment test has not
 - **"132" counts firms, not emails.** It is 117 trades owners and 15 accounting practices reached with a first message. Bounced and repeated sends are not in it, and one of the 117 was a contact form ([the funnel](../venture/docs/funnel.md), under its table). How many emails were tried, and how many were delivered, is not recorded anywhere in this repo.
 - **The three experiments were not planned first.** That stays as written above. Nothing was run again to change it.
 - **The next experiment is a plan only:** [`next-experiment-plan.md`](next-experiment-plan.md), written on 25 December 2026 before any data. It has not started, because outreach is paused, and the founder's prediction and pass mark in it are still empty.
-- **The tag:** `step-41-done` is on GitHub, on commit `6ecc486` (read with `git ls-remote` on 25 December 2026).
+- **The tag:** `step-41-done` was on GitHub on 25 December 2026, on commit `6ecc486`. A later tag, `step-41-done-v2`, is the one a grader reads.
+
+## Added on 26 December 2026
+
+**Five more talks, and none came from this channel.** Three were with people at accounting firms and two with companies' own accountants ([synthesis 2](../venture/evidence/interviews/synthesis-2.md)). That makes 10 talks in all, against 0 replies from 132 firms. The first five came from people I know. Where the new five came from is not recorded in this step's files. They are not an experiment: nobody wrote a prediction or a pass mark first, so they don't count toward the three, and the grade is not changed.
+
+**What they mean for the next emails, if there are any.** The December messages asked owners about late payment. In all three firms the slow part was waiting for the client's papers, so that is what a next message to a firm could ask about. It is a lead from three talks, not a finding.
 
 ## What I would do differently
 
@@ -82,6 +88,7 @@ I stopped the step here on 24 December 2026. **Its three-experiment test has not
 
 - The founder wants the step written up from what exists, with the gaps shown.
 - Claude's column in the grades table is the step's Gilsdorf round 1. The table didn't use that name.
+- (26 December 2026) "None came from this channel" rests on the founder's count of 0 replies on 24 December, and on outreach being paused since.
 
 ## Reflection
 

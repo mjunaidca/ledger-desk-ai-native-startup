@@ -39,7 +39,7 @@ In my words: "I am thinking to do ai rehearsals be honest and tag them while i a
 | My expert's answers to the two open questions: does reporting a fact count as preparing it, and is an open suspense amount handed over rather than signed? (`product/spec.md`, Still open) | My expert, asked by me | Not sent yet |
 | The privacy notice and pilot terms revised for the AI legal review's findings (the first: both promise a live QuickBooks connection the pilot does not have) | Claude | Done: revision 2 of both, 19 December 2026, committed in `5844968`; not yet read by me |
 | I read revision 2 of the privacy notice and pilot terms | Me | Not done yet; before any real firm signs |
-| Deleting a firm's data, built and tested (step 30): until then no real client's data is taken (`venture/docs/data-permission.md`), though the contract of success promises deletion on request | Claude, in step 30 | Not built; before any real client's data |
+| Deleting a firm's data, built and tested (step 30): until then no real client's data is taken (`venture/docs/data-permission.md`), though the contract of success promises deletion on request | Claude, in step 30 | Not built on that day; built in step 30, see [the later table](#what-changed-after-the-tag-added-25-december-2026); before any real client's data |
 | A qualified lawyer reads the revised privacy notice and pilot terms | Me | Not done yet; before any real firm signs |
 | Someone who knows security reads the code | Me | Not done yet |
 | The two files with hidden instructions sent from a real phone; a live chat turn on staging | Me | Not done yet |
@@ -157,13 +157,24 @@ The notes above are as they stood at `step-26-done` on 20 December 2026. These l
 | The contract's "$25 per client file" | Two practice prices since 23 December 2026: $25 up to 200 transactions, $37 above; the contract template was updated then | `venture/docs/pricing.md`, `venture/docs/contract-of-success.md` |
 | "I read revision 2 of the privacy notice and pilot terms: Not done yet", the lawyer's read, the expert's two answers, the security read | Not recorded as done anywhere in the repo on 25 December 2026 | (missing) |
 
-`venture/docs/onboarding.md` was brought up to date on the same day; its own dated section lists what changed.
+**And on 26 December 2026:**
+
+| Line above | What is true on 26 December 2026 | Evidence |
+| --- | --- | --- |
+| Production is on version `a7ba3d74` (the row of 25 December) | Production is on version `eed0394b`, commit `510d970c`, since 10:46 UTC. 84 of 84 cross-firm checks passed on it, between two made-up firms | [release record](../step-47-enterprise-ready/evidence/production-26-dec.md), [the checks](../step-51-capstone-demo-day/evidence/production-cross-tenant-eed0394b.txt) |
+| "No real firm" | Still true for the product: no real firm has used it, signed a contract of success or paid. Three people at accounting firms and two companies' own accountants have now told us how their last month went. They are interviews, not pilots, and change none of this step's counts | [synthesis 2](../venture/evidence/interviews/synthesis-2.md) |
+| Cycles 2 and 3 were heard from an AI only | Still true. What the three firms said doesn't point where the cycles did: checking was the slowest part in none of them, and waiting for the client was in all three | [synthesis 2](../venture/evidence/interviews/synthesis-2.md) |
+
+The grade is not changed: what is missing is a real firm.
+
+`venture/docs/onboarding.md` was brought up to date on 25 December; its own dated section lists what changed.
 
 ## Assumed by Claude
 
 - My main decision is quoted with spelling fixed only ("talkin", "won;t", "wai t").
 - The list of what is waiting on people comes from step 24's NOTES and the learn-next tracker, read on 19 December 2026.
 - (25 December 2026) The section "What changed after the tag" is Claude's, written from the files it links; nothing above it was reworded, and this list was only moved above the reflection so the notes end with the three lines.
+- (26 December 2026) The second table is Claude's too, from the files it links. One pointer was added to the row on deleting a firm's data above.
 
 ## Reflection
 

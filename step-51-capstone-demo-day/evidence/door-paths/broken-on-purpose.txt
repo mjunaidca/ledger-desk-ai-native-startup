@@ -1,0 +1,21 @@
+Broken on purpose, 26 December 2026, 11:36 UTC, commit e76f8b1. Put back afterwards; git showed no difference.
+
+One line was added to checkBalances in src/sandbox/reset.ts, so that it reads a trial balance straight from the ledger, past the door:
+
+  await nativeLedgerAdapter(records.ledger).trialBalance({ firmId, clientId }, sample.month)
+
+What the watch saw in test/native/sandbox.node.ts (books | asked | who asked | who asked the door):
+
+  native-postgres | ledgerLines | src/dsor/door.ts | src/prepare/reclassify.ts
+  native-postgres | ledgerLines | src/dsor/door.ts | src/prove/explain.ts
+  native-postgres | trialBalance | src/dsor/door.ts | src/prepare/reclassify.ts
+  native-postgres | trialBalance | src/dsor/door.ts | src/prove/explain.ts
+  native-postgres | trialBalance | src/dsor/door.ts | src/prove/prove.ts
+  native-postgres | trialBalance | src/sandbox/reset.ts | -
+
+The last line is the way round the door, named by its file.
+
+What nothing else noticed:
+
+  test/native/sandbox.node.ts: 29 of 29 tests passed
+  node scripts/check-architecture.mjs: architecture check passed (1 known exception(s))

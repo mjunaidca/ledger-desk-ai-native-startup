@@ -24,7 +24,7 @@ Claude drafted the five story files from evidence already in the repository. **N
 
 The step asks for a case study from a first client. There is no client, so there is no case study, and that item stays open. The rehearsals are not offered in its place, because the founder or an AI played the firm.
 
-The memo's contribution, break-even and cost figures come from step 49's model. They rest on assumptions, with 0 customers. On 25 December the model was run again with my own two figures, and the memo follows the new run. Links marked "(draft)" go to steps 45, 47, 48 and 49, which I have not approved.
+The memo's contribution, break-even and cost figures come from step 49's model. They rest on assumptions, with 0 customers. On 25 December the model was run again with my own two figures, and the memo follows the new run. The founder confirmed steps 45, 47, 48 and 49 on 26 December 2026, so the "(draft)" marks on links to them are gone.
 
 ## Main decision
 
@@ -64,7 +64,7 @@ Which claims does our evidence support? The memo keeps the ones below. Strike ou
 
 ## Grades
 
-Claude graded the memo in three rounds. These are Claude's own grades, from before Codex's review. **Codex gave 4 out of 10** on 24 December, before the fixes below, and nobody has graded it since.
+Claude graded the memo in three rounds. These are Claude's own grades, from before Codex's review. **Codex gave 4 out of 10** on 24 December, before the fixes below, and 6.5 on 26 December.
 
 | Round | Every claim evidenced | Clear to a stranger | Persuasive without overstating | What changed |
 | --- | --- | --- | --- | --- |
@@ -80,11 +80,11 @@ Claude graded the memo in three rounds. These are Claude's own grades, from befo
 | Rubric line | Before | After | Why not more |
 | --- | --- | --- | --- |
 | Real evidence, 2 | 1 | 1 | No client, so no case study |
-| Builds what the step asks, 2 | 1.5 | 1.5 | Four of five files are whole. The next step is not chosen |
+| Builds what the step asks, 2 | 1.5 | 1.5 | Four of five files are whole. The next step was not chosen on that day |
 | Tested and measured, 2 | 1.5 | 2 | The check follows the new model, and the programmes' terms now have a dated record |
 | Honest reasoning, 1 | 1 | 1 | |
 | Safety, privacy and spend, 2 | 1 | 1 | Two answers are mine: the public links about me, and whether the finance files may be public |
-| NOTES in my own words, 1 | 0 | 0 | My lines are empty |
+| NOTES in my own words, 1 | 0 | 0 | My lines were empty on that day |
 
 ## The revision of 25 December
 
@@ -96,7 +96,7 @@ Claude graded the memo in three rounds. These are Claude's own grades, from befo
 | The evidence table is shorter, with one line above it saying every test used made-up books | Each cell had grown to a paragraph |
 | The memo says our worker did worse than plain Claude on 26 cases an AI wrote | Step 45's second run, 25 December 2026: 5 right, against 20. Leaving it out would mislead a reader. The memo also gives the later test on 30 other cases (29 with our rules, 30 without, 30 for plain Claude: unclear, too easy). The two sets can't be compared, and the first result stands |
 | The money rows follow step 49's new run: 7, 17 and 103 files to break even, a year with no customer, how many months the money lasts, and what is missing before a first firm | I corrected the Claude plan's cost and set the money available on 25 December. The old figures ($123.38, 11, 27 and 97 files, $1,980.56) are gone, and the check fails if one comes back. Step 49 ran again on 26 December with my $500 and $220, and the memo follows that run |
-| The amount I can commit is not in the memo | It is in the plan page. Whether that page is public is still my decision |
+| The amount I can commit is not in the memo | It is in the plan page. On 26 December I decided that the page may be public |
 | The options page drops a fee that was for another city, and says what no programme pays for | Codex's finding 8, and the new plan's weak point |
 | The portfolio lists the six linked defences as they are labelled | They were linked on 25 December |
 

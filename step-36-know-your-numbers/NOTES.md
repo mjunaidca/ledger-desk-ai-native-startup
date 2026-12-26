@@ -121,8 +121,13 @@ One Gilsdorf round by Claude: **8 out of 10**. One review by Codex, which gives 
 | NOTES in my own words, 1 | 0.5 | My guess and my fears are my words; the rest are picks from Claude's options |
 | **Total** | **8** | A pass at 7 |
 
+## Added on 26 December 2026
+
+**Why December can't be split by worker, and from when a month can.** 46 of December's 54 calls carry no worker's name, because the name was not kept before step 29. Step 29's code has been on production since 22 December, with [step 30's release](../step-30-tenant-walls-and-deletion/NOTES.md). The rows before that can't be repaired: guessing a name afterwards would make evidence up. **January 2027 is the first whole month that can be split.** The report protects itself: it puts calls without a name on their own line and counts them, so a gap in a later month would show. No total changes, and neither does the grade.
+
 ## Assumed by Claude
 
+- January 2027 has not run yet. That each call will carry a name rests on the code and its tests, not on production's rows, which Claude did not read today.
 - "Accepting your recs" was read as a yes to option b and to the separate working copy, the two things Claude had just recommended.
 - "Now you run these" was read as a yes to both commands, the production table and the report.
 - I answered the practice questions without looking at the key.

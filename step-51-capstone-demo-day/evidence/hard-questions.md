@@ -13,9 +13,9 @@
 | 7 | Buyer | Does it work with my QuickBooks? | Not yet. The adapter passed all 17 of our shared checks in Intuit's practice companies, on one run, but it is switched off and there is no page to connect it ([runs](../../step-45-your-moat/evidence/sandbox/README.md)) |
 | 8 | Buyer | I have 40 clients. How fast is the first screen? | [6.1 seconds for 3](../status-board-speed-plan.md) on 23 December, and 5.4 to 5.8 on 26 December ([staging](../../step-47-enterprise-ready/evidence/status-board-staging.md)). A faster one is built and not yet measured; 40 was never tried |
 | 9 | Accountant | What does it get wrong on a real, messy month? | Nothing. 0 of 20 real cases. On 26 cases an AI wrote, our worker got 5 right and plain Claude 20. After it was given freer tools it got 29 of 30 new ones, and plain Claude 30. It asked in all ten cases that needed an entry |
-| 10 | Grader | Which claim in your story would you take back first? | [The seven claims](../../step-50-the-company-story/NOTES.md) (draft) |
+| 10 | Grader | Which claim in your story would you take back first? | [The seven claims](../../step-50-the-company-story/NOTES.md) |
 
-Three more, with the claims that would go too far, are in [step 50](../../step-50-the-company-story/evidence/sceptic-questions.md) (draft).
+Three more, with the claims that would go too far, are in [step 50](../../step-50-the-company-story/evidence/sceptic-questions.md).
 
 ## Assumed by Claude
 

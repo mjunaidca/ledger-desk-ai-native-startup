@@ -35,7 +35,7 @@ So the known spend is about **$25 of time for 0 customers**. It is probably low:
 
 ## Beside it: people the founder knows
 
-5 interviews held, 0 customers. How many people were asked was not recorded, so there is no conversion rate. They are not part of this channel's funnel.
+10 interviews held by 26 December 2026 (5 on 24 December), 0 customers. The last 5 are in [synthesis 2](../evidence/interviews/synthesis-2.md), and how those people were found is not recorded here. How many people were asked was not recorded, so there is no conversion rate. They are not part of this channel's funnel.
 
 ## Is it repeatable?
 

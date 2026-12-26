@@ -1,0 +1,21 @@
+Keycloak 26.4.0 and the product's own sign-in code, commit e76f8b1, 26 December 2026. Times are UTC.
+Library notices are left out. The one skipped test is the SAML-only one, for OpenID Connect.
+
+ ✓ a real Keycloak, oidc > each firm's invited person comes in through their own provider, to their own firm, with the role the firm gave 3548ms
+oidc: Alder's answer at Birch's address was refused: invalid_state
+ ✓ a real Keycloak, oidc > firm A's user is refused by firm B: Keycloak's true answer for Alder, brought to Birch's address, opens nothing 2632ms
+ ✓ a real Keycloak, oidc > firm A's provider can't name firm B's person, even when Keycloak signs it 2200ms
+ ✓ a real Keycloak, oidc > firm A's user has no way in at firm B's own Keycloak, and a wrong password gets no answer 2492ms
+ ✓ a real Keycloak, oidc > someone the provider knows and the firm did not invite is not let in 2384ms
+ ↓ a real Keycloak, oidc > an answer changed after Keycloak signed it is refused
+ ✓ a real Keycloak, saml > each firm's invited person comes in through their own provider, to their own firm, with the role the firm gave 2831ms
+saml: Alder's answer at Birch's address was refused: saml_error
+ ✓ a real Keycloak, saml > firm A's user is refused by firm B: Keycloak's true answer for Alder, brought to Birch's address, opens nothing 2685ms
+ ✓ a real Keycloak, saml > firm A's provider can't name firm B's person, even when Keycloak signs it 2848ms
+ ✓ a real Keycloak, saml > firm A's user has no way in at firm B's own Keycloak, and a wrong password gets no answer 2555ms
+ ✓ a real Keycloak, saml > someone the provider knows and the firm did not invite is not let in 2179ms
+ ✓ a real Keycloak, saml > an answer changed after Keycloak signed it is refused 2238ms
+ Test Files  1 passed (1)
+      Tests  11 passed | 1 skipped (12)
+   Start at  11:26:17
+   Duration  30.18s (transform 239ms, setup 0ms, import 787ms, tests 28.60s, environment 0ms)

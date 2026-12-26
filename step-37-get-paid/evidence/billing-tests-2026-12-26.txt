@@ -1,0 +1,47 @@
+# npx vitest run --config vitest.native.config.ts --reporter=verbose test/billing/, commit e76f8b1, 26 December 2026, 11:19 UTC. Made-up firms, no AI model, no real Stripe account. Log lines left out.
+ ✓ test/billing/billing.node.ts > what is charged > a signed month is charged once; a rejected month, which is never signed, and a sample month are not 329ms
+ ✓ test/billing/paid-check.node.ts > the paid check > new months stop 14 days after the due date, not before, and start again once the bill is paid 368ms
+ ✓ test/billing/billing.node.ts > what is charged > the first signed month is free, and stays the only free one 269ms
+ ✓ test/billing/paid-check.node.ts > the paid check > a late payer stops only itself, and may still try a sample 264ms
+ ✓ test/billing/billing.node.ts > what is charged > up to 200 transactions is $25, above 200 is $37, and the 401st and on cost 0.25 each 329ms
+ ✓ test/billing/paid-check.node.ts > the paid check > without a plan a firm may start one client month, and that same one again, but not a second 277ms
+ ✓ test/billing/billing.node.ts > what is charged > with two sizes, a bigger month costs the bigger price from its limit on, and is kept as agreed 231ms
+ ✓ test/billing/billing.node.ts > what is charged > an offer is the same only when every part is 1ms
+ ✓ test/billing/paid-check.node.ts > the paid check > step 40: nothing is drafted for a month before it starts, unless the firm has a plan in good standing; a sample and a started month always are 303ms
+ ✓ test/billing/billing.node.ts > what is charged > nothing is charged to a firm that has not agreed to a price 261ms
+ ✓ test/billing/paid-check.node.ts > the paid check > two first months started at the same moment without a plan: one starts; asking alone takes nothing 280ms
+ ✓ test/billing/paid-check.node.ts > the paid check > a mistyped setting or a missing key starts nothing, instead of charging nobody 3ms
+ ✓ test/billing/paid-check.node.ts > the paid check > no other code makes a month's Workflow, and every way in calls the one start 17ms
+ ✓ test/billing/billing.node.ts > never twice > the same run again, and two runs at the same moment, charge once 324ms
+ ✓ test/billing/paid-check.node.ts > the paid check > sits in the one start that a person, an AI app, a firm's software and the schedule all use 292ms
+ ✓ test/billing/billing.node.ts > never twice > Stripe did the charge but the answer was lost, and Stripe has since forgotten the key: found, not sent again 270ms
+ ✓ test/billing/paid-check.node.ts > a dispute > upheld on a paid bill: credited in full, once 317ms
+ ✓ test/billing/billing.node.ts > never twice > Stripe did the bill but the answer was lost, and Stripe has since forgotten the key: found, not sent again 276ms
+ ✓ test/billing/dispute-script.node.ts > scripts/billing-dispute.sh > lists a dispute, takes one decision, and refuses a second 2573ms
+ ✓ test/billing/billing.node.ts > never twice > Stripe did the bill's last step but the answer was lost, and Stripe has since forgotten the key: found, not sent again 294ms
+ ✓ test/billing/paid-check.node.ts > a dispute > upheld on a still unpaid bill: credited in full, once 334ms
+ ✓ test/billing/billing.node.ts > never twice > Stripe did the customer but the answer was lost, and Stripe has since forgotten the key: found, not sent again 260ms
+ ✓ test/billing/paid-check.node.ts > a dispute > upheld on a partly paid bill: what is still owed goes down first, the rest is kept as credit 293ms
+ ✓ test/billing/paid-check.node.ts > a dispute > refused: nothing is credited 302ms
+ ✓ test/billing/billing.node.ts > never twice > Stripe did the price but the answer was lost, and Stripe has since forgotten the key: found, not sent again 281ms
+ ✓ test/billing/billing.node.ts > never twice > Stripe could not be reached: nothing is lost, the next run sends it 295ms
+ ✓ test/billing/paid-check.node.ts > a dispute > only within 30 days of signing, only the firm's own month, and only the founder decides 283ms
+ ✓ test/billing/paid-check.node.ts > Stripe's messages > a signed one makes us read the bill from Stripe; a forged, changed or old one does nothing 284ms
+ ✓ test/billing/billing.node.ts > the bill > one bill a month for all the months signed, due in 14 days, and one firm's work never on another's 301ms
+ ✓ test/billing/plugin.node.ts > the plugin > holds only its manifest, its connector, its commands and its papers 2ms
+ ✓ test/billing/plugin.node.ts > the plugin > has one server, our production connector, and no header or key 0ms
+ ✓ test/billing/plugin.node.ts > the plugin > shows no price, no email and nothing shaped like a key 1ms
+ ✓ test/billing/plugin.node.ts > the plugin > its commands name only tools the connector has, and none that starts, drafts, approves or signs 2ms
+ ✓ test/billing/plugin.node.ts > the plugin > its setup skill names only real tools, starts nothing unasked, and approves nothing 1ms
+ ✓ test/billing/plugin.node.ts > the plugin > its version is in the changelog 0ms
+ ✓ test/billing/billing.node.ts > the bill > a month signed early on the 1st waits for its own bill, it does not join last month's 278ms
+ ✓ test/billing/billing.node.ts > the bill > a signature that reached us late gets its own line on its own month's bill, whatever else is waiting 280ms
+ ✓ test/billing/billing.node.ts > the bill > a month with extra transactions is two lines, each at a price kept at Stripe 294ms
+ ✓ test/billing/billing.node.ts > the bill > a draft that does not add up to our own charges is not sent 253ms
+ ✓ test/billing/billing.node.ts > the bill > a client's ID never goes to Stripe 252ms
+ ✓ test/billing/billing.node.ts > the bill > a live key is refused: test mode only 1ms
+ ✓ test/billing/every-tool.node.ts > every tool, by whether the firm pays > an unpaid firm: ten rounds of every tool start no month and draft nothing; it is told where to pay, except in ChatGPT 732ms
+ ✓ test/billing/every-tool.node.ts > every tool, by whether the firm pays > the same firm once it has paid: the entry is drafted and the month starts 307ms
+ Test Files  5 passed (5)
+      Tests  43 passed (43)
+   Start at  11:19:17

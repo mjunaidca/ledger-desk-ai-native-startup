@@ -58,7 +58,7 @@ To print the model again, in `venture/product`: `bash scripts/financial-model.sh
 
 ## Codex's review, and what was done about it
 
-*24 December 2026.* Codex gave 6 out of 10 and found nothing that fails the step outright. Its report quotes our finance figures, so it is kept outside Git until I say they may be public.
+*24 December 2026.* Codex gave 6 out of 10 and found nothing that fails the step outright. Its report quotes our finance figures, so it is kept outside Git. *(26 December 2026: I decided that the finance figures may be public. The report itself is still outside Git.)*
 
 | # | What it found | What was done |
 | --- | --- | --- |

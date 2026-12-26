@@ -1,6 +1,6 @@
 # Ledger Desk: memo for a first partner firm
 
-*Step 50, revised 26 December 2026. the founder has not approved it yet. Written for the partner of an accounting firm that could be the first to try Ledger Desk. A link marked "(draft)" goes to work the founder has not approved.*
+*Step 50, revised 26 December 2026. The founder has not approved it yet. Written for the partner of an accounting firm that could be the first to try Ledger Desk.*
 
 > **Not sent, and not approved by the founder yet.**
 
@@ -12,7 +12,7 @@
 2. Let one reviewer run a made-up month and tell us where it is wrong or slow.
 3. If it is worth more, agree in writing what a good result is, using our [one-page template](../contract-of-success.md). A real client's books come only after a lawyer has read our terms.
 
-We are not asking for money. The [current plan](../finance/raising.md) (draft) is to raise none until three firms have each paid for a second month.
+We are not asking for money. The [current plan](../finance/raising.md) is to raise none until three firms have each paid for a second month.
 
 ## The problem
 
@@ -43,9 +43,9 @@ Every test below used made-up books and made-up firms.
 | [10 of 10 months](../../product/docs/load-report.md) started together reached the reviewer's turn | Staging | Speed or uptime for a real firm |
 | A backup restored with [all 2,474 rows](../../product/docs/restore-drill.md) counted | A copy of production, 23 December, and again from the same snapshot two days later | Recovery of a real firm's books |
 
-**What is missing:** no lawyer has read our terms, no outsider has tested our security, and we hold [no certification](../security/security-page.md). It [doesn't connect to QuickBooks](https://ledger-desk-prod.mr-junaid-ca.workers.dev/how-it-works). We have never timed a real reviewer, so we don't claim it [saves time](../gtm/messages.md) (draft). We have never compared it with a plain AI chat on real cases. On 26 made-up cases written by an AI [it did worse](../../../step-45-your-moat/evidence/hard-cases/README.md) (draft): 5 right, against 20 for plain Claude.
+**What is missing:** no lawyer has read our terms, no outsider has tested our security, and we hold [no certification](../security/security-page.md). It [doesn't connect to QuickBooks](https://ledger-desk-prod.mr-junaid-ca.workers.dev/how-it-works). We have never timed a real reviewer, so we don't claim it [saves time](../gtm/messages.md). We have never compared it with a plain AI chat on real cases. On 26 made-up cases written by an AI [it did worse](../../../step-45-your-moat/evidence/hard-cases/README.md): 5 right, against 20 for plain Claude.
 
-On 30 other cases written by an AI [the result was unclear](../../../step-45-your-moat/evidence/three-way-test/README.md) (draft): 29 right with our rules, 30 without them, and 30 for plain Claude. Those cases were too easy to tell, and the two sets can't be compared. So we don't claim it is [better](../moat.md) (draft).
+On 30 other cases written by an AI [the result was unclear](../../../step-45-your-moat/evidence/three-way-test/README.md): 29 right with our rules, 30 without them, and 30 for plain Claude. Those cases were too easy to tell, and the two sets can't be compared. So we don't claim it is [better](../moat.md).
 
 ## The numbers
 
@@ -55,16 +55,16 @@ On 30 other cases written by an AI [the result was unclear](../../../step-45-you
 | --- | --- | --- |
 | Price | $25 for a signed client month up to 200 transactions, $37 above, and $0.25 for each transaction over 400. First month free. Nobody has paid it | [Pricing](../pricing.md) |
 | AI cost | $0.033 to $0.046 for a rehearsal month, measured on small made-up books | [Unit economics](../unit-economics.md) |
-| Contribution, estimated | $17.55 of a $25 month (100 transactions). $25.84 of a $37 month (400 transactions) | [Fleet and price](../finance/fleet-and-price.md) (draft) |
+| Contribution, estimated | $17.55 of a $25 month (100 transactions). $25.84 of a $37 month (400 transactions) | [Fleet and price](../finance/fleet-and-price.md) |
 | Cost to win a customer (CAC) | None: no customer won. Cold email took about $25 of the founder's time | [Funnel](../funnel.md) |
 | Lifetime value (LTV) and payback | None: no customer has stayed or left | [Unit economics](../unit-economics.md) |
-| Break-even, estimated | 7 client files a month to cover the bills once a first firm has started ($134.55, with the founder's Claude plan left out). 17 with the plan ($354.55). 103 to pay the expert and the founder too ($2,219.88). It takes half the files to be $25 ones and half $37 ones | [Fleet and price](../finance/fleet-and-price.md) (draft) |
-| A year with no customer | It costs $280.56 beyond the Claude plan, and $2,920.56 with it. No lawyer is paid in that year: the founder decided on 26 December 2026 that the lawyer waits until a firm is close to signing | [Plan](../finance/plan.md) (draft) |
-| Runway | The founder can commit $500 for the year, beyond the Claude plan. It covers the running bills for a whole year with no firm ($280.56). It does not cover the month a first firm starts ($1,151.80, of which $500 is forming a company and $500 a lawyer reading the terms). Both one-off figures are unchecked guesses | [Plan](../finance/plan.md#the-working-plan) (draft) |
+| Break-even, estimated | 7 client files a month to cover the bills once a first firm has started ($134.55, with the founder's Claude plan left out). 17 with the plan ($354.55). 103 to pay the expert and the founder too ($2,219.88). It takes half the files to be $25 ones and half $37 ones | [Fleet and price](../finance/fleet-and-price.md) |
+| A year with no customer | It costs $280.56 beyond the Claude plan, and $2,920.56 with it. No lawyer is paid in that year: the founder decided on 26 December 2026 that the lawyer waits until a firm is close to signing | [Plan](../finance/plan.md) |
+| Runway | The founder can commit $500 for the year, beyond the Claude plan. It covers the running bills for a whole year with no firm ($280.56). It does not cover the month a first firm starts ($1,151.80, of which $500 is forming a company and $500 a lawyer reading the terms). Both one-off figures are unchecked guesses | [Plan](../finance/plan.md#the-working-plan) |
 
 ## The moat
 
-**We have none proven yet.** We are building three things a rival would have to copy: [143 rule documents](../founders.md) approved by a qualified chartered accountant (as the founder reported), a record of each month's proposals, approvals and signatures, and tests for the hard cases. That last list has [0 of the 20 real cases](../moat.md) (draft) it needs.
+**We have none proven yet.** We are building three things a rival would have to copy: [143 rule documents](../founders.md) approved by a qualified chartered accountant (as the founder reported), a record of each month's proposals, approvals and signatures, and tests for the hard cases. That last list has [0 of the 20 real cases](../moat.md) it needs.
 
 The main threat is Intuit, which put [QuickBooks inside Claude](../pmf-verdict.md) this month. Our bet is that a firm will pay for a month a reviewer can check and sign. No firm has told us so.
 

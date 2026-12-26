@@ -24,8 +24,8 @@ The options, as they were shown without a recommendation, are in [options-for-th
 | Customer documentation | [Eight pages](../venture/docs/product/README.md), drafted, each claim checked by Claude against the code or an earlier record |
 | Support playbook | [Drafted](../venture/docs/enterprise/support-playbook.md). I agreed the hours: weekdays, 7 to 11 PM in Karachi. Answer times are still proposals. No second person yet |
 | Service levels backed by step 35 | [Drafted](../venture/docs/enterprise/service-levels.md). Three can be offered. Uptime and "99.5% of closes on time" can't be backed, and it says so |
-| Single sign-on per company | Built with Better Auth's plugin, OpenID Connect and SAML. On staging and production since 26 December. **Not tried with a real identity provider** |
-| The owner may switch passwords off | Built on 26 December, after I agreed it. Whoever has never come in through the firm keeps a password too, so nobody is locked out. On staging and production since 26 December, where nobody could try it: it needs a real provider first |
+| Single sign-on per company | Built with Better Auth's plugin, OpenID Connect and SAML. On staging and production since 26 December. **Tried on 26 December with a real provider's software, Keycloak, which we ran ourselves:** each firm's person got in to their own firm, and firm A's person was refused by firm B, with both kinds of sign-in (the trial with Keycloak: [record](evidence/real-provider/README.md)). **No firm's own provider has been tried,** and it did not run on staging or production |
+| The owner may switch passwords off | Built on 26 December, after I agreed it. Whoever has never come in through the firm keeps a password too, so nobody is locked out. On staging and production since 26 December, where nobody could try it: it needs a firm's own provider first |
 | Sandbox, reset nightly, and a demo | Built, off by default. [Demo script](../venture/docs/enterprise/demo.md) written. On staging since 26 December; on production it is switched off. **Shown to nobody** |
 | Tenant isolation | A provider can only sign people in to its own firm, and a sandbox visitor reaches no other firm: [sign-on tests](../venture/product/test/native/sso.node.ts), [sandbox tests](../venture/product/test/native/sandbox.node.ts), and the [every-table test](../venture/product/test/cross-tenant/every-table.node.ts) |
 | Mock procurement call | [Five questions](../venture/docs/enterprise/mock-procurement-call.md). **The buyer was made up and played by Claude.** Two answers would stop a deal: who pays for a wrong entry, and how fast we tell a firm about a leak |
@@ -91,7 +91,7 @@ Not fixed, and why:
 | The board showed no open question when the lines were read and the balances weren't; and a refusal by the books could hide a lost database | **Fixed.** It counts as an open question and says why |
 | The faster board could ask a reviewer for a decision they had made a moment before | **Fixed.** While a month waits for a person, the board looks at its pages once more, after the month's state |
 | A test stayed green with its guard removed | **Fixed.** A second test sees it |
-| Staging had not been measured | Measured since, on the version before these fixes. A real provider: still not tried |
+| Staging had not been measured | Measured since, on the version before these fixes. Keycloak, a real provider's software, was tried on 26 December ([record](evidence/real-provider/README.md)). A firm's own provider: still not tried |
 
 Left open from that reading, and why:
 
@@ -122,14 +122,14 @@ Sandbox visitors can look and ask, not prepare a month. That keeps strangers fro
 - Someone with an account here signs in to it once more the first time they use their firm's sign-in, and again after a change of provider.
 - Someone switched off at the provider can't sign in that way again, but an open session lasts up to seven days. The owner removes them to end it at once.
 - The provider's client secret sits in our database without encryption of our own.
-- SAML signatures and the domain check were tested in Node against Postgres, not on Cloudflare.
+- SAML signatures and the domain check were tested in Node against Postgres, not on Cloudflare. That holds for the trial with Keycloak too.
 
 ## The release
 
 The order: the design release first, then this step on staging, then production only with my own yes.
 
 1. Run the new database parts before the new code, in this order: `src/auth/sso-schema.generated.sql`, `src/auth/sso.sql`, `src/sandbox/schema.sql`.
-2. Deploy to staging: done on 26 December with the version before Codex's third reading. The repaired version went on after it the same day, with no new database part. Still open: try sign-on with one real identity provider's free plan.
+2. Deploy to staging: done on 26 December with the version before Codex's third reading. The repaired version went on after it the same day, with no new database part. Keycloak was tried on 26 December on Claude's cloud machine ([record](evidence/real-provider/README.md)). Still open: try sign-on on staging with a hosted provider's free plan.
 3. The sandbox renewed by a scheduled run on staging: done on 26 December, with yesterday's date set by hand ([the record](evidence/sandbox-renewal-staging.md)). Look again after a real night. On production it stays off until I say yes.
 4. Measure the status board for three clients on staging: done on 26 December, **1.6 to 1.8 seconds** ([the measurements](evidence/status-board-staging.md)). The repaired version: 1.3 to 2.0 seconds. Still to measure: a board with a month that waits for a person.
 5. Production: done on 26 December ([the record](evidence/production-26-dec.md)), with the sandbox off. The 84 cross-tenant checks passed on it, over an older kind of connection than usual, because the Mac's network reset the usual one.
@@ -157,7 +157,7 @@ Score: **6 of 10**, 26 December 2026. All four misses (questions 3, 4, 8 and 10)
 | --- | --- | --- | --- |
 | Real evidence | 2 | 0.75 | Public rules and one public buyer's requirements. No talk with a larger prospect. The buyer in the mock call was made up |
 | Builds what the step asks | 2 | 1.75 | All built and live. Not a full 2: on production the sandbox is off, so no prospect can use it, and no firm has signed in its own way |
-| Tested and measured | 2 | 1.5 | Full tests, each guard broken on purpose, the board measured on staging. No real identity provider |
+| Tested and measured | 2 | 1.5 | Full tests, each guard broken on purpose, the board measured on staging. When this was graded, no real identity provider had been tried. Keycloak was tried later the same day ([record](evidence/real-provider/README.md)); the grade is not changed |
 | Honest reasoning | 1 | 1 | The main decision, the argument against it and the final pick are logged; what can't be promised is named |
 | Safety, isolation, privacy, spend | 2 | 1.5 | Codex's third reading found a way into another person's account inside one firm, and a lockout. Both are fixed; nobody but Claude has read those fixes |
 | Notes in my own words | 1 | 0.5 | It was 0.25 while the reflection was empty. It is filled in now, drafted together and confirmed, but not typed by me |
@@ -178,3 +178,4 @@ Codex: 5 of 10, three times, each time before the fixes that followed.
 - 100 visitors a day and 10 a day from one address are Claude's numbers.
 - "The board" in "Done when" is the status board in the AI apps, all clients, measured on staging for a person with three clients.
 - The founder's answer "2a 3a 4a + b 5 looks ok" is recorded as picks; nothing was added to the one risk.
+- Keycloak, run by us with made-up firms, counts as a real provider's software and not as a firm's provider.

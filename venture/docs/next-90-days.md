@@ -35,7 +35,7 @@ Listed by Claude before the founder picked, in no order.
 - **Selling:** ask firms for a first month; submit the directory listing; phone ten firms
 - **Proof:** collect 20 real hard cases with the accountant; time one reviewer's month; ask firms what waiting for the client costs them, which three of three named as the slow part ([synthesis](../evidence/interviews/synthesis-2.md))
 - **Running without me:** the week away; answer one case myself; a second person with access
-- **Product:** the slow status board, on staging; a page to connect QuickBooks
+- **Product:** the slow status board: the faster one is live since 26 December, and nobody has timed it there; a page to connect QuickBooks
 - **Protection:** a lawyer reads the terms; an outsider tests the security
 
 **One test for each pick:** would it still matter if no firm says yes by 28 February?
