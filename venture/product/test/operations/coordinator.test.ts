@@ -7,13 +7,14 @@ import worker from "../../src/index";
 import { CHECK_CRON } from "../../src/month/check";
 import { NOW } from "../kit";
 import { coordinator, monthWorld } from "../month-kit";
+import { STARTED_IN } from "../../src/operations/ours";
 import { store } from "./feeds";
 import { BUY, OUTCOMES, plants, SICK, WATER } from "./kit";
 
 vi.mock("../../src/operations/register", () => ({ registered: () => [plants()] }));
 
 interface Ops {
-  operationOurs(f: string): Promise<{ ok: boolean; why?: string }>;
+  operationOurs(f: string, late?: boolean): Promise<{ ok: boolean; why?: string }>;
   operationTake(f: string, w: string, i: string, a: string): Promise<Taken>;
   operationCases(f: string): Promise<Case[]>;
   operationFaults(f: string): Promise<string[]>;
@@ -38,7 +39,7 @@ async function firm(settings: Record<string, unknown>, ours = true, like: { mark
   w.firm.members = [{ userId: "u-founder", roles: ["owner", "reviewer"], kind: "human" }, { userId: "u-helper", roles: ["viewer"], kind: "human" }, { userId: "u-ai", roles: ["preparer"], kind: "ai" }];
   const co = coordinator(firmId) as unknown as Ops & DurableObjectStub;
   // Settings are given to this one object, the way a deploy gives them to all.
-  await runInDurableObject(co, (o) => void ((o as unknown as { env: object }).env = { ...(o as unknown as { env: object }).env, EVIDENCE: store(), COMPANY_FIRM: ours ? firmId : "firm-us", ...settings }));
+  await runInDurableObject(co, (o) => void ((o as unknown as { env: object }).env = { ...(o as unknown as { env: object }).env, EVIDENCE: store(new Map([[STARTED_IN, ours ? `${firmId}\n` : "firm-us"]])), COMPANY_FIRM: ours ? firmId : "firm-us", ...settings }));
   await coordinator(firmId).setUp(w);
   return { co, firmId };
 }
@@ -142,16 +143,23 @@ describe("a wrong COMPANY_FIRM", () => {
     const { co, firmId } = await firm(CHATS, true, like);
     await closed(co, firmId, reason);
   });
-  it("that names a firm that isn't there, or with nowhere to keep the first one, opens nothing", async () => {
+  it("that names a firm that isn't there, or with nowhere to read the name of our own, opens nothing", async () => {
     const co = coordinator("firm-nobody") as unknown as Ops & DurableObjectStub;
     await runInDurableObject(co, (o) => void ((o as unknown as { env: object }).env = { ...(o as unknown as { env: object }).env, ...CHATS, EVIDENCE: store(), COMPANY_FIRM: "firm-nobody" }));
     expect(await co.operationOurs("firm-nobody")).toEqual({ ok: false, why: "no_such_firm" });
     const { co: b, firmId } = await firm({ ...CHATS, EVIDENCE: undefined });
     await closed(b, firmId, "nowhere_to_keep");
   });
+  it("that names a rehearsal firm nobody named as ours opens nothing, and is never written down as ours", async () => {
+    const EVIDENCE = store();
+    const { co, firmId } = await firm({ ...CHATS, EVIDENCE });
+    await closed(co, firmId, "not_named");
+    expect(EVIDENCE.kept.has(STARTED_IN)).toBe(false);
+  });
   it("that changes after our workers started stops them: the new firm gets no desk, and the old one's cases stay", async () => {
     const EVIDENCE = store();
     const a = await firm({ ...CHATS, EVIDENCE });
+    EVIDENCE.kept.set(STARTED_IN, a.firmId);
     await a.co.operationTake(a.firmId, "sample_plants", "i-1", SICK);
     const told = sent.length;
     const b = await firm({ ...CHATS, EVIDENCE });
@@ -172,15 +180,20 @@ describe("a wrong COMPANY_FIRM", () => {
     expect(sent).toMatchObject([{ chat: "1", text: expect.stringContaining("OUR OWN WORKERS ARE OFF. COMPANY_FIRM names a firm that you have not marked") }]);
     expect(sent[0]!.text).not.toContain(firmId);
   });
-  it("a mark taken away, or a first client, closes the desk that was open; a database that is down for a day doesn't", async () => {
+  it("a mark taken away, or a first client, closes the desk; while the database is down nobody sees it, and only the reminders go on for a day", async () => {
     const { co, firmId } = await firm(CHATS);
     await co.operationTake(firmId, "sample_plants", "i-1", SICK);
     const facts = (f: () => Promise<unknown>) => runInDurableObject(co, (o) => void ((o as unknown as { ourFacts: unknown }).ourFacts = f));
     await facts(async () => { throw new Error("the database is down"); });
     await co.setClock(NOW.getTime() + 23 * 3600_000);
-    expect(await co.operationCases(firmId)).toHaveLength(1);
-    await co.setClock(NOW.getTime() + 25 * 3600_000);
+    for (const p of [co.operationCases(firmId), co.operationFaults(firmId), co.operationAnswer(firmId, "u-founder", 1, "handled"), co.operationTake(firmId, "sample_plants", "i-2", SICK)]) expect(await why(p)).toContain("no company workers");
+    expect(await co.operationOurs(firmId, true)).toEqual({ ok: true });
     expect(await co.operationOurs(firmId)).toEqual({ ok: false, why: "not_checked" });
+    const before = sent.length;
+    await runDurableObjectAlarm(co);
+    expect(sent.length).toBeGreaterThan(before);
+    await co.setClock(NOW.getTime() + 25 * 3600_000);
+    expect(await co.operationOurs(firmId, true)).toEqual({ ok: false, why: "not_checked" });
     await facts(async () => ({ marked: true, clients: 0 }));
     expect(await co.operationOurs(firmId)).toEqual({ ok: true });
     await facts(async () => ({ marked: true, clients: 1 }));
@@ -188,6 +201,7 @@ describe("a wrong COMPANY_FIRM", () => {
     // A sure no is remembered as a no: when the database then goes down, the desk stays shut.
     await facts(async () => { throw new Error("the database is down"); });
     expect(await why(co.operationCases(firmId))).toContain("no company workers");
+    expect(await co.operationOurs(firmId, true)).toEqual({ ok: false, why: "not_checked" });
   });
 });
 

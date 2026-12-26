@@ -1,0 +1,24 @@
+# The try on staging, 26 December 2026
+
+*Written by Claude from [what the scripts printed](2026-12-26-try.txt), unchanged. Staging, stamp `7f5d2755`, a made-up firm and made-up messages. This is a try, not the week away. The code was the version before the repairs of Codex's second look.*
+
+The checks were fixed before the run, in [the steps](../staging-steps.md).
+
+| Check | Result |
+| --- | --- |
+| Shut without the founder's mark | **Passed.** The page said 404 |
+| Shut to a customer | Not in this record |
+| Severity 1 within 35 minutes, with URGENT | **Passed for the time:** both were sent about a minute after they were written. The founder said the test messages were on the phone (00:40 UTC), not how many or what they said |
+| Nothing lost | **Passed.** Of the four messages, three became cases and one was filed as small. Two older messages on staging became cases too |
+| Nothing twice | **Passed in the record.** No case was sent twice, and each open one had one reminder after an hour |
+| The late month worker | **Passed.** Two stopped months, each with a job number and no firm's name |
+| A person's answer | **Passed, but not by the founder.** Staging refused the founder's invitation as owner, so the made-up owner answered all seven cases |
+| The daily line | Not known yet: it is due after 03:00 UTC, 8 AM in Karachi |
+
+**Three reminders came, not one.** One was for the severity 1 case left open on purpose. The other two were for the stopped months: the five messages of that hour were already used, so they were first on the page only, and the phone heard of them an hour later. That is the rule working as written, and it also shows its price.
+
+**A real model sorted here:** one of the four messages, "can it be dark blue?", was filed as severity 4, which only a model can do. What its calls cost is not in the record.
+
+## Assumed by Claude
+
+- The two months are old test months of made-up firms. The record can't show whose they are, and that is on purpose.

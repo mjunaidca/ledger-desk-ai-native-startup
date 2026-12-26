@@ -7,6 +7,7 @@ import { route } from "../platform/router";
 import type { ModelRow } from "../platform/types";
 import type { SpendDesk } from "../search/check-model";
 import { costMicros, logJob } from "../usage/usage";
+import { NotAsked } from "./contract";
 import { SUPPORT, type SortAsk } from "./support";
 
 /** The most one answer may be, here and in the paid test (evals/support-sort). */
@@ -20,8 +21,8 @@ export function sorterIn(env: Pick<Env, "AI" | "AI_GATEWAY" | "MONTH_MODEL" | "A
   if (!ai || !gateway || !key || env.MONTH_MODEL !== "live" || chosen.kind !== "route") return undefined;
   const model = chosen.models[0]!;
   return async (item, ask) => {
-    const may = await o.spend.mayStart();
-    if (!may.ok) throw new Error(`No model was asked: our own firm is ${may.reason === "stopped" ? "stopped" : "over its budget"}.`);
+    const may = await o.spend.mayStart().catch(() => { throw new NotAsked("No model was asked: our own firm's budget could not be read."); });
+    if (!may.ok) throw new NotAsked(`No model was asked: our own firm is ${may.reason === "stopped" ? "stopped" : "over its budget"}.`);
     const correlationId = `support-${item.replaceAll("/", "-")}`;
     const res = await gatewayFetch(ai as unknown as AiBinding, () => ({ job: correlationId, worker: SUPPORT.worker }))(`${GATEWAY_ROOT}${gateway}/anthropic/v1/messages`, {
       method: "POST",
@@ -29,7 +30,8 @@ export function sorterIn(env: Pick<Env, "AI" | "AI_GATEWAY" | "MONTH_MODEL" | "A
       body: JSON.stringify({ model, max_tokens: MOST_OUT, system: ask.system, messages: [{ role: "user", content: ask.user }] }),
       signal: AbortSignal.timeout(60_000),
     });
-    if (!res.ok) throw new Error(`The support worker's model answered ${res.status}.`);
+    // A refusal, and "busy" (503, 529), come before any answer is made. After any other failure nobody knows.
+    if (!res.ok) throw new (res.status < 500 || res.status === 503 || res.status === 529 ? NotAsked : Error)(`The support worker's model answered ${res.status}.`);
     const out = (await res.json()) as Out;
     const t = { input: out.usage.input_tokens, output: out.usage.output_tokens, cacheRead: out.usage.cache_read_input_tokens ?? 0, cacheWrite: out.usage.cache_creation_input_tokens ?? 0 };
     try {

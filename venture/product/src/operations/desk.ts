@@ -19,6 +19,8 @@ const HOUR = 60 * MINUTE;
 /** How often each worker looks for new work, and when a look that failed is worth a line. */
 export const LOOK_EVERY = 30 * MINUTE;
 const LOOK_LOST = 4 * LOOK_EVERY;
+/** As many messages as the support page takes in a day. More would not fit in one Telegram message with the rest. */
+const MOST_NAMED = 50;
 /** From this hour (UTC) the daily line goes out: 08:00 in the founder's time zone. */
 export const DAILY_HOUR = 3;
 
@@ -73,6 +75,8 @@ export function operationsDesk(d: DeskDeps) {
   sql.exec("CREATE TABLE IF NOT EXISTS operation_events (n INTEGER PRIMARY KEY AUTOINCREMENT, case_n INTEGER NOT NULL, at INTEGER NOT NULL, what TEXT NOT NULL, who TEXT)");
   // A pause the assistant made, and the case that ends it. A pause a person made is never in here.
   sql.exec("CREATE TABLE IF NOT EXISTS operation_pauses (case_n INTEGER PRIMARY KEY, worker TEXT NOT NULL)");
+  // Work a model was asked about, kept before it is asked, so that nobody pays for the same question twice.
+  sql.exec("CREATE TABLE IF NOT EXISTS operation_asked (id TEXT PRIMARY KEY, at INTEGER NOT NULL)");
   // When each worker last looked for work and could. The row "*" is when a look last began.
   sql.exec("CREATE TABLE IF NOT EXISTS operation_looks (worker TEXT PRIMARY KEY, at INTEGER NOT NULL)");
   const notes = notesIn(sql, d.now, d.send);
@@ -184,7 +188,7 @@ export function operationsDesk(d: DeskDeps) {
         for (const n of cases) sql.exec("UPDATE operation_cases SET told = 'named' WHERE n = ?", n);
       }
     });
-    await notes.send(["more", "urgent"], noteText, (n) => { for (const c of n.cases) event(c, "told", n.who); });
+    await notes.send(["more", "urgent"], noteText, (n, how) => { for (const c of n.cases) event(c, how === "yes" ? "told" : "message_unknown", n.who); });
   }
 
   async function tell(r: Row): Promise<void> {
@@ -217,8 +221,11 @@ export function operationsDesk(d: DeskDeps) {
         event(n, "message_unknown", String(r.holder));
         continue;
       }
-      const lost = r.told === "unknown" && r.passes === 0;
-      const half = r.told === "refused" && r.passes === 0 && Number(r.since) + (Number(r.minutes) * MINUTE) / 2 <= now;
+      // Another person hears early when the first may not have heard. The assistant would only tell the same person again, so
+      // it waits for the time the case was given, and that time never moves.
+      const other = r.second !== "assistant";
+      const lost = other && r.told === "unknown" && r.passes === 0;
+      const half = other && r.told === "refused" && r.passes === 0 && Number(r.since) + (Number(r.minutes) * MINUTE) / 2 <= now;
       if (Number(r.due) <= now || lost || half) passOn(r);
       else if (r.told === "no" || (r.told === "refused" && Number(r.told_at) + TRY_AGAIN <= now)) await tell(r);
       else return;
@@ -245,8 +252,17 @@ export function operationsDesk(d: DeskDeps) {
     // A line of the day before that never got through is out of date: today's says how things stand.
     await notes.send(["day"], (n) => (n.key === `day:${day}` ? dailyText(now) : null));
   }
+  /** What a model called small is only its opinion, so a person is asked to read each one. */
+  function toRead(worker: string, since: number): string {
+    const items = sql.exec<Row>("SELECT w.item FROM operation_acts a JOIN operation_work w ON w.id = a.id WHERE w.worker = ? AND a.state = 'done' AND a.at > ? AND NOT EXISTS (SELECT 1 FROM operation_cases c WHERE c.id = a.id) ORDER BY w.item", worker, since).toArray().map((r) => String(r.item));
+    return items.length ? `\nPLEASE READ THESE YOURSELF. The AI only thinks that they are small: ${items.slice(0, MOST_NAMED).join(", ")}${items.length > MOST_NAMED ? `, and ${items.length - MOST_NAMED} more on the page` : ""}.` : "";
+  }
   function dailyText(now: number): string {
     const count = (q: string, ...p: SqlStorageValue[]) => Number(one(q, ...p)!.n);
+    const day = `day:${new Date(now).toISOString().slice(0, 10)}`;
+    const last = notes.before("day", day);
+    // Since the last line that surely arrived, and a little before it, so that none falls between two lines.
+    const since = last?.state === "yes" ? last.at - CUT_OFF : now - 7 * DAY;
     const lines = d.workers.map(({ operation: o, acts }) => {
       const alone = count("SELECT count(*) AS n FROM operation_acts a JOIN operation_work w ON w.id = a.id WHERE w.worker = ? AND a.state = 'done' AND a.at > ?", o.worker, now - DAY);
       const cases = count("SELECT count(*) AS n FROM operation_cases c JOIN operation_work w ON w.id = c.id WHERE w.worker = ? AND c.opened > ?", o.worker, now - DAY);
@@ -254,13 +270,13 @@ export function operationsDesk(d: DeskDeps) {
       const looked = at === undefined ? "IT HAS NEVER BEEN ABLE TO LOOK." : now - Number(at) >= LOOK_LOST ? `IT HAS NOT BEEN ABLE TO LOOK SINCE ${time(Number(at))}.` : `Last look ${time(Number(at))}.`;
       const paused = count("SELECT count(*) AS n FROM operation_pauses WHERE worker = ?", o.worker) ? " PAUSED until you handle its case." : "";
       const faults = faultsOf({ operation: o, acts }, d.reachable);
-      return `${o.job}: ${alone} done alone, ${cases} for you. ${looked}${paused}${faults.length ? ` IT CAN'T TAKE ANY WORK: ${faults.join("; ")}.` : ""}`;
+      return `${o.job}: ${alone} done alone, ${cases} for you. ${looked}${paused}${faults.length ? ` IT CAN'T TAKE ANY WORK: ${faults.join("; ")}.` : ""}${o.readBack ? toRead(o.worker, since) : ""}`;
     });
     const open = count("SELECT count(*) AS n FROM operation_cases WHERE state = 'open'");
     // The urgent ones first, so that "and more" never hides one.
     const late = sql.exec<Row>("SELECT n, id, reason FROM operation_cases WHERE state = 'open' AND passes > 0 ORDER BY n").toArray().sort((a, b) => Number(urgent(b)) - Number(urgent(a)));
     const named = late.slice(0, 10).map((r) => `case ${Number(r.n)} ${words(String(r.reason))}`).join(", ");
-    return `Ledger Desk, our own workers, the last 24 hours.\n${lines.join("\n")}\nOpen cases: ${open}, of which ${late.length} past their time${late.length ? ` (${named}${late.length > 10 ? ", and more" : ""})` : ""}.\nThis comes every day. If it doesn't, the workers have stopped.\n${d.origin}/operations`;
+    return `Ledger Desk, our own workers, the last 24 hours.\n${last?.state === "unknown" || last?.state === "sending" ? "The daily line before this one may not have arrived.\n" : ""}${lines.join("\n")}\nOpen cases: ${open}, of which ${late.length} past their time${late.length ? ` (${named}${late.length > 10 ? ", and more" : ""})` : ""}.\nThis comes every day. If it doesn't, the workers have stopped.\n${d.origin}/operations`;
   }
 
   return {
@@ -283,6 +299,16 @@ export function operationsDesk(d: DeskDeps) {
     },
     /** True once in each half hour: whoever gets it does the looking. */
     beginLook: (): boolean => sql.exec("INSERT INTO operation_looks (worker, at) VALUES ('*', ?) ON CONFLICT (worker) DO UPDATE SET at = excluded.at WHERE operation_looks.at <= ?", d.now(), d.now() - LOOK_EVERY).rowsWritten > 0,
+    /** When this worker last looked and could, or null. */
+    lastLook: (worker: string): number | null => { const at = one("SELECT at FROM operation_looks WHERE worker = ?", worker)?.at; return at === undefined ? null : Number(at); },
+    /** Claims the one question to a model about this work. "asked": it was asked before and no answer was kept. "busy": it is being asked right now. */
+    askOnce(worker: string, item: string): "go" | "busy" | "asked" {
+      const id = idOf(worker, item);
+      if (sql.exec("INSERT OR IGNORE INTO operation_asked (id, at) VALUES (?, ?)", id, d.now()).rowsWritten) return "go";
+      return d.now() - Number(one("SELECT at FROM operation_asked WHERE id = ?", id)!.at) < CUT_OFF ? "busy" : "asked";
+    },
+    /** It is certain that no model took the question, so it may be asked again. */
+    notAsked: (worker: string, item: string): void => void sql.exec("DELETE FROM operation_asked WHERE id = ?", idOf(worker, item)),
     looked: (worker: string): void => void sql.exec("INSERT INTO operation_looks (worker, at) VALUES (?, ?) ON CONFLICT (worker) DO UPDATE SET at = excluded.at", worker, d.now()),
     daily,
     /** Whether this worker may do this piece of work right now. Asked before anything about it leaves us, such as to a model. */
@@ -366,7 +392,7 @@ export function operationsDesk(d: DeskDeps) {
         if (r.told === "no" || r.told === "urgent") at.push(d.now());
         if (r.told === "sending") at.push(Number(r.told_at) + CUT_OFF);
         if (r.told === "refused") at.push(Number(r.told_at) + TRY_AGAIN);
-        if (r.told === "refused" && r.passes === 0) at.push(Number(r.since) + (Number(r.minutes) * MINUTE) / 2);
+        if (r.told === "refused" && r.passes === 0 && r.second !== "assistant") at.push(Number(r.since) + (Number(r.minutes) * MINUTE) / 2);
       }
       return at.length ? Math.min(...at) : null;
     },
@@ -380,6 +406,7 @@ export type OperationsDesk = ReturnType<typeof operationsDesk>;
 // Assumed by Claude:
 // - An action or message still marked as under way after 5 minutes was cut off. A refused message is tried again after 5.
 // - Urgent cases past the five an hour are named in one message instead of one each, so that a flood can't become fifty messages.
-// - When the first role can't be reached, the second hears at half the time, or at once when nobody knows if it arrived.
+// - When the first person can't be reached, a second person hears at half the time, or at once when nobody knows if it arrived.
+//   Where the second is the AI, a refused message is tried again every 5 minutes, and one that may have arrived is not sent again.
 // - After both roles missed their time, each is told again once a day in turn. A case is never closed by time.
 // - A yes that can't be used for a day (the worker is paused) becomes a new case instead of being used late.

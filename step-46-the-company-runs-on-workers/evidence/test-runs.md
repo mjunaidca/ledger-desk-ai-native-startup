@@ -1,6 +1,22 @@
-# Test runs, 25 December 2026
+# Test runs, 24 to 26 December 2026
 
-## Newest: the paid sorting test, on a real model
+## Newest: after Codex's second look
+
+*Claude, in the cloud, 26 December 2026, 00:30 to 02:00 UTC, on commit `32124128` plus the repairs. Made-up data, no model call, no message sent.*
+
+| What | Result |
+| --- | --- |
+| Tests written for the findings, on the code Codex read | Failed there, as they should ([list](codex-fixes.md)) |
+| Main suite | 2,973 of 2,973 passed |
+| Database suite, on a real Postgres | Only the file about our own firm was run, 4 of 4. No SQL file changed. The query of the late month worker did, and that file tests it |
+| Guards broken on purpose | 110 of 110 caught ([output](guards-broken.txt)). Five were not at first: four tests were added or made sharper, and one double check was taken out of the code |
+| The desk's records from the version on staging | A throwaway test, not kept: a desk filled by that version was opened by the new one and then by the old one again. Nothing came twice, and the reminder came at the old time. On a real Postgres, both versions gave the late months the same numbers |
+| Five-day simulation | Passed ([log](five-day-simulation.md)) |
+| On top of the other four repairs waiting for the same release | The patch fits without a conflict; types, our workers' tests (238) and the database file (4) pass there |
+| Architecture check, types | Pass |
+| The script that names our firm | Only its place in the store is tested. It has not run against a real store |
+
+## Before that: the paid sorting test, on a real model
 
 *Run once on the founder's Mac, finished 25 December 2026, 17:23 UTC. Claude Haiku 5.5, 40 made-up messages, three times each. Report unchanged: [support-sort-haiku.json](support-sort-haiku.json), [what it printed](support-sort-haiku.txt). Claude counted the 120 answers again in the cloud and got the same numbers.*
 

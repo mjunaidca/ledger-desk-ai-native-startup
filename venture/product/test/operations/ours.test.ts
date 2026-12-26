@@ -1,5 +1,7 @@
 // Step 46: the daily check that our own workers are on where they should be, and nowhere else.
 import { expect, it } from "vitest";
+import script from "../../scripts/name-our-firm.mjs?raw";
+import { NotDelivered } from "../../src/brief/brief";
 import { type Ours, STARTED_IN, tellIfOff } from "../../src/operations/ours";
 import { store } from "./feeds";
 
@@ -16,7 +18,7 @@ it("is silent where our workers were never started, and where they are on", asyn
   expect(await check(undefined, undefined)).toMatchObject({ first: "never_started", sent: [] });
   expect(await check("us", store())).toMatchObject({ first: "on", sent: [] });
 });
-it.each(["no_such_firm", "not_marked", "has_clients", "another_firm", "nowhere_to_keep", "not_checked"] as const)("says once a day that they are off: %s", async (why) => {
+it.each(["no_such_firm", "not_marked", "has_clients", "not_named", "another_firm", "nowhere_to_keep", "not_checked"] as const)("says once a day that they are off: %s", async (why) => {
   const r = await check("someone", store(), { ok: false, why });
   expect(r.first).toBe(why);
   expect(r.sent).toHaveLength(1);
@@ -32,14 +34,26 @@ it("with no store to keep the day in, it is said each time and never lost", asyn
   expect((await check("us", undefined, { ok: false, why: "nowhere_to_keep" })).sent).toHaveLength(2);
 });
 
-it("a message that failed is sent again at the next run of the same day, and only once more", async () => {
+it("a message that Telegram refused is sent again at the next run of the same day, and only once more", async () => {
   const sent: string[] = [];
   let down = true;
-  const run = (() => { const env = { COMPANY_FIRM: "someone", EVIDENCE: store() as unknown as R2Bucket }; return () => tellIfOff(env, { now, ask: async () => ({ ok: false, why: "not_marked" }), send: async (t) => { if (down) throw new Error("502"); sent.push(t); } }); })();
-  await expect(run()).rejects.toThrow("502");
+  const run = (() => { const env = { COMPANY_FIRM: "someone", EVIDENCE: store() as unknown as R2Bucket }; return () => tellIfOff(env, { now, ask: async () => ({ ok: false, why: "not_marked" }), send: async (t) => { if (down) throw new NotDelivered("429"); sent.push(t); } }); })();
+  await expect(run()).rejects.toThrow("429");
   down = false;
   await run(); await run();
   expect(sent).toHaveLength(1);
 });
+
+it("a message that may have arrived is not sent again that day; the next day says it anew", async () => {
+  const sent: string[] = [];
+  const env = { COMPANY_FIRM: "someone", EVIDENCE: store() as unknown as R2Bucket };
+  const run = (at: string) => tellIfOff(env, { now: new Date(at), ask: async () => ({ ok: false, why: "not_marked" }), send: async (t) => { sent.push(t); throw new Error("502"); } }).catch(() => undefined);
+  await run("2026-12-24T03:00:00Z"); await run("2026-12-24T12:00:00Z"); await run("2026-12-24T18:00:00Z");
+  expect(sent).toHaveLength(1);
+  await run("2026-12-25T03:00:00Z");
+  expect(sent).toHaveLength(2);
+});
+
+it("the script that names our firm writes to the place that this code reads", () => expect(script).toContain(`/${STARTED_IN}\``));
 
 // Assumed by Claude: the store is a stand-in with the one rule of the real one that matters here, a key written only once.

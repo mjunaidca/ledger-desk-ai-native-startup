@@ -30,6 +30,8 @@ export interface Operation {
   cases: Readonly<Record<string, Path>>;
   /** Those of `cases` that may never be only on the page, however many come at once. */
   urgent?: readonly string[];
+  /** The daily line asks a person to read each thing this worker did alone, because a model's opinion decided it. */
+  readBack?: true;
   /** Everything else: an action outside this contract, an answer that can't be read, a failure, an unknown outcome. */
   otherwise: Path;
 }
@@ -40,6 +42,8 @@ export interface Act {
 }
 /** Thrown by an action when it is certain that nothing was done. Any other error means nobody knows. */
 export class NotDone extends Error {}
+/** Thrown when it is certain that no model took a question, so asking again can't pay for it twice. */
+export class NotAsked extends Error {}
 /** Thrown by a look when work was found that nobody could be told about, so that the look never counts as a good one. */
 export class NoCase extends Error {
   override name = "NoCase";

@@ -4,6 +4,8 @@ import { MODEL_REGISTRY } from "../../src/platform/models";
 import { rule } from "../../src/operations/contract";
 import { sorterIn } from "../../src/operations/model";
 import { floor, lookAtSupport, SUPPORT, type SupportDeps, supportSort } from "../../src/operations/support";
+import { NotAsked } from "../../src/operations/contract";
+import { messagesIn } from "../../src/support/contact";
 import { FILE, HAND_OVER, mailbox } from "./feeds";
 import { FOUNDER, MIN, START, world } from "./world";
 
@@ -13,7 +15,7 @@ const over = (raw: string | null) => (raw === null ? null : what(raw));
 let box: ReturnType<typeof mailbox>;
 let asked: string[];
 let answer: string | Error;
-const deps = (now: () => number, more: Partial<SupportDeps> = {}): SupportDeps => ({ now, bucket: box.bucket, clean: async (_u, text) => ({ ok: true, text }), ask: async (_i, a) => { asked.push(a.user); if (answer instanceof Error) throw answer; return answer; }, ...more });
+const deps = (now: () => number, more: Partial<SupportDeps> = {}): SupportDeps => ({ now, read: messagesIn(box.bucket), clean: async (_u, text) => ({ ok: true, text }), ask: async (_i, a) => { asked.push(a.user); if (answer instanceof Error) throw answer; return answer; }, ...more });
 beforeEach(() => { box = mailbox(); asked = []; answer = FILE(4, "looks"); });
 
 describe("the contract", () => {
@@ -59,7 +61,7 @@ describe("a look", () => {
     expect(asked).toEqual([JSON.stringify({ message: "names_too: Call [name] about the colour" })]);
   }));
   it.each([["the model is down", {}], ["the privacy check is down", { clean: async () => ({ ok: false as const, say: "down" }) }]] as Array<[string, Partial<SupportDeps>]>)("when %s it tries again for an hour, and then a person gets the message as it is", (_what, more) => solo(async (w) => {
-    if (!more.clean) answer = new Error("down");
+    if (!more.clean) answer = new NotAsked("down");
     box.put("2026-12-24", "December has said 'preparing' since this morning", START);
     await lookAtSupport(deps(() => START, more), w.desk);
     await lookAtSupport(deps(() => START + 59 * MIN, more), w.desk);
@@ -67,6 +69,80 @@ describe("a look", () => {
     await lookAtSupport(deps(() => START + 60 * MIN, more), w.desk);
     expect(w.desk.cases()).toMatchObject([{ reason: "cannot_sort", holder: "founder" }]);
     if (more.clean) expect(asked).toEqual([]);
+  }));
+  it("when a model surely did not take the question, it is asked at the next look, and the answer counts", () => solo(async (w) => {
+    answer = new NotAsked("busy");
+    box.put("2026-12-24", "Can it be dark blue?", START);
+    await lookAtSupport(deps(() => START), w.desk);
+    answer = FILE(4, "looks");
+    w.at(30); await lookAtSupport(deps(() => START + 30 * MIN), w.desk);
+    expect(asked).toHaveLength(2);
+    expect(w.desk.cases()).toEqual([]);
+    expect(w.desk.filed()).toMatchObject([{ item: "2026-12-24/01" }]);
+  }));
+  it("when nobody knows whether a model read it, it is not asked again: a person gets the message at once", () => solo(async (w) => {
+    answer = new Error("the line was lost");
+    box.put("2026-12-24", "Can it be dark blue?", START);
+    for (const m of [0, 30, 60]) { w.at(m); await lookAtSupport(deps(() => START + m * MIN), w.desk); }
+    expect(asked).toHaveLength(1);
+    expect(w.desk.cases()).toMatchObject([{ reason: "cannot_sort", holder: "founder" }]);
+  }));
+  it("a stop after the model answered never pays for the same question twice", () => solo(async (w) => {
+    box.put("2026-12-24", "Can it be dark blue?", START);
+    let died = () => {};
+    const gone = new Promise<void>((ok) => { died = ok; });
+    void lookAtSupport(deps(() => START, { ask: async (_i, a) => { asked.push(a.user); died(); return new Promise<string>(() => {}); } }), w.desk);
+    await gone;
+    // Another look while the first may still be running asks nothing and raises nothing. After five minutes it was cut off.
+    await lookAtSupport(deps(() => START), w.again());
+    expect(w.desk.cases()).toEqual([]);
+    w.at(30); await lookAtSupport(deps(() => START + 30 * MIN), w.again());
+    expect(asked).toHaveLength(1);
+    expect(w.desk.cases()).toMatchObject([{ reason: "cannot_sort" }]);
+  }));
+  it("a serious message behind a pile that waits for a slow model is told first, and nothing waits for ever", () => solo(async (w) => {
+    for (let i = 0; i < 20; i++) box.put("2026-12-24", "Can it be dark blue?", START);
+    box.put("2026-12-24", "I can see a client that isn't ours", START);
+    let now = START;
+    let first = 0;
+    await lookAtSupport(deps(() => now, { ask: async (_i, a) => { first ||= w.sent.length; asked.push(a.user); now += MIN; return FILE(4, "looks"); } }), w.desk);
+    // It was told before the model was asked anything.
+    expect(first).toBe(1);
+    expect(w.sent[0]).toContain("URGENT.");
+    // Five minutes of a model that takes a minute each. The other 15 went to the founder in the same look.
+    expect(asked).toHaveLength(5);
+    expect(w.desk.cases().filter((c) => c.reason === "cannot_sort")).toHaveLength(15);
+  }));
+  it("however long nobody looked, a message that was accepted is still found", () => solo(async (w) => {
+    w.desk.looked(SUPPORT.worker);
+    box.put("2026-12-25", "I can see a client that isn't ours", START + 24 * 60 * MIN);
+    w.at(30 * 24 * 60); await lookAtSupport(deps(() => START + 30 * 24 * 60 * MIN), w.desk);
+    expect(w.desk.cases()).toMatchObject([{ reason: "severity_1" }]);
+  }));
+  it("the first look ever goes back as far as messages are kept", () => solo(async (w) => {
+    box.put("2026-10-01", "I can see a client that isn't ours", START);
+    await lookAtSupport(deps(() => START), w.desk);
+    expect(w.desk.cases()).toMatchObject([{ reason: "severity_1" }]);
+  }));
+  it("is handed when a message came and what it says, and nothing about who sent it", async () => {
+    box.put("2026-12-24", "Hello", START, { reply: "dana@example.test", firm: "Made-up Firm" });
+    expect(await messagesIn(box.bucket)("2026-12-24", 1)).toEqual({ at: new Date(START).toISOString(), message: "Hello" });
+  });
+  it("what the model called small is only its opinion: the next daily line asks the founder to read each one, once", () => solo(async (w) => {
+    box.put("2026-12-24", "A booking turned up that nobody here can explain", START);
+    await lookAtSupport(deps(() => START), w.desk);
+    w.at(18 * 60); await w.desk.daily();
+    expect(w.sent.at(-1)).toContain("PLEASE READ THESE YOURSELF. The AI only thinks that they are small: 2026-12-24/01.");
+    w.at(42 * 60); await w.desk.daily();
+    expect(w.sent.at(-1)).not.toContain("PLEASE READ");
+  }));
+  it("a line that may not have arrived doesn't use up its list: the next one names them again", () => solo(async (w) => {
+    box.put("2026-12-24", "Can it be dark blue?", START);
+    await lookAtSupport(deps(() => START), w.desk);
+    w.mail.founder = "unknown"; w.at(18 * 60); await w.desk.daily();
+    delete w.mail.founder; w.at(42 * 60); await w.desk.daily();
+    expect(w.sent.at(-1)).toContain("The daily line before this one may not have arrived.");
+    expect(w.sent.at(-1)).toContain("2026-12-24/01");
   }));
   it("gives every message to the founder while no model has passed this job's tests", () => solo(async (w) => {
     box.put("2026-12-24", "Can it be dark blue?", START);
@@ -119,13 +195,18 @@ describe("a look", () => {
 describe("the model behind it", () => {
   const spend = (over: object = {}) => ({ mayStart: async () => ({ ok: true as const }), recordUsage: vi.fn(async () => ({ allowed: true, month: "2026-12" })), ...over });
   const reply = (over: object = {}) => ({ id: "m1", stop_reason: "end_turn", content: [{ type: "text", text: FILE(4, "idea") }], usage: { input_tokens: 700, output_tokens: 40 }, ...over });
-  const setting = (r: object, status = 200) => { const run = vi.fn(async () => Response.json(r, { status })); return { run, env: { AI: { gateway: () => ({ run }), run }, AI_GATEWAY: "g", ANTHROPIC_API_KEY: "test-only", MONTH_MODEL: "live" } as unknown as Env }; };
+  const setting = (r: object, status = 200) => { const run = vi.fn(async () => Response.json(r, { status })); return { run, env: { AI: { fetch: run }, AI_GATEWAY: "g", ANTHROPIC_API_KEY: "test-only", MONTH_MODEL: "live" } as unknown as Env }; };
   const passed = MODEL_REGISTRY;
   const none = MODEL_REGISTRY.map((m) => ({ ...m, passed: m.passed.filter((a) => a !== "sort_support") }));
 
   it("is nobody until one has passed the test for it, so nothing is sent and nothing is spent", () => {
     expect(sorterIn(setting(reply()).env, { firmId: "us", spend: spend(), registry: none, now: () => START })).toBeUndefined();
     expect(sorterIn({ ...setting(reply()).env, MONTH_MODEL: "recorded" } as Env, { firmId: "us", spend: spend(), registry: passed, now: () => START })).toBeUndefined();
+  });
+  it.each([[400, true], [429, true], [503, true], [529, true], [500, false], [502, false], [504, false]])("after status %i it is sure that nobody read the question: %s", async (status, sure) => {
+    const e = await sorterIn(setting({}, status).env, { firmId: "us", spend: spend(), registry: passed, now: () => START })!("2026-12-24/01", { system: "s", user: "u" }).catch((x: unknown) => x);
+    expect(e).toBeInstanceOf(Error);
+    expect(e instanceof NotAsked).toBe(sure);
   });
   it("asks our own firm's budget first", async () => {
     const s = setting(reply());

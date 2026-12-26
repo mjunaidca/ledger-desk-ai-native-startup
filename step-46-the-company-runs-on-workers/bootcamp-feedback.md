@@ -8,6 +8,7 @@
 | 2026-12-25 | The founder chose an AI as the second person, after hearing the case against it. The code now takes one, with no power to approve. | |
 | 2026-12-25 | A five-day simulation with a sped-up clock found two faults that the tests of single rules had missed. | |
 | 2026-12-25 | Codex found five faults that 58 broken guards and 2,129 tests had missed. The worst: one wrong setting would have shown a customer our desk. Every test had used the right setting. | |
+| 2026-12-26 | Codex read it again and found six more faults, 5 of 10. The worst: an alert whose answer was lost was sent a second time on purpose, and the course fails a step for that. A choice that sounded kind to the founder broke a rule of the course. | |
 
 ## Assumed by Claude
 

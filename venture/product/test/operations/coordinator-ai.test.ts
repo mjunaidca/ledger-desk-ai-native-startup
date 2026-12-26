@@ -5,6 +5,7 @@ import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import type { Answer, Answered, Case, Filed, Taken } from "../../src/operations/case";
 import { NOW } from "../kit";
 import { coordinator, monthWorld } from "../month-kit";
+import { STARTED_IN } from "../../src/operations/ours";
 import { store } from "./feeds";
 import { OUTCOMES, plants, WATER } from "./kit";
 
@@ -38,7 +39,7 @@ it("pauses the worker on the platform when nobody looked, and goes on after the 
   w.firm.clients = [];
   w.firm.members = [{ userId: "u-founder", roles: ["owner", "reviewer"], kind: "human" }, { userId: "u-ai", roles: ["preparer"], kind: "ai" }];
   const co = coordinator(firmId) as unknown as Ops & DurableObjectStub;
-  await runInDurableObject(co, (o) => void ((o as unknown as { env: object }).env = { ...(o as unknown as { env: object }).env, TELEGRAM_BOT_TOKEN: "test-only-not-a-token", BRIEF_TELEGRAM_CHAT: "1", APP_ORIGIN: "https://us.example", COMPANY_FIRM: firmId, EVIDENCE: store() }));
+  await runInDurableObject(co, (o) => void ((o as unknown as { env: object }).env = { ...(o as unknown as { env: object }).env, TELEGRAM_BOT_TOKEN: "test-only-not-a-token", BRIEF_TELEGRAM_CHAT: "1", APP_ORIGIN: "https://us.example", COMPANY_FIRM: firmId, EVIDENCE: store(new Map([[STARTED_IN, firmId]])) }));
   await coordinator(firmId).setUp(w);
 
   // The founder is the only person with an address, and the worker may work.

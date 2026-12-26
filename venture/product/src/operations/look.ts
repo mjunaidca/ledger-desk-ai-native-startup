@@ -11,6 +11,7 @@ import { LATE_MONTHS, lookAtMonths, monthsFrom } from "./late-months";
 import { sorterIn } from "./model";
 import { registered } from "./register";
 import { lookAtSupport, SUPPORT } from "./support";
+import { messagesIn } from "../support/contact";
 
 export interface Ours { firmId: string; now(): number; spend: SpendDesk }
 type Look = (env: Env, desk: OperationsDesk, o: Ours) => Promise<void>;
@@ -19,7 +20,7 @@ const LOOKS: Record<string, Look> = {
   [SUPPORT.worker]: async (env, desk, o) => {
     if (!env.EVIDENCE) throw new Error("There is no store to read messages from.");
     const ask = sorterIn(env, { ...o, registry: MODEL_REGISTRY });
-    await lookAtSupport({ now: o.now, bucket: env.EVIDENCE, clean: hasFilter(env) ? cleaner(filterFrom(env)) : REFUSE_ALL, ...(ask ? { ask } : {}) }, desk);
+    await lookAtSupport({ now: o.now, read: messagesIn(env.EVIDENCE), clean: hasFilter(env) ? cleaner(filterFrom(env)) : REFUSE_ALL, ...(ask ? { ask } : {}) }, desk);
   },
   [LATE_MONTHS.worker]: async (env, desk, o) => {
     if (!env.RECORDS_DB) throw new Error("There is no database to look at.");
@@ -36,14 +37,15 @@ export async function runDesk(env: Env, desk: OperationsDesk, o: Ours, looks: Re
   await desk.tick();
   const mine = [...new Set(registered(env).map((r) => r.operation.worker))].filter((w) => Object.hasOwn(looks, w));
   if (mine.length && desk.beginLook())
-    for (const worker of mine) {
+    // Side by side, so that a pile of support messages never holds up a late month, or the other way round.
+    await Promise.all(mine.map(async (worker) => {
       try {
         await looks[worker]!(env, desk, o);
         desk.looked(worker);
       } catch (e) {
         console.error(JSON.stringify({ event: "operations_look_failed", worker, error: e instanceof Error ? e.name : "unknown" }));
       }
-    }
+    }));
   if (mine.length) await desk.daily();
 }
 

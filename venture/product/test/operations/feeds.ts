@@ -1,6 +1,7 @@
 // Step 46: stand-ins for what our two workers look at: the store of support messages and the firms' months. All made up.
-import type { MonthsDeps } from "../../src/operations/late-months";
+import type { MonthsDeps, Stuck } from "../../src/operations/late-months";
 import { contactKey } from "../../src/support/contact";
+import { monthJobId } from "../../src/usage/usage";
 
 export const FILE = (severity: number, about: string) => JSON.stringify({ next: "act", action: "file_message", details: { severity, about } });
 export const HAND_OVER = (name: string) => JSON.stringify({ next: "hand_over", case: name });
@@ -37,11 +38,11 @@ export function store(kept = new Map<string, string>()) {
 export interface MadeUpMonth { firmId: string; clientId: string; state: string; movedAt: number; reason?: string }
 export function months(list: MadeUpMonth[], now: () => number) {
   const look = { down: false };
-  const caseFile = {
-    monthsToCheck: async (firmId: string) => list.filter((m) => m.firmId === firmId).map((m) => ({ matter: { id: `${m.firmId}|${m.clientId}`, firmId, clientId: m.clientId, month: "2026-11", state: m.state, workflowId: "w" }, movedAt: new Date(m.movedAt).toISOString() })),
-  } as unknown as MonthsDeps["caseFile"];
-  const stopSays: MonthsDeps["stopSays"] = async (firmId, id, says) => { const i = says.findIndex((x) => list.find((m) => m.firmId === firmId && `${m.firmId}|${m.clientId}` === id)?.reason?.startsWith(x)); return i < 0 ? null : i; };
-  return { look, deps: { now, caseFile, stopSays, firmIds: async () => { if (look.down) throw new Error("the database is down"); return [...new Set(list.map((m) => m.firmId))]; } } satisfies MonthsDeps };
+  const stuck: MonthsDeps["stuck"] = async (firmId, says) => Promise.all(list.filter((m) => m.firmId === firmId && ["outcome_unknown", "stopped", "starting", "started"].includes(m.state)).map(async (m) => {
+    const say = m.state === "stopped" ? says.findIndex((x) => m.reason?.startsWith(x)) : -1;
+    return { job: await monthJobId({ firmId, clientId: m.clientId, month: "2026-11" }), state: m.state as Stuck["state"], movedAt: m.movedAt, say: say < 0 ? null : say };
+  }));
+  return { look, deps: { now, stuck, firmIds: async () => { if (look.down) throw new Error("the database is down"); return [...new Set(list.map((m) => m.firmId))]; } } satisfies MonthsDeps };
 }
 
 // Assumed by Claude: the store fills a day's places in order, as src/support/contact.ts does.

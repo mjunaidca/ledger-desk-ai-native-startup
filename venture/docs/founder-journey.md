@@ -959,7 +959,7 @@ Claude's view, from this step's files and messages.
 | What happens when nobody answers | Nothing | An AI reminds, and pauses a worker that went wrong. It can't approve |
 | How we know that a quiet week is really quiet | We don't | One line every day, also when nothing happened |
 
-**Not changed yet:** nothing is released, every hard case still waits for one person, and the week away (11 to 15 January 2027) has not happened.
+**Not changed yet:** nothing is in production, the workers have run only on staging, with made-up messages, every hard case still waits for one person, and the week away (11 to 15 January 2027) has not happened.
 
 **In one line (Claude):** the company can now notice without the founder, but it can't yet decide without them.
 

@@ -24,7 +24,7 @@ The five-day simulation ([log](../../../step-46-the-company-runs-on-workers/evid
 | --- | --- | --- | --- |
 | Severity 1 | The founder, by a message from the support worker | Sent within the hour | The AI reminds twice, then the daily line names it. The founder may break the week for it |
 | A late or stopped month | The founder, by a message from the late month worker | Sent within an hour of the month being late | The same |
-| A message from a firm or a stranger | The support worker. Severity 2, and what it can't sort, go to the founder | Looked at every half hour | Severity 3 and 4 are filed and wait for Friday |
+| A message from a firm or a stranger | The support worker. Severity 2, and what it can't sort, go to the founder | Looked at every half hour | Severity 3 and 4 are filed. The daily line names them, and they are read after the week |
 | A promise: price, terms, money back | The founder, who breaks the week for it | When the founder sees it | It waits. No worker may promise anything |
 | Anything a worker hands over | The founder | At once | If the worker itself went wrong, the AI pauses it |
 | What may break the week | Any severity 1, and a question about price, terms or money back. Nothing else | When the founder sees the message | It waits, and the log says so |

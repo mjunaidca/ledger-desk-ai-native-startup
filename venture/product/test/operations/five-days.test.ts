@@ -6,7 +6,9 @@ import { expect, it } from "vitest";
 import { lookAtMonths, OWN_STOPS } from "../../src/operations/late-months";
 import { runDesk } from "../../src/operations/look";
 import { registered } from "../../src/operations/register";
+import { NotAsked } from "../../src/operations/contract";
 import { lookAtSupport } from "../../src/operations/support";
+import { messagesIn } from "../../src/support/contact";
 import { FILE, HAND_OVER, type MadeUpMonth, mailbox, months } from "./feeds";
 import { FOUNDER, MIN, world } from "./world";
 
@@ -42,9 +44,9 @@ it("SIMULATION: five made-up days, with the founder silent until the end", () =>
   const say = (text: string) => void log.push(`${stamp()}  ${text}`);
   const looks = {
     support_sort: async () => lookAtSupport({
-      now, bucket: box.bucket, clean: async (_u, text) => ({ ok: true, text }),
+      now, read: messagesIn(box.bucket), clean: async (_u, text) => ({ ok: true, text }),
       ask: async (item) => {
-        if (minute >= at(2, 13) && minute < at(2, 16)) throw new Error("the model is down");
+        if (minute >= at(2, 13) && minute < at(2, 16)) throw new NotAsked("the model is down");
         const answer = items.get(item)![2];
         if (answer === null) throw new Error(`A model was asked about ${item}, and must not be.`);
         return answer;
@@ -74,7 +76,7 @@ it("SIMULATION: five made-up days, with the founder silent until the end", () =>
     if (minute !== 0 && (next === null || next > now())) continue;
     await runDesk(env, w.desk, { firmId: "us", now, spend: { mayStart: async () => ({ ok: true }), recordUsage: async () => ({ allowed: true, month: "2030-01" }) } }, looks);
     for (const c of w.desk.cases()) { for (const e of c.events.slice(events.get(c.n) ?? 0)) say(`case ${c.n} (${c.reason}): ${e.what}${e.who ? ` (${e.who})` : ""}`); events.set(c.n, c.events.length); }
-    for (const s of w.sent.slice(sent)) if (s.includes("the last 24 hours")) say(`daily line: ${s.split("\n").slice(1, 4).join(" | ")}`);
+    for (const s of w.sent.slice(sent)) if (s.includes("the last 24 hours")) say(`daily line: ${s.split("\n").slice(1, -2).join(" | ")}`);
     sent = w.sent.length;
   }
 
@@ -101,6 +103,8 @@ it("SIMULATION: five made-up days, with the founder silent until the end", () =>
   expect(cases.every((c) => c.state === "open")).toBe(true);
   expect(cases.flatMap((c) => c.events).filter((e) => ["approved", "refused", "handled"].includes(e.what))).toEqual([]);
   expect([...w.paused]).toEqual(["support_sort"]);
+  // Each message that the model called small is named in the next daily line, for the founder to read.
+  for (const f of filed.filter((x) => x.action === "file_message")) expect(w.sent.some((t) => t.includes("PLEASE READ THESE YOURSELF.") && t.includes(f.item)), `${f.item} is named`).toBe(true);
   // Every day had its line.
   expect(w.sent.filter((s) => s.includes("the last 24 hours"))).toHaveLength(5);
   const missed = cases.filter((c) => c.events.some((e) => e.what === "missed")).length;

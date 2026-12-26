@@ -124,7 +124,7 @@ Production has no Telegram or WhatsApp yet: without their secrets those doors st
 
 ### Our own company's workers (step 46)
 
-Three secrets, none set anywhere: `COMPANY_FIRM`, which turns them on for a firm that our own records say is ours, and `COMPANY_HELPER_CHAT` and `COMPANY_EXPERT_CHAT`, which no contract needs today. Without `COMPANY_FIRM` there are no such workers. The set-up, and how to turn it off, are in [internal-workers.md](internal-workers.md).
+Three secrets, none set anywhere: `COMPANY_FIRM`, which turns them on for a firm that a person named as our own (`scripts/name-our-firm.mjs`), and `COMPANY_HELPER_CHAT` and `COMPANY_EXPERT_CHAT`, which no contract needs today. Without `COMPANY_FIRM` there are no such workers. The set-up, and how to turn it off, are in [internal-workers.md](internal-workers.md).
 
 ### Billing's settings (step 37)
 

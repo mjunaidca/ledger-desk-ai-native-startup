@@ -172,6 +172,23 @@ describe("when an AI is the second person", () => {
     for (const m of [5, 15, 30, 31, 45, 60, 61, 90, 120, 8 * 1440, 16 * 1440]) { w.at(m); await w.desk.tick(); }
     expect(w.desk.cases()[0]!.events.filter((e) => e.what === "missed")).toHaveLength(1);
   }));
+  it("an alert that may have arrived is not sent again: the reminder comes when the time is up, and not before", () => solo(async (w) => {
+    w.mail.founder = "unknown";
+    await w.desk.take("sample_plants", "i-1", SICK);
+    delete w.mail.founder;
+    for (let m = 0; m < 30; m++) { w.at(m); await w.again().tick(); }
+    expect(w.sent).toHaveLength(1);
+    w.at(30); await w.desk.tick();
+    expect(w.sent).toHaveLength(2);
+    expect(w.sent[1]).toContain("Reminder. ");
+  }));
+  it("a first message that was refused never moves the deadline: missed is when the case's own time was up", () => solo(async (w) => {
+    w.mail.founder = "refused";
+    await w.desk.take("sample_plants", "i-1", SICK);
+    const due = w.desk.cases()[0]!.due;
+    for (let m = 0; m < 45; m++) { w.at(m); await w.desk.tick(); if (m < 30) { expect(w.desk.cases()[0]!.due).toBe(due); expect(w.desk.next()).toBeGreaterThan(START + m * MIN); } }
+    expect(w.desk.cases()[0]!.events.find((e) => e.what === "missed")!.at).toBe(due);
+  }));
   it("it can never approve, refuse or handle a case, whatever roles it was given and however late it is", () => solo(async (w) => {
     await w.desk.take("sample_plants", "i-1", BUY);
     await w.desk.take("sample_plants", "i-2", SICK);
@@ -242,16 +259,14 @@ describe("too many cases at once", () => {
 describe("the message that there are more cases", () => {
   const more = (w: World) => w.sent.filter((s) => s.includes("more than 5 cases in an hour"));
   const five = async (w: World) => { for (let i = 0; i < 5; i++) await w.desk.take("sample_plants", `i-${i}`, SICK); };
-  it("is sent once when nobody knows whether it arrived, and then once more, saying so", () => world(async (w) => {
+  it("is never sent twice when nobody knows whether it arrived", () => world(async (w) => {
     await five(w);
     w.mail.founder = "unknown";
     await w.desk.take("sample_plants", "i-5", SICK);
     for (let m = 0; m < 30; m++) { w.at(m); await w.again().tick(); }
-    expect(more(w)).toHaveLength(2);
-    expect(new Set(more(w)).size).toBe(2);
-    expect(more(w)[1]).toContain("An earlier message like this may not have arrived.");
+    expect(more(w)).toHaveLength(1);
   }, [alone()], START, ["founder"]));
-  it("still comes when the object stopped before it left", () => world(async (w) => {
+  it("is not sent again when the object stopped while sending it: the cases have their own reminders", () => world(async (w) => {
     await five(w);
     w.mail.founder = "died";
     void w.desk.take("sample_plants", "i-5", SICK).then(() => w.desk.tick());
@@ -259,12 +274,10 @@ describe("the message that there are more cases", () => {
     delete w.mail.founder;
     await w.again().take("sample_plants", "i-6", SICK);
     await w.again().tick();
+    for (let m = 5; m < 30; m++) { w.at(m); await w.again().tick(); }
     expect(more(w)).toEqual([]);
-    expect(w.desk.next()).toBeLessThanOrEqual(START + 5 * MIN);
-    w.at(5); await w.again().tick();
-    expect(more(w)).toHaveLength(1);
-    for (let m = 6; m < 30; m++) { w.at(m); await w.again().tick(); }
-    expect(more(w)).toHaveLength(1);
+    w.at(30); await w.again().tick();
+    expect(w.sent.filter((s) => s.includes("Reminder. ")).length).toBeGreaterThan(0);
   }, [alone()], START, ["founder"]));
 });
 
@@ -280,6 +293,27 @@ describe("an urgent case", () => {
     expect(w.sent).toHaveLength(MOST_AN_HOUR + 1);
     for (const c of w.desk.cases()) expect(c.events.map((e) => e.what)).toEqual(["opened", "told"]);
   }, [urgent()], START, ["founder"]));
+  it("the message that names several is never sent twice, and its cases say that it may not have arrived", () => world(async (w) => {
+    for (let i = 0; i < 5; i++) await w.desk.take("sample_plants", `i-${i}`, SICK);
+    w.mail.founder = "unknown";
+    await w.desk.take("sample_plants", "i-5", SICK);
+    for (let m = 0; m < 30; m++) { w.at(m); await w.again().tick(); }
+    expect(w.sent).toHaveLength(6);
+    expect(w.desk.cases().find((c) => c.n === 6)!.events.map((e) => e.what)).toEqual(["opened", "message_unknown"]);
+    delete w.mail.founder;
+    w.at(30); await w.desk.tick();
+    expect(w.sent.some((s) => s.includes("URGENT. ") && /\bcases? (\d+, )*6\b/.test(s))).toBe(true);
+  }, [urgent()], START, ["founder"]));
+  it("the message that names several, cut off while it was sent, is over: its case says that nobody knows", () => world(async (w) => {
+    for (let i = 0; i < 5; i++) await w.desk.take("sample_plants", `i-${i}`, SICK);
+    w.mail.founder = "died";
+    void w.desk.take("sample_plants", "i-5", SICK).then(() => w.desk.tick());
+    await new Promise((r) => setTimeout(r, 5));
+    delete w.mail.founder;
+    for (let m = 0; m < 10; m++) { w.at(m); await w.again().tick(); }
+    expect(w.sent).toHaveLength(5);
+    expect(w.desk.cases().find((c) => c.n === 6)!.events.map((e) => e.what)).toEqual(["opened", "message_unknown"]);
+  }, [urgent()], START, ["founder"]));
   it("counts as told only when the message was taken", () => world(async (w) => {
     for (let i = 0; i < 5; i++) await w.desk.take("sample_plants", `i-${i}`, SICK);
     w.mail.founder = "refused";
@@ -292,7 +326,7 @@ describe("an urgent case", () => {
 });
 
 describe("the daily line", () => {
-  it.each(["died", "unknown"] as const)("is not lost for the day when the send %s: it comes once more, saying so", (how) => world(async (w) => {
+  it.each(["died", "unknown"] as const)("is sent at most once when the send %s, and the next day says that it may not have arrived", (how) => world(async (w) => {
     w.mail.founder = how;
     void w.desk.daily();
     await new Promise((r) => setTimeout(r, 5));
@@ -300,13 +334,13 @@ describe("the daily line", () => {
     const before = w.sent.length;
     await w.again().daily();
     expect(w.sent).toHaveLength(before);
-    expect(w.desk.next()).toBeLessThanOrEqual(START + 5 * MIN);
     for (let m = 5; m < 60; m++) { w.at(m); await w.again().daily(); }
-    expect(w.sent).toHaveLength(before + 1);
-    expect(w.sent.at(-1)).toContain("An earlier message like this may not have arrived.");
-    expect(w.sent.at(-1)).toContain("the last 24 hours");
+    expect(w.sent).toHaveLength(before);
     w.at(18 * 60); await w.again().daily();
-    expect(w.sent.at(-1)).not.toContain("An earlier message");
+    expect(w.sent).toHaveLength(before + 1);
+    expect(w.sent.at(-1)).toContain("The daily line before this one may not have arrived.");
+    w.at(42 * 60); await w.again().daily();
+    expect(w.sent.at(-1)).not.toContain("may not have arrived");
   }));
   it("comes once a day also when nothing happened, and says when a worker could not look", () => world(async (w) => {
     w.desk.looked("sample_plants");

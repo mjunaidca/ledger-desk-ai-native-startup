@@ -15,11 +15,11 @@ try {
     for (let n = 1; n <= 50; n++) {
       const text = await get(`support/${day}/${String(n).padStart(2, "0")}.json`);
       if (text === null) break;
-      found.push(JSON.parse(text));
+      found.push({ ...JSON.parse(text), number: `${day}/${String(n).padStart(2, "0")}` });
     }
     return found;
   }));
-  for (const m of all.flat()) { count++; console.log(`${plain(m.at)}\nReply to: ${plain(m.reply)}\nFirm: ${plain(m.firm) || "not said"}\n${plain(m.message)}\n`); }
+  for (const m of all.flat()) { count++; console.log(`${m.number}  ${plain(m.at)}\nReply to: ${plain(m.reply)}\nFirm: ${plain(m.firm) || "not said"}\n${plain(m.message)}\n`); }
   console.log(`${count} message(s) on ${where} in the last ${days} day(s).`);
 } catch (e) { console.log(e.message); process.exit(1); }
 // Assumed by Claude: a day's places are filled in order, so the first empty one ends the day.

@@ -13,6 +13,22 @@
 | 5. A paused worker asks the model | "while it is paused, a message still reaches the founder, unsorted", and "a pause that comes during the privacy check stops the model call" | The model was asked once where nobody should be |
 | Also: who let the worker go on | "pauses the worker on the platform when nobody looked" and one in `desk.test.ts` | The record named `assistant` instead of the founder |
 
+## The second look, 26 December 2026
+
+*Claude, in the cloud. The new tests were run on the code that Codex had read (commit `32124128`, before any repair). The tests below failed there, and all pass on the repaired code. Two things were added to the old copy so that the tests could load: a new error class and the new message reader, neither used by the old code. In that run other tests of our firm's object failed too, only because the made-up store writes the firm's name with a line end; they are not counted here. Made-up data, no model call, no message sent.*
+
+| Finding | Tests that failed first |
+| --- | --- |
+| 1. A serious message filed as small | "what the model called small is only its opinion: the next daily line asks the founder to read each one, once" and "a line that may not have arrived doesn't use up its list" (`support.test.ts`) |
+| 2. Sent twice, lost, or paid twice | "is never sent twice when nobody knows whether it arrived", "is not sent again when the object stopped while sending it", "is sent at most once when the send unknown" and "died", "the message that names several is never sent twice", "an alert that may have arrived is not sent again" (`desk.test.ts`); "a message that may have arrived is not sent again that day" (`ours.test.ts`); "a stop after the model answered never pays for the same question twice", "when nobody knows whether a model read it, it is not asked again" (`support.test.ts`) |
+| 3. The wrong rehearsal firm | "that names a rehearsal firm nobody named as ours opens nothing" and "while the database is down nobody sees it, and only the reminders go on for a day" (`coordinator.test.ts`) |
+| 4. A pile, and old messages | "a serious message behind a pile that waits for a slow model is told first", "however long nobody looked, a message that was accepted is still found", "the first look ever goes back as far as messages are kept" (`support.test.ts`); "a pile of support messages never holds up the late months" (`look.test.ts`) |
+| 6. The deadline that moved | "a first message that was refused never moves the deadline" (`desk.test.ts`) |
+
+**Finding 5** (each worker is handed only its own fields) is a new shape of the code, so its tests can't run on the old one. They hold the exact list: "is handed when a message came and what it says, and nothing about who sent it" (`support.test.ts`) and the four columns from a real Postgres (`test/cross-tenant/our-company.node.ts`).
+
+**Asked for by Codex, and passing on the new code:** several people opening the page while the object wakes, and a whole day's pile of 50 messages, both against the real coordinator (`coordinator-looks.test.ts`). They could not be compared with the old code.
+
 ## Assumed by Claude
 
 - None

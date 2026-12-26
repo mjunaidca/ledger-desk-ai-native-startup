@@ -7,6 +7,7 @@ import { WORKER_ROLE_SQL } from "../../src/db/records-connection";
 import { postgresCaseFile } from "../../src/ssor/postgres-case-file";
 import { factsFrom } from "../../src/operations/ours";
 import { answerFor, monthsFrom, OWN_STOPS, signals } from "../../src/operations/late-months";
+import { monthJobId } from "../../src/usage/usage";
 import { fillEveryTable } from "../native/fill-every-table";
 import { freshLedger } from "../native/harness.mjs";
 
@@ -102,8 +103,12 @@ it("a stopped month's case text never leaves the database: only which of our own
       db.records.tx(firmId, (query: (t: string, p?: unknown[]) => Promise<Row[]>) => use(async (t, p) => { const rows = await query(t, p); handed.push(...rows); return rows; }))) as typeof db.records.tx;
     const got = await signals(monthsFrom({ tx, firmIds: async () => ["xt-customer-a", "xt-customer-b"] }, () => Date.now()));
     expect(got.map((s) => `${s.state}/${s.why}`)).toEqual(["stopped/budget", "stopped/other"]);
-    expect(handed.length).toBeGreaterThanOrEqual(4);
-    expect(JSON.stringify(handed)).not.toMatch(/dana|4,812|9,999|fuel|bank said/i);
+    // Exactly these four columns, whatever the tables hold: no client, month, Workflow, firm or word of anyone's.
+    expect(handed).toHaveLength(2);
+    for (const row of handed) expect(Object.keys(row as Row).sort()).toEqual(["job", "moved", "say", "state"]);
+    expect(JSON.stringify(handed)).not.toMatch(/dana|4,812|9,999|fuel|bank said|private|xt-|2026-11/i);
+    // The database works out the same job number that the runbook and our own code use.
+    expect(got[0]!.item.split("/")[0]).toBe(await monthJobId({ firmId: "xt-customer-a", clientId: "private-client", month: "2026-11" }));
   } finally {
     await db.close();
   }
@@ -126,5 +131,4 @@ it("whether a firm is our own is read from its own records: the owner's mark and
     await db.close();
   }
 }, 120_000);
-// Assumed by Claude: the support worker opens no database. The late month worker's code reads the months of every firm, as the
-// status page does, and passes on only what the second test shows.
+// Assumed by Claude: the support worker opens no database. The late month worker is handed four columns about a stuck month of any firm, and the third test holds them.

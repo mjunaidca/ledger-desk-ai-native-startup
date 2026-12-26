@@ -374,8 +374,9 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
 
   /** The last answer of ours(). False until it was asked, so the platform knows no worker of ours before that. */
   private oursNow = false;
-  /** Is this firm really our own? Asked before every use of the desk. The setting alone never opens it (src/operations/ours.ts). */
-  private async ours(): Promise<Ours> {
+  /** Is this firm really our own? Asked before every use of the desk. The setting alone never opens it (src/operations/ours.ts).
+   *  With `late`, a yes of the last day counts while the check can't be made: only so that reminders go on. Nobody sees the desk on it. */
+  private async ours(late = false): Promise<Ours> {
     const [firmId, kv] = [this.firmId(), this.ctx.storage.kv];
     if (!isOurFirm(this.env, firmId)) return (this.oursNow = false), { ok: false, why: "no_setting" };
     let r: Ours;
@@ -384,8 +385,8 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
       if (r.ok) kv.put("operations:ours", this.now());
       else kv.delete("operations:ours");
     } catch {
-      // The database or the store is down. A firm that passed the check in the last day stays ours, so reminders go on.
-      r = this.now() - (kv.get<number>("operations:ours") ?? -Infinity) < 24 * 60 * 60_000 ? { ok: true } : { ok: false, why: "not_checked" };
+      // The database or the store is down.
+      r = late && this.now() - (kv.get<number>("operations:ours") ?? -Infinity) < 24 * 60 * 60_000 ? { ok: true } : { ok: false, why: "not_checked" };
     }
     this.oursNow = r.ok;
     return r;
@@ -403,14 +404,14 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
       await sql.close();
     }
   }
-  /** For the page and the daily check. */
-  async operationOurs(firmId: string): Promise<Ours> {
+  /** For the page, and with `late` for the scheduled check. */
+  async operationOurs(firmId: string, late = false): Promise<Ours> {
     this.own(firmId);
-    return this.ours();
+    return this.ours(late);
   }
-  private async openDesk(firmId: string): Promise<OperationsDesk> {
+  private async openDesk(firmId: string, late = false): Promise<OperationsDesk> {
     this.own(firmId);
-    if (!(await this.ours()).ok) throw new Error("This firm has no company workers.");
+    if (!(await this.ours(late)).ok) throw new Error("This firm has no company workers.");
     return this.desk(firmId);
   }
   /** Only through openDesk. */
@@ -434,8 +435,8 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
     return d.allow;
   }
   /** Runs one thing at the desk, and wakes this object when the next deadline comes, also when that one thing failed. */
-  private async atOperations<T>(firmId: string, use: (desk: OperationsDesk) => T | Promise<T>): Promise<T> {
-    const desk = await this.openDesk(firmId);
+  private async atOperations<T>(firmId: string, use: (desk: OperationsDesk) => T | Promise<T>, late = false): Promise<T> {
+    const desk = await this.openDesk(firmId, late);
     try {
       return await use(desk);
     } finally {
@@ -469,7 +470,7 @@ export class FirmCoordinator extends DurableObject<Env> implements Coordinator {
   }
   /** Only our own firm's object ever sets an alarm. One that is no longer ours stops waking itself. */
   override async alarm(): Promise<void> {
-    if ((await this.ours()).ok) await this.atOperations(this.firmId(), (desk) => runDesk(this.env, desk, { firmId: this.firmId(), now: () => this.now(), spend: this }));
+    if ((await this.ours(true)).ok) await this.atOperations(this.firmId(), (desk) => runDesk(this.env, desk, { firmId: this.firmId(), now: () => this.now(), spend: this }), true);
   }
   /** Whether the worker's month work is paused or retired in this firm. */
   private monthsPaused(): boolean {

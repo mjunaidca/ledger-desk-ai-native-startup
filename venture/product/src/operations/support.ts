@@ -2,10 +2,10 @@
 // by the founder's own list (venture/docs/operations/bug-triage.md). It files what can wait, and hands everything else to
 // the founder. It answers nobody: no action here writes to a firm or a stranger.
 import { z } from "zod";
-import { contactKey, PLACES_A_DAY } from "../support/contact";
+import { KEPT_DAYS, PLACES_A_DAY, type ReadMessage, type Said } from "../support/contact";
 import type { Clean } from "../privacy/clean";
 import type { OperationsDesk } from "./desk";
-import { NoCase, type Operation, type Registered } from "./contract";
+import { NoCase, NotAsked, type Operation, type Registered } from "./contract";
 
 export const SUPPORT: Operation = {
   worker: "support_sort",
@@ -20,6 +20,7 @@ export const SUPPORT: Operation = {
     cannot_sort: { to: "founder", minutes: 240, then: "assistant" },
   },
   urgent: ["severity_1"],
+  readBack: true,
   otherwise: { to: "founder", minutes: 60, then: "assistant" },
 };
 export const supportSort: Registered = {
@@ -68,18 +69,21 @@ export const sortAsks = (message: string): SortAsk => ({ system: SYSTEM, user: J
 
 export interface SupportDeps {
   now(): number;
-  bucket: Pick<R2Bucket, "get">;
+  read: ReadMessage;
   clean: Clean;
   /** Undefined while no model has passed this job's tests: then each message goes to the founder unsorted. */
   ask?: (item: string, ask: SortAsk) => Promise<string>;
 }
 /** A message is tried again at the next looks for this long. Then a person gets it as it is. */
 export const GIVE_UP_MS = 60 * 60_000;
-/** How far back a look goes, so that days without a look are caught up. */
-const DAYS_BACK = 7;
+const DAY = 24 * 60 * 60_000;
+/** How long one look may ask the model. */
+export const SORT_FOR_MS = 5 * 60_000;
+/** A look goes back past the last good one, so no message that was accepted falls out, however long nobody looked. */
+const daysBack = (last: number | null, now: number): number => (last === null ? KEPT_DAYS : Math.min(KEPT_DAYS, Math.max(7, Math.ceil((now - last) / DAY) + 1)));
 
 /** The worker's answer to one message, or null: not now, try at the next look. */
-export async function sortMessage(d: SupportDeps, item: string, kept: { at: string; message: string }): Promise<string | null> {
+export async function sortMessage(d: SupportDeps, item: string, kept: Said): Promise<string | null> {
   const sure = floor(kept.message);
   if (sure) return sure;
   if (!d.ask) return HAND("cannot_sort");
@@ -87,35 +91,55 @@ export async function sortMessage(d: SupportDeps, item: string, kept: { at: stri
     // Only the message goes to the model, never who sent it or how to reach them.
     const said = await d.clean("names_too", kept.message);
     if (said.ok) return await d.ask(item, sortAsks(said.text));
-  } catch {
-    // Below: the next look tries again.
+  } catch (e) {
+    // Nobody knows whether a model read it, or its answer was lost. It is not asked, or paid for, a second time.
+    if (!(e instanceof NotAsked)) return HAND("cannot_sort");
   }
   const age = d.now() - Date.parse(kept.at);
   return age < GIVE_UP_MS ? null : HAND("cannot_sort");
 }
 
 /** One look: every message not yet seen by the worker. Throws when the store can't be read, so the look doesn't count. */
-export async function lookAtSupport(d: SupportDeps, desk: Pick<OperationsDesk, "known" | "take" | "raise" | "mayWork">): Promise<void> {
+export async function lookAtSupport(d: SupportDeps, desk: Pick<OperationsDesk, "known" | "take" | "raise" | "mayWork" | "lastLook" | "askOnce" | "notAsked">): Promise<void> {
+  const began = d.now();
   // Asked before a message is read by the privacy check, and again right before the model: a paused worker asks nobody.
   const may = (item: string) => desk.mayWork(SUPPORT.worker, item);
-  const guarded: SupportDeps = d.ask ? { ...d, ask: async (item, ask) => { if (!may(item)) throw new Error("The worker may not work now, so no model was asked."); return d.ask!(item, ask); } } : d;
+  const ask: SupportDeps["ask"] = d.ask && (async (item, question) => {
+    if (!may(item)) throw new NotAsked("The worker may not work now, so no model was asked.");
+    // Claimed first: a stop after the model answered never pays for the same question again.
+    const turn = desk.askOnce(SUPPORT.worker, item);
+    if (turn === "busy") throw new NotAsked("Another look is asking about this right now.");
+    if (turn === "asked") throw new Error("A model was asked before, and its answer was not kept.");
+    try {
+      return await d.ask!(item, question);
+    } catch (e) {
+      if (e instanceof NotAsked) desk.notAsked(SUPPORT.worker, item);
+      throw e;
+    }
+  });
+  const guarded: SupportDeps = { now: d.now, read: d.read, clean: d.clean, ...(ask ? { ask } : {}) };
   let lost = 0;
-  for (let back = DAYS_BACK; back >= 0; back--) {
-    const day = new Date(d.now() - back * 86_400_000).toISOString().slice(0, 10);
+  const settle = async (item: string, said: Said | "unreadable", answer: string | null): Promise<void> => {
+    // Null while the worker may work means: not now, try at the next look. While it may not, a person gets it at once.
+    if (answer === null ? may(item) : (await desk.take(SUPPORT.worker, item, answer)).ok) return;
+    if (!(await desk.raise(SUPPORT.worker, item, said !== "unreadable" && floor(said.message) === HAND("severity_1") ? "severity_1" : undefined))) lost++;
+  };
+  // First everything our own code can decide, so that a message we know is serious never waits behind a model.
+  const rest: Array<[item: string, said: Said]> = [];
+  for (let back = daysBack(desk.lastLook(SUPPORT.worker), began); back >= 0; back--) {
+    const day = new Date(began - back * DAY).toISOString().slice(0, 10);
     for (let n = 1; n <= PLACES_A_DAY; n++) {
-      const key = contactKey(day, n);
-      const item = key.slice("support/".length, -".json".length);
+      const item = `${day}/${String(n).padStart(2, "0")}`;
       if (desk.known(SUPPORT.worker, item)) continue;
-      const found = await d.bucket.get(key);
-      if (!found) break;
-      const kept = (await found.json().catch(() => null)) as { at?: unknown; message?: unknown } | null;
-      const readable = typeof kept?.at === "string" && typeof kept.message === "string";
-      const answer = !may(item) ? null : readable ? await sortMessage(guarded, item, kept as { at: string; message: string }) : HAND("cannot_sort");
-      // Null while the worker may work means: not now, try at the next look. While it may not, a person gets it at once.
-      if (answer === null ? may(item) : (await desk.take(SUPPORT.worker, item, answer)).ok) continue;
-      if (!(await desk.raise(SUPPORT.worker, item, readable && floor(kept.message as string) === HAND("severity_1") ? "severity_1" : undefined))) lost++;
+      const said = await d.read(day, n);
+      if (!said) break;
+      if (said === "unreadable") await settle(item, said, HAND("cannot_sort"));
+      else if (floor(said.message)) await settle(item, said, floor(said.message));
+      else rest.push([item, said]);
     }
   }
+  // Then the model, for a fixed time. What it did not get to goes to the founder unsorted, in this same look.
+  for (const [item, said] of rest) await settle(item, said, !may(item) ? null : d.now() - began >= SORT_FOR_MS ? HAND("cannot_sort") : await sortMessage(guarded, item, said));
   if (lost) throw new NoCase(lost);
 }
 

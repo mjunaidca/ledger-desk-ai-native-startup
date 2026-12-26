@@ -25,4 +25,14 @@ it("with no store and no database, both looks fail and it is said, never passed 
   await runDesk({ ...env, EVIDENCE: undefined, RECORDS_DB: undefined } as unknown as Env, w.desk, { firmId: "us", now: () => START, spend });
   expect(w.sent[0]!.match(/IT HAS NEVER BEEN ABLE TO LOOK\./g)).toHaveLength(2);
 }, [...registered(env)], START, ["founder"]));
+it("a pile of support messages never holds up the late months: both look side by side", () => world(async (w) => {
+  const looked: string[] = [];
+  let let_go = () => {};
+  const looks = { support_sort: () => new Promise<void>((ok) => { let_go = ok; }), late_months: async () => void looked.push("months") };
+  const run = runDesk(env, w.desk, { firmId: "us", now: () => START, spend }, looks);
+  await new Promise((r) => setTimeout(r, 20));
+  const seen = [...looked];
+  let_go(); await run;
+  expect(seen).toEqual(["months"]);
+}, [...registered(env)], START, ["founder"]));
 // Assumed by Claude: none.

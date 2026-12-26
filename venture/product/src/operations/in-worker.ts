@@ -35,12 +35,12 @@ export function companyDesk(env: Env, firmId: string, d: Omit<DeskDeps, "workers
   });
 }
 
-/** Once a day (src/index.ts): says so when our own workers should be on and are not. */
+/** At every scheduled run (src/index.ts): says so, once a day, when our own workers should be on and are not. */
 export async function runCompanyCheck(env: Env, now: Date, f: typeof fetch = (input, init) => fetch(input, init)): Promise<void> {
   const [token, chat] = [env.TELEGRAM_BOT_TOKEN, env.BRIEF_TELEGRAM_CHAT];
   await tellIfOff(env, {
     now,
-    ask: (firmId) => (env.COORDINATOR.get(env.COORDINATOR.idFromName(`firm:${firmId}`)) as unknown as { operationOurs(f: string): Promise<Ours> }).operationOurs(firmId),
+    ask: (firmId) => (env.COORDINATOR.get(env.COORDINATOR.idFromName(`firm:${firmId}`)) as unknown as { operationOurs(f: string, late: boolean): Promise<Ours> }).operationOurs(firmId, true),
     ...(token && chat ? { send: toFounder(token, chat, f) } : {}),
   });
 }

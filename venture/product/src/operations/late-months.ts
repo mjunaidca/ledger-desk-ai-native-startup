@@ -5,10 +5,7 @@
 import { z } from "zod";
 import type { RecordsConnection } from "../db/records-connection";
 import { LATE_MS } from "../health/health";
-import type { CaseFile } from "../month/contract";
 import { ASKED_SAY, NOT_PREPARED_SAY } from "../month/prepare";
-import { postgresCaseFile } from "../ssor/postgres-case-file";
-import { monthJobId } from "../usage/usage";
 import { NoCase, type Operation, type Registered } from "./contract";
 import type { OperationsDesk } from "./desk";
 
@@ -59,42 +56,46 @@ export function answerFor(s: Signal): string {
   return JSON.stringify({ next: "act", action: "note_firms_own_stop", details: { why: s.why } });
 }
 
+/** All that the database hands over about one month that is not where it should be. */
+export interface Stuck {
+  /** The job number the runbook works with. */
+  job: string;
+  state: "outcome_unknown" | "stopped" | "starting" | "started";
+  /** When the month came to that state, in milliseconds. */
+  movedAt: number;
+  /** Which of our own sentences the reason of its last stop begins with, by its place in the list, or null. Never the reason itself. */
+  say: number | null;
+}
 export interface MonthsDeps {
   now(): number;
   firmIds(): Promise<string[]>;
-  caseFile: Pick<CaseFile, "monthsToCheck">;
-  /** Which of `says` the reason of the month's last stop begins with, by its place in the list, or null. Never the reason itself. */
-  stopSays(firmId: string, matterId: string, says: readonly string[]): Promise<number | null>;
+  stuck(firmId: string, says: readonly string[]): Promise<Stuck[]>;
 }
-/** The database compares the words and answers with a number, so no case text ever comes to the worker. */
-const stopSaysIn = (records: Pick<RecordsConnection, "tx">): MonthsDeps["stopSays"] => (firmId, matterId, says) =>
-  records.tx(firmId, async (q) => {
-    const r = await q(
-      `SELECT (SELECT min(s.i) FROM unnest($2::text[]) WITH ORDINALITY AS s(say, i) WHERE starts_with(r.body->>'reason', s.say)) AS i
-       FROM case_records r WHERE r.matter_id = $1 AND r.body->>'action' = 'stopped' ORDER BY r.seq DESC LIMIT 1`,
-      [matterId, says],
-    );
-    return r[0]?.i ? Number(r[0].i) - 1 : null;
-  });
+/** The job number is worked out in the database, as monthJobId (src/usage/usage.ts) does, and the reason is compared there.
+ *  So no client, month, Workflow or case text ever comes to the worker. A test on a real Postgres holds these four columns. */
+const stuckIn = (records: Pick<RecordsConnection, "tx">): MonthsDeps["stuck"] => (firmId, says) =>
+  records.tx(firmId, async (q) =>
+    (await q(
+      `SELECT 'month-' || left(encode(sha256(convert_to('ledger-desk/month-job/' || m.workflow_id, 'UTF8')), 'hex'), 32) AS job, s.state, floor(extract(epoch FROM coalesce(t.at, m.started_at)) * 1000)::text AS moved,
+         CASE WHEN s.state = 'stopped' THEN (SELECT (SELECT min(x.i) FROM unnest($2::text[]) WITH ORDINALITY AS x(say, i) WHERE starts_with(r.body->>'reason', x.say))
+           FROM case_records r WHERE r.matter_id = m.matter_id AND r.body->>'action' = 'stopped' ORDER BY r.seq DESC LIMIT 1) END AS say
+       FROM matters m LEFT JOIN LATERAL (SELECT to_state, at FROM matter_transitions WHERE matter_id = m.matter_id ORDER BY step DESC LIMIT 1) t ON true
+       CROSS JOIN LATERAL (SELECT coalesce(t.to_state, m.state) AS state) s
+       WHERE m.firm_id = $1 AND s.state IN ('outcome_unknown', 'stopped', 'starting', 'started') ORDER BY m.started_at, m.matter_id`,
+      [firmId, says],
+    )).map((r) => ({ job: String(r.job), state: r.state as Stuck["state"], movedAt: Number(r.moved), say: r.say ? Number(r.say) - 1 : null })));
 /** Our own sentences, and what the worker is told when a reason begins with one. */
 const SAYS: ReadonlyArray<[string, Signal["why"]]> = [...WHY.map((w): [string, Signal["why"]] => [OWN_STOPS[w], w]), [NOT_PREPARED_SAY, "not_prepared"], [ASKED_SAY, "not_prepared"]];
 /** What the worker reads with, from a real database. */
-export const monthsFrom = (records: Pick<RecordsConnection, "tx" | "firmIds">, now: () => number): MonthsDeps => ({ now, firmIds: () => records.firmIds(), caseFile: postgresCaseFile(records), stopSays: stopSaysIn(records) });
+export const monthsFrom = (records: Pick<RecordsConnection, "tx" | "firmIds">, now: () => number): MonthsDeps => ({ now, firmIds: () => records.firmIds(), stuck: stuckIn(records) });
 /** The stuck months of every firm, as far as our worker may know them. */
 export async function signals(d: MonthsDeps): Promise<Signal[]> {
   const out: Signal[] = [];
   for (const firmId of await d.firmIds()) {
-    // Asked from now on, so only months that are not over come back.
-    for (const { matter: m, movedAt } of await d.caseFile.monthsToCheck(firmId, new Date(d.now()).toISOString())) {
-      const age = d.now() - Date.parse(movedAt);
-      const state = m.state === "outcome_unknown" ? "unknown" : m.state === "stopped" && age < NEWS_MS ? "stopped" : (m.state === "starting" || m.state === "started") && age >= LATE_MS ? "late" : null;
-      if (!state) continue;
-      let why: Signal["why"] = "other";
-      if (state === "stopped") {
-        const i = await d.stopSays(firmId, m.id, SAYS.map(([say]) => say));
-        why = i === null ? "other" : SAYS[i]![1];
-      }
-      out.push({ item: `${await monthJobId({ firmId, clientId: m.clientId, month: m.month })}/${state}/${Date.parse(movedAt)}`, state, why });
+    for (const m of await d.stuck(firmId, SAYS.map(([say]) => say))) {
+      const age = d.now() - m.movedAt;
+      const state = m.state === "outcome_unknown" ? "unknown" : m.state === "stopped" ? (age < NEWS_MS ? "stopped" : null) : age >= LATE_MS ? "late" : null;
+      if (state) out.push({ item: `${m.job}/${state}/${m.movedAt}`, state, why: state === "stopped" && m.say !== null ? SAYS[m.say]![1] : "other" });
     }
   }
   return out;

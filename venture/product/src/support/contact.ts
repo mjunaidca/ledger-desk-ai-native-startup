@@ -1,14 +1,26 @@
 // Step 40: the contact form on the public support page. A stranger sends it without signing in, so it asks no model,
 // touches no firm's data and does only one thing: keeps the message in our private bucket for the founder to read
 // (scripts/support-inbox.mjs). Each day has a fixed number of places, taken one by one, so nobody can fill the store.
-// The bucket's own rule deletes messages after 90 days (docs/deploy.md).
+// The bucket's own rule deletes messages after KEPT_DAYS days (docs/deploy.md).
 export const CONTACT_PATH = "/contact";
 export const PLACES_A_DAY = 50;
+export const KEPT_DAYS = 90;
 const MOST = { reply: 200, firm: 200, message: 4000 };
 const MOST_BYTES = 20_000;
 
 export const contactKey = (day: string, n: number) => `support/${day}/${String(n).padStart(2, "0")}.json`;
 type Store = Pick<R2Bucket, "put">;
+
+/** One message as our support worker may see it: when it came and what it says. Never who sent it, or their firm. */
+export interface Said { at: string; message: string }
+export type ReadMessage = (day: string, n: number) => Promise<Said | "unreadable" | null>;
+/** The one way for the support worker to read a message. The rest of what was kept stays in here. */
+export const messagesIn = (store: Pick<R2Bucket, "get">): ReadMessage => async (day, n) => {
+  const found = await store.get(contactKey(day, n));
+  if (!found) return null;
+  const kept = (await found.json().catch(() => null)) as { at?: unknown; message?: unknown } | null;
+  return typeof kept?.at === "string" && typeof kept.message === "string" ? { at: kept.at, message: kept.message } : "unreadable";
+};
 
 const page = (status: number, title: string, words: string) =>
   new Response(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title} | Ledger Desk</title><link rel="stylesheet" href="/public-pages.css"></head><body><main><h1>${title}</h1><p>${words}</p><p><a href="/support">Back to support</a></p></main></body></html>`, {
