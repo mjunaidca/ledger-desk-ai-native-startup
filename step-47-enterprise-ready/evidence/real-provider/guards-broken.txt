@@ -1,0 +1,39 @@
+Two guards of src/auth/sso.ts taken out, one at a time, on a throwaway copy. 26 December 2026, UTC. The code was put back after each.
+
+== 1. The check that the email is in the firm's own domain, taken out
+ ✓ a real Keycloak, oidc > each firm's invited person comes in through their own provider, to their own firm, with the role the firm gave 2863ms
+ ✓ a real Keycloak, oidc > firm A's user is refused by firm B: Keycloak's true answer for Alder, brought to Birch's address, opens nothing 2433ms
+ × a real Keycloak, oidc > firm A's provider can't name firm B's person, even when Keycloak signs it 2322ms
+ ✓ a real Keycloak, oidc > firm A's user has no way in at firm B's own Keycloak, and a wrong password gets no answer 2350ms
+ ✓ a real Keycloak, oidc > someone the provider knows and the firm did not invite is not let in 2315ms
+ ↓ a real Keycloak, oidc > an answer changed after Keycloak signed it is refused
+ ✓ a real Keycloak, saml > each firm's invited person comes in through their own provider, to their own firm, with the role the firm gave 2451ms
+ ✓ a real Keycloak, saml > firm A's user is refused by firm B: Keycloak's true answer for Alder, brought to Birch's address, opens nothing 2116ms
+ × a real Keycloak, saml > firm A's provider can't name firm B's person, even when Keycloak signs it 2562ms
+ ✓ a real Keycloak, saml > firm A's user has no way in at firm B's own Keycloak, and a wrong password gets no answer 2122ms
+ ✓ a real Keycloak, saml > someone the provider knows and the firm did not invite is not let in 2058ms
+ ✓ a real Keycloak, saml > an answer changed after Keycloak signed it is refused 2118ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  2 failed | 9 passed | 1 skipped (12)
+   Start at  11:18:10
+   Duration  27.01s (transform 179ms, setup 0ms, import 644ms, tests 25.71s, environment 0ms)
+
+== 2. Someone the firm did not invite is let through instead of NOT_IN_FIRM
+ ✓ a real Keycloak, oidc > each firm's invited person comes in through their own provider, to their own firm, with the role the firm gave 2683ms
+ ✓ a real Keycloak, oidc > firm A's user is refused by firm B: Keycloak's true answer for Alder, brought to Birch's address, opens nothing 2036ms
+ ✓ a real Keycloak, oidc > firm A's provider can't name firm B's person, even when Keycloak signs it 2140ms
+ ✓ a real Keycloak, oidc > firm A's user has no way in at firm B's own Keycloak, and a wrong password gets no answer 2461ms
+ × a real Keycloak, oidc > someone the provider knows and the firm did not invite is not let in 2212ms
+ ↓ a real Keycloak, oidc > an answer changed after Keycloak signed it is refused
+ ✓ a real Keycloak, saml > each firm's invited person comes in through their own provider, to their own firm, with the role the firm gave 2862ms
+ ✓ a real Keycloak, saml > firm A's user is refused by firm B: Keycloak's true answer for Alder, brought to Birch's address, opens nothing 2431ms
+ ✓ a real Keycloak, saml > firm A's provider can't name firm B's person, even when Keycloak signs it 2093ms
+ ✓ a real Keycloak, saml > firm A's user has no way in at firm B's own Keycloak, and a wrong password gets no answer 2556ms
+ × a real Keycloak, saml > someone the provider knows and the firm did not invite is not let in 2380ms
+ ✓ a real Keycloak, saml > an answer changed after Keycloak signed it is refused 2206ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  2 failed | 9 passed | 1 skipped (12)
+   Start at  11:18:38
+   Duration  27.38s (transform 192ms, setup 0ms, import 659ms, tests 26.07s, environment 0ms)

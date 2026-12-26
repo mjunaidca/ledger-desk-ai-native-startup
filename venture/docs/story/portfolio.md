@@ -28,7 +28,7 @@
 | Directory listing in Claude or ChatGPT | Not submitted yet. The [listing text](../listing/claude/listing.md) is ready to check |
 | Reference | None. The chartered accountant who approved the rules could be one, by role only and with written permission. Nobody has asked |
 | Panaversity founder certification (PCSF-F) | Not taken yet |
-| Published writing | None found in the repository. Two articles are [drafted](../gtm/content/01-open-items.md) (draft) and not published |
+| Published writing | None found in the repository. Two articles are [drafted](../gtm/content/01-open-items.md) and not published |
 | Recorded defences | Six are [linked](../../../defences-owed.md), planned and reviewed by the founder and presented by Claude. The seventh is not due yet |
 
 ## Assumed by Claude

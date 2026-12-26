@@ -83,7 +83,7 @@ Claude has given no grade yet. It comes after my recording and the test on the f
 | 7 | The gate left out the extra price and the mix of files | **Fixed** |
 | 8 | The speed test would accept a failed board | **Fixed,** and run again on the joined code: the same counts. Asked for a client that isn't theirs, it now fails |
 | | The sealed file, line 3 | **Not changed.** Codex gave no reason, because it was asked not to describe the file |
-| | One shared test that every path uses the door, and a drill that switches to a second model | **Not done.** Both are new work, not corrections. The five tests page says so |
+| | One shared test that every path uses the door, and a drill that switches to a second model | **The first half was done on 26 December.** While the product's whole test suites ran, every call to a client's books was watched. From the product's own code, every one that could be traced was asked for by the door, and one could not be traced ([what was watched, and what it can't show](evidence/door-paths/README.md)). The drill that switches to a second model is **not done** |
 
 ## Tenant isolation
 
@@ -104,6 +104,7 @@ Talk to people I know in the first week, and send fewer cold emails.
 
 - The step's file names follow its README.
 - The founder's route is "On my own", as in earlier notes.
+- Watching the tests counts as "one shared test that every path uses the door" for the paths the tests walk, and not for others.
 
 ## Reflection
 

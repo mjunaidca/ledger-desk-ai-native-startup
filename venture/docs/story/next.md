@@ -24,19 +24,19 @@
 | **Neon** (Databricks startup programme) | Up to $1,000 of database credits for 12 months | Our database is Neon. It accepts self-funded companies with an early product | Our Neon bill is $0 today, so the credits would save nothing yet | [Startups](https://neon.com/startups) |
 | **OpenAI for startups** | Credits through an investor, a newsletter and build sessions | We also work inside ChatGPT | Credits need a code from an investor | [Startups](https://openai.com/business/why-openai/startups/) |
 
-Credits don't solve our main problem. From 1 to 23 December the bills were [$18.87](../unit-economics.md): $13.87 for the AI and $5.00 for Cloudflare. The month was not over. What we lack is a customer, and money for a lawyer and a company: the [plan](../finance/plan.md) (draft) assumes $500 for each, and holds neither. No programme here says it pays for either.
+Credits don't solve our main problem. From 1 to 23 December the bills were [$18.87](../unit-economics.md): $13.87 for the AI and $5.00 for Cloudflare. The month was not over. What we lack is a customer, and money for a lawyer and a company: the [plan](../finance/plan.md) assumes $500 for each, and holds neither. No programme here says it pays for either.
 
 ## C. Partners and customers
 
 | Option | What it would give | Why it could fit | What stands in the way |
 | --- | --- | --- | --- |
-| **An accounting firm in Pakistan** as first partner | A real reviewer, real criticism, perhaps the first case study | It is [first in the current order](../gtm/segments.md) (draft), and all five talks came through people the founder knows | Friends are polite. It is not settled how a firm there would pay |
+| **An accounting firm in Pakistan** as first partner | A real reviewer, real criticism, perhaps the first case study | It is [first in the current order](../gtm/segments.md), and all five talks came through people the founder knows | Friends are polite. It is not settled how a firm there would pay |
 | **The chartered accountant who approved the rules**, in a bigger role | A second person who knows the work, and a way into firms | Already knows the rules | Unpaid today, with no agreement. Equity needs a lawyer |
 | **A US accounting practice** | A test of the market we priced for | It is second in the current order | We wrote to 15 and none replied. Needs a business address and a lawyer's review first |
 
 ## D. Investors
 
-No investor is listed. The [current plan](../finance/raising.md) (draft) raises no money until three firms have each paid for a second month. [Antler](https://www.antler.co/pitch) backs founders from the idea stage, but its page lists no city in Pakistan.
+No investor is listed. The [current plan](../finance/raising.md) raises no money until three firms have each paid for a second month. [Antler](https://www.antler.co/pitch) backs founders from the idea stage, but its page lists no city in Pakistan.
 
 ## E. The founder's own path
 

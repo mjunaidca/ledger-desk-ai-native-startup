@@ -13,7 +13,9 @@
 
 ## What is live, 26 December 2026
 
-The step's code is on production since 05:20 UTC (10:20 AM in Pakistan): commit `e6e1fa42`, version `def18ec2`. Its [build stamp](https://ledger-desk-prod.mr-junaid-ca.workers.dev/build.txt) starts `43ce95f0`, and staging shows the same one. After the deploy the cross-tenant suite held on all 84 checks ([record](../step-46-the-company-runs-on-workers/evidence/release/README.md)).
+The step's code went to production at 05:20 UTC (10:20 AM in Pakistan), with commit `e6e1fa42`, version `def18ec2`. After that deploy the cross-tenant suite held on all 84 checks ([record](../step-46-the-company-runs-on-workers/evidence/release/README.md)).
+
+Since 10:46 UTC the same day production runs step 47's release, which holds this step's code: commit `510d970c`, version `eed0394b`. Its [build stamp](https://ledger-desk-prod.mr-junaid-ca.workers.dev/build.txt) starts `e2b036c3`. The 84 checks passed on that version too ([record](../step-51-capstone-demo-day/evidence/production-cross-tenant-eed0394b.txt)). The table below was written before that release, and the switches were not read again for this page.
 
 | Part | On production |
 | --- | --- |
@@ -244,7 +246,7 @@ What it costs, and what it does not cover:
 10. Look at how Intuit writes a voided line, then decide what an empty amount in the ledger report means. Today it counts as zero, and only a report that no longer balances is refused.
 11. Close the moment between our last look at a booked entry and the sending of its correction. Someone could change it in QuickBooks in between.
 
-**Before this step is released**, one new part must be run on the database: `venture/product/src/dsor/one-firm.sql`, by the usual set-up script. It adds one table and changes no old one.
+*(26 December 2026: the step is released. This is what had to come first.)* **Before this step is released**, one new part must be run on the database: `venture/product/src/dsor/one-firm.sql`, by the usual set-up script. It adds one table and changes no old one.
 
 ## The interview (mine)
 

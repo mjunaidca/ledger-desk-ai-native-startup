@@ -27,8 +27,8 @@ My first draft: "When we have first part of self improvement platform live."
 - **The month screen never got the suggestion at first.** Claude wired it into the words only, so the screen's own data said there was none, and the tests read only the words. Found on 25 December in the third run's saved answer. Fixed in step 44, and the suggestion was on the screen in my own try-out.
 - **Fixed and on production since step 44's release:** a supplier's name that a bank shortens is now read as the same supplier. The value test found that fault.
 - **Also on production since then:** [version 2](../venture/product/docs/learning-rules.md) of my rules. One wrong answer by a reviewer no longer blocks a supplier's lesson for good; it may return after three newer months agree. The gain was 3 points where the mark asked for 4, so it counts as unclear; by month 9 it was 7 points.
-- Codex has not read the code since its fixes.
-- The live privacy page doesn't mention learning. Step 44 adds it to the notice in Git, which has not been published. That must happen before a real firm's first month.
+- Codex read the code again on 26 December and found three points in it, [listed under the grades](#self-grade-against-the-rubric).
+- **The live privacy page tells about learning** ([the page](https://ledger-desk-prod.mr-junaid-ca.workers.dev/privacy), opened 26 December 2026). On 25 December it did not yet.
 - Decided with step 44: a firm that leaves gets a copy of its approved lessons, and a lesson that comes back needs one reviewer's yes.
 - **Left after step 44:** counting is built as a tool for the AI, and I decided to leave it off, unmeasured. The reviewer's page can't correct a test case when a supplier moves account, so such a supplier's new lesson is never offered. Codex named three more points in step 44's releases that must be fixed before a real firm's numbers are set on production ([step 44's notes](../step-44-releases-and-typed-tools/NOTES.md)).
 
@@ -78,7 +78,7 @@ Missed: questions 3, 4 and 10, all Domain 4, Building Universal AI Applications 
 
 **The order, plainly.** The step wants `learning-rules.md` in Git before the first dream. That did not happen: a model trial and two early runs came first, while the rules were only staged. I then committed the rules (`d8f1e9f`, text unchanged) and a fresh run followed. The fresh run does not undo the first order. The true order is in `evidence/README.md`.
 
-**This is run 5, the one that counts.** It ran once, on commit `8525681`, after the fixes that followed Codex's review. Runs 3 and 4 gave the same results on earlier code. Run 5 also checks that each firm finds its own approved lessons, and all six were found.
+**This is run 5, the one that counts.** It ran once, on commit `8525681`, after the fixes that followed Codex's review. Runs 3 and 4 gave the same results on earlier code. Run 5 also checks that each firm finds its own approved lessons, and all six were found. **The code changed after it, so on 26 December its recorded answers were played again on today's code,** with no model called: the same six passed, the same one was refused, and nothing crossed ([the replay](evidence/replay-26-dec/README.md)). The judge never read the longer lessons that today's code makes.
 
 **Run 5** (Haiku proposes, Sonnet judges, $0.0123 for both firms)
 
@@ -177,11 +177,17 @@ Assumed by Claude for this part: a figure the notes call "about" is kept as writ
 | Builds what the step asks | 1.5 of 2 | The whole path works, with step 44's page to approve a lesson and the suggestion on the month screen. No draft goes to the expert |
 | Tested and measured | 2 of 2 | 2,949 tests, 65 broken guards noticed, and a value test with its marks set first, whose failures are kept |
 | Honest reasoning | 0.5 of 1 | The failures are stated. The rules came after the first dream, and the main decision was Claude's suggestion first |
-| Safety, isolation, privacy and spend | 1.5 of 2 | No leak found in two reviews. $0.158 for this step's learning runs, $1.23 for the value test and $1.54 for three connector checks on 25 December. The live privacy page doesn't mention learning |
+| Safety, isolation, privacy and spend | 1.5 of 2 | No leak found in two reviews. $0.158 for this step's learning runs, $1.23 for the value test and $1.54 for three connector checks on 25 December. When this was graded, the live privacy page didn't mention learning; it does now |
 | Notes in my own words | 0.5 of 1 | My lines are in, picked from options and not written from nothing |
 | **Total** | **7.5 of 10** | **Just above the pass mark of 7** |
 
-Codex gave 5 of 10 on the code before its fixes. It has not graded it since.
+Codex gave 5 of 10 on the code before its fixes. On 26 December it graded the step again, on commit `e76f8b1`: **7 of 10, no automatic fail.** That was before the replay above.
+
+**Known and not repaired, from Codex's reading of 26 December.** Claude looked at each in the code. None can happen on production today, because no firm there has learning switched on. They wait for the next normal release, and must be repaired before a first firm learns:
+
+1. **A "no" can get lost.** When two checks of one lesson save at the same moment, only the first is kept. If the privacy filter's "no" is the second, it is dropped, and the lesson keeps its pass until the filter looks again (`venture/product/src/learning/gate.ts`).
+2. **One approval can pay twice.** Two approvals of one lesson at the same moment can both ask the embeddings model before either is saved. The lesson is still saved once; the small charge is made twice (`venture/product/src/learning/approve.ts`).
+3. **A test case can look new when it isn't.** A line that differs from one the lesson came from only by a reference number counts as never seen (`venture/product/src/learning/gate.ts`).
 
 ## What I would do differently
 
@@ -230,5 +236,7 @@ Codex gave 5 of 10 on the code before its fixes. It has not graded it since.
 
 - The letters in "quiz for 43" are my answers to this step's ten practice questions, given before I opened the key.
 - The nightly run's figures are the release session's report of the production log.
-- The grade is Claude's. Codex has not graded the value test, the fixes or the staging showing.
+- The grade is Claude's, from before Codex's second one.
 - The staging showing is the Mac session's report and its saved files. Claude read the files here and did not repeat the run.
+- Codex's report of 26 December is kept outside Git, so its grade and three points are written here in Claude's words.
+- "None can happen on production today" rests on step 44's release: no learning numbers are set there. The live settings were not looked at.

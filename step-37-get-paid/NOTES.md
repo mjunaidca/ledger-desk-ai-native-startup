@@ -76,7 +76,7 @@ Assumed by Claude for this part: a figure the notes call "about" is kept as writ
 | Builds what the step asks, 2 | 1.5 | Every part of the checklist is there. Billing is switched off on staging and production, and Stripe's own messages have not reached us yet |
 | Tested and measured, 2 | 2 | Every test passes, 26 of 26 broken guards noticed, the whole flow run and timed |
 | Honest reasoning, 1 | 1 | My first pick, Claude's argument and my change are in the decision log, with "not given" where I gave no reason |
-| Safety, isolation, privacy, spend, 2 | 1.5 | Test keys only, no card details touch us, one firm's use never reaches another's bill. Not every way in is tested with an unpaid firm, and a wrong but well-formed key still lets months start |
+| Safety, isolation, privacy, spend, 2 | 1.5 | Test keys only, no card details touch us, one firm's use never reaches another's bill. Not every way in is tested with an unpaid firm *(since step 40 it is, see [the note of 26 December](#added-on-26-december-2026))*, and a wrong but well-formed key still lets months start |
 | NOTES in my own words, 1 | 0.5 | My first pick and its reason are my words; the rest are picks from Claude's options, and my fears came after the build |
 | **Total** | **7.5** | A pass at 7 |
 
@@ -129,6 +129,12 @@ From files already in the repository. The lines above are as they were on 23 Dec
 - **Payments evidence:** [`venture/evidence/payments/`](../venture/evidence/payments/README.md) now exists. It holds no invoice, because no customer has paid and no firm has agreed to a price. It lists the test payments of 23 December 2026, each labelled as a test.
 - **Stripe's own message:** still not tried. The steps for the Mac are written in [`evidence/webhook/`](evidence/webhook/README.md), with a script that takes each of Stripe's two test secrets from the clipboard into a git-ignored file and refuses a live key. The script's test passes 13 of 13 and fails when each of four guards is taken out ([`guards-broken.txt`](evidence/webhook/guards-broken.txt)). It has not been run on a Mac.
 - **Stripe's own message, 25 December 2026:** tried, on staging in test mode, six deliveries in all ([record](evidence/webhook/stripe-own-message-2026-12-25.txt), [Stripe's list of the deliveries](evidence/webhook/stripe-deliveries-2026-12-25.jpg)). The line above is kept as it stood before.
+
+## Added on 26 December 2026
+
+- **Every way in is now tested with an unpaid firm.** Step 40 added the tests, and they were run again today: 43 of 43 billing tests pass on commit `e76f8b1` ([output](evidence/billing-tests-2026-12-26.txt)). One test calls every tool an AI app has, ten rounds, for a firm that hasn't paid: no month starts and nothing is drafted. Another reads the code and fails when a month could start anywhere but in the one place that holds the paid check. The website, the API, the AI apps, the chat and the schedule all go through that place.
+- **Still open: a wrong but well-formed Stripe key lets months start.** No bill can be made until the key is right; the daily run fails and says so in the log, and the months are billed afterwards. It can't happen today, because billing is off on staging and on production. The repair changes the product, so it waits for the next normal release, before billing is switched on.
+- The grade above is not changed.
 
 ## Assumed by Claude
 

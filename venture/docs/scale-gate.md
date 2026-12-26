@@ -12,8 +12,6 @@
 
 This table is Claude's reading, which the step asks for. It isn't the decision. A gate passes on honesty, so "go back" or "park" can pass as well as "go on".
 
-"(draft)" marks a link to a step that is not merged or approved yet.
-
 ## 1. The company runs without its founder
 
 | For | Against |
@@ -21,7 +19,7 @@ This table is Claude's reading, which the step asks for. It isn't the decision. 
 | Cadence, spec template and bug triage are written ([cadence](operations/cadence.md), [triage](operations/bug-triage.md)) | Used for hours, not weeks. No real report has met the triage ([launch gate](launch-gate.md)) |
 | A weekly brief is built and on staging since 24 December ([release](../../step-42-the-founder-operating-system/evidence/staging/release.txt)) | It has sent itself once, about made-up firms, and Telegram accepted it. Nobody recorded reading it ([record](../../step-42-the-founder-operating-system/evidence/staging/first-scheduled-run.txt)). Production's first is due on 28 December ([deploy page](../product/docs/deploy.md)) |
 | Two weeks of the founder's work are sorted into what only they can do and what a worker could ([audit](operations/founder-audit.md)) | Rebuilt from records, not a log kept at the time |
-| Two workers for our own company, for support messages and for late months, are **on in production since 26 December** ([release](../../step-46-the-company-runs-on-workers/evidence/release/README.md)). A made-up serious message became a case after about 28 minutes, and a made-up small one was filed ([record](../../step-46-the-company-runs-on-workers/evidence/production/README.md)) | Tried with made-up messages only. Claude sent them and closed the case at the founder's keyboard, so the founder has not yet answered one there. Telegram accepted the alert; its arrival on the phone was not seen |
+| Two workers for our own company, for support messages and for late months, have been **on in production since 26 December** ([release](../../step-46-the-company-runs-on-workers/evidence/release/README.md)). A made-up serious message became a case after about 28 minutes, and a made-up small one was filed ([record](../../step-46-the-company-runs-on-workers/evidence/production/README.md)) | Tried with made-up messages only. Claude sent them and closed the case at the founder's keyboard, so the founder has not yet answered one there. Telegram accepted the alert; its arrival on the phone was not seen |
 | A five-day simulation lost no message ([log](../../step-46-the-company-runs-on-workers/evidence/five-day-simulation.md)) | **The real week has not happened.** It is planned for 11 to 15 January 2027 ([week away](operations/week-away.md)). The second person is an AI, which can remind and pause but not approve, so its own page says the week can't show that the company ran without the founder |
 | | Every release and every severe fault still needs the founder. No second person has access ([incident drill](../product/docs/incident-drill.md)) |
 
@@ -40,11 +38,11 @@ This table is Claude's reading, which the step asks for. It isn't the decision. 
 | Number | Today | Source |
 | --- | --- | --- |
 | Price | $25 a signed client month up to 200 transactions, $37 above, and $0.25 for each transaction above 400. Nobody has paid it | [pricing](pricing.md) |
-| Contribution | **Not measured.** The estimate is $17.55 left of $25 (100 transactions), and $25.84 left of $37 (400 transactions) | [fleet and price](finance/fleet-and-price.md) (draft) |
+| Contribution | **Not measured.** The estimate is $17.55 left of $25 (100 transactions), and $25.84 left of $37 (400 transactions) | [fleet and price](finance/fleet-and-price.md) |
 | Cost to win a customer (CAC) | **None:** no customer has been won. 117 trades owners and 15 accounting practices were written to, and 0 replied | [funnel](funnel.md) |
 | Lifetime value (LTV) and payback | **None:** nobody has stayed, because nobody has started | [unit economics](unit-economics.md) |
 | AI cost of one month | $0.033 to $0.046, measured in rehearsals on small made-up books | [unit economics](unit-economics.md) |
-| Files needed to break even, on estimates, quotes and assumptions | 7 for the bills apart from the founder's $220 Claude plan, after a first firm starts; 17 with that plan, 33 with the expert paid too, 103 with the founder paid as well. It takes half the files to be small ($25) and half bigger ($37), and no firm has told us its mix | [fleet and price](finance/fleet-and-price.md) (draft) |
+| Files needed to break even, on estimates, quotes and assumptions | 7 for the bills apart from the founder's $220 Claude plan, after a first firm starts; 17 with that plan, 33 with the expert paid too, 103 with the founder paid as well. It takes half the files to be small ($25) and half bigger ($37), and no firm has told us its mix | [fleet and price](finance/fleet-and-price.md) |
 | Autonomy rate (work accepted without correction) | **No real rate, so no trend.** One reading on made-up jobs: 8 of the 10 decided that week | [report](../evidence/step-25/weekly-report-dev-2026-12-19-2.txt) |
 | Cost per job over time | **No trend.** Learning (step 43) and safe releases of what is learned (step 44) are built. On staging, one lesson the founder approved came back as the right suggestion, on made-up books. No firm on production learns, and no real job has used a lesson | [step 44's notes](../../step-44-releases-and-typed-tools/NOTES.md) |
 

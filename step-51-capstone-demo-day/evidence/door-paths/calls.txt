@@ -1,0 +1,240 @@
+Every different call to a client's books that the watch saw, 26 December 2026. Commit e76f8b1, made-up firms only, no AI model called.
+Each line: which books | what was asked of them | who asked | who asked the door ('-' when the door did not ask).
+Lines whose asker is a file of test/ are the tests' own: they set up books or look at them afterwards.
+
+## 1. The tests on a real Postgres (vitest.native.config.ts): 75 files and 1,280 tests passed, 1 file and 1 test skipped
+
+The product's own code: 40 different calls
+  fake | findByKey | src/dsor/door.ts | test/native/settle-as-system.node.ts
+  fake | ledgerLines | src/dsor/door.ts | not on the stack
+  fake | ledgerLines | src/dsor/door.ts | src/books/ask.ts
+  fake | ledgerLines | src/dsor/door.ts | src/draft/entry.ts
+  fake | ledgerLines | src/dsor/door.ts | src/mcp/server.ts
+  fake | ledgerLines | src/dsor/door.ts | src/prove/explain.ts
+  fake | ledgerLines | src/dsor/door.ts | test/mcp/server.test.ts
+  fake | ledgerLines | src/dsor/door.ts | test/native/settle-as-system.node.ts
+  fake | postEntry | src/dsor/door.ts | test/native/settle-as-system.node.ts
+  fake | trialBalance | src/dsor/door.ts | src/books/ask.ts
+  fake | trialBalance | src/dsor/door.ts | src/draft/entry.ts
+  fake | trialBalance | src/dsor/door.ts | src/draft/open.ts
+  fake | trialBalance | src/dsor/door.ts | src/prove/explain.ts
+  fake | trialBalance | src/dsor/door.ts | src/prove/prove.ts
+  fake | trialBalance | src/dsor/door.ts | src/tools/index.ts
+  fake | trialBalance | src/dsor/door.ts | test/native/adapter-choice.node.ts
+  native-postgres | ledgerLines | src/dsor/door.ts | not on the stack
+  native-postgres | ledgerLines | src/dsor/door.ts | src/draft/correct.ts
+  native-postgres | ledgerLines | src/dsor/door.ts | src/prepare/reclassify.ts
+  native-postgres | ledgerLines | src/dsor/door.ts | src/prove/explain.ts
+  native-postgres | ledgerLines | src/dsor/door.ts | test/native/adapter-choice.node.ts
+  native-postgres | ledgerLines | src/dsor/door.ts | test/native/batch-review.node.ts
+  native-postgres | ledgerLines | src/dsor/door.ts | test/native/board-lines.node.ts
+  native-postgres | ledgerLines | src/dsor/door.ts | test/native/board-trips.node.ts
+  native-postgres | ledgerLines | src/dsor/door.ts | test/native/duplicates.node.ts
+  native-postgres | ledgerLines | src/dsor/door.ts | test/native/last-look.node.ts
+  native-postgres | ledgerLines | src/dsor/door.ts | test/native/same-cost-race.node.ts
+  native-postgres | ledgerLines | src/dsor/door.ts | test/native/sample-client.node.ts
+  native-postgres | ledgerLines | src/dsor/door.ts | test/native/second-review.node.ts
+  native-postgres | postEntry | src/dsor/door.ts | not on the stack
+  native-postgres | postEntry | src/dsor/door.ts | test/native/adapter-choice.node.ts
+  native-postgres | postEntry | src/dsor/door.ts | test/native/duplicates.node.ts
+  native-postgres | postEntry | src/dsor/door.ts | test/native/sample-client.node.ts
+  native-postgres | postEntry | src/dsor/door.ts | test/native/second-review.node.ts
+  native-postgres | trialBalance | src/dsor/door.ts | src/draft/correct.ts
+  native-postgres | trialBalance | src/dsor/door.ts | src/prepare/reclassify.ts
+  native-postgres | trialBalance | src/dsor/door.ts | src/prove/explain.ts
+  native-postgres | trialBalance | src/dsor/door.ts | src/prove/prove.ts
+  native-postgres | trialBalance | src/dsor/door.ts | test/native/adapter-choice.node.ts
+  spreadsheet-export | ledgerLines | src/dsor/door.ts | test/native/second-review.node.ts
+
+The tests' own calls: 34 different calls
+  fake | findByKey | test/kit.ts | -
+  fake | ledgerLines | test/kit.ts | -
+  fake | postEntry | test/dsor/door.test.ts | -
+  fake | postEntry | test/kit.ts | -
+  fake | trialBalance | test/kit.ts | -
+  fake | trialBalance | test/native/native-ledger.node.ts | -
+  native-postgres | agingList | test/contract/contract.shared.ts | -
+  native-postgres | agingList | test/kit.ts | -
+  native-postgres | attachDocument | test/contract/contract.shared.ts | -
+  native-postgres | findByKey | test/contract/contract.shared.ts | -
+  native-postgres | findByKey | test/native/adapter-choice.node.ts | -
+  native-postgres | findByKey | test/native/duplicates.node.ts | -
+  native-postgres | findByKey | test/native/last-look.node.ts | -
+  native-postgres | findByKey | test/native/late-post.node.ts | -
+  native-postgres | findByKey | test/native/native-ledger.node.ts | -
+  native-postgres | findByKey | test/native/same-cost-race.node.ts | -
+  native-postgres | findByKey | test/native/second-review.node.ts | -
+  native-postgres | ledgerLines | test/contract/contract.shared.ts | -
+  native-postgres | ledgerLines | test/kit.ts | -
+  native-postgres | ledgerLines | test/native/same-cost-race.node.ts | -
+  native-postgres | postEntry | test/contract/contract.shared.ts | -
+  native-postgres | postEntry | test/kit.ts | -
+  native-postgres | postEntry | test/native/batch-review.node.ts | -
+  native-postgres | postEntry | test/native/duplicates.node.ts | -
+  native-postgres | postEntry | test/native/last-look.node.ts | -
+  native-postgres | postEntry | test/native/late-post.node.ts | -
+  native-postgres | postEntry | test/native/native-ledger.node.ts | -
+  native-postgres | postEntry | test/native/same-cost-race.node.ts | -
+  native-postgres | trialBalance | test/contract/contract.shared.ts | -
+  native-postgres | trialBalance | test/kit.ts | -
+  native-postgres | trialBalance | test/native/native-ledger.node.ts | -
+  quickbooks-online | postEntry | test/native/quickbooks-turns.node.ts | -
+  quickbooks-online | trialBalance | test/native/quickbooks-turns.node.ts | -
+  spreadsheet-export | trialBalance | test/native/native-ledger.node.ts | -
+
+## 2. The tests in the Worker's own runtime (vitest.config.ts): 3,312 tests passed; see README.md for the test and the file that failed
+
+The product's own code: 97 different calls
+  fake | agingList | src/dsor/door.ts | src/books/ask.ts
+  fake | findByKey | src/dsor/door.ts | not on the stack
+  fake | findByKey | src/dsor/door.ts | src/month/work.ts
+  fake | ledgerLines | src/dsor/door.ts | not on the stack
+  fake | ledgerLines | src/dsor/door.ts | src/books/ask.ts
+  fake | ledgerLines | src/dsor/door.ts | src/books/month-entries.ts
+  fake | ledgerLines | src/dsor/door.ts | src/draft/correct.ts
+  fake | ledgerLines | src/dsor/door.ts | src/draft/entry.ts
+  fake | ledgerLines | src/dsor/door.ts | src/draft/propose.ts
+  fake | ledgerLines | src/dsor/door.ts | src/mcp/server.ts
+  fake | ledgerLines | src/dsor/door.ts | src/month/work.ts
+  fake | ledgerLines | src/dsor/door.ts | src/prepare/reclassify.ts
+  fake | ledgerLines | src/dsor/door.ts | src/prove/explain.ts
+  fake | ledgerLines | src/dsor/door.ts | src/worker/close-worker.ts
+  fake | ledgerLines | src/dsor/door.ts | test/ask-books.test.ts
+  fake | ledgerLines | src/dsor/door.ts | test/correct-entry.test.ts
+  fake | ledgerLines | src/dsor/door.ts | test/dashboard/desk-once.test.ts
+  fake | ledgerLines | src/dsor/door.ts | test/dashboard/one-read.test.ts
+  fake | ledgerLines | src/dsor/door.ts | test/dsor/approval-books.test.ts
+  fake | ledgerLines | src/dsor/door.ts | test/dsor/late-post.test.ts
+  fake | ledgerLines | src/dsor/door.ts | test/dsor/same-cost-race.test.ts
+  fake | ledgerLines | src/dsor/door.ts | test/dsor/settle-as-system.test.ts
+  fake | ledgerLines | src/dsor/door.ts | test/explain.test.ts
+  fake | ledgerLines | src/dsor/door.ts | test/learning/finished-month.test.ts
+  fake | ledgerLines | src/dsor/door.ts | test/mcp/server.test.ts
+  fake | ledgerLines | src/dsor/door.ts | test/month/adapter-choice.test.ts
+  fake | ledgerLines | src/dsor/door.ts | test/propose-entries.test.ts
+  fake | ledgerLines | src/dsor/door.ts | test/quickbooks/through-the-door.test.ts
+  fake | ledgerLines | src/dsor/door.ts | test/rules-build.test.ts
+  fake | ledgerLines | src/month/coordinator.ts | -
+  fake | postEntry | nobody we can name | -
+  fake | postEntry | src/dsor/door.ts | src/month/work.ts
+  fake | postEntry | src/dsor/door.ts | test/correct-entry.test.ts
+  fake | postEntry | src/dsor/door.ts | test/dsor/approval-books.test.ts
+  fake | postEntry | src/dsor/door.ts | test/dsor/late-post.test.ts
+  fake | postEntry | src/dsor/door.ts | test/dsor/settle-as-system.test.ts
+  fake | postEntry | src/dsor/door.ts | test/learning/finished-month.test.ts
+  fake | postEntry | src/dsor/door.ts | test/propose-entries.test.ts
+  fake | postEntry | src/dsor/door.ts | test/quickbooks/through-the-door.test.ts
+  fake | trialBalance | src/dsor/door.ts | src/books/ask.ts
+  fake | trialBalance | src/dsor/door.ts | src/books/month-entries.ts
+  fake | trialBalance | src/dsor/door.ts | src/draft/correct.ts
+  fake | trialBalance | src/dsor/door.ts | src/draft/entry.ts
+  fake | trialBalance | src/dsor/door.ts | src/draft/open.ts
+  fake | trialBalance | src/dsor/door.ts | src/draft/propose.ts
+  fake | trialBalance | src/dsor/door.ts | src/month/work.ts
+  fake | trialBalance | src/dsor/door.ts | src/prepare/reclassify.ts
+  fake | trialBalance | src/dsor/door.ts | src/prove/explain.ts
+  fake | trialBalance | src/dsor/door.ts | src/prove/prove.ts
+  fake | trialBalance | src/dsor/door.ts | src/tools/index.ts
+  fake | trialBalance | src/dsor/door.ts | test/dsor/signature-books.test.ts
+  fake | trialBalance | src/dsor/door.ts | test/import-door.test.ts
+  fake | trialBalance | src/dsor/door.ts | test/month/adapter-choice.test.ts
+  fake | trialBalance | src/dsor/door.ts | test/quickbooks/through-the-door.test.ts
+  fake | trialBalance | src/month/coordinator.ts | -
+  month's worker, fake | ledgerLines | src/dsor/door.ts | src/draft/entry.ts
+  month's worker, fake | ledgerLines | src/dsor/door.ts | src/draft/propose.ts
+  month's worker, fake | ledgerLines | src/dsor/door.ts | src/worker/close-worker.ts
+  month's worker, fake | trialBalance | src/dsor/door.ts | src/draft/entry.ts
+  month's worker, fake | trialBalance | src/dsor/door.ts | src/draft/propose.ts
+  month's worker, spreadsheet-export | ledgerLines | src/dsor/door.ts | src/draft/propose.ts
+  month's worker, spreadsheet-export | ledgerLines | src/dsor/door.ts | src/worker/close-worker.ts
+  month's worker, spreadsheet-export | trialBalance | src/dsor/door.ts | src/draft/propose.ts
+  month's worker, spreadsheet-export | trialBalance | src/dsor/door.ts | test/month/adapter-choice.test.ts
+  quickbooks-online | findByKey | src/dsor/door.ts | not on the stack
+  quickbooks-online | findByKey | src/dsor/door.ts | test/quickbooks/approved-for.test.ts
+  quickbooks-online | ledgerLines | src/dsor/door.ts | not on the stack
+  quickbooks-online | ledgerLines | src/dsor/door.ts | src/month/work.ts
+  quickbooks-online | ledgerLines | src/dsor/door.ts | test/dsor/settle-as-system.test.ts
+  quickbooks-online | ledgerLines | src/dsor/door.ts | test/quickbooks/approved-for.test.ts
+  quickbooks-online | ledgerLines | src/dsor/door.ts | test/quickbooks/through-the-door.test.ts
+  quickbooks-online | postEntry | src/dsor/door.ts | src/month/work.ts
+  quickbooks-online | postEntry | src/dsor/door.ts | test/dsor/settle-as-system.test.ts
+  quickbooks-online | postEntry | src/dsor/door.ts | test/quickbooks/approved-for.test.ts
+  quickbooks-online | postEntry | src/dsor/door.ts | test/quickbooks/through-the-door.test.ts
+  quickbooks-online | trialBalance | src/dsor/door.ts | src/month/work.ts
+  quickbooks-online | trialBalance | src/dsor/door.ts | src/prove/prove.ts
+  quickbooks-online | trialBalance | src/dsor/door.ts | test/quickbooks/through-the-door.test.ts
+  quickbooks-online | whichBooks | src/dsor/door.ts | not on the stack
+  quickbooks-online | whichBooks | src/dsor/door.ts | src/month/work.ts
+  quickbooks-online | whichBooks | src/dsor/door.ts | test/dsor/settle-as-system.test.ts
+  quickbooks-online | whichBooks | src/dsor/door.ts | test/quickbooks/approved-for.test.ts
+  quickbooks-online | whichBooks | src/dsor/door.ts | test/quickbooks/through-the-door.test.ts
+  spreadsheet-export | agingList | src/dsor/door.ts | test/failure-cases.test.ts
+  spreadsheet-export | agingList | src/dsor/door.ts | test/quickbooks-export.test.ts
+  spreadsheet-export | ledgerLines | src/dsor/door.ts | src/month/work.ts
+  spreadsheet-export | ledgerLines | src/dsor/door.ts | test/dsor/approval-books.test.ts
+  spreadsheet-export | ledgerLines | src/dsor/door.ts | test/failure-cases.test.ts
+  spreadsheet-export | ledgerLines | src/dsor/door.ts | test/quickbooks-export.test.ts
+  spreadsheet-export | ledgerLines | src/month/coordinator.ts | -
+  spreadsheet-export | trialBalance | src/dsor/door.ts | src/month/work.ts
+  spreadsheet-export | trialBalance | src/dsor/door.ts | src/prove/prove.ts
+  spreadsheet-export | trialBalance | src/dsor/door.ts | test/dsor/signature-books.test.ts
+  spreadsheet-export | trialBalance | src/dsor/door.ts | test/failure-cases.test.ts
+  spreadsheet-export | trialBalance | src/dsor/door.ts | test/month/adapter-choice.test.ts
+  spreadsheet-export | trialBalance | src/dsor/door.ts | test/quickbooks-export.test.ts
+  spreadsheet-export | trialBalance | src/month/coordinator.ts | -
+
+The tests' own calls: 54 different calls
+  fake | agingList | test/contract/contract.shared.ts | -
+  fake | attachDocument | test/contract/contract.shared.ts | -
+  fake | findByKey | test/contract/contract.shared.ts | -
+  fake | findByKey | test/kit.ts | -
+  fake | ledgerLines | test/contract/contract.shared.ts | -
+  fake | ledgerLines | test/correct-entry.test.ts | -
+  fake | ledgerLines | test/kit.ts | -
+  fake | ledgerLines | test/propose-entries.test.ts | -
+  fake | ledgerLines | test/reclassify.test.ts | -
+  fake | postEntry | test/contract/contract.shared.ts | -
+  fake | postEntry | test/dsor/batch-review.test.ts | -
+  fake | postEntry | test/dsor/door.test.ts | -
+  fake | postEntry | test/dsor/duplicates.test.ts | -
+  fake | postEntry | test/dsor/late-post.test.ts | -
+  fake | postEntry | test/dsor/same-cost-race.test.ts | -
+  fake | postEntry | test/kit.ts | -
+  fake | postEntry | test/month/duplicates.test.ts | -
+  fake | trialBalance | test/contract/contract.shared.ts | -
+  fake | trialBalance | test/kit.ts | -
+  fake | trialBalance | test/reclassify.test.ts | -
+  quickbooks-online | agingList | test/contract/contract.shared.ts | -
+  quickbooks-online | agingList | test/cross-tenant/quickbooks.test.ts | -
+  quickbooks-online | agingList | test/quickbooks/adapter.test.ts | -
+  quickbooks-online | attachDocument | test/contract/contract.shared.ts | -
+  quickbooks-online | attachDocument | test/cross-tenant/quickbooks.test.ts | -
+  quickbooks-online | findByKey | test/contract/contract.shared.ts | -
+  quickbooks-online | findByKey | test/cross-tenant/quickbooks.test.ts | -
+  quickbooks-online | findByKey | test/kit.ts | -
+  quickbooks-online | findByKey | test/quickbooks/adapter.test.ts | -
+  quickbooks-online | ledgerLines | test/contract/contract.shared.ts | -
+  quickbooks-online | ledgerLines | test/cross-tenant/quickbooks.test.ts | -
+  quickbooks-online | ledgerLines | test/kit.ts | -
+  quickbooks-online | ledgerLines | test/quickbooks/adapter.test.ts | -
+  quickbooks-online | postEntry | test/contract/contract.shared.ts | -
+  quickbooks-online | postEntry | test/cross-tenant/quickbooks.test.ts | -
+  quickbooks-online | postEntry | test/dsor/door.test.ts | -
+  quickbooks-online | postEntry | test/dsor/duplicates.test.ts | -
+  quickbooks-online | postEntry | test/kit.ts | -
+  quickbooks-online | postEntry | test/quickbooks/adapter.test.ts | -
+  quickbooks-online | postEntry | test/quickbooks/approved-for.test.ts | -
+  quickbooks-online | postEntry | test/quickbooks/through-the-door.test.ts | -
+  quickbooks-online | trialBalance | test/contract/contract.shared.ts | -
+  quickbooks-online | trialBalance | test/cross-tenant/quickbooks.test.ts | -
+  quickbooks-online | trialBalance | test/kit.ts | -
+  quickbooks-online | trialBalance | test/quickbooks/adapter.test.ts | -
+  quickbooks-online | whichBooks | test/kit.ts | -
+  spreadsheet-export | agingList | test/contract/contract.shared.ts | -
+  spreadsheet-export | findByKey | test/contract/contract.shared.ts | -
+  spreadsheet-export | ledgerLines | test/contract/contract.shared.ts | -
+  spreadsheet-export | ledgerLines | test/kit.ts | -
+  spreadsheet-export | postEntry | test/contract/contract.shared.ts | -
+  spreadsheet-export | trialBalance | test/contract/contract.shared.ts | -
+  spreadsheet-export | trialBalance | test/failure-cases.test.ts | -
+  spreadsheet-export | trialBalance | test/kit.ts | -

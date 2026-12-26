@@ -26,7 +26,7 @@
 ## 3. One core
 
 - **For:** the chat, the connector and the API use the same tools and the same door to the books. An automatic check fails the build if a tool's file loads the books without that door ([architecture](../product/docs/architecture.md)).
-- **Against:** the check reads which files load which, so it can't prove that every path goes through the door. Production has run the code up to step 47 since 26 December, on made-up firms.
+- **Against:** the check reads which files load which, so it can't prove that every path goes through the door. On 26 December every call to the books was watched too, while all the product's tests ran, and the door asked for every one from the product's own code that could be traced; one could not ([record](../../step-51-capstone-demo-day/evidence/door-paths/README.md)). A path that no test walks would still not be seen. Production has run the code up to step 47 since 26 December, on made-up firms.
 
 ## 4. You own it
 

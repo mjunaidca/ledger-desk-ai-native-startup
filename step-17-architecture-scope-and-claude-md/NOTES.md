@@ -39,10 +39,10 @@ How we work on it (my words, 12 December 2026): "For each section you share fact
 | --- | --- | --- |
 | The architecture, `AGENTS.md` and the permission wording | Listed as missing until I confirmed them on 26 December 2026 | This table |
 | Tests on Neon "belong to step 18" | Done in step 18: both walls hold on Neon, and one contract suite runs on `fake`, `spreadsheet-export` and `native-neon` | [Step 18 NOTES](../step-18-build-the-durable-worker/NOTES.md), row U3 and the test table |
-| Tests against QuickBooks itself | Not done yet. The product has no QuickBooks adapter: `venture/product/src/dsor/adapters/` holds the fake, our own ledger and the spreadsheet export | `venture/product/spec.md`, "The job, in one line" |
+| Tests against QuickBooks itself | Done in step 45, in Intuit's sandbox: the adapter exists since then, and it is switched off on production. *(Corrected 26 December 2026. This row said that no adapter existed.)* No real company's QuickBooks has been touched | `venture/product/spec.md`, "The job, in one line" |
 | Five failure cases need the expert (2, 8, 10, 11, 13); the sheet is not sent | Not done yet. Two more questions were added for the expert on 18 December 2026 | `venture/product/spec.md`, "Still open" |
 | No permission request sent | Not done yet: the register in `venture/docs/data-permission.md` has no row | That file, "Requests sent and replies" |
-| The deletion path "of step 30" is a gate before real data | Built and tested in step 30 | [Step 30 NOTES](../step-30-tenant-walls-and-deletion/NOTES.md) |
+| The deletion path "of step 30" is a gate before real data | Built and tested in step 30, and run on production on 22 December: a made-up firm's records were deleted and every store checked. The last stage, 30 days later, has not run yet | [Step 30 NOTES](../step-30-tenant-walls-and-deletion/NOTES.md) |
 | `approve_batch` and `decide_exception` in the spec's tool table | Removed from the chat in step 20; only the month's Workflow writes to the books | [Step 20 NOTES](../step-20-the-customer-door/NOTES.md); decision log, 14 December 2026 |
 | Spreadsheet question checked "in my three interviews by 31 December 2026" | Not due yet | `venture/evidence/interviews/` |
 
@@ -200,7 +200,7 @@ Assumed by Claude for this part: a figure the notes call "about" is kept as writ
 
 **Not fixable by Claude, still open:** the five failure cases that need the expert; a spec in my own hand; a sent permission request; tests against QuickBooks itself and on Neon, which belong to step 18; the commit and tag. (The deviation paragraphs were added later the same day, written by Claude at my request.)
 
-**Claude's grades (Gilsdorf round, SUBMITTING section 9), 8 of 10** (8/10) (Codex has not regraded since its 4 of 10; one round only, by my time-box rule):
+**Claude's grades (Gilsdorf round, SUBMITTING section 9), 8 of 10** (8/10) (one round only, by my time-box rule). **Codex graded the step again on 26 December 2026: 7 of 10, no automatic fail.** Its report is kept outside Git. It found old lines in the permission page and in the product's own documents; the permission page is repaired, and the fixes to the product's documents wait in a change of their own:
 
 | Line | Score | Why |
 | --- | --- | --- |
@@ -236,6 +236,7 @@ Assumed by Claude for this part: a figure the notes call "about" is kept as writ
 
 - 25 December 2026: that a line is "not done yet" when Claude finds no file showing it done; I was not asked whether I have since confirmed the drafts, sent the expert's sheet or sent a permission request.
 - 25 December 2026: that step 18's and step 30's notes describe what the code does today; Claude read the notes and the adapter folder and ran no test.
+- (26 December 2026) The two corrected rows and Codex's second grade were written in by Claude, from steps 30 and 45 and Codex's report.
 
 ## What I would do differently (my words, 12 December 2026)
 

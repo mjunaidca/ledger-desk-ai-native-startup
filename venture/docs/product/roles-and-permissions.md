@@ -21,7 +21,7 @@
 
 ## Single sign-on
 
-*Live since 26 December 2026, and never tried with a real identity provider.*
+*Live since 26 December 2026. We tried it with Keycloak, on made-up firms and not on the live service. No firm has used its own provider yet.*
 
 Your people sign in with your firm's own identity provider, by OpenID Connect or SAML.
 

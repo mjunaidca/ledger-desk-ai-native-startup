@@ -6,7 +6,7 @@
 
 **This repository is public.** Anything marked "Public" can be read by anyone once it is pushed. Real contracts, names and customer records never go in it.
 
-**Who may see it:** *Public* means anyone. *On request* means the founder sends it after a conversation. *Agreement first* means after a signed confidentiality agreement. "(draft)" means the founder has not approved the file yet.
+**Who may see it:** *Public* means anyone. *On request* means the founder sends it after a conversation. *Agreement first* means after a signed confidentiality agreement.
 
 ## 1. Decisions and gates
 
@@ -35,8 +35,8 @@
 | Prices | [pricing.md](../pricing.md) | Public | Nobody has paid them |
 | Contribution, estimated | [unit-economics.md](../unit-economics.md) | Public | Estimates. AI cost is measured on made-up books |
 | Contribution statement for a real client | None exists | Agreement first | Not done yet |
-| Financial model | [plan.md](../finance/plan.md), [output](../finance/model-output.md) | Public (the founder's decision, 26 December 2026) | (draft) On assumptions, 0 customers. Run again on 26 December with the founder's own figures |
-| Raise or bootstrap | [raising.md](../finance/raising.md) | Public (the founder's decision, 26 December 2026) | (draft) |
+| Financial model | [plan.md](../finance/plan.md), [output](../finance/model-output.md) | Public (the founder's decision, 26 December 2026) | On assumptions, 0 customers. Run again on 26 December with the founder's own figures |
+| Raise or bootstrap | [raising.md](../finance/raising.md) | Public (the founder's decision, 26 December 2026) | |
 | Provider bills and bank records | Outside Git, with the founder | Agreement first | Totals are in unit economics |
 | Tax and accounts | None exist | Agreement first | No company formed yet |
 
@@ -63,7 +63,7 @@
 | Firm-to-firm tests | [24 December run](../../evidence/production/cross-tenant-2026-12-24.txt) | Public | On production, before steps 43 to 51 |
 | Deletion | [deletion.md](../../product/docs/deletion.md) | Public | |
 | Outside security test, SOC 2 report | None exist | Agreement first | Not done yet |
-| Gaps a larger firm would find | [gap-analysis.md](../enterprise/gap-analysis.md) | Public | (draft) |
+| Gaps a larger firm would find | [gap-analysis.md](../enterprise/gap-analysis.md) | Public | |
 
 ## 6. Legal
 
