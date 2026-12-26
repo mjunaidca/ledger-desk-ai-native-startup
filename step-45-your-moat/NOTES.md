@@ -7,6 +7,20 @@
 
 > **Not tagged yet.** Claude built the parts that need neither me nor my expert on 24 December 2026, while I was away. **It started before I had given my "Done when", my three risks or my first pick.** I gave the "Done when" the day after, when some of the results were already in.
 
+## What is live, 26 December 2026
+
+The step's code is on production since 05:20 UTC (10:20 AM in Pakistan): commit `e6e1fa42`, version `def18ec2`. Its [build stamp](https://ledger-desk-prod.mr-junaid-ca.workers.dev/build.txt) starts `43ce95f0`, and staging shows the same one. After the deploy the cross-tenant suite held on all 84 checks ([record](../step-46-the-company-runs-on-workers/evidence/release/README.md)).
+
+| Part | On production |
+| --- | --- |
+| The freed worker, which drafts any entry for the reviewer's own decision | On |
+| A paper can't change what customers owe, what suppliers are owed, undeposited funds or sales tax, except the case left open [below](#the-last-round-26-december-2026) | On |
+| Moving a booked entry on a typed yes in the chat | **Off**, on staging too |
+| Every webhook, "month ready to sign" included | **Off**, on staging too |
+| QuickBooks | **Off.** No page connects a company |
+
+**Not tried on production:** a month, a correction, or anything with QuickBooks. What is known about those comes from tests, staging and Intuit's sandbox.
+
 ## Three things that could go wrong
 
 *Proposed by Claude at my request, 25 December 2026. I agreed at 14:08 UTC.* *They were meant to be mine and written before the build. They came after it, and two had already happened or been found by then.*
@@ -27,7 +41,7 @@
 
 ## What was built
 
-*Written by Claude, 24 December 2026, from main `d645ba7`. Nothing is committed, deployed or connected to a real company.*
+*Written by Claude, 24 December 2026, from main `d645ba7`. That day nothing was committed or deployed. [What is live now](#what-is-live-26-december-2026) is above. No real company is connected.*
 
 | Part | Where | State |
 | --- | --- | --- |
@@ -41,7 +55,7 @@
 
 ## Checks
 
-Run in the cloud on 24 December 2026, on a copy of the code that is not committed.
+Run in the cloud on 24 December 2026, on a copy of the code that was not committed yet. Later rows say their own day.
 
 | Check | Result |
 | --- | --- |
@@ -79,10 +93,6 @@ The step says to build the adapter against the vendor's sandbox. There was no In
 
 **The hard cases.** The step asks for at least twenty real edge cases from the domain expert. On 25 December 2026 I decided to have an AI play the expert, in a separate project, with a second AI checking each case, instead of waiting for a person. Those cases are kept in a file of their own, labelled "AI-simulated expert, not reviewed by a person". They have their own count and never enter the real one, which stays at 0 of 20. In one line: **56 hard cases written by an AI playing a CA, checked by a separate AI, and run against plain Claude. Real cases from a working accountant: 0 of 20.** They can show where our worker and a plain model differ from what an AI expects, but not that either is right, or that a real accountant has met the situation. An AI's cases may also be easiest for an AI, so a good score on them could flatter us. **On 25 December 2026 our worker did worse on them than plain Claude: 5 right of 26, against 20.** So today I can't claim that the hard cases set us apart. This part of the step is therefore not met. A real expert can confirm any of them later, and only then does it count.
 
-## On production
-
-*Written by Claude, 26 December 2026.* This step's code is on production since 26 December 2026, 05:20 UTC ([record](../step-46-the-company-runs-on-workers/evidence/release/README.md)). QuickBooks, corrections by chat and webhooks are switched off there. Production holds made-up firms only.
-
 ## Not done yet
 
 | What | What it waits for |
@@ -99,7 +109,6 @@ The step says to build the adapter against the vendor's sandbox. There was no In
 | Moving a booked entry on a preparer's word in the chat. Switched off | [Its sign-off](../venture/product/docs/deploy.md#switched-off-until-signed-off-step-45): evidence that rule D3.16 accepts, a repaired test script and one full run with a real AI |
 | Webhooks, on staging and production. Switched off | [Their sign-off](../venture/product/docs/deploy.md#switched-off-until-signed-off-step-45), when a firm wants to use one |
 | Correcting a month that is already signed, by chat | Not built. The reviewer must say how |
-| My own grade | The close. Codex's last review is below |
 
 ## Codex's review, and what was done about it
 
@@ -186,7 +195,7 @@ Codex read the repairs and still held production: **5.0 out of 10, or 6.0 with m
 
 ### Codex's last look
 
-26 December 2026, after the round above: **5.5 out of 10, or 6.5 with my own lines filled in.** It found that both switches hold. It named two things, and both were done the same day. Codex has not looked at them.
+26 December 2026, after the round above: **5.5 out of 10, or 6.5 with my own lines filled in.** It found that both switches hold. It named two things, and both were done the same day and are live. Codex has not looked at them.
 
 | What Codex found | What was done |
 | --- | --- |
@@ -265,7 +274,19 @@ Practice: 11 of 14 (25 December 2026; my answers, marked by Claude from the key)
 
 ## Grades
 
-Not graded yet. A grade now would only measure the half that is built.
+*Claude's grade against the rubric in `SUBMITTING.md`, 26 December 2026, on what is live. It is a self-check, not a second opinion. Codex's last score was 5.5, before the two last repairs, and Codex hasn't looked since.*
+
+| Criterion | Points | Why |
+| --- | --- | --- |
+| Real evidence | 1.0 of 2 | Real runs in Intuit's sandbox, on staging and with real models, and their results went against us. No real accountant's case (0 of 20) and no customer |
+| Builds what the step asks | 1.25 of 2 | The case suite, the adapter, the audit, the moat page and the cut-off rehearsal are there. The cases are an AI's, no skill came from a real failed case, a second model couldn't do our main work, and the message built for others' software is switched off |
+| Tested and measured | 1.5 of 2 | 3,151 product tests and 1,162 database tests pass on the released code, and all 136 guards are caught. The adapter's newest version hasn't met Intuit again, and moving an entry by chat was never shown with a real AI |
+| Honest reasoning | 0.75 of 1 | The evidence against us is written down, and the log says who decided. The final choice on the moat and the five scores were Claude's, at my request |
+| Safety, isolation, privacy and spend | 1.5 of 2 | 84 of 84 isolation checks on production, nothing deployed sends a message twice, and spending has limits. One way to correct a protected account still gets a warning only, and no accountant has checked the eleven rules behind it |
+| NOTES.md | 0.5 of 1 | Complete, but my lines were chosen from options Claude wrote |
+| **Total** | **6.5 of 10** | **Below the pass mark of 7** |
+
+**What would raise it:** my reflection in words I write myself (up to half a point), and one real accountant's hard cases. With webhooks off, Claude sees no automatic fail left. No second reviewer has confirmed that.
 
 ## Assumed by Claude
 
@@ -279,7 +300,7 @@ Not graded yet. A grade now would only measure the half that is built.
 - Removing Ledger Desk inside QuickBooks counts as disconnecting the old firm.
 - A typed "yes" to our exact question shows that the preparer asked for that move, and nothing about whether it is right.
 - Cost accounts are the ones numbered 5, 6 or 7, as in our own chart.
-- Codex's newest score, 5.5, stands until Codex looks again. Claude did not regrade its own repairs.
+- Codex's newest score, 5.5, stands until Codex looks again. Claude's 6.5 is its own reading and not a second opinion.
 - Switching webhooks off on staging takes nothing from step 23's evidence, because no webhook to ChatGPT was ever shown there.
 - An entry that takes back exactly what was booked in an account with its own form, with no money moving, is a correction whatever rule it names. A part of it is one too, unless the rule it names does that in its own posting.
 - The rules that do that are these, read from our rulebook by Claude: C1.4, C1.7, C1.13, C1.18, C1.19, C1.20, C2.13, C2.14, C3.4, C5.6 and D3.13.

@@ -9,6 +9,7 @@
 | 2026-12-25 | A five-day simulation with a sped-up clock found two faults that the tests of single rules had missed. | |
 | 2026-12-25 | Codex found five faults that 58 broken guards and 2,129 tests had missed. The worst: one wrong setting would have shown a customer our desk. Every test had used the right setting. | |
 | 2026-12-26 | Codex read it again and found six more faults, 5 of 10. The worst: an alert whose answer was lost was sent a second time on purpose, and the course fails a step for that. A choice that sounded kind to the founder broke a rule of the course. | |
+| 2026-12-26 | The first daily job on staging worked, and its log still showed a fault that 2,973 tests had missed: a wake-up that the platform cut off never set the next one. | |
 
 ## Assumed by Claude
 

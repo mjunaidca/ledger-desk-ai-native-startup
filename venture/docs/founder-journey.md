@@ -928,14 +928,14 @@ Claude's view, from this step's files, last changed on 25 December 2026. Not clo
 
 Assumed by Claude: the "Before" column is the state at `e19e6c1`, step 43's last commit.
 
-## Step 45: Your Moat (24 December 2026, not finished)
+## Step 45: Your Moat (24 to 26 December 2026)
 
-Claude's view, from this step's files and messages; not confirmed by me yet. Nothing is committed or released.
+Claude's view, from this step's files and messages; not confirmed by me yet. Released on 26 December 2026, with QuickBooks, webhooks and corrections by chat switched off.
 
 | | Before | After |
 | --- | --- | --- |
-| Where a client's QuickBooks books could be read | Only through Intuit's own tool or an export file | An adapter of our own, tested on our own fake, and by 13 of the same 17 checks in Intuit's sandbox |
-| Who hears that a month is ready to sign | People at the firm, in an AI app | One client's outside accountant too, by a signed message |
+| Where a client's QuickBooks books could be read | Only through Intuit's own tool or an export file | An adapter of our own, tested on our own fake, and by all 17 of the same checks in Intuit's sandbox, before one later change |
+| Who hears that a month is ready to sign | People at the firm, in an AI app | One client's outside accountant too, by a signed message. Built and tested, and switched off |
 | How we know we beat a general assistant | We believed it | Measured on AI-written cases, and we didn't win. 56 hard cases written by an AI playing a CA, checked by a separate AI, and run against plain Claude. Real cases from a working accountant: 0 of 20. |
 | What our moat is | An open question since step 4 | The evidence is laid out for and against. We scored it 3 of 15 and say plainly that we have no moat today |
 
@@ -959,7 +959,7 @@ Claude's view, from this step's files and messages.
 | What happens when nobody answers | Nothing | An AI reminds, and pauses a worker that went wrong. It can't approve |
 | How we know that a quiet week is really quiet | We don't | One line every day, also when nothing happened |
 
-**Not changed yet:** nothing is in production, the workers have run only on staging, with made-up messages, every hard case still waits for one person, and the week away (11 to 15 January 2027) has not happened.
+**Not changed yet:** the code is on production since 26 December 2026, but the workers are switched off there; they have run only on staging, with made-up messages, every hard case still waits for one person, and the week away (11 to 15 January 2027) has not happened.
 
 **In one line (Claude):** the company can now notice without the founder, but it can't yet decide without them.
 

@@ -1,5 +1,7 @@
 Done when: Both workers run a 5 days simulations
 
+**Live, 26 December 2026:** this step's code is on production, release `43ce95f0`, commit `e6e1fa42` ([record](evidence/release/README.md)). **Our two workers are switched off there** and on for staging only. Checked by Claude from outside at 05:24 UTC: [production](https://ledger-desk-prod.mr-junaid-ca.workers.dev/build.txt) and [staging](https://ledger-desk-staging.mr-junaid-ca.workers.dev/build.txt) both show that release. So on production nobody but the founder watches the support page yet.
+
 **Waiting on time:** the real week away. It needs five working days with the founder unreachable, and is booked for 11 to 15 January 2027. The log in [week-away.md](../venture/docs/operations/week-away.md) will be ready on 18 January 2027.
 
 # Step 46 notes: The Company Runs on Workers
@@ -12,12 +14,12 @@ Done when: Both workers run a 5 days simulations
 | --- | --- |
 | Bottleneck map | Drafted by Claude ([map](../venture/docs/operations/bottleneck-map.md)). On 25 December 2026 the founder agreed that severity 1 comes first; the order below it is Claude's |
 | Main decision: which two operations | The founder's, 25 December 2026. First pick all five; Claude argued for two; final pick support messages and late months |
-| The two workers | Built, tested from recorded answers. Claude Haiku 5.5 passed the paid test of sorting support messages on 25 December 2026 ([result](evidence/test-runs.md)). Tried on staging on 26 December 2026 with made-up messages: passed, the daily line included ([record](evidence/staging/README.md)). **Not in production** |
+| The two workers | Built, tested from recorded answers. Claude Haiku 5.5 passed the paid test of sorting support messages on 25 December 2026 ([result](evidence/test-runs.md)). Tried on staging on 26 December 2026 with made-up messages: passed, the daily line included ([record](evidence/staging/README.md)). **Their code is on production since 26 December 2026, switched off there: no firm is named as ours.** Switching them on is the founder's decision, and still open |
 | Their role contracts | Worded by Claude from the founder's picks, in [internal-workers.md](../venture/product/docs/internal-workers.md). The founder read them and confirmed both on 25 December 2026: "contracts ok". One line was added to Worker 2 afterwards, and the founder confirmed it on a card the same day: an entry with an unknown outcome says URGENT |
 | Second person | An AI, by the founder's choice, against Claude's argument. It reminds and pauses, and can't approve. **There is no second human** |
 | Five-day simulation | Run with made-up messages, recorded answers and a sped-up clock ([log](evidence/five-day-simulation.md)). It is not the week away |
 | Week away | Booked for 11 to 15 January 2027, with the founder's rules for it on [its page](../venture/docs/operations/week-away.md). Nothing of it has happened |
-| Independent review (Codex) | Done on 25 December 2026: "hold the merge", 4 of 10. Its five findings are fixed (below). Second look on 26 December 2026: "hold the merge", 5 of 10. Its six findings are fixed too (below). It read those fixes later the same day: 6.25 of 10, and one point left, that a serious message filed as small can reach the founder up to a day late. It read what was done about that too: **6.5 of 10, or 7.5 with the founder's own notes and the week booked.** It left one new point, repaired since (below), which it has not read. What it found in the whole release, what is repaired and what stays open is in [one list](evidence/codex-release-review/open-list.md) |
+| Independent review (Codex) | Done on 25 December 2026: "hold the merge", 4 of 10. Its five findings are fixed (below). Second look on 26 December 2026: "hold the merge", 5 of 10. Its six findings are fixed too (below). It read those fixes later the same day: 6.25 of 10, and one point left, that a serious message filed as small can reach the founder up to a day late. It read what was done about that too: **6.5 of 10, or 7.5 with the founder's own notes and the week booked.** It left one new point, repaired since (below); it has not read that repair. What it found in the whole release, what is repaired and what stays open is in [one list](evidence/codex-release-review/open-list.md) |
 
 ## Three things that could go wrong
 
@@ -64,7 +66,7 @@ Done when: Both workers run a 5 days simulations
 | A paused worker would still have asked the model | The pause is checked first, and again right before the model |
 | The record said that the AI let a worker go on, though a person's answer did | It names the person |
 
-**The second look, 26 December 2026: 5 of 10.** Every finding was real again. The repairs are on production since 26 December 2026, 05:20 UTC ([record](evidence/release/README.md)). Our own workers are switched off there: no firm is named as ours.
+**The second look, 26 December 2026: 5 of 10.** Every finding was real again. The repairs went to production with the release of 26 December 2026, where our workers are off.
 
 | Finding | Now |
 | --- | --- |
@@ -102,7 +104,7 @@ Done when: Both workers run a 5 days simulations
 | Other calls to AI models | $0.00 | None was made: the tests and the simulation use recorded answers ([test runs](evidence/test-runs.md)) |
 | **Recorded in all** | **$0.0179** | The sum of the rows above |
 | Building with Claude, and Codex's review | Not recorded | Done inside my subscriptions |
-| Hosting, database and GitHub | Not recorded | Not split by step. On production since 26 December 2026, with our own workers switched off |
+| Hosting, database and GitHub | Not recorded | Not split by step |
 
 ## Waiting on time
 
@@ -114,7 +116,18 @@ Practice: 9 of 10 (25 December 2026; my answers, marked by Claude from the key).
 
 ## Gilsdorf grades
 
-Not done yet: the step's main parts are open.
+*(Written by Claude, 26 December 2026.)* **Claude: 7.25 of 10. Codex: 6.5 of 10**, on the version before the last two repairs, or 7.5 with the founder's own notes and the week booked. This is close to the pass mark of 7, and a strict grader could go below it.
+
+| Rubric | Claude | Why |
+| --- | --- | --- |
+| Real evidence, 2 | 1 | A real model was tested, both workers ran on staging, and alerts and the daily line reached the founder's phone. But every message was made up, and the workers watch nothing real yet |
+| Builds what the step asks, 2 | 1.5 | The map, two workers, their contracts and the page for the week are there. The two jobs are not handed over on production, where the workers are off |
+| Tested and measured, 2 | 1.75 | 3,114 tests passed on the last change to this step, and 119 guards were broken on purpose and caught. The last two repairs were not tried on staging with a case |
+| Honest reasoning, 1 | 1 | First picks, final picks, the arguments against them and the open limits are written down |
+| Safety, isolation, privacy and spend, 2 | 1.5 | Our workers can't reach a customer's firm, nothing is sent twice, and $0.0179 was spent on the test. A serious message that the AI takes for a small one can still be seen up to a day late |
+| NOTES in my own words, 1 | 0.5 | I picked my lines from options that Claude worded |
+
+**Three risks.** No marks come off for the week away only if nothing else is left, and the workers are still off on production. The rule also asks for a booking with a partner or helper, and here that is an AI. And the week is weaker proof, because the founder breaks it for any severity 1 and for a question about price, terms or money back.
 
 ## What I would do differently
 
