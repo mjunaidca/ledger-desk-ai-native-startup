@@ -6,9 +6,9 @@ import type { MonthKey } from "../month/contract";
 
 export interface NightlyDeps {
   firmIds(): Promise<string[]>;
-  /** The firm's months that ended and are not in its experience yet, the oldest first. */
   /** Whether the firm's learning is on. A firm where it is off is left alone the whole night. */
   isOn(firmId: string): Promise<boolean>;
+  /** The firm's months that ended and are not in its experience yet, the oldest first. */
   notKept(firmId: string): Promise<Array<{ clientId: string; month: string }>>;
   keep(key: MonthKey): Promise<unknown>;
   /** Absent while no model has passed the dream's test: experience is still kept, and nothing is paid for. */
