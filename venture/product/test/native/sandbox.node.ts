@@ -32,16 +32,18 @@ const open: Array<{ db: Db; pool: Pool; records: RecordsConnection }> = [];
 afterEach(async () => { for (const o of open.splice(0)) { await o.pool.end(); await o.records.close(); await o.db.close(); } });
 const read = (f: string) => readFileSync(decodeURIComponent(new URL(`../../${f}`, import.meta.url).pathname), "utf8");
 const BASE = "https://ledger.test";
+// Logins are shared by every database in the test's Postgres, so this file drops and makes only its own (a drop of "ledger_worker" broke another file's test on 26 December 2026).
+const WORKER = `t_sbw_${process.pid}`;
 const today = () => `sandbox-${new Date().toISOString().slice(0, 10)}`;
 
 async function world() {
   const db = await freshLedger();
   const q = (t: string, p?: unknown[]): Promise<Row[]> => db.ownerPool.query(t, p).then((r: { rows: Row[] }) => r.rows);
   await q("DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'ledger_auth_login') THEN CREATE ROLE ledger_auth_login LOGIN NOINHERIT; END IF; END $$");
-  await q("DROP ROLE IF EXISTS ledger_worker");
-  await setUpDatabase(q, read, { worker: "test-only-not-a-real-password" }, { worker: "ledger_worker", auth: "ledger_auth_login" });
+  await q(`DROP ROLE IF EXISTS ${WORKER}`);
+  await setUpDatabase(q, read, { worker: "test-only-not-a-real-password" }, { worker: WORKER, auth: "ledger_auth_login" });
   // The Worker's own login, as it connects in production.
-  const records = recordsOver(db.connectionStringFor("ledger_worker"));
+  const records = recordsOver(db.connectionStringFor(WORKER));
   await q("GRANT ledger_auth TO ledger_auth_login WITH INHERIT FALSE, SET TRUE");
   const pool: Pool = new pg.Pool({ connectionString: db.connectionStringFor("ledger_auth_login"), max: 4, options: "-c role=ledger_auth" });
   open.push({ db, pool, records });
@@ -172,7 +174,7 @@ describe("the nightly reset", () => {
     const w = await world();
     await w.on();
     // Two copies of the Worker, each with its own connection.
-    const other = recordsOver(w.db.connectionStringFor("ledger_worker"));
+    const other = recordsOver(w.db.connectionStringFor(WORKER));
     try {
       expect((await Promise.all([w.reset(), resetSandbox(other, new Date())])).sort()).toEqual(["made", "there"]);
     } finally { await other.close(); }
@@ -234,7 +236,7 @@ describe("the nightly reset", () => {
     expect([r.status, ((await r.json()) as Row).code]).toEqual([404, "SANDBOX_SHUT"]);
     expect(await w.q(`SELECT id FROM "user" WHERE id LIKE 'visitor-%'`)).toEqual([]);
     // The next scheduled run, whichever it is, finishes the night.
-    await runSandbox({ RECORDS_DB: { connectionString: w.db.connectionStringFor("ledger_worker") } } as never);
+    await runSandbox({ RECORDS_DB: { connectionString: w.db.connectionStringFor(WORKER) } } as never);
     expect((await w.who(await w.enter())).ok).toBe(true);
   });
   it("a check that failed keeps it shut and can be tried again at once", async () => {
@@ -249,7 +251,7 @@ describe("the nightly reset", () => {
   it("two runs at the same moment check each balance once", async () => {
     const w = await world();
     await w.on();
-    const other = recordsOver(w.db.connectionStringFor("ledger_worker"));
+    const other = recordsOver(w.db.connectionStringFor(WORKER));
     try { await Promise.all([w.reset(), resetSandbox(other, new Date())]); } finally { await other.close(); }
     expect(await w.q("SELECT client_id, body->>'recon' AS recon FROM door_workpapers WHERE firm_id = $1 GROUP BY 1, 2 HAVING count(*) > 1", [today()])).toEqual([]);
   });

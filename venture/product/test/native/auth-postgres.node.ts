@@ -59,7 +59,7 @@ async function withSignIn() {
   const { db, authPool } = await withSignIn();
   // Step 30: every later part too, as production has them, so a firm can be marked as leaving the way production does it.
   const q = (t: string, p?: unknown[]) => db.ownerPool.query(t, p).then((r: { rows: Record<string, unknown>[] }) => r.rows);
-  await setUpDatabase(q, (f) => readFileSync(path(`../../${f}`), "utf8"), {}, { worker: "ledger_worker", auth: "ledger_auth_login" });
+  await setUpDatabase(q, (f) => readFileSync(path(`../../${f}`), "utf8"), {}, { worker: `t_apw_${process.pid}`, auth: "ledger_auth_login" });
   const marking: Array<Promise<unknown>> = [];
   const store = Object.assign(postgresStore(db.records), {
     dump: () => null,
