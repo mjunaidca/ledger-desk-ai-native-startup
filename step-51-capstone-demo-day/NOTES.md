@@ -74,11 +74,11 @@ Claude has given no grade yet. It comes after my recording and the test on the f
 
 | # | What it found | What was done |
 | --- | --- | --- |
-| 1 | The isolation evidence was told too strongly, and one check in the production suite could count a server error as an answer | **Wording and suite fixed.** The run itself stands: every one of those calls answered 200. It was run again on 26 December on the release up to step 46: 84 checks, none wrong. **Still to do:** run it on the final build |
+| 1 | The isolation evidence was told too strongly, and one check in the production suite could count a server error as an answer | **Wording and suite fixed.** The run itself stands: every one of those calls answered 200. It was run again on 26 December on the release up to step 47: 84 checks, none wrong |
 | 2 | The checker passed wrong claims | **Fixed.** Each claim is compared with the file linked beside it, a missing file is a problem, the isolation run's lines are counted against its summary, and `--filled` looks at all my empty lines |
 | 3 | Test 1 rested on pictures and tool choice | **Wording fixed,** now "shown in part". **Still to do:** record one made-up month from start to signature in Claude, and one in ChatGPT |
 | 4 | The demo could stop in the middle | **Fixed in the plan:** a signing step, and one firm, client and place. The month to show is chosen the day before |
-| 5 | Two dates went past their source | **Fixed.** My words of 23 December are quoted, with where they come from. On 27 December I look at the speed again; the fix is built and waits for step 47's release. It is due before a firm with more than eight clients starts |
+| 5 | Two dates went past their source | **Fixed.** My words of 23 December are quoted, with where they come from. On 27 December I look at the speed again; the fix is live since step 47's release on 26 December. It is due before a firm with more than eight clients starts |
 | 6 | "132 firms" mixed two groups | **Fixed:** 117 trades owners and 15 accounting practices |
 | 7 | The gate left out the extra price and the mix of files | **Fixed** |
 | 8 | The speed test would accept a failed board | **Fixed,** and run again on the joined code: the same counts. Asked for a client that isn't theirs, it now fails |
@@ -87,7 +87,7 @@ Claude has given no grade yet. It comes after my recording and the test on the f
 
 ## Tenant isolation
 
-Not done yet on this step's commit. The last run on production was on 26 December, on the release up to step 46: 84 checks, none wrong ([run](../step-46-the-company-runs-on-workers/evidence/release/production-cross-tenant.txt)). The demo will show made-up firms only.
+Passed on 26 December, 11:09 to 11:12 UTC, on the version now on production (`eed0394b`, up to step 47): 84 checks, none wrong ([run](evidence/production-cross-tenant-eed0394b.txt)). This step changes documents only, so the tagged commit has the same product. The test browser on the Mac used TLS 1.2 without QUIC, because of that Mac's network. Nothing else was different. The demo will show made-up firms only.
 
 ## Practice questions
 

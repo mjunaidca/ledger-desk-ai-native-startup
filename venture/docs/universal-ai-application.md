@@ -8,7 +8,7 @@
 | 2. It works on its own | **Shown on made-up books** | A month runs, waits for a person and reaches the signature |
 | 3. One core | **Shown** | One codebase and one set of tools behind every face |
 | 4. You own it | **Shown, with a gap** | Accounts, records and rules are ours; no second model can do the main work yet |
-| 5. Safe for every company, in every channel | **Shown in our tests** | No firm has reached another's data, on production as released on 26 December, up to step 46. Later releases are not covered, and no outsider has tested it |
+| 5. Safe for every company, in every channel | **Shown in our tests** | No firm has reached another's data, on production as released on 26 December, up to step 47. Later releases are not covered, and no outsider has tested it |
 
 ## 1. It works where customers work
 
@@ -26,7 +26,7 @@
 ## 3. One core
 
 - **For:** the chat, the connector and the API use the same tools and the same door to the books. An automatic check fails the build if a tool's file loads the books without that door ([architecture](../product/docs/architecture.md)).
-- **Against:** the check reads which files load which, so it can't prove that every path goes through the door. Production has run the code up to step 46 since 26 December, on made-up firms. Step 47's code has only been tested on one computer.
+- **Against:** the check reads which files load which, so it can't prove that every path goes through the door. Production has run the code up to step 47 since 26 December, on made-up firms.
 
 ## 4. You own it
 
@@ -36,11 +36,11 @@
 
 ## 5. Safe for every company, in every channel
 
-- **For:** after the production release of 26 December, 84 checks were made and 0 went wrong ([run](../../step-46-the-company-runs-on-workers/evidence/release/production-cross-tenant.txt)). Many are attempts by one firm to reach another's data. The others are a firm's normal requests for its own, which show that a refusal means something. The same kind of test runs in our automatic checks when the product changes.
-- **Against:** the run covers the web pages and the connector, on production as it was then. **It covers the code up to step 46, and nothing released later.** Both firms in it are made up, and we wrote the test ourselves. No outsider has tested our security ([security page](security/security-page.md)). A run on 23 December marked 4 of 84 as failed; step 34 traced them to an out-of-date check, and the other firm's data never appeared ([notes](../../step-34-every-client-every-release/NOTES.md)).
-- **To close the gap:** run it again on the final build that is graded, and after each production release (**still to do**). Then a security test by an outsider.
+- **For:** after the production release of 26 December, 84 checks were made and 0 went wrong ([run](../../step-51-capstone-demo-day/evidence/production-cross-tenant-eed0394b.txt)). Many are attempts by one firm to reach another's data. The others are a firm's normal requests for its own, which show that a refusal means something. The same kind of test runs in our automatic checks when the product changes.
+- **Against:** the run covers the web pages and the connector, on production as it was then. **It covers the code up to step 47, and nothing released later.** The test browser on the Mac used TLS 1.2 without QUIC, because of that Mac's network. Nothing else was different. Both firms in it are made up, and we wrote the test ourselves. No outsider has tested our security ([security page](security/security-page.md)). A run on 23 December marked 4 of 84 as failed; step 34 traced them to an out-of-date check, and the other firm's data never appeared ([notes](../../step-34-every-client-every-release/NOTES.md)).
+- **To close the gap:** run it again after each later production release. Then a security test by an outsider.
 
 ## Assumed by Claude
 
 - "Shown" means a file in this repository shows it. It doesn't mean a customer has confirmed it.
-- Production runs the release up to step 46, by its [release record](../../step-46-the-company-runs-on-workers/evidence/release/README.md).
+- Production runs the release up to step 47, by its [release record](../../step-47-enterprise-ready/evidence/production-26-dec.md).
