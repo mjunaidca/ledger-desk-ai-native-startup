@@ -29,7 +29,7 @@ The report is public. So every label it prints is fixed in its code, and the fil
 | | Accounting firms near the founder (Pakistan) | US accounting practices | US trades owners |
 | --- | --- | --- | --- |
 | **How we reach them** | Introductions from people the founder knows, then a call | Research email, then a made-up month for those who answer | Closed. If reopened: phone, not email |
-| **Why this way** | All 5 talks so far came through people the founder knows | 0 of 15 replied, too few to judge | 0 of 117 replied |
+| **Why this way** | The first 5 talks came through people the founder knows. 10 were held by 26 December, and how the newest 5 were reached is not written up | 0 of 15 replied, too few to judge | 0 of 117 replied |
 | **What 0 replies suggest, if every message arrived** | Nothing: we never recorded how many people were asked | A reply rate below about 18% | A reply rate below about 2.5% |
 | **First batch** | 10 people asked for an introduction, by 31 January 2027 | 40 research emails. **There is no list for them yet:** all 15 practices in the tracker were written to in December, and every firm still "listed" is a trades owner. Finding 40 practices is a job of its own, about 4 hours, and it is paused too | None |
 | **Go on if** | 3 made-up months tried by a reviewer | 2 talks | |

@@ -13,12 +13,15 @@ If the check doesn't answer, the message is refused. Nothing goes round it.
 
 ## How well it works
 
-| Test, made-up texts | Found |
-| --- | --- |
-| Texts the settings were tuned on | 40 of 43 (93%) |
-| **30 new texts** | **15 of 19 (79%)**. Our own target is 90% |
+In typed text, on made-up texts we wrote ourselves. Our own target is 90%.
 
-On the new texts every phone, email and account number was found. **Three of five addresses were missed.**
+| Test | Found |
+| --- | --- |
+| **Now, with the rules live since 26 December 2026: 295 texts** | **103 of 109 (94%)** |
+| Before, on 22 December 2026: 30 new texts | 15 of 19 (79%) |
+| Before, on 22 December 2026: texts the settings were tuned on | 40 of 43 (93%) |
+
+**It still misses some.** On the 295 texts, four driver's licence numbers and two gate codes in typed text were still shown. It also hides some business names that need no hiding ([all results](../../product/docs/privacy-filter-eval.md)).
 
 ## What it does not do
 
@@ -39,3 +42,4 @@ So plan as if the AI provider may see any detail in your client's records.
 
 - "Not sent to OpenAI" rests on the filter running in our own container (step 31's design).
 - Whether personal details in photos and PDFs need more for your profession is a question for your adviser.
+- (26 December 2026) The newest scores come from our own record of the filter's tests, and were not run again for this page.

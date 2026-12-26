@@ -25,7 +25,7 @@
 | Item | State |
 | --- | --- |
 | Case study | [Not done yet](case-study.md): no client |
-| Directory listing in Claude or ChatGPT | Not submitted yet. The [listing text](../listing/claude/listing.md) is ready to check |
+| Directory listing in Claude or ChatGPT | Submitted to Claude's directory on 25 December 2026, and in review. Not listed yet. ChatGPT is on hold ([listing text](../listing/claude/listing.md)) |
 | Reference | None. The chartered accountant who approved the rules could be one, by role only and with written permission. Nobody has asked |
 | Panaversity founder certification (PCSF-F) | Not taken yet |
 | Published writing | None found in the repository. Two articles are [drafted](../gtm/content/01-open-items.md) and not published |
@@ -34,3 +34,4 @@
 ## Assumed by Claude
 
 - None
+- (26 December 2026) That the directory listing is still in review rests on the record of 25 December; Claude did not look in the directory again.

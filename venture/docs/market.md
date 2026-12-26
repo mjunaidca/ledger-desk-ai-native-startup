@@ -328,5 +328,5 @@ The idea gate was decided as a pivot on 11 December 2026 ([`idea-gate.md`](idea-
 
 ## Assumed by Claude
 
-- 25 December 2026: that synthesis 1 is the newest synthesis; the repo holds no synthesis 2.
+- 25 December 2026: that synthesis 1 was the newest synthesis on that day. Synthesis 2 came on 26 December; it moved no test in `problem.md`, and nothing on this page was changed for it.
 - 25 December 2026: that the five questions above are the ones this file hands to step 12; they were read from the lines that say "step 12 asks" or "step 12's answers".

@@ -16,7 +16,7 @@ Ninety days from 26 December 2026 end on 26 March 2027.
 
 | Date | What | Source |
 | --- | --- | --- |
-| 27 December | Look again at the speed of the slow screens. The fix is due before a firm with more than eight clients starts, not on this day | [decision log](decision-log.md), 24 December; [plan](../../step-51-capstone-demo-day/status-board-speed-plan.md) |
+| 27 December | Look again at the speed of the slow screens. The fix is live since 26 December and was measured on staging: 1.3 to 2.0 seconds for three clients ([measurements](../../step-47-enterprise-ready/evidence/status-board-staging.md)). What is left is to time it with more, before a firm with more than eight clients starts | [decision log](decision-log.md), 24 December; [plan](../../step-51-capstone-demo-day/status-board-speed-plan.md) |
 | 28 December | Production's first weekly brief is due | [deploy page](../product/docs/deploy.md) |
 | 31 December | The test about proving balances ends. Its log has no rows | [test log](../evidence/tie-out-test-log.md) |
 | 10 January | Part II is done and the company starts again, or the founder looks at the gate again | [scale gate](scale-gate.md#the-decision) |
@@ -32,7 +32,7 @@ Ninety days from 26 December 2026 end on 26 March 2027.
 
 Listed by Claude before the founder picked, in no order.
 
-- **Selling:** ask firms for a first month; submit the directory listing; phone ten firms
+- **Selling:** ask firms for a first month; answer what Claude's directory asks about the listing, which is in review since 25 December; phone ten firms
 - **Proof:** collect 20 real hard cases with the accountant; time one reviewer's month; ask firms what waiting for the client costs them, which three of three named as the slow part ([synthesis](../evidence/interviews/synthesis-2.md))
 - **Running without me:** the week away; answer one case myself; a second person with access
 - **Product:** the slow status board: the faster one is live since 26 December, and nobody has timed it there; a page to connect QuickBooks
@@ -43,3 +43,4 @@ Listed by Claude before the founder picked, in no order.
 ## Assumed by Claude
 
 - The ninety days start on 26 December. Move them if Demo Day is later.
+- (26 December 2026) That the directory listing is still in review rests on the record of 25 December; Claude did not look in the directory again.

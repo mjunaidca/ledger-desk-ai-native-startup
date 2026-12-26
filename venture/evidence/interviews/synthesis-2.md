@@ -1,6 +1,6 @@
 # Synthesis 2: INT-06 to INT-10
 
-*Written by Claude on 26 December 2026 from [INT-06](INT-06.md) to [INT-10](INT-10.md) and [`problem.md`](../../docs/problem.md). I haven't reviewed it yet. The five talks are two different groups, so they are never added together here.*
+*Written by Claude on 26 December 2026 from [INT-06](INT-06.md) to [INT-10](INT-10.md) and [`problem.md`](../../docs/problem.md). I have read it (my answer on 26 December 2026). The five talks are two different groups, so they are never added together here.*
 
 ## Who the five are
 
@@ -12,7 +12,7 @@
 | [INT-09](INT-09.md) | Reviews the month at a retailer with several stores | A company's own finance | Beside the firms; fits no target profile, no tracker row |
 | [INT-10](INT-10.md) | Sole accountant at a restaurant | A company's own finance | Beside the firms; fits no target profile, no tracker row |
 
-None of the five is counted in the share that any test in `problem.md` is judged on, and none counts toward the step 7 kill rule. INT-09 and INT-10 don't count toward the ten interviews step 12 asks for, because neither person fits a target profile, so step 12 stands at 8 of 10. That is Claude's pick on 26 December 2026, not mine, and it's mine to change.
+None of the five is counted in the share that any test in `problem.md` is judged on, and none counts toward the step 7 kill rule. INT-09 and INT-10 don't count toward the ten interviews step 12 asks for, because neither person fits a target profile, so step 12 stands at 8 of 10. That was Claude's pick on 26 December 2026, and I confirmed it the same day.
 
 ## The five side by side
 
@@ -50,7 +50,7 @@ None of the five is counted in the share that any test in `problem.md` is judged
 - **Against any test in `problem.md`:** none can be scored on these five.
 - **Against the month-end review direction:**
   - Checking was the slowest part in none of the three firms. Waiting for the client's side was, in all three ([INT-06](INT-06.md), [INT-07](INT-07.md), [INT-08](INT-08.md)).
-  - Where the time to check was given, it was 10 to 20 minutes, so there is little time to save ([INT-06](INT-06.md), [INT-08](INT-08.md)).
+  - Where the time to check was given, it was 10 to 20 minutes at two firms, so there is little time to save there ([INT-06](INT-06.md), [INT-08](INT-08.md)). At the third, the person spent "2, 3 hours" on the month by their own guess, and there are two checks before the partner ([INT-07](INT-07.md)).
   - No firm named a purchase made for checking.
 - **Against P9, reported beside it and not scored:** one firm's policy bars AI on client data ([INT-07](INT-07.md)). In another, Claude put two transfers in income, and they now check only the large amounts ([INT-08](INT-08.md)).
 
@@ -65,7 +65,7 @@ None of the five is counted in the share that any test in `problem.md` is judged
 
 ## Patterns by group
 
-- **Accounting firms:** the wait is outside the firm. The work itself was hours; the waiting made it days.
+- **Accounting firms:** the wait is outside the firm. At two of the three the work itself was hours and the waiting made it days ([INT-07](INT-07.md), [INT-08](INT-08.md)). At the third the hours aren't known ([INT-06](INT-06.md)).
 - **A company's own finance:** the slow part is matching their own systems. There is no client to wait for. The two talks name different matching problems.
 - **Waiting for clients is not yet an idea to build on.** One firm bought a receipt app for that problem and stopped, because clients didn't upload anything ([INT-08](INT-08.md)). Nobody was asked what the waiting costs them or what they have tried since.
 - **In both groups, several people don't know who uses AI.** Three of the five said that others may be using it without telling them ([INT-06](INT-06.md), [INT-07](INT-07.md), [INT-09](INT-09.md)).
@@ -92,3 +92,4 @@ None of the five is counted in the share that any test in `problem.md` is judged
 - INT-09 and INT-10 are one group, "a company's own finance", although one has a team and the other a single accountant.
 - INT-07's "2, 3 hours" is this person's whole time on the month, not only the check.
 - This file is step 12's second synthesis, because it covers INT-06 to INT-10.
+- (26 December 2026) INT-07's "2, 3 hours" is read as that person's time on the month, checking included. The notes don't split it.
