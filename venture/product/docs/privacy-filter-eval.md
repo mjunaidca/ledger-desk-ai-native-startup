@@ -8,6 +8,8 @@
 
 **On 295 texts drawn by a program after the rules were first corrected, the target of 90 in 100 is met: 103 of 109 (94%) in typed text and 220 of 229 (96%) where names are hidden too.** The filter itself is the same. Rules were added beside it.
 
+**It still misses some.** On the same 295 texts, eight names and one gate code are still shown where names are hidden, and four driver's licence numbers and two gate codes in typed text. It also hides too much: 21 of 70 business names. Codex's second reading of the release (26 December 2026) counts these misses as a reason to hold production, so whether they may stay open is the founder's decision. See "What this does not show".
+
 | Set | Typed text, before | Typed text, now | Names too, before | Names too, now |
 | --- | --- | --- | --- | --- |
 | **295 texts** (`texts-review.txt`), not looked at before the rules were first corrected (see "What this does not show") | 90 of 109 (83%) | **103 of 109 (94%)** | 190 of 229 (83%) | **220 of 229 (96%)** |
