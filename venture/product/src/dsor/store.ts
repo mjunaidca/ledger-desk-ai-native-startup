@@ -5,7 +5,7 @@
 import type { ConnectRule } from "../auth/connect-rule";
 import { hasRole, rolesOf } from "../auth/roles";
 import { DEFAULT_MATCH_WINDOW_DAYS, LIVE } from "./duplicates";
-import type { AdapterName, DecisionRecord, DocumentInput, IntentRecord, Proposal, ProposalState, Role } from "./types";
+import type { AdapterName, DecisionRecord, DocumentInput, IntentRecord, OpenTransaction, Proposal, ProposalState, Role } from "./types";
 import type { Workpaper } from "../prove/types";
 import type { ImportLoad, ImportLoaded, ImportedFrom } from "../import/load";
 
@@ -127,6 +127,9 @@ export interface SavedQuestion {
 
 export type StoredProposal = Proposal & { firmId: string; entryId?: string; file?: { name: string; content: string }; /** The one attempt that is posting it, while EXECUTING. */ attemptId?: string };
 
+/** What the last look before a post reads (whyNotPost in src/dsor/door.ts). */
+export type LastLook = Pick<DoorStore, "preparedInMonth" | "memberFor" | "client" | "proposalsFor">;
+
 export interface DoorStore {
   seed(firm: FirmSeed): Promise<void>;
   // Read-only views for tests and for the audit screen. None of these can change a record.
@@ -154,6 +157,8 @@ export interface DoorStore {
   assigned(firmId: string, userId: string, clientId: string): Promise<boolean>;
   /** The person's roles, if this client is theirs, read in one look. Two looks can add up to a right the person never had. */
   memberFor(firmId: string, userId: string, clientId: string): Promise<{ roles: Role[]; kind: "human" | "ai" } | null>;
+  /** The reads of the last look before a post, made on a transaction of this firm that is already open. Only where the records are in a database. */
+  inside?(q: OpenTransaction): LastLook;
   recordDecision(d: Omit<DecisionRecord, "id">): Promise<DecisionRecord>;
   /** Atomic: the first caller with this key creates the proposal; the same hash replays it; another hash conflicts. */
   claimProposal(scope: KeyScope, payloadHash: string, make: (id: string) => Proposal): Promise<ClaimResult>;

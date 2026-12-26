@@ -1,10 +1,12 @@
 // Whether a person may (start a month, approve, or have their approval posted) is read in one look (Codex, 26 December 2026). Read as two questions,
 // "which role?" and "whose client?", a change between them adds up to a right the person never had.
 import { describe, expect, it } from "vitest";
+import { z } from "zod";
 import { memoryStore } from "../../src/dsor/store";
 import { startMonthAs } from "../../src/month/start";
 import { MonthDesk } from "../../src/month/work";
-import { approved, AI, CLIENT_1, FIRM_A, firmSeed, MONTH, proposed, REVIEWER, routineEntry, world } from "../kit";
+import { runTool, type ToolContext, type ToolDef } from "../../src/tools/index";
+import { approved, AI, CLIENT_1, CLIENT_2, FIRM_A, firmSeed, MONTH, proposed, REVIEWER, REVIEWER_2, routineEntry, world } from "../kit";
 
 type Desk = ConstructorParameters<typeof MonthDesk>;
 const KEY = { firmId: FIRM_A, clientId: CLIENT_1, month: "2026-11" } as Desk[0];
@@ -52,6 +54,22 @@ function changingFirm() {
 }
 
 describe("the same change, met anywhere a person's word counts: a reviewer without the client becomes a viewer with it", () => {
+  it("asking for something in the chat: the tool does not run, and the person is told what anyone may be told", async () => {
+    const f = changingFirm();
+    const w = await world({ store: f.store });
+    await f.change();
+    let ran = 0;
+    const tool = { name: "sign_workpaper", input: z.object({ clientId: z.string() }), run: async () => { ran++; return { text: "ran", facts: [] }; } } as unknown as ToolDef;
+    const r = await runTool(tool, { store: w.store, door: w.door, caller: AI, speaker: REVIEWER } as unknown as ToolContext, { clientId: CLIENT_1 });
+    expect([ran, r.text]).toEqual([0, expect.stringContaining("Refused (AUTHORIZATION_DENIED)")]);
+  });
+  it("asking in the chat about a client who is not theirs: refused by name of the reason; about their own: the tool runs", async () => {
+    const w = await world();
+    const tool = { name: "sign_workpaper", input: z.object({ clientId: z.string() }), run: async () => ({ text: "ran", facts: [] }) } as unknown as ToolDef;
+    const ask = async (clientId: string) => (await runTool(tool, { store: w.store, door: w.door, caller: AI, speaker: REVIEWER_2 } as unknown as ToolContext, { clientId })).text;
+    expect(await ask(CLIENT_2)).toContain("You are not assigned to this client.");
+    expect(await ask(CLIENT_1)).toBe("ran");
+  });
   it("starting a month: not started", async () => {
     const f = changingFirm();
     await f.store.seed(firmSeed(FIRM_A));

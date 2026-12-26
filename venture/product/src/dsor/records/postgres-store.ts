@@ -150,6 +150,8 @@ export function postgresStore(sql: RecordsSql): DoorStore {
         (await q("SELECT client_id, settings->'closeDay' AS close_day FROM door_clients WHERE firm_id = $1 AND settings ? 'closeDay' ORDER BY client_id", [firmId])).map((r) => ({ clientId: s(r.client_id), closeDay: Number(r.close_day) })),
       ),
     assigned: (firmId, userId, clientId) => sql.tx(firmId, async (q) => (await q("SELECT 1 FROM door_assignments WHERE firm_id = $1 AND user_id = $2 AND client_id = $3", [firmId, userId, clientId])).length > 0),
+    // The same reads as below and above, each on the transaction given: it is the firm's own already.
+    inside: (q) => postgresStore({ tx: (_firmId, fn) => fn(q) }),
     memberFor: (firmId, userId, clientId) => sql.tx(firmId, (q) => memberForIn(q, firmId, userId, clientId)),
     assistantsFor: (firmId, clientId) =>
       sql.tx(firmId, async (q) =>

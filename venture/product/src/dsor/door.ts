@@ -12,7 +12,7 @@ import { changeSince, earlierOf, monthsBack } from "./category";
 import { couldRepeat, repeats, sayRepeat, whyNotCorrect } from "./correction";
 import { matchesInBooks, matchesWaiting, MATCH_TEST, monthsToRead } from "./duplicates";
 import { fingerprintOf, isDecimal, sumCents, toCents } from "./money";
-import { type Approval, type DoorStore, StoreUnavailable, type StoredProposal, SYSTEM_NAMES } from "./store";
+import { type Approval, type DoorStore, type LastLook, StoreUnavailable, type StoredProposal, SYSTEM_NAMES } from "./store";
 import {
   type AdapterName,
   AdapterError,
@@ -340,23 +340,23 @@ export function createDoorAndSettler(deps: DoorDeps): { door: Door; settler: Set
    * Why an approved entry may not be posted now, or undefined. It is asked before the books are read and again just before
    * the post. The clock is read last, so an approval that runs out while the records are read has run out.
    */
-  async function whyNotPost(ctx: Ctx, p: StoredProposal, approval: Approval): Promise<WhyNot | undefined> {
+  async function whyNotPost(ctx: Ctx, p: StoredProposal, approval: Approval, records: LastLook = store): Promise<WhyNot | undefined> {
     const firmId = ctx.caller.firmId;
     const stillAdmitted = isAdmitted(p.entry.ruleId) && p.entry.rulebookVersion === rules.version;
-    if (!stillAdmitted || (await store.preparedInMonth(firmId, p.clientId, p.month, approval.approverId))) {
+    if (!stillAdmitted || (await records.preparedInMonth(firmId, p.clientId, p.month, approval.approverId))) {
       return { to: "INVALIDATED", cause: stillAdmitted ? "the approver has since prepared an entry in the month" : "the rule is no longer admitted", code: "APPROVAL_INVALIDATED", message: "The approval no longer holds. Propose the entry again." };
     }
     // Step 23, authority at run time: the approval counts only while its approver is still a reviewer of this
     // client, read from the firm's records now. A reviewer removed or demoted after approving posts nothing.
-    const approver = await store.memberFor(firmId, approval.approverId, p.clientId);
+    const approver = await records.memberFor(firmId, approval.approverId, p.clientId);
     if (!(hasRole(approver?.roles, "reviewer") && approver?.kind === "human")) {
       return { to: "INVALIDATED", cause: "the approver is no longer a reviewer of this client", code: "APPROVAL_INVALIDATED", message: "The person who approved this entry is no longer a reviewer of this client, so nothing was posted. A current reviewer must decide on it again." };
     }
-    if ((await store.client(firmId, p.clientId))?.adapter !== p.books) {
+    if ((await records.client(firmId, p.clientId))?.adapter !== p.books) {
       return { to: "INVALIDATED", cause: "the client's books are not the ones this was drafted for", code: "STALE_STATE", message: "The client's books are not the ones this entry was drafted for. Nothing was posted. The reviewer must decide on it again." };
     }
     // Step 45: two approved entries can be the same correction, one with a document and one without. Only the first is posted.
-    if (couldRepeat(p.entry) && repeats(p.entry, await store.proposalsFor(firmId, p.clientId, p.month), SENT, p.id)) {
+    if (couldRepeat(p.entry) && repeats(p.entry, await records.proposalsFor(firmId, p.clientId, p.month), SENT, p.id)) {
       return { to: "INVALIDATED", cause: "another entry already makes this correction", code: "STALE_STATE", message: "Another entry already makes this correction, so this one was not posted. The reviewer must look at both." };
     }
     if (deps.now().getTime() >= approval.expiresAt) return { to: "EXPIRED", cause: "approval expired", code: "APPROVAL_EXPIRED", message: "The approval has expired. Propose the entry again." };
@@ -764,9 +764,9 @@ export function createDoorAndSettler(deps: DoorDeps): { door: Door; settler: Set
             const intent = await store.writeIntent(ctx.caller.firmId, { at: at(), proposalId: p.id, operation: "post_entry", payloadHash: p.payloadHash, idempotencyKey: key, adapter: port.name, ...(p.booksCompany ? { company: p.booksCompany } : {}), callerId: ctx.caller.userId });
             // Reading the books took time, and more may pass inside the adapter. The approval is looked at again at the end of it.
             let stopped: WhyNot | undefined;
-            const mayStillPost: MayStillPost = async () => {
+            const mayStillPost: MayStillPost = async (inside) => {
               try {
-                stopped = await whyNotPost(ctx, p, approval);
+                stopped = await whyNotPost(ctx, p, approval, inside && store.inside?.(inside));
               } catch {
                 throw new AdapterError("BUSY", "The approval could not be checked again just before the post, so the entry was not sent. Nothing was posted.");
               }

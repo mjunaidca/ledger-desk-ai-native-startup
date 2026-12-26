@@ -7,28 +7,32 @@ import { evidenceKey } from "../src/platform/evidence-key";
 import { searchIn } from "../src/search/in-worker";
 import { maskingFor } from "../src/search/masking";
 import { memoryStore } from "../src/dsor/store";
-import { arrivalIn, ingestUploaded, isWorkOf, mayStillAdd, olderWork, receiveDocument, startIngest, type DocumentKey, type UploadDeps } from "../src/search/upload";
+import { ingestUploaded, isWorkOf, mayStillAdd, newUploadId, olderWork, receiveDocument, startIngest, type DocumentKey, type UploadDeps } from "../src/search/upload";
 import { CLIENT_1, CLIENT_2, FIRM_A, firmSeed, PREPARER, REVIEWER, REVIEWER_2 } from "./kit";
 
 const WHERE = { firmId: "firm-a", clientId: "client-1", by: "u-reviewer" };
-const DOC = { pressId: "press-1", key: "expense-policy", title: "Expense policy", text: "Van fuel is a business cost.\n" };
+/** An uploadId as we give it: the time it was asked for, then letters that make it one of a kind. */
+const idAt = (time: string, end = "0") => `${Date.parse(time)}-${end.repeat(12)}`;
+const FIRST = "2026-12-22T08:59:58.000Z";
+const DOC = { pressId: idAt(FIRST), key: "expense-policy", title: "Expense policy", text: "Van fuel is a business cost.\n" };
+
+/** An upload under an ID its sender made up, as they did before we gave the IDs. */
+const OLD = { ...DOC, pressId: "press-1" };
 
 function setUp(over: Partial<UploadDeps> = {}) {
   const kept = new Map<string, { text: string; meta: Record<string, string> }>();
   const started = new Map<string, DocumentKey>();
   const order: string[] = [];
-  const arrived = new Map<string, string>();
   const deps: UploadDeps = {
     privacy: async (t) => t.replace("zelda", "[PRIVATE_PERSON]"),
     mayStart: async () => ({ ok: true }),
     now: () => new Date("2026-12-22T09:00:00.000Z"),
     keep: async (name, text, meta) => { order.push("keep"); kept.set(name, { text, meta }); },
-    arrival: async (name, at) => { order.push("arrival"); if (!arrived.has(name)) arrived.set(name, at); return arrived.get(name)!; },
     olderWork: async () => "none",
     start: async (id, params) => { order.push("start"); if (started.has(id)) return; started.set(id, params); },
     ...over,
   };
-  return { deps, kept, started, order, arrived };
+  return { deps, kept, started, order };
 }
 
 describe("taking a document", () => {
@@ -36,7 +40,7 @@ describe("taking a document", () => {
     const s = setUp();
     const r = await receiveDocument(s.deps, WHERE, DOC);
     expect(r).toMatchObject({ ok: true, say: expect.stringMatching(/not searchable yet/i) });
-    expect(s.order).toEqual(["arrival", "keep", "start"]);
+    expect(s.order).toEqual(["keep", "start"]);
     expect([...s.kept.keys()][0]).toMatch(/^evidence\/firm-a\/client-1\/documents\/[0-9a-f]{64}$/);
   });
   it("the Workflow is given IDs only: none of the document's words or its title (Cloudflare keeps them for days)", async () => {
@@ -49,7 +53,7 @@ describe("taking a document", () => {
     await receiveDocument(s.deps, WHERE, DOC);
     await receiveDocument(s.deps, WHERE, DOC);
     expect(s.started.size).toBe(1);
-    await receiveDocument(s.deps, WHERE, { ...DOC, pressId: "press-2" });
+    await receiveDocument(s.deps, WHERE, { ...DOC, pressId: idAt(FIRST, "1") });
     await receiveDocument(s.deps, WHERE, { ...DOC, text: "Van fuel is personal.\n" });
     expect(s.started.size).toBe(3);
   });
@@ -59,9 +63,9 @@ describe("taking a document", () => {
     expect(s.started.size).toBe(3);
   });
   it("an upload has the ID it had before 25 December 2026, so one sent again after that release is still the same upload", async () => {
-    const s = setUp();
+    const s = setUp({ olderWork: async () => "done" });
     // Worked out apart from this code, as main at a8e3c32 did it: the firm, the client, the press and the document, never the sender.
-    expect(await receiveDocument(s.deps, WHERE, DOC)).toMatchObject({ ok: true, uploadId: "876b9f60c86fb891b4e2bd989e9467d8a9fca43c78e4983f3d67006b169f70db" });
+    expect(await receiveDocument(s.deps, WHERE, OLD)).toMatchObject({ ok: true, uploadId: "876b9f60c86fb891b4e2bd989e9467d8a9fca43c78e4983f3d67006b169f70db" });
   });
   it("two people sending the same document keep a file each, with their own name on it", async () => {
     const s = setUp();
@@ -69,12 +73,37 @@ describe("taking a document", () => {
     await receiveDocument(s.deps, { ...WHERE, by: "u-reviewer-2" }, DOC);
     expect([...s.kept.values()].map((f) => f.meta.by)).toEqual(["u-reviewer", "u-reviewer-2"]);
   });
-  it("it counts from when the press came, however long the checks and the file store take (Codex)", async () => {
+  it("it counts from when its ID was asked for, however long the checks and the file store take (Codex)", async () => {
     let now = "2026-12-22T09:00:00.000Z";
     const slow = async () => { now = "2026-12-22T09:30:00.000Z"; };
     const s = setUp({ now: () => new Date(now), privacy: async (t) => { await slow(); return t; } });
     await receiveDocument(s.deps, WHERE, DOC);
-    expect([...s.started.values()].map((w) => w.receivedAt)).toEqual(["2026-12-22T09:00:00.000Z"]);
+    expect([...s.started.values()].map((w) => w.receivedAt)).toEqual([FIRST]);
+  });
+  it.each(["the check", "the file store", "the start"])("an upload that stalls at %s, before anything of it is kept, and is sent again after a newer policy: it still counts as the older one (Codex)", async (at) => {
+    const clock = { now: "2026-12-22T09:00:00.000Z" };
+    const stall = async (here: string) => { if (here === at && clock.now < "2026-12-22T09:01") throw new Error("made-up stall"); };
+    const s = setUp({ now: () => new Date(clock.now) });
+    const deps: UploadDeps = { ...s.deps, privacy: async (t) => { await stall("the check"); return t; }, keep: async (...a) => { await stall("the file store"); await s.deps.keep(...a); }, start: async (...a) => { await stall("the start"); await s.deps.start(...a); } };
+    const older = { ...DOC, pressId: newUploadId(new Date(clock.now)) };
+    await receiveDocument(deps, WHERE, older).catch(() => undefined);
+    expect(s.started.size).toBe(0);
+    clock.now = "2026-12-22T09:05:00.000Z";
+    await receiveDocument(deps, WHERE, { ...DOC, text: "Van fuel is personal.\n", pressId: newUploadId(new Date(clock.now)) });
+    clock.now = "2026-12-22T09:10:00.000Z";
+    await receiveDocument(deps, WHERE, older);
+    expect([...s.started.values()].map((w) => w.receivedAt)).toEqual(["2026-12-22T09:05:00.000Z", "2026-12-22T09:00:00.000Z"]);
+  });
+  it.each([["made up by its sender, so it can't show when the upload was first sent", "press-1"], ["from the future", idAt("2026-12-22T09:02:00.000Z")], ["almost like ours", `${idAt(FIRST)}0`]])("an ID %s: refused, nothing is kept, and the sender is told to ask for one", async (_n, pressId) => {
+    const s = setUp();
+    expect(await receiveDocument(s.deps, WHERE, { ...DOC, pressId })).toMatchObject({ ok: false, status: 400, say: expect.stringMatching(/Ask for an uploadId.*Nothing was kept/) });
+    expect(s.order).toEqual([]);
+  });
+  it("an ID we give holds its time and is one of a kind", async () => {
+    const at = new Date("2026-12-22T09:00:00.000Z");
+    const [a, b] = [newUploadId(at), newUploadId(at)];
+    expect(a).toMatch(new RegExp(`^${at.getTime()}-[0-9a-f]{12}$`));
+    expect(a).not.toBe(b);
   });
   it("while masking is not set up, nothing is kept and nothing starts", async () => {
     const s = setUp({ privacy: undefined });
@@ -101,18 +130,6 @@ describe("taking a document", () => {
     expect(await receiveDocument(s.deps, WHERE, { ...DOC, ...over })).toMatchObject({ ok: false, status: 400 });
     expect(s.order).toEqual([]);
   });
-});
-
-it("when an upload first arrived is written once, also when two presses come at once", async () => {
-  const files = new Map<string, string>();
-  const at = arrivalIn({
-    put: async (key: string, text: string, how?: { onlyIf?: Headers }) => (how?.onlyIf?.get("if-none-match") === "*" && files.has(key) ? null : (files.set(key, text), {})),
-    get: async (key: string) => (files.has(key) ? { text: async () => files.get(key) } : null),
-  } as unknown as R2Bucket);
-  const name = evidenceKey("firm-a", "client-1", `documents/${"c".repeat(64)}.txt`);
-  const both = await Promise.all([at(name, "2026-12-22T09:00:00.000Z"), at(name, "2026-12-22T09:00:01.000Z")]);
-  expect(both[0]).toBe(both[1]);
-  expect(await at(name, "2026-12-24T09:00:00.000Z")).toBe(both[0]);
 });
 
 describe("the work", () => {
@@ -168,7 +185,7 @@ it("who may add a document: owner, admin and reviewer", () => {
 });
 
 describe("POST /api/v1/clients/:clientId/documents", () => {
-  const press = async (roles: FirmRole[], over: { clientId?: string; origin?: string; body?: object; approved?: boolean } = {}) => {
+  const press = async (roles: FirmRole[], over: { clientId?: string; origin?: string; body?: object; approved?: boolean; to?: string } = {}) => {
     const taken: unknown[] = [];
     const api = apiV1({
       origin: "https://desk.test",
@@ -177,8 +194,8 @@ describe("POST /api/v1/clients/:clientId/documents", () => {
       assigned: async (firm: string, _user: string, client: string) => firm === "firm-a" && client === "client-1",
       addDocument: async (caller: { firmId: string }, clientId: string, upload: unknown) => { taken.push([caller.firmId, clientId, upload]); return { ok: true, uploadId: "x", say: "received" }; },
     } as unknown as ApiDeps);
-    const r = await api.handle(new Request(`https://desk.test/api/v1/clients/${over.clientId ?? "client-1"}/documents`, { method: "POST", headers: { origin: over.origin ?? "https://desk.test" }, body: JSON.stringify(over.body ?? { uploadId: "press-1", name: "expense-policy", title: "Expense policy", text: "Words.", firmId: "firm-b" }) }));
-    return { status: r!.status, taken };
+    const r = await api.handle(new Request(`https://desk.test/api/v1/clients/${over.clientId ?? "client-1"}/documents${over.to ?? ""}`, { method: "POST", headers: { origin: over.origin ?? "https://desk.test" }, body: JSON.stringify(over.body ?? { uploadId: "press-1", name: "expense-policy", title: "Expense policy", text: "Words.", firmId: "firm-b" }) }));
+    return { status: r!.status, taken, body: (await r!.json()) as { uploadId?: string } };
   };
   it("a reviewer of the client: received, for the session's own firm whatever the body names", async () => {
     const r = await press(["reviewer"]);
@@ -195,6 +212,14 @@ describe("POST /api/v1/clients/:clientId/documents", () => {
     const r = await press(roles, over);
     expect(r.status).toBe(status);
     expect(r.taken).toEqual([]);
+  });
+  it("gives an uploadId to the people who may add a document, and to nobody else", async () => {
+    const before = Date.now();
+    const r = await press(["reviewer"], { to: "/upload-id" });
+    expect([r.status, r.taken]).toEqual([200, []]);
+    expect(Number(r.body.uploadId?.split("-")[0])).toBeGreaterThanOrEqual(before);
+    for (const over of [{ clientId: "client-2" }, { origin: "https://evil.test" }, { approved: false }]) expect((await press(["reviewer"], { ...over, to: "/upload-id" })).status).toBe(403);
+    expect((await press(["preparer"], { to: "/upload-id" })).status).toBe(403);
   });
 });
 
@@ -271,10 +296,10 @@ describe("starting the work", () => {
         run.status = "complete";
       }
     };
-    const send = (by: string) => receiveDocument({ ...s.deps, now: () => new Date(clock.now), olderWork: (id) => olderWork(w, id), start: (id, p) => startIngest(w, id, p) }, { ...WHERE, by }, DOC);
+    const send = (by: string, doc = DOC) => receiveDocument({ ...s.deps, now: () => new Date(clock.now), olderWork: (id) => olderWork(w, id), start: (id, p) => startIngest(w, id, p) }, { ...WHERE, by }, doc);
     return { ...s, allowed, searchable, runs, clock, send, work };
   }
-  const UPLOAD = "876b9f60c86fb891b4e2bd989e9467d8a9fca43c78e4983f3d67006b169f70db";
+  const OLD_UPLOAD = "876b9f60c86fb891b4e2bd989e9467d8a9fca43c78e4983f3d67006b169f70db";
   it("someone refused, then allowed again: sending the same upload again makes it searchable, as received the first time", async () => {
     const d = desk();
     await d.send("u-1");
@@ -284,7 +309,7 @@ describe("starting the work", () => {
     d.clock.now = "2026-12-24T09:00:00.000Z";
     await d.send("u-1");
     await d.work();
-    expect(d.searchable).toEqual([{ uploadId: UPLOAD, receivedAt: "2026-12-22T09:00:00.000Z" }]);
+    expect(d.searchable).toMatchObject([{ receivedAt: FIRST }]);
     expect(d.runs.size).toBe(1);
   });
   it("one person refused, and another sends the same upload later: their own permission counts, but it is as old as the first time it came (Codex)", async () => {
@@ -295,7 +320,7 @@ describe("starting the work", () => {
     d.clock.now = "2026-12-24T09:00:00.000Z";
     await d.send("u-2");
     await d.work();
-    expect(d.searchable).toEqual([{ uploadId: UPLOAD, receivedAt: "2026-12-22T09:00:00.000Z" }]);
+    expect(d.searchable).toMatchObject([{ receivedAt: FIRST }]);
   });
   it("two people send the same upload while the first one's work still waits: when the first is refused, the second's is done (Codex)", async () => {
     const d = desk();
@@ -303,27 +328,27 @@ describe("starting the work", () => {
     await d.send("u-1");
     await d.send("u-2");
     await d.work();
-    expect(d.searchable).toEqual([{ uploadId: UPLOAD, receivedAt: "2026-12-22T09:00:00.000Z" }]);
+    expect(d.searchable).toMatchObject([{ receivedAt: FIRST }]);
   });
   it.each(["queued", "running", "errored", "refused"])("an upload whose work was begun before the release and is %s: it is done now, as older than every other version, and the sender is told so (Codex)", async (was) => {
     const d = desk();
     d.allowed.add("u-1");
-    d.runs.set(`doc-${UPLOAD}`, { params: {} as DocumentKey, status: was === "refused" ? "complete" : was, output: was === "refused" ? { notAllowed: true } : undefined });
-    const said = await d.send("u-1");
-    expect(said).toMatchObject({ ok: true, uploadId: UPLOAD, say: expect.stringMatching(/older than any other version.*new uploadId/) });
-    d.runs.delete(`doc-${UPLOAD}`);
+    d.runs.set(`doc-${OLD_UPLOAD}`, { params: {} as DocumentKey, status: was === "refused" ? "complete" : was, output: was === "refused" ? { notAllowed: true } : undefined });
+    const said = await d.send("u-1", OLD);
+    expect(said).toMatchObject({ ok: true, uploadId: OLD_UPLOAD, say: expect.stringMatching(/older than any other version.*new uploadId/) });
+    d.runs.delete(`doc-${OLD_UPLOAD}`);
     await d.work();
-    // Cloudflare forgets the old work after some days: the time stays.
-    await d.send("u-1");
+    // Cloudflare forgets the old work after some days. Nothing says then when this upload first came, so it is not taken.
+    expect(await d.send("u-1", OLD)).toMatchObject({ ok: false, say: expect.stringMatching(/Ask for an uploadId/) });
     await d.work();
-    expect(d.searchable).toEqual([{ uploadId: UPLOAD, receivedAt: "1970-01-01T00:00:00.000Z" }]);
+    expect(d.searchable).toEqual([{ uploadId: OLD_UPLOAD, receivedAt: "1970-01-01T00:00:00.000Z" }]);
   });
   it("an upload whose work was finished before the release is received again, and nothing starts", async () => {
     const d = desk();
-    d.runs.set(`doc-${UPLOAD}`, { params: {} as DocumentKey, status: "complete" });
-    expect(await d.send("u-1")).toMatchObject({ ok: true, uploadId: UPLOAD });
+    d.runs.set(`doc-${OLD_UPLOAD}`, { params: {} as DocumentKey, status: "complete" });
+    expect(await d.send("u-1", OLD)).toMatchObject({ ok: true, uploadId: OLD_UPLOAD });
     expect(d.runs.size).toBe(1);
-    expect(d.kept.size + d.arrived.size).toBe(0);
+    expect(d.kept.size).toBe(0);
   });
   it("when Cloudflare can't say whether there is older work, nothing is taken", async () => {
     const down = { get: async () => { throw new Error("Cloudflare is not answering"); } } as unknown as Workflow<DocumentKey>;

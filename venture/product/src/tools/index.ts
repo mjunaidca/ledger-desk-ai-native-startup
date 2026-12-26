@@ -727,13 +727,16 @@ export async function runTool(def: ToolDef, ctx: ToolContext, rawArgs: unknown):
   const who = ctx.speaker ?? ctx.caller;
   if (ctx.speaker && ctx.speaker.firmId !== ctx.caller.firmId) return no("You are not a member of this firm.");
   // The one role table (src/auth/roles.ts), against the role in our own records, never the caller's claim.
-  const member = await ctx.store.member(who.firmId, who.userId);
+  const named = (rawArgs as { clientId?: unknown } | null)?.clientId;
+  // A speaker who names a client: their role and that client are read in one look. Two looks can add up to a right they never had.
+  const theirs = ctx.speaker && typeof named === "string" ? await ctx.store.memberFor(who.firmId, who.userId, named) : undefined;
+  // Not theirs: their role alone is read, only to say which of the two is missing. Nothing runs.
+  const member = theirs ?? (await ctx.store.member(who.firmId, who.userId));
   if (!member || (ctx.speaker && member.kind !== "human")) return no("This tool is not open to your role.");
   // Step 24, item 5: say who does it, from the same table.
   if (!may(member.roles, def.name)) return no(`As ${aRoleWords(member.roles)} you cannot do this: ${whoMay(def.name)} does.`);
-  // The speaker must be assigned to the client named, read again on this call. (The door checks the AI's own assignment.)
-  const named = (rawArgs as { clientId?: unknown } | null)?.clientId;
-  if (ctx.speaker && typeof named === "string" && !(await ctx.store.assigned(who.firmId, who.userId, named))) return no("You are not assigned to this client.");
+  // The door checks the AI's own assignment.
+  if (theirs === null) return no("You are not assigned to this client.");
   const parsed = def.input.safeParse(rawArgs);
   if (!parsed.success) return { text: `The input was not valid: ${parsed.error.issues.map((i) => `${i.path.join(".")}: ${i.message}`).join("; ")}`, facts: [], invalid: true };
   return def.run(ctx, parsed.data);

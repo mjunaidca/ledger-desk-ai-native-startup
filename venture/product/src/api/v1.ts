@@ -8,6 +8,7 @@
 //   GET  /api/v1/clients                                  the clients this person is assigned to
 //   GET  /api/v1/clients/:clientId/month                  the month to open this client on (step 26)
 //   POST /api/v1/clients/:clientId/documents              gives one of the client's documents to the search (step 32)
+//   POST /api/v1/clients/:clientId/documents/upload-id    gives the uploadId to send that document with, and to send it again with
 //   GET  /api/v1/months/:clientId/:month                  where the month stands
 //   POST /api/v1/months/:clientId/:month/start            starts the month's Workflow (C+)
 //   GET  /api/v1/months/:clientId/:month/approval-links   the month's own link, as the page's address
@@ -30,7 +31,7 @@ import type { MonthBrief, MonthKey } from "../month/contract";
 import type { OpensOn } from "../month/opens-on";
 import type { StoppedMonth } from "../month/stopped-month";
 import type { CloseReply } from "../worker/contract";
-import { MOST_TEXT, type Received, type Upload } from "../search/upload";
+import { MOST_TEXT, newUploadId, type Received, type Upload } from "../search/upload";
 
 export interface ApiDeps {
   /** This Worker's own origin. A press with a cookie from anywhere else is refused. */
@@ -138,6 +139,7 @@ export function apiV1(deps: ApiDeps): { handle(request: Request): Promise<Respon
         : method === "GET" && parts.length === 2 && parts[0] === "imports" && deps.imports ? "import_show"
         : method === "POST" && parts.length === 3 && parts[0] === "imports" && parts[2] === "confirm" && deps.imports ? "import_confirm"
         : method === "POST" && parts.length === 3 && parts[0] === "clients" && parts[2] === "documents" && deps.addDocument ? "add_document"
+        : method === "POST" && parts.length === 4 && parts[0] === "clients" && parts[2] === "documents" && parts[3] === "upload-id" && deps.addDocument ? "upload_id"
         : null;
       if (!route) return refuse(404, "No such route.");
       // A cookie travels with a press from any website; only our own pages may press.
@@ -251,12 +253,13 @@ export function apiV1(deps: ApiDeps): { handle(request: Request): Promise<Respon
         return r.ok ? json(200, { confirmed: true, fingerprint: r.value.fingerprint }) : doorSays(r);
       }
 
-      if (route === "add_document" && deps.addDocument) {
+      if ((route === "add_document" || route === "upload_id") && deps.addDocument) {
         const clientId = decoded(parts[1] ?? "");
         if (!ID.test(clientId)) return refuse(400, "Name a client.");
         const no = await allowed(caller, "add_document", clientId);
         if (no) return no;
         if (!(await deps.mayBring(caller.firmId))) return refuse(403, NO_REAL_PAPERS);
+        if (route === "upload_id") return json(200, { uploadId: newUploadId(new Date()) });
         // JSON writes some characters longer than they are.
         const body = await bodyOf(request, MOST_TEXT * 2);
         if (body instanceof Response) return body;

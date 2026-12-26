@@ -182,8 +182,11 @@ export interface UnlessRecorded {
 /**
  * Step 45: the door's last look before a post: is the approval still good, and its reviewer still one? It throws STOPPED
  * when not. An adapter that reads or waits before it writes calls it again, with nothing left between it and the write.
+ * One that writes in the records' own database passes its open transaction: the records are then read on that connection. A
+ * request has only one, so a look that waited for another turn on it would never come.
  */
-export type MayStillPost = () => Promise<void>;
+export type MayStillPost = (inside?: OpenTransaction) => Promise<void>;
+export type OpenTransaction = (text: string, params?: unknown[]) => Promise<Array<Record<string, unknown>>>;
 
 /** The port every adapter implements. Tools never call it; only the door does. */
 export interface LedgerPort {
