@@ -70,7 +70,7 @@ const BREAKS = [
   ["a lesson that fixes nothing fails, in the database", /3: a lesson that fixes nothing/i, [[Q, "(fixed > 0 AND targets_right", "(targets > 0 AND targets_right"]]],
   ["close in meaning never crowds out the right one", /4: a lesson that names the line/i, [[L + "memory.ts", " AND lesson_matches($5, m.match_words)", " AND $5::text IS NOT NULL"]]],
   ["an old pass is refused in the database", /5: a pass/i, [[Q, "IF lesson_report_current(p_candidate) IS NOT TRUE THEN", "IF false THEN"]]],
-  ["a pass is tried again before the approval", /5: a pass/i, [[L + "approve.ts", "if (c.tested && !c.known) await readAgain(deps, books, o.candidateId, lesson);", ""]]],
+  ["a pass is tried again before the approval", /5: a pass/i, [[L + "approve.ts", "if (c.tested && !c.known) await readAgain(deps, books, o.candidateId);", ""]]],
   ["a grown set of cases counts as changed", /same set/i, [[Q, "     AND r.cases = (SELECT count(*) FROM lesson_cases c WHERE c.split = 'held_out' AND c.set_version = r.set_version)\n", ""]]],
   ["another lesson approved since counts as changed", /beside a lesson approved since/i, [[Q, "     AND r.baseline = (SELECT coalesce(array_agg(s.memory_id || ':' || s.version ORDER BY s.memory_id), '{}') FROM lesson_standing() s)\n", ""]]],
   ["a no is final", /5: a pass no longer holds/i, [[Q, "AND r.candidate_id = NEW.candidate_id AND r.result = 'rejected')", "AND false)"]]],

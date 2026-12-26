@@ -10,6 +10,7 @@ import { runDream } from "../../src/learning/dream";
 import { runGate } from "../../src/learning/gate";
 import { recordExperience } from "../../src/learning/experience";
 import { learningModel, OverLearningBudget } from "../../src/learning/model";
+import { lessonsFor } from "../../src/learning/in-worker";
 import { checkRelease, lessonsForJob, lessonStates, measure, releaseNow, settleCanary, settleTonight, sharedManifest, tryRelease } from "../../src/learning/releases";
 import { firmReleases, lessonLines } from "../../src/learning/page";
 import { suggesterOver } from "../../src/learning/suggest";
@@ -18,7 +19,7 @@ import { cleaner } from "../../src/privacy/clean";
 import { PLANTED_DETAILS } from "../../src/privacy/planted";
 import { testEmbedder } from "../../src/search/embed";
 import { costMicros } from "../../src/usage/usage";
-import { PLANTED, stoppedClean, testClean } from "../privacy/kit";
+import { PLANTED, standInSpans, stoppedClean, testClean } from "../privacy/kit";
 import { addCaseBy, approveLesson, makeRelease, promote, reportCritical, revokeLesson, rollBack, sign, signIn, signsFor, startCanary } from "./as-person";
 import { facts, printOf, said, type World, world } from "./kit";
 import { end, type End, learn, months, newFirm, past, ready, releaseToAll, settings, tried, useNow } from "./release-kit";
@@ -535,6 +536,52 @@ describe("step 31's planted details", () => {
     await expect(wrote("name: secret", 0)).rejects.toThrow(/why_is_no_pass/);
     // The database works the answer out for itself.
     await expect(w.q("INSERT INTO release_checks (firm_id, client_id, release_no, planted, hidden, lessons, unclean, set_version, cases, wrong, unproven, passed) VALUES ($1, 'client-2', $2, 6, 6, 1, 1, 1, 0, 0, 0, true)", [f.id, no])).rejects.toThrow(/release_checks/);
+  });
+});
+
+describe("a release whose check is from an older privacy filter", () => {
+  /** The page's own two buttons, with a filter beside the Worker that also takes these words for a person's name. */
+  const page = (alsoName?: string, filter = true) => {
+    const fetch = async (_: string, init: { body: string }) => {
+      const { text } = JSON.parse(init.body) as { text: string };
+      const at = alsoName ? text.indexOf(alsoName) : -1;
+      return Response.json({ spans: [...standInSpans(text), ...(at < 0 ? [] : [{ label: "private_person", start: at, end: at + alsoName!.length }])].map((x) => ({ ...x, score: 1 })) });
+    };
+    return lessonsFor((filter ? { PRIVACY_FILTER: { fetch } } : {}) as never, w.sql, () => { throw new Error("nothing is spent"); });
+  };
+  const start = async (p: ReturnType<typeof page>, f: { id: string; rev: string }, no: number) => p.start(f.id, { no, over: 0, yes: await sign(w.sql, f.id, f.rev, { act: "try", no, over: 0 }) });
+  const giveAll = async (p: ReturnType<typeof page>, f: { id: string; rev: string }, no: number) => p.promote(f.id, { no, yes: await sign(w.sql, f.id, f.rev, { act: "promote", no }) });
+  const checked = async () => {
+    const f = await newFirm(w);
+    await settings(w, f.id);
+    await past(w, f.one);
+    await learn(w, f.one, "tolvane");
+    return { f, no: await ready(w, f.id) };
+  };
+  it("it is not tried when today's filter finds a name in a lesson", async () => {
+    const { f, no } = await checked();
+    await expect(start(page("tolvane"), f, no)).rejects.toThrow(/RELEASE_NOT_CLEAN/);
+    expect(await w.q("SELECT kind FROM release_events WHERE firm_id = $1", [f.id])).toEqual([]);
+  });
+  it("it is not given to every job then either", async () => {
+    const { f, no } = await trial({});
+    await expect(giveAll(page("tolvane"), f, no)).rejects.toThrow(/RELEASE_NOT_CLEAN/);
+  });
+  it("when today's filter finds nothing, it is tried and given to every job as before", async () => {
+    const { f, no } = await checked();
+    await start(page(), f, no);
+    expect(await w.q("SELECT kind FROM release_events WHERE firm_id = $1", [f.id])).toEqual([{ kind: "canary" }]);
+    const done = await trial({});
+    await giveAll(page(), done.f, done.no);
+    expect(await w.q("SELECT kind FROM release_events WHERE firm_id = $1 ORDER BY n", [done.f.id])).toEqual([{ kind: "canary" }, { kind: "promote" }]);
+  });
+  it("with no filter to ask, nothing is tried or given to every job", async () => {
+    const { f, no } = await checked();
+    await expect(start(page(undefined, false), f, no)).rejects.toThrow(/RELEASE_NOT_CHECKED/);
+    const down = lessonsFor({ PRIVACY_FILTER: { fetch: async () => new Response("", { status: 500 }) } } as never, w.sql, () => { throw new Error("nothing is spent"); });
+    await expect(start(down, f, no)).rejects.toThrow(/RELEASE_NOT_CHECKED/);
+    await expect(giveAll(down, f, no)).rejects.toThrow(/RELEASE_NOT_CHECKED/);
+    expect(await w.q("SELECT kind FROM release_events WHERE firm_id = $1", [f.id])).toEqual([]);
   });
 });
 

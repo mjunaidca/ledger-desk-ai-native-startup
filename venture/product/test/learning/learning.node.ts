@@ -404,7 +404,7 @@ describe("memory: only what passed and a reviewer of that client approved", () =
       const { sent, approve } = watched();
       const id = await passed();
       await addCase(w, A, "h9", "held_out", "other", "Quillmere Paper 2", null);
-      await expect(approve(id, sees)).rejects.toThrow(/LESSON_NOT_PASSED/);
+      await expect(approve(id, sees)).rejects.toThrow(/LESSON_UNCLEAN/);
       expect([sent, await count("memory")]).toEqual([[], 0]);
     });
     it("its pass still holds, and today's filter finds a name the older one missed", async () => {
@@ -416,7 +416,7 @@ describe("memory: only what passed and a reviewer of that client approved", () =
       expect([sent, await count("memory")]).toEqual([[], 0]);
       // The page no longer shows the lesson, the judge's words or a button, also when the filter changes its mind.
       expect(await line()).toMatchObject({ state: "rejected", lesson: null, gate: { result: "rejected", judgeWhy: null, hidden: ["name: private_person"] } });
-      await expect(approve(id)).rejects.toThrow(/LESSON_NOT_PASSED/);
+      await expect(approve(id)).rejects.toThrow(/LESSON_UNCLEAN/);
       expect([sent, await count("memory")]).toEqual([[], 0]);
     });
     // Codex's final look, 26 December 2026, follow-ups 1: the filter was asked a second time before the finding was kept.
@@ -448,6 +448,16 @@ describe("memory: only what passed and a reviewer of that client approved", () =
       const embedder = { ...testEmbedder(), embed: async (t: string[]) => { sent.push(...t); return testEmbedder().embed(t); } };
       for (const by of ["prep-learn-a", "away-learn-a"]) await expect(approveLesson({ sql: w.sql, clean: testClean, embedder }, A, { candidateId: id, by }), by).rejects.toThrow(/LESSON_NOT_ALLOWED/);
       expect([sent, await count("memory")]).toEqual([[], 0]);
+    });
+    it("the week's gate asks today's filter too: an older pass that finds a name becomes a no, and one that finds nothing is used again", async () => {
+      const id = await passed();
+      const again = (clean: Clean) => runGate({ sql: w.sql, clean, judge: () => Promise.reject(new Error("no judge")) }, A, id, "week-2");
+      expect(await again(testClean)).toMatchObject({ result: "passed", hidden: [] });
+      expect(await count("lesson_gate_reports")).toBe(1);
+      expect(await again(sees)).toMatchObject({ result: "rejected", hidden: ["name: private_person"] });
+      expect(await count("lesson_gate_reports")).toBe(2);
+      // The no stands, also when a later filter finds nothing.
+      expect(await again(testClean)).toMatchObject({ result: "rejected" });
     });
     it("the filter is down", async () => {
       const { sent, approve } = watched();

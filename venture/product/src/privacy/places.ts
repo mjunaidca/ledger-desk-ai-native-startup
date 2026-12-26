@@ -72,7 +72,7 @@ const TAIL_ONLY = new RegExp(TAIL, "uy");
 
 const LINK = "(?:[ \\t]{1,6}(?:is|are|was|now|new|changed|set|to|for|the|a|of|and|our|my|his|her|at|in|on|number|no|card|fuel|gas|shop|office|house|truck|van|front|back|side|door|gate|unit)\\b\\.?|[ \\t]{0,6}(?:'s|[:=\\/–-])){0,8}[ \\t]{0,6}";
 /** A short code after a word that says what it opens. "account code 62100" and "job code 4471" are not among them, nor is an account called LOCKBOX-62100, nor "500 dollars". */
-const DOOR_CODE = new RegExp(`\\b(?:(?:gate|door|alarm|garage|entry|access|security|keypad|safe|lock ?box|vault)[ \\t]{1,6}(?:codes?|combo|combination|pins?|passcode)|lock ?box(?:es)?(?=[ \\t]{0,6}(?:[^\\d\\s-]|-[ \\t]))|passcode|pin(?!-\\d{5}(?!\\d))|combination(?![ \\t]{1,6}of\\b))\\b${LINK}(#?\\d{3,8}[#*]?)(?![\\w-]|[.,]\\d|[ \\t]{0,3}(?:dollars?|bucks|usd|cad|eur|euros?|gbp|pounds|aud|percent|%))`, "giu");
+const DOOR_CODE = new RegExp(`\\b(?:(?:gate|door|alarm|garage|entry|access|security|keypad|safe|lock ?box|vault)[ \\t]{1,6}(?:codes?|combo|combination|pins?|passcode)|lock ?box(?:es)?(?=[ \\t]{0,6}(?:[^\\d\\s-]|-[ \\t]))|passcode|pin(?!-\\d{5}(?!\\d))|combination(?![ \\t]{1,6}of\\b))\\b${LINK}(#?\\d{3,8}[#*]?)(?![\\w-]|[.,]\\d|[ \\t]{0,3}(?:dollars?|bucks|usd|cad|eur|euros?|gbp|pounds|aud|percent|%|(?:in[ \\t]{1,6})?cash|a month|per|each))`, "giu");
 /** The word after "password is": one with a digit or a mark inside it, so "password is wrong" stays. */
 const PASSWORD = new RegExp(`\\b(?:password|passwd|pwd|passphrase|contraseña|clave|wi-?fi(?=[ \\t]{0,6}(?:is\\b|[:=]|password|pass\\b|key|code|pw\\b)))\\b${LINK}((?=[^\\s]{0,60}[\\d!@#%^&*_+=~])(?!-?\\$?[\\d.,]{1,30}(?:/\\p{L}{1,10})?(?:[\\s,;]|$)|AT&T\\b|(?:inv|ref|po|wo|sku)[#-]?\\d|\\d{1,4}[/-]\\d{1,2}(?![\\w]))[^\\s,;]{4,60}?)(?=[.,;!?)]{0,3}(?:\\s|$))`, "giu");
 
@@ -81,19 +81,29 @@ const NAMED_NUMBER = new RegExp(`(?<!\\p{L})(?:${CARD_WORDS}|${BILL_WORDS})(?!\\
 const BILL_NUMBER = new RegExp(`(?<!\\p{L})(?:${BILL_WORDS})(?!\\p{L})${NUMBER_OF}$`, "iu");
 const CARD_NUMBER = new RegExp(`(?<!\\p{L})(?:pos|debit|credit|card|checkcard|purchase|ach|visa|mastercard|${BILL_WORDS})(?!\\p{L})${NUMBER_OF}\\d{3,5}$`, "iu");
 const ONLY_BILL = new RegExp(`^\\s{0,3}(?:${BILL_WORDS})(?!\\p{L})${NUMBER_OF}\\d{1,11}\\s{0,3}$`, "iu");
-/** "Invoice: 12345678 account number on file": the line itself says whose number it is. */
-const ACCOUNT_AFTER = /^[^\n]{0,30}(?<!\p{L})(?:accounts?|acct|routing|iban)(?!\p{L})/iu;
-const PLACE_BEFORE = /(?<!\p{L})(?:house|home|address|addr|apartment|apt|unit|suite|building|zip|zip ?code|code is|at|to|near)[ \t]{0,6}[:#]?[ \t]{0,6}$/iu;
+/** "Bank account on this invoice: 12345678", "Invoice: 12345678 account number on file": the line itself says what the number is. */
+const PRIVATE_NUMBER = /(?<!\p{L})(?:accounts?|acct|a\/c|bank|routing|iban|checking|savings|cuenta|banco|ssn|social security|licen[sc]e|passport|ein|tax id|phone|cell|mobile|call|text|tel)(?!\p{L})/iu;
+/** The line a mark stands on, and the line above when that is a heading with no number of its own. At most 200 characters each way. */
+function around(text: string, s: Span): string {
+  const from = text.lastIndexOf("\n", s.start - 1) + 1;
+  const above = from > 0 ? text.slice(Math.max(text.lastIndexOf("\n", from - 2) + 1, from - 200), from) : "";
+  const rest = text.slice(s.end, s.end + 200);
+  return `${/\d/.test(above) ? "" : above} ${text.slice(Math.max(from, s.start - 200), s.end)} | ${rest.split("\n", 1)[0]}`;
+}
+const CHECK_LINE = /(?:^|\n)[ \t]{0,6}(?:\d{1,4}[/-]\d{1,2}(?:[/-]\d{1,4})?[ \t]{1,6})?(?:check|chk)[ \t]{0,6}#?$/iu;
 /** The state and the five digits an address ends with. */
 const LAST_ZIP = new RegExp(`(?<![\\p{L}])(${STATE})(\\.?,?${SP})(\\d{5})$`, "u");
+/** The line of a card purchase, as a bank writes it. The place on it is the shop's. The filter may still mark it, and then it is hidden. */
+const CARD_PURCHASE = /^[ \t]{0,6}(?:\d{1,4}[/-]\d{1,2}(?:[/-]\d{1,4})?[ \t]{1,6})?(?:pos|(?:debit[ \t]{1,6})?card[ \t]{1,6}purchase|checkcard|check[ \t]{1,6}card|purchase[ \t]{1,6}authorized)(?!\p{L})/iu;
 /** Every pattern of this file, for the test that none of them has a part without a longest length. */
-export const PLACE_RULES: readonly RegExp[] = [...STREETS, TAIL_ONLY, DOOR_CODE, PASSWORD, NAMED_NUMBER, BILL_NUMBER, CARD_NUMBER, ONLY_BILL, LAST_ZIP, ACCOUNT_AFTER, PLACE_BEFORE];
+export const PLACE_RULES: readonly RegExp[] = [...STREETS, TAIL_ONLY, DOOR_CODE, PASSWORD, NAMED_NUMBER, BILL_NUMBER, CARD_NUMBER, ONLY_BILL, LAST_ZIP, PRIVATE_NUMBER, CHECK_LINE, CARD_PURCHASE];
 const before = (text: string, at: number) => text.slice(Math.max(0, at - 40), at);
 /** The filter's marks without the numbers the books need: a check's or a bill's own number, and a bare number it took for an address. */
 export function keepsReferences(text: string, marks: readonly Span[]): Span[] {
   return marks.flatMap((s) => {
     const piece = text.slice(s.start, s.end);
     if (s.label === "account_number" || s.label === "private_phone") {
+      if (PRIVATE_NUMBER.test(around(text, s))) return [s];
       const number = /\d[\d-]{0,14}$/.exec(piece.trimEnd());
       // "CHECKCARD 3391": four or five digits after a card's word are the card's end or the terminal's, as in rules.ts.
       // Words behind them in the same mark can be a person's ("8820 DALE BROOK"), so only the digits are let go.
@@ -103,13 +113,14 @@ export function keepsReferences(text: string, marks: readonly Span[]): Span[] {
       }
       // Seven digits with one mark after the third are a phone's, whatever word stands before them.
       if (s.label === "private_phone" && /^\s*\d{3}[ .-]\d{4}\s*$/.test(piece)) return [s];
-      return number && number[0].replace(/-/g, "").length < 12 && BILL_NUMBER.test(before(text, s.start) + piece.slice(0, number.index)) && !/\d/.test(piece.slice(0, number.index)) && !ACCOUNT_AFTER.test(text.slice(s.end, s.end + 40)) ? [] : [s];
+      return number && number[0].replace(/-/g, "").length < 12 && BILL_NUMBER.test(before(text, s.start) + piece.slice(0, number.index)) && !/\d/.test(piece.slice(0, number.index)) ? [] : [s];
     }
     if (s.label !== "private_address") return [s];
     if (ONLY_BILL.test(piece)) return [];
-    if (/^\s*\d{1,6}\s*$/.test(piece)) return PLACE_BEFORE.test(before(text, s.start)) || marks.some((o) => o !== s && o.label === s.label && o.start <= s.end + 2 && o.end >= s.start - 2 && /\p{L}/u.test(text.slice(o.start, o.end))) ? [s] : [];
-    const number = /^\s*\d{1,8}\s{1,6}/.exec(piece);
-    return [number && NAMED_NUMBER.test(before(text, s.start)) ? { ...s, start: s.start + number[0].length } : s];
+    if (/^\s*\d{1,6}\s*$/.test(piece)) return !NAMED_NUMBER.test(before(text, s.start)) || /^[ \t]{1,6}\p{Lu}/u.test(text.slice(s.end, s.end + 8)) || marks.some((o) => o !== s && o.label === s.label && o.start <= s.end + 2 && o.end >= s.start - 2 && /\p{L}/u.test(text.slice(o.start, o.end))) ? [s] : [];
+    // A bank's own line for a written check: the number is the check's. After any other word it can be a house's ("Order: 61 Wexcombe"), and stays hidden.
+    const number = CHECK_LINE.test(before(text, s.start)) && /^\s{0,6}\d{1,8}\s{1,6}/.exec(piece);
+    return [number ? { ...s, start: s.start + number[0].length } : s];
   });
 }
 
@@ -119,9 +130,10 @@ function afterBill(text: string, at: number): boolean {
   while (text[from - 1] === " " || text[from - 1] === "\t") from--;
   return at - from > 6 && /^\d/.test(text.slice(at, at + 1)) && NAMED_NUMBER.test(before(text, from));
 }
+const onCardPurchase = (text: string, at: number) => { const from = text.lastIndexOf("\n", at - 1) + 1; return at > from && CARD_PURCHASE.test(text.slice(from, Math.min(at, from + 80))); };
 export function streets(text: string): Span[] {
   const out: Span[] = [];
-  for (const re of STREETS) for (const m of text.matchAll(re)) if (!afterBill(text, m.index)) out.push({ label: "private_address", start: m.index, end: m.index + m[0].length });
+  for (const re of STREETS) for (const m of text.matchAll(re)) if (!afterBill(text, m.index) && !onCardPurchase(text, m.index)) out.push({ label: "private_address", start: m.index, end: m.index + m[0].length });
   // A box or a numbered road may have its town after it.
   for (const s of out) s.end += tail(text, s.end);
   return out.map((s) => ({ ...s, end: withoutCode(text, s.start, s.end) }));
@@ -161,6 +173,8 @@ export function codes(text: string): Span[] {
     const end = m.index + m[0].length;
     // "filed to account PIN-62100": an account's name, as our own lessons write it.
     if (/^\p{L}{1,12}-\d{4,5}$/u.test(m[0]) && /(?<!\p{L})account $/iu.test(s.text.slice(Math.max(0, m.index - 9), m.index))) return [];
+    // Our own sentence for a lesson (src/learning/dream.ts) names a code of the client's chart, however that chart writes it: "PIN:62100".
+    if (/ were filed to account [^\n]{0,60}$/.test(s.text.slice(Math.max(0, end - 90), end)) && s.text.startsWith(" by the reviewer in ", end)) return [];
     return { label: "secret" as const, start: s.at[end - m[1]!.length]!, end: s.at[end - 1]! + 1 };
   }));
 }

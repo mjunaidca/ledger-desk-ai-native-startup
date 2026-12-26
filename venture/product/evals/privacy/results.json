@@ -11361,7 +11361,7 @@
    ]
   },
   "typed: as the product does": {
-   "line": "found 43 of 43; 4 of 67 marks wrong; businesses hidden 0 of 35",
+   "line": "found 43 of 43; 4 of 68 marks wrong; businesses hidden 0 of 35",
    "found": {
     "found": 43,
     "of": 43
@@ -11402,7 +11402,7 @@
      "wrong": 0
     },
     "private_address": {
-     "right": 21,
+     "right": 22,
      "wrong": 1
     },
     "secret": {
@@ -11465,7 +11465,7 @@
    ]
   },
   "names too: as the product does": {
-   "line": "found 116 of 121; 17 of 237 marks wrong; businesses hidden 5 of 35",
+   "line": "found 116 of 121; 24 of 246 marks wrong; businesses hidden 11 of 35",
    "found": {
     "found": 116,
     "of": 121
@@ -11503,7 +11503,7 @@
    "labels": {
     "private_person": {
      "right": 111,
-     "wrong": 9
+     "wrong": 16
     },
     "account_number": {
      "right": 30,
@@ -11518,7 +11518,7 @@
      "wrong": 0
     },
     "private_address": {
-     "right": 27,
+     "right": 29,
      "wrong": 1
     },
     "secret": {
@@ -11544,7 +11544,7 @@
      "of": 24
     },
     "business": {
-     "hidden": 5,
+     "hidden": 11,
      "of": 35
     },
     "place": {
@@ -11596,6 +11596,13 @@
    ],
    "wrong": [
     {
+     "line": 49,
+     "shape": "message",
+     "label": "private_person",
+     "piece": "Morgan Stanfield",
+     "on": "business"
+    },
+    {
      "line": 62,
      "shape": "receipt",
      "label": "private_person",
@@ -11636,6 +11643,13 @@
      "label": "private_person",
      "piece": "CASH",
      "on": "other words"
+    },
+    {
+     "line": 75,
+     "shape": "receipt",
+     "label": "private_person",
+     "piece": "JACKSON HEWLETT",
+     "on": "business"
     },
     {
      "line": 76,
@@ -11680,6 +11694,20 @@
      "on": "ref"
     },
     {
+     "line": 100,
+     "shape": "bank line",
+     "label": "private_person",
+     "piece": "CHARLES SCHWABB",
+     "on": "business"
+    },
+    {
+     "line": 100,
+     "shape": "bank line",
+     "label": "private_person",
+     "piece": "CHARLES SCHWABB",
+     "on": "business"
+    },
+    {
      "line": 101,
      "shape": "bank line",
      "label": "account_number",
@@ -11703,9 +11731,30 @@
     {
      "line": 108,
      "shape": "bank line",
+     "label": "private_person",
+     "piece": "SHELLTON OIL",
+     "on": "business"
+    },
+    {
+     "line": 108,
+     "shape": "bank line",
      "label": "account_number",
      "piece": "57441209",
      "on": "ref"
+    },
+    {
+     "line": 120,
+     "shape": "invoice",
+     "label": "private_person",
+     "piece": "Stanley Cooper Heating",
+     "on": "business"
+    },
+    {
+     "line": 123,
+     "shape": "invoice",
+     "label": "private_person",
+     "piece": "HVAC",
+     "on": "business"
     },
     {
      "line": 126,

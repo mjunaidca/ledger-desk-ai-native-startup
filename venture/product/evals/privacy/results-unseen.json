@@ -12404,7 +12404,7 @@
    ]
   },
   "typed: as the product does": {
-   "line": "found 53 of 57; 2 of 84 marks wrong; businesses hidden 0 of 48",
+   "line": "found 53 of 57; 3 of 88 marks wrong; businesses hidden 0 of 48",
    "found": {
     "found": 53,
     "of": 57
@@ -12441,8 +12441,8 @@
      "wrong": 0
     },
     "private_address": {
-     "right": 49,
-     "wrong": 2
+     "right": 52,
+     "wrong": 3
     },
     "account_number": {
      "right": 11,
@@ -12467,7 +12467,7 @@
      "of": 48
     },
     "ref": {
-     "hidden": 1,
+     "hidden": 2,
      "of": 16
     },
     "place": {
@@ -12523,11 +12523,18 @@
      "label": "private_address",
      "piece": "5214 TAMPA FL",
      "on": "ref"
+    },
+    {
+     "line": 155,
+     "shape": "bank line",
+     "label": "private_address",
+     "piece": "57442",
+     "on": "ref"
     }
    ]
   },
   "names too: as the product does": {
-   "line": "found 124 of 133; 12 of 242 marks wrong; businesses hidden 6 of 48",
+   "line": "found 124 of 133; 14 of 246 marks wrong; businesses hidden 6 of 48",
    "found": {
     "found": 124,
     "of": 133
@@ -12564,7 +12571,7 @@
    },
    "labels": {
     "private_person": {
-     "right": 104,
+     "right": 103,
      "wrong": 7
     },
     "private_phone": {
@@ -12576,8 +12583,8 @@
      "wrong": 0
     },
     "private_address": {
-     "right": 63,
-     "wrong": 4
+     "right": 66,
+     "wrong": 6
     },
     "account_number": {
      "right": 26,
@@ -12606,7 +12613,7 @@
      "of": 48
     },
     "ref": {
-     "hidden": 2,
+     "hidden": 4,
      "of": 16
     },
     "place": {
@@ -12704,13 +12711,6 @@
      "on": "business"
     },
     {
-     "line": 97,
-     "shape": "receipt",
-     "label": "private_person",
-     "piece": "DESERT GLASS",
-     "on": "business"
-    },
-    {
      "line": 99,
      "shape": "receipt",
      "label": "private_person",
@@ -12739,11 +12739,25 @@
      "on": "other words"
     },
     {
+     "line": 136,
+     "shape": "bank line",
+     "label": "private_address",
+     "piece": "3015",
+     "on": "ref"
+    },
+    {
      "line": 140,
      "shape": "bank line",
      "label": "private_address",
      "piece": "5214 TAMPA FL",
      "on": "ref"
+    },
+    {
+     "line": 141,
+     "shape": "bank line",
+     "label": "private_person",
+     "piece": "JOHN DEERE",
+     "on": "business"
     },
     {
      "line": 142,
@@ -12758,6 +12772,13 @@
      "label": "private_person",
      "piece": "PAPA JOHNS",
      "on": "business"
+    },
+    {
+     "line": 155,
+     "shape": "bank line",
+     "label": "private_address",
+     "piece": "57442",
+     "on": "ref"
     },
     {
      "line": 158,

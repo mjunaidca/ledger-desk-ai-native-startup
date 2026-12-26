@@ -77,6 +77,7 @@ const SAYS: Record<string, string> = {
   RELEASE_IN_USE: "This release is in use already.",
   RELEASE_NO_SETTINGS: "Ledger Desk has not set your firm's share of jobs and stop rules yet, so no release can be tried.",
   RELEASE_ROLLED_BACK: "This release, or a lesson in it, was taken back before. It can't be tried again.",
+  RELEASE_NOT_CHECKED: "We could not check this release for personal details just now. Nothing was changed. Try again later.",
   RELEASE_NOT_CLEAN: "This release has not passed its check on today's test cases. It is checked again every night. Nothing was changed.",
   RELEASE_NOT_TRIED: "Only the release being tried can be given to every job. Nothing was changed.",
 };

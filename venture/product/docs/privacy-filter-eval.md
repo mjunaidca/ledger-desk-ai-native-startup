@@ -4,7 +4,7 @@
 
 ## Since 25 December 2026: plain rules for addresses, codes and names
 
-*Built and measured, not released: staging and production still run the version of 23 December until the next release. The sections below this one are the record of 22 December and are left as they were. An outside review (Codex) stopped the first version of these rules the same day; what it found is listed below, and every figure here is of the corrected rules.*
+*Built and measured, not released: staging and production still run the version of 23 December until the next release. The sections below this one are the record of 22 December and are left as they were. An outside review (Codex) stopped the first version of these rules the same day; what it found is listed below. It read them for the last time on 26 December; the tables hold the rules as they are after that. The notes of the earlier readings are kept as they were written, and where the last one changed an answer, its own section wins.*
 
 **On 295 texts drawn by a program after the rules were first corrected, the target of 90 in 100 is met: 103 of 109 (94%) in typed text and 220 of 229 (96%) where names are hidden too.** The filter itself is the same. Rules were added beside it.
 
@@ -36,11 +36,11 @@ A detail counts as found when every letter of it is hidden, whatever else the sa
 | --- | --- | --- | --- | --- |
 | Amounts, typed | 4 of 218 | 0 of 218 | 1 of 114 | 0 of 114 |
 | Amounts, names too | 19 of 218 | 0 of 218 | 3 of 114 | 0 of 114 |
-| References and chart codes, typed | 8 of 120 | 5 of 120 | 2 of 16 | 1 of 16 |
-| References and chart codes, names too | 39 of 120 | 6 of 120 | 7 of 16 | 2 of 16 |
+| References and chart codes, typed | 8 of 120 | 6 of 120 | 2 of 16 | 2 of 16 |
+| References and chart codes, names too | 39 of 120 | 7 of 120 | 7 of 16 | 4 of 16 |
 | Dates | 0 of 75 | 0 of 75 | 0 of 11 | 0 of 11 |
 | Business names, typed | 2 of 70 | 2 of 70 | 0 of 48 | 0 of 48 |
-| Business names, names too | 21 of 70 | 5 of 70 | 7 of 48 | 6 of 48 |
+| Business names, names too | 21 of 70 | 21 of 70 | 7 of 48 | 6 of 48 |
 
 Companies made of nothing but family names ("Haynes-Austin", in the 188 texts) are still mostly hidden where names are: 30 of 48, and 31 before.
 
@@ -49,7 +49,7 @@ Companies made of nothing but family names ("Haynes-Austin", in the 188 texts) a
 - **Addresses** (`src/privacy/places.ts`): a house number, a name and a street word from the US Postal Service's list; PO boxes; numbered roads; a house number and a name before a town, a state and a ZIP code. A number that counts something ("20 ft", "3 days"), or that comes after "Invoice:", "POS DEBIT" and the like, is not a house number. A ZIP code belongs to an address only on the state's own line.
 - **Codes and passwords** (`places.ts`): the code after "gate code", "PIN", "lockbox" and the word after "password is" or "wifi is".
 - **Names** (`src/privacy/names.ts`), only where names are hidden: the person paid on a Zelle, Venmo, payroll or check line; the name after "Cashier:" or "Bill to"; the other half of a name the filter cut short; a date of birth.
-- **Given back:** a name followed by a trade word ("Fletcher Doyle Roofing") is a business and stays, but only when nothing says it could be a person (below).
+- **Given back:** a mark on a business's name is dropped only when it is surely one: a legal form ("Priya Nair LLC"), a trade alone, or a first word that is nobody's first name with a trade ("DESERT ROSE CLEANING"). "Fletcher Doyle Roofing" could be a person with a trade, so it stays hidden.
 - **Kept for the books** (`rules.ts`, `places.ts`): an amount is cut out of any mark but a password's; a date is cut out of a name; a check's, a bill's or a card line's own number is let go.
 
 ### What the review found, and what was done
@@ -121,7 +121,35 @@ A fresh Claude, not the one that wrote the rules, then read them and gave seven 
 
 **What it cost.** In the two first sets as much is found as before, in both uses. The same holds for the 188, 200 and 295 texts. In the 176 texts, where names are hidden too, two names fewer are found (124 of 133, before this 126): "Order for" with one first name, and "REP" with two initials. The filter did not see either, and neither was hidden on 23 December. Nothing the 23 December code hid is shown now in any of the six sets. The 180 supplier and people's names of step 44, below, were run through the real filter again and every one came out as before.
 
-Still shown where the 23 December code hid it: "Employee: Dana Whitlock LLC" (a legal form makes a business), "Mira Hollis Fee" after "Customer:" keeps the word "Fee", and a person's name with a strong trade ("Roofing") that ends the line or the sentence, or that stands in a sentence with a sum of money.
+Still shown at that time where the 23 December code hid it: "Employee: Dana Whitlock LLC", the word "Fee" of "Mira Hollis Fee", and a person's name with a strong trade ("Roofing") at the end of a line or beside a sum of money. The last reading closed all three.
+
+### The last reading before the release, and what was done
+
+*26 December 2026.* Codex read the rules inside the release and stopped it on four points. All four were real. The worst: this version showed details that the version of 23 December hid. Each repair was made to fail in a test first. **Where hiding and reading pulled against each other, hiding won.**
+
+| Point | Now |
+| --- | --- |
+| "Bank account on this invoice: 12345678" was shown, because "invoice" stood next to the number | A number that the filter marks stays hidden when its line, or a heading above it, speaks of an account, a bank, a phone, a licence or the like |
+| "ACH MIRA HOLLIS INSURANCE" and "CARD PURCHASE DANA STEEL" were given back as businesses, and a child's birth date of 2019 beside a name was shown | A person's name with a trade stays hidden, whatever the filter marks around it. A date marked with a name is let go only when it opens a statement's line and a sum follows |
+| A lesson filed to a chart code written "PIN:62100" failed a fresh check, and an older pass could be used again after the rules changed | The code in our own lesson sentence is no door code. Before an older pass is used again, today's filter reads the lesson once more: at the weekly gate, at an approval, and before a release is tried or given to every job. A finding is kept as a no. With no answer from the filter, nothing is approved, tried or given |
+| "Lockbox is 1200 in cash", "CARD PURCHASE NORTHSTAR 142 CEDAR LANE", "PAYROLL BLUE ORCHID" and "Employee Health Benefits" lost words | The rules leave all four. If the filter itself marks the street on a card line, it stays hidden |
+
+Reading the lesson again was chosen over keeping a version number with each pass: it asks the question itself, also when the filter changes and the rules do not, and it needs no new column. It costs one more call to the filter for each lesson.
+
+**A test now compares the two versions** (`test/privacy/no-detail-comes-back.test.ts`). It holds a copy of the rules of 23 December and runs both over every made-up text here and over sentences put together from parts, each with the marks a filter could give: the detail alone, half of it, and more than it. It fails on any letter that the old version hid and this one shows. On its first run it found more of the same fault: a house number after "Order:", and family names such as Card, Check and Fee cut off a name. Both are repaired. It does not count three things that this version shows on purpose: a name with "LLC" or the like, a statement's own date, and a number after "Invoice:" when nothing on its line speaks of an account.
+
+**What it cost.** Nothing that was found is lost: the tables of what is found did not move. The price is business names, only where names are hidden (feedback, the search index and the lines lessons are learned from):
+
+| Business names hidden by mistake, names too | 23 December | Before this reading | Now |
+| --- | --- | --- | --- |
+| 295 texts | 21 of 70 | 5 of 70 | 21 of 70 |
+| 200 texts | 9 of 60 | 2 of 60 | 9 of 60 |
+| First 135 texts | 11 of 35 | 5 of 35 | 11 of 35 |
+| 30 texts | 1 of 4 | 0 of 4 | 1 of 4 |
+| 176 texts | 7 of 48 | 6 of 48 | 6 of 48 |
+| 188 texts | 31 of 48 | 30 of 48 | 30 of 48 |
+
+So business names are hidden by mistake as often as on 23 December, or one less, and what the first rules had won there is given up again. In typed text no business name is lost by it, and one reference more is hidden in the 295 texts and in the 176. Where names are hidden, one more is hidden in the 295 texts and in the 188, and two more in the 176.
 
 ### The suppliers lessons are learned from
 
@@ -130,10 +158,12 @@ Step 44's 180 made-up names (its `evals/privacy/lesson-names.ts`), through the r
 | | Before | Now |
 | --- | --- | --- |
 | Ordinary suppliers that keep a word of their name | 56 of 60 | 57 of 60 |
-| Ordinary suppliers that keep every word | 54 of 60 | 55 of 60 |
-| Invented suppliers that keep a word | 25 of 60 | 27 of 60 |
+| Ordinary suppliers that keep every word | 54 of 60 | 54 of 60 |
+| Invented suppliers that keep a word | 25 of 60 | 25 of 60 |
 | People whose name still shows | 1 of 60 | 1 of 60 |
-| Lessons then stopped at the check: ordinary, invented | 2 of 56, 9 of 25 | 0 of 57, 8 of 27 |
+| Lessons then stopped at the check: ordinary, invented | 2 of 56, 9 of 25 | 0 of 57, 9 of 25 |
+
+Run again on 26 December, after the last reading. Before it, 55 ordinary suppliers kept every word and 27 invented ones kept a word.
 
 This test caught a fault twice. The first version read "4417 SUNSET HARDWARE CENTER" as an address. A draft of the corrections let go of a whole mark such as "8820 DALE BROOK" and showed 4 people instead of 1; now only the number is let go.
 
@@ -142,9 +172,11 @@ This test caught a fault twice. The first version read "4417 SUNSET HARDWARE CEN
 - **The sentences are Claude's, in every set.** In the 295 texts a program (Faker) drew the names, addresses, numbers and passwords, but Claude knows how the rules read a sentence, and the addresses all follow the US pattern. A stranger's texts would score lower.
 - No real message or bank line has been measured, only made-up ones.
 - **What still gets through in the 295 texts.** Where names are hidden: eight names, seven of them a family name that is also a trade ("Did we ever pay Kevin Grill for invoice 2536?"), and one gate code. In typed text: four driver's licence numbers and two gate codes in "Gate code for the yard is 4963." The filter did not see them and no rule reads them. They were not fixed, because then this set would be practice too. But this set is no longer unseen. The first repairs of the second reading hid less in it (217 of 229), and in the 30 texts (27 of 28). The texts that changed were read, and four rules were then narrowed so that nothing found before was lost: "Bill to" and the like, a receipt's "RENTER NED PRUITT", and names with two trades. So its 220 is a figure kept, not a fresh proof. A new set would be needed for that.
-- Nothing that the old code hid is shown by the new code, in any of the six sets, also with wide gaps between the words. Other changes to a text's layout were not tried.
+- Nothing that the old code hid is shown by the new code, in any of the six sets, also with wide gaps between the words. The three things shown on purpose are named under "The last reading". Other changes to a text's layout were not tried.
 - A mark that could be a person or a business stays hidden. So "ZELLE TO DESERT ROSE CLEANING" with no "LLC" loses the supplier's name when the filter marks it.
-- "Fletcher Doyle Roofing" is given back as a business. If a person called Fletcher Doyle is meant and "Roofing" begins the next thought, the name shows. "Mira Hollis Insurance claim" and other everyday words after the trade are caught by a list, which can't be complete.
+- "Fletcher Doyle Roofing" is hidden when the filter marks it, so a supplier with an owner's name can be lost to the search index and to lessons.
+- A person whose first name is on the list of words that are nobody's ("Golden Doyle Roofing") is given back as a business. "Dana Whitlock LLC" is given back too, although it names a person.
+- "CARD PURCHASE MIRA POWER" shows the name, as it did on 23 December: the filter does not mark it.
 - A person paid by ACH, or by Zelle on a line that begins with a date, is found by the filter alone.
 - A shop's street address is now hidden like a home's. The books need neither.
 - Outside the US, an address is found by its street word or by the filter.

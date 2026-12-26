@@ -43,8 +43,8 @@ function namedNumbers(text: string): { start: number; end: number }[] {
 export const keepsAmounts = <S extends Span>(text: string, spans: readonly S[]): S[] => spans.filter((s) => {
   const piece = text.slice(s.start, s.end);
   if (/^\s*-?\$?\d{1,3}(?:,?\d{3})*\.\d{2}\s*$/.test(piece)) return false;
-  // A password can look like anything. Any other mark is dropped when it is a word and an amount ("TOTAL 994.18") or the front of one ("2189" of 2189.50).
-  return s.label === "secret" || !(/^\s*(?:\p{L}+[ \t]+)?-?\$?\d{1,3}(?:,?\d{3})*\.\d{2}\s*$/u.test(piece) || (/^\s*-?\$?\d[\d,]*$/.test(piece) && /^\.\d{2}(?!\d)/.test(text.slice(s.end))));
+  // A password can look like anything. Any other mark is dropped when it is a word for a sum and the sum ("TOTAL 994.18") or the front of one ("2189" of 2189.50).
+  return s.label === "secret" || !(/^\s*(?:(?:total|subtotal|sum|tax|tip|balance|amount|due|paid|deposit|fee|payment|refund|cash|change|credit|debit)[ \t]+)?-?\$?\d{1,3}(?:,?\d{3})*\.\d{2}\s*$/iu.test(piece) || (/^\s*-?\$?\d[\d,]*$/.test(piece) && /^\.\d{2}(?!\d)/.test(text.slice(s.end))));
 });
 
 const AMOUNT = /(?:(?<![\p{L}\d.,/-])|(?<=(?<!\p{L})(?:USD|CAD|EUR|GBP|AUD)))-?\$?(?:\d{1,3}(?:,\d{3}){1,4}|\d{1,9})\.\d{2}(?![\d%]|[.,]\d)|(?<![\p{L}\d.,/-])-?\$(?:\d{1,3}(?:,\d{3}){1,4}|\d{1,9})(?![\d]|[.,]\d)/gu;
@@ -54,8 +54,11 @@ const DATE = /(?<![\w/.-])(?:\d{4}[/-]\d{1,2}[/-]\d{1,2}|\d{1,2}[/-]\d{1,2}[/-](
 export function cutsAmounts(text: string, spans: readonly Span[]): Span[] {
   const amounts = [...text.matchAll(AMOUNT)].map((m) => ({ start: m.index, end: m.index + m[0].length }));
   const dates = [...text.matchAll(DATE)].map((m) => ({ start: m.index, end: m.index + m[0].length }));
-  // "Mira Hollis 03/14/1986": a year that long ago is a birth date, not the books'.
-  const recent = dates.filter((d) => !/(?<!\d)(?:1\d{3}|200\d|201[0-4])(?!\d)/.test(text.slice(d.start, d.end)));
+  // "Emma Hollis 04/02/2019" can be a birth date of any year. Only a statement's own date is let go: first on its line, with a sum after it.
+  const recent = dates.filter((d) => {
+    const from = text.lastIndexOf("\n", d.start - 1) + 1;
+    return d.start - from < 8 && !text.slice(from, d.start).trim() && amounts.some((a) => a.start >= d.end && !text.slice(d.end, Math.min(a.start, d.end + 400)).includes("\n") && a.start - d.end < 400);
+  });
   const both = [...amounts, ...recent].sort((x, y) => x.start - y.start);
   return spans.flatMap((s) => {
     if (s.label === "secret") return [s];
@@ -110,4 +113,4 @@ export function fixedFormats(text: string): Span[] {
 // - Ten digits in a row with no word before them are read as a phone number. An invoice number of ten digits is hidden too; the measurement shows how often.
 // - A password written exactly like an amount ("123.45") is not hidden, because an amount must stay.
 // - A chart code has at most five digits. A bank account number that short, or the last four digits of one, is not hidden.
-// - A year before 2015 beside a name is a birth date. A later one is a date of the books, so it is let go from a name's mark.
+// - A date that the filter marked together with a name is the books' only when it opens the line and a sum follows. Any other could be a birth date.
