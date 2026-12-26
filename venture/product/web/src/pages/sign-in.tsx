@@ -18,6 +18,8 @@ export function SignIn() {
   const [busy, setBusy] = useState(false);
   // A firm's own sign-in that said no sends the person back here with a code; the words are ours (step 47).
   const [error, setError] = useState<string | null>(() => { const q = new URLSearchParams(location.search); return q.has("error") ? refusalFor(q.get("error")) : null; });
+  /** Their account is here already: once they are signed in to it, they go on to their firm, which connects the two. */
+  const [connecting] = useState(() => new URLSearchParams(location.search).get("error") === "SIGN_IN_FIRST");
   const [email, setEmail] = useState("");
   // A new account with nowhere else to go starts at the setup page; an invitation or a link keeps its own way.
   const done = () => location.assign(isConnecting(location.search) ? requestAgain(location.search) : mode === "up" && nextPath() === "/" ? "/start" : nextPath());
@@ -32,6 +34,7 @@ export function SignIn() {
     const r = mode === "in" ? await auth.signIn.email({ email, password }) : await auth.signUp.email({ email, password, name: String(f.get("name") ?? "").trim(), fetchOptions: { headers: { "x-ledger-invitation": invitation() ?? "" } } });
     setBusy(false);
     if (r.error) return setError(r.error.message ?? "That did not work. Check the email and password.");
+    if (connecting && mode === "in") return withFirm(email);
     done();
   }
 
@@ -41,16 +44,18 @@ export function SignIn() {
     const r = await auth.signIn.passkey();
     setBusy(false);
     if (r?.error) return setError(r.error.message ?? "The passkey was not accepted.");
+    const own = connecting ? (await auth.getSession()).data?.user.email : undefined;
+    if (own) return withFirm(own);
     done();
   }
 
   /** Step 47: off to the person's own firm, found by their email's domain. */
-  async function withFirm() {
-    if (!email.trim()) return setError("Type your work email first.");
+  async function withFirm(address = email) {
+    if (!address.trim()) return setError("Type your work email first.");
     setBusy(true);
     setError(null);
     const back = isConnecting(location.search) ? requestAgain(location.search) : nextPath();
-    const res = await fetch("/api/auth/sign-in/sso", { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify({ email: email.trim(), callbackURL: back }) }).catch(() => null);
+    const res = await fetch("/api/auth/sign-in/sso", { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify({ email: address.trim(), callbackURL: back }) }).catch(() => null);
     const out = ((await res?.json().catch(() => null)) ?? {}) as { url?: string; message?: string };
     if (res?.ok && out.url) return location.assign(out.url);
     setBusy(false);

@@ -5,6 +5,7 @@ export const REFUSED = {
   IN_ANOTHER_FIRM: "This account also belongs to another firm, so one firm's sign-in cannot open it. Sign in with your password or passkey.",
   NOT_IN_FIRM: "Your firm's sign-in knows you, but you have no place in the firm here yet. Ask the firm's owner to invite this email.",
   ACCOUNT_THERE: "There is already an account with this email that is not in your firm. Sign in to it with its password, accept your firm's invitation, then use your firm's sign-in. If you never had that password, someone held this address before you: ask the firm's owner to write to us.",
+  SIGN_IN_FIRST: "There is already an account here with this email. Sign in below with its password or passkey, once, and we connect it to your firm's sign-in. If it isn't yours, or you have neither, ask the firm's owner to remove the old member and invite this email again.",
   OTHER_PERSON: "This email's account is tied to another person in your firm's sign-in. Ask the firm's owner to remove the old member here, then to invite this email again.",
   OTHER_BROWSER: "This sign-in was not started in this browser, or it took too long. Nobody was signed in. Start again from this page.",
 } as const;

@@ -32,6 +32,12 @@ On main after the design was merged (bf35f210), the same day: the code that is d
 New: a staging script that gives the sandbox yesterday's date, with 2 tests. On that version: product 3,266 of 3,266; database 1,275 passed, 1 skipped, of 1,276. Typecheck and architecture check: clean.
 
 On staging, the same day: staging-26-dec.md.
+After Codex's third reading, the same day, on the repaired version:
+12 new or changed tests failed before the repairs (7 for the firm's sign-in, 5 for the board). After them:
+product's own tests, 3,313 run: all passed. Database tests, 1,281 run: 1,280 passed, 1 skipped. Typecheck: clean. Architecture check: passed.
+Connector eval and release gate tests, which cost nothing: 28 of 28 passed.
+The guards were being broken again when this was committed; the results come in guards-broken.txt afterwards. This version has not been on staging yet.
+
 Not run: a real identity provider, the paid model tests.
 
 Assumed by Claude: None

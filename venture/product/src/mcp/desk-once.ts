@@ -28,22 +28,27 @@ export function deskOnce(c: Connection, cost: DeskCost = { calls: 0, ms: 0, slow
       cost.slowest = Math.max(cost.slowest, ms);
     }
   };
-  /** The month's pages for the signed-in person, or null where the desk cannot give them together. */
-  const together = (clientId: string, month: string): Promise<MonthPages> | null => {
+  /** The month's pages for the signed-in person, or null where the desk cannot give them together. `after`: not the ones kept then. */
+  const together = (clientId: string, month: string, after?: Promise<MonthPages>): Promise<MonthPages> | null => {
     const { desk, about } = c.desk(clientId, month);
     if (!desk.monthPages) return null;
     const at = JSON.stringify([clientId, month]);
     const kept = pages.get(at);
-    if (kept) return kept;
+    if (kept && kept !== after) return kept;
     const asked = timed(() => desk.monthPages!(about, c.person.userId));
     pages.set(at, asked);
-    asked.catch(() => pages.delete(at));
+    asked.catch(() => { if (pages.get(at) === asked) pages.delete(at); });
     return asked;
   };
   const { drafts } = c;
   return {
     ...c,
     deskIsOnce: true,
+    // Kept answers were given before the month's state was read. A month that waits for a person is told from pages asked
+    // after it, or somebody who has just approved would be asked to approve (Codex, 26 December 2026).
+    async pagesNow(clientId, month) {
+      return together(clientId, month, pages.get(JSON.stringify([clientId, month])));
+    },
     desk(clientId, month) {
       const { desk, about } = c.desk(clientId, month);
       const mine = (key: MonthKey) => (key.firmId === about.firmId && key.clientId === clientId && key.month === month ? together(clientId, month) : null);
@@ -68,4 +73,5 @@ export function deskOnce(c: Connection, cost: DeskCost = { calls: 0, ms: 0, slow
 }
 
 // Assumed by Claude:
+// - One more question for each month that waits for a person is worth its time on the board; the log line counts it.
 // - Links, pages and marks as they stood at one moment are as good as the same ones asked a second apart, as before.

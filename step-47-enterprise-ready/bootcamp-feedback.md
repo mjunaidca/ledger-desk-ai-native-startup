@@ -11,6 +11,7 @@
 | 2026-12-24 | Checking the documents against the code corrected Claude twice: the reject button asks for no reason, and the activity log is already in the live service | |
 | 2026-12-25 | Codex's second reading found that one firm's deletion could remove another firm's sign-on. The sign-in library ties a provider to the person who set it up, and Claude had not asked what else is deleted with a person | |
 | 2026-12-26 | "The owner may switch passwords off" looked like one switch. Taken word for word it can lock out a whole firm when its provider breaks, and lock out clients the provider never knew. The build had to ask first who keeps a password | |
+| 2026-12-26 | Codex's third reading: a warning on a page had stood in for a wall. "We can't tell the two people apart" was true of the provider's answer, not of us: the holder can show that the account is theirs. And making the board faster had made one of its answers older | |
 
 ## Assumed by Claude
 

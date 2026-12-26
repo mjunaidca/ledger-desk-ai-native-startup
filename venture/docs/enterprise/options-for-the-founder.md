@@ -21,7 +21,7 @@
 | **Passwords beside sign-on** | Still work | The firm's owner may switch them off. Safer; a broken provider then locks everyone out |
 | **What a sandbox visitor may do** | Look, and ask questions | Also prepare a month. A better try; it costs AI money and one visitor would see another's typed words |
 
-**Decided on 26 December 2026** (Claude's suggestions, accepted by the founder): only invited people; the owner may switch passwords off; visitors look and ask. The second is built with one difference from the table: owners keep their password, so a broken provider does not lock everyone out.
+**Decided on 26 December 2026** (Claude's suggestions, accepted by the founder): only invited people; the owner may switch passwords off; visitors look and ask. The second is built with one difference from the table: owners keep their password, so a broken provider does not lock everyone out, and so does anyone who has never come in through the firm.
 
 ## Assumed by Claude
 

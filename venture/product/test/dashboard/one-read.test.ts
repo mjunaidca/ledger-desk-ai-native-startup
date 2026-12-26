@@ -185,9 +185,10 @@ describe("a move posted between the month's read and the lines' read", () => {
 
 // A count that leaves out what was not read looks finished when it is not (Codex's review of step 47, 25 December 2026).
 describe("holding accounts that could not be read", () => {
-  const failing = async (code: string, message: string, what = "ledger_lines") => {
+  const failing = async (code: string, message: string, what = "ledger_lines", also: Record<string, string> = {}) => {
     const f = await firm();
-    const door = new Proxy(f.door, { get: (t, k) => (k === "read" ? async (c: Caller, r: { clientId: string; what: string }) => (r.clientId === CLIENT_1 && r.what === what ? { ok: false, code, retry: "safe_same_key", message, decisionId: "", requestId: "r" } : t.read(c, r as never)) : Reflect.get(t, k)) });
+    const codes: Record<string, string> = { [what]: code, ...also };
+    const door = new Proxy(f.door, { get: (t, k) => (k === "read" ? async (c: Caller, r: { clientId: string; what: string }) => (r.clientId === CLIENT_1 && codes[r.what] ? { ok: false, code: codes[r.what], retry: "safe_same_key", message, decisionId: "", requestId: "r" } : t.read(c, r as never)) : Reflect.get(t, k)) });
     return plainFirm({ store: f.store, door });
   };
   it.each(["ledger_lines", "trial_balance"])("the database was lost at that moment (%s): the client could not be read, and no count is shown", async (what) => {
@@ -201,6 +202,20 @@ describe("holding accounts that could not be read", () => {
     expect(row(await g.show(REVIEWER, board()), CLIENT_1).counts.questions).toBe(1);
     const month = (await g.ask(REVIEWER, "tools/call", { name: "what_needs_me", arguments: on })).result.structuredContent.month;
     expect(month.questions).toEqual([{ id: "line:not-read", ask: expect.stringContaining("holding accounts were not checked"), seen: "", suggestion: null }]);
+  });
+  it("the lines were read and the balances were not: an amount left from an earlier month may be there, so it counts as open and is said (Codex, 26 December 2026)", async () => {
+    const whole = await (await firm()).show(REVIEWER, board());
+    const g = await failing("CONNECTOR_UNAVAILABLE", "The books did not answer.", "trial_balance");
+    const before = row(whole, CLIENT_1).counts.questions as number;
+    expect(row(await g.show(REVIEWER, board()), CLIENT_1).counts.questions).toBe(before + 1);
+    const answer = (await g.ask(REVIEWER, "tools/call", { name: "what_needs_me", arguments: on })).result;
+    expect(answer.structuredContent.month.questions.filter((q: { id: string }) => q.id === "line:not-read")).toEqual([{ id: "line:not-read", ask: expect.stringContaining("The balances could not be read, so holding accounts were not checked"), seen: "", suggestion: null }]);
+    expect(answer.content[0].text).toContain("The balances could not be read");
+    expect(answer.content[0].text).not.toContain("Nothing needs a person");
+  });
+  it("both failed for two reasons: the lost database is not hidden behind the books' own refusal", async () => {
+    const g = await failing("CONNECTOR_UNAVAILABLE", "It did not answer.", "ledger_lines", { trial_balance: "EVIDENCE_STORE_UNAVAILABLE" });
+    expect(row(await g.show(REVIEWER, board()), CLIENT_1)).toMatchObject({ stage: null, counts: null, problem: expect.stringContaining("Could not be read") });
   });
 });
 

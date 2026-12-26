@@ -13,6 +13,9 @@ const X = "src/sandbox/schema.sql";
 const E = "src/sandbox/enter.ts";
 const SSO = "test/native/sso.node.ts";
 const BOX = "test/native/sandbox.node.ts";
+/** The board's own: these run in the Workers runtime, not over Postgres. */
+const ONCE = "test/dashboard/desk-once.test.ts";
+const READ = "test/dashboard/one-read.test.ts";
 const BREAKS = [
   ["sso: another firm's domain", SSO, S, " || domainOf(email) !== provider.domain", ""],
   ["sso: a person of two firms", SSO, S, '  if (firms.some((m) => m.organizationId !== firmId)) return reject("IN_ANOTHER_FIRM");\n', ""],
@@ -53,7 +56,14 @@ const BREAKS = [
   ["sso: one domain, one firm", SSO, Q, "CREATE UNIQUE INDEX", "CREATE INDEX"],
   ["sso: a leaving firm's secret", SSO, "src/deletion/delete-firm.ts", '"auth:ssoProvider", ', ""],
   ["passwords: off is asked at each sign-in", SSO, S, 'ctx?.path === "/sign-in/email" && ', "false && "],
-  ["passwords: only the firm's own people", SSO, S, "return here !== undefined && !hasRole", "return !hasRole"],
+  ["sso: an address alone links no account that is already here", SSO, S, '    if (signedInAs !== user.id) return reject("SIGN_IN_FIRST");\n', ""],
+  ["sso: being signed in as somebody else is no proof", SSO, S, "if (signedInAs !== user.id)", "if (signedInAs === null)"],
+  ["sso: a session that ran out is no proof", SSO, S, "return session && new Date(session.expiresAt as string | Date).getTime() > Date.now() ?", "return session ?"],
+  ["sso: only a cookie we signed says who was signed in", SSO, S, "await ctx?.getSignedCookie?.(WAS_HERE, ctx.context.secret)", 'ctx?.getCookie?.(WAS_HERE)?.split(".")[0]'],
+  ["sso: a SAML answer brings the proof along", SSO, S, 'secure: true, sameSite: "none" as const };', 'secure: true, sameSite: "lax" as const };'],
+  ["passwords: only whoever has come in through the firm", SSO, S, "if (!link || (await all", "if (link && (await all"],
+  ["passwords: the owner sees who keeps one", SSO, S, "!linked.has(String(m.userId)) && ", ""],
+  ["passwords: everybody in a large firm is on that list", SSO, S, "model, limit: EVERY, where: Object", "model, where: Object"],
   ["passwords: the owner's way back", SSO, S, '!hasRole(rolesOf(here.role), "owner");', "true;"],
   ["passwords: not before the domain is proved", SSO, S, "if ((await all(db, \"ssoProvider\", { providerId }))[0]?.domainVerified !== true)", "if (false)"],
   ["passwords: not before one person came in through the firm", SSO, S, 'if ((await all(db, "account", { providerId })).length === 0) throw no("TRY_IT_FIRST"', 'if (false) throw no("TRY_IT_FIRST"'],
@@ -61,6 +71,11 @@ const BREAKS = [
   ["passwords: a touch to switch them off", SSO, "src/auth/passkey-guard.ts", '  ["/sso/passwords-off", "firm-sign-in"],\n', ""],
   ["passwords: a touch to switch them on", SSO, "src/auth/passkey-guard.ts", '  ["/sso/passwords-on", "firm-sign-in"],\n', ""],
   ["passwords: back when the provider goes", SSO, Q, 'ALTER TABLE "ssoOnly" ADD CONSTRAINT sso_only_with_provider FOREIGN KEY ("providerId") REFERENCES "ssoProvider" ("providerId") ON DELETE CASCADE;', ""],
+  ["board: balances that were not read are said", READ, "src/needs/needs.ts", "holding.notChecked && !mayNotSee ? [`${holding.notChecked}.`] : []", "[]"],
+  ["board: a lost database is not hidden", READ, "src/prepare/reclassify.ts", 'refusals.find((r) => r.code === "EVIDENCE_STORE_UNAVAILABLE") ?? refusals[0]', "refusals[0]"],
+  ["board: a month that waits is told from pages asked after it", ONCE, "src/mcp/server.ts", "const now = waits ? await c.pagesNow?.(clientId, month) : null;", "const now = null as MonthPages | null;"],
+  ["board: asked now is not a kept answer", ONCE, "src/mcp/desk-once.ts", "if (kept && kept !== after) return kept;", "if (kept) return kept;"],
+  ["board: a tool that writes keeps no answers", ONCE, "src/mcp/server.ts", "const c = def.readOnly ? deskOnce(own) : own;", "const c = deskOnce(own);"],
   ["sandbox: off by default", BOX, X, "open boolean NOT NULL DEFAULT false", "open boolean NOT NULL DEFAULT true"],
   ["sandbox: turned off ends the visits", BOX, X, `    DELETE FROM "user" WHERE id LIKE 'visitor-%';\n`, ""],
   ["sandbox: yesterday's visitors go", BOX, X, `  DELETE FROM "user" WHERE id LIKE 'visitor-%' AND id NOT LIKE 'visitor-' || right(today, 10) || '-%';\n`, ""],
@@ -99,7 +114,7 @@ const BREAKS = [
 
 function run(dir, file) {
   return new Promise((done) => {
-    const p = spawn("npx", ["vitest", "run", "--config", "vitest.native.config.ts", file], { cwd: dir, env: { ...process.env, CI: "1", NO_COLOR: "1", ANTHROPIC_API_KEY: "" } });
+    const p = spawn("npx", ["vitest", "run", "--config", file.endsWith(".node.ts") ? "vitest.native.config.ts" : "vitest.config.ts", file], { cwd: dir, env: { ...process.env, CI: "1", NO_COLOR: "1", ANTHROPIC_API_KEY: "" } });
     let out = "";
     p.stdout.on("data", (x) => (out += x));
     p.stderr.on("data", (x) => (out += x));
@@ -109,7 +124,7 @@ function run(dir, file) {
 async function one([name, test, file, from, to, all]) {
   const dir = join(mkdtempSync(join(tmpdir(), "break-47-")), "venture", "product");
   mkdirSync(dir, { recursive: true });
-  for (const x of ["src", "test", "package.json", "tsconfig.json", "vitest.native.config.ts", "docs", "scripts"]) cpSync(join(root, x), join(dir, x), { recursive: true });
+  for (const x of ["src", "test", "package.json", "tsconfig.json", "vitest.native.config.ts", "vitest.config.ts", "cloudflare.config.ts", "docs", "scripts"]) cpSync(join(root, x), join(dir, x), { recursive: true });
   symlinkSync(join(root, "node_modules"), join(dir, "node_modules"));
   symlinkSync(join(root, "..", "ksor"), join(dir, "..", "ksor"));
   if (file) {
@@ -123,12 +138,12 @@ async function one([name, test, file, from, to, all]) {
   // Some tests must still pass: a file that fails whole proves nothing about one guard.
   return { name, noticed: file ? failed.length > 0 && /Tests\s+.*passed/.test(out) : code === 0, why: failed.join(" | ") || out.slice(-400) };
 }
-const waiting = [["(nothing broken)", SSO], ["(nothing broken)", BOX], ...BREAKS.filter((b) => b[0].includes(process.argv[2] ?? ""))];
+const waiting = [["(nothing broken)", SSO], ["(nothing broken)", BOX], ["(nothing broken)", ONCE], ["(nothing broken)", READ], ...BREAKS.filter((b) => b[0].includes(process.argv[2] ?? ""))];
 const results = [];
 await Promise.all(Array.from({ length: 3 }, async () => { for (let b; (b = waiting.shift()); ) results.push(await one(b)); }));
 for (const r of results) console.log(`${r.noticed ? "ok    " : "MISSED"} ${r.name}: ${r.name === "(nothing broken)" && r.noticed ? "all tests pass" : r.why}`);
 const missed = results.filter((r) => !r.noticed).length;
-console.log(`\n${results.length - missed} of ${results.length} as they should be (2 of them with nothing broken).`);
+console.log(`\n${results.length - missed} of ${results.length} as they should be (4 of them with nothing broken).`);
 process.exit(missed ? 1 : 0);
 
 // Assumed by Claude:

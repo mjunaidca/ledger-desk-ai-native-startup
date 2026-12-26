@@ -93,9 +93,12 @@ async function proven(f: Firm, domain: string, setup: unknown = oidcSetup(domain
   const v = await f.ask("/sso/verify-domain", {});
   if (!v.ok) throw new Error(await v.text());
 }
-/** One whole sign-in at the provider this email leads to. `at` answers at another firm's address instead. */
-async function signIn(w: SsoWorld, typed: string, person: Person, over: { as?: string; at?: string } = {}) {
-  const began = await w.call(null, "/sign-in/sso", { email: typed });
+/**
+ * One whole sign-in at the provider this email leads to. `at` answers at another firm's address instead; `here` is the
+ * session this browser already has with us; `meanwhile` happens while the person is at the provider.
+ */
+async function signIn(w: SsoWorld, typed: string, person: Person, over: { as?: string; at?: string; here?: Headers; meanwhile?: (cookies: Headers) => Promise<Headers | void> } = {}) {
+  const began = await w.call(over.here ?? null, "/sign-in/sso", { email: typed });
   if (!began.ok) return { status: began.status, error: ((await began.json()) as { code: string }).code, headers: new Headers() };
   const to = new URL(((await began.json()) as { url: string }).url);
   const c = crypto.randomUUID();
@@ -104,7 +107,8 @@ async function signIn(w: SsoWorld, typed: string, person: Person, over: { as?: s
   if (over.at) back.pathname = back.pathname.replace(/sso-.*$/, over.at);
   back.searchParams.set("code", c);
   back.searchParams.set("state", to.searchParams.get("state")!);
-  const res = await w.a.auth.handler(new Request(back, { headers: jar(began), redirect: "manual" }));
+  const cookies = (await over.meanwhile?.(jar(began))) ?? jar(began);
+  const res = await w.a.auth.handler(new Request(back, { headers: cookies, redirect: "manual" }));
   const where = new URL(res.headers.get("location") ?? "/none", BASE);
   return { status: res.status, error: where.searchParams.get("error"), headers: jar(res), where };
 }
@@ -176,10 +180,36 @@ describe("a firm's provider lets people into that firm and no other", () => {
     const mo = await up("mo@alder.example");
     const id = await invite(w, alder, "mo@alder.example", "preparer");
     expect((await w.call(mo, "/organization/accept-invitation", { invitationId: id })).status).toBe(200);
-    expect((await signIn(w, "mo@alder.example", { sub: "m1", email: "mo@alder.example" })).error).toBeNull();
+    // The first time, the address alone is not enough: the account's own holder shows it is theirs by being signed in to it.
+    expect((await signIn(w, "mo@alder.example", { sub: "m1", email: "mo@alder.example" })).error).toBe("SIGN_IN_FIRST");
+    expect((await signIn(w, "mo@alder.example", { sub: "m1", email: "mo@alder.example" }, { here: mo })).error).toBeNull();
     expect(await users("mo@alder.example")).toBe(1);
+    // From then on their firm's sign-in is enough, from any browser.
+    expect((await signIn(w, "mo@alder.example", { sub: "m1", email: "mo@alder.example" })).error).toBeNull();
     // The address given later to a new person at the firm does not open the old person's account.
-    expect((await signIn(w, "mo@alder.example", { sub: "m2-new-hire", email: "mo@alder.example" })).error).toBe("OTHER_PERSON");
+    for (const here of [undefined, mo]) expect((await signIn(w, "mo@alder.example", { sub: "m2-new-hire", email: "mo@alder.example" }, { here })).error).toBe("OTHER_PERSON");
+  });
+
+  it("being signed in to the account counts only for that account, while that session is open, and only as we wrote it", async () => {
+    const { w, alder } = await twoFirms();
+    const up = async (email: string) => jar(await w.a.auth.api.signUpEmail({ body: { email, password: PASSWORD, name: "Made Up" }, asResponse: true }));
+    const mo = await up("mo@alder.example");
+    expect((await w.call(mo, "/organization/accept-invitation", { invitationId: await invite(w, alder, "mo@alder.example", "reviewer") })).status).toBe(200);
+    const eve = await up("eve@alder.example");
+    const hire = { sub: "m2-new-hire", email: "mo@alder.example" };
+    const refused = async (over: Parameters<typeof signIn>[3]) => {
+      const r = await signIn(w, "mo@alder.example", hire, over);
+      expect(r.error).toBe("SIGN_IN_FIRST");
+      expect((await resolveCaller(w.a.auth, r.headers, w.a.store)).ok).toBe(false);
+    };
+    await refused({ here: eve });
+    await refused({ here: mo, meanwhile: async () => void (await now.pool.query(`UPDATE "session" SET "expiresAt" = now() - interval '1 minute' WHERE "userId" = (SELECT id FROM "user" WHERE email = 'mo@alder.example')`)) });
+    await now.pool.query(`UPDATE "session" SET "expiresAt" = now() + interval '1 day'`);
+    // The session's own ID, written into the cookie by somebody without our signature.
+    const id = String((await now.pool.query(`SELECT s.id FROM "session" s JOIN "user" u ON u.id = s."userId" WHERE u.email = 'mo@alder.example'`)).rows[0]!.id);
+    await refused({ meanwhile: async (c) => new Headers({ cookie: `${c.get("cookie")!.split("; ").filter((x) => !x.startsWith("ledger-was-here")).join("; ")}; ledger-was-here=${id}.${btoa("x".repeat(32))}` }) });
+    await refused({ here: mo, meanwhile: async () => void (await w.call(mo, "/sign-out", {})) });
+    expect((await now.pool.query('SELECT id FROM "account" WHERE "providerId" = $1', [alder.providerId])).rows).toEqual([]);
   });
 
   it("a person of two firms is refused, so one firm's IT team cannot reach the other through them", async () => {
@@ -253,7 +283,7 @@ describe("the tie to one firm outlasts the link to its provider", () => {
     const { w, alder } = f;
     const own = jar(await w.a.auth.api.signUpEmail({ body: { email: "mo@alder.example", password: PASSWORD, name: "Made Up" }, asResponse: true }));
     expect((await w.call(own, "/organization/accept-invitation", { invitationId: await invite(w, alder, "mo@alder.example", "preparer") })).status).toBe(200);
-    const operator = await signIn(w, "mo@alder.example", { sub: "m1", email: "mo@alder.example" });
+    const operator = await signIn(w, "mo@alder.example", { sub: "m1", email: "mo@alder.example" }, { here: own });
     expect(operator.error).toBeNull();
     return { ...f, own, operator };
   }
@@ -312,6 +342,41 @@ describe("the tie to one firm outlasts the link to its provider", () => {
     expect(r.error).toBeNull();
     expect(await resolveCaller(w.a.auth, r.headers, w.a.store)).toMatchObject({ ok: true, caller: { roles: ["viewer"] } });
     expect(await membersOf("ann@alder.example")).toEqual([{ firm: alder.firmId, role: "reviewer" }]);
+  });
+
+  it("a new provider does not hand a leaver's account to the next holder of the address (Codex, 26 December 2026)", async () => {
+    const { w, alder, own } = await mo();
+    const old = String((await now.pool.query(`SELECT id FROM "user" WHERE email = 'mo@alder.example'`)).rows[0]!.id);
+    // Mo left the firm, nobody removed them here, and the firm changed its provider. A new person has the address.
+    expect((await alder.ask("/sso/delete-provider", {})).status).toBe(200);
+    await proven(alder, "alder.example");
+    const hire = { sub: "x-new-hire", email: "mo@alder.example" };
+    const r = await signIn(w, "mo@alder.example", hire);
+    expect(r.error).toBe("SIGN_IN_FIRST");
+    expect((await resolveCaller(w.a.auth, r.headers, w.a.store)).ok).toBe(false);
+    // The old session is gone with the old provider, so it is no proof either.
+    expect((await signIn(w, "mo@alder.example", hire, { here: own })).error).toBe("SIGN_IN_FIRST");
+    expect((await now.pool.query('SELECT id FROM "account" WHERE "providerId" = $1', [alder.providerId])).rows).toEqual([]);
+    // The owner puts it right: the old member is removed, the address invited again, and the new person gets their own account.
+    expect((await w.call(alder.owner.headers, "/organization/remove-member", { memberIdOrEmail: "mo@alder.example" }, await w.touch(alder.owner.headers, alder.key, "people"))).status).toBe(200);
+    await invite(w, alder, "mo@alder.example", "viewer");
+    const fresh = await signIn(w, "mo@alder.example", hire);
+    expect(fresh.error).toBeNull();
+    const who = await resolveCaller(w.a.auth, fresh.headers, w.a.store);
+    expect(who).toMatchObject({ ok: true, caller: { roles: ["viewer"] } });
+    expect(who.ok && who.caller.userId).not.toBe(old);
+  });
+
+  it("the same person after a change of provider: signed in with their password first, they keep their account", async () => {
+    const { w, alder } = await mo();
+    const old = String((await now.pool.query(`SELECT id FROM "user" WHERE email = 'mo@alder.example'`)).rows[0]!.id);
+    await alder.ask("/sso/delete-provider", {});
+    await proven(alder, "alder.example");
+    const here = jar(await w.call(null, "/sign-in/email", { email: "mo@alder.example", password: PASSWORD }));
+    const r = await signIn(w, "mo@alder.example", { sub: "new-number", email: "mo@alder.example" }, { here });
+    expect(r.error).toBeNull();
+    const who = await resolveCaller(w.a.auth, r.headers, w.a.store);
+    expect(who.ok && who.caller.userId).toBe(old);
   });
 
   it("an address given to a new person: once the old member is removed and the email invited again, they get their own account", async () => {
@@ -456,8 +521,8 @@ async function samlFirms() {
   await invite(w, alder, "pat@alder.example", "preparer");
   await invite(w, birch, "bea@birch.example", "preparer");
   /** Starts a sign-in and reads the request's ID, as the provider would. */
-  const begin = async (email: string) => {
-    const r = await w.call(null, "/sign-in/sso", { email });
+  const begin = async (email: string, here: Headers | null = null) => {
+    const r = await w.call(here, "/sign-in/sso", { email });
     const u = new URL(((await r.json()) as { url: string }).url);
     const asked = inflateRawSync(Buffer.from(u.searchParams.get("SAMLRequest")!, "base64")).toString();
     return { inResponseTo: /\bID="([^"]+)"/.exec(asked)![1]!, state: { relay: u.searchParams.get("RelayState")!, cookies: jar(r) } };
@@ -476,17 +541,17 @@ describe("passwords switched off by the firm's owner", () => {
 
   it("only once somebody has signed in through the firm, so a sign-in that never worked locks nobody out", async () => {
     const { w, alder } = await twoFirms();
-    expect(await says(alder, w)).toEqual({ off: false, tried: false });
+    expect(await says(alder, w)).toEqual({ off: false, tried: false, keep: [] });
     expect(await said(await alder.ask("/sso/passwords-off", {}))).toEqual([409, "TRY_IT_FIRST"]);
     await invite(w, alder, "pat@alder.example", "preparer");
     expect((await signIn(w, "pat@alder.example", { sub: "p1", email: "pat@alder.example" })).error).toBeNull();
     expect((await alder.ask("/sso/passwords-off", {})).status).toBe(200);
     // Pressed twice, it is still one switch.
     expect((await alder.ask("/sso/passwords-off", {})).status).toBe(200);
-    expect(await says(alder, w)).toEqual({ off: true, tried: true });
+    expect(await says(alder, w)).toEqual({ off: true, tried: true, keep: [] });
     const birch = await w.firm("Cedar");
     expect(await said(await birch.ask("/sso/passwords-off", {}))).toEqual([404, "NOT_SET_UP"]);
-    expect(await says(birch, w)).toEqual({ off: false, tried: false });
+    expect(await says(birch, w)).toEqual({ off: false, tried: false, keep: [] });
   });
 
   it("a member with the firm's email needs the firm's sign-in or a passkey; a wrong password learns nothing, and nobody is signed in", async () => {
@@ -494,7 +559,7 @@ describe("passwords switched off by the firm's owner", () => {
     const mo = await joined(w, alder, "mo@alder.example", "preparer");
     const key = await w.addKey(mo);
     expect((await withPassword(w, "mo@alder.example")).status).toBe(200);
-    expect((await signIn(w, "mo@alder.example", { sub: "m1", email: "mo@alder.example" })).error).toBeNull();
+    expect((await signIn(w, "mo@alder.example", { sub: "m1", email: "mo@alder.example" }, { here: mo })).error).toBeNull();
     await alder.ask("/sso/passwords-off", {});
     const before = await sessions("mo@alder.example");
     expect(await withPassword(w, "mo@alder.example")).toEqual({ status: 403, code: "USE_YOUR_FIRMS_SIGN_IN", cookies: 0 });
@@ -514,8 +579,8 @@ describe("passwords switched off by the firm's owner", () => {
   it("the owner keeps the password as the way back, and so do people the firm's sign-in can't know: a client, and someone invited who hasn't joined yet", async () => {
     const { w, alder } = await twoFirms();
     await joined(w, alder, "client@shop.example", "client");
-    await joined(w, alder, "mo@alder.example", "admin,reviewer");
-    await signIn(w, "mo@alder.example", { sub: "m1", email: "mo@alder.example" });
+    const mo = await joined(w, alder, "mo@alder.example", "admin,reviewer");
+    await signIn(w, "mo@alder.example", { sub: "m1", email: "mo@alder.example" }, { here: mo });
     // The owner's own address is at the firm too.
     await now.pool.query('UPDATE "user" SET email = $1 WHERE id = $2', ["owner@alder.example", alder.owner.userId]);
     await alder.ask("/sso/passwords-off", {});
@@ -525,27 +590,50 @@ describe("passwords switched off by the firm's owner", () => {
     // Their account is not handed to the firm's sign-in before they join, so the password must still open it (ACCOUNT_THERE).
     await up(w, "ny@alder.example");
     expect((await withPassword(w, "ny@alder.example")).status).toBe(200);
-    // Joined: from the next sign-in on, the firm's own.
+    // Joined, but not yet in through the firm: the password still opens it, or nothing would. After that, the firm's own.
     const inv = await invite(w, alder, "ny@alder.example", "viewer");
     const ny = jar(await w.call(null, "/sign-in/email", { email: "ny@alder.example", password: PASSWORD }));
     expect((await w.call(ny, "/organization/accept-invitation", { invitationId: inv })).status).toBe(200);
+    const again = await w.call(null, "/sign-in/email", { email: "ny@alder.example", password: PASSWORD });
+    expect(again.status).toBe(200);
+    expect((await says(alder, w) as { keep: string[] }).keep).toEqual(["client@shop.example", "ny@alder.example"]);
+    expect((await signIn(w, "ny@alder.example", { sub: "ny1", email: "ny@alder.example" }, { here: jar(again) })).error).toBeNull();
     expect((await withPassword(w, "ny@alder.example")).code).toBe("USE_YOUR_FIRMS_SIGN_IN");
+    expect((await says(alder, w) as { keep: string[] }).keep).toEqual(["client@shop.example"]);
   });
 
-  it("a second firm of their own is no way round it", async () => {
-    const { w, alder } = await twoFirms();
-    const mo = await joined(w, alder, "mo@alder.example", "preparer");
+  it("nobody is locked out: a person of two firms and a client with the firm's own kind of address keep the password, and the owner sees their names before switching", async () => {
+    const { w, alder, birch } = await twoFirms();
     await invite(w, alder, "pat@alder.example", "preparer");
     await signIn(w, "pat@alder.example", { sub: "p1", email: "pat@alder.example" });
-    await w.a.firm(mo, "Mo Alone");
-    await alder.ask("/sso/passwords-off", {});
-    expect((await withPassword(w, "mo@alder.example")).code).toBe("USE_YOUR_FIRMS_SIGN_IN");
+    // In Birch too, so Alder's sign-in refuses them; without a passkey the password is their only way in to either firm.
+    const both = await joined(w, alder, "both@alder.example", "preparer");
+    expect((await w.call(both, "/organization/accept-invitation", { invitationId: await invite(w, birch, "both@alder.example", "viewer") })).status).toBe(200);
+    // The only owner of a firm of their own.
+    const solo = await joined(w, alder, "solo@alder.example", "preparer");
+    await w.a.firm(solo, "Solo Alone");
+    // A client whose address is at the firm's domain, whom the firm's provider may not know.
+    await joined(w, alder, "client@alder.example", "client");
+    expect(await says(alder, w)).toEqual({ off: false, tried: true, keep: ["both@alder.example", "client@alder.example", "solo@alder.example"] });
+    expect((await alder.ask("/sso/passwords-off", {})).status).toBe(200);
+    for (const email of ["both@alder.example", "solo@alder.example", "client@alder.example"]) expect((await withPassword(w, email)).status, email).toBe(200);
+    expect((await signIn(w, "both@alder.example", { sub: "b", email: "both@alder.example" }, { here: both })).error).toBe("IN_ANOTHER_FIRM");
+    // Another firm's owner sees none of these names.
+    expect(JSON.stringify(await says(birch, w))).not.toContain("solo@");
+  });
+
+  it("the owner sees every one of them in a firm of more than a hundred people, and nobody who came in through the firm", async () => {
+    const { w, alder } = await twoFirms();
+    await now.pool.query(`INSERT INTO "user" (id, name, email, "emailVerified", "createdAt", "updatedAt") SELECT 'many-' || n, 'Made Up', 'p' || lpad(n::text, 3, '0') || '@alder.example', false, now(), now() FROM generate_series(1, 230) n`);
+    await now.pool.query(`INSERT INTO "member" (id, "organizationId", "userId", role, "createdAt") SELECT 'mm-' || n, $1, 'many-' || n, 'viewer', now() FROM generate_series(1, 230) n`, [alder.firmId]);
+    await now.pool.query(`INSERT INTO "account" (id, "accountId", "providerId", "userId", "updatedAt") SELECT 'ma-' || n, 'n' || n, $1, 'many-' || n, now() FROM generate_series(1, 115) n`, [alder.providerId]);
+    expect((await says(alder, w) as { keep: string[] }).keep).toEqual(Array.from({ length: 115 }, (_, i) => `p${i + 116}@alder.example`));
   });
 
   it("switched on again, or the firm's sign-in removed, the password works at once", async () => {
     const { w, alder } = await twoFirms();
-    await joined(w, alder, "mo@alder.example", "preparer");
-    await signIn(w, "mo@alder.example", { sub: "m1", email: "mo@alder.example" });
+    const mo = await joined(w, alder, "mo@alder.example", "preparer");
+    await signIn(w, "mo@alder.example", { sub: "m1", email: "mo@alder.example" }, { here: mo });
     await alder.ask("/sso/passwords-off", {});
     expect((await withPassword(w, "mo@alder.example")).status).toBe(403);
     expect((await alder.ask("/sso/passwords-on", {})).status).toBe(200);
@@ -568,6 +656,15 @@ describe("the same with SAML", () => {
     expect([r.status, r.error]).toEqual([302, null]);
     expect(await resolveCaller(w.a.auth, r.headers, w.a.store)).toMatchObject({ ok: true, caller: { firmId: alder.firmId, roles: ["preparer"] } });
     expect((await post(w, alder, xml, b.state)).error).not.toBeNull();
+  });
+
+  it("a member who joined with a password: only the browser signed in to that account links it", async () => {
+    const { w, alder, begin } = await samlFirms();
+    const mo = jar(await w.a.auth.api.signUpEmail({ body: { email: "mo@alder.example", password: PASSWORD, name: "Made Up" }, asResponse: true }));
+    expect((await w.call(mo, "/organization/accept-invitation", { invitationId: await invite(w, alder, "mo@alder.example", "preparer") })).status).toBe(200);
+    const come = async (here: Headers | null) => { const b = await begin("mo@alder.example", here); return (await post(w, alder, assertion({ f: alder, domain: "alder.example", email: "mo@alder.example", inResponseTo: b.inResponseTo }), b.state)).error; };
+    expect(await come(null)).toBe("SIGN_IN_FIRST");
+    expect(await come(mo)).toBeNull();
   });
 
   it("refuses an answer nobody asked for, one changed after signing, one out of date, one for another audience, and one unsigned", async () => {

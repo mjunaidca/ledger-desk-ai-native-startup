@@ -15,7 +15,7 @@ export function FirmSignIn() {
   const session = auth.useSession();
   const firmId = (session.data?.session as { activeOrganizationId?: string | null } | undefined)?.activeOrganizationId ?? null;
   const [provider, setProvider] = useState<Provider | null | undefined>(undefined);
-  const [passwords, setPasswords] = useState<{ off: boolean; tried: boolean } | null>(null);
+  const [passwords, setPasswords] = useState<{ off: boolean; tried: boolean; keep: string[] } | null>(null);
   const [proof, setProof] = useState<string | null>(null);
   const [kind, setKind] = useState<"oidc" | "saml">("oidc");
   const [note, setNote] = useState<{ text: string; tone: "info" | "error" } | null>(null);
@@ -33,7 +33,7 @@ export function FirmSignIn() {
     const all = await ask<{ providers: Provider[] }>("providers");
     const mine = all.providers.find((p) => p.providerId === id) ?? null;
     setProvider(mine);
-    setPasswords(mine?.domainVerified ? await ask<{ off: boolean; tried: boolean }>("passwords", {}) : null);
+    setPasswords(mine?.domainVerified ? await ask<{ off: boolean; tried: boolean; keep: string[] }>("passwords", {}) : null);
     if (mine && !mine.domainVerified) setProof((await ask<{ domainVerificationToken: string }>("request-domain-verification", {})).domainVerificationToken);
   }
   useEffect(() => {
@@ -82,12 +82,19 @@ export function FirmSignIn() {
           )}
           {passwords ? (
             <div className="space-y-2 border-t pt-2">
-              <p className="font-medium">Passwords: {passwords.off ? "off for your people" : "still work"}</p>
-              <p>{passwords.off ? `People with an address at ${provider.domain} sign in with your firm or a passkey.` : passwords.tried ? `You can switch them off for people with an address at ${provider.domain}.` : "You can switch them off once one person has signed in with your firm."} Owners keep their password as the way back, and so do people with another address, such as clients.</p>
-              {passwords.off ? <Button className="w-full" variant="outline" disabled={busy} onClick={() => void change("passwords-on", {}, "Passwords work again.")}>Let passwords work again (touch your passkey)</Button> : <Button className="w-full" variant="outline" disabled={busy || !passwords.tried} onClick={() => void change("passwords-off", {}, "Passwords are off for your people. Anyone signed in now stays signed in, for up to seven days.")}>Switch passwords off (touch your passkey)</Button>}
+              <p className="font-medium">Passwords: {passwords.off ? "off for people who come in through your firm" : "still work"}</p>
+              <p>{passwords.off ? "Everyone who has come in through your firm signs in that way or with a passkey." : passwords.tried ? "You can switch them off for everyone who has come in through your firm." : "You can switch them off once one person has signed in with your firm."} Owners keep their password as the way back. Letting passwords work again needs your passkey too.</p>
+              {passwords.keep.length ? (
+                <details>
+                  <summary className="cursor-pointer">{passwords.keep.length === 1 ? "1 person keeps a password" : `${passwords.keep.length} people keep a password`}, because they have not come in through your firm</summary>
+                  <p className="text-muted-foreground">Clients, people who also belong to another firm, and members who haven't tried it yet. Remove anyone who has left.</p>
+                  <ul className="list-disc pl-5">{passwords.keep.map((e) => <li key={e} className="break-all">{e}</li>)}</ul>
+                </details>
+              ) : null}
+              {passwords.off ? <Button className="w-full" variant="outline" disabled={busy} onClick={() => void change("passwords-on", {}, "Passwords work again.")}>Let passwords work again (touch your passkey)</Button> : <Button className="w-full" variant="outline" disabled={busy || !passwords.tried} onClick={() => void change("passwords-off", {}, "Passwords are off for everyone who has come in through your firm. Anyone signed in now stays signed in, for up to seven days.")}>Switch passwords off (touch your passkey)</Button>}
             </div>
           ) : null}
-          <Button className="w-full" variant="outline" disabled={busy} onClick={() => void change("delete-provider", {}, "Removed. Everyone it signed in is signed out now, you too if it signed you in. A passkey or password they have here still works until you remove them from the firm.")}>Remove it (touch your passkey)</Button>
+          <Button className="w-full" variant="outline" disabled={busy} onClick={() => void change("delete-provider", {}, "Removed. Everyone it signed in is signed out now, you too if it signed you in. A passkey or password they have here still works until you remove them from the firm. After you set up another provider, each person signs in here with one of those first; whoever has neither needs removing and a new invitation.")}>Remove it (touch your passkey)</Button>
         </div>
       ) : (
         <form className="space-y-3 rounded-md border p-3" onSubmit={setUp}>

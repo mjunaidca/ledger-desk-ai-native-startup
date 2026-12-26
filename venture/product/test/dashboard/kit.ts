@@ -58,6 +58,6 @@ export async function firm(over: Partial<Connection> = {}, opts: { currency2?: s
     return JSON.parse(text.startsWith("{") ? text : (text.split("\n").find((l) => l.startsWith("data: {")) ?? "").slice(6)) as { result?: any; error?: { message: string } };
   };
   const show = async (person: Caller, ...parts: object[]) => (await ask(person, "tools/call", { name: "show_dashboard", arguments: { parts } }));
-  return { store, door, lines, ask, show };
+  return { store, door, lines, ask, show, connection };
 }
 export { AI };

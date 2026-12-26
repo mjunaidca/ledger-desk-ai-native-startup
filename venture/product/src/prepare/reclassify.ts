@@ -138,7 +138,9 @@ export async function holdingCheck(deps: Pick<ReclassifyDeps, "door" | "store" |
     : [];
   const balancesNotRead = read.ok ? undefined : `The balances could not be read, so holding accounts were not checked: ${read.message.replace(/\.$/, "")}`;
   const notChecked = linesNotRead ?? balancesNotRead;
-  const notRead = found.notRead ?? (read.ok ? undefined : read);
+  // A lost database is told before the books' own refusal: it is the one that makes the whole answer useless.
+  const refusals = [found.notRead, read.ok ? undefined : read].filter((r): r is DoorErr => r !== undefined);
+  const notRead = refusals.find((r) => r.code === "EVIDENCE_STORE_UNAVAILABLE") ?? refusals[0];
   return { questions, notEmpty, ...(notChecked ? { notChecked } : {}), ...(notRead ? { notRead } : {}), held: notChecked ? new Set(holding) : new Set([...asked, ...notEmpty.map((a) => a.account)]), found };
 }
 

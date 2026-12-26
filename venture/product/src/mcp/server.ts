@@ -34,7 +34,7 @@ import { type DeskCost, deskOnce } from "./desk-once";
 import { boardLines } from "./lines";
 import { type DraftStore, keepable } from "../needs/drafts";
 import type { SampleResult } from "../sample/add";
-import type { MatterState, MonthBrief } from "../month/contract";
+import type { MatterState, MonthBrief, MonthPages } from "../month/contract";
 import { workflowIdFor } from "../month/ids";
 import { cursors, EVENT_NAMES, type EventName, eventList, forPerson, mayHear, occurrence, parseArgs, type Position, positionOf, type Transition } from "./events";
 import { grant, type HookStore, hookId, startingPoint, validSecret, validUrl, verifyEndpoint, WEBHOOKS_OFF } from "./webhooks";
@@ -80,6 +80,8 @@ export interface Connection {
   meter?: Readonly<Meter>;
   /** Set by deskOnce (desk-once.ts): the coordinator is asked once for each month in this request. */
   deskIsOnce?: true;
+  /** Set by deskOnce: the month's pages asked for now, not the ones kept in this request. Null where they can't be asked together. */
+  pagesNow?(clientId: string, month: string): Promise<MonthPages | null>;
   /** Step 23: the firm's month changes after a position, oldest first, at most `limit`. Absent: no events are offered. */
   transitions?(after: Position | null, limit: number): Promise<Transition[]>;
   /** Step 23: webhook subscriptions, kept in the firm's coordinator. Absent: events by poll only. */
@@ -383,10 +385,12 @@ async function jobFor(c: Connection, clientId: string, month: string): Promise<T
   const matter = await c.matter(clientId, month);
   if (!matter) return null;
   const desk = c.desk(clientId, month).desk;
+  const waits = matter.state === "waiting_approval" || matter.state === "waiting_signature";
+  const now = waits ? await c.pagesNow?.(clientId, month) : null;
   // The founder's item 6 (19 December 2026): each page with the one reviewer its link is made out to, so only they are asked.
-  const pages = await pagesOf(await desk.openPages(key), c.origin, c.linkSecret);
+  const pages = await pagesOf(now?.open ?? (await desk.openPages(key)), c.origin, c.linkSecret);
   // 19 December 2026: a page already decided on, so the task says what was done there, not that a question vanished.
-  const decided = desk.decidedPages ? await decidedOf(await desk.decidedPages(key), c.linkSecret) : [];
+  const decided = now || desk.decidedPages ? await decidedOf(now?.decided ?? (await desk.decidedPages!(key)), c.linkSecret) : [];
   // An ended month says how many items it handed over open (the founder's decision, 18 December 2026).
   const brief = matter.state === "finished" ? await briefOver(c, desk, false)(key) : null;
   return taskView(key, matter, pages, brief ? openItemsOf(brief.facts) : null, brief ? selfSignedOf(brief.facts) : false, c.person.userId, decided);

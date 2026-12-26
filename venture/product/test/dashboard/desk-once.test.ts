@@ -5,8 +5,8 @@ import { describe, expect, it } from "vitest";
 import { signLink } from "../../src/approval/link";
 import type { MonthDesk } from "../../src/month/for-person";
 import type { MatterState, MonthBrief, MonthKey, MonthPages } from "../../src/month/contract";
-import type { Connection } from "../../src/mcp/server";
-import type { ApprovalRequest } from "../../src/tools/index";
+import { type Connection, runForSoftware } from "../../src/mcp/server";
+import { type ApprovalRequest, type ToolDef, whatNeedsMeTool } from "../../src/tools/index";
 import type { Caller } from "../../src/dsor/types";
 import { memoryDrafts } from "../../src/needs/drafts";
 import { AI, CLIENT_1, CLIENT_2, CLIENT_B, FIRM_A, LINK_SECRET, MONTH, NOW, PREPARER, REVIEWER, REVIEWER_B, routineEntry } from "../kit";
@@ -25,6 +25,7 @@ async function firm(fast: boolean, of?: { shared: Shared }) {
   const { base, held, drafts } = of?.shared ?? { base: await plainFirm(), held: new Map<string, Held>(), drafts: memoryDrafts() };
   const calls: string[] = [];
   let fail = 0;
+  let heard: ((what: string, key: MonthKey) => void) | null = null;
   const at = (key: { firmId: string; clientId: string; month: string }) => held.get(`${key.firmId}:${key.clientId}:${key.month}`);
   const say = (what: string, key: MonthKey) => { calls.push(`${what} ${key.firmId} ${key.clientId}`); if (fail > 0) { fail -= 1; throw new Error("The coordinator did not answer."); } };
   const briefOf = (key: MonthKey) => { const h = at(key); return h ? ({ matter: { state: h.state, startedAt: NOW.toISOString() }, waitingFor: null, facts: h.facts, instructions: [] } as unknown as MonthBrief) : null; };
@@ -35,7 +36,7 @@ async function firm(fast: boolean, of?: { shared: Shared }) {
     brief: async (key) => { say("brief", key); return briefOf(key); },
     takesEntries: async (key) => { say("takesEntries", key); return { ok: true }; },
     entryArrived: async (key) => { say("entryArrived", key); return "told"; },
-    ...(fast ? { monthPages: async (key: MonthKey, userId: string) => { say(`monthPages:${userId}`, key); return { ...(at(key)?.pages ?? nothing()), marks: await drafts.get(person.firmId, userId, key.clientId, key.month) }; } } : {}),
+    ...(fast ? { monthPages: async (key: MonthKey, userId: string) => { say(`monthPages:${userId}`, key); const said = { ...(at(key)?.pages ?? nothing()), marks: await drafts.get(person.firmId, userId, key.clientId, key.month) }; heard?.("monthPages", key); return said; } } : {}),
   });
   const connections: Partial<Record<string, Partial<Connection>>> = {};
   const over = (person: Caller): Partial<Connection> => (connections[person.userId] ??= {
@@ -51,7 +52,7 @@ async function firm(fast: boolean, of?: { shared: Shared }) {
     if (!p.ok) throw new Error(p.message);
     return p.value;
   };
-  return { shared: { base, held, drafts }, held, calls, drafts, lines, drafted, store: base.store, failNext: (n: number) => { fail = n; }, show: async (who: Caller, ...parts: object[]) => (await as(who)).show(who, ...parts), call: async (who: Caller, name: string, args: object) => (await as(who)).ask(who, "tools/call", { name, arguments: args }) };
+  return { shared: { base, held, drafts }, held, calls, onCall: (f: typeof heard) => { heard = f; }, drafts, lines, drafted, store: base.store, connection: async (who: Caller) => (await as(who)).connection(who), failNext: (n: number) => { fail = n; }, show: async (who: Caller, ...parts: object[]) => (await as(who)).show(who, ...parts), call: async (who: Caller, name: string, args: object) => (await as(who)).ask(who, "tools/call", { name, arguments: args }) };
 }
 type F = Awaited<ReturnType<typeof firm>>;
 
@@ -108,6 +109,17 @@ describe("the fast board shows the same as today's", () => {
     fast.held.get(`${FIRM_A}:${CLIENT_2}:${MONTH}`)!.pages.decided = [];
     expect(await job(fast)).not.toMatch(/you signed/i);
   });
+  it("a page used while the board is being made is not asked for again: the job looks once more while a month waits for a person (Codex, 26 December 2026)", async () => {
+    const f = await firm(true);
+    const token = await tokenFor(CLIENT_2, REVIEWER.userId, { kind: "batch" });
+    const h: Held = { state: "waiting_approval", facts: [], pages: { ...nothing(), open: [{ decision: "approve", token }] } };
+    f.held.set(`${FIRM_A}:${CLIENT_2}:${MONTH}`, h);
+    // The reviewer approves right after the board has read the month's pages; the month itself has not moved on yet.
+    f.onCall(() => { h.pages = { ...nothing(), decided: [{ decision: "approve", token, status: "approved" }] }; });
+    const job = shown(await f.show(REVIEWER, board([CLIENT_2]))).structuredContent.dashboard.parts[0].rows[0].job.message;
+    expect(job).toMatch(/^You approved/);
+    expect(job).not.toContain("Waiting for your decision");
+  });
   it("the comparison is of something: the links, the marks and the job are on today's screens", async () => {
     const f = await firm(false);
     const [big] = await months(f, "finished");
@@ -121,10 +133,10 @@ describe("the fast board shows the same as today's", () => {
 });
 
 describe("the coordinator is asked once for each month", () => {
-  it("one call for each client of a board, where today's way makes many", async () => {
+  it("one call for each client of a board, and one more for a month that waits for a person, where today's way makes many", async () => {
     const [fast, today] = [await firm(true), await firm(false)];
     for (const f of [fast, today]) { await months(f, "finished"); f.calls.length = 0; await f.show(REVIEWER, board()); }
-    expect(fast.calls.sort()).toEqual([`monthPages:${REVIEWER.userId} ${FIRM_A} ${CLIENT_1}`, `monthPages:${REVIEWER.userId} ${FIRM_A} ${CLIENT_2}`]);
+    expect(fast.calls.sort()).toEqual([`monthPages:${REVIEWER.userId} ${FIRM_A} ${CLIENT_1}`, `monthPages:${REVIEWER.userId} ${FIRM_A} ${CLIENT_1}`, `monthPages:${REVIEWER.userId} ${FIRM_A} ${CLIENT_2}`]);
     expect(today.calls.length).toBeGreaterThanOrEqual(14);
   });
   it("the next request asks again, so what changed between two boards is on the second", async () => {
@@ -134,7 +146,8 @@ describe("the coordinator is asked once for each month", () => {
     const before = await job();
     f.held.set(`${FIRM_A}:${CLIENT_2}:${MONTH}`, { state: "waiting_signature", facts: [], pages: { ...nothing(), open: [{ decision: "sign", token: await tokenFor(CLIENT_2, REVIEWER.userId, { kind: "workpapers" }) }] } });
     expect(await job()).not.toEqual(before);
-    expect(f.calls.filter((c) => c.startsWith("monthPages"))).toHaveLength(2);
+    // Three: once for each board, and once more on the second, where the month waits for a signature.
+    expect(f.calls.filter((c) => c.startsWith("monthPages"))).toHaveLength(3);
   });
   it("asks nothing about a client the person is not assigned to, by name or on the month screen", async () => {
     const f = await firm(true);
@@ -163,6 +176,20 @@ describe("the coordinator is asked once for each month", () => {
     expect(f.calls.some((c) => c.startsWith("monthPages"))).toBe(false);
     expect(f.calls.some((c) => c.startsWith("takesEntries"))).toBe(true);
   });
+  it("kept answers are for tools that only read: the very same tool, marked as one that writes, asks anew each time", async () => {
+    // No tool that writes asks for a page today, so the test above can't see them share one (Codex, 26 December 2026).
+    const f = await firm(true);
+    await months(f, "started");
+    const pagesAsked = async (readOnly: boolean) => {
+      f.calls.length = 0;
+      await runForSoftware(await f.connection(REVIEWER), { ...(whatNeedsMeTool as ToolDef), readOnly }, { clientId: CLIENT_1, month: MONTH });
+      return { together: f.calls.filter((c) => c.startsWith("monthPages")).length, alone: f.calls.filter((c) => c.startsWith("openLink")).length };
+    };
+    expect(await pagesAsked(true)).toEqual({ together: 1, alone: 0 });
+    const writer = await pagesAsked(false);
+    expect(writer.together).toBe(0);
+    expect(writer.alone).toBeGreaterThan(1);
+  });
   it("a coordinator that does not answer fails the board, as today, and is asked again by the next request", async () => {
     for (const fast of [true, false]) {
       const f = await firm(fast);
@@ -182,7 +209,8 @@ describe("the board's log line", () => {
     await months(f, "finished");
     await f.show(REVIEWER, board());
     const line = f.lines.find((l) => l.event === "board_cost")!;
-    expect(line).toMatchObject({ clients: 2, desk_calls: 2, firm: FIRM_A });
+    // Client one waits for the reviewer, so its pages are asked for once more.
+    expect(line).toMatchObject({ clients: 2, desk_calls: 3, firm: FIRM_A });
     expect(Object.keys(line).sort()).toEqual(["clients", "correlation", "desk_calls", "desk_ms", "desk_slowest_ms", "event", "firm", "ms"]);
     for (const hidden of [CLIENT_1, CLIENT_2, REVIEWER.userId, AI_2]) expect(JSON.stringify(line)).not.toContain(hidden);
   });

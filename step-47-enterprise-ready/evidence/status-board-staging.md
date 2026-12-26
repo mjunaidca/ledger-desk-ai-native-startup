@@ -22,6 +22,8 @@ Commit `509ebea2`, build stamp `8e43d8c7`, version `0e501586`. The same script, 
 
 What this doesn't say: more than three clients, a real firm, production, or how fast it is inside Claude or ChatGPT, which add their own time.
 
+**Which version:** version `0e501586` (commit `509ebea2`), before the repairs that followed Codex's third reading. The repaired version has to be measured again: its board asks the firm's coordinator once more for each month that waits for a person.
+
 ## Assumed by Claude
 
 - The numbers are copied from that thread's record of the run, which is kept outside this repository, and those of 09:06 UTC from the report of the thread that works on the Mac.

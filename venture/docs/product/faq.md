@@ -16,7 +16,7 @@
 
 **Do you have a SOC 2 report?** No. We have [checked ourselves against it](../security/framework-review.md) and list what is missing.
 
-**Do you require multi-factor sign-in?** Approving and signing need a passkey. Signing in doesn't: a password alone works. Once single sign-on is released, your own provider can require it, and your owner can switch passwords off for your people.
+**Do you require multi-factor sign-in?** Approving and signing need a passkey. Signing in doesn't: a password alone works. Once single sign-on is released, your own provider can require it, and your owner can switch passwords off for everyone who has come in through it.
 
 **What if you go out of business, or we leave?** You get a copy of your records first. [Data and deletion](data-and-deletion.md).
 

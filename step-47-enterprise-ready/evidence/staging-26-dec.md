@@ -16,7 +16,7 @@
 | Eight pages, at desk and phone width | All answered 200 |
 | The log, 09:07 to 09:23 UTC | 636 events, no exception and no answer of 500 or more |
 | The status board | [1.6 to 1.8 seconds for three clients](status-board-staging.md) |
-| The sandbox's renewal | [Under way](sandbox-renewal-staging.md) |
+| The sandbox's renewal | [Passed at 09:51 UTC](sandbox-renewal-staging.md), at an extra scheduled time and with yesterday's date set by hand |
 
 **One thing did not pass as it was:** the script that makes a test firm (`scripts/staging-test-firm.mjs`) still looked for invitations on the home page, where they were before the new design. The Mac ran a corrected scratch copy, which passed. The script is corrected after that; the corrected file itself has not been run on staging.
 
