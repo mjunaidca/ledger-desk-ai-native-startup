@@ -29,7 +29,7 @@ Every table here carries `firm_id` with forced row-level security. The Worker's 
 
 **Also added in step 44 (`src/learning/release-fixes.sql`), on staging and production since 25 December 2026:** no new table. A release check that fails is now kept beside one that passed on the same cases, and the failure counts. A check also keeps the IDs of the lessons the privacy filter found something in (`unclean_lessons`, IDs only), and a month keeps which trial it began in (`trial_n`, a number). A month whose trial was cancelled leaves that trial. The comparison says "no worse" only when enough months on both sides have known review minutes. The parts go in this order: `cut-names.sql`, `newer-months.sql`, `releases.sql`, `release-why.sql`, `release-fixes.sql`, `release-fixes-2.sql`.
 
-**Also added after step 44 (`src/learning/release-fixes-2.sql`), not on staging or production yet:** one column on `release_checks`, `unclean_print`, a short print of the list of lesson IDs, so that a list of any length is kept. A critical error in a month whose trial was cancelled takes no release back by itself. **No real firm's learning numbers are set on production before this part is in.**
+**Also added after step 44 (`src/learning/release-fixes-2.sql`), on staging and production since 26 December 2026:** one column on `release_checks`, `unclean_print`, a short print of the list of lesson IDs, so that a list of any length is kept. A critical error in a month whose trial was cancelled takes no release back by itself. **No real firm's learning numbers are set on production before this part is in.**
 
 ### Open risk: the Worker's own database login can fake a way back
 
@@ -114,7 +114,7 @@ The records login has no right to read these tables. There is no row-level rule 
 
 - **The books:** a client is read through the adapter its own settings name: our own ledger, or a spreadsheet export. Since step 45 the QuickBooks adapter can hold a client's sign-in, sealed as below. It is switched off, and no real company is connected.
 - **Sign-ins to outside systems (step 30, ready before they are needed):** the table `door_client_connections`, one row per firm, client and system, under the firm's wall. The secret is sealed with the Worker's key `CONNECTIONS_KEY`, and the seal names the firm, client and system, so a sealed secret copied into another row does not open (`src/dsor/connections.ts`). A worker finds it only from its assignment. No row exists yet.
-- **Who holds an outside company (step 45, `src/dsor/one-firm.sql`, not on staging or production yet):** the table `door_company_claims`, one row per connected company: a fingerprint of the company, the firm, the client, who connected it and when. Behind the firm's wall. Its key has no firm in it, so a second firm is refused without seeing the first. Freed when the firm disconnects, and in the deletion plan.
+- **Who holds an outside company (step 45, `src/dsor/one-firm.sql`, on staging and production since 26 December 2026; empty, because the QuickBooks adapter is off):** the table `door_company_claims`, one row per connected company: a fingerprint of the company, the firm, the client, who connected it and when. Behind the firm's wall. Its key has no firm in it, so a second firm is refused without seeing the first. Freed when the firm disconnects, and in the deletion plan.
 - **Messaging:** one Telegram bot for everyone; the linked number says which firm. This is ours, not a client's connection.
 - **Webhooks:** each firm has its own address and signing secret, in its own coordinator.
 

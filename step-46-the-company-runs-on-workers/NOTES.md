@@ -1,6 +1,6 @@
 Done when: Both workers run a 5 days simulations
 
-**Live, 26 December 2026:** this step's code is on production, release `43ce95f0`, commit `e6e1fa42` ([record](evidence/release/README.md)). **Our two workers are switched off there** and on for staging only. Checked by Claude from outside at 05:24 UTC: [production](https://ledger-desk-prod.mr-junaid-ca.workers.dev/build.txt) and [staging](https://ledger-desk-staging.mr-junaid-ca.workers.dev/build.txt) both show that release. So on production nobody but the founder watches the support page yet.
+**Live, 26 December 2026:** this step's code is on production, release `43ce95f0`, commit `e6e1fa42` ([record](evidence/release/README.md)). **Our two workers are switched on there since 05:52 UTC**, by the report of the Claude session on the founder's Mac: three settings, no new code. The same session reported that customers are still shut out of our page and that 84 of 84 cross-tenant checks passed. **The founder's own checks on production are not in yet** ([steps](evidence/production-steps.md)). Checked by Claude from outside at 05:55 UTC: [production](https://ledger-desk-prod.mr-junaid-ca.workers.dev/build.txt) still shows that release.
 
 **Waiting on time:** the real week away. It needs five working days with the founder unreachable, and is booked for 11 to 15 January 2027. The log in [week-away.md](../venture/docs/operations/week-away.md) will be ready on 18 January 2027.
 
@@ -12,9 +12,9 @@ Done when: Both workers run a 5 days simulations
 
 | Part | State |
 | --- | --- |
-| Bottleneck map | Drafted by Claude ([map](../venture/docs/operations/bottleneck-map.md)). On 25 December 2026 the founder agreed that severity 1 comes first; the order below it is Claude's |
+| Bottleneck map | Drafted by Claude ([map](../venture/docs/operations/bottleneck-map.md)). On 25 December 2026 the founder agreed that severity 1 comes first; the order below it is Claude's. Confirmed by the founder on a card, 26 December 2026, with the week's page and these notes |
 | Main decision: which two operations | The founder's, 25 December 2026. First pick all five; Claude argued for two; final pick support messages and late months |
-| The two workers | Built, tested from recorded answers. Claude Haiku 5.5 passed the paid test of sorting support messages on 25 December 2026 ([result](evidence/test-runs.md)). Tried on staging on 26 December 2026 with made-up messages: passed, the daily line included ([record](evidence/staging/README.md)). **Their code is on production since 26 December 2026, switched off there: no firm is named as ours.** Switching them on is the founder's decision, and still open |
+| The two workers | Built, tested from recorded answers. Claude Haiku 5.5 passed the paid test of sorting support messages on 25 December 2026 ([result](evidence/test-runs.md)). Tried on staging on 26 December 2026 with made-up messages: passed, the daily line included ([record](evidence/staging/README.md)). **On in production since 26 December 2026, 05:52 UTC**, by the founder's decision of the same day. The checks there are still open |
 | Their role contracts | Worded by Claude from the founder's picks, in [internal-workers.md](../venture/product/docs/internal-workers.md). The founder read them and confirmed both on 25 December 2026: "contracts ok". One line was added to Worker 2 afterwards, and the founder confirmed it on a card the same day: an entry with an unknown outcome says URGENT |
 | Second person | An AI, by the founder's choice, against Claude's argument. It reminds and pauses, and can't approve. **There is no second human** |
 | Five-day simulation | Run with made-up messages, recorded answers and a sped-up clock ([log](evidence/five-day-simulation.md)). It is not the week away |
@@ -66,7 +66,7 @@ Done when: Both workers run a 5 days simulations
 | A paused worker would still have asked the model | The pause is checked first, and again right before the model |
 | The record said that the AI let a worker go on, though a person's answer did | It names the person |
 
-**The second look, 26 December 2026: 5 of 10.** Every finding was real again. The repairs went to production with the release of 26 December 2026, where our workers are off.
+**The second look, 26 December 2026: 5 of 10.** Every finding was real again. The repairs went to production with the release of 26 December 2026, where our workers were off until 05:52 UTC.
 
 | Finding | Now |
 | --- | --- |
@@ -115,6 +115,8 @@ See the line at the top. The week is booked for 11 to 15 January 2027 and can't 
 Practice: 9 of 10 (25 December 2026; my answers, marked by Claude from the key). Missed: 1, Domain 8, objective 8.1, The Founder Bottleneck and Operations on Workers.
 
 ## Gilsdorf grades
+
+**Graded before the workers were switched on in production. To be graded again when the founder's checks there are in.**
 
 *(Written by Claude, 26 December 2026.)* **Claude: 7.25 of 10. Codex: 6.5 of 10**, on the version before the last two repairs, or 7.5 with the founder's own notes and the week booked. This is close to the pass mark of 7, and a strict grader could go below it.
 

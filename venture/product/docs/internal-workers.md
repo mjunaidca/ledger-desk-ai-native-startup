@@ -1,8 +1,8 @@
 # Our own company's workers: how they run, and their role contracts
 
-*Step 46, 24 December 2026. The rules and the set-up are written by Claude and describe code that is built and tested, and not in production. The founder chose the two workers on 25 December 2026; their contracts are at the end.*
+*Step 46, 24 December 2026. The rules and the set-up are written by Claude and describe code that is on production since 26 December 2026. The founder chose the two workers on 25 December 2026; their contracts are at the end.*
 
-Two workers are registered: support messages and late months. **They have run on staging only** (26 December 2026, [record](../../../step-46-the-company-runs-on-workers/evidence/staging/README.md)), never in production. Claude Haiku 5.5 passed the paid test for the support messages on 25 December 2026, so it is the one model that may sort them. Without a model, every message goes to the founder unsorted.
+Two workers are registered: support messages and late months. **They ran on staging first** (26 December 2026, [record](../../../step-46-the-company-runs-on-workers/evidence/staging/README.md)) and are on in production since the same day, 05:52 UTC ([steps](../../../step-46-the-company-runs-on-workers/evidence/production-steps.md)). What the founder saw there is not recorded yet. Claude Haiku 5.5 passed the paid test for the support messages on 25 December 2026, so it is the one model that may sort them. Without a model, every message goes to the founder unsorted.
 
 ## The rules every worker of ours runs by
 
@@ -43,7 +43,7 @@ By role, never by name. The role is read from our own firm's records on each ans
 
 **A person always hears first**, and one chat can't stand for two people. Until 25 December 2026 the code asked for two people. The founder chose an AI as the second, after hearing the argument against it. So every case that needs a person waits for one person. The runbook still asks for a second human before the first real firm.
 
-## Setting it up (done on staging, not in production; each line needs the founder)
+## Setting it up (done on staging and on production; each line needs the founder)
 
 1. Open our own firm on staging through sign-in, like any firm, and mark it as a rehearsal (`scripts/founder-marks.sh`), so that it is in no number. Give it no clients, not even the sample one: with a client, or without the mark, the workers stay off.
 2. Check that `BRIEF_TELEGRAM_CHAT` is set, as for the weekly brief. The founder is the only person in both contracts.
@@ -51,7 +51,7 @@ By role, never by name. The role is read from our own firm's records on each ans
 4. Set the secret `COMPANY_FIRM` (our firm's ID). `COMPANY_HELPER_CHAT` and `COMPANY_EXPERT_CHAT` stay unset until a contract names those people.
 5. Release to staging, try one made-up case of each kind, then production.
 
-**To turn it off:** remove `COMPANY_FIRM`, deploy, and delete `operations/our-firm` from the private file store. Then no firm is ours, and open cases stay where they are, unanswered. If the setting goes but that file stays, the founder is told every day that the workers are off, because a lost setting looks the same.
+**To turn it off:** delete the secret `COMPANY_FIRM` (no new release is needed) and delete `operations/our-firm` from the private file store. Then no firm is ours, and open cases stay where they are, unanswered. If the setting goes but that file stays, the founder is told every day that the workers are off, because a lost setting looks the same.
 
 **To move them to another firm:** answer every open case, delete `operations/our-firm` from the private file store, name the new firm with the script, and change `COMPANY_FIRM`. Until then the new firm gets nothing. The new firm's workers have never looked, so every message still kept (90 days) comes there as a new case or a filed one.
 

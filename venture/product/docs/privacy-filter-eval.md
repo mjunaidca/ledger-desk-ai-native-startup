@@ -4,7 +4,7 @@
 
 ## Since 25 December 2026: plain rules for addresses, codes and names
 
-*Built and measured, not released: staging and production still run the version of 23 December until the next release. The sections below this one are the record of 22 December and are left as they were. An outside review (Codex) stopped the first version of these rules the same day; what it found is listed below. It read them for the last time on 26 December; the tables hold the rules as they are after that. The notes of the earlier readings are kept as they were written, and where the last one changed an answer, its own section wins.*
+*Built and measured, and in the live service since 26 December 2026. The sections below this one are the record of 22 December and are left as they were. An outside review (Codex) stopped the first version of these rules the same day; what it found is listed below. It read them for the last time on 26 December; the tables hold the rules as they are after that. The notes of the earlier readings are kept as they were written, and where the last one changed an answer, its own section wins.*
 
 **On 295 texts drawn by a program after the rules were first corrected, the target of 90 in 100 is met: 103 of 109 (94%) in typed text and 220 of 229 (96%) where names are hidden too.** The filter itself is the same. Rules were added beside it.
 

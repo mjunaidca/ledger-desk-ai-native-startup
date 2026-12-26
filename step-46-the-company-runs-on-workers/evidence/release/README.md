@@ -13,7 +13,7 @@
 | --- | --- |
 | Billing, corrections by chat, webhooks | Off, each by its own setting ([deploy](production-deploy.txt)) |
 | QuickBooks | Off. Nobody can connect a company |
-| Our own two workers (step 46) | Off. No firm is named as ours |
+| Our own two workers (step 46) | Off at the release. Switched on at 05:52 UTC the same day, by settings only ([steps](../production-steps.md)) |
 | Learning (steps 43 and 44) | Not active. No firm has been given learning numbers |
 
 ## Staging, before it
