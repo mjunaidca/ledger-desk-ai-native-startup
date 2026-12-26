@@ -40,4 +40,4 @@ Balances that don't agree are handed over with their difference. No entry is mad
 
 ## Assumed by Claude
 
-- The 117 to 190 seconds are of made-up months run by scripts, from start or sign-up to signature.
+- The 117 to 190 seconds are of made-up months run by scripts, from start or sign-up to the script's last check. The longest was signed after 173 seconds.

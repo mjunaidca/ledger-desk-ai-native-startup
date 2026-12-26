@@ -41,6 +41,8 @@ The guards broken again, and the new ones: guards-broken.txt, last part. Two wer
 After Codex's fourth reading, the same day: the support page's form keeps the same message once.
 9 new tests failed before the repair, one of them because this computer's store was not set up for it yet. After it:
 product's own tests, 3,328 run: all passed. Database tests, 1,281 run: 1,280 passed, 1 skipped. Typecheck and architecture check: clean.
+Codex read that repair and found that a place that can't be read counted as another message. 5 of 6 more tests failed before that was closed.
+After it: product's own tests, 3,334 run: all passed. Typecheck and architecture check: clean. The database tests don't use this file and were not run again.
 This version is not on staging or production yet.
 
 Not run: a real identity provider, the paid model tests.

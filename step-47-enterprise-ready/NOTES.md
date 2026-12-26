@@ -97,13 +97,14 @@ Not fixed, and why:
 
 | What it found | What was done |
 | --- | --- |
-| **A message from the support page could be kept twice and alert me twice:** when the store's answer was lost the page said "send it again", and a second sending or a double press took a new place | **Fixed.** The same reply address, firm and words count once on their day and the next, also at the same moment and on both sides of midnight. Eight tests failed before the fix, and ten guards were broken on purpose. After those two days the same words are a new message, because the trouble may be back |
+| **A message from the support page could be kept twice and alert me twice:** when the store's answer was lost the page said "send it again", and a second sending or a double press took a new place | **Fixed.** The same reply address, firm and words count once on their day and the next, also at the same moment and on both sides of midnight. Eight tests failed before the fix. Codex then read the fix and found one hole in it: a place that couldn't be read counted as another message. Closed too, with five more tests that failed first. Thirteen guards were broken on purpose. **What stays:** the same words sent again on the same or the next day, because the trouble is back, count as the first message; the Thank-you page asks for new words in that case |
 | The trial's guide and the customer pages were loose about the sandbox link, "under three minutes" and the deletion dates | **Fixed** in those pages |
 
 Left open from the third and fourth readings, and why:
 
 | What | Why it stays |
 | --- | --- |
+| **In the customer chat channels (Telegram and WhatsApp), one message can get two different answers from us.** When we send an answer and don't hear whether it arrived, we send a second text. Codex would call that an automatic fail if the channels were on | The channels are off on production: `/channels/*` answers 404 there. **The repair is a condition before a channel is switched on.** The work behind a message is done once, and a person approves every entry |
 | If a connection drops while the board reads a client, that client is read again, and a lesson may be looked up twice | It costs a fraction of a cent and changes nothing |
 | A sandbox visitor's look still adds to the count of tool uses | It is our own meter, with no words of theirs. The sandbox is off on production |
 | A sandbox check that takes longer than ten minutes could overlap with the next | Not seen: in our tests a check takes seconds. The repair is a database change; to be done before the sandbox is switched on in production |
