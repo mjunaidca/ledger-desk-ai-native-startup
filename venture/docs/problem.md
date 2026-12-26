@@ -2,7 +2,7 @@
 
 Step 9, on one page. Nothing here is evidence yet: no interview has been held, and every number is my guess until step 12 checks it. The full record is [`problem-record.md`](problem-record.md).
 
-*Added 25 December 2026; the line above is kept as it stood on 10 December, when it was true.* Five talks were held on 9 and 10 December 2026 ([INT-01](../evidence/interviews/INT-01.md) to [INT-05](../evidence/interviews/INT-05.md)). None is inside either statement's "who", so none is counted in any test below ([synthesis 1](../evidence/interviews/synthesis-1.md)). The first round did not reach its size by 19 December 2026, and the idea gate was decided as a pivot on 11 December ([`idea-gate.md`](idea-gate.md), section 3). Every number here is still my guess. The state of each test is in "Where the interview answers go" below.
+*Added 25 December 2026; the line above is kept as it stood on 10 December, when it was true.* Five talks were held on 9 and 10 December 2026 ([INT-01](../evidence/interviews/INT-01.md) to [INT-05](../evidence/interviews/INT-05.md)). None is inside either statement's "who", so none is counted in any test below ([synthesis 1](../evidence/interviews/synthesis-1.md)). The first round did not reach its size by 19 December 2026, and the idea gate was decided as a pivot on 11 December ([`idea-gate.md`](idea-gate.md), section 3). Every number here is still my guess. The state of each test is in "Where the interview answers go" below. *Added 26 December 2026:* five more talks were written up, ten in all ([synthesis 2](../evidence/interviews/synthesis-2.md)). None is counted in any test, so the table below has not changed.
 
 ## The problem
 
@@ -40,7 +40,7 @@ Step 12 tests each one with questions about the past (`discovery/interview-guide
 
 *Added 25 December 2026. The "After five talks" column is copied from [synthesis 1](../evidence/interviews/synthesis-1.md) (11 December 2026). The last three columns are empty on purpose: they are filled only from an interview file in `venture/evidence/interviews/`, written the day of the talk, with a person inside the statement's "who". Nobody fills them from memory, from a rehearsal or from a made-up person.*
 
-| # | After five talks (synthesis 1) | Counted people so far | Counted answers: how many measured, how many met the mark | Interview files | Result (pass, fail, extra round, not tested) and date |
+| # | After five talks (synthesis 1; synthesis 2 moved no test) | Counted people so far | Counted answers: how many measured, how many met the mark | Interview files | Result (pass, fail, extra round, not tested) and date |
 | --- | --- | --- | --- | --- | --- |
 | O1 | Not enough | 0 of 10 owners | | | |
 | O2 | Not enough | 0 of 10 owners | | | |
@@ -91,5 +91,5 @@ Claude cut this page from the full file on 10 December 2026 at about 12:15 UTC, 
 
 ## Assumed by Claude
 
-- 25 December 2026: that synthesis 1 and the tracker on main are the full record of talks held, so "0 counted people" is right for every row.
+- 25 December 2026: that synthesis 1 and the tracker on main were the full record of talks held on that day. Synthesis 2 was added on 26 December and counts nobody either, so "0 counted people" is still right for every row.
 - 25 December 2026: that a future interview is scored by the rules already in the record, section 3, and not by new ones.

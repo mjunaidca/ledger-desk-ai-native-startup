@@ -87,7 +87,9 @@ Claude has given no grade yet. It comes after my recording and the test on the f
 
 ## Tenant isolation
 
-Passed on 26 December, 11:09 to 11:12 UTC, on the version now on production (`eed0394b`, up to step 47): 84 checks, none wrong ([run](evidence/production-cross-tenant-eed0394b.txt)). This step changes documents only, so the tagged commit has the same product. The test browser on the Mac used TLS 1.2 without QUIC, because of that Mac's network. Nothing else was different. The demo will show made-up firms only.
+**The product's own tests on this version:** on 26 December, 11:23 to 11:36 UTC, both suites were run in full on commit `e76f8b1`: 1,280 passed and 1 skipped on a real Postgres, and 3,315 in the Worker's own runtime, where one test failed only because of the watch that ran with it and passed without it ([record](evidence/door-paths/README.md)). The product's source, tests and pages are the same in that commit, in the version on production (`510d970c`) and on main (`34e2b58a`).
+
+The test of one firm against another passed on 26 December, 11:09 to 11:12 UTC, on the version now on production (`eed0394b`, up to step 47): 84 checks, none wrong ([run](evidence/production-cross-tenant-eed0394b.txt)). This step changes documents only, so the tagged commit has the same product. The test browser on the Mac used TLS 1.2 without QUIC, because of that Mac's network. Nothing else was different. The demo will show made-up firms only.
 
 ## Practice questions
 
@@ -105,6 +107,7 @@ Talk to people I know in the first week, and send fewer cold emails.
 - The step's file names follow its README.
 - The founder's route is "On my own", as in earlier notes.
 - Watching the tests counts as "one shared test that every path uses the door" for the paths the tests walk, and not for others.
+- The tests were run by Claude on its cloud machine, not on the version tag itself; the product's files were compared with git and are the same.
 
 ## Reflection
 

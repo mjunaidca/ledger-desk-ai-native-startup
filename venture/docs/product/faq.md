@@ -16,11 +16,11 @@
 
 **Do you have a SOC 2 report?** No. We have [checked ourselves against it](../security/framework-review.md) and list what is missing.
 
-**Do you require multi-factor sign-in?** Approving and signing need a passkey. Signing in doesn't: a password alone works. Once single sign-on is released, your own provider can require it, and your owner can switch passwords off for everyone who has come in through it.
+**Do you require multi-factor sign-in?** Approving and signing need a passkey. Signing in doesn't: a password alone works. With single sign-on, live since 26 December 2026, your own provider can require it, and your owner can switch passwords off for everyone who has come in through it.
 
 **What if you go out of business, or we leave?** You get a copy of your records first. [Data and deletion](data-and-deletion.md).
 
-**Can our security team try it?** Yes, in a sandbox with made-up books, once it is released. Testing its security needs our written yes first.
+**Can our security team try it?** Yes, in a sandbox with made-up books. It is built and switched off on the live service today, so ask us first. Testing its security needs our written yes first.
 
 **Is it tax software?** No. It prepares books. Tax stays with you.
 

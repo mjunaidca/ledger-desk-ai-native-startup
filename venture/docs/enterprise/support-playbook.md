@@ -6,7 +6,7 @@
 
 | Channel | For | Today |
 | --- | --- | --- |
-| The form on the [support page](../../product/web/public/support.html) | Anything | Built, on our test service. **Nobody is told when a message arrives**: the founder looks with `node scripts/support-inbox.mjs` |
+| The form on the [support page](../../product/web/public/support.html) | Anything | Live. Since 26 December 2026 our support worker reads each message and sends a serious one to the founder's Telegram. **That was tried once,** with a made-up message: Telegram accepted it after about 28 minutes, and nobody saw it arrive on the phone ([record](../../../step-46-the-company-runs-on-workers/evidence/production/README.md)). The founder also looks with `node scripts/support-inbox.mjs` |
 | "Send Ledger Desk feedback: …" in Claude or ChatGPT | Wishes, confusion, small faults | Works; read once a week. Not for anything urgent |
 | The founder's phone number, in each larger firm's contract | Severity 1 and 2 | Not given to anyone yet. It never goes in Git |
 | The status page | "Is it only me?" | On our test service; production's own page is not deployed |
@@ -30,7 +30,7 @@ The levels are the ones from our bug triage (step 42). Take the first question t
 | **3** | Is somebody blocked, with a way round it? | The next working day | Our next sprint | Two weeks |
 | **4** | Anything else | A week | We choose or drop it, and say so | – |
 
-**The times can't be kept today, so they go in no contract yet:** nobody answers when the founder sleeps or is away, and nothing tells the founder that a message arrived. The list at the end must be done first.
+**The times can't be kept today, so they go in no contract yet:** nobody answers when the founder sleeps or is away, and the alert for a serious message has been tried only once, with nobody seeing it arrive on the phone. The list at the end must be done first.
 
 "Aim" is not a promise. We have never fixed anything for a real firm, so no fix time is measured.
 
@@ -62,8 +62,8 @@ The levels are the ones from our bug triage (step 42). Take the first question t
 ## Before we may promise any of this
 
 - [ ] A second person who can act
-- [ ] An alert to the founder's phone when a support message arrives
-- [ ] The support and status pages on the live service
+- [ ] An alert to the founder's phone when a support message arrives *(partly, 26 December 2026: serious messages go to Telegram, which accepted one; nobody has seen one arrive on the phone)*
+- [x] The support and status pages on the live service *(both opened on 26 December 2026)*
 - [x] The founder's yes to the hours (26 December 2026)
 - [ ] The founder's yes or no to severity 1 at any hour
 
@@ -71,3 +71,4 @@ The levels are the ones from our bug triage (step 42). Take the first question t
 
 - US Eastern time is shown because the first target firms are in Florida and Arizona and US practices.
 - The first answers for 1, 2 and 3 are step 42's; severity 4 there is "at the Friday review". The last column is new.
+- (26 December 2026) "Live" means the pages answer and the worker's settings were seen on production; no real firm has written to us.

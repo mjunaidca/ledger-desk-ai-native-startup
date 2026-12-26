@@ -26,7 +26,7 @@ Evidence: [the five tests](universal-ai-application.md), [the live product](http
 
 | | What we planned | What happened |
 | --- | --- | --- |
-| **Piggyback** | Reach firms inside the AI apps they use, on books they already keep ([route chosen 11 December](vertical-decision.md)) | The connector works in Claude and ChatGPT. It is in no directory: the listing is written but not submitted ([step 40](../../step-40-plugins-and-the-directories/NOTES.md)) |
+| **Piggyback** | Reach firms inside the AI apps they use, on books they already keep ([route chosen 11 December](vertical-decision.md)) | The connector works in Claude and ChatGPT. It is in no directory yet: the listing was submitted to Claude's directory on 25 December and is in review. The plugin is not submitted, and ChatGPT is on hold ([step 40](../../step-40-plugins-and-the-directories/NOTES.md)) |
 | **Protocol** | One contract, with an adapter for each system | Our own ledger works. A spreadsheet export can be read, and we can't write back to it. The QuickBooks adapter passed all 17 shared checks in Intuit's practice companies, on one run ([runs](../../step-45-your-moat/evidence/sandbox/README.md)); it is switched off, with no page to connect it ([integration audit](integration-audit.md)) |
 | **Pivot** | Move to independence when the evidence says so | **Not now.** We stay inside QuickBooks and the AI apps until set numbers are met. Claude proposed the numbers and the founder agreed to them on 25 December ([pivot triggers](moat.md#pivot-triggers)) |
 
@@ -35,3 +35,4 @@ Evidence: [the five tests](universal-ai-application.md), [the live product](http
 ## Assumed by Claude
 
 - The three answers in bold use the academy's own wording on purpose.
+- (26 December 2026) That the directory listing is still in review rests on the record of 25 December; Claude did not look in the directory again.
