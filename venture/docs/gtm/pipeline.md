@@ -2,7 +2,7 @@
 
 *Step 48, 24 December 2026. Drafted by Claude. No message was sent and nothing was published. The founder paused all outreach and its scheduled tasks on 9 December 2026, and only the founder can restart them.*
 
-**What is scheduled, plainly: one thing.** The weekly report runs on a timer once it is on main. **The content task and the outreach task have no schedule, and none is set up,** by Claude or by anyone, until the founder writes "resume". The days and times beside them in the table are a proposal, not a timer.
+**What is scheduled, plainly: one thing.** The weekly report runs on a timer once it is on main. **The content task and the outreach task have no schedule, and none is set up,** by Claude or by anyone, until the founder writes "resume". The days and times beside them in the table are a proposal, not a timer. **On 26 December 2026 the founder decided against a drafting task for now:** the other steps are finished first, and a schedule can be set up after that ([decision log](../decision-log.md)).
 
 ## What runs, and who decides
 

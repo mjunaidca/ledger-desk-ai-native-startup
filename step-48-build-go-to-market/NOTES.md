@@ -1,4 +1,6 @@
-Done when:
+Done when: By 30 January 2027 one real firm has started a month.
+
+*(Picked by the founder from options worded by Claude, 26 December 2026.)* **The step closes with this still open.** 30 January is five weeks after the step's work ended, and on 26 December no real firm has started a month. Whether it was met is written here on that day, yes or no.
 
 Route: On my own
 Hours:
@@ -11,7 +13,7 @@ Hours:
 
 *Written by Claude, 24 and 25 December 2026.*
 
-Claude drafted the go-to-market documents and built the weekly report. On 25 December the founder asked Claude to rethink the strategy. Claude proposed a narrower plan; the founder kept the order of 24 December, and the files follow that choice. **Nothing was sent or published.** The founder has not read or approved any of it yet.
+Claude drafted the go-to-market documents and built the weekly report. On 25 December the founder asked Claude to rethink the strategy. Claude proposed a narrower plan; the founder kept the order of 24 December, and the files follow that choice. **Nothing was sent or published.** On 26 December the founder picked the reason, two risks, the "Done when" and the reflection lines from options, and decided against a drafting task for now. The founder has not yet said that the messages, the voice or the playbook are approved.
 
 - [Segments](../venture/docs/gtm/segments.md), [messages](../venture/docs/gtm/messages.md), [brand voice](../venture/docs/gtm/brand-voice.md) and its [skill](../venture/skills/brand-voice/SKILL.md)
 - [Sales playbook](../venture/docs/gtm/sales-playbook.md)
@@ -34,13 +36,19 @@ Firms near the founder first, then US practices, with US trades owners closed ([
 
 **Who decided:** the founder, on 25 December 2026. Claude recommended this order on 24 December and the founder accepted it. On 25 December the founder asked Claude to rethink it. Claude argued for a narrower plan (only firms known to keep clients' books, one aim, no cold email) and put both on a card. The founder chose to keep this order. The step wants the founder's pick before the AI's; here the pick came after, and against Claude's second recommendation.
 
-My reason:
+My reason: I'd rather learn from any firm before narrowing. And 15 emails is too few to judge US practices.
+
+*(Picked by the founder from options worded by Claude, 26 December 2026.)* Two options, joined with "And".
 
 ## Three things that could go wrong
 
-1.
-2.
-3.
+*(Picked by the founder from options worded by Claude, 26 December 2026.)* The founder picked two of five. The third line stays empty, because nobody picked one.
+
+1. Nobody I know can introduce a firm that keeps clients' books.
+2. A firm won't let an outsider near its clients' data.
+3. *(not picked)*
+
+What the reviews found beside them: neither Codex review tested either risk, because both are about people and no firm has been asked. The first is the same doubt Claude raised on 25 December ([what stays open](../venture/docs/gtm/segments.md#the-order)). The second has an answer on paper only: made-up books until a lawyer has read the terms.
 
 ## Where this differs from the step
 
@@ -50,7 +58,9 @@ The step wants the founder to choose the segments and their order before the AI 
 
 ## Not done yet
 
-- The founder's own reason for keeping the order
+- **The "Done when": no real firm has started a month.** Due 30 January 2027
+- A third thing that could go wrong
+- A drafting task for content or outreach: the founder decided on 26 December not to set one up now
 - The founder's reading and approval of the messages, voice and playbook
 - The report's first scheduled run (the first Monday after the push)
 - The co-founder talk ([questions ready](evidence/first-salesperson-questions.md))
@@ -111,13 +121,13 @@ Not fixed, and why:
 | Tested and measured | 2 | 1.25 | The report is tested and matches step 41; the skill and the messages are tried on nobody |
 | Honest reasoning | 1 | 0.5 | Gaps are stated. The founder chose between two plans, against Claude's second recommendation; the reason is still to come |
 | Safety, isolation, privacy and spend | 2 | 1.75 | Nothing sent, IDs only, no key, no AI cost for the report |
-| NOTES in my own words | 1 | 0 | Empty until the founder writes |
-| **Total** | **10** | **6.25** | Below the pass mark of 7 |
+| NOTES in my own words | 1 | 0.5 | On 26 December the founder picked every line from options that Claude worded |
+| **Total** | **10** | **6.75** | Below the pass mark of 7. The grade before 26 December was 6.25 |
 
 ## Practice
 
-Practice:
-Missed:
+Practice: 10 of 11 (1 D, 2 A C, 3 B, 4 D, 5 A, 6 B, 7 C, 8 B, 9 D, 10 D, 11 B), answers given 26 December 2026, marked by Claude from the README's key. The step has eleven questions, so the score is out of eleven
+Missed: question 10, Domain 7, Unit Economics, Pricing and Growth (7.3 Channels and Go-to-Market)
 
 ## Assumed by Claude
 
@@ -126,9 +136,15 @@ Missed:
 - The founder's tap on "Keep yesterday's order" keeps the whole plan of 24 December, with its 40 research emails still waiting for a "resume".
 - Codex's second review is reported from its written findings; Claude tried findings 1, 2 and 4 itself and read the files for the others.
 - Six channel states are enough for now.
+- The founder's letters of 26 December answer the coordinator's sheet of the same day, in its order: 1 b and c, 2 a and c, 3 a, 4 b, 5 a, 6 a, 7 a.
+- "30 January" and "10 January" in those options mean 2027.
+- "4 b" is about the drafting task only. The Monday report, accepted on 24 December, stays.
+- Claude marked the practice answers from the key's letters and domain lines, without reading the questions for this.
 
 ## Reflection
 
-- What I learned:
-- What was hard, and how I got past it:
-- What I will learn next on my own:
+*(Picked by the founder from options worded by Claude, 26 December 2026.)*
+
+- What I learned: Five talks with no request at the end moved nothing.
+- What was hard, and how I got past it: Choosing one small group. I picked people I can reach.
+- What I will learn next on my own: By 10 January 2027 I will ask 10 people for an introduction and record every answer.
