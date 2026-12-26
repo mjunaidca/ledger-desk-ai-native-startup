@@ -98,7 +98,7 @@ const GUARDS = [
   ["the page shows every possible duplicate", "src/approval/describe.ts", "...(p.possibleDuplicates?.length ?", "...(false ?", T("test/approval/describe.test.ts")],
   ["the page shows a change of category", "src/approval/describe.ts", "...(p.categoryChange ?", "...(false ?", T("test/approval/describe.test.ts")],
   ["the page shows the other entries of the document", "src/approval/describe.ts", "    ...others.map(", "    ...others.slice(0, 0).map(", T("test/approval/describe.test.ts")],
-  ["and only of that document", "src/approval/describe.ts", " && from(x) === from(p) && ", " && ", T("test/approval/describe.test.ts")],
+  ["and only of that document", "src/dsor/parts.ts", "documentOf(x) === document && ", "", T("test/approval/describe.test.ts")],
   ["a move by chat takes no more than was booked", "src/dsor/correction.ts", "return size(back) <= size(got) && to.every", "return to.every", T("test/correct-entry.test.ts")],
   ["a move by chat stays on the booked side", "src/dsor/correction.ts", "n !== 0n && n > 0n === got > 0n", "n !== 0n", T("test/correct-entry.test.ts")],
   ["a move by chat takes from one booked account only", "src/dsor/correction.ts", "if (from.length !== 1 || !wrong ||", "if (!wrong ||", T("test/correct-entry.test.ts")],

@@ -102,20 +102,34 @@ describe("the approval is looked at again just before the post, after the last r
   const without = (s: S) => s.store.seed({ ...s.firm, members: s.firm.members.filter((m) => m.userId !== REVIEWER.userId) });
   const unassigned = (s: S) => s.store.seed({ ...s.firm, assignments: s.firm.assignments.filter((a) => !(a.userId === REVIEWER.userId && a.clientId === CLIENT_1)) });
   const demoted = (s: S) => s.store.seed({ ...s.firm, members: s.firm.members.map((m) => (m.userId === REVIEWER.userId ? { ...m, roles: ["preparer"] } : m)) });
-  // The adapter's own ledger read is the last thing before the write. The door has looked once by then.
-  const atLastRead = (s: S, run: () => Promise<void> | void) => s.when("/query", () => s.when("/reports/GeneralLedger", () => s.when("/query", () => s.when("/reports/GeneralLedger", run))));
+  // The adapter's own ledger read is the last thing before the write. How many come before it is counted on a post that nothing
+  // disturbs, so that a new read in the door can't move this test to an earlier moment unseen.
+  const GL = "reports/GeneralLedger";
+  const readsBeforeTheWrite = async () => {
+    const s = await start();
+    await s.approve();
+    s.w.qb.calls.length = 0;
+    expect((await s.post()).ok).toBe(true);
+    const all = s.w.qb.calls.map((c) => c.what), written = all.indexOf("journalentry");
+    expect(written).toBeGreaterThan(0);
+    return all.slice(0, written).filter((w) => w === GL).length;
+  };
+  const atRead = (s: S, nth: number, run: () => Promise<void> | void): void => s.when(`/${GL}`, () => (nth > 1 ? atRead(s, nth - 1, run) : run()));
   it.each<[string, (s: S) => Promise<void> | void, string, string]>([
     ["runs out", (s) => s.later(14 * 86_400_000), "APPROVAL_EXPIRED", "EXPIRED"],
     ["loses its reviewer, who is removed", without, "APPROVAL_INVALIDATED", "INVALIDATED"],
     ["loses its reviewer, who is taken off the client", unassigned, "APPROVAL_INVALIDATED", "INVALIDATED"],
     ["loses its reviewer, who is only a preparer now", demoted, "APPROVAL_INVALIDATED", "INVALIDATED"],
   ])("an approval that %s while a report is held open posts nothing", async (_what, change, code, state) => {
+    const reads = await readsBeforeTheWrite();
     const s = await start();
     await s.approve();
-    let held = false;
-    atLastRead(s, async () => { held = true; await change(s); });
+    let readsBefore = 0;
+    atRead(s, reads, async () => { readsBefore = s.w.qb.calls.length; await change(s); });
     expect(await s.post()).toMatchObject({ ok: false, code });
-    expect(held).toBe(true);
+    expect(readsBefore).toBeGreaterThan(0);
+    // The held report itself, and no other call after it.
+    expect(s.w.qb.calls.slice(readsBefore).map((c) => c.what)).toEqual([GL]);
     expect([await s.state(), await s.outcome()]).toEqual([state, "FAILED"]);
     expect(s.w.qb.calls.filter((c) => c.what === "journalentry")).toEqual([]);
   });
@@ -124,7 +138,7 @@ describe("the approval is looked at again just before the post, after the last r
     const s = await start();
     await s.approve();
     const memberFor = s.store.memberFor.bind(s.store);
-    atLastRead(s, () => void (s.store.memberFor = async () => { s.store.memberFor = memberFor; throw new Error("made-up database failure"); }));
+    atRead(s, await readsBeforeTheWrite(), () => void (s.store.memberFor = async () => { s.store.memberFor = memberFor; throw new Error("made-up database failure"); }));
     expect(await s.post()).toMatchObject({ ok: false, code: "CONNECTOR_UNAVAILABLE", message: expect.stringContaining("Nothing was posted") });
     expect(await s.state()).toBe("APPROVED");
     expect(await s.post()).toMatchObject({ ok: true, outcome: "COMMITTED" });
