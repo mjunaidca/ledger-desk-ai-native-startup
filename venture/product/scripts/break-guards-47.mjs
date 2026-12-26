@@ -16,7 +16,19 @@ const BOX = "test/native/sandbox.node.ts";
 /** The board's own: these run in the Workers runtime, not over Postgres. */
 const ONCE = "test/dashboard/desk-once.test.ts";
 const READ = "test/dashboard/one-read.test.ts";
+const C = "src/support/contact.ts";
+const SENT = "test/support-contact.test.ts";
 const BREAKS = [
+  ["contact: a message that is here already", SENT, C, 'was.message === sent.message) return "here";', 'was.message === sent.message && n < 0) return "here";'],
+  ["contact: a place lost to another is read", SENT, C, '      taken = await store.get(key);\n      if (!taken) throw new Error("A place that is taken could not be read.");\n', "      continue;\n"],
+  ["contact: a place is written only when free", SENT, C, '{ onlyIf: new Headers({ "if-none-match": "*" }), httpMetadata', "{ httpMetadata"],
+  ["contact: yesterday is looked through too", SENT, C, 'let how = await putOnce(store, now - DAY, CLOSED, message);', 'let how: Awaited<ReturnType<typeof putOnce>> = "full";'],
+  ["contact: a closed day takes no more", SENT, C, '    if (was?.closed) return "closed";\n', ""],
+  ["contact: a message for a closed day goes on", SENT, C, 'if (how === "closed") how = await putOnce(store, now + DAY, text, message);', ""],
+  ["contact: another person's same words are another message", SENT, C, "was?.reply === sent.reply && ", "was && "],
+  ["contact: another firm's same words are another message", SENT, C, "was.firm === sent.firm && ", ""],
+  ["contact: the closing mark alerts nobody", SENT, C, "  if (kept?.closed) return null;\n", ""],
+  ["contact: the founder's script stops at the closing mark", SENT, "scripts/support-inbox.mjs", "      if (kept.closed) break;\n", ""],
   ["sso: another firm's domain", SSO, S, " || domainOf(email) !== provider.domain", ""],
   ["sso: a person of two firms", SSO, S, '  if (firms.some((m) => m.organizationId !== firmId)) return reject("IN_ANOTHER_FIRM");\n', ""],
   ["sso: a stranger's account", SSO, S, '    if (!here) return reject("ACCOUNT_THERE");\n', ""],

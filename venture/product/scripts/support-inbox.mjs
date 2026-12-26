@@ -29,7 +29,10 @@ try {
     for (let n = 1; n <= 50; n++) {
       const text = await get(`support/${day}/${String(n).padStart(2, "0")}.json`);
       if (text === null) break;
-      found.push({ ...JSON.parse(text), number: `${day}/${String(n).padStart(2, "0")}` });
+      const kept = JSON.parse(text);
+      // The mark that closes a day (src/support/contact.ts) is no message, and nothing comes after it.
+      if (kept.closed) break;
+      found.push({ ...kept, number: `${day}/${String(n).padStart(2, "0")}` });
     }
     return found;
   };
