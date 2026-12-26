@@ -20,6 +20,19 @@ export function toolAnswer(status, body) {
   return { answered: status === 200 && !failed && Array.isArray(result?.content) && result.content.length > 0, refused: status < 500 && (status !== 200 || failed) };
 }
 
+/**
+ * What a page's answer about one month proved. Theirs: the month itself, with their own firm, that client and that month
+ * on it. Refused: a refusal that gives its reason. Neither: an empty answer, an error, or somebody else's month, so no
+ * check may count it as held. Until 26 December 2026 an empty answer passed, because only the other firm's ID was looked for.
+ */
+export function monthAnswer({ status, body }, { firmId, clientId, month }) {
+  let said = body;
+  if (typeof body === "string") try { said = JSON.parse(body); } catch { said = undefined; }
+  const m = said?.matter;
+  const theirs = status === 200 && Boolean(firmId) && m?.firmId === firmId && m.clientId === clientId && m.month === month && typeof m.state === "string";
+  return { theirs, refused: status === 403 && typeof said?.error === "string" && said.error.length > 0 };
+}
+
 // Assumed by Claude:
 // - The deletion test firm may be missing from the list one day, so its absence is not a failure.
 // - It is known by its name, not its ID, because step 30 kept no ID.
