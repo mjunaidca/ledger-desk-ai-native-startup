@@ -16,6 +16,8 @@ Claude recommended this order on 24 December 2026 and the founder accepted it. O
 
 **What would change it:** 10 people asked, and fewer than 3 made-up months tried by 31 January 2027. Then we open US practices.
 
+**Moved on 26 December 2026:** the day is now **28 February 2027**. The 10 people are asked by 31 January, so firms need time after it to try a month. Proposed by Claude, agreed by the founder ([decision log](../decision-log.md)).
+
 ### What Claude argued on 25 December, and what stays open
 
 Claude's other plan: only firms reached by introduction that are known to keep clients' books every month, one aim (a real month signed by 30 January 2027), and no more cold email. The founder kept the order above. Two of Claude's points are facts, and they stay here as things to check:
@@ -85,7 +87,7 @@ By that rule, none has earned more money or time yet. "Open" above means only a 
 
 ## Assumed by Claude
 
-- The 31 January date matches the Idea gate's test B.
+- The 31 January date matched the Idea gate's test B. That test keeps its date, and this one moved to 28 February on 26 December 2026.
 - A construction company's manager is grouped with the trades owners.
 - "Too few people for the month-end work" is step 9's hypothesis for US practices. No practice has said it.
 - The $100 example only shows how to work out the payback. It isn't a measured cost.

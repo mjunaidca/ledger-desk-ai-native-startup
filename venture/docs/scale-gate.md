@@ -96,7 +96,7 @@ This table is Claude's reading, which the step asks for. It isn't the decision. 
 
 *Two dates already bind this: "going back if nothing works till 30th Jan" (the founder's words, 24 December; "works" means one real firm starts a month, [launch gate](launch-gate.md)), and 31 January, when the [PMF targets](pmf-verdict.md) end.*
 
-**Moved on 26 December 2026:** the first of the two is now 28 February 2027 ([launch gate](launch-gate.md)). The first firm is asked by 22 January and 10 people by 31 January ([pipeline](gtm/pipeline.md)). Claude proposed the dates and the founder agreed: "yes all good". The first point of Claude's argument was about the old date. The 31 January date has not been moved.
+**Moved on 26 December 2026:** the first of the two is now 28 February 2027 ([launch gate](launch-gate.md)). The first firm is asked by 22 January and 10 people by 31 January ([pipeline](gtm/pipeline.md)). Claude proposed the dates and the founder agreed: "yes all good". The first point of Claude's argument was about the old date. The second, 31 January, moved to 28 February later the same day ([PMF verdict](pmf-verdict.md)).
 
 ## The strongest case that the company can't run without me yet
 

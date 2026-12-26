@@ -22,9 +22,11 @@ Ninety days from 26 December 2026 end on 26 March 2027.
 | 10 January | Part II is done and the company starts again, or the founder looks at the gate again | [scale gate](scale-gate.md#the-decision) |
 | 11 to 15 January | The week away. Its log is due by 18 January | [week away](operations/week-away.md) |
 | 22 January | The first firm has been asked | [parked](operations/parked.md) |
-| 31 January | The PMF targets end. 0 signed months sends the company back to step 26 or 15 | [PMF verdict](pmf-verdict.md) |
 | 31 January | 10 people have been asked for an introduction (10 January before) | [pipeline](gtm/pipeline.md) |
 | 28 February | Back to Launch if no real firm has started a month (30 January before) | [launch gate](launch-gate.md) |
+| 28 February | The PMF targets end. 0 signed months sends the company back to step 26 or 15 (31 January before) | [PMF verdict](pmf-verdict.md) |
+| 28 February | US practices open if fewer than 3 made-up months were tried (31 January before) | [segments](gtm/segments.md) |
+| 28 February | The moat is scored again (30 January before) | [moat](moat.md) |
 
 ## What is open, to choose from
 

@@ -42,7 +42,9 @@
 
 The founder agreed to the three dates on 26 December 2026: "yes all good".
 
-**Older dates that parking also touches, not moved yet:** the [PMF targets](../pmf-verdict.md) end on 31 January; US practices open if fewer than 3 made-up months are tried by 31 January ([segments](../gtm/segments.md)); the [moat](../moat.md) is scored again on 30 January; and some of the founder's own next steps ask firms something in January ([tracker](../learn-next-tracker.md)).
+**Three older dates moved to 28 February too,** with the founder's yes later the same day: the end of the [PMF targets](../pmf-verdict.md), the test that opens US practices ([segments](../gtm/segments.md)) and the next score of the [moat](../moat.md).
+
+**Not moved, because nobody has decided:** the Idea gate's [test B](../idea-gate.md), one firm that gives a month of a client's books by 31 January; the end date printed in the [contract of success](../contract-of-success.md), which has a blank beside it for another day; and some of the founder's own next steps that ask firms something in January ([tracker](../learn-next-tracker.md)).
 
 ## Assumed by Claude
 
