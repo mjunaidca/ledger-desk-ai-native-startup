@@ -88,7 +88,7 @@ Claude's own grade, on the drafts only, before my part and before Codex's review
 
 ## Not done yet
 
-- The reflection and the practice questions
+- The reflection
 - The ten-run kill test, due before the first real firm starts
 - A way to pay about $1,150 in the month a first real firm starts, or real quotes and an adviser's word that bring it down
 - A second look by Codex, after the fixes and after my figures of 26 December
@@ -101,7 +101,7 @@ Claude's own grade, on the drafts only, before my part and before Codex's review
 
 ## Practice questions
 
-Practice: not done yet.
+Practice: 11 of 12 (1 B, 2 B, 3 A, 4 C D, 5 D, 6 C, 7 A, 8 B, 9 A, 10 C, 11 A, 12 C), answers given 26 December 2026, marked by Claude from the README's key. Missed: question 11, Domain 7, Unit Economics, Pricing and Growth (7.4).
 
 ## Assumed by Claude
 
